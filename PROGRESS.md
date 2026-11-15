@@ -28,9 +28,9 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 0-1 | [テスターで電圧・電流・抵抗を測る — 分圧回路を相手に](01-circuits/00-measure/01-multimeter.md) | ✓ | [ ] | — | — |
-| 0-2 | [ブレッドボードの導通と回路図の読み方 — 同じ列、レール、ネット](01-circuits/00-measure/02-continuity.md) | ✓ | [ ] | — | — |
-| 0-3 | [オシロスコープで波形を見る — 555 の出力を PC オシロ / AD3 で](01-circuits/00-measure/03-oscilloscope.md) | ✓ | [ ] | — | — |
+| 0-1 | [テスターで電圧・電流・抵抗を測る — 分圧回路を相手に](01-circuits/00-measure/01-multimeter.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 0-2 | [ブレッドボードの導通と回路図の読み方 — 同じ列、レール、ネット](01-circuits/00-measure/02-continuity.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 0-3 | [オシロスコープで波形を見る — 555 の出力を PC オシロ / AD3 で](01-circuits/00-measure/03-oscilloscope.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 0-4 | [自作テスター — 分流器と倍率器](01-circuits/00-measure/04-shunt-multiplier.md) | ✓ | [ ] | — | — |
 | 0-5 | [hFE チェッカー](01-circuits/00-measure/05-hfe-checker.md) | ✓ | [ ] | — | — |
 | 0-6 | [安定化電源とファンクションジェネレータ — 電流制限を掛けて実験する](01-circuits/00-measure/06-bench-supply-limiting.md) | ✓ | [ ] | — | — |
@@ -43,11 +43,11 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 1-1 | [LED を点ける — 抵抗で電流を決める](01-circuits/01-basics/01-led.md) | ✓ | [ ] | — | — |
-| 1-2 | [直列・並列と分圧](01-circuits/01-basics/02-series-parallel.md) | ✓ | [ ] | — | — |
-| 1-3 | [コンデンサの充放電 — RC 時定数を LED で見る](01-circuits/01-basics/03-rc-charge.md) | ✓ | [ ] | — | — |
-| 1-4 | [ダイオードの向きと順方向電圧 — LED の色で比べる](01-circuits/01-basics/04-diode-direction.md) | ✓ | [ ] | — | — |
-| 1-5 | [RC ローパス・ハイパス](01-circuits/01-basics/05-rc-filter.md) | ✓ | [ ] | — | — |
+| 1-1 | [LED を点ける — 抵抗で電流を決める](01-circuits/01-basics/01-led.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 1-2 | [直列・並列と分圧](01-circuits/01-basics/02-series-parallel.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 1-3 | [コンデンサの充放電 — RC 時定数を LED で見る](01-circuits/01-basics/03-rc-charge.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 1-4 | [ダイオードの向きと順方向電圧 — LED の色で比べる](01-circuits/01-basics/04-diode-direction.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 1-5 | [RC ローパス・ハイパス](01-circuits/01-basics/05-rc-filter.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 1-6 | [ポテンショメータで分圧 (電位差計)](01-circuits/01-basics/06-potentiometer-divider.md) | ✓ | [ ] | — | — |
 | 1-7 | [ホイートストンブリッジ](01-circuits/01-basics/07-wheatstone-bridge.md) | ✓ | [ ] | — | — |
 | 1-8 | [コンデンサの直列・並列と時定数の比較](01-circuits/01-basics/08-cap-series-parallel.md) | ✓ | [ ] | — | — |
@@ -65,12 +65,12 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 2-1 | [トランジスタスイッチ (LED)](01-circuits/02-transistors/01-transistor-switch.md) | ✓ | [ ] | — | — |
-| 2-2 | [エミッタフォロア](01-circuits/02-transistors/02-emitter-follower.md) | ✓ | [ ] | — | — |
-| 2-3 | [エミッタ接地増幅 (自己バイアス)](01-circuits/02-transistors/03-common-emitter.md) | ✓ | [ ] | — | — |
-| 2-4 | [ダーリントン — 指で触れて点く](01-circuits/02-transistors/04-darlington-touch.md) | ✓ | [ ] | — | — |
-| 2-5 | [MOSFET スイッチ (2N7000、ロジックレベル)](01-circuits/02-transistors/05-mosfet-switch.md) | ✓ | [ ] | — | — |
-| 2-6 | [差動増幅](01-circuits/02-transistors/06-differential-amp.md) | ✓ | [ ] | — | — |
+| 2-1 | [トランジスタスイッチ (LED)](01-circuits/02-transistors/01-transistor-switch.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 2-2 | [エミッタフォロア](01-circuits/02-transistors/02-emitter-follower.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 2-3 | [エミッタ接地増幅 (自己バイアス)](01-circuits/02-transistors/03-common-emitter.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 2-4 | [ダーリントン — 指で触れて点く](01-circuits/02-transistors/04-darlington-touch.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 2-5 | [MOSFET スイッチ (2N7000、ロジックレベル)](01-circuits/02-transistors/05-mosfet-switch.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 2-6 | [差動増幅](01-circuits/02-transistors/06-differential-amp.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 2-7 | [カレントミラー](01-circuits/02-transistors/07-current-mirror.md) | ✓ | [ ] | — | — |
 | 2-8 | [コレクタ帰還バイアスと分圧バイアスの比較](01-circuits/02-transistors/08-bias-comparison.md) | ✓ | [ ] | — | — |
 | 2-9 | [JFET の定電流](01-circuits/02-transistors/09-jfet-current-source.md) | ✓ | [ ] | — | — |
@@ -91,11 +91,11 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 3-1 | [非安定マルチバイブレータ — LED 交互点滅](01-circuits/03-oscillators/01-astable-multivibrator.md) | ✓ | [ ] | — | — |
-| 3-2 | [555 非安定 — LED 点滅](01-circuits/03-oscillators/02-555-astable.md) | ✓ | [ ] | — | — |
-| 3-3 | [555 単安定 — タイマー](01-circuits/03-oscillators/03-555-monostable.md) | ✓ | [ ] | — | — |
-| 3-4 | [弛張発振 — Tr 2 石でブザー](01-circuits/03-oscillators/04-relaxation-oscillator-buzzer.md) | ✓ | [ ] | — | — |
-| 3-5 | [水晶発振 — CMOS インバータ + 水晶](01-circuits/03-oscillators/05-crystal-oscillator.md) | ✓ | [ ] | — | — |
+| 3-1 | [非安定マルチバイブレータ — LED 交互点滅](01-circuits/03-oscillators/01-astable-multivibrator.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 3-2 | [555 非安定 — LED 点滅](01-circuits/03-oscillators/02-555-astable.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 3-3 | [555 単安定 — タイマー](01-circuits/03-oscillators/03-555-monostable.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 3-4 | [弛張発振 — Tr 2 石でブザー](01-circuits/03-oscillators/04-relaxation-oscillator-buzzer.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 3-5 | [水晶発振 — CMOS インバータ + 水晶](01-circuits/03-oscillators/05-crystal-oscillator.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 3-6 | [555 の PWM — ボリュームで LED 調光](01-circuits/03-oscillators/06-555-pwm.md) | ✓ | [ ] | — | — |
 | 3-7 | [ウィーンブリッジ — OP アンプで正弦波](01-circuits/03-oscillators/07-wien-bridge.md) | ✓ | [ ] | — | — |
 | 3-8 | [シュミット CMOS (40106) の RC 発振](01-circuits/03-oscillators/08-schmitt-rc-oscillator.md) | ✓ | [ ] | — | — |
@@ -112,11 +112,11 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 4-1 | [ボルテージフォロア](01-circuits/04-opamps/01-voltage-follower.md) | ✓ | [ ] | — | — |
-| 4-2 | [非反転増幅](01-circuits/04-opamps/02-non-inverting-amp.md) | ✓ | [ ] | — | — |
-| 4-3 | [反転増幅](01-circuits/04-opamps/03-inverting-amp.md) | ✓ | [ ] | — | — |
-| 4-4 | [比較器 — CdS でしきい値](01-circuits/04-opamps/04-comparator-cds.md) | ✓ | [ ] | — | — |
-| 4-5 | [加算 (ミキサー)](01-circuits/04-opamps/05-summing-amp.md) | ✓ | [ ] | — | — |
+| 4-1 | [ボルテージフォロア](01-circuits/04-opamps/01-voltage-follower.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 4-2 | [非反転増幅](01-circuits/04-opamps/02-non-inverting-amp.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 4-3 | [反転増幅](01-circuits/04-opamps/03-inverting-amp.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 4-4 | [比較器 — CdS でしきい値](01-circuits/04-opamps/04-comparator-cds.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 4-5 | [加算 (ミキサー)](01-circuits/04-opamps/05-summing-amp.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 4-6 | [積分器](01-circuits/04-opamps/06-integrator.md) | ✓ | [ ] | — | — |
 | 4-7 | [差動増幅](01-circuits/04-opamps/07-differential-amp.md) | ✓ | [ ] | — | — |
 | 4-8 | [シュミットトリガ (ヒステリシス)](01-circuits/04-opamps/08-schmitt-trigger.md) | ✓ | [ ] | — | — |
@@ -137,11 +137,11 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 5-1 | [半波・全波・ブリッジ整流と平滑 (低圧 AC)](01-circuits/05-power-supplies/01-rectifier-filter.md) | ✓ | [ ] | — | — |
-| 5-2 | [ツェナー + Tr のシリーズレギュレータ](01-circuits/05-power-supplies/02-zener-series-regulator.md) | ✓ | [ ] | — | — |
-| 5-3 | [3 端子レギュレータ (7805)](01-circuits/05-power-supplies/03-three-terminal-regulator.md) | ✓ | [ ] | — | — |
-| 5-4 | [LDO — USB 5 V → 3.3 V](01-circuits/05-power-supplies/04-ldo-usb.md) | ✓ | [ ] | — | — |
-| 5-5 | [昇圧 — Joule thief](01-circuits/05-power-supplies/05-joule-thief.md) | ✓ | [ ] | — | — |
+| 5-1 | [半波・全波・ブリッジ整流と平滑 (低圧 AC)](01-circuits/05-power-supplies/01-rectifier-filter.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 5-2 | [ツェナー + Tr のシリーズレギュレータ](01-circuits/05-power-supplies/02-zener-series-regulator.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 5-3 | [3 端子レギュレータ (7805)](01-circuits/05-power-supplies/03-three-terminal-regulator.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 5-4 | [LDO — USB 5 V → 3.3 V](01-circuits/05-power-supplies/04-ldo-usb.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 5-5 | [昇圧 — Joule thief](01-circuits/05-power-supplies/05-joule-thief.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 5-6 | [降圧スイッチング (MC34063 かモジュール)](01-circuits/05-power-supplies/06-buck-converter.md) | ✓ | [ ] | — | — |
 | 5-7 | [チャージポンプ — 555 で負電圧](01-circuits/05-power-supplies/07-charge-pump-negative.md) | ✓ | [ ] | — | — |
 | 5-8 | [Li-ion 充電 (TP4056 モジュール) と保護](01-circuits/05-power-supplies/08-liion-charging.md) | ✓ | [ ] | — | — |
@@ -161,7 +161,7 @@
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
 | 6-1 | [トランスの基本 — 低圧 AC で昇圧・降圧・絶縁](01-circuits/06-transformers/01-transformer-basics.md) | ✓ | [ ] | — | — |
-| 6-2 | [コイルの逆起電力 — 切った瞬間に LED が光る、フライバックダイオード](01-circuits/06-transformers/02-back-emf.md) | ✓ | [ ] | — | — |
+| 6-2 | [コイルの逆起電力 — 切った瞬間に LED が光る、フライバックダイオード](01-circuits/06-transformers/02-back-emf.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 6-3 | [自作トランス — 巻数比を測る](01-circuits/06-transformers/03-diy-transformer.md) | ✓ | [ ] | — | — |
 | 6-4 | [センタータップと全波整流](01-circuits/06-transformers/04-center-tap-rectifier.md) | ✓ | [ ] | — | — |
 | 6-5 | [磁界を聞く — コイル + 音](01-circuits/06-transformers/05-listen-to-magnetic-field.md) | ✓ | [ ] | — | — |
@@ -175,9 +175,9 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 7-1 | [リレー駆動 — Tr + フライバックダイオード](01-circuits/07-power/01-relay-driver.md) | ✓ | [ ] | — | — |
-| 7-2 | [DC モータの PWM (MOSFET)](01-circuits/07-power/02-motor-pwm.md) | ✓ | [ ] | — | — |
-| 7-3 | [H ブリッジ — 正転・逆転](01-circuits/07-power/03-h-bridge.md) | ✓ | [ ] | — | — |
+| 7-1 | [リレー駆動 — Tr + フライバックダイオード](01-circuits/07-power/01-relay-driver.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 7-2 | [DC モータの PWM (MOSFET)](01-circuits/07-power/02-motor-pwm.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 7-3 | [H ブリッジ — 正転・逆転](01-circuits/07-power/03-h-bridge.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 7-4 | [ステッピングモータ (ULN2003)](01-circuits/07-power/04-stepper-motor.md) | ✓ | [ ] | — | — |
 | 7-5 | [サーボ — パルス幅で角度](01-circuits/07-power/05-servo-pulse-angle.md) | ✓ | [ ] | — | — |
 | 7-6 | [パワー LED の定電流](01-circuits/07-power/06-power-led-constant-current.md) | ✓ | [ ] | — | — |
@@ -194,11 +194,11 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 8-1 | [CdS で暗くなると点く](01-circuits/08-sensors/01-cds.md) | ✓ | [ ] | — | — |
-| 8-2 | [サーミスタで温度アラーム](01-circuits/08-sensors/02-thermistor-alarm.md) | ✓ | [ ] | — | — |
-| 8-3 | [タッチスイッチ (人体)](01-circuits/08-sensors/03-touch-switch.md) | ✓ | [ ] | — | — |
-| 8-4 | [マイクで音に反応](01-circuits/08-sensors/04-mic.md) | ✓ | [ ] | — | — |
-| 8-5 | [赤外線 LED とフォトトランジスタ — 遮光検出](01-circuits/08-sensors/05-photointerrupter.md) | ✓ | [ ] | — | — |
+| 8-1 | [CdS で暗くなると点く](01-circuits/08-sensors/01-cds.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 8-2 | [サーミスタで温度アラーム](01-circuits/08-sensors/02-thermistor-alarm.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 8-3 | [タッチスイッチ (人体)](01-circuits/08-sensors/03-touch-switch.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 8-4 | [マイクで音に反応](01-circuits/08-sensors/04-mic.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 8-5 | [赤外線 LED とフォトトランジスタ — 遮光検出](01-circuits/08-sensors/05-photointerrupter.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 8-6 | [人感 (PIR モジュール)](01-circuits/08-sensors/06-pir.md) | ✓ | [ ] | — | — |
 | 8-7 | [超音波 (HC-SR04)](01-circuits/08-sensors/07-ultrasonic.md) | ✓ | [ ] | — | — |
 | 8-8 | [ホール素子 (磁石)](01-circuits/08-sensors/08-hall-sensor.md) | ✓ | [ ] | — | — |
@@ -219,8 +219,8 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 9-1 | [LC 同調 — 共振を LED で見る](01-circuits/09-rf/01-lc-resonance.md) | ✓ | [ ] | — | — |
-| 9-2 | [ゲルマラジオ](01-circuits/09-rf/02-crystal-radio.md) | ✓ | [ ] | — | — |
+| 9-1 | [LC 同調 — 共振を LED で見る](01-circuits/09-rf/01-lc-resonance.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 9-2 | [ゲルマラジオ](01-circuits/09-rf/02-crystal-radio.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 9-3 | [1 石ラジオ — トランジスタの高周波増幅とダイオード検波](01-circuits/09-rf/03-one-transistor-radio.md) | ✓ | [ ] | — | — |
 | 9-4 | [FM 送信機 (1 石)](01-circuits/09-rf/04-fm-transmitter.md) | ✓ | [ ] | — | — |
 | 9-5 | [1 石レフレックスラジオ](01-circuits/09-rf/05-reflex-radio.md) | ✓ | [ ] | — | — |
@@ -251,10 +251,10 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 10-1 | [ゲートの基本 — スイッチと LED で AND / OR / NOT](01-circuits/10-logic/01-basic-gates.md) | ✓ | [ ] | — | — |
-| 10-2 | [RS ラッチ (NAND)](01-circuits/10-logic/02-rs-latch.md) | ✓ | [ ] | — | — |
-| 10-3 | [半加算器と全加算器 (XOR + AND)](01-circuits/10-logic/03-adders.md) | ✓ | [ ] | — | — |
-| 10-4 | [バイナリカウンタ (4 bit、4040)](01-circuits/10-logic/04-binary-counter.md) | ✓ | [ ] | — | — |
+| 10-1 | [ゲートの基本 — スイッチと LED で AND / OR / NOT](01-circuits/10-logic/01-basic-gates.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 10-2 | [RS ラッチ (NAND)](01-circuits/10-logic/02-rs-latch.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 10-3 | [半加算器と全加算器 (XOR + AND)](01-circuits/10-logic/03-adders.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 10-4 | [バイナリカウンタ (4 bit、4040)](01-circuits/10-logic/04-binary-counter.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 10-5 | [D フリップフロップ (4013) と T フリップフロップ](01-circuits/10-logic/05-d-flip-flop.md) | ✓ | [ ] | — | — |
 | 10-6 | [シフトレジスタ (74HC595)](01-circuits/10-logic/06-shift-register.md) | ✓ | [ ] | — | — |
 | 10-7 | [7 セグメントとデコーダ (4511)](01-circuits/10-logic/07-seven-segment.md) | ✓ | [ ] | — | — |
@@ -276,8 +276,8 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 11-1 | [Pico 2 の L チカ](01-circuits/11-microcontrollers/01-pico-blink.md) | ✓ | [ ] | — | — |
-| 11-2 | [ボタン入力とプルアップ](01-circuits/11-microcontrollers/02-button-pullup.md) | ✓ | [ ] | — | — |
+| 11-1 | [Pico 2 の L チカ](01-circuits/11-microcontrollers/01-pico-blink.md) | ✓ | [ ] | △ 2026-11-15 | — |
+| 11-2 | [ボタン入力とプルアップ](01-circuits/11-microcontrollers/02-button-pullup.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 11-3 | [ADC で CdS を読む](01-circuits/11-microcontrollers/03-adc-cds.md) | ✓ | [ ] | — | — |
 | 11-4 | [PWM で LED 調光とサーボ](01-circuits/11-microcontrollers/04-pwm-led-servo.md) | ✓ | [ ] | — | — |
 | 11-5 | [I2C センサー (温度)](01-circuits/11-microcontrollers/05-i2c-temperature.md) | ✓ | [ ] | — | — |
@@ -294,7 +294,7 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 12-1 | [おやすみタイマー — 555 単安定 + MOSFET](01-circuits/12-projects/01-goodnight-timer.md) | ✓ | [ ] | — | — |
+| 12-1 | [おやすみタイマー — 555 単安定 + MOSFET](01-circuits/12-projects/01-goodnight-timer.md) | ✓ | [ ] | △ 2026-11-15 | — |
 | 12-2 | [人感ライト — PIR + CdS + MOSFET](01-circuits/12-projects/02-motion-light.md) | ✓ | [ ] | — | — |
 | 12-3 | [水漏れ・水位アラーム](01-circuits/12-projects/03-water-alarm.md) | ✓ | [ ] | — | — |
 | 12-4 | [電子ホタル — フェードイン・アウト](01-circuits/12-projects/04-electronic-firefly.md) | ✓ | [ ] | — | — |

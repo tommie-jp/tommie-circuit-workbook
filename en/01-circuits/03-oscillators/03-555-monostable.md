@@ -89,7 +89,7 @@ parts:
   SW1: button @ f4
   R2: resistor g11 g7 10k
   R3: resistor g12 g16 330
-  D1: led h16(A) h19(K) red i=6mA vf=2.0V
+  D1: led h16(A) h19(K) red i=4.5mA vf=2.0V
 wires:
   - AD3.V+ -- +t2 red
   - AD3.GND -- -t3 black
@@ -101,7 +101,7 @@ wires:
   - a15 -- -t15 black
   - c20 -- -t20 black
   - b4 -- -t4 black
-  - i4 -- i11 orange
+  - i6 -- i11 orange
   - j7 -- +b7 red
   - j10 -- -b10 black
   - i13 -- +b13 red
@@ -117,11 +117,15 @@ wires:
 - In Fig. 2, **the right pin of R1 (column 11) is pin 7, and pin 6 (column 12) is joined to it by a single wire, `a11--a12`**
   (both are the same node of R1 and C1)
 - SW1 (tactile switch) is a 4-pin part that straddles the gap and occupies `e4`, `f4`, `e6` and `f6`.
-  **Connect the near side of the gap (row f, lower block) to pin 2 (column 11) and the far side (row e, upper block) to
-  GND.** The two pins on the same side (the same block) are connected inside even when the switch is not pressed
+  **Use two diagonal pins: column 4 of the upper block (`b4`) to GND, and column 6 of the lower block (`i6`) to pin 2 (column 11)**.
+  In a 6 mm square tactile switch, the four pins are connected in pairs inside even when the switch is not pressed
+  (in the terminal drawing of the [Omron B3F datasheet](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf), the two pins facing each other across the body;
+  on a breadboard, the two pins in the same column straddling the gap). If you connect GND and pin 2 to such a pair,
+  pin 2 is pulled to GND before you press anything, and the LED stays on. With diagonal pins, whichever pair is connected,
+  they conduct only while the button is pressed. If in doubt, check with the continuity test of a multimeter
 - Pin 4 (RESET) is unused, so it is tied to +5 V (`i13 -- +b13`)
 
-- Power comes from the AD3 Supplies (set V+ to 5 V). The circuit draws about 6 mA for the LED and a few mA for the 555, within the 50 mA of V+ (250 mW on USB power)
+- Power comes from the AD3 Supplies (set V+ to 5 V). The circuit draws about 4.5 mA for the LED ((3.5 V − 2.0 V) ÷ 330 Ω) and a few mA for the 555, within the 50 mA of V+ (250 mW on USB power)
 - The Scope is drawn as a separate box (AD3 Scope) below the breadboard. 2+ (green) goes to `j11`, pin 2 (TRIG, column 11), and 1+ (yellow) goes to `j12`, pin 3 (OUT, column 12).
   1− and 2− (black) go to the bottom − rail (GND)
 

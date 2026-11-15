@@ -6,6 +6,7 @@ title: ダーリントン — 指で触れて点く
 tier: 50
 source: 自作
 board: BB
+reviewed: 2026-11-15
 ---
 
 # 2-4 ダーリントン — 指で触れて点く

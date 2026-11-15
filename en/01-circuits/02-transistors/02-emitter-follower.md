@@ -67,9 +67,9 @@ The `+5V` in Fig. 1 is the supply output V+ of the Analog Discovery. `R1` (22 k�
 - Vce = 5 − 0.83 = **about 4.2 V**. The transistor is not saturated; it is in the range where the collector current follows the base current in proportion (the active region).
   The collector is tied directly to the supply, so the dissipation in the transistor is Vce×Ic ≈ 3.4 mW
 - Voltage gain: Av = (RE ∥ RL) / (RE ∥ RL + re). re is a value that corresponds to a small resistance inside the emitter,
-  estimated as re = 26 mV / Ie (26 mV is the thermal voltage V<sub>T</sub> at room temperature). re ≈ 26 mV / 0.83 mA ≈ 31.5 Ω.
+  estimated as re = 26 mV / Ie (26 mV is the thermal voltage V<sub>T</sub> at room temperature). re ≈ 26 mV / 0.83 mA ≈ 31.3 Ω.
   For AC, `RL` is also connected to the emitter through `COUT`, so RE ∥ RL = 1 kΩ ∥ 1 kΩ = 500 Ω.
-  Av ≈ 500 / 531.5 ≈ **0.94 times** (only slightly below 1, and not inverted)
+  Av ≈ 500 / 531.3 ≈ **0.94 times** (only slightly below 1, and not inverted)
 
 ## Wiring diagram
 
@@ -105,7 +105,7 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
 
-As in Fig. 2, all the parts are plugged into the upper half. The 5 V goes from the supply output V+ (red) of the Analog Discovery to the top + rail
+As in Fig. 2, all the parts are plugged into the upper half. `Q1` faces the same way as in 2-1 (flat face toward the back), with its pins spread one column apart. The 5 V goes from the supply output V+ (red) of the Analog Discovery to the top + rail
 (set V+ to 5 V in the WaveForms Supplies and turn the output on). This circuit draws only about 1 mA, so V+ is enough.
 
 - **Base (column 10)**: the right end of `R1`, the top end of `R2`, the + side of `CIN` and B of `Q1` are all in the same column,
@@ -121,23 +121,23 @@ As in Fig. 2, all the parts are plugged into the upper half. The 5 V goes from t
 
 ## Viewing on the oscilloscope
 
-Set W1 to a 1 kHz, 1 Vpp sine wave, and overlay CH2 (input) and CH1 (output) at the same 200 mV/div.
+Set W1 to a 1 kHz, 0.5 Vpp sine wave (Amplitude 250 mV in WaveForms), and overlay CH2 (input) and CH1 (output) at the same 100 mV/div.
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Input (CH2) and output (CH1), in phase
 time: 200us/div
 trigger: ch2 rising 0V
-ch1: {wave: sine 1kHz 0.94Vpp, range: 200mV/div}
-ch2: {wave: sine 1kHz 1Vpp, range: 200mV/div}
+ch1: {wave: sine 1kHz 0.47Vpp, range: 100mV/div}
+ch2: {wave: sine 1kHz 0.5Vpp, range: 100mV/div}
 measure: [vpp, freq, phase]
 ```
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/02-emitter-follower.svg)
 
-CH1 in Fig. 3 is about 0.94 times CH2 (0.94 Vpp), and the peaks and troughs of the two traces almost coincide. You can see at a glance that the signal is not inverted
+CH1 in Fig. 3 is about 0.94 times CH2 (0.47 Vpp), and the peaks and troughs of the two traces almost coincide. You can see at a glance that the signal is not inverted
 and that the voltage comes out almost unchanged. The cutoff frequency of the coupling capacitor (10 µF) and 1 kΩ
-is about 16 Hz, so at 1 kHz the phase shift is only about 1°, which cannot be seen on the screen.
+is about 16 Hz, so at 1 kHz the phase shift is only about 1°, which cannot be seen on the screen. If you raise the input to 1 Vpp, only the bottom of the output is flattened. When the output goes down, the current in Q1 falls; once it reaches 0, only `RE` and `RL` remain, and the output cannot go below −Ie × (RE ∥ RL) ≈ −0.83 mA × 500 Ω ≈ −0.42 V (calculated).
 
 ## Viewing the frequency response with a VNA
 
@@ -333,7 +333,8 @@ Measure the DC voltages (base, emitter, collector) with the multimeter's DC volt
 | Base voltage (the R1/R2 divider point) | about 1.5 to 1.6 V | Matches the divider calculation |
 | Emitter voltage | about 0.83 V | One diode drop (0.6 to 0.7 V) below the base |
 | C-E voltage of Q1 | about 4.2 V | Operating stably in the active region |
-| Output (across RL) with a 1 Vpp AC input | about 0.94 Vpp, in phase | The voltage passes almost unchanged and is not inverted |
+| Output (across RL) with a 0.5 Vpp AC input | about 0.47 Vpp, in phase | The voltage passes almost unchanged and is not inverted |
+| Output with the input raised to 1 Vpp | flattened at about +0.47 V on top and about −0.42 V at the bottom (calculated) | The current it can pull downward is limited to Ie (0.83 mA). The swing limit is Ie × (RE ∥ RL) |
 
 ## Verification with LTspice
 
@@ -346,6 +347,8 @@ with the source and load at 50 Ω and R<sub>L</sub> removed; the clip leads and 
 | Base voltage | about 1.52 V | 1.54 V | Match |
 | Emitter voltage and I<sub>E</sub> | 0.83 V, 0.83 mA | 0.90 V, 0.90 mA | Close (the model's V<sub>BE</sub> is 0.64 V; the text estimated with 0.7 V) |
 | Voltage gain (1 kHz, R<sub>L</sub> = 1 kΩ) | 0.94 times | 0.94 times (−0.51 dB) | Match |
+| Output (1 kHz, 0.5 Vpp input; the same model switched to a transient analysis) | about 0.47 Vpp | 0.469 Vpp (+0.236 V / −0.232 V) | Match |
+| Output (1 kHz, 1 Vpp input; same as above) | about +0.47 V on top, about −0.42 V at the bottom | +0.468 V / −0.434 V (2.9 % distortion) | Match (the model's I<sub>E</sub> is 0.90 mA, so the bottom limit is 0.02 V deeper) |
 | S21 (1 MHz) | +1.5 dB | +1.7 dB | Match |
 | S21 (20 MHz) | about −0.2 dB | +0.1 dB | Match |
 | S21 (50 MHz) | about −2.3 dB | −2.3 dB | Match |

@@ -6,6 +6,7 @@ title: LED を点ける — 抵抗で電流を決める
 tier: 50
 source: 自作
 board: BB
+reviewed: 2026-11-15
 ---
 
 # 1-1 LED を点ける — 抵抗で電流を決める
@@ -61,7 +62,7 @@ wires:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/01-led.svg)
 
-5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ を使う (WaveForms で V+ を 5 V にして出力を入れる)。図2 の「電源」の箱がそれで、V+ を上の + レール、GND を上の − レールへつなぐ。電流は全部で約 9 mA で、ブレッドボードの範囲と AD3 の電源 (各レール約 50 mA まで) に収まる。
+5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ を使う (WaveForms で V+ を 5 V にして出力を入れる)。図2 の上の箱がそれで、V+ を上の + レール、GND を上の − レールへつなぐ。電流は全部で約 9 mA で、ブレッドボードの範囲と AD3 の電源 (各レール約 50 mA まで) に収まる。
 
 - 同じ列の a〜e は中でつながっている (0-2)。抵抗の右リード (10 列) と LED のアノードが
   10 列でつながる

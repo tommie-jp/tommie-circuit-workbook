@@ -101,20 +101,18 @@ parts:
   PS:
     type: device
     at: top
-    label: AD3 Supplies 5V / Scope 1
-    pins: [V+, GND, 1-, 1+]
+    label: AD3 Supplies 5V
+    pins: [V+, GND]
   SC:
     type: device
     at: bottom
-    label: AD3 Scope 2
-    pins: [2+, 2-]
+    label: AD3 Scope 1
+    pins: [1+, 1-]
 wires:
   - PS.V+ -- +t1 red
   - PS.GND -- -t1 black
-  - PS.1+ -- a11 yellow
-  - SC.2+ -- j12 blue
-  - PS.1- -- -t3 black
-  - SC.2- -- -b21 black
+  - SC.1+ -- j12 yellow
+  - SC.1- -- -b21 black
   - -t62 -- -b62 black
   - +t63 -- +b63 red
   - a10 -- +t10 red
@@ -141,19 +139,22 @@ wires:
 - The top and bottom rails are joined by wires at the right end (columns 62 and 63). Connect PIN 8 of U1 (upper side of column 10) and
   PIN 4 (lower side of column 13) to the + rail, and PIN 1 (lower side of column 10) to the bottom − rail (GND)
 - PIN 2 (TRIG, lower side of column 11) goes up to column 5 of the upper block through column 6 by an orange wire.
-  There Rtrig pulls up to the + rail, and pressing SWtrig (e3) pulls it down to the bottom − rail
+  There Rtrig pulls up to the + rail, and pressing SWtrig (e3) pulls it down to the bottom − rail.
+  **Use two diagonal pins** of SWtrig: the TRIG node at the upper right (top of column 5) and GND at the lower left (bottom of column 3, `j3`).
+  The 4 pins of a tactile switch are connected in pairs inside, and which pairs depends on the part and its orientation, but two diagonal pins always connect only while the button is pressed
 - PIN 6 and 7 (THRES and DISCH, upper side of columns 12 and 11) are joined on row d. Rt (4.7 MΩ) goes from column 12 to
   the red + rail, and Ct (220 µF) goes from column 11 to the − rail at column 8
 - PIN 3 (OUT, lower side of column 12) is carried by a blue wire (row i) to column 46 and goes through Rg to the gate of Q1
   (column 41). Q1 is plugged into the upper block (row b, columns 40 to 42), and its pins go down across the center gap by
   short wires from row e (S from column 40 to GND, G at column 41 to Rg). D (column 42) is carried by a green wire to column 46
   and on to the cathode of DLED (the night light); the anode goes through RLED to the + rail.
-  Looking at the flat face of the 2N7000, the pins are S, G, D from the left (the same as in 2-5)
+  Looking at the flat face of the 2N7000, the pins are S, G, D from the left (the same as in 2-5). Plug it in with the flat face toward the lower block (the gap side)
   Note: **verify on the real part: onsemi's 2007 figure shows S G D but its 2022 table shows D G S, and they disagree; this book follows the 2007 version (S G D). Check the real part with a multimeter**
 - Plug only one pin or wire into a hole (to take a wire from a column that already holds a part's pin, use a free hole in the same column)
 - The power supply is Supplies on the Analog Discovery 3 (AD3, 0-3), with V+ set to 5 V going to the top red rail (column 1) and
-  GND going to the top blue rail (below column 1). On the AD3 Scope, plug 1+ into the column of Ct and THRES/DISCH (column 11, `a11`) and
-  2+ into the OUT column (lower side of column 12, `j12`), and connect 1− and 2− (black) to the − rail (GND). Fig. 2 draws the same AD3 as two boxes (top and bottom).
+  GND going to the top blue rail (below column 1). On the AD3 Scope, plug 1+ (yellow) into the OUT column (lower side of column 12, `j12`),
+  and connect 1− (black) to the bottom − rail (GND). Fig. 2 draws the same AD3 as two boxes (Supplies at the top and Scope at the bottom).
+  **Do not put the Scope or a multimeter on the Ct column (upper side of column 11)** (the reason is in "Instrument settings").
   The current through the breadboard is about 6.4 mA in DLED plus a few hundred µA in the TLC555, about 7 mA, within the breadboard limits and within
   the rough guide for V+ of the AD3 on USB power (50 mA at 5 V)
 
@@ -235,6 +236,9 @@ wires:
   from here to GND)
 - PIN 2 (TRIG, yellow) is carried from f11 to the left along row 9 to SWtrig (b9). The lower pin of SWtrig goes from b7 to
   GND on row 5, and the upper pin b9 goes up column B and is pulled up through Rtrig (b18 to b15) to VCC on row 18
+- Check the orientation of SWtrig before soldering. With the continuity test of a multimeter, find the pairs of pins that are connected without pressing,
+  and insert it so that one pair sits in the upper two holes (b9 and d9) and the other in the lower two holes (b7 and d7).
+  Inserted rotated by 90 degrees, b9 and b7 are connected inside, the TRIG pull-up stays pulled to GND, and the circuit does not work
 - PIN 6 and 7 (THRES and DISCH, orange) each go up to row 15 and are joined at f15 to g15, and go to VCC through Rt (g18 to g15).
   From the same g15, row 15 runs to the right to Ct (u15, + at the top), and the − of Ct goes down column U to GND
 - PIN 3 (OUT) goes along row 10 to Rg (l10 to p10), and from Rg down column P to the gate of Q1 (p8).
@@ -247,40 +251,44 @@ wires:
 
 ## Instrument settings
 
-The instruments are Supplies on the AD3 (the power supply) and the oscilloscope (Scope). In one press, watch **OUT go H from the moment SWtrig is pressed while the voltage of Ct slowly rises toward 5 V**.
+The instruments are Supplies on the AD3 (the power supply) and the oscilloscope (Scope). In one press, watch **OUT go H from the moment SWtrig is pressed and return to L about 19 minutes later**.
 The phenomenon takes about 19 minutes, so put the Scope in Record mode (2-11 in the Analog Discovery book).
-Fig. 3 shows the first 9 minutes after the press (60 s/div, the longest range that can be drawn in a figure).
+Fig. 4 shows the first 9 minutes after the press (60 s/div, the longest range that can be drawn in a figure).
+
+**Do not measure the voltage of Ct (PIN 6 and 7 of U1), with either the Scope or a multimeter.** The charging current through Rt is only about 1 µA, and the input resistance of the instrument takes it away.
+With the AD3 Scope (1 MΩ input) attached, Ct rises only to the divided voltage with Rt, 5 V × 1 MΩ / (4.7 MΩ + 1 MΩ) ≈ 0.88 V,
+which never reaches the voltage at which the 555 stops (2/3 of the supply ≈ 3.33 V), so the LED never goes off. Even a multimeter with a 10 MΩ input
+stops it at 5 V × 10 / 14.7 ≈ 3.40 V, only just above 3.33 V, so T stretches to about 46 minutes (calculated value).
+Watch only OUT (PIN 3).
 
 | Item | Value |
 | --- | --- |
 | Power | V+ of Supplies at 5 V; V− is not used |
-| CH1 (1+) | Voltage of Ct (PIN 6 and 7 of U1). 1 V/div, 0 V one division up from the bottom |
-| CH2 (2+) | OUT (PIN 3 of U1). Same 1 V/div and same 0 V position as CH1 |
-| 1−, 2− | GND |
-| Time range | 60 s/div (Record mode, first 9 minutes in Fig. 3). To see T, lengthen the record to 20 minutes or more |
-| Trigger | Rising edge of CH2, 2.5 V. Place the trigger point one division from the left (the time SWtrig is pressed is t = 0) |
+| CH1 (1+) | OUT (PIN 3 of U1). 1 V/div, 0 V one division up from the bottom |
+| 1− | GND |
+| Time range | 60 s/div (Record mode, first 9 minutes in Fig. 4). To see T, lengthen the record to 20 minutes or more |
+| Trigger | Rising edge of CH1, 2.5 V. Place the trigger point one division from the left (the time SWtrig is pressed is t = 0) |
 | Measurements | Maximum |
-| Cursors | Place X1 at 60 s and X2 at 480 s and read Ct at those times |
+| Cursors | When the record is lengthened to 20 minutes or more, place X1 on the rising edge of OUT and X2 on the falling edge. ΔX is T |
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
-title: Fig. 3 First 9 min after the press, OUT stays H as Ct rises
+title: Fig. 4 First 9 min after the press, OUT stays H
 time: 60s/div
-trigger: ch2 rising 2.5V at -4div
-ch1: {wave: = 5V * step(t) * (1 - exp(-t / 1034s)), range: 1V/div, position: -3div}
-ch2: {wave: = 5V * step(t), range: 1V/div, position: -3div}
-cursors: [60s, 480s]
+trigger: ch1 rising 2.5V at -4div
+ch1: {wave: = 5V * step(t), range: 1V/div, position: -3div}
 measure: [vmax]
 ```
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/scope/01-goodnight-timer.svg)
 
-- CH2 (OUT) in Fig. 3 rises from 0 V to about 5 V at the moment of the press (t = 0) and stays H throughout the figure.
-  CH1 (Ct) rises in a curve from 0 V toward 5 V. The time constant is τ (tau) = Rt × Ct = 4.7 MΩ × 220 µF = 1034 s (calculated value)
-- The cursor readings are, at X1 (60 s), 5 V × (1 − e<sup>−60/1034</sup>) ≈ 0.28 V and, at X2 (480 s), 5 V × (1 − e<sup>−480/1034</sup>) ≈ 1.86 V (calculated values)
+- CH1 (OUT) in Fig. 4 rises from 0 V to about 5 V at the moment of the press (t = 0) and stays H throughout the figure
+- Meanwhile the voltage of Ct rises in a curve from 0 V toward 5 V (followed by calculation, not measured).
+  The time constant is τ (tau) = Rt × Ct = 4.7 MΩ × 220 µF = 1034 s, giving 5 V × (1 − e<sup>−60/1034</sup>) ≈ 0.28 V after 60 s
+  and 5 V × (1 − e<sup>−480/1034</sup>) ≈ 1.86 V after 480 s (calculated values)
 - At T = 1.1 × τ ≈ 1137 s, Ct reaches 5 V × (1 − e<sup>−1.1</sup>) ≈ 3.33 V (2/3 of the supply), the 555 stops and OUT returns to L.
-  DISCH then discharges Ct back to 0 V. This change is outside Fig. 3 (about 19 divisions from the origin) and is to be checked by a record on real hardware
-- The real T varies with the capacitance tolerance of the electrolytic capacitor (about ±20%) and with leakage. The figure shows the calculated values
+  DISCH then discharges Ct back to 0 V. This change is outside Fig. 4 (about 19 divisions from the origin) and is to be checked by a record on real hardware
+- The real T varies with the capacitance tolerance of the electrolytic capacitor (about ±20 %) and with leakage. The figure shows the calculated values
 
 ## Values to check
 

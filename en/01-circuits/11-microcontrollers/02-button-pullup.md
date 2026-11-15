@@ -79,8 +79,9 @@ wires:
   top − rail (just plugging in USB does not bring power out to the rails, so always wire these two)
 - Carry GP16 (pin 21, upper side of column 24) from `a24` by a yellow wire to column 33 (`a33`), outside the body of the Pico 2,
   and connect it to R1 (`b33` to `b36`) and SW1 (avoid the columns directly above and below the body, which are easy to confuse with other pins)
-- The right pin of R1 (column 36) goes from `a36` to the + rail. From column 33 a yellow wire on row d carries the signal to the near side of SW1 (e35),
-  and the far side of SW1 (column 37) goes to the bottom − rail. The bottom − rail is joined to the top − rail
+- The right pin of R1 (column 36) goes from `a36` to the + rail. From column 33 a yellow wire on row d carries the signal to the upper-left pin of SW1 (e35) (top of column 35),
+  and the diagonal lower-right pin (bottom of column 37, `g37`) goes to the bottom − rail. The 4 pins of a tactile switch are connected in pairs inside,
+  and which pairs depends on the part and its orientation, but two diagonal pins always connect only while the button is pressed. The bottom − rail is joined to the top − rail
   (the GND of the Pico 2) by a wire at column 40 (without it GP16 does not go L when pressed)
 - Power comes from the USB of the Pico 2. On the Analog Discovery 3 (AD3, the USB instrument used in 0-3), connect **only the oscilloscope (Scope)**:
   plug 1+ (yellow) into column 35 (`a35`, the same point as the wire that runs from column 33 to SW1), which is connected to GP16, and
@@ -149,6 +150,7 @@ int main(void) {
     stdio_init_all();
     gpio_init(BUTTON_PIN);
     gpio_set_dir(BUTTON_PIN, GPIO_IN);   // the external R1 does the pull-up
+    gpio_disable_pulls(BUTTON_PIN);      // turn off the built-in pull-down that is on after reset
 
     while (true) {
         printf("%d\n", gpio_get(BUTTON_PIN));   // released: 1, pressed: 0
@@ -158,6 +160,9 @@ int main(void) {
 ```
 
 - `gpio_set_dir(BUTTON_PIN, GPIO_IN)` sets GP16 as an input
+- `gpio_disable_pulls(BUTTON_PIN)` turns off both the built-in pull-up and pull-down. Right after reset, the RP2350 GPIO has its
+  built-in pull-down on, and `gpio_init` does not change it. Left on, R1 (10 kΩ) and the built-in pull-down (32 to 86 kΩ) form a divider,
+  and GP16 sits at 2.5 to 3.0 V instead of 3.3 V while the button is released (3.3 V × 32 / (10 + 32) ≈ 2.5 V, calculated; it still reads as H)
 - `gpio_get(BUTTON_PIN)` returns the present value of GP16 (1 for H, 0 for L)
 - `stdio_init_all()` and `printf` send the value to the USB serial port (character communication over the USB cable)
 
@@ -180,11 +185,11 @@ pico_add_extra_outputs(button)
 View the USB serial output in a serial terminal on the PC (software such as `screen` or TeraTerm that
 displays the characters it receives).
 
-To switch to the built-in pull-up, add `gpio_pull_up(BUTTON_PIN)` and remove R1.
+To switch to the built-in pull-up, replace `gpio_disable_pulls(BUTTON_PIN)` with `gpio_pull_up(BUTTON_PIN)` and remove R1.
 
 ### MicroPython
 
-`Pin(16, Pin.IN)` sets GP16 as an input, and `button.value()` reads its present value. The output of `print` appears in the
+`Pin(16, Pin.IN)` sets GP16 as an input, and `button.value()` reads its present value (a `Pin` without `pull` turns off the built-in pull-up and pull-down). The output of `print` appears in the
 Thonny window (the shell).
 
 ```python

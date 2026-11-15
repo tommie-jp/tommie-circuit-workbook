@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
+reviewed: 2026-11-15
 ---
 
 # 11-1 Pico 2 の L チカ
@@ -138,7 +139,7 @@ measure: [freq, vmax]
 | 測る所 | 期待する値 |
 | --- | --- |
 | GP15 (ピン 20) と GND の間 (H のとき) | 約 3.3 V |
-| GP15 が H のときの R1 の両端 | 約 1.3 V (3.3 − 2.0) |
+| GP15 が H のときの R1 の両端 | 約 1.3 V (3.3 V − 2.0 V) |
 | R1 に流れる電流 | 約 3.9 mA (R1 の両端の電圧 ÷ 330 Ω) |
 | LED の両端 | 約 2.0 V (順方向電圧、赤色) |
 
@@ -252,6 +253,6 @@ C/C++ のプログラムは、この環境で `PICO_BOARD=pico2` の `.uf2` ま�
 
 ## 出典
 
-自作。Pico 2 の仕様 (RP2350A、4MB フラッシュ、最大 150 MHz、SRAM 520kB) は
+自作。Pico 2 の仕様 (RP2350A、4 MB フラッシュ、最大 150 MHz、SRAM 520 kB) は
 [Raspberry Pi Pico 2 データシート](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf)、GPIO の電流 (最大 12 mA・全ピン合計 100 mA・既定 4 mA)
 は [RP2350 データシート](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf) (14.9 電気的特性) による。

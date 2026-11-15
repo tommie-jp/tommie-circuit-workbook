@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
+reviewed: 2026-11-15
 ---
 
 # 11-2 ボタン入力とプルアップ
@@ -78,8 +79,9 @@ wires:
   上の − レールへ (USB を挿しただけではレールに出ないので、この 2 本は必ず配線する)
 - GP16 (ピン 21、24 列の上) は `a24` から黄の線で Pico 2 の胴の外の 33 列 (`a33`) まで運び、
   R1 (`b33`〜`b36`) と SW1 へつなぐ (胴の真上・真下の列は他のピンと紛れやすいので避ける)
-- R1 の右リード (36 列) は `a36` から + レールへ。33 列から d 行の黄の線で SW1 (e35) の手前側へ渡し、
-  SW1 の奥側 (37 列) を下の − レールへ。下の − レールは 40 列の線で上の − レール
+- R1 の右リード (36 列) は `a36` から + レールへ。33 列から d 行の黄の線で SW1 (e35) の左上のピン (35 列の上) へ渡し、
+  対角の右下のピン (37 列の下、`g37`) を下の − レールへ。タクトスイッチの 4 ピンは 2 本ずつ中でつながっていて、
+  どの 2 本かは品と向きで変わるが、対角の 2 ピンは必ず押した間だけつながる。下の − レールは 40 列の線で上の − レール
   (Pico 2 の GND) とつなぐ (これが無いと押しても GP16 が L にならない)
 - 電源は Pico 2 の USB。Analog Discovery 3 (AD3、0-3 で使った USB 計測器) は **オシロ (Scope) だけ**を
   つなぎ、1+ (黄) を GP16 につながる 35 列 (`a35`、33 列から SW1 へ渡る線と同じ点) に、
@@ -125,7 +127,7 @@ measure: [vmax, vmin]
 
 | 状態 | GP16 の電圧 | R1 の電流 |
 | --- | --- | --- |
-| ボタンを離している | 約 3.3 V (H) | ほぼ0 (GPIO 入力はほぼ電流を引かない) |
+| ボタンを離している | 約 3.3 V (H) | ほぼ 0 (GPIO 入力はほぼ電流を引かない) |
 | ボタンを押している | 0 V (L) | 約 0.33 mA (3.3 V ÷ 10 kΩ) |
 
 ## プログラム
@@ -147,6 +149,7 @@ int main(void) {
     stdio_init_all();
     gpio_init(BUTTON_PIN);
     gpio_set_dir(BUTTON_PIN, GPIO_IN);   // プルアップは外付けの R1 が受け持つ
+    gpio_disable_pulls(BUTTON_PIN);      // 起動直後に入っている内蔵プルダウンを切る
 
     while (true) {
         printf("%d\n", gpio_get(BUTTON_PIN));   // 離している: 1、押している: 0
@@ -156,6 +159,9 @@ int main(void) {
 ```
 
 - `gpio_set_dir(BUTTON_PIN, GPIO_IN)` で GP16 を入力にする
+- `gpio_disable_pulls(BUTTON_PIN)` で内蔵のプルアップ・プルダウンを両方切る。RP2350 の GPIO は、リセットの直後は
+  内蔵プルダウンが入っていて、`gpio_init` はそれを変えない。入れたままだと R1 (10 kΩ) と内蔵プルダウン (32〜86 kΩ) の分圧になり、
+  離している間の GP16 が 3.3 V でなく 2.5〜3.0 V になる (3.3 V × 32 / (10 + 32) ≈ 2.5 V、計算値。H とは読める)
 - `gpio_get(BUTTON_PIN)` が GP16 の今の値 (H なら 1、L なら 0) を返す
 - `stdio_init_all()` と `printf` で、値を USB シリアル (USB ケーブルを通した文字の通信) に出す
 
@@ -178,11 +184,11 @@ pico_add_extra_outputs(button)
 USB シリアルの出力は、PC のシリアルターミナル (`screen` や TeraTerm など、届いた文字を
 表示するソフト) で見る。
 
-内蔵プルアップに替えるなら `gpio_pull_up(BUTTON_PIN)` を足し、R1 を外す。
+内蔵プルアップに替えるなら `gpio_disable_pulls(BUTTON_PIN)` を `gpio_pull_up(BUTTON_PIN)` に替え、R1 を外す。
 
 ### MicroPython
 
-`Pin(16, Pin.IN)` で GP16 を入力にし、`button.value()` で今の値を読む。`print` の出力は
+`Pin(16, Pin.IN)` で GP16 を入力にし、`button.value()` で今の値を読む (`pull` を書かない `Pin` は内蔵のプルアップ・プルダウンを切る)。`print` の出力は
 Thonny の画面 (シェル) に出る。
 
 ```python

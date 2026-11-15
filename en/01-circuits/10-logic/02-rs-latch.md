@@ -113,12 +113,12 @@ wires:
   - +t3 -- a3 red
   - +t36 -- a36 red
   - a20 -- +t20 red
-  # S: column 7 → PIN 1 (column 20)
-  - d7 -- d18 yellow
+  # S: column 5 → PIN 1 (column 20)
+  - d5 -- d18 yellow
   - e18 -- f18 yellow
   - g18 -- g20 yellow
-  # R: column 32 → PIN 6 (column 25)
-  - d32 -- d28 green
+  # R: column 34 → PIN 6 (column 25)
+  - d34 -- d28 green
   - e28 -- f28 green
   - g28 -- g25 green
   # Cross-coupling: PIN 4 → PIN 2, PIN 3 → PIN 5
@@ -144,14 +144,16 @@ wires:
 - The power comes from Supplies of the Analog Discovery 3 (AD3, the USB instrument used in 0-3), with V+ set to 5 V.
   V+ of the AD3 at the upper left goes to the top red rail (+t1) with a red wire, and GND goes to the top blue rail (-t2) with a black wire.
   The bottom blue rail is joined to the top blue rail at column 1.
-- SWS (e5) and SWR (e32) are tactile switches. On the 4 pins that straddle the gap, connect the pull-up node to the near side
-  (1a and 1b, e5/e7 or e32/e34) and GND to the far side (2a and 2b, f5/f7 or
-  f32/f34). Pressing connects the near and far sides, and the input PIN is 0 only while it is pressed.
+- SWS (e5) and SWR (e32) are tactile switches, plugged in with their 4 pins straddling the gap. **Use two diagonal pins**:
+  on SWS, the pull-up node (the RS and S wires) at the upper left (top of column 5) and GND at the lower right (bottom of column 7, `j7`).
+  On SWR, the pull-up node (the RR and R wires) at the upper right (top of column 34) and GND at the lower left (bottom of column 32, `j32`).
+  The 4 pins are connected in pairs inside, and which pairs depends on the part and its orientation, but two diagonal pins always connect only while the button is pressed.
+  The input PIN is 0 only while it is pressed.
 - U1 (CD4011) occupies columns 20–26. The notch is on the left, PIN 1 is at the lower left (row f), and PIN 14 is at the upper left
   (row e). Connect PIN 14 (above column 20) from a20 to the red rail, and PIN 7 (below column 26) from j26 to
   the bottom blue rail.
-- S (yellow) crosses the gap with d7→d18 and e18→f18, then g18→g20 to PIN 1. R (green) goes
-  d32→d28, crosses the gap with e28→f28, then g28→g25 to PIN 6. Put only one wire or pin in each hole.
+- S (yellow) crosses the gap with d5→d18 and e18→f18, then g18→g20 to PIN 1. R (green) goes
+  d34→d28, crosses the gap with e28→f28, then g28→g25 to PIN 6. Put only one wire or pin in each hole.
 - The cross-coupling is in the lower block: PIN 4→PIN 2 (g23→g21, orange) and PIN 3→PIN 5
   (h22→h24, orange).
 - PIN 3 (Q, column 22) goes to RQ and DQ by the blue wire in row i (i22→i16). PIN 4 (Q̄,

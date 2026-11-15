@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
+reviewed: 2026-11-15
 ---
 
 # 5-5 昇圧 — Joule thief
@@ -130,17 +131,14 @@ wires:
 | — | 計器 | Analog Discovery 3 の Scope (1+ = Q1 のコレクタ、1− = GND) |
 | — | 電源 | 単 3 電池 1 本、1.5 V。使いかけの電池でもよい。「乾電池 1 本からでも LED を光らせる」のが主題なので、既定の 5 V は使わない |
 
-## 見るべき値
+## 計器の設定
 
-Joule thief の発振は磁芯の性質 (どこまで磁気をためられるか) に左右されるので、周波数や電流は計算だけでは決まらず、
-測って確かめるのが基本になる。表は代表的な値の目安。
-
-測り方: 波形は Analog Discovery のオシロで、1+ を Q1 のコレクタ (図2 の 17 列。LED のアノードの 7 列でも同じ)、1− を GND に当てて見る。
+波形は Analog Discovery 3 (AD3) のオシロ (Scope) で、1+ を Q1 のコレクタ (図2 の 17 列。LED のアノードの 7 列でも同じ)、1− を GND に当てて見る。
 周波数が約 200 kHz で、AD3 のオシロの範囲 (10 MHz 以下) に入る。
 電池からの電流は、テスターの電流 (mA) レンジを、電池の + と + レールの間に直列に入れて測る。
 
 コレクタの波形を図3 に示す。Q1 が ON の間は 0 V 近くに落ち、OFF の瞬間に LED を光らせるフライバックの電圧まで跳ね上がる。
-図3 は SPICE (上の条件と同じ、Rb = 2.2 kΩ) の読み値 (周期約 5.0 µs (マイクロ秒) = 約 200 kHz、LED が点く 2 V 超の時間が約 1/3、山 約 3.5 V) に合わせて、
+図3 は SPICE (下の「LTspice での確かめ」の条件、Rb = 2.2 kΩ) の読み値 (周期約 5.0 µs (マイクロ秒) = 約 200 kHz、LED が点く 2 V 超の時間が約 1/3、山 約 3.5 V) に合わせて、
 方形波で近似した形である。実物の谷は 0 V から 0.8 V まで斜めに持ち上がり、山は LED の電圧に向けて下がるので、
 平均 (SPICE で約 1.49 V。コイルの直流の電圧は 0 なので、電池の 1.5 V に等しい) は方形波の 1.15 V より高い。
 実物の周波数はコアと巻数で変わるので、時間軸 (5 µs/div) は測った周期に合わせて直す。
@@ -155,6 +153,17 @@ measure: [vmax, vmin, freq, duty]
 ```
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/05-joule-thief.svg)
+
+| 設定 | 値 |
+| --- | --- |
+| Scope CH1 (Q1 のコレクタ、17 列) | DC、1 V/div。0 V の線を画面の中央から 2 目盛下げる (WaveForms の Offset は −2 V) |
+| Time | 5 µs/div (200 kHz なら 10 周期。測った周期に合わせて直す) |
+| Trigger | CH1、立ち上がり、1.8 V |
+
+## 見るべき値
+
+Joule thief の発振は磁芯の性質 (どこまで磁気をためられるか) に左右されるので、周波数や電流は計算だけでは決まらず、
+測って確かめるのが基本になる。表は代表的な値の目安。
 
 | 測る所 | 目安の値 | 分かること |
 | --- | --- | --- |
@@ -186,6 +195,6 @@ L = 350 nH × 10² = 35 µH、結合係数 0.98 とし、2SC1815 は電流増幅
 
 ## 出典
 
-自作。Talking Electronics の Joule Thief 系の回路 (バイファイラトランス +
+自作。[Talking Electronics の Joule Thief 系の回路](https://www.talkingelectronics.com/projects/LEDTorchCircuits/LEDTorchCircuits-P1.html) (バイファイラトランス +
 Tr 1 石) を参考に構成した。
 参考: [Joule thief (Wikipedia)](https://en.wikipedia.org/wiki/Joule_thief)

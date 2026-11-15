@@ -162,9 +162,9 @@ wires:
   - h7 -- h21 blue
   - g21 -- e21 blue
   - d21 -- d28 blue
-  - c27 -- c19 green
+  - b27 -- b17 green
   - a14 -- -t14 black
-  - j17 -- +b17 red
+  - j19 -- +b19 red
   - a22 -- +t22 red
   - j29 -- -b29 black
   - d29 -- d32 yellow
@@ -196,8 +196,10 @@ wires:
   C1 (+ at the lower side of column 9) goes to GND. PIN 5 (CONT) is not used
 - U40: PIN 16 (upper side of column 22) goes to +5 V and PIN 8 (lower side of column 29) to GND. PIN 10 (CLK, upper side of column 28)
   is fed from PIN 3 of the 555 (lower side of column 7) by a blue wire (row h → crosses the center gap at column 21 → row d).
-  PIN 11 (RESET, upper side of column 27) is carried by a green wire on row c to column 19, goes to GND through RRST (10 kΩ),
-  and goes to +5 V when SWRST (e17) is pressed
+  PIN 11 (RESET, upper side of column 27) is carried by a green wire on row b to column 17, goes to GND through RRST (10 kΩ),
+  and goes to +5 V when SWRST (e17) is pressed. **Use two diagonal pins** of SWRST: the RESET node (the green wire and RRST) at the upper left (top of column 17),
+  and +5 V at the lower right (bottom of column 19, `j19`). The 4 pins of a tactile switch are connected in pairs inside, and which pairs depends on the part and its orientation,
+  but two diagonal pins always connect only while the button is pressed
 - Q1 (PIN 9, upper side of column 29), Q2 (PIN 7, lower side of column 28), Q3 (PIN 6, lower side of column 27) and Q4 (PIN 5,
   lower side of column 26) are carried by yellow wires to columns 32, 38, 44 and 50 (the lower three run along rows g, h and i
   and cross the center gap), and go to GND through a 1 kΩ resistor and an LED
@@ -241,7 +243,7 @@ measure: [freq, duty, vmax, vmin]
 - CH1 (the clock) in Fig. 3 swings between about 0.1 V and about 3.5 V. High lasts about 0.39 s and Low about 0.32 s
   (from the equations in 3-2, tH = 0.69 × (R1 + R2) × C1 and tL = 0.69 × R2 × C1; calculated values)
 - CH2 (Q1) swaps between 0 and 1 each time the clock falls (at the cursors X1 and X2).
-  The frequency of Q1 is half the clock, about 0.70 Hz, with a duty cycle of 50%. The High level of Q1 is about 4 V while
+  The frequency of Q1 is half the clock, about 0.70 Hz, with a duty cycle of 50 %. The High level of Q1 is about 4 V while
   sourcing about 2 mA into the LED (the rough guide in 10-1, for a typical part)
 - If you move 2+ to Q2, Q3 and Q4, the frequency halves each time (about 0.35 Hz, 0.17 Hz and 0.087 Hz)
 
@@ -261,6 +263,10 @@ Q2 swaps at twice that interval, Q3 at 4 times and Q4 at 8 times.
 
 Reading a lit LED as 1 and an unlit LED as 0, from the left as Q4 Q3 Q2 Q1, gives the clock count
 as a binary number. Pressing SWRST returns the count to 0000 at any time.
+
+If the count skips (advances by two or more on one clock), the short, large current that the NE555 draws from the supply at the instant its output switches
+is disturbing the clock of the 4040. Add a 0.1 µF ceramic capacitor between the + rail and the − rail near U555
+(a bypass capacitor). Changing to the CMOS TLC555 also tends to cure it (its H output comes close to 5 V, which also gives the 4040 input more margin).
 
 ## Verification with LTspice
 

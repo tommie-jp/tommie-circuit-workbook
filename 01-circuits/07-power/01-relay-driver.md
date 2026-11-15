@@ -6,6 +6,7 @@ title: リレー駆動 — Tr + フライバックダイオード
 tier: 50
 source: 自作
 board: BB
+reviewed: 2026-11-15
 ---
 
 # 7-1 リレー駆動 — Tr + フライバックダイオード
@@ -136,20 +137,20 @@ notes:
 | R2 | 抵抗 | 330 Ω |
 | D2 | LED (赤) | V<sub>F</sub> ≈ 2.0 V |
 | — | 電源 | 5 V の AC アダプタか電源装置 (負荷が 約 110 mA で AD3 の Supplies の 50 mA を超えるため) |
-| — | 計器・入力 | Analog Discovery 3 の W1 (IN。0 V / 5 V の方形波) と Scope (1+ = IN、2+ = コレクタ、1−・2− = GND) |
+| — | 計器・入力 | Analog Discovery 3 の W1 (IN。0 V / 5 V の方形波、1 Hz) と Scope (1+ = IN、2+ = コレクタ、1−・2− = GND) |
 
 ## 計器の設定
 
-計器は Analog Discovery 3 の W1 (IN に入れる 0 V / 5 V の方形波) と Scope。リレーの入り切りは波形の変わり目で見るので、W1 を 10 Hz にして、
-CH1 (IN) と CH2 (コレクタ) を同じ 1 V/div で重ねる。WaveForms の W1 は Simple の Square、Amplitude 2.5 V、Offset 2.5 V。
+計器は Analog Discovery 3 の W1 (IN に入れる 0 V / 5 V の方形波) と Scope。リレーの入り切りは波形の変わり目で見るので、W1 を 1 Hz にして (「カチッ」という音と LED の点滅を 1 回ずつ追える速さ。速くしすぎると接点の寿命を縮める)、
+CH1 (IN) と CH2 (コレクタ) を同じ 1 V/div で重ねる。WaveForms の W1 は Simple の Square、Frequency 1 Hz、Amplitude 2.5 V、Offset 2.5 V。Scope の時間軸は 200 ms/div。
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 IN (CH1) とコレクタ (CH2) — 逆向きに動く
-time: 20ms/div
+time: 200ms/div
 trigger: ch1 rising 2.5V
-ch1: {wave: square 10Hz 2.5V offset 2.5V, range: 1V/div, position: -3div}
-ch2: {wave: square 10Hz 2.35V offset 2.65V phase 180deg, range: 1V/div, position: -3div}
+ch1: {wave: square 1Hz 2.5V offset 2.5V, range: 1V/div, position: -3div}
+ch2: {wave: square 1Hz 2.35V offset 2.65V phase 180deg, range: 1V/div, position: -3div}
 measure: [vmax, vmin, freq]
 ```
 
@@ -162,8 +163,9 @@ D1 が無いとこの山が数十 V に達しうる (この教科書では外し
 
 ## 見るべき値
 
-表の値は計算値。2SC1815 は hFE ≥ 70 (O ランクの下限)、G5V-2 の 5 V 品はコイル抵抗 50 Ω・
-定格コイル電流 100 mA (Omron のデータシート値) とした。
+表の値は計算値。G5V-2 の 5 V 品はコイル抵抗 50 Ω・定格コイル電流 100 mA (Omron のデータシート値) とした。
+2SC1815 の hFE は、コレクタ電流が大きいと下がる。データシートの値は 2 mA で 70 以上 (O ランクの下限)、150 mA では標準 100・最小 25 なので、
+100 mA を流すこの回路では 2 mA のときの hFE を当てにしない。
 電圧はテスターの DC 電圧レンジで、− 側の棒を GND に当てて測る。コイルの電流は、
 テスターの電流 (mA) レンジを + レールとコイルの `A2` の間に直列に入れて測る。
 リレーが引くと「カチッ」と音がして、LED (D2) が点く。
@@ -171,7 +173,7 @@ D1 が無いとこの山が数十 V に達しうる (この教科書では外し
 | 測る所 | 期待する値 | 分かること |
 | --- | --- | --- |
 | ベース電流 (IN = 5 V のとき) | 約 4.3 mA (= (5 − 0.7) / 1 kΩ) | R1 で決まる |
-| 飽和に要る最小ベース電流 | 約 1.4 mA (= 100 mA / 70) | 4.3 mA はこれより十分大きく、Q1 は確実に飽和する |
+| 飽和に要るベース電流 | 約 1〜4 mA (= 100 mA / hFE。hFE は標準 100・最小 25) | 4.3 mA は標準の個体には十分で、hFE が最小の個体でも足りる。もっと余裕を持たせるなら R1 を 470 Ω にする (約 9 mA。データシートが V<sub>CE(sat)</sub> を決めている I<sub>B</sub> = I<sub>C</sub> / 10 に近い) |
 | コイルの電流 (リレーが引いているとき) | 約 100 mA (= 5 V / 50 Ω) | データシートの定格どおり |
 | Q1 の C-E 間電圧 (飽和時) | 0.3 V 以下 (SPICE の値。データシートの V<sub>CE(sat)</sub> は I<sub>B</sub> = 10 mA で最大 0.25 V) | ほぼ電源電圧がそのままコイルに掛かる |
 | D1 に電流が流れる瞬間 | Q1 を OFF にした直後だけ | それ以外は逆向きの電圧を受けているだけで電流は流れない |

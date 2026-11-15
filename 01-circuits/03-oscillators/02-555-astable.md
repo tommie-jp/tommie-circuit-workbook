@@ -6,6 +6,7 @@ title: 555 非安定 — LED 点滅
 tier: 50
 source: 自作
 board: BB
+reviewed: 2026-11-15
 ---
 
 # 3-2 555 非安定 — LED 点滅

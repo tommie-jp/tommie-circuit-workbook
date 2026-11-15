@@ -6,6 +6,7 @@ title: 差動増幅
 tier: 50
 source: 自作
 board: BB
+reviewed: 2026-11-15
 ---
 
 # 2-6 差動増幅

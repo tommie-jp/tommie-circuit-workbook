@@ -140,21 +140,22 @@ notes:
 | R2 | Resistor | 330 Ω |
 | D2 | LED (red) | V<sub>F</sub> ≈ 2.0 V |
 | — | Power supply | A 5 V AC adapter or bench power supply (the load of about 110 mA exceeds the 50 mA of Supplies on the AD3) |
-| — | Instruments and input | W1 of the Analog Discovery 3 (IN, a 0 V / 5 V square wave) and Scope (1+ = IN, 2+ = collector, 1− and 2− = GND) |
+| — | Instruments and input | W1 of the Analog Discovery 3 (IN, a 0 V / 5 V square wave, 1 Hz) and Scope (1+ = IN, 2+ = collector, 1− and 2− = GND) |
 
 ## Instrument settings
 
 The instruments are W1 of the Analog Discovery 3 (the 0 V / 5 V square wave fed to IN) and Scope. The relay switching
-shows at the transitions of the waveform, so set W1 to 10 Hz and overlay CH1 (IN) and CH2 (collector) at the same
-1 V/div. In WaveForms, set W1 to Simple, Square, Amplitude 2.5 V, Offset 2.5 V.
+shows at the transitions of the waveform, so set W1 to 1 Hz (slow enough to follow each click and each blink of the LED;
+switching too fast shortens the life of the contacts) and overlay CH1 (IN) and CH2 (collector) at the same
+1 V/div. In WaveForms, set W1 to Simple, Square, Frequency 1 Hz, Amplitude 2.5 V, Offset 2.5 V. Set the Scope time base to 200 ms/div.
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 IN (CH1) vs. collector (CH2), inverted
-time: 20ms/div
+time: 200ms/div
 trigger: ch1 rising 2.5V
-ch1: {wave: square 10Hz 2.5V offset 2.5V, range: 1V/div, position: -3div}
-ch2: {wave: square 10Hz 2.35V offset 2.65V phase 180deg, range: 1V/div, position: -3div}
+ch1: {wave: square 1Hz 2.5V offset 2.5V, range: 1V/div, position: -3div}
+ch2: {wave: square 1Hz 2.35V offset 2.65V phase 180deg, range: 1V/div, position: -3div}
 measure: [vmax, vmin, freq]
 ```
 
@@ -169,9 +170,10 @@ pulled and the LED stays lit only while CH1 is at 5 V.
 
 ## Values to check
 
-The values in the table are calculated values. They assume h<sub>FE</sub> ≥ 70 for the 2SC1815 (the lower limit of
-rank O) and, for the 5 V version of the G5V-2, a coil resistance of 50 Ω and a rated coil current of 100 mA
-(values from the Omron datasheet).
+The values in the table are calculated values. They assume, for the 5 V version of the G5V-2, a coil resistance of 50 Ω and
+a rated coil current of 100 mA (values from the Omron datasheet).
+The h<sub>FE</sub> of the 2SC1815 falls at large collector currents. The datasheet gives 70 or more at 2 mA (the lower limit of rank O),
+but 100 typical and 25 minimum at 150 mA, so this circuit, which carries 100 mA, cannot rely on the h<sub>FE</sub> at 2 mA.
 Measure voltages on the multimeter's DC voltage range with the − probe on GND. Measure the coil current by putting
 the multimeter's current (mA) range in series between the + rail and `A2` of the coil.
 When the relay pulls, it clicks and the LED (D2) lights.
@@ -179,7 +181,7 @@ When the relay pulls, it clicks and the LED (D2) lights.
 | Measure | Expected value | What it tells you |
 | --- | --- | --- |
 | Base current (IN = 5 V) | about 4.3 mA (= (5 − 0.7) / 1 kΩ) | Set by R1 |
-| Minimum base current needed to saturate | about 1.4 mA (= 100 mA / 70) | 4.3 mA is well above this, so Q1 saturates reliably |
+| Base current needed to saturate | about 1 to 4 mA (= 100 mA / h<sub>FE</sub>; h<sub>FE</sub> is 100 typical, 25 minimum) | 4.3 mA is plenty for a typical part and still enough for one with the minimum h<sub>FE</sub>. For more margin, make R1 470 Ω (about 9 mA, close to the I<sub>B</sub> = I<sub>C</sub> / 10 at which the datasheet specifies V<sub>CE(sat)</sub>) |
 | Coil current (relay pulled) | about 100 mA (= 5 V / 50 Ω) | As rated in the datasheet |
 | Collector-emitter voltage of Q1 (saturated) | 0.3 V or less (SPICE value; the datasheet gives a maximum V<sub>CE(sat)</sub> of 0.25 V at I<sub>B</sub> = 10 mA) | Almost the full supply voltage falls across the coil |
 | The moment current flows in D1 | Only just after Q1 turns OFF | Otherwise D1 sees only a reverse voltage and carries no current |
