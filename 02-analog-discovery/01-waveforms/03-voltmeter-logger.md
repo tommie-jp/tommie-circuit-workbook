@@ -31,7 +31,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/03-voltmeter-logger.svg)
 
-V+ (5 V) を R1 (2.2 kΩ) と R2 (1 kΩ) で分圧し、その中点を CH1 で読む。
+V+ (5 V) を R1 (2.2 kΩ (キロオーム)) と R2 (1 kΩ) で分圧し、その中点を CH1 で読む。
 
 ## 実体配線図
 

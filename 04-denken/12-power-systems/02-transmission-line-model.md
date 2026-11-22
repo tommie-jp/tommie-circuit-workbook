@@ -2,13 +2,13 @@
 book: denken
 chapter: 12
 id: 12-2
-title: 送電線の模型 — R と L の線路で電圧降下と電力損失
+title: 送電線のモデル — R と L の線路で電圧降下と電力損失
 tier: 50
 source: 自作
 board: BB
 ---
 
-# 12-2 送電線の模型 — R と L の線路で電圧降下と電力損失
+# 12-2 送電線のモデル — R と L の線路で電圧降下と電力損失
 
 送電線は抵抗 R とリアクタンス X (コイルの L) を持つ。電源電圧・線路の
 インピーダンス・受電端の電圧はベクトルで足し合わさるので、単純な引き算には
@@ -20,13 +20,13 @@ board: BB
 | --- | --- |
 | Vs = Vr + I × (R + jX) | 送電端電圧はベクトル和 (3-4 の RC 直列と同じ考え方) |
 | P_loss = I² × R | 線路の損失。線電流の 2 乗に比例する |
-| X = ωL | 線路のリアクタンス。周波数に比例して増える |
+| X = ωL (ω はオメガ) | 線路のリアクタンス。周波数に比例して増える |
 
 ## 回路図
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図1 送電線の模型 (R + L、S1 で L を短絡)
+title: 図1 送電線のモデル (R + L、S1 で L を短絡)
 style:
   standard: jis
 parts:
@@ -50,7 +50,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/02-transmission-line-model-1.svg)
 
-- W1 は AD の波形発生器。1 kHz、振幅 1 V。Rline (10 Ω) が線路の抵抗を兼ねる
+- W1 は AD の波形発生器。1 kHz、振幅 1 V。Rline (10 Ω (オーム)) が線路の抵抗を兼ねる
   電流検出用シャント、Lline (10 mH) が線路のリアクタンス
 - S1 を閉じると Lline が短絡され、R だけの線路になる (開けば R + L の線路)
 - CH1 (M1) が受電端電圧 Vr (Rload の両端)、CH2 (M2) が Rline の両端 (線電流 I)
@@ -128,7 +128,7 @@ measure: [vmax, freq, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/02-transmission-line-model-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 W1 は FG の OUT (High-Z、1 kHz、振幅 1 V。Vpp で入れる機種なら 2 Vpp) に読み替える
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)、

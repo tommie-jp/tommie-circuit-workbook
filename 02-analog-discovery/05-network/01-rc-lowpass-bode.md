@@ -34,7 +34,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/01-rc-lowpass-bode.svg)
 
-R1 = 1 kΩ、C1 = 100 nF → **f<sub>c</sub> = 1 / (2πRC) ≈ 1.59 kHz**。
+R1 = 1 kΩ (キロオーム)、C1 = 100 nF → **f<sub>c</sub> = 1 / (2πRC (π はパイ)) ≈ 1.59 kHz**。
 
 ## 実体配線図
 
@@ -83,7 +83,7 @@ measure: [vpp]
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/01-rc-lowpass-bode.svg)
 
 図3 は Network が掃引の途中で測っている 10 kHz の 1 点を、オシロの時間波形で見た画面。
-CH2 の Vpp は 0.31 V (入力 2.00 V の 0.157 倍 = −16.07 dB)、カーソルの間 22.5 µs は
+CH2 の Vpp は 0.31 V (入力 2.00 V の 0.157 倍 = −16.07 dB)、カーソルの間 22.5 µs (マイクロ秒) は
 1 周期 100 µs の 81°ぶんの遅れ (−81.0°)。Network の表はこの比と遅れを周波数ごとに自動で出している。
 
 ## 見るべき値

@@ -13,7 +13,7 @@ board: BB
 6-1〜6-6 は基準抵抗だけで測ってきたが、ブレッドボードの配線自体にも
 寄生 (8-2 の列間容量、8-3 のジャンパのインダクタンス) がある。**DUT を挟む前に
 「何もつながない (Open)」「ショートする (Short)」の 2 回測っておく**と、
-この寄生を計算で差し引ける。10 kΩ という比較的大きな抵抗を、補償の
+この寄生を計算で差し引ける。10 kΩ (キロオーム) という比較的大きな抵抗を、補償の
 あり・なしで比べる。
 
 ## 回路図
@@ -96,7 +96,7 @@ Open のとき、14 列 (2− 側) は浮かず、**GND と 2− にはそのま
 計器は Analog Discovery 3 の Wavegen と Scope (6-1 と同じ。1 MHz は 2×15 ヘッダ直の帯域 9 MHz に収まる)。
 
 実測 (補償前) のオシロの画面。R<sub>DUT</sub> = 10 kΩ を挿し、寄生 (C<sub>stray</sub> = 2.5 pF、L<sub>stray</sub> = 43 nH) が乗った生の読み。
-Z<sub>meas</sub> = 9.88 kΩ ∠−8.9° を使うと、電流は 1 V / \|10 kΩ + Z<sub>meas</sub>\| = 50.5 µA、
+Z<sub>meas</sub> = 9.88 kΩ ∠−8.9° を使うと、電流は 1 V / \|10 kΩ + Z<sub>meas</sub>\| = 50.5 µA (マイクロアンペア)、
 CH1 は 50.5 µA × 10 kΩ = 0.505 V、CH2 は 50.5 µA × 9.88 kΩ = 0.498 V。
 CH2 が CH1 より約 9° 遅れるぶんが、Open で測った寄生容量の効き。
 
@@ -120,7 +120,7 @@ measure: [vpp, phase]
 
 | 測定 | 計算に使う寄生 | 結果 |
 | --- | --- | --- |
-| Open (Z<sub>open</sub>) | C<sub>stray</sub> = 2.5 pF | Z<sub>open</sub> = 1/(2πfC) ≈ −j63.7 kΩ |
+| Open (Z<sub>open</sub>) | C<sub>stray</sub> = 2.5 pF | Z<sub>open</sub> = 1/(2πfC (π はパイ)) ≈ −j63.7 kΩ |
 | Short (Z<sub>short</sub>) | L<sub>stray</sub> = 43 nH | Z<sub>short</sub> = 2πfL ≈ +j0.27 Ω (ほぼ 0) |
 | 補償前 (生の測定値) | Z<sub>meas</sub> = Z<sub>short</sub> + (R<sub>DUT</sub> ∥ Z<sub>open</sub>) | \|Z<sub>meas</sub>\| ≈ 9.88 kΩ、位相 ≈ −8.9° |
 | **補償後** | Z<sub>DUT</sub> = (Z<sub>meas</sub> − Z<sub>short</sub>) × Z<sub>open</sub> / (Z<sub>open</sub> − (Z<sub>meas</sub> − Z<sub>short</sub>)) | **10.00 kΩ、位相 0.0°** (元の 10 kΩ に戻る) |

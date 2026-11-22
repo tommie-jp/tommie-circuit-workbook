@@ -34,11 +34,11 @@ Tayloe 検波器が方形波で切り替えるので、**LO の 3 倍 (1785 kHz)
 | Wavegen W1 (試験の局) | Sine、594 kHz、振幅は I の円の半径が 0.2 V になるまで (14-7 と同じ)。Modulation を AM (Sine 400 Hz、30 %) |
 | Wavegen W2 (隣の局) | Sine、603 kHz、振幅は W1 と同じ |
 | ポリバリコン | I の円が一番大きくなる所 (594 kHz に同調) |
-| Spectrum (図1) | CH1 (I)、0〜10 kHz、8192 点 (分解能 3.1 Hz)、窓 Flat Top、縦軸 dBm (50 Ω)、Top 23 dBm |
+| Spectrum (図1) | CH1 (I)、0〜10 kHz、8192 点 (分解能 3.1 Hz)、窓 Flat Top、縦軸 dBm (50 Ω (オーム))、Top 23 dBm |
 
 ## 計器の画面
 
-図は計算値 (理想)。594 kHz の局を W1 で作り、LO は 595.000 kHz (Δf = −1.000 kHz)。I の大きさは 0.2 V<sub>p</sub> に合わせたとした (14-7 と同じ)。
+図は計算値 (理想)。594 kHz の局を W1 で作り、LO は 595.000 kHz (Δf (Δ はデルタ) = −1.000 kHz)。I の大きさは 0.2 V<sub>p</sub> に合わせたとした (14-7 と同じ)。
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -82,7 +82,7 @@ markers: [1kHz, 600Hz, 1.4kHz, 8kHz]
 
 ## LTspice での確かめ
 
-デッキは `sim/07-tank.cir` (バーアンテナの同調、AC 解析)。模型の仮定は 14-7 の「LTspice での確かめ」と同じ。
+デッキは `sim/07-tank.cir` (バーアンテナの同調、AC 解析)。モデルの仮定は 14-7 の「LTspice での確かめ」と同じ。
 
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
@@ -93,4 +93,4 @@ markers: [1kHz, 600Hz, 1.4kHz, 8kHz]
 
 ## 出典
 
-自作。回路は 14-7 と同じ。Tayloe 検波器は D. Tayloe の発表 (2001 年) の形。タンクの落ち方と I のスペクトルの大きさは計算値で、同調は LTspice の AC 解析による。
+自作。回路は 14-7 と同じ。Tayloe 検波器は D. Tayloe の発表 (2001 年) の形 ([米国特許 6,230,000](https://patents.google.com/patent/US6230000B1/en))。タンクの落ち方と I のスペクトルの大きさは計算値で、同調は LTspice の AC 解析による。

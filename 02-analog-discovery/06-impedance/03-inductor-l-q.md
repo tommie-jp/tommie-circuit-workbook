@@ -10,7 +10,7 @@ board: BB
 
 # 6-3 コイルの L と Q
 
-コイルも実物は**巻線抵抗 Rs が直列に付いた L** (Z = Rs + jωL) になる。
+コイルも実物は**巻線抵抗 Rs が直列に付いた L** (Z = Rs + jωL (ω はオメガ)) になる。
 6-1・6-2 と同じ基準抵抗の仕組みで、10 mH のリード付きインダクタを測り、
 L と、コイルの良さを表す **Q = ωL / Rs** を求める。
 
@@ -42,7 +42,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/03-inductor-l-q.svg)
 
-- Rref は 680 Ω。1 kHz より高い**10 kHz** で測るので、XL (628 Ω) に近い値を選んだ
+- Rref は 680 Ω (オーム)。1 kHz より高い**10 kHz** で測るので、XL (628 Ω) に近い値を選んだ
 - L<sub>DUT</sub> は 10 mH のリード付きインダクタ (小信号用)。巻線抵抗は数 Ω〜数十 Ω
   あり、データシートに無いことが多いので実測する
 
@@ -82,7 +82,7 @@ wires:
 | Scope | CH1 = Rref の両端、CH2 = L<sub>DUT</sub> の両端。Range は両方 500 mV/div |
 | Measure | CH1・CH2 の Amplitude、CH2 の CH1 に対する Phase |
 
-周波数を 1 kHz ではなく 10 kHz にするのは、XL = 2πfL をある程度大きくして
+周波数を 1 kHz ではなく 10 kHz にするのは、XL = 2πfL (π はパイ) をある程度大きくして
 Rref と桁を合わせるため (1 kHz だと XL は 63 Ω しかない)。
 
 ```scope
@@ -110,7 +110,7 @@ measure: [vpp, freq, phase]
 | Q = XL / Rs | 約 78.5 | 巻線抵抗が小さいほど Q は大きい |
 
 位相が 90° にどれだけ足りないかで Rs (巻線抵抗) が分かる。**自己共振の近くでは
-この単純なモデルが崩れる** (100 µH の小さなコイルでの様子は 6-4)。
+この単純なモデルが崩れる** (100 µH (マイクロヘンリー) の小さなコイルでの様子は 6-4)。
 
 ## LTspice での確かめ
 

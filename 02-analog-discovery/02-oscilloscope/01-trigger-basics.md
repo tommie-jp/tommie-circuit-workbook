@@ -31,7 +31,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/01-trigger-basics.svg)
 
 W1 は振幅 1.65 V・オフセット 1.65 V の方形波 (0 V〜3.3 V を往復する)。
-R1 (1 kΩ) は負荷、CH1 で読む。
+R1 (1 kΩ (キロオーム)) は負荷、CH1 で読む。
 
 ## 実体配線図
 
@@ -66,7 +66,7 @@ wires:
 | トリガ (Holdoff) | 0.45 ms 程度 (周期 0.5 ms よりわずかに短く) |
 
 立ち上がり (Rising) で止めると t = 0 (画面の中央) で波が上がり、
-立ち下がり (Falling) にすると同じ波が半周期 (250 µs) ずれて中央で下がる。
+立ち下がり (Falling) にすると同じ波が半周期 (250 µs (マイクロ秒)) ずれて中央で下がる。
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)

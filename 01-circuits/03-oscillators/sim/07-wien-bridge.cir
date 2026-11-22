@@ -1,6 +1,6 @@
 * 3-7 ウィーンブリッジ発振器 (図1)。R1=R2=16k C1=C2=10n R3=12k R4=10k Rg=10k、D1・D2 は R4 に逆並列 (1N4148)
-* オペアンプは 下の .subckt OPA の汎用模型 (LM358 相当の仮定: GBW 1 MHz、SR 0.3 V/us、出力 High は V+ - 1.5 V、Low は V- + 0.1 V)。実測ではない
-* 汎用オペアンプ模型 (仮定。実測ではない): 1 極、GBW・SR・出力振幅の限界をパラメータで与える
+* オペアンプは 下の .subckt OPA の汎用モデル (LM358 相当の仮定: GBW 1 MHz、SR 0.3 V/us、出力 High は V+ - 1.5 V、Low は V- + 0.1 V)。実測ではない
+* 汎用オペアンプモデル (仮定。実測ではない): 1 極、GBW・SR・出力振幅の限界をパラメータで与える
 * DC 利得 = 1e5。出力は V+ - hi ... V- + lo に頭打ち。入力電流・入力オフセットは無し
 .subckt OPA inp inm out vp vn PARAMS: gbw=1Meg sr=0.3Meg hi=1.5 lo=0.1
 .param cc=1n

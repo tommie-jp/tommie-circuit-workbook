@@ -107,7 +107,7 @@ notes:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/04-superposition.svg)
 
-- R1 (400 Ω) は 1-3 と同じく 200 Ω の 2 本 (R1a・R1b) の直列。電源と抵抗の値は
+- R1 (400 Ω (オーム)) は 1-3 と同じく 200 Ω の 2 本 (R1a・R1b) の直列。電源と抵抗の値は
   1-3 の部品の表のとおり (E1 = 5 V、E2 = 3 V)
 - E2 をブレッドボードから外し、E2 がつながっていた 20 列を GND レール (−t) に直結する
   (最後の 1 行)。3〜5 列・13〜15 列 (下段)・18〜20 列の隙間には引き続きテスター

@@ -5,7 +5,7 @@
   --compress を付けると gzip -1/-6/-9・zstd -3/-19・xz -6 のコマンドで縮めて、大きさと時間を出す
   (zstd と xz はコマンドがあれば。元のファイルは書き換えない)
   --region はファイルの中の区間 (バイト) ごとに 0 でないバイトを数える。
-  例 (mmRISC-2 の模型 67c16bf6): --region mem:340561:268435456 --region sd:268915313:67108864
+  例 (mmRISC-2 のモデル 67c16bf6): --region mem:340561:268435456 --region sd:268915313:67108864
 """
 import shutil
 import subprocess

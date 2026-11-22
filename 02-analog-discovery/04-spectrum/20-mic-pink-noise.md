@@ -112,7 +112,7 @@ GND は 30 列で上下の − レールをつなぐ。スピーカーのリー�
 | 計器 | 設定 |
 | --- | --- |
 | Supplies | V+ = 5 V、Master Enable (マイクアンプだけ) |
-| Wavegen | W1: Custom (3-4)、下の CSV (4096 点の周期的なピンクノイズ)。Frequency 5 Hz (1 点 48.8 µs、20.48 kS/s)、Amplitude 4 V |
+| Wavegen | W1: Custom (3-4)、下の CSV (4096 点の周期的なピンクノイズ)。Frequency 5 Hz (1 点 48.8 µs (マイクロ秒)、20.48 kS/s)、Amplitude 4 V |
 | Scope | CH1・CH2: DC。Trigger: Wavegen に同期 (周期的なピンクノイズなので、平均で形がそろう) |
 | Spectrum | Source: Channel 1 と Channel 2。Start 0 Hz、Stop 10 kHz、FFT 点数 8192、Window: Flat-top。単位: dBm。トレースを平均 (16 回ほど) にする (名前は版で違う、目安) |
 
@@ -213,7 +213,7 @@ notes:
 
 ## LTspice での確かめ
 
-`sim/20-mic-pink-noise.cir` で、マイクアンプ (図1 の上の回路) の周波数特性を .ac で解いた (MK1 は 4-10 と同じテブナン等価、Q1 は h<sub>FE</sub> = 100 の仮定の模型)。
+`sim/20-mic-pink-noise.cir` で、マイクアンプ (図1 の上の回路) の周波数特性を .ac で解いた (MK1 は 4-10 と同じテブナン等価、Q1 は h<sub>FE</sub> = 100 の仮定のモデル)。
 スピーカーと音の伝わり方は SPICE に入れていない (図4 の仮定の線)。ピンクノイズの高さは数値計算 (上の Python と、FFT の読みの計算) で確かめた。
 
 | 項目 | 本文の数字 | LTspice・数値計算 | 判定 |

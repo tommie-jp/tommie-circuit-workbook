@@ -298,7 +298,7 @@ trigger: btn rising at 2ms
 
 - 状態の数は 0 = GREEN、1 = YELLOW、2 = RED、3 = WALK
 - X1 (6.5 ms) は YELLOW の最後のクロック。`done` が 1 で、`btn_req` が 1 なので `next` はもう 3 (WALK)。`state` はまだ 1
-- X2 (7.5 ms) は 1 クロック後。`state` が 3 になった。ΔX = 1 ms (= 1 クロック) が「`next` を `state` に取り込む」遅れ
+- X2 (7.5 ms) は 1 クロック後。`state` が 3 になった。ΔX (Δ はデルタ) = 1 ms (= 1 クロック) が「`next` を `state` に取り込む」遅れ
 - 2 周目 (11 ms より後) はボタンを押していないので、YELLOW の次が 2 (RED)
 
 ## 見るべき値

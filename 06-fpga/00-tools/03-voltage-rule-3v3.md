@@ -60,7 +60,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/03-voltage-rule-3v3.svg)
 
-- 3V3 (36 番) から R1 (330 Ω) と LED を通って GND に戻る。信号のピンは使わない
+- 3V3 (36 番) から R1 (330 Ω (オーム)) と LED を通って GND に戻る。信号のピンは使わない
 - 電流は I = (3.3 V − V<sub>F</sub>) / R1。赤 LED の V<sub>F</sub> を 2.0 V と置くと (3.3 − 2.0) / 330 ≈ 3.9 mA (計算値)
 - 330 Ω は E24 の値。LED の電流は 1 本あたり数 mA に抑える
 - GND には、Pico 2 の GND (38 番) をつなぐ。戻り道が無いと LED は点かない

@@ -1,4 +1,4 @@
-// 13-8: Wasm 版の模型を Node で回し、速さ [クロック/秒] を測る
+// 13-8: Wasm 版のモデルを Node で回し、速さ [クロック/秒] を測る
 //
 //   SIM_MJS=<soft-fpga-riscv-linux>/build/mmrisc2/wasm/sim.mjs \
 //     node 08-wasm-speed.mjs <保存ファイル .state.gz> [--la-off] [--out=<出た字を書くファイル>] [打つ行 ...]
@@ -28,7 +28,7 @@ if (!statePath || !process.env.SIM_MJS) {
 const lines = rest.length > 0 ? rest : ['ls /', 'cat /proc/cpuinfo'];
 
 const { default: createSim } = await import(pathToFileURL(resolve(process.env.SIM_MJS)).href);
-const sim = await createSim({ print: () => {} });   // 模型の $display は捨てる
+const sim = await createSim({ print: () => {} });   // モデルの $display は捨てる
 
 let t0 = performance.now();
 const raw = readFileSync(statePath);

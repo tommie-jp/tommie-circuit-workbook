@@ -1,7 +1,7 @@
 * 5-17 フォールドバックの電流制限 (図1)。VIN 12 V、基準 DZ 5.1 V (RZ 680)、U1 (LM358) のフォロア、RB 4.7k、Q1 (2SC1815)、RSC 120 ohm、
 * 分圧 R1 3.9k / R2 6.8k、Q2 (2SC1815)。負荷 RL を 8 秒で 1 kohm から 0 ohm へ回す (図3 と同じ)
-* Q1815 は 5-2 の sim/02-zener-series-regulator.cir と同じ仮定の模型。DZ は 5-2 と同じ「20 mA で 5.1 V、動作抵抗 16 ohm」の仮定 (この題では 10 mA で使う)
-* オペアンプは 04-opamps の題と同じ汎用模型 (LM358 相当の仮定: 出力 High は V+ - 1.5 V)。実測ではない
+* Q1815 は 5-2 の sim/02-zener-series-regulator.cir と同じ仮定のモデル。DZ は 5-2 と同じ「20 mA で 5.1 V、動作抵抗 16 ohm」の仮定 (この題では 10 mA で使う)
+* オペアンプは 04-opamps の題と同じ汎用モデル (LM358 相当の仮定: 出力 High は V+ - 1.5 V)。実測ではない
 .subckt OPA inp inm out vp vn PARAMS: gbw=1Meg sr=0.3Meg hi=1.5 lo=0.1
 .param cc=1n
 .param gm={6.2832*gbw*cc}

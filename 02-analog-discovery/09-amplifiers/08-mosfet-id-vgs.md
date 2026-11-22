@@ -117,7 +117,7 @@ xy: ch1 ch2
 
 図3 は 2N7000 を V<sub>th</sub> = 2.1 V、K = 50 mA/V<sup>2</sup> と置いた飽和の式の計算値 (Y = 330 Ω × 50 mA/V<sup>2</sup> × (V<sub>gs</sub> − 2.1 V)<sup>2</sup>)。
 V<sub>gs</sub> が 2.62 V を越えると V<sub>ds</sub> が V<sub>gs</sub> − V<sub>th</sub> より小さくなって線形領域に入り、I<sub>d</sub> は Rd で決まる
-約 14.6 mA (Y = 4.82 V) で頭打ちになる。図3 は折れ目を角で描いたが、実物と LTspice の模型では丸い。
+約 14.6 mA (Y = 4.82 V) で頭打ちになる。図3 は折れ目を角で描いたが、実物と LTspice のモデルでは丸い。
 
 ## 部品
 
@@ -130,7 +130,7 @@ V<sub>gs</sub> が 2.62 V を越えると V<sub>ds</sub> が V<sub>gs</sub> − 
 
 ## 見るべき値
 
-計算値。V<sub>th</sub> = 2.1 V、K = 50 mA/V<sup>2</sup> と仮定 (模型の値。2N7000 の V<sub>GS(th)</sub> は資料で 0.8〜3 V の幅がある)。
+計算値。V<sub>th</sub> = 2.1 V、K = 50 mA/V<sup>2</sup> と仮定 (モデルの値。2N7000 の V<sub>GS(th)</sub> は資料で 0.8〜3 V の幅がある)。
 
 | V<sub>gs</sub> | I<sub>d</sub> (飽和の式) | V<sub>Rd</sub> (CH2) | V<sub>ds</sub> | √I<sub>d</sub> |
 | --- | --- | --- | --- | --- |
@@ -163,13 +163,13 @@ notes:
 
 - 直線に乗るのは 2.2〜2.6 V の飽和領域だけ。2.62 V より上は線形領域で、点は直線の下へ曲がる
 - 資料の V<sub>GS(th)</sub> は「I<sub>d</sub> = 1 mA になる V<sub>gs</sub>」で定めた値で、√I<sub>d</sub> の直線の交点とは定義が違う。
-  この模型では 1 mA で 2.24 V、交点で 2.10 V と 0.14 V ずれる。比べるときは同じ定義で読む
+  このモデルでは 1 mA で 2.24 V、交点で 2.10 V と 0.14 V ずれる。比べるときは同じ定義で読む
 - V<sub>th</sub> は温度で下がる (目安 −数 mV/°C)。指で Q1 を温めると、図3 の立ち上がりが左へ動く
 
 ## LTspice での確かめ
 
-`sim/08-mosfet-id-vgs.cir` で図1 を直流で解いた (W1 を 0〜3 V に掃引)。2N7000 は他の題と同じ LEVEL 1 の模型
-(V<sub>TO</sub> 2.1 V、K<sub>P</sub> 0.1 A/V<sup>2</sup> = K の 2 倍、λ 0.01)。**仮定で、実測の値ではない**。
+`sim/08-mosfet-id-vgs.cir` で図1 を直流で解いた (W1 を 0〜3 V に掃引)。2N7000 は他の題と同じ LEVEL 1 のモデル
+(V<sub>TO</sub> 2.1 V、K<sub>P</sub> 0.1 A/V<sup>2</sup> = K の 2 倍、λ (ラムダ) 0.01)。**仮定で、実測の値ではない**。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

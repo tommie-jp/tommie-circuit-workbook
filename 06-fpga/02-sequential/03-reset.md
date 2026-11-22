@@ -133,7 +133,7 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_rst ff_s
 lint は 2 つのモジュールそれぞれで警告 0 件だった (`verilator --lint-only -Wall ff_async_rst.v` も同様に実行する)。
 D は 1 のままにして、`rst` だけを 3 回動かす。
 
-- 22 µs に `rst` を立てる (立ち上がりは 15 µs と 25 µs の間)
+- 22 µs (マイクロ秒) に `rst` を立てる (立ち上がりは 15 µs と 25 µs の間)
 - 28 µs に放す
 - 38 µs に立て、42 µs に放す (35 µs と 45 µs の間で、立ち上がりに掛からない短いリセット)
 

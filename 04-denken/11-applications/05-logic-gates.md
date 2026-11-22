@@ -70,7 +70,7 @@ notes:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/05-logic-gates.svg)
 
-- SA・SB が入力のスイッチ。閉じると VCC (5 V) につながって 1、開くとプルダウン抵抗 RA・RB (10 kΩ) で
+- SA・SB が入力のスイッチ。閉じると VCC (5 V) につながって 1、開くとプルダウン抵抗 RA・RB (10 kΩ (キロオーム)) で
   0 V に落ちて 0。CMOS の入力は浮かせると 1 とも 0 ともつかず揺れるので、開いている間も抵抗で 0 に決めておく
 - U1 (74HC08) が AND、U2 (74HC32) が OR、U3 (74HC04) が NOT。A は 3 つに、B は AND と OR に入れる
 - 出力が 1 なら R (1 kΩ) を通って LED が点く。電流は (4.8 V − 1.9 V) ÷ 1 kΩ ≒ 3 mA (目安)。
@@ -175,7 +175,7 @@ AD の Patterns (DIO) で A・B を作り、Logic で出力を並べて見るこ
 74HC の 1 の下限 (3.5 V) に届かないので、IC を入力の 1 の下限が 2.0 V の **74HCT08・74HCT32・74HCT04**
 (ピンの並びは同じ) に替える。
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 この題に波形は無い。AD の Supplies (V+) は安定化電源の 5 V に替え、電流制限は 20 mA にする
 ([回路の本の 0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md)。この回路は最大 7 mA ほどで、

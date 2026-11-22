@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""6-5 ダイレクトコンバージョン受信機の数を算術で確かめる (SPICE の模型が無い SA612 の代わり)。
+"""6-5 ダイレクトコンバージョン受信機の数を算術で確かめる (SPICE のモデルが無い SA612 の代わり)。
 
 1. Si5351A の分周 (PLL = 25 MHz x (a + b/c)、出力 = VCO / 120) と分解能
 2. 局発の減衰器 (1 kΩ + 100 Ω) と方形波の基本波
@@ -60,7 +60,7 @@ print(f'50 Ω の源に直すと起電力 {emf * 1e6:.1f} µV (W1 の {20 * math
 g_total = v_out / emf
 print(f'起電力から音声出力まで {20 * math.log10(g_total):.1f} dB ({g_total:.0f} 倍)。起電力 1 µV で {g_total * 1e-3:.2f} mV')
 
-print('== 4. 乗算器の模型 ==')
+print('== 4. 乗算器のモデル ==')
 fs = 280e6
 t = np.arange(int(fs * 0.01)) / fs                 # 10 ms = 700 Hz の 7 周期
 lo = np.sign(np.sin(2 * np.pi * 7.0100e6 * t))

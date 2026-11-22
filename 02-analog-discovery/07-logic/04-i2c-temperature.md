@@ -56,7 +56,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/04-i2c-temperature.svg)
 
-- R1・R2 は SDA・SCL の **プルアップ (4.7 kΩ)**。I2C はオープンドレインなので
+- R1・R2 は SDA・SCL の **プルアップ (4.7 kΩ (キロオーム))**。I2C はオープンドレインなので
   プルアップが無いと H が出ない
 - A0・A1・A2 を GND に落とすと 7 ビットアドレスは **0x48**。3 本とも浮かせたり
   電源に上げたりすると別のアドレスになる (基板の実装で決まっている品もある)
@@ -126,7 +126,7 @@ notes:
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/04-i2c-temperature.svg)
 
-図3 は SCL (CH1、DIO1) と SDA (CH2、DIO0) の計算値の波形で、Rate = 100 kHz (1 クロック 10 µs)。
+図3 は SCL (CH1、DIO1) と SDA (CH2、DIO0) の計算値の波形で、Rate = 100 kHz (1 クロック 10 µs (マイクロ秒))。
 SCL が L の間に SDA が変わり、SCL が H の間は動かない。SDA が SCL の H のうちに H→L になる最初の変化がスタート条件。
 8 ビット 1001 0001 (0x91) を送り、9 クロック目 (85〜95 µs) は LM75 が SDA を L に引いて ACK、
 SCL が H のうちに SDA が L→H になる最後の変化がストップ条件。読み出しの 2 バイトはこの後に続く。

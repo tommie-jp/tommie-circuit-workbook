@@ -72,8 +72,8 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/16-state-variable-filter.svg)
 
-- U1 は加算。HP = −(V<sub>in</sub> + LP) + 3 × (R<sub>4</sub>/(R<sub>3</sub> + R<sub>4</sub>)) × BP (R<sub>1</sub> = R<sub>2</sub> = R<sub>5</sub> = 10 kΩ のとき)
-- U2・U3 は反転の積分 (R = 10 kΩ、C = 10 nF)。BP = −HP/(sRC)、LP = −BP/(sRC)。**f<sub>0</sub> = 1/(2πRC) = 1.59 kHz**
+- U1 は加算。HP = −(V<sub>in</sub> + LP) + 3 × (R<sub>4</sub>/(R<sub>3</sub> + R<sub>4</sub>)) × BP (R<sub>1</sub> = R<sub>2</sub> = R<sub>5</sub> = 10 kΩ (キロオーム) のとき)
+- U2・U3 は反転の積分 (R = 10 kΩ、C = 10 nF)。BP = −HP/(sRC)、LP = −BP/(sRC)。**f<sub>0</sub> = 1/(2πRC (π はパイ)) = 1.59 kHz**
 - 3 つを合わせると、LP/V<sub>in</sub> = −1/(s'² + s'/Q + 1) (s' = sRC) と 2 次のローパスになり、**Q = (R<sub>3</sub> + R<sub>4</sub>)/(3R<sub>4</sub>)**。
   R<sub>3</sub> = 15 kΩ・R<sub>4</sub> = 1 kΩ で Q = 5.33、R<sub>3</sub> を 2 kΩ に替えると Q = 1.00
 - BP の分圧は U1 の + 入力へ入る。− 入力へ入れると符号が逆になり、制動が負になって発振する
@@ -223,7 +223,7 @@ notes:
 ## LTspice での確かめ
 
 `sim/16-state-variable-filter.cir` で図1 を AC 解析し、R<sub>3</sub> を 15 kΩ と 2 kΩ に振った。
-オペアンプは 1 次の模型 (DC 利得 100 dB、GBW 1 MHz。LM358 の代表値からの仮定で、実測ではない)。
+オペアンプは 1 次のモデル (DC 利得 100 dB、GBW 1 MHz。LM358 の代表値からの仮定で、実測ではない)。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

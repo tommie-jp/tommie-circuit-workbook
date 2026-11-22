@@ -61,6 +61,7 @@ you **spread the turns of the coil a little to tune to 80 MHz** (spreading raise
 # Spectrum analyzer screen (tommie-fence spectrum fence)
 title: Fig. 1 80MHz carrier and harmonics (estimate)
 device: tinysa-ultra
+unit: dBm
 sweep: 0-359.2M 450
 rbw: 100kHz
 ref: -30dBm

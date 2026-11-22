@@ -74,7 +74,7 @@ Supplies で外の回路に電力を出す題 (0-7・1-11 など) を Raspberry 
 | --- | --- |
 | Device Manager | WaveForms を開くと AD3 が出る。出なければ USB の電力と Adept Runtime を疑う |
 | Wavegen (W1) | 正弦波、1 kHz、振幅 1 V |
-| Scope (CH1) | DC、200 µs/div、トリガは CH1 の立ち上がり 0 V。Measurements に Vpp・Frequency |
+| Scope (CH1) | DC、200 µs/div (マイクロ秒)、トリガは CH1 の立ち上がり 0 V。Measurements に Vpp・Frequency |
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)

@@ -1,5 +1,5 @@
 * 8-19 広帯域帰還アンプ (図1) の出力側の反射 S22。信号源を出力側 (50 Ω) に置き、入力は 50 Ω で終端。Vs = 2 で入射波は 1: S22 = V(o) − 1
-* 模型は 19-feedback-amplifier.cir と同じ
+* モデルは 19-feedback-amplifier.cir と同じ
 .model Q5109 NPN (IS=2e-14 BF=80 NF=1 VAF=60 IKF=0.8 RB=3 RE=0.2 RC=1 CJE=10p CJC=3p VJC=0.6 MJC=0.33 TF=0.13n TR=10n)
 VCC vcc 0 5
 Cvcc vcc 0 0.1u

@@ -1,5 +1,5 @@
 * 10-7 降圧モジュールを 7.5 V に合わせ、その後ろに 7805 を置く (図1 の C の組)
-* 降圧は 06-switching-noise.cir と同じ仮定の模型、7805 は 03-psrr.cir と同じ仮定の模型 (リップル除去 81 dB、2 kHz から 20 dB/dec で悪くなる)
+* 降圧は 06-switching-noise.cir と同じ仮定のモデル、7805 は 03-psrr.cir と同じ仮定のモデル (リップル除去 81 dB、2 kHz から 20 dB/dec で悪くなる)
 .param D=0.27
 Vin in 0 12
 Cin in 0 220u

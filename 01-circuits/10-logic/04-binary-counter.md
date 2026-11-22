@@ -93,7 +93,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/04-binary-counter.svg)
 
-- 555 は標準の非安定 (R1 10 kΩ、R2 47 kΩ、C1 10 µF)。
+- 555 は標準の非安定 (R1 10 kΩ (キロオーム)、R2 47 kΩ、C1 10 µF (マイクロファラド))。
   T ≈ 0.69 × (10 kΩ + 2 × 47 kΩ) × 10 µF ≈ 0.72 秒、f = 1/T ≈ 1.4 Hz (計算値)
 - 555 の出力 (PIN 3) が 4040 のクロック (PIN 10)。立ち下がりで 1 つ進む
 - SWRST を押すと PIN 11 (RESET) が +5 V (H) になり、カウンタが 0000 に戻る。
@@ -222,7 +222,7 @@ wires:
 | 時間レンジ | 500 ms/div |
 | トリガ | CH1 の立ち上がり、1.8 V。トリガの点を左から 1 目盛に置く |
 | Measurements | Frequency・Duty |
-| カーソル | X1・X2 をクロックの続く 2 つの立ち下がりの直後に置く。ΔX がクロックの 1 周期 = Q1 の半周期 |
+| カーソル | X1・X2 をクロックの続く 2 つの立ち下がりの直後に置く。ΔX (Δ はデルタ) がクロックの 1 周期 = Q1 の半周期 |
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)

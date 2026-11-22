@@ -1,6 +1,6 @@
 * 7-11 電子負荷 (図1)。U1 = LM358 (5 V 単電源、AD3 の V+)、Q1 IRLZ44N、Rs 10 ohm、R2 1k、C1 10n (帰還の補償)、Rg 100
 * 被試験物 (DUT) は 5 V の電源と内部抵抗 rdut (既定 0.5 ohm と仮定)。設定は W1 の方形波 0.2 V / 1.0 V (500 Hz)
-* オペアンプは 4-11 と同じ汎用模型 (LM358 相当の仮定: GBW 1 MHz、SR 0.3 V/us、出力は V+ - 1.5 V まで)。IRLZ44N は VDMOS の模型 (仮定:
+* オペアンプは 4-11 と同じ汎用モデル (LM358 相当の仮定: GBW 1 MHz、SR 0.3 V/us、出力は V+ - 1.5 V まで)。IRLZ44N は VDMOS のモデル (仮定:
 * Vto 1.5 V、Ciss 約 1.7 nF)。実測ではない
 .subckt OPA inp inm out vp vn PARAMS: gbw=1Meg sr=0.3Meg hi=1.5 lo=0.1
 .param cc=1n

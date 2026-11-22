@@ -11,7 +11,7 @@ board: PF
 # 5-2 送信 — Raspberry Pi Pico 2 の PIO と抵抗だけでリンクパルスとフレームを送り、ルータにリンクさせる
 
 > [!WARNING]
-> **この工作 (5 章 ethernet-10base-t) は、まだ実機で測っていない。** 回路と数値は計算で、プログラムは PC の模型 (`npm run pico:test`) で動きを確かめただけ。ルータがリンクするか、PC に UDP が届くかは、組んで確かめてほしい。
+> **この工作 (5 章 ethernet-10base-t) は、まだ実機で測っていない。** 回路と数値は計算で、プログラムは PC のモデル (`npm run pico:test`) で動きを確かめただけ。ルータがリンクするか、PC に UDP が届くかは、組んで確かめてほしい。
 
 ブレッドボードでなくユニバーサル基板に組むのは、線の上の信号が 10 MHz (マンチェスターの変わり目は 50 ns) で、
 ブレッドボードの範囲 (3 MHz) を超えるため。ユニバーサル基板の範囲 (10 MHz 以下、短い配線) には収まる。
@@ -148,7 +148,7 @@ GPIO の H/L は Logic (3.3 V LVCMOS、125 MS/s)。10 MHz までなので両方�
 | --- | --- |
 | Scope ch1 | 1+ を R2 の先 (TX+)、1− を R1 の先 (TX−)。GND はつながない。500 mV/div、0 V を下から 1 目盛 |
 | Scope のトリガ | Normal、ch1 立ち上がり 0.8 V (リンクパルスにもプリアンブルにも掛かる) |
-| Scope の時間軸 | リンクパルス 100 ns/div (図5)、プリアンブル 100 ns/div (図6)、1 フレーム 10 µs/div |
+| Scope の時間軸 | リンクパルス 100 ns/div (図5)、プリアンブル 100 ns/div (図6)、1 フレーム 10 µs/div (マイクロ秒) |
 | Logic | DIO1 = GP17 (TX+)、DIO0 = GP16 (TX−)、GND = ピン 23。125 MS/s (8 ns) |
 | Logic のトリガ | DIO1 立ち上がり。リンクパルスは 16 ms ごと、フレームは 1 s ごとに来る |
 
@@ -169,7 +169,7 @@ trigger: TXP rising at 300ns
 
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/02-tx-link-pulse-1.svg)
 
-図3 の X1 (350 ns) はパルスの中、X2 (450 ns) はパルスが終わった後で、ΔX = 100 ns がパルスの幅と同じ。
+図3 の X1 (350 ns) はパルスの中、X2 (450 ns) はパルスが終わった後で、ΔX (Δ はデルタ) = 100 ns がパルスの幅と同じ。
 125 MS/s なら 100 ns は 12 標本で、幅は 8 ns 刻みで読める。
 
 ```logic

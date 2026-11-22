@@ -18,7 +18,7 @@ board: BB
 
 | 式 | 意味 |
 | --- | --- |
-| f0 = 1 / (2π√(LC)) | 共振周波数。X_L = X_C になる周波数 |
+| f0 = 1 / (2π√(LC) (π はパイ)) | 共振周波数。X_L = X_C になる周波数 |
 | Z_min = R | 共振時のインピーダンスは R だけ (リアクタンスが打ち消し合う) |
 | I_max = V / R | 共振時の電流は最大で、抵抗だけで決まる |
 
@@ -97,7 +97,7 @@ measure: [vmax, freq]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/05-series-resonance.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 AD の CH1 は R1 の両端を差動で挟む (1− が 10 列)。汎用オシロのグランドクリップは大地につながって
 いるので、10 列には当てられない ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)、
@@ -128,7 +128,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/05-series-resonance-2.svg)
 
 - W1 は FG の OUT (High-Z)。振幅 1 V は Vpp で入れる機種なら 2 Vpp。CH1 の先端は R1 の上
-  (CH1 ÷ 150 Ω が電流で、表と同じ読み方)、CH2 の先端は FG の出力、グランドクリップは 2 本とも GND。
+  (CH1 ÷ 150 Ω (オーム) が電流で、表と同じ読み方)、CH2 の先端は FG の出力、グランドクリップは 2 本とも GND。
   L1 + C1 の電圧は Math の CH2 − CH1
 - ブレッドボードは図2 から、R1 を 5〜10 列から抜いて FG の芯を 10 列へ挿す。20 列から GND のレールへの
   黒い線を外し、R1 を 20〜25 列 (d20–d25) に挿して、25 列から GND のレールへ黒い線を渡す。

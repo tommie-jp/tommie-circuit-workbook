@@ -1,7 +1,7 @@
-// tb_td4_74.v  IC の模型 (td4_74) と TD4.v (5-8) を同じプログラムで並べて走らせる
-//  1. 遅れ 0 の模型と TD4.v を、定義のある 12 命令だけの乱数のプログラムで比べる (全部一致するはず)
+// tb_td4_74.v  IC のモデル (td4_74) と TD4.v (5-8) を同じプログラムで並べて走らせる
+//  1. 遅れ 0 のモデルと TD4.v を、定義のある 12 命令だけの乱数のプログラムで比べる (全部一致するはず)
 //  2. 定義の無い 4 命令 (1000・1010・1100・1101) を混ぜて、違いが出るかを数える (出るはず)
-//  3. 遅れを入れた模型を、クロックの周期を縮めながら比べ、合う最短の周期を探す
+//  3. 遅れを入れたモデルを、クロックの周期を縮めながら比べ、合う最短の周期を探す
 // iverilog -g2012 で回す (遅れの # を使うので Verilator ではなく iverilog)
 `timescale 1ns/1ps
 module tb_td4_74;
@@ -74,7 +74,7 @@ module tb_td4_74;
         end
     endtask
 
-    // which: 0 = 遅れ 0 の模型、1 = 遅れ入り、2 = 遅れ入り + ROM の RC、3 = td4_xrom。不一致のクロック数を返す
+    // which: 0 = 遅れ 0 のモデル、1 = 遅れ入り、2 = 遅れ入り + ROM の RC、3 = td4_xrom。不一致のクロック数を返す
     task run_prog(input integer which, input integer cycles, output integer nbad);
         integer c, rnd;
         reg [16:0] sr, sd;
@@ -124,7 +124,7 @@ module tb_td4_74;
         defined[8] = 4'h9; defined[9] = 4'hB; defined[10] = 4'hE; defined[11] = 4'hF;
         ng = 0;
 
-        // ---- 1. 定義のある 12 命令だけ: 遅れ 0 の模型と TD4.v
+        // ---- 1. 定義のある 12 命令だけ: 遅れ 0 のモデルと TD4.v
         period = 1000.0;
         seed = 1;
         total_bad = 0;
@@ -174,7 +174,7 @@ module tb_td4_74;
                      demo_i + 1, out_r, pc_r, out_z, pc_z);
         end
 
-        // ---- 3. 遅れを入れた模型: 合う最短の周期 (300 ns から 1 ns ずつ縮める)
+        // ---- 3. 遅れを入れたモデル: 合う最短の周期 (300 ns から 1 ns ずつ縮める)
         min_t = 0;
         for (k = 300; k >= 100; k = k - 1) begin
             try_period(1, k, ok);

@@ -36,7 +36,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/04-phase-and-3db.svg)
 
-f<sub>c</sub> = 1 / (2π × 2.2 kΩ × 47 nF) ≈ **1.539 kHz**。
+f<sub>c</sub> = 1 / (2π (π はパイ) × 2.2 kΩ (キロオーム) × 47 nF) ≈ **1.539 kHz**。
 
 ## 実体配線図
 
@@ -85,7 +85,7 @@ measure: [vpp]
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/04-phase-and-3db.svg)
 
 図3 は −3 dB 点の 1 点をオシロの時間波形で見た画面 (計算値)。CH2 の Vpp は 1.41 V (入力 2.00 V の 0.71 倍 = −3.01 dB)。
-カーソルの間 81 µs は 1 周期 650 µs の 1/8 = 45° の遅れで、利得の −3 dB と位相の −45° が同じ周波数で起きている。
+カーソルの間 81 µs (マイクロ秒) は 1 周期 650 µs の 1/8 = 45° の遅れで、利得の −3 dB と位相の −45° が同じ周波数で起きている。
 
 ## 見るべき値
 

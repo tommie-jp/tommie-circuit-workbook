@@ -1,7 +1,7 @@
-// ring_model.v  リングオシレータの「模型」。インバータ 1 段に tpd だけの遅れを # で与える (実物の遅れではない)
+// ring_model.v  リングオシレータの「モデル」。インバータ 1 段に tpd だけの遅れを # で与える (実物の遅れではない)
 module ring_model #(
     parameter N = 5,
-    parameter real TPD = 0.5     // 1 段の遅れ (ns)。模型のために決めた値
+    parameter real TPD = 0.5     // 1 段の遅れ (ns)。モデルのために決めた値
 ) (
     input  wire en,
     output wire y

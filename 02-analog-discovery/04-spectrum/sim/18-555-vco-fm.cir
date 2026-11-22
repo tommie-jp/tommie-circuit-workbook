@@ -1,5 +1,5 @@
 * 4-18 555 の VCO の 5 番に W1 = 3.0 V + 振幅 20 mV・20 Hz の正弦を入れ、出力の FM の側波帯を見る (位相雑音のまね)
-* NE555 は 01-circuits/03-oscillators/sim/13-555-vco.cir と同じ動作の模型 (仮定。実測ではない)
+* NE555 は 01-circuits/03-oscillators/sim/13-555-vco.cir と同じ動作のモデル (仮定。実測ではない)
 .subckt NE555B GND TRIG OUT RESET CONT THR DIS VCC
 R1 VCC CONT 5k
 R2 CONT NA 5k

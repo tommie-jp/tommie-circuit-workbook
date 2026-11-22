@@ -338,7 +338,7 @@ trigger: CLK rising at 0s
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/04-sequence-detector.svg)
 
 - X1 (4.5 ms) は 4 ビット目 (`1011` の最後の `1`) を入れたクロック。`MEALY` が 1 で、ムーアの状態は S3 (3)。`MOORE` はまだ 0
-- X2 (5.5 ms) は 1 クロック後。ムーアが S4 (4) に入って `MOORE` が 1 になった。ΔX = 1 ms (= 1 クロック)
+- X2 (5.5 ms) は 1 クロック後。ムーアが S4 (4) に入って `MOORE` が 1 になった。ΔX (Δ はデルタ) = 1 ms (= 1 クロック)
 - 7 ms は 2 回目で、1 回目の最後の `1` (4 ms) を頭に使っている。ムーアは 5 ms の S4 から `0` で S2 (6 ms)、`1` で S3 (7 ms)、`1` で S4 (8 ms) と進む。
   ミーリーは 7 ms の S3 で `1` を見て、その場で 1 になる
 

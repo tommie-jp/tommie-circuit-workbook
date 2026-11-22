@@ -286,7 +286,7 @@ soft-fpga (`f979b96`) の 06-8080 を Verilator 5.042 で PC にビルドし、C
 - CONOUT の番地 F29A (OUT の opcode は F29B) は PC とブラウザで同じ。BIOS の名乗りの文字列は PC 用 (`… Linux`) とブラウザ用 (`… WASM`) で 1 文字違うが (`sw/cpm/Makefile` の `SIGNON_LINUX` と `SIGNON_WASM`)、`bios.asm` はこの文字列を BIOS の末尾に置いているので、前にあるルーチンの番地は版で変わらない
 - 名乗りが BOOT の直後にあった以前の BIOS (ブラウザの Ver.1.0.0 まで) では、OUT の opcode が PC で F2E8、ブラウザで F2E7 と 1 ずれていた。ブラウザの画面でこの番地を見たら、その版で止めている (ブラウザの再読み込みで 1.0.1 になる)
 - `step()` の数は BIOS の DIR_BUF の番地で数百だけ変わる。BDOS が「DIR_BUF + 項目の位置」を作るとき (`ADD L` → `RNC` → `INR H`)、下位バイトの桁上がりが起きるかが番地で決まるため。名乗りを末尾へ移す前の BIOS (DIR_BUF = F3BE) では 625,409 だった
-- 8080 を 2 MHz で動かしたとすると、1 T は 0.5 µs、OUT 01h は 5 µs (計算値)。soft-fpga の速さは 3-16 で測る
+- 8080 を 2 MHz で動かしたとすると、1 T は 0.5 µs (マイクロ秒)、OUT 01h は 5 µs (計算値)。soft-fpga の速さは 3-16 で測る
 
 ## シミュレーションでの確かめ (対象外を含む)
 

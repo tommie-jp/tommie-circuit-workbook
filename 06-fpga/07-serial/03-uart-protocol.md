@@ -310,7 +310,7 @@ trigger: TXD falling at 0s
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/03-uart-protocol.svg)
 
 - 上の読み下しは ASCII、下は 16 進。`C` = 0x43、`N` = 0x4E、…、CR = 0x0D、LF = 0x0A
-- X1 (104 µs) と X2 (2.210 ms) は、1 字目と 2 字目のスタートビットの真ん中。ΔX = 2.106 ms が 1 字の間隔で、1/ΔX = 474.8 Hz は 1 秒に送れる字の数 (474.8 字/s)
+- X1 (104 µs) と X2 (2.210 ms) は、1 字目と 2 字目のスタートビットの真ん中。ΔX (Δ はデルタ) = 2.106 ms が 1 字の間隔で、1/ΔX = 474.8 Hz は 1 秒に送れる字の数 (474.8 字/s)
 - 1 字の間隔 2.106 ms は、10 ビット (2.080 ms) に字と字のすき間 26 µs (2 クロック) を足した長さ (7-1)
 - Protocol の字の並びと、この読み下しの並びが同じなら、Protocol の設定 (Baud・8N1・RX の DIO) が合っている
 

@@ -1,5 +1,5 @@
 * 2-17 非反転のシュミットトリガ (図1)。W1 = 三角波 100 Hz・振幅 1.5 V、R1 10k (入力)、R2 47k (正帰還)、- 入力は GND、電源 +-5 V
-* LM358 は 4-8 と同じ 1 極の汎用模型 (仮定。実測ではない)。出力 High = V+ - 1.5 V、Low は軽い負荷なので V- + 0.02 V (データシートの VOL の最大 20 mV) と仮定
+* LM358 は 4-8 と同じ 1 極の汎用モデル (仮定。実測ではない)。出力 High = V+ - 1.5 V、Low は軽い負荷なので V- + 0.02 V (データシートの VOL の最大 20 mV) と仮定
 .subckt OPA inp inm out vp vn PARAMS: gbw=1Meg sr=0.3Meg hi=1.5 lo=0.02
 .param cc=1n
 .param gm={6.2832*gbw*cc}

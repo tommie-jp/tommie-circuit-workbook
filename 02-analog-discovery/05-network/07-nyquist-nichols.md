@@ -11,13 +11,13 @@ board: BB
 # 5-7 Nyquist / Nichols 表示
 
 Network の掃引結果は Bode 線図 (周波数を横軸に利得と位相) だけでなく、
-**Nyquist** (複素平面に H(jω) の軌跡)・**Nichols** (位相を横軸、利得を縦軸) でも
+**Nyquist** (複素平面に H(jω (ω はオメガ)) の軌跡)・**Nichols** (位相を横軸、利得を縦軸) でも
 表示できる。5-1 と同じ RC ローパスを掃引し、同じデータが 3 つの見方でどう
 並ぶかを見比べる。
 
 ## 回路図
 
-5-1 と同じ回路 (R1 = 1 kΩ、C1 = 100 nF)。
+5-1 と同じ回路 (R1 = 1 kΩ (キロオーム)、C1 = 100 nF)。
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -37,7 +37,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/07-nyquist-nichols.svg)
 
-f<sub>c</sub> = 1 / (2πRC) ≈ 1.59 kHz (5-1 と同じ)。
+f<sub>c</sub> = 1 / (2πRC (π はパイ)) ≈ 1.59 kHz (5-1 と同じ)。
 
 ## 実体配線図
 
@@ -79,7 +79,7 @@ Nyquist・Nichols とも、掃引そのものは Bode と同じ (Start/Stop/Step
 
 掃引の途中の 1 点、f<sub>c</sub> (1.59 kHz) をオシロの時間波形で見たのが図3。Nyquist では (0.5, −0.5)、
 Nichols では (−45°, −3.01 dB) の点にあたる。CH2 (C1 の電圧) は CH1 の 1/√2 倍 (Vpp 1.41 V、入力は 2.00 V) で、
-山が 1/8 周期 (629 µs ÷ 8 ≈ 79 µs) 遅れる。
+山が 1/8 周期 (629 µs (マイクロ秒) ÷ 8 ≈ 79 µs) 遅れる。
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)

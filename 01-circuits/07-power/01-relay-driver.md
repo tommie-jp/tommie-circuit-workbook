@@ -56,7 +56,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/01-relay-driver.svg)
 
-- IN (GPIO など) が H (High、ここでは 5 V) になると、R1 (1 kΩ) を通してベース電流が流れる。
+- IN (GPIO など) が H (High、ここでは 5 V) になると、R1 (1 kΩ (キロオーム)) を通してベース電流が流れる。
   Q1 が飽和して (2-1 で見た、完全に ON の状態) コイル (K1 の A1-A2) に電流が流れ、リレーが接点を引き寄せる
 - D1 はコイルと並列に、電源側がカソードになる向きに入れる。コイルに電流が流れている間は
   逆向きの電圧しか掛からず、電流は流れない。Q1 が切れた瞬間だけコイルの

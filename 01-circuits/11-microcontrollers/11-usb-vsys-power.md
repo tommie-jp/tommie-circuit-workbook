@@ -175,7 +175,7 @@ while True:
 
 ## LTspice での確かめ
 
-`sim/11-usb-vsys-power.cir` で、D1 と D<sub>EXT</sub> の OR を解いた。どちらのダイオードも 1N5819 の模型 (D1 の品番は仮定)、
+`sim/11-usb-vsys-power.cir` で、D1 と D<sub>EXT</sub> の OR を解いた。どちらのダイオードも 1N5819 のモデル (D1 の品番は仮定)、
 Pico 2 の消費は VSYS から 25 mA の定電流 (仮定) で表した。実測ではない。
 
 | 項目 | 本文の数字 | LTspice | 判定 |

@@ -1,6 +1,6 @@
-// tb_ring_model.v  遅れを # で入れた模型。段数を 3・5・7・9 にして、周期が 2 × 段数 × 遅れ になるかを見る
+// tb_ring_model.v  遅れを # で入れたモデル。段数を 3・5・7・9 にして、周期が 2 × 段数 × 遅れ になるかを見る
 module tb_ring_model;
-    localparam real TPD = 0.5;    // 1 段の遅れ (ns)。模型のために決めた値で、実物の値ではない
+    localparam real TPD = 0.5;    // 1 段の遅れ (ns)。モデルのために決めた値で、実物の値ではない
 
     reg  en = 0;
     wire y3, y5, y7, y9;

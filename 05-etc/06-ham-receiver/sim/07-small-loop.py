@@ -88,7 +88,7 @@ def main():
     print(f"50 Ω に要る M = {m_need * 1e9:.1f} nH")
     print(f"M (内側に寄せ、線の間隔 {GAP * 1e3:.0f} mm) = {m * 1e9:.1f} nH (k = {k:.3f}), 中心に置くと {m_center * 1e9:.1f} nH")
     print(f"共振での実部 (ωM)²/R = {(w0 * m) ** 2 / r_total:.1f} Ω")
-    print(f"vna の模型: series L {(l2 - m) * 1e9:.0f}n / shunt L {m * 1e9:.0f}n / shunt C esr {r_total:.2f} esl {(l1 - m) * 1e9:.0f}n")
+    print(f"vna のモデル: series L {(l2 - m) * 1e9:.0f}n / shunt L {m * 1e9:.0f}n / shunt C esr {r_total:.2f} esl {(l1 - m) * 1e9:.0f}n")
 
     c_tune = 1 / (w0 ** 2 * l1)
 

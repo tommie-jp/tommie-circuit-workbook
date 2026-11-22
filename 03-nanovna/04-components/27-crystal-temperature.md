@@ -17,13 +17,15 @@ device: H4
 VNA で読む。治具ごと温める方法や、温度を変えながら掃引を記録する方法もあるが、この題は
 抵抗 1 本で水晶だけを温める簡単な形にする。
 
-この題で使う模型は次のとおり (目安)。
+この題で使うモデルは次のとおり (目安)。
 
 | 量 | 値 | 根拠 |
 | --- | --- | --- |
-| 等価回路 (25 °C) | Lm 21.1 mH・Cm 12 fF・Rm 25 Ω・Co 4 pF | 4-6 と同じ。fs = 10.002033 MHz |
-| 温度特性 | Δf / f = −0.25 ppm/°C × (T − 25) + 1.0 × 10⁻⁴ ppm/°C³ × (T − 25)³ | AT カットの形 (3 次の係数は AT カットの代表値、1 次の係数は切り出しの角度で決まるので仮定) |
-| 55 °C の fs | 10.002033 MHz × (1 − 4.80 ppm) = 10.001985 MHz | 48 Hz 下がる。模型では Lm を 21.100203 mH にして表す |
+| 等価回路 (25 °C) | Lm 21.1 mH・Cm 12 fF・Rm 25 Ω (オーム)・Co 4 pF | 4-6 と同じ。fs = 10.002033 MHz |
+| 温度特性 | Δf (Δ はデルタ) / f = −0.25 ppm/°C × (T − 25) + 1.0 × 10⁻⁴ ppm/°C³ × (T − 25)³ | AT カットの形 (3 次の係数は AT カットの代表値、1 次の係数は切り出しの角度で決まるので仮定) |
+| 55 °C の fs | 10.002033 MHz × (1 − 4.80 ppm) = 10.001985 MHz | 48 Hz 下がる。モデルでは Lm を 21.100203 mH にして表す |
+
+S パラメータを見る題なので、AD3 とオシロの図は使わない (vna の図にする)。
 
 ## 回路図
 
@@ -139,7 +141,7 @@ markers:
 
 ![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/27-crystal-temperature-1.svg)
 
-**55 °C** — 同じ掃引とマーカー。Lm だけを 21.100203 mH に替えた模型。
+**55 °C** — 同じ掃引とマーカー。Lm だけを 21.100203 mH に替えたモデル。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -158,15 +160,15 @@ markers:
 
 ![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/27-crystal-temperature-2.svg)
 
-**周波数と温度の関係** (模型の式)。
+**周波数と温度の関係** (モデルの式)。
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
-title: 図5 AT カットの周波数温度特性 (模型) — 25 °C と 55 °C の差は −4.8 ppm
+title: 図5 AT カットの周波数温度特性 (モデル) — 25 °C と 55 °C の差は −4.8 ppm
 x: 温度 °C -10..70
 y: 周波数のずれ ppm
 lines:
-  模型 ppm: -0.25*(x-25) + 0.0001*(x-25)^3
+  モデル ppm: -0.25*(x-25) + 0.0001*(x-25)^3
 notes:
   - mark 0
   - mark 25
@@ -205,8 +207,8 @@ notes:
 
 ## LTspice での確かめ
 
-`sim/27-crystal-temperature.cir` で、図3 と図4 の `dut:` の模型を LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、
-S21 = 2·V(out) / Vs)。図5 の曲線は式の算術で確かめた (LTspice には温度の模型を入れていない)。理想の模型どうしの比べで、実測ではない。
+`sim/27-crystal-temperature.cir` で、図3 と図4 の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、
+S21 = 2·V(out) / Vs)。図5 の曲線は式の算術で確かめた (LTspice には温度のモデルを入れていない)。理想のモデルどうしの比べで、実測ではない。
 
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |

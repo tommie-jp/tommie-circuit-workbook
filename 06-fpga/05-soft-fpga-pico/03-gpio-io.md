@@ -311,7 +311,7 @@ trigger: GP17 falling at 5ms
 - IN と OUT はピンの電圧の並び (H = 1)。IN の 0b11 → 0b10 → 0b01 → 0b00 に対し、OUT は 0b00 → 0b01 → 0b10 → 0b11 と、ビットごとに逆になる
 - 図4 は、入力から出力までの遅れを 0 と置いて描いた (まだ測っていない)。40 µs (マイクロ秒、4 ms/div の 1 目盛の 1/100) より短い遅れは
   この画面では見分けられないので、次の表の手順で目盛を細かくして測る
-- カーソルは GP17 のビットの真ん中 (2.5 ms と 12.5 ms) に置いた。ΔX は 10 ms、1/ΔX は 100 Hz で、Patterns の DIO0 の周波数になる
+- カーソルは GP17 のビットの真ん中 (2.5 ms と 12.5 ms) に置いた。ΔX (Δ はデルタ) は 10 ms、1/ΔX は 100 Hz で、Patterns の DIO0 の周波数になる
 
 ## 見るべき値
 
@@ -352,7 +352,7 @@ DIP スイッチを手で切り替えると、切り替えの瞬間に H と L �
 | SW1 を ON (GP17 を L) で D1 が点く | 5 ms に GP17 を L にすると GP14 が H、15 ms に H に戻すと L | 合った |
 | SW2 を ON (GP16 を L) で D2 が点く | 10 ms に GP16 を L にすると GP15 が H、20 ms に H に戻すと L | 合った |
 | 両方 ON で両方点き、両方 OFF で両方消える | 10〜15 ms は GP14・GP15 とも H、何も与えない間とそれ以降は両方 L | 合った |
-| 入力から出力までの遅れ | 周期の模型の値しか出ない | 対象外 (実時間) |
+| 入力から出力までの遅れ | 周期のモデルの値しか出ない | 対象外 (実時間) |
 
 確かめられなかったもの。
 
@@ -365,6 +365,6 @@ DIP スイッチを手で切り替えると、切り替えの瞬間に H と L �
 [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4) の `verilator-TD4/main.cpp` に倣った。
 内蔵プルダウンの不具合は Raspberry Pi の
 [RP2350 Datasheet](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf) の付録 D.5.1 RP2350-E9
-(A2 版に出る。A3 版で直った、と付録 C にある。外付けにするなら 8.2 kΩ 以下のプルダウン、とある)。
+(A2 版に出る。A3 版で直った、と付録 C にある。外付けにするなら 8.2 kΩ (キロオーム) 以下のプルダウン、とある)。
 Pico 2 のピン番号は [Pico-2-Pinout.pdf](https://datasheets.raspberrypi.com/pico/Pico-2-Pinout.pdf)。AD3 の Patterns と Logic は 0-4 と
 02-analog-discovery の第 7 章。

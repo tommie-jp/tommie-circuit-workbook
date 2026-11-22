@@ -46,7 +46,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/02-center-span-rbw.svg)
 
-- W1 を 1 MHz・振幅 1 V<sub>p</sub> の正弦波にする。R1 (1 kΩ) を直列に入れて
+- W1 を 1 MHz・振幅 1 V<sub>p</sub> の正弦波にする。R1 (1 kΩ (キロオーム)) を直列に入れて
   50 Ω の tinySA 入力へ落とすと、Wavegen から見た負荷は 1 kΩ + 50 Ω ≈ 1.05 kΩ
   で、流れる電流は 1 V ÷ 1.05 kΩ ≈ 0.95 mA。**Wavegen の保証駆動電流 10 mA
   (README) に対して十分小さい**ので、これだけで安全に収まる。0-3 のような
@@ -127,7 +127,7 @@ wires:
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | tinySA に届く電圧 | 約 47.6 mV (ピーク) | 47.6 mV (−26.44 dB re 1 V) | 合う |
-| 電力 | 約 −16.4 dBm | V² / (2 × 50 Ω) = 22.7 µW = −16.4 dBm | 合う |
+| 電力 | 約 −16.4 dBm | V² / (2 × 50 Ω) = 22.7 µW (マイクロワット) = −16.4 dBm | 合う |
 | Wavegen の電流 | 約 0.95 mA | 0.95 mA | 合う |
 
 RBW を 1/10 にしたときのノイズフロア 10 log₁₀ 10 = 10 dB と、掃引時間が約 100 倍 (∝ 1/RBW²) は算術で合う。ノイズフロアの実際の値は計器の性質で、SPICE の対象外。

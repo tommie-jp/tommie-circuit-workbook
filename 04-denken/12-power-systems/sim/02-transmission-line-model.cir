@@ -1,4 +1,4 @@
-* 12-2 送電線の模型: W1 1 V (振幅)・1 kHz、Rline = 10 Ω、Lline = 10 mH、Rload = 100 Ω。S1 開 = L あり (a 系列)、S1 閉 = L なし (b 系列)。理想の計器
+* 12-2 送電線のモデル: W1 1 V (振幅)・1 kHz、Rline = 10 Ω、Lline = 10 mH、Rload = 100 Ω。S1 開 = L あり (a 系列)、S1 閉 = L なし (b 系列)。理想の計器
 V1 s 0 AC 1
 Ra s a1 10
 La a1 b1 10m

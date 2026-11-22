@@ -34,7 +34,7 @@ FPGA のクロックは水晶が決めるので、1 周期ごとの長さが揃�
 
 ## 測り方の限界
 
-Logic は 1 回の取り込みで 32 768 標本を持つ (5-5)。標本化 10 MHz で窓は 3.28 ms、刻みは 0.1 µs。
+Logic は 1 回の取り込みで 32 768 標本を持つ (5-5)。標本化 10 MHz で窓は 3.28 ms、刻みは 0.1 µs (マイクロ秒)。
 1000 周期は 1 回に入らないので、**何回か撮って足す** (計算値)。
 
 | 半周期 | クロックの周期 | 10 MHz で 1 回に入る周期 | 1000 周期に要る取り込み |
@@ -394,7 +394,7 @@ PC の確かめは手元の Verilator 5.042、`.uf2` と `arm-none-eabi-size` �
 ### エミュレータ (picoemu) での確かめ
 
 picoemu (版と手順は [5-2](02-counter-led.md#エミュレータ-picoemu-での確かめ)) に `clock510.uf2` を載せて動かし、入力は `-script` で与えた。
-確かめは `python3 sim/picoemu-check.py --picoemu ./picoemu --uf2 <.uf2 を集めたフォルダ> 5-10`。picoemu は機能の模型で、実時間は対象外。
+確かめは `python3 sim/picoemu-check.py --picoemu ./picoemu --uf2 <.uf2 を集めたフォルダ> 5-10`。picoemu は機能のモデルで、実時間は対象外。
 
 | 項目 | 本文の数字 | picoemu の結果 | 判定 |
 | --- | --- | --- | --- |

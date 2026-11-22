@@ -52,7 +52,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/07-transistor-switch.svg)
 
-- R_B (47 kΩ) がベース電流を決め、R_C (1 kΩ) が飽和のときのコレクタ電流を決める
+- R_B (47 kΩ (キロオーム)) がベース電流を決め、R_C (1 kΩ) が飽和のときのコレクタ電流を決める
 - V_CC は AD の Supplies (+5 V)。入力は AD の Wavegen (W1) で、0 V と 5 V を行き来させる
 - 出力はコレクタの電圧 (CH2)。入力が 5 V のとき 0.1 V 近く、0 V のとき 5 V になる (入力と逆)
 
@@ -98,7 +98,7 @@ wires:
 | Supplies | V+ = 5 V |
 | Wavegen (1 回目) | W1: Square、1 kHz、Amplitude 2.5 V、Offset 2.5 V (0 V〜5 V) |
 | Wavegen (2 回目) | W1: Triangle、10 Hz、Amplitude 2.5 V、Offset 2.5 V (0 V〜5 V) |
-| Scope | CH1 = 入力、CH2 = コレクタ。2 ch とも 1 V/div、0 V を下から 1 目盛。Time base 200 µs/div |
+| Scope | CH1 = 入力、CH2 = コレクタ。2 ch とも 1 V/div、0 V を下から 1 目盛。Time base 200 µs/div (マイクロ秒) |
 | Measure | CH2 の Maximum・Minimum |
 | XY (2 回目) | X = CH1、Y = CH2。入出力の線が出る |
 
@@ -118,7 +118,7 @@ measure: [vmax, vmin]
 0 V に落ちてから出力が上がるまでに数 µs の遅れ (蓄積時間) がある。Time base を 2 µs/div に
 縮めると見える。
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・

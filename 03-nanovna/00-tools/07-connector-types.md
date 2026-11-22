@@ -74,7 +74,7 @@ wires:
   - J1.2 -- 4,3
   - J2.2 -- 11,3
 notes:
-  - text 7.5,3 blue center: アダプタ 2 個の模型 (BNC の継ぎ目を 0.5 nH と仮定)
+  - text 7.5,3 blue center: アダプタ 2 個のモデル (BNC の継ぎ目を 0.5 nH と仮定)
   - text 11.6,2 blue left: CH1 へ
 ```
 
@@ -97,7 +97,7 @@ T1・T2 はアダプタの中の 50 Ω の線 (片側 25 mm、PTFE で VF 0.7)�
 | 測る物 | 図2: SMA→BNC と BNC→SMA のアダプタ 2 個 (50 Ω)。図3: SMA の線の途中に 75 Ω の線 3 cm。図4: SMA と RP-SMA を取り違えた継ぎ目 |
 | 表示 | S11 の Log Mag と S21 の Log Mag (図3 は S21 の代わりに S11 の SWR) |
 
-50 Ω の BNC を挟んだときの**見えるはずの画面** (仮定の模型)。
+50 Ω の BNC を挟んだときの**見えるはずの画面** (仮定のモデル)。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -148,7 +148,7 @@ markers:
 
 - 3 cm でも 1 GHz で S11 −10.2 dB (SWR 1.9)。この反射は Z0 が違うことから来るので、
   **ポート延長でも消えない**
-- 線が λ/4 (この長さなら 1.75 GHz、H4 の範囲の外) になると、50 Ω が 75² ÷ 50 = 112.5 Ω に見えて反射がいちばん大きい
+- 線が λ/4 (λ はラムダ、この長さなら 1.75 GHz、H4 の範囲の外) になると、50 Ω が 75² ÷ 50 = 112.5 Ω に見えて反射がいちばん大きい
 
 SMA の Thru のつもりで、片方に RP-SMA のアダプタが混ざっていたとき (中心がつながらず、
 0.1 pF ほどの容量だけでつながると**仮定**)。
@@ -183,7 +183,7 @@ expect:
 
 ## 見るべき値
 
-計算値 (仮定の模型)。
+計算値 (仮定のモデル)。
 
 | 周波数 | 図2 BNC 往復の S11 | 図3 75 Ω 3 cm の S11 / SWR | 75 Ω 3 cm の S21 (図に無い) | 図4 RP 取り違えの S21 |
 | --- | --- | --- | --- | --- |
@@ -197,7 +197,7 @@ S11 が大きく波打つ (図3。長いほど低い周波数から)。中心が
 
 ## LTspice での確かめ
 
-`sim/07-connector-types.cir` で、図2〜図4 の `dut:` の模型を LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、伝送線路は損失なしの T 素子、コイルの直列抵抗は 1 µΩ)。理想の模型どうしの比べで、実測ではない。
+`sim/07-connector-types.cir` で、図2〜図4 の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、伝送線路は損失なしの T 素子、コイルの直列抵抗は 1 µΩ (マイクロオーム))。理想のモデルどうしの比べで、実測ではない。
 
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
@@ -213,4 +213,4 @@ S11 が大きく波打つ (図3。長いほど低い周波数から)。中心が
 [SMA connector (Wikipedia)](https://en.wikipedia.org/wiki/SMA_connector)、
 [Hirose U.FL (Wikipedia)](https://en.wikipedia.org/wiki/Hirose_U.FL)、
 [BNC connector (Wikipedia)](https://en.wikipedia.org/wiki/BNC_connector)、
-[N connector (Wikipedia)](https://en.wikipedia.org/wiki/N_connector) による。アダプタの模型の値は仮定。
+[N connector (Wikipedia)](https://en.wikipedia.org/wiki/N_connector) による。アダプタのモデルの値は仮定。

@@ -76,7 +76,7 @@ wires:
 | 校正 | SOLT。ケーブルの先 (治具の SMA に挿す手前) で Open / Short / Load / Thru |
 | 表示 | S21 の Log Mag、S11 の Log Mag |
 
-治具だけを理想の模型 (0 Ω のスルー) で見たときの画面。
+治具だけを理想のモデル (0 Ω (オーム) のスルー) で見たときの画面。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)

@@ -345,3 +345,5 @@ PC の Verilator (5.042) と yosys (0.33) で実際に動かして得た値。
 自作。ワンホットの符号と「次にそのビットが 1 になる条件」を直接書く形は、ディジタル回路設計の一般的な作法である。
 グレイ符号は、2 進から 1 ビット右へ送って排他的論理和をとる定義による。
 Verilog は 6-4 の `seq_moore.v` を元にした。
+
+参考: [One-hot (Wikipedia)](https://en.wikipedia.org/wiki/One-hot)、[グレイコード (Wikipedia)](https://ja.wikipedia.org/wiki/グレイコード)

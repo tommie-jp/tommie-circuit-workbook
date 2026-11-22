@@ -11,7 +11,7 @@ board: BB
 # 5-1 RC の充電 — 時定数 τ = CR で 63 %
 
 AD の波形発生器 (Wavegen) で方形波を作り、抵抗とコンデンサの直列回路 (RC 回路)
-に加える。コンデンサの電圧は電源の電圧へ一気には届かず、**時定数 τ = CR** で
+に加える。コンデンサの電圧は電源の電圧へ一気には届かず、**時定数 τ (タウ) = CR** で
 決まる速さで近づく。1 τ 経った時点でちょうど 63 % まで来ていることを確かめる。
 
 ## この実験で確かめる式
@@ -44,7 +44,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/01-rc-charging.svg)
 
-- R1 (10 kΩ) と C1 (100 nF) で τ = CR = 1.0 ms
+- R1 (10 kΩ (キロオーム)) と C1 (100 nF) で τ = CR = 1.0 ms
 - 入力は AD の Wavegen (W1) の方形波。0 V と 2 V を行き来する
   (Amplitude 1 V、Offset 1 V)
 - 出力 (Vc、C1 の両端) を見ると、方形波の**角が取れた**波形になる
@@ -99,7 +99,7 @@ measure: [vmax, rise]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/01-rc-charging.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・

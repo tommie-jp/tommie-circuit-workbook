@@ -132,7 +132,7 @@ notes:
 ![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/05-script-basics.svg)
 
 Log ウィンドウに 3 行の表が出て、振幅を 2 倍にすると Vpp も 2 倍になる
-(負荷 1 kΩ が Wavegen の出力インピーダンスに対して十分大きいため)
+(負荷 1 kΩ (キロオーム) が Wavegen の出力インピーダンスに対して十分大きいため)
 ことを確かめる。11-1 でこのスクリプトを掃引・自動判定に広げる。
 
 ## LTspice での確かめ (対象外)

@@ -3,7 +3,7 @@
 
 `ifdef VERILATOR
 /* verilator lint_off DECLFILENAME */
-// シミュレータには Gowin の部品が無いので、同じ働きの模型を置く (合成の道具には読ませない)
+// シミュレータには Gowin の部品が無いので、同じ働きのモデルを置く (合成の道具には読ませない)
 module LUT1 #(parameter [1:0] INIT = 2'b00) (input wire I0, output wire F);
     assign F = INIT[I0];
 endmodule

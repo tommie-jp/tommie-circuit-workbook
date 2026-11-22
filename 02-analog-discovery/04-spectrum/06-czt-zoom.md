@@ -18,6 +18,8 @@ AD3 の Spectrum には **CZT (Chirp-Z Transform)** がある。ふつうの FFT
 なく**取り込んだ時間の長さ**で決まる。50 Hz しか離れていない 2 本の近接波を見て、
 CZT でビンを細かくしても 2 本には分かれないことを確かめる。
 
+信号は 5 MHz で 3 MHz を超えるが、波形発生器を Scope に直につなぐだけで回路は組まない (CZT という計器の機能を見る題)。
+
 ## 回路図
 
 ```circuit
@@ -37,7 +39,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/06-czt-zoom.svg)
 
-W1・W2 を 1 kΩ ずつで足し合わせ、CH1 (1 MΩ、ほとんど電流を取らない) で
+W1・W2 を 1 kΩ (キロオーム) ずつで足し合わせ、CH1 (1 MΩ、ほとんど電流を取らない) で
 読む。合成した電圧はほぼ (W1 + W2) ÷ 2 になるので、CH1 に現れる 2 本は
 Wavegen の半分の **0.25 V** ずつ (図 3・4 はこの値で描いた)。
 
@@ -122,7 +124,7 @@ markers: [5MHz]
 ![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/06-czt-zoom-2.svg)
 
 時間波形では、5 MHz と 5.00005 MHz の差 50 Hz は見えない。うなりの周期は 1 / 50 Hz = 20 ms で、
-図5 の 2 µs の窓の 1 万倍ある。窓の中では 2 本が同位相で重なり、振幅 0.25 V の 2 本の和 0.5 V (Vpp 1.00 V) の
+図5 の 2 µs (マイクロ秒) の窓の 1 万倍ある。窓の中では 2 本が同位相で重なり、振幅 0.25 V の 2 本の和 0.5 V (Vpp 1.00 V) の
 5 MHz 正弦波 1 本に見える (図は CH1 に映る和そのものを描いた)。
 
 ```scope

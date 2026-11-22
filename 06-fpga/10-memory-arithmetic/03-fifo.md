@@ -201,7 +201,7 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_fifo fif
 ./obj_dir/Vtb_fifo
 ```
 
-`fifo4x4.v` の lint は警告 0 件で通った (Verilator 5.042)。実行すると `PASS: 5 語が入れた順に出た` と出て、`$finish` は 140 µs だった。
+`fifo4x4.v` の lint は警告 0 件で通った (Verilator 5.042)。実行すると `PASS: 5 語が入れた順に出た` と出て、`$finish` は 140 µs (マイクロ秒) だった。
 
 ## シミュレーションの波形
 

@@ -44,7 +44,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/09-water-level-electrodes.svg)
 
-- RS は 2 本の電極間 (水や土) の抵抗で、図1 では値の変わる抵抗の記号で表した。R1 (固定 10 kΩ) との分圧の中点が、
+- RS は 2 本の電極間 (水や土) の抵抗で、図1 では値の変わる抵抗の記号で表した。R1 (固定 10 kΩ (キロオーム)) との分圧の中点が、
   Q1 のベースにつながる。電極間の抵抗が下がる (水分が増える) ほど、中点の電圧は
   +5 V に近づく。Q1 の V<sub>BE</sub> (約 0.7 V) を超えると ON になって、
   D1 が点く。8-1 の CdS と上下は逆だが、同じ考え方だ
@@ -148,3 +148,5 @@ wires:
 ## 出典
 
 自作。
+
+参考: [Level sensor (Wikipedia)](https://en.wikipedia.org/wiki/Level_sensor)

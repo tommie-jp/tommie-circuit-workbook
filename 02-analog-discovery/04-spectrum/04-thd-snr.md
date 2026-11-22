@@ -61,7 +61,7 @@ W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1�
 | Wavegen | W1: Sine、1000 Hz、Amplitude 1 V |
 | Spectrum | Source: Channel 1。**Start 0 Hz、Stop 20 kHz**。Window: Flat-top (信号がどのビンに乗っても振幅を正しく読むため、4-1・4-3)。Marker を THD・SNR モードにする |
 
-**定義**: THD = √(Σ 2 次以上の高調波の実効値²) ÷ 基本波の実効値。
+**定義**: THD = √(Σ (シグマ) 2 次以上の高調波の実効値²) ÷ 基本波の実効値。
 SNR = 基本波の実効値 ÷ (高調波を除いた雑音の実効値)、どちらも dB で表す。
 
 ```scope

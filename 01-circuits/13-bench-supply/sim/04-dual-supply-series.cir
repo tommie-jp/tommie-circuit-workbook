@@ -1,6 +1,6 @@
 * 13-4 2 ch を直列にして +-5 V (図1)。CH1 (5 V) の - と CH2 (5 V) の + をつないだ所が GND
 * 負荷は TL072 の反転増幅 (Rin 10k、Rf 20k、利得 -2)、入力は W1 の 1 kHz・1 Vpp
-* TL072 は 04-opamps の題と同じ汎用模型 (仮定: GBW 3 MHz、SR 13 V/us、出力は電源から 1.5 V 内側まで)。IC 自身の電流 2.8 mA (1 回路 1.4 mA x 2、データシートの典型の仮定) は電流源で足した
+* TL072 は 04-opamps の題と同じ汎用モデル (仮定: GBW 3 MHz、SR 13 V/us、出力は電源から 1.5 V 内側まで)。IC 自身の電流 2.8 mA (1 回路 1.4 mA x 2、データシートの典型の仮定) は電流源で足した
 .subckt OPA inp inm out vp vn PARAMS: gbw=1Meg sr=0.3Meg hi=1.5 lo=0.1
 .param cc=1n
 .param gm={6.2832*gbw*cc}

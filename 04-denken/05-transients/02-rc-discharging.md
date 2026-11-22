@@ -11,7 +11,7 @@ board: BB
 # 5-2 RC の放電 — τ で 37 %
 
 5-1 と同じ RC 直列回路で、今度は方形波が立ち下がったあとの**放電**を見る。
-コンデンサに溜まった電圧は一気には抜けず、時定数 τ = CR で決まる速さで
+コンデンサに溜まった電圧は一気には抜けず、時定数 τ (タウ) = CR で決まる速さで
 減っていく。1 τ 経った時点でちょうど 37 % が残っていることを確かめる。
 
 ## この実験で確かめる式
@@ -44,7 +44,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/02-rc-discharging.svg)
 
-- 回路は 5-1 と同じ (R1 = 10 kΩ、C1 = 100 nF、τ = 1.0 ms)。**方形波の立ち下がり**
+- 回路は 5-1 と同じ (R1 = 10 kΩ (キロオーム)、C1 = 100 nF、τ = 1.0 ms)。**方形波の立ち下がり**
   (2 V → 0 V) の直後を見る所だけが 5-1 と違う
 - Wavegen が 0 V に落ちると、コンデンサに溜まった電荷は R1 を通って抜けていく
 
@@ -97,9 +97,9 @@ measure: [vmax, vmin]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/02-rc-discharging.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
-発振器とプローブのつなぎ方は 5-1 の「オシロスコープと発振器」と同じ
+信号発生器とプローブのつなぎ方は 5-1 の「オシロスコープと信号発生器」と同じ
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。
 違うのはトリガを CH1 の**立ち下がり**にすることだけ。FG の 50 Ω で τ が

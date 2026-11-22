@@ -43,7 +43,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/14-simultaneous-instruments.svg)
 
 - W1 は 1 kHz、0〜2 V の方形波 (振幅 1 V・オフセット 1 V)
-- R1 (1 kΩ (キロオーム))・C1 (100 nF) の遮断周波数は 1 ÷ (2π × 1 kΩ × 100 nF) = 1.59 kHz、時定数 τ (タウ) = 0.1 ms
+- R1 (1 kΩ (キロオーム))・C1 (100 nF) の遮断周波数は 1 ÷ (2π (π はパイ) × 1 kΩ × 100 nF) = 1.59 kHz、時定数 τ (タウ) = 0.1 ms
 
 ## 実体配線図
 
@@ -76,7 +76,7 @@ wires:
 | 計器 | 設定 |
 | --- | --- |
 | Wavegen (W1) | 方形波、1 kHz、振幅 1 V、オフセット 1 V |
-| Scope | CH1・CH2 とも 500 mV/div、200 µs/div、トリガは CH1 の立ち上がり 1 V。Measurements に Average・Peak2Peak |
+| Scope | CH1・CH2 とも 500 mV/div、200 µs/div (マイクロ秒)、トリガは CH1 の立ち上がり 1 V。Measurements に Average・Peak2Peak |
 | Spectrum (手順 1 だけ) | CH2、0〜10 kHz、窓 Flat Top、単位 dBm |
 | Logger (手順 1 だけ) | CH2 の Average、1 秒に 1 点 |
 | Scope の FFT と記録 (手順 2) | Scope の表示に FFT を足し (View の追加。名前は目安)、Scope の Logging で CH2 の Average を 1 秒ごとにファイルへ |

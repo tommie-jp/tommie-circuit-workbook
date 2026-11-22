@@ -50,7 +50,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/15-sallen-key-q.svg)
 
-- R<sub>1</sub> = R<sub>2</sub> = 10 kΩ、C<sub>1</sub> = C<sub>2</sub> = 10 nF。f<sub>0</sub> = 1/(2πRC) = **1.59 kHz** で、K を変えても f<sub>0</sub> は動かない
+- R<sub>1</sub> = R<sub>2</sub> = 10 kΩ (キロオーム)、C<sub>1</sub> = C<sub>2</sub> = 10 nF。f<sub>0</sub> = 1/(2πRC (π はパイ)) = **1.59 kHz** で、K を変えても f<sub>0</sub> は動かない
 - 利得 K = 1 + R<sub>f</sub>/R<sub>g</sub>。R<sub>g</sub> = 10 kΩ のまま、R<sub>f</sub> を 0 Ω (ジャンパ)・5.6 kΩ・10 kΩ・15 kΩ と差し替える (図は 10 kΩ)
 - C<sub>1</sub> は出力から前段の節点へ戻す正帰還。K が大きいほど f<sub>0</sub> の付近で戻りが強くなり、Q が上がる。
   **K = 3 (R<sub>f</sub> = 20 kΩ) で Q は無限大になり、発振する。** R<sub>f</sub> に 20 kΩ 以上は挿さない
@@ -180,7 +180,7 @@ notes:
 ## LTspice での確かめ
 
 `sim/15-sallen-key-q.cir` で図1 を AC 解析し、R<sub>f</sub> を 0.001 Ω・5.6 kΩ・10 kΩ・15 kΩ に振った。
-オペアンプは 5-6 と同じ 1 次の模型 (DC 利得 100 dB、GBW 1 MHz。LM358 の代表値からの仮定で、実測ではない)。
+オペアンプは 5-6 と同じ 1 次のモデル (DC 利得 100 dB、GBW 1 MHz。LM358 の代表値からの仮定で、実測ではない)。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

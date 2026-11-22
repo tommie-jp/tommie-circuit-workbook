@@ -277,7 +277,7 @@ trigger: q3 rising at 0s
 
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/07-speed-soft-vs-fpga.svg)
 
-カーソルは `q3` の H の真ん中に、1 周期あけて置いた。ΔX が `q3` の 1 周期 (16 クロック) で、1/ΔX を 16 倍するとクロックの周波数になる。
+カーソルは `q3` の H の真ん中に、1 周期あけて置いた。ΔX (Δ はデルタ) が `q3` の 1 周期 (16 クロック) で、1/ΔX を 16 倍するとクロックの周波数になる。
 `q4` は `q3` が下がる所で変わる (Verilator の結果と同じ)。
 
 ## 比べる

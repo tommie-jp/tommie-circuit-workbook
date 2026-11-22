@@ -202,6 +202,7 @@ J<sub>3</sub> = 0.073), and subtracting 20 log<sub>10</sub>|J<sub>n</sub>| from 
 # Spectrum analyzer screen (tommie-fence spectrum fence)
 title: Fig. 3 1kHz sidebands of the carrier (estimate)
 device: tinysa-ultra
+unit: dBm
 center: 80MHz
 span: 10kHz
 points: 450

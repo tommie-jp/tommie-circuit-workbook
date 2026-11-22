@@ -53,8 +53,8 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/16-smps-noise-spectrum.svg)
 
-- 12 V の AC アダプタを M1 の IN+・IN− へ。M1 は出力をトリマで 5 V に合わせておく (5-6 と同じ)。Rload 100 Ω で 50 mA を流す (0.25 W なので 1/2 W の抵抗)
-- 5 V の直流を Cb (1 µF。µ はマイクロ) で切って CH1 へ入れる。CH1 の入力 1 MΩ との高域通過の折れ点は 1 / (2π × 1 µF × 1 MΩ) = 0.16 Hz で、
+- 12 V の AC アダプタを M1 の IN+・IN− へ。M1 は出力をトリマで 5 V に合わせておく (5-6 と同じ)。Rload 100 Ω (オーム) で 50 mA を流す (0.25 W なので 1/2 W の抵抗)
+- 5 V の直流を Cb (1 µF。µ はマイクロ) で切って CH1 へ入れる。CH1 の入力 1 MΩ との高域通過の折れ点は 1 / (2π (π はパイ) × 1 µF × 1 MΩ) = 0.16 Hz で、
   150 kHz のノイズはそのまま通る。直流を切るので、Scope は細かい目盛 (±2.5 V 側) のまま使える
 - AD3 の Supplies は 12 V を出せないので、電源は AC アダプタ。AD3 は Scope だけに使う
 

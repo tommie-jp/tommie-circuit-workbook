@@ -1,6 +1,6 @@
-// 11-1 の試験台。部品に分けた td4_core を、2 つの模型と 5-8 の TD4.v に突き合わせる。
-//  1. 命令表の模型: 5-8 の表の 12 命令だけで作った乱数のプログラム
-//  2. ビットの決めの模型: 上 2 ビットが書く先、次の 2 ビットが足す元。256 通りのオペコード全部
+// 11-1 の試験台。部品に分けた td4_core を、2 つのモデルと 5-8 の TD4.v に突き合わせる。
+//  1. 命令表のモデル: 5-8 の表の 12 命令だけで作った乱数のプログラム
+//  2. ビットの決めのモデル: 上 2 ビットが書く先、次の 2 ビットが足す元。256 通りのオペコード全部
 //  3. 5-8 の TD4.v (プログラム A) と、同じ ROM を外から与えた td4_core を並べて回す
 // どれも 1 クロックごとに PC・A・B・OUT・キャリーを比べ、食い違いを数える。
 #include <cstdio>
@@ -11,7 +11,7 @@
 
 struct State { unsigned pc = 0, a = 0, b = 0, out = 0, c = 0; };  // c は正論理 (1 で桁上げ)
 
-// 1. 命令表の模型 (5-8 の表をそのまま書いた)
+// 1. 命令表のモデル (5-8 の表をそのまま書いた)
 static State step_table(State s, uint8_t code, unsigned in) {
     const unsigned op = code >> 4, im = code & 15u;
     unsigned r = 0;
@@ -36,7 +36,7 @@ static State step_table(State s, uint8_t code, unsigned in) {
     return n;
 }
 
-// 2. ビットの決めの模型 (上 2 ビット = 書く先、次の 2 ビット = 足す元。書く先が PC なら足す元は 0)
+// 2. ビットの決めのモデル (上 2 ビット = 書く先、次の 2 ビット = 足す元。書く先が PC なら足す元は 0)
 static State step_fields(State s, uint8_t code, unsigned in) {
     const unsigned dst = code >> 6, src = (code >> 4) & 3u, im = code & 15u;
     const unsigned x = (dst == 3) ? 0 : (src == 0 ? s.a : src == 1 ? s.b : src == 2 ? in : 0);
@@ -104,12 +104,12 @@ int main() {
 
     const int P = 2000, C = 200;
     const long bad1 = run_random(core, rng, step_table, true, P, C);
-    printf("%s 命令表の模型 (12 命令の乱数のプログラム %d 本 x %d クロック): 食い違い %ld\n",
+    printf("%s 命令表のモデル (12 命令の乱数のプログラム %d 本 x %d クロック): 食い違い %ld\n",
            bad1 ? "FAIL" : "PASS", P, C, bad1);
     fails += bad1 != 0;
 
     const long bad2 = run_random(core, rng, step_fields, false, P, C);
-    printf("%s ビットの決めの模型 (256 通りの乱数のプログラム %d 本 x %d クロック): 食い違い %ld\n",
+    printf("%s ビットの決めのモデル (256 通りの乱数のプログラム %d 本 x %d クロック): 食い違い %ld\n",
            bad2 ? "FAIL" : "PASS", P, C, bad2);
     fails += bad2 != 0;
 

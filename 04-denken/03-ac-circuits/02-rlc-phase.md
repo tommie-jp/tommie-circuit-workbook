@@ -47,7 +47,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/02-rlc-phase-1.svg)
 
-- CH1 が DUT (R1 の位置) の両端の電圧、CH2 が Rs (シャント、10 Ω) の両端
+- CH1 が DUT (R1 の位置) の両端の電圧、CH2 が Rs (シャント、10 Ω (オーム)) の両端
   = 電流に比例した電圧。**CH1 と CH2 の位相差が DUT の位相差そのもの**
   (Rs は十分小さいので、電流の位相をほぼそのまま伝える)
 - R1 の場所を、抵抗 (1 kΩ) → コイル (100 mH) → コンデンサ (100 nF) の順に
@@ -114,7 +114,7 @@ measure: [vmax, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/02-rlc-phase-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 AD の CH2 は Rs の両端を差動で挟むが、汎用オシロのグランドクリップは大地につながっていて挟めない
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)、

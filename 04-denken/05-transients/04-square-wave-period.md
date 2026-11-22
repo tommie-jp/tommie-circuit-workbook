@@ -11,7 +11,7 @@ board: BB
 # 5-4 方形波で繰り返し見る — 時定数と周期の比
 
 5-1・5-2 と同じ RC 直列回路に、周波数を変えた方形波を加える。方形波の半周期が
-時定数 τ より十分長ければ、コンデンサは毎回満充電・完全放電してから次の段に移る。
+時定数 τ (タウ) より十分長ければ、コンデンサは毎回満充電・完全放電してから次の段に移る。
 半周期が τ と同じくらいになると途中で折り返し、τ よりずっと短いと**平均値 (1 V) の
 まわりを小さく揺れる三角波**になる。形を決めるのは**半周期と τ の比**だけである。
 
@@ -46,7 +46,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/04-square-wave-period.svg)
 
-- 回路と部品は 5-1 と同じ (R1 = 10 kΩ、C1 = 100 nF、τ = 1.0 ms)
+- 回路と部品は 5-1 と同じ (R1 = 10 kΩ (キロオーム)、C1 = 100 nF、τ = 1.0 ms)
 - 変えるのは Wavegen の周波数だけ。100 Hz・500 Hz・5 kHz の 3 通りで、
   半周期 T_h はそれぞれ 5 ms (5 τ)・1 ms (1 τ)・0.1 ms (0.1 τ)
 
@@ -85,7 +85,7 @@ wires:
 | 計器 | 設定 |
 | --- | --- |
 | Wavegen | W1: Square、Amplitude 1 V、Offset 1 V (0 V〜2 V)。周波数を 100 Hz → 500 Hz → 5 kHz と変える |
-| Scope | CH1 = 入力、CH2 = 出力。2 ch とも 500 mV/div、0 V を下から 1 目盛。Time base は 2〜2.5 周期ぶん (2 ms/div・500 µs/div・50 µs/div)。Trigger は CH1 の立ち上がり |
+| Scope | CH1 = 入力、CH2 = 出力。2 ch とも 500 mV/div、0 V を下から 1 目盛。Time base は 2〜2.5 周期ぶん (2 ms/div・500 µs/div (マイクロ秒)・50 µs/div)。Trigger は CH1 の立ち上がり |
 | Measure | CH2 の Maximum・Minimum・Peak2Peak |
 
 3 枚とも CH1 と CH2 を同じ尺度で描き、周期に合わせて Time base だけを変えた。
@@ -130,7 +130,7 @@ measure: [vmax, vmin, vpp]
 図5 の CH2 の揺れ (0.1 V) は 500 mV/div では 0.2 目盛しかない。形を見るときは
 CH2 だけを 20 mV/div にし、Offset (Position) を −1 V にして 1 V を画面の中央へ寄せる。
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・

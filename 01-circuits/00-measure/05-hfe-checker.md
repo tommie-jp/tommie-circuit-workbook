@@ -44,9 +44,9 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/05-hfe-checker.svg)
 
-`RB` (1 MΩ) がベース電流を、トランジスタの種類によらずほぼ一定に決める。
+`RB` (1 MΩ (メガオーム)) がベース電流を、トランジスタの種類によらずほぼ一定に決める。
 
-- ベース電流: I<sub>B</sub> = (5 − 0.7) / 1 MΩ ≈ **4.3 µA** (`A1` の読み)。
+- ベース電流: I<sub>B</sub> = (5 − 0.7) / 1 MΩ ≈ **4.3 µA (マイクロアンペア)** (`A1` の読み)。
   0.7 V はベースとエミッタの間の電圧 V<sub>BE</sub>。V<sub>BE</sub> が 0.6〜0.7 V の範囲で
   多少動いても、I<sub>B</sub> の差は 2 % ほどで無視できる
 - コレクタ電流 (`A2` の読み) は hFE に比例する: I<sub>C</sub> = hFE × I<sub>B</sub>

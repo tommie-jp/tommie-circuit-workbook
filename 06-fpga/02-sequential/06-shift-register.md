@@ -130,7 +130,7 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_shift4 s
 ./obj_dir/Vtb_shift4
 ```
 
-テストベンチは `din` を 1 クロックぶんだけ 1 にする (20 µs に立て、30 µs に戻す。立ち上がりは 25 µs の 1 回だけ掛かる)。
+テストベンチは `din` を 1 クロックぶんだけ 1 にする (20 µs (マイクロ秒) に立て、30 µs に戻す。立ち上がりは 25 µs の 1 回だけ掛かる)。
 
 ## シミュレーションの波形
 

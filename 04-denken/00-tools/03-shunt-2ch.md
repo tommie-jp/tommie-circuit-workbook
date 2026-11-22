@@ -46,7 +46,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/03-shunt-2ch-1.svg)
 
 - V1 は AD の Supplies (V+)。5 V を出す
-- Rs (10 Ω) が電流を測るシャント。CH2 は Rs の両端 (差動入力) で、読みを 10 で
+- Rs (10 Ω (オーム)) が電流を測るシャント。CH2 は Rs の両端 (差動入力) で、読みを 10 で
   割ると電流になる (1 mV = 0.1 mA)
 - CH1 は負荷 R1 (470 Ω) の両端の電圧。負荷の電圧そのもの
 
@@ -106,7 +106,7 @@ measure: [avg]
 - 直流なので画面は水平線 2 本になり、トリガは掛からない (Mode を Auto にしておく)。CH1 は 4.90 V、CH2 は 104 mV (Measure の Average で読む)。
   0 V の位置を下げて (CH1 は 3 目盛り、CH2 は 2 目盛り)、2 本の線を画面に入れる。CH2 は 20 mV/div で 104 mV が約 5 目盛り
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 汎用の計器への読み替えの全体は [回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md) と
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md)。ここでは、この本で繰り返す

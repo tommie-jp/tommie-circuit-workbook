@@ -40,7 +40,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/09-logger-lm35.svg)
 
 `+Vs` を V+（5 V）、`GND` を GND につなぎ、`Vout` を CH1 で読む。LM35 は出力に
-負荷をほとんど流さない（オシロの 1 MΩ に対して LM35 の出力インピーダンスは
+負荷をほとんど流さない（オシロの 1 MΩ (メガオーム) に対して LM35 の出力インピーダンスは
 十分低い）ので、分圧のような負荷計算は要らない。
 
 ## 実体配線図
@@ -110,7 +110,7 @@ notes:
 
 ## LTspice での確かめ (対象外)
 
-LM35 は IC (出力 10 mV/°C) で、内部の模型を持たないので SPICE の対象外。算術では、25 °C で 10 mV/°C × 25 °C = 250 mV、体温 36 °C で 360 mV。本文の値と合う。
+LM35 は IC (出力 10 mV/°C) で、内部のモデルを持たないので SPICE の対象外。算術では、25 °C で 10 mV/°C × 25 °C = 250 mV、体温 36 °C で 360 mV。本文の値と合う。
 
 ## 出典
 

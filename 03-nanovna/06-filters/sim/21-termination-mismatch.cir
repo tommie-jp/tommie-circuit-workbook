@@ -1,6 +1,6 @@
 * 6-21 入出力の整合: vna フェンスの dut: を LTspice の AC 解析で確かめる
 * 50 Ω 電源 (Vs・Rs) から CH0、CH1 は 50 Ω で終端。S21 = 2·V(out)/Vs、S11 は V(n0) から
-* コイルは Rser=1u に固定。伝送線路は損失なしの T 素子。すべて理想の模型 (実測ではない)
+* コイルは Rser=1u に固定。伝送線路は損失なしの T 素子。すべて理想のモデル (実測ではない)
 .ac dec 4000 980000 3.57e+07
 * 図3 50 Ω: shunt C 180p / series L 330n / shunt C 270p / series L 330n / shunt C 180p
 Vs_0 s_0 0 AC 1

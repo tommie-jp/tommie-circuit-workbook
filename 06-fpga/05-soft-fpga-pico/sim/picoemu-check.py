@@ -11,7 +11,7 @@
   serial514 (USB 付き) seg515 press66 timer99_pico
 
 picoemu は sim/picoemu-m33.patch を当てた版 (danish9661/pico-emulator b83786f)。
-周期・ジッタ・周波数などの実時間は対象外 (picoemu は命令ごとの周期の模型で、実機の時間ではない)。
+周期・ジッタ・周波数などの実時間は対象外 (picoemu は命令ごとの周期のモデルで、実機の時間ではない)。
 入力 (DIP・ボタン) は picoemu の -script で与える。時刻は ms 刻み。
 """
 import argparse

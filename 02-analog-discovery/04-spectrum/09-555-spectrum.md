@@ -60,7 +60,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/09-555-spectrum.svg)
 
-2-8 と同じ 555 回路 (Ra 1 kΩ・Rb 10 kΩ・Ct 68 nF)。4017 の分周は使わず、
+2-8 と同じ 555 回路 (Ra 1 kΩ (キロオーム)・Rb 10 kΩ・Ct 68 nF)。4017 の分周は使わず、
 CH1 (`1+`) で OUT (3 番) をそのまま Spectrum に送る。
 
 ## 実体配線図
@@ -129,7 +129,7 @@ markers: [1008Hz, 2016Hz, 3024Hz, 4032Hz]
 
 ![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/09-555-spectrum.svg)
 
-同じ出力を時間軸で見ると図4 になる。周期は 1 / 1008 Hz ≈ 992 µs、High の時間は 992 µs × 0.524 ≈ 520 µs、
+同じ出力を時間軸で見ると図4 になる。周期は 1 / 1008 Hz ≈ 992 µs (マイクロ秒)、High の時間は 992 µs × 0.524 ≈ 520 µs、
 Low は 472 µs。High のほうがわずかに長く、これが偶数次の源になる。
 
 ```scope
@@ -149,7 +149,7 @@ measure: [freq, avg, vpp]
 計算値。2-8 と同じく f = 1.44 / ((Ra + 2Rb) × Ct) ≈ **1008 Hz**、
 デューティ D = (Ra + Rb) / (Ra + 2Rb) = 11/21 ≈ **52.4%**。出力は理想的に
 0〜Vcc (5 V) の方形波とみなす (実際は数百 mV 内側に留まる、目安)。0〜A の
-矩形波の n 次高調波の振幅は (2A/nπ)×|sin(nπD)|。
+矩形波の n 次高調波の振幅は (2A/nπ (π はパイ))×|sin(nπD)|。
 
 | 次数 n | 周波数 | 振幅 (0-peak) | dBm |
 | --- | --- | --- | --- |

@@ -90,7 +90,7 @@ module skew_top #(
 endmodule
 ```
 
-1 ビットの長さは **DIV × (クロックの周期)**。クロックの周期は 5-7 のタイマ割り込みの間隔 (µs の整数) で決める。
+1 ビットの長さは **DIV × (クロックの周期)**。クロックの周期は 5-7 のタイマ割り込みの間隔 (µs (マイクロ秒) の整数) で決める。
 DIV と間隔の組を変えると、1 µs 刻みで 1 ビットの長さを変えられる。
 
 Verilator の lint は警告なしで通る (`verilator --lint-only -Wall --top-module skew_top skew_top.v hello_top.v uart_tx.v`、確かめた)。
@@ -227,7 +227,7 @@ verilator --binary --timing --top-module tb_rows tb_rows.v skew_top.v hello_top.
 | 時間軸 | 500 µs/div (10 目盛で 5 ms。1 字 = 10 ビットが 約 2 ms)。標本化 1 MS/s |
 | トリガ | DIO0 の立ち下がり (スタートビット) |
 | Protocol | UART。RX = DIO0、**4800 bps、8 ビット、パリティなし、ストップ 1**。Logic の読み下し (`decode:`) か、Protocol の UART で字を読む |
-| 1 ビットの長さ | Logic のカーソルを、スタートビットの立ち下がりと立ち上がり (1 ビットめの変わり目) に置いて ΔX を読む |
+| 1 ビットの長さ | Logic のカーソルを、スタートビットの立ち下がりと立ち上がり (1 ビットめの変わり目) に置いて ΔX (Δ はデルタ) を読む |
 
 ## Logic に見えるはずの画面
 

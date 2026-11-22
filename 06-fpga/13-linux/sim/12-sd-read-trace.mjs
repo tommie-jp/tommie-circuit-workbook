@@ -3,14 +3,14 @@
 //   SIM_MJS=<soft-fpga-riscv-linux>/build/mmrisc2/wasm/sim.mjs \
 //     node 12-sd-read-trace.mjs <保存ファイル .state.gz> [読むブロック数 (4 KB 単位、既定 64)] > reads.csv
 //
-// 環境変数 FUNCS に「名前=番地,名前=番地,...」(番地は 16 進。模型の中の /proc/kallsyms から取る) を渡すと、
+// 環境変数 FUNCS に「名前=番地,名前=番地,...」(番地は 16 進。モデルの中の /proc/kallsyms から取る) を渡すと、
 // コマンドを出してから次のコマンドを出すまでに入った関数 (その番地の命令が退役した) を、入った順に CSV の最後の欄に書く。
 //
-// 模型 (Wasm 版) を 2000 クロックずつ回し、そのたびに Logic Analyzer の ring の新しいサンプルを読む。
+// モデル (Wasm 版) を 2000 クロックずつ回し、そのたびに Logic Analyzer の ring の新しいサンプルを読む。
 // 各コマンドについて、出してから 200 クロックの間・次の刻みまで・次のコマンドまでに退役した命令の数も数える。
 // 見るのは語 0 (トラップと原因・退役)、語 2 (命令)、語 9 (SD の状態・コマンド済み・データ済み)、語 14 (クロック数)。
 // dd の行を打ってからプロンプトが戻るまでの、SD のコマンド 1 回ごとの時刻を CSV (標準出力) に、まとめを標準エラーに出す。
-// 時刻は dd の行を打った時からの模型の時間 [ms] (クロックは 50 MHz、1 クロック = 20 ns)。
+// 時刻は dd の行を打った時からのモデルの時間 [ms] (クロックは 50 MHz、1 クロック = 20 ns)。
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -35,7 +35,7 @@ const count = Number(countArg ?? 64);
 const lines = ['echo 3 > /proc/sys/vm/drop_caches', `dd if=/dev/mmcblk0 of=/dev/null bs=4096 count=${count}`];
 
 const { default: createSim } = await import(pathToFileURL(resolve(process.env.SIM_MJS)).href);
-const sim = await createSim({ print: () => {} });   // 模型の $display (@@PC など) は捨てる
+const sim = await createSim({ print: () => {} });   // モデルの $display (@@PC など) は捨てる
 const raw = readFileSync(statePath);
 sim.stateBytes = statePath.endsWith('.gz') ? gunzipSync(raw) : raw;
 sim.stateOffset = 0;
@@ -58,7 +58,7 @@ const funcs = new Map((process.env.FUNCS ?? '').split(',').filter(Boolean).map((
     return [Number(BigInt('0x' + addr) & 0xffffffffn), name];   // ring の PC は下 32 ビット
 }));
 const reads = [];              // {start, cmdDone, dataDone, sExt, timer, wfiAfter, busyRetired, busyTraps, busyTlb}
-const CMD_CLOCKS = 200;        // SD の模型がコマンドと応答にかける長さ (SD_MODEL の CMD_CYCLES)
+const CMD_CLOCKS = 200;        // SD のモデルがコマンドと応答にかける長さ (SD_MODEL の CMD_CYCLES)
 let cur = null;
 const timerIrqs = [];
 let retired = 0;

@@ -1,5 +1,5 @@
 // 11-2 の試験台。直した harness.cpp (02-td4-trace-harness.cpp) と 02-td4-trace.v の counter を link し、
-// ブラウザと同じ step() を呼んでリングバッファを読む。1 step ごとに命令表の模型と比べ、表を出す。
+// ブラウザと同じ step() を呼んでリングバッファを読む。1 step ごとに命令表のモデルと比べ、表を出す。
 #include <cstdio>
 #include <cstdint>
 extern "C" { void sim_init(); void step(); uint32_t* get_ring_ptr(); int get_ring_size(); int get_ring_words(); }
@@ -10,7 +10,7 @@ static const uint8_t ROM[16] = {0x35, 0x40, 0x03, 0x5C, 0xE0, 0x20, 0x10, 0x60,
 static const unsigned IN = 0xA;
 
 struct S { unsigned pc = 0, a = 0, b = 0, out = 0, c = 0; };
-static unsigned g_x, g_r;   // 最後に模型が計算した加算器の入口 (セレクタの出口) と結果 (5 ビット)
+static unsigned g_x, g_r;   // 最後にモデルが計算した加算器の入口 (セレクタの出口) と結果 (5 ビット)
 static S model(S s, uint8_t code) {          // 5-8 の命令表 (11-1 の試験台と同じ書き方)
     const unsigned op = code >> 4, im = code & 15u;
     unsigned r = 0; S n = s; n.pc = (s.pc + 1) & 15u;
@@ -68,6 +68,6 @@ int main() {
     printf("PC が 0 に戻る step:");
     for (int n = 1; n <= N; n++) if (((at((uint32_t)n + 1) >> 4) & 15u) == 0) printf(" %d", n);
     printf("\n");
-    printf("%s step 1〜%d が命令表の模型と一致 (食い違い %d)\n", bad ? "FAIL" : "PASS", N, bad);
+    printf("%s step 1〜%d が命令表のモデルと一致 (食い違い %d)\n", bad ? "FAIL" : "PASS", N, bad);
     return bad ? 1 : 0;
 }

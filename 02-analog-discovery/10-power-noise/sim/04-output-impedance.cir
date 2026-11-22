@@ -1,5 +1,5 @@
 * 10-4 7805 の出力インピーダンスを Network で測る (図1)
-* 7805 の模型は 03-psrr.cir と同じ (仮定): 8 mohm + 0.32 uH (1.2 ohm と並列)、消費電流 5 mA
+* 7805 のモデルは 03-psrr.cir と同じ (仮定): 8 mohm + 0.32 uH (1.2 ohm と並列)、消費電流 5 mA
 * W1 -> C4 (10 uF) -> R4 (100 ohm) -> OUT。Z = 100 ohm x V(out,vm) / V(j,out)
 * .step k: 1 = C2 0.1 uF だけ、2 = C2 なし、3 = C2 + 100 uF の電解 (ESR 0.3 ohm、仮定)
 .param k=1

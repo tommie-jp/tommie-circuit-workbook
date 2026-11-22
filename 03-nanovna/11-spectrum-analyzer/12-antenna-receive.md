@@ -55,6 +55,7 @@ device: SA
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 FM 放送帯の例 — 70・60・50 dBµV/m の 3 局をダイポールで受ける
 device: tinysa-ultra
+unit: dBm
 sweep: 76M-98.45M 450
 rbw: 100kHz
 ref: -30dBm
@@ -76,6 +77,7 @@ markers: [80M, 82.5M, 85.2M]
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図2 430 MHz 帯の例 — 出たり止んだりする電波を MAX HOLD で貯める
 device: tinysa-ultra
+unit: dBm
 sweep: 430M-438.98M 450
 rbw: 10kHz
 ref: -70dBm
@@ -117,7 +119,7 @@ markers: [433M, 435.5M]
 
 ## LTspice での確かめ (対象外)
 
-アンテナで電波を受ける題で、SPICE で模型にできる回路が無い (アンテナの利得と飛んでくる電波は回路ではない)。
+アンテナで電波を受ける題で、SPICE でモデルにできる回路が無い (アンテナの利得と飛んでくる電波は回路ではない)。
 数は算術で確かめた: λ = 300 / f[MHz]、AF = 20 log₁₀ (9.73 / (λ √1.64)) は 80.0 MHz で 6.13 dB/m、
 82.5 MHz で 6.40 dB/m、85.2 MHz で 6.68 dB/m、433 MHz で 20.80 dB/m。P = E − 107 − AF は 70 dBµV/m で
 −43.1 dBm、60 で −53.4 dBm、50 で −63.7 dBm、−80 dBm の読みは 47.8 dBµV/m。11-14 の表 (80 MHz で 6.1 dB/m、

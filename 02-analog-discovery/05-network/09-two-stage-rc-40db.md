@@ -38,7 +38,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/09-two-stage-rc-40db.svg)
 
-- 1 段目: R1 = 1 kΩ、C1 = 100 nF → f<sub>c1</sub> = 1/(2πR1C1) ≈ 1.59 kHz
+- 1 段目: R1 = 1 kΩ (キロオーム)、C1 = 100 nF → f<sub>c1</sub> = 1/(2πR1C1 (π はパイ)) ≈ 1.59 kHz
 - 2 段目: R2 = 10 kΩ、C2 = 10 nF → f<sub>c2</sub> = 1/(2πR2C2) ≈ 1.59 kHz
   (**同じ f<sub>c</sub>**。R2C2 = R1C1 になるように選んだ)
 - **R2 は R1 の 10 倍。** 2 段目の入力インピーダンスが 1 段目より十分大きいので、
@@ -90,7 +90,7 @@ wires:
 掃引の途中の f<sub>c</sub> (1.59 kHz) の 1 点を、オシロの時間波形で見たのが図3。2 段の伝達関数
 H = 1 / ((1 − x²) + j2.1x) (x = f / f<sub>c</sub>、負荷込み。図4 の式と同じ) を f<sub>c</sub> (x = 1) で計算すると、
 大きさ 1/2.1 = 0.476 (−6.44 dB)、位相 −90° になる。CH2 (C2 の電圧) は CH1 の 0.476 倍で、
-山が 1/4 周期 (629 µs ÷ 4 ≈ 157 µs) 遅れる。
+山が 1/4 周期 (629 µs (マイクロ秒) ÷ 4 ≈ 157 µs) 遅れる。
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)

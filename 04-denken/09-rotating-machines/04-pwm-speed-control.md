@@ -23,7 +23,7 @@ board: BB
 | E = Vavg − I × Ra | 逆起電力 (9-1)。無負荷では I が小さいので E ≒ Vavg |
 | N = E / Ke | 回転数は逆起電力に比例する (9-2) |
 
-この題のモータは 9-1・9-2 の値を使う: Ra ≒ 3 Ω、無負荷電流 I ≒ 15 mA、Ke ≒ 0.67 mV/rpm。
+この題のモータは 9-1・9-2 の値を使う: Ra ≒ 3 Ω (オーム)、無負荷電流 I ≒ 15 mA、Ke ≒ 0.67 mV/rpm。
 回転数は、PWM を止めた直後の端子電圧 (惰性で回るモータが発電する E) から N = E / Ke で求める。
 
 ## 回路図
@@ -129,7 +129,7 @@ wires:
 | 計器 | 設定 |
 | --- | --- |
 | Wavegen | W1: Square、20 kHz、Amplitude 2.5 V、Offset 2.5 V (0〜5 V)、Symmetry (デューティ比) を 25・50・75 % に変える |
-| Scope | CH1 = モータの両端 (差動)。CH2 = W1。Time base は 20 µs/div |
+| Scope | CH1 = モータの両端 (差動)。CH2 = W1。Time base は 20 µs/div (マイクロ秒) |
 | Measure | CH1 の Average (Vavg)、CH2 の Duty |
 | 回転数 (E) | Scope の Mode を Screen にして 100 ms/div。回っている間に Wavegen の Stop を押し、止めた直後の CH1 の値を読む (惰性で回るモータの E) |
 
@@ -153,7 +153,7 @@ measure: [avg, freq, duty]
 (D1 の順電圧) になる。無負荷の小さい電流だと、電流がオフの途中で 0 まで落ちて (不連続)、残りの時間は
 端子に E が見える。どちらもオフの間の形が変わるだけで、**平均の電圧で速さが決まる**ことは変わらない。
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 汎用の計器での読み替えは[回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md) と
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md)。

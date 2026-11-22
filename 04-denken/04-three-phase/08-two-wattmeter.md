@@ -19,8 +19,8 @@ AD の Math を電力計の代わりにして確かめる。
 
 | 式 | 意味 |
 | --- | --- |
-| P = P_1 + P_2 | 二電力計法。3 線式なら負荷の形 (Y・Δ・不平衡) によらない |
-| P_1 = V I cos(θ + 30°)、P_2 = V I cos(θ − 30°) | 平衡・進み力率 (この題の相順) の読み。V・I は線間電圧・線電流の実効値 |
+| P = P_1 + P_2 | 二電力計法。3 線式なら負荷の形 (Y・Δ (デルタ)・不平衡) によらない |
+| P_1 = V I cos(θ (シータ) + 30°)、P_2 = V I cos(θ − 30°) | 平衡・進み力率 (この題の相順) の読み。V・I は線間電圧・線電流の実効値 |
 | P_1 + P_2 = √3 V I cos θ | 2 つを足すと 4-5 の式になる |
 | P_2 − P_1 = V I sin θ | 差から無効電力 (√3 倍で三相の Q) と力率が出る |
 | θ = 60° で P_1 = 0 | 力率 0.5 より悪いと片方は負になる |
@@ -115,7 +115,7 @@ notes:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/08-two-wattmeter-2.svg)
 
-- 図1 の左は 4-1 の三相電源。負荷は 4-5 と同じ C (220 nF) + R (1 kΩ) の Y で、**N はどこにもつながない** (3 線式)
+- 図1 の左は 4-1 の三相電源。負荷は 4-5 と同じ C (220 nF) + R (1 kΩ (キロオーム)) の Y で、**N はどこにもつながない** (3 線式)
 - CH1 は a 線 (1 相目) と c 線 (3 相目) の間の線間電圧 (差動)。CH2 は Ra の両端 (差動) で、÷ 1 kΩ が a 線の電流。
   Math の C1 × C2 / 1000 の平均が 1 つ目の電力計の読み P_1
 - 2 つ目 (P_2) は、CH1 を b 線と c 線の間、CH2 を Rb の両端に付け替えて同じように測る
@@ -187,7 +187,7 @@ notes:
 | Wavegen | W1: Sine、1 kHz、Amplitude 1 V、Phase 0°。W2: 同じく Phase −120° |
 | Supplies | V+ = 5 V、V− = −5 V |
 | Scope | CH1 = 線間電圧 (差動、1 V/div)、CH2 = R の電圧 (差動、500 mV/div)。Average を 16 回 |
-| Math | M1 = C1 × C2 / 1000 (単位 W、500 µW/div) |
+| Math | M1 = C1 × C2 / 1000 (単位 W、500 µW/div (マイクロワット)) |
 | Measure | CH1・CH2 の Amplitude、CH1 に対する CH2 の Phase、M1 の Average |
 
 ```scope
@@ -216,9 +216,9 @@ measure: [vmax, avg, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/08-two-wattmeter-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
-発振器・電源の読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
+信号発生器・電源の読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。AD 版は 1− を c 線、2− を N に挿す差動の測り方で、
 汎用オシロのグランドクリップはどちらにも当てられない (c 線に当てれば OP アンプの出力を短絡し、N に当てれば N が GND に落ちる)。
 

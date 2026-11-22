@@ -75,7 +75,7 @@ print("preset: " + freq + " Hz, " + amp + " V -> Vpp " + (2 * Scope1.Channel1.me
 | 何を | どこに入れるか | 値 |
 | --- | --- | --- |
 | 窓の並び・Measurements の項目 (Vpp・Frequency) | プロジェクト | 一度決めたら変えない |
-| Scope の時間軸・トリガ | プロジェクト | 200 µs/div、CH1 の立ち上がり 0 V |
+| Scope の時間軸・トリガ | プロジェクト | 200 µs/div (マイクロ秒)、CH1 の立ち上がり 0 V |
 | Wavegen の波形・周波数・振幅、Scope のレンジ | プリセット (Script) | 上のコード |
 
 手順: (1) 時間軸とトリガを決めてプロジェクトに保存 → (2) WaveForms を閉じて開き直し、プロジェクトを開く → (3) プリセットを Run。

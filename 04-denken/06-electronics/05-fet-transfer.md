@@ -22,7 +22,7 @@ board: BB
 | --- | --- |
 | I_D = 0 (V_GS < V_th) | しきい値電圧より下では流れない (遮断) |
 | I_D = K (V_GS − V_th)² (V_DS ≧ V_GS − V_th) | 飽和領域の伝達特性。K は素子で決まる係数 |
-| g_m = ΔI_D / ΔV_GS = 2K (V_GS − V_th) = 2√(K I_D) | 相互コンダクタンス。増幅回路の増幅度を決める |
+| g_m = ΔI_D (Δ はデルタ) / ΔV_GS = 2K (V_GS − V_th) = 2√(K I_D) | 相互コンダクタンス。増幅回路の増幅度を決める |
 | I_D = (5 V − V_D) / R_D | ドレインの電圧 (CH2) から I_D を求める式 |
 
 ## 回路図
@@ -53,7 +53,7 @@ style:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/05-fet-transfer.svg)
 
 - ゲートは AD の Wavegen (W1) の三角波。Offset 2 V、Amplitude 2 V なので、0 V から 4 V まで
-  10 Hz でゆっくり動く。R_G (1 kΩ) は発振止めで、ゲートに電流は流れないので電圧は落ちない
+  10 Hz でゆっくり動く。R_G (1 kΩ (キロオーム)) は発振止めで、ゲートに電流は流れないので電圧は落ちない
 - ドレインは R_D (1 kΩ) を通して V_CC (AD の Supplies、+5 V)。R_D は I_D を電圧に変える役も持つ
 - ソースは GND なので、ゲートの電圧 (CH1) がそのまま V_GS になる
 
@@ -125,7 +125,7 @@ measure: [freq]
 表の 3 点は、XY の画面でカーソルを当てて読むか、時間軸の画面で CH1 が 2.2 V・2.3 V・2.4 V を
 通る瞬間の Math を読む。三角波の上りと下りで同じ曲線をなぞれば、発熱などの影響は無い。
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
@@ -247,7 +247,7 @@ notes:
 
 ## LTspice での確かめ
 
-`sim/05-fet-transfer.cir` で MOSFET の LEVEL=1 モデル (V_TO = 2.1 V、KP = 0.1 A/V² = 2K。λ = 0。仮定で実測ではない) を V_CC = 5 V、R_D = 1 kΩ で走らせた。
+`sim/05-fet-transfer.cir` で MOSFET の LEVEL=1 モデル (V_TO = 2.1 V、KP = 0.1 A/V² = 2K。λ (ラムダ) = 0。仮定で実測ではない) を V_CC = 5 V、R_D = 1 kΩ で走らせた。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

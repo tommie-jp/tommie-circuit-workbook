@@ -4,7 +4,7 @@ chapter: 13
 id: 13-4
 title: --timing を外して時計を C++ で回す — クロック単位で同じ動き
 tier: 300
-source: 自作 (道具は tommie-jp/soft-fpga-riscv-linux、Apache-2.0。コアは mmRISC-2 (Munetomo Maruyama、Apache-2.0) で、トップの tb_mmrisc2.sv は mmRISC-2 の tb_BIOS.sv から派生した。模型が起こす Linux は GPL-2.0、OpenSBI は BSD-2-Clause、BusyBox は GPL-2.0。どれもこの題には写さない)
+source: 自作 (道具は tommie-jp/soft-fpga-riscv-linux、Apache-2.0。コアは mmRISC-2 (Munetomo Maruyama、Apache-2.0) で、トップの tb_mmrisc2.sv は mmRISC-2 の tb_BIOS.sv から派生した。モデルが起こす Linux は GPL-2.0、OpenSBI は BSD-2-Clause、BusyBox は GPL-2.0。どれもこの題には写さない)
 board: —
 device: SIM
 ---
@@ -17,8 +17,8 @@ device: SIM
 あの試験台は `always #5 clk = ~clk;` で時計を作る。`#5` のような遅延や `@(posedge clk)` で待つ文を Verilator で動かすには、
 `--timing` を付けてビルドする (中で C++20 のコルーチンを使う)。
 
-この章の目標は、起動した Linux の状態を保存して読み戻すこと (13-6) と、同じ模型をブラウザで回すこと (13-8) である。
-どちらも、模型を外から 1 クロックずつ進められる形が要る。待っている途中のコルーチンは保存の対象に入らないし、
+この章の目標は、起動した Linux の状態を保存して読み戻すこと (13-6) と、同じモデルをブラウザで回すこと (13-8) である。
+どちらも、モデルを外から 1 クロックずつ進められる形が要る。待っている途中のコルーチンは保存の対象に入らないし、
 ブラウザでは Worker が「何クロック回すか」を決めたい。そこで、3-1 の試験台と同じ形に戻す。
 時計とリセットは C++ が与え、Verilog の側は `always @(posedge clk)` だけにする。
 
@@ -26,14 +26,14 @@ device: SIM
 
 1. 元の試験台が `--timing` に頼っている所を数える (3 か所)
 2. その 3 か所を C++ の主ループ (`sim/main.cpp`) に移し、トップをポートだけの箱にする
-3. 移した後の模型が、元の試験台とクロック単位で同じ動きをすることを数で確かめる
+3. 移した後のモデルが、元の試験台とクロック単位で同じ動きをすることを数で確かめる
 4. コアを差し替えられるように、トップのポートを共通の約束にする
 
 をする。
 
 ## --timing に頼っている所
 
-元の試験台と、その中の模型 (`LITEX_PERIPH.sv`・`SD_MODEL.sv`・`AXI4_SLAVE_MEM.sv`) で、遅延か待ちを使う文は `tb_BIOS.sv` の 3 か所だけである。
+元の試験台と、その中のモデル (`LITEX_PERIPH.sv`・`SD_MODEL.sv`・`AXI4_SLAVE_MEM.sv`) で、遅延か待ちを使う文は `tb_BIOS.sv` の 3 か所だけである。
 
 | 所 | 元の書き方 | 移した先 |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ device: SIM
 | 主記憶の読み込み | `initial begin #1; … $readmemh …` | `load.cpp` が最初の `eval()` の後に、バイナリのまま配列へ書く |
 | リセットと止める条件 | `repeat (20) @(posedge clk)`、`while (…) @(posedge clk)`、`repeat (20000) @(posedge clk)` | リセットの 20 クロックと残りの 20 000 クロックは `main.cpp` の `for`。止める条件は `always @(posedge clk)` で `stop_code` に出す |
 
-- 2 つめの `#1` は時間を待ちたいのではない。主記憶の模型が自分の `initial` で配列を連番で埋めるので、その後に読み込むための順番付けである。
+- 2 つめの `#1` は時間を待ちたいのではない。主記憶のモデルが自分の `initial` で配列を連番で埋めるので、その後に読み込むための順番付けである。
   C++ では「最初の `eval()` (`initial` が走る) の後に書く」と書けば同じ順になる
 - 残りの文は `always @(posedge clk)` と `$display` で、`--timing` が無くても動く
 - 主記憶は `$readmemh` をやめ、`fw_jump.bin` と `Image` をバイナリのまま写す。13-2 の最初の 12 秒 (32 MB の hex を読む時間) が縮む
@@ -82,7 +82,7 @@ PER --> STOP : 送った字の末尾
 ![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/04-clock-in-cpp.svg)
 
 - 緑が、どのコアでも同じ物。黄色が、コアごとに書く物 (`cores/<コア>/`)
-- `main.cpp` は模型のポートだけを触る。Verilator が付ける階層の名前 (`rootp->tb_mmrisc2__DOT__u_mem__DOT__mem` のような名前、4-15) は `load.cpp` にだけ書く
+- `main.cpp` はモデルのポートだけを触る。Verilator が付ける階層の名前 (`rootp->tb_mmrisc2__DOT__u_mem__DOT__mem` のような名前、4-15) は `load.cpp` にだけ書く
 - `load.cpp` が書く 2 つの配列 (主記憶と ROM) は、`public.vlt` で外から見えるようにする。上流のファイルは書き換えない。
   全部の信号を外へ出す `--public-flat-rw` は使わない (最適化が効きにくくなる)
 
@@ -130,7 +130,7 @@ cursors: [0ns, 200ns]
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/04-clock-in-cpp-1.svg)
 
 - `clk` の立ち上がりは 0、10、20 ns … にある。`tick()` を 20 回呼び終えると時刻は 200 ns で、X1 から X2 までがリセットの 20 クロック
-- `rst_n` は、20 回めの `tick()` から戻った後、次の `tick()` が `clk` を上げる前に 1 にする (模型の時刻ではどちらも 200 ns。図では立ち上がりと重ならないよう 195 ns に描いた)。
+- `rst_n` は、20 回めの `tick()` から戻った後、次の `tick()` が `clk` を上げる前に 1 にする (モデルの時刻ではどちらも 200 ns。図では立ち上がりと重ならないよう 195 ns に描いた)。
   その立ち上がり (200 ns) で `cycle_count` が 1 になる
 - `cycle_count` はリセットが明けてからのクロックを数える。この章で「3.3 億クロック」と言うのはこの数である
 
@@ -179,7 +179,7 @@ git clone --recurse-submodules https://github.com/tommie-jp/soft-fpga-riscv-linu
 cd soft-fpga-riscv-linux
 make rootfs                 # BusyBox の木 (1 度だけ)
 make linux < /dev/null      # SD カード無しで、カーネルが root を待つ所まで (約 6.5 分)
-make linux-sd < /dev/null   # SD カードの模型から BusyBox のシェルまで (約 14 分)
+make linux-sd < /dev/null   # SD カードのモデルから BusyBox のシェルまで (約 14 分)
 ```
 
 終わると、試験台の `final` と `main.cpp` が次の形の行を出す (下は `make linux-sd` の終わり。数は「見るべき値」)。
@@ -202,7 +202,7 @@ make linux-sd < /dev/null   # SD カードの模型から BusyBox のシェル�
 Linux の起動は 3.3 億クロックで 1.29 億命令を退役し、その間に割り込みを含むトラップが 6 千回入る。
 途中で 1 クロックでもずれると、タイマ割り込みが別の命令の所に入り、退役した命令の数も最後の PC も変わる。
 
-2026-10-29 に、同じ SD カードの像で上流の試験台とこの模型を回した結果は、退役した命令の数・トラップの数・最後の PC が一致した。
+2026-10-29 に、同じ SD カードの像で上流の試験台とこのモデルを回した結果は、退役した命令の数・トラップの数・最後の PC が一致した。
 クロック数は 1 だけ多い (図3 の 1 段)。SD カード無しの `make linux` でも同じく一致した。
 
 ### どれだけ速くなったか
@@ -213,11 +213,11 @@ C++ の最適化の旗は上流 (`--binary` の既定) と同じにしてある�
 
 8 % は大きくない。`--timing` を外す目的は速さではなく、13-6 の `--savable` と 13-8 の Wasm に進める形にすることである。
 
-### 模型の中の変数と、外から渡す値
+### モデルの中の変数と、外から渡す値
 
-`+maxcycles` (上限) は、元は `initial` の `$value$plusargs` で模型の中の変数に読んでいた。
+`+maxcycles` (上限) は、元は `initial` の `$value$plusargs` でモデルの中の変数に読んでいた。
 これをトップの入力ポート `max_cycles` に替え、`main.cpp` が引数を読んで毎回渡す。
-模型の中の変数は 13-6 で保存の対象になり、読み戻すと保存した時の値に戻ってしまうからである。
+モデルの中の変数は 13-6 で保存の対象になり、読み戻すと保存した時の値に戻ってしまうからである。
 「外から決めたい物はポートにする」は、時計とリセットに限らない。
 
 ## コアを差し替えられる形
@@ -247,7 +247,7 @@ RISC-V の Verilog のコアはほかにもある。主ループと、後の題�
 上の表は 2026-10-29 に、下の表の終わりの 2 行は 2026-10-30 と 2026-11-11 に測った。PC は Intel Core Ultra 9 285K (WSL2)、Verilator 5.042、1 スレッド。
 mmRISC-2 は `Rev.02-4-gc9587f7`。
 
-| 見る所 | 上流の試験台 (`--timing`) | この模型 (`--timing` 無し) | 種類 |
+| 見る所 | 上流の試験台 (`--timing`) | このモデル (`--timing` 無し) | 種類 |
 | --- | --- | --- | --- |
 | `linux-sd` のクロック数 | 331 360 232 | 331 360 233 (1 多い) | 2026-10-29 に同じ像で測った |
 | 退役した命令の数 | 129 033 288 | 同じ | 同上 |
@@ -269,13 +269,13 @@ mmRISC-2 は `Rev.02-4-gc9587f7`。
 | 同じ版を 2026-11-11 に回した `linux-sd` | クロック・退役・トラップ・最後の PC は 10-30 と同じ。857.7 秒、390 k クロック/秒 | 動かして確かめた |
 
 - 最大の常駐メモリが 16 MB 増えたのは、`load.cpp` がファイルを一度メモリに読んでから主記憶へ写すため
-- 公開した版のクロック数が 10-29 の数と違うのは、その後に模型を変え (UART の受信、`obs_*` のポート)、SD カードの像も作り直したため。
+- 公開した版のクロック数が 10-29 の数と違うのは、その後にモデルを変え (UART の受信、`obs_*` のポート)、SD カードの像も作り直したため。
   どちらがどれだけ効いたかは分けて確かめていない。上流との突き合わせは 10-29 の版でしかしていない
 - 一致を見たのは終わりの 4 つの数 (クロック・退役・トラップ・最後の PC) である。途中の全クロックの信号を比べてはいない
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-公開リポジトリの fd1efd5 を Verilator 5.042 でビルドした手元の模型で、2026-11-11 に `make linux-sd < /dev/null` を回した。
+公開リポジトリの fd1efd5 を Verilator 5.042 でビルドした手元のモデルで、2026-11-11 に `make linux-sd < /dev/null` を回した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -295,6 +295,6 @@ mmRISC-2 は `Rev.02-4-gc9587f7`。
 - コアと元の試験台: [mmRISC-2](https://github.com/munetomo-maruyama/mmRISC-2) (Munetomo Maruyama、Apache-2.0) の `Rev.02-4-gc9587f7`。
   `tb_mmrisc2.sv` は `SIM/SIM_BIOS/tb_BIOS.sv` から派生した物で、変えた所はファイルの頭に書いてある。
   mmRISC-2 を使った個人の試みで、mmRISC-2 の作者の公認ではない
-- 模型が起こす Linux (GPL-2.0) と OpenSBI (BSD-2-Clause) は mmRISC-2 のリポジトリに入っている物、BusyBox (GPL-2.0) は Debian の `busybox-static`
+- モデルが起こす Linux (GPL-2.0) と OpenSBI (BSD-2-Clause) は mmRISC-2 のリポジトリに入っている物、BusyBox (GPL-2.0) は Debian の `busybox-static`
 - `--timing` と `--savable`: Verilator の手引きの [verilator Arguments](https://verilator.org/guide/latest/exe_verilator.html)。
   C++ から時計を与える書き方は [Connecting to Verilated Models](https://verilator.org/guide/latest/connecting.html)

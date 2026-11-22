@@ -40,7 +40,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/02-voltmeter-multiplier-1.svg)
 
-- Rg (1 kΩ、I_g = 1 mA でフルスケール) が電圧計の中身 (検流計) の模型。
+- Rg (1 kΩ (キロオーム)、I_g = 1 mA でフルスケール) が電圧計の中身 (検流計) のモデル。
   Rg の両端の電圧が、そのまま検流計の振れに対応する
 - Rm (9.1 kΩ、E24 系列) が倍率器。n = (1k + 9.1k) / 1k = 10.1 倍
 - V1 (5 V) は試しに測る電圧。全体 (Rg + Rm) にこの電圧がかかる
@@ -85,10 +85,10 @@ wires:
 | Supplies | V+ = 5 V |
 | Scope | CH1 = Rg の両端 (差動)、CH2 = 全体の電圧 (GND 基準) |
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 汎用の計器での読み替えは[回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md) と
-[0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md)。この題は直流なので発振器は使わない。
+[0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md)。この題は直流なので信号発生器は使わない。
 
 AD の CH1 は Rg の両端を差動で挟んでいる。汎用オシロでは Rg の下の端にグランドクリップを
 当てられない (当てると Rm が GND に落ちる)。Rg の電圧 0.495 V は電源 5 V の 1 割しかなく、

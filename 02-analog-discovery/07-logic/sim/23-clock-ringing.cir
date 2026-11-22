@@ -1,4 +1,4 @@
-* 7-23 クロックのリンギングの模型。GP16 (12 mA 駆動) → R1 → L1 22u → C1 220p + Scope の 24 pF
+* 7-23 クロックのリンギングのモデル。GP16 (12 mA 駆動) → R1 → L1 22u → C1 220p + Scope の 24 pF
 * GPIO の出力抵抗 Rout 40 ohm (仮定。データシートの VOH・VOL から 42〜57 ohm 以下)、L1 の直流抵抗は無視
 .param rs=0
 V1 src 0 PULSE(0 3.3 0 2n 2n 5u 10u)

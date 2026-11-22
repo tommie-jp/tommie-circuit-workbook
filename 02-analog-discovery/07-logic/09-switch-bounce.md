@@ -15,6 +15,8 @@ board: BB
 実物は数 ms の間に何度も H・L を行き来する。Logic をスイッチより十分速い
 サンプルレートで捕まえ、この様子を実際に見る。
 
+見る物は 0 か 1 かと順序なので、オシロではなくロジックの画面にした。
+
 ## 回路図
 
 ```circuit
@@ -38,7 +40,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/09-switch-bounce.svg)
 
-- R1 (10 kΩ) は**プルアップ**。スイッチが離れている間、DIO0 は R1 を通じて
+- R1 (10 kΩ (キロオーム)) は**プルアップ**。スイッチが離れている間、DIO0 は R1 を通じて
   H (3.3 V) に保たれる
 - SW1 を押すと n3 が GND (n5) に落ちて DIO0 は L になる。**このとき接点が
   何度も跳ね、L と H を短い時間に何度も行き来する** (チャタリング)
@@ -87,7 +89,7 @@ wires:
 | 計器 | 設定 |
 | --- | --- |
 | Supplies | V+ = 3.3 V、Master Enable を入れる |
-| Logic | DIO0 を Enable。Rate は **1 MS/s** (1 µs の分解能でチャタリングの 1 回 1 回が見え、AD3 の 1 本 32,768 標本のバッファで 32 ms を撮れる)。Trigger は DIO0 の立ち下がりで、押した瞬間の前後が入る位置にする |
+| Logic | DIO0 を Enable。Rate は **1 MS/s** (1 µs (マイクロ秒) の分解能でチャタリングの 1 回 1 回が見え、AD3 の 1 本 32,768 標本のバッファで 32 ms を撮れる)。Trigger は DIO0 の立ち下がりで、押した瞬間の前後が入る位置にする |
 
 計器は Analog Discovery 3 の Supplies (3.3 V) と Logic。AD3 の DIO は 3.3 V の信号で、5 V 耐性がある。
 10 MS/s にすると 32,768 標本で 3.3 ms しか撮れず、5〜10 ms 続くチャタリングの全体が入らないので、1 MS/s にした。
@@ -111,7 +113,7 @@ trigger: DIO0 falling at 0s
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/09-switch-bounce.svg)
 
 カーソルは最初に跳ね上がった H の真ん中 (225 µs) と、最後に跳ね上がった H の真ん中 (2.35 ms)。どちらも DIO0 = 1。
-ΔX = 2.125 ms は、この図の例で跳ね返りが続いた時間の目安 (最初の H から最後の H まで)。
+ΔX (Δ はデルタ) = 2.125 ms は、この図の例で跳ね返りが続いた時間の目安 (最初の H から最後の H まで)。
 
 ## 見るべき値
 

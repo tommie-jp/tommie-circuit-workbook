@@ -166,7 +166,7 @@ measure: [rise, vmax]
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/13-i2c-pullup-rise.svg)
 
 図3 は計算で作った理想の画面で、実測ではない (C<sub>b</sub> 250 pF と仮定)。X1 は 30 % (0.99 V)、X2 は 70 % (2.31 V) を切る点で、
-ΔX = 996 ns が R<sub>p</sub> 4.7 kΩ の t<sub>r</sub>。標準モードの上限 1000 ns の**ちょうど縁**にある。1 kΩ の線 (CH2) は 212 ns。
+ΔX (Δ はデルタ) = 996 ns が R<sub>p</sub> 4.7 kΩ の t<sub>r</sub>。標準モードの上限 1000 ns の**ちょうど縁**にある。1 kΩ の線 (CH2) は 212 ns。
 Rise は 10〜90 % の読み値 (2.58 µs と 549 ns)。Measurements の High・Low を変えないと、この値が出る。
 
 ```graph

@@ -35,7 +35,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/12-pulse-runt-timeout-trigger.svg)
 
-W1（2 kHz、0〜3.3 V の方形波）→ R1（1 kΩ、直列）→ CH1 の節点。SW1（ボタン）と
+W1（2 kHz、0〜3.3 V の方形波）→ R1（1 kΩ (キロオーム)、直列）→ CH1 の節点。SW1（ボタン）と
 R2（330 Ω）は CH1 の節点から GND への「わざと作る短絡経路」。普段は開いていて
 波形に影響しない (CH1 の入力は 1 MΩ なので R1 の電圧降下はほぼ 0)。押すと
 R1 と R2 の分圧で節点が 3.3 V × 330 / (1 k + 330) ≈ 0.82 V まで下がる。
@@ -79,7 +79,7 @@ SW1（`@ e15`、溝をまたぐタクトスイッチ）の上側（e15 の 15 �
 
 | 計器 | 設定 |
 | --- | --- |
-| Wavegen (W1) | 方形波、2 kHz、振幅 1.65 V、オフセット 1.65 V（周期 500 µs、High/Low 各 250 µs） |
+| Wavegen (W1) | 方形波、2 kHz、振幅 1.65 V、オフセット 1.65 V（周期 500 µs (マイクロ秒)、High/Low 各 250 µs） |
 | Scope (CH1) | DC、Range 0〜3.3 V、トリガモード **Single** |
 
 Runt トリガで Single にし、High の途中でボタンを押したときに捕まる画面。

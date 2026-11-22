@@ -37,7 +37,7 @@ wires:
 - V1 (W1) は Square、Idle は Offset の値。Repeat 1 にすると、山 (High) → 谷 (Low)
   の 1 組だけ出て Idle に戻る — 谷は Idle と同じ電圧なので、見えるのは**山 1 個の
   パルス**だけになる
-- R1 (100 Ω) と D1 (LED) が W1 の直列負荷。CH1 は W1 の出力そのもの (R1+D1 の
+- R1 (100 Ω (オーム)) と D1 (LED) が W1 の直列負荷。CH1 は W1 の出力そのもの (R1+D1 の
   両端) を読む
 
 ## 実体配線図
@@ -72,7 +72,7 @@ R1 (100 Ω) と LED を直列にして 5〜12 列に組む。CH1 (`1+`) は W1 �
 | 計器 | 設定 |
 | --- | --- |
 | Wavegen | W1: Square、Frequency **2 kHz**、Amplitude 1.5 V、Offset 1.5 V、**Repeat: 1** (Run を押すたびに 1 周期だけ出す) |
-| Scope | CH1: DC 結合、Range 500 mV/div、Offset (位置) を −1.5 V にして 0 V を下から 1 目盛に置く (0〜3 V が 6 目盛を占める)、Time/div 100 µs/div。トリガ: レベル 1.5 V・立ち上がり・**Single** (Wavegen の Run を押す前に Single で待ち構える) |
+| Scope | CH1: DC 結合、Range 500 mV/div、Offset (位置) を −1.5 V にして 0 V を下から 1 目盛に置く (0〜3 V が 6 目盛を占める)、Time/div 100 µs/div (マイクロ秒)。トリガ: レベル 1.5 V・立ち上がり・**Single** (Wavegen の Run を押す前に Single で待ち構える) |
 
 Offset 1.5 V ± Amplitude 1.5 V なので、Idle (Low) は **0 V**、山 (High) は
 **3.0 V**。2 kHz の半周期ぶんだけ High になる。

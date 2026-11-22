@@ -41,7 +41,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/07-wheatstone-bridge.svg)
 
-図1 の `R1` = `R2` = 1 kΩ (比を決める既知の 2 本)、`R3` は 0〜2 kΩ の可変抵抗 (図の値は最大値)、
+図1 の `R1` = `R2` = 1 kΩ (キロオーム、比を決める既知の 2 本)、`R3` は 0〜2 kΩ の可変抵抗 (図の値は最大値)、
 `RX` = 680 Ω は測りたい未知の抵抗 (ここでは正解を 680 Ω として計算する)。
 平衡条件は **R1/R3 = R2/RX**、R1 = R2 なので **R3 = RX のときに平衡**する。
 

@@ -11,7 +11,7 @@ device: H4
 
 # 8-18 エミッタフォロアの出力インピーダンス
 
-> **値は式と LTspice で出したもので、実機では測っていない。** 2SC1815 の模型 (hFE 200・f<sub>T</sub> 約 80〜90 MHz) は仮定。
+> **値は式と LTspice で出したもので、実機では測っていない。** 2SC1815 のモデル (hFE 200・f<sub>T</sub> 約 80〜90 MHz) は仮定。
 
 **エミッタフォロア** (コレクタ接地) は電圧の利得が 1 で、出力のインピーダンスが低い。低い抵抗の負荷や 50 Ω (オーム) の線を駆動する
 バッファに使う。ところが、その出力のインピーダンスは**周波数とともに増え、しかもコイルのように見える** (誘導性)。
@@ -23,13 +23,13 @@ device: H4
 ベースの側の信号源の抵抗を R<sub>s</sub> (ここでは R<sub>B</sub> = 1 kΩ。R1・R2 の分圧は C<sub>B</sub> で交流的に GND)、トランジスタの電流利得を β (ベータ) とする。
 
 - **低い周波数**: Z<sub>out</sub> ≈ r<sub>e</sub> + (R<sub>s</sub> + r<sub>bb′</sub>) / β<sub>0</sub>。r<sub>e</sub> = 26 mV / I<sub>E</sub>
-- **周波数を上げると** β が f<sub>T</sub> / f で下がるので、(R<sub>s</sub> + r<sub>bb′</sub>) / β の項が jω (R<sub>s</sub> + r<sub>bb′</sub>) / ω<sub>T</sub> に変わる。
-  **Z<sub>out</sub> ≈ r<sub>e</sub> + (R<sub>s</sub> + r<sub>bb′</sub>) / β<sub>0</sub> + jω L<sub>eq</sub>**、**L<sub>eq</sub> = (R<sub>s</sub> + r<sub>bb′</sub>) / (2π f<sub>T</sub>)**
+- **周波数を上げると** β が f<sub>T</sub> / f で下がるので、(R<sub>s</sub> + r<sub>bb′</sub>) / β の項が jω (ω はオメガ、R<sub>s</sub> + r<sub>bb′</sub>) / ω<sub>T</sub> に変わる。
+  **Z<sub>out</sub> ≈ r<sub>e</sub> + (R<sub>s</sub> + r<sub>bb′</sub>) / β<sub>0</sub> + jω L<sub>eq</sub>**、**L<sub>eq</sub> = (R<sub>s</sub> + r<sub>bb′</sub>) / (2π (π はパイ) f<sub>T</sub>)**
 
 数を入れる (I<sub>E</sub> = 8.5 mA、β<sub>0</sub> = 200、r<sub>bb′</sub> = 30 Ω、f<sub>T</sub> = 90 MHz):
 
-- r<sub>e</sub> = 26 mV / 8.5 mA = **3.1 Ω**、(1000 + 30) / 200 = **5.2 Ω**。エミッタの抵抗分 1 Ω (模型) を足して約 9.3 Ω、R<sub>E</sub> (180 Ω) と並列で **約 8.9 Ω**
-- **L<sub>eq</sub> = 1030 / (2π × 90 MHz) ≈ 1.8 µH**。1 MHz で 11 Ω、10 MHz で 114 Ω (R<sub>E</sub> と並列になって頭打ち)
+- r<sub>e</sub> = 26 mV / 8.5 mA = **3.1 Ω**、(1000 + 30) / 200 = **5.2 Ω**。エミッタの抵抗分 1 Ω (モデル) を足して約 9.3 Ω、R<sub>E</sub> (180 Ω) と並列で **約 8.9 Ω**
+- **L<sub>eq</sub> = 1030 / (2π × 90 MHz) ≈ 1.8 µH (マイクロヘンリー)**。1 MHz で 11 Ω、10 MHz で 114 Ω (R<sub>E</sub> と並列になって頭打ち)
 
 **R<sub>s</sub> が L<sub>eq</sub> を決める**: R<sub>B</sub> を 51 Ω にすると L<sub>eq</sub> = 81 / (2π × 90 MHz) ≈ 0.14 µH と 13 分の 1 になる。
 エミッタフォロアを低いインピーダンスの源で駆動するのは、この誘導性を小さくするため。
@@ -213,7 +213,7 @@ LTspice の値 (CH0 から見たエミッタの Z。C<sub>out</sub> と R<sub>E<
 ## LTspice での確かめ
 
 `sim/18-emitter-follower-zout.cir` で図1 を CH0 から `.ac` にかけ、Z = V(o) / I を読んだ (信号源 2 V・50 Ω)。R<sub>B</sub> は 1 kΩ と 51 Ω の 2 通り。
-2SC1815 の模型 (Q1815) は 8-1 などと同じ仮定の値。実測ではない。
+2SC1815 のモデル (Q1815) は 8-1 などと同じ仮定の値。実測ではない。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

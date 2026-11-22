@@ -20,6 +20,8 @@ Analog Discovery の教科書の 4-7 (FFT 型で見た AM のスペクトル) �
 この題は回路図と実体配線図を載せない。回路は回路の教科書の 9-7 の図1、tinySA のつなぎ方 (Rsa 10 kΩ (キロオーム) と
 Csa 0.01 µF (マイクロファラド) を通す) は同じ冊の 9-29 の図1 のまま、ブレッドボードもそのまま使う。
 
+スペクトルを tinySA で見る題なので、オシロの図は使わない。
+
 ## この実験で確かめる式
 
 搬送波 A cos ω<sub>c</sub>t (ω はオメガ、角周波数) の振幅を音声 cos ω<sub>m</sub>t で m だけ振ると
@@ -86,6 +88,7 @@ m = 0.3 のときの**見えるはずの画面** (計算値)。
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 m = 0.3 の側波は搬送波の 16.5 dB 下 (686 kHz ± 1 kHz)
 device: tinysa-ultra
+unit: dBm
 center: 686kHz
 span: 10kHz
 points: 101
@@ -109,6 +112,7 @@ markers: [686k, 685k, 687k]
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図2 3 倍の高調波 2058 kHz の両側にも同じ −16.5 dBc の側波
 device: tinysa-ultra
+unit: dBm
 center: 2058kHz
 span: 10kHz
 points: 101

@@ -1,7 +1,7 @@
 * 12-4 電子ホタル (図1)。5 V 単電源、LM358 の 2 回路で積分 (U1A) + シュミット (U1B) の三角波、Q1 (2SC1815) と D1・D2 で LED の電流を作る
 * Vref = 5 V x 18k / (33k + 18k)。積分は R4 1 MΩ・C1 1 µF、シュミットは R1 68k (TRI から)・R2 100k (SQ から)
-* オペアンプは 05-power-supplies/sim/12-battery-checker.cir と同じ汎用模型 (LM358 相当の仮定: GBW 1 MHz、SR 0.3 V/us、
-* 出力 High は V+ - 1.5 V、Low は V- + 0.1 V。入力バイアス電流は無し)。緑の LED は 05-power-supplies/sim/12-battery-checker.cir と同じ仮定の模型。実測ではない
+* オペアンプは 05-power-supplies/sim/12-battery-checker.cir と同じ汎用モデル (LM358 相当の仮定: GBW 1 MHz、SR 0.3 V/us、
+* 出力 High は V+ - 1.5 V、Low は V- + 0.1 V。入力バイアス電流は無し)。緑の LED は 05-power-supplies/sim/12-battery-checker.cir と同じ仮定のモデル。実測ではない
 .subckt OPA inp inm out vp vn PARAMS: gbw=1Meg sr=0.3Meg hi=1.5 lo=0.1
 .param cc=1n
 .param gm={6.2832*gbw*cc}

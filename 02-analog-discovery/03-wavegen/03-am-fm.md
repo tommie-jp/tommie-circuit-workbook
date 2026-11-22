@@ -61,7 +61,7 @@ W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1�
 | 計器 | 設定 (AM) | 設定 (FM) |
 | --- | --- | --- |
 | Wavegen | Carrier: Sine 100 kHz、Amplitude 1 V。AM: Modulation Sine 1 kHz、Depth 50% | Carrier: Sine 100 kHz、Amplitude 1 V。FM: Modulation Sine 1 kHz、Deviation 2 kHz |
-| Scope | CH1: 200 µs/div、Range 500 mV/div (変調 2 周期ぶんのエンベロープが見える) | CH1: 2 µs/div、Range 500 mV/div (搬送波の 1 周期をカーソルで読む) |
+| Scope | CH1: 200 µs/div (マイクロ秒)、Range 500 mV/div (変調 2 周期ぶんのエンベロープが見える) | CH1: 2 µs/div、Range 500 mV/div (搬送波の 1 周期をカーソルで読む) |
 
 AM は変調の 1 周期 (1 ms) が収まるよう 200 µs/div に広げる (図3)。
 FM の周期の違いは 2 % しかないので、2 µs/div に縮めて変調の山 (t = 0) の 1 周期をカーソルで読む (図4)。
@@ -102,7 +102,7 @@ measure: [vpp]
 | エンベロープの谷 (最小振幅) | A<sub>c</sub>(1−m) = 0.5 V | 変調信号の谷で最も小さくなる |
 | 側波帯 1 本の振幅 (搬送波比) | m/2 = 0.25 倍 = −12.0 dB | 4-7 で FFT を撮ると 99 kHz・101 kHz にこの高さで立つ |
 
-FM は変調指数 β = Δf / f<sub>m</sub> = 2 kHz / 1 kHz = 2。瞬時周波数はカーソルで
+FM は変調指数 β (ベータ) = Δf (Δ はデルタ) / f<sub>m</sub> = 2 kHz / 1 kHz = 2。瞬時周波数はカーソルで
 周期を読んで確かめる。
 
 | 測る所 (FM) | 期待する値 | 分かること |

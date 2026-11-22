@@ -57,7 +57,7 @@ N --> U : 2 回目
 
 ## 部品の名前の読み方
 
-`stat` の名前は Gowin の FPGA の部品の名前で、yosys の部品の模型 (OSS CAD Suite の `share/yosys/gowin/cells_sim.v`) の説明から読める。
+`stat` の名前は Gowin の FPGA の部品の名前で、yosys の部品のモデル (OSS CAD Suite の `share/yosys/gowin/cells_sim.v`) の説明から読める。
 
 | 名前 | 何か | 8-4 との関係 |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ Yosys 0.33・Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で、8-4 の `top.v
 自作。
 
 - 部品の名前と意味 (`DFFC` の非同期クリア、`DFFR` の同期リセット、`ALU` ほか): OSS CAD Suite (2026-10-10) に入っている yosys の
-  `share/yosys/gowin/cells_sim.v` の模型と、その中のコメント
+  `share/yosys/gowin/cells_sim.v` のモデルと、その中のコメント
 - `TD4.v`: [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4) の `verilator-TD4/TD4.v`。元は
   [asfdrwe/simpleTD4](https://github.com/asfdrwe/simpleTD4) (MIT ライセンス)
 - 打ち方 (`synth_gowin`、nextpnr の `--device` と `--vopt family`): 8-4 と同じ。[Apicula](https://github.com/YosysHQ/apicula) の README の Tang Nano 9K の節

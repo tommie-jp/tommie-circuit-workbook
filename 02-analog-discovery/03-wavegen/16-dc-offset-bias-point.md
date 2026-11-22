@@ -42,7 +42,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/16-dc-offset-bias-point.svg)
 
-- V1 (W1) は Offset (直流) と Amplitude 0.3 V・1 kHz の正弦の和。RB (1 kΩ) は W1 から流れ込むベース電流を抑える守りで、電圧はほとんど落ちない
+- V1 (W1) は Offset (直流) と Amplitude 0.3 V・1 kHz の正弦の和。RB (1 kΩ (キロオーム)) は W1 から流れ込むベース電流を抑える守りで、電圧はほとんど落ちない
 - RE (1 kΩ) がエミッタの抵抗。コレクタの電流は I<sub>C</sub> ≈ (V<sub>offset</sub> − 0.63 V) / RE で、h<sub>FE</sub> にほとんどよらない
 - RC (2.2 kΩ) をつなぐ +5 V は AD3 の Supplies の V+。利得は −RC / RE ≈ −2.2 (反転)
 - CH1 は W1、CH2 はコレクタ
@@ -98,7 +98,7 @@ wires:
 | --- | --- |
 | Supplies | V+ 5 V を on |
 | Wavegen | W1: Sine 1 kHz、Amplitude 0.3 V、**Offset 0.8 V → 1.4 V → 2.0 V** |
-| Scope | CH1・CH2 とも DC 結合、Range 500 mV/div、位置 −4 div (0〜4 V が画面に入る)。Time 200 µs/div、トリガ CH1 立ち上がり (水準は Offset の値)。Measure に Maximum・Minimum・Average |
+| Scope | CH1・CH2 とも DC 結合、Range 500 mV/div、位置 −4 div (0〜4 V が画面に入る)。Time 200 µs/div (マイクロ秒)、トリガ CH1 立ち上がり (水準は Offset の値)。Measure に Maximum・Minimum・Average |
 
 Offset が 1.25 V を超えると W1 の出力は ±1.25 V のレンジを外れ、±5 V のレンジ (分解能 665 µV) に切り替わる (仕様)。
 0.3 V の振幅には十分細かい。W1 の電流はベース電流と RB の分だけで、数 µA。

@@ -51,7 +51,7 @@ notes:
 | 校正 | SOLT。ケーブルの根元 (CH0 の SMA) で Open / Short / Load / Thru |
 | 表示 | S11 の TDR (速度係数 0.66) |
 
-見えるはずの画面 (理想の模型)。断線 (開放) の場合。
+見えるはずの画面 (理想のモデル)。断線 (開放) の場合。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)

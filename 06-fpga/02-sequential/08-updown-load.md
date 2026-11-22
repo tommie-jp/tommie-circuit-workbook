@@ -147,7 +147,7 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_updown u
 ./obj_dir/Vtb_updown
 ```
 
-`-Wall` の lint は警告 0 件で通った。実行すると、1 回の `step` ごとに入力と、立ち上がりの 1 µs 後の `count` が出る。
+`-Wall` の lint は警告 0 件で通った。実行すると、1 回の `step` ごとに入力と、立ち上がりの 1 µs (マイクロ秒) 後の `count` が出る。
 
 ```text
 load=0 d= 0 up=0 down=0 -> count=0

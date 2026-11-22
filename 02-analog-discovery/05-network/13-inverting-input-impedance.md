@@ -47,7 +47,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/13-inverting-input-impedance.svg)
 
-- R<sub>s</sub> (10 kΩ) は測るための抵抗で、増幅の回路の一部ではない。R<sub>in</sub> と同じ値にしたので、
+- R<sub>s</sub> (10 kΩ (キロオーム)) は測るための抵抗で、増幅の回路の一部ではない。R<sub>in</sub> と同じ値にしたので、
   仮想接地が効く低い周波数では H = 1/2 (−6.02 dB) になる
 - X (R<sub>s</sub> と R<sub>in</sub> の間) に CH2、W1 に CH1 をつなぐ。Network の比 CH2/CH1 がそのまま H
 - 利得 −R<sub>f</sub>/R<sub>in</sub> = −10 倍。OUT は何にもつながない (出力の電圧は測らない)
@@ -132,9 +132,9 @@ measure: [vpp, phase]
 
 ## 見るべき値
 
-計算値。オペアンプは 1 次の模型 (DC 利得 100 dB、GBW 1 MHz) と仮定した。− 入力から見たインピーダンスは
+計算値。オペアンプは 1 次のモデル (DC 利得 100 dB、GBW 1 MHz) と仮定した。− 入力から見たインピーダンスは
 
-Z<sub>x</sub> = R<sub>f</sub>/(1 + A) ≈ jω · R<sub>f</sub>/(2π · GBW)  (A ≫ 1 の所)
+Z<sub>x</sub> = R<sub>f</sub>/(1 + A) ≈ jω (ω はオメガ) · R<sub>f</sub>/(2π (π はパイ) · GBW)  (A ≫ 1 の所)
 
 で、**仮想接地はインダクタンス L = R<sub>f</sub>/(2π · GBW) = 15.9 mH のコイルに見える**。
 入力インピーダンスは Z<sub>in</sub> = R<sub>in</sub> + Z<sub>x</sub>。|Z<sub>x</sub>| が R<sub>in</sub> と等しくなるのは
@@ -215,7 +215,7 @@ notes:
 
 ## LTspice での確かめ
 
-`sim/13-inverting-input-impedance.cir` で図1 を解いた。オペアンプは 5-6 と同じ 1 次の模型 (DC 利得 100 dB、GBW 1 MHz。
+`sim/13-inverting-input-impedance.cir` で図1 を解いた。オペアンプは 5-6 と同じ 1 次のモデル (DC 利得 100 dB、GBW 1 MHz。
 LM358 の代表値からの仮定で、実測ではない)。CH2 は 1 MΩ ∥ 24 pF とし、24 pF を 1 fF (無し) と 24 pF に振った。
 
 | 項目 | 本文の数字 | LTspice | 判定 |

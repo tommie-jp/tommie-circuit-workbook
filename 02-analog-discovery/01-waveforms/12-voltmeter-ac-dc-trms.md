@@ -43,7 +43,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/12-voltmeter-ac-dc-trms.svg)
 
 - W1 は 1 kHz の正弦波、振幅 1 V、オフセット 0.5 V (−0.5〜+1.5 V)。あとで方形波 (0〜2 V) にも替える
-- R1 (1 kΩ (キロオーム))・C1 (1 µF (マイクロファラド)) の遮断周波数は 1 ÷ (2π × 1 kΩ × 1 µF) = 159 Hz。
+- R1 (1 kΩ (キロオーム))・C1 (1 µF (マイクロファラド)) の遮断周波数は 1 ÷ (2π (π はパイ) × 1 kΩ × 1 µF) = 159 Hz。
   1 kHz の交流分は約 1/6 に減り、直流分はそのまま通る
 
 ## 実体配線図
@@ -138,7 +138,7 @@ Scope の RMS は True RMS (波全体)。AC RMS は Scope の Measurements に�
 | 正弦波 CH2 の DC / AC RMS / True RMS | 0.500 / 0.111 / 0.512 V | 0.4995 / 0.1111 / 0.5117 V | 合う |
 | 方形波 CH1 の DC / True RMS | 1.00 / 1.41 V | 1.000 / 1.414 V | 合う |
 | 方形波 CH2 の DC / AC RMS / True RMS | 1.00 / 0.143 / 1.01 V | 0.9990 / 0.1426 / 1.0091 V | 合う |
-| 方形波 CH2 の Vpp | 0.49 V | 0.490 V | 合う (2 tanh(T ÷ 4τ) = 0.4898 V) |
+| 方形波 CH2 の Vpp | 0.49 V | 0.490 V | 合う (2 tanh(T ÷ 4τ (τ はタウ)) = 0.4898 V) |
 
 ## 出典
 

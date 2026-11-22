@@ -19,7 +19,7 @@ k が 1 に近づくのを見る。変圧器 (第 8 章) は k を 1 に近づ�
 
 | 式 | 意味 |
 | --- | --- |
-| e2 = M di1/dt、正弦波なら V2 = ω M I1 | コイル 2 の起電力。コイル 1 の電流の変化の速さに比例する |
+| e2 = M di1/dt、正弦波なら V2 = ω (オメガ) M I1 | コイル 2 の起電力。コイル 1 の電流の変化の速さに比例する |
 | M = V2 / (ω I1) | 測った V2 と I1 から M を求める |
 | k = M / √(L1 L2) | 結合係数。0 (結合なし) 〜 1 (磁束を全部共有)。L1 = L2 なら k = M / L1 |
 
@@ -52,7 +52,7 @@ notes:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/07-mutual-inductance.svg)
 
-- W1 は AD の波形発生器。100 kHz、振幅 1 V。L1 と R<sub>ref</sub> (150 Ω) を直列に流れる電流は 6.13 mA (2-6 と同じ)
+- W1 は AD の波形発生器。100 kHz、振幅 1 V。L1 と R<sub>ref</sub> (150 Ω (オーム)) を直列に流れる電流は 6.13 mA (2-6 と同じ)
 - CH1 は R<sub>ref</sub> の両端で、I1 = CH1 / 150 Ω
 - L2 はどこにもつながない。片方の端を GND、もう片方を CH2 (2+) にして、開放の電圧 V2 を読む。
   CH2 の入力 (1 MΩ) には電流がほとんど流れないので、V2 = ω M I1 がそのまま出る
@@ -96,7 +96,7 @@ wires:
 
 | 記号 | 部品 | 値 |
 | --- | --- | --- |
-| L1・L2 | 手巻きのコイル | 2-6 の 100 回のコイルを 2 つ (直径 20 mm の紙筒、φ0.3 mm を 33 mm に 1 層 100 回、95.9 µH) |
+| L1・L2 | 手巻きのコイル | 2-6 の 100 回のコイルを 2 つ (直径 20 mm の紙筒、φ0.3 (φ はファイ) mm を 33 mm に 1 層 100 回、95.9 µH (マイクロヘンリー)) |
 | Rref | 抵抗 (1/4 W) | 150 Ω |
 | — | 重ね巻きのコイル | 1 本の紙筒に 100 回を巻き、その上に 2 本目の 100 回を同じ向きに重ねて巻いたもの (2-6 の 200 回のコイルの真ん中に口出しを付けても同じ) |
 
@@ -131,7 +131,7 @@ measure: [vmax, freq, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/07-mutual-inductance.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 汎用の計器への読み替えの全体は [回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md) と
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md)。この題は CH1・CH2 とも GND 基準

@@ -1,6 +1,6 @@
 * 10-8 グラウンドループ (図1)。A = AD3 の GND (節 0)、B = センサーの GND (節 b)
 * k: 1 = RG1 だけ (共通の GND の線)、2 = RG1 + RG2 (GND の線が 2 本のループ)、3 = 一点接地 (Q1 の帰りは RG1 で A へ、センサーは RG2 で A へ)
-* 2N7000 は 02-transistors/sim/05-mosfet-switch.cir と同じ仮定の模型
+* 2N7000 は 02-transistors/sim/05-mosfet-switch.cir と同じ仮定のモデル
 .param k=1
 .model M2N7000 NMOS (LEVEL=1 VTO=2.1 KP=0.1 LAMBDA=0.01 CBD=10p)
 VP vp 0 5

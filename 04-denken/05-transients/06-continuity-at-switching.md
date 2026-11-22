@@ -54,9 +54,9 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/06-continuity-at-switching.svg)
 
-- S1 を上 (1 側) に倒すと C1 (10 nF)、下 (2 側) に倒すと L1 (10 mH) が R1 (1 kΩ) と直列に入る。
-  時定数はどちらも 10 µs (CR = 10 nF × 1 kΩ、L / R = 10 mH ÷ 1 kΩ)
-- 入力は AD の Wavegen (W1) の方形波 (0 V〜2 V、2 kHz)。半周期 250 µs は 25 τ あるので、
+- S1 を上 (1 側) に倒すと C1 (10 nF)、下 (2 側) に倒すと L1 (10 mH) が R1 (1 kΩ (キロオーム)) と直列に入る。
+  時定数はどちらも 10 µs (マイクロ秒、CR = 10 nF × 1 kΩ、L / R = 10 mH ÷ 1 kΩ)
+- 入力は AD の Wavegen (W1) の方形波 (0 V〜2 V、2 kHz)。半周期 250 µs は 25 τ (タウ) あるので、
   立ち上がりの直前には C は空 (0 V)、L の電流は 0 に戻っている
 - R1 の電圧 (CH2) は電流 i × 1 kΩ。C か L の電圧は入力との差 (CH1 − CH2) で、AD の Math で出す
 
@@ -138,7 +138,7 @@ measure: [vmax]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/06-continuity-at-switching-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・

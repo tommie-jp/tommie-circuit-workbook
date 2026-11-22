@@ -39,7 +39,7 @@ notes:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/02-shunt-fixture.svg)
 
 - CH0–CH1 は**直結**のまま。R1 (DUT) がその途中から GND へ枝分かれする
-- ここでは治具が正しく作れたかを確かめるため、100 Ω を仮に入れてある
+- ここでは治具が正しく作れたかを確かめるため、100 Ω (オーム) を仮に入れてある
 
 ## 実体配線図
 
@@ -85,7 +85,7 @@ wires:
 | 校正 | SOLT。ケーブルの先 (治具の SMA に挿す手前) で Open / Short / Load / Thru |
 | 表示 | S21 の Log Mag、S11 の Log Mag |
 
-100 Ω を GND へ分岐させたときに**見えるはずの画面** (理想の模型)。
+100 Ω を GND へ分岐させたときに**見えるはずの画面** (理想のモデル)。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -123,7 +123,7 @@ S11 = −50 / (2Z + 50)。
 
 ## LTspice での確かめ
 
-`sim/02-shunt-fixture.cir` で、図の `dut:` の模型を LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想の模型どうしの比べで、実測ではない。
+`sim/02-shunt-fixture.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |

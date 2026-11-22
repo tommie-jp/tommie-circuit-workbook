@@ -62,12 +62,12 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/08-emitter-follower.svg)
 
-- R1・R2 (各 47 kΩ) がベースのバイアス、R_E (1 kΩ) がエミッタの抵抗。V_CC は AD の Supplies (+5 V)
+- R1・R2 (各 47 kΩ (キロオーム)) がベースのバイアス、R_E (1 kΩ) がエミッタの抵抗。V_CC は AD の Supplies (+5 V)
 - **1 回目 (入力インピーダンス)**: S2 を開いて R_S (22 kΩ) を信号の道に入れ、S1 も開く (負荷なし)。
   CH1 は R_S の手前、CH2 は R_S の後ろ。R_S と Z_in の分圧から Z_in が出る
 - **2 回目 (出力インピーダンス)**: S2 を閉じて R_S を短絡し、W1 で直にベースを動かす。CH2 を
   出力 (Cout の先) に移し、S1 を開いて 1 回、閉じて (R_L = 100 Ω) 1 回読む
-- Cin (10 µF)・Cout (100 µF) は直流を切る。1 kHz でのリアクタンスは 16 Ω と 1.6 Ω で、
+- Cin (10 µF (マイクロファラド))・Cout (100 µF) は直流を切る。1 kHz でのリアクタンスは 16 Ω と 1.6 Ω で、
   Z_in (21.5 kΩ) と R_L (100 Ω) に比べて小さい
 
 ## 実体配線図
@@ -158,7 +158,7 @@ measure: [vmax]
 
 図4 は R_L をつないだとき。S1 を開くと CH2 の山は 98.5 mV (0.985 倍) に上がる。
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・

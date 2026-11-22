@@ -40,7 +40,7 @@ style:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/01-multimeter.svg)
 
 図1 の電流計 (`A1`) は電源と `R1` の間に割り込ませて直列に、電圧計 (`V2`) は
-`R2` の両端に並列に当ててある。抵抗は R1 = R2 = 10 kΩ、電源は 5 V。
+`R2` の両端に並列に当ててある。抵抗は R1 = R2 = 10 kΩ (キロオーム)、電源は 5 V。
 直列なので電流はどこでも同じで、電圧は 2 つの抵抗で半分ずつに分かれる。
 電流はオームの法則 (I = V / R) で求める。
 

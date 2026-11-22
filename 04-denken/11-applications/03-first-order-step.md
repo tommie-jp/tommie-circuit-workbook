@@ -13,7 +13,7 @@ board: BB
 自動制御では、入力を急に一段変えたとき (ステップ入力) の出力の動きで、制御される物の
 性質を表す。出力が遅れて近づき、行き過ぎない物が**一次遅れ系**で、ゲイン定数 K と
 時定数 T の 2 つの数だけで決まる。5-1 の RC の充電回路に抵抗を 1 ピンすと、K と T を
-別々に変えられる一次遅れ系の模型になる。ステップ応答から K と T を読む。
+別々に変えられる一次遅れ系のモデルになる。ステップ応答から K と T を読む。
 
 ## この実験で確かめる式
 
@@ -53,7 +53,7 @@ notes:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/03-first-order-step.svg)
 
 - W1 は AD の波形発生器 (Wavegen)。0 V と 5 V を行き来する方形波で、立ち上がりの 1 回ずつがステップ入力
-- R1 (20 kΩ) と R2 (20 kΩ) の分圧で K = 0.5、C1 (100 nF) から見た抵抗は R1 と R2 の並列の 10 kΩ で
+- R1 (20 kΩ (キロオーム)) と R2 (20 kΩ) の分圧で K = 0.5、C1 (100 nF) から見た抵抗は R1 と R2 の並列の 10 kΩ で
   T = 10 kΩ × 100 nF = 1.0 ms
 - R2 を抜くと、5-1 と同じ RC の充電回路 (K = 1、T = 20 kΩ × 100 nF = 2.0 ms) になる。
   **1 本の抵抗で K と T が両方変わる**
@@ -132,7 +132,7 @@ measure: [vmax, rise]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/03-first-order-step-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・

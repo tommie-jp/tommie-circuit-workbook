@@ -1,4 +1,4 @@
-// 09-trace-lib.mjs : 13-9・13-10 の共通の道具。Wasm の模型を Node で読み戻し、ring の全サンプルを順に渡す
+// 09-trace-lib.mjs : 13-9・13-10 の共通の道具。Wasm のモデルを Node で読み戻し、ring の全サンプルを順に渡す
 //
 // 要る物 (公開リポジトリ tommie-jp/soft-fpga-riscv-linux の fd1efd5 で確かめた):
 //   <repo>/build/mmrisc2/wasm/sim.mjs   make wasm で作る

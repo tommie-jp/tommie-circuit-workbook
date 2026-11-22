@@ -146,7 +146,7 @@ wires:
 | 電源 | Pico 2 は USB、モータは 5 V の USB アダプタ |
 | CH1 (1+) | AIN2 (GP15)。1 V/div、0 V を中央の半目盛上 |
 | CH2 (2+) | AOUT1。2 V/div、0 V を下から半目盛 |
-| 時間レンジ | 10 µs/div (20 kHz の 2 周期) |
+| 時間レンジ | 10 µs/div (マイクロ秒、20 kHz の 2 周期) |
 | トリガ | CH1 の立ち上がり、1.65 V。トリガの点を左から 1 目盛に置く |
 | Measurements | Frequency・Duty |
 | カーソル | X1 を 10 µs (AIN2 が H)、X2 を 35 µs (AIN2 が L) |

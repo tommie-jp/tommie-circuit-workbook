@@ -69,6 +69,7 @@ P0 は発生器の機種と周波数で変わる (0-3) ので、自分のスル�
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 1 点ずつ出した線の頭が 6-1 の通過特性をなぞる (MAX HOLD)
 device: tinysa-ultra
+unit: dBm
 sweep: 1M-90.8M 450
 rbw: 100kHz
 atten: 10dB
@@ -101,7 +102,7 @@ markers: [20M, 28.4M, 40M, 80M]
 
 ## 見るべき値
 
-計算値 (6-1 の理想の模型。tinySA の読み = P0 + S21、P0 = −20 dBm)。
+計算値 (6-1 の理想のモデル。tinySA の読み = P0 + S21、P0 = −20 dBm)。
 
 | 周波数 | S21 (6-1 の値) | tinySA の読み | 分かること |
 | --- | --- | --- | --- |
@@ -123,7 +124,7 @@ markers: [20M, 28.4M, 40M, 80M]
 
 ## LTspice での確かめ
 
-`sim/08-scalar-filter.cir` で、6-1 と同じ理想の模型 (50 Ω の電源と 50 Ω の終端) の |S21| を
+`sim/08-scalar-filter.cir` で、6-1 と同じ理想のモデル (50 Ω の電源と 50 Ω の終端) の |S21| を
 15 点で読み、P0 = −20 dBm を足して tinySA の読みにした。
 
 | 周波数 | 本文の数字 (S21) | LTspice | 判定 |

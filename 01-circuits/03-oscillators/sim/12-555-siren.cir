@@ -1,5 +1,5 @@
 * 3-12 555 を 2 段 — サイレン (図1)。U1: Ra1=10k Rb1=68k C1=10u、U2: Ra2=10k Rb2=10k C2=68n、U1 の出力から RM=10k で U2 の 5 番へ、5 V
-* NE555 は 3-2 と同じ動作の模型 (仮定。実測ではない)。圧電スピーカーは 22 nF の容量と仮定し、R3=1k を直列に入れた
+* NE555 は 3-2 と同じ動作のモデル (仮定。実測ではない)。圧電スピーカーは 22 nF の容量と仮定し、R3=1k を直列に入れた
 .subckt NE555B GND TRIG OUT RESET CONT THR DIS VCC
 R1 VCC CONT 5k
 R2 CONT NA 5k

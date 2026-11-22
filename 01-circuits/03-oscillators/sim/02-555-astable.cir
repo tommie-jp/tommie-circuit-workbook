@@ -1,5 +1,5 @@
 * 3-2 555 非安定 (図1)。Ra=10k Rb=47k C1=10u、電源 5 V
-* NE555 (バイポーラ) の動作模型 (仮定。実測ではない): 分圧 5k×3、比較器 2 個、SR ラッチ、出力 High = Vcc-1.5 V / Low = 0.1 V、放電は 10 ohm
+* NE555 (バイポーラ) の動作モデル (仮定。実測ではない): 分圧 5k×3、比較器 2 個、SR ラッチ、出力 High = Vcc-1.5 V / Low = 0.1 V、放電は 10 ohm
 .subckt NE555B GND TRIG OUT RESET CONT THR DIS VCC
 R1 VCC CONT 5k
 R2 CONT NA 5k

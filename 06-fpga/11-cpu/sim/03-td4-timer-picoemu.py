@@ -69,7 +69,7 @@ def main():
     fails += not ok
     print("%s AUX が H になるのは %s 番めの立ち上がり" % ("PASS" if ok else "FAIL", aux))
     if len(rises) > 2:
-        print("   CLK の周期 (picoemu の模型の時刻): %d us、立ち上がりの数 %d" % (rises[2] - rises[1], len(rises)))
+        print("   CLK の周期 (picoemu のモデルの時刻): %d us、立ち上がりの数 %d" % (rises[2] - rises[1], len(rises)))
     ok = len(changes) == 3
     fails += not ok
     print("%s LED の変化は 3 回だけ (%d 回)" % ("PASS" if ok else "FAIL", len(changes)))

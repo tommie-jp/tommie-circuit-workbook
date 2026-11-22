@@ -60,7 +60,7 @@ style:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/04-stepper-motor.svg)
 
 - ULN2003 は、ダーリントン接続 (2-4 で見た、トランジスタ 2 個の組) のスイッチを 7 回路入れた IC で、
-  そのうち 4 回路をこのモジュールが使う。各入力には直列抵抗 (約 2.7 kΩ) が内蔵されているので、
+  そのうち 4 回路をこのモジュールが使う。各入力には直列抵抗 (約 2.7 kΩ (キロオーム)) が内蔵されているので、
   外付けの抵抗なしで、マイコンの GPIO (3.3 V でも 5 V でも) に直結できる
 - 図1 はボードの中身を、ULN2003A のピンの番号で描いた。左の 1〜4 番が入力 IN1〜IN4、右の 16〜13 番が出力
   OUT1〜OUT4 (16 番が OUT1)、8 番が GND、9 番が COM。5〜7 番と 10〜12 番は、このボードでは使わない 3 回路
@@ -168,7 +168,7 @@ measure: [vmax, freq, duty]
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/04-stepper-motor.svg)
 
 図3 は理想の形。IN1 は 40 ms の周期で 10 ms だけ H (3.3 V) になり、IN2 はそれより 10 ms 遅れて 10 ms だけ H になる。
-カーソルの 5 ms は IN1 だけが H の真ん中、15 ms は IN2 だけが H の真ん中で、2 つの間 ΔX = 10 ms が 1 ステップの時間 (1/ΔX = 100 Hz)。
+カーソルの 5 ms は IN1 だけが H の真ん中、15 ms は IN2 だけが H の真ん中で、2 つの間 ΔX (Δ はデルタ) = 10 ms が 1 ステップの時間 (1/ΔX = 100 Hz)。
 H の間はその相の ULN2003 が ON になり、出力 (OUT1・OUT2) が約 0.9 V に下がってコイルに電流が流れる。IN3・IN4 も同じ形で 10 ms ずつ遅れる。
 
 ## 見るべき値

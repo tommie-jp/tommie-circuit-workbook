@@ -41,7 +41,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/21-fir-filter.svg)
 
-- W1 (1 kHz、振幅 1 V) が見たい信号、W2 (50 kHz、振幅 0.5 V) が雑音の代わり (スイッチング電源の雑音の模型)
+- W1 (1 kHz、振幅 1 V) が見たい信号、W2 (50 kHz、振幅 0.5 V) が雑音の代わり (スイッチング電源の雑音のモデル)
 - R1・R2 (10 kΩ (キロオーム)) で混ぜた点は、2 つの電圧の平均 (W1 + W2) / 2。Scope の入力抵抗 1 MΩ が 5 kΩ の出力抵抗を引くので、
   正しくは 0.995 倍で、1 kHz が 0.4975 V、50 kHz が 0.2488 V (振幅)
 - CH1 は W1 そのもの (位相の基準)、CH2 が混ぜた点。フィルタは CH2 に掛ける

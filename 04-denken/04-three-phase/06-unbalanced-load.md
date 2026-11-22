@@ -12,7 +12,7 @@ board: BB
 
 4-4 では、平衡な Y 負荷の中性線に電流が流れないことを見た。この題では 3 本の負荷を
 わざと不ぞろいにして、中性線の電流 I_N を**大きさと位相まで**測り、3 つの相電流の
-ベクトルの和と比べる。2 相目の負荷を 1 kΩ → 2 kΩ → 外す、と変えていく。
+ベクトルの和と比べる。2 相目の負荷を 1 kΩ (キロオーム) → 2 kΩ → 外す、と変えていく。
 
 ## この実験で確かめる式
 
@@ -162,10 +162,10 @@ measure: [vmax, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/06-unbalanced-load.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 RN の下の端は GND なので、1− と 2− は GND のレールで、測り方は GND 基準のままでよい。
-発振器・電源の読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
+信号発生器・電源の読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。
 
 | AD | 汎用の計器 |

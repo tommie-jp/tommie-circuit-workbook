@@ -62,7 +62,7 @@ notes:
 | 校正 | Thru の手順のところ (1-1 の手順 6) |
 | 表示 | S21 の Log Mag、S11 の Log Mag |
 
-Thru の理想値は、`series R 0` (0 Ω の抵抗 = ただの導線) と同じ模型で表せる。
+Thru の理想値は、`series R 0` (0 Ω (オーム) の抵抗 = ただの導線) と同じモデルで表せる。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)

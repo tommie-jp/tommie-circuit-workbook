@@ -11,7 +11,7 @@ board: BB
 # 4-5 三相電力 — P = √3 VI cos θ
 
 平衡三相の負荷が使う電力は、1 相の電力の 3 倍だ。1 相の電力は相電圧・相電流・力率の積なので、
-線間電圧 V と線電流 I で書き直すと **P = √3 VI cos θ** になる。4-1 の三相電源に、
+線間電圧 V と線電流 I で書き直すと **P = √3 VI cos θ (シータ)** になる。4-1 の三相電源に、
 コンデンサと抵抗の直列を Y 結線にした負荷 (進み力率) をつなぎ、1 相ずつ AD の Math で
 v × i を平均して、3 つの和と式を比べる。
 
@@ -23,7 +23,7 @@ v × i を平均して、3 つの和と式を比べる。
 | P = 3 V_p I_p cos θ | 平衡なら 3 相とも同じ電力 |
 | V = √3 V_p、I = I_p (Y 結線) | 線間電圧は相電圧の √3 倍 (4-2)。Y では線電流 = 相電流 |
 | P = √3 V I cos θ | 線間電圧と線電流で書いた三相電力 |
-| cos θ = R / √(R² + X_C²) | 負荷の力率。X_C = 1/(ωC) |
+| cos θ = R / √(R² + X_C²) | 負荷の力率。X_C = 1/(ωC (ω はオメガ)) |
 
 ## 回路図
 
@@ -81,7 +81,7 @@ notes:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/05-three-phase-power.svg)
 
 - 左が 4-1 の三相電源。1 相目・2 相目は AD の W1・W2、3 相目は U1 (TL071) の反転加算回路の出力
-- 各相の負荷は C (220 nF) と R (1 kΩ) の直列。3 つの R の下の端が中性点 N で、GND につなぐ。
+- 各相の負荷は C (220 nF) と R (1 kΩ (キロオーム)) の直列。3 つの R の下の端が中性点 N で、GND につなぐ。
   平衡なので N に電流は流れず (4-4)、つないでも回路の動きは変わらない
 - CH1 は 1 相目の相電圧 (GND 基準)。CH2 は Ra の両端で、**N が GND なので GND 基準で読める**。
   CH2 ÷ 1 kΩ が相電流
@@ -154,7 +154,7 @@ notes:
 | Wavegen | W1: Sine、1 kHz、Amplitude 1 V、Phase 0°。W2: 同じく Phase −120° |
 | Supplies | V+ = 5 V、V− = −5 V |
 | Scope | CH1 = 相電圧 (500 mV/div)、CH2 = R の電圧 = 1 kΩ × 相電流 (500 mV/div)。Average を 16 回 |
-| Math | M1 = C1 × C2 / 1000 (その相の瞬時電力、単位 W、200 µW/div) |
+| Math | M1 = C1 × C2 / 1000 (その相の瞬時電力、単位 W、200 µW/div (マイクロワット)) |
 | Measure | CH1・CH2 の Amplitude、CH1 に対する CH2 の Phase (= 力率角 θ)、M1 の Average (= P_1) |
 
 3 つの相を順に測り、M1 の Average を足す。相電流は 0.81 mA で、W1・W2 の電流は加算回路の
@@ -173,10 +173,10 @@ measure: [vmax, avg, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/05-three-phase-power.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 N を GND につないだので、1− と 2− は GND のレールで、測り方は GND 基準のままでよい。
-発振器・電源の読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
+信号発生器・電源の読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。
 
 | AD | 汎用の計器 |

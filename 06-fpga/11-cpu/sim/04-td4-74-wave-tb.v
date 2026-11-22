@@ -1,4 +1,4 @@
-// tb_td4_74_wave.v  遅れを入れた IC の模型で、1 命令の中の信号の落ち着き方を VCD に取る (11-4 の図)
+// tb_td4_74_wave.v  遅れを入れた IC のモデルで、1 命令の中の信号の落ち着き方を VCD に取る (11-4 の図)
 // MOV B,9 / MOV A,2 / ADD A,1 / MOV A,B を、周期 300 ns で回す
 `timescale 1ns/1ps
 module tb_td4_74_wave;

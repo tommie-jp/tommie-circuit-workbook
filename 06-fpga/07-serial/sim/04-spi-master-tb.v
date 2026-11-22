@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// 74HC595 の動きを真似た模型 (SRCLK↑ で SER を取り込む・RCLK↑ で出力へ写す・QH' は最上段) に
+// 74HC595 の動きを真似たモデル (SRCLK↑ で SER を取り込む・RCLK↑ で出力へ写す・QH' は最上段) に
 // spi_top をつなぎ、送った字が QA〜QH に出ること・次の送りで 1 つ前の字が MISO に返ることを確かめる
 module tb_spi;
     reg clk;
@@ -11,7 +11,7 @@ module tb_spi;
     wire sck, mosi, cs_n, ok;
     wire qh_p;
 
-    // ---- 74HC595 の模型
+    // ---- 74HC595 のモデル
     reg [7:0] sh;      // シフトレジスタ (sh[7] が QH' に出る)
     reg [7:0] q;       // 出力ラッチ (QA = q[0] … QH = q[7])
     initial begin sh = 8'hC3; q = 8'h00; end    // 電源投入直後は不定。適当な値にしておく

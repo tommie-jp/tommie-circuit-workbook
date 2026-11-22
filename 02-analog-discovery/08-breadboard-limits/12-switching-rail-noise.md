@@ -141,7 +141,7 @@ markers: [1.2MHz, 2.4MHz, 4.8MHz]
 
 ![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/spectrum/12-switching-rail-noise.svg)
 
-図4 は同じ揺れの時間波形 (4 次までの線の和で描いた。sin の中の 7.540 MHz は 2π × 1.2 MHz の角周波数。
+図4 は同じ揺れの時間波形 (4 次までの線の和で描いた。sin の中の 7.540 MHz は 2π (π はパイ) × 1.2 MHz の角周波数。
 実物は 5 次より上の線も乗るので、切り替えの瞬間がもっと尖り、1.09 mVpp になる)。
 
 ```scope
@@ -176,7 +176,7 @@ measure: [vpp, freq]
 | 量 | フィルタなし | フィルタあり |
 | --- | --- | --- |
 | モジュールの入口 (CH2) の揺れ | 1.34 mVpp、1.2 MHz の線 −60.0 dBm | 1.47 mVpp (ほぼ同じ) |
-| 静かな回路の電源 (CH1) の揺れ | **1.09 mVpp**、1.2 MHz の線 **−61.1 dBm** | 1 µV 以下、−139 dBm (理想の模型) |
+| 静かな回路の電源 (CH1) の揺れ | **1.09 mVpp**、1.2 MHz の線 **−61.1 dBm** | 1 µV 以下、−139 dBm (理想のモデル) |
 | 2.4 / 4.8 MHz の線 (CH1) | −67.0 / −73.6 dBm | −153 / −170 dBm |
 
 - 入力の電流の揺れ 56.5 mApp のうち、AD3 へ向かう線に流れるのは 0.35 mApp だけで、残りはモジュールの中のコンデンサが受け持つ。
@@ -194,7 +194,7 @@ GND の戻りも分けると (8-10 の 1 点接地) さらに効く。
 
 ## LTspice での確かめ
 
-`sim/12-switching-rail-noise.cir` で、モジュールを「入力のコンデンサ + 三角の入力電流」の模型 (本文の仮定) に置き、
+`sim/12-switching-rail-noise.cir` で、モジュールを「入力のコンデンサ + 三角の入力電流」のモデル (本文の仮定) に置き、
 配線の L と静かな回路 (R<sub>Q</sub>・L<sub>f</sub>・C<sub>f</sub>) をつないで過渡解析した。0.9〜1 ms の 30 周期を取り、
 周期に合わせた FFT で線の大きさを出した (FFT は LTspice の波形を Python で処理)。
 

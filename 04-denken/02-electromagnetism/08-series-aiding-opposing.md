@@ -51,16 +51,16 @@ notes:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/08-series-aiding-opposing.svg)
 
-- L1・L2 は 2-7 の 100 回のコイル (95.9 µH ずつ)。筒を一直線に並べ、端を突き合わせる (k = 0.125)
+- L1・L2 は 2-7 の 100 回のコイル (95.9 µH (マイクロヘンリー) ずつ)。筒を一直線に並べ、端を突き合わせる (k = 0.125)
 - 図の「始め」は巻線の始め (試験の図では ● で描く)。L1 の終わりを L2 の始めにつなぐと、同じ向きの電流が同じ向きの磁束を作る (和動)。
   L2 の 2 本のリードを入れ替えると差動になる
-- W1 は 100 kHz、振幅 1 V。CH1 は 2 つのコイルの両端 (差動)、CH2 は R<sub>ref</sub> = 150 Ω の両端 (GND 基準)
+- W1 は 100 kHz、振幅 1 V。CH1 は 2 つのコイルの両端 (差動)、CH2 は R<sub>ref</sub> = 150 Ω (オーム) の両端 (GND 基準)
 
 ## 部品
 
 | 記号 | 部品 | 値 |
 | --- | --- | --- |
-| L1・L2 | 手巻きのコイル | 2-6・2-7 の 100 回のコイル 2 つ (直径 20 mm の紙筒、φ0.3 mm を 33 mm に 100 回、95.9 µH、巻線の抵抗 1.55 Ω) |
+| L1・L2 | 手巻きのコイル | 2-6・2-7 の 100 回のコイル 2 つ (直径 20 mm の紙筒、φ0.3 (φ はファイ) mm を 33 mm に 100 回、95.9 µH、巻線の抵抗 1.55 Ω) |
 | Rref | 抵抗 (1/4 W) | 150 Ω |
 
 コイルを巻くとき、始めのリードに印 (テープなど) を付けておく。筒は同じ向き (始めが左) にそろえて並べる。
@@ -120,7 +120,7 @@ notes:
 | --- | --- |
 | Wavegen | W1: Sine、100 kHz、Amplitude 1 V |
 | Scope | CH1 = 2 つのコイル (差動、500 mV/div)、CH2 = Rref (500 mV/div)。Time base 2 µs/div |
-| Measure | CH1・CH2 の Amplitude と、CH2 の CH1 に対する Phase。L = V_L sin θ / (ω I)、I = CH2 / 150 Ω |
+| Measure | CH1・CH2 の Amplitude と、CH2 の CH1 に対する Phase。L = V_L sin θ (シータ) / (ω (オメガ) I)、I = CH2 / 150 Ω |
 
 和動接続の画面。差動接続では CH1 が 0.567 V に下がり、CH2 が 0.807 V に上がる。
 
@@ -136,7 +136,7 @@ measure: [vmax, freq, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/08-series-aiding-opposing.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 汎用の計器への読み替えの全体は [回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md) と
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md)。AD の CH1 は 2 つのコイルの両端を差動で

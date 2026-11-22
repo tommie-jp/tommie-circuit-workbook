@@ -1,7 +1,7 @@
 * 12-7 電池チェッカー (図1)。5 V、分圧 36k / 1k / 1k / 1k / 10k で 1.327・1.224・1.122・1.020 V
 * 電池は起電力 VOC と内部抵抗 4.7 Ω (半分ほど使った単 3 アルカリの仮定)。S1 を押すと RL 33 Ω がつながる (press=1)
-* LM324 の 4 回路は 05-power-supplies/sim/12-battery-checker.cir と同じ汎用模型 (仮定: 出力 High は V+ - 1.5 V、Low は 0.1 V)
-* 比べ方: 電池を - 入力、しきい値を + 入力。電池がしきい値より高いと出力が Low になり、5 V → 330 Ω → LED → 出力に電流が流れる (LED は他の題と同じ仮定の模型)
+* LM324 の 4 回路は 05-power-supplies/sim/12-battery-checker.cir と同じ汎用モデル (仮定: 出力 High は V+ - 1.5 V、Low は 0.1 V)
+* 比べ方: 電池を - 入力、しきい値を + 入力。電池がしきい値より高いと出力が Low になり、5 V → 330 Ω → LED → 出力に電流が流れる (LED は他の題と同じ仮定のモデル)
 .subckt OPA inp inm out vp vn PARAMS: gbw=1Meg sr=0.3Meg hi=1.5 lo=0.1
 .param cc=1n
 .param gm={6.2832*gbw*cc}

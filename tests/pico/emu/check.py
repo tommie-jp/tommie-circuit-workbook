@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """層 D: 本文の C プログラムの .uf2 (out/pico-uf2) を picoemu (RP2350・Cortex-M33) に載せ、GPIO の変化を突き合わせる。
 wb-picoemu のコンテナの中で動かす (tests/pico/emu/run.sh)。
-見るのは出力の並びと、sleep で決まる間隔。命令の速さは模型の値なので、`sleep` を使わない待ちの周期は見ない。
+見るのは出力の並びと、sleep で決まる間隔。命令の速さはモデルの値なので、`sleep` を使わない待ちの周期は見ない。
 PWM・UART・I2C・ADC は GPIO の変化に出ないので対象外 (層 A が見る)。"""
 import os
 import subprocess

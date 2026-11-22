@@ -13,7 +13,7 @@ board: BB
 変圧器の 1 次と 2 次の端子には「同じ瞬間に同じ向きの電圧が出る組」があり、それを**極性**という。
 1 次の端子 U と 2 次の端子 u を 1 本の線でつなぎ、残りの V と v の間の電圧を測ると、
 V1 − V2 になるか V1 + V2 になるかで極性が分かる。前者が**減極性**、後者が**加極性**。
-8-1〜8-5 と同じ小型トランス (10 kΩ:8 Ω) で、2 次の線を入れ替えて両方を作る。
+8-1〜8-5 と同じ小型トランス (10 kΩ (キロオーム):8 Ω) で、2 次の線を入れ替えて両方を作る。
 
 ## この実験で確かめる式
 
@@ -139,7 +139,7 @@ measure: [vmax, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/06-polarity-test-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 汎用の計器での読み替えは[回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md) と
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md)。

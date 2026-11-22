@@ -221,7 +221,7 @@ trigger: td4_clk rising at 0s
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/22-td4-on-fpga.svg)
 
 - t = 0 の立ち上がりは `JMP 0000` を実行するクロック。`OUT` は 0001 のまま残り、次の立ち上がり (200 ms) から 0011 → 0110 → 1100 → 1000 と進む
-- カーソルはクロックの L の真ん中 (立ち上がりから 150 ms) に、10 クロックあけて置いた。ΔX が 1 巡りの 2 s になる
+- カーソルはクロックの L の真ん中 (立ち上がりから 150 ms) に、10 クロックあけて置いた。ΔX (Δ はデルタ) が 1 巡りの 2 s になる
 - 値の並びは、上の Verilator の表 (`after TD4 clock 0`〜) と同じ
 
 ## 見るべき値

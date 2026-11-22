@@ -100,7 +100,7 @@
 - { id: 5-7, tier: 100, board: BB, title: Nyquist / Nichols 表示 }
 - { id: 5-8, tier: 100, board: BB, title: 9 MHz の壁 — スルーで NA 自身の特性を取る }
 - { id: 5-9, tier: 100, board: BB, title: 2 段 RC と −40 dB/dec }
-- { id: 5-10, tier: 100, board: BB, title: CR 発振器の帰還路をループを切って測る }
+- { id: 5-10, tier: 100, board: BB, title: CR 発振回路の帰還路をループを切って測る }
 - { id: 5-11, tier: 100, board: BB, title: ツイン T ノッチ }
 - { id: 5-12, tier: 100, board: BB, title: 外部発振器モード (Wavegen を使わない) }
 - { id: 5-13, tier: 200, board: BB, title: 反転増幅の入力インピーダンスと周波数 }

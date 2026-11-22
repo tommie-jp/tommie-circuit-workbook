@@ -45,9 +45,9 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/03-three-terminal-regulator.svg)
 
-- Cin (0.33 µF) は入力側、Cout (0.1 µF) は出力側のコンデンサ。どちらも発振を防ぎ、
+- Cin (0.33 µF (マイクロファラド)) は入力側、Cout (0.1 µF) は出力側のコンデンサ。どちらも発振を防ぎ、
   負荷の急な変化への応答を良くするためにデータシートが指定する定石の値
-- RL (1 kΩ) が主な負荷で、Rled (680 Ω)・Dled は電源が来ているかを示す表示の LED。
+- RL (1 kΩ (キロオーム)) が主な負荷で、Rled (680 Ω)・Dled は電源が来ているかを示す表示の LED。
   負荷を軽くしてあるのは、AD3 の Supplies の上限 (各レール 50 mA、USB 給電では全体で 250 mW) に収めるため。
   合計の電流は 5 + 4.4 + 7805 自身の数 mA で約 14 mA、入力 10 V のとき約 140 mW
 - 入力 V1 は、AD3 の Supplies の V+ と V− の間の電圧。**7805 の GND ピンを V− につなぐ**と、入力は V+ − V− になり、

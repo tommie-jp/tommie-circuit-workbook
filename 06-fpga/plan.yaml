@@ -180,7 +180,7 @@
 - { id: 9-11, tier: 200, board: —, device: FPGA, title: リセットの解除をクロックに合わせる }
 - { id: 9-13, tier: 200, board: BB, device: FPGA, title: 外の IC とのセットアップ — 入出力の遅れ }
 - { id: 9-14, tier: 200, board: BB, device: PICO, title: Soft-FPGA にタイミングはあるか — 計算の順と遅れ }
-- { id: 9-15, tier: 100, board: —, device: SIM, title: リングオシレータの模型 — 遅れの無いシミュレーションでは発振しない }
+- { id: 9-15, tier: 100, board: —, device: SIM, title: リングオシレータのモデル — 遅れの無いシミュレーションでは発振しない }
 - { id: 10-1, tier: 50, board: —, device: SIM, title: ROM — 配列と $readmemh }
 - { id: 10-2, tier: 50, board: —, device: SIM, title: RAM — クロックに合わせて読み書きする }
 - { id: 10-3, tier: 100, board: —, device: SIM, title: FIFO }
@@ -231,8 +231,8 @@
 - { id: 13-2, tier: 300, board: —, device: SIM, title: Verilator で Linux を起こす — シェルまで 3.3 億クロック、約 14 分 }
 - { id: 13-3, tier: 300, board: —, device: SIM, title: 起動の記録を読む — OpenSBI・カーネル・init・シェルの区切り }
 - { id: 13-4, tier: 300, board: —, device: SIM, title: --timing を外して時計を C++ で回す — クロック単位で同じ動き }
-- { id: 13-5, tier: 300, board: —, device: SIM, title: UART の受信を模型に足す — 打った字がシェルに届くまで }
-- { id: 13-6, tier: 300, board: —, device: SIM, title: 模型を保存して読み戻す — --savable と、続けた場合との一致 }
+- { id: 13-5, tier: 300, board: —, device: SIM, title: UART の受信をモデルに足す — 打った字がシェルに届くまで }
+- { id: 13-6, tier: 300, board: —, device: SIM, title: モデルを保存して読み戻す — --savable と、続けた場合との一致 }
 - { id: 13-7, tier: 300, board: —, device: SIM, title: 保存ファイルを小さくする — 336 MB が gzip で 8.3 MB }
 - { id: 13-8, tier: 300, board: —, device: WEB, title: Wasm で回す — PC の約 0.9 倍の速さ }
 - { id: 13-9, tier: 300, board: —, device: WEB, title: 打鍵から割り込みまでを波形で見る }

@@ -19,7 +19,7 @@ AD の Math で p を画面に出し、抵抗とコンデンサで形を比べ�
 
 | 式 | 意味 |
 | --- | --- |
-| v = Vm sin ωt、i = Im sin(ωt + φ) | 電圧と電流 (φ は電流の進み) |
+| v = Vm sin ωt (ω はオメガ)、i = Im sin(ωt + φ (ファイ)) | 電圧と電流 (φ は電流の進み) |
 | p = v i = (Vm Im / 2){cos φ − cos(2ωt + φ)} | 瞬時電力。一定の部分と、2ω で振れる部分の和 |
 | P = (Vm Im / 2) cos φ = V I cos φ | 平均 (有効電力)。V・I は実効値 |
 | 抵抗 (φ = 0): 0 ≦ p ≦ 2P | p は負にならない。電源から受け取るだけ |
@@ -53,7 +53,7 @@ notes:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/12-instantaneous-power.svg)
 
 - V1 は AD の波形発生器 W1。R1 (か C1) が電力を測る負荷で、CH1 はその両端 (差動) の電圧 v
-- Rs (10 Ω) は電流のシャント。CH2 は Rs の上 (GND 基準) で、CH2 ÷ 10 Ω が i。
+- Rs (10 Ω (オーム)) は電流のシャント。CH2 は Rs の上 (GND 基準) で、CH2 ÷ 10 Ω が i。
   **Math の CH1 × CH2 ÷ 10 が p** (単位 W)
 
 ## 実体配線図
@@ -94,7 +94,7 @@ notes:
 | --- | --- |
 | Wavegen | W1: Sine、1 kHz、Amplitude 0.5 V、Offset 0 V |
 | Scope | CH1 = 負荷の電圧 v (差動、200 mV/div)、CH2 = Rs の電圧 (GND 基準、10 mV/div)。Average を 16 回 |
-| Math | M1 = C1 × C2 / 10 (瞬時電力 p、単位 W、500 µW/div) |
+| Math | M1 = C1 × C2 / 10 (瞬時電力 p、単位 W、500 µW/div (マイクロワット)) |
 | Measure | CH1・CH2 の Amplitude、CH1 に対する CH2 の Phase、M1 の Average (= P) と Frequency |
 
 電流の振幅は 3.1 mA で、この本の目安 10 mA (0-1) に収まる。
@@ -127,7 +127,7 @@ measure: [vmax, avg, freq, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/12-instantaneous-power-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 AD の CH1 は負荷の両端を差動で挟む (1− が 12 列)。汎用オシロのグランドクリップは大地につながって
 いるので、12 列には当てられない ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)、

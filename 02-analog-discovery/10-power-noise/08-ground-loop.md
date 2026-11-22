@@ -169,7 +169,7 @@ measure: [vpp, avg]
 
 ## LTspice での確かめ
 
-`sim/08-ground-loop.cir` で図1 を 5 ms 動かし、3〜5 ms を読んだ。パラメータ `k` で 3 つの組に替えた。2N7000 は 02-transistors の題と同じ仮定の模型。
+`sim/08-ground-loop.cir` で図1 を 5 ms 動かし、3〜5 ms を読んだ。パラメータ `k` で 3 つの組に替えた。2N7000 は 02-transistors の題と同じ仮定のモデル。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

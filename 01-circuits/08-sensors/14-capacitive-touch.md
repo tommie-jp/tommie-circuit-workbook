@@ -69,7 +69,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/14-capacitive-touch.svg)
 
-- **発振 A (U1E・U1F)**: 3-8 と同じ形で、Rf を 1 MΩ、C を 100 pF に替えた。しきい値が典型値 (5 V で V<sub>T+</sub> 2.9 V・V<sub>T−</sub> 1.9 V) なら、
+- **発振 A (U1E・U1F)**: 3-8 と同じ形で、Rf を 1 MΩ (メガオーム)、C を 100 pF に替えた。しきい値が典型値 (5 V で V<sub>T+</sub> 2.9 V・V<sub>T−</sub> 1.9 V) なら、
   周期は 0.81 × R × C。C には部品の 100 pF のほかに、配線と 40106 の入力の容量 (浮遊容量) が並ぶ。浮遊容量を 10 pF と**仮定**すると、
   T = 0.812 × 1 MΩ × 110 pF ≈ 89 µs (マイクロ秒)、周波数は約 **11.2 kHz**
 - **発振 B (U1A・U1B)**: A と同じ部品で、C2 の上 (U1A の入力) に電極をつなぐ。触れていなければ A と同じ約 11.2 kHz

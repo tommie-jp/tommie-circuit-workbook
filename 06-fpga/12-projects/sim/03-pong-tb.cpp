@@ -1,4 +1,4 @@
-// 12-3 の試験台。harness.cpp で 1 画面ずつ回し、C++ で書き直した同じ遊びの模型と、
+// 12-3 の試験台。harness.cpp で 1 画面ずつ回し、C++ で書き直した同じ遊びのモデルと、
 // 点と 160 × 120 の全画素を画面ごとに突き合わせる (球とラケットの位置は画素に出る)。
 // verilator --cc --exe --build pong.v harness.cpp tb.cpp
 #include <cstdint>
@@ -9,7 +9,7 @@
 extern "C" { void sim_init(); void set_keys(uint32_t); void run_frame(); uint8_t* get_fb(); uint32_t get_score();
               uint32_t get_snd_kind(); uint32_t get_snd_edges(); uint32_t get_snd_clocks(); }
 
-// ---- 模型 ----
+// ---- モデル ----
 struct Game { int bx = 78, by = 58; bool left = true, up = false, fast = false; int pl = 52, pr = 52, sl = 0, sr = 0;
               int snd_n = 0; bool snd_hit = false; };   // 音: 鳴らす画面の残りと、ヒットの音 (v[3]) か壁・点の音 (v[4]) か
 static const int TOP = 2, BOTTOM = 118, PH = 16, LX = 6, RX = 151, BS = 3;
@@ -81,7 +81,7 @@ static int run(const char* name, int frames, uint32_t (*keys)(int), bool quiet =
     sim_init();
     Game g;
     int hits = 0, points = 0, first_point = -1, lit0 = 0;
-    bool prev_s = false;                    // 模型の sound (画面をまたいで覚える)
+    bool prev_s = false;                    // モデルの sound (画面をまたいで覚える)
     for (int f = 0; f < frames; f++) {
         uint32_t k = keys(f);
         set_keys(k);

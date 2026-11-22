@@ -2,29 +2,29 @@
 book: fpga
 chapter: 13
 id: 13-5
-title: UART の受信を模型に足す — 打った字がシェルに届くまで
+title: UART の受信をモデルに足す — 打った字がシェルに届くまで
 tier: 300
-source: 自作 (道具は tommie-jp/soft-fpga-riscv-linux、Apache-2.0。受信を足した LITEX_PERIPH_RX.sv は mmRISC-2 (Munetomo Maruyama、Apache-2.0) の LITEX_PERIPH.sv から派生した。レジスタの並びは LiteX の liteuart (BSD-2-Clause) に合わせた。模型が起こす Linux は GPL-2.0、OpenSBI は BSD-2-Clause、BusyBox は GPL-2.0。どれもこの題には写さない)
+source: 自作 (道具は tommie-jp/soft-fpga-riscv-linux、Apache-2.0。受信を足した LITEX_PERIPH_RX.sv は mmRISC-2 (Munetomo Maruyama、Apache-2.0) の LITEX_PERIPH.sv から派生した。レジスタの並びは LiteX の liteuart (BSD-2-Clause) に合わせた。モデルが起こす Linux は GPL-2.0、OpenSBI は BSD-2-Clause、BusyBox は GPL-2.0。どれもこの題には写さない)
 board: —
 device: SIM
 ---
 
-# 13-5 UART の受信を模型に足す — 打った字がシェルに届くまで
+# 13-5 UART の受信をモデルに足す — 打った字がシェルに届くまで
 
 この題は実体配線図と Analog Discovery 3 とオシロの図を付けない。PC の中で動く題で、組む物が無いから。
 
-13-4 までの模型は、Linux を起こしてシェルのプロンプトを出す所で止まる。プロンプトの先へ進むには、字を打てなければならない。
-ところが mmRISC-2 の試験台に付いてくる周辺回路の模型 (`LITEX_PERIPH.sv`) は UART の送信だけを持ち、受信は「いつも空」を返す。
-起動を確かめるための模型なので、それで足りていた。
+13-4 までのモデルは、Linux を起こしてシェルのプロンプトを出す所で止まる。プロンプトの先へ進むには、字を打てなければならない。
+ところが mmRISC-2 の試験台に付いてくる周辺回路のモデル (`LITEX_PERIPH.sv`) は UART の送信だけを持ち、受信は「いつも空」を返す。
+起動を確かめるためのモデルなので、それで足りていた。
 
 この題では、
 
-1. 周辺回路の模型に受信の FIFO を足す (`periph/litex/LITEX_PERIPH_RX.sv`)
+1. 周辺回路のモデルに受信の FIFO を足す (`periph/litex/LITEX_PERIPH_RX.sv`)
 2. `main.cpp` で、PC の標準入力をその FIFO につなぐ
 3. 打った 1 字が、割り込み → カーネル → シェル → エコーと進むクロックを数える
 
 をする。7-1・7-2 で作った UART は、1 ビットずつ線に出して、16 倍のクロックで真ん中を読んだ。
-ここで足すのはその先、CPU のバスから見えるレジスタと FIFO と割り込みの側である。線の上のビットは模型にしない (下の「ビットの線は無い」)。
+ここで足すのはその先、CPU のバスから見えるレジスタと FIFO と割り込みの側である。線の上のビットはモデルにしない (下の「ビットの線は無い」)。
 
 ## 受信の作り
 
@@ -57,7 +57,7 @@ rx_count <= rx_count + ((rx_valid && rx_ready) ? 5'd1 : 5'd0)
   この線は PLIC (割り込みをまとめる回路) の 1 番につながり、カーネルには S モードの外部割り込み (原因 9) として届く
 
 Linux のドライバ (`drivers/tty/serial/liteuart.c`) は、割り込みが来ると `rxempty` が 0 の間、`rxtx` を読んでは `ev_pending` に受信のビットを書く。
-読むだけでは FIFO は進まず、書いて初めて次の字が頭に来る。模型はこの手順に合わせてある。
+読むだけでは FIFO は進まず、書いて初めて次の字が頭に来る。モデルはこの手順に合わせてある。
 
 ```plantuml
 @startuml
@@ -95,17 +95,17 @@ TX --> OUT : main.cpp が\nputchar()
 
 ### ビットの線は無い
 
-この模型の UART には、スタートビットもストップビットも無い。字は 1 クロックの受け渡し (`valid` と `ready`) で FIFO に入り、
+このモデルの UART には、スタートビットもストップビットも無い。字は 1 クロックの受け渡し (`valid` と `ready`) で FIFO に入り、
 送る側は `+uart_cycles` で決めたクロックごとに 1 字が FIFO から出る。
 
-| | 実物の SoC (50 MHz、115 200 bps) | この模型 |
+| | 実物の SoC (50 MHz、115 200 bps) | このモデル |
 | --- | --- | --- |
 | 送信の 1 字 | 4 340 クロック (上流の既定の `+uart_cycles`。10 ビットで 86.8 µs (マイクロ秒)) | 20 クロック (`+uart_cycles=20`) |
 | 受信の 1 字 | 同じ | 1 クロック |
 
 - 送信を 217 倍速くしてあるのは、起動の記録を出す時間を縮めるため (上流の `make linux` と同じ値)。カーネルは送信 FIFO の空きを見て書くので、速くても字は落ちない
 - 受信は 1 クロックに 1 字入る。FIFO は 16 字で、満杯の間は `uart_rx_ready` が 0 になり、`main.cpp` は次の字を渡さずに待つ。字は落ちない
-- ビットの幅が効く話 (ボーレートのずれ、7-6) は、この模型では試せない
+- ビットの幅が効く話 (ボーレートのずれ、7-6) は、このモデルでは試せない
 
 ## 標準入力の渡し方
 
@@ -122,13 +122,13 @@ TX --> OUT : main.cpp が\nputchar()
 そこで「最後に字を渡した後で、`stop_code` が 0 の時を一度見た」を条件に足してある。これが無いと、2 行めを早く渡してしまい、その後のプロンプトで「全部渡した」と止まる
 (1 行めは通り、2 行めの出力が出ないまま終わる)。
 
-端末のエコーは Linux がする。PC の端末は raw にして、打った字を自分では表示しない。打った字が画面に出るまでの時間が、そのまま模型の速さになる。
+端末のエコーは Linux がする。PC の端末は raw にして、打った字を自分では表示しない。打った字が画面に出るまでの時間が、そのままモデルの速さになる。
 
 ### カーソル位置の答えを渡さない
 
 BusyBox の ash は、プロンプトを出すたびに端末へカーソルの位置を問う (`ESC[6n`)。端末は `ESC[行;桁R` と答える。
-この答えを模型に渡すと、その直後に打った字がしばらく捨てられ、最初の行が消えた。
-答えを渡してから模型の時間で 130 万クロック以内に打った字は捨てられ、400 万クロック後なら通った (2026-10-30 に測った)。
+この答えをモデルに渡すと、その直後に打った字がしばらく捨てられ、最初の行が消えた。
+答えを渡してからモデルの時間で 130 万クロック以内に打った字は捨てられ、400 万クロック後なら通った (2026-10-30 に測った)。
 境は 50 ms (250 万クロック) 前後で、ash の行編集が答えの後に待つ時間と見ている (BusyBox の中は確かめていない)。
 
 実物なら、人が 50 ms の間に打つことはまず無い。模擬は実物の約 130 倍遅いので、PC では 6 秒ほど、打った字が消える時間になる。
@@ -143,11 +143,11 @@ printf 'ls /\ncat /proc/cpuinfo\n' | make restore   # 2 行を打って、最後
 make restore                                         # 端末から対話。Ctrl-] で終わる
 ```
 
-1 字のクロックを数えるには、この題の `sim/05-uart-rx-key.mjs` を使う。Wasm 版の模型 (13-8) を Node で 1 クロックずつ回し、
+1 字のクロックを数えるには、この題の `sim/05-uart-rx-key.mjs` を使う。Wasm 版のモデル (13-8) を Node で 1 クロックずつ回し、
 Logic Analyzer 用の記録 (13-9) から受信・割り込みの線・トラップ・特権モード・送信を読む。
 
 ```bash
-make wasm-restore            # Wasm 版の模型と、gzip した保存ファイルを作る (1 度だけ)
+make wasm-restore            # Wasm 版のモデルと、gzip した保存ファイルを作る (1 度だけ)
 REPO=$PWD node <この題の sim>/05-uart-rx-key.mjs 'ls /'
 ```
 
@@ -266,11 +266,11 @@ PC では約 7 秒である。エコーは速く、コマンドは遅い。`ls` 
 | 改行から次のプロンプトまで | 2 757 246 クロック (55 ms)、出た字は 178 | 動かして確かめた |
 | `ls /` と `cat /proc/cpuinfo` の 2 行 (PC、`make restore`) | 4 484 130 クロック、11.7 秒、383 k クロック/秒 | 動かして確かめた |
 | 読み戻した直後 (`SETTLE=0`) に打った 1 字 | 割り込みの線 +2 219、トラップ +13 241、エコー +59 202 クロック | 動かして確かめた |
-| カーソル位置の答えの後、打った字が捨てられる間 | 130 万クロックでは捨てられ、400 万クロックでは通る | 2026-10-30 に同じ模型で測った |
+| カーソル位置の答えの後、打った字が捨てられる間 | 130 万クロックでは捨てられ、400 万クロックでは通る | 2026-10-30 に同じモデルで測った |
 
 - 最後から 2 行めは、保存した所 (プロンプトの最後の字を出した直後) からすぐ打った場合。シェルもカーネルもまだ動いていて、割り込みが許されるまで待たされる。
   待ってから打った場合 (上の行) と数が大きく違うので、数を比べるときは打つ時点をそろえる
-- 模型は決まった動きをする。同じ保存ファイルから同じ時点で打てば、何度回しても同じ数になる (2 回回して確かめた)
+- モデルは決まった動きをする。同じ保存ファイルから同じ時点で打てば、何度回しても同じ数になる (2 回回して確かめた)
 - 時刻は 50 MHz の実物に直した計算値で、実物の基板では確かめていない
 
 ## シミュレーションでの確かめ (対象外を含む)
@@ -292,8 +292,8 @@ PC では約 7 秒である。エコーは速く、コマンドは遅い。`ls` 
 
 自作。道具は [tommie-jp/soft-fpga-riscv-linux](https://github.com/tommie-jp/soft-fpga-riscv-linux) (Apache-2.0) の `periph/litex/LITEX_PERIPH_RX.sv`・`sim/main.cpp`・`sim/console.cpp`。
 
-- 元の周辺回路の模型: [mmRISC-2](https://github.com/munetomo-maruyama/mmRISC-2) (Munetomo Maruyama、Apache-2.0) の `SIM/SIM_BIOS/LITEX_PERIPH.sv` (`Rev.02-4-gc9587f7`)。
+- 元の周辺回路のモデル: [mmRISC-2](https://github.com/munetomo-maruyama/mmRISC-2) (Munetomo Maruyama、Apache-2.0) の `SIM/SIM_BIOS/LITEX_PERIPH.sv` (`Rev.02-4-gc9587f7`)。
   足した所は `LITEX_PERIPH_RX.sv` の頭に書いてある。mmRISC-2 を使った個人の試みで、mmRISC-2 の作者の公認ではない
 - レジスタの並びと受信の抜き方: LiteX の [`litex/soc/cores/uart.py`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/cores/uart.py) (BSD-2-Clause) と、
   Linux の [`drivers/tty/serial/liteuart.c`](https://github.com/torvalds/linux/blob/master/drivers/tty/serial/liteuart.c) (GPL-2.0)。どちらも読んで合わせただけで、写していない
-- 模型が起こす Linux (GPL-2.0) と OpenSBI (BSD-2-Clause) は mmRISC-2 のリポジトリに入っている物、BusyBox (GPL-2.0) は Debian の `busybox-static`
+- モデルが起こす Linux (GPL-2.0) と OpenSBI (BSD-2-Clause) は mmRISC-2 のリポジトリに入っている物、BusyBox (GPL-2.0) は Debian の `busybox-static`

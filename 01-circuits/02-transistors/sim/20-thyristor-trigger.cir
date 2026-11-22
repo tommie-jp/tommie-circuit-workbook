@@ -1,6 +1,6 @@
 * 2-20 サイリスタの点弧 (図1 の SCR の側)。mode 1: 12 V (実効値)・50 Hz の交流でゲートを押し続ける / mode 2: 交流で 21〜22 ms だけ押す /
 * mode 3: 直流 5 V で 21〜22 ms だけ押す。アノードの電圧・負荷の電流・ゲートの電流を .tran で読む
-* サイリスタは 04-denken の sim/05-thyristor-phase-control.cir と同じ NPN + PNP の 2 トランジスタ模型 (2N5064 の代用、仮定)。RGK 1 kohm はゲート-カソード間。
+* サイリスタは 04-denken の sim/05-thyristor-phase-control.cir と同じ NPN + PNP の 2 トランジスタモデル (2N5064 の代用、仮定)。RGK 1 kohm はゲート-カソード間。
 * 交流アダプタは理想の 12 V 実効値 (振幅 17 V) とした。どれも実測ではない
 .param mode=1
 .model QN NPN(IS=2e-14 BF=100 BR=0.001 VAF=100 CJE=5p CJC=3p)

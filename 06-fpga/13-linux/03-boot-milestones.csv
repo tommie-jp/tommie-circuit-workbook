@@ -1,5 +1,5 @@
 key,real_s,kernel_s,cycles,cycles_kind,what
-load,0.8,,0,exact,模型が走り始める (像を主記憶へ書いた)
+load,0.8,,0,exact,モデルが走り始める (像を主記憶へ書いた)
 opensbi,11.3,,4038462,interpolated,OpenSBI の名乗り
 kernel,24.6,0.000000,9153846,interpolated,カーネルの最初の行
 clock,63.6,0.000016,24214559,interpolated,カーネルの時計が動き出す

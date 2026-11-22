@@ -274,7 +274,7 @@ trigger: BTN falling at 0s
 
 - 短押し (0〜300 ms): 離した 300 ms の 22.5 ms 後に SHT が 100 ms 点く。押している間は何も出ない
 - 長押し (800 ms〜): 押してから 1025.5 ms 後 (1825.5 ms) に LNG が 100 ms 点く。その 200 ms 後から RPT が 0.2 s ごとに 7 回点く。離した 3300 ms の後と、離した所には何も出ない
-- X1 (2075.5 ms) と X2 (2275.5 ms) は、1 回目と 2 回目の RPT の真ん中。ΔX = 200 ms、1/ΔX = 5 Hz が `REPEAT_MS = 200` の間隔
+- X1 (2075.5 ms) と X2 (2275.5 ms) は、1 回目と 2 回目の RPT の真ん中。ΔX (Δ はデルタ) = 200 ms、1/ΔX = 5 Hz が `REPEAT_MS = 200` の間隔
 
 ## 見るべき値
 
@@ -303,7 +303,7 @@ trigger: BTN falling at 0s
 ### エミュレータ (picoemu) での確かめ
 
 picoemu (`danish9661/pico-emulator` の `b83786f` に `sim/picoemu-m33.patch` を当てた版。手順は [5-2](../05-soft-fpga-pico/02-counter-led.md#エミュレータ-picoemu-での確かめ)) に `press66.uf2` (本文の `press66.cpp` を 5-7 の方法で 1 kHz にした物) を載せ、Cortex-M33 で動かした。入力は `-script` で与えた (ms 刻み)。
-確かめは `python3 sim/picoemu-check.py --picoemu ./picoemu --uf2 <.uf2 を集めたフォルダ> 6-18`。picoemu は機能の模型で、周期・ジッタ・周波数の実時間は対象外にした。
+確かめは `python3 sim/picoemu-check.py --picoemu ./picoemu --uf2 <.uf2 を集めたフォルダ> 6-18`。picoemu は機能のモデルで、周期・ジッタ・周波数の実時間は対象外にした。
 
 | 項目 | 本文の数字 | picoemu の結果 | 判定 |
 | --- | --- | --- | --- |

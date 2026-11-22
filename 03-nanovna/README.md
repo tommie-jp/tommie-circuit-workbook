@@ -21,7 +21,7 @@ GHz 帯の作法をまとめる。
   「部品の形と周波数の範囲」の表。30 MHz までのフィルタはアキシアルのコイルとリード付きセラミックで組める (6-1)
 - **安全**: CH1 に入れてよい電力を超えない (アンプの出力にはアッテネータを挟む)。
   アンテナは放電してから繋ぐ。SMA は締めすぎない
-- **画面の図**は ` ```vna ` フェンス。`dut:` に理想の模型を書くと見えるはずの画面が破線で出て、
+- **画面の図**は ` ```vna ` フェンス。`dut:` に理想のモデルを書くと見えるはずの画面が破線で出て、
   測った Touchstone を題の隣に置いて `data:` に書くと実線で重なる
 - **第 11 章はスペクトラムアナライザ** (機種の印 SA)。どの機種にも共通の使い方として書き、
   例の機種は tinySA Ultra (ZS405)。画面の図はまだ無く、見るべき値は表で書く
@@ -287,7 +287,7 @@ GHz 帯の作法をまとめる。
 | 11-2 | [中心・スパン・RBW・基準レベル](11-spectrum-analyzer/02-center-span-rbw.md) | 入門 | SA | — |
 | 11-3 | [ノイズフロアとアッテネータ — 小さい信号をどこまで見られるか](11-spectrum-analyzer/03-noise-floor-attenuator.md) | 入門 | SA | BB |
 | 11-4 | [NanoVNA の出力を測る — 周波数と電力と高調波](11-spectrum-analyzer/04-nanovna-output.md) | 入門 | SA | — |
-| 11-5 | [方形波の高調波 — 555 と CMOS の発振器](11-spectrum-analyzer/05-square-wave-harmonics.md) | 入門 | SA | BB |
+| 11-5 | [方形波の高調波 — 555 と CMOS の発振回路](11-spectrum-analyzer/05-square-wave-harmonics.md) | 入門 | SA | BB |
 | 11-6 | [FM 送信機の出力と高調波](11-spectrum-analyzer/06-fm-transmitter-output.md) | 中級 | SA | BB |
 | 11-7 | [AM 変調の側波帯](11-spectrum-analyzer/07-am-sidebands.md) | 中級 | SA | BB |
 | 11-8 | [フィルタの通過特性を信号発生器 + スペアナで (スカラー)](11-spectrum-analyzer/08-scalar-filter.md) | 中級 | SA | PF |

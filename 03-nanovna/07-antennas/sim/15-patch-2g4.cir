@@ -1,6 +1,6 @@
 * 7-15 パッチアンテナ 2.4 GHz: vna フェンスの dut: を LTspice の AC 解析で確かめる
 * 50 Ω 電源 (Vs・Rs) から CH0。dut は L ∥ R ∥ C を GND へ (series L 0.116n rp 50 cp C + short)
-* Zin = 50·V/(1−V)、Γ = 2·V − 1。コイルは Rser=1u。理想の模型 (実測ではない)
+* Zin = 50·V/(1−V)、Γ = 2·V − 1。コイルは Rser=1u。理想のモデル (実測ではない)
 .ac lin 10001 2.2G 2.7G
 * 図3: 設計どおり (εr 4.4) — L 0.116n ∥ R 50 ∥ C 36.7p
 Vs_a s_a 0 AC 1

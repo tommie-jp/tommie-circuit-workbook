@@ -12,8 +12,8 @@ device: V2
 # 1-12 校正標準のオフセット (Open の容量・Short の誘導) と定義
 
 付属キットを理想 (+1・−1・0) と思い込んで校正すると、GHz で読みが狂う (9-2)。この題では、Open を
-4 mm 奥 (速度係数 0.7) で開放して縁に 50 fF、Short を同じ 4 mm 奥で短絡、Load を 50 Ω に 0.3 nH が直列と
-仮定する (Open と Load は 9-2 と同じ模型)。この 3 つを理想と思い込むと、100 Ω が 3 GHz で 78 + j32 Ω に読める。
+4 mm 奥 (速度係数 0.7) で開放して縁に 50 fF、Short を同じ 4 mm 奥で短絡、Load を 50 Ω (オーム) に 0.3 nH が直列と
+仮定する (Open と Load は 9-2 と同じモデル)。この 3 つを理想と思い込むと、100 Ω が 3 GHz で 78 + j32 Ω に読める。
 直すには、**標準器の本当の姿を数で校正に教える**。その数の組を**校正標準の定義** (キットの係数)
 という。この題では、定義に何が入っているか、どう決めるか、NanoVNA-Saver のどこに入れるかを見る。
 
@@ -32,9 +32,9 @@ NanoVNA-Saver の校正の窓の **Calibration standards** で **Use coefficient
 | Through | Offset Delay (ps) | Thru のアダプタの遅延 |
 
 Saver は、この係数から標準器の本当の反射を次の式で作り、+1・−1・0 の代わりに使う
-(f は周波数、τ (タウ) は Offset Delay、ω = 2πf)。
+(f は周波数、τ (タウ) は Offset Delay、ω (オメガ) = 2πf (π はパイ))。
 
-- Open: Γ<sub>O</sub> = (1 − jωC(f) × 50) / (1 + jωC(f) × 50) × e<sup>−j4πfτ</sup>
+- Open: Γ<sub>O</sub> (ガンマ) = (1 − jωC(f) × 50) / (1 + jωC(f) × 50) × e<sup>−j4πfτ</sup>
 - Short: Γ<sub>S</sub> = (jωL(f) − 50) / (jωL(f) + 50) × e<sup>−j4πfτ</sup>
 
 e<sup>−j4πfτ</sup> は往復 (2τ) の位相の遅れ。**Offset Delay は片道で入れる**。
@@ -49,7 +49,7 @@ Open の縁の容量 C0 は、反射の位相を −2 atan(ωC0 × 50) だけ遅
 
 | Open の定義の書き方 | C0 | Offset Delay |
 | --- | --- | --- |
-| A: 奥行きと縁の容量に分けて書く (9-2 の模型) | 50 fF | 19.06 ps |
+| A: 奥行きと縁の容量に分けて書く (9-2 のモデル) | 50 fF | 19.06 ps |
 | B: 全部を遅延にまとめる | 0 | 21.56 ps |
 
 A と B の位相の差は 3 GHz でも 0.01° より小さい。**自分で測って決めるなら、B の形 (遅延 1 つ) で
@@ -59,7 +59,7 @@ A と B の位相の差は 3 GHz でも 0.01° より小さい。**自分で測�
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図1 付属の Open の模型 (4 mm 奥で開放、縁に 50 fF)
+title: 図1 付属の Open のモデル (4 mm 奥で開放、縁に 50 fF)
 parts:
   M1:
     type: device
@@ -84,7 +84,7 @@ notes:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/12-cal-standard-definitions.svg)
 
-T1 が Offset Delay (19.06 ps)、C1 が C0 (50 fF)。Short の模型は Open と同じ 4 mm 奥で短絡 (L0 = 0。仮定)。
+T1 が Offset Delay (19.06 ps)、C1 が C0 (50 fF)。Short のモデルは Open と同じ 4 mm 奥で短絡 (L0 = 0。仮定)。
 
 ## 掃引の設定
 
@@ -99,7 +99,7 @@ T1 が Offset Delay (19.06 ps)、C1 が C0 (50 fF)。Short の模型は Open と
 | 校正 | Saver の Calibration assistant で SOLT (2-9)。1 回目は Use ideal values、2 回目は Use coefficients |
 | 表示 | S11 の位相と Smith |
 
-定義 A で書いた Open の**本当の姿** (仮定の模型)。
+定義 A で書いた Open の**本当の姿** (仮定のモデル)。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -151,9 +151,9 @@ markers:
 1. **信用できる校正** を用意する。係数の付いた市販のキットで校正するか、無ければ低い周波数
    (数百 MHz まで。付属キットの思い込みの誤差が小さい帯) だけで校正する
 2. 付属の Open を DUT として測り、S11 の位相を 1 GHz・2 GHz・3 GHz で読む
-3. 位相 φ (度、負の値) から遅延を出す: τ = −φ ÷ (720° × f)。図2 の値なら 3 GHz で
+3. 位相 φ (ファイ、度、負の値) から遅延を出す: τ = −φ ÷ (720° × f)。図2 の値なら 3 GHz で
    46.57 ÷ (720 × 3 × 10⁹) = 21.56 ps。3 つの周波数で同じ値になれば、定義 B の形で足りる
-4. Short も同じ: φ = 180° − 720° × f × τ から τ を出す。上の Short の模型 (4 mm 奥で短絡) なら
+4. Short も同じ: φ = 180° − 720° × f × τ から τ を出す。上の Short のモデル (4 mm 奥で短絡) なら
    3 GHz で位相が 138.83° で、(180 − 138.83) ÷ (720 × 3 × 10⁹) = 19.06 ps
 5. Load は低い周波数で DC の抵抗 (1-8) を Resistance に、反射が周波数とともに増えるぶんを
    Inductance に入れる (|Γ| ≈ ωL ÷ 100。9-2 の Load (50 Ω + 0.3 nH) なら 3 GHz の −25.0 dB から 300 pH)
@@ -169,16 +169,16 @@ markers:
 | 図2 の Open の位相 (定義 A) | −15.52° | −31.05° | −46.57° |
 | 図3 の Open の位相 (定義 B) | −15.52° | −31.05° | −46.57° |
 | 位相から出す遅延 (手順 3) | 21.56 ps | 21.56 ps | 21.56 ps |
-| Short の位相 (4 mm 奥で短絡の模型) から出す遅延 | 19.06 ps | 19.06 ps | 19.06 ps |
+| Short の位相 (4 mm 奥で短絡のモデル) から出す遅延 | 19.06 ps | 19.06 ps | 19.06 ps |
 | 定義を入れた後に 100 Ω を測った読み | 100 Ω | 100 Ω | 100 Ω |
 | 定義を入れずに (理想の値で校正) | 96.6 + j15.0 Ω | 88.1 + j26.0 Ω | 78.1 + j32.3 Ω |
 
-定義を入れた校正は、標準器の本当の値をそのまま 3 点として使うので、模型が合っていれば読みのずれは
-0 になる (下の LTspice の節で確かめた)。実物で残るのは、模型と実物の差 (係数の誤差) だけ。
+定義を入れた校正は、標準器の本当の値をそのまま 3 点として使うので、モデルが合っていれば読みのずれは
+0 になる (下の LTspice の節で確かめた)。実物で残るのは、モデルと実物の差 (係数の誤差) だけ。
 
 ## LTspice での確かめ
 
-`sim/12-cal-standard-definitions.cir` で、図2・図3 の Open と、Short (4 mm 奥で短絡)・Load (50 Ω + 0.3 nH)・100 Ω の模型を LTspice の AC 解析にかけた (50 Ω の電源、最後を開放か短絡)。理想の模型どうしの比べで、実測ではない。定義を入れた校正の写し方は、LTspice の標準器の値と Saver の式で作った定義の値から 1 ポートの誤差の 3 項を解く算術で出した。
+`sim/12-cal-standard-definitions.cir` で、図2・図3 の Open と、Short (4 mm 奥で短絡)・Load (50 Ω + 0.3 nH)・100 Ω のモデルを LTspice の AC 解析にかけた (50 Ω の電源、最後を開放か短絡)。理想のモデルどうしの比べで、実測ではない。定義を入れた校正の写し方は、LTspice の標準器の値と Saver の式で作った定義の値から 1 ポートの誤差の 3 項を解く算術で出した。
 
 | 項目 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
@@ -193,6 +193,6 @@ markers:
 
 自作。係数の欄の名前・単位と、Open・Short の式は
 [NanoVNA-Saver (GitHub)](https://github.com/NanoVNA-Saver/nanovna-saver) のソース
-(`Windows/CalibrationSettings.py` と `Calibration.py`) による。標準器の模型の値は仮定。
+(`Windows/CalibrationSettings.py` と `Calibration.py`) による。標準器のモデルの値は仮定。
 
 参考: [Network analyzer (electrical) (Wikipedia)](https://en.wikipedia.org/wiki/Network_analyzer_(electrical))

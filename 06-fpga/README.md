@@ -302,7 +302,7 @@
 | 9-11 | リセットの解除をクロックに合わせる | 中級 | — | FPGA |
 | 9-13 | 外の IC とのセットアップ — 入出力の遅れ | 中級 | BB | FPGA |
 | 9-14 | Soft-FPGA にタイミングはあるか — 計算の順と遅れ | 中級 | BB | PICO |
-| 9-15 | [リングオシレータの模型 — 遅れの無いシミュレーションでは発振しない](09-timing/15-ring-oscillator-model.md) | 入門 | — | SIM |
+| 9-15 | [リングオシレータのモデル — 遅れの無いシミュレーションでは発振しない](09-timing/15-ring-oscillator-model.md) | 入門 | — | SIM |
 
 ## 第 10 章 メモリと演算
 
@@ -370,8 +370,8 @@
 | 13-2 | [Verilator で Linux を起こす — シェルまで 3.3 億クロック、約 14 分](13-linux/02-verilator-linux-boot.md) | 発展 | — | SIM |
 | 13-3 | [起動の記録を読む — OpenSBI・カーネル・init・シェルの区切り](13-linux/03-read-boot-log.md) | 発展 | — | SIM |
 | 13-4 | [--timing を外して時計を C++ で回す — クロック単位で同じ動き](13-linux/04-clock-in-cpp.md) | 発展 | — | SIM |
-| 13-5 | [UART の受信を模型に足す — 打った字がシェルに届くまで](13-linux/05-uart-rx.md) | 発展 | — | SIM |
-| 13-6 | [模型を保存して読み戻す — --savable と、続けた場合との一致](13-linux/06-save-restore.md) | 発展 | — | SIM |
+| 13-5 | [UART の受信をモデルに足す — 打った字がシェルに届くまで](13-linux/05-uart-rx.md) | 発展 | — | SIM |
+| 13-6 | [モデルを保存して読み戻す — --savable と、続けた場合との一致](13-linux/06-save-restore.md) | 発展 | — | SIM |
 | 13-7 | [保存ファイルを小さくする — 336 MB が gzip で 8.3 MB](13-linux/07-shrink-state.md) | 発展 | — | SIM |
 | 13-8 | [Wasm で回す — PC の約 0.9 倍の速さ](13-linux/08-wasm.md) | 発展 | — | WEB |
 | 13-9 | [打鍵から割り込みまでを波形で見る](13-linux/09-key-to-interrupt.md) | 発展 | — | WEB |

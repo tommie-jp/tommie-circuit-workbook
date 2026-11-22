@@ -76,12 +76,13 @@ wires:
 ## 計器の画面
 
 内部の歪みを、仕様の IIP3 (3 次の入力インターセプト点) +15 dBm から見積もった**見えるはずの画面**
-(下の「見るべき値」の模型。W1 自身の高調波は描いていない)。
+(下の「見るべき値」のモデル。W1 自身の高調波は描いていない)。
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図2 減衰 0 dB — 3 MHz に中で作られた山 (−53.5 dBm)
 device: tinysa-ultra
+unit: dBm
 sweep: 0-4.49M 450
 rbw: 10kHz
 atten: 0dB
@@ -98,6 +99,7 @@ markers: [1M, 3M]
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 減衰 10 dB — 1 MHz は動かず、3 MHz だけ 20 dB 下がる
 device: tinysa-ultra
+unit: dBm
 sweep: 0-4.49M 450
 rbw: 10kHz
 atten: 10dB
@@ -112,7 +114,7 @@ markers: [1M, 3M]
 
 ## 見るべき値
 
-計算値 (入口を 3 次の歪みだけを持つ増幅とみなした模型。tinySA の中の本当の歪みの形は公開されていないので、
+計算値 (入口を 3 次の歪みだけを持つ増幅とみなしたモデル。tinySA の中の本当の歪みの形は公開されていないので、
 IIP3 から出した**目安**)。
 
 | 減衰 | 1 MHz の読み | 3 MHz の読み | 3 MHz − 1 MHz | フロア |
@@ -147,7 +149,7 @@ IIP3 から出した**目安**)。
 
 `sim/10-spurs-attenuator.cir` で、tinySA の入口を y = x − a<sub>3</sub>x³ (IIP3 = +15 dBm から a<sub>3</sub> = 0.4217) の
 増幅とみなし、W1 の 1 MHz・1 V を 220 Ω 越しに入れて、減衰 0・10・20 dB の 3 通りで `.four` を読んだ。
-読みは減衰を補正した値。模型は仮定 (実測ではない)。
+読みは減衰を補正した値。モデルは仮定 (実測ではない)。
 
 | 減衰 | 本文の数字 (1 MHz / 3 MHz) | LTspice | 判定 |
 | --- | --- | --- | --- |

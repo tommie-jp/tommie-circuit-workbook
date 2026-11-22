@@ -93,7 +93,7 @@ wires:
 | 計器 | 設定 |
 | --- | --- |
 | Wavegen | W1: Carrier Sine **455 kHz**、Amplitude 1 V。AM: Modulation Sine 1 kHz、Depth 50% (3-3)。W2: Sine **464 kHz**、Amplitude 1 V (隣の局の搬送波) |
-| Scope | CH1: 200 mV/div、CH2: 100 mV/div。Time 200 µs/div。Trigger: CH1 |
+| Scope | CH1: 200 mV/div、CH2: 100 mV/div。Time 200 µs/div (マイクロ秒)。Trigger: CH1 |
 | Spectrum | Source: Channel 1、次に Channel 2。**Start 449 kHz、Stop 469 kHz**、FFT 点数 32768、Window: Flat-top。単位: dBm |
 
 フィルタの規格は CFULA455KE4A-B0 の値 (中心 455 ± 1.5 kHz、6 dB 幅 ±7.5 kHz 以上、40 dB 幅 ±15 kHz 以下、挿入損失 6.0 dB 以下) で計算した。
@@ -187,7 +187,7 @@ CH2 は CH1 の半分の目盛 (100 mV/div) で描いた。CH1 のエンベロ�
 ## LTspice での確かめ
 
 `sim/19-if-455k-terminations.cir` で、W1・W2 を 3 kΩ ずつで足し、フィルタの入力を通過帯域の 1.5 kΩ に置き換えた回路を .ac で解いた。
-セラミックフィルタそのものの SPICE の模型は無いので、フィルタの減衰は規格の値からの算術 (目安) で、LTspice では確かめていない。
+セラミックフィルタそのものの SPICE のモデルは無いので、フィルタの減衰は規格の値からの算術 (目安) で、LTspice では確かめていない。
 
 | 項目 | 本文の数字 | LTspice・算術 | 判定 |
 | --- | --- | --- | --- |

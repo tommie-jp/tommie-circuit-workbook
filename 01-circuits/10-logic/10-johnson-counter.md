@@ -136,7 +136,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/10-johnson-counter.svg)
 
-- 555 (U555) は 3-2 と同じ非安定。R1 10 kΩ、R2 68 kΩ、C1 2.2 µF で
+- 555 (U555) は 3-2 と同じ非安定。R1 10 kΩ (キロオーム)、R2 68 kΩ、C1 2.2 µF (マイクロファラド) で
   T = 0.693 × (R1 + 2 R2) × C1 = 0.223 秒、f = 4.49 Hz (計算値)。光は 0.22 秒ごとに隣へ動き、10 個を 2.23 秒で 1 周する
 - 555 の OUT (3 番) が 4017 の CLOCK (14 番)。4017 はクロックの立ち上がりで 1 つ進む。CLOCK の入力はシュミットトリガで、
   立ち上がりの遅いクロックでも数え間違えない (TI の CD4017B のデータシート)
@@ -296,7 +296,7 @@ trigger: CO rising at 0s
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/10-johnson-counter.svg)
 
 - どの時刻でも、Q0〜Q9 のうち H は 1 本だけ。クロックの立ち上がりのたびに隣へ移る
-- カーソルの ΔX = 2.226 s がクロック 10 周期。X2 で Q0 に戻る
+- カーソルの ΔX (Δ はデルタ) = 2.226 s がクロック 10 周期。X2 で Q0 に戻る
 
 ## 部品
 

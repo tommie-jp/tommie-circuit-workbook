@@ -22,7 +22,7 @@ board: BB
 | V_out = V_in (V_in < V_Z、無負荷) | ツェナーに電流が流れないうちは入力がそのまま出る |
 | V_out ≒ V_Z0 + I_Z r_Z | 降伏したあと。V_Z0 は折れ点の電圧、r_Z は動抵抗 |
 | I = (V_in − V_out) / R = I_Z + I_L | R の電流がツェナーと負荷に分かれる |
-| ΔV_out / ΔV_in = r_Z / (R + r_Z) | 入力の変動がどれだけ出力に残るか (無負荷)。小さいほど良い |
+| ΔV_out (Δ はデルタ) / ΔV_in = r_Z / (R + r_Z) | 入力の変動がどれだけ出力に残るか (無負荷)。小さいほど良い |
 | V_in ≧ V_Z (R + R_L) / R_L | 負荷 R_L をつないでも定電圧になる入力の条件 |
 
 ## 回路図
@@ -54,7 +54,7 @@ style:
   10 Hz でゆっくり動く
 - D1 は 3.3 V のツェナーダイオード (BZX55C3V3・RD3.3E などの 500 mW 級)。**カソードを
   出力の側**に向けて、逆方向に電圧をかける
-- R1 (220 Ω) が電流を決める。5 V のとき R1 に流れるのは 7.6 mA (Wavegen の 10 mA 以内)
+- R1 (220 Ω (オーム)) が電流を決める。5 V のとき R1 に流れるのは 7.6 mA (Wavegen の 10 mA 以内)
 - S1 を閉じると負荷 R_L (1 kΩ) がつながる。開けて 1 回、閉じて 1 回測る
 
 ## 実体配線図
@@ -125,7 +125,7 @@ measure: [vmax, vmin]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/06-zener-regulator.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・

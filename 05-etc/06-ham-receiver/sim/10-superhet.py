@@ -14,7 +14,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-d = importlib.import_module('09_ladder_design')   # 6-9 の水晶の模型 (xtal・ser・sh)
+d = importlib.import_module('09_ladder_design')   # 6-9 の水晶のモデル (xtal・ser・sh)
 FS = d.FS
 CK = 220e-12          # 並列 3 個・両端の直列 2 個
 LM, CP, RSA = 18e-6, 47e-12, 1500.0   # L 型の整合と SA612 の 1.5 kΩ

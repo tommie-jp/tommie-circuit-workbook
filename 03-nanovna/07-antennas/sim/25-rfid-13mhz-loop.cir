@@ -1,6 +1,6 @@
 * 7-25 RFID 13.56 MHz のループ: vna フェンスの dut: を LTspice の AC 解析で確かめる
 * 50 Ω 電源 (Vs・Rs) から CH0。1 端子の dut は最後を短絡。Zin = 50·V(n0)/(Vs−V(n0))、SWR は |Γ| = |2·V(n0) − 1| から
-* ループは 1 µH (Rser=1u) に損失 0.5 Ω を直列。すべて理想の模型 (実測ではない)
+* ループは 1 µH (Rser=1u) に損失 0.5 Ω を直列。すべて理想のモデル (実測ではない)
 .ac lin 15001 12800000 14300000
 * 図3: series C 39p / shunt C 100p / series R 3.3 / series L 1u esr 0.5 / short
 Vs_0 s_0 0 AC 1

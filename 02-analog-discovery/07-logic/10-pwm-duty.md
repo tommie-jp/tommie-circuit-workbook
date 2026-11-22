@@ -37,7 +37,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/10-pwm-duty.svg)
 
-- R1 (1 kΩ) は LED の電流制限。DIO0 が H (3.3 V) のとき、赤 LED の順方向電圧を
+- R1 (1 kΩ (キロオーム)) は LED の電流制限。DIO0 が H (3.3 V) のとき、赤 LED の順方向電圧を
   2.0 V とすると電流は (3.3 − 2.0) / 1 kΩ = **1.3 mA** — LED の上限 (20 mA) にも
   DIO の駆動能力 (AD3 の DIO の既定は 4 mA 駆動。4・8・12・16 mA から選べる) にも十分収まる。
   H の電圧は仕様で 2.4〜3.3 V なので、最悪の 2.4 V でも (2.4 − 2.0) / 1 kΩ = 0.4 mA は流れて点く
@@ -106,7 +106,7 @@ measure: [period, duty]
 
 ## 見るべき値
 
-計算値。Pattern の周期は 1 kHz → 1000 µs、Duty 25% として設定。
+計算値。Pattern の周期は 1 kHz → 1000 µs (マイクロ秒)、Duty 25% として設定。
 
 | 測る所 | 期待する値 | 分かること |
 | --- | --- | --- |

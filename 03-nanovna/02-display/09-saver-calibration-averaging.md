@@ -32,7 +32,7 @@ Saver の README は、**本体もそれなりに校正された状態にして�
 | 6 | Save calibration | ファイルに保存。次は Load calibration で読み込む |
 
 - **Calibration standards** の欄で、標準器を理想 (Use ideal values) とするか、係数
-  (Use coefficients) で与えるかを選べる。係数には Load の Resistance (Ω) もある。
+  (Use coefficients) で与えるかを選べる。係数には Load の Resistance (Ω (オーム)) もある。
   **1-8 でテスターで読んだ Load の値**をここに入れれば、Load のずれを校正で
   補える (Load の容量は README で未対応とされている)
 - Offset delay は標準器の先の電気長。ポート延長 (1-10) と同じ考え方
@@ -194,7 +194,7 @@ notes:
 
 ## LTspice での確かめ
 
-`sim/09-saver-calibration-averaging.cir` で、図の `dut:` の模型を LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想の模型どうしの比べで、実測ではない。
+`sim/09-saver-calibration-averaging.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |

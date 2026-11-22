@@ -1,5 +1,5 @@
 * 3-13 VCO — 555 の 5 番ピン (図1)。Ra=10k Rb=10k C1=68n、5 番を W1 の直流 (vc) で動かす、5 V
-* NE555 は 3-2 と同じ動作の模型 (仮定。実測ではない)。圧電スピーカーは 22 nF の容量と仮定し、R3=1k を直列に入れた
+* NE555 は 3-2 と同じ動作のモデル (仮定。実測ではない)。圧電スピーカーは 22 nF の容量と仮定し、R3=1k を直列に入れた
 .subckt NE555B GND TRIG OUT RESET CONT THR DIS VCC
 R1 VCC CONT 5k
 R2 CONT NA 5k

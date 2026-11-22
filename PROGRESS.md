@@ -463,7 +463,7 @@
 | 5-7 | [Nyquist / Nichols 表示](02-analog-discovery/05-network/07-nyquist-nichols.md) | ✓ | [ ] | — | — |
 | 5-8 | [9 MHz の壁 — スルーで NA 自身の特性を取る](02-analog-discovery/05-network/08-9mhz-wall.md) | ✓ | [ ] | — | — |
 | 5-9 | [2 段 RC と −40 dB/dec](02-analog-discovery/05-network/09-two-stage-rc-40db.md) | ✓ | [ ] | — | — |
-| 5-10 | [CR 発振器の帰還路をループを切って測る](02-analog-discovery/05-network/10-cr-oscillator-loop.md) | ✓ | [ ] | — | — |
+| 5-10 | [CR 発振回路の帰還路をループを切って測る](02-analog-discovery/05-network/10-cr-oscillator-loop.md) | ✓ | [ ] | — | — |
 | 5-11 | [ツイン T ノッチ](02-analog-discovery/05-network/11-twin-t-notch.md) | ✓ | [ ] | — | — |
 | 5-12 | [外部発振器モード (Wavegen を使わない)](02-analog-discovery/05-network/12-external-oscillator-mode.md) | ✓ | [ ] | — | — |
 | 5-13 | [反転増幅の入力インピーダンスと周波数](02-analog-discovery/05-network/13-inverting-input-impedance.md) | ✓ | [ ] | — | — |
@@ -832,7 +832,7 @@
 | 11-2 | [中心・スパン・RBW・基準レベル](03-nanovna/11-spectrum-analyzer/02-center-span-rbw.md) | ✓ | [ ] | — | — |
 | 11-3 | [ノイズフロアとアッテネータ — 小さい信号をどこまで見られるか](03-nanovna/11-spectrum-analyzer/03-noise-floor-attenuator.md) | ✓ | [ ] | — | — |
 | 11-4 | [NanoVNA の出力を測る — 周波数と電力と高調波](03-nanovna/11-spectrum-analyzer/04-nanovna-output.md) | ✓ | [ ] | — | — |
-| 11-5 | [方形波の高調波 — 555 と CMOS の発振器](03-nanovna/11-spectrum-analyzer/05-square-wave-harmonics.md) | ✓ | [ ] | — | — |
+| 11-5 | [方形波の高調波 — 555 と CMOS の発振回路](03-nanovna/11-spectrum-analyzer/05-square-wave-harmonics.md) | ✓ | [ ] | — | — |
 | 11-6 | [FM 送信機の出力と高調波](03-nanovna/11-spectrum-analyzer/06-fm-transmitter-output.md) | ✓ | [ ] | — | — |
 | 11-7 | [AM 変調の側波帯](03-nanovna/11-spectrum-analyzer/07-am-sidebands.md) | ✓ | [ ] | — | — |
 | 11-8 | [フィルタの通過特性を信号発生器 + スペアナで (スカラー)](03-nanovna/11-spectrum-analyzer/08-scalar-filter.md) | ✓ | [ ] | — | — |
@@ -993,7 +993,7 @@
 | 6-10 | デシベル — 増幅度と減衰を dB で | | | | |
 | 6-11 | 差動増幅と同相除去 | | | | |
 | 6-15 | OP アンプの加算・積分・微分 | | | | |
-| 6-16 | 半導体の温度特性 — ダイオードの順電圧は約 −2 mV/℃ | | | | |
+| 6-16 | 半導体の温度特性 — ダイオードの順電圧は約 −2 mV/°C | | | | |
 
 ### 第 7 章 理論 — 電気計測
 
@@ -1090,10 +1090,10 @@
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
 | 12-1 | [太陽電池の I-V 特性と最大電力点](04-denken/12-power-systems/01-solar-iv-curve.md) | ✓ | [ ] | — | — |
-| 12-2 | [送電線の模型 — R と L の線路で電圧降下と電力損失](04-denken/12-power-systems/02-transmission-line-model.md) | ✓ | [ ] | — | — |
+| 12-2 | [送電線のモデル — R と L の線路で電圧降下と電力損失](04-denken/12-power-systems/02-transmission-line-model.md) | ✓ | [ ] | — | — |
 | 12-3 | [力率と送電損失 — 同じ電力を運ぶ電流が力率で変わる](04-denken/12-power-systems/03-power-factor-line-loss.md) | ✓ | [ ] | — | — |
 | 12-4 | [単相 3 線式 — 中性線が切れると電圧が偏る](04-denken/12-power-systems/04-single-phase-three-wire.md) | ✓ | [ ] | — | — |
-| 12-5 | フェランチ効果 — 軽負荷で受電端の電圧が上がる (π 形の模型) | | | | |
+| 12-5 | フェランチ効果 — 軽負荷で受電端の電圧が上がる (π 形のモデル) | | | | |
 | 12-6 | 調相 — 受電端のコンデンサで電圧を保つ | | | | |
 | 12-7 | 短絡電流と % インピーダンス | | | | |
 | 12-8 | 過電流継電器 — 設定を超えると遮断する (比較器 + リレー) | | | | |
@@ -1105,7 +1105,7 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 13-1 | [接地の効果 — 漏電した機器に触れたときの電圧 (抵抗の模型、5 V)](04-denken/13-regulations/01-grounding-effect.md) | ✓ | [ ] | — | — |
+| 13-1 | [接地の効果 — 漏電した機器に触れたときの電圧 (抵抗のモデル、5 V)](04-denken/13-regulations/01-grounding-effect.md) | ✓ | [ ] | — | — |
 | 13-2 | [漏電遮断器の原理 — 往きと帰りの電流の差](04-denken/13-regulations/02-earth-leakage-breaker.md) | ✓ | [ ] | — | — |
 | 13-3 | 絶縁抵抗の測定の原理 — 高い抵抗を µA で | | | | |
 | 13-4 | 接地抵抗の測定の原理 — 電位降下法 (水槽の模型、AD の低い交流) | | | | |
@@ -1437,7 +1437,7 @@
 | 9-11 | リセットの解除をクロックに合わせる | | | | |
 | 9-13 | 外の IC とのセットアップ — 入出力の遅れ | | | | |
 | 9-14 | Soft-FPGA にタイミングはあるか — 計算の順と遅れ | | | | |
-| 9-15 | [リングオシレータの模型 — 遅れの無いシミュレーションでは発振しない](06-fpga/09-timing/15-ring-oscillator-model.md) | ✓ | [ ] | — | — |
+| 9-15 | [リングオシレータのモデル — 遅れの無いシミュレーションでは発振しない](06-fpga/09-timing/15-ring-oscillator-model.md) | ✓ | [ ] | — | — |
 
 ### 第 10 章 メモリと演算
 
@@ -1505,8 +1505,8 @@
 | 13-2 | [Verilator で Linux を起こす — シェルまで 3.3 億クロック、約 14 分](06-fpga/13-linux/02-verilator-linux-boot.md) | ✓ | [ ] | — | — |
 | 13-3 | [起動の記録を読む — OpenSBI・カーネル・init・シェルの区切り](06-fpga/13-linux/03-read-boot-log.md) | ✓ | [ ] | — | — |
 | 13-4 | [--timing を外して時計を C++ で回す — クロック単位で同じ動き](06-fpga/13-linux/04-clock-in-cpp.md) | ✓ | [ ] | — | — |
-| 13-5 | [UART の受信を模型に足す — 打った字がシェルに届くまで](06-fpga/13-linux/05-uart-rx.md) | ✓ | [ ] | — | — |
-| 13-6 | [模型を保存して読み戻す — --savable と、続けた場合との一致](06-fpga/13-linux/06-save-restore.md) | ✓ | [ ] | — | — |
+| 13-5 | [UART の受信をモデルに足す — 打った字がシェルに届くまで](06-fpga/13-linux/05-uart-rx.md) | ✓ | [ ] | — | — |
+| 13-6 | [モデルを保存して読み戻す — --savable と、続けた場合との一致](06-fpga/13-linux/06-save-restore.md) | ✓ | [ ] | — | — |
 | 13-7 | [保存ファイルを小さくする — 336 MB が gzip で 8.3 MB](06-fpga/13-linux/07-shrink-state.md) | ✓ | [ ] | — | — |
 | 13-8 | [Wasm で回す — PC の約 0.9 倍の速さ](06-fpga/13-linux/08-wasm.md) | ✓ | [ ] | — | — |
 | 13-9 | [打鍵から割り込みまでを波形で見る](06-fpga/13-linux/09-key-to-interrupt.md) | ✓ | [ ] | — | — |

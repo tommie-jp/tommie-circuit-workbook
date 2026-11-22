@@ -76,7 +76,7 @@ W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1�
 | --- | --- |
 | Wavegen (Custom) | Function: Custom、上の CSV を読み込む。Frequency 1 kHz、Amplitude 1 V、Offset 0 V。Run で連続出力 |
 | Wavegen (Play) | Function: Play、同じ CSV。Run (Single) を 1 回押すと 1 周期だけ出て止まる |
-| Scope | CH1: DC 結合、Time/div 125 µs/div、Range 500 mV/div |
+| Scope | CH1: DC 結合、Time/div 125 µs/div (マイクロ秒)、Range 500 mV/div |
 
 Frequency 1 kHz なので 1 周期 = 1000 µs。8 点を均等に敷くので、
 **1 段の幅は 1000 µs ÷ 8 = 125 µs**。
@@ -93,7 +93,7 @@ measure: [vmax, vmin, freq]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/04-custom-waveform.svg)
 
-X1 は段 0 (−1.000 V)、X2 は段 1 (−0.714 V) の中ほどで、ΔX が 1 段の幅 125 µs。
+X1 は段 0 (−1.000 V)、X2 は段 1 (−0.714 V) の中ほどで、ΔX (Δ はデルタ) が 1 段の幅 125 µs。
 
 ## 見るべき値
 

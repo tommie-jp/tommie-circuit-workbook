@@ -11,7 +11,7 @@ board: BB
 # 4-8 FM 波のスペクトル
 
 3-3 で瞬時周波数の変化として見た FM 波を Spectrum で見る。FM のスペクトルは
-AM と違って**両脇に何本も**側波帯が並び、その高さは**ベッセル関数 J<sub>n</sub>(β)**
+AM と違って**両脇に何本も**側波帯が並び、その高さは**ベッセル関数 J<sub>n</sub>(β (ベータ))**
 (β = 変調指数) で決まる。AM (4-7) が側波帯 2 本だけだったのと並べて見比べる。
 
 ## 回路図
@@ -59,7 +59,7 @@ W1 と 1+ は同じ 5 列に挿し、GND と 1− は上の − レールにま�
 
 | 計器 | 設定 |
 | --- | --- |
-| Wavegen | Carrier: Sine **100 kHz**、Amplitude 1 V。FM: Modulation Sine **1 kHz**、Deviation **2 kHz** (3-3 と同じ、β = Δf/f<sub>m</sub> = 2) |
+| Wavegen | Carrier: Sine **100 kHz**、Amplitude 1 V。FM: Modulation Sine **1 kHz**、Deviation **2 kHz** (3-3 と同じ、β = Δf/f<sub>m</sub> (Δ はデルタ) = 2) |
 | Spectrum | Source: Channel 1。**Start 90 kHz、Stop 110 kHz**。サンプル周波数 250 kHz、FFT 点数 32768。Window: **Flat-top**。単位: dBm |
 
 画面は次のようになる (±4 次までを描いた)。搬送波より ±1 次・±2 次の側波帯のほうが高い。
@@ -89,7 +89,7 @@ markers: [100kHz, 101kHz, 102kHz, 103kHz]
 ![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/08-fm-spectrum.svg)
 
 同じ FM 波を時間軸で見ると図4 になる。変調の山 (f<sub>c</sub> + Δf = 102 kHz) では 1 周期が
-1 / 102 kHz = 9.804 µs に縮む (3-3 で見た瞬時周波数の変化)。振幅は 1 V のまま変わらず、
+1 / 102 kHz = 9.804 µs (マイクロ秒) に縮む (3-3 で見た瞬時周波数の変化)。振幅は 1 V のまま変わらず、
 変わるのは周期だけ。この周波数の揺れが、図3 の何本もの側波帯になっている。
 
 ```scope
@@ -106,7 +106,7 @@ measure: [vpp]
 
 ## 見るべき値
 
-計算値。v(t) = A<sub>c</sub> cos(2π f<sub>c</sub>t + β sin(2π f<sub>m</sub>t)) を展開すると、
+計算値。v(t) = A<sub>c</sub> cos(2π (π はパイ) f<sub>c</sub>t + β sin(2π f<sub>m</sub>t)) を展開すると、
 n 次側波帯 (f<sub>c</sub> + n f<sub>m</sub>) の振幅は A<sub>c</sub>×|J<sub>n</sub>(β)|。
 A<sub>c</sub> = 1 V、β = 2 のときの J<sub>n</sub>(2) の値 (ベッセル関数、表引きで求まる):
 
@@ -136,7 +136,7 @@ A<sub>c</sub> = 1 V、β = 2 のときの J<sub>n</sub>(2) の値 (ベッセル�
 
 ## LTspice での確かめ (対象外)
 
-FM の側波帯を ベッセル関数 (Python、scipy) で確かめた。J<sub>0</sub>(2)・J<sub>1</sub>・J<sub>2</sub>・J<sub>3</sub>・J<sub>4</sub>・J<sub>5</sub> = 0.2239・0.5767・0.3528・0.1289・0.0340・0.0070。dBm は 50 Ω で −3.00・+5.22・+0.95・−7.79・−19.37 dBm。カーソンの帯域幅 2 (β + 1) f<sub>m</sub> = 6 kHz。本文の表と合う。
+FM の側波帯を ベッセル関数 (Python、scipy) で確かめた。J<sub>0</sub>(2)・J<sub>1</sub>・J<sub>2</sub>・J<sub>3</sub>・J<sub>4</sub>・J<sub>5</sub> = 0.2239・0.5767・0.3528・0.1289・0.0340・0.0070。dBm は 50 Ω (オーム) で −3.00・+5.22・+0.95・−7.79・−19.37 dBm。カーソンの帯域幅 2 (β + 1) f<sub>m</sub> = 6 kHz。本文の表と合う。
 
 ## 出典
 

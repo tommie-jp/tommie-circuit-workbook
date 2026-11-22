@@ -1,5 +1,5 @@
 * 11-8 フィルタの通過特性を信号発生器 + スペアナで: 6-1 の 7 次 LC ローパスを、発生器 (50 Ω) と tinySA (50 Ω) の間に入れたときの S21 (dB) を点ごとに読む
-* 理想の模型 (6-1 の sim/01-lc-lowpass.cir と同じ値。コイルは Rser=1u)。tinySA の読み = スルーの読み P0 + S21
+* 理想のモデル (6-1 の sim/01-lc-lowpass.cir と同じ値。コイルは Rser=1u)。tinySA の読み = スルーの読み P0 + S21
 * S21 = 2·V(out)/Vs。.meas は |V(n3)| (S21 = 20 log10(2|V(n3)|) dB は本文で換算)
 .ac lin 9000 1e6 91e6
 Vs s 0 AC 1

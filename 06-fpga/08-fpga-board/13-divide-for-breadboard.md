@@ -333,7 +333,7 @@ trigger: out_3m rising at 0s
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/13-divide-for-breadboard.svg)
 
 - 3 つの信号は、リセットが解けたクロックで同時に立ち上がる (t = 0)。画面は、この立ち上がりにトリガをかけた形
-- カーソルは H の中 (立ち上がりから 74 ns 後) と、そこから 1 µs あとに置いた。ΔX が 1 µs、1/ΔX が 1 MHz
+- カーソルは H の中 (立ち上がりから 74 ns 後) と、そこから 1 µs あとに置いた。ΔX (Δ はデルタ) が 1 µs、1/ΔX が 1 MHz
 - 3 MHz は 1 µs のあいだに 3 周期、100 kHz はこの窓の中では H のまま。100 kHz の周期 10 µs を見るには窓を 20 µs (2 µs/div) 以上にする
 
 ## 見るべき値

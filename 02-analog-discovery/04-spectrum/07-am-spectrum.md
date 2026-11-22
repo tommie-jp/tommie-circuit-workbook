@@ -99,7 +99,7 @@ measure: [vmax]
 
 ## 見るべき値
 
-計算値。v(t) = A<sub>c</sub>[1 + m cos(2π f<sub>m</sub>t)] cos(2π f<sub>c</sub>t) を展開すると、
+計算値。v(t) = A<sub>c</sub>[1 + m cos(2π (π はパイ) f<sub>m</sub>t)] cos(2π f<sub>c</sub>t) を展開すると、
 搬送波 A<sub>c</sub>、側波帯 A<sub>c</sub>m/2 (f<sub>c</sub> ± f<sub>m</sub>) になる
 (A<sub>c</sub> = 1 V、m = 0.5、f<sub>c</sub> = 100 kHz、f<sub>m</sub> = 1 kHz)。
 
@@ -123,7 +123,7 @@ measure: [vmax]
 
 ## LTspice での確かめ (対象外)
 
-AM の側波帯の算術で確かめた。搬送波 1 V (実効値 0.707 V → +10.00 dBm)、側波帯 A<sub>c</sub> m / 2 = 0.25 V (実効値 0.177 V、50 Ω で 0.625 mW = −2.04 dBm)、搬送波との差 20 log 0.25 = −12.04 dB。本文の値と合う。
+AM の側波帯の算術で確かめた。搬送波 1 V (実効値 0.707 V → +10.00 dBm)、側波帯 A<sub>c</sub> m / 2 = 0.25 V (実効値 0.177 V、50 Ω (オーム) で 0.625 mW = −2.04 dBm)、搬送波との差 20 log 0.25 = −12.04 dB。本文の値と合う。
 
 ## 出典
 

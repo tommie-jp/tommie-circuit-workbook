@@ -54,7 +54,7 @@ style:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/02-non-inverting-amp.svg)
 
 - 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
-- V1 は 1 kHz・振幅 0.1 V (0 V から山までの高さ。山から谷までは 0.2 Vpp) の発振器。C1 (1 µF) で直流を切り (交流だけを通す)、Rb (100 kΩ) で
+- V1 は 1 kHz・振幅 0.1 V (0 V から山までの高さ。山から谷までは 0.2 Vpp) の発振器。C1 (1 µF (マイクロファラド)) で直流を切り (交流だけを通す)、Rb (100 kΩ (キロオーム)) で
   非反転入力の直流の電位を GND (VP と VN の中点) に決める
 - **利得 = 1 + R3/R2 = 1 + 10k/1k = 11 倍。** 出力振幅は 0.1 V × 11 = 1.1 V
 - Rb が大きいほど入力インピーダンスは高いが、大きすぎると OP アンプの
@@ -171,7 +171,7 @@ CH2 を出力 (10 列) に当て、2 本を重ねて振幅と向きを比べる 
 
 ## LTspice での確かめ
 
-`sim/02-non-inverting-amp.cir` で図1 を過渡解析で走らせた (1 kHz、0.1 V)。オペアンプは 1 極の簡易模型
+`sim/02-non-inverting-amp.cir` で図1 を過渡解析で走らせた (1 kHz、0.1 V)。オペアンプは 1 極の簡易モデル
 (GBW 1 MHz、SR 0.3 V/µs、出力は V+ − 1.5 V と V− + 0.1 V で頭打ち。LM358 相当の**仮定**で、実測ではない)。
 
 | 項目 | 本文の数字 | LTspice | 判定 |

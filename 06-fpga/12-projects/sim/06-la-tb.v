@@ -77,7 +77,7 @@ module tb_la;
         else             $display("ok %0s", what);
     endtask
 
-    // ---- 入力の模型
+    // ---- 入力のモデル
     integer mode = 0;                         // 1: カウンタ  2: パルス列  3: 一定  4: 10 kHz
     integer t_in = 0;
     always @(posedge clk) begin

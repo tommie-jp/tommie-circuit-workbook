@@ -19,7 +19,7 @@ board: BB
 
 | 式 | 意味 |
 | --- | --- |
-| v = (4Vm/π){sin ωt + (1/3) sin 3ωt + (1/5) sin 5ωt + …} | 振幅 Vm (±Vm) の方形波のフーリエ級数 |
+| v = (4Vm/π (π はパイ)){sin ωt (ω はオメガ) + (1/3) sin 3ωt + (1/5) sin 5ωt + …} | 振幅 Vm (±Vm) の方形波のフーリエ級数 |
 | V_n = 4Vm / (nπ) (n は奇数) | n 次の高調波の振幅。偶数次は 0 |
 | V_1 = 4Vm / π = 1.27 Vm | 基本波は方形波の振幅より大きい |
 | G_n = 1 / √(1 + (nf/fc)²)、fc = 1 / (2πRC) | RC の回路が n 次を通す割合。調波ごとに違う |
@@ -49,7 +49,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/13-square-wave-fft.svg)
 
 - V1 は AD の波形発生器 W1 (方形波 1 kHz、±1 V)。CH1 は方形波そのもの
-- R1 (1 kΩ) と C1 (100 nF) は低域通過の RC 回路 (fc = 1.59 kHz、τ = 100 µs)。CH2 は C1 の電圧。
+- R1 (1 kΩ (キロオーム)) と C1 (100 nF) は低域通過の RC 回路 (fc = 1.59 kHz、τ (タウ) = 100 µs (マイクロ秒))。CH2 は C1 の電圧。
   どちらも GND 基準
 
 ## 実体配線図
@@ -123,7 +123,7 @@ measure: [vmax, freq]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/13-square-wave-fft-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい。端子の読み替えは
 [回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md) と

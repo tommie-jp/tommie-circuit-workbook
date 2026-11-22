@@ -1,5 +1,5 @@
 * 4-14 2 トーン (10 kHz と 11 kHz) をエミッタ接地 1 段 (2SC1815、RE は CE でバイパス) に入れて相互変調を見る
-* 2SC1815 の模型は 01-circuits/09-rf/sim/agc.cir と同じ (目安から作った仮定。実測の値ではない)
+* 2SC1815 のモデルは 01-circuits/09-rf/sim/agc.cir と同じ (目安から作った仮定。実測の値ではない)
 .model Q1815 NPN (IS=2e-14 BF=250 NF=1 VAF=100 IKF=0.15 RB=30 RE=1 RC=5 CJE=8p CJC=2p TF=2n TR=50n)
 .param A=10m
 .step param A list 10m 5m

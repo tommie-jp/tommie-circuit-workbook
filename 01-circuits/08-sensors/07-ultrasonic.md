@@ -48,12 +48,12 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/07-ultrasonic.svg)
 
-- TRIG に 10 µs 以上の H のパルスを送ると、モジュールが自動で 40 kHz の
+- TRIG に 10 µs (マイクロ秒) 以上の H のパルスを送ると、モジュールが自動で 40 kHz の
   超音波を 8 波出す
 - ECHO は VCC と同じ 5 V で H になる。マイコンが 3.3 V 系 (Pico 2 など) だと、
   そのままでは入力の絶対最大定格 (超えると壊れる上限) を超えることがある。そこで R1・R2 の分圧 (1-2 で見た) で
   3.0 V に落としてから、GPIO (図1 の右の ECHO の端子) に入れる。R2 / (R1 + R2) ×
-  5 V = 1.5 kΩ / 2.5 kΩ × 5 V = 3.0 V
+  5 V = 1.5 kΩ (キロオーム) / 2.5 kΩ × 5 V = 3.0 V
 - ECHO が H の時間 t から、距離 d は d [cm] ≈ t [µs] / 58 で求まる。
   音は往復するので、1 cm 進んで戻るのに 2 × 0.01 m ÷ 343 m/s ≈ 58 µs かかる (音速 約 343 m/s)
 

@@ -53,7 +53,7 @@ notes:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/22-25mhz-bnc-perfboard.svg)
 
-- C1・L1・C2 は 50 Ω 系の 3 次のバターワース (計算の値 212 pF・1.06 µH を E12 の 220 pF・1.0 µH に丸めた)。−3 dB は 15.4 MHz
+- C1・L1・C2 は 50 Ω (オーム) 系の 3 次のバターワース (計算の値 212 pF・1.06 µH (マイクロヘンリー) を E12 の 220 pF・1.0 µH に丸めた)。−3 dB は 15.4 MHz
 - R1 (51 Ω) が信号源の抵抗。W1 は BNC アダプタのジャンパで **0 Ω** にし、基板の入口で 50 Ω の信号源を作る。
   CH1 は W1 の BNC の T 型の分岐で W1 そのもの (起電力) を見るので、帯域の中の比は 1/2 (−6.02 dB) になる
 - T1・T2 は 50 Ω の同軸 (BNC–SMA) **30 cm**。R<sub>t</sub> は CH2 の手前に挟む BNC の 50 Ω のスルー終端器。J1・J2 は基板の端面の SMA

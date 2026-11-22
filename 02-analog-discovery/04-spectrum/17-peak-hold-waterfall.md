@@ -41,7 +41,7 @@ wires:
 | 計器 | 設定 |
 | --- | --- |
 | Wavegen | W1: Sine、Amplitude 1 V。Sweep: Start 4 kHz、Stop 7 kHz、Time 10 s、Type Linear、繰り返し |
-| Scope | Time 100 µs/div、Trigger: CH1 の立ち上がり 0 V |
+| Scope | Time 100 µs/div (マイクロ秒)、Trigger: CH1 の立ち上がり 0 V |
 | Spectrum | Source: Channel 1。Start 3 kHz、Stop 8 kHz、FFT 点数 1024、Window: Flat-top。単位: dBm。トレースの種類を「今」(通常) と「最大値の保持」で替える |
 
 Spectrum のトレースの種類 (最大値の保持・平均など) の名前と、ウォーターフォール (スペクトログラム) の表示の有無は、WaveForms の版で違う (目安)。

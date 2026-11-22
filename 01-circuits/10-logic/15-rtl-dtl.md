@@ -79,7 +79,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/15-rtl-dtl.svg)
 
-- **RTL の NOR**: A と B がそれぞれ Rb1・Rb2 (10 kΩ) を通して Q1・Q2 のベースに入る。コレクタは共通で、Rc1 (1 kΩ) で 5 V へ。
+- **RTL の NOR**: A と B がそれぞれ Rb1・Rb2 (10 kΩ (キロオーム)) を通して Q1・Q2 のベースに入る。コレクタは共通で、Rc1 (1 kΩ) で 5 V へ。
   どちらかの入力が H (5 V) なら、そのトランジスタがオンして出力を 0.1 V ほどに引き下げる。両方 L のときだけ出力は H。
   オンのときのベース電流は (5 V − 0.7 V) ÷ 10 kΩ = 0.43 mA、コレクタ電流は 5 V ÷ 1 kΩ = 5 mA。
   hFE が 12 あれば飽和するので、2SC1815 (hFE 70 以上) なら十分
@@ -165,7 +165,7 @@ wires:
 | W2 (B) | Square、500 Hz、0〜5 V。W1 と同期 (Wavegen の Synchronized) |
 | CH1 (1+) | NOR。2 V/div、0 V を中央から 0.5 目盛上 |
 | CH2 (2+) | NAND。2 V/div、0 V を中央から 3.5 目盛下 (2 本を上下に分ける) |
-| 時間 | 500 µs/div。トリガは CH2 (NAND) の立ち下がり 2.5 V (A と B が同時に立ち上がる所)、トリガの点を左から 1 目盛 |
+| 時間 | 500 µs/div (マイクロ秒)。トリガは CH2 (NAND) の立ち下がり 2.5 V (A と B が同時に立ち上がる所)、トリガの点を左から 1 目盛 |
 | カーソル | X1 = 0.25 ms (A = B = 1)、X2 = 1.75 ms (A = B = 0) |
 | Logic | DIO0〜3 を A・B・NOR・NAND。標本化 1 MHz、250 µs/div |
 

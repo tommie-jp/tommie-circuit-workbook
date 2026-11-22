@@ -1,5 +1,5 @@
 * 1-10 コッククロフト・ウォルトン 2 段 (図1)。W1 は ±3 V・1 kHz の方形波、RS 560 ohm で電流を絞る
-* D は 1N4148 の代用模型 (09-rf/sim/agc.cir の D4148。実測ではない)。C は 1 uF (フィルム)、負荷 RL 100k
+* D は 1N4148 の代用モデル (09-rf/sim/agc.cir の D4148。実測ではない)。C は 1 uF (フィルム)、負荷 RL 100k
 .param rl=100k
 .param rs=560
 .param vfin=9.0

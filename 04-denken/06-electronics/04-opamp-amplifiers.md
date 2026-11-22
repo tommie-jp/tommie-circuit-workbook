@@ -65,7 +65,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/04-opamp-amplifiers.svg)
 
-- 上 (U1) が反転増幅。R_in (10 kΩ) を通して − へ、+ は GND。ゲイン = −R_f1/R_in
+- 上 (U1) が反転増幅。R_in (10 kΩ (キロオーム)) を通して − へ、+ は GND。ゲイン = −R_f1/R_in
   = −100k/10k = **−10 倍**
 - 下 (U2) が非反転増幅。入力は直接 + へ (電流が流れ込まないので抵抗を挟まなくてよい)。
   ゲイン = 1 + R3b/R2b = 1 + 90k/10k = **+10 倍**。90 kΩ は E24 に無いので、180 kΩ を 2 本並列にして作る
@@ -160,7 +160,7 @@ measure: [vmax, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/04-opamp-amplifiers-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
@@ -206,7 +206,7 @@ FG が引く電流は R_in (10 kΩ、仮想接地へ) の分だけで、50 Ω �
 | --- | --- | --- | --- |
 | OUT1 (反転) | 2.0 V、180° | 2.000 V、−180° | 合う |
 | OUT2 (非反転) | 2.0 V、0° | 2.000 V | 合う |
-| U1.− の電圧 | ほぼ 0 V | 2 µV | 合う |
+| U1.− の電圧 | ほぼ 0 V | 2 µV (マイクロボルト) | 合う |
 
 ## 出典
 

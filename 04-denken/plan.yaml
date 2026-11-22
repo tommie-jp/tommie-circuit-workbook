@@ -101,7 +101,7 @@
 - { id: 6-10, tier: 200, board: BB, title: デシベル — 増幅度と減衰を dB で }
 - { id: 6-11, tier: 200, board: BB, title: 差動増幅と同相除去 }
 - { id: 6-15, tier: 200, board: BB, title: OP アンプの加算・積分・微分 }
-- { id: 6-16, tier: 200, board: BB, title: 半導体の温度特性 — ダイオードの順電圧は約 −2 mV/℃ }
+- { id: 6-16, tier: 200, board: BB, title: 半導体の温度特性 — ダイオードの順電圧は約 −2 mV/°C }
 - { id: 7-1, tier: 50, board: BB, title: 分流器 — 電流計の測定範囲を広げる }
 - { id: 7-2, tier: 50, board: BB, title: 倍率器 — 電圧計の測定範囲を広げる }
 - { id: 7-3, tier: 50, board: BB, title: 電圧計と電流計のつなぎ方で誤差が変わる (電圧計が先 / 電流計が先) }
@@ -168,17 +168,17 @@
 - { id: 11-12, tier: 200, board: BB, title: シーケンス制御 — リレーの自己保持回路 }
 - { id: 11-14, tier: 200, board: BB, title: A-D 変換 — 分解能と量子化誤差 }
 - { id: 12-1, tier: 50, board: BB, title: 太陽電池の I-V 特性と最大電力点 }
-- { id: 12-2, tier: 50, board: BB, title: 送電線の模型 — R と L の線路で電圧降下と電力損失 }
+- { id: 12-2, tier: 50, board: BB, title: 送電線のモデル — R と L の線路で電圧降下と電力損失 }
 - { id: 12-3, tier: 100, board: BB, title: 力率と送電損失 — 同じ電力を運ぶ電流が力率で変わる }
 - { id: 12-4, tier: 100, board: BB, title: 単相 3 線式 — 中性線が切れると電圧が偏る }
-- { id: 12-5, tier: 200, board: BB, title: フェランチ効果 — 軽負荷で受電端の電圧が上がる (π 形の模型) }
+- { id: 12-5, tier: 200, board: BB, title: フェランチ効果 — 軽負荷で受電端の電圧が上がる (π 形のモデル) }
 - { id: 12-6, tier: 200, board: BB, title: 調相 — 受電端のコンデンサで電圧を保つ }
 - { id: 12-7, tier: 200, board: BB, title: 短絡電流と % インピーダンス }
 - { id: 12-8, tier: 200, board: BB, title: 過電流継電器 — 設定を超えると遮断する (比較器 + リレー) }
 - { id: 12-9, tier: 200, board: —, title: 地絡と零相電流 — 零相変流器で漏れを見つける }
 - { id: 12-10, tier: 200, board: —, title: 風力・水力の模型 — 小さな発電機の回転と出力 }
 - { id: 12-11, tier: 200, board: BB, title: 蓄電池の充放電と効率 — 蓄電所の小さな模型 }
-- { id: 13-1, tier: 50, board: BB, title: 接地の効果 — 漏電した機器に触れたときの電圧 (抵抗の模型、5 V) }
+- { id: 13-1, tier: 50, board: BB, title: 接地の効果 — 漏電した機器に触れたときの電圧 (抵抗のモデル、5 V) }
 - { id: 13-2, tier: 100, board: BB, title: 漏電遮断器の原理 — 往きと帰りの電流の差 }
 - { id: 13-3, tier: 200, board: BB, title: 絶縁抵抗の測定の原理 — 高い抵抗を µA で }
 - { id: 13-4, tier: 200, board: —, title: 接地抵抗の測定の原理 — 電位降下法 (水槽の模型、AD の低い交流) }

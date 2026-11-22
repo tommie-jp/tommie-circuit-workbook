@@ -3,7 +3,7 @@
 * 巻線間の容量 Cw (目安): 巻き始めどうし (A1–B1) と巻き終わりどうし (A2–B2) に 5 pF ずつ。Cw=0 で理想
 * 測り方 P: CH1 を B1 (P) に、B2 (N) は 50 Ω で GND へ。測り方 N: CH1 を B2 に、B1 は 50 Ω で GND へ
 * A2 は GND。S21 = 2·V(CH1 の点)。測る量は |S21| (…m) と位相 (…p、度)。P は p…、N は n…、図3 の理想は i…
-* すべて理想の模型 (実測ではない)
+* すべて理想のモデル (実測ではない)
 .param Cw=5p
 .ac dec 400 1e5 3e8
 * 図3 の理想 (Cw なし): vna フェンスの dut: series L 50n / shunt L 22.4u / series L 50n / series R 50

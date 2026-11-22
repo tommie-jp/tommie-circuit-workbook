@@ -28,7 +28,7 @@ SOLT (1-1) で使う 3 つの標準器は、Smith チャートの上でそれぞ
 | 校正 | まだ不要 (校正前の標準器そのものを見る) |
 | 表示 | S11 の Smith チャート |
 
-**Open** — 何もつながず、先が開放。理想は Γ = 1∠0° で、Smith の**右端**。
+**Open** — 何もつながず、先が開放。理想は Γ (ガンマ) = 1∠0° で、Smith の**右端**。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -60,7 +60,7 @@ markers:
 
 ![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/02-cal-standards-smith-2.svg)
 
-**Load** — 50 Ω の抵抗で終端。理想は Γ = 0 で、Smith の**真ん中**。
+**Load** — 50 Ω (オーム) の抵抗で終端。理想は Γ = 0 で、Smith の**真ん中**。
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)

@@ -1,6 +1,6 @@
 * 7-14 基板の逆 F アンテナ (PIFA): vna フェンスの dut: を LTspice の AC 解析で確かめる
 * 50 Ω 電源 (Vs・Rs) から CH0。dut は L ∥ R ∥ C を GND へ (series L 0.3n rp 55 cp C + short)
-* Zin = 50·V/(1−V)、Γ = 2·V − 1。コイルは Rser=1u。理想の模型 (実測ではない)
+* Zin = 50·V/(1−V)、Γ = 2·V − 1。コイルは Rser=1u。理想のモデル (実測ではない)
 .ac lin 10001 2.0G 3.0G
 * 図4: 切りそろえた後 — L 0.3n ∥ R 55 ∥ C 14.2p
 Vs_a s_a 0 AC 1

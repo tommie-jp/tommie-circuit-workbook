@@ -74,7 +74,7 @@ measure: [vpp, freq]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/07-persistence.svg)
 
-図3 は Persistence を切った通常表示で、1 周期 500 µs の方形波が 1 本できれいに見える。
+図3 は Persistence を切った通常表示で、1 周期 500 µs (マイクロ秒) の方形波が 1 本できれいに見える。
 Persistence を入れると、縁のジッタとノイズが帯のにじみとして重なる。にじみは
 理想の波形では描けないので、この図は「にじむ前」の基準になる。
 

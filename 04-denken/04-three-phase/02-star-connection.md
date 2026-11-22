@@ -67,7 +67,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/02-star-connection-1.svg)
 
-- R3・R4・R5 (各 1 kΩ) が Y 結線の負荷。3 本が集まる点 (N) はどこにもつながず、
+- R3・R4・R5 (各 1 kΩ (キロオーム)) が Y 結線の負荷。3 本が集まる点 (N) はどこにもつながず、
   浮かせたまま (**中性線なし**。中性線ありは 4-4)
 - 電源側 (V1・V2・U1 の出力) は電流を流しても電圧が下がらない理想の電源として
   計算する。1 相あたりの電流は 1 V ÷ 1 kΩ = 1 mA で、オペアンプの出力にも
@@ -159,9 +159,9 @@ measure: [vmax, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/02-star-connection.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
-発振器・電源・プローブの読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
+信号発生器・電源・プローブの読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。違うのは測り方だ。
 AD 版は CH1 を 1 相目と N の間、CH2 を 1 相目と 2 相目の間に差動で当てる。
 汎用オシロではグランドクリップを N にも 2 相目にも当てられない。N に当てれば
@@ -220,8 +220,8 @@ style:
 | 1 回目 | 1 相目 | 2 相目 | 線間電圧 (1 相目 − 2 相目) |
 | 2 回目 | 1 相目 | N | 相電圧 (1 相目 − N) |
 
-- 線間電圧の位相は、Math と CH1 のゼロ交差の時間差 Δt をカーソルで読み、
-  θ = 360° × 1 kHz × Δt で求める (30° は 83 µs)。Math を位相の Measure に
+- 線間電圧の位相は、Math と CH1 のゼロ交差の時間差 Δt (Δ はデルタ) をカーソルで読み、
+  θ (シータ) = 360° × 1 kHz × Δt で求める (30° は 83 µs (マイクロ秒))。Math を位相の Measure に
   使えない機種が多いため。N はほぼ 0 V なので、CH1 の位相が相電圧の位相の代わりになる
 - 測る前に 2 本の先端を同じ点 (1 相目) に当て、Math が 0 V 近くになるかを見る。
   ch どうしの利得の差が、そのまま差の誤差になる

@@ -116,7 +116,7 @@ int main() {
 }
 ```
 
-- 500 µs ごとの割り込みで `clk` を 0 と 1 に交互に変えて `eval()` する (5-7)。クロックは 1 kHz で、`timer99` の 1 秒は 1000 回の立ち上がり
+- 500 µs (マイクロ秒) ごとの割り込みで `clk` を 0 と 1 に交互に変えて `eval()` する (5-7)。クロックは 1 kHz で、`timer99` の 1 秒は 1000 回の立ち上がり
 - ボタンは立ち上がりの前に読む。1 ms に 1 回しか読まないが、`debounce` が 20 ms 続いたかを見るので足りる (6-3)
 - セグメントは `seg_tens` と `seg_ones` のビット 0〜6 (a〜g) を、表の GPIO に 1 本ずつ出す
 
@@ -192,7 +192,7 @@ trigger: SS falling at 0s
 
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/17-timer-99s-pico-1.svg)
 
-- X1 (272.5 ms) と X2 (1.2725 s) は、1 秒目と 2 秒目の `SEC` の 1 の真ん中。ΔX は 1.000 s、1/ΔX は 1.000 Hz
+- X1 (272.5 ms) と X2 (1.2725 s) は、1 秒目と 2 秒目の `SEC` の 1 の真ん中。ΔX (Δ はデルタ) は 1.000 s、1/ΔX は 1.000 Hz
 - `SEC` はスタートを押してから 22.5 ms で 1 になり、以後 1 s ごとに 0.5 s だけ 1。表示はこの立ち上がりの 1 s 後ごとに 1 減る
 - 実機の 1 s は、5-7 で固定したクロックの正確さで決まる。1 クロックが 1.000 ms からずれれば、1 s も同じ割合でずれる
 
@@ -239,7 +239,7 @@ trigger: BZ rising at 0s
 ### エミュレータ (picoemu) での確かめ
 
 picoemu (`danish9661/pico-emulator` の `b83786f` に `sim/picoemu-m33.patch` を当てた版。手順は [5-2](../05-soft-fpga-pico/02-counter-led.md#エミュレータ-picoemu-での確かめ)) に `timer99_pico.uf2` を載せ、Cortex-M33 で動かした。入力は `-script` で与えた (ms 刻み)。
-確かめは `python3 sim/picoemu-check.py --picoemu ./picoemu --uf2 <.uf2 を集めたフォルダ> 6-17`。picoemu は機能の模型で、周期・ジッタ・周波数の実時間は対象外にした。
+確かめは `python3 sim/picoemu-check.py --picoemu ./picoemu --uf2 <.uf2 を集めたフォルダ> 6-17`。picoemu は機能のモデルで、周期・ジッタ・周波数の実時間は対象外にした。
 
 | 項目 | 本文の数字 | picoemu の結果 | 判定 |
 | --- | --- | --- | --- |

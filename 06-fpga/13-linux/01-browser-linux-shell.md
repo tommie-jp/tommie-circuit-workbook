@@ -47,11 +47,11 @@ skinparam rectangle {
 }
 title 図1 公開ページの作り — 保存した状態を読み戻し、Worker の中で 1 クロックずつ回す
 
-rectangle "PC (1 度だけ)\nVerilator の模型で Linux を起こし、\n最初のプロンプトで保存する (13-2・13-6)" as PC #FFF8E1
+rectangle "PC (1 度だけ)\nVerilator のモデルで Linux を起こし、\n最初のプロンプトで保存する (13-2・13-6)" as PC #FFF8E1
 rectangle "state.gz\n(8.3 MB。解くと 336 MB)" as ST #FFF8E1
 rectangle "ページ index.html\n端末 (xterm.js)・送る欄・\nLogic Analyzer・レジスタの欄" as UI #E6F4EA
 rectangle "Worker (worker.js)\n30 ms 回しては、打鍵と\n制御を受け取る" as W #E6F4EA
-rectangle "sim.wasm (1.1 MB)\nmmRISC-2 の RTL + 主記憶 +\nSD カード・UART の模型" as SIM #E6F4EA
+rectangle "sim.wasm (1.1 MB)\nmmRISC-2 の RTL + 主記憶 +\nSD カード・UART のモデル" as SIM #E6F4EA
 
 PC --> ST : 保存 (約 14 分)
 ST --> W : fetch して gzip を解く
@@ -65,17 +65,17 @@ UI --> W : 打った字
 ![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/01-browser-linux-shell.svg)
 
 - **起動は見せない**。PC で Linux を起こすと、シェルまで約 3.3 億クロック、約 14 分かかる (13-2)。ブラウザで毎回これを待つのは無理なので、
-  PC で 1 度だけ起動し、最初のプロンプトが出た瞬間の模型の状態 (レジスタ・キャッシュ・主記憶・SD カードの模型の中身) を全部ファイルに書く。
+  PC で 1 度だけ起動し、最初のプロンプトが出た瞬間のモデルの状態 (レジスタ・キャッシュ・主記憶・SD カードのモデルの中身) を全部ファイルに書く。
   ページはこのファイルを読み戻して、続きから始める (13-6)
 - 保存した状態は生で 336 MB ある。主記憶 256 MB と SD カードの大半が 0 なので、gzip で 8.3 MB になる (13-7)。
   ブラウザは `fetch` したバイト列を [DecompressionStream](https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream) で解く
-- 模型は Web Worker の中で回る (4-9 と同じ理由。画面を止めない)。Worker は 30 ms 回しては手を止め、打った字と Logic Analyzer の制御を受け取る
+- モデルは Web Worker の中で回る (4-9 と同じ理由。画面を止めない)。Worker は 30 ms 回しては手を止め、打った字と Logic Analyzer の制御を受け取る
 - 端末は [xterm.js](https://github.com/xtermjs/xterm.js)。打った字は UART の受信へ、UART から出た字は端末へ行く (13-5)。
   シェルが打った字を送り返す (エコー) ので、字が画面に出るのは CPU がその字を受け取って送り返した後になる
 
 [![公開ページのスクリーンショット (端末に uname・/proc/interrupts・free・ls の答えが出ている)](01-browser-linux-shell-page.png)](01-browser-linux-shell-page.png)
 
-端末の下の 1 行が、読み戻しにかかった時間・今のクロック数・模型の速さである。
+端末の下の 1 行が、読み戻しにかかった時間・今のクロック数・モデルの速さである。
 
 ## 手順
 
@@ -87,7 +87,7 @@ UI --> W : 打った字
 5. 続けて `cat /proc/cpuinfo`・`uname -a`・`cat /proc/interrupts`・`free` を打つ
 
 - 打った字はすぐには出ない。1 字ごとに、UART の割り込み → カーネル → シェル → 送り返し、を CPU が計算し終えてから出る (13-9 でこの道を波形で見る)
-- ページを開き直すと、また同じ保存した所から始まる。作ったファイルは残らない (SD カードの模型は主記憶の上にあり、ページの外へ書き戻さない)
+- ページを開き直すと、また同じ保存した所から始まる。作ったファイルは残らない (SD カードのモデルは主記憶の上にあり、ページの外へ書き戻さない)
 - 幅が 640 px 以下の画面では端末が 80 桁になり、横に送って見る作りになっている (スマホの実機では、この題では確かめていない)
 
 ## 読めること
@@ -97,8 +97,8 @@ UI --> W : 打った字
 端末の下に「動作中 (336 MB を取得・展開 1.1 秒、読み戻し 0.5 秒)」と出た。
 
 - 取ってくるのは 8.3 MB (8 297 821 バイト) で、解くと 336 MB になる。1.1 秒は、取得と gzip を解く時間の合計 (回線とキャッシュで変わる)
-- 読み戻しの 0.5 秒は、336 MB のバイト列を模型の変数へ写す時間。写し終えた模型は、PC で保存した瞬間 (3 億 3432 万 8446 クロックめ) とビットまで同じ状態になる
-- 端末の最初の `#` は、ページが自分で出している。本物のプロンプトは保存する前に UART から出てしまっていて、読み戻した模型からはもう出ないため
+- 読み戻しの 0.5 秒は、336 MB のバイト列をモデルの変数へ写す時間。写し終えたモデルは、PC で保存した瞬間 (3 億 3432 万 8446 クロックめ) とビットまで同じ状態になる
+- 端末の最初の `#` は、ページが自分で出している。本物のプロンプトは保存する前に UART から出てしまっていて、読み戻したモデルからはもう出ないため
 
 ### コマンド 1 つの長さ
 
@@ -149,12 +149,12 @@ Mem:         243012       12268      228212           0        2532      226556
 - カーネルの名乗りと `isa` の並びは、mmRISC-2 のリポジトリに入っているカーネルの像 (`Image`) がそのまま動いていることを示す。この題のためにカーネルを作り直してはいない
 - `/proc/interrupts` の `liteuart` は UART の割り込みの回数。字を打つたびに増える (打つ前後で `cat /proc/interrupts` を比べると分かる)。
   `litex-mmc` は SD カードの割り込みで、起動のときの読みが大半 (13-12)
-- `free` の `total` は 243 012 KB。模型の主記憶は 256 MB で、カーネル自身と予約の分を引いた残りがこの数になる。
+- `free` の `total` は 243 012 KB。モデルの主記憶は 256 MB で、カーネル自身と予約の分を引いた残りがこの数になる。
   使っているのは 12 MB ほどで、BusyBox のシェル 1 つしか動いていない
 
 ### 何も打たない間
 
-何も打たなくても「クロック」は 1 秒に約 31 万ずつ増え続ける。ブラウザのコンソール (開発者ツール) には、1000 万クロックごとに模型の記録が出る。
+何も打たなくても「クロック」は 1 秒に約 31 万ずつ増え続ける。ブラウザのコンソール (開発者ツール) には、1000 万クロックごとにモデルの記録が出る。
 
 ```text
 @@PC 340000000 ffffffff805d3ab0 retired 129171229
@@ -166,7 +166,7 @@ Mem:         243012       12268      228212           0        2532      226556
 - 1000 万クロックの間に退役した命令は約 7 万 (129 241 036 − 129 171 229 = 69 807)。143 クロックに 1 命令しか進んでいない
 - 番地はずっと同じ。カーネルは、する事が無いと `wfi` (割り込みを待つ命令) で CPU を止め、タイマーの割り込みで起きては、また寝る。
   ここがその場所と見られる (番地をカーネルのシンボルと突き合わせてはいない)
-- CPU が寝ていても、模型は毎クロック全部の回路を計算する。だから、待っている間も PC の CPU のコア 1 つを使い切る
+- CPU が寝ていても、モデルは毎クロック全部の回路を計算する。だから、待っている間も PC の CPU のコア 1 つを使い切る
 
 ## 見るべき値
 
@@ -177,7 +177,7 @@ Mem:         243012       12268      228212           0        2532      226556
 | 取ってくる状態 | 8 297 821 バイト (解くと 336 024 967 バイト) | ページの作り (大きさは確かめた) |
 | 取得と展開 | 1.1 秒 | ブラウザで確かめた |
 | 読み戻し | 0.5 秒 | ブラウザで確かめた |
-| 模型の速さ | 292〜318 k クロック/秒 | ブラウザで確かめた |
+| モデルの速さ | 292〜318 k クロック/秒 | ブラウザで確かめた |
 | `ls /` | 8.7〜9.7 秒、250〜318 万クロック | ブラウザで確かめた |
 | `cat /proc/cpuinfo` | 12.3 秒、`rv64imafdc…`・`sv39` | ブラウザで確かめた |
 | `uname -a` | 21.8 秒、`Linux litex 7.2.0-rc2-… riscv64` | ブラウザで確かめた |
@@ -188,7 +188,7 @@ Mem:         243012       12268      228212           0        2532      226556
 ## シミュレーションでの確かめ (対象外を含む)
 
 ブラウザの手順は、公開ページを Playwright の Chromium で開いて、上の値を取った (2026-11-11)。
-同じ模型 (`sim.wasm`) と同じ保存した状態を、手元で Node 24 でも回した (soft-fpga-riscv-linux の fd1efd5 で
+同じモデル (`sim.wasm`) と同じ保存した状態を、手元で Node 24 でも回した (soft-fpga-riscv-linux の fd1efd5 で
 `make wasm-restore LINES="'ls /' 'cat /proc/cpuinfo'"`)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -214,5 +214,5 @@ Mem:         243012       12268      228212           0        2532      226556
 - CPU の RTL と起動の物一式 (カーネルの像・OpenSBI): [mmRISC-2](https://github.com/munetomo-maruyama/mmRISC-2) (Munetomo Maruyama、Apache-2.0)。使った版は Rev.02-4-gc9587f7
 - 保存した状態に入っている物: Linux カーネル (GPL-2.0。ソースは [mmRISC-2 の Release](https://github.com/munetomo-maruyama/mmRISC-2/releases/tag/linux-src-4929f78c004e))、
   [OpenSBI](https://github.com/riscv-software-src/opensbi) (BSD-2-Clause)、BusyBox 1.37.0 (GPL-2.0。Debian の [busybox](https://packages.debian.org/source/trixie/busybox) の `busybox-static`)
-- 模型を作る道具: [Verilator](https://github.com/verilator/verilator) 5.042。端末は [xterm.js](https://github.com/xtermjs/xterm.js) (MIT)。
+- モデルを作る道具: [Verilator](https://github.com/verilator/verilator) 5.042。端末は [xterm.js](https://github.com/xtermjs/xterm.js) (MIT)。
   Logic Analyzer は [tommie-jp/soft-fpga](https://github.com/tommie-jp/soft-fpga) の rtlscope (MIT)

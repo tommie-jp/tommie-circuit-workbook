@@ -34,8 +34,8 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/02-rc-highpass.svg)
 
-C1 = 100 nF、R1 = 1 kΩ → f<sub>c</sub> は 5-1 と同じ **≈ 1.59 kHz**
-(直列の RC で f<sub>c</sub> = 1/(2πRC) は R と C の順番によらない)。
+C1 = 100 nF、R1 = 1 kΩ (キロオーム) → f<sub>c</sub> は 5-1 と同じ **≈ 1.59 kHz**
+(直列の RC で f<sub>c</sub> = 1/(2πRC (π はパイ)) は R と C の順番によらない)。
 
 ## 実体配線図
 
@@ -87,7 +87,7 @@ measure: [vpp]
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/02-rc-highpass.svg)
 
 図3 は f<sub>c</sub> の 1 点をオシロの時間波形で見た画面。CH2 の Vpp は 1.41 V (入力 2.00 V の 1/√2 倍 = −3.01 dB)。
-CH2 の山 (79 µs) が CH1 の山 (157 µs) より 79 µs 早く、1 周期 629 µs の 1/8 = 45° の進み。
+CH2 の山 (79 µs (マイクロ秒)) が CH1 の山 (157 µs) より 79 µs 早く、1 周期 629 µs の 1/8 = 45° の進み。
 5-1 のローパスは同じ 1 点で遅れる。
 
 ## 見るべき値

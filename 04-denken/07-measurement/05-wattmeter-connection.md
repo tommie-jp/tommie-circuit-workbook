@@ -11,9 +11,9 @@ board: BB
 # 7-5 電力計の結線 — 単相の電力を測る
 
 電力計 (電流力計形) は、負荷と直列に入れる**電流コイル**と、負荷と並列に入れる**電圧コイル**を
-持ち、2 つのコイルの瞬時値の積 v × i の平均、つまり有効電力 P = V I cos θ を指す。電圧コイルを
+持ち、2 つのコイルの瞬時値の積 v × i の平均、つまり有効電力 P = V I cos θ (シータ) を指す。電圧コイルを
 電流コイルの**電源側**につなぐか**負荷側**につなぐかで、計器自身の消費が読みに乗る向きが変わる。
-電流コイルを 10 Ω、電圧コイルを 2.2 kΩ の抵抗で模型にし、v × i の平均は AD の Math で計算する。
+電流コイルを 10 Ω (オーム)、電圧コイルを 2.2 kΩ の抵抗でモデルにし、v × i の平均は AD の Math で計算する。
 
 ## この実験で確かめる式
 
@@ -28,7 +28,7 @@ board: BB
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図1 単相の負荷と電力計の模型 (電圧コイルは電源側)
+title: 図1 単相の負荷と電力計のモデル (電圧コイルは電源側)
 parts:
   V1: sine 1,2 1,6 1 l=$\mathrm{W1}$
   RP: resistor 4,2 4,6 2.2k l=$\mathrm{R_P}$
@@ -44,7 +44,7 @@ notes:
   - text 1,1 blue: A (CH1)
   - text 9.5,6 blue: B (CH2)
   - box 3,1 8.5,6.5 orange
-  - text 5,1 orange: 電力計の模型
+  - text 5,1 orange: 電力計のモデル
 style:
   standard: jis
   grid: on
@@ -52,9 +52,9 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/05-wattmeter-connection.svg)
 
-- 負荷は R_L (100 Ω) と C1 (1 µF) の直列。1 kHz で X_C = 159 Ω、|Z| = 188 Ω、力率 0.53 (進み)
-- R_C (10 Ω) が電流コイルの模型で、戻りの線 (GND の側) に入れた。B の電圧 (CH2) ÷ 10 Ω が
-  電流コイルの電流 i。R_P (2.2 kΩ) が電圧コイルの模型
+- 負荷は R_L (100 Ω) と C1 (1 µF (マイクロファラド)) の直列。1 kHz で X_C = 159 Ω、|Z| = 188 Ω、力率 0.53 (進み)
+- R_C (10 Ω) が電流コイルのモデルで、戻りの線 (GND の側) に入れた。B の電圧 (CH2) ÷ 10 Ω が
+  電流コイルの電流 i。R_P (2.2 kΩ) が電圧コイルのモデル
 - 図は**電源側** (R_P の下の端が GND、R_C の手前)。**負荷側にするには、R_P の下の端を B に
   つなぎ替える** (R_P の電流も R_C を通る)
 - 電力計の読みは AD の Math で出す。電源側は A の電圧 × i (C1 × C2 / 10)、負荷側は
@@ -140,11 +140,11 @@ measure: [vmax, avg, phase]
 CH2 は 20 mV/div、CH1 は 500 mV/div と V/div を分けた (電流の電圧は数十 mV)。赤の線が
 瞬時電力で、2 倍の周波数で揺れる。一瞬だけ負になる所は、C1 が電源へエネルギーを返している。
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
-[0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。電流コイルの模型 R_C を
+[0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。電流コイルのモデル R_C を
 GND の側に置いたので、電流は CH2 の 1 本で読める。
 
 | AD | 汎用の計器 |

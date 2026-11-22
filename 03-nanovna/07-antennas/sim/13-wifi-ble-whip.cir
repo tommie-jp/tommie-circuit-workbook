@@ -1,6 +1,6 @@
 * 7-13 2.4 GHz Wi-Fi / BLE ホイップ: vna フェンスの dut: を LTspice の AC 解析で確かめる
 * 50 Ω 電源 (Vs・Rs) から CH0。1 端子の dut は最後を短絡。Zin = 50·V(n0)/(1−V(n0))、Γ = 2·V(n0) − 1
-* コイルは Rser=1u に固定。すべて理想の模型 (実測ではない)
+* コイルは Rser=1u に固定。すべて理想のモデル (実測ではない)
 .ac lin 10001 2.0G 3.0G
 * 図2: 1/4 波長の棒 — series R 36 / series L 14n / series C 0.304p / short
 Vs_a s_a 0 AC 1

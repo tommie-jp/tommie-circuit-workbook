@@ -172,7 +172,7 @@ Analog Discovery 2 / 3 と付属ソフトウェア WaveForms で、DC〜10 MHz �
 | 5-7 | [Nyquist / Nichols 表示](05-network/07-nyquist-nichols.md) | 入門 | BB | |
 | 5-8 | [9 MHz の壁 — スルーで NA 自身の特性を取る](05-network/08-9mhz-wall.md) | 入門 | BB | |
 | 5-9 | [2 段 RC と −40 dB/dec](05-network/09-two-stage-rc-40db.md) | 入門 | BB | |
-| 5-10 | [CR 発振器の帰還路をループを切って測る](05-network/10-cr-oscillator-loop.md) | 入門 | BB | |
+| 5-10 | [CR 発振回路の帰還路をループを切って測る](05-network/10-cr-oscillator-loop.md) | 入門 | BB | |
 | 5-11 | [ツイン T ノッチ](05-network/11-twin-t-notch.md) | 入門 | BB | |
 | 5-12 | [外部発振器モード (Wavegen を使わない)](05-network/12-external-oscillator-mode.md) | 入門 | BB | |
 | 5-13 | [反転増幅の入力インピーダンスと周波数](05-network/13-inverting-input-impedance.md) | 中級 | BB | |

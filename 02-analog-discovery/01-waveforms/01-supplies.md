@@ -11,7 +11,7 @@ board: BB
 # 1-1 Supplies — +5 V と −5 V を出して電圧計で読む
 
 WaveForms の最初の 2 つの計器、**Supplies** (電源) と **Voltmeter** (電圧計) を使う。
-Analog Discovery 3 (AD3) の電源から +5 V と −5 V を出し、それぞれに 1 kΩ の負荷を
+Analog Discovery 3 (AD3) の電源から +5 V と −5 V を出し、それぞれに 1 kΩ (キロオーム) の負荷を
 つないで、オシロスコープの 2 つの入力で電圧を読む。
 
 ## 回路図

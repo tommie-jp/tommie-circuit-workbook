@@ -47,7 +47,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/14-follower-capacitive-load.svg)
 
 - U1 は利得 1 倍のフォロア。帰還は U1 の出力 (R<sub>iso</sub> の手前) から取る
-- **測定 A〜C は R<sub>iso</sub> を 0 Ω のジャンパに替え**、C<sub>L</sub> を 0 (外す)・470 pF・1 nF と替える。
+- **測定 A〜C は R<sub>iso</sub> を 0 Ω (オーム) のジャンパに替え**、C<sub>L</sub> を 0 (外す)・470 pF・1 nF と替える。
   **測定 D は R<sub>iso</sub> = 1 kΩ** に戻し、C<sub>L</sub> = 470 pF。CH2 はどれも C<sub>L</sub> の上 (C) で測る
 - CH2 の入力容量 24 pF (AD3 の仕様、1 MΩ ∥ 24 pF) も C<sub>L</sub> に足される。C<sub>L</sub> を外しても 24 pF は残る
 
@@ -99,8 +99,8 @@ wires:
 | Wavegen | W1: Amplitude 10 mV、Offset 0 V |
 | Network | Start 10 kHz、Stop 3 MHz、Log、Steps 201、Reference: Channel 1。平均 (Average) を数回に増やす |
 
-W1 を 10 mV と小さくするのは、山の上でも出力の傾きを LM358 のスルーレート (約 0.3 V/µs) より十分小さくするため。
-1 nF の山 (3.75 倍、733 kHz) で 2π × 733 kHz × 37.5 mV ≈ 0.17 V/µs。これより大きいと山の頂が削れ、低く読めてしまう。
+W1 を 10 mV と小さくするのは、山の上でも出力の傾きを LM358 のスルーレート (約 0.3 V/µs (µ はマイクロ)) より十分小さくするため。
+1 nF の山 (3.75 倍、733 kHz) で 2π (π はパイ) × 733 kHz × 37.5 mV ≈ 0.17 V/µs。これより大きいと山の頂が削れ、低く読めてしまう。
 2×15 ヘッダのワイヤのままでよい (掃引の上限 3 MHz は入力の帯域 9 MHz の内側)。
 
 測定 B の山の上、933 kHz の時間波形が図3 (計算値)。出力は入力の 2.31 倍に膨らみ、97° 遅れる。
@@ -129,9 +129,9 @@ measure: [vpp, phase]
 
 ## 見るべき値
 
-計算値。オペアンプの模型は GBW 1.2 MHz・第 2 の極 1.63 MHz・R<sub>O</sub> 270 Ω (仮定。下の節)。C<sub>L</sub> は CH2 の 24 pF を足した値で計算した。
+計算値。オペアンプのモデルは GBW 1.2 MHz・第 2 の極 1.63 MHz・R<sub>O</sub> 270 Ω (仮定。下の節)。C<sub>L</sub> は CH2 の 24 pF を足した値で計算した。
 
-| 測定 | 負荷 | 山の高さ | 山の周波数 | −3 dB 点 | 位相余裕 (模型、5-17 で測る) |
+| 測定 | 負荷 | 山の高さ | 山の周波数 | −3 dB 点 | 位相余裕 (モデル、5-17 で測る) |
 | --- | --- | --- | --- | --- | --- |
 | A | C<sub>L</sub> なし (24 pF) | +0.70 dB | 約 0.9 MHz | 1.68 MHz | 56° |
 | B | C<sub>L</sub> 470 pF | **+7.27 dB (2.31 倍)** | 933 kHz | 1.41 MHz | 26° |
@@ -269,7 +269,7 @@ notes:
 
 ## LTspice での確かめ
 
-`sim/14-follower-capacitive-load.cir` で図1 を AC 解析した。オペアンプは線形の 2 極と開ループの出力抵抗の模型
+`sim/14-follower-capacitive-load.cir` で図1 を AC 解析した。オペアンプは線形の 2 極と開ループの出力抵抗のモデル
 (GBW 1.2 MHz、第 2 の極 1.63 MHz、R<sub>O</sub> 270 Ω)。第 2 の極と R<sub>O</sub> は、TI の LM358B のデータシートの位相余裕
 (利得 1 倍で 0 pF のとき約 58°、330 pF のとき約 33°) に合うように選んだ**仮定**で、実測ではない。
 C<sub>L</sub> を 24 pF・494 pF・1.024 nF、R<sub>iso</sub> を 0.001 Ω・1 kΩ に振った。

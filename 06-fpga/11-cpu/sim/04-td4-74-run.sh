@@ -1,5 +1,5 @@
 #!/bin/sh
-# 11-4 の確かめ: IC の模型と TD4.v (5-8) を並べて回し、TD4 を合成・配置配線する
+# 11-4 の確かめ: IC のモデルと TD4.v (5-8) を並べて回し、TD4 を合成・配置配線する
 # 使い方: sh 04-td4-74-run.sh   (iverilog・Verilator・yosys が要る。OSS CAD Suite があれば nextpnr も回す)
 set -eu
 cd "$(dirname "$0")"

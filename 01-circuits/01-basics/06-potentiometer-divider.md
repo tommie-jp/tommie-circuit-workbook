@@ -38,7 +38,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/06-potentiometer-divider-1.svg)
 
-図1 の `P1` (10 kΩ) の上端が +5 V、下端が GND。ワイパーを**下端 (GND 側) から**測って
+図1 の `P1` (10 kΩ (キロオーム)) の上端が +5 V、下端が GND。ワイパーを**下端 (GND 側) から**測って
 全体の **x** (0〜1) の位置にすると、無負荷の出力は単純な分圧と同じ式になる。
 
 - V<sub>out</sub> = 5 V × x (無負荷)

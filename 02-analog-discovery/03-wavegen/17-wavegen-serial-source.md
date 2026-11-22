@@ -48,7 +48,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/17-wavegen-serial-source.svg)
 
-- V1 (W1) は Custom の 1 フレーム。R1 (10 kΩ) がベース電流を決める。W1 が +5 V なら I<sub>B</sub> = (5 − 0.7) / 10 kΩ = 0.43 mA で Q1 が飽和し、
+- V1 (W1) は Custom の 1 フレーム。R1 (10 kΩ (キロオーム)) がベース電流を決める。W1 が +5 V なら I<sub>B</sub> = (5 − 0.7) / 10 kΩ = 0.43 mA で Q1 が飽和し、
   コレクタは約 0 V。−5 V なら Q1 は切れ、R2 (4.7 kΩ) がコレクタを 3.3 V に引き上げる。W1 の向きが反転して出る
 - D1 (1N4148) は W1 が −5 V のときベースを約 −0.6 V に止める。2SC1815 のエミッタ・ベース間の逆の耐圧は 5 V (データシート) で、守りが無いとちょうど限界になる
 - コレクタ (ポート DIO) を DIO0 に入れる。CH1 は W1、CH2 はコレクタ。3.3 V は Supplies の V+
@@ -109,7 +109,7 @@ wires:
 | --- | --- |
 | Wavegen | W1: Custom、1 周期を 20 ビット (先頭からスタート・データ 8・ストップ・待機 10)。1 ビットを 10 点にした 200 点の CSV (値は +1 / −1)。**Frequency 480 Hz** (9600 ÷ 20)、Amplitude 5 V、Offset 0 V |
 | Supplies | V+ 3.3 V を on |
-| Scope | CH1: Range 2 V/div、CH2: Range 1 V/div、位置 −3 div。Time 200 µs/div、トリガ CH1 立ち上がり 0 V、位置 −4 div |
+| Scope | CH1: Range 2 V/div、CH2: Range 1 V/div、位置 −3 div。Time 200 µs/div (マイクロ秒)、トリガ CH1 立ち上がり 0 V、位置 −4 div |
 | Logic | DIO0 を入力。Interpreter (読み下し) を UART、9600 bit/s・8 bit・パリティ無し・ストップ 1 (8N1) |
 
 1 周期 20 ビットのうち後ろの 10 ビットは待機 (−5 V) なので、フレームどうしの間が 1 ms あき、毎回スタートの辺で揃う。

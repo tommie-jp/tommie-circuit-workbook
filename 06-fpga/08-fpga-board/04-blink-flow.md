@@ -272,7 +272,7 @@ trigger: blink_out rising at 0s
 
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/04-blink-flow.svg)
 
-カーソルは H の真ん中 (立ち上がりから 250 ms 後) に 2 本、1 周期あけて置いた。ΔX が 1 周期、1/ΔX が点滅の周波数になる。
+カーソルは H の真ん中 (立ち上がりから 250 ms 後) に 2 本、1 周期あけて置いた。ΔX (Δ はデルタ) が 1 周期、1/ΔX が点滅の周波数になる。
 
 ## 見るべき値
 

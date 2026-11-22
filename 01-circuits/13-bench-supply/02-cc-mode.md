@@ -61,7 +61,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/02-cc-mode.svg)
 
-- RS (10 Ω) は電流を電圧に変えて見るためのシャント抵抗。10 mA が流れると両端に
+- RS (10 Ω (オーム)) は電流を電圧に変えて見るためのシャント抵抗。10 mA が流れると両端に
   10 Ω × 10 mA = 0.1 V が出る。CH1 がその電圧 (= 電流)、CH2 が電源の出力電圧
 - 電圧設定 5.0 V は LED の V<sub>F</sub> (約 2.0 V) より高いので、抵抗が
   無ければ CV のままでは電流が流れすぎる

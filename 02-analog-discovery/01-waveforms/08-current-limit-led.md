@@ -43,7 +43,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/08-current-limit-led.svg)
 
-V+（Supplies）→ R1（330 Ω）→ LED → GND。R1 が無いと LED の順方向抵抗はごく
+V+（Supplies）→ R1（330 Ω (オーム)）→ LED → GND。R1 が無いと LED の順方向抵抗はごく
 小さいので大電流が流れ、LED か AD3 自体を壊す恐れがある。**これは実機では
 試さない**。
 

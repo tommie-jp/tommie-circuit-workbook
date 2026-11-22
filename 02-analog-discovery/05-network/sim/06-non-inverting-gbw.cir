@@ -1,4 +1,4 @@
-* 5-6 非反転増幅 (Rin 1k、Rf 10k / 100k)。オペアンプは 1 次の模型 (DC 利得 100 dB、GBW 1 MHz = LM358 の代表値。仮定で実測ではない)
+* 5-6 非反転増幅 (Rin 1k、Rf 10k / 100k)。オペアンプは 1 次のモデル (DC 利得 100 dB、GBW 1 MHz = LM358 の代表値。仮定で実測ではない)
 .param rf=10k
 V1 in 0 AC 1
 * gm 1m S を Rd 100M と Cd で受ける: A0 = 1e5、GBW = gm/(2 pi Cd) = 1 MHz -> Cd = 159.15 pF

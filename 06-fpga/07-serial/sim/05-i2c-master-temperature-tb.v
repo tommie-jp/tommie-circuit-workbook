@@ -1,5 +1,5 @@
 `timescale 1ns / 1ps
-// LM75 の動きを真似た模型 (アドレス ADDR、ポインタで温度レジスタを選び、上位・下位の順に 2 バイト返す) に
+// LM75 の動きを真似たモデル (アドレス ADDR、ポインタで温度レジスタを選び、上位・下位の順に 2 バイト返す) に
 // i2c_temp_top をつなぎ、UART の出力 (4800 bps) を読んで書き出す。SDA と SCL はオープンドレイン (どちらかが 0 を引けば 0)
 module tb_i2c;
     parameter [6:0] MODEL_ADDR = 7'h48;
@@ -12,14 +12,14 @@ module tb_i2c;
     reg rst;
 
     wire sda_low, scl_low, txd;
-    reg  slv_low;                           // 模型が SDA を 0 に引く
+    reg  slv_low;                           // モデルが SDA を 0 に引く
     wire sda = ~(sda_low | slv_low);        // 外のプルアップが 1 を作る
     wire scl = ~scl_low;
 
     i2c_temp_top dut (.clk(clk), .rst(rst), .sda_in(sda),
                       .sda_low(sda_low), .scl_low(scl_low), .txd(txd));
 
-    // ---- LM75 の模型
+    // ---- LM75 のモデル
     reg [7:0] t_hi, t_lo, ptr_reg;
     integer   n_read;
     task automatic recv_byte(output [7:0] b);

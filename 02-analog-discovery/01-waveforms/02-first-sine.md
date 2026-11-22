@@ -31,7 +31,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/02-first-sine.svg)
 
-W1 (Wavegen の `W1`) に負荷 R1 (1 kΩ) をつなぎ、CH1 で R1 の両端 (= W1 の
+W1 (Wavegen の `W1`) に負荷 R1 (1 kΩ (キロオーム)) をつなぎ、CH1 で R1 の両端 (= W1 の
 出力そのもの) を読む。
 
 ## 実体配線図

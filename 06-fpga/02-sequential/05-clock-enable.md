@@ -116,7 +116,7 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_clk_enab
 ./obj_dir/Vtb_clk_enable
 ```
 
-実行すると、400 µs (40 クロック) のあいだに `tick` が立った回数と、そのときの `q` が表示される。
+実行すると、400 µs (マイクロ秒、40 クロック) のあいだに `tick` が立った回数と、そのときの `q` が表示される。
 
 ```text
 clocks=40 tick_count=10 q=10

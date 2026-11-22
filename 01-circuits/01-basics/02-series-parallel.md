@@ -37,7 +37,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/02-series-parallel.svg)
 
-図1 の R2 と R3 (2 kΩ ずつ) は並列で 1 kΩ になり、R1 (1 kΩ) と直列で合計 2 kΩ。
+図1 の R2 と R3 (2 kΩ (キロオーム) ずつ) は並列で 1 kΩ になり、R1 (1 kΩ) と直列で合計 2 kΩ。
 5 V は R1 と並列部分 (1 kΩ どうし) で半分ずつに分かれる。
 
 - 合成抵抗: R2∥R3 = (2k×2k)/(2k+2k) = **1 kΩ**、全体 = R1 + 1k = **2 kΩ**

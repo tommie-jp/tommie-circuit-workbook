@@ -60,9 +60,9 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/03-common-emitter-amp.svg)
 
-- R1 (39 kΩ)・R2 (10 kΩ) が分圧バイアス、R_C (2.2 kΩ) がコレクタ抵抗、
+- R1 (39 kΩ (キロオーム))・R2 (10 kΩ) が分圧バイアス、R_C (2.2 kΩ) がコレクタ抵抗、
   R_E (470 Ω) がエミッタ抵抗
-- Cin・Cout (各 10 µF) は直流を遮って交流だけを通す結合コンデンサ
+- Cin・Cout (各 10 µF (マイクロファラド)) は直流を遮って交流だけを通す結合コンデンサ
 - Q1 は 2SC1815。V_CC は AD の Supplies (+5 V)
 
 ## 実体配線図
@@ -129,7 +129,7 @@ measure: [vmax, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/03-common-emitter-amp.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・

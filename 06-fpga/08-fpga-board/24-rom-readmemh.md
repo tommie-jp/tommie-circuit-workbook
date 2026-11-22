@@ -85,4 +85,4 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、本文の `rom256.v` を走�
 自作。
 
 - `rom_style` / `ram_style` の属性: yosys の `memory_libmap` が受けた (結果を `stat` で確かめた)
-- ブロック RAM の形 (`SPX9` ほか): OSS CAD Suite (2026-10-10) の yosys の `share/yosys/gowin/brams.txt`
+- ブロック RAM の形 (`SPX9` ほか): OSS CAD Suite (2026-10-10) の yosys の `share/yosys/gowin/brams.txt` ([GitHub の原本](https://github.com/YosysHQ/yosys/blob/main/techlibs/gowin/brams.txt))

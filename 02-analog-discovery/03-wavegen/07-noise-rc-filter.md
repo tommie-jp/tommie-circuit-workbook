@@ -35,7 +35,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/07-noise-rc-filter.svg)
 
 V1 の記号は正弦だが、実際は Wavegen の Function を **Noise** にして使う (3-1 と
-同じ考え方)。R1 (1 kΩ)・C1 で 3-2 と同じ RC ローパス。CH1 が入力 (ノイズその
+同じ考え方)。R1 (1 kΩ (キロオーム))・C1 で 3-2 と同じ RC ローパス。CH1 が入力 (ノイズその
 もの)、CH2 が出力 (フィルタを通ったあと)。
 
 ## 実体配線図
@@ -65,7 +65,7 @@ wires:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/07-noise-rc-filter.svg)
 
-3-2 と同じ配線 (R1 1 kΩ、C1 100 nF)。この後の測定で C1 を 1 µF に差し替える。
+3-2 と同じ配線 (R1 1 kΩ、C1 100 nF)。この後の測定で C1 を 1 µF (マイクロファラド) に差し替える。
 
 ## 計器の設定
 
@@ -94,7 +94,7 @@ measure: [vpp]
 
 ## 見るべき値
 
-計算値。1 次 RC ローパスの**等価雑音帯域幅 (ENBW)** は ENBW = (π/2) f<sub>c</sub> =
+計算値。1 次 RC ローパスの**等価雑音帯域幅 (ENBW)** は ENBW = (π/2 (π はパイ)) f<sub>c</sub> =
 1 / (4RC) — 「白色雑音をこのフィルタに通すと、理想の矩形フィルタで幅 ENBW だけ
 切り出したのと同じ電力になる」という、フィルタ自身が持つ値 (信号の中身によらない)。
 
@@ -140,7 +140,7 @@ notes:
 
 ## LTspice での確かめ
 
-`sim/07-noise-rc-filter.cir` で、1 V/√Hz の理想の白色雑音源を R1 1 kΩ + C1 (100 nF / 1 µF) に通し、出力の雑音電力 ∫|H|² df を読んだ (交流解析)。Wavegen の Noise の中身 (分布・帯域) は非公開なので、白色と仮定した模型で、**実測ではない**。
+`sim/07-noise-rc-filter.cir` で、1 V/√Hz の理想の白色雑音源を R1 1 kΩ + C1 (100 nF / 1 µF) に通し、出力の雑音電力 ∫|H|² df を読んだ (交流解析)。Wavegen の Noise の中身 (分布・帯域) は非公開なので、白色と仮定したモデルで、**実測ではない**。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

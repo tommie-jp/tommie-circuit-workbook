@@ -19,8 +19,8 @@ board: BB
 
 | 式 | 意味 |
 | --- | --- |
-| f0 = 1 / (2π√(LC)) | 共振周波数。直列共振と同じ式 |
-| Y = 1/R + j(ωC − 1/(ωL)) | 並列のアドミタンス。共振では虚部が 0 |
+| f0 = 1 / (2π√(LC) (π はパイ)) | 共振周波数。直列共振と同じ式 |
+| Y = 1/R + j(ωC (ω はオメガ) − 1/(ωL)) | 並列のアドミタンス。共振では虚部が 0 |
 | Z_max = R | 共振のインピーダンスは最大で、R だけ |
 | I_min = V / R | 共振の電源の電流は最小 |
 | I_L = I_C = V / (ω0 L) | 共振でも L と C には電流が流れる。向きが逆で打ち消し合う |
@@ -51,7 +51,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/08-parallel-resonance.svg)
 
 - V1 は AD の波形発生器 W1。R1・L1・C1 が並列の回路 (並列共振回路、タンク回路とも呼ぶ)
-- Rs (100 Ω) は電源の電流 I を測るシャント。GND 側に置いたので、CH2 は Rs の上を
+- Rs (100 Ω (オーム)) は電源の電流 I を測るシャント。GND 側に置いたので、CH2 は Rs の上を
   GND 基準で読むだけでよい (CH2 ÷ 100 Ω が電流)
 - CH1 は電源の電圧。W1 は出力のインピーダンスがほぼ 0 Ω なので、周波数を変えても 1 V のまま
 - L1 は 100 mH の小さなコイル (例: Bourns RL622-104K、直流抵抗 235 Ω 以下、許容電流 20 mA)。
@@ -132,7 +132,7 @@ measure: [vmax, freq, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/08-parallel-resonance-2.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
 1− と 2− は GND のレールなので、測り方は GND 基準のままでよい。端子の読み替えは
 [回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md) と

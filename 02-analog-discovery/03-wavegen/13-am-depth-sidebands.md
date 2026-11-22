@@ -39,7 +39,7 @@ wires:
 | 計器 | 設定 |
 | --- | --- |
 | Wavegen | W1: Carrier Sine 100 kHz、Amplitude 1 V。AM: Modulation Sine 1 kHz、**Depth 25 % → 50 % → 100 %** |
-| Scope | CH1: DC 結合、Range 500 mV/div、Time 200 µs/div。トリガ CH1 立ち上がり 0 V。カーソル 2 本 (エンベロープの山と谷)。Measure に RMS |
+| Scope | CH1: DC 結合、Range 500 mV/div、Time 200 µs/div (マイクロ秒)。トリガ CH1 立ち上がり 0 V。カーソル 2 本 (エンベロープの山と谷)。Measure に RMS |
 | Spectrum | Source CH1、Start 90 kHz・Stop 110 kHz、FFT 点数 32768、Window Flat-top、単位 dBm (4-7 と同じ) |
 
 Depth 100 % では山が 2 V になる。Wavegen の出力の範囲 ±5 V の内側で、振幅が 1.25 V を超えるので 10 Vpp のレンジで出る (仕様)。
@@ -83,7 +83,7 @@ markers: [100kHz, 99kHz, 101kHz]
 ## 見るべき値
 
 計算値。搬送波の振幅 A<sub>c</sub> = 1 V、側波帯 1 本の振幅は A<sub>c</sub> m / 2。
-dBm は WaveForms の Spectrum が 50 Ω を基準に換算した値 (AD3 の入力自体は高インピーダンスで、50 Ω の負荷は付けない)。
+dBm は WaveForms の Spectrum が 50 Ω (オーム) を基準に換算した値 (AD3 の入力自体は高インピーダンスで、50 Ω の負荷は付けない)。
 
 | Depth m | A<sub>max</sub> / A<sub>min</sub> (Scope のカーソル) | 側波帯 1 本 | 搬送波との差 | 側波帯の電力の割合 | CH1 の RMS |
 | --- | --- | --- | --- | --- | --- |

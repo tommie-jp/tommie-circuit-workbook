@@ -40,7 +40,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/06-non-inverting-gbw.svg)
 
-利得 A<sub>v</sub> = 1 + R<sub>f</sub> / R<sub>in</sub>。図は R<sub>f</sub> = 10 kΩ
+利得 A<sub>v</sub> = 1 + R<sub>f</sub> / R<sub>in</sub>。図は R<sub>f</sub> = 10 kΩ (キロオーム)
 (A<sub>v</sub> = 11) の状態。**R<sub>f</sub> を 100 kΩ に差し替えると A<sub>v</sub> = 101**
 になる。W1 の Amplitude は 20 mV に抑える (出力が電源レールに近づかないように)。
 
@@ -150,14 +150,14 @@ notes:
 - **利得を 10 倍にすると帯域はほぼ 1/10 になる。** 90.9 kHz → 9.90 kHz と、
   ほぼきれいに 1/10 (GBW が一定という近似が成り立つ範囲)
 - 出力の振幅は A<sub>v</sub> = 101 のとき最大で 20 mV × 101 ≈ 2.02 V<sub>p</sub>。
-  スルーレートで必要な dV/dt は 2π × 9.9 kHz × 2.02 V ≈ 0.126 V/µs で、
+  スルーレートで必要な dV/dt は 2π (π はパイ) × 9.9 kHz × 2.02 V ≈ 0.126 V/µs (µ はマイクロ) で、
   LM358 のスルーレート (0.3 V/µs 程度) の範囲内 — 波形がなまらずに測れる
 - 実測の帯域がこの計算値より低く出たら、GBW がデータシート代表値より低い
   個体か、ブレッドボードの浮遊容量 (第 8 章) が効いている可能性がある
 
 ## LTspice での確かめ
 
-`sim/06-non-inverting-gbw.cir` で図1 を解いた。オペアンプは 1 次の模型 (DC 利得 100 dB、GBW = 1 MHz。LM358 の代表値からの仮定で、実測ではない)。R<sub>in</sub> = 1 kΩ、R<sub>f</sub> = 10 kΩ / 100 kΩ。
+`sim/06-non-inverting-gbw.cir` で図1 を解いた。オペアンプは 1 次のモデル (DC 利得 100 dB、GBW = 1 MHz。LM358 の代表値からの仮定で、実測ではない)。R<sub>in</sub> = 1 kΩ、R<sub>f</sub> = 10 kΩ / 100 kΩ。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

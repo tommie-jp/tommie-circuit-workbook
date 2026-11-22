@@ -467,7 +467,7 @@ trigger: START rising at 1ms
 
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/08-datapath-multiplier.svg)
 
-- X1 (2 ms) は LOAD の周期、X2 (10 ms) は DONE の周期。ΔX = 8 ms = 8 クロックで、`2 * b + 2` (b = 3)
+- X1 (2 ms) は LOAD の周期、X2 (10 ms) は DONE の周期。ΔX (Δ はデルタ) = 8 ms = 8 クロックで、`2 * b + 2` (b = 3)
 - `LD` が立った周期 (2 ms) の次の周期 (3 ms) に `CNT` が 3 になる。`ADD` が立つたびに、次の周期で `CNT` が 1 減り `ACC` が 5 増える (0 → 5 → 10 → 15)
 - `ZERO` は `CNT` が 0 になった周期 (9 ms) に立つ。次の周期 (10 ms) で TEST から DONE に進み、`DONE` が 1 クロックだけ立つ
 - `ACC` は DONE のあとも 15 のまま残り、次の `LD` まで変わらない。`done` が 1 の間に読めなくても、`p` は残っている
@@ -514,3 +514,5 @@ Verilator 5.042 と Icarus Verilog 12.0 で、本文の Verilog とテストベ�
 自作。制御器とデータパスに分ける設計は、ディジタル回路設計の一般的な作法で、制御信号と状態信号でつなぐ形は
 FSMD (finite state machine with datapath、データパスを持つ有限状態機械) と呼ばれる。
 足し算を繰り返す掛け算は、最も素朴な逐次乗算である。
+
+参考: [Finite-state machine with datapath (Wikipedia)](https://en.wikipedia.org/wiki/Finite-state_machine_with_datapath)、[乗算器 (Wikipedia)](https://ja.wikipedia.org/wiki/乗算器)

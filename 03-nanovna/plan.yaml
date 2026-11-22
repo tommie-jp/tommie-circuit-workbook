@@ -176,7 +176,7 @@
 - { id: 11-2, tier: 100, board: —, device: SA, title: 中心・スパン・RBW・基準レベル }
 - { id: 11-3, tier: 100, board: BB, device: SA, title: ノイズフロアとアッテネータ — 小さい信号をどこまで見られるか }
 - { id: 11-4, tier: 100, board: —, device: SA, title: NanoVNA の出力を測る — 周波数と電力と高調波 }
-- { id: 11-5, tier: 100, board: BB, device: SA, title: 方形波の高調波 — 555 と CMOS の発振器 }
+- { id: 11-5, tier: 100, board: BB, device: SA, title: 方形波の高調波 — 555 と CMOS の発振回路 }
 - { id: 11-6, tier: 200, board: BB, device: SA, title: FM 送信機の出力と高調波 }
 - { id: 11-7, tier: 200, board: BB, device: SA, title: AM 変調の側波帯 }
 - { id: 11-8, tier: 200, board: PF, device: SA, title: フィルタの通過特性を信号発生器 + スペアナで (スカラー) }

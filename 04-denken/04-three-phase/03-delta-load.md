@@ -70,7 +70,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/03-delta-load-1.svg)
 
-- RLA・RLB・RLC (各 20 Ω) は**線電流を測るためのシャント**。値は小さく、
+- RLA・RLB・RLC (各 20 Ω (オーム)) は**線電流を測るためのシャント**。値は小さく、
   電源の電圧をほとんど下げない
 - RAB・RBC・RCA (各 1 kΩ) が Δ 結線の負荷本体。a・b・c の 3 点を三角形につなぐ
 - RLA の両端の電圧を Rline = 20 Ω で割ると線電流、RAB の両端の電圧を
@@ -168,9 +168,9 @@ measure: [vmax, phase]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/03-delta-load.svg)
 
-### オシロスコープと発振器
+### オシロスコープと信号発生器
 
-発振器・電源・プローブの読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
+信号発生器・電源・プローブの読み替えは 4-1 と同じ ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)・
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。違うのは測り方と、線のシャントの値だ。
 AD 版は RLA と RAB の両端を差動で挟む。汎用オシロでは、どちらの端にも
 グランドクリップを当てられない (当てた点が GND に落ち、FG の出力か三相の 1 点を短絡する)。
@@ -237,9 +237,9 @@ style:
 | 1 回目 | a 点 | RLA の電源側 | CH2 − CH1 = RLA の両端 (引く順を選べない機種は CH1 − CH2 を読み、位相を 180° ずらす) | ÷ 200 Ω で線電流 I_a |
 | 2 回目 | a 点 | b 点 | CH1 − CH2 = RAB の両端 | ÷ 1 kΩ で相電流 I_ab |
 
-- 位相は、Math と CH1 のゼロ交差の時間差 Δt をカーソルで読み、θ = 360° × 1 kHz × Δt
+- 位相は、Math と CH1 のゼロ交差の時間差 Δt をカーソルで読み、θ (シータ) = 360° × 1 kHz × Δt
   で求める。CH1 (a 点) を 2 回とも同じにしたので、2 回の θ の差が線電流と相電流の
-  位相差になる。1 回目は約 0° (I_a は a 点の電圧と同相)、2 回目は約 +30° (83 µs 進み)
+  位相差になる。1 回目は約 0° (I_a は a 点の電圧と同相)、2 回目は約 +30° (83 µs (マイクロ秒) 進み)
 - 測る前に 2 本の先端を同じ点に当て、Math が 0 V 近くになるかを見る
 
 **値が変わる** (計算値。FG の 50 Ω を含む)。

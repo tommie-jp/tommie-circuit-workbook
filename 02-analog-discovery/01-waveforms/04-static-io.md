@@ -43,7 +43,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/04-static-io.svg)
 
-- `DIO0` → R1 (470 Ω) → LED → GND。Static I/O で `DIO0` を **Output・High**
+- `DIO0` → R1 (470 Ω (オーム)) → LED → GND。Static I/O で `DIO0` を **Output・High**
   にすると LED が点く。**`DIO` の High は Supplies の V+ (5 V) とは別物で、
   3.3 V (LVCMOS3V3) 固定**。既定の駆動能力 (4 mA) に収まるよう R1 は
   330 Ω より大きくしてある

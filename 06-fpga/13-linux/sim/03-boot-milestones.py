@@ -13,7 +13,7 @@ import sys
 import time
 
 MILESTONES = [
-    ("load", r"^load: .*Image", "模型が走り始める (像を主記憶へ書いた)"),
+    ("load", r"^load: .*Image", "モデルが走り始める (像を主記憶へ書いた)"),
     ("opensbi", r"^OpenSBI v", "OpenSBI の名乗り"),
     ("kernel", r"Booting Linux on hartid", "カーネルの最初の行"),
     ("clock", r"sched_clock:", "カーネルの時計が動き出す"),

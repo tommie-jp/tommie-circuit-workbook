@@ -18,7 +18,7 @@ device: FPGA
 
 Tang Nano 9K の水晶は 27 MHz だけで、別の周波数は FPGA の中の **PLL** (クロックを整数倍・整数分の 1 にして出す回路) で作る。PLL は 2 つある (8-2、nextpnr の報告で `rPLL: 1/2`)。
 
-**2 MHz の方形波**を作る。27 MHz を整数で割っても 2 MHz にならない (27 ÷ 2 = 13.5) ので、PLL で 108 MHz (4 倍) にしてから 54 分周する。2 MHz はブレッドボードの範囲 (3 MHz 以下) の内側。
+**2 MHz の方形波**を作る。27 MHz を整数で割っても 2 MHz にならない (27 ÷ 2 = 13.5) ので、PLL で 108 MHz (4 倍) にしてから 54 分周する。2 MHz はブレッドボードの範囲 (3 MHz 以下) 内。
 
 ## PLL の設定値の求め方
 
@@ -73,8 +73,8 @@ endmodule
 | 2 MHz | **3.375 MHz** | 7 | 0 | 128 | 432 MHz |
 | 600 MHz | **594.000 MHz** | 0 | 21 | 2 | 1188 MHz |
 
-- **100 MHz は作れない。** 最も近い 100.286 MHz は 0.29 % の差で、UART のボーレートなどでは効く。頼んだ値と作れた値が違わないかを見る
-- 2 MHz は PLL の出力の下限 (3.125 MHz) より低く、道具は 3.375 MHz を返した。108 MHz にしてから割る理由である
+- **100 MHz は作れない。** 最も近い 100.286 MHz は 0.29 % の差で、UART のボーレートなどでは効く。頼んだ値と作れた値の違いを見る
+- 2 MHz は PLL の出力の下限 (3.125 MHz) より低く、道具は 3.375 MHz を返した。108 MHz にしてから割る理由
 
 ## 論理図
 
@@ -106,7 +106,7 @@ PLL --> LED : locked (反転)
 
 ## Verilog
 
-`pll108.v` は `gowin_pll` の出力のまま。新しく書くのは分周の `div2m.v` と最上位の `top_pll.v`。
+`pll108.v` は `gowin_pll` の出力のまま。新しく書くのは `div2m.v` と `top_pll.v`。
 
 ```verilog
 // 108 MHz のクロックを 54 分周して 2 MHz (50 %) を作る。27 クロックごとに反転する
@@ -149,8 +149,8 @@ endmodule
 ```
 
 - 27 クロックごとに反転し、周期は 54 クロック。半周期が整数なのでデューティ比は 50 %。
-  54 MHz からだと半周期が 13.5 クロックで割り切れない。108 MHz を選んだ理由
-- クロックと関係なく変わる `locked` を `div2m` のリセットにつないだ。2 MHz を出すだけなので、このままにした
+  54 MHz だと半周期が 13.5 クロックで割り切れない。108 MHz を選んだ理由
+- クロックと関係なく変わる `locked` を `div2m` のリセットにつないだ。2 MHz を出すだけなので、このまま
 
 制約ファイル `top.cst` はクロック・LED・IO38 の 3 行。
 
@@ -169,8 +169,8 @@ IO_PORT "led_n" PULL_MODE=UP DRIVE=8;
 verilator --lint-only -Wall div2m.v
 ```
 
-`div2m.v` と `top_pll.v` は警告 0 件。`pll108.v` も合わせると、出力の空き (`CLKOUTP` ほか) や未使用のパラメータの警告が `pll108.v` と部品の模型の側に出て、
-`rPLL` (Gowin の部品) の模型が無いので `Cannot find file containing module: 'rPLL'` (MODMISSING) のエラーで止まる。
+`div2m.v` と `top_pll.v` は警告 0 件。`pll108.v` も合わせると、出力の空き (`CLKOUTP` ほか) や未使用のパラメータの警告が出て、
+`rPLL` (Gowin の部品) のモデルが無いので `Cannot find file containing module: 'rPLL'` (MODMISSING) のエラーで止まる。
 **PLL の中身はシミュレーションできない。** `div2m` だけを、108 MHz に当たるクロックで動かして確かめる。
 
 ```verilog
@@ -241,7 +241,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 
 - `pnr.json` の rPLL に、`gowin_pll` の 3 つの設定値がそのまま入っていた
 - 27 MHz の入口 (`pll.clock_in`) は専用のクロックの配線だけで通った (nextpnr の報告)
-- PASS は配線後の見積りで、最高の見積り値は打ち直すと変わる (8-4)
+- PASS は配線後の見積りで、最高の値は打ち直すと変わる (8-4)
 
 ## 回路図
 
@@ -269,7 +269,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/10-pll.svg)
 
-ボードの LED (10 番ピン) とクロック (52 番) はボードの上でつながっていて、ヘッダに出ていない。`DIO1` は使わない。
+ボードの LED (10 番ピン) とクロック (52 番) はボード上でつながり、ヘッダに出ていない。`DIO1` は使わない。
 
 ## 部品
 
@@ -314,7 +314,7 @@ notes:
 | 計器 | 設定 |
 | --- | --- |
 | Logic | DIO0 を Enable。DIO は 3.3 V。GND を共通にする (0-4) |
-| 時間軸 | 500 ns/div (窓 5 µs)。数周期が入る |
+| 時間軸 | 500 ns/div (窓 5 µs (マイクロ秒))。数周期が入る |
 | 標本化 | 50 MS/s。一番速い変化 (半周期 250 ns) の 12 標本 |
 | トリガ | DIO0 の立ち上がり |
 
@@ -335,7 +335,7 @@ trigger: out_2m rising at 0s
 
 ![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/10-pll.svg)
 
-カーソルは H の真ん中 (立ち上がりから 250 ns 後) に、1 周期あけて置いた。ΔX が周期、1/ΔX が周波数。
+カーソルは H の真ん中 (立ち上がりから 250 ns 後) に、1 周期あけて置いた。ΔX (Δ はデルタ) が周期、1/ΔX が周波数。
 
 ## 見るべき値
 
@@ -361,7 +361,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (`div2m.v`、`-Wall`) | 警告 0 件 | 0 件 | 合った |
-| lint (`top_pll.v pll108.v div2m.v`) | `pll108.v` 側に出力の空きの警告 | PINCONNECTEMPTY 3 件。`rPLL` の模型が無く MODMISSING のエラーで止まる | 合った |
+| lint (`top_pll.v pll108.v div2m.v`) | `pll108.v` 側に出力の空きの警告 | PINCONNECTEMPTY 3 件。`rPLL` のモデルが無く MODMISSING のエラーで止まる | 合った |
 | `div2m` の変わり目 | 32 クロック、その後 27 クロックごと | 同じ | 合った |
 | 合成 | rPLL 1・ALU 5・DFFR 5・DFFRE 1・LUT1 7・LUT4 2・MUX2_LUT5 3・MUX2_LUT6 1 | 同じ | 合った |
 | PLL の設定 (27 MHz × 4 = 108 MHz、VCO 432 MHz) | IDIV 0・FBDIV 3・ODIV 4 | 式で確かめた (27 × (3 + 1) ÷ (0 + 1) = 108、108 × 4 = 432) | 合った |

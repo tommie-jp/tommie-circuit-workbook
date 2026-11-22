@@ -185,6 +185,7 @@ tinySA Ultra は**電池で動かし、USB ケーブルを抜く**。PC につ�
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図4 夜の41mバンドの例 (見積り。線の周波数と強さは例)
 device: tinysa-ultra
+unit: dBm
 sweep: 7.0M-7.5M 450
 rbw: 3kHz
 lna: on

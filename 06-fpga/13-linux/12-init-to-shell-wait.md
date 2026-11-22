@@ -4,7 +4,7 @@ chapter: 13
 id: 13-12
 title: init からシェルまでの待機 — SD の読みの後で次の tick まで寝る
 tier: 300
-source: 自作 (道具は tommie-jp/soft-fpga-riscv-linux、Apache-2.0。コアと SD カードの模型は mmRISC-2 (Munetomo Maruyama、Apache-2.0)。動かす Linux は GPL-2.0、OpenSBI は BSD-2-Clause、BusyBox は GPL-2.0。Linux のドライバのソースは読んで引くだけで、この題には写さない)
+source: 自作 (道具は tommie-jp/soft-fpga-riscv-linux、Apache-2.0。コアと SD カードのモデルは mmRISC-2 (Munetomo Maruyama、Apache-2.0)。動かす Linux は GPL-2.0、OpenSBI は BSD-2-Clause、BusyBox は GPL-2.0。Linux のドライバのソースは読んで引くだけで、この題には写さない)
 board: —
 device: SIM
 ---
@@ -14,7 +14,7 @@ device: SIM
 この題は実体配線図と Analog Discovery 3 とオシロの図を付けない。PC の中で動く組まない題で、13-6 の保存ファイルをそのまま使い、測り方だけを足すから。
 
 > [!NOTE]
-> この題の数は、PC の Verilator の模型と、その Wasm 版 (Node) で取った (2026-11-11)。実物の FPGA のボードでは動かしていない。
+> この題の数は、PC の Verilator のモデルと、その Wasm 版 (Node) で取った (2026-11-11)。実物の FPGA のボードでは動かしていない。
 
 13-3 で起動の記録を読むと、init が起きてからシェルが出るまでの 1.3 億クロックのあいだ、CPU は 11 クロックに 1 命令しか進めていなかった。
 実時間で 5 分半、起動の約 4 割が「待っている時間」である。その間 SD カードの割り込みだけが途切れずに増えていた。
@@ -53,7 +53,7 @@ title 図1 SD カードを読む道筋と、時間を数える道筋
 rectangle "init・シェル (BusyBox)\nread()" as U #FFF8E1
 rectangle "ページキャッシュと\nブロック層" as BLK #E6F4EA
 rectangle "MMC の層と\nドライバ litex_mmc" as DRV #E6F4EA
-rectangle "SD カードの模型\n(コマンド 4 µs、4 KB を約 0.4 ms)" as SD
+rectangle "SD カードのモデル\n(コマンド 4 µs、4 KB を約 0.4 ms)" as SD
 rectangle "PLIC\n(外部割り込み)" as PLIC
 rectangle "CPU のタイマー (Sstc)\n10 ms ごとの刻み" as TMR
 rectangle "スケジューラ\n(寝る・起こす)" as SCH #E6F4EA
@@ -71,7 +71,7 @@ TMR --> SCH : 刻みで起こす
 ![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/12-init-to-shell-wait.svg)
 
 - SD カードの割り込みは PLIC を通る外部割り込み (トラップの原因 9)。刻みは CPU の中のタイマー (Sstc の `stimecmp`) で、原因 5。Logic Analyzer の ring では、この 2 つをトラップの原因で見分けられる (13-9)
-- 模型のクロックは 50 MHz。10 ms は 50 万クロックで、PC の模擬では約 1.3 秒かかる
+- モデルのクロックは 50 MHz。10 ms は 50 万クロックで、PC の模擬では約 1.3 秒かかる
 
 ## 手順
 
@@ -111,14 +111,14 @@ sys     0m 0.04s
 
 (抜き書き。`@@` の行と、割り込みの表の 0 の行は省いた。1 回目の `dd` の前の `litex-mmc` は 379)
 
-`time` の値は模型の中の時間である。PC ではこの 1 回目の `dd` に 2 分ほどかかる。
+`time` の値はモデルの中の時間である。PC ではこの 1 回目の `dd` に 2 分ほどかかる。
 
 ### 読み 1 回ごとの時刻を取る
 
-`time` では内訳が分からないので、Wasm 版の模型 (13-8) を Node で回し、Logic Analyzer の ring を全クロック読む。
+`time` では内訳が分からないので、Wasm 版のモデル (13-8) を Node で回し、Logic Analyzer の ring を全クロック読む。
 この題の `sim/12-sd-read-trace.mjs` は、`dd` の行を打ってからプロンプトが戻るまでのあいだ、次の時刻を拾って CSV にする。
 
-- SD カードの模型が動き出した・コマンドが済んだ・データが済んだ (ring の語 9 の SD の状態と 2 つの「済み」)
+- SD カードのモデルが動き出した・コマンドが済んだ・データが済んだ (ring の語 9 の SD の状態と 2 つの「済み」)
 - S モードの外部割り込みとタイマー割り込みのトラップ (語 0 のトラップと原因)
 
 ```bash
@@ -141,7 +141,7 @@ start -> data done [ms]: n=145 mean=0.411 median=0.411 min=0.398 max=0.428
 
 ### キャッシュに無い読みは 25 倍遅い
 
-| 回 | 模型の中の時間 (`real`) | SD カードの割り込み |
+| 回 | モデルの中の時間 (`real`) | SD カードの割り込み |
 | --- | --- | --- |
 | 1 回目 (キャッシュに無い) | 0.98 秒 | 379 → 543 (164 回) |
 | 2 回目 (キャッシュにある) | 0.04 秒 | 増えない |
@@ -162,7 +162,7 @@ ring から取ると、`dd` の 1 行のあいだに SD カードへのコマン
 | データ済み → 次の (データの無い) コマンド | 0.226 ms |
 | データの無いコマンドを出す → 済み | 0.004 ms |
 
-- 読みは 1 回 4 KB (記録の `@@SD` の行の `b2m 4096/4096`、13-3)。SD カードの模型は 4 バイトを 16 クロックで渡すので、4 KB は 16,384 クロック (0.33 ms)。
+- 読みは 1 回 4 KB (記録の `@@SD` の行の `b2m 4096/4096`、13-3)。SD カードのモデルは 4 バイトを 16 クロックで渡すので、4 KB は 16,384 クロック (0.33 ms)。
   ブロックの間の待ちと、主記憶へ書く時間を足して 0.41 ms になる
 - 割り込みは「データ済み」の直後に来る。カーネルは割り込みで起き、0.23 ms 後には次のコマンドを出している。**読みそのものでは寝ていない**
 - データの無いコマンドが何番かは確かめていない。ドライバの流れから、複数ブロックの読みを終える停止のコマンド (CMD12) と見ている
@@ -211,14 +211,14 @@ trigger: IRQ_TIMER rising at 53.4327ms
 
 ### 寝ているのは、データの無いコマンドの「済み」を見る所
 
-どこで寝ているかを、関数の名前で確かめた。カーネルは `CONFIG_KALLSYMS=y` なので、模型の中のシェルで `/proc/kallsyms` を引けば関数の番地が分かる。
+どこで寝ているかを、関数の名前で確かめた。カーネルは `CONFIG_KALLSYMS=y` なので、モデルの中のシェルで `/proc/kallsyms` を引けば関数の番地が分かる。
 
 ```bash
 grep -F -w -e usleep_range_state -e schedule -e litex_mmc_send_cmd \
   -e litex_mmc_sdcard_wait_done -e mmc_request_done -e wait_for_completion /proc/kallsyms
 ```
 
-(模型の中で打つ。名前は一部で、実際は 24 個を引いた。25,640 行を端から調べるので、PC で 20 分ほどかかる)
+(モデルの中で打つ。名前は一部で、実際は 24 個を引いた。25,640 行を端から調べるので、PC で 20 分ほどかかる)
 
 その番地を `FUNCS` に渡してスクリプトを回すと、コマンドを出してから次のコマンドまでに、どの関数の頭の命令が退役したかが CSV に付く。
 
@@ -230,7 +230,7 @@ grep -F -w -e usleep_range_state -e schedule -e litex_mmc_send_cmd \
 
 ドライバ (`drivers/mmc/host/litex_mmc.c`) の流れと合わせると、こう読める。
 
-1. 読みのコマンドは、割り込みを待って寝る (`wait_for_completion`)。SD カードの模型は「データ済み」で割り込みを出すので、起きた時には全部済んでいる。
+1. 読みのコマンドは、割り込みを待って寝る (`wait_for_completion`)。SD カードのモデルは「データ済み」で割り込みを出すので、起きた時には全部済んでいる。
    続く「済み」の確かめ (`litex_mmc_sdcard_wait_done`) は 1 度で通り、寝ない
 2. データの無いコマンドには割り込みを使わない。ドライバは「済み」のレジスタを読み、まだなら 5 µs 寝てから読み直す (`readx_poll_timeout` の `SD_SLEEP_US`)
 3. コマンドが済むのは出してから 200 クロック (4 µs) 後。ドライバが最初に読むのはそれより早いことが多く、「まだ」を見て `usleep_range_state` に入る
@@ -246,13 +246,13 @@ grep -F -w -e usleep_range_state -e schedule -e litex_mmc_send_cmd \
 ### 起動に当てはめる
 
 13-3 の記録では、init が起きた 1.6 億クロックめから 2.9 億クロックめまでに、SD カードの割り込みが 14 から 347 へ 333 回増えた。
-割り込みは読み 1 回に 1 つなので、読み 1 回あたり 39 万クロック、模型の中の時間で 7.8 ms になる。
+割り込みは読み 1 回に 1 つなので、読み 1 回あたり 39 万クロック、モデルの中の時間で 7.8 ms になる。
 `dd` で測った値 (1 組あたり 1106 ms ÷ 145 = 7.6 ms) とほぼ同じである。
 
 | | 起動 (init → 2.9 億クロックめ) | `dd` の 1 行 |
 | --- | --- | --- |
 | 読みの数 | 333 | 145 |
-| 模型の中の時間 | 2.6 秒 (1.3 億クロック) | 1.106 秒 (最初の読みから最後まで) |
+| モデルの中の時間 | 2.6 秒 (1.3 億クロック) | 1.106 秒 (最初の読みから最後まで) |
 | 読み 1 回あたり | 7.8 ms | 7.6 ms |
 | 命令の進み | 11.0 クロックに 1 命令 | 10.9 クロックに 1 命令 |
 
@@ -265,7 +265,7 @@ grep -F -w -e usleep_range_state -e schedule -e litex_mmc_send_cmd \
 | 手 | 効き目 | この教科書での扱い |
 | --- | --- | --- |
 | 保存した所から始める (13-6) | 起動を 1 度きりにする。待ちは消えないが、困らなくなる | 採った |
-| 模擬の側で、CPU が `wfi` で寝ていて次の割り込みまで何も起きない間を飛ばす | 待ちのクロックを回さずに済む。SD カードと UART の模型はクロックで動くので、飛ばしてよい長さの見極めが要る | やっていない |
+| 模擬の側で、CPU が `wfi` で寝ていて次の割り込みまで何も起きない間を飛ばす | 待ちのクロックを回さずに済む。SD カードと UART のモデルはクロックで動くので、飛ばしてよい長さの見極めが要る | やっていない |
 | カーネルを `CONFIG_HIGH_RES_TIMERS=y` で作り直す | 5 µs の眠りが 5 µs で済む見込み | やっていない (カーネルは mmRISC-2 に付いてくる物をそのまま使っている) |
 | ドライバで、データの無いコマンドは寝ずに読み直す | 4 µs の待ちが 4 µs で済む見込み | やっていない (Linux の本体を変える話になる) |
 
@@ -302,15 +302,15 @@ soft-fpga-riscv-linux の fd1efd5 (mmRISC-2 は Rev.02-4-gc9587f7) を Verilator
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | `CONFIG_HZ` と高分解能タイマー | 100、設定なし | `linux.config` の `CONFIG_HZ=100`・`CONFIG_HZ_PERIODIC=y`・`# CONFIG_HIGH_RES_TIMERS is not set` | 合った |
-| `dd` の `real` | 0.98 秒と 0.04 秒 | PC の模型で同じ | 合った |
+| `dd` の `real` | 0.98 秒と 0.04 秒 | PC のモデルで同じ | 合った |
 | SD の割り込み | 379 → 543 → 543 | `/proc/interrupts` で同じ | 合った |
 | コマンドの数 | 290 (145 組が交互) | CSV で、データのある行と無い行が 1 行おき | 合った |
 | 待った組・待たなかった組 | 110・34 | CSV の「次のコマンドより前にタイマー割り込みがある」行を数えて同じ | 合った |
 | 待ちの合計 | 917 ms | 110 組の (タイマー割り込み − コマンド済み) の和 917.2 ms | 合った |
 | 刻みの間隔 | 10.000 ms | 116 回の割り込みの間隔の平均 | 合った |
-| 図 2 の時刻 | CSV の 3〜11 行目 | `logic-fence check` のカーソルの読み値 ΔX = 7.843 ms | 合った |
+| 図 2 の時刻 | CSV の 3〜11 行目 | `logic-fence check` のカーソルの読み値 ΔX (Δ はデルタ) = 7.843 ms | 合った |
 | 寝る関数 | 待った回だけ `usleep_range_state` | `/proc/kallsyms` の番地 (`usleep_range_state` は `ffffffff805dd15e`、`litex_mmc_sdcard_wait_done` は `ffffffff80445264` など 24 個) を `FUNCS` に渡して回し、CSV の最後の欄を数えた | 合った |
-| ドライバの待ち方 | データの無いコマンドは割り込みを使わず、5 µs 寝て読み直す | `litex_mmc.c` の `litex_mmc_send_cmd()` と `SD_SLEEP_US` を読んで確かめた (master の版。模型のカーネルは 7.2.0-rc2 で、同じ行かは確かめていない) | 文書で確かめた |
+| ドライバの待ち方 | データの無いコマンドは割り込みを使わず、5 µs 寝て読み直す | `litex_mmc.c` の `litex_mmc_send_cmd()` と `SD_SLEEP_US` を読んで確かめた (master の版。モデルのカーネルは 7.2.0-rc2 で、同じ行かは確かめていない) | 文書で確かめた |
 | 4 KB を渡す時間 | 0.33 ms | 4096 ÷ 4 × 16 = 16,384 クロック ÷ 50 MHz = 0.328 ms (`SD_MODEL.sv` の `WORD_CYCLES = 16`) | 合った (計算) |
 | 起動での 1 回あたり | 7.8 ms | 1.3 億 ÷ 333 = 39.0 万クロック = 7.8 ms | 合った (計算) |
 | `dd` での 1 回あたり | 7.6 ms | (1144.68 − 38.31) ÷ 145 = 7.63 ms | 合った (計算) |
@@ -319,9 +319,9 @@ soft-fpga-riscv-linux の fd1efd5 (mmRISC-2 は Rev.02-4-gc9587f7) を Verilator
 
 ## 出典
 
-- 自作。模型を回す道具は [tommie-jp/soft-fpga-riscv-linux](https://github.com/tommie-jp/soft-fpga-riscv-linux) (Apache-2.0)
-- コア・SD カードの模型 (`SIM/SIM_BIOS/SD_MODEL.sv`)・カーネルの設定 (`LitexSystem/software/boot/linux.config`): [mmRISC-2](https://github.com/munetomo-maruyama/mmRISC-2) (Munetomo Maruyama、Apache-2.0)
+- 自作。モデルを回す道具は [tommie-jp/soft-fpga-riscv-linux](https://github.com/tommie-jp/soft-fpga-riscv-linux) (Apache-2.0)
+- コア・SD カードのモデル (`SIM/SIM_BIOS/SD_MODEL.sv`)・カーネルの設定 (`LitexSystem/software/boot/linux.config`): [mmRISC-2](https://github.com/munetomo-maruyama/mmRISC-2) (Munetomo Maruyama、Apache-2.0)
 - SD カードのドライバ: Linux の [drivers/mmc/host/litex_mmc.c](https://github.com/torvalds/linux/blob/master/drivers/mmc/host/litex_mmc.c) (GPL-2.0)。`litex_mmc_send_cmd()` と `SD_SLEEP_US`
 - 済みを待つ `readx_poll_timeout()`: Linux の [include/linux/iopoll.h](https://github.com/torvalds/linux/blob/master/include/linux/iopoll.h)
 - 寝る関数と刻みの関係: Linux の文書 [Delay and sleep mechanisms](https://docs.kernel.org/timers/delay_sleep_functions.html)、[High resolution timers and dynamic ticks design notes](https://docs.kernel.org/timers/highres.html)
-- SD カードの模型が倣った回路: [litesdcard の core.py](https://github.com/enjoy-digital/litesdcard/blob/master/litesdcard/core.py) (BSD-2-Clause)
+- SD カードのモデルが倣った回路: [litesdcard の core.py](https://github.com/enjoy-digital/litesdcard/blob/master/litesdcard/core.py) (BSD-2-Clause)

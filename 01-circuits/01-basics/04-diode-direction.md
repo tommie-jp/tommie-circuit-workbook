@@ -45,7 +45,7 @@ style:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/04-diode-direction.svg)
 
 図1 の D1 (赤) と D2 (青) は向きをそろえて挿し、D3 (赤) だけ**わざと逆向き**に
-挿してある。電源はどれも同じ 5 V、抵抗もどれも 330 Ω。
+挿してある。電源はどれも同じ 5 V、抵抗もどれも 330 Ω (オーム)。
 
 - D1 (赤、V<sub>F</sub> ≈ 2.0 V): I = (5 − 2.0) / 330 ≈ **9.1 mA**
 - D2 (青、V<sub>F</sub> ≈ 3.2 V): I = (5 − 3.2) / 330 ≈ **5.5 mA** (同じ抵抗でも

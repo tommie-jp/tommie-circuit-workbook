@@ -62,7 +62,7 @@ style:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/19-triangle-square-generator.svg)
 
 - 右上の VP・VN は ±2.5 V 電源。AD3 の Supplies の V+ を 2.5 V、V− を −2.5 V にして作る (理由は部品の表)
-- **U1 は 4-6 の積分回路** (R = 10 kΩ、C = 47 nF)。入力 (SQ) が +2.5 V の間は TRI が 2.5 V / (R × C) = 5.3 V/ms の傾きで下がり、−2.5 V の間は同じ傾きで上がる
+- **U1 は 4-6 の積分回路** (R = 10 kΩ (キロオーム)、C = 47 nF)。入力 (SQ) が +2.5 V の間は TRI が 2.5 V / (R × C) = 5.3 V/ms の傾きで下がり、−2.5 V の間は同じ傾きで上がる
 - **U2 は + 入力側から入れるシュミット** (4-8 は − 入力に入れたので向きが逆)。+ 入力は TRI と SQ を R1 (10 kΩ) と R2 (20 kΩ) で分圧した電圧で、
   これが 0 V (− 入力) を横切ると SQ が跳ぶ。しきい値は **TRI = ∓2.5 V × R1 / R2 = ∓1.25 V**
 - 輪の動き: SQ が +2.5 V → TRI が下がる → TRI が −1.25 V に届くと SQ が −2.5 V に跳ぶ → TRI が上がる → +1.25 V で SQ が +2.5 V に戻る
@@ -134,7 +134,7 @@ notes:
 | Supplies | V+ 2.5 V、V− −2.5 V |
 | Scope CH1 (SQ、19 列) | DC、1 V/div |
 | Scope CH2 (TRI、13 列) | DC、500 mV/div |
-| Time | 200 µs/div (1 kHz が 2 周期) |
+| Time | 200 µs/div (マイクロ秒、1 kHz が 2 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
 ```scope
@@ -151,7 +151,7 @@ measure: [vpp, freq]
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/19-triangle-square-generator.svg)
 
 図3 の CH1 (SQ) は ±2.5 V (5 目盛) の方形波、CH2 (TRI) は ±1.25 V (5 目盛) の三角波。カーソル X1 (0 µs) は SQ が立ち上がる瞬間で、TRI はちょうど上のしきい値 +1.25 V にいる。
-X2 (481 µs) は SQ が立ち下がる瞬間で、TRI は下のしきい値 −1.25 V。ΔX が半周期 (481 µs) で、周波数は 1.04 kHz (LTspice の値で描いた)。
+X2 (481 µs) は SQ が立ち下がる瞬間で、TRI は下のしきい値 −1.25 V。ΔX (Δ はデルタ) が半周期 (481 µs) で、周波数は 1.04 kHz (LTspice の値で描いた)。
 SQ が High の間 TRI は下がり、Low の間は上がる (積分は反転するため)。
 
 ## 部品
@@ -188,7 +188,7 @@ LM358 で組むと、出力の上は V+ − 1.5 V までしか振れず、下は
 ## LTspice での確かめ
 
 `sim/19-triangle-square-generator.cir` で図1 を過渡解析で 20 ms 走らせ、後半の 10 ms を読んだ (起動のため TRI の初期値を 1 V にした)。
-オペアンプは 1 極の簡易模型 (GBW 1 MHz・スルーレート 0.6 V/µs・出力は電源から 25 mV まで。MCP6002 相当の**仮定**で、実測ではない)。
+オペアンプは 1 極の簡易モデル (GBW 1 MHz・スルーレート 0.6 V/µs・出力は電源から 25 mV まで。MCP6002 相当の**仮定**で、実測ではない)。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |

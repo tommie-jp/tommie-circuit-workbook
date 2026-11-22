@@ -1,6 +1,6 @@
 * 5-16 状態変数フィルタ (KHN)。R1 = R2 = R5 = 10k (加算)、R6 = R7 = 10k・C1 = C2 = 10n (積分 2 個、f0 = 1.59 kHz)
 * Q = (R3 + R4)/(3 R4)。R4 = 1k、r3 を 15k (Q 5.33) と 2k (Q 1.00) に振った (run_experiments の assign)
-* オペアンプは 1 次の模型 (DC 利得 100 dB、GBW 1 MHz = LM324 の代表値。仮定で実測ではない)
+* オペアンプは 1 次のモデル (DC 利得 100 dB、GBW 1 MHz = LM324 の代表値。仮定で実測ではない)
 .subckt OA p n o
 G1 0 x p n 1m
 Rd x 0 100meg

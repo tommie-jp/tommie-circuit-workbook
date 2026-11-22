@@ -87,6 +87,6 @@ TD4 を変えた `TD4_b.v` は、`TD4.v` の ROM の 10〜12 番地を `sed` で
 自作。
 
 - 部品の名前と意味 (`DFFC` の非同期クリア、`DFFP` の非同期プリセット ほか): OSS CAD Suite (2026-10-10) に入っている yosys の
-  `share/yosys/gowin/cells_sim.v` の模型と、その中のコメント
+  `share/yosys/gowin/cells_sim.v` のモデルと、その中のコメント
 - `TD4.v`: [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4) の `verilator-TD4/TD4.v`。元は
   [asfdrwe/simpleTD4](https://github.com/asfdrwe/simpleTD4) (MIT ライセンス)
