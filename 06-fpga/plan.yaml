@@ -239,3 +239,17 @@
 - { id: 13-10, tier: 300, board: —, device: WEB, title: ls が U モードで動く所を見る — システムコールと sret }
 - { id: 13-11, tier: 300, board: —, device: WEB, title: レジスタの欄 — 書き戻しの記録から x0〜x31 を組み立てる }
 - { id: 13-12, tier: 300, board: —, device: SIM, title: init からシェルまでの待機 — SD の読みの後で次の tick まで寝る }
+# 第 14 章は既製の PDP-11 のコア (Brad Parker の cpus-pdp11) で UNIX V6 を起こし、中を覗く。道具は tommie-jp/soft-fpga の examples/09-pdp11。
+- { id: 14-1, tier: 300, board: —, device: WEB, title: ブラウザで PDP-11 の UNIX V6 に触る — rkunix から login、ls まで }
+- { id: 14-2, tier: 300, board: —, device: SIM, title: PC で UNIX V6 を起こす — Verilator のモデルを端末で回し、SIMH と比べる }
+- { id: 14-3, tier: 300, board: —, device: SIM, title: 起動を追う — ブート ROM・ブロック 0・カーネル・最初のユーザーモード }
+- { id: 14-4, tier: 300, board: —, device: WEB, title: 1 命令のバスサイクル — フェッチから書き込みまでを istate で読む }
+- { id: 14-5, tier: 300, board: —, device: WEB, title: as と nm・od で自分の命令を捕まえる — 小さいループを波形で見る }
+- { id: 14-6, tier: 300, board: —, device: WEB, title: 式トリガー — 信号の式が成り立ったクロックで止める }
+- { id: 14-7, tier: 300, board: —, device: SIM, title: システムコールの入口 — trap 命令からカーネルへ入り、rtt で戻る }
+- { id: 14-8, tier: 300, board: —, device: SIM, title: MMU — 8 枚のページでカーネルとユーザーを分ける }
+- { id: 14-9, tier: 300, board: —, device: SIM, title: 時計の割り込みと RK11 の転送 — 60 Hz の刻みとディスクの読み }
+- { id: 14-10, tier: 300, board: —, device: SIM, title: swtch — 「You are not expected to understand this」を波形で見る }
+- { id: 14-11, tier: 300, board: —, device: SIM, title: SETD — C のプログラムの最初の命令は無視されるトラップ }
+- { id: 14-12, tier: 300, board: —, device: WEB, title: ed と cc で Hello を作る — 1975 年の C コンパイラを通す }
+- { id: 14-13, tier: 300, board: —, device: SIM, title: CPU を試験する — 命令の試験・起動の試験・SIMH との突き合わせ }

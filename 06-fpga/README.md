@@ -4,12 +4,12 @@
 > この教科書は AI (Claude) が書いたもので、人間の専門家の校正を受けていない。
 > 回路・数値・手順が間違っている可能性がある。組む前に自分で確かめてほしい。
 
-**書きかけ。** 必須 50 は全部書けている。入門・中級は第 11 章 (CPU を作る) の 11-12 までと第 12 章 (作品)・第 13 章 (Linux を起こす) を書き終えた (11-13〜11-18 の RISC-V は計画だけ)。ほかの章の残りは計画 `plan.yaml` の題名だけ (下の目次の「済」)。
+**書きかけ。** 必須 50 は全部書けている。入門・中級は第 11 章 (CPU を作る) の 11-12 までと第 12 章 (作品)・第 13 章 (Linux を起こす)・第 14 章 (UNIX V6 を起こす) を書き終えた (11-13〜11-18 の RISC-V は計画だけ)。ほかの章の残りは計画 `plan.yaml` の題名だけ (下の目次の「済」)。
 第 5 章から先の Pico 2・Tang Nano 9K の題は**実機で組んでいない**。PC のシミュレーションと
 ビルド・合成で確かめた範囲で、実機で測る数は「測って書く」として空けてある。題名と並びはこれから変わる。
 
 1 本の Verilog を **ブラウザ → Raspberry Pi Pico 2 → 実物の FPGA** の 3 つの所で動かし、
-同じ信号を Analog Discovery 3 の Logic で測って比べる。第 0〜13 章。
+同じ信号を Analog Discovery 3 の Logic で測って比べる。第 0〜14 章。
 
 - **Soft-FPGA** は、Verilog を [Verilator](https://veripool.org/guide/latest/) で C++ にして、
   FPGA の無い所で回路を計算で真似る方式。ブラウザで内部の信号を見る
@@ -22,6 +22,9 @@
 - **第 13 章は Linux**。既製の RV64GC のコア ([mmRISC-2](https://github.com/munetomo-maruyama/mmRISC-2)) の RTL を Verilator で回して
   Linux を起こし、起動を済ませた状態をブラウザで読み戻して、シェルの裏で動く CPU の中を見る。道具は
   [soft-fpga-riscv-linux](https://github.com/tommie-jp/soft-fpga-riscv-linux)。買う物は無い (PC とブラウザだけ)
+- **第 14 章は UNIX V6**。既製の PDP-11 のコア ([cpus-pdp11](https://github.com/lisper/cpus-pdp11)) の RTL を同じ道で回して
+  1975 年の UNIX V6 を起こし、バスサイクル・MMU・システムコール・プロセスの切り替えを Logic Analyzer で見る。道具は
+  [soft-fpga](https://github.com/tommie-jp/soft-fpga) の `examples/09-pdp11`。買う物は無い (PC とブラウザだけ)
 - **FPGA のボードが要るのは第 8 章から**。どれを買うかは 8-2 で比べる
   (この本の図と手順は Sipeed Tang Nano 9K で書く)
 - **電源は 3.3 V** (Pico 2 の 3V3、FPGA のピン)。教科書の既定の 5 V から外すのは、
@@ -64,7 +67,8 @@
 | 11 | CPU を作る | 0 | 3 | 12 | 20 | 14 |
 | 12 | 作品 | 0 | 0 | 0 | 10 | 10 |
 | 13 | Linux を起こす — RISC-V の RTL を PC とブラウザで回す | 0 | 0 | 0 | 12 | 12 |
-| **計** | | **50** | **118** | **206** | **236** | **161** |
+| 14 | UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す | 0 | 0 | 0 | 13 | 13 |
+| **計** | | **50** | **118** | **206** | **249** | **174** |
 
 ## 第 0 章 道具と準備
 
@@ -371,5 +375,23 @@
 | 13-10 | [ls が U モードで動く所を見る — システムコールと sret](13-linux/10-ls-user-mode.md) | 発展 | — | WEB |
 | 13-11 | [レジスタの欄 — 書き戻しの記録から x0〜x31 を組み立てる](13-linux/11-register-panel.md) | 発展 | — | WEB |
 | 13-12 | [init からシェルまでの待機 — SD の読みの後で次の tick まで寝る](13-linux/12-init-to-shell-wait.md) | 発展 | — | SIM |
+
+## 第 14 章 UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す
+
+| # | 題 | 段 | 基板 | 機種 |
+| --- | --- | --- | --- | --- |
+| 14-1 | [ブラウザで PDP-11 の UNIX V6 に触る — rkunix から login、ls まで](14-unix-v6/01-browser-unix-v6.md) | 発展 | — | WEB |
+| 14-2 | [PC で UNIX V6 を起こす — Verilator のモデルを端末で回し、SIMH と比べる](14-unix-v6/02-verilator-unix-v6.md) | 発展 | — | SIM |
+| 14-3 | [起動を追う — ブート ROM・ブロック 0・カーネル・最初のユーザーモード](14-unix-v6/03-boot-trace.md) | 発展 | — | SIM |
+| 14-4 | [1 命令のバスサイクル — フェッチから書き込みまでを istate で読む](14-unix-v6/04-bus-cycle-istate.md) | 発展 | — | WEB |
+| 14-5 | [as と nm・od で自分の命令を捕まえる — 小さいループを波形で見る](14-unix-v6/05-as-db-loop.md) | 発展 | — | WEB |
+| 14-6 | [式トリガー — 信号の式が成り立ったクロックで止める](14-unix-v6/06-expr-trigger.md) | 発展 | — | WEB |
+| 14-7 | [システムコールの入口 — trap 命令からカーネルへ入り、rtt で戻る](14-unix-v6/07-syscall-trap.md) | 発展 | — | SIM |
+| 14-8 | [MMU — 8 枚のページでカーネルとユーザーを分ける](14-unix-v6/08-mmu-pages.md) | 発展 | — | SIM |
+| 14-9 | [時計の割り込みと RK11 の転送 — 60 Hz の刻みとディスクの読み](14-unix-v6/09-clock-rk11.md) | 発展 | — | SIM |
+| 14-10 | [swtch — 「You are not expected to understand this」を波形で見る](14-unix-v6/10-swtch.md) | 発展 | — | SIM |
+| 14-11 | [SETD — C のプログラムの最初の命令は無視されるトラップ](14-unix-v6/11-setd-trap.md) | 発展 | — | SIM |
+| 14-12 | [ed と cc で Hello を作る — 1975 年の C コンパイラを通す](14-unix-v6/12-ed-cc-hello.md) | 発展 | — | WEB |
+| 14-13 | [CPU を試験する — 命令の試験・起動の試験・SIMH との突き合わせ](14-unix-v6/13-cpu-tests.md) | 発展 | — | SIM |
 
 <!-- toc:end -->

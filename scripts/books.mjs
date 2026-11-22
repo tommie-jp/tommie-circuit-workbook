@@ -152,6 +152,7 @@ export const BOOKS = [
       [11, 'cpu', 'CPU を作る'],
       [12, 'projects', '作品'],
       [13, 'linux', 'Linux を起こす — RISC-V の RTL を PC とブラウザで回す'],
+      [14, 'unix-v6', 'UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す'],
     ],
   },
 ].map((book) => ({
