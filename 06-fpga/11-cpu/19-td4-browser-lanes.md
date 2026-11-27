@@ -18,6 +18,9 @@ device: WEB
 15 命令のプログラムを 1 クロックずつ表と波形で追った。この題では、その 4 本を soft-fpga のブラウザの画面にレーンとして出し、
 1 クロックずつ進めて同じ表を画面で読む。Verilog は 11-2 のまま使う。
 
+この題は 01-counter を自分で直す練習。直した後の姿に近い物は [soft-fpga の 10-td4](https://tommie-jp.github.io/soft-fpga/10-td4/?lang=jp) にあり、
+そちらは ROM をハーネスの側に置いて、画面からプログラムと入力ポートを替えられるようにしてある。
+
 ## つなぐ (ハーネスと画面)
 
 4-5 と同じく、足した出力をハーネスで読み、画面にレーンを足す。ビルドの手順 (`scripts/build-wasm.sh`) は替えない。
@@ -95,3 +98,4 @@ Chromium のリングバッファの値 (リセットの 2 サンプルのあと
 
 - [tommie-jp/soft-fpga](https://github.com/tommie-jp/soft-fpga) の `examples/01-counter` (`cxx/harness.cpp`) と `js/sft-counter-la-defs.js` — 直した先
 - [simpleTD4](https://github.com/asfdrwe/simpleTD4) (asfdrwe、MIT) — 命令のビットの決め方。直しは自作
+- [tommie-jp/soft-fpga](https://github.com/tommie-jp/soft-fpga) の `examples/10-td4` — 出来上がった TD4 のページ (ROM と入力を画面から替える)

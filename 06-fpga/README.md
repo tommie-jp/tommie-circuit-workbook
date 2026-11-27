@@ -15,6 +15,9 @@
   FPGA の無い所で回路を計算で真似る方式。ブラウザで内部の信号を見る
   [soft-fpga](https://github.com/tommie-jp/soft-fpga) (第 4 章) と、Pico 2 のピンから電圧を出す
   [Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4) (第 5 章) の 2 つを使う
+- **ブラウザで動くページの一覧は [soft-fpga のトップページ](https://tommie-jp.github.io/soft-fpga/?lang=jp)**。
+  カウンタ・信号機・UART・TD4・6502・8080・PDP-11・Pong と、第 13 章の RISC-V の Linux (別リポジトリ) が 1 つの表に並ぶ。
+  WEB の題からは、それぞれのページへ直にリンクする
 - **読む順は 3 つの山**: 第 0〜3 章は Verilog を書いて PC の中で確かめる (買う物は無い)。
   第 4〜7 章は Soft-FPGA で動かす (Pico 2)。第 8〜12 章は実物の FPGA と応用
 - **機種の印は動かす所**: SIM = PC の Verilator だけ、WEB = ブラウザの soft-fpga、

@@ -23,6 +23,9 @@ device: WEB
 
 TD4 の命令表は 5-8、部品の働きは 11-1 のとおり。
 
+このプログラムは [soft-fpga の 10-td4](https://tommie-jp.github.io/soft-fpga/10-td4/?lang=jp) の既定のプログラムでもある。`1 クロック` のボタンで 1 命令ずつ進められ、
+Logic Analyzer の `op` のレーンには命令の書き方が出る。`sel`・`alu`・`ld_a`〜`ld_pc` のレーンは、次の立ち上がりで何をどこへ書くかを見せる。
+
 ## 走らせるプログラム
 
 | 番地 | 機械語 | 命令 | ねらい |
