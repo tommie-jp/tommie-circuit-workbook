@@ -1,0 +1,32 @@
+* 5-18 モバイルバッテリーの自動 OFF を避ける間欠パルス負荷 (図2)。VCC 5 V、Ra 10k・Rb 150k・C1 100u・D1 1N4148 (非安定、High を短く)
+* 555 は挙動のモデル: C1 が 2/3 VCC を超えると OUT を Low・DIS を GND に落とし、1/3 VCC を下回ると戻す (スイッチのヒステリシス)
+* OUT の出力段は Ron 10 ohm の理想スイッチ。vdrop = 1.5 は NE555 の High が電源より 1.5 V 低い場合、0 は CMOS 版のように VCC まで出る場合
+* Q1 (2SC1815) は仮定のモデル。ほかの題のデッキの RC 5 ohm・RE 1 ohm は小信号向けで 100 mA では飽和電圧が大きすぎるので、RC 1 ohm・RE 0.2 ohm にした
+* (データシートの VCE(sat) は IC 100 mA・IB 10 mA で標準 0.1 V・最大 0.25 V)。RL は 100 ohm 2 本の並列で 50 ohm。実測ではない
+* 1 発めのパルスは C1 が 0 V から始まるので長い。2 発め以降 (RISE=2 から) で読む
+.param vdrop=1.5
+.model SWH SW (Ron=10 Roff=1e9 Vt=2.5 Vh=0.83333)
+.model D4148 D (IS=2.52n N=1.752 RS=0.568 CJO=4p TT=20n BV=100)
+.model Q1815 NPN (IS=2e-14 BF=250 NF=1 VAF=100 IKF=0.15 RB=30 RE=0.2 RC=1 CJE=8p CJC=2p TF=2n TR=50n)
+VCC vcc 0 5
+Ra vcc dis 10k
+D1 dis c D4148
+Rb dis c 150k
+C1 c 0 100u IC=0
+Bn nc 0 V=V(vcc)-V(c)
+Sdis dis 0 c 0 SWH
+Slo out 0 c 0 SWH
+Vd vh vcc {-vdrop}
+Shi vh out nc 0 SWH
+Rbb out b 270
+Q1 col b 0 Q1815
+RL vcc col 50
+.step param vdrop list 1.5 0
+.tran 0 40 0 1m uic
+.meas tran thigh TRIG V(out) VAL=1.5 RISE=2 TARG V(out) VAL=1.5 FALL=2
+.meas tran period TRIG V(out) VAL=1.5 RISE=2 TARG V(out) VAL=1.5 RISE=3
+.meas tran vce FIND V(col) AT=12.5
+.meas tran irl FIND I(RL) AT=12.5
+.meas tran ib FIND I(Rbb) AT=12.5
+.meas tran iavg AVG I(RL) TRIG V(out) VAL=1.5 RISE=2 TARG V(out) VAL=1.5 RISE=3
+.end

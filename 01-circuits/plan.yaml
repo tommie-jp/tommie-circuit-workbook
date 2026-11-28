@@ -100,6 +100,7 @@
 - { id: 5-15, tier: 200, title: 電源の保護 — ヒューズ・PTC・TVS }
 - { id: 5-16, tier: 200, title: 負電源 (ICL7660) }
 - { id: 5-17, tier: 200, title: 電流制限 (フォールドバック) }
+- { id: 5-18, tier: 100, board: BB, era: 今, title: モバイルバッテリーの自動 OFF を避ける — ダミー負荷と間欠パルス }
 - { id: 6-1, tier: 50, board: BB, title: トランスの基本 — 低圧 AC で昇圧・降圧・絶縁 }
 - { id: 6-2, tier: 50, board: BB, title: コイルの逆起電力 — 切った瞬間に LED が光る、フライバックダイオード }
 - { id: 6-3, tier: 100, board: BB, era: 古, title: 自作トランス — 巻数比を測る }
