@@ -1,0 +1,15 @@
+* 9-10 発電ブレーキ: 4.5 V で回っていたモータ (E0 = 4.5 − 15 mA × 3 Ω = 4.455 V) の端子を、t = 0 で RB につなぎ替える
+* モータは 9-16 と同じモデル: Ra 3 Ω + L 2 mH (仮定) + 逆起電力 E。慣性 J = 2e-7 kg·m² (仮定) を C = J / K² = 4.883 mF に置き換え、C の電圧が E
+* 摩擦は回っている間だけ流れる 15 mA。RB = 1e9 は開放 (ブレーキなし)
+.param RB=10
+Cj e 0 4.883m ic=4.455
+Bf e 0 I=15m*tanh(V(e)/10m)
+L1 e a 2m Rser=0 ic=0
+Ra a m 3
+Rb m 0 {RB}
+* RB は 1e9 (開放)・47・22・10 を別々に回す
+.tran 0 2 0 100u uic
+.meas tran v0 FIND V(m) AT=1m
+.meas tran e100 FIND V(e) AT=100m
+.meas tran v100 FIND V(m) AT=100m
+.meas tran tstop WHEN V(e)=0.02 FALL=1

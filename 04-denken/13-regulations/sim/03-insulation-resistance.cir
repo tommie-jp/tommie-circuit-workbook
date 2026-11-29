@@ -1,0 +1,23 @@
+* 13-3 絶縁抵抗の測定のモデル: W1 = 0→5 V の方形波 (10 Hz)、RV 1M、C1 100n、表面 RS1 = RS2 = 1M、RS 10k、CH1 の入力 1M
+* a 系列 = 保護 (G) を開く、b 系列 = G を GND へ (保護の線を挿す)
+V1 l 0 PULSE(0 5 0 1u 1u 50m 100m)
+RVa l ea 1Meg
+C1a l ea 100n
+RS1a l ga 1Meg
+RS2a ga ea 1Meg
+RSa ea 0 10k
+RCH1a ea 0 1Meg
+RVb l eb 1Meg
+C1b l eb 100n
+RS1b l 0 1Meg
+RS2b 0 eb 1Meg
+RSb eb 0 10k
+RCH1b eb 0 1Meg
+.tran 0 250m 0 10u
+.meas tran vea FIND V(ea) AT 249m
+.meas tran veb FIND V(eb) AT 249m
+.meas tran veb1 FIND V(eb) AT 201m
+.meas tran veb10 FIND V(eb) AT 210m
+.meas tran veb0 MAX V(eb) FROM 200m TO 200.1m
+.meas tran iw MAX -I(V1) FROM 200m TO 201m
+.end

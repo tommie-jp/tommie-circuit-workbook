@@ -1,0 +1,11 @@
+* 13-4 電位降下法の等価回路: W1 1 V (振幅)・1 kHz、RS 100、E-C 間の水 2742 Ω を P (E から 124 mm = 0.62 D) で 1411 + 1331 Ω に分ける
+* 水の抵抗は半球の電極の式から算術で出した値 (ρ 50 Ω·m、M5 のボルトを 10 mm 沈めた電極、D = 200 mm。仮定)
+V1 e 0 AC 1
+REP e p 1411
+RPC p c 1331
+RS c 0 100
+.ac list 1k
+.meas ac ch1 FIND mag(V(c)) AT 1k
+.meas ac ch2 FIND mag(V(e,p)) AT 1k
+.meas ac i FIND mag(I(RS)) AT 1k
+.end

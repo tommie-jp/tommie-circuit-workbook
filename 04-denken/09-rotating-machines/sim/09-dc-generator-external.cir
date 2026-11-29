@@ -1,0 +1,23 @@
+* 9-9 直流発電機の外部特性: 9-5 と同じ組み (M1 が M2 を回す、4.5 V、Rs = 1 Ω)。見るのは発電機 M2 の端子電圧 V と電流 I
+* モデルは 9-5 と同じ (Ra 3 Ω、Ke 0.67 mV/rpm、2 台の摩擦の分 I0 = 30 mA)。ノード n の電圧 = 回転数 N [rpm]。実測ではない
+* 速さをそろえた外部特性は E2 を開放のときの回転数 6537 rpm に固定した E3 の回路 (同じ RL) で解く
+.param RL=100
+Vb b 0 4.5
+Rs b m1 1
+Ra1 m1 e1 3
+E1 e1 0 value={0.00067*V(n)}
+Ra2 e2 g 3
+E2 e2 0 value={0.00067*V(n)}
+Rl g 0 {RL}
+Gn 0 n value={1e4*(I(Rs)-0.03-I(Ra2))}
+Cn n 0 1 ic=6000
+E3 e3 0 value={0.00067*6537}
+Ra3 e3 g3 3
+Rl3 g3 0 {RL}
+* RL は 1e9 (開放)・100・47・22 を別々に回す
+.tran 0 10 0 10m uic
+.meas tran nrpm FIND V(n) AT=10
+.meas tran vg FIND V(g) AT=10
+.meas tran ig FIND I(Ra2) AT=10
+.meas tran vfix FIND V(g3) AT=10
+.meas tran ifix FIND I(Ra3) AT=10

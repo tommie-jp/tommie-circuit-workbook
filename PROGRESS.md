@@ -17,10 +17,10 @@
 | [回路の教科書](01-circuits/README.md) | 233 | 228 | 0 | 0 | 0 | 必須の実測 50・入門の確認 65・中級の執筆 5 |
 | [Analog Discovery の教科書](02-analog-discovery/README.md) | 202 | 202 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
-| [電験三種の教科書](04-denken/README.md) | 184 | 124 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 60 |
+| [電験三種の教科書](04-denken/README.md) | 184 | 140 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 44 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
 | [FPGA の教科書](06-fpga/README.md) | 249 | 174 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 69 |
-| **計** | **1114** | **952** | **0** | **0** | **0** | |
+| **計** | **1114** | **968** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1008,11 +1008,11 @@
 | 7-6 | [整流形の計器 — 平均値を測って実効値を表示する (波形率 1.11)](04-denken/07-measurement/06-rectifier-meter.md) | ✓ | [ ] | — | — |
 | 7-7 | [計器用変流器 (CT) — 二次を開放しない理由](04-denken/07-measurement/07-current-transformer.md) | ✓ | [ ] | — | — |
 | 7-8 | [交流ブリッジで C と L を測る](04-denken/07-measurement/08-ac-bridge.md) | ✓ | [ ] | — | — |
-| 7-9 | 電位差計法 — 電流を流さずに電圧を測る | | | | |
-| 7-10 | 低い抵抗の測定 — 4 端子法 | | | | |
-| 7-13 | 電力量計の原理 — 電力を時間で積算する | | | | |
-| 7-14 | 零位法と偏位法 | | | | |
-| 7-16 | ディジタル計器の分解能と確度 — 桁と ±digit | | | | |
+| 7-9 | [電位差計法 — 電流を流さずに電圧を測る](04-denken/07-measurement/09-potentiometer-method.md) | ✓ | [ ] | — | — |
+| 7-10 | [低い抵抗の測定 — 4 端子法](04-denken/07-measurement/10-four-terminal.md) | ✓ | [ ] | — | — |
+| 7-13 | [電力量計の原理 — 電力を時間で積算する](04-denken/07-measurement/13-energy-meter.md) | ✓ | [ ] | — | — |
+| 7-14 | [零位法と偏位法](04-denken/07-measurement/14-null-deflection.md) | ✓ | [ ] | — | — |
+| 7-16 | [ディジタル計器の分解能と確度 — 桁と ±digit](04-denken/07-measurement/16-digital-meter-accuracy.md) | ✓ | [ ] | — | — |
 
 ### 第 8 章 機械 — 変圧器
 
@@ -1042,14 +1042,14 @@
 | 9-5 | [トルクと電流 — 負荷を掛けると電流が増える](04-denken/09-rotating-machines/05-torque-current.md) | ✓ | [ ] | — | — |
 | 9-6 | [同期速度 — BLDC を三相で回して N = 120 f / p](04-denken/09-rotating-machines/06-synchronous-speed.md) | ✓ | [ ] | — | — |
 | 9-7 | [ステッピングモータ — パルスの数と回転角](04-denken/09-rotating-machines/07-stepper-motor.md) | ✓ | [ ] | — | — |
-| 9-8 | すべり — 回転磁界の中のアルミ缶は磁界より遅く回る | | | | |
-| 9-9 | 直流発電機の外部特性 — 負荷で端子電圧が下がる | | | | |
-| 9-10 | 発電ブレーキ — モータの端子を抵抗で閉じると早く止まる | | | | |
-| 9-12 | 同期発電機の負荷特性 — 同期インピーダンス | | | | |
-| 9-13 | ブラシレスモータの転流 — ホール素子で相を切り替える | | | | |
-| 9-14 | モータの効率 — 入力電力とおもりを持ち上げる仕事 | | | | |
-| 9-15 | サーボ機構 — 位置のフィードバック | | | | |
-| 9-16 | 始動電流 — モータを入れた瞬間の電流 | | | | |
+| 9-8 | [すべり — 回転磁界の中のアルミ缶は磁界より遅く回る](04-denken/09-rotating-machines/08-slip.md) | ✓ | [ ] | — | — |
+| 9-9 | [直流発電機の外部特性 — 負荷で端子電圧が下がる](04-denken/09-rotating-machines/09-dc-generator-external.md) | ✓ | [ ] | — | — |
+| 9-10 | [発電ブレーキ — モータの端子を抵抗で閉じると早く止まる](04-denken/09-rotating-machines/10-dynamic-braking.md) | ✓ | [ ] | — | — |
+| 9-12 | [同期発電機の負荷特性 — 同期インピーダンス](04-denken/09-rotating-machines/12-synchronous-impedance.md) | ✓ | [ ] | — | — |
+| 9-13 | [ブラシレスモータの転流 — ホール素子で相を切り替える](04-denken/09-rotating-machines/13-bldc-hall-commutation.md) | ✓ | [ ] | — | — |
+| 9-14 | [モータの効率 — 入力電力とおもりを持ち上げる仕事](04-denken/09-rotating-machines/14-motor-efficiency.md) | ✓ | [ ] | — | — |
+| 9-15 | [サーボ機構 — 位置のフィードバック](04-denken/09-rotating-machines/15-servo-feedback.md) | ✓ | [ ] | — | — |
+| 9-16 | [始動電流 — モータを入れた瞬間の電流](04-denken/09-rotating-machines/16-starting-current.md) | ✓ | [ ] | — | — |
 
 ### 第 10 章 機械 — パワーエレクトロニクス
 
@@ -1108,9 +1108,9 @@
 | --- | --- | --- | --- | --- | --- |
 | 13-1 | [接地の効果 — 漏電した機器に触れたときの電圧 (抵抗のモデル、5 V)](04-denken/13-regulations/01-grounding-effect.md) | ✓ | [ ] | — | — |
 | 13-2 | [漏電遮断器の原理 — 往きと帰りの電流の差](04-denken/13-regulations/02-earth-leakage-breaker.md) | ✓ | [ ] | — | — |
-| 13-3 | 絶縁抵抗の測定の原理 — 高い抵抗を µA で | | | | |
-| 13-4 | 接地抵抗の測定の原理 — 電位降下法 (水槽の模型、AD の低い交流) | | | | |
-| 13-5 | 電線の太さ — 電圧降下と発熱 (許容電流の考え方) | | | | |
+| 13-3 | [絶縁抵抗の測定の原理 — 高い抵抗を µA で](04-denken/13-regulations/03-insulation-resistance.md) | ✓ | [ ] | — | — |
+| 13-4 | [接地抵抗の測定の原理 — 電位降下法 (水槽の模型、AD の低い交流)](04-denken/13-regulations/04-earth-resistance.md) | ✓ | [ ] | — | — |
+| 13-5 | [電線の太さ — 電圧降下と発熱 (許容電流の考え方)](04-denken/13-regulations/05-wire-size-heating.md) | ✓ | [ ] | — | — |
 
 ## 番外の工作
 

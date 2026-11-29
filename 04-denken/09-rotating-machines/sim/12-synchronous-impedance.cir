@@ -1,0 +1,15 @@
+* 9-12 同期発電機の 1 相分の等価回路: E = W1 (10 kHz、振幅 2 V)、同期リアクタンス = L1 10 mH (巻線の抵抗 20 Ω を Ra とする、仮定)
+* 負荷 LOAD: 1 = 開放、2 = R 1 kΩ、3 = L2 15 mH (巻線の抵抗 30 Ω、仮定)、4 = C 15 nF、5 = 短絡 (電流を読む 10 Ω のシャントで閉じる)
+.param LOAD=2
+Vw e 0 AC 2 SIN(0 2 10k)
+L1 e v 10m Rser=20
+Rr v 0 {if(LOAD==2,1k,1e12)}
+L2 v 0 15m Rser={if(LOAD==3,30,1e12)}
+Cc v 0 {if(LOAD==4,15n,1e-18)}
+Rsh v 0 {if(LOAD==5,10,1e12)}
+* LOAD は 1〜5 を別々に回す
+.ac list 10k
+.meas ac vmag FIND mag(V(v)) AT=10k
+.meas ac imag FIND mag(I(L1)) AT=10k
+.meas ac vre FIND re(V(v)) AT=10k
+.meas ac vim FIND im(V(v)) AT=10k

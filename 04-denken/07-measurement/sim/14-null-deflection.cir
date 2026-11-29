@@ -1,0 +1,41 @@
+* 7-14 零位法と偏位法: ブリッジ R1 = R2 = 1k、Rx = 4.7k、R3 を 4.3k / 4.7k / 5.1k、E = 5 V と 4.5 V。オシロの入力は理想 (開放)
+Va4300 ta4300 0 5
+R1_a4300 ta4300 pa4300 1k
+R3_a4300 pa4300 0 4300
+R2_a4300 ta4300 qa4300 1k
+RX_a4300 qa4300 0 4.7k
+Va4700 ta4700 0 5
+R1_a4700 ta4700 pa4700 1k
+R3_a4700 pa4700 0 4700
+R2_a4700 ta4700 qa4700 1k
+RX_a4700 qa4700 0 4.7k
+Va5100 ta5100 0 5
+R1_a5100 ta5100 pa5100 1k
+R3_a5100 pa5100 0 5100
+R2_a5100 ta5100 qa5100 1k
+RX_a5100 qa5100 0 4.7k
+Vb4300 tb4300 0 4.5
+R1_b4300 tb4300 pb4300 1k
+R3_b4300 pb4300 0 4300
+R2_b4300 tb4300 qb4300 1k
+RX_b4300 qb4300 0 4.7k
+Vb4700 tb4700 0 4.5
+R1_b4700 tb4700 pb4700 1k
+R3_b4700 pb4700 0 4700
+R2_b4700 tb4700 qb4700 1k
+RX_b4700 qb4700 0 4.7k
+Vb5100 tb5100 0 4.5
+R1_b5100 tb5100 pb5100 1k
+R3_b5100 pb5100 0 5100
+R2_b5100 tb5100 qb5100 1k
+RX_b5100 qb5100 0 4.7k
+.op
+.meas op da4300 FIND V(pa4300,qa4300)
+.meas op da4700 FIND V(pa4700,qa4700)
+.meas op da5100 FIND V(pa5100,qa5100)
+.meas op ch2a FIND V(ta4700,qa4700)
+.meas op db4300 FIND V(pb4300,qb4300)
+.meas op db4700 FIND V(pb4700,qb4700)
+.meas op db5100 FIND V(pb5100,qb5100)
+.meas op ch2b FIND V(tb4700,qb4700)
+.end

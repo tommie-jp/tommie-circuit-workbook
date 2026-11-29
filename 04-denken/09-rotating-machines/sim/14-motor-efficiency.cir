@@ -1,0 +1,18 @@
+* 9-14 モータの効率: 電池 VB (1.5 / 3.0 / 4.5 V)、Rs = 1 Ω、モータは 9-5 と同じモデル (Ra 3 Ω、Ke = Kt、0.67 mV/rpm = 6.398 mV/(rad/s)、摩擦の分 15 mA)
+* おもり 40 g を半径 2.5 mm の巻き胴で持ち上げる: T = 0.04 × 9.80665 × 0.0025 = 0.98067 mN·m → 電流に直して T / Kt = 153.28 mA (仮定の値)
+* ノード n の電圧 = 回転数 N [rpm]。トルクのつり合い I − 15 mA − 153.28 mA = 0 になるまで N を緩和させる。実測ではない
+.param VB=4.5
+Vb b 0 {VB}
+Rs b m 1
+Ra m e 3
+E1 e 0 value={0.00067*V(n)}
+Gn 0 n value={1e4*(I(Rs)-0.015-0.15328)}
+Cn n 0 1 ic=3000
+* VB は 1.5・3・4.5 を別々に回す
+.tran 0 10 0 10m uic
+.meas tran nrpm FIND V(n) AT=10
+.meas tran imot FIND I(Rs) AT=10
+.meas tran vmot FIND V(m) AT=10
+.meas tran pin FIND V(m)*I(Rs) AT=10
+.meas tran pout FIND 0.98067m*V(n)*0.104720 AT=10
+.meas tran eta PARAM pout/pin

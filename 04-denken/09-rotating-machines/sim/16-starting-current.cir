@@ -1,0 +1,18 @@
+* 9-16 始動電流: 電池 4.5 V、Rs = 1 Ω、始動抵抗 Rst (0 = 直入れ / 10 Ω)
+* モータ = Ra 3 Ω + L 2 mH (9-4 と同じ仮定) + 逆起電力 E。Ke = Kt = 6.4 mV/(rad/s)
+* 慣性 J = 2e-7 kg·m² (仮定) を C = J / K² = 4.883 mF に置き換え、C の電圧が E。摩擦は 15 mA の電流 (回っている間だけ)
+.param RST=0
+Vb b 0 PWL(0 0 1u 4.5)
+Rst b m {RST+1m}
+Ra m a 3
+L1 a e 2m Rser=0
+Cj e r 4.883m
+Rs r 0 1
+Bf e r I=15m*tanh(V(e,r)/10m)
+* RST は 0 と 10 を別々に回す (.step の代わりに)
+.tran 0 400m 0 20u
+.meas tran ipk MAX I(Rs)
+.meas tran i100 FIND I(Rs) AT=100m
+.meas tran ifin FIND I(Rs) AT=400m
+.meas tran efin FIND V(e,r) AT=400m
+.meas tran thalf WHEN I(Rs)=ipk/2 FALL=1

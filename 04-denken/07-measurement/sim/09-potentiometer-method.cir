@@ -1,0 +1,36 @@
+* 7-9 電位差計法: V+ 5 V、RA 10k、RP 10k (k = 下からの割合)、r 100k、Ex 1.55 V、CH1/CH2 の入力 1 MΩ
+* a 系列 = k 0.6024 (W = 1.50 V)、b 系列 = k 0.6227 (平衡)、c 系列 = k 0.6429 (W = 1.60 V)、d 系列 = 直に読む
+V1 vp 0 5
+RAa vp ta 10k
+RTa ta wa {10k*(1-0.6024)}
+RBa wa 0 {10k*0.6024}
+RCH2a wa 0 1Meg
+Ria wa xa 100k
+VEXa xa na 1.55
+RCH1a na 0 1Meg
+RAb vp tb 10k
+RTb tb wb {10k*(1-0.6227)}
+RBb wb 0 {10k*0.6227}
+RCH2b wb 0 1Meg
+Rib wb xb 100k
+VEXb xb nb 1.55
+RCH1b nb 0 1Meg
+RAc vp tc 10k
+RTc tc wc {10k*(1-0.6429)}
+RBc wc 0 {10k*0.6429}
+RCH2c wc 0 1Meg
+Ric wc xc 100k
+VEXc xc nc 1.55
+RCH1c nc 0 1Meg
+VEXd xd 0 1.55
+Rid xd md 100k
+RCH1d md 0 1Meg
+.op
+.meas op vwa FIND V(wa)
+.meas op vna FIND V(na)
+.meas op vwb FIND V(wb)
+.meas op vnb FIND V(nb)
+.meas op vwc FIND V(wc)
+.meas op vnc FIND V(nc)
+.meas op vmd FIND V(md)
+.end

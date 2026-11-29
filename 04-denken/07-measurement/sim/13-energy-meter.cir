@@ -1,0 +1,18 @@
+* 7-13 電力量計の原理: 7-5 の電源側の結線。W1 1 V (振幅)・1 kHz、RP 2.2k、RC 10、負荷 A = RL 100 + C1 1u、負荷 B = RL 100 (C1 を短絡)
+* 電力計の読み = v_A × i (i は RC の電流) の平均。10〜20 ms の 10 周期で平均と積分を取る
+V1 s 0 SIN(0 1 1k)
+RPa s 0 2.2k
+RLa s ma 100
+C1a ma ba 1u
+RCa ba 0 10
+RLb s bb 100
+RCb bb 0 10
+.tran 0 20m 0 1u
+.meas tran pa AVG V(s)*I(RCa) FROM 10m TO 20m
+.meas tran pb AVG V(s)*I(RCb) FROM 10m TO 20m
+.meas tran ea INTEG V(s)*I(RCa) FROM 10m TO 20m
+.meas tran eb INTEG V(s)*I(RCb) FROM 10m TO 20m
+.meas tran ipk MAX I(RCb) FROM 10m TO 20m
+.meas tran pmax MAX V(s)*I(RCb) FROM 10m TO 20m
+.meas tran ptrue AVG V(s,bb)*I(RCb) FROM 10m TO 20m
+.end

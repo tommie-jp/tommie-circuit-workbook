@@ -1,0 +1,26 @@
+* 13-5 電線の電圧降下と発熱: 5 V、電線 RW (直径 0.1 mm・5 m の銅線)、負荷 RL 22 Ω / 47 Ω
+* RW は 20 °C で 10.95 Ω。温まったときの値 (巻いたコイル、熱抵抗 80 K/W の仮定から算術で出した 11.84 Ω / 11.235 Ω) を入れた
+* a = 22 Ω・冷えた線、b = 22 Ω・温まったコイル、c = 47 Ω・冷えた線、d = 47 Ω・温まったコイル
+Va pa 0 5
+RWa pa xa 10.95
+RLa xa 0 22
+Vb pb 0 5
+RWb pb xb 11.84
+RLb xb 0 22
+Vc pc 0 5
+RWc pc xc 10.95
+RLc xc 0 47
+Vd pd 0 5
+RWd pd xd 11.235
+RLd xd 0 47
+.op
+.meas op ia FIND I(RLa)
+.meas op ib FIND I(RLb)
+.meas op ic FIND I(RLc)
+.meas op id FIND I(RLd)
+.meas op vwa FIND V(pa,xa)
+.meas op vwb FIND V(pb,xb)
+.meas op vwc FIND V(pc,xc)
+.meas op vwd FIND V(pd,xd)
+.meas op pwb FIND V(pb,xb)*I(RLb)
+.end

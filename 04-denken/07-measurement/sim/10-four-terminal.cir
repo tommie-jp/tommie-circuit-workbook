@@ -1,0 +1,14 @@
+* 7-10 4 端子法: V+ 5 V、RL 150、電流の線 r1 = r2 = 0.5475 (φ0.2 mm の銅線 1 m、20 °C)、Rx 1、RS 10
+V1 vp 0 5
+RL vp s1 150
+r1 s1 xa 0.5475
+RX xa xb 1
+r2 xb s2 0.5475
+RS s2 0 10
+RCH1 xa xb 1Meg
+.op
+.meas op i FIND I(RS)
+.meas op v4 FIND V(xa,xb)
+.meas op v2 FIND V(s1,s2)
+.meas op vs FIND V(s2)
+.end
