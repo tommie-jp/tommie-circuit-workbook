@@ -18,8 +18,8 @@ board: [CB, PF]
 
 - **何を手がかりにするか**: 2.45 GHz は Wi-Fi と同じ帯域で、周波数だけでは区別できない。トランス式の電子レンジは
   マグネトロンが電源の半周期だけ発振するので、電波が **50 Hz か 60 Hz で断続する**。この断続を増幅して判定する
-- **読者が測るのは 50 Hz**: 2.45 GHz は検波器の小片 (図3) の中だけで、その先は Analog Discovery 3 (AD3) のオシロで見える。
-  電子レンジが無くても、W1 の方形波を 1/1000 に分けて入れれば、増幅と判定を机の上で確かめられる (図5)
+- **読者が測るのは 50 Hz**: 2.45 GHz は検波器の小片 (図4) の中だけで、その先は Analog Discovery 3 (AD3) のオシロで見える。
+  電子レンジが無くても、W1 の方形波を 1/1000 に分けて入れれば、増幅と判定を机の上で確かめられる (図6)
 - 中級に置く理由: 2.45 GHz を扱い、検波器は面実装のダイオードを小片に半田付けする
 
 > [!WARNING]
@@ -41,12 +41,12 @@ skinparam rectangle {
 
 rectangle "電子レンジ\nマグネトロン 2.45 GHz\n電源の半周期だけ発振\n(50 / 60 Hz で断続)" as OVEN #FFF8E1
 
-package "検波器の小片 (図3、銅張り基板)" {
+package "検波器の小片 (図4、銅張り基板)" {
   rectangle "ダイポール\nアンテナ\n腕 28mm × 2" as ANT
   rectangle "検波\n1SS154\n(バイアス 2.4 µA)" as DET
 }
 
-package "低周波部 (図4、ユニバーサル基板)" {
+package "低周波部 (図5、ユニバーサル基板)" {
   rectangle "交流増幅\nMCP6002 の 1 回路目\n約 800 倍・27〜307 Hz" as AMP
   rectangle "ピークホールド\n1N4148・1 µF\n(約 0.8 秒)" as HOLD
   rectangle "コンパレータ\nMCP6002 の 2 回路目\nVR1・ヒステリシス" as CMP
@@ -72,11 +72,107 @@ BAT --> AMP : 電源 3 V
 - 2.45 GHz が通るのはアンテナと検波までで、その先は 50 / 60 Hz と直流だけ。基板を 2 枚に分ける境目もここ
 - 点線は基板の外から来るもの: 電子レンジの電波 (空間を伝わる) と、電子レンジの代わりに入れる試験の信号 (AD3)
 
+### 全体の実体図
+
+電子レンジ・検波器・電池・AD3 の置き方と、低周波部の配線を 1 枚にした図。低周波部 (340 Hz 以下) はブレッドボードに組める。
+検波器 (2.45 GHz) はブレッドボードに挿せないので、図4 の小片に組んで、IN・RTN の 2 本をより合わせてブレッドボードへ渡す
+(理由は「実体配線図」)。半田付けで仕上げるなら図5 のユニバーサル基板にする。
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 全体の実体図 (電子レンジ・検波器・ブレッドボードの低周波部)
+board: full
+parts:
+  BAT:
+    type: device
+    at: top
+    label: 単 3 ×2 (3 V)
+    pins: ["+", "-"]
+  OVEN:
+    type: device
+    at: bottom
+    label: 電子レンジ
+    pins: [RF]
+  DET:
+    type: device
+    at: bottom
+    label: 検波器 (図4)
+    pins: [ANT, IN, RTN]
+  SC:
+    type: device
+    at: bottom
+    label: AD3 Scope CH2
+    pins: [2+, 2-]
+  AD:
+    type: device
+    at: bottom
+    label: AD3 (W1・Scope CH1)
+    pins: [1+, W1, 1-, GND]
+  U1: dip8 @ e30 MCP6002
+  D2: diode g26(A) g22(K) 1N4148
+  C5: capacitor h22 h19 1u
+  R7: resistor j22 -b22 1M
+  R6: resistor i31 i26 1M cap=left
+  C4: capacitor j31 j26 470p cap=left
+  R5: resistor g31 g34 1k cap=right
+  C3: capacitor/electrolytic i41 i34 10u cap=left
+  C2: capacitor/film g37 g44 0.1u cap=above:-2,0
+  R4: resistor j37 j41 1M
+  R3: resistor h44 h41 470k cap=right
+  Rt1: resistor h48 h51 100k
+  Rt2: resistor i48 i45 100
+  Rs: resistor a22 a26 100k cap=above
+  Rh: resistor b31 b26 4.7M cap=left
+  C7: capacitor d30 d27 0.1u cap=left
+  R8: resistor a31 a34 330 cap=above
+  LED: led c34(A) c35(K) red cap=below:-2,0
+  R9: resistor a41 +t41 100k cap=right
+  C6: capacitor/electrolytic b41 b44 10u cap=right
+  R10: resistor c41 c44 100k cap=right
+  VR1: potentiometer e37(1) e36(W) e35(3) 10k
+wires:
+  - BAT.+ -- +t3 red
+  - BAT.- -- -t4 black
+  - -t1 -- -b1 black
+  - OVEN.RF -- DET.ANT
+  - DET.IN -- j44 green
+  - DET.RTN -- j48 gray
+  - j45 -- -b45 black
+  - j19 -- -b19 black
+  - f22 -- e22 purple
+  - h30 -- h26 blue
+  - h32 -- h37 green
+  - j33 -- -b33 black
+  - f41 -- e41 orange
+  - SC.2+ -- f26 blue
+  - SC.2- -- -b32 black
+  - AD.W1 -- j51 yellow
+  - AD.1+ -- i51 orange
+  - AD.1- -- -b54 black
+  - AD.GND -- -b55 black
+  - a27 -- -t27 black
+  - a30 -- +t30 red
+  - c33 -- c26 white
+  - b32 -- b36 brown
+  - a35 -- -t35 black
+  - a44 -- -t44 black
+  - a37 -- +t37 red
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/33-microwave-oven-detector.svg)
+
+- 上の 2 本のレールが電池の +3 V (赤) と GND (青)。下の青いレールは 1 列目の黒い線で上の GND とつなぐ (下の赤いレールは使わない)
+- U1 (MCP6002) は 30〜33 列。下の f 行が PIN 1〜4 (増幅)、上の e 行が PIN 8〜5 (判定)。下が増幅、上が判定・LED・VREF の分圧
+- **VREF は 41 列**。下の 41 列 (C3・R4・R3) と上の 41 列 (R9・C6・R10) を、溝を渡る橙の短い線でつなぐ
+- **HOLD は 22 列**。下の 22 列 (D2・C5・R7) と上の 22 列 (Rs) を、紫の短い線でつなぐ
+- 電子レンジと検波器の間の灰色の線は電線ではなく、**空間を伝わる電波**を表す。検波器のダイポールを扉の縁に向け、10〜40cm 離す
+- 机の上の試験では AD3 の W1・CH1・CH2 をつなぎ、電子レンジで試すときは AD3 の線を全部外す (USB からハムが回り込む)
+
 ## 回路図
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図1 検波と増幅 (ダイポール・1SS154・MCP6002 の 1 回路目)
+title: 図2 検波と増幅 (ダイポール・1SS154・MCP6002 の 1 回路目)
 parts:
   TEST: port 1,7 in
   Rt1: resistor 2,7 4,7 100k
@@ -143,7 +239,7 @@ notes:
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図2 ピークホールドと判定 (MCP6002 の 2 回路目・LED・電池)
+title: 図3 ピークホールドと判定 (MCP6002 の 2 回路目・LED・電池)
 parts:
   P1: port 1,4 in
   D2: diode 2,4 4,4 1N4148
@@ -193,7 +289,7 @@ notes:
 
 ## 実体配線図
 
-検波器 (図3) は銅張り基板の小片、低周波部 (図4) はユニバーサル基板に組み、2 本の線 (IN・RTN) をより合わせてつなぐ。
+検波器 (図4) は銅張り基板の小片、低周波部 (図5) はユニバーサル基板に組み、2 本の線 (IN・RTN) をより合わせてつなぐ。
 
 **検波器をブレッドボードやユニバーサル基板に組まない理由**: 2.45 GHz では 2 pF が約 32 Ω に見える。隣の列やランドの間の容量が
 ダイポールの隙間を短絡し、数 mm のリードもアンテナの長さ (28mm) に対して無視できない。低周波部は 340 Hz 以下なのでユニバーサル基板で足りる。
@@ -205,7 +301,7 @@ notes:
 board:
   size: 30x22mm
   ground: none
-title: 図3 検波器の小片 (片面の銅張り基板、部品面)
+title: 図4 検波器の小片 (片面の銅張り基板、部品面)
 copper:
   B: pad 11.6,5.9 5.2x2mm
   NC: pad 13.2,3.3 2x1.6mm
@@ -232,7 +328,7 @@ parts:
   NEXT:
     type: device
     at: 15,34
-    label: 図4 の基板へ
+    label: 図5 の基板へ
     pins: IN RTN
     face: top
 wires:
@@ -262,7 +358,7 @@ board:
   h: 1.6mm
   material: FR-4
   slots: on
-title: 図4 低周波部 (ユニバーサル基板 5×7cm、部品面)
+title: 図5 低周波部 (ユニバーサル基板 5×7cm、部品面)
 parts:
   BAT:
     type: device
@@ -277,7 +373,7 @@ parts:
   DET:
     type: device
     at: z2
-    label: 図3 の基板から
+    label: 図4 の基板から
     pins: IN RTN
   AD:
     type: device
@@ -398,11 +494,11 @@ wires:
 - **線が交わる所は 2 か所** (図の半円。被覆線で跨ぐ): 増幅の出力 (青) が +3 V の 10 列を g10 で、LED と VR1 の GND (黒) が HOLD (紫) の 17 列を n17 で跨ぐ。
   ほかに R8 が k 行の +3 V の線を、Rh が m 行の PIN 6 の線を、部品の胴で跨ぐ。
   PIN 5・6・7 がこの順に並び、PIN 7 から PIN 5 へ Rh を戻すので、交わりを 0 にはできない
-- 基板の外の箱は、上が電池と AD3 の CH2、下が検波器 (図3) と AD3 (W1・CH1)。電池と CH2 の + の線は a 行の GND の筋を 1 か所ずつ渡る
+- 基板の外の箱は、上が電池と AD3 の CH2、下が検波器 (図4) と AD3 (W1・CH1)。電池と CH2 の + の線は a 行の GND の筋を 1 か所ずつ渡る
 - **AD3 をつなぐのは机の上の試験のときだけ**。USB から 50 Hz のハムが回り込むので、電子レンジで試すときは AD3 の線を外す
 - HOLD を見るときは CH2 の 2+ を c14 (R7 の左のピン) へ移す
 
-図3・図4 のネットリストを合わせると、図1・図2 と同じつながりになる (IN と RTN が 2 枚の間の線)。
+図4・図5 のネットリストを合わせると、図2・図3 と同じつながりになる (IN と RTN が 2 枚の間の線)。
 
 ## 計器の設定
 
@@ -419,7 +515,7 @@ wires:
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
-title: 図5 試験の方形波 W1 (CH1) と増幅の出力 (CH2)
+title: 図6 試験の方形波 W1 (CH1) と増幅の出力 (CH2)
 time: 5ms/div
 trigger: ch1 rising 0V
 ch1: {wave: square 50Hz 0.5V, range: 500mV/div, position: 2div}
@@ -467,7 +563,7 @@ LTspice の値 (実機では測っていない)。
 | 利得の山 | 1001 倍 | 904 倍 (91 Hz)。50 Hz で 835 倍・60 Hz で 870 倍・100 Hz で 902 倍 | 帯域の両端が近いので山が下がる。本文を「約 800 倍」にした |
 | 帯域 (−3 dB) | 32〜339 Hz | 27〜307 Hz | ほぼ合う |
 | TEST から IN | 1/1001 | 0.923/1000 (R3 と D1 の分圧が入る) | 合う |
-| 増幅の出力、W1 = ±0.5 V | — | 最大 1.979 V・最小 0.777 V | 図5 は 1.99 V・0.772 V (近似) |
+| 増幅の出力、W1 = ±0.5 V | — | 最大 1.979 V・最小 0.777 V | 図6 は 1.99 V・0.772 V (近似) |
 | LED が点く境目 | — | W1 = ±0.1 V で消灯・±0.2 V で点灯 (VR1 = 1.2 V) | 表に書いた |
 | LED の電流 | 3.4 mA | 3.45 mA (LED のモデルは仮定) | 合う |
 
