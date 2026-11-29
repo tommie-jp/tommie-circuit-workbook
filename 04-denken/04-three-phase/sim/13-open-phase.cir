@@ -1,0 +1,30 @@
+* 4-13 欠相: R = 1 kΩ の Y (N は浮かせる)。c 線をつないだまま (n) と、切った (m) の 2 組を並べる
+.ac list 1k
+* 電源: W1 (0°)、W2 (−120°)、反転加算の理想オペアンプ (10 kΩ × 3) で 3 相目 = −(v1 + v2)
+V1 p1 0 AC 1 0
+V2 p2 0 AC 1 -120
+R1 p1 x 10k
+R2 p2 x 10k
+Rf x p3 10k
+E1 p3 0 0 x 1e6
+* つないだまま
+Ra p1 n 1k
+Rb p2 n 1k
+Rc p3 n 1k
+* c 線を切った (S1 を 1 GΩ で開く)
+Ra2 p1 m 1k
+Rb2 p2 m 1k
+RS1 p3 c2 1G
+Rc2 c2 m 1k
+.meas ac m_va FIND mag(V(p1,n)) AT 1k
+.meas ac m_va2 FIND mag(V(p1,m)) AT 1k
+.meas ac p_va2 FIND ph(V(p1,m)) AT 1k
+.meas ac m_vb2 FIND mag(V(p2,m)) AT 1k
+.meas ac p_vb2 FIND ph(V(p2,m)) AT 1k
+.meas ac m_vc2 FIND mag(V(c2,m)) AT 1k
+.meas ac m_vn2 FIND mag(V(m)) AT 1k
+.meas ac p_vn2 FIND ph(V(m)) AT 1k
+.meas ac m_vs FIND mag(V(p3,c2)) AT 1k
+.meas ac pw1 FIND 0.5*(mag(V(p1,n))**2+mag(V(p2,n))**2+mag(V(p3,n))**2)/1k AT 1k
+.meas ac pw2 FIND 0.5*(mag(V(p1,m))**2+mag(V(p2,m))**2)/1k AT 1k
+.end

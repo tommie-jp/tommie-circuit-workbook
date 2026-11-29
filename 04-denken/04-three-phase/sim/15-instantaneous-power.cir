@@ -1,0 +1,22 @@
+* 4-15 三相の瞬時電力: 4-5 と同じ C = 220n + R = 1 kΩ の Y (N は GND)。3 つの v × i の和を時間で見る
+* 電源: W1 (0°)、W2 (−120°)、反転加算の理想オペアンプ (10 kΩ × 3) で 3 相目 = −(v1 + v2)
+.tran 0 12m 10m 1u
+V1 p1 0 SINE(0 1 1k 0 0 0)
+V2 p2 0 SINE(0 1 1k 0 0 -120)
+R1 p1 x 10k
+R2 p2 x 10k
+Rf x p3 10k
+E1 p3 0 0 x 1e6
+Ca p1 a1 220n
+Ra a1 0 1k
+Cb p2 a2 220n
+Rb a2 0 1k
+Cc p3 a3 220n
+Rc a3 0 1k
+* 瞬時電力 (W): p_k = v_k × i_k、i_k = V(ak)/1k
+Bpa pa 0 V=V(p1)*V(a1)/1k
+Bpb pb 0 V=V(p2)*V(a2)/1k
+Bpc pc 0 V=V(p3)*V(a3)/1k
+Bps ps 0 V=V(pa)+V(pb)+V(pc)
+* 10〜12 ms の V(pa)・V(ps) の最大・最小・平均を波形から読む
+.end

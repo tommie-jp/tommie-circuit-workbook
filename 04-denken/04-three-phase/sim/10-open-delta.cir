@@ -1,0 +1,19 @@
+* 4-10 V 結線: W1 (a-b 間、0°) と W2 (c-b 間、+60°) の 2 つの電源、b 線 = GND。負荷は R = 1 kΩ の Y (N は浮かせる)
+.ac list 1k
+V1 a 0 AC 1 0
+V2 c 0 AC 1 60
+Ra a n 1k
+Rb 0 n 1k
+Rc c n 1k
+.meas ac m_vca FIND mag(V(c,a)) AT 1k
+.meas ac p_vca FIND ph(V(c,a)) AT 1k
+.meas ac m_van FIND mag(V(a,n)) AT 1k
+.meas ac p_van FIND ph(V(a,n)) AT 1k
+.meas ac m_vbn FIND mag(V(n)) AT 1k
+.meas ac m_vcn FIND mag(V(c,n)) AT 1k
+.meas ac p_vcn FIND ph(V(c,n)) AT 1k
+.meas ac m_i1 FIND mag(I(V1)) AT 1k
+.meas ac m_i2 FIND mag(I(V2)) AT 1k
+.meas ac p1 FIND 0.5*re(V(a)*conj(V(a,n)))/1k AT 1k
+.meas ac p2 FIND 0.5*re(V(c)*conj(V(c,n)))/1k AT 1k
+.end

@@ -1,0 +1,22 @@
+* 4-11 回転磁界: W1 (a 端、0°) と W2 (b 端、−60°) と GND (c 端) で、Y 結線の 3 つのコイル (N は浮かせる) に三相の電流
+* コイル: 巻線抵抗 26 Ω と L = 5 mH (仮定。0.5 Hz では L は効かない)。直列に 220 Ω
+.ac list 0.5
+V1 a 0 AC 4.2 0
+V2 b 0 AC 4.2 -60
+Ra a xa 220
+Rb b xb 220
+Rc 0 xc 220
+Rwa xa ya 26
+Rwb xb yb 26
+Rwc xc yc 26
+La ya n 5m Rser=0
+Lb yb n 5m Rser=0
+Lc yc n 5m Rser=0
+.meas ac m_ia FIND mag(I(Ra)) AT 0.5
+.meas ac p_ia FIND ph(I(Ra)) AT 0.5
+.meas ac m_ib FIND mag(I(Rb)) AT 0.5
+.meas ac p_ib FIND ph(I(Rb)) AT 0.5
+.meas ac m_ic FIND mag(I(Rc)) AT 0.5
+.meas ac p_ic FIND ph(I(Rc)) AT 0.5
+.meas ac m_vra FIND mag(V(a,xa)) AT 0.5
+.end

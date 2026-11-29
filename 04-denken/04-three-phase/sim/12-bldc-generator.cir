@@ -1,0 +1,19 @@
+* 4-12 小型 BLDC の発電: 起電力 3 つの Y (相の振幅 0.462 V = 線間 0.8 V / √3、14 Hz) と巻線 5 Ω (相間 10 Ω の半分)
+* AD の入力は差動で 1 MΩ (仮定の簡単なモデル: 各端子から GND へ 1 MΩ)。V 線を GND につなぐ
+.ac list 14
+VEU u0 n AC 0.4619 0
+VEV v0 n AC 0.4619 -120
+VEW w0 n AC 0.4619 120
+RU u0 u 5
+RV v0 v 5
+RW w0 w 5
+Rgnd v 0 0.001
+R1p u 0 1Meg
+R2m w 0 1Meg
+.meas ac m_uv FIND mag(V(u,v)) AT 14
+.meas ac p_uv FIND ph(V(u,v)) AT 14
+.meas ac m_vw FIND mag(V(v,w)) AT 14
+.meas ac p_vw FIND ph(V(v,w)) AT 14
+.meas ac m_wu FIND mag(V(w,u)) AT 14
+.meas ac p_wu FIND ph(V(w,u)) AT 14
+.end

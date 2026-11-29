@@ -1,0 +1,34 @@
+* 4-14 中性点の移動: Ra = Rc = 1 kΩ、Rb = 2 kΩ / 10 kΩ / 470 Ω の Y (N は浮かせる)。3 組を並べる
+.ac list 1k
+* 電源: W1 (0°)、W2 (−120°)、反転加算の理想オペアンプ (10 kΩ × 3) で 3 相目 = −(v1 + v2)
+V1 p1 0 AC 1 0
+V2 p2 0 AC 1 -120
+R1 p1 x 10k
+R2 p2 x 10k
+Rf x p3 10k
+E1 p3 0 0 x 1e6
+* Rb = 2 kΩ
+Ra1 p1 n1 1k
+Rb1 p2 n1 2k
+Rc1 p3 n1 1k
+* Rb = 10 kΩ
+Ra2 p1 n2 1k
+Rb2 p2 n2 10k
+Rc2 p3 n2 1k
+* Rb = 470 Ω
+Ra3 p1 n3 1k
+Rb3 p2 n3 470
+Rc3 p3 n3 1k
+.meas ac m_vn1 FIND mag(V(n1)) AT 1k
+.meas ac p_vn1 FIND ph(V(n1)) AT 1k
+.meas ac m_va1 FIND mag(V(p1,n1)) AT 1k
+.meas ac m_vb1 FIND mag(V(p2,n1)) AT 1k
+.meas ac m_vc1 FIND mag(V(p3,n1)) AT 1k
+.meas ac m_vn2 FIND mag(V(n2)) AT 1k
+.meas ac m_va2 FIND mag(V(p1,n2)) AT 1k
+.meas ac m_vb2 FIND mag(V(p2,n2)) AT 1k
+.meas ac m_vn3 FIND mag(V(n3)) AT 1k
+.meas ac p_vn3 FIND ph(V(n3)) AT 1k
+.meas ac m_va3 FIND mag(V(p1,n3)) AT 1k
+.meas ac m_vb3 FIND mag(V(p2,n3)) AT 1k
+.end

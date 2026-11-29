@@ -1,0 +1,59 @@
+* 4-16 三相の力率改善: 各線に Rs = 10 Ω (線路とシャント)、負荷は R = 68 Ω + L = 10 mH の Y (N は GND、巻線抵抗は 0 と仮定)
+* 3 組: C なし、Δ に 390 nF、Y に 1.2 µF
+.ac list 1k
+* 電源: W1 (0°)、W2 (−120°)、振幅 0.5 V。反転加算の理想オペアンプ (10 kΩ × 3) で 3 相目 = −(v1 + v2)
+V1 p1 0 AC 0.5 0
+V2 p2 0 AC 0.5 -120
+R1 p1 x 10k
+R2 p2 x 10k
+Rf x p3 10k
+E1 p3 0 0 x 1e6
+* --- C なし ---
+Rs1a p1 a1 10
+Rs1b p2 b1 10
+Rs1c p3 c1 10
+R1a a1 la1 68
+R1b b1 lb1 68
+R1c c1 lc1 68
+L1a la1 0 10m Rser=0
+L1b lb1 0 10m Rser=0
+L1c lc1 0 10m Rser=0
+* --- Δ に 390 nF ---
+Rs2a p1 a2 10
+Rs2b p2 b2 10
+Rs2c p3 c2 10
+R2a a2 la2 68
+R2b b2 lb2 68
+R2c c2 lc2 68
+L2a la2 0 10m Rser=0
+L2b lb2 0 10m Rser=0
+L2c lc2 0 10m Rser=0
+C2ab a2 b2 390n
+C2bc b2 c2 390n
+C2ca c2 a2 390n
+* --- Y に 1.2 µF ---
+Rs3a p1 a3 10
+Rs3b p2 b3 10
+Rs3c p3 c3 10
+R3a a3 la3 68
+R3b b3 lb3 68
+R3c c3 lc3 68
+L3a la3 0 10m Rser=0
+L3b lb3 0 10m Rser=0
+L3c lc3 0 10m Rser=0
+C3a a3 0 1.2u
+C3b b3 0 1.2u
+C3c c3 0 1.2u
+.meas ac m_rs1 FIND mag(V(p1,a1)) AT 1k
+.meas ac p_rs1 FIND ph(V(p1,a1)) AT 1k
+.meas ac m_va1 FIND mag(V(a1)) AT 1k
+.meas ac m_rs2 FIND mag(V(p1,a2)) AT 1k
+.meas ac p_rs2 FIND ph(V(p1,a2)) AT 1k
+.meas ac m_va2 FIND mag(V(a2)) AT 1k
+.meas ac m_rs3 FIND mag(V(p1,a3)) AT 1k
+.meas ac p_rs3 FIND ph(V(p1,a3)) AT 1k
+.meas ac pl1 FIND 1.5*mag(V(a1,la1))**2/68 AT 1k
+.meas ac pl2 FIND 1.5*mag(V(a2,la2))**2/68 AT 1k
+.meas ac loss1 FIND 1.5*mag(V(p1,a1))**2/10 AT 1k
+.meas ac loss2 FIND 1.5*mag(V(p1,a2))**2/10 AT 1k
+.end

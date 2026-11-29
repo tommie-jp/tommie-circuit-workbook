@@ -1,0 +1,35 @@
+* 4-9 相順の検出: 1 相目に C = 100n、2・3 相目に R = 1.6 kΩ の Y (N は浮かせる、理想の計器)
+* 相順 a→b→c (W2 = −120°) と、逆 (W2 = +120°) を 2 組並べる
+.ac list 1k
+* 電源 (正相): W1 0°、W2 −120°、反転加算の理想オペアンプ (10 kΩ × 3) で 3 相目 = −(v1 + v2)
+V1 p1 0 AC 1 0
+V2 p2 0 AC 1 -120
+R1 p1 x 10k
+R2 p2 x 10k
+Rf x p3 10k
+E1 p3 0 0 x 1e6
+Ca p1 n 100n
+Rb p2 n 1.6k
+Rc p3 n 1.6k
+* 電源 (逆相): W2 を +120° にする
+V3 q1 0 AC 1 0
+V4 q2 0 AC 1 120
+R3 q1 y 10k
+R4 q2 y 10k
+Rg y q3 10k
+E2 q3 0 0 y 1e6
+Cd q1 m 100n
+Rd q2 m 1.6k
+Re q3 m 1.6k
+.meas ac m_vb FIND mag(V(p2,n)) AT 1k
+.meas ac p_vb FIND ph(V(p2,n)) AT 1k
+.meas ac m_vc FIND mag(V(p3,n)) AT 1k
+.meas ac p_vc FIND ph(V(p3,n)) AT 1k
+.meas ac m_vn FIND mag(V(n)) AT 1k
+.meas ac p_vn FIND ph(V(n)) AT 1k
+.meas ac m_ia FIND mag(I(Ca)) AT 1k
+.meas ac m_rvb FIND mag(V(q2,m)) AT 1k
+.meas ac p_rvb FIND ph(V(q2,m)) AT 1k
+.meas ac m_rvc FIND mag(V(q3,m)) AT 1k
+.meas ac p_rvc FIND ph(V(q3,m)) AT 1k
+.end
