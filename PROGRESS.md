@@ -19,8 +19,8 @@
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
-| [FPGA の教科書](06-fpga/README.md) | 249 | 202 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 41 |
-| **計** | **1114** | **1040** | **0** | **0** | **0** | |
+| [FPGA の教科書](06-fpga/README.md) | 249 | 211 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 32 |
+| **計** | **1114** | **1049** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1448,15 +1448,15 @@
 | 10-2 | [RAM — クロックに合わせて読み書きする](06-fpga/10-memory-arithmetic/02-ram.md) | ✓ | [ ] | — | — |
 | 10-3 | [FIFO](06-fpga/10-memory-arithmetic/03-fifo.md) | ✓ | [ ] | — | — |
 | 10-4 | [掛け算 — 演算子と、シフトと加算の繰り返し](06-fpga/10-memory-arithmetic/04-multiplier.md) | ✓ | [ ] | — | — |
-| 10-5 | 固定小数点 | | | | |
-| 10-6 | 割り算 | | | | |
-| 10-7 | FIR フィルタ | | | | |
-| 10-8 | DDS — 位相を足し続けて正弦波を作る | | | | |
-| 10-9 | 1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る | | | | |
-| 10-10 | PWM の DAC とひずみ | | | | |
-| 10-11 | CORDIC | | | | |
-| 10-13 | 読み口と書き口が別の RAM | | | | |
-| 10-14 | 64 ビットで盤面を持つ — ビットボードの演算 | | | | |
+| 10-5 | [固定小数点](06-fpga/10-memory-arithmetic/05-fixed-point.md) | ✓ | [ ] | — | — |
+| 10-6 | [割り算](06-fpga/10-memory-arithmetic/06-divider.md) | ✓ | [ ] | — | — |
+| 10-7 | [FIR フィルタ](06-fpga/10-memory-arithmetic/07-fir.md) | ✓ | [ ] | — | — |
+| 10-8 | [DDS — 位相を足し続けて正弦波を作る](06-fpga/10-memory-arithmetic/08-dds.md) | ✓ | [ ] | — | — |
+| 10-9 | [1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る](06-fpga/10-memory-arithmetic/09-delta-sigma.md) | ✓ | [ ] | — | — |
+| 10-10 | [PWM の DAC とひずみ](06-fpga/10-memory-arithmetic/10-pwm-dac.md) | ✓ | [ ] | — | — |
+| 10-11 | [CORDIC](06-fpga/10-memory-arithmetic/11-cordic.md) | ✓ | [ ] | — | — |
+| 10-13 | [読み口と書き口が別の RAM](06-fpga/10-memory-arithmetic/13-dual-port-ram.md) | ✓ | [ ] | — | — |
+| 10-14 | [64 ビットで盤面を持つ — ビットボードの演算](06-fpga/10-memory-arithmetic/14-bitboard.md) | ✓ | [ ] | — | — |
 
 ### 第 11 章 CPU を作る
 

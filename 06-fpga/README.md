@@ -66,12 +66,12 @@
 | 7 | 通信 (UART・SPI・I2C) | 3 | 10 | 19 | 19 | 10 |
 | 8 | 実物の FPGA | 7 | 16 | 24 | 24 | 16 |
 | 9 | タイミング | 2 | 6 | 14 | 14 | 6 |
-| 10 | メモリと演算 | 2 | 4 | 13 | 13 | 4 |
+| 10 | メモリと演算 | 2 | 4 | 13 | 13 | 13 |
 | 11 | CPU を作る | 0 | 3 | 12 | 20 | 14 |
 | 12 | 作品 | 0 | 0 | 0 | 10 | 10 |
 | 13 | Linux を起こす — RISC-V の RTL を PC とブラウザで回す | 0 | 0 | 0 | 12 | 12 |
 | 14 | UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す | 0 | 0 | 0 | 13 | 13 |
-| **計** | | **50** | **118** | **206** | **249** | **202** |
+| **計** | | **50** | **118** | **206** | **249** | **211** |
 
 ## 第 0 章 道具と準備
 
@@ -312,15 +312,15 @@
 | 10-2 | [RAM — クロックに合わせて読み書きする](10-memory-arithmetic/02-ram.md) | 必須 | — | SIM |
 | 10-3 | [FIFO](10-memory-arithmetic/03-fifo.md) | 入門 | — | SIM |
 | 10-4 | [掛け算 — 演算子と、シフトと加算の繰り返し](10-memory-arithmetic/04-multiplier.md) | 入門 | — | SIM |
-| 10-5 | 固定小数点 | 中級 | — | SIM |
-| 10-6 | 割り算 | 中級 | — | SIM |
-| 10-7 | FIR フィルタ | 中級 | — | SIM |
-| 10-8 | DDS — 位相を足し続けて正弦波を作る | 中級 | BB | FPGA |
-| 10-9 | 1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る | 中級 | BB | FPGA |
-| 10-10 | PWM の DAC とひずみ | 中級 | BB | FPGA |
-| 10-11 | CORDIC | 中級 | — | SIM |
-| 10-13 | 読み口と書き口が別の RAM | 中級 | — | FPGA |
-| 10-14 | 64 ビットで盤面を持つ — ビットボードの演算 | 中級 | — | SIM |
+| 10-5 | [固定小数点](10-memory-arithmetic/05-fixed-point.md) | 中級 | — | SIM |
+| 10-6 | [割り算](10-memory-arithmetic/06-divider.md) | 中級 | — | SIM |
+| 10-7 | [FIR フィルタ](10-memory-arithmetic/07-fir.md) | 中級 | — | SIM |
+| 10-8 | [DDS — 位相を足し続けて正弦波を作る](10-memory-arithmetic/08-dds.md) | 中級 | BB | FPGA |
+| 10-9 | [1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る](10-memory-arithmetic/09-delta-sigma.md) | 中級 | BB | FPGA |
+| 10-10 | [PWM の DAC とひずみ](10-memory-arithmetic/10-pwm-dac.md) | 中級 | BB | FPGA |
+| 10-11 | [CORDIC](10-memory-arithmetic/11-cordic.md) | 中級 | — | SIM |
+| 10-13 | [読み口と書き口が別の RAM](10-memory-arithmetic/13-dual-port-ram.md) | 中級 | — | FPGA |
+| 10-14 | [64 ビットで盤面を持つ — ビットボードの演算](10-memory-arithmetic/14-bitboard.md) | 中級 | — | SIM |
 
 ## 第 11 章 CPU を作る
 

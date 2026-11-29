@@ -1,0 +1,359 @@
+---
+book: fpga
+chapter: 10
+id: 10-9
+title: 1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る
+tier: 200
+source: 自作
+board: BB
+device: FPGA
+---
+
+# 10-9 1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る
+
+> [!WARNING]
+> **この題は実機で組んでいない。** Verilog は Verilator で 0.2 秒ぶん回し、出た 600 000 ビットを Python で RC に通して FFT した。
+> 合成・配置配線・ビットストリーム作りまで手元の PC で通した。書き込み・RC の出力・AD3 での測定はしていない。
+> 「見るべき値」はシミュレーションと計算の値で、測った値ではない。
+
+FPGA のピンは 0 か 3.3 V しか出せない。それでも、**1 になる割合**を細かく変えて抵抗とコンデンサ (RC) で均せば、間の電圧が作れる。
+割合を決める方法の 1 つが **ΔΣ (デルタシグマ) 変調**で、ピン 1 本と抵抗・コンデンサ 1 個ずつで DAC になる。
+
+この題では、10-8 の DDS で作った 1 kHz の正弦 (8 ビット) を、1 次の ΔΣ で 1 ビットの列にして IO69 から出し、
+10 kΩ (キロオーム) と 10 nF の RC で均す。AD3 の Logic でビットの並びを、Scope の Spectrum (FFT) で均した電圧のスペクトルを見る。
+同じ RC で PWM を均すとどうなるかは 10-10 で比べる。
+
+## 説明
+
+- **1 次の ΔΣ**: 8 ビットの入力 x (0〜255) を、刻みごとに積分器 `acc` (8 ビット) に足す。**256 を超えたら 1 を出し、超えた分だけを残す**。超えなければ 0 を出す。
+  x = 192 なら 4 回に 3 回が 1、x = 128 なら 1 と 0 が交互になり、1 の割合は x ÷ 256 に近づく
+- 1 の割合がそのまま平均の電圧になる: V = 3.3 V × x ÷ 256。出し損ねた端数は `acc` に残って次の刻みに持ち越されるので、長い目で見た平均は x に合う。
+  これは 10-8 の位相アキュムレータと同じ形で、**桁あふれ (キャリー) が出力**になっている
+- **刻み**: 27 MHz を 9 で割った **3 MHz** ごとに 1 ビットを出す (クロックイネーブル。2-5)。ブレッドボードに出す信号は 3 MHz 以下にする決まり (8-13) に合わせた。
+  ビットは 333 ns ごとに変わり、0 と 1 が交互のとき、ピンは 1.5 MHz の方形波になる
+- **雑音を高い方へ追いやる**: 0 か 1 しか出せない誤差 (量子化の雑音) は、積分器で持ち越すので、低い周波数では打ち消し合い、高い周波数に寄る (雑音の整形)。
+  RC の低域通過が高い方を削るので、信号の帯域に残る雑音は小さい
+- **RC**: R<sub>1</sub> = 10 kΩ、C<sub>1</sub> = 10 nF で、遮断周波数は f<sub>c</sub> = 1 ÷ (2π R C) = 1.59 kHz。
+  1 kHz の信号も 0.847 倍 (−1.44 dB) に減る。信号を減らさずに雑音だけ削るなら、f<sub>c</sub> を上げて RC を 2 段にする (10-10)
+- **入力の 1 kHz**: 10-8 と同じ DDS で、位相 24 ビットを 3 MHz の刻みごとに FTW = 5 592 進め、上位 8 ビットで 256 語 × 8 ビットの正弦の表を引く。
+  周波数は 5 592 × 3 MHz ÷ 2<sup>24</sup> = 999.93 Hz
+
+## ブロック図
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam rectangle {
+  RoundCorner 6
+}
+title 図1 3 MHz ごとに正弦の値 x を acc に足し、256 を超えたら 1 を出す。RC で均すと x に比例した電圧になる
+
+rectangle "clk 27 MHz\n÷ 9 → ce (3 MHz)" as CE
+rectangle "DDS\nphase + 5592\n256 語の表" as DDS #E8F0FE
+rectangle "acc + x\n9 ビット" as SUM #FFF8E1
+rectangle "acc\n(下の 8 ビット)" as ACC #FFF8E1
+rectangle "out\n(9 ビット目)\nIO69・IO68" as OUT #F3E5F5
+rectangle "R1 10 kΩ\nC1 10 nF" as RC #E6F4EA
+rectangle "AD3 1+" as AD
+
+CE --> DDS
+DDS --> SUM : x
+ACC --> SUM
+SUM --> ACC : 残り
+SUM --> OUT : 桁あふれ
+OUT --> RC
+RC --> AD
+@enduml
+```
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/09-delta-sigma.svg)
+
+## Verilog
+
+```verilog
+// dsdac.v  1 ビットの ΔΣ (デルタシグマ) DAC。27 MHz を 9 で割った 3 MHz ごとに 1 ビットを出す
+//   入力は DDS (10-8) の 256 語の正弦の表 (1 kHz)。出力 out_rc を RC で均すと、表の値 ÷ 256 × 3.3 V の電圧になる
+module dsdac #(
+    parameter [23:0] FTW = 24'd5592     // 3 MHz で 2^24 を 1 周: 5592 × 3 MHz ÷ 2^24 = 999.93 Hz
+) (
+    input      clk,                     // 52 番ピン。27 MHz
+    input      rst_n,                   // 4 番ピン。押しボタン (押すと 0)
+    output reg out_rc,                  // IO69。ΔΣ の 1 ビット。RC へ
+    output reg out_la,                  // IO68。同じビットを Logic へ
+    output     sync                     // IO57。正弦の位相の前半だけ 1
+);
+    reg [3:0]  div;                     // 0〜8 を数え、0 のクロックで 1 歩進める (3 MHz のクロックイネーブル。2-5)
+    wire       ce = (div == 4'd0);
+    reg [23:0] phase;
+    reg [7:0]  sine [0:255];
+    reg [7:0]  x;                       // いまの入力 (0〜255)
+    reg [7:0]  acc;                     // ΔΣ の積分器 (足し残し)
+    wire [8:0] sum = {1'b0, acc} + {1'b0, x};
+
+    initial $readmemh("sine256.hex", sine);
+
+    always @(posedge clk)
+        if (!rst_n) begin
+            div <= 4'd0; phase <= 24'd0; x <= 8'd128; acc <= 8'd0;
+            out_rc <= 1'b0; out_la <= 1'b0;
+        end else begin
+            div <= (div == 4'd8) ? 4'd0 : div + 4'd1;
+            if (ce) begin
+                phase  <= phase + FTW;
+                x      <= sine[phase[23:16]];   // 上位 8 ビットで表を引く
+                acc    <= sum[7:0];             // 256 を超えた分を出し、残りを持ち越す
+                out_rc <= sum[8];               // 超えたら 1
+                out_la <= sum[8];
+            end
+        end
+
+    assign sync = ~phase[23];
+endmodule
+```
+
+- ΔΣ の本体は `sum` の 1 行と、`acc <= sum[7:0]`・`out_rc <= sum[8]` の 2 行だけである
+- 表 `sine256.hex` (`sim/09-delta-sigma-sine.hex`) は floor(127.5 + 127.5 × sin(2π i ÷ 256) + 0.5) の 256 語。10-8 の 16 語の表と同じ式で、語を増やした
+- 同じビットを `out_rc` と `out_la` の 2 本のピンに出した。RC に出すピン (IO69) と Logic で読むピン (IO68) を分けると、ブレッドボードで 1 つの穴に 2 本を挿さずに済む
+- ピンに出すのはフリップフロップの出力だけ (8-13)。`out_rc` と `out_la` は同じ値の別々の FF で、合成でまとめられることがある
+
+制約ファイル (`sim/09-delta-sigma.cst`) は、8-13 と同じクロック・リセットに、`out_rc` を 69 番、`out_la` を 68 番、`sync` を 57 番 (どれも 3.3 V の列) に割り当てた。
+
+## 動かす (シミュレーション)
+
+テストベンチ (`sim/09-delta-sigma-tb.v`) は 27 MHz で 5 400 000 クロック (0.2 秒) を回し、3 MHz の刻みごとの `out_rc` を `ds_bits.txt` に 1 行 1 ビットで書く。
+最初の 600 µs (マイクロ秒) は `out_la` が変わったクロックの番号も出す。
+
+```bash
+verilator --lint-only -Wall dsdac.v
+verilator --binary --timing --top-module tb_ds dsdac.v tb_ds.v
+./obj_dir/Vtb_ds
+python3 ds_rc_fft.py ds_bits.txt        # RC (10 kΩ・10 nF) に通して FFT (後半の 0.1 秒)
+```
+
+lint は警告 0 件 (Verilator 5.042)。テストベンチは次を出した。
+
+```text
+600000 ビットのうち 1 は 298838 (平均 0.4981、3.3 V なら 1.6436 V)
+```
+
+表の平均は 127.5 ÷ 256 = 0.4980 で、1 の割合と合う。Python (`ds_rc_fft.py`、`sim/09-delta-sigma-fft.py`) は、ビットを 0 V・3.3 V にして
+RC の 1 次の応答 (刻みごとに e<sup>−Δt/RC</sup> で近づく) に通し、落ち着いた後半の 300 000 点を Hann の窓で FFT する。出したのは次の値である。
+
+```text
+fo 999.93 Hz amp 1.3916 Vp = 12.87 dBm, mean 1.6437 V
+ h2 0.0636 mV -86.8 dBc -73.9 dBm
+ h3 0.5510 mV -68.0 dBc -55.2 dBm
+ h4 0.0382 mV -91.2 dBc -78.4 dBm
+ h5 0.1828 mV -77.6 dBc -64.8 dBm
+ other max 0-20000: 8290 Hz -77.7 dBc -64.8 dBm
+ other max 20000-100000: 43290 Hz -79.1 dBc -66.2 dBm
+ other max 100000-1.5e+06: 218280 Hz -82.2 dBc -69.3 dBm
+ fit amp 1.3917 V, resid rms 3.20 mV, resid pp 14.1 mV, SNR 49.8 dB
+```
+
+- 1 kHz の振幅は 1.3916 V<sub>p</sub>。表の振幅 3.3 V × 127.5 ÷ 256 = 1.6436 V に RC の 0.847 倍を掛けた 1.392 V と合う
+- 正弦に合わせた残り (雑音とひずみ) は 3.20 mV<sub>rms</sub> で、SN 比は 49.8 dB。8 ビットの量子化の理論値 (6.02 × 8 + 1.76 = 49.9 dB) とほぼ同じで、**表の 8 ビットの粗さで決まっている**
+- 高調波は 3 次が最大で −68 dBc。ΔΣ の雑音 (8.29 kHz・43.3 kHz に立つ細い線を含む) はどれも −77 dBc より下
+
+## 回路図
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図2 IO69 の 1 ビットを R1 と C1 で均して AD3 の 1+ へ
+parts:
+  U1: tang-nano-9k 3,6 mirror
+  G0: ground 1.5,9.5
+  R1: resistor 7,9.75 9,9.75 10k
+  C1: capacitor 10,9.75 10,11 10n
+  G1: ground 10,11
+  AD:
+    type: device
+    at: 13,9
+    label: AD3
+    pins: [DIO1, DIO0, 1+, 1-, GND]
+  G2: ground 12,11
+wires:
+  - U1.IO57 -- AD.DIO1
+  - U1.IO68 -- AD.DIO0
+  - U1.IO69 -- 5.5,9 -- 5.5,9.75 -- 7,9.75
+  - 9,9.75 -- 10,9.75
+  - 10,9.75 -- 11,9.75 -- 11,9 -- AD.1+
+  - AD.1- -- 12,9.25
+  - AD.GND -- 12,9.5
+  - 12,9.25 -- 12,9.5 -- 12,11
+  - U1.GND -| 1.5,9.5
+```
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/09-delta-sigma.svg)
+
+- R<sub>1</sub> と C<sub>1</sub> の 1 次の低域通過。AD3 の入力 (1 MΩ ‖ 24 pF、AD3 の仕様) は 10 nF に比べて小さく、ほとんど影響しない
+- `sync` (IO57) は DIO1 へ。図に無いピン: 27 MHz のクロック (52 番) と押しボタン (4 番) はボードの上で FPGA につながっている
+- ピンから流れる電流は最大でも 3.3 V ÷ 10 kΩ = 0.33 mA
+
+## 部品
+
+| 部品 | 値・型番 | 数 | 役 |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| R1 | 10 kΩ (E24)、1/4 W | 1 | RC の R |
+| C1 | 10 nF (103、E12)、積層セラミックかフィルム | 1 | RC の C |
+| — | ブレッドボード (full、63 列) | 1 | |
+| — | ジャンパ線 | 約 9 本 | |
+| AD | Analog Discovery 3 | 1 | Scope の 1 で RC の出力、Logic の DIO0 でビット列、DIO1 で `sync` を見る |
+
+電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。ブレッドボードに電源は配らない。
+
+## 実体配線図
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図3 R1 と C1 を 28〜31 列に。1+ は 28 列の節を溝の上へ渡して取る
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  R1: resistor j24 j28 10k
+  C1: capacitor i28 i31 10n
+  SC:
+    type: device
+    at: top
+    label: AD3 Scope
+    pins: [1+, 1-]
+  LA:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [GND, DIO1, DIO0]
+wires:
+  - a23 -- -t23 black
+  - -t35 -- -b35 black
+  - j31 -- -b31 black
+  - f28 -- e28 green
+  - SC.1+ -- a28 green
+  - SC.1- -- -t30 black
+  - LA.GND -- -b20 black
+  - LA.DIO1 -- j22 pink
+  - LA.DIO0 -- j23 yellow
+notes:
+  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/09-delta-sigma.svg)
+
+- Tang Nano 9K は 8-3 と同じ置き方 (`@ b1`)。22・23・24 番ピン (IO57・IO68・IO69) が j22・j23・j24 に出る
+- R<sub>1</sub> は j24 から j28 へ。28 列の下の組が RC の節で、C<sub>1</sub> を i28 から i31 へ挿し、31 列を下の − レールへ落とす
+- AD3 の Scope の線は板の上から挿すので (breadboard-wiring の #26)、28 列の節を緑の短い線 (f28 → e28) で溝の上の組へ渡し、a28 から 1+ を取る
+- Logic の線は板の下から j22・j23 へ。上下の − レールは 35 列の黒い線でつないだ
+- 線の色: 黒は GND だけ。赤は使わない (+ の電源が無い)。信号は 3 MHz 以下で、ブレッドボードの範囲に収まる
+
+## 計器の設定
+
+| 計器 | 設定 |
+| --- | --- |
+| Logic | DIO0 (ビット列)・DIO1 (`sync`) を Enable。6 µs/div、20 MS/s (1 ビット 333 ns に約 7 標本) |
+| Scope | CH1 を DC 結合、500 mV/div、オフセット −1.64 V。時間軸 200 µs/div |
+| Spectrum | CH1。0〜20 kHz、8 192 点、窓は Flat Top、縦軸 dBm |
+
+## Logic に見えるはずの画面
+
+テストベンチがクロックの番号で出した変わり目を、1 クロック = 1/27 µs で時刻に直して描いた (測った値ではない)。t = 0 はリセットを解いた立ち上がり。
+
+```logic
+# ロジックアナライザの画面 (tommie-fence の logic フェンス)
+title: 図4 初めは 1 と 0 が交互で正弦が上るにつれ 1 が多くなる
+device: ad3
+time: 6us/div
+sample: 20MHz
+signals:
+  OUT: dio0 edges 0s=0 0.37us=1 0.704us=0 1.037us=1 1.37us=0 1.704us=1 2.037us=0 2.37us=1 2.704us=0 3.037us=1 3.37us=0 3.704us=1 4.037us=0 4.37us=1 4.704us=0 5.037us=1 5.37us=0 5.704us=1 6.037us=0 6.37us=1 6.704us=0 7.037us=1 7.37us=0 7.704us=1 8.037us=0 8.37us=1 8.704us=0 9.037us=1 9.37us=0 9.704us=1 10.037us=0 10.37us=1 10.704us=0 11.037us=1 11.37us=0 11.704us=1 12.037us=0 12.37us=1 12.704us=0 13.037us=1 13.704us=0 14.037us=1 14.37us=0 14.704us=1 15.037us=0 15.37us=1 15.704us=0 16.037us=1 16.37us=0 16.704us=1 17.037us=0 17.37us=1 18.037us=0 18.37us=1 18.704us=0 19.037us=1 19.37us=0 19.704us=1 20.037us=0 20.37us=1 21.037us=0 21.37us=1 21.704us=0 22.037us=1 22.37us=0 22.704us=1 23.037us=0 23.37us=1 24.037us=0 24.37us=1 24.704us=0 25.037us=1 25.37us=0 25.704us=1 26.37us=0 26.704us=1 27.037us=0 27.37us=1 27.704us=0 28.037us=1 28.704us=0 29.037us=1 29.37us=0 29.704us=1 30.037us=0 30.37us=1 31.037us=0 31.37us=1 31.704us=0 32.037us=1 32.704us=0 33.037us=1 33.37us=0 33.704us=1 34.37us=0 34.704us=1 35.037us=0 35.37us=1 36.037us=0 36.37us=1 36.704us=0 37.037us=1 37.704us=0 38.037us=1 38.37us=0 38.704us=1 39.37us=0 39.704us=1 40.037us=0 40.37us=1 41.037us=0 41.37us=1 42.037us=0 42.37us=1 42.704us=0 43.037us=1 43.704us=0 44.037us=1 44.704us=0 45.037us=1 45.37us=0 45.704us=1 46.37us=0 46.704us=1 47.37us=0 47.704us=1 48.37us=0 48.704us=1 49.037us=0 49.37us=1 50.037us=0 50.37us=1 51.037us=0 51.37us=1 52.037us=0 52.37us=1 53.037us=0 53.37us=1 54.037us=0 54.37us=1 55.037us=0 55.37us=1 55.704us=0 56.037us=1 56.704us=0 57.037us=1 57.704us=0 58.037us=1 58.704us=0 59.037us=1 59.704us=0
+  SYNC: dio1 high
+cursors: [0.37us, 30.37us]
+```
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/09-delta-sigma.svg)
+
+| 時刻 | 入力 x (表の値) | 1 の割合 (60 ビット) | x ÷ 256 |
+| --- | --- | --- | --- |
+| 0〜20 µs | 128〜143 | 0.517 | 0.50〜0.56 |
+| 20〜40 µs | 143〜158 | 0.583 | 0.56〜0.62 |
+| 40〜60 µs | 158〜173 | 0.633 | 0.62〜0.68 |
+
+1 の割合は `ds_bits.txt` の 60 ビットずつの平均、x は表と位相から出した値。窓の幅の中で x が変わるので、割合は範囲の中ほどになる。
+カーソル X1 = 0.37 µs は最初の 1 の頭 (リセットを解いてから 10 クロック目)、X2 = 30.37 µs はそこから 90 刻み後で、どちらも 1。窓の 60 µs の中で、OUT は 75 回立ち上がる (1 の続きが 75 回始まる)。
+
+## Spectrum に見えるはずの画面
+
+Python の FFT で出た線を、大きい順に 4 本選んで描いた (計算値)。直流 (1.64 V) と、細かな雑音の床は描いていない。
+
+```spectrum
+# スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
+title: 図5 1 kHz の線が立ち 3 kHz の高調波は約 68 dB 下
+device: ad3
+sweep: 0-20kHz
+samples: 8192
+window: flattop
+unit: dBm
+signal:
+  - sine 999.93Hz 1.3916V
+  - sine 2999.8Hz 0.551mV
+  - sine 4999.6Hz 0.183mV
+  - sine 8290Hz -64.8dBm
+markers: [1kHz, 3kHz, 5kHz, 8.29kHz]
+```
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/spectrum/09-delta-sigma.svg)
+
+## 見るべき値
+
+シミュレーションと計算の値。実機で測っていない。
+
+| 項目 | 見るべき値 | どこで得たか | 測った値 |
+| --- | --- | --- | --- |
+| RC の出力の平均 | 1.644 V | シミュレーション (1 の割合 0.4981 × 3.3 V) | 測って書く |
+| 1 kHz の振幅 | 1.392 V<sub>p</sub> (12.87 dBm) | シミュレーション + RC の計算 | 測って書く |
+| 3 次の高調波 | −68.0 dBc (−55.2 dBm) | 同上 | 測って書く |
+| 5 次の高調波 | −77.6 dBc (−64.8 dBm) | 同上 | 測って書く |
+| ほかの最大の線 (20 kHz まで) | 8.29 kHz に −77.7 dBc | 同上 | 測って書く |
+| 残りの振れ (正弦を引いた残り) | 3.20 mV<sub>rms</sub>・14.1 mVpp (SN 比 49.8 dB) | 同上 | 測って書く (Scope で見るなら 2 mV/div まで拡大) |
+| ビットの刻み | 333 ns (3 MHz) | シミュレーション | 測って書く |
+
+- 実機では、ピンの H が 3.3 V ちょうどではないこと、H と L で出力抵抗が違うこと、電源の雑音で、平均と高調波が上の値からずれる (どれだけかは測って書く)
+- AD3 のスペクトルの床は、上の 8.29 kHz の線より高いかもしれない。見えなければ「床より下」と書く
+
+## 合成・配置配線
+
+8-4 と同じ 3 手を通した (書き込みは未実行)。
+
+| 見る所 | yosys 0.33 | yosys 0.70+16 |
+| --- | --- | --- |
+| nextpnr の LUT4・ALU・DFF | 245・38・42 | 159・38・42 |
+| BSRAM・乗算器 (DSP) | 0 / 26・0 | 0 / 26・0 |
+| nextpnr の最高の周波数の見積り | 210.70 MHz (27 MHz で PASS) | 229.78 MHz (27 MHz で PASS) |
+
+- 256 語の表は、ブロック RAM ではなく LUT になった (読み出しの番地を足し算の後の `phase` で直に引いているため。8-24)。ブロック RAM に入れる書き方は 12-5
+- `gowin_pack` はエラー無しで `.fs` を書いた
+
+## シミュレーションでの確かめ
+
+Verilator 5.042・Python 3 (NumPy)・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+`sim/09-delta-sigma.v` (`dsdac`)・`sim/09-delta-sigma-tb.v` (`tb_ds`)・`sim/09-delta-sigma-sine.hex`・`sim/09-delta-sigma.cst`・`sim/09-delta-sigma-fft.py` を走らせた。
+
+| 項目 | 本文の数字 | 実行結果 | 判定 |
+| --- | --- | --- | --- |
+| lint (`-Wall`) | 警告 0 件 | 0 件 | 合った |
+| 1 の割合 | 0.4981 (600 000 ビット中 298 838) | 同じ | 合った |
+| RC の後の振幅・高調波・SN 比 | 上の表 | `sim/09-delta-sigma-fft.py` の出力と同じ | 合った |
+| 図4の変わり目 | 0.37 µs から 333 ns 刻み | テストベンチのクロックの番号 (10・19・28 …) ÷ 27 と同じ | 合った |
+| 60 ビットごとの 1 の割合 | 0.517・0.583・0.633 | 同じ | 合った |
+| 合成・配置配線 | 上の表 | 同じ | 合った |
+
+RC は理想の 1 次のモデルで、部品の誤差・AD3 の入力の容量・ピンの出力抵抗は入れていない。nextpnr の `Max frequency` は 1 回の実行の値で、`--seed` は振っていない。
+実機は無いので、実機で出る数は確かめていない。
+
+## 出典
+
+自作。1 次の ΔΣ を「積分器の桁あふれを出す」形で書くのは、FPGA でよく使われる 1 ビット DAC の作り方である。
+AD3 の入力 (1 MΩ ‖ 24 pF) は 12-5 と同じ値。クロックとリセットのピンは Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の制約ファイル。
+
+参考: [ΔΣ変調 (Wikipedia)](https://ja.wikipedia.org/wiki/ΔΣ変調)、[Delta-sigma modulation (Wikipedia)](https://en.wikipedia.org/wiki/Delta-sigma_modulation)
