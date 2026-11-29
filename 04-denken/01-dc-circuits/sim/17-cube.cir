@@ -1,0 +1,48 @@
+* 1-17 立方体の抵抗 12 本 (各 1.2k)。頂点 A B C D (外の四角) と E F G H (内の四角)。A-E・B-F・C-G・D-H が奥行きの辺
+* X1: 体対角線 A-G に 5 V。X2: 面対角線 A-C に 5 V。X3: 辺 A-B に 5 V。電源は理想
+.subckt cube A B C D E F G H
+R1 A B 1.2k
+R2 B C 1.2k
+R3 D C 1.2k
+R4 A D 1.2k
+R5 E F 1.2k
+R6 F G 1.2k
+R7 H G 1.2k
+R8 E H 1.2k
+R9 A E 1.2k
+R10 B F 1.2k
+R11 C G 1.2k
+R12 D H 1.2k
+.ends
+V1 a1 0 5
+X1 a1 b1 c1 d1 e1 f1 0 h1 cube
+V2 a2 0 5
+X2 a2 b2 0 d2 e2 f2 g2 h2 cube
+V3 a3 0 5
+X3 a3 0 c3 d3 e3 f3 g3 h3 cube
+.tran 0 1m 0 10u
+.meas tran i1 AVG -I(V1)
+.meas tran r1 PARAM 5/i1
+.meas tran vb1 AVG V(b1)
+.meas tran vc1 AVG V(c1)
+.meas tran vh1 AVG V(h1)
+.meas tran i2 AVG -I(V2)
+.meas tran r2 PARAM 5/i2
+.meas tran vb2 AVG V(b2)
+.meas tran vd2 AVG V(d2)
+.meas tran ve2 AVG V(e2)
+.meas tran vg2 AVG V(g2)
+.meas tran i3 AVG -I(V3)
+.meas tran r3 PARAM 5/i3
+.meas tran vd3 AVG V(d3)
+.meas tran ve3 AVG V(e3)
+.meas tran vh3 AVG V(h3)
+.meas tran vc3 AVG V(c3)
+.meas tran vf3 AVG V(f3)
+.meas tran vg3 AVG V(g3)
+.meas tran vf2 AVG V(f2)
+.meas tran vh2 AVG V(h2)
+.meas tran vf1 AVG V(f1)
+.meas tran vd1 AVG V(d1)
+.meas tran ve1 AVG V(e1)
+.end

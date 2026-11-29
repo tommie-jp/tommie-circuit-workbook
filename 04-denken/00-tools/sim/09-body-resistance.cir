@@ -1,0 +1,13 @@
+* 0-9 人体の抵抗を 3 V で測る: AD3 の V+ = 3 V -> 電極 A -> 人体 RB -> 電極 B -> RS 10k -> GND
+* RB は 1 Meg (乾いた指)・100k (水で濡らした指)・20k (塩水で濡らした指)・0 (電極どうしが触れた) の目安 (仮定。実測ではない)
+* RS の両端を測る Scope の入力 (1 Meg) を RS に並列に入れた
+.param rb=1Meg
+V1 e 0 3
+RB e b {rb}
+RS b 0 10k
+RSC b 0 1Meg
+.tran 0 1m 0 10u
+.meas tran vrs AVG V(b)
+.meas tran ib AVG I(RB)
+.meas tran rcalc PARAM 3/(vrs/10k)-10k
+.end

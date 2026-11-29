@@ -1,0 +1,17 @@
+* 1-18 非線形抵抗の動作点: 5 V (USB の電源)・直列の抵抗 R・電球
+* 電球は回路の本 01-circuits/01-basics/sim/16-lamp.cir と同じ「定格 5 V・40 mA、冷えたとき 12 ohm」の仮定のモデル (実測ではない):
+*   抵抗 = 12 ohm x (T / 300 K)^1.2、放射で逃げる電力 k (T^4 - 300^4)、熱容量 cth (熱の時定数 約 20 ms)
+* t = 1 ms に 5 V を入れ、1 s 後の電球の電圧と電流を読む。r を替えて動作点を取る
+.param r=68 k=1.0e-14 cth=7.6u
+V1 vs 0 PULSE(0 5 1m 1u 1u 10 20)
+R1 vs a {r}
+B1 a 0 I=V(a)/(12*pow(max(V(t),300)/300,1.2))
+BTH 0 t I=V(a)*V(a)/(12*pow(max(V(t),300)/300,1.2))-k*(pow(V(t),4)-8.1e9)
+CTH t 0 {cth}
+RTH t 0 1G
+.ic V(t)=300
+.tran 0 1 0 20u
+.meas tran vlamp FIND V(a) AT 0.99
+.meas tran ilamp FIND I(R1) AT 0.99
+.meas tran ipk MAX I(R1) FROM 0 TO 0.2
+.end

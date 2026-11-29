@@ -1,0 +1,24 @@
+* 1-15 ジュールの法則: USB 5 V -> RS (33 ohm、S1 で短絡) -> RH (33 ohm、5 W のセメント抵抗)
+* RH の熱を電気の回路に置き換えた (仮定): 熱抵抗 50 K/W (= 50 ohm)、熱容量 3 J/K (= 3 F)、時定数 150 s。
+*   B 電源の電流 = RH の電力 (W)、ノード dt の電圧 = 周りとの温度差 (K)。周りは 25 °C
+* サーミスタは 10 kohm・B = 3435 (103AT の値)、10 kohm と分圧して AD3 の V+ 5 V から。電源は理想
+.param rs=33
+V1 vs 0 5
+RS vs h {rs}
+RH h 0 33
+BP 0 dt I=V(h)*V(h)/33
+RTH dt 0 50
+CTH dt 0 3
+V2 v5 0 5
+RF v5 nt 10k
+BT nt 0 I=V(nt)/(10k*exp(3435*(1/(V(dt)+298.15)-1/298.15)))
+.ic V(dt)=0
+.tran 0 1200 0 0.5
+.meas tran ih FIND I(RH) AT 1199
+.meas tran ph FIND V(h)*I(RH) AT 1199
+.meas tran dt150 FIND V(dt) AT 150
+.meas tran dt600 FIND V(dt) AT 600
+.meas tran dtend FIND V(dt) AT 1199
+.meas tran vt0 FIND V(nt) AT 0.1
+.meas tran vtend FIND V(nt) AT 1199
+.end

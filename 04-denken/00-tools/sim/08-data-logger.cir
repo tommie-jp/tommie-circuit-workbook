@@ -1,0 +1,20 @@
+* 0-8 データロガー: 単 3 アルカリ 3 本 (1-7 の仮定で 1 本 E = 1.58 V・r = 0.2 ohm、3 本で 4.74 V・0.6 ohm) -> RL 22 ohm (5 W のセメント抵抗)
+* RL の熱は電気のモデル (仮定): 熱抵抗 50 K/W (50 ohm)、熱容量 3 J/K (3 F)、時定数 150 s。周りは 25 °C
+* LM35 の出力 = 10 mV/°C × (25 + 温度上昇)。電池の放電 (化学反応で E が下がること) はモデルに入れていない
+V1 e 0 4.74
+RI e b 0.6
+RL b 0 22
+BP 0 dt I=V(b)*V(b)/22
+RTH dt 0 50
+CTH dt 0 3
+BL lm 0 V=0.01*(25+V(dt))
+.ic V(dt)=0
+.tran 0 1800 0 1
+.meas tran ib FIND I(RL) AT 1
+.meas tran vb FIND V(b) AT 1
+.meas tran pl FIND V(b)*I(RL) AT 1
+.meas tran lm0 FIND V(lm) AT 0.01
+.meas tran lm150 FIND V(lm) AT 150
+.meas tran lm600 FIND V(lm) AT 600
+.meas tran lmend FIND V(lm) AT 1799
+.end

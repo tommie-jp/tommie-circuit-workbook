@@ -1,0 +1,16 @@
+* 1-11 ミルマンの定理: E1 = 5 V / R1 1k、E2 = 3 V / R2 1k、E3 = -5 V / R3 2k、負荷 R4 2k (外すと 1G)。電源は理想
+.param r4=2k
+V1 e1 0 5
+R1 e1 p 1k
+V2 e2 0 3
+R2 e2 p 1k
+V3 e3 0 -5
+R3 p e3 2k
+R4 p 0 {r4}
+.tran 0 1m 0 10u
+.meas tran vp AVG V(p)
+.meas tran i1 AVG I(R1)
+.meas tran i2 AVG I(R2)
+.meas tran i3 AVG I(R3)
+.meas tran i4 AVG I(R4)
+.end

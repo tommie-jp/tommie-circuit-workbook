@@ -1,0 +1,29 @@
+* 1-12 ノートンの定理: (A) 1-5 の回路 (5 V・R1 1.5k・R2 3k、端子 X-GND) と
+* (B) ノートンの等価回路 (OP アンプ + 2SC1815 の定電流 3.33 mA と RN 1k の並列、端子 P (+5 V) - N)
+* に同じ負荷 RL をつなぐ。RL = 1G は開放、1m は短絡。
+* OP アンプは理想に近いモデル (利得 10^5、出力は 0〜3.5 V で飽和 = LM358 の 5 V 単電源の目安、仮定)。
+* Q1 = 2SC1815 の代用モデル (0-4 の Q1815、仮定)。実測ではない
+.model Q1815 NPN (IS=2e-14 BF=250 NF=1 VAF=100 IKF=0.15 RB=30 RE=1 RC=5 CJE=8p CJC=2p TF=2n TR=50n)
+.param rl=1k
+V1 vcc 0 5
+* (A) テブナンの形の元の回路
+R1 vcc x 1.5k
+R2 x 0 3k
+RLA x 0 {rl}
+* (B) ノートンの等価回路
+Ra vcc s 3.9k
+Rb s 0 1.1k
+Bop o 0 V=limit(1e5*(V(s)-V(e)),0,3.5)
+Rbo o b 1k
+Q1 n b e Q1815
+RE e 0 330
+RN vcc n 1k
+RLB vcc n {rl}
+.tran 0 1m 0 10u
+.meas tran va AVG V(x)
+.meas tran ia AVG I(RLA)
+.meas tran vb AVG V(vcc,n)
+.meas tran ib AVG I(RLB)
+.meas tran ic AVG Ic(Q1)
+.meas tran vce AVG V(n,e)
+.end
