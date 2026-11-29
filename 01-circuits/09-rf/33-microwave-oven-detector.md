@@ -26,6 +26,52 @@ board: [CB, PF]
 > **検知器を電子レンジの中に入れない** (金属で火花が出る)。扉を開けたまま動かす細工もしない。使うのは扉の外側だけ。
 > これは「動いているか」を知らせる工作で、**漏れの量を測る計器ではない**。LED が点く・点かないで安全を判断しない。
 
+## 全体の構成
+
+電子レンジから LED までの信号の流れ。枠が 2 枚の基板で、下の数字はその所の信号の周波数と大きさの目安。
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam rectangle {
+  RoundCorner 6
+}
+
+rectangle "電子レンジ\nマグネトロン 2.45 GHz\n電源の半周期だけ発振\n(50 / 60 Hz で断続)" as OVEN #FFF8E1
+
+package "検波器の小片 (図3、銅張り基板)" {
+  rectangle "ダイポール\nアンテナ\n腕 28mm × 2" as ANT
+  rectangle "検波\n1SS154\n(バイアス 2.4 µA)" as DET
+}
+
+package "低周波部 (図4、ユニバーサル基板)" {
+  rectangle "交流増幅\nMCP6002 の 1 回路目\n約 800 倍・27〜307 Hz" as AMP
+  rectangle "ピークホールド\n1N4148・1 µF\n(約 0.8 秒)" as HOLD
+  rectangle "コンパレータ\nMCP6002 の 2 回路目\nVR1・ヒステリシス" as CMP
+  rectangle "LED" as LED #FFF8E1
+}
+
+rectangle "試験の信号\nAD3 の W1\n50 Hz 方形波を 1/1000" as TEST
+rectangle "電池 3 V\n(単 3 × 2)" as BAT
+
+OVEN ..> ANT : 扉の縁から漏れる電波\n(空間、10〜40cm)
+ANT --> DET : 2.45 GHz
+DET --> AMP : IN・RTN (より線)\n50 / 60 Hz、1 mV 未満
+AMP --> HOLD : 50 / 60 Hz\n0.1〜1 V
+HOLD --> CMP : 直流\n(HOLD)
+CMP --> LED : H で点灯
+TEST ..> DET : 机の上の試験\n(RTN に直列)
+BAT --> AMP : 電源 3 V
+@enduml
+```
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/plantuml/33-microwave-oven-detector.svg)
+
+- 2.45 GHz が通るのはアンテナと検波までで、その先は 50 / 60 Hz と直流だけ。基板を 2 枚に分ける境目もここ
+- 点線は基板の外から来るもの: 電子レンジの電波 (空間を伝わる) と、電子レンジの代わりに入れる試験の信号 (AD3)
+
 ## 回路図
 
 ```circuit
