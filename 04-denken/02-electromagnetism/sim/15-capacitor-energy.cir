@@ -1,0 +1,28 @@
+* 2-15 コンデンサの放電で LED を光らせる。5 V に充電した C (4700 µF と 2200 µF) を、赤の LED と R2 = 1 kΩ の直列で放電する。
+* LED は教科書のほかの題と同じ DLED (赤、2 mA で 1.9 V 前後。仮定のモデル)。C の漏れと ESR は無視。
+* 充電: 5 V から R1 = 220 Ω で 0 V から充電する回路も並べる (R1 で消える熱を見る)。
+.model DLED D(IS=3e-20 N=1.9 RS=5)
+C1 c1 0 4700u
+D1 c1 k1 DLED
+R2a k1 0 1k
+C2 c2 0 2200u
+D2 c2 k2 DLED
+R2b k2 0 1k
+V5 v5 0 5
+R1 v5 c3 220
+C3 c3 0 4700u
+.ic V(c1)=5 V(c2)=5 V(c3)=0
+.tran 0 60 0 5m
+.meas tran i0 FIND I(R2a) AT=1m
+.meas tran t1m WHEN I(R2a)=1m FALL=1
+.meas tran t100u WHEN I(R2a)=100u FALL=1
+.meas tran t1m_b WHEN I(R2b)=1m FALL=1
+.meas tran t100u_b WHEN I(R2b)=100u FALL=1
+.meas tran vc_end FIND V(c1) AT=60
+.meas tran vc_100u FIND V(c1) WHEN I(R2a)=100u FALL=1
+.meas tran e_led INTEG V(c1,k1)*I(R2a) FROM=0 TO=60
+.meas tran e_r2 INTEG V(k1)*I(R2a) FROM=0 TO=60
+.meas tran e_r1 INTEG V(v5,c3)*I(R1) FROM=0 TO=10
+.meas tran vc3 FIND V(c3) AT=10
+.meas tran e_led_100u INTEG V(c1,k1)*I(R2a) FROM=0 TO=t100u
+.end

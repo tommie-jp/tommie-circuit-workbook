@@ -1,0 +1,27 @@
+* 2-12 ヒステリシス: 0-4 のバッファの出力を理想の電圧源 (500 Hz、振幅 2.5 V) とした。
+* 鉄心は FT-50-43 相当 (Le = 29.5 mm、Ae = 12.9 mm²)。磁化は LTspice の Chan モデルで、
+* Hc = 28.6 A/m・Br = 0.22 T・Bs = 0.35 T (Fair-Rite 43 材の表の値を当てた仮定)。
+* Chan モデルは結合 (K) を書けないので、二次 (100 回) の電圧は一次の電圧の 100/100 を E 源で作る (巻線抵抗と漏れは無視)。
+V1 a 0 SIN(0 2.5 500)
+L1 a n Hc=28.6 Bs=0.35 Br=0.22 A=1.29e-5 Lm=0.0295 Lg=0 N=100
+Rs n 0 47
+E2 s 0 a n 1
+Ri s c 10k
+Ci c 0 1u
+* 比べるための真の B (T) と H (A/m)
+Bb bb 0 V=idt(V(a,n))/(100*1.29e-5)
+Bh hh 0 V=100*V(n)/47/0.0295
+.tran 0 40m 0 0.5u
+.meas tran vrpk MAX V(n) FROM=30m TO=40m
+.meas tran ipk MAX I(Rs) FROM=30m TO=40m
+.meas tran vcpk MAX V(c) FROM=30m TO=40m
+.meas tran hpk MAX V(hh) FROM=30m TO=40m
+.meas tran bpk MAX V(bb) FROM=30m TO=40m
+.meas tran br FIND V(bb) WHEN V(n)=0 FALL=16
+.meas tran vcbr FIND V(c) WHEN V(n)=0 FALL=16
+.meas tran hc FIND V(hh) WHEN V(bb)=0 FALL=16
+.meas tran vrhc FIND V(n) WHEN V(c)=0 FALL=16
+.meas tran irms RMS I(V1) FROM=30m TO=40m
+* 鉄心で消える電力 (Chan モデルのヒステリシス損)
+.meas tran ploss AVG V(a,n)*I(Rs) FROM=30m TO=40m
+.end

@@ -1,0 +1,25 @@
+* 2-16 比誘電率: 15 cm 角の極板・間隔 2 mm (空気で 99.6 pF)。W1 = 振幅 2 V、100 kHz、Rref = 1 kΩ で電流を読む。
+* 紙の束は εr = 2.0、アクリル板は εr = 3.0 とした (目安の仮定)。AD3 の CH2 の入力 (1 MΩ ∥ 24 pF) も入れる。
+V1 a1 0 AC 2
+Cx1 a1 b1 99.6p
+R1 b1 0 1k
+Ci1 b1 0 24p
+Ri1 b1 0 1Meg
+V2 a2 0 AC 2
+Cx2 a2 b2 199.2p
+R2 b2 0 1k
+Ci2 b2 0 24p
+Ri2 b2 0 1Meg
+V3 a3 0 AC 2
+Cx3 a3 b3 298.8p
+R3 b3 0 1k
+Ci3 b3 0 24p
+Ri3 b3 0 1Meg
+.ac list 100k
+.meas ac v_air FIND mag(V(b1)) AT 100k
+.meas ac p_air FIND ph(V(b1)) AT 100k
+.meas ac v_paper FIND mag(V(b2)) AT 100k
+.meas ac p_paper FIND ph(V(b2)) AT 100k
+.meas ac v_acryl FIND mag(V(b3)) AT 100k
+.meas ac p_acryl FIND ph(V(b3)) AT 100k
+.end

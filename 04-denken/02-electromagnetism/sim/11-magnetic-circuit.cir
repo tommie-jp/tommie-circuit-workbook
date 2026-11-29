@@ -1,0 +1,25 @@
+* 2-11 磁気回路を電気回路に置き換えた等価回路 (起磁力 NI を電圧、磁気抵抗 Rm を抵抗、磁束 Φ を電流とみなす)
+* NI = 100 回 × 0.2387 A = 23.87 A。鉄心は l = 67.5 mm・S = 2.55e-4 m²・µr = 1000 (仮定) で Rm = 2.108e5 A/Wb
+* すき間 1 か所 g の Rm = g / (µ0 S)。すき間は 2 か所 (g = 2・4・6 mm を 3 つの回路で同時に)
+Vf1 a1 0 23.87
+Ri1 a1 b1 210784
+Rg1a b1 c1 6.2414e6
+Rg1b c1 0 6.2414e6
+Vf2 a2 0 23.87
+Ri2 a2 b2 210784
+Rg2a b2 c2 12.4827e6
+Rg2b c2 0 12.4827e6
+Vf3 a3 0 23.87
+Ri3 a3 b3 210784
+Rg3a b3 c3 18.7241e6
+Rg3b c3 0 18.7241e6
+* B (mT) = Φ / S を電圧で出す
+B1 m1 0 V=-I(Vf1)/2.55e-4*1000
+B2 m2 0 V=-I(Vf2)/2.55e-4*1000
+B3 m3 0 V=-I(Vf3)/2.55e-4*1000
+.tran 0 1m 0 0.1m
+.meas tran b_2mm FIND V(m1) AT=0.5m
+.meas tran b_4mm FIND V(m2) AT=0.5m
+.meas tran b_6mm FIND V(m3) AT=0.5m
+.meas tran fe_2mm FIND V(a1,b1)/V(a1) AT=0.5m
+.end

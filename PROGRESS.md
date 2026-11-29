@@ -17,10 +17,10 @@
 | [回路の教科書](01-circuits/README.md) | 233 | 228 | 0 | 0 | 0 | 必須の実測 50・入門の確認 65・中級の執筆 5 |
 | [Analog Discovery の教科書](02-analog-discovery/README.md) | 202 | 202 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
-| [電験三種の教科書](04-denken/README.md) | 184 | 116 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 68 |
+| [電験三種の教科書](04-denken/README.md) | 184 | 124 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 60 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
 | [FPGA の教科書](06-fpga/README.md) | 249 | 174 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 69 |
-| **計** | **1114** | **944** | **0** | **0** | **0** | |
+| **計** | **1114** | **952** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -907,14 +907,14 @@
 | 2-8 | [和動接続と差動接続 — コイルの直列で極性を変える](04-denken/02-electromagnetism/08-series-aiding-opposing.md) | ✓ | [ ] | — | — |
 | 2-9 | [電磁石の吸引力 — 電流と巻数で変わる](04-denken/02-electromagnetism/09-electromagnet-force.md) | ✓ | [ ] | — | — |
 | 2-10 | [ホール効果 — ホール素子で磁束密度を測る](04-denken/02-electromagnetism/10-hall-effect.md) | ✓ | [ ] | — | — |
-| 2-11 | 磁気回路 — 鉄心のすき間で磁束が減る | | | | |
-| 2-12 | ヒステリシス — 鉄心の B-H 曲線を XY 表示で | | | | |
-| 2-13 | うず電流 — 磁石がアルミ管の中をゆっくり落ちる | | | | |
-| 2-14 | 静電誘導と静電遮へい — 誘導電圧が金網で消える | | | | |
-| 2-15 | コンデンサの蓄えるエネルギー — 充電して LED を何秒光らせるか | | | | |
-| 2-16 | 比誘電率 — 同じ電極で空気・紙・プラスチック | | | | |
-| 2-17 | ファラデーの法則 — 磁石を落とす速さと起電力 | | | | |
-| 2-18 | コイルの蓄えるエネルギー — 切った瞬間の逆起電力 | | | | |
+| 2-11 | [磁気回路 — 鉄心のすき間で磁束が減る](04-denken/02-electromagnetism/11-magnetic-circuit.md) | ✓ | [ ] | — | — |
+| 2-12 | [ヒステリシス — 鉄心の B-H 曲線を XY 表示で](04-denken/02-electromagnetism/12-hysteresis-bh-curve.md) | ✓ | [ ] | — | — |
+| 2-13 | [うず電流 — 磁石がアルミ管の中をゆっくり落ちる](04-denken/02-electromagnetism/13-eddy-current-tube.md) | ✓ | [ ] | — | — |
+| 2-14 | [静電誘導と静電遮へい — 誘導電圧が金網で消える](04-denken/02-electromagnetism/14-electrostatic-shielding.md) | ✓ | [ ] | — | — |
+| 2-15 | [コンデンサの蓄えるエネルギー — 充電して LED を何秒光らせるか](04-denken/02-electromagnetism/15-capacitor-energy-led.md) | ✓ | [ ] | — | — |
+| 2-16 | [比誘電率 — 同じ電極で空気・紙・プラスチック](04-denken/02-electromagnetism/16-relative-permittivity.md) | ✓ | [ ] | — | — |
+| 2-17 | [ファラデーの法則 — 磁石を落とす速さと起電力](04-denken/02-electromagnetism/17-faraday-law-drop.md) | ✓ | [ ] | — | — |
+| 2-18 | [コイルの蓄えるエネルギー — 切った瞬間の逆起電力](04-denken/02-electromagnetism/18-inductor-energy-flyback.md) | ✓ | [ ] | — | — |
 
 ### 第 3 章 理論 — 交流回路
 

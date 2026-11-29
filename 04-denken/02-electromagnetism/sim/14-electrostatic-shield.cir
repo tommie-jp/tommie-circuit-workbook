@@ -1,0 +1,31 @@
+* 2-14 静電誘導と静電遮へいの等価回路 (100 kHz、W1 = 振幅 5 V)
+* 極板 10 cm 角・間隔 20 mm で C12 = ε0 A / d = 4.43 pF (縁の分は入れない)。
+* 網を真ん中に入れると、極板と網の間がそれぞれ 8.85 pF。網と大地の間 Cmg = 10 pF、網の目と縁を回る残りの結合 Cl = 0.1 pF は仮定。
+* 受け側の極板と大地の間 C2g = 30 pF (AD3 の入力 24 pF + 線と極板 6 pF の仮定)、AD3 の入力抵抗 1 MΩ。
+* (a) 網なし
+V1 a1 0 AC 5
+C12a a1 b1 4.43p
+C2a b1 0 30p
+Ra b1 0 1Meg
+* (b) 網あり、浮かせる
+V2 a2 0 AC 5
+C1mb a2 m2 8.85p
+Cm2b m2 b2 8.85p
+Cmgb m2 0 10p
+Clb a2 b2 0.1p
+C2b b2 0 30p
+Rb b2 0 1Meg
+* (c) 網あり、GND につなぐ
+V3 a3 0 AC 5
+C1mc a3 0 8.85p
+Cm2c 0 b3 8.85p
+Clc a3 b3 0.1p
+C2c b3 0 30p
+Rc b3 0 1Meg
+.ac list 100k
+.meas ac va FIND mag(V(b1)) AT 100k
+.meas ac pa FIND ph(V(b1)) AT 100k
+.meas ac vb FIND mag(V(b2)) AT 100k
+.meas ac vc FIND mag(V(b3)) AT 100k
+.meas ac i1c FIND mag(I(V3)) AT 100k
+.end

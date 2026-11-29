@@ -1,0 +1,47 @@
+* 2-18 コイルの蓄えるエネルギー: 5 V → L1 (10 mH、巻線 12 Ω。RLB1314-103KL の最大値) → R1 100 Ω → 2SC1815。
+* L1 の両端に 1N4148 と Rd の直列 (Rd = 0・100・330 Ω を 3 つの回路で同時に)。W1 は 50 Hz・0/5 V の方形波、ベースに 1 kΩ。
+* 2SC1815 と 1N4148 は教科書のほかの題と同じ代用のモデル (仮定)。L1 の浮遊容量は入れない。
+.model Q1815 NPN (IS=2e-14 BF=250 NF=1 VAF=100 IKF=0.15 RB=30 RE=1 RC=5 CJE=8p CJC=2p TF=2n TR=50n)
+.model D4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p TT=20n BV=100)
+VCC vcc 0 5
+VW w 0 PULSE(0 5 0 1u 1u 10m 20m)
+* (a) Rd = 0 (ダイオードだけ)
+La vcc xa 10m Rser=12
+Da xa ka D4148
+Rda ka vcc 1m
+R1a xa ca 100
+Qa ca ba 0 Q1815
+RBa w ba 1k
+* (b) Rd = 100 Ω
+Lb vcc xb 10m Rser=12
+Db xb kb D4148
+Rdb kb vcc 100
+R1b xb cb 100
+Qb cb bb 0 Q1815
+RBb w bb 1k
+* (c) Rd = 330 Ω
+Lc vcc xc 10m Rser=12
+Dc xc kc D4148
+Rdc kc vcc 330
+R1c xc cc 100
+Qc cc bc 0 Q1815
+RBc w bc 1k
+.tran 0 40m 0 0.2u
+.meas tran i0 FIND I(Lb) AT=29.9m
+.meas tran vpk_a MAX V(xa) FROM=30m TO=31m
+.meas tran vpk_b MAX V(xb) FROM=30m TO=31m
+.meas tran vpk_c MAX V(xc) FROM=30m TO=31m
+.meas tran von FIND V(xc) AT=29.9m
+.meas tran vrd_c MAX V(kc,vcc) FROM=30m TO=31m
+.meas tran ta WHEN I(La)=0.01535 TD=30m FALL=1
+.meas tran tb WHEN I(Lb)=0.01535 TD=30m FALL=1
+.meas tran tc WHEN I(Lc)=0.01535 TD=30m FALL=1
+.meas tran e_rd_b INTEG I(Rdb)*I(Rdb)*100 FROM=30m TO=39m
+.meas tran e_rd_c INTEG I(Rdc)*I(Rdc)*330 FROM=30m TO=39m
+.meas tran e_d_b INTEG V(xb,kb)*I(Db) FROM=30m TO=39m
+.meas tran e_d_c INTEG V(xc,kc)*I(Dc) FROM=30m TO=39m
+.meas tran e_d_a INTEG V(xa,ka)*I(Da) FROM=30m TO=39m
+.meas tran e_l_b INTEG I(Lb)*I(Lb)*12 FROM=30m TO=39m
+.meas tran e_l_a INTEG I(La)*I(La)*12 FROM=30m TO=39m
+.meas tran e_l_c INTEG I(Lc)*I(Lc)*12 FROM=30m TO=39m
+.end
