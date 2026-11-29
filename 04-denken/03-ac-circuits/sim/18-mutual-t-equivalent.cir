@@ -1,0 +1,40 @@
+* 3-18 相互誘導回路の T 形等価回路: 100 kHz、W1 = 1 V、R1 (Rref) = 150 Ω、R2 (負荷) = 47 Ω
+* a: 2-7 の 2 つのコイル (L1 = L2 = 95.9 µH、k = 0.125 で M = 12.0 µH、巻線抵抗は各 1.55 Ω と仮定)。下の端どうしを GND でつなぐ
+* b: T 形 (L1 − M・L2 − M を 82 µH、M を 12 µH の市販品で。82 µH の直流抵抗は 1.55 Ω と仮定、12 µH は 0 Ω)
+* c・d: a・b の 2 次側を開いた (R2 = 1 GΩ)
+.ac list 100k
+Va sa 0 AC 1
+R1a sa pa 150
+L1a pa 0 95.9u Rser=1.55
+L2a qa 0 95.9u Rser=1.55
+K1a L1a L2a 0.125
+R2a qa 0 47
+Vb sb 0 AC 1
+R1b sb pb 150
+L3b pb tb 82u Rser=1.55
+L5b tb 0 12u Rser=0
+L4b tb qb 82u Rser=1.55
+R2b qb 0 47
+Vc sc 0 AC 1
+R1c sc pc 150
+L1c pc 0 95.9u Rser=1.55
+L2c qc 0 95.9u Rser=1.55
+K1c L1c L2c 0.125
+R2c qc 0 1G
+Vd sd 0 AC 1
+R1d sd pd 150
+L3d pd td 82u Rser=1.55
+L5d td 0 12u Rser=0
+L4d td qd 82u Rser=1.55
+R2d qd 0 1G
+.meas ac vr_a FIND mag(V(sa,pa)) AT 100k
+.meas ac v2_a FIND mag(V(qa)) AT 100k
+.meas ac ph_a FIND ph(V(qa)/V(sa,pa)) AT 100k
+.meas ac vr_b FIND mag(V(sb,pb)) AT 100k
+.meas ac v2_b FIND mag(V(qb)) AT 100k
+.meas ac ph_b FIND ph(V(qb)/V(sb,pb)) AT 100k
+.meas ac vr_c FIND mag(V(sc,pc)) AT 100k
+.meas ac v2_c FIND mag(V(qc)) AT 100k
+.meas ac vr_d FIND mag(V(sd,pd)) AT 100k
+.meas ac v2_d FIND mag(V(qd)) AT 100k
+.end

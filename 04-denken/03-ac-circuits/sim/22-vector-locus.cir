@@ -1,0 +1,34 @@
+* 3-22 ベクトル軌跡: W1 = 1 V、1.5915 kHz、C1 = 100 nF (X_C = 1 kΩ)。R1 を 0 (1 mΩ)・470・1k・2.2k・4.7k Ω に替えた 5 つの回路。理想の計器
+* 電流 I = V1 の電流。re と im で複素平面の点を読む。CH2 = C1 の電圧
+.ac list 1591.55
+V0 s0 0 AC 1
+R0 s0 c0 1m
+C0 c0 0 100n
+.meas ac re0 FIND re(-I(V0)) AT 1591.55
+.meas ac im0 FIND im(-I(V0)) AT 1591.55
+.meas ac vc0 FIND mag(V(c0)) AT 1591.55
+V1 s1 0 AC 1
+R1 s1 c1 470
+C1 c1 0 100n
+.meas ac re1 FIND re(-I(V1)) AT 1591.55
+.meas ac im1 FIND im(-I(V1)) AT 1591.55
+.meas ac vc1 FIND mag(V(c1)) AT 1591.55
+V2 s2 0 AC 1
+R2 s2 c2 1k
+C2 c2 0 100n
+.meas ac re2 FIND re(-I(V2)) AT 1591.55
+.meas ac im2 FIND im(-I(V2)) AT 1591.55
+.meas ac vc2 FIND mag(V(c2)) AT 1591.55
+V3 s3 0 AC 1
+R3 s3 c3 2.2k
+C3 c3 0 100n
+.meas ac re3 FIND re(-I(V3)) AT 1591.55
+.meas ac im3 FIND im(-I(V3)) AT 1591.55
+.meas ac vc3 FIND mag(V(c3)) AT 1591.55
+V4 s4 0 AC 1
+R4 s4 c4 4.7k
+C4 c4 0 100n
+.meas ac re4 FIND re(-I(V4)) AT 1591.55
+.meas ac im4 FIND im(-I(V4)) AT 1591.55
+.meas ac vc4 FIND mag(V(c4)) AT 1591.55
+.end

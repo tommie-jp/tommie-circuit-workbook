@@ -1,0 +1,25 @@
+* 3-20 50 Hz と 60 Hz: W1 = 1 V。RC = C1 1 µF + R1 3.3 kΩ (50・60 Hz)。RL = L1 100 mH + R1 3.3 kΩ (周波数を 100 倍した 5・6 kHz)
+* RL の a は巻線抵抗 r = 0、b は r = 235 Ω (データシートの上限と仮定)。R1 の電圧 ÷ 3.3 kΩ が電流。理想の計器
+.ac list 50 60 5k 6k
+V1 in 0 AC 1
+C1 in c 1u
+R1 c 0 3.3k
+V2 in2 0 AC 1
+L1 in2 l 100m Rser=0
+R2 l 0 3.3k
+V3 in3 0 AC 1
+L3 in3 l3 100m Rser=235
+R3 l3 0 3.3k
+.meas ac vr_rc50 FIND mag(V(c)) AT 50
+.meas ac ph_rc50 FIND ph(V(c)) AT 50
+.meas ac vr_rc60 FIND mag(V(c)) AT 60
+.meas ac ph_rc60 FIND ph(V(c)) AT 60
+.meas ac vr_rl5000 FIND mag(V(l)) AT 5k
+.meas ac ph_rl5000 FIND ph(V(l)) AT 5k
+.meas ac vr_rlr5000 FIND mag(V(l3)) AT 5k
+.meas ac pf_rlr5000 FIND re(I(V3))/mag(I(V3)) AT 5k
+.meas ac vr_rl6000 FIND mag(V(l)) AT 6k
+.meas ac ph_rl6000 FIND ph(V(l)) AT 6k
+.meas ac vr_rlr6000 FIND mag(V(l3)) AT 6k
+.meas ac pf_rlr6000 FIND re(I(V3))/mag(I(V3)) AT 6k
+.end

@@ -1,0 +1,21 @@
+* 3-17 直流と交流の重ね合わせ: V+ = 5 V を R1 = 2 kΩ、W1 = 2.5 V (振幅) 1 kHz を R2 = 1 kΩ で節点 a へ。R3 = 1 kΩ が負荷
+* 交流だけを取り出す枝: C1 = 1 µF、R4 = 100 kΩ (節点 b)。理想の計器。C1 は動作点で 1 V に充電された所から始める
+V1 vp 0 5
+R1 vp a 2k
+V2 w 0 SIN(0 2.5 1k)
+R2 w a 1k
+R3 a 0 1k
+C1 a b 1u
+R4 b 0 100k
+.tran 0 20m 0 2u
+.meas tran avg_a AVG V(a) FROM=10m TO=20m
+.meas tran rms_a RMS V(a) FROM=10m TO=20m
+.meas tran max_a MAX V(a) FROM=10m TO=20m
+.meas tran min_a MIN V(a) FROM=10m TO=20m
+.meas tran p3 AVG V(a)*V(a)/1k FROM=10m TO=20m
+.meas tran avg_b AVG V(b) FROM=10m TO=20m
+.meas tran rms_b RMS V(b) FROM=10m TO=20m
+.meas tran max_b MAX V(b) FROM=10m TO=20m
+.meas tran iw_max MAX abs(I(R2)) FROM=10m TO=20m
+.meas tran iv_max MAX abs(I(R1)) FROM=10m TO=20m
+.end

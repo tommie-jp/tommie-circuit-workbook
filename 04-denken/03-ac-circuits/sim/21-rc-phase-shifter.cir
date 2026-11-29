@@ -1,0 +1,22 @@
+* 3-21 移相回路: W1 = 1 V。A = R1 3.3 kΩ → C1 1 µF (C1 の電圧)、B = C2 1 µF → R2 3.3 kΩ (R2 の電圧)。理想の計器
+* B の A に対する位相 = ph(V(b)/V(a))
+.ac list 30 48.2288 50 100
+V1 in 0 AC 1
+R1 in a 3.3k
+C1 a 0 1u
+C2 in x 1u
+R2 x 0 3.3k
+.meas ac a30 FIND mag(V(a)) AT 30
+.meas ac b30 FIND mag(V(x)) AT 30
+.meas ac d30 FIND ph(V(x)/V(a)) AT 30
+.meas ac a48 FIND mag(V(a)) AT 48.2288
+.meas ac b48 FIND mag(V(x)) AT 48.2288
+.meas ac d48 FIND ph(V(x)/V(a)) AT 48.2288
+.meas ac a50 FIND mag(V(a)) AT 50
+.meas ac b50 FIND mag(V(x)) AT 50
+.meas ac d50 FIND ph(V(x)/V(a)) AT 50
+.meas ac a100 FIND mag(V(a)) AT 100
+.meas ac b100 FIND mag(V(x)) AT 100
+.meas ac d100 FIND ph(V(x)/V(a)) AT 100
+.meas ac iin100 FIND mag(I(V1)) AT 100
+.end

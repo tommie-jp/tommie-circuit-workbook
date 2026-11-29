@@ -1,0 +1,24 @@
+* 3-14 歪み波の実効値: W1 = 3 V (振幅) 1 kHz、W2 = 1.5 V (振幅) 3 kHz、R1 = R2 = R3 = 1 kΩ の加え合わせ (理想の計器)
+* 回路 1 は W2 の位相 0°、回路 2 は 180°。節点 s の波 = 1 V sin ωt ± 0.5 V sin 3ωt
+V1a w1a 0 SIN(0 3 1k)
+V2a w2a 0 SIN(0 1.5 3k 0 0 0)
+R1a w1a sa 1k
+R2a w2a sa 1k
+R3a sa 0 1k
+V1b w1b 0 SIN(0 3 1k)
+V2b w2b 0 SIN(0 1.5 3k 0 0 180)
+R1b w1b sb 1k
+R2b w2b sb 1k
+R3b sb 0 1k
+.tran 0 10m 0 1u
+.four 1k 5 V(sa) V(sb)
+.meas tran rms_a RMS V(sa) FROM=5m TO=10m
+.meas tran max_a MAX V(sa) FROM=5m TO=10m
+.meas tran p_a AVG V(sa)*V(sa)/1k FROM=5m TO=10m
+.meas tran abs_a AVG abs(V(sa)) FROM=5m TO=10m
+.meas tran rms_b RMS V(sb) FROM=5m TO=10m
+.meas tran max_b MAX V(sb) FROM=5m TO=10m
+.meas tran p_b AVG V(sb)*V(sb)/1k FROM=5m TO=10m
+.meas tran abs_b AVG abs(V(sb)) FROM=5m TO=10m
+.meas tran iw1 MAX abs(I(R1a)) FROM=5m TO=10m
+.end

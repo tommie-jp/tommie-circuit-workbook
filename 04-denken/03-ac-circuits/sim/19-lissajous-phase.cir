@@ -1,0 +1,26 @@
+* 3-19 リサジュー: W1 = 1 V、R1 = R2 = 1 kΩ、C1 = C2 = 100 nF。a = R1・C1 の低域 (遅れ)、x = C2・R2 の高域 (進み)。y0 は虚部の大きさ (リサジューの縦軸の切片)。理想の計器
+.ac list 500 1591.55 5k
+V1 in 0 AC 1
+R1 in a 1k
+C1 a 0 100n
+C2 in x 100n
+R2 x 0 1k
+.meas ac m_lag500 FIND mag(V(a)) AT 500
+.meas ac p_lag500 FIND ph(V(a)) AT 500
+.meas ac y0_lag500 FIND abs(im(V(a))) AT 500
+.meas ac m_lead500 FIND mag(V(x)) AT 500
+.meas ac p_lead500 FIND ph(V(x)) AT 500
+.meas ac y0_lead500 FIND abs(im(V(x))) AT 500
+.meas ac m_lag1592 FIND mag(V(a)) AT 1591.55
+.meas ac p_lag1592 FIND ph(V(a)) AT 1591.55
+.meas ac y0_lag1592 FIND abs(im(V(a))) AT 1591.55
+.meas ac m_lead1592 FIND mag(V(x)) AT 1591.55
+.meas ac p_lead1592 FIND ph(V(x)) AT 1591.55
+.meas ac y0_lead1592 FIND abs(im(V(x))) AT 1591.55
+.meas ac m_lag5000 FIND mag(V(a)) AT 5k
+.meas ac p_lag5000 FIND ph(V(a)) AT 5k
+.meas ac y0_lag5000 FIND abs(im(V(a))) AT 5k
+.meas ac m_lead5000 FIND mag(V(x)) AT 5k
+.meas ac p_lead5000 FIND ph(V(x)) AT 5k
+.meas ac y0_lead5000 FIND abs(im(V(x))) AT 5k
+.end

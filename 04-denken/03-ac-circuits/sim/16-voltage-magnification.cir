@@ -1,0 +1,47 @@
+* 3-16 直列共振の電圧拡大: R1 = 100 Ω、L1 = 100 mH、C1 = 100 nF、W1 = 1 V (振幅)。巻線抵抗 r = 0 (a) と 235 Ω (b、データシートの上限と仮定)
+* CH1 = L1 の両端 (r を含む)、CH2 = C1 の両端 (GND 基準)。理想の計器
+.ac dec 2000 500 5k
+Va sa 0 AC 1
+R1a sa xa 100
+L1a xa ya 100m Rser=0
+C1a ya 0 100n
+Vb sb 0 AC 1
+R1b sb xb 100
+L1b xb ib 100m Rser=0
+Rrb ib yb 235
+C1b yb 0 100n
+.meas ac vla1000 FIND mag(V(xa,ya)) AT 1k
+.meas ac vca1000 FIND mag(V(ya)) AT 1k
+.meas ac ia1000 FIND mag(V(sa,xa))/100 AT 1k
+.meas ac vla1400 FIND mag(V(xa,ya)) AT 1.4k
+.meas ac vca1400 FIND mag(V(ya)) AT 1.4k
+.meas ac ia1400 FIND mag(V(sa,xa))/100 AT 1.4k
+.meas ac vla1592 FIND mag(V(xa,ya)) AT 1591.55
+.meas ac vca1592 FIND mag(V(ya)) AT 1591.55
+.meas ac ia1592 FIND mag(V(sa,xa))/100 AT 1591.55
+.meas ac vla1800 FIND mag(V(xa,ya)) AT 1.8k
+.meas ac vca1800 FIND mag(V(ya)) AT 1.8k
+.meas ac ia1800 FIND mag(V(sa,xa))/100 AT 1.8k
+.meas ac vla2500 FIND mag(V(xa,ya)) AT 2.5k
+.meas ac vca2500 FIND mag(V(ya)) AT 2.5k
+.meas ac ia2500 FIND mag(V(sa,xa))/100 AT 2.5k
+.meas ac vcmaxa MAX mag(V(ya))
+.meas ac vlb1000 FIND mag(V(xb,yb)) AT 1k
+.meas ac vcb1000 FIND mag(V(yb)) AT 1k
+.meas ac ib1000 FIND mag(V(sb,xb))/100 AT 1k
+.meas ac vlb1400 FIND mag(V(xb,yb)) AT 1.4k
+.meas ac vcb1400 FIND mag(V(yb)) AT 1.4k
+.meas ac ib1400 FIND mag(V(sb,xb))/100 AT 1.4k
+.meas ac vlb1592 FIND mag(V(xb,yb)) AT 1591.55
+.meas ac vcb1592 FIND mag(V(yb)) AT 1591.55
+.meas ac ib1592 FIND mag(V(sb,xb))/100 AT 1591.55
+.meas ac vlb1800 FIND mag(V(xb,yb)) AT 1.8k
+.meas ac vcb1800 FIND mag(V(yb)) AT 1.8k
+.meas ac ib1800 FIND mag(V(sb,xb))/100 AT 1.8k
+.meas ac vlb2500 FIND mag(V(xb,yb)) AT 2.5k
+.meas ac vcb2500 FIND mag(V(yb)) AT 2.5k
+.meas ac ib2500 FIND mag(V(sb,xb))/100 AT 2.5k
+.meas ac vcmaxb MAX mag(V(yb))
+.meas ac ph_l FIND ph(V(xa,ya)) AT 1591.55
+.meas ac ph_c FIND ph(V(ya)) AT 1591.55
+.end
