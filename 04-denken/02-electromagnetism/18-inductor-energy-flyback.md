@@ -92,7 +92,7 @@ wires:
   - AD.1+ -- a12 blue
   - a15 -- +t15 red
   - AD.2+ -- a18 white
-  - AD.2- -- +t20 red
+  - AD.2- -- +t20 white
   - a23 -- +t23 red
   - AD.V+ -- +t26 red
 ```
