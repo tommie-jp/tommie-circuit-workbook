@@ -62,7 +62,7 @@
 | 3 | シミュレーションと検証 | 4 | 8 | 16 | 16 | 16 |
 | 4 | Soft-FPGA ブラウザ編 | 4 | 8 | 15 | 15 | 15 |
 | 5 | Soft-FPGA Pico 2 編 | 6 | 21 | 27 | 27 | 27 |
-| 6 | 状態機械 | 3 | 12 | 19 | 19 | 12 |
+| 6 | 状態機械 | 3 | 12 | 19 | 19 | 19 |
 | 7 | 通信 (UART・SPI・I2C) | 3 | 10 | 19 | 19 | 10 |
 | 8 | 実物の FPGA | 7 | 16 | 24 | 24 | 16 |
 | 9 | タイミング | 2 | 6 | 14 | 14 | 6 |
@@ -71,7 +71,7 @@
 | 12 | 作品 | 0 | 0 | 0 | 10 | 10 |
 | 13 | Linux を起こす — RISC-V の RTL を PC とブラウザで回す | 0 | 0 | 0 | 12 | 12 |
 | 14 | UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す | 0 | 0 | 0 | 13 | 13 |
-| **計** | | **50** | **118** | **206** | **249** | **211** |
+| **計** | | **50** | **118** | **206** | **249** | **218** |
 
 ## 第 0 章 道具と準備
 
@@ -220,13 +220,13 @@
 | 6-6 | [時間を持つ状態機械 — 長押しと短押し](06-state-machines/06-long-short-press.md) | 入門 | — | SIM |
 | 6-7 | [99 秒タイマー — 設定・計数・鳴るの 3 状態、0 でブザー](06-state-machines/07-timer-99s.md) | 入門 | — | SIM |
 | 6-8 | [状態機械とデータパスを分ける — 掛け算を足し算の繰り返しで](06-state-machines/08-datapath-multiplier.md) | 入門 | — | SIM |
-| 6-9 | 自動販売機 | 中級 | — | WEB |
-| 6-10 | valid と ready の受け渡し | 中級 | — | SIM |
-| 6-11 | 定義していない状態から戻る | 中級 | — | SIM |
-| 6-12 | ROM で状態機械を作る — マイクロプログラム | 中級 | — | SIM |
-| 6-13 | 時報の状態遷移を Verilog に移す — 440 Hz を 3 回数えて 880 Hz | 中級 | BB | PICO |
-| 6-14 | キーパッドの走査 | 中級 | BB | PICO |
-| 6-15 | 文字の LCD を初期化する手順 | 中級 | BB | PICO |
+| 6-9 | [自動販売機](06-state-machines/09-vending.md) | 中級 | — | WEB |
+| 6-10 | [valid と ready の受け渡し](06-state-machines/10-valid-ready.md) | 中級 | — | SIM |
+| 6-11 | [定義していない状態から戻る](06-state-machines/11-undefined-state.md) | 中級 | — | SIM |
+| 6-12 | [ROM で状態機械を作る — マイクロプログラム](06-state-machines/12-microprogram.md) | 中級 | — | SIM |
+| 6-13 | [時報の状態遷移を Verilog に移す — 440 Hz を 3 回数えて 880 Hz](06-state-machines/13-time-signal.md) | 中級 | BB | PICO |
+| 6-14 | [キーパッドの走査](06-state-machines/14-keypad-scan.md) | 中級 | BB | PICO |
+| 6-15 | [文字の LCD を初期化する手順](06-state-machines/15-lcd-init.md) | 中級 | BB | PICO |
 | 6-17 | [99 秒タイマーを Pico 2 で動かす — Soft-FPGA の主ループとクロックの固定](06-state-machines/17-timer-99s-pico.md) | 入門 | BB | PICO |
 | 6-18 | [長押しと短押しを Pico 2 で動かす — ボタン 1 つと LED 3 個](06-state-machines/18-long-short-press-pico.md) | 入門 | BB | PICO |
 | 6-19 | [99 秒タイマーを組む — 7 セグ 2 個の直結と圧電サウンダ](06-state-machines/19-timer-99s-wiring.md) | 入門 | BB | PICO |

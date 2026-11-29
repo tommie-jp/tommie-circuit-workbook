@@ -1,0 +1,12 @@
+# cycle5 と cycle5_keep を yosys の汎用の合成に通し、ゲートの Verilog に書き出す (名前に _syn を付ける)
+read_verilog 11-undefined-state.v
+hierarchy -top cycle5
+synth -top cycle5
+rename cycle5 cycle5_syn
+write_verilog -noattr cycle5_syn.v
+design -reset
+read_verilog 11-undefined-state.v
+hierarchy -top cycle5_keep
+synth -top cycle5_keep
+rename cycle5_keep cycle5_keep_syn
+write_verilog -noattr cycle5_keep_syn.v

@@ -19,8 +19,8 @@
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
-| [FPGA の教科書](06-fpga/README.md) | 249 | 211 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 32 |
-| **計** | **1114** | **1049** | **0** | **0** | **0** | |
+| [FPGA の教科書](06-fpga/README.md) | 249 | 218 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 25 |
+| **計** | **1114** | **1056** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1356,13 +1356,13 @@
 | 6-6 | [時間を持つ状態機械 — 長押しと短押し](06-fpga/06-state-machines/06-long-short-press.md) | ✓ | [ ] | — | — |
 | 6-7 | [99 秒タイマー — 設定・計数・鳴るの 3 状態、0 でブザー](06-fpga/06-state-machines/07-timer-99s.md) | ✓ | [ ] | — | — |
 | 6-8 | [状態機械とデータパスを分ける — 掛け算を足し算の繰り返しで](06-fpga/06-state-machines/08-datapath-multiplier.md) | ✓ | [ ] | — | — |
-| 6-9 | 自動販売機 | | | | |
-| 6-10 | valid と ready の受け渡し | | | | |
-| 6-11 | 定義していない状態から戻る | | | | |
-| 6-12 | ROM で状態機械を作る — マイクロプログラム | | | | |
-| 6-13 | 時報の状態遷移を Verilog に移す — 440 Hz を 3 回数えて 880 Hz | | | | |
-| 6-14 | キーパッドの走査 | | | | |
-| 6-15 | 文字の LCD を初期化する手順 | | | | |
+| 6-9 | [自動販売機](06-fpga/06-state-machines/09-vending.md) | ✓ | [ ] | — | — |
+| 6-10 | [valid と ready の受け渡し](06-fpga/06-state-machines/10-valid-ready.md) | ✓ | [ ] | — | — |
+| 6-11 | [定義していない状態から戻る](06-fpga/06-state-machines/11-undefined-state.md) | ✓ | [ ] | — | — |
+| 6-12 | [ROM で状態機械を作る — マイクロプログラム](06-fpga/06-state-machines/12-microprogram.md) | ✓ | [ ] | — | — |
+| 6-13 | [時報の状態遷移を Verilog に移す — 440 Hz を 3 回数えて 880 Hz](06-fpga/06-state-machines/13-time-signal.md) | ✓ | [ ] | — | — |
+| 6-14 | [キーパッドの走査](06-fpga/06-state-machines/14-keypad-scan.md) | ✓ | [ ] | — | — |
+| 6-15 | [文字の LCD を初期化する手順](06-fpga/06-state-machines/15-lcd-init.md) | ✓ | [ ] | — | — |
 | 6-17 | [99 秒タイマーを Pico 2 で動かす — Soft-FPGA の主ループとクロックの固定](06-fpga/06-state-machines/17-timer-99s-pico.md) | ✓ | [ ] | — | — |
 | 6-18 | [長押しと短押しを Pico 2 で動かす — ボタン 1 つと LED 3 個](06-fpga/06-state-machines/18-long-short-press-pico.md) | ✓ | [ ] | — | — |
 | 6-19 | [99 秒タイマーを組む — 7 セグ 2 個の直結と圧電サウンダ](06-fpga/06-state-machines/19-timer-99s-wiring.md) | ✓ | [ ] | — | — |
