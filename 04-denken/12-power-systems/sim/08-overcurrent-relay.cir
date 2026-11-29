@@ -1,0 +1,37 @@
+* 12-8 過電流継電器: 5 V、RL1 = 470 Ω (常時の負荷)、事故の負荷 RL2 を t = 6 s で並列に入れる
+* Rs = 10 Ω (シャント)、Rf = 10 kΩ、Cf = 100 µF (τ = 1 s)、整定 Vref = 5 V × 1k / 25k = 0.2 V
+* 比較器とリレーは置かず (接点は閉じたまま)、T が 0.2 V を越える時刻を動作時間として読む
+* a = RL2 330 Ω、b = RL2 150 Ω、c = RL2 1 kΩ (整定より小さい電流)
+V1 vcc 0 5
+Vc c 0 PULSE(0 1 6 1u 1u 100 200)
+.model SWM SW(Ron=1m Roff=1G Vt=0.5 Vh=0)
+* a
+RL1a vcc ma 470
+Sa vcc xa c 0 SWM
+RL2a xa ma 330
+Rsa ma 0 10
+Rfa ma ta 10k
+Cfa ta 0 100u
+* b
+RL1b vcc mb 470
+Sb vcc xb c 0 SWM
+RL2b xb mb 150
+Rsb mb 0 10
+Rfb mb tb 10k
+Cfb tb 0 100u
+* c
+RL1c vcc mc 470
+Sc vcc xc c 0 SWM
+RL2c xc mc 1k
+Rsc mc 0 10
+Rfc mc tc 10k
+Cfc tc 0 100u
+.tran 0 12 0 1m
+.meas tran v0 FIND V(ma) AT 5.9
+.meas tran vfa FIND V(ma) AT 11.9
+.meas tran vfb FIND V(mb) AT 11.9
+.meas tran vfc FIND V(mc) AT 11.9
+.meas tran ta WHEN V(ta)=0.2 RISE=1
+.meas tran tb WHEN V(tb)=0.2 RISE=1
+.meas tran vtcmax MAX V(tc)
+.end

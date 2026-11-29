@@ -1,0 +1,16 @@
+* 10-12 スイッチング損失: 5 V、RL = 100 Ω、2N7000 をゲート抵抗 Rg = 100 kΩ (切り替えを遅くして損失を見やすくする) を通して W1 (0〜5 V、デューティ比 50 %) で切る
+* NM は 2N7000 を V_GS = 5 V でオン抵抗 3.4 Ω ほどにした LEVEL 1 のモデル (仮定)。容量は Vishay の典型値 (Ciss 22 pF・Crss 2 pF・Coss 11 pF) から
+* Cgs 20 pF・Cgd 2 pF・Cds 11 pF の一定の値とした (仮定。実物の Crss は V_DS が低いほど大きい)。実測ではない
+.model NM NMOS (LEVEL=1 VTO=2.1 KP=0.1 LAMBDA=0)
+.param f=10k
+Vd vd 0 5
+Vg w 0 PULSE(0 5 0 10n 10n {0.5/f-10n} {1/f})
+Rg w g 100k
+M1 d g 0 0 NM
+Cgs g 0 20p
+Cgd g d 2p
+Cds d 0 11p
+RL vd d 100
+* Q1 の損失 p = V_DS × I_D、I_D = (5 V − V_DS) / 100 Ω
+Bp p 0 V=V(d)*(5-V(d))/100
+.tran 0 {12/f} {2/f} {1/(f*2000)}

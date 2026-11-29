@@ -1,0 +1,26 @@
+* 12-6 調相: W1 0.5 V (振幅)・1 kHz、Rline = 10 Ω、Lline = 10 mH、負荷 Rload 220 Ω ∥ Lload 33 mH、C1 = 1 µF
+* a 系列 = 重負荷・C1 なし、b 系列 = 重負荷・C1 あり、c 系列 = 軽負荷・C1 あり。巻線抵抗 0、理想の計器
+V1 s 0 AC 0.5
+Rla s a1 10
+Lla a1 ra 10m Rser=0
+Rlda ra 0 220
+Llda ra 0 33m Rser=0
+Rlb s b1 10
+Llb b1 rb 10m Rser=0
+Rldb rb 0 220
+Lldb rb 0 33m Rser=0
+C1b rb 0 1u
+Rlc s c1 10
+Llc c1 rc 10m Rser=0
+C1c rc 0 1u
+.ac list 1k
+.meas ac vra FIND mag(V(ra)) AT 1k
+.meas ac pra FIND ph(V(ra)) AT 1k
+.meas ac ia FIND mag(I(Rla)) AT 1k
+.meas ac vrb FIND mag(V(rb)) AT 1k
+.meas ac prb FIND ph(V(rb)) AT 1k
+.meas ac ib FIND mag(I(Rlb)) AT 1k
+.meas ac vrc FIND mag(V(rc)) AT 1k
+.meas ac prc FIND ph(V(rc)) AT 1k
+.meas ac ic FIND mag(I(Rlc)) AT 1k
+.end

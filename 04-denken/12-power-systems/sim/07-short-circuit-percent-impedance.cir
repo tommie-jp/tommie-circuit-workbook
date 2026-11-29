@@ -1,0 +1,34 @@
+* 12-7 短絡電流と %Z: W1 0.5 V (振幅)・1 kHz、ZT = 68 Ω、Rline = 22 Ω、Rn = 910 Ω、Rs = 10 Ω
+* 短絡 (スイッチ) は 1 µΩ の抵抗で置いた
+* n = 通常、f1 = 線路の先で短絡、f2 = 変圧器の後ろで短絡、t = F1 で 50 mV (短絡試験)。理想の計器
+V1 s 0 AC 0.5
+V2 st 0 AC 0.05
+* 通常
+RZTn s an 68
+Rln an pn 22
+Rnn pn nn 910
+Rsn nn 0 10
+* F1
+RZT1 s a1 68
+Rl1 a1 p1 22
+Rn1 p1 n1 910
+Rs1 n1 0 10
+Rsw1 p1 n1 1u
+* F2
+RZT2 s a2 68
+Rl2 a2 p2 22
+Rn2 p2 n2 910
+Rs2 n2 0 10
+Rsw2 a2 n2 1u
+* 短絡試験
+RZTt st at 68
+Rlt at pt 22
+Rnt pt nt 910
+Rst nt 0 10
+Rswt pt nt 1u
+.ac list 1k
+.meas ac in FIND mag(I(Rsn)) AT 1k
+.meas ac if1 FIND mag(I(Rs1)) AT 1k
+.meas ac if2 FIND mag(I(Rs2)) AT 1k
+.meas ac it FIND mag(I(Rst)) AT 1k
+.end

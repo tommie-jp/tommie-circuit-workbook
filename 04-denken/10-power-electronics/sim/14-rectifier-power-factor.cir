@@ -1,0 +1,19 @@
+* 10-14 整流回路の力率: W1 (振幅 5 V・50 Hz) → 電流を見る Rs 100 Ω → 1N4148 の全波ブリッジ → C1 47 µF と RL 4.7 kΩ
+* cap = 1 でコンデンサ入力、cap = 0 で C1 を外した抵抗負荷。波形発生器は理想 (出力抵抗 0)。D4148 は 10-1 と同じ 1N4148 のモデル (仮定)。実測ではない
+.model D4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p TT=20n)
+.param cap=1
+V1 s 0 SIN(0 5 50)
+Rs s a 100
+D1 a p D4148
+D2 0 p D4148
+D3 q a D4148
+D4 q 0 D4148
+C1 p c1 47u
+Rc c1 q {if(cap,1m,1G)}
+RL p q 4.7k
+* 瞬時電力 (電源の電圧 × 電流)
+Bp pw 0 V=V(s)*I(Rs)
+Bi ii 0 V=I(Rs)*1000
+Bo o 0 V=V(p)-V(q)
+.tran 0 2 1.8 10u
+.four 50 9 I(Rs)

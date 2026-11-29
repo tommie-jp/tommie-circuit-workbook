@@ -1,0 +1,72 @@
+* 12-10 風車の模型: 発電機 (9-1・9-2 の小型 DC モータ、K = 6.4 mV/(rad/s)、Ra = 3 Ω) を風車で回す
+* 風車のトルクは回転数で直線に下がる T = T0 (1 - w/w0) と仮定 (T0 = 0.6 mN·m、w0 = 2400 rpm = 251.33 rad/s。弱い風は T0 × 0.64・w0 × 0.8)
+* 機械の側は電気の量に置き換える: ノード w の電圧 = 角速度 [rad/s]、電流 = トルク [N·m]。電気の側の電流 I が K × I の制動トルク
+.param K=6.4m Ra=3
+* o: RL = 1e+09 Ω
+Bto 0 wo I=0.0006*(1-V(wo)/251.33)
+Rjo wo 0 1G
+Bmo wo 0 I=K*I(Vso)
+Beo eo 0 V=K*V(wo)
+Rao eo to {Ra}
+Vso to uo 0
+RLo uo 0 1e+09
+* a: RL = 47 Ω
+Bta 0 wa I=0.0006*(1-V(wa)/251.33)
+Rja wa 0 1G
+Bma wa 0 I=K*I(Vsa)
+Bea ea 0 V=K*V(wa)
+Raa ea ta {Ra}
+Vsa ta ua 0
+RLa ua 0 47
+* b: RL = 22 Ω
+Btb 0 wb I=0.0006*(1-V(wb)/251.33)
+Rjb wb 0 1G
+Bmb wb 0 I=K*I(Vsb)
+Beb eb 0 V=K*V(wb)
+Rab eb tb {Ra}
+Vsb tb ub 0
+RLb ub 0 22
+* c: RL = 10 Ω
+Btc 0 wc I=0.0006*(1-V(wc)/251.33)
+Rjc wc 0 1G
+Bmc wc 0 I=K*I(Vsc)
+Bec ec 0 V=K*V(wc)
+Rac ec tc {Ra}
+Vsc tc uc 0
+RLc uc 0 10
+* d: RL = 4.7 Ω
+Btd 0 wd I=0.0006*(1-V(wd)/251.33)
+Rjd wd 0 1G
+Bmd wd 0 I=K*I(Vsd)
+Bed ed 0 V=K*V(wd)
+Rad ed td {Ra}
+Vsd td ud 0
+RLd ud 0 4.7
+* s: RL = 22 Ω
+Bts 0 ws I=0.000384*(1-V(ws)/201.06)
+Rjs ws 0 1G
+Bms ws 0 I=K*I(Vss)
+Bes es 0 V=K*V(ws)
+Ras es ts {Ra}
+Vss ts us 0
+RLs us 0 22
+.op
+.meas op w_o FIND V(wo)
+.meas op v_o FIND V(uo)
+.meas op i_o FIND I(Vso)
+.meas op w_a FIND V(wa)
+.meas op v_a FIND V(ua)
+.meas op i_a FIND I(Vsa)
+.meas op w_b FIND V(wb)
+.meas op v_b FIND V(ub)
+.meas op i_b FIND I(Vsb)
+.meas op w_c FIND V(wc)
+.meas op v_c FIND V(uc)
+.meas op i_c FIND I(Vsc)
+.meas op w_d FIND V(wd)
+.meas op v_d FIND V(ud)
+.meas op i_d FIND I(Vsd)
+.meas op w_s FIND V(ws)
+.meas op v_s FIND V(us)
+.meas op i_s FIND I(Vss)
+.end

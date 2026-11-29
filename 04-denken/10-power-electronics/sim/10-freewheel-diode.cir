@@ -1,0 +1,20 @@
+* 10-10 還流ダイオード: 5 V、2N7000 のローサイドのスイッチ、誘導負荷 = L1 10 mH (巻線の抵抗 15 Ω と仮定) + R1 100 Ω
+* W1 = 10 kHz、0〜5 V、デューティ比 50 %。mode = 1: 1N5819 で還流、mode = 2: 470 Ω で吸収、mode = 3: どちらも無し (組まない。2N7000 の降伏は入れていない)
+* NM は 2N7000 を V_GS = 5 V でオン抵抗 3.4 Ω ほどにした LEVEL 1 のモデル (仮定)。D5819 は 1N5819 に似せたモデル (仮定)。実測ではない
+.model NM NMOS (LEVEL=1 VTO=2.1 KP=0.1 LAMBDA=0)
+.model D5819 D(IS=3e-7 N=1.1 RS=0.1 CJO=100p)
+.param mode=1
+Vd vd 0 5
+Vg g 0 PULSE(0 5 0 50n 50n 49.95u 100u)
+L1 vd x 10m Rser=15
+R1 x d 100
+M1 d g 0 0 NM
+* 2N7000 のドレインの容量 (出力容量 Coss の目安 20 pF と仮定)
+Cds d 0 20p
+D1 d k D5819
+Rsw1 k vd {if(mode==1,1m,1G)}
+R2 d r2 470
+Rsw2 r2 vd {if(mode==2,1m,1G)}
+* 電流 (R1 の両端の電圧 ÷ 100 Ω) と、R1 の両端の電圧
+Bi vr 0 V=V(x)-V(d)
+.tran 0 3m 2.5m 20n

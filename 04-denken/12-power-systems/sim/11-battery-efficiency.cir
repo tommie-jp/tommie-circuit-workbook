@@ -1,0 +1,17 @@
+* 12-11 蓄電池の充放電: 単 3 形ニッケル水素電池を、充電 1.36 V・放電 1.24 V の電圧源で置いた (目安の仮定。内部抵抗は電圧に含めた)
+* 充電: 5 V (AD の V+) → Rc 180 Ω → 電池 → Rs 10 Ω → GND。放電: 電池 → Rd 56 Ω → GND、戻りは Rs
+Vp p 0 5
+Rc p cpos 180
+Vbc cpos cneg 1.36
+Rsc cneg 0 10
+Vbd dpos dneg 1.24
+Rd dpos 0 56
+Rsd 0 dneg 10
+.op
+.meas op ic FIND I(Rc)
+.meas op ch1c FIND V(cpos)
+.meas op ch2c FIND V(cneg)
+.meas op id FIND I(Rd)
+.meas op ch1d FIND V(dpos)
+.meas op ch2d FIND V(dneg)
+.end

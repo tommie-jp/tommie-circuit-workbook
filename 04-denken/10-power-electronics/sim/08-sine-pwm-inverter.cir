@@ -1,0 +1,23 @@
+* 10-8 正弦波 PWM インバータ: 正弦波 (W1、50 Hz、1.75 V ± 1.0 V) と三角波 (W2、20 kHz、0.5〜3.0 V) を比べ (LM393 を理想の比較器とみる)、
+* DRV8833 のフルブリッジ (オン抵抗 0.2 Ω ずつと仮定) を Vd = 5 V で動かす。LC フィルタは L = 10 mH (巻線の抵抗 15 Ω と仮定)、C = 1 µF、負荷 470 Ω
+* 実測ではない
+.model SW SW(Ron=0.2 Roff=100Meg Vt=2.5 Vh=0)
+Vd vd 0 5
+V1 s 0 SIN(1.75 1.0 50)
+V2 tri 0 PULSE(0.5 3.0 0 25u 25u 0 50u)
+* 比較器: sine > tri で AIN1 = 5 V、AIN2 はその反対
+Bga ga 0 V=if(V(s)>V(tri),5,0)
+Bgb gb 0 V=5-V(ga)
+S1 vd a ga 0 SW
+S2 a 0 gb 0 SW
+S3 vd b gb 0 SW
+S4 b 0 ga 0 SW
+L1 a f 10m Rser=15
+C1 f b 1u
+RL f b 470
+* CH2 = A − B (PWM)、CH1 = F − B (フィルタの後)
+Bpwm pwm 0 V=V(a)-V(b)
+Bout out 0 V=V(f)-V(b)
+.tran 0 200m 100m 1u
+.four 50 V(out)
+.four 50 V(pwm)

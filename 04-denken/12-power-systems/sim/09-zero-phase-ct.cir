@@ -1,0 +1,35 @@
+* 12-9 零相変流器のモデル: W1 5 V (振幅)・10 kHz。往き・帰りの線を 10 回ずつ通す (35 µH)、二次 100 回 (3.5 mH)
+* A_L = 350 nH/回² (FT-37-43 の目安、仮定)。結合係数 0.999 (仮定)。二次は開放 (オシロの 1 MΩ)
+* a = 漏れなし、b = 漏れあり (Rleak 4.7 kΩ + Rg 100 Ω)、c = 往きの線だけをリングに通す (漏れなし)
+V1 s 0 AC 5
+* a
+Lgoa s aa 35u Rser=0
+Rlda aa ba 1k
+Lreta 0 ba 35u Rser=0
+L2a ca 0 3.5m Rser=0
+R2a ca 0 1Meg
+Ka Lgoa Lreta L2a 0.999
+* b
+Lgob s ab 35u Rser=0
+Rldb ab bb 1k
+Lretb 0 bb 35u Rser=0
+Rleak ab gb 4.7k
+Rg gb 0 100
+L2b cb 0 3.5m Rser=0
+R2b cb 0 1Meg
+Kb Lgob Lretb L2b 0.999
+* c
+Lgoc s ac 35u Rser=0
+Rldc ac 0 1k
+L2c cc 0 3.5m Rser=0
+R2c cc 0 1Meg
+Kc Lgoc L2c 0.999
+.ac list 10k
+.meas ac v2a FIND mag(V(ca)) AT 10k
+.meas ac v2b FIND mag(V(cb)) AT 10k
+.meas ac vgb FIND mag(V(gb)) AT 10k
+.meas ac ph2b FIND ph(V(cb)) AT 10k
+.meas ac phgb FIND ph(V(gb)) AT 10k
+.meas ac v2c FIND mag(V(cc)) AT 10k
+.meas ac igo FIND mag(I(Lgob)) AT 10k
+.end

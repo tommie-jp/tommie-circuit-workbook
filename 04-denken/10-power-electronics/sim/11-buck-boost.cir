@@ -1,0 +1,14 @@
+* 10-11 昇降圧チョッパ (極性反転): 入力 Vin = −5 V (AD の Supplies の V−)、2N7000 のソースを −5 V に置き、W1 (−5〜0 V、100 kHz) で切る
+* L1 1 mH (巻線の抵抗 3 Ω と仮定)、D1 1N5819、C1 10 µF、RL 470 Ω。出力 Y は GND から見て正
+* NM は 2N7000 を V_GS = 5 V でオン抵抗 3.4 Ω ほどにした LEVEL 1 のモデル (仮定)。D5819 は 1N5819 に似せたモデル (仮定)。実測ではない
+.model NM NMOS (LEVEL=1 VTO=2.1 KP=0.1 LAMBDA=0)
+.model D5819 D(IS=3e-7 N=1.1 RS=0.1 CJO=100p)
+.param duty=0.5
+Vin vn 0 -5
+Vg g 0 PULSE(-5 0 0 20n 20n {duty*10u-20n} 10u)
+M1 x g vn vn NM
+L1 0 x 1m Rser=3
+D1 x y D5819
+C1 y 0 10u
+RL y 0 470
+.tran 0 40m 38m 10n

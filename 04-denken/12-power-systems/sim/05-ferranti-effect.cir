@@ -1,0 +1,23 @@
+* 12-5 フェランチ効果: π 形の線路。W1 1 V (振幅)、Rline = 10 Ω、Lline = 10 mH (巻線抵抗 0)、Cs = Cr = 470 nF
+* a 系列 = 無負荷、b 系列 = Rload 100 Ω。1 kHz と 500 Hz を読む。理想の計器
+V1 s 0 AC 1
+Csa s 0 470n
+Rla s a1 10
+Lla a1 ra 10m Rser=0
+Cra ra 0 470n
+Csb s 0 470n
+Rlb s b1 10
+Llb b1 rb 10m Rser=0
+Crb rb 0 470n
+Rload rb 0 100
+.ac list 500 1k
+.meas ac vra FIND mag(V(ra)) AT 1k
+.meas ac pra FIND ph(V(ra)) AT 1k
+.meas ac ia FIND mag(I(Rla)) AT 1k
+.meas ac vrb FIND mag(V(rb)) AT 1k
+.meas ac prb FIND ph(V(rb)) AT 1k
+.meas ac ib FIND mag(I(Rlb)) AT 1k
+.meas ac iwa FIND mag(I(Rla)+I(Csa)) AT 1k
+.meas ac iwb FIND mag(I(Rlb)+I(Csb)) AT 1k
+.meas ac vra500 FIND mag(V(ra)) AT 500
+.end

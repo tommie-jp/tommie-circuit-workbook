@@ -17,10 +17,10 @@
 | [回路の教科書](01-circuits/README.md) | 233 | 228 | 0 | 0 | 0 | 必須の実測 50・入門の確認 65・中級の執筆 5 |
 | [Analog Discovery の教科書](02-analog-discovery/README.md) | 202 | 202 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
-| [電験三種の教科書](04-denken/README.md) | 184 | 163 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 21 |
+| [電験三種の教科書](04-denken/README.md) | 184 | 177 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 7 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
 | [FPGA の教科書](06-fpga/README.md) | 249 | 174 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 69 |
-| **計** | **1114** | **991** | **0** | **0** | **0** | |
+| **計** | **1114** | **1005** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1061,13 +1061,13 @@
 | 10-4 | [昇圧チョッパ — 出力電圧 = 入力 / (1 − デューティ比)](04-denken/10-power-electronics/04-boost-chopper.md) | ✓ | [ ] | — | — |
 | 10-5 | [サイリスタの位相制御 — 点弧角で平均電圧 (低圧 AC)](04-denken/10-power-electronics/05-thyristor-phase-control.md) | ✓ | [ ] | — | — |
 | 10-6 | [単相インバータ — H ブリッジで直流から交流](04-denken/10-power-electronics/06-single-phase-inverter.md) | ✓ | [ ] | — | — |
-| 10-7 | 三相全波整流 — 6 パルスとリップル | | | | |
-| 10-8 | PWM インバータ — 正弦波 PWM と LC フィルタ | | | | |
-| 10-10 | 還流ダイオード — 誘導負荷の電流が途切れない | | | | |
-| 10-11 | 昇降圧チョッパ — 出力の極性が反転する | | | | |
-| 10-12 | スイッチング損失 — MOSFET の発熱と周波数 | | | | |
-| 10-13 | VVVF — 周波数と電圧を一緒に変えて BLDC を回す | | | | |
-| 10-14 | 整流回路の力率 — 電流の歪みで力率が下がる | | | | |
+| 10-7 | [三相全波整流 — 6 パルスとリップル](04-denken/10-power-electronics/07-three-phase-bridge.md) | ✓ | [ ] | — | — |
+| 10-8 | [PWM インバータ — 正弦波 PWM と LC フィルタ](04-denken/10-power-electronics/08-sine-pwm-inverter.md) | ✓ | [ ] | — | — |
+| 10-10 | [還流ダイオード — 誘導負荷の電流が途切れない](04-denken/10-power-electronics/10-freewheel-diode.md) | ✓ | [ ] | — | — |
+| 10-11 | [昇降圧チョッパ — 出力の極性が反転する](04-denken/10-power-electronics/11-buck-boost.md) | ✓ | [ ] | — | — |
+| 10-12 | [スイッチング損失 — MOSFET の発熱と周波数](04-denken/10-power-electronics/12-switching-loss.md) | ✓ | [ ] | — | — |
+| 10-13 | [VVVF — 周波数と電圧を一緒に変えて BLDC を回す](04-denken/10-power-electronics/13-vvvf.md) | ✓ | [ ] | — | — |
+| 10-14 | [整流回路の力率 — 電流の歪みで力率が下がる](04-denken/10-power-electronics/14-rectifier-power-factor.md) | ✓ | [ ] | — | — |
 
 ### 第 11 章 機械 — 照明・電熱・電気化学・制御・情報
 
@@ -1094,13 +1094,13 @@
 | 12-2 | [送電線のモデル — R と L の線路で電圧降下と電力損失](04-denken/12-power-systems/02-transmission-line-model.md) | ✓ | [ ] | — | — |
 | 12-3 | [力率と送電損失 — 同じ電力を運ぶ電流が力率で変わる](04-denken/12-power-systems/03-power-factor-line-loss.md) | ✓ | [ ] | — | — |
 | 12-4 | [単相 3 線式 — 中性線が切れると電圧が偏る](04-denken/12-power-systems/04-single-phase-three-wire.md) | ✓ | [ ] | — | — |
-| 12-5 | フェランチ効果 — 軽負荷で受電端の電圧が上がる (π 形のモデル) | | | | |
-| 12-6 | 調相 — 受電端のコンデンサで電圧を保つ | | | | |
-| 12-7 | 短絡電流と % インピーダンス | | | | |
-| 12-8 | 過電流継電器 — 設定を超えると遮断する (比較器 + リレー) | | | | |
-| 12-9 | 地絡と零相電流 — 零相変流器で漏れを見つける | | | | |
-| 12-10 | 風力・水力の模型 — 小さな発電機の回転と出力 | | | | |
-| 12-11 | 蓄電池の充放電と効率 — 蓄電所の小さな模型 | | | | |
+| 12-5 | [フェランチ効果 — 軽負荷で受電端の電圧が上がる (π 形のモデル)](04-denken/12-power-systems/05-ferranti-effect.md) | ✓ | [ ] | — | — |
+| 12-6 | [調相 — 受電端のコンデンサで電圧を保つ](04-denken/12-power-systems/06-phase-modifying-capacitor.md) | ✓ | [ ] | — | — |
+| 12-7 | [短絡電流と % インピーダンス](04-denken/12-power-systems/07-short-circuit-percent-impedance.md) | ✓ | [ ] | — | — |
+| 12-8 | [過電流継電器 — 設定を超えると遮断する (比較器 + リレー)](04-denken/12-power-systems/08-overcurrent-relay.md) | ✓ | [ ] | — | — |
+| 12-9 | [地絡と零相電流 — 零相変流器で漏れを見つける](04-denken/12-power-systems/09-zero-phase-ct.md) | ✓ | [ ] | — | — |
+| 12-10 | [風力・水力の模型 — 小さな発電機の回転と出力](04-denken/12-power-systems/10-wind-hydro-generator.md) | ✓ | [ ] | — | — |
+| 12-11 | [蓄電池の充放電と効率 — 蓄電所の小さな模型](04-denken/12-power-systems/11-battery-efficiency.md) | ✓ | [ ] | — | — |
 
 ### 第 13 章 法規 — 保安と施設管理
 
