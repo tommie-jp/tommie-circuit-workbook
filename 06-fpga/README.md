@@ -56,8 +56,8 @@
 
 | 章 | 題名 | 必須 | 入門 | 中級 | 発展 | 済 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 道具と準備 | 5 | 7 | 11 | 11 | 7 |
-| 1 | 組み合わせ回路を Verilog で書く | 7 | 12 | 17 | 17 | 12 |
+| 0 | 道具と準備 | 5 | 7 | 11 | 11 | 11 |
+| 1 | 組み合わせ回路を Verilog で書く | 7 | 12 | 17 | 17 | 17 |
 | 2 | 順序回路 | 7 | 11 | 19 | 19 | 19 |
 | 3 | シミュレーションと検証 | 4 | 8 | 16 | 16 | 16 |
 | 4 | Soft-FPGA ブラウザ編 | 4 | 8 | 15 | 15 | 15 |
@@ -71,7 +71,7 @@
 | 12 | 作品 | 0 | 0 | 0 | 10 | 10 |
 | 13 | Linux を起こす — RISC-V の RTL を PC とブラウザで回す | 0 | 0 | 0 | 12 | 12 |
 | 14 | UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す | 0 | 0 | 0 | 13 | 13 |
-| **計** | | **50** | **118** | **206** | **249** | **188** |
+| **計** | | **50** | **118** | **206** | **249** | **197** |
 
 ## 第 0 章 道具と準備
 
@@ -84,10 +84,10 @@
 | 0-5 | [最初の 1 本 — ブラウザの soft-fpga でカウンタの波形を見る](00-tools/05-first-counter-web.md) | 必須 | — | WEB |
 | 0-6 | [波形を見る道具 — VCD と波形ビューア](00-tools/06-waveform-viewer.md) | 入門 | — | SIM |
 | 0-7 | [Verilator の lint で書き間違いを見つける](00-tools/07-verilator-lint.md) | 入門 | — | SIM |
-| 0-8 | Windows (MSYS2) で道具を入れる | 中級 | — | SIM |
-| 0-9 | Debug Probe で Pico 2 に書き込み、UART のログを見る | 中級 | BB | PICO |
-| 0-10 | 開いた道具で FPGA を合成する — Yosys と nextpnr | 中級 | — | FPGA |
-| 0-11 | CI で回帰を回す — GitHub Actions で Verilator の試験 | 中級 | — | SIM |
+| 0-8 | [Windows (MSYS2) で道具を入れる](00-tools/08-msys2-windows.md) | 中級 | — | SIM |
+| 0-9 | [Debug Probe で Pico 2 に書き込み、UART のログを見る](00-tools/09-debug-probe-uart.md) | 中級 | BB | PICO |
+| 0-10 | [開いた道具で FPGA を合成する — Yosys と nextpnr](00-tools/10-open-synthesis.md) | 中級 | — | FPGA |
+| 0-11 | [CI で回帰を回す — GitHub Actions で Verilator の試験](00-tools/11-ci-regression.md) | 中級 | — | SIM |
 
 ## 第 1 章 組み合わせ回路を Verilog で書く
 
@@ -105,11 +105,11 @@
 | 1-10 | [プライオリティエンコーダ](01-combinational/10-priority-encoder.md) | 入門 | — | SIM |
 | 1-11 | [符号付きの数 — 2 の補数と signed](01-combinational/11-signed.md) | 入門 | — | SIM |
 | 1-12 | [parameter と generate — 幅を変えられる部品](01-combinational/12-parameter-generate.md) | 入門 | — | SIM |
-| 1-13 | ラッチを作ってしまう書き方 — else の無い if | 中級 | — | SIM |
-| 1-14 | バレルシフタ | 中級 | — | SIM |
-| 1-15 | 桁上げ先見の加算器 — リップルと段数を比べる | 中級 | — | SIM |
-| 1-17 | 3 ステートと双方向のピン (inout) | 中級 | — | SIM |
-| 1-18 | function と localparam で書き直す | 中級 | — | SIM |
+| 1-13 | [ラッチを作ってしまう書き方 — else の無い if](01-combinational/13-latch-if.md) | 中級 | — | SIM |
+| 1-14 | [バレルシフタ](01-combinational/14-barrel-shifter.md) | 中級 | — | SIM |
+| 1-15 | [桁上げ先見の加算器 — リップルと段数を比べる](01-combinational/15-carry-lookahead.md) | 中級 | — | SIM |
+| 1-17 | [3 ステートと双方向のピン (inout)](01-combinational/17-tristate-inout.md) | 中級 | — | SIM |
+| 1-18 | [function と localparam で書き直す](01-combinational/18-function-localparam.md) | 中級 | — | SIM |
 
 ## 第 2 章 順序回路
 

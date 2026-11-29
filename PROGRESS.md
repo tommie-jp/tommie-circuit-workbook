@@ -19,8 +19,8 @@
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
-| [FPGA の教科書](06-fpga/README.md) | 249 | 188 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 55 |
-| **計** | **1114** | **1026** | **0** | **0** | **0** | |
+| [FPGA の教科書](06-fpga/README.md) | 249 | 197 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 46 |
+| **計** | **1114** | **1035** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1220,10 +1220,10 @@
 | 0-5 | [最初の 1 本 — ブラウザの soft-fpga でカウンタの波形を見る](06-fpga/00-tools/05-first-counter-web.md) | ✓ | [ ] | — | — |
 | 0-6 | [波形を見る道具 — VCD と波形ビューア](06-fpga/00-tools/06-waveform-viewer.md) | ✓ | [ ] | — | — |
 | 0-7 | [Verilator の lint で書き間違いを見つける](06-fpga/00-tools/07-verilator-lint.md) | ✓ | [ ] | — | — |
-| 0-8 | Windows (MSYS2) で道具を入れる | | | | |
-| 0-9 | Debug Probe で Pico 2 に書き込み、UART のログを見る | | | | |
-| 0-10 | 開いた道具で FPGA を合成する — Yosys と nextpnr | | | | |
-| 0-11 | CI で回帰を回す — GitHub Actions で Verilator の試験 | | | | |
+| 0-8 | [Windows (MSYS2) で道具を入れる](06-fpga/00-tools/08-msys2-windows.md) | ✓ | [ ] | — | — |
+| 0-9 | [Debug Probe で Pico 2 に書き込み、UART のログを見る](06-fpga/00-tools/09-debug-probe-uart.md) | ✓ | [ ] | — | — |
+| 0-10 | [開いた道具で FPGA を合成する — Yosys と nextpnr](06-fpga/00-tools/10-open-synthesis.md) | ✓ | [ ] | — | — |
+| 0-11 | [CI で回帰を回す — GitHub Actions で Verilator の試験](06-fpga/00-tools/11-ci-regression.md) | ✓ | [ ] | — | — |
 
 ### 第 1 章 組み合わせ回路を Verilog で書く
 
@@ -1241,11 +1241,11 @@
 | 1-10 | [プライオリティエンコーダ](06-fpga/01-combinational/10-priority-encoder.md) | ✓ | [ ] | — | — |
 | 1-11 | [符号付きの数 — 2 の補数と signed](06-fpga/01-combinational/11-signed.md) | ✓ | [ ] | — | — |
 | 1-12 | [parameter と generate — 幅を変えられる部品](06-fpga/01-combinational/12-parameter-generate.md) | ✓ | [ ] | — | — |
-| 1-13 | ラッチを作ってしまう書き方 — else の無い if | | | | |
-| 1-14 | バレルシフタ | | | | |
-| 1-15 | 桁上げ先見の加算器 — リップルと段数を比べる | | | | |
-| 1-17 | 3 ステートと双方向のピン (inout) | | | | |
-| 1-18 | function と localparam で書き直す | | | | |
+| 1-13 | [ラッチを作ってしまう書き方 — else の無い if](06-fpga/01-combinational/13-latch-if.md) | ✓ | [ ] | — | — |
+| 1-14 | [バレルシフタ](06-fpga/01-combinational/14-barrel-shifter.md) | ✓ | [ ] | — | — |
+| 1-15 | [桁上げ先見の加算器 — リップルと段数を比べる](06-fpga/01-combinational/15-carry-lookahead.md) | ✓ | [ ] | — | — |
+| 1-17 | [3 ステートと双方向のピン (inout)](06-fpga/01-combinational/17-tristate-inout.md) | ✓ | [ ] | — | — |
+| 1-18 | [function と localparam で書き直す](06-fpga/01-combinational/18-function-localparam.md) | ✓ | [ ] | — | — |
 
 ### 第 2 章 順序回路
 
