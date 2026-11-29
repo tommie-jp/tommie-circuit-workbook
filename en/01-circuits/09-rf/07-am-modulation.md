@@ -79,14 +79,14 @@ style:
 - **Carrier**: a 555 astable with R1 (1 kΩ), R2 (10 kΩ) and C1 (100 pF).
   f = 1.44/((R1+2R2)C) = 1.44/((1k+20k)×100p) **≈ 686 kHz**, inside the
   Japanese AM broadcast band (531 kHz to 1602 kHz)
-- **Modulation**: V1 (a signal generator, 1 kHz sine wave) is mixed into the supply pin of the 555 (PIN 8) through Rmod (220 Ω) and Cmod (1 µF).
+- **Modulation**: V1 (W1 of the AD3, 1 kHz sine wave) is mixed into the supply pin of the 555 (PIN 8) through Rmod (220 Ω) and Cmod (1 µF).
   The output H is "the supply voltage at that moment", so the amplitude swings with the audio
 - **Why the CMOS version (TLC555)**: the NE555 (bipolar) works down to about 4.5 V, the TLC555 down to 2 V.
   When the modulation is deep and the supply voltage drops for a moment, the oscillation is less likely to stop
 - Rmod feeds the DC. Cmod is a coupling capacitor that passes only the AC part of the audio to PIN 8. The **modulation depth** is set by the amplitude of the audio ÷ the DC voltage
   at PIN 8 (about 4.4 V, item below). Too deep and the waveform is squashed and distorted
-- **Assumed audio source (V1)**: the function generator of 0-6 (50 Ω output) set to a **1 kHz sine wave,
-  amplitude 0.5 V** (the value the generator displays). 1 kHz is inside the audio bandwidth an AM radio passes (up to a few kHz). The swing that reaches PIN 8 is **0.70 times** V1 (0.5 V → about 0.35 V). The calculation of the divider made by the generator's 50 Ω, Cmod and Rmod, and the conditions for using
+- **Audio source (V1)**: W1 of the AD3, taken from the BNC adapter with the adapter's W1 jumper at **50 Ω**, set to a **1 kHz sine wave,
+  amplitude 0.5 V** (the value WaveForms displays). 1 kHz is inside the audio bandwidth an AM radio passes (up to a few kHz). The swing that reaches PIN 8 is **0.70 times** V1 (0.5 V → about 0.35 V). The calculation of the divider made by the 50 Ω of W1, Cmod and Rmod, and the conditions for using
   a smartphone or a microphone amplifier as the audio source, are in 9-29
 - **DC drop across Rmod** (estimate of the DC at PIN 8): three currents flow into PIN 8.
   (1) While PIN 7 is L (about 48 % of the period), current flows through R1 to GND.
@@ -117,11 +117,11 @@ The DC at PIN 8 (about 4.4 to 4.5 V) depends on the shoot-through current and ot
 title: Fig. 2 Building it on a breadboard
 board: half
 parts:
-  GEN:
+  AD:
     type: device
     at: top
-    label: Signal generator 1kHz 0.5V
-    pins: [GND, OUT]
+    label: AD3 W1 (BNC 50Ω) and V+
+    pins: [V+, GND, W1]
   ANT:
     type: device
     at: bottom
@@ -135,8 +135,9 @@ parts:
   C1: capacitor/ceramic d25 d29 100p
   Cant: capacitor/ceramic i22 i27 100p
 wires:
-  - GEN.OUT -- a10 green
-  - GEN.GND -- -t8 black
+  - AD.W1 -- a10 green
+  - AD.GND -- -t8 black
+  - AD.V+ -- +t5 red
   - +t12 -- a12 red
   - a20 -- a16 orange
   - e16 -- f16 orange
@@ -153,9 +154,9 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/07-am-modulation-1.svg)
 
-- The top red rail is +5 V (USB or a battery) and the blue rail is GND. Column 30 links the top and bottom − rails
+- The top red rail is +5 V (V+ of the AD3 Supplies) and the blue rail is GND. Column 30 links the top and bottom − rails
 - U555 sits across the gap in columns 20 to 23 (pin 1 is f20, at the lower left). Column 16 is the net of the 555 supply (a wire in row a from PIN 8, a wire in row g from PIN 4). It is fed from +5 V through Rmod,
-  and from the generator (GEN) through Cmod
+  and from W1 of the AD3 through Cmod
 - R1 is between PIN 7 (column 21) and column 16, R2 between PIN 7 and column 25. PIN 6 (the wire in row c) and PIN 2
   (the wire in row h) are joined at column 25, and C1 goes from there to GND
 - The wire loop leaves PIN 3 (column 22) through Cant at column 27 (bottom, j27)
@@ -173,19 +174,19 @@ wires:
 | Cmod | ceramic capacitor (audio coupling) | 1 µF |
 | Cant | ceramic capacitor (antenna coupling) | 100 pF |
 | — | wire loop | a short wire (do not lengthen it) |
-| — | signal source (V1) | signal generator (the function generator of 0-6). 1 kHz sine wave, amplitude 0.5 V (displayed value), 50 Ω output |
-| — | power supply | 5 V (USB or a battery) |
+| — | instruments | AD3 + BNC adapter (W1 jumper at 50 Ω) and two 10:1 probes. W1 = V1 (1 kHz sine wave, amplitude 0.5 V), V+ = power supply |
+| — | power supply | 5 V (V+ of the AD3 Supplies; it draws about 2.4 mA) |
 
 ## Instrument settings
 
-Use an oscilloscope (2 channels), with ground on the − rail. The spectrum analyzer is in 9-29.
+Use the AD3 Scope through the BNC adapter with 10:1 probes (set the probe factor in WaveForms to 10 too), with the probe ground on the − rail. The spectrum analyzer is in 9-29.
 
 | Item | Setting |
 | --- | --- |
 | Probes | both 10:1. The three points to measure are below. Move the probes for each figure |
 | PIN 3 (carrier) | free hole in column 22 (j22). DC coupling |
 | ANT (far side of Cant) | free hole in column 27 (j27. Move the wire loop to j28 with a wire from g27 to g28). DC coupling |
-| PIN 8 (555 supply) | free hole in column 16 (j16). AC coupling, to see only the swing from the audio |
+| PIN 8 (555 supply) | free hole in column 16 (j16). AC coupling (the CH2 jumper on the BNC adapter), to see only the swing from the audio |
 | Viewing the carrier (Fig. 4) | CH1 PIN 3 (2 V/div), CH2 ANT (1 V/div). 0.5 µs/div, trigger on the rising edge of CH1 |
 | Comparing the peak and trough of the envelope (Fig. 5) | PIN 3 at 1 V/div, position −2.5 div (0 V at 1.5 div from the bottom), 0.5 µs/div. Keep the wave at the peak as a Reference and overlay the wave at the trough |
 | Viewing the modulation envelope | CH1 PIN 3 (1 V/div), CH2 PIN 8. 200 µs/div, trigger on the rising edge of CH2 (audio) |
@@ -193,22 +194,22 @@ Use an oscilloscope (2 channels), with ground on the − rail. The spectrum anal
 - Do not put a probe on PIN 2 or PIN 6 (column 25). The capacitance of the probe (10 to 15 pF) adds
   to C1 (100 pF) and lowers the carrier frequency by about 10 %
 
-### Connecting the oscilloscope
+### Connecting the AD3 Scope
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
-title: Fig. 3 Connecting the oscilloscope (PIN 3 and ANT)
+title: Fig. 3 Connecting the AD3 Scope (PIN 3 and ANT)
 board: half
 parts:
-  GEN:
+  AD:
     type: device
     at: top
-    label: Signal generator 1kHz 0.5V
-    pins: [GND, OUT]
+    label: AD3 W1 (BNC 50Ω) and V+
+    pins: [V+, GND, W1]
   SCOPE:
     type: device
     at: bottom
-    label: Oscilloscope
+    label: AD3 Scope (10:1 probes)
     pins: [GND, CH1, CH2]
   ANT:
     type: device
@@ -223,8 +224,9 @@ parts:
   C1: capacitor/ceramic d25 d29 100p
   Cant: capacitor/ceramic i22 i27 100p
 wires:
-  - GEN.OUT -- a10 green
-  - GEN.GND -- -t8 black
+  - AD.W1 -- a10 green
+  - AD.GND -- -t8 black
+  - AD.V+ -- +t5 red
   - +t12 -- a12 red
   - a20 -- a16 orange
   - e16 -- f16 orange
@@ -255,14 +257,14 @@ notes:
 
 ## Values to check
 
-Calculated values. VCC = 5 V (USB or a battery), and V1 is a generator with a 50 Ω output. The DC at PIN 8 is about 4.4 V because of the drop across Rmod (item under the schematic).
+Calculated values. VCC = 5 V (V+ of the AD3), and V1 is W1 of the AD3 (50 Ω output via the BNC adapter). The DC at PIN 8 is about 4.4 V because of the drop across Rmod (item under the schematic).
 
 | What to check | Expected value |
 | --- | --- |
 | Carrier frequency (unmodulated) | f ≈ 686 kHz (calculated value) |
 | Set V1 to a 1 kHz sine wave, amplitude 0.5 V | a 1 kHz tone is heard from a nearby AM radio (tuned near 686 kHz) |
 | Set the amplitude of V1 to 2 V | modulation depth about 32% (swing at PIN 8 about 1.4 V ÷ 4.4 V, calculated value). The sound is 4 times that at 0.5 V (+12 dB), and the distortion is not yet noticeable |
-| Raise the amplitude of V1 above 3.4 V | the trough at PIN 8 (4.4 V − 2.4 V) falls below the lowest operating voltage of the TLC555 (2 V), the oscillation breaks off at every trough and the sound is badly distorted (a rough guide to too deep a modulation: modulation depth about 55% or more, calculated value). With a 0 Ω generator it starts at 3.0 V (V1 then supplies about 11 mA. The Wavegen of the Analog Discovery 3 can supply up to 30 mA) |
+| Raise the amplitude of V1 above 3.4 V | the trough at PIN 8 (4.4 V − 2.4 V) falls below the lowest operating voltage of the TLC555 (2 V), the oscillation breaks off at every trough and the sound is badly distorted (a rough guide to too deep a modulation: modulation depth about 55% or more, calculated value). With the W1 jumper at 0 Ω it starts at 3.0 V (V1 then supplies about 11 mA. The Wavegen of the Analog Discovery 3 can supply up to 30 mA) |
 | Remove V1 | only the unmodulated carrier remains, and the radio gives a flat hiss (mixed with the harmonics of the square wave) |
 
 ### Viewing on the oscilloscope
@@ -321,5 +323,5 @@ measure: [vmax, freq, period]
 Original work. The technical standard for feeble radio stations under the Radio Act is from Article 6 of the Ordinance for Enforcement of the Radio Act (Ministry of Internal Affairs and Communications, Japan).
 The supply voltage range of the TLC555 (2 to 15 V), the supply current at 5 V (typ 180 µA) and the L voltage of PIN 7 (0.06 V at 10 mA) are from
 [the Texas Instruments TLC555 datasheet (SLFS043K)](https://www.ti.com/lit/ds/symlink/tlc555.pdf).
-The 50 Ω output resistance of the function generator is the same assumption as in 9-1, and the output current of the Wavegen of the
+The output resistance of W1 on the BNC adapter (0 Ω or 50 Ω by jumper) and the output current of the Wavegen of the
 Analog Discovery 3 (30 mA) is from the Digilent specifications.
