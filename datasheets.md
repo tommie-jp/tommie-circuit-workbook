@@ -27,6 +27,7 @@
 | 型番 | 内容 | 版 | データシート | 控え |
 | --- | --- | --- | --- | --- |
 | 1N4148 | 小信号スイッチング | Vishay 81857 Rev. 1.6 (2024-11) | [PDF](https://www.vishay.com/docs/81857/1n4148.pdf) | [Wayback](https://web.archive.org/web/20260910063119/https://www.vishay.com/docs/81857/1n4148.pdf) |
+| 1SS154 | 高周波ショットキー (UHF〜S バンドの検波、SC-59) | 東芝 2007-11-01 (秋月の控え) | [PDF](https://akizukidenshi.com/goodsaffix/1SS154.pdf) | — |
 | 1N5817 / 1N5818 / 1N5819 | ショットキー | Vishay 88525 (2020-07) | [PDF](https://www.vishay.com/docs/88525/1n5817.pdf) | [Wayback](https://web.archive.org/web/20260926233424/https://www.vishay.com/docs/88525/1n5817.pdf) |
 | 1N4001〜1N4007 | 整流 | Vishay 88503 (2020-04) | [PDF](https://www.vishay.com/docs/88503/1n4001.pdf) | [Wayback](https://web.archive.org/web/20260926191906/https://www.vishay.com/docs/88503/1n4001.pdf) |
 

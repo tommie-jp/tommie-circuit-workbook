@@ -171,6 +171,7 @@
 - { id: 9-30, tier: 100, board: CB, era: 古, title: 超再生 FM ラジオの発振を tinySA で見る — クエンチの側波と同調の範囲 }
 - { id: 9-31, tier: 200, board: [ CB, PF ], era: 古, title: 27 MHz の受信機 (トイラジコン) — 同調・検波・コンパレータで LED を点ける }
 - { id: 9-32, tier: 100, board: BB, title: LC 共振の電流の波 — 共振の前後の位相、発生器の出力抵抗、LED を輪に入れない理由 }
+- { id: 9-33, tier: 200, board: [ CB, PF ], era: 今, title: "電子レンジの検知器 — 2.45 GHz をダイオードで検波し、50/60 Hz の断続を増幅して LED を点ける" }
 - { id: 10-1, tier: 50, board: BB, title: ゲートの基本 — スイッチと LED で AND / OR / NOT }
 - { id: 10-2, tier: 50, board: BB, title: RS ラッチ (NAND) }
 - { id: 10-3, tier: 50, board: BB, title: 半加算器と全加算器 (XOR + AND) }

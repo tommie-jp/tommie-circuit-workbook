@@ -1,0 +1,72 @@
+* 9-33 図1 電子レンジの検知器の低周波部 (検波の後ろ)。2.45 GHz の検波そのものは対象外
+* 入力: 試験の端子 TEST に 50 Hz の方形波 (AD3 の W1)。Rt1・Rt2 で 1/1000 に分けて検波器の帰りの線 RTN に入れる
+* 1SS154 は東芝のデータシートの IF-VF の曲線 (0.01 mA で約 0.22 V、10 mA で 0.5 V) から作った仮定 (IS=2nA・N=1・RS=10 ohm・CJO=0.8pF)
+* MCP6002 は GBW 1 MHz の 1 次のモデル (8-19 と同じ考え方。出力は 25 mV〜VCC-25 mV)。実測の値ではない
+.param vtest=0.5 ftest=50 vcc=3
+.model D1SS154 D(IS=2n N=1 RS=10 CJO=0.8p)
+.model D1N4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p TT=20n)
+.model DLED D(IS=1e-18 N=2 RS=5)
+.subckt opamp p n o vdd
+Bi 0 y I=limit(6.283*(V(p)-V(n)), -0.6, 0.6)
+Cy y 0 1u
+Ry y 0 15.9k
+Dhi y vh DCL
+Eh vh 0 vdd 0 1
+Vho vh vh2 0.025
+Dlo vl y DCL
+Vl vl 0 0.025
+E2 o 0 y 0 1
+.model DCL D(Ron=0.01 Roff=1G Vfwd=0)
+.ends
+* 電源 (単 3 を 2 本)。内部抵抗を 0.5 ohm と置く
+Vbat vb 0 {vcc}
+Rbat vb vcc 0.5
+C7 vcc 0 0.1u
+* 試験の入力
+Vtest test 0 PULSE({-vtest} {vtest} 0 10u 10u {0.5/ftest} {1/ftest}) AC 1
+Rt1 test rtn 100k
+Rt2 rtn 0 100
+* 検波器 (図2 の基板)
+R2 anta rtn 10k
+D1 antb anta D1SS154
+R1 antb in 10k
+C1 in rtn 33p
+* バイアスと VREF
+R9 vcc vref 100k
+R10 vref 0 100k
+C6 vref 0 10u
+R3 vref in 470k
+* U1A: 交流で 1001 倍
+C2 in p3 0.1u
+R4 p3 vref 1Meg
+R5 p2 n1 1k
+C3 n1 vref 10u
+R6 p2 p1 1Meg
+C4 p2 p1 470p
+X1 p3 p2 p1 vcc opamp
+* ピークホールド
+D2 p1 hold D1N4148
+C5 hold 0 1u
+R7 hold 0 1Meg
+* U1B: コンパレータ (ヒステリシス)
+Rs hold p5 100k
+Rh p7 p5 4.7Meg
+RVa vcc p6 {10k*(1-k)}
+RVb p6 0 {10k*k}
+.param k=0.40
+X2 p5 p6 p7 vcc opamp
+R8 p7 led 330
+DL led 0 DLED
+.tran 0 3 0 50u
+.meas tran vref AVG V(vref) FROM 2 TO 3
+.meas tran vin AVG V(in) FROM 2 TO 3
+.meas tran id1 AVG I(R1) FROM 2 TO 3
+.meas tran vd1 AVG V(antb,anta) FROM 2 TO 3
+.meas tran p1max MAX V(p1) FROM 2 TO 3
+.meas tran p1min MIN V(p1) FROM 2 TO 3
+.meas tran inpp PP V(in) FROM 2 TO 3
+.meas tran hold AVG V(hold) FROM 2 TO 3
+.meas tran p6 AVG V(p6) FROM 2 TO 3
+.meas tran p7 AVG V(p7) FROM 2 TO 3
+.meas tran iled AVG I(R8) FROM 2 TO 3
+.end
