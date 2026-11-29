@@ -109,4 +109,4 @@ yosys 0.33 で、6-5・6-8 の本文の Verilog を本文のコマンドのま�
 ## 出典
 
 自作。合成した Verilog は 6-5 と 6-8。
-yosys の `synth_gowin` は [Yosys のマニュアル](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/synth_gowin.html)。
+yosys の `synth_gowin` は [Yosys のマニュアル](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_techlibs_gowin.html)。
