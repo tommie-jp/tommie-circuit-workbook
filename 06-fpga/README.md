@@ -63,7 +63,7 @@
 | 4 | Soft-FPGA ブラウザ編 | 4 | 8 | 15 | 15 | 15 |
 | 5 | Soft-FPGA Pico 2 編 | 6 | 21 | 27 | 27 | 27 |
 | 6 | 状態機械 | 3 | 12 | 19 | 19 | 19 |
-| 7 | 通信 (UART・SPI・I2C) | 3 | 10 | 19 | 19 | 10 |
+| 7 | 通信 (UART・SPI・I2C) | 3 | 10 | 19 | 19 | 19 |
 | 8 | 実物の FPGA | 7 | 16 | 24 | 24 | 16 |
 | 9 | タイミング | 2 | 6 | 14 | 14 | 6 |
 | 10 | メモリと演算 | 2 | 4 | 13 | 13 | 13 |
@@ -71,7 +71,7 @@
 | 12 | 作品 | 0 | 0 | 0 | 10 | 10 |
 | 13 | Linux を起こす — RISC-V の RTL を PC とブラウザで回す | 0 | 0 | 0 | 12 | 12 |
 | 14 | UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す | 0 | 0 | 0 | 13 | 13 |
-| **計** | | **50** | **118** | **206** | **249** | **218** |
+| **計** | | **50** | **118** | **206** | **249** | **227** |
 
 ## 第 0 章 道具と準備
 
@@ -243,15 +243,15 @@
 | 7-5 | [I2C のマスタ — 温度センサーを読む](07-serial/05-i2c-master-temperature.md) | 入門 | — | SIM |
 | 7-6 | [ボーレートのずれは何 % まで許されるか](07-serial/06-baud-tolerance.md) | 入門 | — | SIM |
 | 7-7 | [エコーバック — 受けた字を返す](07-serial/07-echo.md) | 入門 | BB | PICO |
-| 7-8 | SPI のスレーブ — 74HC595 を真似る | 中級 | BB | PICO |
-| 7-9 | I2C のスレーブ | 中級 | BB | PICO |
-| 7-10 | FIFO を挟む — 受信の取りこぼしを防ぐ | 中級 | BB | PICO |
-| 7-11 | テキストのプロトコルを解く — RUP | 中級 | BB | PICO |
-| 7-12 | WS2812 — 800 kHz のタイミングを作る | 中級 | BB | FPGA |
-| 7-13 | 赤外線リモコンの受信 | 中級 | BB | PICO |
-| 7-15 | マンチェスタ符号 | 中級 | BB | PICO |
-| 7-16 | CRC を回路で計算する | 中級 | — | SIM |
-| 7-17 | Soft-FPGA の UART は何 bps まで出るか | 中級 | BB | PICO |
+| 7-8 | [SPI のスレーブ — 74HC595 を真似る](07-serial/08-spi-slave-595.md) | 中級 | BB | PICO |
+| 7-9 | [I2C のスレーブ](07-serial/09-i2c-slave.md) | 中級 | BB | PICO |
+| 7-10 | [FIFO を挟む — 受信の取りこぼしを防ぐ](07-serial/10-fifo-echo.md) | 中級 | BB | PICO |
+| 7-11 | [テキストのプロトコルを解く — RUP](07-serial/11-rup.md) | 中級 | BB | PICO |
+| 7-12 | [WS2812 — 800 kHz のタイミングを作る](07-serial/12-ws2812.md) | 中級 | BB | FPGA |
+| 7-13 | [赤外線リモコンの受信](07-serial/13-ir-nec.md) | 中級 | BB | PICO |
+| 7-15 | [マンチェスタ符号](07-serial/15-manchester.md) | 中級 | BB | PICO |
+| 7-16 | [CRC を回路で計算する](07-serial/16-crc.md) | 中級 | — | SIM |
+| 7-17 | [Soft-FPGA の UART は何 bps まで出るか](07-serial/17-uart-max-bps.md) | 中級 | BB | PICO |
 | 7-18 | [SPI のマスタを Pico 2 に載せる — 74HC595 の LED と AD3 で見る](07-serial/18-spi-master-pico.md) | 入門 | BB | PICO |
 | 7-19 | [I2C の温度センサーを Pico 2 で読む — LM75 を組んで AD3 で見る](07-serial/19-i2c-temperature-pico.md) | 入門 | BB | PICO |
 | 7-20 | [ボーレートのずれを Pico 2 で作り、AD3 で読めるかを見る](07-serial/20-baud-skew-pico.md) | 入門 | BB | PICO |
