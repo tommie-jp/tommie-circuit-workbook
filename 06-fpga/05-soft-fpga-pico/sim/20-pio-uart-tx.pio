@@ -1,0 +1,11 @@
+; tx8n1.pio — 1 字を 8N1 (スタート 1・データ 8・ストップ 1) で送る。1 ビット = 8 サイクル
+.program tx8n1
+.wrap_target
+    pull block          ; 字を待つ。待つ間、線は 1 (アイドル)
+    set x, 7            ; 8 ビットを数える
+    set pins, 0 [7]     ; スタートビット 0 (8 サイクル)
+bitloop:
+    out pins, 1 [6]     ; データを下位から 1 ビット (7 サイクル)
+    jmp x-- bitloop     ; ここまでで 8 サイクル
+    set pins, 1 [7]     ; ストップビット 1 (8 サイクル)
+.wrap

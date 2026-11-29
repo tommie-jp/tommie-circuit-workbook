@@ -19,8 +19,8 @@
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
-| [FPGA の教科書](06-fpga/README.md) | 249 | 197 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 46 |
-| **計** | **1114** | **1035** | **0** | **0** | **0** | |
+| [FPGA の教科書](06-fpga/README.md) | 249 | 202 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 41 |
+| **計** | **1114** | **1040** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1332,11 +1332,11 @@
 | 5-14 | [USB シリアルで内部の信号を出す](06-fpga/05-soft-fpga-pico/14-usb-serial.md) | ✓ | [ ] | — | — |
 | 5-15 | [7 セグと押しボタンを付ける](06-fpga/05-soft-fpga-pico/15-seg7-button.md) | ✓ | [ ] | — | — |
 | 5-16 | [ブラウザと Pico 2 で同じ Verilog を動かして波形を比べる](06-fpga/05-soft-fpga-pico/16-browser-vs-pico.md) | ✓ | [ ] | — | — |
-| 5-18 | 外から来るクロックで 1 歩ずつ動かす | | | | |
-| 5-19 | 2 つのコアで回す — コア 1 を eval 専用にする | | | | |
-| 5-20 | 速い所を PIO に任せる — UART の送信 | | | | |
-| 5-21 | 最適化で何倍速くなるか | | | | |
-| 5-22 | 結線の表でゲートを真似る — Verilog を使わない方式 | | | | |
+| 5-18 | [外から来るクロックで 1 歩ずつ動かす](06-fpga/05-soft-fpga-pico/18-ext-clock-step.md) | ✓ | [ ] | — | — |
+| 5-19 | [2 つのコアで回す — コア 1 を eval 専用にする](06-fpga/05-soft-fpga-pico/19-dual-core.md) | ✓ | [ ] | — | — |
+| 5-20 | [速い所を PIO に任せる — UART の送信](06-fpga/05-soft-fpga-pico/20-pio-uart-tx.md) | ✓ | [ ] | — | — |
+| 5-21 | [最適化で何倍速くなるか](06-fpga/05-soft-fpga-pico/21-optimize-speed.md) | ✓ | [ ] | — | — |
+| 5-22 | [結線の表でゲートを真似る — Verilog を使わない方式](06-fpga/05-soft-fpga-pico/22-gate-netlist.md) | ✓ | [ ] | — | — |
 | 5-23 | [Pico SDK で通す手順を選ぶ — もう 1 つの手順と thread_local の置き場](06-fpga/05-soft-fpga-pico/23-build-choice-tls.md) | ✓ | [ ] | — | — |
 | 5-24 | [回路の規模を数える — yosys の合成と、PC で回した 1 クロック](06-fpga/05-soft-fpga-pico/24-size-yosys-pc.md) | ✓ | [ ] | — | — |
 | 5-25 | [TD4 で入力を使う — DIP スイッチの値に 1 を足して LED に出す](06-fpga/05-soft-fpga-pico/25-td4-input.md) | ✓ | [ ] | — | — |

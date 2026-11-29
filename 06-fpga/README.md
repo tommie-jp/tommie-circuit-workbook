@@ -61,7 +61,7 @@
 | 2 | 順序回路 | 7 | 11 | 19 | 19 | 19 |
 | 3 | シミュレーションと検証 | 4 | 8 | 16 | 16 | 16 |
 | 4 | Soft-FPGA ブラウザ編 | 4 | 8 | 15 | 15 | 15 |
-| 5 | Soft-FPGA Pico 2 編 | 6 | 21 | 27 | 27 | 22 |
+| 5 | Soft-FPGA Pico 2 編 | 6 | 21 | 27 | 27 | 27 |
 | 6 | 状態機械 | 3 | 12 | 19 | 19 | 12 |
 | 7 | 通信 (UART・SPI・I2C) | 3 | 10 | 19 | 19 | 10 |
 | 8 | 実物の FPGA | 7 | 16 | 24 | 24 | 16 |
@@ -71,7 +71,7 @@
 | 12 | 作品 | 0 | 0 | 0 | 10 | 10 |
 | 13 | Linux を起こす — RISC-V の RTL を PC とブラウザで回す | 0 | 0 | 0 | 12 | 12 |
 | 14 | UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す | 0 | 0 | 0 | 13 | 13 |
-| **計** | | **50** | **118** | **206** | **249** | **197** |
+| **計** | | **50** | **118** | **206** | **249** | **202** |
 
 ## 第 0 章 道具と準備
 
@@ -196,11 +196,11 @@
 | 5-14 | [USB シリアルで内部の信号を出す](05-soft-fpga-pico/14-usb-serial.md) | 入門 | BB | PICO |
 | 5-15 | [7 セグと押しボタンを付ける](05-soft-fpga-pico/15-seg7-button.md) | 入門 | BB | PICO |
 | 5-16 | [ブラウザと Pico 2 で同じ Verilog を動かして波形を比べる](05-soft-fpga-pico/16-browser-vs-pico.md) | 入門 | BB | PICO |
-| 5-18 | 外から来るクロックで 1 歩ずつ動かす | 中級 | BB | PICO |
-| 5-19 | 2 つのコアで回す — コア 1 を eval 専用にする | 中級 | BB | PICO |
-| 5-20 | 速い所を PIO に任せる — UART の送信 | 中級 | BB | PICO |
-| 5-21 | 最適化で何倍速くなるか | 中級 | BB | PICO |
-| 5-22 | 結線の表でゲートを真似る — Verilog を使わない方式 | 中級 | — | PICO |
+| 5-18 | [外から来るクロックで 1 歩ずつ動かす](05-soft-fpga-pico/18-ext-clock-step.md) | 中級 | BB | PICO |
+| 5-19 | [2 つのコアで回す — コア 1 を eval 専用にする](05-soft-fpga-pico/19-dual-core.md) | 中級 | BB | PICO |
+| 5-20 | [速い所を PIO に任せる — UART の送信](05-soft-fpga-pico/20-pio-uart-tx.md) | 中級 | BB | PICO |
+| 5-21 | [最適化で何倍速くなるか](05-soft-fpga-pico/21-optimize-speed.md) | 中級 | BB | PICO |
+| 5-22 | [結線の表でゲートを真似る — Verilog を使わない方式](05-soft-fpga-pico/22-gate-netlist.md) | 中級 | — | PICO |
 | 5-23 | [Pico SDK で通す手順を選ぶ — もう 1 つの手順と thread_local の置き場](05-soft-fpga-pico/23-build-choice-tls.md) | 入門 | — | PICO |
 | 5-24 | [回路の規模を数える — yosys の合成と、PC で回した 1 クロック](05-soft-fpga-pico/24-size-yosys-pc.md) | 入門 | — | SIM |
 | 5-25 | [TD4 で入力を使う — DIP スイッチの値に 1 を足して LED に出す](05-soft-fpga-pico/25-td4-input.md) | 入門 | BB | PICO |
