@@ -1,0 +1,19 @@
+* 8-11 CT の比誤差: 7-7 の CT のモデル (FT37-43、一次 5 回・二次 100 回、変流比 1:20) の二次の負担 R_B を変える。W1 = 5 V (振幅)、10 kHz、R_line = 510 Ω、R_S = 10 Ω
+* A_L = 350 nH/回² (FT37-43 の目安、±25 %) で L1 = 8.75 µH・L2 = 3.5 mH、結合 k = 0.9999。巻線抵抗は入れない。7-7 は A_L を 420 nH/回² と置いた。どちらも仮定で、実物の測定値ではない
+.param RB=10
+.ac list 10k
+V1 s 0 AC 5
+Rln s a 510
+L1 a b 8.75u Rser=0
+Rs b 0 10
+L2 c 0 3.5m Rser=0
+Rb c 0 {RB}
+K1 L1 L2 0.9999
+.meas ac i1 FIND mag(I(Rs)) AT 10k
+.meas ac i2 FIND mag(I(Rb)) AT 10k
+.meas ac v2 FIND mag(V(c)) AT 10k
+.meas ac re1 FIND re(I(Rs)) AT 10k
+.meas ac im1 FIND im(I(Rs)) AT 10k
+.meas ac re2 FIND re(I(Rb)) AT 10k
+.meas ac im2 FIND im(I(Rb)) AT 10k
+.end

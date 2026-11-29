@@ -1,0 +1,12 @@
+* 6-10 デシベル: 分圧 (Ra = Rb = 10 kOhm) と非反転増幅 (R1 = 10 kOhm、Rf = 30 kOhm)
+* 理想のオペアンプ (E 源、利得 1e6)。入力 0.5 V (振幅)、1 kHz
+.ac list 1k
+V1 in 0 AC 0.5
+Ra in a 10k
+Rb a 0 10k
+R1 m 0 10k
+Rf m b 30k
+E1 b 0 a m 1e6
+.meas ac va FIND mag(V(a)) AT 1k
+.meas ac vb FIND mag(V(b)) AT 1k
+.end

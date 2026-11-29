@@ -1,0 +1,13 @@
+* 5-8 充電したコンデンサ同士をつなぐ: C1 = C2 = 1 uF、C1 は 5 V、C2 は 0 V から (.ic)
+* t = 0 に R1 を通してつなぐ。R1 = 1 kOhm と 10 kOhm (param R を替えて 2 回走らせる)。eR = R1 の熱 (電力を時間で積む)
+.param R=1k
+C1 a 0 1u
+R1 a b {R}
+C2 b 0 1u
+.ic V(a)=5 V(b)=0
+.tran 0 {R*10u} 0 {R*1n} uic
+.meas tran v1tau FIND V(a) AT={R*0.5u}
+.meas tran v2tau FIND V(b) AT={R*0.5u}
+.meas tran vend FIND V(b) AT={R*10u}
+.meas tran eR INTEG V(a,b)*V(a,b)/{R}
+.end

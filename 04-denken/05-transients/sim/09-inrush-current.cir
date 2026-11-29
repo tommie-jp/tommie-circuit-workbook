@@ -1,0 +1,22 @@
+* 5-9 突入電流: W1 = 振幅 5 V・50 Hz の正弦を t = 0 に出し始める (PH = 90 で山から、0 で 0 V から)
+* Rs = 470 Ohm (電流を見る抵抗。電源の内部抵抗の代わり)、全波ブリッジ (1N4148 の一般的な値)、
+* C1 = 100 uF (t = 0 で空)、RL = 10 kOhm。電源は理想 (0 Ohm)。ダイオードのモデルは 10-2 と同じで、実測ではない
+* ipk1 は t = 20 us から読む (t = 0 の跳びでダイオードの容量に流れる 1 us 未満の山を除く)
+.model D4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p TT=20n)
+.param PH=90
+V1 s 0 SIN(0 5 50 0 0 {PH})
+Rs s a 470
+D1 a p D4148
+D2 0 p D4148
+D3 q a D4148
+D4 q 0 D4148
+C1 p q 100u
+Rl p q 10k
+Rb1 q 0 100Meg
+.options plotwinsize=0
+.tran 0 1.5 0 20u uic
+.meas tran ipk1 MAX I(Rs) FROM 20u TO 0.02
+.meas tran ipkss MAX I(Rs) FROM 1.4 TO 1.5
+.meas tran vdc AVG V(p,q) FROM 1.4 TO 1.5
+.meas tran vpp PP V(p,q) FROM 1.4 TO 1.5
+.end

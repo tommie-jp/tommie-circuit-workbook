@@ -1,0 +1,15 @@
+* 5-10 LC の自由振動: 0 -> 2 V の段 (t = 0)、Rs = 10 Ohm + 巻線抵抗 r = 20 Ohm (仮定)、L1 = 10 mH、C1 = 10 nF / 47 nF
+* W1 の出力の抵抗は 0。C を替えて 2 回走らせる
+.param C=10n
+V1 in 0 PULSE(0 2 0 1n 1n 4.9m 10m)
+Rs in a 10
+Rw a b 20
+L1 b c 10m Rser=0
+C1 c 0 {C}
+.options plotwinsize=0
+.tran 0 2m 0 0.1u
+.meas tran vpk1 MAX V(c) FROM 0 TO {pi*sqrt(10m*C)*1.5}
+.meas tran tpk1 WHEN V(c)=2 RISE=1
+.meas tran tpk2 WHEN V(c)=2 RISE=2
+.meas tran ipk MAX I(Rs)
+.end

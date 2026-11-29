@@ -1,0 +1,15 @@
+* 5-7 微分回路と積分回路: 0 -> 2 V、500 Hz の方形波 (理想の電源)
+* 微分 = C1 10 nF + R1 10 kOhm (tau = 100 us、出力 d = R1 の両端)
+* 積分 = R2 10 kOhm + C2 1 uF (tau = 10 ms、出力 i = C2 の両端)
+V1 in 0 PULSE(0 2 0 1n 1n 1m 2m)
+C1 in d 10n
+R1 d 0 10k
+R2 in i 10k
+C2 i 0 1u
+.options plotwinsize=0
+.tran 0 0.204 0.2 0.5u
+.meas tran dmax MAX V(d)
+.meas tran dmin MIN V(d)
+.meas tran ipp PP V(i)
+.meas tran iavg AVG V(i)
+.end

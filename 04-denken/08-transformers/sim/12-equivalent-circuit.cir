@@ -1,0 +1,17 @@
+* 8-12 簡易等価回路 (1 次換算、励磁回路を電源の側へ出した L 形)。値は 8-2・8-3 の計算値から出した定数
+* g0 = 0.523 µS (R0 = 1.91 MΩ)、b0 = 4.97 µS (1 kHz で L0 = 32.0 H)、Req = 923 Ω、Xeq = 303 Ω (48.3 mH)。負荷は 1 次換算 RLp = n² RL (n² = 1250)
+* V2 (2 次の電圧) = V(o) / n、n = 35.355
+.param RLV=8
+.ac list 1k
+V1 s 0 AC 2
+R0 s 0 1.913Meg
+L0 s 0 32.0 Rser=1m
+Req s m 923
+Leq m o 48.3m Rser=0
+RLp o 0 {1250*RLV}
+.meas ac v2 FIND mag(V(o))/35.355 AT 1k
+.meas ac i1 FIND mag(I(Req)) AT 1k
+.meas ac p2 FIND 0.5*mag(V(o))*mag(V(o))/(1250*RLV) AT 1k
+.meas ac pc FIND 0.5*mag(I(Req))*mag(I(Req))*923 AT 1k
+.meas ac pfe FIND 0.5*mag(I(R0))*mag(I(R0))*1.913Meg AT 1k
+.end

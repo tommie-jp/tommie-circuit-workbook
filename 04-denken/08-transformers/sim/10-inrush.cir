@@ -1,0 +1,16 @@
+* 8-10 励磁突入電流: 10 kΩ:8 Ω の小型トランスの 1 次 (2 次は開放) に W1 = 20 Hz・振幅 2 V を t = 0 で掛ける。Rs1 = 100 Ω で電流を読む
+* 鉄心のモデル (仮定): 磁束鎖交数 λ = λs tanh(L0 i / λs) + Lsat i。L0 = 32 H (8-2 の小さな電流での値)、λs = 0.02 Wb (飽和の目安。20 Hz・振幅 2 V で定常の磁束の山が λs の 0.8 倍)、Lsat = 0.3 H (飽和後)
+* 1 次の巻線抵抗 R1 = 300 Ω (8-3)。漏れ (47.7 mH) と鉄損 (R_c = 1.92 MΩ) は 20 Hz では効かないので入れない。λs と Lsat は実物の測定値ではない
+* PH = 電源を入れる位相 (0 = 電圧の 0 から、90 = 電圧の山から)
+.param PH=0 L0=32 LS=0.02 LSAT=0.3
+V1 s 0 SINE(0 2 20 0 0 {PH})
+Rs1 s p 100
+R1 p q 300
+Lc q 0 Flux={LS*tanh(x*L0/LS)+LSAT*x}
+.options plotwinsize=0
+.tran 0 200m 0 20u uic
+.meas tran ipk MAX I(Rs1) FROM 0 TO 50m
+.meas tran imin MIN I(Rs1) FROM 0 TO 200m
+.meas tran ipk2 MAX I(Rs1) FROM 50m TO 100m
+.meas tran ipk4 MAX I(Rs1) FROM 150m TO 200m
+.end

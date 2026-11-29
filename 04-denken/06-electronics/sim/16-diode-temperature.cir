@@ -1,0 +1,11 @@
+* 6-16 ダイオードの順電圧の温度特性: +5 V から R = 4.3 kOhm を通して 1N4148 に約 1 mA を流す
+* 1N4148 のモデルは 10-2 と同じ一般的な値 (EG・XTI は SPICE の既定の 1.11 eV・3)。実測ではない
+* 温度 TT を 0 / 25 / 45 °C に替えて 3 回走らせる
+.model D4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p TT=20n)
+VCC vcc 0 5
+R1 vcc a 4.3k
+D1 a 0 D4148
+.param TT=25
+.options temp={TT}
+.op
+.end

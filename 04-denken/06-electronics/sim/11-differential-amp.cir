@@ -1,0 +1,22 @@
+* 6-11 差動増幅と同相除去: 2SC1815 の差動対、RC1 = RC2 = 4.7 kOhm、RE (テール) = 4.7 kOhm、電源 +5 V / -5 V
+* 2SC1815 の代用モデルは 6-8 と同じ (h_FE は 250 と仮定。実測ではない)。2 個は同じ特性とした
+* 差動 (CM = 0): W1 = 振幅 10 mV を B1 に、B2 は GND。同相 (CM = 1): W1 = 振幅 1 V を B1 と B2 の両方に
+.model Q1815 NPN (IS=2e-14 BF=250 NF=1 VAF=100 IKF=0.15 RB=30 RE=1 RC=5 CJE=8p CJC=2p TF=2n TR=50n)
+.param A=10m CM=0
+VCC vcc 0 5
+VEE vee 0 -5
+V1 b1 0 SIN(0 {A} 1k)
+B2 b2 0 V={CM}*V(b1)
+RC1 vcc c1 4.7k
+RC2 vcc c2 4.7k
+Q1 c1 b1 e Q1815
+Q2 c2 b2 e Q1815
+RE e vee 4.7k
+.options plotwinsize=0
+.tran 0 5m 2m 1u
+.meas tran vc2dc AVG V(c2)
+.meas tran ie AVG I(RE)
+.meas tran c2pp PP V(c2)
+.meas tran dpp PP V(c2,c1)
+.meas tran inpp PP V(b1)
+.end

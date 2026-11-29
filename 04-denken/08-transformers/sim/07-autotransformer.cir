@@ -1,0 +1,24 @@
+* 8-7 単巻変圧器: FT37-43 に分路巻線 40 回 (LA)・直列巻線 20 回 (LB) を和動に直列。W1 = 1 V (振幅)、500 kHz
+* モデル: A_L = 350 nH/回² (FT37-43 の目安、±25 %) で LA = 560 µH・LB = 140 µH、結合 k = 0.999、巻線抵抗は 40 回 0.3 Ω・20 回 0.15 Ω (φ0.2 mm、1 回 13 mm の見積り)。鉄損は入れない。どれも仮定で、実物の測定値ではない
+* 節点: s = W1、t = タップ (Rs1 の T1 側)、b = 分路巻線の下 (Rc の上)、o = 出力 (RL の上)
+.ac list 500k
+V1 s 0 AC 1
+Rs1 s t 10
+RwA t a1 0.3
+LA a1 b 560u Rser=0
+Rc b 0 10
+RwB t b2 0.15
+LB o1 b2 140u Rser=0
+Ro o1 o 1m
+RL o 0 470
+K1 LA LB 0.999
+.meas ac v1 FIND mag(V(t)) AT 500k
+.meas ac v2 FIND mag(V(o)) AT 500k
+.meas ac i1 FIND mag(I(Rs1)) AT 500k
+.meas ac ic FIND mag(I(Rc)) AT 500k
+.meas ac pic FIND ph(I(Rc)) AT 500k
+.meas ac pi1 FIND ph(I(Rs1)) AT 500k
+.meas ac i2 FIND mag(I(RL)) AT 500k
+.meas ac pv2 FIND ph(V(o)) AT 500k
+.meas ac pv1 FIND ph(V(t)) AT 500k
+.end

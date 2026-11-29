@@ -1,0 +1,33 @@
+* 8-8 並行運転: 2 つのリング変圧器 TA (30 回:30 回) と TB (30 回:30 回 + 3 回) の 2 次を、各 10 Ω (内部インピーダンスのモデル兼シャント) を通して並列にする。W1 = 0.5 V (振幅)、500 kHz
+* モデル: FT37-43、A_L = 350 nH/回² (目安) で 30 回 = 315 µH・3 回 = 3.15 µH、結合 k = 0.999、巻線抵抗 30 回 0.15 Ω・3 回 0.015 Ω。どれも仮定で、実物の測定値ではない
+* 変数: RLV = 負荷 (1G で無負荷)、R33 / R30 = TB の 2 次をどちらの端から出すか (33 回なら R33 = 1m・R30 = 1G、30 回のタップなら逆)
+.param RLV=1G R33=1m R30=1G
+.ac list 500k
+V1 w 0 AC 0.5
+* TA
+RpA w pa 0.15
+LpA pa 0 315u Rser=0
+LsA sa 0 315u Rser=0
+RsA sa ya 0.15
+K1 LpA LsA 0.999
+* TB (2 次は 30 回 + 3 回、30 回目にタップ)
+RpB w pb 0.15
+LpB pb 0 315u Rser=0
+Ls1 t 0 315u Rser=0
+Ls2 e t 3.15u Rser=0
+K2 LpB Ls1 Ls2 0.999
+RwB e e1 0.015
+R33 e1 yb {R33}
+R30 t yb {R30}
+* 内部インピーダンスのモデル兼シャント
+RA ya x 10
+RB yb x 10
+RL x 0 {RLV}
+.meas ac ia FIND mag(I(RA)) AT 500k
+.meas ac pia FIND ph(I(RA)) AT 500k
+.meas ac ib FIND mag(I(RB)) AT 500k
+.meas ac pib FIND ph(I(RB)) AT 500k
+.meas ac vx FIND mag(V(x)) AT 500k
+.meas ac iw FIND mag(I(V1)) AT 500k
+.meas ac il FIND mag(I(RL)) AT 500k
+.end

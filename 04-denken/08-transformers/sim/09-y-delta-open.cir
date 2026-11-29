@@ -1,0 +1,31 @@
+* 8-9 (Δ を閉じる前) Y-Δ 結線: 10 kΩ:8 Ω の小型トランス 3 台。1 次を Y (中性点 = GND)、2 次を Δ。4-1 の三相 (振幅 1 V、1 kHz、U 0°・V −120°・W +120°)
+* トランスのモデルは 8-1〜8-5 と同じ: 理想変成器 n = 35.36 に、1 次 R1 = 300 Ω・漏れ X = 300 Ω (47.7 mH)、2 次 R2 = 0.5 Ω、励磁 R_c = 1.92 MΩ・L_m = 32 H。本文の仮定で、実物の測定値ではない
+* 節点: 1 次の U・V・W は pu・pv・pw、2 次の u・v・w は su・sv・sw (SPICE は大文字と小文字を区別しない)
+* Δ: u = Ta.B1 = Tc.B2、v = Ta.B2 = Tb.B1、w = Tb.B2 = Tc.B1。2 次は浮いているので u に 1 GΩ で直流の道を付ける
+.subckt XFMR a1 a2 b1 b2
+Rc a1 a2 1.92Meg
+Lm a1 a2 32 Rser=1m
+R1 a1 q 300
+L1 q x 47.7m Rser=0
+E1 e b2 x a2 0.0282843
+F1 x a2 Vsen 0.0282843
+R2 e z 0.5
+Vsen z b1 0
+.ends
+.ac list 1k
+VU pu 0 AC 1 0
+VV pv 0 AC 1 -120
+VW pw 0 AC 1 120
+XA pu 0 su sv XFMR
+XB pv 0 sv sw XFMR
+XC pw 0 sw sx XFMR
+Rdx sx 0 1G
+Rdc su 0 1G
+.meas ac mp FIND mag(V(pu,pv)) AT 1k
+.meas ac rep FIND re(V(pu,pv)) AT 1k
+.meas ac imp FIND im(V(pu,pv)) AT 1k
+.meas ac ms FIND mag(V(su,sv)) AT 1k
+.meas ac res FIND re(V(su,sv)) AT 1k
+.meas ac ims FIND im(V(su,sv)) AT 1k
+.meas ac mo FIND mag(V(su,sx)) AT 1k
+.end

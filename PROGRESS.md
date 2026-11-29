@@ -17,10 +17,10 @@
 | [回路の教科書](01-circuits/README.md) | 233 | 228 | 0 | 0 | 0 | 必須の実測 50・入門の確認 65・中級の執筆 5 |
 | [Analog Discovery の教科書](02-analog-discovery/README.md) | 202 | 202 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
-| [電験三種の教科書](04-denken/README.md) | 184 | 140 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 44 |
+| [電験三種の教科書](04-denken/README.md) | 184 | 154 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 30 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
 | [FPGA の教科書](06-fpga/README.md) | 249 | 174 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 69 |
-| **計** | **1114** | **968** | **0** | **0** | **0** | |
+| **計** | **1114** | **982** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -973,10 +973,10 @@
 | 5-4 | [方形波で繰り返し見る — 時定数と周期の比](04-denken/05-transients/04-square-wave-period.md) | ✓ | [ ] | — | — |
 | 5-5 | [RLC の過渡 — R で減衰振動・臨界・過制動](04-denken/05-transients/05-rlc-transient.md) | ✓ | [ ] | — | — |
 | 5-6 | [切り替えの瞬間 — C の電圧と L の電流は急に変わらない](04-denken/05-transients/06-continuity-at-switching.md) | ✓ | [ ] | — | — |
-| 5-7 | 微分回路と積分回路 | | | | |
-| 5-8 | 充電したコンデンサ同士をつなぐ — エネルギーの半分が消える | | | | |
-| 5-9 | 突入電流 — コンデンサ入力の整流で電源を入れた瞬間 | | | | |
-| 5-10 | LC の自由振動 — 周波数と減衰 | | | | |
+| 5-7 | [微分回路と積分回路](04-denken/05-transients/07-differentiator-integrator.md) | ✓ | [ ] | — | — |
+| 5-8 | [充電したコンデンサ同士をつなぐ — エネルギーの半分が消える](04-denken/05-transients/08-capacitor-charge-sharing.md) | ✓ | [ ] | — | — |
+| 5-9 | [突入電流 — コンデンサ入力の整流で電源を入れた瞬間](04-denken/05-transients/09-inrush-current.md) | ✓ | [ ] | — | — |
+| 5-10 | [LC の自由振動 — 周波数と減衰](04-denken/05-transients/10-lc-free-oscillation.md) | ✓ | [ ] | — | — |
 
 ### 第 6 章 理論 — 電子回路
 
@@ -991,10 +991,10 @@
 | 6-7 | [トランジスタのスイッチ — 飽和と遮断](04-denken/06-electronics/07-transistor-switch.md) | ✓ | [ ] | — | — |
 | 6-8 | [エミッタフォロア — 入出力インピーダンス](04-denken/06-electronics/08-emitter-follower.md) | ✓ | [ ] | — | — |
 | 6-9 | [負帰還 — 増幅度と帯域の交換](04-denken/06-electronics/09-negative-feedback.md) | ✓ | [ ] | — | — |
-| 6-10 | デシベル — 増幅度と減衰を dB で | | | | |
-| 6-11 | 差動増幅と同相除去 | | | | |
-| 6-15 | OP アンプの加算・積分・微分 | | | | |
-| 6-16 | 半導体の温度特性 — ダイオードの順電圧は約 −2 mV/°C | | | | |
+| 6-10 | [デシベル — 増幅度と減衰を dB で](04-denken/06-electronics/10-decibel.md) | ✓ | [ ] | — | — |
+| 6-11 | [差動増幅と同相除去](04-denken/06-electronics/11-differential-amp.md) | ✓ | [ ] | — | — |
+| 6-15 | [OP アンプの加算・積分・微分](04-denken/06-electronics/15-opamp-sum-integrate-differentiate.md) | ✓ | [ ] | — | — |
+| 6-16 | [半導体の温度特性 — ダイオードの順電圧は約 −2 mV/°C](04-denken/06-electronics/16-diode-temperature.md) | ✓ | [ ] | — | — |
 
 ### 第 7 章 理論 — 電気計測
 
@@ -1024,12 +1024,12 @@
 | 8-4 | [効率 — 負荷を変えて最大効率 (鉄損 = 銅損)](04-denken/08-transformers/04-efficiency.md) | ✓ | [ ] | — | — |
 | 8-5 | [電圧変動率 — 負荷をつなぐと二次電圧が下がる](04-denken/08-transformers/05-voltage-regulation.md) | ✓ | [ ] | — | — |
 | 8-6 | [極性試験 — 減極性と加極性](04-denken/08-transformers/06-polarity-test.md) | ✓ | [ ] | — | — |
-| 8-7 | 単巻変圧器 — 分路巻線と直列巻線 | | | | |
-| 8-8 | 並行運転 — 巻数比がずれると循環電流 | | | | |
-| 8-9 | 三相の結線 — Y-Δ で位相が 30° ずれる | | | | |
-| 8-10 | 励磁突入電流と鉄心の飽和 | | | | |
-| 8-11 | 計器用変成器の比誤差 — 負担を変える | | | | |
-| 8-12 | 等価回路を組む — 8-2・8-3 の値から一次換算 | | | | |
+| 8-7 | [単巻変圧器 — 分路巻線と直列巻線](04-denken/08-transformers/07-autotransformer.md) | ✓ | [ ] | — | — |
+| 8-8 | [並行運転 — 巻数比がずれると循環電流](04-denken/08-transformers/08-parallel-operation.md) | ✓ | [ ] | — | — |
+| 8-9 | [三相の結線 — Y-Δ で位相が 30° ずれる](04-denken/08-transformers/09-y-delta.md) | ✓ | [ ] | — | — |
+| 8-10 | [励磁突入電流と鉄心の飽和](04-denken/08-transformers/10-inrush-current.md) | ✓ | [ ] | — | — |
+| 8-11 | [計器用変成器の比誤差 — 負担を変える](04-denken/08-transformers/11-ct-ratio-error.md) | ✓ | [ ] | — | — |
+| 8-12 | [等価回路を組む — 8-2・8-3 の値から一次換算](04-denken/08-transformers/12-equivalent-circuit.md) | ✓ | [ ] | — | — |
 
 ### 第 9 章 機械 — 回転機
 
