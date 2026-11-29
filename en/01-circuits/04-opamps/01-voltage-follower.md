@@ -6,7 +6,7 @@ title: Voltage follower
 tier: 50
 source: 自作
 board: BB
-ja: e8df65c9fd0239fad2ab44721b3f5fabc0020d31
+ja: 03d6358159a7efc926f096dd56300cae810920e9
 ---
 
 # 4-1 Voltage follower

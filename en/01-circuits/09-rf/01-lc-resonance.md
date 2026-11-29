@@ -6,16 +6,16 @@ title: LC Tuning — Seeing Resonance with an LED
 tier: 50
 source: 自作
 board: BB
-ja: 861d71506d5e7d38ea2208aded23dfa22d722928
+ja: 6dde9a4bb19f924e59c5ccb8cd5c874e0b36e6aa
 ---
 
 # 9-1 LC Tuning — Seeing Resonance with an LED
 
 When a coil and a capacitor are connected in series, the impedance (how hard the circuit makes it for AC to flow;
 the resistance and the reactance explained below taken together) becomes smallest at one frequency only.
-This is **series resonance**, and its frequency f<sub>0</sub> is given by 1 / (2π√(LC)). Sweep the frequency of the
+This is **series resonance**, and its frequency f<sub>0</sub> is given by 1 / (2π√(LC)) (π is pi). Sweep the frequency of the
 function generator and watch the LED light only near the resonance point. This is the same principle as the tuning circuit of a radio.
-You also read the current in the loop with the oscilloscope and draw a **graph of current against frequency (the resonance curve)**.
+You also read the current in the loop with the scope and draw a **graph of current against frequency (the resonance curve)**.
 
 ## Schematic
 

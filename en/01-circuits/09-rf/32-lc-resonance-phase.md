@@ -6,7 +6,7 @@ title: Current Waveform of LC Resonance — Phase on Either Side of Resonance, O
 tier: 100
 source: 自作
 board: BB
-ja: 2958c85b90f13d94c8d0267fe948d1b5ae8c86a3
+ja: c7e429b642b0b963108ebcfd5feaf599b4292e7b
 ---
 
 # 9-32 Current Waveform of LC Resonance — Phase on Either Side of Resonance, Output Resistance of the Generator, and Why the LED Stays out of the Loop

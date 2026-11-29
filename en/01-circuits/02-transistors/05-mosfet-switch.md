@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 era: 今
 board: BB
-ja: 51e7779fe4cd827733476dabe1c2ad4e8f3cf261
+ja: 9010e4656628f9913e576fe2aba7dc5dd73a5164
 ---
 
 # 2-5 MOSFET Switch (2N7000, Logic Level)

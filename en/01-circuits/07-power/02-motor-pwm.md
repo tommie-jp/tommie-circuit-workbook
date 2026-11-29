@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 8c5d4030fbd794f1777652d23e2090309e5f1998
+ja: a272911b656273909f43d75be35e5af2b4cb0646
 ---
 
 # 7-2 PWM control of a DC motor (MOSFET)

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: d64d8aeef9654ae48e0b8697c91aa110d1d2e802
+ja: 3baf6964b99108cba8789ef4cb151b3248a1e0c4
 ---
 
 # 9-27 Transistor and Board of the FM Transmitter — Why the 2SC3355 and a Copper-Clad Board, and an Estimate of Why the Oscillation Frequency Drops
@@ -47,7 +47,7 @@ a copper-clad board whose back is an unbroken GND plane, by the Manhattan method
 The estimates are as follows (all rough guides; none was measured).
 
 - **Stray capacitance of the islands**: The largest island is the tank node COL (the island where the collector of Q1, L1, C1 and Cant meet,
-  14×4 mm). Its capacitance to the GND plane on the back, from the parallel-plate formula C = ε<sub>0</sub>ε<sub>r</sub>A/h
+  14×4 mm). Its capacitance to the GND plane on the back, from the parallel-plate formula C = ε<sub>0</sub>ε<sub>r</sub>A/h (ε is epsilon)
   (ε<sub>r</sub> = 4.4, h = 1.6 mm, A = 56 mm²), is **about 1.4 pF**. Including fringing it is around 2 pF,
   **a little over 10%** of C<sub>s</sub> = 15 pF. This alone lowers the oscillation frequency by several MHz from 80.6 MHz. The EMI island
   (the same size) is in parallel with C2 (47 pF), so it matters about 3%, and the other islands are nodes where high frequency does not flow or

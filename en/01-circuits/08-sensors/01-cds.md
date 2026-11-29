@@ -6,7 +6,7 @@ title: A CdS cell lights an LED when it gets dark
 tier: 50
 source: 自作
 board: BB
-ja: f9d1de46ea79b649ba4957544e0f48ad76af59af
+ja: 65e5bd53526eb23016a11f6a0e3af00c73a157e5
 ---
 
 # 8-1 A CdS cell lights an LED when it gets dark

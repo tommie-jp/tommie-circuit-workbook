@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 8e01d9d63d43eb65e63294f1a1787332df77637d
+ja: f06a687876d46c4e93442ca179613b87b0f27111
 ---
 
 # 0-3 Viewing Waveforms on an Oscilloscope — The 555 Output on a PC Oscilloscope or the AD3
@@ -157,7 +157,7 @@ measure: [vpp, vmax, vmin, freq]
 This section is a lookup table for readers who use an oscilloscope other than the AD and come back to it in later chapters.
 You do not need it for this experiment.
 This book and the Denken Level 3 book have exercises whose wiring is written with the terminal names of the Analog Discovery (AD).
-When you build them with a bench oscilloscope and a function generator (an oscillator that outputs a wave of a fixed shape),
+When you build them with a bench oscilloscope and a function generator (a signal generator that outputs a wave of a fixed shape),
 read the terminals as follows. For the power supply and the generator, see 0-6.
 
 | AD terminal | General-purpose instrument | Points to watch |

@@ -6,7 +6,7 @@ title: Charging and Discharging a Capacitor — Seeing the RC Time Constant with
 tier: 50
 source: 自作
 board: BB
-ja: b41e38ec3c015537877f48394b4eb779ab579ca3
+ja: 7a1bc8e62a5654075e828162ef56eb18fc705f0b
 ---
 
 # 1-3 Charging and Discharging a Capacitor — Seeing the RC Time Constant with an LED
@@ -221,7 +221,7 @@ measure: [vpp, vmax, rise]
 
 1. Place the vertical cursor X1 on the rising edge of CH1 (the trigger point, t = 0)
 2. Move X2 and stop where CH2 reaches **3.16 V (63 % of 5 V)**
-3. The time ΔX from X1 to X2 is τ. By calculation it is **1.00 ms** (1.05 ms with a 50 Ω signal generator)
+3. The time ΔX (Δ is delta) from X1 to X2 is τ. By calculation it is **1.00 ms** (1.05 ms with a 50 Ω signal generator)
 
 You can also place X2 at 1 ms and read the CH2 voltage (about 3.16 V means τ = 1 ms).
 If Measurements has Rise (the 10 % to 90 % time), it equals **2.2τ**

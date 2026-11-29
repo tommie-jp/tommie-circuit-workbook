@@ -6,7 +6,7 @@ title: H-bridge — forward and reverse
 tier: 50
 source: 自作
 board: BB
-ja: f2589817fa89bf06f559fe5d39cd76586fbcbd02
+ja: 5758372032db03fe87cea93b69828236926e9b20
 ---
 
 # 7-3 H-bridge — forward and reverse

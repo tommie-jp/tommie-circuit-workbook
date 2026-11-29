@@ -6,7 +6,7 @@ title: Infrared LED and Phototransistor — Detecting Interrupted Light
 tier: 50
 source: 自作
 board: BB
-ja: 9d0ab5b2a6f6aec01610a7e8211f7ea49540f612
+ja: add31b6f832f34ed4ac1b97fc6850ee681e74361
 ---
 
 # 8-5 Infrared LED and Phototransistor — Detecting Interrupted Light

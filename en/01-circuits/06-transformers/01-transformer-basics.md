@@ -6,7 +6,7 @@ title: Transformer basics — step-up, step-down and isolation with low-voltage 
 tier: 50
 source: 自作
 board: BB
-ja: 75d7c5c45c2302071d4faa6df3ecf10900145e75
+ja: 7bc428896fc81e3c623fd8507215fa6c01bb5b26
 ---
 
 # 6-1 Transformer basics — step-up, step-down and isolation with low-voltage AC

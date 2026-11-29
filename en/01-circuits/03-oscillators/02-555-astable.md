@@ -6,7 +6,7 @@ title: 555 Astable, Blinking an LED
 tier: 50
 source: 自作
 board: BB
-ja: a8a69d6884799795b4ca615d6f9957e7e068b27b
+ja: fcb42168f285cb1565d7b598fdbbb74c176c43fb
 ---
 
 # 3-2 555 Astable, Blinking an LED

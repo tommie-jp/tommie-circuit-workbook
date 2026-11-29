@@ -6,7 +6,7 @@ title: Half Adder and Full Adder (XOR + AND)
 tier: 50
 source: 自作
 board: BB
-ja: 9405ddbf6df1484711ecbd819411a7500bdf0351
+ja: f7c5d49823f715ce2fbb26da7a71062dab0cac94
 ---
 
 # 10-3 Half Adder and Full Adder (XOR + AND)

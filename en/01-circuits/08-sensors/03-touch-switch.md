@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 43a2b180b3070db7829c1c9b1ed3f2e67be78178
+ja: ce424b683c70c1cc04039cab3358032c034e5867
 ---
 
 # 8-3 Touch switch (human body)

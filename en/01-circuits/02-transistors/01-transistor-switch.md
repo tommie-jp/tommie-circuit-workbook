@@ -6,7 +6,7 @@ title: Transistor Switch (LED)
 tier: 50
 source: 自作
 board: BB
-ja: e87a5c015251092b4face6f4891ceaa35116aad2
+ja: ceafd491c7329979122209885b7251e90aba4c69
 ---
 
 # 2-1 Transistor Switch (LED)

@@ -6,7 +6,7 @@ title: Measuring Voltage, Current and Resistance with a Multimeter — Using a V
 tier: 50
 source: 自作
 board: BB
-ja: b548c2a67d3c9e5b9c0c0da1a31b6d173044a428
+ja: f9ecb8049b571ade2a60368953f342f018db4bf0
 ---
 
 # 0-1 Measuring Voltage, Current and Resistance with a Multimeter — Using a Voltage Divider

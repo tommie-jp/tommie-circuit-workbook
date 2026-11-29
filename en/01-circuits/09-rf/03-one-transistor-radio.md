@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 55292dc0a557dd515677e7482cae96a6be146295
+ja: 6cdb241d072e845dcc700d961ff185c8fb7d1cee
 ---
 
 # 9-3 One-Transistor Radio — RF Amplification and Diode Detection
@@ -59,14 +59,14 @@ wires:
 - **Collector feedback bias**: Rb (220 kΩ) returns from the collector to the base. The operating point stays stable
   even when h<sub>FE</sub> varies from 100 to 300 (the same idea as in 2-8).
 - **Detection**: D1 is connected directly to the collector of Q1. Current always flows along the path Rc → collector → D1 → R3 → GND,
-  so the diode is already sitting at the turn-on knee of germanium.
-  Detection begins even with weak waves.
+  so the diode sits at the turn-on knee of germanium
+  and detection begins even with weak waves.
 - C3 drops the remaining high frequency to GND, and R3 is the load of the detector. EAR (crystal earphone)
   is connected in parallel with R3 (terminal A to the detector output, terminal B to GND) to make the sound.
 - **Impedance of the earphone**: EAR is assumed to be a ceramic (piezoelectric) crystal earphone of the kind sold today
   (capacitance about 15 nF, 20 MΩ or more at DC). Electrically it is a
   capacitor, so its impedance changes with frequency: **about 10 kΩ at 1 kHz**
-  (1/(2π×1 kHz×15 nF) ≈ 10.6 kΩ) and about 100 kΩ at 100 Hz. A dynamic earphone of 8 Ω or 32 Ω
+  (1/(2π (pi)×1 kHz×15 nF) ≈ 10.6 kΩ) and about 100 kΩ at 100 Hz. A dynamic earphone of 8 Ω or 32 Ω
   cannot be driven by this small current.
 - At 1 kHz the earphone (about 10 kΩ) is much lower than R3 (100 kΩ), so the audio load is almost entirely the earphone.
   The earphone does not pass DC, so R3 provides the DC path that carries the bias current through D1.
@@ -77,7 +77,7 @@ wires:
 - I<sub>C</sub> = (V<sub>CC</sub> − V<sub>BE</sub>) / (R<sub>b</sub>/h<sub>FE</sub> + R<sub>c</sub>)
   = (5 V − 0.6 V) / (220 kΩ/200 + 1.5 kΩ) = 4.4 V / 2.6 kΩ ≈ 1.7 mA
 - V<sub>C</sub> = V<sub>CC</sub> − I<sub>C</sub> × R<sub>c</sub> = 5 V − 1.7 mA × 1.5 kΩ ≈ 2.5 V.
-  This is about half the supply, so there is room for the signal to swing both up and down.
+  This is about half the supply, so the signal can swing both up and down.
 - Voltage gain = g<sub>m</sub> × R<sub>c</sub>. g<sub>m</sub> = I<sub>C</sub> / 26 mV (seen in 2-3), so
   1.7 mA / 26 mV × 1.5 kΩ ≈ 98 times (20 log 98 ≈ 40 dB)
 

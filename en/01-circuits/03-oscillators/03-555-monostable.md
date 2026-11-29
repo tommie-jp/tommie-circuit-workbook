@@ -6,7 +6,7 @@ title: 555 monostable — a timer
 tier: 50
 source: 自作
 board: BB
-ja: 4aa56925db0853cb9c584d636090cf6e08d18d16
+ja: 7b590ec31a367ffb2fea9353d7d690cf63a011e1
 ---
 
 # 3-3 555 monostable — a timer

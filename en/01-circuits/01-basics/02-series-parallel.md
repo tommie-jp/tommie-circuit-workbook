@@ -6,7 +6,7 @@ title: Series, Parallel and Voltage Dividers
 tier: 50
 source: 自作
 board: BB
-ja: caf8ec2f43152e1776ddeee5f7d497a4e6e28114
+ja: 30bafb433808575d3dc0b42151e353fb62611806
 ---
 
 # 1-2 Series, Parallel and Voltage Dividers

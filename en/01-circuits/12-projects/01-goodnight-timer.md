@@ -6,14 +6,14 @@ title: Goodnight Timer — 555 Monostable + MOSFET
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: 9ea6987ef9986e4aa4d0355b862ed8636dfb5fbd
+ja: 669a7fe6873eae21939c8f875db00816081cf129
 ---
 
 # 12-1 Goodnight Timer — 555 Monostable + MOSFET
 
 A practical circuit that combines the 555 monostable (3-3; a mode in which a trigger holds the output at H for a fixed time) with
 a MOSFET switch (2-5). Press the button and a night-light LED comes on, then turns itself off
-after about 19 minutes. Press it before going to sleep and it works as a reading light that switches itself off: a "goodnight timer".
+after about 19 minutes. Press it before going to sleep and it switches itself off: a "goodnight timer".
 Chapter 12 turns circuits from the earlier chapters into finished projects: you check them on a
 breadboard, then solder them onto a perfboard to keep them.
 
@@ -68,15 +68,14 @@ style:
   When Rt is large, even the small current that flows into the THRES and TRIG inputs (the input bias current) can no
   longer be ignored. A bipolar NE555 can draw several hundred nA, which causes a voltage error
   with 4.7 MΩ. The CMOS version draws on the order of pA (1/1000 of a nA) and can be ignored
-- Also watch the leakage current of the electrolytic capacitor itself (the current that lets a little DC through).
+- Also watch the leakage current of the electrolytic capacitor itself (the current that passes a little DC).
   The charging current through Rt is only 5 V / 4.7 MΩ ≈ 1.06 µA. If the leakage gets close to this,
   Ct has trouble reaching 2/3 of the supply voltage (the voltage at which the 555 stops) and the time gets longer.
   If the leakage exceeds it, the timer never ends
 - The datasheet upper limit for leakage, 0.01 × C × V (V is the rated voltage, 2 minutes after applying the voltage), comes to
   0.01 × 220 × 25 = 55 µA for a 220 µF, 25 V part.
   Use a part with margin in its rating (25 V or more) at 5 V and leave the voltage applied for a while, and the
-  actual leakage is normally far below 1 µA (rough guide). So use an
-  electrolytic capacitor rated 25 V or more, or a low-leakage part, and apply voltage for a few minutes after assembly before use.
+  actual leakage is normally far below 1 µA (rough guide). Use a part rated 25 V or more, or a low-leakage part, and apply voltage for a few minutes after assembly before use.
   Raising the capacitance 10 times raises the leakage about 10 times, so get the time from Rt rather than from C
   and keep C at 220 µF
 - PIN 3 (OUT) is H during the monostable period and drives the gate of Q1 (2N7000) through Rg (220 Ω).
@@ -277,7 +276,7 @@ measure: [vmax]
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/scope/01-goodnight-timer.svg)
 
 - CH2 (OUT) in Fig. 3 rises from 0 V to about 5 V at the moment of the press (t = 0) and stays H throughout the figure.
-  CH1 (Ct) rises in a curve from 0 V toward 5 V. The time constant is τ = Rt × Ct = 4.7 MΩ × 220 µF = 1034 s (calculated value)
+  CH1 (Ct) rises in a curve from 0 V toward 5 V. The time constant is τ (tau) = Rt × Ct = 4.7 MΩ × 220 µF = 1034 s (calculated value)
 - The cursor readings are, at X1 (60 s), 5 V × (1 − e<sup>−60/1034</sup>) ≈ 0.28 V and, at X2 (480 s), 5 V × (1 − e<sup>−480/1034</sup>) ≈ 1.86 V (calculated values)
 - At T = 1.1 × τ ≈ 1137 s, Ct reaches 5 V × (1 − e<sup>−1.1</sup>) ≈ 3.33 V (2/3 of the supply), the 555 stops and OUT returns to L.
   DISCH then discharges Ct back to 0 V. This change is outside Fig. 3 (about 19 divisions from the origin) and is to be checked by a record on real hardware

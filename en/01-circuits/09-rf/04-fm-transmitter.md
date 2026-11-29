@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: d30bcc75de07b2422af343d36b25d0fafb2b3067
+ja: e77a51403e35048dfe19325e539c2305088e1bf4
 ---
 
 # 9-4 FM Transmitter (1 Transistor)
@@ -15,18 +15,20 @@ ja: d30bcc75de07b2422af343d36b25d0fafb2b3067
 Build a one-transistor **Colpitts oscillator** in the FM broadcast band (around 80 MHz; Japanese
 FM broadcasting uses 76–95 MHz), and let the voice from a microphone shift the oscillation frequency slightly.
 FM (frequency modulation) sends sound by changing the **frequency** of the carrier (the AM of 9-2 changes the amplitude).
-Because the voice moves the frequency of the oscillator directly, this is called direct FM.
-With a little over 10 parts you can go through a complete transmitting circuit.
+Because the voice moves the frequency of the oscillator circuit directly, this is direct FM.
+With a little over 10 parts you can try a transmitting circuit.
 
 > [!WARNING]
 > Under the Japanese Radio Act, a very-low-power radio station at 322 MHz or below needs no license if its **field strength
 > at a distance of 3 m is 500 µV/m or less** (Article 6 of the Enforcement Regulations for the Radio Act). The constants of this exercise
 > (short antenna, small coupling capacitor, weak bias current) are a design to stay within that limit, and
 > **extending the antenna or adding a transistor to amplify is illegal without a license**.
-> Run the experiment indoors for a short time, and do not leave it transmitting.
+> Run the experiment indoors for a short time and do not leave it transmitting.
 
 The reasons for choosing the 2SC3355 for Q1 and building on a copper-clad board, and the estimate of why the oscillation frequency drops below the calculation, are in 9-27;
 the procedure for seeing the carrier and harmonics with the tinySA is in 9-28; and the procedure for modulating with the AD signal generator (1 kHz) in place of the microphone and looking at the sidebands is split out into 9-18.
+
+The circuit works at 80 MHz (the FM broadcast band), above 3 MHz, but it is placed in the Introductory tier because its subject is the FM broadcast band and it is built on a copper-clad board.
 
 ## Schematic
 
@@ -77,26 +79,25 @@ wires:
 
 - **Tank**: L1 (a 260 nH hand-wound coil) and C1 and C2 (the Colpitts
   divider) form a parallel resonant circuit. A Colpitts oscillator sets its frequency by the resonance of one coil and two capacitors,
-  and keeps oscillating by feeding part of the output back to the input through the voltage division of the two capacitors.
+  and keeps oscillating by feeding part of the output back to the input through the capacitor divider.
   The collector connects to Vcc through L1, so L1 serves both as "part of the tank" and as "the collector load"
   (normally this is where an RFC, a radio-frequency choke, a coil that blocks only high frequency, would go).
 - **Feedback**: The junction of C1 and C2 is the emitter. The oscillation frequency is set by the series combination C<sub>s</sub> of C1 and C2 and L1
   (calculation below).
 - **Common base**: C3 (0.001 µF) drops the base to GND at high frequency (about 2 Ω at 80 MHz).
-  Feeding in at the emitter and taking out at the collector in this way is called common-base operation, and the feedback returned to the emitter through the C1 and C2 divider
-  takes effect. C3 has almost no effect at audio frequencies (about 160 kΩ at 1 kHz), so the audio of the microphone
-  stays on the base. Cb (0.1 µF) is the supply bypass capacitor and drops the supply side of L1 to GND at high frequency.
+  Feeding in at the emitter and taking out at the collector is called common-base operation, and the feedback returned to the emitter through the C1 and C2 divider
+  takes effect. C3 has almost no effect at audio frequencies (about 160 kΩ at 1 kHz), so the audio stays on the base. Cb (0.1 µF) is the supply bypass capacitor and drops the supply side of L1 to GND at high frequency.
 - **Direct FM**: The audio of MIC (electret microphone) is coupled to the base through Cmic.
   When the DC potential of the base wobbles slightly, the base-emitter capacitance (C<sub>be</sub>) of Q1 also
   changes slightly, and together with C2 it makes the capacitance of the tank wobble, which moves the frequency.
 - **Antenna**: The signal is taken from the collector through the small coupling of Cant (2.2 pF). The weaker the coupling,
-  the lighter the load on the oscillator and the weaker the radiation (which is exactly the condition for very-low-power radio).
+  the lighter the load on the oscillator circuit and the weaker the radiation (which is exactly the condition for very-low-power radio).
 
 **Calculated oscillation frequency**: C<sub>s</sub> = C1·C2/(C1+C2) = 22p·47p/69p ≈ 15 pF.
 
-f<sub>0</sub> = 1 / (2π√(L1·C<sub>s</sub>)) = 1 / (2π√(260 nH × 15 pF)) **≈ 80.6 MHz**. The resonant frequency
-is set only by L1, C1 and C2 and does not depend on the supply voltage, so even if you reselect Rb1 and Rb2 to
-suit the supply voltage, the frequency stays the same.
+f<sub>0</sub> = 1 / (2π√(L1·C<sub>s</sub>)) (π is pi) = 1 / (2π√(260 nH × 15 pF)) **≈ 80.6 MHz**. The resonant frequency
+is set only by L1, C1 and C2 and does not depend on the supply voltage, so even if you reselect Rb1 and Rb2,
+the frequency stays the same.
 
 **Calculated operating point** (V<sub>CC</sub> = 5 V, design value h<sub>FE</sub> = 100, V<sub>BE</sub> = 0.6 V,
 Rb1 = 10 kΩ, Rb2 = 2.4 kΩ, Re = 470 Ω): reducing the base divider to the equivalent of a supply and a resistor
@@ -104,18 +105,17 @@ Rb1 = 10 kΩ, Rb2 = 2.4 kΩ, Re = 470 Ω): reducing the base divider to the equi
 I<sub>C</sub> = (V<sub>th</sub> − V<sub>BE</sub>) / (Re + R<sub>th</sub>/h<sub>FE</sub>) ≈ 0.37 V / 489 Ω
 **≈ 0.75 mA** and V<sub>CE</sub> ≈ 4.6 V.
 That the operating point hardly depends on the spread of h<sub>FE</sub> (50–300) is shown in 9-27. With Rb2 at 4.7 kΩ,
-I<sub>C</sub> rises to about 2.0 mA. Oscillation holds even with more current, but here it is held down to 0.75 mA.
+I<sub>C</sub> rises to about 2.0 mA. Oscillation holds even with more current, but it is held down to 0.75 mA.
 
 Spreading the turns of the coil a little (which lowers the effective inductance) raises the frequency, and
-squeezing them together lowers it. In practice, adjusting by one turn of the coil moves it by several MHz, so
+squeezing them together lowers it. In practice, adjusting by one turn moves it by several MHz, so
 **tune to the quietest frequency (with no broadcast station) on a nearby FM radio**.
 
 ## Wiring diagram
 
 **Building on a copper-clad board**: Because the circuit oscillates at 80 MHz, the parts are built on a copper-clad board whose back is an unbroken GND plane, by the Manhattan method,
 which bridges parts from island to island with short pins (the reasons are in 9-27).
-There is one island per node of the schematic, and the GND nodes are not islands: they go straight down to the GND plane on the back through a via (a hole drilled
-through the copper-clad board, with a wire through it soldered to both the island on the front and the copper on the back).
+There is one island per node of the schematic, and the GND nodes are not islands: they go straight down to the GND plane on the back through a via (a drilled hole where the island on the front and the copper on the back are soldered together).
 
 ```copper
 # Copper-clad board dimension drawing (tommie-fence copper fence)
@@ -188,7 +188,7 @@ wires:
 
 - The copper-clad board is 70×50 mm, a 5×7 cm board (the first of the standard ones) laid sideways. It is FR-4, 1.6 mm, double-sided 1 oz.
   Strip the copper on the front so that only the islands in the figure remain (or glue small pieces of copper sheet on as islands), and **make the copper on the back
-  all GND**. The lower row of the figure is the view from the back. The round marks are vias (holes that drop to the GND on the back, and their islands). The islands are kept
+  all GND**. The lower row is the view from the back. The round marks are vias (holes that drop to the GND on the back, and their islands). The islands are kept
   at least 5 mm from the edge of the copper-clad board.
 - **Correspondence between the islands in the figure and the nodes of the schematic** (the netlist of `copper-fence check` agrees with the connections of the schematic)
 
@@ -205,19 +205,19 @@ wires:
 - The body of Q1 (2SC3355L-T92) is the black half circle in the figure;
   spread B to the left island (BASE), C to the upper right island (COL) and E to the lower right island (EMI) and solder them. Seen with the flat face toward you, the 2SC3355L-T92 has
   B, E, C from the left (the terminal table of the datasheet says 1 = B, 2 = E, 3 = C [[1]](#sources)), which
-  is a different order from the E, C, B of the commonly used 2SC1815. While looking at the flat face, bend the pins and bridge them to these 3 islands.
+  is a different order from the E, C, B of the commonly used 2SC1815. Bend the pins and bridge them to these 3 islands.
   The order can differ between manufacturers, so before building, insert the part into the hFE terminal of the multimeter
-  (the terminal for checking the pin order of a transistor) and confirm the B, E, C direction on the real part.
-- There are 3 instruments outside the copper-clad board (the black boxes in the figure). The wires make no copper and are soldered on top of the islands.
+  (the terminal for checking the pin order) and confirm the B, E, C direction on the real part.
+- There are 3 instruments outside the copper-clad board (the black boxes in the figure). The wires are soldered on top of the islands.
   **Supplies (V+ = 5 V) of the AD3**: the + (red) goes to the left end of the upper VCC strip, and the − (black) goes to the lower left GND island (the via of GMIC).
   The **microphone** (electret) sits below the copper-clad board, with + to the MIC island and − to the GND island (GMIC).
   The **antenna wire** sits to the right of the copper-clad board and is soldered to the ANT island.
 - **Keep the antenna wire to about 20 cm** (extending it easily exceeds the Radio Act limit.
   Keep the coupling capacitor Cant (2.2 pF) at the specified small value too).
-- Keep the high-frequency wiring (L1, C1, C2, Q1) as short as possible. In particular keep the pins of C1 and C2 to around 10 mm.
+- Keep the high-frequency wiring (L1, C1, C2, Q1) short, and in particular keep the pins of C1 and C2 to around 10 mm.
 - Bend both ends of L1 (the hand-wound coil in the parts table) to match the islands.
 - Decide the layout on paper before building, and after cutting out the islands, check the continuity between islands and the GND plane with a multimeter
-  (to see that no leftover copper shorts them).
+  (for a short by leftover copper).
 
 ## Parts
 
@@ -235,13 +235,13 @@ wires:
 | Re | 470 Ω | |
 | Rmic | 2.2 kΩ | For biasing the microphone |
 | MIC | Electret microphone | When trying it with your voice |
-| Power supply | 5 V (V+ of Supplies on the AD3) | Consumption is about 1–3 mA (it rises while oscillating, as in "Verification with LTspice" of 9-27), within about 50 mA for one supply channel of the AD3. The current in the copper-clad board is also within the range of the copper-clad board (500 mA) |
+| Power supply | 5 V (V+ of Supplies on the AD3) | Consumption is about 1–3 mA (it rises while oscillating, as in "Verification with LTspice" of 9-27), within about 50 mA for one supply channel of the AD3. The current through the board is also within the range of the copper-clad board (500 mA) |
 | Instrument | tinySA Ultra | For confirming 9-28. It picks up with its supplied antenna (not connected directly to the copper-clad board) |
 
 ## Instrument settings
 
 This exercise has no oscilloscope figure. The carrier is at 80 MHz, outside the range of Scope on the AD3 (10 MHz or less), so the waveform cannot be seen.
-The power comes from the AD3 (Supplies), and the transmitter is confirmed by receiving it on a nearby FM radio. The procedure for seeing the carrier and harmonics with the tinySA (how to pick it up, the input limit) and the screen are split out into 9-28.
+The power comes from the AD3 (Supplies), and the transmitter is checked on a nearby FM radio. The procedure for seeing the carrier and harmonics with the tinySA (how to pick it up, the input limit) and the screen are split out into 9-28.
 
 ## Values to check
 
@@ -266,7 +266,7 @@ CJE = 1 pF and CJC = 0.6 pF; an assumption made from typical values, not measure
 | Oscillation frequency (ideal: no stray capacitance, no capacitance of Q1, no Cant) | ≈ 80.6 MHz | 80.4 MHz | Agrees |
 
 The oscillation frequency with the capacitances of Q1, Cant, the stray capacitance of the islands and the inductance of the pins included (it drops to 70–75 MHz), and the current while oscillating, are in "Verification with LTspice" of 9-27.
-The tinySA heights and the dBm of the harmonics are estimates and were not run here (out of scope, 9-28). The estimate of the modulation depth (β ≈ 1.6) is in 9-18.
+The tinySA heights and the dBm of the harmonics are estimates and were not run (out of scope, 9-28). The estimate of the modulation depth (β (beta) ≈ 1.6) is in 9-18.
 
 ## Sources
 

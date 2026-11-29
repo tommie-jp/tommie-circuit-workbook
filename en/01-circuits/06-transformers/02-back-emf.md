@@ -6,7 +6,7 @@ title: Back EMF of a coil — an LED lights the moment you switch off, the flyba
 tier: 50
 source: 自作
 board: BB
-ja: 0a5f851347e950416d6949b0acd21f3405ac283f
+ja: 3486697448b3c68cf3f8c6ce1636a45b7c702e31
 ---
 
 # 6-2 Back EMF of a coil — an LED lights the moment you switch off, the flyback diode

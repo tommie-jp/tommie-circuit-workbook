@@ -6,7 +6,7 @@ title: AM Modulation — Swinging a 555 Carrier with Audio
 tier: 50
 source: 自作
 board: BB
-ja: 5c7066d2224976a6451c7e2febb1ad0100b9e06e
+ja: 9f39d1f1e51d5fd1ce667ab2cee78d70171c2ce2
 ---
 
 # 9-7 AM Modulation — Swinging a 555 Carrier with Audio
@@ -79,8 +79,7 @@ style:
 - **Carrier**: a 555 astable with R1 (1 kΩ), R2 (10 kΩ) and C1 (100 pF).
   f = 1.44/((R1+2R2)C) = 1.44/((1k+20k)×100p) **≈ 686 kHz**, inside the
   Japanese AM broadcast band (531 kHz to 1602 kHz)
-- **Modulation**: V1 (W1 of the AD3, 1 kHz sine wave) is mixed into the supply pin of the 555 (PIN 8) through Rmod (220 Ω) and Cmod (1 µF).
-  The output H is "the supply voltage at that moment", so the amplitude swings with the audio
+- **Modulation**: V1 (W1 of the AD3, 1 kHz sine wave) is mixed into the supply pin of the 555 (PIN 8) through Rmod (220 Ω) and Cmod (1 µF)
 - **Why the CMOS version (TLC555)**: the NE555 (bipolar) works down to about 4.5 V, the TLC555 down to 2 V.
   When the modulation is deep and the supply voltage drops for a moment, the oscillation is less likely to stop
 - Rmod feeds the DC. Cmod is a coupling capacitor that passes only the AC part of the audio to PIN 8. The **modulation depth** is set by the amplitude of the audio ÷ the DC voltage
@@ -95,7 +94,7 @@ style:
   (2) While PIN 7 is open, current charges C1 through R1 and R2, about 0.1 mA on average.
   (3) The supply current of the IC itself, typ 180 µA at 5 V (max 350 µA).
   The total is **about 2.4 mA** on average (about 4.7 mA at the peaks of the pulses). Rmod (220 Ω) drops 0.53 V, so
-  **the DC at PIN 8 is about 4.5 V** (a rough guide solved in python3 with the 555 as ideal comparators. The shoot-through current and spread of a real part change it).
+  **the DC at PIN 8 is about 4.5 V** (a rough guide).
   The figures and tables are drawn with **4.4 V** for margin. This is the height of the carrier's H and the denominator of the modulation depth. Once it is built, measure PIN 8 with a multimeter on DC
 - **ANT is a wire loop** (weak coupling through Cant). The carrier is a square wave, so the sound heard on the radio is distorted
 
@@ -104,11 +103,11 @@ style:
 The audio path (V1 → Cmod → PIN 8) was checked with an AC analysis of `sim/07-am-modulation.cir`. The table is in 9-29.
 The swing at PIN 8 is 0.351 V (0.335 V with the current drawn by the 555 included), which agrees with the 0.35 V in the text.
 
-For the carrier 555, the ideal TLC555 model of LTspice (thresholds at 1/3 and 2/3 of the supply) asked for very fine time steps and did not finish,
+For the carrier 555, the ideal TLC555 model of LTspice did not finish,
 so the same equations were solved in python (L of PIN 7 = 6 Ω, R1, R2 and C1 as in the text). t<sub>H</sub> = 0.76 µs, t<sub>L</sub> = 0.70 µs (the text has the ideal 0.69 µs),
-frequency 682.5 kHz (the formula in the text gives 686 kHz), duty 52.0 %. **Changing the supply voltage (4.05 to 5 V) leaves the frequency and duty the same**. Only the amplitude (height of H) is proportional to the supply, which agrees with how AM works in the text.
+frequency 682.5 kHz (the formula in the text gives 686 kHz), duty 52.0 %. **Changing the supply voltage (4.05 to 5 V) leaves the frequency and duty the same**. Only the amplitude is proportional to the supply.
 The swing at ANT is 0.87 times (+1.84 / −1.99 V), which agrees with the text. Verdict: agrees (the text is not changed).
-The DC at PIN 8 (about 4.4 to 4.5 V) depends on the shoot-through current and other properties of the real part, so it is out of scope. Reception on a radio is also out of scope.
+The DC at PIN 8 (about 4.4 to 4.5 V) and reception on a radio are out of scope.
 
 ## Wiring diagram
 
@@ -252,7 +251,7 @@ notes:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/07-am-modulation-2.svg)
 
 - The red circles mark the probes and the GND clip (bottom − rail). The figure shows PIN 3 (CH1) and ANT (CH2) being viewed (Fig. 4)
-- Move the wire loop to j28 and put CH2 on the freed j27 (so that the probe wire and the wire loop do not touch)
+- Move the wire loop to j28 and put CH2 on the freed j27 (do not let the wires touch)
 - To view the modulation envelope, move CH2 to j16 (PIN 8)
 
 ## Values to check
@@ -284,14 +283,13 @@ measure: [vpp, vmax, vmin, freq, duty]
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/07-am-modulation-1.svg)
 
-- PIN 3 (CH1) is a 0 to 4.4 V square wave. The height of H is the voltage at PIN 8 itself
+- PIN 3 (CH1) is a 0 to 4.4 V square wave. H is the voltage at PIN 8
 - ANT (CH2) has its DC cut by Cant and **swings about 0 V** (+1.84 to −1.99 V). The average becomes 0 V,
   so with a duty of 52 % the H side is the lower one. The amplitude is 0.87 times that of PIN 3 (4.4 → 3.83 Vpp),
   from the divider of Cant (100 pF) and the capacitance of the probe (about 15 pF): 100/(100+15) ≈ 0.87
 
-Next set V1 to 1 kHz, 0.5 V and look at the modulated PIN 3. At 200 µs/div one period of the carrier (1.46 µs) is too fine
-to see one by one, and **the envelope formed by the tops of H** looks like a band swinging at the same 1 kHz as PIN 8
-(this screen cannot be drawn with the scope figure, so check it with the values in the table below).
+Next set V1 to 1 kHz, 0.5 V and look at the modulated PIN 3. At 200 µs/div the carrier cannot be seen one wave at a time,
+and **the envelope formed by the tops of H** looks like a band swinging at 1 kHz (this screen cannot be drawn with the scope figure, so check it with the values in the table below).
 Spread the peak and trough of the envelope to 0.5 µs/div and compare them.
 
 ```scope
@@ -306,7 +304,7 @@ measure: [vmax, freq, period]
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/07-am-modulation-2.svg)
 
-- CH2 in the figure is the second capture (the trough), taken after the wave at the peak was kept as a Reference. One probe, on PIN 3
+- CH2 in the figure is the capture at the trough, taken after the wave at the peak was kept as a Reference. One probe, on PIN 3
 - **Only the heights (4.75 V and 4.05 V) differ. The period is the same 1.458 µs**. When the supply swings,
   the frequency does not move and only the amplitude does. This is AM
 
@@ -320,7 +318,7 @@ measure: [vmax, freq, period]
 
 ## Sources
 
-Original work. The technical standard for feeble radio stations under the Radio Act is from Article 6 of the Ordinance for Enforcement of the Radio Act (Ministry of Internal Affairs and Communications, Japan).
+Original work. The technical standard for feeble radio stations under the Radio Act is from Article 6 of the [Ordinance for Enforcement of the Radio Act](https://laws.e-gov.go.jp/law/325M50080000014) (Ministry of Internal Affairs and Communications, Japan).
 The supply voltage range of the TLC555 (2 to 15 V), the supply current at 5 V (typ 180 µA) and the L voltage of PIN 7 (0.06 V at 10 mA) are from
 [the Texas Instruments TLC555 datasheet (SLFS043K)](https://www.ti.com/lit/ds/symlink/tlc555.pdf).
 The output resistance of W1 on the BNC adapter (0 Ω or 50 Ω by jumper) and the output current of the Wavegen of the

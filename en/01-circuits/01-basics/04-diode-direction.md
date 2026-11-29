@@ -6,7 +6,7 @@ title: Diode Direction and Forward Voltage — Comparing LED Colors
 tier: 50
 source: 自作
 board: BB
-ja: fc1c622e8e5372e4a2c815a447d29ec4917094fe
+ja: bda16eba13cd4e202fc295192dc9971e89a25f7b
 ---
 
 # 1-4 Diode Direction and Forward Voltage — Comparing LED Colors

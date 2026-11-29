@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: b4527fe0a33ddcfc1a04dc834b68b173f21690dc
+ja: e4c3a6f6dfbc4077a37067e78eedc9ac616a9532
 ---
 
 # 11-2 Button Input and a Pull-Up

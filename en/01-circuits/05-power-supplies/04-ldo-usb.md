@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: [BB, PF]
 era: 今
-ja: 74eb16c9194d08e467a5216cfd3ae07325ebefdc
+ja: ba70fcc4da4653e2842d7bbcfd963f80255894fc
 ---
 
 # 5-4 LDO — USB 5 V → 3.3 V
@@ -57,9 +57,9 @@ style:
   (equivalent series resistance, the small resistance inside a capacitor)
 - The datasheet of the similar LM1117 (TI) (SNOS412) fixes the output capacitor in numbers: 10 µF or more, with an
   ESR of 0.3 to 22 Ω. This book applies the same range to the AMS1117 as a rough guide
-- The ESR of a general-purpose aluminum electrolytic capacitor (16 V, 22 µF) follows from the loss tangent tan δ (often
+- The ESR of a general-purpose aluminum electrolytic capacitor (16 V, 22 µF) follows from the loss tangent tan δ (delta; often
   around 0.16 at 120 Hz; check the datasheet of the series):
-  ESR = tan δ ÷ (2π f C) = 0.16 ÷ (2π × 120 Hz × 22 µF) ≈ 9.6 Ω. It falls as the frequency rises, to about 1 Ω at
+  ESR = tan δ ÷ (2π (π is pi) f C) = 0.16 ÷ (2π × 120 Hz × 22 µF) ≈ 9.6 Ω. It falls as the frequency rises, to about 1 Ω at
   100 kHz, and both values are inside 0.3 to 22 Ω (a rough guide). So Cout is not a tantalum capacitor but the standard
   aluminum electrolytic capacitor of this book (22 µF, 16 V). It is polarized, and the + side goes to OUT
 - The ESR of a multilayer ceramic capacitor is a few mΩ, far below 0.3 Ω. A Cout made only of multilayer ceramic
@@ -117,7 +117,7 @@ wires:
   (SOT-223 brought out to three pin headers). The order of IN, GND and OUT differs between types and boards, so check
   it against the printing on the module board
 
-If you keep using it as a USB 5 V supply, solder it onto a perfboard, because breadboard connections are unreliable.
+If you keep using it as a USB 5 V supply, solder it onto a perfboard instead of the breadboard, whose connections are unreliable.
 The voltage is 5 V, the current is about 9 mA and the frequency is DC, so it is within the range of a perfboard
 (12 V or less continuous, 500 mA or less).
 

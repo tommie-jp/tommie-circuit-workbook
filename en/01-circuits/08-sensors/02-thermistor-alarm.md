@@ -6,7 +6,7 @@ title: A temperature alarm with a thermistor
 tier: 50
 source: 自作
 board: BB
-ja: b36782d2cbf840aca2e0f3cae62743e96c621b4b
+ja: 65998bb94603bfb7ba6ceb64ce2c6dde0b06d731
 ---
 
 # 8-2 A temperature alarm with a thermistor

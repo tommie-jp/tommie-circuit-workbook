@@ -6,7 +6,7 @@ title: Non-inverting amplifier
 tier: 50
 source: 自作
 board: BB
-ja: 53ead628f88887fce4fe6adcb184833c3248797a
+ja: ca2440bcb89c65073129f89ec75f3bcf7f75b4f8
 ---
 
 # 4-2 Non-inverting amplifier

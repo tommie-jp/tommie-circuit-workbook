@@ -6,7 +6,7 @@ title: Half-wave, full-wave and bridge rectification with smoothing (low-voltage
 tier: 50
 source: 自作
 board: BB
-ja: 7bb23600c7a77b49cff92f3f92f7e7799138b5d5
+ja: 6bab72403c22d8c710559c85fa492d4286d13271
 ---
 
 # 5-1 Half-wave, full-wave and bridge rectification with smoothing (low-voltage AC)

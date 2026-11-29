@@ -6,7 +6,7 @@ title: Comparator — a CdS cell sets the threshold
 tier: 50
 source: 自作
 board: BB
-ja: 1ceb718ee740ece7cb0c29e160bdc62a2650d281
+ja: 36376c573f228bccfd9b6ca3bcfe08486e5ad7bb
 ---
 
 # 4-4 Comparator — a CdS cell sets the threshold

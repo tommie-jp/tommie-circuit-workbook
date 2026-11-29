@@ -6,7 +6,7 @@ title: Responding to Sound with a Microphone
 tier: 50
 source: 自作
 board: BB
-ja: 604d51e5da6fc5cf02606f171493aa58b6216683
+ja: c7af69a35c3bf5ad0a7975d14b9a162e82c36cec
 ---
 
 # 8-4 Responding to Sound with a Microphone
@@ -245,7 +245,7 @@ measure: [vpp, freq, avg]
 
 CH2 (the node) is a 1 kHz sine wave of about 16.8 mVpp and CH1 (the collector) one of about 0.50 Vpp. The gain (output
 amplitude ÷ input amplitude) is about 30 (h<sub>FE</sub> = 100, collector current 4.3 mA; this is the LTspice value:
-g<sub>m</sub> × 233 Ω ≈ 38, times 0.78 for the division by the 160 Ω of C1 and r<sub>π</sub>, r<sub>bb′</sub>). The output is
+g<sub>m</sub> × 233 Ω ≈ 38, times 0.78 for the division by the 160 Ω of C1 and r<sub>π</sub> (pi), r<sub>bb′</sub>). The output is
 nearly inverted: when CH1 is at a trough, CH2 is at a peak (they are about 13° off because of C1 and the input
 resistance).
 At 1 kHz the wavering of the LED is too fast to see, and it looks almost steadily lit.

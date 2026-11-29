@@ -6,7 +6,7 @@ title: Inverting amplifier
 tier: 50
 source: 自作
 board: BB
-ja: 87eaa497fa7d828364d7f93e447645e721df19d6
+ja: 029f5e39854ffa7460d09206f50b01805ef611be
 ---
 
 # 4-3 Inverting amplifier

@@ -6,7 +6,7 @@ title: Basic Gates — AND / OR / NOT with Switches and LEDs
 tier: 50
 source: 自作
 board: BB
-ja: 3e5e1b04bc89fe2ace82e4285ea56f845f2d3c2e
+ja: 276914583c1fa87632a0c5704b53f5e4460602d7
 ---
 
 # 10-1 Basic Gates — AND / OR / NOT with Switches and LEDs

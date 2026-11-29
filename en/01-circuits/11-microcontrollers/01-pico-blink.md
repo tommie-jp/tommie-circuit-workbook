@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: bdca15c28401d05d20e236fc8a7447eb298af0e8
+ja: 8ec57d19d180a948506053def79b884851c81a52
 ---
 
 # 11-1 Blinking an LED on the Pico 2
@@ -107,7 +107,7 @@ so set the time range to 200 ms/div (2 s per screen, 2 periods).
 | Time range | 200 ms/div |
 | Trigger | Rising edge of CH1, 1.5 V. Place the trigger point one division from the left |
 | Measurements | Frequency, Vmax |
-| Cursors | Place X1 inside the lit time (250 ms) and X2 inside the off time (750 ms). ΔX is the half period, 500 ms |
+| Cursors | Place X1 inside the lit time (250 ms) and X2 inside the off time (750 ms). ΔX (Δ is delta) is the half period, 500 ms |
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)

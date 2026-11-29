@@ -6,7 +6,7 @@ title: Differential Amplifier
 tier: 50
 source: 自作
 board: BB
-ja: b3977ba33001bd6ddc047703ac347753ecd0c422
+ja: 01c0c7b875590de9a1b900f08c72306de201c836
 ---
 
 # 2-6 Differential Amplifier

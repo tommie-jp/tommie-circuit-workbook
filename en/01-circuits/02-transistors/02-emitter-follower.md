@@ -6,7 +6,7 @@ title: Emitter Follower
 tier: 50
 source: 自作
 board: BB
-ja: d05a6e9e525ab67d17911b3c9df187a3adc83c7f
+ja: 58e24485536b60b415419af820b6c9305644cb5f
 ---
 
 # 2-2 Emitter Follower
@@ -193,7 +193,7 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-2.svg)
 
-Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid-π)
+Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π (pi))
 (it is not a VNA screen). When you measure, a line of the same shape should appear on the VNA screen.
 
 ```graph
@@ -268,7 +268,7 @@ notes:
   Three reasons add up:
   - The fT of the 2SC1815 falls as the current and V<sub>CE</sub> get smaller. The datasheet's 80 MHz (minimum) is the value at
     V<sub>CE</sub> 10 V and I<sub>C</sub> 1 mA, and for this circuit (0.83 mA, about 4.2 V) it was assumed to be around 40 MHz
-    (fT is the frequency at which the current gain falls to 1). As the frequency rises, the AC current gain β falls and the output impedance rises
+    (fT is the frequency at which the current gain falls to 1). As the frequency rises, the AC current gain β (beta) falls and the output impedance rises
   - The base spreading resistance (rbb′ about 50 Ω) and C<sub>ob</sub> (3 pF at VCB about 4 V) also create a pole on the input side
   - The clip lead of the SMA cable (about 80 nH per 10 cm) and the stray capacitance of the breadboard holes (a few pF per place)
 - The values used in the calculation for Fig. 5: Ie 0.83 mA, hFE 150, fT 40 MHz, Cob 3 pF and rbb′ 50 Ω, with the 80 nH of the clip leads (input and output)

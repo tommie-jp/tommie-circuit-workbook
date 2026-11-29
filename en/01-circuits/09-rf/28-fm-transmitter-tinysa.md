@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: d9164bacda2a614aec3a70497519af8157d92008
+ja: cdd0d12ac2ecbe51e9a5559078b828b22d194a51
 ---
 
 # 9-28 Seeing the Carrier and Harmonics of the FM Transmitter with a tinySA
@@ -103,4 +103,6 @@ The tinySA heights and the dBm of the harmonics are estimates based on assumptio
 ## Sources
 
 Original work. The technical standard for very-low-power radio stations in the Radio Act (322 MHz or below, 500 µV/m at a distance of 3 m) is from
-Article 6 of the Enforcement Regulations for the Radio Act, Ministry of Internal Affairs and Communications.
+Article 6 of the [Enforcement Regulations for the Radio Act](https://laws.e-gov.go.jp/law/325M50080000014), Ministry of Internal Affairs and Communications.
+
+See also: [Very-low-power radio station (Wikipedia, in Japanese)](https://ja.wikipedia.org/wiki/微弱無線局)

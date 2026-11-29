@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 74fc06ac005a9f6b7609e31d046c2f303fc36dfe
+ja: 9a86a761c311d446ed82c75538a64af45b8df04f
 ---
 
 # 3-4 Relaxation oscillation — a buzzer with two transistors

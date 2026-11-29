@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 37ba2fcf00a56bfdd653b0ca9d6cd5e6e2bacd29
+ja: 7eb9c75459c8254bac0e4244bde294a1978925af
 ---
 
 # 9-2 Germanium Radio
@@ -61,7 +61,7 @@ wires:
 - **Impedance of the earphone**: EAR is assumed to be a ceramic (piezoelectric) crystal earphone of the kind sold today
   (capacitance about 15 nF, 20 MΩ or more at DC). Electrically it is a
   capacitor, so its impedance changes with frequency: **about 10 kΩ at 1 kHz**
-  (1/(2π×1 kHz×15 nF) ≈ 10.6 kΩ) and about 100 kΩ at 100 Hz. A dynamic earphone of 8 Ω or 32 Ω
+  (1/(2π (π is pi)×1 kHz×15 nF) ≈ 10.6 kΩ) and about 100 kΩ at 100 Hz. A dynamic earphone of 8 Ω or 32 Ω
   cannot be driven by the small power taken from the radio waves.
 - The capacitance of the earphone (15 nF) is 15 times that of C2 (1 nF), and at medium wave it is only 10–20 Ω
   (about 10.6 Ω at 1 MHz). So the earphone itself does most of the job of sending the high frequency to ground.

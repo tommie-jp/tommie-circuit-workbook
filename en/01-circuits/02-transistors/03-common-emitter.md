@@ -6,17 +6,17 @@ title: Common-Emitter Amplifier (Self-Bias)
 tier: 50
 source: 自作
 board: BB
-ja: d5aefc86346d77218a5c42b680b99df1de116697
+ja: 24fca97408b5daface31b6f92dba12585caf1910
 ---
 
 # 2-3 Common-Emitter Amplifier (Self-Bias)
 
 This is the basic one-stage amplifier that makes a small AC voltage larger with a common emitter (the form from 2-1,
 with the emitter on the GND side). The collector resistor turns the change in collector current into a change in
-voltage, and the output comes out large and **inverted**. In this exercise you feed in a 10 mVpp sine wave and
+voltage, and the output comes out large and **inverted**. You feed in a 10 mVpp sine wave and
 confirm on the oscilloscope that it comes out about 79 times larger and in the opposite direction.
 
-To amplify, the transistor must carry a suitable DC current even when there is no signal. The pair of DC voltage and
+To amplify, the transistor carries a suitable DC current even when there is no signal. The pair of DC voltage and
 current is called the **operating point**, and setting the operating point is called biasing. In this circuit the
 `R1`/`R2` voltage divider sets the base voltage, and the resistor `RE` in the emitter keeps the operating point from
 moving even when hFE varies from one transistor to another (self-bias). When the collector current tries to
@@ -69,7 +69,7 @@ lets only the AC bypass `RE` so that the gain is at its maximum.
 
 With the values commonly used for a 9 V supply (R1 = 47 kΩ), a 5 V supply would pull Vb down by almost 0.9 V and leave
 only about 0.2 V at Ve, so the operating point would swing widely with the spread in hFE.
-Therefore **R1 was lowered to 20 kΩ**.
+**R1 was lowered to 20 kΩ**.
 
 - Open-circuit voltage of the divider: 5 V × 10k/30k ≈ **1.67 V** (the divider current of 167 µA is much larger than
   the base current, so this approximation is fine)
@@ -123,7 +123,7 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-1.svg)
 
 As in Fig. 2, the 5 V goes from the supply output V+ (red) of the Analog Discovery to the top + rail
-(set V+ to 5 V in Supplies in WaveForms). This circuit draws only about 1 mA, so V+ is enough.
+(set V+ to 5 V in Supplies in WaveForms). It draws only about 1 mA, so V+ is enough.
 
 - **Q1 is in the upper block** (`e19` B, `e20` C, `e21` E). No wire has to cross the center gap
 - **Base (column 9)**: the bottom end of `R1`, the top end of `R2` and the right end of `CIN` are in the same column. One orange wire (`e9`–`d19`) goes to B of Q1
@@ -214,7 +214,7 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-2.svg)
 
-Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π)
+Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π (pi))
 (it is not a VNA screen).
 
 ```graph
@@ -285,7 +285,7 @@ notes:
   (|S21| ≈ 3.4) with phase 180°** (inverted). It is much smaller than the 79 times (+38 dB) seen on the oscilloscope because
   **the 50 Ω of CH1 loads the collector through `COUT`**. The gain falls to gm × (RC ‖ 50 Ω)
   = 35.8 mA/V × 48.9 Ω ≈ **1.75 times**
-- On the input side, the input impedance of the amplifier seen from the 50 Ω of CH0 is as high as R1 ‖ R2 ‖ β·re
+- On the input side, the input impedance of the amplifier seen from the 50 Ω of CH0 is as high as R1 ‖ R2 ‖ β·re (β is beta)
   = 6.7 kΩ ‖ 4.2 kΩ ≈ **2.6 kΩ**. It hardly draws any current from the 50 Ω, so the base gets about twice the voltage it would get
   when connected directly to a 50 Ω line. S21 ≈ 2 × 1.75 ≈ 3.4 (+10.6 dB) is the product of these two.
   S11 (Fig. 6) sits near the right end of the Smith chart (open) for the same reason: the input has a high impedance

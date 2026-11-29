@@ -6,7 +6,7 @@ title: Breadboard Continuity and Reading a Schematic — Columns, Rails and Nets
 tier: 50
 source: 自作
 board: BB
-ja: 982fb1b4238162264d0184c20cfa36cae686b849
+ja: 5ba64e7d834081279686a9bb789f4af19a69317c
 ---
 
 # 0-2 Breadboard Continuity and Reading a Schematic — Columns, Rails and Nets

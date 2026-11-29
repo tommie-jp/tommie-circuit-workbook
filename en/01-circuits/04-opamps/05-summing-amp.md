@@ -6,7 +6,7 @@ title: Summing amplifier (mixer)
 tier: 50
 source: 自作
 board: BB
-ja: 760db2d2652d00370dd49c188cce5ca5b84607be
+ja: 31deb5a7797c0f33c4d5179ebf22785ab9c65dba
 ---
 
 # 4-5 Summing amplifier (mixer)

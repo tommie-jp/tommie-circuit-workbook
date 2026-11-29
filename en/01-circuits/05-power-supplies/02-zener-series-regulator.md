@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: c55dfb092610b4b9852d7ddbd72e1e892f6fa768
+ja: 5226995e18b158d1e8925ab62a387341f3ad0762
 ---
 
 # 5-2 Series regulator with a zener diode and a transistor

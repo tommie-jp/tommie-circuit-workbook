@@ -6,7 +6,7 @@ title: Darlington Pair, Lit by a Finger Touch
 tier: 50
 source: 自作
 board: BB
-ja: d593e484be206ac03e8fb7d2aad9dd6143b05368
+ja: f1eea41829b5df3c2dde91b075e402ac39df6c76
 ---
 
 # 2-4 Darlington Pair, Lit by a Finger Touch

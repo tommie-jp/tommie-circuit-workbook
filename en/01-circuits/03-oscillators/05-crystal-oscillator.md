@@ -6,7 +6,7 @@ title: Crystal oscillation — CMOS inverter plus crystal
 tier: 50
 source: 自作
 board: BB
-ja: b53cfda4d3e55578d9164b83143c7874e14f373a
+ja: 9cf14afa0efa9bedc4313681b4486e49e5c5ad72
 ---
 
 # 3-5 Crystal oscillation — CMOS inverter plus crystal
@@ -168,7 +168,7 @@ measure: [vpp, freq]
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/05-crystal-oscillator.svg)
 
-Fig. 3 is an expected waveform from calculation, not a measurement. A 5 V square wave is overlaid with the 9 MHz bandwidth of the AD3 as a first-order lag (time constant 17.7 ns = 1 ÷ (2π × 9 MHz)).
+Fig. 3 is an expected waveform from calculation, not a measurement. A 5 V square wave is overlaid with the 9 MHz bandwidth of the AD3 as a first-order lag (time constant 17.7 ns = 1 ÷ (2π (π is pi) × 9 MHz)).
 The 250 ns gap between the cursors is one period, which corresponds to 4 MHz. The rounded edges come almost entirely from the bandwidth of the instrument, not from the delay of the 74HC04 itself.
 
 ### Looking at the crystal alone with a VNA (supplement)

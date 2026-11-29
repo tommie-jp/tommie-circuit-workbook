@@ -6,7 +6,7 @@ title: Lighting an LED — a resistor sets the current
 tier: 50
 source: 自作
 board: BB
-ja: 93c0cf03eb0e37ea45fe51799a320c9697ab8173
+ja: 2e3421604541f499c42075dc7f0d293f0b984549
 ---
 
 # 1-1 Lighting an LED — a resistor sets the current

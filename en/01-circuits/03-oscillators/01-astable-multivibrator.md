@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: add9afcf89af455152aab36865ffb775cdc2718a
+ja: cc21aecd7e0c0506d2a348f9c23ab97511858cff
 ---
 
 # 3-1 Astable Multivibrator, LEDs Blinking Alternately

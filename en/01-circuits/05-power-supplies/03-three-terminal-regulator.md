@@ -6,7 +6,7 @@ title: Three-terminal regulator (7805)
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: 13a918260db7e067c483271ed0efe659dead3054
+ja: d04602a52ddddbf830bfd927e24b5383fea22828
 ---
 
 # 5-3 Three-terminal regulator (7805)

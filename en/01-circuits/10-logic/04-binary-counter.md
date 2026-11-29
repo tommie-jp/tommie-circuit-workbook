@@ -6,7 +6,7 @@ title: Binary Counter (4 bits, 4040)
 tier: 50
 source: 自作
 board: BB
-ja: 44c336489ea081d7d0ce0b8228379927c336b647
+ja: d64746a920464d12eac591be532601c9cc5b54bd
 ---
 
 # 10-4 Binary Counter (4 bits, 4040)
@@ -223,7 +223,7 @@ or set the time range to 500 ms/div to fit about 7 periods on one screen.
 | Time range | 500 ms/div |
 | Trigger | Rising edge of CH1, 1.8 V. Place the trigger point one division from the left |
 | Measurements | Frequency, Duty |
-| Cursors | Place X1 and X2 just after two successive falling edges of the clock. ΔX is one clock period = half a period of Q1 |
+| Cursors | Place X1 and X2 just after two successive falling edges of the clock. ΔX (Δ is delta) is one clock period = half a period of Q1 |
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)

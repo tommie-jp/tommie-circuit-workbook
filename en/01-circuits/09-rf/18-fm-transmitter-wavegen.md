@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: c1699102ca71e0e20afb3d9818165494eb35fd8a
+ja: 75edcc73c3375611688869eea987af4a54234af0
 ---
 
 # 9-18 Modulating the FM Transmitter with the AD Signal Generator — 1 kHz in Place of the Microphone
@@ -179,14 +179,14 @@ by a few kHz, and when a peak leaves the screen, center it again.
 1. The total carrier power is −50 dBm, the same as Fig. 3 of 9-4 (picked up at several tens of centimeters)
 2. The signal at the base is about 70% of that at the MIC node (the divider of Cmic and the base resistance), a peak of about 3.3 mV
 3. Re (470 Ω) gives AC negative feedback, and the change of V<sub>BE</sub> is a little under 10% (r<sub>e</sub> ≈ 26 mV / 0.75 mA ≈ 35 Ω,
-   35 Ω / (470 Ω + 35 Ω) ≈ 0.07), so ΔV<sub>BE</sub> ≈ 0.23 mV
+   35 Ω / (470 Ω + 35 Ω) ≈ 0.07), so ΔV<sub>BE</sub> (Δ is delta) ≈ 0.23 mV
 4. That change alters the collector current by 0.9% (ΔV<sub>BE</sub> / 26 mV), and the diffusion capacitance (the capacitance that appears between base and emitter in
-   proportion to the current; gm·τ<sub>F</sub> ≈ 29 mS × 23 ps ≈ 0.66 pF, with τ<sub>F</sub> ≈ 1/(2πf<sub>T</sub>) from
+   proportion to the current; gm·τ<sub>F</sub> (τ is tau) ≈ 29 mS × 23 ps ≈ 0.66 pF, with τ<sub>F</sub> ≈ 1/(2πf<sub>T</sub> (π is pi)) from
    f<sub>T</sub> = 7 GHz) moves by about 6 fF. Through the divider of C1 and C2, only (C1/(C1 + C2))² ≈ 0.1 of it, about 0.6 fF, reaches C<sub>s</sub>,
    giving Δf/f = ΔC<sub>s</sub> / 2C<sub>s</sub> ≈ 2×10<sup>−5</sup>.
    The change of the junction capacitance is not included.
 
-This gives a **maximum frequency deviation (the maximum width by which the carrier frequency swings from its center) of about 1.6 kHz (2×10<sup>−5</sup> of 80 MHz)**, and a modulation index β = deviation / modulating frequency = 1.6 kHz / 1 kHz ≈ 1.6.
+This gives a **maximum frequency deviation (the maximum width by which the carrier frequency swings from its center) of about 1.6 kHz (2×10<sup>−5</sup> of 80 MHz)**, and a modulation index β (beta) = deviation / modulating frequency = 1.6 kHz / 1 kHz ≈ 1.6.
 The powers of the carrier and sidebands use the Bessel functions (the functions that give the size of the n-th sideband of FM from β; values come from a table or from
 python's scipy) J<sub>n</sub>(1.6) (J<sub>0</sub> = 0.455, J<sub>1</sub> = 0.570, J<sub>2</sub> = 0.257,
 J<sub>3</sub> = 0.073), and subtracting 20 log<sub>10</sub>|J<sub>n</sub>| from the total of −50 dBm gives the following (Fig. 3).

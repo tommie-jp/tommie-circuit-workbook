@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 211d923cb5d0fb6fc2dd17acd962f761541e1d4e
+ja: 4ec8b70fc85456724df2915e71d43a9281788e92
 ---
 
 # 5-5 Boost converter — Joule thief

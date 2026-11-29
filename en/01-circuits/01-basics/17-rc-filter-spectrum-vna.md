@@ -6,7 +6,7 @@ title: Viewing the RC Filter with the Spectrum and a VNA — Choosing an Instrum
 tier: 100
 source: 自作
 board: BB
-ja: c5bf888e79396161e0181921f0fbcbad4e960a65
+ja: b0c721d9e2f8fd297c2cbdf53d743cfae262f3d1
 ---
 
 # 1-17 Viewing the RC Filter with the Spectrum and a VNA — Choosing an Instrument
@@ -46,7 +46,7 @@ Recommendation by frequency band:
 
 How to look with the Network is in 1-5. Below, you actually look with the Spectrum and a VNA.
 
-The values below were calculated with f<sub>c</sub> = 1 / (2π × 1.5 kΩ × 100 nF) = **1.06 kHz**
+The values below were calculated with f<sub>c</sub> = 1 / (2π (pi) × 1.5 kΩ × 100 nF) = **1.06 kHz**
 (the 1.1 kHz of 1-5 is this value rounded).
 
 ## Viewing the reduction of harmonics with a spectrum analyzer

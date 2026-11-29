@@ -6,7 +6,7 @@ title: RC Low-Pass and High-Pass
 tier: 50
 source: 自作
 board: BB
-ja: 20f26be92666d7f3df3a26caba09cd21df5596f5
+ja: 6530c1aa58f80bef3421ad54c8bb29434b7db4ba
 ---
 
 # 1-5 RC Low-Pass and High-Pass
@@ -68,7 +68,7 @@ style:
 **Swapping the order** of the capacitor and the resistor and taking the output **across the resistor**, as in Fig. 2, gives a high-pass.
 Low frequencies are blocked by the capacitor and weakened, and high frequencies come out as they are.
 
-- Cutoff frequency (the frequency that marks roughly where the filter starts to act): f<sub>c</sub> = 1 / (2π × R × C) = 1 / (2π × 1.5 kΩ × 100 nF)
+- Cutoff frequency (the frequency that marks roughly where the filter starts to act): f<sub>c</sub> = 1 / (2π (π is pi) × R × C) = 1 / (2π × 1.5 kΩ × 100 nF)
   ≈ **1.1 kHz** (calculated value. The same formula for the low-pass and the high-pass)
 - At f<sub>c</sub>, the output is 1/√2 ≈ **70.7%** of the input (−3 dB)
 - The ratio output ÷ input is called the **gain**, and it is often expressed in **dB** (decibels). For a voltage ratio A it is
