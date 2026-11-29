@@ -67,11 +67,11 @@
 | 8 | 実物の FPGA | 7 | 16 | 24 | 24 | 16 |
 | 9 | タイミング | 2 | 6 | 14 | 14 | 6 |
 | 10 | メモリと演算 | 2 | 4 | 13 | 13 | 13 |
-| 11 | CPU を作る | 0 | 3 | 12 | 20 | 14 |
+| 11 | CPU を作る | 0 | 3 | 12 | 20 | 20 |
 | 12 | 作品 | 0 | 0 | 0 | 10 | 10 |
 | 13 | Linux を起こす — RISC-V の RTL を PC とブラウザで回す | 0 | 0 | 0 | 12 | 12 |
 | 14 | UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す | 0 | 0 | 0 | 13 | 13 |
-| **計** | | **50** | **118** | **206** | **249** | **227** |
+| **計** | | **50** | **118** | **206** | **249** | **233** |
 
 ## 第 0 章 道具と準備
 
@@ -338,12 +338,12 @@
 | 11-10 | [割り込み](11-cpu/10-interrupt.md) | 中級 | — | SIM |
 | 11-11 | [自分の 8 ビット CPU を設計する](11-cpu/11-cpu8-design.md) | 中級 | — | SIM |
 | 11-12 | [6502 を実物の FPGA に載せる](11-cpu/12-6502-fpga.md) | 中級 | BB | FPGA |
-| 11-13 | C を RV32I の機械語にして PicoRV32 で Hello を出す — CPU を差し替えられる枠を作る | 発展 | — | SIM |
-| 11-14 | 4 命令の RV32I を自作する — ADDI・LBU・SW・BEQ だけで Hello を出す | 発展 | — | SIM |
-| 11-15 | 自作の RV32I を 8 命令に広げる — GCC の出した Hello を動かす | 発展 | — | SIM |
-| 11-16 | PicoRV32 を Pico 2 の Soft-FPGA で動かす — 1 秒に何命令か測る | 発展 | BB | PICO |
-| 11-17 | PicoRV32 を実物の FPGA に載せる — 同じ機械語を Soft-FPGA と比べる | 発展 | BB | FPGA |
-| 11-18 | Pico 2 の中の RISC-V (Hazard3) で同じ機械語を走らせる | 発展 | BB | PICO |
+| 11-13 | [C を RV32I の機械語にして PicoRV32 で Hello を出す — CPU を差し替えられる枠を作る](11-cpu/13-riscv-hello-picorv32.md) | 発展 | — | SIM |
+| 11-14 | [4 命令の RV32I を自作する — ADDI・LBU・SW・BEQ だけで Hello を出す](11-cpu/14-rv4-four-instructions.md) | 発展 | — | SIM |
+| 11-15 | [自作の RV32I を 8 命令に広げる — GCC の出した Hello を動かす](11-cpu/15-rv8-gcc-hello.md) | 発展 | — | SIM |
+| 11-16 | [PicoRV32 を Pico 2 の Soft-FPGA で動かす — 1 秒に何命令か測る](11-cpu/16-picorv32-soft-fpga.md) | 発展 | BB | PICO |
+| 11-17 | [PicoRV32 を実物の FPGA に載せる — 同じ機械語を Soft-FPGA と比べる](11-cpu/17-picorv32-fpga.md) | 発展 | BB | FPGA |
+| 11-18 | [Pico 2 の中の RISC-V (Hazard3) で同じ機械語を走らせる](11-cpu/18-hazard3-same-code.md) | 発展 | BB | PICO |
 | 11-19 | [TD4 の中をブラウザの画面に出す — ハーネスにレーンを足す](11-cpu/19-td4-browser-lanes.md) | 入門 | — | WEB |
 | 11-20 | [6502 の FPGA を PC で確かめる — UART のピンの試験台と合成](11-cpu/20-6502-fpga-verify.md) | 中級 | — | FPGA |
 

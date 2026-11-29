@@ -19,8 +19,8 @@
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
-| [FPGA の教科書](06-fpga/README.md) | 249 | 227 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 16 |
-| **計** | **1114** | **1065** | **0** | **0** | **0** | |
+| [FPGA の教科書](06-fpga/README.md) | 249 | 233 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 16 |
+| **計** | **1114** | **1071** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1474,12 +1474,12 @@
 | 11-10 | [割り込み](06-fpga/11-cpu/10-interrupt.md) | ✓ | [ ] | — | — |
 | 11-11 | [自分の 8 ビット CPU を設計する](06-fpga/11-cpu/11-cpu8-design.md) | ✓ | [ ] | — | — |
 | 11-12 | [6502 を実物の FPGA に載せる](06-fpga/11-cpu/12-6502-fpga.md) | ✓ | [ ] | — | — |
-| 11-13 | C を RV32I の機械語にして PicoRV32 で Hello を出す — CPU を差し替えられる枠を作る | | | | |
-| 11-14 | 4 命令の RV32I を自作する — ADDI・LBU・SW・BEQ だけで Hello を出す | | | | |
-| 11-15 | 自作の RV32I を 8 命令に広げる — GCC の出した Hello を動かす | | | | |
-| 11-16 | PicoRV32 を Pico 2 の Soft-FPGA で動かす — 1 秒に何命令か測る | | | | |
-| 11-17 | PicoRV32 を実物の FPGA に載せる — 同じ機械語を Soft-FPGA と比べる | | | | |
-| 11-18 | Pico 2 の中の RISC-V (Hazard3) で同じ機械語を走らせる | | | | |
+| 11-13 | [C を RV32I の機械語にして PicoRV32 で Hello を出す — CPU を差し替えられる枠を作る](06-fpga/11-cpu/13-riscv-hello-picorv32.md) | ✓ | [ ] | — | — |
+| 11-14 | [4 命令の RV32I を自作する — ADDI・LBU・SW・BEQ だけで Hello を出す](06-fpga/11-cpu/14-rv4-four-instructions.md) | ✓ | [ ] | — | — |
+| 11-15 | [自作の RV32I を 8 命令に広げる — GCC の出した Hello を動かす](06-fpga/11-cpu/15-rv8-gcc-hello.md) | ✓ | [ ] | — | — |
+| 11-16 | [PicoRV32 を Pico 2 の Soft-FPGA で動かす — 1 秒に何命令か測る](06-fpga/11-cpu/16-picorv32-soft-fpga.md) | ✓ | [ ] | — | — |
+| 11-17 | [PicoRV32 を実物の FPGA に載せる — 同じ機械語を Soft-FPGA と比べる](06-fpga/11-cpu/17-picorv32-fpga.md) | ✓ | [ ] | — | — |
+| 11-18 | [Pico 2 の中の RISC-V (Hazard3) で同じ機械語を走らせる](06-fpga/11-cpu/18-hazard3-same-code.md) | ✓ | [ ] | — | — |
 | 11-19 | [TD4 の中をブラウザの画面に出す — ハーネスにレーンを足す](06-fpga/11-cpu/19-td4-browser-lanes.md) | ✓ | [ ] | — | — |
 | 11-20 | [6502 の FPGA を PC で確かめる — UART のピンの試験台と合成](06-fpga/11-cpu/20-6502-fpga-verify.md) | ✓ | [ ] | — | — |
 

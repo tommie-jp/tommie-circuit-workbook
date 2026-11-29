@@ -1,0 +1,5 @@
+`verilator_config
+// 借りた PicoRV32 の中の警告は見ない (自分の書いた枠と差し口だけ -Wall で見る)
+lint_off -file "*picorv32.v"
+// picorv32.v だけが `timescale を持つ。その知らせ
+lint_off -rule TIMESCALEMOD

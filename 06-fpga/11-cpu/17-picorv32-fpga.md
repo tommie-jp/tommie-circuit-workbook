@@ -1,0 +1,290 @@
+---
+book: fpga
+chapter: 11
+id: 11-17
+title: PicoRV32 を実物の FPGA に載せる — 同じ機械語を Soft-FPGA と比べる
+tier: 300
+source: 自作 (CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1、最上位のリセットの作りは 11-12)
+board: BB
+device: FPGA
+---
+
+# 11-17 PicoRV32 を実物の FPGA に載せる — 同じ機械語を Soft-FPGA と比べる
+
+> [!WARNING]
+> **この題は実機で組んでいない。** Verilog は Verilator の lint を通し、27 MHz の試験台で UART のピンと出力ピンを確かめ、
+> 合成・配置配線・ビットストリーム作りを PC で通した。書き込み・USB シリアルでの表示・AD3 での測定はしていない。
+> 「見るべき値」はシミュレーションの値と計算値で、測った値ではない。
+
+11-16 では、PicoRV32 を Pico 2 の Soft-FPGA で回し、出力ピンの周期から「1 秒に何命令」を測る仕掛けを作った。
+この題では、**同じ Verilog と同じ機械語** (`blink.hex`) を実物の FPGA (Tang Nano 9K) に載せる。
+FPGA では、1 クロックは水晶の 27 MHz で決まる。出力ピンの反転は 11-16 と同じ 15 019 クロックごとなので、周期は計算で出る。
+それを AD3 で測り、Soft-FPGA の値と並べる。PC の端末には `Hello, RISC-V!` が出る。
+
+回路は 11-12 と同じブレッドボード (Tang Nano 9K・USB シリアル変換・AD3) を使う。図は [11-12 の図2・図3](12-6502-fpga.md) を見る
+(前の題と同じ基板に載せる回路だけを替える題なので、回路図と実体配線図を再掲しない)。ピンの役だけが替わる。
+
+| ピン (11-12 の役) | この題の役 | AD3 |
+| --- | --- | --- |
+| IO27 (`TXD`) | `uart_tx`。USB シリアルの RXD へ | DIO0 |
+| IO25 (`KBD`) | `pin0`。出力ピンの 0 番 | DIO2 |
+| IO26 (`DSP`) | `dbg_trap`。CPU が止まったら 1 | DIO3 |
+| IO28 (`RXD`) | 使わない。**USB シリアルの TXD からの線を外す** | (DIO1 は使わない) |
+
+FPGA のピンは 3.3 V (0-3)。使うピンは全部 3.3 V の列で、1.8 V の `IO79`〜`IO86` は使わない。USB シリアル変換は信号が 3.3 V の物を使う (11-12)。
+IO28 の線を外すのは、この題の回路が IO28 を使わず、使わないピンの扱いが道具で決まるため。外しておけば、USB シリアルの出力とぶつかる心配が無い。
+
+## 決めたこと
+
+| 項目 | 決め | 理由 |
+| --- | --- | --- |
+| 回路 | 11-13 の `rv_frame.v`・`rv_cpu.v` (PicoRV32) をそのまま。足すのは最上位の `top.v` だけ | Soft-FPGA (11-16) と同じ `.v` を載せる |
+| クロック | ボードの 27 MHz をそのまま | 配置配線の見積りで最高 73.8〜83.7 MHz。余裕がある。PLL も分周も要らない |
+| RAM | 4 KB (1024 語)。中身は `$readmemh("blink.hex")` | 合成の道具は `$readmemh` を読んで、ブロック RAM の初めの値にする (8-24)。11-16 の `initial` の並びは要らない |
+| UART | 115 200 bps、8N1 (27 MHz ÷ 234 = 115 385 bps) | 11-13 の試験台と同じ |
+| リセット | 電源を入れた直後の 15 クロックと、S1 を押している間 | 11-12 の `top.v` と同じ作り |
+| ブレッドボードに出す信号 | TXD (115 200 bps) と `pin0` (899 Hz) | どちらも 3 MHz 以下 (8-13)。27 MHz のクロックは外に出さない |
+
+## Verilog
+
+`top.v`:
+
+```verilog
+// top.v  11-13 の枠 (rv_frame) と PicoRV32 を Tang Nano 9K に載せる最上位 (11-17)。27 MHz でそのまま回す
+// リセットは電源を入れた直後の 15 クロックと、ボードの S1 (押すと 0) を押している間
+module top (
+    input  wire clk,        // 52 番ピン。ボードの 27 MHz
+    input  wire rst_n,      // 4 番ピン。ボードの S1
+    output wire uart_tx,    // USB シリアルの RXD へ (115 200 bps)
+    output wire pin0,       // 出力ピンの 0 番。blink が 3004 命令ごとに反転する
+    output wire dbg_trap    // CPU が実行できない命令で止まったら 1
+);
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk)
+        if (por != 4'hf) por <= por + 4'd1;
+
+    reg [1:0] rst_sync;                    // ボタンは 2 段で受ける (9-2)
+    reg       rst;                         // リセットはフリップフロップから出す (11-12)
+    initial rst = 1'b1;
+    always @(posedge clk) begin
+        rst_sync <= {rst_sync[0], rst_n};
+        rst      <= (por != 4'hf) || !rst_sync[1];
+    end
+
+    wire [7:0] pin;
+    /* verilator lint_off PINCONNECTEMPTY */
+    rv_frame #(.MEM_WORDS(1024), .HEX("blink.hex"), .CLK_HZ(27_000_000), .BAUD(115_200)) u (
+        .clk(clk), .rst(rst), .txd(uart_tx), .pin(pin), .halt(), .exit_code(),
+        .trap(dbg_trap), .bad_addr());
+    /* verilator lint_on PINCONNECTEMPTY */
+    assign pin0 = pin[0];
+
+    /* verilator lint_off UNUSEDSIGNAL */
+    wire [6:0] unused = pin[7:1];
+    /* verilator lint_on UNUSEDSIGNAL */
+endmodule
+```
+
+- 11-12 の `top.v` と同じく、リセットはフリップフロップから出す。ボタンは 2 段で受ける (9-2)
+- 枠の `halt`・`exit_code`・`bad_addr` は使わないので閉じる。`blink` は止まらないプログラムである
+- `rv_frame.v` は 1 字も替えていない。RAM は「番地を入れた次のクロックに読める」形で書いてあるので、ブロック RAM になる (下の合成の結果)
+
+ピンの割り当て (`rv.cst`):
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "uart_tx" 27;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "pin0" 25;
+IO_PORT "pin0" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dbg_trap" 26;
+IO_PORT "dbg_trap" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+52 番 (27 MHz) と 4 番 (S1) は 11-12 と同じ。
+
+## 動かす (PC での確かめと合成)
+
+```bash
+cd 06-fpga/11-cpu/sim
+PICORV32=<取ってきた所>/picorv32/picorv32.v sh 17-rv-top-run.sh
+```
+
+`17-rv-top-run.sh` は、本文のファイル名で作業用のフォルダに並べてから、lint・試験台・合成・配置配線・ビットストリーム作りを回す。中で打つのは次の 3 行である。
+
+```bash
+yosys -p "read_verilog -defer top.v rv_frame.v rv_cpu.v uart_tx.v picorv32.v; synth_gowin -top top -json rv.json; stat"
+nextpnr-himbaechel --json rv.json --write rv_pnr.json --device GW1NR-LV9QN88PC6/I5 \
+  --vopt family=GW1N-9C --vopt cst=rv.cst --freq 27
+gowin_pack -d GW1N-9C -o rv.fs rv_pnr.json
+```
+
+- `-defer` を付けないと、yosys は `rv_frame` を既定のパラメータ (`HEX = "hello.hex"`) でも 1 度組み立てようとして、「`hello.hex` が開けない」と止まる。
+  `-defer` で、`top` が渡したパラメータ (`blink.hex`) で組み立てるまで待たせる
+- `blink.hex` は yosys を走らせる所に置く
+
+```text
+lint top (-Wall、PicoRV32 の中は lint.vlt で外す): 0 warnings
+UART: "Hello, RISC-V!\n" (15 字)
+rst_n を離してから最初のスタートビットまで 56 クロック、最後の字のスタートビットまで 32844 クロック
+pin0 の 2 回めの反転: 前の反転から 15019 クロック
+pin0 の 3 回めの反転: 前の反転から 15019 クロック
+pin0 の 4 回めの反転: 前の反転から 15019 クロック
+pin0 の 5 回めの反転: 前の反転から 15019 クロック
+rst_n を離してから pin0 の最初の反転まで 47878 クロック
+pin0 の周期 30038 クロック = 1112.519 us、898.86 Hz。trap = 0
+PASS
+Verilator と iverilog で同じ
+== Yosys 0.70+16 synth_gowin top
+ALU 368  DFF 93  DFFE 221  DFFR 69  DFFRE 232  DFFS 1  DFFSE 12  IBUF 2  LUT1 113  LUT2 140  LUT3 419  LUT4 751  MUX2_LUT5 205  MUX2_LUT6 19  MUX2_LUT7 5  MUX2_LUT8 1  OBUF 3  RAM16SDP4 32  SPX9 2
+nextpnr --seed なし: 75.64 MHz (PASS at 27.00 MHz)
+nextpnr --seed 1: 73.84 MHz (PASS at 27.00 MHz)
+nextpnr --seed 2: 74.87 MHz (PASS at 27.00 MHz)
+nextpnr --seed 3: 83.65 MHz (PASS at 27.00 MHz)
+== nextpnr-0.11.1-63-g44a6c739 の Device utilisation (--seed なし)
+                   IOB:       5/    276     1%
+                  LUT4:    2077/   8640    24%
+             MUX2_LUT5:     205/   4320     4%
+             MUX2_LUT6:      19/   2160     0%
+             MUX2_LUT7:       5/   1080     0%
+             MUX2_LUT8:       1/   1080     0%
+                   ALU:     398/   6480     6%
+                   DFF:     820/   6480    12%
+             RAM16SDP4:      32/    270    11%
+                 BSRAM:       2/     26     7%
+rv.fs: 3556680 バイト
+PASS (全部)
+```
+
+試験台 (`sim/17-rv-top-tb.v`) は `top` を 27 MHz で回し、`uart_tx` のピンから字を読み戻して、`pin0` の反転をクロックで数える (読み方は 11-13 の試験台と同じ)。
+
+### 合成と配置配線の結果
+
+OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で数えた (`--seed` 指定なし)。
+
+| 種類 | 数 | GW1NR-9 の中の割合 |
+| --- | --- | --- |
+| LUT (nextpnr の LUT4) | 2 077 | 8 640 の 24 % |
+| フリップフロップ (DFF) | 820 | 6 480 の 12 % |
+| 桁上げの回路 (ALU) | 398 | 6 % |
+| ブロック RAM (BSRAM) | 2 (4 KB の RAM) | 26 の 7 % |
+| 分散 RAM (RAM16SDP4) | 32 (PicoRV32 のレジスタ x0〜x31) | 270 の 11 % |
+| 入出力 (IOB) | 5 | 1 % |
+
+| `--seed` | 最高周波数 (配置配線の後) | 27 MHz で |
+| --- | --- | --- |
+| 指定なし | 75.64 MHz | PASS |
+| 1 | 73.84 MHz | PASS |
+| 2 | 74.87 MHz | PASS |
+| 3 | 83.65 MHz | PASS |
+
+- yosys の数え方では LUT 1 423・フリップフロップ 628・ALU 368 (上の出力)。nextpnr は配置のときに足す分を含めて数えるので多くなる
+- 4 KB の RAM はブロック RAM 2 個 (`SPX9`) に入った。バイトごとに書ける RAM として読み取られている
+- 一番遅い道は PicoRV32 の中 (命令の種類の信号から状態 `cpu_state` まで) で、13.2 ns
+- 11-12 の 6502 (11-20 で数えて LUT 1 443、最高 33〜43 MHz) と比べると、LUT は 1.4 倍で、最高周波数は 2 倍ほど。PicoRV32 は 1 命令を何クロックにも分ける作りなので、1 クロックの中の仕事が少ない
+- `rv.fs` (3 556 680 バイト) までできた。書き込むには `openFPGALoader -b tangnano9k rv.fs` (8-4)。**書き込みは未実行**
+
+## 端末でつなぐ
+
+1. IO28 の線を外してから、Tang Nano 9K に `rv.fs` を書き込む
+2. PC で USB シリアルのポートを開く。115 200 bps、8 ビット、パリティなし、ストップ 1 (`picocom -b 115200 /dev/ttyUSB0` など)
+3. S1 を押して離す。端末に `Hello, RISC-V!` が 1 行出る。押すたびに 1 行出る
+4. その後は `pin0` (IO25) が 899 Hz の方形波を出し続ける
+
+## 計器の設定
+
+| 計器 | 設定 |
+| --- | --- |
+| Logic | DIO0 を `TXD` (IO27)、DIO2 を `pin0` (IO25)、DIO3 を `dbg_trap` (IO26) につなぐ。DIO は 3.3 V。GND を共通にする (0-4) |
+| `pin0` を測る | 標本化 1 MHz、500 µs/div (µ はマイクロ。窓 5 ms)。DIO2 の立ち上がりでトリガ。続く 2 つの立ち上がりにカーソルを置く |
+| `TXD` を読む | 標本化 10 MHz、20 µs/div。DIO0 の立ち下がりでトリガ (Single)。S1 を押して離す。読み下しは UART (115 200 bps、8N1) |
+
+## Logic に見えるはずの画面
+
+時刻はシミュレーションのクロックの数 × 37.037 ns (27 MHz) で、測った値ではない。
+
+```logic
+# ロジックアナライザの画面 (tommie-fence の logic フェンス)
+title: 図1 pin0 は 30 038 クロックで 1 周期。27 MHz なら 1.1125 ms (899 Hz)
+device: ad3
+time: 500us/div
+start: -500us
+sample: 1MHz
+signals:
+  PIN0: dio2 edges -500us=0 0us=1 556.259us=0 1112.519us=1 1668.778us=0 2225.037us=1 2781.296us=0 3337.556us=1 3893.815us=0 4450.074us=1
+cursors: [0us, 1112.519us]
+trigger: PIN0 rising at 0s
+```
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/17-picorv32-fpga-1.svg)
+
+- ΔX (Δ はデルタ) = 1.1125 ms が 6008 命令ぶん。**1 秒の命令の数 = 6008 ÷ ΔX = 540 万命令/s**
+- 反転から反転までは 15 019 クロック = 556.26 µs。11-16 の Soft-FPGA と**クロックの数は同じ**で、1 クロックの長さだけが違う
+
+```logic
+# ロジックアナライザの画面 (tommie-fence の logic フェンス)
+title: 図2 S1 を離した後の TXD。H と e の間隔は 86.74 µs
+device: ad3
+time: 20us/div
+start: -10us
+sample: 10MHz
+signals:
+  TXD: dio0 edges -10us=1 0us=0 34.667us=1 43.333us=0 60.667us=1 69.333us=0 78us=1 86.741us=0 95.407us=1 104.074us=0 112.741us=1 121.407us=0 138.741us=1 156.074us=0 164.741us=1 173.481us=0
+decode:
+  UART: uart TXD baud 115385 8N1 ascii
+cursors: [0us, 86.741us]
+trigger: TXD falling at 0s
+```
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/17-picorv32-fpga-2.svg)
+
+- `H` (0x48) と `e` (0x65) のスタートビットの間隔は 2342 クロック = 86.74 µs (11-13 の図3 と同じ)
+- S1 を離してから最初のスタートビットまでは 55 クロック (2.0 µs) ほど。ボタンを 2 段で受ける分と、スタックの用意の命令の分である
+
+## 見るべき値
+
+シミュレーションの値と計算値 (実測ではない)。Soft-FPGA の列は 11-16 で、時間は測って書く。
+
+| 項目 | 実物の FPGA (この題) | Soft-FPGA (11-16) | 分かること |
+| --- | --- | --- | --- |
+| Verilog と機械語 | `rv_frame.v`・`rv_cpu.v`・`picorv32.v`・`blink.hex` | 同じ | 替えたのは最上位 (`top.v` と `rv116.cpp`) と RAM の中身の入れ方だけ |
+| 反転から反転まで | 15 019 クロック・3004 命令 | 15 019 クロック・3004 命令 | 回路の動きはクロックの単位で同じ |
+| 1 クロック | 37.037 ns (27 MHz。水晶で決まる) | (測って書く) µs。見積りは 8〜15 µs | FPGA は回路がそのまま動く。Soft-FPGA は計算する |
+| `pin0` の周期 | 1.1125 ms (899 Hz、図1 の ΔX) | (測って書く)。見積りは 0.23〜0.46 s | 同じ測り方で比べられる |
+| 1 秒の命令の数 | 540 万命令/s (6008 ÷ 1.1125 ms) | (測って書く)。見積りは 1.3 万〜2.6 万命令/s | 見積りが合っていれば 200〜400 倍 |
+| 1 字の間隔 | 86.74 µs (2342 クロック) | 162 クロック (1 ビット 16 クロックにしたため) | UART の速さは、クロックの数で決めている |
+| 最高周波数 (配置配線の見積り) | 73.8〜83.7 MHz (4 回) | — | 27 MHz の 2.7 倍。PLL (8-10) で上げる余地がある |
+| LUT・フリップフロップ・ブロック RAM | 2 077・820・2 | — (`.uf2` は 123 392 バイト) | GW1NR-9 の 24 % |
+
+PC の Verilator では、同じ回路が 1 秒に 1200〜1300 万クロック回った (11-16 の参考の値)。27 MHz の実物の FPGA は、その 2 倍ほどの速さで動くことになる。
+
+## シミュレーションでの確かめ (対象外を含む)
+
+Verilator 5.042・iverilog 12・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 (OSS CAD Suite) で `sim/17-rv-top-run.sh` を走らせた。
+PicoRV32 は YosysHQ/picorv32 の `ef203c2`。置き場は `sim/17-rv-top.v` (`top.v`)・`sim/17-rv-top.cst` (`rv.cst`)・`sim/17-rv-top-tb.v`・`sim/16-blink.hex` (`blink.hex`)・
+`sim/16-rv-pico.vlt` (`lint.vlt`) と、11-13 の `sim/13-rv-frame.v`・`sim/13-rv-cpu-picorv32.v`。
+
+| 項目 | 本文の数字 | 実行結果 | 判定 |
+| --- | --- | --- | --- |
+| lint (`-Wall`、`top` を最上位、PicoRV32 の中は `lint.vlt` で外す) | 警告 0 件 | 0 件 | 合った |
+| UART の字 (`uart_tx` のピンから) | `Hello, RISC-V!` と改行 | 同じ (Verilator・iverilog) | 合った |
+| `pin0` の反転の間隔 | 15 019 クロック | 2〜5 回めの反転とも 15 019 | 合った |
+| `pin0` の周期 | 30 038 クロック = 1.1125 ms、899 Hz | 1112.519 µs、898.86 Hz | 合った |
+| 1 秒の命令の数 | 540 万 | 27 000 000 × 3004 ÷ 15 019 = 5 400 359 | 合った (計算) |
+| 最初のスタートビット | S1 を離して 55 クロックほど | 試験台は 56 クロックめで気づく (立ち下がりは 55) | 合った |
+| 合成 | LUT 1 423・フリップフロップ 628・ALU 368・SPX9 2 | LUT1 113 + LUT2 140 + LUT3 419 + LUT4 751、DFF の 6 種の和 628 | 合った |
+| 配置配線 | LUT4 2 077・DFF 820・BSRAM 2、最高 73.84〜83.65 MHz | 「動かす」の出力のとおり | 合った |
+| ビットストリーム | `rv.fs` ができる | 3 556 680 バイト | 合った |
+
+確かめていない数: 実機への書き込み・端末の表示・図1 と図2 の AD3 での測定。使わないピン (IO28) の扱いは確かめていない (線を外す手順にした)。
+
+## 出典
+
+- 自作。CPU は [PicoRV32](https://github.com/YosysHQ/picorv32) (YosysHQ、ISC ライセンス)。枠は 11-13、プログラムは 11-16、最上位のリセットとブレッドボードは 11-12
+- Tang Nano 9K のクロック (52 番)・ボタン (4 番): Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の `led/src/9K_LED_project.cst`
+- GW1NR-9 の LUT・フリップフロップ・ブロック RAM の数: nextpnr-himbaechel の `Device utilisation` と Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
+- 合成と配置配線の道具: [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) (Yosys・nextpnr-himbaechel・gowin_pack)
