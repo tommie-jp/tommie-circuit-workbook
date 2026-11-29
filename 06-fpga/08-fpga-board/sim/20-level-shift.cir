@@ -1,0 +1,23 @@
+* 8-20 レベル変換 — FPGA の 3.3 V → 2SC1815 → 5 V、5 V → 分圧 → FPGA の入力
+* 容量は仮定: 5 V の節点と分圧の節点に、AD3 のプローブとブレッドボードとピンの分をまとめて 30 pF ずつ
+* FPGA の出力は 3.3 V の方形波を 25 Ω (DRIVE=8 の上限の目安 50 Ω より小さめ) で出すとした
+VCC5 v5 0 5
+VDRV drv 0 PULSE(0 3.3 0 5n 5n 50u 100u)
+RDRV drv io38 25
+RB io38 b 10k
+Q1 out5 b 0 Q2SC1815
+RC v5 out5 1k
+C5 out5 0 30p
+RTOP out5 in3 10k
+RBOT in3 0 15k
+CIN in3 0 30p
+* 汎用の NPN の目安のモデル (2SC1815 のデータシートの値ではない。hFE 200・蓄積の目安に TR を置いた)
+.model Q2SC1815 NPN(IS=10f BF=200 VAF=100 BR=4 CJC=3p CJE=10p TF=0.5n TR=400n RB=10 RC=1)
+.tran 0 200u 0 10n
+.meas TRAN v5_low  FIND V(out5) AT=25u
+.meas TRAN v5_high FIND V(out5) AT=75u
+.meas TRAN v3_low  FIND V(in3) AT=25u
+.meas TRAN v3_high FIND V(in3) AT=75u
+.meas TRAN ib_on   FIND I(RB) AT=25u
+.meas TRAN ic_on   FIND I(RC) AT=25u
+.end

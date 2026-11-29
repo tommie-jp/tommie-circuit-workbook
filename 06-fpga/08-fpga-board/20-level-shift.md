@@ -1,0 +1,291 @@
+---
+book: fpga
+chapter: 8
+id: 8-20
+title: 5 V の回路とつなぐ — レベル変換
+tier: 200
+source: 自作
+board: BB
+device: FPGA
+---
+
+# 8-20 5 V の回路とつなぐ — レベル変換
+
+> [!WARNING]
+> **この題は実機で組んでいない。** Verilog は Verilator と Icarus Verilog で回し、合成・配置配線・ビットストリーム作りまで手元の PC で通した。
+> トランジスタと分圧の電圧と時間は LTspice で計算した値で、トランジスタは**仮に置いた目安のモデル**である。書き込みと、AD3 での測定は実行していない。
+
+FPGA のピンは 3.3 V で、5 V を入れると壊れる (0-3)。けれども 74HC を 5 V で動かした回路や、5 V のセンサーのように、
+手元には 5 V で動く物も多い。この題では、**3.3 V の出力を 5 V に上げる**向きと、**5 V の信号を 3.3 V に下げて受ける**向きの 2 つを、
+トランジスタ 1 個と抵抗 4 本で作り、AD3 の Scope で電圧の高さを見る。
+この本はふつう Logic (`logic` の図) を使うが、この題は 0 と 1 の並びではなく**電圧そのもの**が主役なので、オシロの図 (`scope`) にする。
+
+## 何 V なら H と読むか
+
+| 読む側 | H と読む電圧 (最小) | L と読む電圧 (最大) | 入れてよい電圧 | 出典 |
+| --- | --- | --- | --- | --- |
+| FPGA (LVCMOS33) | 2.0 V | 0.8 V | 3.6 V まで | Gowin の DS117 の表 3-12 |
+| 74HC (V<sub>CC</sub> = 4.5 V) | 3.15 V | 1.35 V | V<sub>CC</sub> まで | TI の SN74HC04 の資料 |
+| 74HC (V<sub>CC</sub> = 6 V) | 4.2 V | 1.8 V | V<sub>CC</sub> まで | 同上 |
+
+- **3.3 V を 5 V の 74HC に直に入れると、H と読まれる保証が無い。** 5 V のときの H の下限は 4.5 V と 6 V の値の間で、目安 3.5 V。3.3 V はそれより低い
+- **5 V を FPGA に直に入れると、3.6 V を超えて壊す。** 下げてから入れる
+
+## 2 つの向きの作り方
+
+| 向き | 部品 | 働き |
+| --- | --- | --- |
+| 3.3 V → 5 V | 2SC1815 1 個、R<sub>B</sub> 10 kΩ、R<sub>C</sub> 1 kΩ | FPGA が 1 を出すとトランジスタが入り、コレクタが 0 V 近くになる。0 を出すと切れ、R<sub>C</sub> がコレクタを 5 V に引き上げる。**向きが反転する**ので、FPGA の中で先に反転しておく |
+| 5 V → 3.3 V | R<sub>1</sub> 10 kΩ、R<sub>2</sub> 15 kΩ | 5 V × 15 ÷ (10 + 15) = 3.0 V に分ける。FPGA の H の下限 2.0 V より高く、上限 3.6 V より低い |
+
+- R<sub>B</sub> はベースに流す電流を決める。(3.3 − 0.7) V ÷ 10 kΩ ≒ 0.26 mA で、コレクタの約 5 mA の 1/19。トランジスタを確実に飽和させる目安の量である
+- R<sub>C</sub> を 1 kΩ にしたのは、分圧の 25 kΩ がつながっても 5 V の側が下がりすぎないため。5 V × 25 ÷ (1 + 25) = 4.81 V (計算値)。R<sub>C</sub> を 10 kΩ にすると 3.57 V まで下がり、分圧した先は 2.14 V と H の下限 2.0 V すれすれになる (計算値)
+- 5 V は Tang Nano 9K の **5V ピン (31 番)** から取る。USB の 5 V がそのまま出ているピンで、FPGA のピンではない。**このピンを FPGA の IO につながない**
+
+## 回路図
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図1 3.3 V を 2SC1815 で 5 V にし、5 V を分圧して FPGA へ戻す
+parts:
+  U1: tang-nano-9k 16,7.5
+  RB: resistor 13,10 11,10 10k
+  Q1: npn 9.5,10 mirror 2SC1815
+  RC: resistor 9,4.5 9,6.25 1k
+  R1: resistor 6,7 6,9 10k
+  R2: resistor 6,9.5 6,11.5 15k
+  AD:
+    type: device
+    at: 1,7.25
+    label: AD3
+    pins: [1+, 2+, 1-, 2-]
+    turn: mirror
+  G1: ground 9,11.5
+  G2: ground 6,11.5
+  G3: ground 3,11.5
+  G4: ground 18.5,10.8
+wires:
+  - U1.IO57 -- 13,10
+  - 11,10 -- Q1.B
+  - Q1.E |- 9,11.5
+  - Q1.C |- 9,7
+  - 9,7 -- 9,6.25
+  - 9,4.5 -- 9,3.75 -- 19.5,3.75
+  - 19.5,3.75 |- U1.5V
+  - AD.1+ -- 6,7
+  - 6,7 -- 9,7
+  - AD.2+ -- 4,7.25 -- 4,9 -- 6,9
+  - 6,9 -- 6,9.5
+  - 6,9.5 -- 7,9.5 -- 7,9.25 -- 14,9.25 -- 14,9.75 -- U1.IO56
+  - AD.1- -| 3,11.5
+  - AD.2- -| 3,11.5
+  - U1.GND |- 18.5,10.25 -- 18.5,10.8
+```
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/20-level-shift.svg)
+
+- この題では、5 V の側の「相手の回路」は置かず、AD3 の 1+ で 5 V の側を見る。74HC などをつなぐなら、Q<sub>1</sub> のコレクタ (AD3 の 1+ の所) から入れる
+- 分圧した 3.0 V 前後の信号を IO56 で受け、FPGA の中で 2 段の FF に通す (9-2)。受けた値は IO38 (`echo`) に出し直すが、この図では IO38 につながない (Logic で見るなら DIO0 に)
+
+## Verilog
+
+`sim/20-level-shift.v`。10 kHz の方形波 `sq` を作り、反転してから IO57 に出す。
+
+```verilog
+// 5 V の回路との行き来。10 kHz の方形波を 2SC1815 で 5 V に上げ、5 V の信号を分圧して戻し、2 段で受けて 3.3 V のピンに出し直す
+module top_level (
+    input  clk,        // 52 番ピン。ボードの 27 MHz
+    input  rst_n,      // 4 番ピン。ボードの押しボタン (押すと 0)
+    output drv_n,      // IO57 (22 番ピン)。2SC1815 のベースへ。トランジスタが反転するので、ここで先に反転しておく
+    input  in5,        // IO56 (21 番ピン)。5 V の信号を 10 kΩ と 15 kΩ で分圧した物 (H は約 2.9 V)
+    output echo        // IO38 (1 番ピン)。受けた値を 3.3 V で出し直す (Logic で見るなら DIO0)
+);
+    localparam [11:0] HALF = 12'd1350;   // 1350 クロックごとに反転 → 27 MHz ÷ 2700 = 10 kHz
+
+    reg [11:0] cnt;
+    reg        sq;
+    always @(posedge clk)
+        if (!rst_n) begin
+            cnt <= 12'd0;
+            sq  <= 1'b0;
+        end else if (cnt == HALF - 12'd1) begin
+            cnt <= 12'd0;
+            sq  <= ~sq;
+        end else begin
+            cnt <= cnt + 12'd1;
+        end
+
+    assign drv_n = ~sq;      // sq = 1 のとき 2SC1815 が切れ、5 V の側が H になる
+
+    // 外から来る信号は 2 段で受ける (9-2)
+    reg s1, s2;
+    always @(posedge clk) begin
+        s1 <= in5;
+        s2 <= s1;
+    end
+    assign echo = s2;
+endmodule
+```
+
+制約ファイル `sim/20-level-shift.cst` は `drv_n` を 57 番、`in5` を 56 番、`echo` を 38 番に置く。どれも 3.3 V の LVCMOS33 で、5 V の設定は無い。
+
+## 動かす (シミュレーション)
+
+テストベンチ `sim/20-level-shift-tb.v` は、外の回路を「反転して 56 クロック遅れる」モデルで置く
+(56 クロック = 2.07 µs。下の LTspice の、トランジスタが切れて 5 V の側が立ち上がるまでの遅れ)。
+
+```text
+echo: H 2700 クロック・L 2700 クロック (5400 クロック = 2 周期)
+sq の立ち上がりから echo の立ち上がりまで: 58 クロック
+```
+
+- `echo` は H と L が 2,700 クロックずつで、10 kHz の 50 % のまま戻ってきた。反転が 2 回 (FPGA の中と 2SC1815) で打ち消し、`echo` は `sq` と同じ向き
+- 遅れは 58 クロック = 外の 56 + 2 段の FF の 2 (Verilator と Icarus Verilog で同じ)
+
+## LTspice での確かめ
+
+`sim/20-level-shift.cir` を LTspice で回した (.tran 200 µs)。FPGA の出力は 3.3 V を 25 Ω で出すとし、5 V の側と分圧の側に、AD3 のプローブ・ブレッドボード・ピンの容量をまとめて 30 pF ずつ置いた (仮定)。
+2SC1815 は、東芝の資料の値ではなく、hFE 200 と蓄積の時間の目安 (`TR` = 400 ns) を置いた**汎用の NPN のモデル**である。
+
+| 量 | LTspice の値 | 手で計算した値 |
+| --- | --- | --- |
+| 5 V の側の H・L | 4.81 V・0.054 V | 5 × 25 ÷ 26 = 4.81 V |
+| 分圧の側 (FPGA の入力) の H・L | 2.88 V・0.032 V | 4.81 × 15 ÷ 25 = 2.88 V |
+| ベースの電流・コレクタの電流 | 0.259 mA・4.95 mA | 0.26 mA・(5 − 0.05) ÷ 1 kΩ = 4.95 mA |
+| 5 V の側の立ち上がり (10〜90 %) | 168 ns | — |
+| 分圧の側の立ち上がり (10〜90 %) | 454 ns | 2.2 × (10 kΩ ∥ 15 kΩ = 6 kΩ) × 30 pF = 396 ns (分圧の上の 1 kΩ も効く) |
+| FPGA が 1 → 0 にしてから 5 V の側が 2.5 V を越えるまで | 2.07 µs | — (トランジスタの蓄積の時間。モデル次第) |
+| FPGA が 0 → 1 にしてから 5 V の側が 2.5 V を切るまで | 62 ns | — |
+
+- **電圧の高さ** (4.81 V・2.88 V) は抵抗の比で決まり、モデルに依らない
+- **遅れの 2.07 µs は仮のモデルの値で、実物では違う。** 飽和したトランジスタは、ベースの電流を切っても蓄えた電荷が抜けるまで入ったままになる。10 kHz (半周期 50 µs) なら気にならないが、
+  100 kHz を超えると効いてくる。速い信号には、専用のレベル変換の IC を使う (この本の部品の表には無い)
+
+## 部品
+
+| 部品 | 値・型番 | 数 | 役 |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み。5V ピンから 5 V を取る |
+| Q1 | 2SC1815 (NPN) | 1 | 3.3 V → 5 V。東芝の品は製造中止で、互換品を使う |
+| RB | 10 kΩ | 1 | ベースの電流 |
+| RC | 1 kΩ | 1 | 5 V への引き上げ |
+| R1・R2 | 10 kΩ・15 kΩ | 各 1 | 5 V → 3.0 V の分圧 |
+| — | ブレッドボード (full、63 列) | 1 | |
+| — | ジャンパ線 | 10 本 | |
+| AD | Analog Discovery 3 | 1 | Scope の 1+ で 5 V の側、2+ で分圧の側 |
+
+電源は FPGA のピンが 3.3 V、5 V の側は Tang Nano 9K の 5V ピン (USB の 5 V)。5 V はこの題の題材で、FPGA のピンには入れない。
+
+## 実体配線図
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図2 2SC1815 は下の段、1 kΩ と分圧は上の段。5 V は Tang Nano 9K の 5V ピンから
+board: full
+parts:
+  U1: tang-nano-9k @ b2
+  RB: resistor i28 i32 10k cap=above
+  Q1: transistor h34 h33 h32 2SC1815
+  RC: resistor d33 d29 1k
+  R1: resistor c33 c35 10k
+  R2: resistor d35 d39 15k
+  AD:
+    type: device
+    at: top
+    label: AD3 Scope
+    pins: [1-, 1+, 2+, 2-]
+wires:
+  - a24 -- -t24 black
+  - a19 -- +t19 red
+  - j23 -- j28 yellow
+  - f33 -- e33 orange
+  - f34 -- e34 black
+  - a34 -- -t34 black
+  - a29 -- +t29 red
+  - a39 -- -t39 black
+  - f35 -- e35 blue
+  - j22 -- j35 blue [v12]
+  - AD.1+ -- b33 orange
+  - AD.1- -- -t32 black
+  - AD.2+ -- b35 blue
+  - AD.2- -- -t37 black
+notes:
+  - text: 給電は Tang Nano 9K の USB-C。5V ピン (31 番) を上の + のレールへ。FPGA のピンには 5 V をつながない
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/20-level-shift.svg)
+
+- Tang Nano 9K を左に寄せ (`@ b2`)、右の空いた列に組む。IO57 (22 番ピン、23 列) から j の行で 28 列へ渡し、R<sub>B</sub> でベース (32 列) へ
+- 2SC1815 は下の段 (h32〜h34。左から B・C・E)。コレクタとエミッタは溝をまたぐ短い線で上の段へ上げ、R<sub>C</sub>・R<sub>1</sub>・R<sub>2</sub> と電源のレールは上の段にまとめた
+- 5V ピン (上の列の 19 列) を上の + のレールへ、GND (24 列) を上の − のレールへ。**+ のレールは 5 V** で、FPGA のピンにはつながない
+- 分圧の 3.0 V は 35 列から、j の行の下を通る青の線で IO56 (21 番ピン、22 列) へ戻す
+- AD3 は上に置き、1+ を 33 列 (コレクタ)、2+ を 35 列 (分圧) に挿す
+
+## 計器の設定
+
+| 計器 | 設定 |
+| --- | --- |
+| Scope | 1+ にコレクタ (5 V の側)、2+ に分圧の側。1−・2− は GND |
+| 縦軸 | 両方 1 V/div、0 V を中央から 3 目盛下に |
+| 時間軸 | 20 µs/div。10 kHz が 2 周期 |
+| トリガ | 1+ の立ち上がり、2.5 V |
+| Measurements | Maximum・Minimum・Frequency |
+
+## Scope に見えるはずの画面
+
+```scope
+# オシロスコープの画面 (tommie-fence の scope フェンス)
+title: 図3 5 V の側 (CH1) と、分圧して FPGA に入る側 (CH2)
+time: 20us/div
+trigger: ch1 rising 2.5V at -4div
+ch1: {wave: square 10kHz 2.38V offset 2.43V, range: 1V/div, position: -3div}
+ch2: {wave: ch1 | gain 0.6, range: 1V/div, position: -3div}
+measure: [vmax, vmin, freq]
+```
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/scope/20-level-shift.svg)
+
+- 図は LTspice の H と L の値 (4.81 V・0.05 V、2.88 V・0.03 V) を方形波にして描いた。20 µs/div では立ち上がりの数百 ns と遅れの 2 µs は線の太さほどで、形は見えない
+- CH2 の H 2.88 V は、FPGA の H の下限 2.0 V より 0.88 V 高く、上限 3.6 V より 0.72 V 低い。**両方に余裕があるかを、この 2 つの差で読む**
+- 遅れを見るなら、時間軸を 1 µs/div にし、IO57 (FPGA の出力) と 1+ を並べる。測ったら「見るべき値」に書く
+
+## 見るべき値
+
+計算値・シミュレーションの値。実機で測っていない。
+
+| 項目 | 見るべき値 | どこで得たか |
+| --- | --- | --- |
+| 5 V の側の H・L | 4.81 V・0.05 V (目安)。実測は「測って書く」 | LTspice・計算 |
+| FPGA の入力の H・L | 2.88 V・0.03 V (目安)。実測は「測って書く」 | 同上 |
+| 周波数 | 10.00 kHz | 27 MHz ÷ 2700 (計算)。シミュレーションで H・L 2,700 クロックずつ |
+| 5 V の側が立ち上がるまでの遅れ | 2.07 µs (仮のモデルの目安)。実測は「測って書く」 | LTspice |
+| `echo` が `sq` と同じ向きで戻るか | 戻る (遅れ 58 クロック、外の遅れを 56 クロックと置いたとき) | Verilator・Icarus Verilog |
+| 使った量 | LUT4 22・ALU 14・DFF 15・IOB 5、226.65 MHz (見積り) | nextpnr |
+
+## シミュレーションでの確かめ
+
+Verilator 5.042・Icarus Verilog・LTspice・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (OSS CAD Suite) で、`sim/20-level-shift.v` `sim/20-level-shift-tb.v`
+`sim/20-level-shift.cst` `sim/20-level-shift.cir` を走らせ直した。
+
+| 項目 | 本文の数字 | 実行結果 | 判定 |
+| --- | --- | --- | --- |
+| lint (`-Wall -Wno-DECLFILENAME`) | 警告 0 件 | 0 件 | 合った |
+| 試験 (Verilator・Icarus Verilog) | H・L 2700 ずつ、遅れ 58 クロック | 2 つとも同じ | 合った |
+| 配置配線 (0.70+16 の `json`) | LUT4 22・ALU 14・DFF 15・IOB 5・226.65 MHz | 同じ | 合った |
+| ビットストリーム | `gowin_pack` が通る | 通った (2,069,320 バイト) | 合った |
+| LTspice の電圧と電流 | 4.81・0.054・2.88・0.032 V、0.259・4.95 mA | 同じ | 合った |
+| LTspice の時間 | 168 ns・454 ns・2.07 µs・62 ns | 同じ | 合った |
+| 図3 の読み値 | 4.81 V・50.0 mV・2.89 V・30.0 mV・10.00 kHz | scope フェンスの `check` で同じ | 合った |
+
+図3 の CH2 は CH1 を 0.6 倍した線で、2.886 V が 2.89 V と丸めて出る。LTspice の値 2.885 V と同じ量である。
+トランジスタの遅れはモデルに依る (2SC1815 の正式な SPICE のモデルは使っていない)。
+
+## 出典
+
+自作。
+
+- FPGA の入力の電圧: Gowin の [GW1NR series of FPGA Products Data Sheet (DS117)](https://cdn.gowinsemi.com.cn/DS117E.pdf) の表 3-12 (8-17 と同じ)
+- 74HC の入力の電圧: TI の [SN74HC04 の資料](https://www.ti.com/lit/ds/symlink/sn74hc04.pdf) (Recommended Operating Conditions)
+- 2SC1815 のピンの並び (E・C・B): この本の部品の表 (`datasheets.md`)
+
+参考: [Logic level (Wikipedia 英語版)](https://en.wikipedia.org/wiki/Logic_level)
