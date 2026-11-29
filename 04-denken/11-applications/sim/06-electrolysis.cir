@@ -1,0 +1,14 @@
+* 11-6 電気分解: AD3 の V+ (5 V) → 電解槽 → R1 = 100 Ω → GND。30 分の電荷と気体の体積
+* 電解槽のモデルは仮定: 分解電圧 2.0 V (理論 1.23 V + 過電圧) + 液の抵抗 100 Ω
+V1 vp 0 5
+Vdec vp a 2.0
+Rcell a k 100
+R1 k 0 100
+.tran 0 1800 0 10
+.meas tran Iavg AVG I(R1)
+.meas tran Qc INTEG I(R1)
+.meas tran VR1 AVG V(k)
+.meas tran nH2 PARAM Qc/(2*96485)
+.meas tran VH2_mL PARAM Qc/(2*96485)*24470
+.meas tran VO2_mL PARAM Qc/(4*96485)*24470
+.end

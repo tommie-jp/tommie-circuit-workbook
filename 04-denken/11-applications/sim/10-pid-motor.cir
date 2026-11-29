@@ -1,0 +1,26 @@
+* 11-10 PID 制御: モータの速さ (rpm) を電圧で表したモデル (1 V = 1000 rpm)
+* モータは一次遅れ (9-1・9-2 の値: Ke = 0.67 mV/rpm、Ra = 3 Ω、無負荷電流 15 mA。機械の時定数 50 ms は仮定)
+* PWM は 20 ms ごとに 2 ms 止めて逆起電力を読むので、平均の電圧は 0.9 × D × 4.5 V。制御は連続の PI で近似した
+* 2 s で指で軸を押さえたつもりの負荷 (電流 +0.1 A) を足す
+.param KP=0.2 KI=4
+* KP・KI は 1/(1000 rpm) の単位 (本文の 0.0002 /rpm・0.004 /(rpm·s))
+Vref ref 0 3
+Vload ld 0 PWL(0 0 2 0 2.001 0.1)
+* 誤差の積分
+Bint 0 integ I=V(ref)-V(n)
+Cint integ 0 1
+* 操作量 (デューティ比 0〜1)
+Bd d 0 V=limit({KP}*(V(ref)-V(n))+{KI}*V(integ),0,1)
+* モータ: 目標の速さ Nss = (0.9 D Vs − (I0+Iload) Ra)/Ke を 50 ms の一次遅れで追う
+Bm nss 0 V=max((0.9*V(d)*4.5-(0.015+V(ld))*3)/0.67,0)
+Rm nss n 1
+Cm n 0 50m
+.ic V(n)=0 V(integ)=0
+.tran 0 3 0 1m uic
+.meas tran N_1 FIND V(n)*1000 AT=1.9
+.meas tran D_1 FIND V(d) AT=1.9
+.meas tran N_2 FIND V(n)*1000 AT=2.95
+.meas tran D_2 FIND V(d) AT=2.95
+.meas tran N_01 FIND V(n)*1000 AT=0.1
+.meas tran N_02 FIND V(n)*1000 AT=0.2
+.end

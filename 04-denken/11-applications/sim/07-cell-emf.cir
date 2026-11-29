@@ -1,0 +1,11 @@
+* 11-7 ダニエル電池の等価回路: 起電力 E = 1.10 V、内部抵抗 r = 50 Ω (仮定)、負荷 RL を 1 kΩ・470 Ω・220 Ω・100 Ω に替える
+* ボルタ電池の分極 (時間で下がる起電力) は SPICE のモデルにしない。本文の目安の式を算術で確かめる
+.param RL=100
+Vcell e 0 1.10
+Rin e t 50
+RLoad t 0 {RL}
+.op
+.meas op Vt FIND V(t)
+.meas op It FIND I(RLoad)
+.meas op r_est PARAM (1.10-Vt)/It
+.end

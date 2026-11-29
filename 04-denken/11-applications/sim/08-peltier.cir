@@ -1,0 +1,26 @@
+* 11-8 ペルチェ素子 TEC1-12706 の電気と熱のモデル (熱の側は 電圧 = 温度 K、電流 = 熱流 W、容量 = 熱容量 J/K)
+* 素子の値はデータシート (Th 25 °C: Vmax 14.4 V、ΔTmax 66 K、R 1.98 Ω) から: α = Vmax/Th = 0.0483 V/K、K = 0.481 W/K
+* 仮定: 熱い側は放熱器で 30 °C (303.15 K) に固定、冷たい側は負荷なし (空気との熱のやりとりは無視)、冷たい側の熱容量 4.4 J/K
+.param alpha=0.0483 Rm=1.98 Kth=0.481 Cth=4.4
+V1 vs 0 5
+* S1: 0〜300 s は閉じ、300 s で開く
+Vc ctl 0 PWL(0 1 300 1 300.001 0)
+S1 vs p ctl 0 SW1
+.model SW1 SW(Ron=1m Roff=100Meg Vt=0.5 Vh=0.1)
+Rmod p x {Rm}
+Bseeb x n V={alpha}*(V(th)-V(tc))
+R1 n 0 2.2
+* 熱の側
+Vth th 0 303.15
+Gk th tc th tc {Kth}
+Ctc tc 0 {Cth} IC=303.15
+Bq tc 0 I={alpha*I(Rmod)*V(tc) - 0.5*I(Rmod)*I(Rmod)*Rm}
+.ic V(tc)=303.15
+.tran 0 400 0 0.05 uic
+.meas tran I_on FIND I(R1) AT=299
+.meas tran V_mod FIND V(p)-V(n) AT=299
+.meas tran V_R1 FIND V(n) AT=299
+.meas tran dT FIND V(th)-V(tc) AT=299
+.meas tran V_seeb FIND V(p)-V(n) AT=300.2
+.meas tran V_1s FIND V(p)-V(n) AT=301
+.end

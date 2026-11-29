@@ -1,0 +1,46 @@
+* 11-12 リレーの自己保持回路: PB1 (a 接点) を 0〜0.3 s 押し、PB2 (b 接点) を 6〜6.3 s 押す
+* リレー G5V-2 のモデルは仮定: コイル 50 Ω (5 V で 100 mA) + 0.2 H、接点はコイル電流 75 mA で閉じ 30 mA で開く (電圧で動く理想のスイッチ)
+* Q1815 は 2SC1815 の代用 (ほかの題と同じ仮定のモデル)
+VCC vcc 0 5
+* PB2: b 接点。押している 6〜6.3 s だけ開く
+Vpb2 c2 0 PWL(0 0 6 0 6.001 1 6.3 1 6.301 0)
+S2 vcc x1 c2 0 SWNC
+* PB1: a 接点。押している 0〜0.3 s だけ閉じる
+Vpb1 c1 0 PWL(0 0 10m 0 10.001m 1 0.3 1 0.301 0)
+S1 x1 x2 c1 0 SWNO
+* 自己保持の接点 (COM2-NO2) とランプの接点 (COM1-NO1)。コイル電流 I(Rcoil) を電圧に直して動かす
+Bsense s 0 V=I(Rcoil)
+Sk2 x1 x2 s 0 SWK
+Sk1 vcc no1 s 0 SWK
+* コイルと逆起電力の吸収
+Rcoil vcc m 50
+Lcoil m a1 0.2 Rser=0
+D1 a1 vcc D4148
+* ドライバ
+R1 x2 b 1k
+R3 b 0 10k
+Q1 a1 b 0 Q1815
+* ランプの代わりの LED
+R2 no1 led 330
+D2 led 0 LEDR
+* CH1・CH2 の入力 (1 MΩ)
+Rscope x2 0 1Meg
+Rscope2 led 0 1Meg
+.model SWNO SW(Ron=0.05 Roff=100Meg Vt=0.5 Vh=0.1)
+.model SWNC SW(Ron=100Meg Roff=0.05 Vt=0.5 Vh=0.1)
+.model SWK SW(Ron=0.05 Roff=100Meg Vt=52.5m Vh=22.5m)
+.model D4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p TT=20n BV=100)
+.model LEDR D (IS=1.7e-18 N=2.14 RS=0 CJO=30p)
+.model Q1815 NPN (IS=2e-14 BF=150 NF=1 VAF=100 IKF=0.15 RB=30 RE=1 RC=5 CJE=8p CJC=2p TF=2n TR=50n)
+.tran 0 8 0 1m
+.meas tran Vx2_hold FIND V(x2) AT=3
+.meas tran Vled_hold FIND V(led) AT=3
+.meas tran Icoil_hold FIND I(Rcoil) AT=3
+.meas tran Ib_hold FIND I(R1)-I(R3) AT=3
+.meas tran Iled_hold FIND I(R2) AT=3
+.meas tran Vx2_off FIND V(x2) AT=7
+.meas tran Vled_off FIND V(led) AT=7
+.meas tran Vled_0 FIND V(led) AT=5m
+.meas tran t_on WHEN V(led)=1.5 RISE=1
+.meas tran t_off WHEN V(led)=1.5 FALL=1
+.end

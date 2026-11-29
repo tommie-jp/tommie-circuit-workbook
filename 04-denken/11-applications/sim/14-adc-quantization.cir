@@ -1,0 +1,10 @@
+* 11-14 A-D 変換: W1 の三角波 (1 Hz、0.15〜3.15 V) を R1 = 1 kΩ・C1 = 100 nF を通して ADC0 へ。RC の遅れを見る
+* ADC の入力 (約 100 kΩ、RP2350 データシート) は C1 に並列の抵抗とした
+Vw1 w1 0 PULSE(0.15 3.15 0 0.5 0.5 0 1)
+R1 w1 adc 1k
+C1 adc 0 100n
+Radc adc 0 100k
+.tran 0 2 0 20u
+.meas tran dV FIND V(w1)-V(adc) AT=1.25
+.meas tran Vin FIND V(w1) AT=1.25
+.end

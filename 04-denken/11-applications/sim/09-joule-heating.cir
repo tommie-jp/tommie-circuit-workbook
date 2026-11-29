@@ -1,0 +1,18 @@
+* 11-9 電熱: 5 V を R1 = 10 Ω に掛け、その熱でアルミ塊 (101 g、c = 0.90 J/(g·K)) を温める
+* 熱の側は 電圧 = 温度 (°C)、電流 = 熱流 (W)、容量 = 熱容量 (J/K)
+* 仮定: 空気への熱抵抗 14 K/W (表面 72.5 cm²、熱伝達率 10 W/(m²·K) の目安)、抵抗の熱容量は無視
+.param m=101.3 c=0.90 Rth=14
+V1 h 0 5
+R1 h 0 10
+Bp 0 t I={V(h)*V(h)/10}
+Cblk t 0 {m*c}
+Rair t amb {Rth}
+Vamb amb 0 25
+.ic V(t)=25
+.tran 0 1800 0 1 uic
+.meas tran P FIND V(h)*V(h)/10 AT=1
+.meas tran dT120 FIND V(t)-25 AT=120
+.meas tran dT600 FIND V(t)-25 AT=600
+.meas tran W600 PARAM P*600
+.meas tran c_est PARAM P*120/(m*dT120)
+.end
