@@ -384,7 +384,7 @@ parts:
   R9: resistor b5 f5 100k
   R10: resistor b2 f2 100k
   C6: capacitor/electrolytic e3 d3 10u
-  C7: capacitor b8 a8 0.1u
+  C7: capacitor d8 a8 0.1u
   R5: resistor l3 i3 1k
   C3: capacitor/electrolytic h3 h2 10u
   R6: resistor h4 l4 1M
@@ -405,9 +405,11 @@ parts:
 wires:
   - BAT.+ -- b6 red
   - b5 -- b6 red
-  - b6 -- b8 red
-  - b8 -- b10 red
-  - b10 -- k10 red
+  - b6 -- b7 red
+  - b7 -- d7 red
+  - d7 -- d8 red
+  - d8 -- d10 red
+  - d10 -- k10 red
   - k10 -- k15 red
   - k15 -- l15 red
   - BAT.- -- a7 black
@@ -488,7 +490,8 @@ wires:
 
 ![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/perfboard/33-microwave-oven-detector.svg)
 
-- 上の a 行の黒い筋が GND、b 行の赤い筋が +3 V。GND は右端の 18 列を下り、w 行で U1 の PIN 4 (n7) へ回る
+- 上の a 行の黒い筋が GND。+3 V の赤い筋は b 行を 7 列まで進み、d 行へ下りて 10 列で U1 の PIN 8 (k10) へ下る。GND は右端の 18 列を下り、w 行で U1 の PIN 4 (n7) へ回る
+- C7 (0.1 µF) は 8 列に立て、上のリードを GND の筋 (a8)、下のリードを +3 V の筋 (d8) に付ける
 - 左の 1 列の橙が VREF。R9・R10・C6 (左上) で作り、C3・R4・R3 の端へ配る
 - U1 (MCP6002) は 7 列と 10 列をまたぐ。左が上から PIN 1〜4、右が上から PIN 8〜5
 - **線が交わる所は 2 か所** (図の半円。被覆線で跨ぐ): 増幅の出力 (青) が +3 V の 10 列を g10 で、LED と VR1 の GND (黒) が HOLD (紫) の 17 列を n17 で跨ぐ。
