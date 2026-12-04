@@ -6,7 +6,7 @@ title: A temperature alarm with a thermistor
 tier: 50
 source: 自作
 board: BB
-ja: 65998bb94603bfb7ba6ceb64ce2c6dde0b06d731
+ja: 238a36e4794f7d9a578d9bb556a2e615666d4dab
 ---
 
 # 8-2 A temperature alarm with a thermistor
@@ -53,9 +53,10 @@ style:
 - Q1 and Q2 are in a Darlington connection (the emitter of Q1 is the base of Q2). R2 (100 kΩ) is a bleeder resistor
   (a resistor that drains the leakage current of Q1 to GND): it pulls the base of Q2 lightly to GND so that Q2 is
   reliably OFF when Q1 is OFF
-- The combined gain of the two stages is h<sub>FE1</sub> × h<sub>FE2</sub>, which is very large. So when the midpoint of
-  the divider exceeds two base-emitter voltages (about 1.4 V) by only a little, Q2 saturates at once and the buzzer
-  switches clearly ON and OFF
+- The combined gain of the two stages is h<sub>FE1</sub> × h<sub>FE2</sub>, which is very large. Q2 saturates on only a tiny
+  current from the divider, so the midpoint voltage of the divider is not pulled down. While the midpoint rises from
+  about 1.2 V to two base-emitter voltages (about 1.4 V), a span of a few °C, the buzzer goes from starting to sound
+  to ON (see "Values to check" below)
 
 ## Wiring diagram
 
@@ -92,6 +93,8 @@ wires:
   - j34 -- +b34 red
   - +t40 -- +b40 red
   - -t41 -- -b41 black
+  - +t29 -- +t33 red
+  - -t29 -- -t33 black [v-10]
 notes:
   - text: Warm TH1 with fingers or a hair dryer and the buzzer sounds
 ```
@@ -99,7 +102,10 @@ notes:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/02-thermistor-alarm.svg)
 
 - Connect V+ (+5 V) and GND of the AD3 to the upper rails. Only the buzzer sits in the lower block, so the rails are
-  carried to the lower rails at columns 40 and 41
+  carried to the lower rails at columns 40 and 41.
+  On some full-size breadboards the power rails are split into left and right halves at the center (between columns
+  31 and 32), so bridge the gap of the upper + and − rails with short wires across columns 29 to 33 (red for +, black
+  for −; they do no harm on a breadboard whose rails are not split)
 - The divider of TH1 (NTC thermistor, columns 3 to 6) and R1 (columns 10 to 13) is joined by a green wire (a6 to a10).
   From the midpoint (column 10) a green wire (d10 to d17) goes to the base of Q1.
   TH1 is a disc-shaped part with the same shape as a PTC thermistor, so tell them apart by the marking and by the
@@ -151,7 +157,7 @@ Measure the midpoint voltage between column 10 and GND on the multimeter's DC vo
 | --- | --- | --- | --- |
 | 25 °C (room temperature) | 10.0 kΩ | 0.90 V | OFF |
 | 35 °C | 6.5 kΩ | 1.26 V | Starts to sound (about 9 mA in the model of Q1 and Q2; the threshold moves a few °C between parts) |
-| 38 °C | 5.7 kΩ | 1.38 V | ON (about 40 mA) |
+| 38 °C | 5.7 kΩ | 1.38 V | ON (about 40 mA in the model that treats the buzzer as 100 Ω; a real buzzer draws up to its rated current) |
 | 40 °C | 5.3 kΩ | 1.47 V | ON |
 | 50 °C | 3.6 kΩ | 1.90 V | ON (firmly) |
 

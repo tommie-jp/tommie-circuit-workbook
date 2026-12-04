@@ -6,7 +6,7 @@ title: 比較器 — CdS でしきい値
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 4-4 比較器 — CdS でしきい値
@@ -91,7 +91,7 @@ parts:
     label: AD3 Scope
     pins: [2+, 1+, 1-, 2-]
   U1: dip8 @ e12 LM358
-  CDS1: photoresistor i16 i13
+  CDS1: photoresistor i16 i13 cap=above
   RFIX: resistor h13 h9 10k
   VR1: potentiometer b26(1) b27(W) b28(3) 10k
   R1: resistor c11 c9 220

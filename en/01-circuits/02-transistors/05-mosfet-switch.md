@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 era: 今
 board: BB
-ja: 9010e4656628f9913e576fe2aba7dc5dd73a5164
+ja: b2c9686cea9af2bb7bb069cfa426e61a98af706c
 ---
 
 # 2-5 MOSFET Switch (2N7000, Logic Level)
@@ -32,18 +32,18 @@ parts:
   R1: resistor 7,2 7,4 330
   D1: led 7,4 7,5
   Q1: nmos-e 7,5.8
-  SW: switch 4,2 4,4
-  RG: resistor 4,4 4,6 220
+  SW: switch 4,2 4,3.6
+  RG: resistor 4,3.6 4,5.4 220
   RPD: resistor 4,6 4,8 100k
   G2: ground 4,8
   G3: ground 7,7
-  M2: voltmeter 2,6 2,8 l=$\mathrm{CH2}$
+  M2: voltmeter 2,5.4 2,8 l=$\mathrm{CH2}$
   G4: ground 2,8
   M1: voltmeter 10,5 10,7 l=$\mathrm{CH1}$
   G5: ground 10,7
 wires:
   - 4,2 -- 7,2
-  - 2,6 -- 4,6
+  - 2,5.4 -- 4,5.4 -- 4,6
   - 7,5 -- 10,5
   - 7,5 -- Q1.D
   - 4,6 |- Q1.G
@@ -116,7 +116,9 @@ As in Fig. 2, the 5 V goes from V+ (red) of the Analog Discovery to `+t1` of the
 - **Gate (column 14)**: the left end of `RG` (`b14`) and `RPD`, inserted vertically to the − rail (`a14`), are in the same column.
   Plug 2+ of CH2 (blue) into `a16` and carry it over to the gate column with the blue wire `d16`–`d14`
 - **Source (column 15)**: from `a15` to the top − rail (black)
-- **Switch**: the upper pin (column 17) goes to +5 V with a red wire, and the lower pin (`g19`) goes to the right end of `RG` (`c21`) with an orange wire
+- The gate of the 2N7000 is easily damaged by static electricity. Before handling it, touch a metal part of the PC or the like to discharge yourself, and insert `RPD` first
+- **Switch**: the upper pin (column 17) goes to +5 V with a red wire, and the lower pin (`g19`) goes to the right end of `RG` (`c21`) with an orange wire.
+  Use two diagonal pins of the tactile switch (column 17 above and column 19 below; the reason is in 3-3)
 - 1− and 2− (black) go to the top − rail (`-t10`, `-t19`). The bottom rails are not used
 
 ## Viewing on the oscilloscope
@@ -124,6 +126,9 @@ As in Fig. 2, the 5 V goes from V+ (red) of the Analog Discovery to `+t1` of the
 Trigger on the rising edge of CH2 (gate) at 2.5 V (Normal) and press SW. This freezes a single event at
 the moment of the press on the screen. The gate rises in about 10 ns through RG (220 Ω) and the input capacitance of the 2N7000 (a few tens of pF),
 and the drain falls where V<sub>GS</sub> passes the threshold (Fig. 3).
+However, the AD3 takes a sample every 8 ns (125 MS/s at most), and its bandwidth with the supplied flying wires is 9 MHz, so
+on a real screen the rising edge is slowed to about 40 ns and only a few points land on it. The times in Fig. 3 are a rough guide; what you check here is
+the order (the gate rises, then the drain falls) and the voltages before and after.
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)

@@ -1,4 +1,4 @@
-* 9-5 1 石レフレックス。9-3 と同じ AM 試験信号 (1 MHz・20 mV peak・1 kHz・50 %) を RS 1k 越しに入れ、イヤホン (e) の 1 kHz を読む
+* 9-5 1 石レフレックス。AM 試験信号 (1 MHz・20 mV peak・1 kHz・50 %) を RS 1k 越しに入れ、イヤホン (e) の 1 kHz を読む
 * cf=0.1u で帰還あり、cf=1p で帰還なし (Cf を外した状態)。Q1815 は agc.cir と同じ代用 (BF を 200 に置いた仮定。実測ではない)
 .param cf=0.1u vin=0.02 rf=470k am=0.5
 .model Q1815 NPN (IS=2e-14 BF=200 NF=1 VAF=100 IKF=0.15 RB=30 RE=1 RC=5 CJE=8p CJC=2p TF=2n TR=50n)

@@ -6,7 +6,7 @@ title: Non-inverting amplifier
 tier: 50
 source: 自作
 board: BB
-ja: ca2440bcb89c65073129f89ec75f3bcf7f75b4f8
+ja: 5de6eb524fb1d2898f2e6fe1d63a4b4850519540
 ---
 
 # 4-2 Non-inverting amplifier
@@ -81,7 +81,7 @@ parts:
     pins: [1-, 2-, 2+, 1+]
   U1: dip8 @ e10 LM358
   C1: capacitor c15 c19 1uF
-  Rb: resistor a15 -t15 100k
+  Rb: resistor a15 -t15 100k cap=below:1.6,0
   R3: resistor g10 g11 10k
   R2: resistor i11 i7 1k
 wires:
@@ -169,6 +169,9 @@ CH2 to the output (column 10), and compare the amplitude and direction of the tw
 
 With a gain of 1 (R3 = 0, or R3 removed and replaced by a direct connection) the circuit becomes the follower of 4-1.
 The non-inverting amplifier can be seen as the general form of the follower.
+
+The output of the LM358 changes the way its output stage works when the current it sinks exceeds about 50 µA. With the load of this exercise (R2 + R3 = 11 kΩ),
+a small step may appear where the output passes about −0.55 V (50 µA × 11 kΩ). It is not a wiring mistake but a quirk of the LM358 output stage.
 
 ## Verification with LTspice
 

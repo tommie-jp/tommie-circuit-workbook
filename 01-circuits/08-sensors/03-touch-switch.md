@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 8-3 タッチスイッチ (人体)

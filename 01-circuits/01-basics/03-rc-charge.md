@@ -6,7 +6,7 @@ title: コンデンサの充放電 — RC 時定数を LED で見る
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 1-3 コンデンサの充放電 — RC 時定数を LED で見る
@@ -70,7 +70,7 @@ board: half
 parts:
   R1: resistor b10 b15 1k
   S1: slide-switch e15(1) e16(C) e17(2)
-  C1: capacitor/electrolytic h16(+) h19(-) 1000uF v=16V
+  C1: capacitor/electrolytic h18(+) h21(-) 1000uF v=16V
   R2: resistor a19 a24 1k
   D1: led b24(A) b25(K) red i=3mA vf=2.0V
   PS:
@@ -82,9 +82,10 @@ wires:
   - PS.V+ -- +t1 red
   - PS.GND -- -t2 black
   - +t10 -- a10 red
-  - d16 -- g16 orange
-  - j19 -- -b19 black
-  - c17 -- c19 orange
+  - b16 -- b18 orange
+  - e18 -- f18 orange
+  - j21 -- -b21 black
+  - c17 -- c19 green
   - a25 -- -t25 black
   - -t28 -- -b28 black
 ```
@@ -95,7 +96,7 @@ wires:
 電流は充電の最初で最大 5 mA、LED の点灯で 3 mA ほど、AD3 の電源 (各レール約 50 mA まで) に収まる。
 
 図2 の `R1` の下端 (`b15`) とスイッチの `1` 番 (`e15`) は同じ列 15 でつながる。
-スイッチの `C` (共通) はコンデンサの + 側へ、`2` 番は放電側の `R2` へ配線した。
+スイッチの `C` (共通) は列 16 から橙の線 2 本 (`b16`–`b18`、溝をまたぐ `e18`–`f18`) でコンデンサの + 側へ、`2` 番は放電側の `R2` へ配線した。
 コンデンサは電解なので**帯のある側 (−) を GND 側**に挿す。C1 の − (下の − レール) と
 LED のカソード (上の − レール) が同じ GND になるよう、28 列の黒線で上下の − レールを
 つなぐ。
@@ -161,26 +162,26 @@ style:
 title: 図4 R と C を 1 つずつ挿し、信号発生器とオシロをつなぐ
 board: half
 parts:
-  R1: resistor a10 a15 1k
-  C1: capacitor/film b15 b18 1u
+  R1: resistor b10 b15 1k
+  C1: capacitor/film c15 c18 1u
   AD:
     type: device
     at: top
     label: Analog Discovery 3
     pins: [GND, 1+, W1, 1-, 2+, 2-]
 wires:
-  - AD.W1 -- c10 yellow
+  - AD.W1 -- a10 yellow
   - AD.GND -- -t5 black
   - a18 -- -t18 black
   - AD.1+ -- e10 orange
   - AD.1- -- -t11 black
-  - AD.2+ -- e15 green
+  - AD.2+ -- a15 green
   - AD.2- -- -t16 black
 ```
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/03-rc-charge-2.svg)
 
-図4 の `R1` の右端 (`a15`) と `C1` の左端 (`b15`) は同じ列 15 でつながる。信号発生器の出力は
+図4 の `R1` の右端 (`b15`) と `C1` の左端 (`c15`) は同じ列 15 でつながる。信号発生器の出力は
 `R1` の左端の列 10 へ、`C1` の右端の列 18 は上の − レール (GND) へ落とす。
 AD3 の W1 は列 10、Scope の 1+ も列 10、2+ は列 15 に当てる。GND と 1−・2− は上の − レールへ落とし、
 信号発生器とオシロの GND を同じにする。
@@ -223,7 +224,8 @@ measure: [vpp, vmax, rise]
 
 逆に X2 を 1 ms に置いて CH2 の電圧を読んでもよい (約 3.16 V なら τ = 1 ms)。
 Measurements に Rise (10 % → 90 % の時間) があれば、それは **2.2τ** になる
-(τ × ln 9 ≈ 2.2 ms)。
+(τ × ln 9 ≈ 2.2 ms)。図5 の読み値は 2.14 ms で、少し短い。半周期 5 ms では CH2 が 0.03 V〜4.97 V の間しか振れず、
+その振れの 10 % と 90 % の間で測るからである。
 
 ### 放電と、周波数を上げたときの画面
 

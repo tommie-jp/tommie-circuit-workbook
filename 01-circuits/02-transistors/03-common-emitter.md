@@ -6,7 +6,7 @@ title: エミッタ接地増幅 (自己バイアス)
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 2-3 エミッタ接地増幅 (自己バイアス)
@@ -116,7 +116,7 @@ wires:
   - AD.1- -- -t28 black
   - +t3 -- a3 red
   - a13 -- -t13 black
-  - e9 -- d19 orange [v10]
+  - e9 -- d19 orange [v-10]
   - +t15 -- a15 red
   - a26 -- -t26 black
 ```
@@ -206,7 +206,7 @@ wires:
   - CH1.外皮 -- -t28 black
   - +t3 -- a3 red
   - a13 -- -t13 black
-  - e9 -- d19 orange [v10]
+  - e9 -- d19 orange [v-10]
   - +t15 -- a15 red
   - a26 -- -t26 black
 ```

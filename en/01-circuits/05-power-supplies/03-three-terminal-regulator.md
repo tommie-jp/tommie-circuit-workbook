@@ -6,12 +6,12 @@ title: Three-terminal regulator (7805)
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: d04602a52ddddbf830bfd927e24b5383fea22828
+ja: 278d49333ea8a31cb2a088fdec54af1d7d726e1b
 ---
 
 # 5-3 Three-terminal regulator (7805)
 
-Make 5 V from a 9 V battery with a single IC, the 7805. The three-terminal regulator packs the zener and transistor
+Make 5 V from a supply of 7 V or more (a 9 V battery, for example) with a single IC, the 7805. The three-terminal regulator packs the zener and transistor
 regulator of 5-2 into one IC, including the mechanism that corrects the error. You only connect its three pins:
 input (IN), GND and output (OUT). The output stays at 5 V even when the input wanders a little, so it is the standard
 power source for circuits that run on 5 V. In this exercise the power comes from Supplies on the Analog Discovery 3
@@ -65,9 +65,9 @@ style:
 title: Fig. 2 Breadboard build (power from AD3 Supplies)
 board: half
 parts:
-  U1: regulator/to220 e8(in) e9(gnd) e10(out) 7805
-  Cin: capacitor f5 f8 0.33uF
-  Cout: capacitor f10 f13 0.1uF
+  U1: regulator/to220 d8(in) d9(gnd) d10(out) 7805
+  Cin: capacitor g5 g8 0.33uF
+  Cout: capacitor g10 g13 0.1uF
   RL: resistor f14 f18 1k
   Rled: resistor h14 h20 680
   Dled: led f20(A) f23(K) red i=4.4mA vf=2.0V
@@ -227,8 +227,9 @@ input (CH2) and output (CH1) side by side on one screen.
 
 1. Set V+ of Supplies to 3.5 V and V− to −3.5 V, and turn Master on (the input is the difference, 7 V)
 2. Set Scope to DC coupling, the time base to 10 s/div and Mode to Screen (the display scrolls).
-   Set CH1 to 500 mV/div with an offset of 5 V (the 5 V output is at the center of the screen) and CH2 to 500 mV/div
-   with an offset of 8.5 V (so that the 7 to 10 V input fits)
+   Set CH1 to 500 mV/div and put the 5 V output at the center of the screen (Offset −5 V in WaveForms), and set CH2 to 500 mV/div
+   with 8.5 V at the center (Offset −8.5 V, so that the 7 to 10 V input fits).
+   For Offset, enter the voltage you want at the center with its sign reversed
 3. Every 25 seconds, raise V+ by 0.5 V and V− by the same amount (±3.5 V → ±4 V → ±4.5 V → ±5 V). The input steps
    up as 7 V → 8 V → 9 V → 10 V
 
@@ -263,7 +264,7 @@ and the cursors. Find the currents by dividing the measured voltage by the resis
 | Current in RL | 5 mA | 5 V ÷ 1 kΩ |
 | Current in Dled | about 4.4 mA | (5 V − 2.0 V) ÷ 680 Ω |
 | Dissipation in U1 (10 V input) | about 70 mW | (10 V − 5 V) × total current (about 14 mA). No problem at room temperature even without a heat sink |
-| Input lowered to 6 V (±3 V) | The output starts to fall below 5 V | When the input-output difference drops below the dropout voltage (about 2 V), the output can no longer be held |
+| Input lowered to 6 V (±3 V) | The output starts to fall below 5 V | When the input-output difference drops below the dropout voltage (about 2 V), the output can no longer be held. About 2 V is the typical value at 1 A; with the light load of this exercise (about 9 mA) it is smaller, and the output may still hold 5 V at 6 V. In that case lower the input to ±2.75 V (5.5 V) |
 
 Increasing the load current (making RL smaller) increases the heating of U1. As it approaches 1 A, a heat sink is
 needed (calculate it from the thermal resistance in the datasheet; covered in 7-12). Supplies on the AD3 supplies up to

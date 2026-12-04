@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 8ec57d19d180a948506053def79b884851c81a52
+ja: 80d8cfe563c0cb2fcd17c8d48e12c7cf1f489a46
 ---
 
 # 11-1 Blinking an LED on the Pico 2
@@ -58,16 +58,16 @@ title: Fig. 2 Building it on the breadboard
 board: full
 parts:
   MCU: pico2 @ h5
-  R1: resistor j24 j28 330
-  D1: led i28(A) i30(K) red i=3.9mA vf=2.0V
+  R1: resistor i24 i28 330
+  D1: led g28(A) g30(K) red i=3.9mA vf=2.0V
   SC:
     type: device
     at: bottom
     label: AD3 Scope
     pins: [1+, 1-, 2-, 2+]
 wires:
-  - SC.1+ -- i24 yellow [h-10]
-  - SC.2+ -- g28 blue
+  - SC.1+ -- j24 yellow
+  - SC.2+ -- j28 blue
   - SC.1- -- -b26 black
   - SC.2- -- -b27 black
   - j30 -- -b30 black
@@ -79,16 +79,16 @@ wires:
 
 - `pico2 @ h5` refers to the left end of the board (row h, pin 1 = GP0). The pin layout is that of the real
   board with the USB connector facing left
-- GP15 (pin 20) is on the lower row of pins, so wire it from a free hole in row `j` (the lower block).
-  With the board placed at `h5`, `j24` is the column of GP15 (`j23` is the neighboring GP14)
-- The anode of the LED is in column 28 (i28), the same as the right pin of R1, and the cathode (column 30) goes from j30 to the
+- GP15 (pin 20) is on the lower row of pins, so wire it from the free holes of the same column in rows `i` and `j` (the lower block).
+  With the board placed at `h5`, column 24 is the column of GP15 (column 23 is the neighboring GP14). R1 goes from `i24` to `i28`
+- The anode of the LED is in column 28 (`g28`), the same as the right pin of R1, and the cathode (column 30, `g30`) goes from j30 to the
   bottom − rail (GND)
 - Carry the GND of the Pico 2 (pin 18, column 22) from j22 to the bottom − rail. Without it the LED current
   cannot return to the Pico 2 and the LED does not light (all the GND pins of the Pico 2 are connected inside,
   so bringing out any one of them to the rail is enough). The top and bottom − rails are joined at column 50
 - Power comes from the USB of the Pico 2 (the 5 V arriving at the VBUS pin 40 is turned into 3.3 V by the regulator on the board).
   The Analog Discovery 3 (AD3, the USB instrument used in 0-3) is not used for power; connect **only the oscilloscope (Scope)**.
-  Plug 1+ (yellow) into the GP15 column (column 24, `i24`) and 2+ (blue) into the LED anode column (column 28, `g28`),
+  Plug 1+ (yellow) into the GP15 column (column 24, `j24`) and 2+ (blue) into the LED anode column (column 28, `j28`),
   and connect 1− and 2− (black) to the bottom − rail (GND). The only current through the breadboard is about 3.9 mA for the LED,
   within the breadboard limits (200 mA per hole, 500 mA for the whole breadboard)
 
@@ -137,7 +137,7 @@ before measuring.
 | Where to measure | Expected value |
 | --- | --- |
 | Between GP15 (pin 20) and GND (while H) | about 3.3 V |
-| Across R1 while GP15 is H | about 1.3 V (3.3 − 2.0) |
+| Across R1 while GP15 is H | about 1.3 V (3.3 V − 2.0 V) |
 | Current through R1 | about 3.9 mA (voltage across R1 ÷ 330 Ω) |
 | Across the LED | about 2.0 V (forward voltage, red) |
 

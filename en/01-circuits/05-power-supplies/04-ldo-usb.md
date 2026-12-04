@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: [BB, PF]
 era: 今
-ja: ba70fcc4da4653e2842d7bbcfd963f80255894fc
+ja: 83cf7d38341e56e615732361eed9d74ae78e1ba8
 ---
 
 # 5-4 LDO — USB 5 V → 3.3 V
@@ -75,7 +75,7 @@ style:
 title: Fig. 2 Breadboard build (5 V from AD V+, 1+ to OUT)
 board: half
 parts:
-  U1: regulator/to220 c8(in) c9(gnd) c10(out) AMS1117-3.3
+  U1: regulator/to220 c8(in) c9(gnd) c10(out) AMS1117-3.3 cap=left
   Cin: capacitor g5 g8 10uF
   Cout: capacitor/electrolytic g10 g13 22uF v=16V
   Rled: resistor b14 b20 150
@@ -93,7 +93,7 @@ wires:
   - j5 -- -b5 black
   - j13 -- -b13 black
   - e10 -- f10 orange
-  - a10 -- a14 orange
+  - d10 -- d14 orange
   - a23 -- -t23 black
   - -t29 -- -b29 black
   - AD.GND -- -b4 black
@@ -104,21 +104,21 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/04-ldo-usb.svg)
 
 - The 5 V input comes from V+ of Supplies on the Analog Discovery (set to 5 V in WaveForms) and goes to column 8 (IN)
-  (`i8`). The load is about 9 mA, within the 50 mA per rail of Supplies (250 mW on USB power). GND goes to the lower
+  (`i8`). The input current is about 14 mA (about 9 mA for Dled plus the quiescent current of about 5 mA that the AMS1117 itself uses), within the 50 mA per rail of Supplies (250 mW on USB power). GND goes to the lower
   − rail (`-b4`). To use real USB power, plug in the VBUS of a USB-C power breakout module board in place of V+, and its
   GND in place of GND. Choose one with 5.1 kΩ pull-downs on CC (check the product description to see whether they are
   fitted). The USB D+ and D− are not used
 - The 1+ (orange) of the Analog Discovery goes to column 10 of OUT (`i10`) and 1− (black) goes to the lower − rail (`-b11`)
 - The pins of U1 (IN, GND, OUT = columns 8, 9, 10) are carried from row e of the upper block to the lower block by wires.
   Cin (columns 5 and 8) and Cout (columns 10 and 13) are plugged into the lower block, and the output is carried from
-  a10 to Rled in column 14. The upper and lower − rails are joined at column 29
+  d10 to Rled in column 14 (`d10` to `d14`). The upper and lower − rails are joined at column 29
 - The real AMS1117 comes only in SOT-223 (surface mount) and cannot be plugged straight into a breadboard.
   Fig. 2 draws it as a 3-pin part because the plan is to plug in a commercial "AMS1117 3.3 V fixed-output module" board
   (SOT-223 brought out to three pin headers). The order of IN, GND and OUT differs between types and boards, so check
   it against the printing on the module board
 
 If you keep using it as a USB 5 V supply, solder it onto a perfboard instead of the breadboard, whose connections are unreliable.
-The voltage is 5 V, the current is about 9 mA and the frequency is DC, so it is within the range of a perfboard
+The voltage is 5 V, the current is about 14 mA and the frequency is DC, so it is within the range of a perfboard
 (12 V or less continuous, 500 mA or less).
 
 ```perf
@@ -229,7 +229,7 @@ style:
 | — | Board (Fig. 3) | Perfboard 5×7 cm with pads (landscape, 1.6 mm FR-4) |
 | J1 | USB-C power breakout module (input; 5.1 kΩ on CC) | Lower left end of Fig. 3 |
 | J2 | USB-C power breakout module (output; outlet for 3.3 V) | Lower right end of Fig. 3. Do not connect USB devices |
-| — | Power and instruments | V+ = 5 V of Supplies on the Analog Discovery 3 (in place of USB 5 V; current about 9 mA) and Scope (1+ = OUT, 1− = GND). USB-C power works the same |
+| — | Power and instruments | V+ = 5 V of Supplies on the Analog Discovery 3 (in place of USB 5 V; current about 14 mA) and Scope (1+ = OUT, 1− = GND). USB-C power works the same |
 
 ## Instrument settings
 
@@ -245,9 +245,10 @@ The values in the table are calculated values. Measure voltages with the multime
 | --- | --- | --- |
 | Voltage at OUT | 3.30 V | The fixed output of the AMS1117-3.3 |
 | Current in Dled | about 8.7 mA | (3.3 V − 2.0 V) ÷ 150 Ω |
-| Dropout voltage | about 1.1 V (@1A, typical) | The output can no longer be held once V<sub>in</sub> − V<sub>out</sub> falls below 1.1 V. With a 5 V input the difference is 1.7 V, so there is margin |
-| Dissipation in U1 (light load of Dled only) | about 14.7 mW | (5 V − 3.3 V) × 8.7 mA |
-| Comparison with the USB current limit | 8.7 mA ≪ 500 mA (USB 2.0 specification) | A load this small is no problem at all on USB power |
+| Dropout voltage | about 1.1 V (typical value at 0.8 A; maximum 1.3 V) | The output can no longer be held once V<sub>in</sub> − V<sub>out</sub> falls below 1.1 V. With a 5 V input the difference is 1.7 V, so there is margin |
+| Input current | about 14 mA | 8.7 mA for Dled + the quiescent current of the AMS1117, about 5 mA (typical value from the datasheet; maximum 11 mA). The quiescent current flows from IN to the GND pin |
+| Dissipation in U1 (light load of Dled only) | about 40 mW | (5 V − 3.3 V) × 8.7 mA ≈ 15 mW, plus the quiescent part 5 V × about 5 mA = 25 mW |
+| Comparison with the USB current limit | about 14 mA ≪ 500 mA (USB 2.0 specification) | A load this small is no problem at all on USB power |
 
 When the load current I rises to several hundred mA, the dissipation (5 − 3.3) V × I can no longer be ignored (about
 0.5 W at 300 mA). A SOT-223 with no heat sinking gets hot, and the overtemperature protection of the AMS1117 may act and
@@ -256,14 +257,13 @@ throttle the output. If you need a large current, use a step-down switching regu
 The 5 V of USB can be taken from a smartphone charger or a mobile battery, but inside both are switching power supplies,
 and their output carries noise from tens of kHz to several MHz. For driving LEDs or a microcontroller, you can use it as
 it is. In a circuit that amplifies the small signal of a microphone or a sensor, use dry batteries or pass the supply
-through an LC filter. How much noise is present is measured in 10-3 of the Analog Discovery book (looking at the noise of
-a USB charger).
+through an LC filter. How much noise is present can be measured in the same way as in 10-6 of the Analog Discovery book (switching noise), with Scope and Spectrum.
 
 ## Verification with LTspice (not applicable)
 
 The AMS1117-3.3 is a part that holds its output through the inside of the IC, and it has no internal model that SPICE can verify
 (the values are typical values from the datasheet). The numbers in the text were checked by arithmetic. The current in Dled is
-(3.3 V − 2.0 V) ÷ 150 Ω ≈ 8.7 mA, the dissipation in U1 is (5 V − 3.3 V) × 8.7 mA ≈ 14.7 mW, and at 300 mA it is
+(3.3 V − 2.0 V) ÷ 150 Ω ≈ 8.7 mA, the dissipation in U1 is (5 V − 3.3 V) × 8.7 mA ≈ 15 mW plus the quiescent part 5 V × 5 mA = 25 mW, about 40 mW, and at 300 mA it is
 1.7 V × 0.3 A ≈ 0.5 W.
 
 ## Sources

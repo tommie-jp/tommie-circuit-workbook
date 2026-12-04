@@ -6,7 +6,7 @@ title: LC Tuning — Seeing Resonance with an LED
 tier: 50
 source: 自作
 board: BB
-ja: 6dde9a4bb19f924e59c5ccb8cd5c874e0b36e6aa
+ja: f5293c77a0c0403dc6602e299d328719c1137898
 ---
 
 # 9-1 LC Tuning — Seeing Resonance with an LED
@@ -124,7 +124,7 @@ wires:
 
 | Symbol | Part | Value |
 | --- | --- | --- |
-| V1 | Signal generator (W1 of the AD3, output about 0 Ω; a generator with a 50 Ω output also works) | Sine wave, 6 Vpp (the 3 V in Fig. 1 is the peak), 2 kHz to 32 kHz |
+| V1 | Signal generator (W1 of the AD3, output about 0 Ω; a generator with a 50 Ω output also works) | Sine wave, 6 Vpp (the 3 V in Fig. 1 is the amplitude), 2 kHz to 32 kHz |
 | L1 | Inductor (axial) | 10 mH |
 | C1 | Ceramic capacitor | 10 nF (103), 50 V rating |
 | R1 | Resistor (1/4 W) | 100 Ω |
@@ -143,7 +143,7 @@ Generator:
 | Item | Value |
 | --- | --- |
 | Waveform | Sine wave |
-| Amplitude | 3 V<sub>peak</sub> (6 Vpp), offset 0 V |
+| Amplitude | 3 V<sub>p</sub> (6 Vpp), offset 0 V |
 | Frequency | 2 kHz to 32 kHz (set to each frequency in the table below in turn) |
 
 Oscilloscope:
@@ -187,10 +187,10 @@ the values for a generator with an output resistance of nearly 0 Ω (such as W1 
 - **The current is largest at f<sub>0</sub>.** The only resistance left in the loop is R1, the winding, and the 50 Ω output of the generator, 170 Ω in total.
   The sharpness of the peak is expressed by Q. For series resonance Q = (1/R) × √(L/C), where R is the total resistance in the loop.
   Q = (1/170 Ω) × √(10 mH / 10 nF) = 1000 Ω / 170 Ω ≈ 5.9 (with ≈ 0 Ω output the total is 120 Ω and Q ≈ 8.3)
-- **The LED lights only between 14 and 18 kHz.** It shows only the slice near the top of the peak where the voltage across R1 exceeds about 0.6 V,
+- **The LED lights only between 14 and 18 kHz** (with a 50 Ω output. With the ≈ 0 Ω output of the AD3 the current is larger, so it lights from 13 to 20 kHz, faintly at both ends). It shows only the slice near the top of the peak where the voltage across R1 exceeds about 0.6 V,
   so the brightness does not tell you how sharp the peak is. Read the shape of the peak from CH2.
 - **At resonance, about Q times the generator voltage appears across C1.** The reactance of C1 at 15.9 kHz is about 1 kΩ, so
-  17.6 mA × 1 kΩ ≈ 17.6 V<sub>peak</sub> (about 25 V<sub>peak</sub> with ≈ 0 Ω output), far larger than the 3 V<sub>peak</sub> of the generator.
+  17.6 mA × 1 kΩ ≈ 17.6 V<sub>p</sub> (about 25 V<sub>p</sub> with ≈ 0 Ω output), far larger than the 3 V<sub>p</sub> of the generator.
   Use a ceramic capacitor rated 50 V for C1.
 
 ### Drawing the graph
@@ -202,7 +202,7 @@ and look for a peak (the resonance curve) with its top at f<sub>0</sub> = 15.9 k
 # Graph (tommie-fence graph fence)
 title: Fig. 3 Resonance curve, peak at 15.9kHz
 x: Frequency Hz log 2k..32k
-y: Current mA
+y: Current mA 0..30
 lines:
   50Ω output mA:
     - 2k 0.38
@@ -246,7 +246,11 @@ notes:
 Plot the measured points on the same axes and compare with these 2 curves.
 
 - If the peak is off from 15.9 kHz, the actual values of L1 and C1 are off
-  (f<sub>0</sub> is inversely proportional to √(LC), so if L and C are both 10% larger, it is about 9% lower).
+  (f<sub>0</sub> is inversely proportional to √(LC), so if L and C are both 10 % larger, it is about 9 % lower).
+- If the height of the peak differs from the table, measure the winding resistance r of the coil with a multimeter. The peak current is
+  3 V ÷ (100 Ω + r + output resistance of the generator), so with r = 40 Ω it is 21.4 mA on the AD3 (≈ 0 Ω output).
+- If the peak shifts toward higher frequencies and its shape becomes lopsided, the capacitance of C1 is dropping with voltage. A high-permittivity
+  ceramic capacitor (B or F characteristic) loses capacitance at the 20 V or so it sees at resonance. A film capacitor (10 nF) does not.
 - With a logarithmic horizontal axis the peak is symmetric. At f<sub>0</sub>/2 = 8 kHz and 2f<sub>0</sub> = 32 kHz the current is 2.0 mA in both cases.
 
 ### Looking at the waveform shape too

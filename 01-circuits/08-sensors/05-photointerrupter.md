@@ -6,7 +6,7 @@ title: 赤外線 LED とフォトトランジスタ — 遮光検出
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 8-5 赤外線 LED とフォトトランジスタ — 遮光検出

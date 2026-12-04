@@ -6,7 +6,7 @@ title: ダイオードの向きと順方向電圧 — LED の色で比べる
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 1-4 ダイオードの向きと順方向電圧 — LED の色で比べる

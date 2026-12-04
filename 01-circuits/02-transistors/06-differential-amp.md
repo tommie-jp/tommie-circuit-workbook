@@ -6,7 +6,7 @@ title: 差動増幅
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 2-6 差動増幅
@@ -92,8 +92,8 @@ parts:
   RC2: resistor b25 b28 220
   D2: led c28(A) c29(K) red cap=below:-1,0 i=4.1mA vf=2.0V
   VR1: potentiometer b32(1) b33(w) b34(3) 10k
-  Q1: transistor g25(B) g26(C) g27(E) 2SC1815
-  Q2: transistor g31(B) g30(C) g29(E) 2SC1815
+  Q1: transistor h25(B) h26(C) h27(E) 2SC1815
+  Q2: transistor h31(B) h30(C) h29(E) 2SC1815
   AD:
     type: device
     at: top
@@ -124,7 +124,7 @@ wires:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/06-differential-amp.svg)
 
 図2 では、`R1`・`R2` の分圧 (列 6) が `Q1` のベース (基準)、`VR1` のつまみ (列 33) が `Q2` のベース。
-`Q1`・`Q2` は溝の下のブロックに挿し、上のブロックの部品と 6 本の線 (橙・黄・緑・緑・黄・青) でつなぐ。
+`Q1`・`Q2` は溝の下のブロックの h 行に挿し、上のブロックの部品と 6 本の線 (橙・黄・緑・緑・黄・青) でつなぐ。
 **`Q2` は左右を逆にして (左から E・C・B の順に) 挿す**。上の部品の並びと、下のピンの並びが同じ順になり、6 本が交差しない。
 
 - 電源: AD の V+ (赤) を `+t1`、GND (黒) を `-t3` へ。上の + レールが +5 V、− レールが GND

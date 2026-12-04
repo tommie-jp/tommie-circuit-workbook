@@ -6,7 +6,7 @@ title: Binary Counter (4 bits, 4040)
 tier: 50
 source: 自作
 board: BB
-ja: d64746a920464d12eac591be532601c9cc5b54bd
+ja: b187d1df3519a7450e11133e43c056b8aa2678f8
 ---
 
 # 10-4 Binary Counter (4 bits, 4040)
@@ -88,7 +88,7 @@ notes:
   - text 21,9 blue center: Q3
   - text 18,9 blue center: Q4 (MSB)
 style:
-  grid: on
+  grid: off
   pitch: 1.2
 ```
 

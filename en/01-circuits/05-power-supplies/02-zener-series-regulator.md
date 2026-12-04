@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 5226995e18b158d1e8925ab62a387341f3ad0762
+ja: 22b2a7383bcbbfdcfded3933e79bb4fb848a97b7
 ---
 
 # 5-2 Series regulator with a zener diode and a transistor
@@ -68,8 +68,8 @@ board: half
 parts:
   Rz: resistor b5 b9 1.2k
   DZ: zener/do35 d13(A) d9(K) 1N5231B
-  Q1: transistor f7(E) f8(C) f9(B) 2SC1815
-  RL: resistor h7 h13 220
+  Q1: transistor g7(E) g8(C) g9(B) 2SC1815
+  RL: resistor i7 i13 220
   PSU:
     type: device
     at: top
@@ -85,12 +85,12 @@ wires:
   - PSU.- -- -t3 black
   - +t5 -- a5 red
   - a13 -- -t13 black
-  - e9 -- g9 orange
+  - e9 -- f9 orange
   - j8 -- +b8 red
   - j13 -- -b13 black
   - +t29 -- +b29 red
   - -t30 -- -b30 black
-  - AD.1+ -- i7 orange
+  - AD.1+ -- j7 orange
   - AD.1- -- -b20 black
 ```
 
@@ -98,11 +98,11 @@ wires:
 
 - Insert the zener (DZ) with the striped side (cathode) in column 9 and the anode in column 13.
   The anode goes from a13 to the − rail, and the cathode connects to Rz and the base
-- Insert Q1 with E, C and B in columns 7, 8 and 9. The collector (column 8) goes directly from j8 to the bottom + rail (+12 V), and
-  the base (column 9) connects to the junction of DZ and Rz with the wire from e9 to g9. The emitter (column 7) is the output, and
+- Insert Q1 with E, C and B in columns 7, 8 and 9 of row g. The collector (column 8) goes directly from j8 to the bottom + rail (+12 V), and
+  the base (column 9) connects to the junction of DZ and Rz with the wire across the gap from e9 to f9. The emitter (column 7) is the output, and
   RL (220 Ω, columns 7 to 13) is the load. Column 13 goes down to the − rail from j13
 - The 12 V comes from an AC adapter (or a bench power supply). The Supplies of the Analog Discovery gives +5 V with up to 50 mA per rail (250 mW on USB power),
-  so it cannot give 12 V. The AD3 is used only as an instrument to watch the output (1+ on output column 7, `i7`, and 1− on the GND − rail, `-b20`)
+  so it cannot give 12 V. The AD3 is used only as an instrument to watch the output (1+ on output column 7, `j7`, and 1− on the GND − rail, `-b20`)
 - The upper and lower rails are joined at the right end (+ at column 29, − at column 30)
 
 ## Parts
@@ -136,7 +136,7 @@ Get the output current by dividing the measured output voltage by 220 Ω.
 | Dissipation of Q1 | about 150 mW | (12 V − 4.3 V) × 19.5 mA. Within the 400 mW of the 2SC1815 |
 
 **Checking the zener voltage**: the voltage in a zener diode's part number is the value measured at a fixed test current I<sub>ZT</sub>.
-In the Vishay datasheet for the 1N5221 to 1N5267, the 1N5231B has V<sub>Z</sub> = 5.1 V at I<sub>ZT</sub> = 20 mA
+In the [Vishay datasheet for the 1N5221 to 1N5267](https://www.vishay.com/docs/85588/1n5221.pdf), the 1N5231B has V<sub>Z</sub> = 5.1 V at I<sub>ZT</sub> = 20 mA
 (B means ±5 %, 4.85 to 5.36 V), and its dynamic resistance Z<sub>ZT</sub> there is at most 17 Ω. At a current below 20 mA
 the voltage drops a little. Estimating the drop with Z<sub>ZT</sub>:
 
@@ -149,8 +149,9 @@ so after building the circuit, measure across DZ and recalculate the values in t
 A 1 W part (such as the 1N4733A) has a large I<sub>ZT</sub> of 49 mA, and at 5.8 mA its voltage drops even more, so use a 0.5 W part in this circuit.
 
 Even if you vary the supply between 9 and 12 V, the output stays at about 4.3 V (as long as the zener holds the reference).
-If V<sub>in</sub> falls to 6 V or less, the current through Rz, (V<sub>in</sub> − 4.9 V) / 1.2 kΩ, drops below 1 mA,
-almost all of it is taken by the base current, and no current flows in the zener. The reference can then no longer be held and the output starts to fall.
+If V<sub>in</sub> falls to 6 V or less, the current through Rz, (V<sub>in</sub> − 4.9 V) / 1.2 kΩ, drops below 1 mA (about 0.9 mA at 6 V).
+What is left after subtracting the base current (about 0.13 mA) is the zener current, and the smaller it gets, the lower the zener voltage
+(a zener holds its voltage poorly at low current). The reference voltage falls, so the output starts to fall too.
 When the output can no longer be held because the input has fallen, this is called **dropout**.
 
 ## Verification with LTspice

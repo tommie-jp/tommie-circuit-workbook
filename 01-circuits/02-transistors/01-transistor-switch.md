@@ -6,7 +6,7 @@ title: トランジスタスイッチ (LED)
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 2-1 トランジスタスイッチ (LED)
@@ -76,8 +76,8 @@ title: 図2 トランジスタスイッチ (W1 と CH2 を入力へ、CH1 をコ
 board: half
 parts:
   R1: resistor b5 b11 330
-  D1: led c11(A) c13(K) red i=8.5mA vf=2.0V
-  Q1: transistor e12(B) e13(C) e14(E) 2SC1815
+  D1: led c11(A) c13(K) red cap=below:-2,0 i=8.5mA vf=2.0V
+  Q1: transistor e12(B) e13(C) e14(E) 2SC1815 cap=below
   RB: resistor b12 b17 10k
   AD:
     type: device

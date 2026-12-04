@@ -6,7 +6,7 @@ title: Inverting amplifier
 tier: 50
 source: 自作
 board: BB
-ja: 029f5e39854ffa7460d09206f50b01805ef611be
+ja: aef043f6725ee2eb5d0d345ae3067385f54c4c19
 ---
 
 # 4-3 Inverting amplifier
@@ -79,7 +79,7 @@ parts:
     pins: [1+, 2+, 2-, 1-]
   U1: dip8 @ e10 LM358
   Rin: resistor g6 g11 10k
-  Rf: resistor i10 i11 100k
+  Rf: resistor i10 i11 100k cap=left
 wires:
   - AD3.V+ -- +t1 red
   - AD3.GND -- -t2 black
@@ -109,7 +109,7 @@ notes:
   and enters through Rin (columns 6 to 11). Rf goes from here back to the output (pin 1, column 10)
 - The Scope is drawn as a separate box (AD3 Scope) below the breadboard. 1+ (orange) goes to column 6 (`j6`), the input,
   and 2+ (green) goes to column 10 (`j10`), the output. 1− and 2− (black) go to column 15 (`j15`, `i15`), which is connected to GND
-- There is no capacitor (DC block). The signal generator swings around 0 V, so a direct connection is fine
+- There is no capacitor (DC block). The signal generator (W1) swings around 0 V, so a direct connection is fine
 
 ## Instrument settings
 

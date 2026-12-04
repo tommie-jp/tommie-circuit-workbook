@@ -6,7 +6,7 @@ title: Crystal oscillation — CMOS inverter plus crystal
 tier: 50
 source: 自作
 board: BB
-ja: 9cf14afa0efa9bedc4313681b4486e49e5c5ad72
+ja: 0d281df29626666122f43dfe40cd54fc03ab083e
 ---
 
 # 3-5 Crystal oscillation — CMOS inverter plus crystal
@@ -75,7 +75,7 @@ style:
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
 title: Fig. 2 Building it on the breadboard
-# Pin 1 (1A) is lifted to the upper block by the wire on column 6. The crystal, C1 and C2 go on top, and Rf and Rd on the bottom. Top red rail = +5V, blue rail = GND (the top and bottom blue rails are joined at column 1)
+# The crystal, C1, C2, Rf and Rd are grouped at the lower left of the IC. Pin 1 (1A) is carried from column 8 to column 6 by a wire. Top red rail = +5V, blue rail = GND (the top and bottom blue rails are joined at column 1)
 board: half
 parts:
   AD3:
@@ -84,11 +84,11 @@ parts:
     label: AD3 Supplies 5V
     pins: [V+, GND]
   U1: dip14 @ e8 74HC04
-  Rf: resistor h8 h9 1M
-  Rd: resistor h10 h16 330
-  X1: crystal/hc49 b6 b16
-  C1: capacitor c3 c6 22p
-  C2: capacitor c16 c19 22p
+  Rf: resistor i8 i9 1M
+  Rd: resistor h10 h4 330 cap=above:-2.6,0
+  X1: crystal/hc49 f6 f4 cap=left
+  C1: capacitor -b6 j6 22p cap=above:0.6,0
+  C2: capacitor j4 -b4 22p cap=above:-0.9,0
   SC:
     type: device
     at: bottom
@@ -100,11 +100,7 @@ wires:
   - +t8 -- a8 red
   - -t1 -- -b1 black
   - g8 -- g6 orange
-  - f6 -- d6 orange
   - g9 -- g10 orange
-  - d16 -- g16 orange
-  - a3 -- -t3 black
-  - a19 -- -t19 black
   - j14 -- -b14 black
   - j11 -- SC.1+ gray
   - SC.1- -- -b22 black
@@ -119,8 +115,10 @@ wires:
 
 - **U1 in Fig. 2 is a 14-pin 74HC04. Only two gates are used: pins 1 and 2 (the oscillator, U1A of Fig. 1) and pins 3 and 4
   (the buffer, U1B of Fig. 1).** Pin 7 is GND and pin 14 is VCC
-- The crystal (HC-49/U) has no polarity, so it can go in either way around. **Keep its pins short.** Place it between column 6 (the wire
-  lifted from pin 1) and column 16 (the node of Rd and C2, joined to Rd below by a wire across the gap)
+- The crystal (HC-49/U) has no polarity, so it can go in either way around. **Keep its pins short.** Insert it just to the left of the IC, in column 6 (`f6`, the node carried from pin 1 in column 8
+  by the wire `g8--g6`) and column 4 (`f4`, the node of Rd and C2), with its pins spread slightly to a spacing of 2 holes
+- Rd (330 Ω) runs from the node of pins 2 and 3 (column 10, `h10`) to column 4 (`h4`). Rf (1 MΩ) stands upright in columns 8 and 9 (`i8`, `i9`).
+  C1 goes from column 6 (`j6`) and C2 from column 4 (`j4`) down to the blue rail (GND) right below, 1 hole away
 - **Tie unused inputs to GND.** Connect the inputs of the remaining 4 gates (pins 5, 9, 11 and 13) to GND.
   A floating CMOS input swings on its own, raises the supply current, and can disturb the oscillation.
   Pin 5 (below column 12) goes from row j to the bottom blue rail, and pins 13, 11 and 9 (above columns 13, 11 and 9) go from
@@ -143,7 +141,7 @@ What this experiment is meant to show is how the oscillator works and its wavefo
 
 Use the AD3 Scope as the oscilloscope. 4 MHz is below 10 MHz, and the shape of the waveform is also of interest. Check the bandwidth and the sampling first.
 
-- **Bandwidth**: when the AD3 is plugged directly into the breadboard with the supplied wires, its bandwidth is 9 MHz (−3 dB, the value measured in 0-5). A 4 MHz sine wave drops to about 91 % (−0.8 dB)
+- **Bandwidth**: when the AD3 is plugged directly into the breadboard with the supplied wires, its bandwidth is 9 MHz (−3 dB; the nominal value from Digilent, checked in 0-5 of the Analog Discovery book). A 4 MHz sine wave drops to about 91 % (−0.8 dB)
   (as a first-order lag, 1 ÷ √(1 + (4/9)²) ≈ 0.91). The flat part of a square wave reaches almost 5 V, because the half period of 125 ns is 7 times the time constant of 17.7 ns.
   The third harmonic (12 MHz) drops to about 60 % and the fifth (20 MHz) to about 41 %, so the corners look slightly rounded
 - **Sampling**: the AD3 samples at up to 125 MS/s (Digilent's published value; a rough guide, not verified on the instrument at hand). About 31 points fall in one 4 MHz period (250 ns).
@@ -174,7 +172,7 @@ The 250 ns gap between the cursors is one period, which corresponds to 4 MHz. Th
 ### Looking at the crystal alone with a VNA (supplement)
 
 Before building the oscillator, you can check the resonance of the crystal itself with the S21 of a LiteVNA64 (the lower limit is 50 kHz, so 4 MHz is in range).
-As with the series fixture of 3-1, insert the crystal in series between CH0 and CH1, calibrate, and then sweep the Log Mag of S21 over 3.99–4.02 MHz.
+As with the series fixture of 3-1 in the NanoVNA book, insert the crystal in series between CH0 and CH1, calibrate, and then sweep the Log Mag of S21 over 3.99–4.02 MHz.
 At the series resonance f<sub>s</sub> the signal passes well, and at the parallel resonance f<sub>p</sub> just above it the signal does not pass.
 The frequency of the oscillator comes between these two (at the point set by the 22 pF load capacitance). For the measurement method and how to read the result, see
 03-nanovna/04-components/06-crystal.md (4-6).
@@ -217,7 +215,7 @@ so it is correct for it to fall between the f<sub>s</sub> and f<sub>p</sub> meas
 
 ## Values to check
 
-Calculated and measured values. The frequency is the one marked on the crystal and cannot be changed by resistors or capacitors.
+Values from the marking on the crystal and from calculation, not measurements. The frequency is the one marked on the crystal and cannot be changed by resistors or capacitors.
 
 | Measure | Expected value | What it shows |
 | --- | --- | --- |
@@ -229,9 +227,10 @@ Calculated and measured values. The frequency is the one marked on the crystal a
 With a frequency counter (0-9) you can count OUT directly. With only an oscilloscope (Fig. 3),
 read the period and take the reciprocal (a reading near 0.25 µs is enough). A difference of ±30 ppm cannot be seen
 in an oscilloscope reading, so use a frequency counter to check the accuracy. Measure the DC voltage at the input of U1 with the multimeter's
-DC voltage range, between pin 1 (column 8) and GND.
+DC voltage range, between pin 1 (column 8) and GND. The capacitance of the meter leads (tens of pF to 100 pF) adds to C1,
+so while the lead is applied the oscillation may stop or the frequency may shift (the DC value can still be read).
 
-## Verification with LTspice
+## Verification with LTspice (not applicable)
 
 This exercise is out of scope for LTspice. The oscillation frequency is the marking on the crystal (4.000 MHz) itself and is not set by the parts of the circuit.
 The inside of the 74HC04 (the gain and phase of the inverter) and the values of the crystal's equivalent circuit would be assumptions, so a model would not replace a measurement.

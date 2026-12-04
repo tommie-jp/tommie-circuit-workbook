@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 7eb9c75459c8254bac0e4244bde294a1978925af
+ja: 834b0e38206f0f2500310a9e1f192d4f41a320e7
 ---
 
 # 9-2 Germanium Radio
@@ -111,7 +111,7 @@ parts:
   D1: diode d5(A) d12(K) 1N60
   C2: capacitor/ceramic b12 b14 1n
   R1: resistor h12 h17 100k
-  RS: resistor e3 i3 1k
+  RS: resistor e3 i3 1k cap=left
 wires:
   - ANT.1 -- a3 yellow
   - c3 -- c5 yellow
@@ -159,7 +159,7 @@ The signal has a 1 MHz carrier, which is within the range of Scope (10 MHz or le
 | Item | Value |
 | --- | --- |
 | Wavegen W1 | Carrier Sine 1 MHz, amplitude 1 V<sub>p</sub>, Modulation: AM, modulating wave Sine 1 kHz, modulation depth 50 % |
-| Scope CH1 (1+ = detector output) | Coupling DC, 100 mV/div, Offset around 1 V |
+| Scope CH1 (1+ = detector output) | Coupling DC, 100 mV/div, Offset around −1.1 V (moves the 1 V level to 1 division below the center of the screen so that it does not overlap the band of CH2) |
 | Scope CH2 (2+ = tuned circuit) | Coupling DC, 1 V/div |
 | Scope time base and trigger | 200 µs/div, rising edge of CH1 |
 
@@ -168,7 +168,7 @@ The signal has a 1 MHz carrier, which is within the range of Scope (10 MHz or le
 title: Fig. 3 AM test, CH2 swells and shrinks, CH1 is 1kHz
 time: 200us/div
 trigger: ch1 rising 0.99V
-ch1: {wave: = 0.99V + 0.197V * sin(2 * pi * 1kHz * t), range: 100mV/div, position: -10div}
+ch1: {wave: = 0.99V + 0.197V * sin(2 * pi * 1kHz * t), range: 100mV/div, position: -11div}
 ch2: {wave: = 0.93V * (1 + 0.5 * sin(2 * pi * 1kHz * t)) * sin(2 * pi * 1MHz * t), range: 1V/div, position: 2.5div}
 measure: [vpp, avg, freq]
 cursors: [250us, 750us]
@@ -177,10 +177,12 @@ cursors: [250us, 750us]
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/02-crystal-radio.svg)
 
 - Fig. 3 is a screen based on an LTspice calculation (a rough guide, with the 1N60 assumed to have IS = 0.2 µA and RS = 25 Ω). It is not a measurement.
-- CH1 averages about 1.0 V, and the 1 kHz swing is about 0.39 Vpp (0.80–1.19 V). This is much smaller than the swing of the envelope (CH2), about 1.4 Vpp.
+- CH1 averages about 1.0 V, and the 1 kHz swing is about 0.39 Vpp (0.80–1.19 V). This is less than half the swing of the envelope (the outline of the CH2 band, about 0.47–1.40 V), about 0.93 V.
   The time constant of R1 (100 kΩ) with C2 and EAR (16 nF in total) is about 1.6 ms, longer than the 1 kHz period (1 ms), so the detector output is smoothed.
 - At 200 µs/div the 1 MHz carrier of CH2 looks like a filled band. The outline of the band swelling and shrinking at 1 kHz is the AM.
   The maximum amplitude of the band is about 1.4 V<sub>p</sub>.
+- Turn VC1 to where the band of CH2 is widest. The input of the Scope (about 24 pF) and the wiring capacitance add to VC1, so this is a little less than the calculated 100 pF.
+  In this test RS (1 kΩ) acts in parallel with the tuned circuit and the peak is broad (Q is below 1), so a rough setting is enough.
 
 ### Looking at the tuned circuit alone with the VNA (supplement)
 

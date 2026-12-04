@@ -6,7 +6,7 @@ title: 加算 (ミキサー)
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 4-5 加算 (ミキサー)

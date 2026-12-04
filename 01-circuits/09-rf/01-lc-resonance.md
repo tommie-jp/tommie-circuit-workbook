@@ -6,7 +6,7 @@ title: LC 同調 — 共振を LED で見る
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 9-1 LC 同調 — 共振を LED で見る
@@ -203,7 +203,7 @@ f<sub>0</sub> = 15.9 kHz で頂点になる山 (共振曲線) を見る。見え
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 共振曲線 — 15.9kHz で山になり、発生器の出力抵抗が小さいほど高い
 x: 周波数 Hz log 2k..32k
-y: 電流 mA
+y: 電流 mA 0..30
 lines:
   出力 50Ω mA:
     - 2k 0.38

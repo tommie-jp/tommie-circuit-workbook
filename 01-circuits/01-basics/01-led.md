@@ -6,7 +6,7 @@ title: LED を点ける — 抵抗で電流を決める
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 1-1 LED を点ける — 抵抗で電流を決める

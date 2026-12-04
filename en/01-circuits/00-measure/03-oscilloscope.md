@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: f06a687876d46c4e93442ca179613b87b0f27111
+ja: 9d4441c8dd0f459af7ad1e99f0f98170c029805e
 ---
 
 # 0-3 Viewing Waveforms on an Oscilloscope — The 555 Output on a PC Oscilloscope or the AD3
@@ -71,7 +71,7 @@ set by the following formulas.
 - Duty ratio: 139 / 208 ≈ **67 %** (calculated value. When R1 and R2 are equal, it exceeds 50 %)
 
 With a 5 V supply, the output (pin 3) is a square wave of **about 0.2 V to about 3.5 V**.
-The output stage of the 555 (NE555) drops about 1.5 V, so even High does not swing all the way up to VCC.
+The output stage of the 555 (NE555) drops about 1.5 V, so even High does not swing all the way up to VCC. The NE555 draws a large current from the supply at the moment the output switches, so if the spikes at the corners of the waveform stand out, add a 0.1 µF ceramic capacitor between pin 8 and pin 1.
 
 ## Wiring diagram
 

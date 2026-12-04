@@ -6,7 +6,7 @@ title: Charging and Discharging a Capacitor — Seeing the RC Time Constant with
 tier: 50
 source: 自作
 board: BB
-ja: 7a1bc8e62a5654075e828162ef56eb18fc705f0b
+ja: 231ba71f2cfd180b140c8ea72e22e8ada2d343ea
 ---
 
 # 1-3 Charging and Discharging a Capacitor — Seeing the RC Time Constant with an LED
@@ -45,8 +45,8 @@ style:
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/03-rc-charge-1.svg)
 
-With the switch at position **1 (R1)**, only the path battery → R1 → C1 is connected,
-and C1 charges through R1. At position **2 (R2)**, C1 is cut off from the battery,
+With the switch at position **1 (R1)**, only the path supply → R1 → C1 is connected,
+and C1 charges through R1. At position **2 (R2)**, C1 is cut off from the supply,
 and the charge stored in C1 discharges through R2 and the LED.
 
 - Time constant: τ = R × C = 1 kΩ × 1000 µF = **1.0 s** (the same value for charging and discharging)
@@ -70,7 +70,7 @@ board: half
 parts:
   R1: resistor b10 b15 1k
   S1: slide-switch e15(1) e16(C) e17(2)
-  C1: capacitor/electrolytic h16(+) h19(-) 1000uF v=16V
+  C1: capacitor/electrolytic h18(+) h21(-) 1000uF v=16V
   R2: resistor a19 a24 1k
   D1: led b24(A) b25(K) red i=3mA vf=2.0V
   PS:
@@ -82,21 +82,22 @@ wires:
   - PS.V+ -- +t1 red
   - PS.GND -- -t2 black
   - +t10 -- a10 red
-  - d16 -- g16 orange
-  - j19 -- -b19 black
-  - c17 -- c19 orange
+  - b16 -- b18 orange
+  - e18 -- f18 orange
+  - j21 -- -b21 black
+  - c17 -- c19 green
   - a25 -- -t25 black
   - -t28 -- -b28 black
 ```
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/03-rc-charge-1.svg)
 
-The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD3). Set it to 5 V in WaveForms and turn the output on. It is the power supply box in Fig. 2.
+The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD3). Set it to 5 V in WaveForms and turn the output on. It is the box at the top of Fig. 2.
 The current is at most 5 mA at the start of charging and about 3 mA while the LED is lit,
 within what the AD3 supply can deliver (up to about 50 mA per rail).
 
 In Fig. 2, the lower end of `R1` (`b15`) and pin `1` of the switch (`e15`) are connected through the same column, 15.
-The switch's `C` (common) goes to the + side of the capacitor, and pin `2` is wired to `R2` on the discharge side.
+The switch's `C` (common) goes from column 16 to the + side of the capacitor with two orange wires (`b16`–`b18`, and `e18`–`f18` across the gap), and pin `2` is wired to `R2` on the discharge side.
 The capacitor is electrolytic, so insert it with the **striped side (−) toward GND**. A black wire in
 column 28 joins the top and bottom − rails so that the − of C1 (bottom − rail) and
 the cathode of the LED (top − rail) are the same GND.
@@ -106,7 +107,7 @@ the cathode of the LED (top − rail) are the same GND.
 | Symbol | Part | Value |
 | --- | --- | --- |
 | R1, R2 | Resistor (1/4 W) | 1 kΩ |
-| C1 | Electrolytic capacitor | 1000 µF (16 V or higher) |
+| C1 | Electrolytic capacitor | 1000 µF (16 V or higher). For the oscilloscope measurement in the second half (Fig. 4), replace it with a 1 µF film capacitor |
 | D1 | LED (red, 5 mm) | V<sub>F</sub> ≈ 2.0 V |
 | S1 | Slide switch | 1 pole, 2 throw (SPDT) |
 | — | Power supply | V+ of the Analog Discovery 3 (5 V) |
@@ -114,7 +115,7 @@ the cathode of the LED (top − rail) are the same GND.
 ## Values to check
 
 Set the multimeter to a DC voltage range, keep it across C1, and flip the switch to see how the reading changes.
-Readings in seconds are only a rough guide because the multimeter display lags. For an accurate reading, use the oscilloscope in the second half.
+Readings in seconds are only a rough guide because the multimeter display lags. For an accurate reading, use the oscilloscope in the second half. The capacitance of an electrolytic capacitor varies by ±20 %, so τ also shifts between 0.8 and 1.2 s.
 
 | What to measure | Expected value | What it tells you |
 | --- | --- | --- |
@@ -163,26 +164,26 @@ to the GND at the bottom of the figure (the same point as the GND of the signal 
 title: Fig. 4 One R and one C, wired to the generator and scope
 board: half
 parts:
-  R1: resistor a10 a15 1k
-  C1: capacitor/film b15 b18 1u
+  R1: resistor b10 b15 1k
+  C1: capacitor/film c15 c18 1u
   AD:
     type: device
     at: top
     label: Analog Discovery 3
     pins: [GND, 1+, W1, 1-, 2+, 2-]
 wires:
-  - AD.W1 -- c10 yellow
+  - AD.W1 -- a10 yellow
   - AD.GND -- -t5 black
   - a18 -- -t18 black
   - AD.1+ -- e10 orange
   - AD.1- -- -t11 black
-  - AD.2+ -- e15 green
+  - AD.2+ -- a15 green
   - AD.2- -- -t16 black
 ```
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/03-rc-charge-2.svg)
 
-In Fig. 4, the right end of `R1` (`a15`) and the left end of `C1` (`b15`) are connected through the same column, 15. The output of the signal generator
+In Fig. 4, the right end of `R1` (`b15`) and the left end of `C1` (`c15`) are connected through the same column, 15. The output of the signal generator
 goes to column 10, the left end of `R1`, and the right end of `C1`, column 18, goes to the top − rail (GND).
 Connect W1 of the AD3 to column 10, Scope 1+ also to column 10, and 2+ to column 15. Connect GND and 1− and 2− to the top − rail
 so that the signal generator and the oscilloscope share the same GND.
@@ -225,7 +226,8 @@ measure: [vpp, vmax, rise]
 
 You can also place X2 at 1 ms and read the CH2 voltage (about 3.16 V means τ = 1 ms).
 If Measurements has Rise (the 10 % to 90 % time), it equals **2.2τ**
-(τ × ln 9 ≈ 2.2 ms).
+(τ × ln 9 ≈ 2.2 ms). The reading in Fig. 5 is 2.14 ms, a little shorter. With a half period of 5 ms, CH2 swings only between 0.03 V and 4.97 V,
+and Rise is measured between 10 % and 90 % of that swing.
 
 ### Discharge, and the screen at a higher frequency
 

@@ -6,7 +6,7 @@ title: RC Low-Pass and High-Pass
 tier: 50
 source: 自作
 board: BB
-ja: 6530c1aa58f80bef3421ad54c8bb29434b7db4ba
+ja: 14266cc9924690065495be883c8a9b89d5bb65e6
 ---
 
 # 1-5 RC Low-Pass and High-Pass
@@ -105,7 +105,7 @@ Column 13, the right end of `C1`, is dropped to the top − rail (GND) with a bl
 The instrument for this exercise is the Analog Discovery 3 (AD3). Connect the output of the waveform generator W1 to column 5, the left end of `R1`,
 and the GND of the AD3 to the top − rail. Scope 1+ goes to column 5 (input) and 2+ to column 10 (output),
 and 1− and 2− are dropped to the top − rail. The GND of the signal generator and that of the oscilloscope become one at the same − rail.
-The output of W1 is 100 µA or less, well within what the breadboard can take.
+The current from W1 is 1 mA or less (1 V ÷ 1.5 kΩ ≈ 0.67 mA), well within what the breadboard can take.
 When reading with a multimeter, touch the black lead to the − rail and the red lead
 in turn to column 5 (input) and column 10 (output).
 
@@ -124,7 +124,7 @@ take the output from the top end of R.
 
 Feed in a sine wave of about 1 V amplitude from the signal generator (0-6; a tone-generator app on a phone also works), read the input (column 5) and the output (column 10)
 with the multimeter's AC voltage range or with the Scope of the AD3 (the input is a sine wave without DC, so DC coupling can stay as it is), and calculate output ÷ input.
-Read the input again at each frequency (depending on the signal generator, the amplitude changes a little with frequency). The table below is for the **low-pass**.
+Read the input again at each frequency (depending on the signal generator, the amplitude changes a little with frequency). On many multimeters the AC range reads correctly only up to a few hundred Hz to 1 kHz (check the frequency range in the manual). Read 1.1 kHz and 11 kHz, which fall outside that range, with the Scope. The table below is for the **low-pass**.
 
 | Input frequency | Expected output (input = 1) | What it tells you |
 | --- | --- | --- |
@@ -174,16 +174,16 @@ For detailed operation, see 5-1 (low-pass) and 5-2 (high-pass) of the Analog Dis
 # Schematic (tommie-fence circuit fence)
 title: Fig. 5 Sweeping with W1, comparing CH1 and CH2
 parts:
-  V1: sine 1,1 1,3 l=$\mathrm{W1}$
-  M1: voltmeter 3,1 3,3 l=$\mathrm{CH1}$
-  R1: resistor 4,1 6,1 1.5k
-  C1: capacitor 6,1 6,3 100n
-  M2: voltmeter 8,1 8,3 l=$\mathrm{CH2}$
-  G1: ground 1,3
+  V1: sine 2,1 2,3 l=$\mathrm{W1}$
+  M1: voltmeter 4,1 4,3 l=$\mathrm{CH1}$
+  R1: resistor 5,1 7,1 1.5k
+  C1: capacitor 7,1 7,3 100n
+  M2: voltmeter 9,1 9,3 l=$\mathrm{CH2}$
+  G1: ground 2,3
 wires:
-  - 1,1 -- 3,1 -- 4,1
-  - 1,3 -- 3,3 -- 6,3 -- 8,3
-  - 6,1 -- 8,1
+  - 2,1 -- 4,1 -- 5,1
+  - 2,3 -- 4,3 -- 7,3 -- 9,3
+  - 7,1 -- 9,1
 style:
   grid: on
 ```

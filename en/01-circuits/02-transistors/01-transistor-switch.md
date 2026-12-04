@@ -6,7 +6,7 @@ title: Transistor Switch (LED)
 tier: 50
 source: 自作
 board: BB
-ja: ceafd491c7329979122209885b7251e90aba4c69
+ja: 9f8f2a0257e1591e39c0e9e67f0d85d3b3ec41c0
 ---
 
 # 2-1 Transistor Switch (LED)
@@ -75,8 +75,8 @@ title: Fig. 2 Transistor switch (W1 and CH2 in, CH1 on collector)
 board: half
 parts:
   R1: resistor b5 b11 330
-  D1: led c11(A) c13(K) red i=8.5mA vf=2.0V
-  Q1: transistor e12(B) e13(C) e14(E) 2SC1815
+  D1: led c11(A) c13(K) red cap=below:-2,0 i=8.5mA vf=2.0V
+  Q1: transistor e12(B) e13(C) e14(E) 2SC1815 cap=below
   RB: resistor b12 b17 10k
   AD:
     type: device
@@ -130,7 +130,7 @@ CH1 in Fig. 3 is CH2 turned upside down. A switch of this form, with the emitter
 falls to V<sub>CE(sat)</sub> ≈ **0.2 V**, and (5 − 0.2 − 2.0) / 330 Ω ≈ 8.5 mA flows through the LED.
 While the input is 0 V, almost no current flows through the LED, so the collector stays at **about 3.5 V**, which is 5 V minus
 about 1.5 V, the drop just before the LED turns on (it does not rise to 5 V).
-This 3.5 V is set by the roughly 1 µA that the oscilloscope input (about 1 MΩ) draws through the LED (in LTspice, 3.50 V with a 1 MΩ load).
+This 3.5 V is set by the roughly 3.5 µA (3.5 V ÷ 1 MΩ) that the oscilloscope input (about 1 MΩ) draws through the LED (in LTspice, 3.50 V with a 1 MΩ load).
 With nothing connected, the current is even smaller and the LED voltage falls, so the collector rises to about 4.2 V.
 Read the two end values with Max and Min in Measurements.
 

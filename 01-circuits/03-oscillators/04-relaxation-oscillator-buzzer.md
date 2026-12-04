@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 3-4 弛張発振 — Tr 2 石でブザー
@@ -97,7 +97,7 @@ parts:
   Q1: transistor h6(E) h7(C) h8(B) 2SC1815
   Q2: transistor h22(B) h23(C) h24(E) 2SC1815
   R5: resistor h26 h29 100 cap=above:0.6,0
-  BZ1: buzzer j27 j29
+  BZ1: buzzer j27 j29 cap=above:0,0.5
 wires:
   - AD3.V+ -- +t1 red
   - AD3.GND -- -t3 black

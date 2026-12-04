@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 era: 今
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 2-5 MOSFET スイッチ (2N7000、ロジックレベル)
@@ -32,18 +32,18 @@ parts:
   R1: resistor 7,2 7,4 330
   D1: led 7,4 7,5
   Q1: nmos-e 7,5.8
-  SW: switch 4,2 4,4
-  RG: resistor 4,4 4,6 220
+  SW: switch 4,2 4,3.6
+  RG: resistor 4,3.6 4,5.4 220
   RPD: resistor 4,6 4,8 100k
   G2: ground 4,8
   G3: ground 7,7
-  M2: voltmeter 2,6 2,8 l=$\mathrm{CH2}$
+  M2: voltmeter 2,5.4 2,8 l=$\mathrm{CH2}$
   G4: ground 2,8
   M1: voltmeter 10,5 10,7 l=$\mathrm{CH1}$
   G5: ground 10,7
 wires:
   - 4,2 -- 7,2
-  - 2,6 -- 4,6
+  - 2,5.4 -- 4,5.4 -- 4,6
   - 7,5 -- 10,5
   - 7,5 -- Q1.D
   - 4,6 |- Q1.G

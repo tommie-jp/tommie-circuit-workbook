@@ -6,7 +6,7 @@ title: 直列・並列と分圧
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 1-2 直列・並列と分圧

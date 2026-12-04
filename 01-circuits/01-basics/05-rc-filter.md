@@ -6,7 +6,7 @@ title: RC ローパス・ハイパス
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 1-5 RC ローパス・ハイパス
@@ -175,16 +175,16 @@ CH1 (入力) に対する CH2 (出力) の利得と位相を測ってグラフ�
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図5 AD の W1 で掃引し、CH1 (入力) と CH2 (出力) を比べる
 parts:
-  V1: sine 1,1 1,3 l=$\mathrm{W1}$
-  M1: voltmeter 3,1 3,3 l=$\mathrm{CH1}$
-  R1: resistor 4,1 6,1 1.5k
-  C1: capacitor 6,1 6,3 100n
-  M2: voltmeter 8,1 8,3 l=$\mathrm{CH2}$
-  G1: ground 1,3
+  V1: sine 2,1 2,3 l=$\mathrm{W1}$
+  M1: voltmeter 4,1 4,3 l=$\mathrm{CH1}$
+  R1: resistor 5,1 7,1 1.5k
+  C1: capacitor 7,1 7,3 100n
+  M2: voltmeter 9,1 9,3 l=$\mathrm{CH2}$
+  G1: ground 2,3
 wires:
-  - 1,1 -- 3,1 -- 4,1
-  - 1,3 -- 3,3 -- 6,3 -- 8,3
-  - 6,1 -- 8,1
+  - 2,1 -- 4,1 -- 5,1
+  - 2,3 -- 4,3 -- 7,3 -- 9,3
+  - 7,1 -- 9,1
 style:
   grid: on
 ```

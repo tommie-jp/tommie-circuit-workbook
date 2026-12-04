@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 0-3 オシロスコープで波形を見る — 555 の出力を PC オシロ / AD3 で
@@ -142,7 +142,7 @@ PC オシロなら付属ソフトの Scope 画面で同じように設定する�
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
-title: 図3 555 の出力 (3 番)。High 139 µs と周期 208 µs をカーソルで読む
+title: 図3 555 の出力 (3 番)。カーソルで High 139 µs、Freq で 4.8 kHz を読む
 time: 50us/div
 trigger: ch1 rising 1.5V
 ch1: {wave: pulse 4.8kHz 1.65V offset 1.85V duty 67%, range: 1V/div, position: -3div}

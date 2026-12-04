@@ -6,7 +6,7 @@ title: H-bridge — forward and reverse
 tier: 50
 source: 自作
 board: BB
-ja: 5758372032db03fe87cea93b69828236926e9b20
+ja: 2b91efca65fcfc93285094d9405f597ae71cef17
 ---
 
 # 7-3 H-bridge — forward and reverse
@@ -81,7 +81,7 @@ parts:
     pins: ["+", "-"]
   SW1: slide-switch b5(1) b6(c) b7(2)
   SW2: slide-switch b12(1) b13(c) b14(2)
-  R1: resistor/half c13 c16 15
+  R1: resistor/half d13 d16 15 shift=down
   MTR:
     type: device
     at: top
@@ -125,7 +125,7 @@ notes:
   and without the GND connection both 1+ and 1− pick up mains noise and the waveform wobbles
 - The motor is not plugged into the breadboard; it is connected by wires. Connect the left lead to the common pin c of
   SW1 (column 6) and the right lead to the right end of R1 (column 16). R1 (15 Ω) goes from c of SW2 (column 13) to
-  column 16, in row c. Plug each wire into the free row a in the same column as the part's pin
+  column 16, in row d (the body is drawn half a hole lower so that it does not cover the pin names of SW2). Plug each wire into the free row a in the same column as the part's pin
 
 ## Parts
 

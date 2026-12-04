@@ -6,7 +6,7 @@ title: バイナリカウンタ (4 bit、4040)
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 10-4 バイナリカウンタ (4 bit、4040)
@@ -88,7 +88,7 @@ notes:
   - text 21,9 blue center: Q3
   - text 18,9 blue center: Q4 (MSB)
 style:
-  grid: on
+  grid: off
   pitch: 1.2
 ```
 

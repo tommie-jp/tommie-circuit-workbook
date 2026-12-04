@@ -6,7 +6,7 @@ title: ダーリントン — 指で触れて点く
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 2-4 ダーリントン — 指で触れて点く
@@ -36,16 +36,16 @@ parts:
   G3: ground 9,9
   M2: voltmeter 3,7 3,9 l=$\mathrm{CH2}$
   G5: ground 3,9
-  M1: voltmeter 11,6 11,9 l=$\mathrm{CH1}$
+  M1: voltmeter 11,6.5 11,9 l=$\mathrm{CH1}$
   G4: ground 11,9
 wires:
   - 2,2 -- 4,2 -- 9,2
   - 3,7 -- 4,7 -- Q1.B
   - Q1.E |- Q2.B
   - 9,6 -| Q1.C
-  - 9,6 -- Q2.C
+  - 9,6 -- 9,6.5 -- Q2.C
   - Q2.E -- 9,9
-  - 9,6 -- 11,6
+  - 9,6.5 -- 11,6.5
 style:
   grid: on
   pitch: 1.2
@@ -80,10 +80,10 @@ title: 図2 ダーリントンタッチスイッチ
 board: half
 parts:
   RB: resistor b7 b12 1M
-  Q1: transistor e12(B) e13(C) e14(E) 2SC1815
-  Q2: transistor e17(B) e18(C) e19(E) 2SC1815
-  RC: resistor b25 b20 470
-  D1: led c20(A) c18(K) red i=4.7mA vf=2.0V
+  Q1: transistor e12(B) e13(C) e14(E) 2SC1815 cap=below
+  Q2: transistor e17(B) e18(C) e19(E) 2SC1815 cap=below
+  RC: resistor c25 c20 470
+  D1: led b20(A) b18(K) red cap=right i=4.7mA vf=2.0V
   TP1:
     type: device
     at: top
@@ -107,8 +107,8 @@ wires:
   - AD.2+ -- a12 blue
   - d4 -- d12 blue
   - TP2.B -- a4 gray
-  - b13 -- b18 orange
-  - c14 -- c17 blue
+  - c13 -- c18 orange
+  - d14 -- d17 blue
   - a19 -- -t19 black
   - +t25 -- a25 red
   - AD.1+ -- a18 orange
@@ -125,9 +125,9 @@ wires:
 - `Q1`・`Q2` は上のブロックの e 行 (`e12`〜`e14`・`e17`〜`e19`)。ピンの上の a〜d 行を線の通り道にする
 - **ベース (列 12)**: `RB` の右端 (`b12`) が `Q1` の B と同じ列。`RB` の左端は `a7` から − レールへ。
   `TP2` (触れる金属板 2) は `a4` に挿し、`d4`–`d12` の青線で列 12 へ渡す
-- **Q1 の E → Q2 の B**: `c14`–`c17` の青線。**Q1 の C → Q2 の C**: `b13`–`b18` の橙線
-- **コレクタ (列 18)**: LED のカソード (`c18`) が `Q2` の C と同じ列。LED のアノード (`c20`) は
-  `RC` の左端 (`b20`) と同じ列、`RC` の右端は `a25` から + レールへ
+- **Q1 の E → Q2 の B**: `d14`–`d17` の青線。**Q1 の C → Q2 の C**: `c13`–`c18` の橙線
+- **コレクタ (列 18)**: LED のカソード (`b18`) が `Q2` の C と同じ列。LED のアノード (`b20`) は
+  `RC` の左端 (`c20`) と同じ列、`RC` の右端は `a25` から + レールへ
 - `Q2` のエミッタは `a19` から − レールへ。`TP1` (触れる金属板 1) は + レール (`+t3`) へ
 - **CH1 (1+、橙)** はコレクタの列 18 (`a18`)、**CH2 (2+、青)** はベースの列 12 (`a12`)。
   AD の GND・1−・2− (黒) は上の − レールへ

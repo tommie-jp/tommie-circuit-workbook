@@ -6,7 +6,7 @@ title: 半波・全波・ブリッジ整流と平滑 (低圧 AC)
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 5-1 半波・全波・ブリッジ整流と平滑 (低圧 AC)
@@ -68,9 +68,9 @@ title: 図2 ブレッドボードに組む (1+ を C1 の + へ、1− を GND �
 board: half
 parts:
   D3: diode b8(A) b5(K) 1N4001
-  D4: diode d8(A) d11(K) 1N4001
+  D4: diode d8(A) d11(K) 1N4001 cap=above:1,0
   D1: diode g5(A) g8(K) 1N4001
-  D2: diode i11(A) i8(K) 1N4001
+  D2: diode i11(A) i8(K) 1N4001 cap=above:1,0
   C1: capacitor/electrolytic g16(+) g20(-) 1000uF v=25V
   RL: resistor i16 i20 220
   GEN:
@@ -80,7 +80,7 @@ parts:
     pins: [AC1, AC2]
   AD:
     type: device
-    at: top
+    at: bottom
     label: Analog Discovery (Scope)
     pins: [1+, 1-]
 wires:
@@ -93,7 +93,7 @@ wires:
   - +b16 -- j16 red
   - -b20 -- j20 black
   - -t29 -- -b29 black
-  - AD.1+ -- h16 orange
+  - AD.1+ -- +b17 orange
   - AD.1- -- -b22 black
 ```
 
@@ -103,19 +103,19 @@ wires:
   DC+ は下の + レールへ、DC− は上の − レールへ出し、C1 と RL はレールから 16・20 列に取る。
   上下の − レールは 29 列でつなぐ
 - 交流は 5 列と 11 列に入れ、上のブロックから下のブロックへ黄色の線で渡す
-- Analog Discovery の 1+ (橙) は C1 の + 側の列 (`h16`) へ、1− (黒) は下の − レール (`-b22`) へ。
+- Analog Discovery の Scope の箱はブレッドボードの下に描いた。1+ (橙) は下の + レール (`+b17`。DC+ で、16 列の赤い線で C1 の + とつながっている) へ、1− (黒) は下の − レール (`-b22`) へ。
   交流源は AC アダプタで、AD3 の Wavegen は使わない (AD3 の出力は最大 ±5 V、30 mA で、9 V の交流源にならない)
 - 整流ダイオードは向き (帯のある側がカソード) を必ず確認する。逆にすると
   電流が流れず、AC アダプタと C1 に負担がかかる
 
 ## 計器の設定
 
-計器は Analog Discovery 3 (AD3) の Scope。1+ を C1 の + (16 列)、1− を GND (下の − レール) につなぐ (図2)。
+計器は Analog Discovery 3 (AD3) の Scope。1+ を C1 の + (下の + レール)、1− を GND (下の − レール) につなぐ (図2)。
 120 Hz のリップルを見る題で、10 MHz よりずっと低いから AD3 の Scope で足りる。
 
 | 設定 | 値 |
 | --- | --- |
-| Scope CH1 (C1 の +、16 列) | DC、2 V/div。0 V の線を画面の中央から 2 目盛下げる (WaveForms の Offset は −4 V) |
+| Scope CH1 (C1 の +、下の + レール) | DC、2 V/div。0 V の線を画面の中央から 2 目盛下げる (WaveForms の Offset は −4 V) |
 | Time | 5 ms/div (60 Hz の 3 周期) |
 | Trigger | CH1、立ち上がり、5 V (C1 を外したとき)。C1 を付けると波形が 5 V を横切らなくなるので、10.9 V 付近に上げる |
 

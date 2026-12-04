@@ -6,7 +6,7 @@ title: 半加算器と全加算器 (XOR + AND)
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 10-3 半加算器と全加算器 (XOR + AND)

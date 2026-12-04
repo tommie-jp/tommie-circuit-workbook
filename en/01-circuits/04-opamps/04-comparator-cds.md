@@ -6,7 +6,7 @@ title: Comparator — a CdS cell sets the threshold
 tier: 50
 source: 自作
 board: BB
-ja: 36376c573f228bccfd9b6ca3bcfe08486e5ad7bb
+ja: eaa79baf8034c7b7a43f2b5f3d2ac37d688ddb59
 ---
 
 # 4-4 Comparator — a CdS cell sets the threshold
@@ -59,6 +59,9 @@ style:
   dark a high resistance (about 200 kΩ), so the voltage at the divider point moves over a wide range
 - **The midpoint (wiper) of VR1 (threshold adjustment) is the + input.** There is no feedback, so when the +
   input is higher than the − input the output sticks near +V, and when it is lower the output sticks near −V
+- In the light, the − input (about +4.1 V) is above the range in which the LM358 inputs work correctly (up to V+ − 1.5 V = +3.5 V).
+  Even so, as long as the + input (near 0 V) is inside the range, the output goes the right way (LM358 datasheet).
+  If VR1 is turned all the way to the + side and both inputs exceed +3.5 V, the direction of the output is not guaranteed
 - R1 and D1 are an LED branch that lights only when the output is high. **A comparator with no feedback has no
   hysteresis** (a mechanism that shifts the switching point depending on whether the input is rising or falling), so the
   LED may flicker right at the threshold (to fix this, use the Schmitt trigger of 4-8)
@@ -88,7 +91,7 @@ parts:
     label: AD3 Scope
     pins: [2+, 1+, 1-, 2-]
   U1: dip8 @ e12 LM358
-  CDS1: photoresistor i16 i13
+  CDS1: photoresistor i16 i13 cap=above
   RFIX: resistor h13 h9 10k
   VR1: potentiometer b26(1) b27(W) b28(3) 10k
   R1: resistor c11 c9 220
@@ -193,7 +196,7 @@ While covering the CdS with your hand and shining a light on it, measure the −
 | Output and LED in the light | output about −4.5 V, LED off | − input (+4.1 V) > + input (0 V), so the output is Low. The reverse voltage on D1 is clamped by DP to about −0.7 V (calculated value, below the rough 5 V reverse breakdown voltage) |
 | Output and LED in the dark | output about +3.5 V, LED on | − input (−4.5 V) < + input (0 V), so the output is High. LED current ≈ (3.5 − 2.0) / 220 ≈ **6.8 mA** (calculated value) |
 | Value of CDS1 at which it switches | 10 kΩ (with VR1 at its midpoint) | The point where − input = + input (0 V). VR1 changes this value (it does not depend on the supply voltage) |
-| Current through R1 in the light (via DP) | about 17 mA (calculated value) | (4.5 − 0.7) / 220 ≈ 17.3 mA. Within the current the LM358 can sink (typically around 20 mA). Power in R1 ≈ 0.066 W |
+| Current through R1 in the light (via DP) | about 17 mA (calculated value) | (4.5 − 0.7) / 220 ≈ 17.3 mA. Within the current the LM358 can sink (typical value 20 mA, guaranteed 10 mA or more), but some individual parts level off in the 10 mA range and the output does not go down to −4.5 V (this does no harm to DP or D1). Power in R1 ≈ 0.066 W |
 
 The resistance of a CdS cell varies a lot from part to part (and differs from the typical values in the datasheet).
 Measure CDS1 with the multimeter in the light and in the dark before adjusting VR1.

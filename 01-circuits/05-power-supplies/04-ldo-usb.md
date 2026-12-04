@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: [BB, PF]
 era: 今
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 5-4 LDO — USB 5 V → 3.3 V
@@ -73,7 +73,7 @@ style:
 title: 図2 ブレッドボードに組む (5 V は AD の V+、1+ を OUT へ)
 board: half
 parts:
-  U1: regulator/to220 c8(in) c9(gnd) c10(out) AMS1117-3.3
+  U1: regulator/to220 c8(in) c9(gnd) c10(out) AMS1117-3.3 cap=left
   Cin: capacitor g5 g8 10uF
   Cout: capacitor/electrolytic g10 g13 22uF v=16V
   Rled: resistor b14 b20 150
@@ -91,7 +91,7 @@ wires:
   - j5 -- -b5 black
   - j13 -- -b13 black
   - e10 -- f10 orange
-  - a10 -- a14 orange
+  - d10 -- d14 orange
   - a23 -- -t23 black
   - -t29 -- -b29 black
   - AD.GND -- -b4 black
@@ -107,7 +107,7 @@ wires:
   CC に 5.1 kΩ のプルダウンが載ったものを選ぶ (載っているかは商品の説明で確かめる)。USB の D+・D− は使わない
 - Analog Discovery の 1+ (橙) は OUT の 10 列 (`i10`)、1− (黒) は下の − レール (`-b11`) へ
 - U1 のピン (IN・GND・OUT = 8・9・10 列) は、上のブロックの e 行から線で下のブロックへ渡す。
-  Cin (5・8 列) と Cout (10・13 列) は下のブロックに挿し、出力は a10 から 14 列の Rled へ渡す。
+  Cin (5・8 列) と Cout (10・13 列) は下のブロックに挿し、出力は d10 から 14 列の Rled へ渡す (`d10`〜`d14`)。
   上下の − レールは 29 列でつなぐ
 - AMS1117 の実物は SOT-223 (面実装) だけで、ブレッドボードへ直接は挿せない。
   図2 で 3 ピンの部品として描いているのは、市販の「AMS1117 3.3 V 固定出力モジュール」基板

@@ -6,7 +6,7 @@ title: 3 端子レギュレータ (7805)
 tier: 50
 source: 自作
 board: [BB, PF]
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 5-3 3 端子レギュレータ (7805)
@@ -62,9 +62,9 @@ style:
 title: 図2 ブレッドボードに組む (AD3 の Supplies から電源を取る)
 board: half
 parts:
-  U1: regulator/to220 e8(in) e9(gnd) e10(out) 7805
-  Cin: capacitor f5 f8 0.33uF
-  Cout: capacitor f10 f13 0.1uF
+  U1: regulator/to220 d8(in) d9(gnd) d10(out) 7805
+  Cin: capacitor g5 g8 0.33uF
+  Cout: capacitor g10 g13 0.1uF
   RL: resistor f14 f18 1k
   Rled: resistor h14 h20 680
   Dled: led f20(A) f23(K) red i=4.4mA vf=2.0V

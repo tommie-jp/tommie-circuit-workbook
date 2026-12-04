@@ -6,7 +6,7 @@ title: 反転増幅
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 4-3 反転増幅
@@ -77,7 +77,7 @@ parts:
     pins: [1+, 2+, 2-, 1-]
   U1: dip8 @ e10 LM358
   Rin: resistor g6 g11 10k
-  Rf: resistor i10 i11 100k
+  Rf: resistor i10 i11 100k cap=left
 wires:
   - AD3.V+ -- +t1 red
   - AD3.GND -- -t2 black

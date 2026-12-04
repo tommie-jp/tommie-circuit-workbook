@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 5-2 ツェナー + Tr のシリーズレギュレータ
@@ -68,8 +68,8 @@ board: half
 parts:
   Rz: resistor b5 b9 1.2k
   DZ: zener/do35 d13(A) d9(K) 1N5231B
-  Q1: transistor f7(E) f8(C) f9(B) 2SC1815
-  RL: resistor h7 h13 220
+  Q1: transistor g7(E) g8(C) g9(B) 2SC1815
+  RL: resistor i7 i13 220
   PSU:
     type: device
     at: top
@@ -85,12 +85,12 @@ wires:
   - PSU.- -- -t3 black
   - +t5 -- a5 red
   - a13 -- -t13 black
-  - e9 -- g9 orange
+  - e9 -- f9 orange
   - j8 -- +b8 red
   - j13 -- -b13 black
   - +t29 -- +b29 red
   - -t30 -- -b30 black
-  - AD.1+ -- i7 orange
+  - AD.1+ -- j7 orange
   - AD.1- -- -b20 black
 ```
 
@@ -98,11 +98,11 @@ wires:
 
 - ツェナー (DZ) は帯のある側 (カソード) を 9 列、アノードを 13 列に挿す。
   アノードは a13 から − レールへ、カソードは Rz とベースへつなぐ
-- Q1 は E・C・B を 7・8・9 列に挿す。コレクタ (8 列) は j8 から下の + レール (+12 V) へ直結し、
-  ベース (9 列) は e9 から g9 への線で DZ・Rz の接続点へつなぐ。エミッタ (7 列) が出力で、
+- Q1 は E・C・B を g 行の 7・8・9 列に挿す。コレクタ (8 列) は j8 から下の + レール (+12 V) へ直結し、
+  ベース (9 列) は e9 から f9 への溝をまたぐ線で DZ・Rz の接続点へつなぐ。エミッタ (7 列) が出力で、
   RL (220 Ω (オーム)、7→13 列) が負荷。13 列は j13 から − レールへ落とす
 - 12 V は AC アダプタ (または電源装置) から入れる。Analog Discovery の Supplies は +5 V・各レール 50 mA (USB 給電で 250 mW) までで、
-  12 V は出せない。AD3 は出力を見る計器だけに使う (1+ を出力の 7 列 `i7`、1− を GND の − レール `-b20` へ)
+  12 V は出せない。AD3 は出力を見る計器だけに使う (1+ を出力の 7 列 `j7`、1− を GND の − レール `-b20` へ)
 - 上下のレールは右端 (+ は 29 列、− は 30 列) でつなぐ
 
 ## 部品

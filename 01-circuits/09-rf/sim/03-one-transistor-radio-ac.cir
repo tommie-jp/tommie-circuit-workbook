@@ -1,0 +1,28 @@
+* 9-3 1 石ラジオ: 同調回路の負荷を付けた Q (AC 解析)。回路と仮定は 03-one-transistor-radio.cir と同じ
+* 試験の形: W1 (0 Ω) から RS 100k 越し。受信の形 (RS を外す) は Vw と RS の 2 行を「I1 0 t AC 1u」に替える
+* 山 pk、山の周波数 fpk、-3 dB の 2 点 f1・f2 を読む。Q = fpk / (f2 - f1)
+.param bf=200 c1=22p rp=158k rs=100k cv=81p
+.model Q1815 NPN (IS=2e-14 BF={bf} NF=1 VAF=100 IKF=0.15 RB=30 RE=1 RC=5 CJE=8p CJC=2p TF=2n TR=50n)
+.model D1N60 D (IS=0.2u N=1 RS=25 CJO=1p)
+VCC vcc 0 5
+Vw w 0 AC 1
+RS w t {rs}
+L1 t 0 250u
+Rp t 0 {rp}
+CV1 t 0 {cv}
+C1 t b {c1}
+Rb c b 220k
+Rc vcc c 1.5k
+Q1 c b 0 Q1815
+D1 c d D1N60
+C3 d 0 1n
+R3 d 0 100k
+CEAR d 0 15n
+.ac lin 8001 0.6Meg 1.4Meg
+.meas ac pk MAX mag(V(t))
+.meas ac fpk WHEN mag(V(t))=pk*0.999999 rise=1
+.meas ac f1 WHEN mag(V(t))=pk/sqrt(2) rise=1
+.meas ac f2 WHEN mag(V(t))=pk/sqrt(2) fall=1
+.meas ac bpk MAX mag(V(b))
+.meas ac cpk MAX mag(V(c))
+.end

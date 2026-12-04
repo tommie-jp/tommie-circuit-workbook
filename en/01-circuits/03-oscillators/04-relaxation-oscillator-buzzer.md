@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 9a86a761c311d446ed82c75538a64af45b8df04f
+ja: ca472ba50c488fb00c0024fc98157b728e437744
 ---
 
 # 3-4 Relaxation oscillation — a buzzer with two transistors
@@ -95,7 +95,7 @@ parts:
   Q1: transistor h6(E) h7(C) h8(B) 2SC1815
   Q2: transistor h22(B) h23(C) h24(E) 2SC1815
   R5: resistor h26 h29 100 cap=above:0.6,0
-  BZ1: buzzer j27 j29
+  BZ1: buzzer j27 j29 cap=above:0,0.5
 wires:
   - AD3.V+ -- +t1 red
   - AD3.GND -- -t3 black
@@ -198,7 +198,7 @@ multimeter that has a frequency range (Hz).
 | Collector dissipation of Q1 and Q2 | a few mW | The 330 Ω side is the same calculation as 3-1 |
 
 Compare this with the 555 of 3-2, where Ra, Rb and C alone set the frequency. In the two-transistor circuit the formula has the same form,
-but the frequency drifts with the hFE of the transistor (0-5) and the LED voltage, so two builds are unlikely to match.
+but the frequency drifts with the LED voltage, the V<sub>BE</sub> of the transistors and, for some part values, the hFE (0-5; 3-1 is an example), so two builds are unlikely to match.
 If the spread matters, the 555 is more practical. That is the contrast between these two exercises.
 
 ## Verification with LTspice

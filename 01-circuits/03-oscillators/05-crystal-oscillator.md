@@ -6,7 +6,7 @@ title: 水晶発振 — CMOS インバータ + 水晶
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 3-5 水晶発振 — CMOS インバータ + 水晶
@@ -75,7 +75,7 @@ style:
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 ブレッドボードに組む
-# 1A (1 番) を 6 列の線で上ブロックへ上げ、水晶と C1・C2 は上、Rf・Rd は下に組む。上の赤レール = +5V、青レール = GND (上下の青レールは 1 列でつなぐ)
+# 水晶・C1・C2・Rf・Rd は IC の左下にまとめる。1A (1 番) は 8 列から 6 列へ線で渡す。上の赤レール = +5V、青レール = GND (上下の青レールは 1 列でつなぐ)
 board: half
 parts:
   AD3:
@@ -84,11 +84,11 @@ parts:
     label: AD3 Supplies 5V
     pins: [V+, GND]
   U1: dip14 @ e8 74HC04
-  Rf: resistor h8 h9 1M
-  Rd: resistor h10 h16 330
-  X1: crystal/hc49 b6 b16
-  C1: capacitor c3 c6 22p
-  C2: capacitor c16 c19 22p
+  Rf: resistor i8 i9 1M
+  Rd: resistor h10 h4 330 cap=above:-2.6,0
+  X1: crystal/hc49 f6 f4 cap=left
+  C1: capacitor -b6 j6 22p cap=above:0.6,0
+  C2: capacitor j4 -b4 22p cap=above:-0.9,0
   SC:
     type: device
     at: bottom
@@ -100,11 +100,7 @@ wires:
   - +t8 -- a8 red
   - -t1 -- -b1 black
   - g8 -- g6 orange
-  - f6 -- d6 orange
   - g9 -- g10 orange
-  - d16 -- g16 orange
-  - a3 -- -t3 black
-  - a19 -- -t19 black
   - j14 -- -b14 black
   - j11 -- SC.1+ gray
   - SC.1- -- -b22 black
@@ -119,8 +115,10 @@ wires:
 
 - 図2 の **U1 は 14 ピンの 74HC04。使うのは 1 番・2 番 (発振用。図1 の U1A) と 3 番・4 番
   (緩衝用。図1 の U1B) の 2 ゲートだけ。** 7 番が GND、14 番が VCC
-- 水晶 (HC-49/U) は極性が無いので向きは自由。**リード線は短く**、6 列 (1 番から
-  上げた線) と 16 列 (Rd・C2 の点。溝をまたぐ線で下の Rd へ) の間に置く
+- 水晶 (HC-49/U) は極性が無いので向きは自由。**リード線は短く**、IC のすぐ左の 6 列 (`f6`。1 番の 8 列から
+  `g8--g6` の線で渡した点) と 4 列 (`f4`。Rd・C2 の点) に、リードを 2 穴の間隔に少し広げて挿す
+- Rd (330 Ω) は 2 番・3 番の点 (10 列、`h10`) から 4 列 (`h4`) へ渡す。Rf (1 MΩ) は 8 列と 9 列 (`i8`・`i9`) に立てて挿す。
+  C1 は 6 列 (`j6`)、C2 は 4 列 (`j4`) から、すぐ下の青レール (GND) へ 1 穴で落とす
 - **使わない入力は GND へ。** 残り 4 ゲートの入力 (5・9・11・13 番) を GND に
   つなぐ。浮いた CMOS 入力は勝手に振れて消費電流が増え、発振の邪魔にもなる。
   5 番 (12 列の下) は j 行から下の青レールへ、13・11・9 番 (9・11・13 列の上) は

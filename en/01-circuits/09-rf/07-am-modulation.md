@@ -6,7 +6,7 @@ title: AM Modulation — Swinging a 555 Carrier with Audio
 tier: 50
 source: 自作
 board: BB
-ja: 9f39d1f1e51d5fd1ce667ab2cee78d70171c2ce2
+ja: 4bcbc2e5721ef5e4db56b45ca617e9b2aa60f8d7
 ---
 
 # 9-7 AM Modulation — Swinging a 555 Carrier with Audio
@@ -80,7 +80,8 @@ style:
   f = 1.44/((R1+2R2)C) = 1.44/((1k+20k)×100p) **≈ 686 kHz**, inside the
   Japanese AM broadcast band (531 kHz to 1602 kHz)
 - **Modulation**: V1 (W1 of the AD3, 1 kHz sine wave) is mixed into the supply pin of the 555 (PIN 8) through Rmod (220 Ω) and Cmod (1 µF)
-- **Why the CMOS version (TLC555)**: the NE555 (bipolar) works down to about 4.5 V, the TLC555 down to 2 V.
+- **Why the CMOS version (TLC555)**: the NE555 (bipolar) works down to about 4.5 V, the TLC555 down to 2 V
+  (the value for the 0–70 °C part TLC555C. The −40 to 85 °C part, whose number ends in I, needs 3 V).
   When the modulation is deep and the supply voltage drops for a moment, the oscillation is less likely to stop
 - Rmod feeds the DC. Cmod is a coupling capacitor that passes only the AC part of the audio to PIN 8. The **modulation depth** is set by the amplitude of the audio ÷ the DC voltage
   at PIN 8 (about 4.4 V, item below). Too deep and the waveform is squashed and distorted
@@ -95,7 +96,8 @@ style:
   (3) The supply current of the IC itself, typ 180 µA at 5 V (max 350 µA).
   The total is **about 2.4 mA** on average (about 4.7 mA at the peaks of the pulses). Rmod (220 Ω) drops 0.53 V, so
   **the DC at PIN 8 is about 4.5 V** (a rough guide).
-  The figures and tables are drawn with **4.4 V** for margin. This is the height of the carrier's H and the denominator of the modulation depth. Once it is built, measure PIN 8 with a multimeter on DC
+  Charging and discharging the capacitance inside the IC (C<sub>PD</sub> = 115 pF, about 0.35 mA) drops about 0.08 V more, so
+  the figures and tables are drawn with **4.4 V**. This is the height of the carrier's H and the denominator of the modulation depth. Once it is built, measure PIN 8 with a multimeter on DC
 - **ANT is a wire loop** (weak coupling through Cant). The carrier is a square wave, so the sound heard on the radio is distorted
 
 ### Verification with LTspice
@@ -165,7 +167,7 @@ wires:
 
 | Symbol | Part | Value |
 | --- | --- | --- |
-| U555 | CMOS timer IC | TLC555 (the bipolar NE555 works only down to 4.5 V, so it cannot be used) |
+| U555 | CMOS timer IC | TLC555 (TLC555CP in DIP-8. The bipolar NE555 works only down to 4.5 V, so it cannot be used) |
 | R1 | resistor | 1 kΩ |
 | R2 | resistor | 10 kΩ |
 | C1 | ceramic capacitor (time constant) | 100 pF |
@@ -182,6 +184,8 @@ Use the AD3 Scope through the BNC adapter with 10:1 probes (set the probe factor
 
 | Item | Setting |
 | --- | --- |
+| Supplies | V+ = 5 V, output ON |
+| Wavegen W1 (BNC adapter, jumper at 50 Ω) | Sine 1 kHz, amplitude 0.5 V, Offset 0 V. To look at the unmodulated carrier, leave the wire connected and set the amplitude to 0 V |
 | Probes | both 10:1. The three points to measure are below. Move the probes for each figure |
 | PIN 3 (carrier) | free hole in column 22 (j22). DC coupling |
 | ANT (far side of Cant) | free hole in column 27 (j27. Move the wire loop to j28 with a wire from g27 to g28). DC coupling |
@@ -260,24 +264,25 @@ Calculated values. VCC = 5 V (V+ of the AD3), and V1 is W1 of the AD3 (50 Ω out
 
 | What to check | Expected value |
 | --- | --- |
-| Carrier frequency (unmodulated) | f ≈ 686 kHz (calculated value) |
+| Carrier frequency (unmodulated) | f ≈ 686 kHz (calculated value). On the real circuit the stray capacitance of the breadboard added to C1 (a few pF) and the delay inside the 555 can make it 10 to 20 % lower (an estimate). Search 550–700 kHz on the radio |
 | Set V1 to a 1 kHz sine wave, amplitude 0.5 V | a 1 kHz tone is heard from a nearby AM radio (tuned near 686 kHz) |
-| Set the amplitude of V1 to 2 V | modulation depth about 32% (swing at PIN 8 about 1.4 V ÷ 4.4 V, calculated value). The sound is 4 times that at 0.5 V (+12 dB), and the distortion is not yet noticeable |
-| Raise the amplitude of V1 above 3.4 V | the trough at PIN 8 (4.4 V − 2.4 V) falls below the lowest operating voltage of the TLC555 (2 V), the oscillation breaks off at every trough and the sound is badly distorted (a rough guide to too deep a modulation: modulation depth about 55% or more, calculated value). With the W1 jumper at 0 Ω it starts at 3.0 V (V1 then supplies about 11 mA. The Wavegen of the Analog Discovery 3 can supply up to 30 mA) |
-| Remove V1 | only the unmodulated carrier remains, and the radio gives a flat hiss (mixed with the harmonics of the square wave) |
+| Set the amplitude of V1 to 2 V | modulation depth about 32 % (swing at PIN 8 about 1.4 V ÷ 4.4 V, calculated value). The sound is 4 times that at 0.5 V (+12 dB), and the distortion is not yet noticeable |
+| Raise the amplitude of V1 above 3.4 V | the trough at PIN 8 (4.4 V − 2.4 V) falls below the lowest operating voltage of the TLC555 (2 V), the oscillation breaks off at every trough and the sound is badly distorted (a rough guide to too deep a modulation: modulation depth about 55 % or more, calculated value). With the W1 jumper at 0 Ω it starts at 3.0 V (V1 then supplies about 11 mA. The Wavegen of the Analog Discovery 3 can supply up to 30 mA) |
+| Set the amplitude of V1 to 0 V | only the unmodulated carrier remains and the 1 kHz tone disappears. While the radio receives the carrier, the hiss heard between stations gets weaker and the radio goes quiet (the same as a broadcast with no sound on it) |
 
 ### Viewing on the oscilloscope
 
 Calculated values. t<sub>H</sub> = 0.693(R1+R2)C ≈ 0.76 µs, t<sub>L</sub> = 0.693·R2·C ≈ 0.69 µs.
-The dashed figures are the calculated "expected screens". First remove V1 and look at the carrier and ANT.
+The figures are the calculated "expected screens". First set the amplitude of V1 to 0 V and look at the carrier and ANT
+(do not disconnect the W1 wire. Without it the whole pulsation of about 4.4 mA through R1 drops across Rmod, and PIN 8 swings by about 1 V at the carrier period).
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 4 Unmodulated carrier, PIN 3 (CH1) and ANT (CH2)
 time: 0.5us/div
 trigger: ch1 rising 2.2V
-ch1: {wave: square 686kHz 2.2V offset 2.2V duty 52%, range: 2V/div, position: 0.5div}
-ch2: {wave: ch1 | gain 0.87 | offset -1.99V, range: 1V/div, position: -2div}
+ch1: {wave: square 686kHz 2.2V offset 2.2V duty 52%, range: 2V/div, position: 1div}
+ch2: {wave: ch1 | gain 0.87 | offset -1.99V, range: 1V/div, position: -1.5div}
 measure: [vpp, vmax, vmin, freq, duty]
 ```
 
@@ -318,8 +323,8 @@ measure: [vmax, freq, period]
 
 ## Sources
 
-Original work. The technical standard for feeble radio stations under the Radio Act is from Article 6 of the [Ordinance for Enforcement of the Radio Act](https://laws.e-gov.go.jp/law/325M50080000014) (Ministry of Internal Affairs and Communications, Japan).
-The supply voltage range of the TLC555 (2 to 15 V), the supply current at 5 V (typ 180 µA) and the L voltage of PIN 7 (0.06 V at 10 mA) are from
+Original work. The technical standard for feeble radio stations under the Radio Act is from [Article 6, paragraph 1, item 1 of the Ordinance for Enforcement of the Radio Act](https://laws.e-gov.go.jp/law/325M50080000014) (Ministry of Internal Affairs and Communications, Japan).
+The supply voltage range of the TLC555 (2 to 15 V for the TLC555C), the supply current at 5 V (typ 180 µA), C<sub>PD</sub> (115 pF) and the L voltage of PIN 7 (0.06 V at 10 mA) are from
 [the Texas Instruments TLC555 datasheet (SLFS043K)](https://www.ti.com/lit/ds/symlink/tlc555.pdf).
 The output resistance of W1 on the BNC adapter (0 Ω or 50 Ω by jumper) and the output current of the Wavegen of the
 Analog Discovery 3 (30 mA) is from the Digilent specifications.

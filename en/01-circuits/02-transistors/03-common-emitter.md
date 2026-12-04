@@ -6,7 +6,7 @@ title: Common-Emitter Amplifier (Self-Bias)
 tier: 50
 source: 自作
 board: BB
-ja: 24fca97408b5daface31b6f92dba12585caf1910
+ja: a375742e95e20c9ed2a82a567d0a5477fad75375
 ---
 
 # 2-3 Common-Emitter Amplifier (Self-Bias)
@@ -115,7 +115,7 @@ wires:
   - AD.1- -- -t28 black
   - +t3 -- a3 red
   - a13 -- -t13 black
-  - e9 -- d19 orange [v10]
+  - e9 -- d19 orange [v-10]
   - +t15 -- a15 red
   - a26 -- -t26 black
 ```
@@ -207,7 +207,7 @@ wires:
   - CH1.Shield -- -t28 black
   - +t3 -- a3 red
   - a13 -- -t13 black
-  - e9 -- d19 orange [v10]
+  - e9 -- d19 orange [v-10]
   - +t15 -- a15 red
   - a26 -- -t26 black
 ```
@@ -285,8 +285,8 @@ notes:
   (|S21| ≈ 3.4) with phase 180°** (inverted). It is much smaller than the 79 times (+38 dB) seen on the oscilloscope because
   **the 50 Ω of CH1 loads the collector through `COUT`**. The gain falls to gm × (RC ‖ 50 Ω)
   = 35.8 mA/V × 48.9 Ω ≈ **1.75 times**
-- On the input side, the input impedance of the amplifier seen from the 50 Ω of CH0 is as high as R1 ‖ R2 ‖ β·re (β is beta)
-  = 6.7 kΩ ‖ 4.2 kΩ ≈ **2.6 kΩ**. It hardly draws any current from the 50 Ω, so the base gets about twice the voltage it would get
+- On the input side, the input impedance of the amplifier seen from the 50 Ω of CH0 is as high as R1 ‖ R2 ‖ β·re
+  = 6.7 kΩ ‖ 4.2 kΩ ≈ **2.6 kΩ** (β (beta) is the same current gain as hFE, 150, and re = 26 mV ÷ Ie ≈ 28 Ω is the AC resistance seen from the emitter). It hardly draws any current from the 50 Ω, so the base gets about twice the voltage it would get
   when connected directly to a 50 Ω line. S21 ≈ 2 × 1.75 ≈ 3.4 (+10.6 dB) is the product of these two.
   S11 (Fig. 6) sits near the right end of the Smith chart (open) for the same reason: the input has a high impedance
 - **There is no corner on the low side.** `CIN` forms about 60 Hz with 50 Ω + 2.6 kΩ, `COUT` about 70 Hz with

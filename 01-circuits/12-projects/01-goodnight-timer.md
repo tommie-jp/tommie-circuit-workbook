@@ -6,7 +6,7 @@ title: おやすみタイマー — 555 単安定 + MOSFET
 tier: 50
 source: 自作
 board: [BB, PF]
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 12-1 おやすみタイマー — 555 単安定 + MOSFET

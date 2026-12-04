@@ -6,7 +6,7 @@ title: Darlington Pair, Lit by a Finger Touch
 tier: 50
 source: 自作
 board: BB
-ja: f1eea41829b5df3c2dde91b075e402ac39df6c76
+ja: fa9eeef78954cfe9174b7f74303d1b5b28bb9744
 ---
 
 # 2-4 Darlington Pair, Lit by a Finger Touch
@@ -36,16 +36,16 @@ parts:
   G3: ground 9,9
   M2: voltmeter 3,7 3,9 l=$\mathrm{CH2}$
   G5: ground 3,9
-  M1: voltmeter 11,6 11,9 l=$\mathrm{CH1}$
+  M1: voltmeter 11,6.5 11,9 l=$\mathrm{CH1}$
   G4: ground 11,9
 wires:
   - 2,2 -- 4,2 -- 9,2
   - 3,7 -- 4,7 -- Q1.B
   - Q1.E |- Q2.B
   - 9,6 -| Q1.C
-  - 9,6 -- Q2.C
+  - 9,6 -- 9,6.5 -- Q2.C
   - Q2.E -- 9,9
-  - 9,6 -- 11,6
+  - 9,6.5 -- 11,6.5
 style:
   grid: on
   pitch: 1.2
@@ -80,10 +80,10 @@ title: Fig. 2 Darlington touch switch
 board: half
 parts:
   RB: resistor b7 b12 1M
-  Q1: transistor e12(B) e13(C) e14(E) 2SC1815
-  Q2: transistor e17(B) e18(C) e19(E) 2SC1815
-  RC: resistor b25 b20 470
-  D1: led c20(A) c18(K) red i=4.7mA vf=2.0V
+  Q1: transistor e12(B) e13(C) e14(E) 2SC1815 cap=below
+  Q2: transistor e17(B) e18(C) e19(E) 2SC1815 cap=below
+  RC: resistor c25 c20 470
+  D1: led b20(A) b18(K) red cap=right i=4.7mA vf=2.0V
   TP1:
     type: device
     at: top
@@ -107,8 +107,8 @@ wires:
   - AD.2+ -- a12 blue
   - d4 -- d12 blue
   - TP2.B -- a4 gray
-  - b13 -- b18 orange
-  - c14 -- c17 blue
+  - c13 -- c18 orange
+  - d14 -- d17 blue
   - a19 -- -t19 black
   - +t25 -- a25 red
   - AD.1+ -- a18 orange
@@ -125,9 +125,9 @@ The only current drawn is the LED's about 4.7 mA, so V+ is enough. Only the top 
 - `Q1` and `Q2` are in row e of the upper block (`e12` to `e14` and `e17` to `e19`). Rows a to d above the pins serve as paths for the wires
 - **Base (column 12)**: the right end of `RB` (`b12`) is in the same column as B of `Q1`. The left end of `RB` goes from `a7` to the − rail.
   `TP2` (touch plate 2) is plugged into `a4` and carried over to column 12 by the blue wire `d4`–`d12`
-- **E of Q1 to B of Q2**: the blue wire `c14`–`c17`. **C of Q1 to C of Q2**: the orange wire `b13`–`b18`
-- **Collector (column 18)**: the LED cathode (`c18`) is in the same column as C of `Q2`. The LED anode (`c20`) is in the same column as
-  the left end of `RC` (`b20`), and the right end of `RC` goes from `a25` to the + rail
+- **E of Q1 to B of Q2**: the blue wire `d14`–`d17`. **C of Q1 to C of Q2**: the orange wire `c13`–`c18`
+- **Collector (column 18)**: the LED cathode (`b18`) is in the same column as C of `Q2`. The LED anode (`b20`) is in the same column as
+  the left end of `RC` (`c20`), and the right end of `RC` goes from `a25` to the + rail
 - The emitter of `Q2` goes from `a19` to the − rail. `TP1` (touch plate 1) goes to the + rail (`+t3`)
 - **CH1 (1+, orange)** goes to column 18 of the collector (`a18`) and **CH2 (2+, blue)** to column 12 of the base (`a12`).
   GND, 1− and 2− of the AD (black) go to the top − rail

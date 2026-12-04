@@ -6,7 +6,7 @@ title: 非反転増幅
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-11-15
+reviewed: 2026-12-05
 ---
 
 # 4-2 非反転増幅
@@ -81,7 +81,7 @@ parts:
     pins: [1-, 2-, 2+, 1+]
   U1: dip8 @ e10 LM358
   C1: capacitor c15 c19 1uF
-  Rb: resistor a15 -t15 100k
+  Rb: resistor a15 -t15 100k cap=below:1.6,0
   R3: resistor g10 g11 10k
   R2: resistor i11 i7 1k
 wires:
