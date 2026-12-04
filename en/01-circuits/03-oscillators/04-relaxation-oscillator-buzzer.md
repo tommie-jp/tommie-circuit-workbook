@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: ca472ba50c488fb00c0024fc98157b728e437744
+ja: 4b13fe688cf4e76b7bc0d9371659ac6a1182d1b3
 ---
 
 # 3-4 Relaxation oscillation — a buzzer with two transistors
@@ -95,7 +95,7 @@ parts:
   Q1: transistor h6(E) h7(C) h8(B) 2SC1815
   Q2: transistor h22(B) h23(C) h24(E) 2SC1815
   R5: resistor h26 h29 100 cap=above:0.6,0
-  BZ1: buzzer j27 j29 cap=above:0,0.5
+  BZ1: buzzer j27 j29 cap=above:0,0.3
 wires:
   - AD3.V+ -- +t1 red
   - AD3.GND -- -t3 black

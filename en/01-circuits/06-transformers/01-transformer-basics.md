@@ -6,7 +6,7 @@ title: Transformer basics — step-up, step-down and isolation with low-voltage 
 tier: 50
 source: 自作
 board: BB
-ja: 28facefd80826123177a17d76a0b64c740686fee
+ja: 8de3981fe42de571bd7a7a288a3a79e47e36c2dd
 ---
 
 # 6-1 Transformer basics — step-up, step-down and isolation with low-voltage AC
@@ -85,15 +85,17 @@ parts:
     at: bottom
     label: AD3 Scope
     pins: [1+, 1-, 2+, 2-]
-  T1: transformer c5(A1) c8(A2) c13(B1) c16(B2) ST-75
-  R1: resistor a13 a16 10k
+  T1: transformer h5(A1) h8(A2) h13(B1) h16(B2) ST-75
+  R1: resistor f13 f16 10k
 wires:
   - WG.W1 -- a5 yellow
   - WG.GND -- a8 black
-  - SC.1+ -- e5 blue
-  - SC.1- -- e8 black
-  - SC.2+ -- e13 green
-  - SC.2- -- e16 black
+  - e5 -- f5 yellow
+  - e8 -- f8 black
+  - SC.1+ -- j5 blue
+  - SC.1- -- j8 black
+  - SC.2+ -- j13 green
+  - SC.2- -- j16 black
 notes:
   - text: Primary (5, 8) to W1, R1 on secondary (13, 16). T1 black (center tap) stays unplugged
 ```
@@ -104,15 +106,16 @@ notes:
   red and green, so there are two green wires. Check which green belongs to which winding with the resistance range of
   the multimeter (the green that reads about 420 Ω to red is the 10 kΩ winding, and the green that reads about 21 Ω to
   white is the 600 Ω winding)
-- Plug white into `c5` (A1), the green of the 600 Ω winding into `c8` (A2), red into `c13` (B1) and the green of the
-  10 kΩ winding into `c16` (B2). If the ends of the lead wires are too thick to plug in, or are stranded, solder a pin
+- Plug white into `h5` (A1), the green of the 600 Ω winding into `h8` (A2), red into `h13` (B1) and the green of the
+  10 kΩ winding into `h16` (B2). If the ends of the lead wires are too thick to plug in, or are stranded, solder a pin
   header or a solid wire to them first (check on the real part). Black (the center tap) connects to nothing. Wrap its
   end in insulating tape so that it does not touch the other wires
-- W1 (yellow) goes to the column of the primary A1 (`a5`) and the GND (black) of the AD3 to the column of A2 (`a8`). It
+- W1 (yellow) goes to the column of the primary A1 (`a5`) and the GND (black) of the AD3 to the column of A2 (`a8`).
+  Two short wires, `e5`–`f5` and `e8`–`f8`, carry them across the center groove to the transformer side. GND
   is the same point as the ground symbol G1 in Fig. 1, and puts the reference of Scope (the common ground) at a single
   place on the primary side
-- The 1+ (blue) of Scope goes to the column of A1 (`e5`) and 1− (black) to the column of A2 (`e8`). 2+ (green) goes to
-  the column of the secondary B1 (`e13`) and 2− (black) to the column of B2 (`e16`). R1 is plugged into `a13` and `a16`
+- The 1+ (blue) of Scope goes to the column of A1 (`j5`) and 1− (black) to the column of A2 (`j8`). 2+ (green) goes to
+  the column of the secondary B1 (`j13`) and 2− (black) to the column of B2 (`j16`). R1 is plugged into `f13` and `f16`
   and connects to the secondary winding through the continuity of the same columns
 - The Scope inputs of the AD3 are differential, and 1− and 2− are not tied together inside. Each pin is pulled down to
   the GND of the AD3 through about 1 MΩ (details in "Instrument settings" below). So even if you measure the primary and

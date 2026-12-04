@@ -97,7 +97,7 @@ parts:
   Q1: transistor h6(E) h7(C) h8(B) 2SC1815
   Q2: transistor h22(B) h23(C) h24(E) 2SC1815
   R5: resistor h26 h29 100 cap=above:0.6,0
-  BZ1: buzzer j27 j29 cap=above:0,0.5
+  BZ1: buzzer j27 j29 cap=above:0,0.3
 wires:
   - AD3.V+ -- +t1 red
   - AD3.GND -- -t3 black
