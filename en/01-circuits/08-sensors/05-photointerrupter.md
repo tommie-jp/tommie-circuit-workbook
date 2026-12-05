@@ -6,7 +6,7 @@ title: Infrared LED and Phototransistor — Detecting Interrupted Light
 tier: 50
 source: 自作
 board: BB
-ja: add31b6f832f34ed4ac1b97fc6850ee681e74361
+ja: 4e08dfd6e94e49d0bb00d49839cf436e84f2a215
 ---
 
 # 8-5 Infrared LED and Phototransistor — Detecting Interrupted Light
@@ -136,11 +136,13 @@ Multimeter readings are enough.
 ## Values to check
 
 The values in the table are calculated values. Measure voltages with the DC voltage range of the multimeter, with the − probe on GND. The divider point is column 16 of the upper block.
+Q1 also responds to visible light. In sunlight near a window or under an incandescent lamp, Q1 can conduct from the ambient light even when the light of D1 is blocked, and D2 may not light.
+In that case, shade Q1 with your hand or a box and try again.
 
 | Where to measure | Expected value | What it tells you |
 | --- | --- | --- |
 | Current of D1 (IR LED) | About 17.3 mA (= (5 − 1.2) / 220 Ω) | Set by R1 |
-| Divider-point voltage (light passing) | About 0.2–0.4 V (Q1 saturated) | Q1 receives the light and conducts. Saturation needs at least about 0.5 mA (= 4.8 V / 10 kΩ) in R2. The PT204-6C passes 0.7–2.0 mA at 1 mW/cm² (V<sub>CE</sub> = 5 V, datasheet), so D1 a few millimeters away and facing it is enough |
+| Divider-point voltage (light passing) | About 0.2–0.4 V (Q1 saturated) | Q1 receives the light and conducts. Saturation needs at least about 0.5 mA (= 4.8 V / 10 kΩ) in R2. The PT204-6C passes 0.7–2.0 mA at 1 mW/cm² (V<sub>CE</sub> = 5 V, datasheet), so D1 1–2 cm away and facing it is enough |
 | Divider-point voltage (light blocked) | About 2.9 V (= 0.7 + 4.3 V × 10 kΩ / 20 kΩ) | Q1 stops conducting, and current flows through R2 → R3 into the base of Q2. The base of Q2 holds it near 0.7 V, so it does not rise to 5 V |
 | Base current of Q2 (light blocked) | About 215 µA (= (5 − 0.7) / (R2 + R3) = 4.3 V / 20 kΩ) | Even with an h<sub>FE</sub> of 70 it can pass 15 mA, enough to saturate Q2 for the D2 current (about 8.5 mA) |
 | Current of D2 (light blocked) | About 8.5 mA (= (5 − 2.0 − 0.2) / 330 Ω, where 0.2 V is V<sub>CE(sat)</sub> of Q2) | Set by R4 |

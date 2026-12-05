@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 834b0e38206f0f2500310a9e1f192d4f41a320e7
+ja: 360f1358bedb87734e891cf10af60801a8721c10
 ---
 
 # 9-2 Germanium Radio
@@ -217,7 +217,7 @@ markers:
 
 | Symbol | Part | Value |
 | --- | --- | --- |
-| L1 | Inductor (axial) | 250 µH |
+| L1 | Inductor (axial) | 250 µH — 220 µH and 33 µH in series (253 µH. The 1 % difference is absorbed by tuning VC1) |
 | VC1 | Polyvaricon | 20–260 pF |
 | D1 | Germanium diode | 1N60 |
 | C2 | Ceramic capacitor | 1 nF |
@@ -225,6 +225,9 @@ markers:
 | EAR | Crystal earphone | Capacitance about 15 nF |
 | RS | Resistor (for testing; feeds W1 into the tuned circuit) | 1 kΩ |
 | — | Signal source and oscilloscope for testing | Analog Discovery 3 (W1, Scope 1 and 2). No battery or Supplies |
+
+For L1, first twist one pin of each inductor together and solder them, then plug the two remaining pins into the L1 holes of Fig. 2 (`b5` and `b9`).
+Keep the joint from touching the pins of other parts.
 
 ## Values to check
 

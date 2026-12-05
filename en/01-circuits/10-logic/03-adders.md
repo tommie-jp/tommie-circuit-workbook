@@ -6,7 +6,7 @@ title: Half Adder and Full Adder (XOR + AND)
 tier: 50
 source: 自作
 board: BB
-ja: f7c5d49823f715ce2fbb26da7a71062dab0cac94
+ja: 8b6c851b6766b07c4da1c149e7fd94a5ba290dab
 ---
 
 # 10-3 Half Adder and Full Adder (XOR + AND)
@@ -232,6 +232,9 @@ wires:
   38, 39, 42, 43; 52, 53, 56, 57, upper side) go from row a to the top − rail, and PIN 5 and 6 of U3
   (columns 55 and 56, lower side) go from row j to the bottom − rail
 - No wires cross, and the only wires that cross the center gap are short ones running straight up and down a column
+- Three gates have their two inputs swapped between Fig. 1 and Fig. 2. Fig. 1 draws Cin on PIN 5 and S1 on PIN 6 of U1B and U2B, and C2 on PIN 1 and C1 on PIN 2 of U3A,
+  but Fig. 2 puts S1 on PIN 5, Cin on PIN 6, C1 on PIN 1 and C2 on PIN 2 to keep the wires short.
+  Swapping the two inputs of an XOR, AND or OR gate does not change its output, so the circuit works the same. When you build it, follow the PIN numbers of Fig. 2 and the description above
 
 ## Instrument settings
 

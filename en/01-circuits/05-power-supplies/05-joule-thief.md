@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 4ec8b70fc85456724df2915e71d43a9281788e92
+ja: 16fbd335d4d344755be9b92c786f4a08b5051476
 ---
 
 # 5-5 Boost converter — Joule thief
@@ -136,20 +136,16 @@ wires:
 | — | Instrument | Scope of the Analog Discovery 3 (1+ = Q1 collector, 1− = GND) |
 | — | Power | One AA battery, 1.5 V. A partly used battery is fine. The point is to "light an LED from a single dry cell", so the default 5 V is not used |
 
-## Values to check
+## Instrument settings
 
-The oscillation of a Joule thief depends on the properties of the core (how much magnetism it can store), so the
-frequency and current cannot be fixed by calculation alone, and measuring is the basic way to find them. The table gives
-rough guides to typical values.
-
-How to measure: view the waveform on the oscilloscope of the Analog Discovery, with 1+ on the collector of Q1 (column 17
+View the waveform on the oscilloscope (Scope) of the Analog Discovery 3 (AD3), with 1+ on the collector of Q1 (column 17
 in Fig. 2; column 7, the LED anode, gives the same signal) and 1− on GND. The frequency is about 200 kHz, which is within
 the range of the AD3 oscilloscope (10 MHz or less). Measure the battery current by putting the multimeter's current (mA)
 range in series between the battery + and the + rail.
 
 Fig. 3 shows the collector waveform. While Q1 is ON it falls to near 0 V, and at the moment of turning OFF it jumps up to
-the flyback voltage that lights the LED. Fig. 3 is approximated by a square wave, matched to the readings of SPICE (same
-conditions as above, Rb = 2.2 kΩ): a period of about 5.0 µs (about 200 kHz), about 1/3 of the time above 2 V (when the
+the flyback voltage that lights the LED. Fig. 3 is approximated by a square wave, matched to the readings of SPICE (the
+conditions in "Verification with LTspice" below, Rb = 2.2 kΩ): a period of about 5.0 µs (about 200 kHz), about 1/3 of the time above 2 V (when the
 LED is on), and a peak of about 3.5 V. In the real circuit the valley rises along a slope from 0 V to 0.8 V and the peak
 sags toward the LED voltage, so the average (about 1.49 V in SPICE; the DC voltage across the coil is 0, so it equals
 the battery's 1.5 V) is higher than the 1.15 V of the square wave. The real frequency changes with the core and the number
@@ -165,6 +161,18 @@ measure: [vmax, vmin, freq, duty]
 ```
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/scope/05-joule-thief.svg)
+
+| Setting | Value |
+| --- | --- |
+| Scope CH1 (Q1 collector, column 17) | DC, 1 V/div. Put the 0 V line 2 divisions below the center of the screen (Offset −2 V in WaveForms) |
+| Time | 5 µs/div (10 periods at 200 kHz. Adjust it to the measured period) |
+| Trigger | CH1, rising edge, 1.8 V |
+
+## Values to check
+
+The oscillation of a Joule thief depends on the properties of the core (how much magnetism it can store), so the
+frequency and current cannot be fixed by calculation alone, and measuring is the basic way to find them. The table gives
+rough guides to typical values.
 
 | Measure | Rough value | What it tells you |
 | --- | --- | --- |
@@ -198,7 +206,7 @@ assumption for the current gain, the frequency moves within 200 to 250 kHz and t
 
 ## Sources
 
-Original work. Composed with reference to the Joule thief family of circuits from Talking Electronics (a bifilar
-transformer + one transistor).
+Original work. Composed with reference to the [Joule thief family of circuits from Talking Electronics](https://www.talkingelectronics.com/projects/LEDTorchCircuits/LEDTorchCircuits-P1.html)
+(a bifilar transformer + one transistor).
 
 See also: [Joule thief (Wikipedia)](https://en.wikipedia.org/wiki/Joule_thief)

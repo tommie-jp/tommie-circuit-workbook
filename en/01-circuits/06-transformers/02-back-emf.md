@@ -6,7 +6,7 @@ title: Back EMF of a coil — an LED lights the moment you switch off, the flyba
 tier: 50
 source: 自作
 board: BB
-ja: 3486697448b3c68cf3f8c6ce1636a45b7c702e31
+ja: 784636aed081aa7821d68fa9d2e2ae9b89b59bf1
 ---
 
 # 6-2 Back EMF of a coil — an LED lights the moment you switch off, the flyback diode
@@ -131,7 +131,11 @@ If the contact of S1 bounces (chattering), the waveform may appear several times
 ## Values to check
 
 The values in the table are calculated values. The winding resistance of the coil (100 mH) is taken as 25 Ω (it is good to
-replace it with a value measured on the multimeter's resistance range and calculate again). The forward voltage V<sub>F</sub>
+replace it with a value measured on the multimeter's resistance range and calculate again).
+In a 100 mH axial inductor of a thin type, the winding resistance can exceed 100 Ω. The steady current then falls to
+5 V / (180 Ω + winding resistance), and the voltage at the top of L1 before S1 opens (0.61 V in Fig. 3) rises.
+In a part whose rated current (the allowed DC bias current) is below 24 mA, the core saturates, the inductance drops, and
+the LED is lit for a shorter time than in the table. The forward voltage V<sub>F</sub>
 of the LED is taken as 2 V. Measure the current and voltage with a multimeter while S1 stays closed. The LED lights only
 for an instant, so it is easy to miss in a bright place. Darken the room and watch the LED at the moment S1 opens.
 

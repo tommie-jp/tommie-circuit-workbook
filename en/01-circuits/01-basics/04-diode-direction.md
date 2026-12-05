@@ -6,7 +6,7 @@ title: Diode Direction and Forward Voltage — Comparing LED Colors
 tier: 50
 source: 自作
 board: BB
-ja: bda16eba13cd4e202fc295192dc9971e89a25f7b
+ja: 12502186baba34225b82023df5800fd2d45390ac
 ---
 
 # 1-4 Diode Direction and Forward Voltage — Comparing LED Colors
@@ -89,7 +89,7 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/04-diode-direction.svg)
 
 The 5 V supply comes from V+ of Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on.
-The "Analog Discovery 3 (Supplies)" box in Fig. 2 is this supply. Connect V+ to the top + rail and GND to the top − rail. The total current is about 15 mA,
+It is the box at the top of Fig. 2. Connect V+ to the top + rail and GND to the top − rail. The total current is about 15 mA,
 which is within the limits of the breadboard and of the AD3 supply (up to about 50 mA per rail).
 
 In Fig. 2, note that only D3 has **K (cathode) on the resistor side (column 22) and A (anode) on the GND side (column 23)**.

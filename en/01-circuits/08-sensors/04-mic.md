@@ -6,7 +6,7 @@ title: Responding to Sound with a Microphone
 tier: 50
 source: 自作
 board: BB
-ja: c7af69a35c3bf5ad0a7975d14b9a162e82c36cec
+ja: 4184f62d01f5dcfc8bff0e2e3eba854949fa6d30
 ---
 
 # 8-4 Responding to Sound with a Microphone
@@ -99,6 +99,9 @@ notes:
   (columns 29 and 30)
 - In the upper block, place R1 (columns 3 to 7), C1 (columns 7 to 12) and R2 (columns 12 to 16). Column 7 is the node
   of the microphone and column 12 is the node of the base of Q1
+- For C1, use a multilayer ceramic capacitor (1 µF), which has no polarity. The DC level of column 7 is about 4.3 V in
+  Fig. 2 with the microphone and about 0.2 V in Fig. 4 below, so which side is higher than the base (about 0.7 V) swaps.
+  A polarized electrolytic capacitor is not suitable, because it would be reversed in one of the two
 - Plug the microphone (ECM) into columns 7 and 10 of the lower block, connect column 7 to column 7 of the upper block
   with a yellow wire, and column 10 to the lower − rail.
   Fig. 2 draws it as a two-pin part with no direction, but a real ECM has polarity.
@@ -245,12 +248,13 @@ measure: [vpp, freq, avg]
 
 CH2 (the node) is a 1 kHz sine wave of about 16.8 mVpp and CH1 (the collector) one of about 0.50 Vpp. The gain (output
 amplitude ÷ input amplitude) is about 30 (h<sub>FE</sub> = 100, collector current 4.3 mA; this is the LTspice value:
-g<sub>m</sub> × 233 Ω ≈ 38, times 0.78 for the division by the 160 Ω of C1 and r<sub>π</sub> (pi), r<sub>bb′</sub>). The output is
+g<sub>m</sub> × 233 Ω ≈ 38, times 0.78 for the division by the 160 Ω of C1 and r<sub>π</sub> (r-pi, the input
+resistance of the base of Q1, about 0.6 kΩ), r<sub>bb′</sub>). The output is
 nearly inverted: when CH1 is at a trough, CH2 is at a peak (they are about 13° off because of C1 and the input
 resistance).
 At 1 kHz the wavering of the LED is too fast to see, and it looks almost steadily lit.
-The swing of the collector is about 0.25 V (amplitude), the same order as the estimate for a hand clap in the table
-below (about 0.2 V).
+The swing of the collector is about 0.25 V (amplitude), and the LED current swings by about ±1 mA (= 0.25 V ÷ 233 Ω).
+To get this much swing from the microphone, you need a sound as loud as a hand clap right in front of it (table below).
 If you lower the amplitude of W1, the output shrinks in proportion.
 The center of the screen is the DC level cancelled by Offset, and Avg in Measurements shows the DC values, 2.10 V (CH1)
 and 200 mV (CH2).
@@ -278,7 +282,7 @@ Fig. 5 is the waveform you see with these settings.
 | --- | --- | --- |
 | MK1 | Electret condenser microphone | — |
 | R1 | Resistor (bias of the microphone) | 2.2 kΩ |
-| C1 | Electrolytic capacitor (coupling) | 1 µF |
+| C1 | Multilayer ceramic capacitor (coupling, no polarity) | 1 µF |
 | R2 | Resistor (base bias) | 100 kΩ |
 | Q1 | NPN transistor | 2SC1815 |
 | R3 | Resistor (LED current) | 220 Ω |
@@ -289,8 +293,13 @@ Fig. 5 is the waveform you see with these settings.
 
 ## Values to check
 
-The values in the table are calculated values. h<sub>FE</sub> = 100 is assumed (the h<sub>FE</sub> of a real 2SC1815 varies
-widely, so if the LED stays much too bright, make R2 larger, and if it is too dim, make it smaller).
+The values in the table are calculated values. h<sub>FE</sub> = 100 is assumed. Most 2SC1815 parts available today are
+rank Y (h<sub>FE</sub> 120 to 240) or rank GR (200 to 400). If R2 stays at 100 kΩ, the collector current increases, Q1
+comes close to saturation (1 V or less across C-E), and the LED stays bright and does not waver.
+First measure the DC voltage between the collector (column 13) and GND with a multimeter, and choose R2 so that it is
+around 2 V. A rough guide is R2 ≈ h<sub>FE</sub> × 1 kΩ (= 4.3 V ÷ (4.3 mA ÷ h<sub>FE</sub>); 200 kΩ for an h<sub>FE</sub> of 200, 330 kΩ for 330).
+With a large h<sub>FE</sub> the input resistance of Q1 (h<sub>FE</sub> × 26 mV / 4.3 mA) also rises, so the gain becomes a
+little larger than the 30 in the table.
 Measure DC voltages on the multimeter's DC voltage range, and view the AC on the oscilloscope as in Fig. 5 (Offset
 cancels the DC).
 
@@ -301,7 +310,7 @@ cancels the DC).
 | Collector-emitter voltage of Q1 (no sound) | about 2.1 V (= 5 − 2.0 − 4.3 mA × 220 Ω) | There is room to swing up and down with the signal |
 | Input node (CH2) with W1 at 1 kHz, 2 Vpp (in place of the microphone) | about 16.8 mVpp | About 1/119 because of the divider and the load of the input resistance of Q1 |
 | Collector of Q1 (CH1) at the same time | about 0.50 Vpp, nearly inverted (gain about 30) | Calculated value for h<sub>FE</sub> = 100 |
-| Voltage swing of the LED for a hand clap (approximate) | about 0.2 V (amplitude) | An estimate assuming a microphone sensitivity of −44 dBV/Pa (about 6.3 mV for a sound pressure of 1 Pa) |
+| Swing of the collector for a loud sound (sound pressure 1 Pa) (estimate) | about 0.05 V (RMS value) | Assumes a microphone sensitivity of −44 dBV/Pa (about 6.3 mV at 1 Pa). The output resistance of the microphone is as high as R1, 2.2 kΩ, so connecting the input resistance of Q1 (about 0.6 kΩ) lowers the signal to about 0.22 times: 6.3 mV × 0.22 × 38 ≈ 0.05 V. The LED current swings by 0.05 V ÷ 233 Ω ≈ 0.2 mA, which is hard to see. Clap or blow right in front of the microphone and the swing is many times larger and becomes visible |
 
 The bias current of the microphone (R1 = 2.2 kΩ) assumes a typical ECM value (about 0.3 mA).
 If you have the datasheet of the real part, choose R1 again from its value.

@@ -374,7 +374,7 @@ sheets:
       P3:
         type: device
         at: top
-        label: 基板 3 へ (電源・CLR)
+        label: 基板 3 (電源・CLR)
         pins: [+5V, GND, CLR]
       T13:
         type: device

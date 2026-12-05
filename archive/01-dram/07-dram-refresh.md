@@ -512,37 +512,37 @@ parts:
   CT:
     type: device
     at: top
-    label: 制御の基板 (図7)
+    label: 制御基板 (図7)
     pins: [WEn, RD1n, OEn, RD0n]
   CM:
     type: device
     at: top
-    label: 制御の基板 (図7)
+    label: 制御基板 (図7)
     pins: [M3, S3, M2]
   MT:
     type: device
     at: top
-    label: メモリの基板へ (1-6 の図5)
+    label: メモリの基板 (1-6 図5)
     pins: [S2]
   CB:
     type: device
     at: bottom
-    label: 制御の基板 (図7)
+    label: 制御基板 (図7)
     pins: [REF, STBn, ROW]
   MB:
     type: device
     at: bottom
-    label: メモリの基板へ (1-6 の図5)
+    label: メモリの基板 (1-6 図5)
     pins: [BL1, BL0]
   MB2:
     type: device
     at: bottom
-    label: メモリの基板へ (1-6 の図5)
+    label: メモリの基板 (1-6 図5)
     pins: [S0, S1]
   CB2:
     type: device
     at: bottom
-    label: 制御の基板 (図7)
+    label: 制御基板 (図7)
     pins: [REF, M0, M1]
   U8: dip8 @ e5 NE555
   R13: resistor a6 +t6 10k cap=below:1,0

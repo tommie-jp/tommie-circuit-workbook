@@ -63,7 +63,7 @@ parts:
   PV1:
     type: device
     at: top
-    label: 太陽電池パネル 5V
+    label: 太陽電池 5V
     pins: ["+", "-"]
   Rs: resistor c3 c7 10
   VR1: potentiometer e14(1) e15(W) e16(3) 1k

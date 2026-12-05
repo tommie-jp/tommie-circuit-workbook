@@ -6,7 +6,7 @@ title: Summing amplifier (mixer)
 tier: 50
 source: 自作
 board: BB
-ja: 31deb5a7797c0f33c4d5179ebf22785ab9c65dba
+ja: 1e9859dcb24e99238c9c5adb0d3f37b726b469ab
 ---
 
 # 4-5 Summing amplifier (mixer)
@@ -166,7 +166,7 @@ the output (column 10) (Fig. 3) and compare the waveform with one source stopped
 | Output peak with both | 0.3 V or less (depends on the phase relation of the two); about 0.215 V (calculated value) at the phase of Fig. 3 | The sum of two sine waves. 3 kHz is exactly 3 times 1 kHz, so the oscilloscope shows a wave that repeats at the period of 1 kHz |
 | Frequency components of the output (if viewed on a spectrum analyzer) | two lines, 1 kHz and 3 kHz | Mixing keeps the frequencies (adding the inputs adds the outputs, a property of linear circuits) |
 
-With R1 and R2 at other values you can set the volume balance of a mixer, for example "CH1 loud and CH2 quiet"
+With R1 and R2 at other values you can set the volume balance of a mixer, for example "V1 loud and V2 quiet"
 (the gains are set independently by Rf/R1 and Rf/R2).
 
 ## Verification with LTspice

@@ -6,7 +6,7 @@ title: Series, Parallel and Voltage Dividers
 tier: 50
 source: 自作
 board: BB
-ja: 30bafb433808575d3dc0b42151e353fb62611806
+ja: 006b81f55350ae4cb151b3dfe98ff6bd6a9e3f98
 ---
 
 # 1-2 Series, Parallel and Voltage Dividers
@@ -53,7 +53,7 @@ The 5 V splits in half between R1 and the parallel part (1 kΩ each).
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
 title: Fig. 2 One series resistor and two in parallel
-# Top rail = +5V, bottom rail = GND
+# Top red rail = +5V, blue rail = GND
 board: half
 parts:
   R1: resistor b5 b10 1k
@@ -74,7 +74,7 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/02-series-parallel.svg)
 
 The 5 V comes from V+ of the Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on.
-That is the "Analog Discovery 3 (Supplies)" box in Fig. 2: connect V+ to the top + rail and GND to the top − rail.
+It is the box at the top of Fig. 2: connect V+ to the top + rail and GND to the top − rail.
 The total current is about 2.5 mA, within the limits of the breadboard and of the AD3 supply (up to about 50 mA per rail).
 
 The top ends of `R2` and `R3` in Fig. 2 are both in column 10 (upper block), so they connect to the bottom end of

@@ -6,7 +6,7 @@ title: Measuring Voltage, Current and Resistance with a Multimeter — Using a V
 tier: 50
 source: 自作
 board: BB
-ja: f9ecb8049b571ade2a60368953f342f018db4bf0
+ja: a263ccd7ea9117885a77dc27ecc25e5c5ffa3e23
 ---
 
 # 0-1 Measuring Voltage, Current and Resistance with a Multimeter — Using a Voltage Divider
@@ -82,7 +82,7 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/breadboard/01-multimeter.svg)
 
 The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD below). Set V+ to 5 V in WaveForms and turn the output on.
-It is the power supply box in Fig. 2: connect V+ to the top + rail and GND to the top − rail.
+It is the box at the top of Fig. 2: connect V+ to the top + rail and GND to the top − rail.
 The current in this exercise is 0.25 mA, well within what the AD supply can deliver (up to about 50 mA per rail).
 
 On a breadboard, the five holes in a vertical column (a to e of the same column) are connected inside the breadboard
@@ -96,7 +96,8 @@ On a breadboard, the five holes in a vertical column (a to e of the same column)
 
 To measure current, first pull out the red-rail wire (`a5`) that is connected to the upper end of `R1` (`b5`).
 Touch the red lead, plugged into the multimeter's current (mA) jack, to the end of the pulled wire (the +5 V side) and the COM lead to `a5`,
-so that the multimeter becomes part of the circuit. Move the red lead to the mA jack, which is a different jack from the one used for voltage.
+so that the multimeter becomes part of the circuit. Move the red lead to the mA jack, which is a different jack from the one used for voltage, and move it back to the voltage jack when you have finished
+(if you measure a voltage with the lead still in the mA jack, the multimeter shorts the supply and its fuse blows).
 To measure resistance, disconnect the power, pull `R1` and `R2` out of the breadboard,
 and measure them one at a time on the multimeter's Ω range.
 

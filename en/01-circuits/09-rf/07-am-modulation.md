@@ -6,13 +6,13 @@ title: AM Modulation — Swinging a 555 Carrier with Audio
 tier: 50
 source: 自作
 board: BB
-ja: 4bcbc2e5721ef5e4db56b45ca617e9b2aa60f8d7
+ja: e3923d7dbc72d4eff702e5442321883019f57b6b
 ---
 
 # 9-7 AM Modulation — Swinging a 555 Carrier with Audio
 
 **AM (amplitude modulation)** moves **only the amplitude** of a carrier of fixed frequency up and down with the loudness of the audio.
-The H level of the 555 output is the supply voltage itself, so **mixing audio into the supply of the 555** makes the amplitude of the output swing with the audio. This gives an AM modulator whose working is easy to see.
+The H level of the 555 output is the supply voltage itself, so **mixing audio into the supply of the 555** makes the amplitude of the output swing with the audio, which gives an AM modulator.
 You make the AM waves that the radios of 9-2 to 9-5 received, listen to them on a radio and look at the waveforms on the oscilloscope.
 The voltage divider in the audio path and the sidebands seen on a spectrum analyzer are split off into 9-29.
 
@@ -79,25 +79,22 @@ style:
 - **Carrier**: a 555 astable with R1 (1 kΩ), R2 (10 kΩ) and C1 (100 pF).
   f = 1.44/((R1+2R2)C) = 1.44/((1k+20k)×100p) **≈ 686 kHz**, inside the
   Japanese AM broadcast band (531 kHz to 1602 kHz)
-- **Modulation**: V1 (W1 of the AD3, 1 kHz sine wave) is mixed into the supply pin of the 555 (PIN 8) through Rmod (220 Ω) and Cmod (1 µF)
+- **Modulation**: at the supply pin of the 555 (PIN 8), Rmod (220 Ω) feeds the DC and Cmod (1 µF) mixes in the audio of V1 (W1 of the AD3).
+  The **modulation depth** is set by the amplitude of the audio ÷ the DC voltage at PIN 8 (about 4.4 V, item below). Too deep and the waveform is squashed and distorted
 - **Why the CMOS version (TLC555)**: the NE555 (bipolar) works down to about 4.5 V, the TLC555 down to 2 V
   (the value for the 0–70 °C part TLC555C. The −40 to 85 °C part, whose number ends in I, needs 3 V).
   When the modulation is deep and the supply voltage drops for a moment, the oscillation is less likely to stop
-- Rmod feeds the DC. Cmod is a coupling capacitor that passes only the AC part of the audio to PIN 8. The **modulation depth** is set by the amplitude of the audio ÷ the DC voltage
-  at PIN 8 (about 4.4 V, item below). Too deep and the waveform is squashed and distorted
-- **Audio source (V1)**: W1 of the AD3, taken from the BNC adapter with the adapter's W1 jumper at **50 Ω**, set to a **1 kHz sine wave,
-  amplitude 0.5 V** (the value WaveForms displays). 1 kHz is inside the audio bandwidth an AM radio passes (up to a few kHz). The swing that reaches PIN 8 is **0.70 times** V1 (0.5 V → about 0.35 V). The calculation of the divider made by the 50 Ω of W1, Cmod and Rmod, and the conditions for using
+- **Audio source (V1)**: W1 of the AD3, taken from the BNC adapter with the W1 jumper at **50 Ω**, set to a **1 kHz sine wave,
+  amplitude 0.5 V** (the value WaveForms displays). The swing that reaches PIN 8 is **0.70 times** V1 (0.5 V → about 0.35 V). The calculation of the divider made by the 50 Ω of W1, Cmod and Rmod, and the conditions for using
   a smartphone or a microphone amplifier as the audio source, are in 9-29
-- **DC drop across Rmod** (estimate of the DC at PIN 8): three currents flow into PIN 8.
+- **DC drop across Rmod** (estimate of the DC at PIN 8): three currents flow through Rmod.
   (1) While PIN 7 is L (about 48 % of the period), current flows through R1 to GND.
-  The L voltage of PIN 7 is small, 0.06 V at 10 mA (typ, 5 V), so
-  (4.5 V − 0.05 V)/1 kΩ ≈ **4.4 mA** flows for 48 % of the time (2.1 mA on average).
+  The L voltage of PIN 7 is almost 0 V (0.06 V at 10 mA), so this is (4.5 V − 0.05 V)/1 kΩ ≈ **4.4 mA**, or 2.1 mA on average.
   (2) While PIN 7 is open, current charges C1 through R1 and R2, about 0.1 mA on average.
   (3) The supply current of the IC itself, typ 180 µA at 5 V (max 350 µA).
-  The total is **about 2.4 mA** on average (about 4.7 mA at the peaks of the pulses). Rmod (220 Ω) drops 0.53 V, so
-  **the DC at PIN 8 is about 4.5 V** (a rough guide).
+  The total is **about 2.4 mA** on average (about 4.7 mA at the peaks of the pulses). Rmod (220 Ω) drops 0.53 V, which leaves about 4.5 V.
   Charging and discharging the capacitance inside the IC (C<sub>PD</sub> = 115 pF, about 0.35 mA) drops about 0.08 V more, so
-  the figures and tables are drawn with **4.4 V**. This is the height of the carrier's H and the denominator of the modulation depth. Once it is built, measure PIN 8 with a multimeter on DC
+  the figures and tables are drawn with **4.4 V**. This is the height of the carrier's H. Once it is built, measure PIN 8 with a multimeter on DC
 - **ANT is a wire loop** (weak coupling through Cant). The carrier is a square wave, so the sound heard on the radio is distorted
 
 ### Verification with LTspice
@@ -106,9 +103,9 @@ The audio path (V1 → Cmod → PIN 8) was checked with an AC analysis of `sim/0
 The swing at PIN 8 is 0.351 V (0.335 V with the current drawn by the 555 included), which agrees with the 0.35 V in the text.
 
 For the carrier 555, the ideal TLC555 model of LTspice did not finish,
-so the same equations were solved in python (L of PIN 7 = 6 Ω, R1, R2 and C1 as in the text). t<sub>H</sub> = 0.76 µs, t<sub>L</sub> = 0.70 µs (the text has the ideal 0.69 µs),
+so the same equations were solved in python (L of PIN 7 = 6 Ω). t<sub>H</sub> = 0.76 µs, t<sub>L</sub> = 0.70 µs (the text has the ideal 0.69 µs),
 frequency 682.5 kHz (the formula in the text gives 686 kHz), duty 52.0 %. **Changing the supply voltage (4.05 to 5 V) leaves the frequency and duty the same**. Only the amplitude is proportional to the supply.
-The swing at ANT is 0.87 times (+1.84 / −1.99 V), which agrees with the text. Verdict: agrees (the text is not changed).
+The swing at ANT is 0.87 times (+1.84 / −1.99 V). All of these agree with the text.
 The DC at PIN 8 (about 4.4 to 4.5 V) and reception on a radio are out of scope.
 
 ## Wiring diagram
@@ -167,7 +164,7 @@ wires:
 
 | Symbol | Part | Value |
 | --- | --- | --- |
-| U555 | CMOS timer IC | TLC555 (TLC555CP in DIP-8. The bipolar NE555 works only down to 4.5 V, so it cannot be used) |
+| U555 | CMOS timer IC | TLC555 (TLC555CP in DIP-8. The NE555 cannot be used) |
 | R1 | resistor | 1 kΩ |
 | R2 | resistor | 10 kΩ |
 | C1 | ceramic capacitor (time constant) | 100 pF |
@@ -175,7 +172,7 @@ wires:
 | Cmod | ceramic capacitor (audio coupling) | 1 µF |
 | Cant | ceramic capacitor (antenna coupling) | 100 pF |
 | — | wire loop | a short wire (do not lengthen it) |
-| — | instruments | AD3 + BNC adapter (W1 jumper at 50 Ω) and two 10:1 probes. W1 = V1 (1 kHz sine wave, amplitude 0.5 V), V+ = power supply |
+| — | instruments | AD3 + BNC adapter (W1 jumper at 50 Ω) and two 10:1 probes |
 | — | power supply | 5 V (V+ of the AD3 Supplies; it draws about 2.4 mA) |
 
 ## Instrument settings
@@ -185,8 +182,8 @@ Use the AD3 Scope through the BNC adapter with 10:1 probes (set the probe factor
 | Item | Setting |
 | --- | --- |
 | Supplies | V+ = 5 V, output ON |
-| Wavegen W1 (BNC adapter, jumper at 50 Ω) | Sine 1 kHz, amplitude 0.5 V, Offset 0 V. To look at the unmodulated carrier, leave the wire connected and set the amplitude to 0 V |
-| Probes | both 10:1. The three points to measure are below. Move the probes for each figure |
+| Wavegen W1 (BNC adapter, jumper at 50 Ω) | Sine 1 kHz, amplitude 0.5 V, Offset 0 V. To look at the unmodulated carrier, set the amplitude to 0 V |
+| Probes | two. The three points to measure are below. Move the probes for each figure |
 | PIN 3 (carrier) | free hole in column 22 (j22). DC coupling |
 | ANT (far side of Cant) | free hole in column 27 (j27. Move the wire loop to j28 with a wire from g27 to g28). DC coupling |
 | PIN 8 (555 supply) | free hole in column 16 (j16). AC coupling (the CH2 jumper on the BNC adapter), to see only the swing from the audio |
@@ -254,27 +251,27 @@ notes:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/07-am-modulation-2.svg)
 
-- The red circles mark the probes and the GND clip (bottom − rail). The figure shows PIN 3 (CH1) and ANT (CH2) being viewed (Fig. 4)
+- The red circles mark the probes and the GND clip (bottom − rail)
 - Move the wire loop to j28 and put CH2 on the freed j27 (do not let the wires touch)
 - To view the modulation envelope, move CH2 to j16 (PIN 8)
 
 ## Values to check
 
-Calculated values. VCC = 5 V (V+ of the AD3), and V1 is W1 of the AD3 (50 Ω output via the BNC adapter). The DC at PIN 8 is about 4.4 V because of the drop across Rmod (item under the schematic).
+Calculated values, with VCC = 5 V, a W1 output of 50 Ω and about 4.4 V DC at PIN 8.
 
 | What to check | Expected value |
 | --- | --- |
-| Carrier frequency (unmodulated) | f ≈ 686 kHz (calculated value). On the real circuit the stray capacitance of the breadboard added to C1 (a few pF) and the delay inside the 555 can make it 10 to 20 % lower (an estimate). Search 550–700 kHz on the radio |
+| Carrier frequency (unmodulated) | f ≈ 686 kHz. On the real circuit the stray capacitance of the breadboard added to C1 (a few pF) and the delay inside the 555 can make it 10 to 20 % lower (an estimate). Search 550–700 kHz on the radio |
 | Set V1 to a 1 kHz sine wave, amplitude 0.5 V | a 1 kHz tone is heard from a nearby AM radio (tuned near 686 kHz) |
-| Set the amplitude of V1 to 2 V | modulation depth about 32 % (swing at PIN 8 about 1.4 V ÷ 4.4 V, calculated value). The sound is 4 times that at 0.5 V (+12 dB), and the distortion is not yet noticeable |
-| Raise the amplitude of V1 above 3.4 V | the trough at PIN 8 (4.4 V − 2.4 V) falls below the lowest operating voltage of the TLC555 (2 V), the oscillation breaks off at every trough and the sound is badly distorted (a rough guide to too deep a modulation: modulation depth about 55 % or more, calculated value). With the W1 jumper at 0 Ω it starts at 3.0 V (V1 then supplies about 11 mA. The Wavegen of the Analog Discovery 3 can supply up to 30 mA) |
-| Set the amplitude of V1 to 0 V | only the unmodulated carrier remains and the 1 kHz tone disappears. While the radio receives the carrier, the hiss heard between stations gets weaker and the radio goes quiet (the same as a broadcast with no sound on it) |
+| Set the amplitude of V1 to 2 V | modulation depth about 32 % (swing at PIN 8 about 1.4 V ÷ 4.4 V). The sound is 4 times that at 0.5 V (+12 dB), and the distortion is not yet noticeable |
+| Raise the amplitude of V1 above 3.4 V | the trough at PIN 8 (4.4 V − 2.4 V) falls below the lowest operating voltage of the TLC555 (2 V), the oscillation breaks off at every trough and the sound is badly distorted (modulation depth about 55 % or more). With the W1 jumper at 0 Ω it starts at 3.0 V (V1 then supplies about 11 mA. The Wavegen of the Analog Discovery 3 can supply up to 30 mA) |
+| Set the amplitude of V1 to 0 V | the 1 kHz tone disappears. The radio still receives the unmodulated carrier, so the hiss heard between stations is also weak and the radio goes quiet |
 
 ### Viewing on the oscilloscope
 
 Calculated values. t<sub>H</sub> = 0.693(R1+R2)C ≈ 0.76 µs, t<sub>L</sub> = 0.693·R2·C ≈ 0.69 µs.
-The figures are the calculated "expected screens". First set the amplitude of V1 to 0 V and look at the carrier and ANT
-(do not disconnect the W1 wire. Without it the whole pulsation of about 4.4 mA through R1 drops across Rmod, and PIN 8 swings by about 1 V at the carrier period).
+The figures are calculated too. First set the amplitude of V1 to 0 V and look at the carrier and ANT
+(do not disconnect the W1 wire. Without it the pulsation of about 4.4 mA through R1 drops across Rmod, and PIN 8 swings by about 1 V).
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
@@ -289,9 +286,9 @@ measure: [vpp, vmax, vmin, freq, duty]
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/07-am-modulation-1.svg)
 
 - PIN 3 (CH1) is a 0 to 4.4 V square wave. H is the voltage at PIN 8
-- ANT (CH2) has its DC cut by Cant and **swings about 0 V** (+1.84 to −1.99 V). The average becomes 0 V,
-  so with a duty of 52 % the H side is the lower one. The amplitude is 0.87 times that of PIN 3 (4.4 → 3.83 Vpp),
-  from the divider of Cant (100 pF) and the capacitance of the probe (about 15 pF): 100/(100+15) ≈ 0.87
+- ANT (CH2) has its DC cut by Cant and **swings about 0 V**. The average becomes 0 V,
+  so with a duty of 52 % the H side is the lower one. The divider of Cant (100 pF) and the capacitance of the probe (about 15 pF)
+  makes the amplitude 100/(100+15) ≈ 0.87 times that of PIN 3 (4.4 → 3.83 Vpp)
 
 Next set V1 to 1 kHz, 0.5 V and look at the modulated PIN 3. At 200 µs/div the carrier cannot be seen one wave at a time,
 and **the envelope formed by the tops of H** looks like a band swinging at 1 kHz (this screen cannot be drawn with the scope figure, so check it with the values in the table below).
@@ -309,13 +306,12 @@ measure: [vmax, freq, period]
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/07-am-modulation-2.svg)
 
-- CH2 in the figure is the capture at the trough, taken after the wave at the peak was kept as a Reference. One probe, on PIN 3
-- **Only the heights (4.75 V and 4.05 V) differ. The period is the same 1.458 µs**. When the supply swings,
-  the frequency does not move and only the amplitude does. This is AM
+- In the figure, CH1 is the peak kept as a Reference, and CH2 is the trough captured afterwards
+- **Only the heights (4.75 V and 4.05 V) differ. The period is the same 1.458 µs**. The frequency does not move and only the amplitude does. This is AM
 
 | What to check | Expected value |
 | --- | --- |
-| Unmodulated PIN 3 (CH1, 0.5 µs/div) | square wave. Period ≈ 1.46 µs (686 kHz), H ≈ 4.4 V (the voltage at PIN 8. Lower than 5 V by the drop across Rmod), duty ≈ 52 % |
+| Unmodulated PIN 3 (CH1, 0.5 µs/div) | square wave. Period ≈ 1.46 µs (686 kHz), H ≈ 4.4 V, duty ≈ 52 % |
 | Unmodulated ANT (CH2) | square wave centered on 0 V, +1.84 to −1.99 V (3.83 Vpp, Fig. 4) |
 | PIN 8 (CH2) with V1 at 1 kHz, 0.5 V | 1 kHz sine wave, amplitude about 0.35 V (0.5 V × 0.70). A fine 686 kHz ripple of about 0.2 V rides on it (9-29) |
 | PIN 3 at that time (CH1, 200 µs/div) | the tops of H of the square wave swing between about 4.05 and 4.75 V at 1 kHz (the envelope). L stays at 0 V. Modulation depth m = (4.75 − 4.05)/(4.75 + 4.05) ≈ 8 % |

@@ -6,7 +6,7 @@ title: Emitter Follower
 tier: 50
 source: 自作
 board: BB
-ja: 58e24485536b60b415419af820b6c9305644cb5f
+ja: 13c68a1416f907e48a63963e8ed2281b1eacc41c
 ---
 
 # 2-2 Emitter Follower

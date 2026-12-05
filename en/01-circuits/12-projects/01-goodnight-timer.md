@@ -6,7 +6,7 @@ title: Goodnight Timer — 555 Monostable + MOSFET
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: 669a7fe6873eae21939c8f875db00816081cf129
+ja: 6d94e1b35ca3cb0163616cfe1ccc64b5fb719168
 ---
 
 # 12-1 Goodnight Timer — 555 Monostable + MOSFET

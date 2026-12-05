@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: cc21aecd7e0c0506d2a348f9c23ab97511858cff
+ja: 1b841603d8c824870e4edcd1087f5fdea3c3f4d8
 ---
 
 # 3-1 Astable Multivibrator, LEDs Blinking Alternately
@@ -16,7 +16,7 @@ This is the most classic oscillator circuit, made of just two transistors and tw
 **Oscillation** means that a circuit repeats a change in voltage on its own, without a signal fed in from outside.
 This circuit cannot rest in either of its two states, "Q1 on and Q2 off" and the reverse, and keeps going back and forth,
 so it is called "astable". Two LEDs blink alternately. This is the opening exercise of Chapter 3: combining
-the transistor switch (2-1) with the charging and discharging of a capacitor (1-3) gives an oscillator.
+the transistor switch (2-1) with the charging and discharging of a capacitor (1-3) gives an oscillator circuit.
 
 ## Schematic
 

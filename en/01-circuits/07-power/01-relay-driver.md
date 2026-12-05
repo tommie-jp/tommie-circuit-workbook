@@ -6,7 +6,7 @@ title: Relay driver — transistor and flyback diode
 tier: 50
 source: 自作
 board: BB
-ja: 42b7b2929b021682907fe595473bd9551cd4d8ea
+ja: 9d7fd174a3d4bd324478fe327e147117d1c8dca7
 ---
 
 # 7-1 Relay driver — transistor and flyback diode

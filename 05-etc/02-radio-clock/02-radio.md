@@ -152,7 +152,7 @@ parts:
   VC1:
     type: device
     at: top
-    label: バリコン 365pF
+    label: バリコン
     pins: [B, A]
   OUT:
     type: device

@@ -6,7 +6,7 @@ title: Lighting an LED — a resistor sets the current
 tier: 50
 source: 自作
 board: BB
-ja: 2e3421604541f499c42075dc7f0d293f0b984549
+ja: ecae1b6dfab52c97f6010e69fdf3228c70edeb92
 ---
 
 # 1-1 Lighting an LED — a resistor sets the current
@@ -61,7 +61,7 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/01-led.svg)
 
-The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on. The power supply box in Fig. 2 is the AD3. Connect V+ to the top + rail and GND to the top − rail. The total current is about 9 mA, within the limits of the breadboard and of the AD3 supply (up to about 50 mA per rail).
+The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on. It is the box at the top of Fig. 2. Connect V+ to the top + rail and GND to the top − rail. The total current is about 9 mA, within the limits of the breadboard and of the AD3 supply (up to about 50 mA per rail).
 
 - Holes a–e in the same column are connected inside (0-2). The right pin of the resistor (column 10) and the
   anode of the LED are joined in column 10

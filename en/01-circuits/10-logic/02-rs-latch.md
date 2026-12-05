@@ -6,7 +6,7 @@ title: RS Latch (NAND)
 tier: 50
 source: 自作
 board: BB
-ja: 9aae02e38aac867f0db9c4e5770b7f52e04d0407
+ja: 817cf9cc121b6f1cb40fc7c7241d251e08ebcbff
 ---
 
 # 10-2 RS Latch (NAND)

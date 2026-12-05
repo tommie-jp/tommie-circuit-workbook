@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: a272911b656273909f43d75be35e5af2b4cb0646
+ja: e011317843fbc1a3345af01f55ba3ce8e07f1494
 ---
 
 # 7-2 PWM control of a DC motor (MOSFET)
@@ -185,23 +185,30 @@ Fig. 3 shows the ideal shape. CH2 moves opposite to PWM. While Q1 is ON, the dra
 OFF, the drain returns to 5 V. The 0.2 V during ON is an estimate, the product of the 4.5 Ω ON resistance of the
 2N7000 and a running motor current of tens of mA (a rough guide). It is not measured (at the stall current of 0.16 A
 it would be about 0.7 V). At the moment of turn-off, D1 passes the back EMF of the motor, so the drain rises for an
-instant to about 0.8 V above 5 V. When you change the duty cycle to 25 % or 75 %, the ON width of CH1 and the average
+instant to about 0.8 V above 5 V.
+The 5 V during OFF is the shape with the shaft stopped. A turning motor is also a generator, so during the part of OFF after
+the winding current has run out, the drain looks lower than 5 V by the voltage the motor generates (proportional to its speed).
+When you change the duty cycle to 25 % or 75 %, the ON width of CH1 and the average
 voltage in the table below (5 V × duty cycle) change in proportion.
 
 ## Values to check
 
 The values in the table are calculated values. The average PWM voltage is 5 V × duty cycle, and it is applied to the
 motor and R3 together. The speed of the motor is set roughly by this average voltage.
+However, this is the value when the winding current keeps flowing through D1 for the whole of OFF. With a small, lightly
+loaded motor at 1 kHz, the current runs out partway through OFF, and the voltage the motor generates appears across it for
+the rest of the time. The multimeter then reads higher than the table, and the motor turns faster than the duty cycle
+suggests (measure the real circuit to see how far off it is).
 Measure the average voltage across the motor and R3 on the multimeter's DC voltage range (the multimeter smooths fast
 changes and shows the average).
 View the PWM waveform on the oscilloscope of the Analog Discovery (1+ on PWM, 2+ on the drain of Q1, 1− and 2− on GND) (Fig. 3).
 
 | Duty cycle | Average voltage across the motor and R3 | How it turns |
 | --- | --- | --- |
-| 25% | 1.25 V | Turns slowly (the RF-300CA starts turning at 0.7 V) |
-| 50% | 2.5 V | About half speed |
-| 75% | 3.75 V | Turns fast |
-| 100% (ON all the time) | 5.0 V | Full speed (the same as a direct connection, not PWM) |
+| 25 % | 1.25 V | Turns slowly (the RF-300CA starts turning at 0.7 V) |
+| 50 % | 2.5 V | About half speed |
+| 75 % | 3.75 V | Turns fast |
+| 100 % (ON all the time) | 5.0 V | Full speed (the same as a direct connection, not PWM) |
 
 | Measure | Expected value | What it tells you |
 | --- | --- | --- |

@@ -91,12 +91,12 @@ parts:
   PSU:
     type: device
     at: top
-    label: 電源 5V (別電源)
+    label: 別電源 5V
     pins: ["+", "-"]
   MTR:
     type: device
     at: top
-    label: 3 相モータ (中点あり)
+    label: 3 相モータ
     pins: [W, V, U, COM]
   ADS:
     type: device
