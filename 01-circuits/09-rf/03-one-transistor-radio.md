@@ -88,16 +88,16 @@ wires:
 title: 図2 ブレッドボードに組む
 board: half
 parts:
+  VC1:
+    type: device
+    at: top
+    label: ポリバリコン 260pF
+    pins: [E, A]
   ANT:
     type: device
     at: top
     label: アンテナ
     pins: ["1"]
-  VC1:
-    type: device
-    at: top
-    label: ポリバリコン 260pF
-    pins: [A, E]
   AD:
     type: device
     at: bottom
@@ -108,7 +108,8 @@ parts:
     at: bottom
     label: クリスタルイヤホン
     pins: [A, B]
-  L1: inductor/axial b12 b16 250u
+  L1a: inductor/axial b12 b8 220u
+  L1b: inductor/axial e8 i8 33u cap=left
   C1: capacitor/ceramic d12 d18 22p
   RS: resistor e12 i12 100k cap=left
   Rb: resistor b18 b22 220k
@@ -118,9 +119,10 @@ parts:
   C3: capacitor/ceramic f24 f28 0.001u
   R3: resistor i24 i28 100k
 wires:
-  - ANT.1 -- c12 yellow
+  - VC1.E -- -t10 black
   - VC1.A -- a12 yellow
-  - VC1.E -- -t14 black
+  - ANT.1 -- a14 yellow
+  - c12 -- c14 yellow
   - AD.W1 -- j12 orange
   - AD.2+ -- j19 blue
   - AD.1+ -- j22 blue
@@ -129,7 +131,7 @@ wires:
   - AD.2- -- -b16 black
   - AD.GND -- -b18 black
   - +t30 -- +b30 red
-  - a16 -- -t16 black
+  - j8 -- -b8 black
   - e18 -- f18 orange
   - f19 -- e19 blue
   - a19 -- a22 blue
@@ -145,17 +147,18 @@ wires:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/03-one-transistor-radio.svg)
 
 - AD3 の V+ (Supplies の 5 V) を下の赤レール (14 列)、GND を下の青レール (18 列) へ入れる。
-  30 列で上下の + レールどうし、− レールどうしを渡している
-- 12 列にアンテナ・VC1・L1・C1 をまとめる。L1 の右リード (16 列) は上の − レールへ
-- Q1 は下のブロックの h 行に、隣り合う 3 列 (18 列 B・19 列 C・20 列 E) へ挿す。
+  30 列で上下の + どうし、− どうしを渡している
+- 12 列に VC1・L1a・C1 をまとめる。アンテナは `a14` に入れ、c 行の黄色の短い線で 12 列へ
+- L1 は、9-2 と同じく L1a (220 µH) と L1b (33 µH) の直列。L1a は b 行の 12 列から左の 8 列へ。
+  L1b は 8 列で溝をまたいで縦に挿し (`e8` と `i8`)、`j8` から下の − レールへ
+- Q1 は下のブロックの h 行の 18〜20 列 (B・C・E) に挿す。
   2SC1815 は、平らな面を上のブロック側へ向けて挿すと左から B・C・E になる。エミッタ (20 列) は下の − レールへ
-- ベース (18 列) は e–f の短い線で上のブロックの 18 列へ出し、C1 と Rb の左リードをそこに挿す。
-  コレクタ (19 列) も e–f の線で上の 19 列へ出し、a 行の青い線で 22 列へ渡す。
-  22 列に Rb の右リード・Rc・D1 が集まる
+- ベース (18 列) は e–f の短い線で上の 18 列へ出し、C1 と Rb の左リードをそこに挿す。
+  コレクタ (19 列) も e–f の線で上の 19 列へ出し、a 行の青い線で 22 列へ渡す
 - Rc の右リード (26 列) は上の + レールへ。D1 は 22 列で溝をまたぎ、アノードが上 (コレクタ)、
-  カソードが下 (検波出力)。下の 22 列は g 行の緑の短い線で 24 列へ渡し、24 列に C3 (f 行)・R3 (i 行) の左リードと EAR の A 端子 (`j24`) を挿す。
+  カソードが下 (検波出力)。下の 22 列は g 行の緑の短い線で 24 列へ渡し、24 列に C3・R3 の左リードと EAR の A 端子 (`j24`) を挿す。
   C3・R3 の右リード (28 列) は `j28` から、EAR の B 端子はじかに、下の − レールへ
-- 放送の電波の代わりに、AD3 の W1 を RS (100 kΩ) 経由で同調回路の 12 列へ入れて試験する。このときは ANT の線を外す。
+- 試験では、放送の代わりに AD3 の W1 を RS (100 kΩ) 経由で 12 列へ入れ、ANT の線を外す。
   RS が大きいのは、出力抵抗がほぼ 0 Ω の W1 で同調回路の Q を落とさないため。
   RS は溝をまたいで縦に挿し (`e12` と `i12`)、W1 は `j12` へ入れる
 - 1+ は検波出力 (`j22`)、2+ は Q1 のコレクタ (`j19`)、1−・2− は下の − レール (15・16 列) へ入れる
@@ -187,21 +190,21 @@ cursors: [250us, 750us]
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/03-one-transistor-radio.svg)
 
-- 図3 は LTspice の計算 (仮定は下の「LTspice での確かめ」) をもとにした画面。実測ではない
+- 図3 は下の「LTspice での確かめ」の計算をもとにした画面で、実測ではない
 - CH2 (コレクタ) は直流 約 2.46 V に 1 MHz の搬送波が乗り、振幅は 1 kHz で太り細りして最大 約 0.83 V<sub>p</sub>。
   このとき同調回路は約 0.14 V<sub>p</sub>、ベースは約 13 mV<sub>p</sub> で、実効の利得は約 66 倍。
   上の 98 倍より小さいのは、Rc に D1・C3・R3・イヤホンの負荷が付くため
 - CH1 は平均 約 2.8 V、1 kHz の振れ 約 0.49 Vpp (2.55〜3.04 V)
 - **同調を確かめる**: W1 の Modulation を切って周波数を上下へ動かし、CH2 の振幅が山の 0.71 倍になる 2 点を読む
   (値は「見るべき値」)。試験では RS も負荷になるので、受信のときより山がゆるい
-- L1 と VC1 は 9-2 と同じ。この 2 つだけを回路から外して LiteVNA64 で見る手順と画面は、
-  01-circuits/09-rf/02-crystal-radio.md (9-2) の「同調回路だけを VNA で見る」のとおり
+- L1 と VC1 だけを回路から外して LiteVNA64 で見る手順と画面は、
+  01-circuits/09-rf/02-crystal-radio.md (9-2) の「同調回路だけを VNA で見る」
 
 ## 部品
 
 | 記号 | 部品 | 値 |
 | --- | --- | --- |
-| L1 | インダクタ (アキシャル) | 250 µH (220 µH と 33 µH の直列。9-2 の部品の節) |
+| L1 (図2 の L1a・L1b) | インダクタ (アキシャル) 2 本 | 250 µH (L1a 220 µH と L1b 33 µH の直列。9-2) |
 | VC1 | ポリバリコン | 20〜260 pF |
 | C1 | セラミックコンデンサ | 22 pF |
 | Rb | 抵抗 | 220 kΩ |
@@ -211,7 +214,7 @@ cursors: [250us, 750us]
 | C3 | セラミックコンデンサ | 1 nF |
 | R3 | 抵抗 | 100 kΩ |
 | EAR | クリスタルイヤホン | 容量 約 15 nF |
-| RS | 抵抗 (試験用。W1 から同調回路へ入れる) | 100 kΩ |
+| RS | 抵抗 (試験用) | 100 kΩ |
 | — | 電源・試験用の信号源・オシロ | Analog Discovery 3 (V+ = 5 V、W1、Scope の 1・2) |
 
 ## 見るべき値

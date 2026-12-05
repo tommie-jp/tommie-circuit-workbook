@@ -6,7 +6,7 @@ title: Emitter Follower
 tier: 50
 source: 自作
 board: BB
-ja: 13c68a1416f907e48a63963e8ed2281b1eacc41c
+ja: 4fff1ecd88ee2cb70fe857e43acb4a9e59cf2f0e
 ---
 
 # 2-2 Emitter Follower
@@ -16,7 +16,7 @@ unchanged (a gain of about 1) and increases only the current it can deliver.** I
 and use the oscilloscope to confirm that a wave of almost the same size appears at the output.
 
 It is used when a signal source that cannot supply much current has to drive a load with a low resistance.
-The quantity that acts like a resistance to AC is called impedance (unit Ω). In these terms, the circuit works as a "bridge"
+Calling the quantity that acts like a resistance to AC impedance (unit Ω), the circuit is a "bridge"
 between a high-impedance signal source and a low-impedance load.
 
 ## Schematic
@@ -60,16 +60,16 @@ style:
 The `+5V` in Fig. 1 is the supply output V+ of the Analog Discovery. `R1` (22 kΩ) and `R2` (10 kΩ) divide the voltage to bias the base, and `RE` (1 kΩ) sets the emitter potential.
 `CIN` and `COUT` are coupling capacitors that block DC and pass only the signal.
 
-- Open-circuit voltage of the divider (the voltage at the divider point with the base disconnected): 5 V × 10k/(22k+10k) ≈ **1.56 V**.
-  The resistance when the divider is replaced by one source and one resistor (the equivalent internal resistance) is 22 kΩ in parallel with 10 kΩ, ≈ 6.9 kΩ
+- Open-circuit voltage of the divider (with the base disconnected): 5 V × 10k/(22k+10k) ≈ **1.56 V**.
+  The resistance when the divider is replaced by a source and one resistor (the equivalent internal resistance) is 22 kΩ ∥ 10 kΩ ≈ 6.9 kΩ
 - The base current (about 5.5 µA, assuming hFE = 150) flowing through 6.9 kΩ lowers the voltage, so the actual Vb ≈ **1.52 V**
 - Emitter voltage: Ve = Vb − 0.7 ≈ **0.83 V**, Ie = Ve / RE ≈ **0.83 mA**
 - Vce = 5 − 0.83 = **about 4.2 V**. The transistor is not saturated; it is in the range where the collector current follows the base current in proportion (the active region).
   The collector is tied directly to the supply, so the dissipation in the transistor is Vce×Ic ≈ 3.4 mW
 - Voltage gain: Av = (RE ∥ RL) / (RE ∥ RL + re). re is a value that corresponds to a small resistance inside the emitter,
-  estimated as re = 26 mV / Ie (26 mV is the thermal voltage V<sub>T</sub> at room temperature). re ≈ 26 mV / 0.83 mA ≈ 31.3 Ω.
+  re = 26 mV / Ie ≈ 26 mV / 0.83 mA ≈ 31.3 Ω (26 mV is the thermal voltage V<sub>T</sub> at room temperature).
   For AC, `RL` is also connected to the emitter through `COUT`, so RE ∥ RL = 1 kΩ ∥ 1 kΩ = 500 Ω.
-  Av ≈ 500 / 531.3 ≈ **0.94 times** (only slightly below 1, and not inverted)
+  Av ≈ 500 / 531.3 ≈ **0.94 times** (not inverted)
 
 ## Wiring diagram
 
@@ -105,18 +105,15 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
 
-As in Fig. 2, all the parts are plugged into the upper half. `Q1` faces the same way as in 2-1 (flat face toward the back), with its pins spread one column apart. The 5 V goes from the supply output V+ (red) of the Analog Discovery to the top + rail
-(set V+ to 5 V in the WaveForms Supplies and turn the output on). This circuit draws only about 1 mA, so V+ is enough.
+All the parts are plugged into the upper half. `Q1` faces the same way as in 2-1 (flat face toward the back), with its pins spread one column apart. For the 5 V, set V+ to 5 V in the WaveForms Supplies
+and bring it to the top + rail with a red wire. This circuit draws only about 1 mA, so V+ is enough.
 
 - **Base (column 10)**: the right end of `R1`, the top end of `R2`, the + side of `CIN` and B of `Q1` are all in the same column,
   so no wire is needed. The left end of `R1` (column 5) goes to +5 V with a red wire
 - **Collector (column 12)**: a red wire goes straight to the +5 V rail
-- **Emitter (column 14)**: `RE` and the + side of `COUT` are in the same column. `R2`, `RE` and `RL` are plugged
-  vertically down to the − rail
-- **Input (column 4)**: the − side of `CIN`. Plug W1 (yellow) of the Analog Discovery into `a4`, and
-  2+ (blue) of CH2 into `b4` just below it
-- **Output (column 18)**: the − side of `COUT` and `RL`. Plug 1+ (orange) of CH1 into the
-  free hole `c18`
+- **Emitter (column 14)**: `RE` and the + side of `COUT` are in the same column
+- **Input (column 4)**: the − side of `CIN`. Plug W1 (yellow) into `a4` and 2+ (blue) of CH2 into `b4`
+- **Output (column 18)**: the − side of `COUT` and `RL`. Plug 1+ (orange) of CH1 into `c18`
 - Connect GND, 2− and 1− (black) of the AD to the top − rail
 
 ## Viewing on the oscilloscope
@@ -135,15 +132,14 @@ measure: [vpp, freq, phase]
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/02-emitter-follower.svg)
 
-CH1 in Fig. 3 is about 0.94 times CH2 (0.47 Vpp), and the peaks and troughs of the two traces almost coincide. You can see at a glance that the signal is not inverted
-and that the voltage comes out almost unchanged. The cutoff frequency of the coupling capacitor (10 µF) and 1 kΩ
+CH1 in Fig. 3 is about 0.94 times CH2 (0.47 Vpp), and the peaks and troughs of the two traces almost coincide. The cutoff frequency of the coupling capacitor (10 µF) and 1 kΩ
 is about 16 Hz, so at 1 kHz the phase shift is only about 1°, which cannot be seen on the screen. If you raise the input to 1 Vpp, only the bottom of the output is flattened. When the output goes down, the current in Q1 falls; once it reaches 0, only `RE` and `RL` remain, and the output cannot go below −Ie × (RE ∥ RL) ≈ −0.83 mA × 500 Ω ≈ −0.42 V (calculated).
 
 ## Viewing the frequency response with a VNA
 
 In place of W1, CH1 and CH2 of the AD, connect a VNA (vector network analyzer; this book's standard is the LiteVNA64) (Fig. 4)
-and look at how the circuit passes signals (S21) from 50 kHz to 100 MHz (Fig. 5). The historical NanoVNA-H4 can measure it by the same procedure.
-The VNA sends a signal out of CH0 and receives it at CH1. S21 is the fraction of the signal fed in at CH0 that reaches CH1,
+and look at how the circuit passes signals (S21) from 50 kHz to 100 MHz (Fig. 5). The NanoVNA-H4 can measure it by the same procedure too.
+S21 is the fraction of the signal sent out of CH0 that reaches CH1,
 expressed in dB (seen in 1-5; 0 dB is 1 times). S11 is the fraction that is reflected back at the input.
 
 - Connect CH0 (through an attenuator) to the − side of `CIN` (column 4, the input) and
@@ -151,7 +147,7 @@ expressed in dB (seen in 1-5; 0 dB is 1 times). S11 is the fraction that is refl
   the − rail right next to the signal hole, with the wire as short as possible (if the GND return is long, the response breaks up from around 10 MHz)
 - The VNA output is too large for this circuit (if the output drives 50 Ω, the emitter's
   0.83 mA cuts off the lower half of the wave). **Attach a 20 dB SMA attenuator to CH0 and
-  calibrate with THRU with it attached** (CH0 and CH1 connected directly are remembered as 0 dB, so the attenuator's share is removed by the calibration)
+  calibrate with THRU with it attached** (the calibration removes the attenuator's share)
 - The power comes from V+ (5 V) of the AD, as before
 
 ```breadboard
@@ -194,7 +190,7 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-2.svg)
 
 Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π (pi))
-(it is not a VNA screen). When you measure, a line of the same shape should appear on the VNA screen.
+(it is not a VNA screen).
 
 ```graph
 # Graph (tommie-fence graph fence)
@@ -272,8 +268,7 @@ notes:
   - The base spreading resistance (rbb′ about 50 Ω) and C<sub>ob</sub> (3 pF at VCB about 4 V) also create a pole on the input side
   - The clip lead of the SMA cable (about 80 nH per 10 cm) and the stray capacitance of the breadboard holes (a few pF per place)
 - The values used in the calculation for Fig. 5: Ie 0.83 mA, hFE 150, fT 40 MHz, Cob 3 pF and rbb′ 50 Ω, with the 80 nH of the clip leads (input and output)
-  and 5 pF of stray capacitance at each node added. Where it actually starts to fall depends on the lead length and how it is assembled —
-  the shorter the leads, the higher the frequency to which the response stays flat
+  and 5 pF of stray capacitance at each node added. The shorter the leads, the higher the frequency to which the response stays flat
 
 For the input side (S11), if you replace the circuit seen from the base with an equivalent circuit made only of resistors, capacitors and coils,
 you can draw it directly on the VNA screen (Fig. 6). From CH0 in order, place the clip lead (80 nH), the stray capacitance at the base node (5 pF),
@@ -307,11 +302,11 @@ markers:
 
 ![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/vna/02-emitter-follower.svg)
 
-- At low frequencies S11 (Fig. 6) is near the right edge of the Smith chart (open). The Smith chart turns S11 into a map of impedance:
-  the right edge is open (infinite impedance), the center is 50 Ω and the left edge is a short. As the frequency rises, the transistor's capacitance
+- At low frequencies S11 (Fig. 6) is near the right edge of the Smith chart. The Smith chart turns S11 into a map of impedance:
+  the right edge is open, the center is 50 Ω and the left edge is a short. As the frequency rises, the transistor's capacitance
   makes it swing round toward the bottom (capacitive)
 - Fig. 5 and Fig. 6 are calculated, not measured. When you measure, put the VNA's Touchstone file (`.s2p`) next to this exercise's file
-  and write `data: <file name>.s2p` in the fence of Fig. 6; the measured line is then overlaid as a solid line (the ideal one changes to a dashed line)
+  and write `data: <file name>.s2p` in the fence of Fig. 6; the measured line is then overlaid as a solid line
 
 ## Parts
 

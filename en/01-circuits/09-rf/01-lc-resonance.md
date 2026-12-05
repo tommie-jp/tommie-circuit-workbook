@@ -6,14 +6,13 @@ title: LC Tuning — Seeing Resonance with an LED
 tier: 50
 source: 自作
 board: BB
-ja: f5293c77a0c0403dc6602e299d328719c1137898
+ja: 2ed07b19c781a28023bc6ede865ccd4883b470e9
 ---
 
 # 9-1 LC Tuning — Seeing Resonance with an LED
 
-When a coil and a capacitor are connected in series, the impedance (how hard the circuit makes it for AC to flow;
-the resistance and the reactance explained below taken together) becomes smallest at one frequency only.
-This is **series resonance**, and its frequency f<sub>0</sub> is given by 1 / (2π√(LC)) (π is pi). Sweep the frequency of the
+When a coil and a capacitor are connected in series, the impedance (how hard it is for AC to flow) becomes smallest at one frequency only.
+This is **series resonance**, and its frequency f<sub>0</sub> is given by 1 / (2π√(LC)). Sweep the frequency of the
 function generator and watch the LED light only near the resonance point. This is the same principle as the tuning circuit of a radio.
 You also read the current in the loop with the scope and draw a **graph of current against frequency (the resonance curve)**.
 
@@ -60,19 +59,18 @@ L1, C1 and R1 form one series loop. The LED is outside this loop and is lit from
 
 - In the positive half cycle, when this exceeds about 0.6 V, Q1 turns on, and current flows through the LED along the path VCC (5 V) → R3 → D1 → Q1.
 - The base current is limited by R2 (10 kΩ) to about 0.2 mA at most, under 1% of the loop current
-  (17.6–24.9 mA at resonance). In LTspice (a free simulator that calculates the voltages and currents of a circuit on a PC),
-  the difference from the case with Q1 removed is under 0.5%.
+  (17.6–24.9 mA at resonance). In LTspice the difference from the case with Q1 removed is under 0.5%.
 - While Q1 is on, the LED current is (5 V − 1.8 V − 0.2 V) ÷ 330 Ω ≈ 9 mA
   (1.8 V is the forward voltage of the LED, and 0.2 V is the voltage left across Q1 when on).
   Q1 is on only near the top of the positive half cycle, so the average is about 3 mA.
 - In the negative half cycle the voltage across R1 pushes the base of Q1 in the reverse direction, but at most by 2.5 V
   (with a generator of ≈ 0 Ω output), which is below the 5 V emitter-base breakdown voltage of the 2SC1815.
-- A MOSFET (such as the 2N7000) is not used: its threshold voltage varies from 0.8 to 3 V, and at the voltage across R1 (about 1.8 V at resonance, with a 50 Ω output)
+- A MOSFET (such as the 2N7000) is not used: its threshold voltage varies from 0.8 to 3 V, and at the voltage across R1 (about 1.8 V at resonance)
   some individual parts would not turn on.
 
 **Keep the LED out of the loop.** It chops the loop current into narrow peaks, one per half cycle, and disturbs the resonance (the LTspice values are in 9-32).
 
-**R1 goes on the GND side.** The GND clip of a probe can only be attached to GND. With the lower end of R1 at GND,
+**R1 goes on the GND side.** With the lower end of R1 at GND,
 measuring the upper end of R1 with CH2 is enough to find the loop current as I = V<sub>R1</sub> / 100 Ω. CH1 watches the generator output.
 
 ## Wiring diagram
@@ -136,7 +134,7 @@ wires:
 
 ## Instrument settings
 
-The instruments are Wavegen (W1), Scope and Supplies (V+ = 5 V) of the Analog Discovery 3 (AD3), and 2–32 kHz is within the range of the Scope. A PC oscilloscope works with the same settings.
+The instruments are Wavegen (W1), Scope and Supplies (V+ = 5 V) of the Analog Discovery 3 (AD3). A PC oscilloscope works with the same settings.
 
 Generator:
 
@@ -163,9 +161,8 @@ Away from resonance CH2 shrinks to about 0.1 Vpp, so lower the CH2 range if it i
 
 Read the Vpp of CH2 at each frequency and convert it to the peak current I<sub>peak</sub> = (Vpp of CH2 ÷ 2) ÷ 100 Ω (example: 3.52 Vpp → 17.6 mA).
 
-The table gives LTspice simulation values (the LED is red with a forward voltage of about 1.8 V, and the winding resistance of the coil is 20 Ω).
-Many function generators have a 50 Ω resistor at the output, and it adds in series with the loop, so
-the values for a generator with an output resistance of nearly 0 Ω (such as W1 on the AD3) are also listed. The LED current is the average with a 50 Ω output.
+The table gives LTspice simulation values (LED forward voltage about 1.8 V, winding resistance 20 Ω).
+In many generators the 50 Ω at the output adds in series with the loop, so the values for ≈ 0 Ω output (such as W1 on the AD3) are also listed. The LED current is the average with a 50 Ω output.
 
 | Frequency | CH2 (50 Ω output) | I<sub>peak</sub> (50 Ω output) | Average LED current | CH2 (≈ 0 Ω output) | I<sub>peak</sub> (≈ 0 Ω output) | Measured CH2 | Measured I<sub>peak</sub> |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -185,9 +182,9 @@ the values for a generator with an output resistance of nearly 0 Ω (such as W1 
 | 32 kHz | 0.39 Vpp | 2.0 mA | 0 | 0.40 Vpp | 2.0 mA | | |
 
 - **The current is largest at f<sub>0</sub>.** The only resistance left in the loop is R1, the winding, and the 50 Ω output of the generator, 170 Ω in total.
-  The sharpness of the peak is expressed by Q. For series resonance Q = (1/R) × √(L/C), where R is the total resistance in the loop.
+  The sharpness of the peak is expressed by Q. For series resonance Q = (1/R) × √(L/C).
   Q = (1/170 Ω) × √(10 mH / 10 nF) = 1000 Ω / 170 Ω ≈ 5.9 (with ≈ 0 Ω output the total is 120 Ω and Q ≈ 8.3)
-- **The LED lights only between 14 and 18 kHz** (with a 50 Ω output. With the ≈ 0 Ω output of the AD3 the current is larger, so it lights from 13 to 20 kHz, faintly at both ends). It shows only the slice near the top of the peak where the voltage across R1 exceeds about 0.6 V,
+- **The LED lights only between 14 and 18 kHz** (with a 50 Ω output. On the AD3 it is 13 to 20 kHz, faintly at both ends). It shows only the slice near the top of the peak,
   so the brightness does not tell you how sharp the peak is. Read the shape of the peak from CH2.
 - **At resonance, about Q times the generator voltage appears across C1.** The reactance of C1 at 15.9 kHz is about 1 kΩ, so
   17.6 mA × 1 kΩ ≈ 17.6 V<sub>p</sub> (about 25 V<sub>p</sub> with ≈ 0 Ω output), far larger than the 3 V<sub>p</sub> of the generator.
@@ -195,8 +192,8 @@ the values for a generator with an output resistance of nearly 0 Ω (such as W1 
 
 ### Drawing the graph
 
-Plot the measured I<sub>peak</sub> on semi-log paper with frequency on the horizontal axis (logarithmic, since 2–32 kHz is a 16-fold range) and current on the vertical axis,
-and look for a peak (the resonance curve) with its top at f<sub>0</sub> = 15.9 kHz. The curve you should see is Fig. 3 (the simulation values in the table above).
+Plot the measured I<sub>peak</sub> on semi-log paper with frequency on the horizontal axis (logarithmic) and current on the vertical axis,
+and look for a peak (the resonance curve) with its top at f<sub>0</sub> = 15.9 kHz. The curve you should see is Fig. 3 (the values in the table above).
 
 ```graph
 # Graph (tommie-fence graph fence)
@@ -246,16 +243,16 @@ notes:
 Plot the measured points on the same axes and compare with these 2 curves.
 
 - If the peak is off from 15.9 kHz, the actual values of L1 and C1 are off
-  (f<sub>0</sub> is inversely proportional to √(LC), so if L and C are both 10 % larger, it is about 9 % lower).
+  (if L and C are both 10 % larger, f<sub>0</sub> is about 9 % lower).
 - If the height of the peak differs from the table, measure the winding resistance r of the coil with a multimeter. The peak current is
   3 V ÷ (100 Ω + r + output resistance of the generator), so with r = 40 Ω it is 21.4 mA on the AD3 (≈ 0 Ω output).
 - If the peak shifts toward higher frequencies and its shape becomes lopsided, the capacitance of C1 is dropping with voltage. A high-permittivity
-  ceramic capacitor (B or F characteristic) loses capacitance at the 20 V or so it sees at resonance. A film capacitor (10 nF) does not.
+  ceramic capacitor (B or F characteristic) loses capacitance at the 20 V or so of resonance. A film capacitor (10 nF) does not.
 - With a logarithmic horizontal axis the peak is symmetric. At f<sub>0</sub>/2 = 8 kHz and 2f<sub>0</sub> = 32 kHz the current is 2.0 mA in both cases.
 
 ### Looking at the waveform shape too
 
-The screen seen with a generator of 50 Ω output. CH1 is the generator output, and CH2 is the voltage across R1 (loop current × 100 Ω).
+The screen seen with a generator of 50 Ω output.
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)

@@ -6,7 +6,7 @@ title: Common-Emitter Amplifier (Self-Bias)
 tier: 50
 source: 自作
 board: BB
-ja: a375742e95e20c9ed2a82a567d0a5477fad75375
+ja: d46884a5909987c10e19bb2dd6724f90c5b92db1
 ---
 
 # 2-3 Common-Emitter Amplifier (Self-Bias)
@@ -122,13 +122,12 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-1.svg)
 
-As in Fig. 2, the 5 V goes from the supply output V+ (red) of the Analog Discovery to the top + rail
-(set V+ to 5 V in Supplies in WaveForms). It draws only about 1 mA, so V+ is enough.
+For the 5 V, set V+ to 5 V in Supplies in WaveForms and bring it to the top + rail with a red wire. It draws only about 1 mA, so V+ is enough.
 
 - **Q1 is in the upper block** (`e19` B, `e20` C, `e21` E). No wire has to cross the center gap
 - **Base (column 9)**: the bottom end of `R1`, the top end of `R2` and the right end of `CIN` are in the same column. One orange wire (`e9`–`d19`) goes to B of Q1
 - **Collector (column 20)**: the bottom end of `RC` and the left end of `COUT` are in the same column as C of Q1
-- **Emitter (column 21)**: `RE` is inserted vertically down to the − rail, and the + side of `CE` is in the same column
+- **Emitter (column 21)**: `RE` and the + side of `CE` are in the same column
 - **Input (column 5)**: the left end of `CIN`. Plug W1 (yellow) into `a5` and 2+ of CH2 (blue) into `a4`, and
   carry it across with `e4`–`e5`
 - **Output (column 27)**: the right end of `COUT`. Plug 1+ of CH1 (orange) into `a27`
@@ -214,7 +213,7 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-2.svg)
 
-Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π (pi))
+Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π)
 (it is not a VNA screen).
 
 ```graph
@@ -281,14 +280,14 @@ notes:
 
 ![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/graph/03-common-emitter.svg)
 
-- The dashed 0 dB line is the through connection, with CH0 and CH1 joined directly. At low frequency S21 is **about +10.6 dB
+- The dashed 0 dB line is the through connection. At low frequency S21 is **about +10.6 dB
   (|S21| ≈ 3.4) with phase 180°** (inverted). It is much smaller than the 79 times (+38 dB) seen on the oscilloscope because
   **the 50 Ω of CH1 loads the collector through `COUT`**. The gain falls to gm × (RC ‖ 50 Ω)
   = 35.8 mA/V × 48.9 Ω ≈ **1.75 times**
 - On the input side, the input impedance of the amplifier seen from the 50 Ω of CH0 is as high as R1 ‖ R2 ‖ β·re
-  = 6.7 kΩ ‖ 4.2 kΩ ≈ **2.6 kΩ** (β (beta) is the same current gain as hFE, 150, and re = 26 mV ÷ Ie ≈ 28 Ω is the AC resistance seen from the emitter). It hardly draws any current from the 50 Ω, so the base gets about twice the voltage it would get
+  = 6.7 kΩ ‖ 4.2 kΩ ≈ **2.6 kΩ** (β = hFE = 150, and re = 26 mV ÷ Ie ≈ 28 Ω is the resistance inside the emitter seen in 2-2). It hardly draws any current from the 50 Ω, so the base gets about twice the voltage it would get
   when connected directly to a 50 Ω line. S21 ≈ 2 × 1.75 ≈ 3.4 (+10.6 dB) is the product of these two.
-  S11 (Fig. 6) sits near the right end of the Smith chart (open) for the same reason: the input has a high impedance
+  S11 (Fig. 6) sits near the right end of the Smith chart for the same reason: the input has a high impedance
 - **There is no corner on the low side.** `CIN` forms about 60 Hz with 50 Ω + 2.6 kΩ, `COUT` about 70 Hz with
   2.2 kΩ + 50 Ω, and `CE` about 56 Hz with the roughly 29 Ω seen from the emitter (re plus the source). All are far below the
   VNA's lower limit of 50 kHz, so the response is flat from 50 kHz. To see the low corner, use the network
@@ -306,8 +305,7 @@ notes:
 - Values used for the calculation in Fig. 5: Ic 0.93 mA, hFE 150, fT 45 MHz, Cob 4 pF, rbb′ 50 Ω, plus 80 nH of clip lead (input and output)
   and 5 pF of stray capacitance at each node. The actual onset of the roll-off changes with the lead length and how it is wired
 
-For the input side (S11), replace the circuit seen from the base with an equivalent circuit of only resistors,
-capacitors and inductors, and it can be drawn directly on the VNA screen (Fig. 6). From CH0 in order: the clip lead (80 nH),
+For the input side (S11), replace the circuit with an equivalent circuit as in 2-2 and draw it in Fig. 6. From CH0 in order: the clip lead (80 nH),
 the stray capacitance at the base node (5 pF), the bias R1 ∥ R2 (6.7 kΩ), rbb′ (50 Ω), and finally the transistor input rπ (= β / gm ≈ 4.2 kΩ)
 in parallel with the capacitance of Cπ plus the Miller part (127 pF + 11 pF ≈ 138 pF). The emitter is grounded for AC through `CE`.
 

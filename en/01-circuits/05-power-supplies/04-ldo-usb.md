@@ -7,15 +7,14 @@ tier: 50
 source: 自作
 board: [BB, PF]
 era: 今
-ja: 83cf7d38341e56e615732361eed9d74ae78e1ba8
+ja: 5c0fa4c2d667b4c74f1bfaa0014565a0c1ad60c9
 ---
 
 # 5-4 LDO — USB 5 V → 3.3 V
 
 Make 3.3 V, the standard voltage for today's microcontrollers (such as the Pico 2 in Chapter 11) and sensors, from the
 5 V of USB. The 7805 of 5-3 needs an input-output difference of about 2 V, so it cannot make 3.3 V from 5 V (a difference
-of 1.7 V). An LDO (Low Drop Out) is a member of the three-terminal regulator family with a small dropout (seen in 5-2),
-so it works even when the input-output difference is small. It is the power circuit you see most often on USB-powered boards.
+of 1.7 V). An LDO (Low Drop Out) is a three-terminal regulator with a small dropout (5-2). It is the power circuit you see most often on USB-powered boards.
 
 ## Schematic
 
@@ -104,7 +103,7 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/04-ldo-usb.svg)
 
 - The 5 V input comes from V+ of Supplies on the Analog Discovery (set to 5 V in WaveForms) and goes to column 8 (IN)
-  (`i8`). The input current is about 14 mA (about 9 mA for Dled plus the quiescent current of about 5 mA that the AMS1117 itself uses), within the 50 mA per rail of Supplies (250 mW on USB power). GND goes to the lower
+  (`i8`). The input current is about 14 mA (see the table of values to check), within the 50 mA per rail of Supplies (250 mW on USB power). GND goes to the lower
   − rail (`-b4`). To use real USB power, plug in the VBUS of a USB-C power breakout module board in place of V+, and its
   GND in place of GND. Choose one with 5.1 kΩ pull-downs on CC (check the product description to see whether they are
   fitted). The USB D+ and D− are not used
@@ -185,8 +184,7 @@ style:
   the + strip (5 V in red and 3.3 V in orange) and row 6 is the GND strip (black). The figure below is the solder side
   (the board turned over), where the columns are reversed left to right. Soldering is done on the solder side
 - The input J1 goes at the lower left end (B5 to E5) and the output J2 at the lower right end (T5 to W5). Both are USB-C
-  power breakout modules, and both receptacles face the lower edge and stay within the board (both cables leave from
-  below).
+  power breakout modules, and both receptacles face the lower edge.
   J1 is a module whose pads run VBUS, D−, D+, GND from the left (VBUS at the left end, B5; GND at the right end, E5), and
   J2 is a module whose pads run GND, D+, D−, VBUS from the left (GND at T5, VBUS at W5).
   In both, the GND pad lies on the inner side of the board, so it enters the GND strip on row 6 with a short wire, and the
@@ -194,10 +192,8 @@ style:
   printing on its pads
 - VBUS of J1 (B5) goes up column B to the + strip (5 V) on row 17, and GND (E5) goes through E6 to the GND strip on row 6.
   To reach VBUS of J2 (W5), the OUT (3.3 V) of U1 is carried to the right along row 17 and brought down column W, and GND
-  (T5) joins the GND strip on row 6 at T6. Wires leave the pads vertically so as not to hide the printing beside the
-  pads (V, D−, D+, GND). D+ and D− are not used (they are listed under `unused:` to remove them from the ERC
-  "not connected" check)
-- Choose a J1 module with 5.1 kΩ on CC (the same note as for Fig. 2; it is the side that takes 5 V from a charger)
+  (T5) joins the GND strip on row 6 at T6. D+ and D− are not used (they are listed under `unused:` to remove them from
+  the ERC)
 - Two receptacles of the same shape sit side by side on the lower edge, so the figure labels them `IN 5V` and `OUT 3.3V`
   in large bold red. Write the same text on the real board. If you plug a charger into J2, 5 V enters the output of
   the AMS1117 from the wrong side and may damage it
@@ -212,10 +208,9 @@ style:
   Dled (Q12, Q9) are the 3.3 V indicator
 - The AD3 is not soldered. Only while measuring, clip it onto the pads of J2. 1+ goes to W6 (3.3 V), connected to VBUS,
   and 1− to T6 on the GND strip. Both are circled in yellow, with bold red labels one row above their
-  circles (row 7; the GND strip runs along row 6). Measuring at the output connector shows whether the 3.3 V output is actually present. The AD only
-  measures and supplies no power to this board
-- The wires are only vertical and horizontal, and no wires cross. The red wire from VBUS of J1 runs up the left edge
-  (column B), so it does not cross the GND strip (row 6)
+  circles (row 7). At the output connector you see whether 3.3 V is actually present. The AD only measures and supplies
+  no power
+- The wires are only vertical and horizontal, and no wires cross
 
 ## Parts
 
@@ -234,8 +229,7 @@ style:
 ## Instrument settings
 
 The instrument is Scope on the Analog Discovery 3 (1+ = OUT, 1− = GND) or a multimeter. This exercise looks only at DC
-voltage and current, so no oscilloscope waveform figure is given (nothing changes with time, and the readings are
-enough). Set Scope to DC coupling and 1 V/div and read the voltage of OUT.
+voltage and current, so no oscilloscope waveform figure is given. Set Scope to DC coupling and 1 V/div and read the voltage of OUT.
 
 ## Values to check
 

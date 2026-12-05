@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 93c2513db11c2e5e72a93cae670ff1b614f61292
+ja: a5d6e1bd1e47a890112a3ba3f44b281dcfd8fa87
 ---
 
 # 9-3 One-Transistor Radio — RF Amplification and Diode Detection
@@ -89,16 +89,16 @@ wires:
 title: Fig. 2 Building it on the breadboard
 board: half
 parts:
+  VC1:
+    type: device
+    at: top
+    label: Polyvaricon 260pF
+    pins: [E, A]
   ANT:
     type: device
     at: top
     label: Antenna
     pins: ["1"]
-  VC1:
-    type: device
-    at: top
-    label: Polyvaricon 260pF
-    pins: [A, E]
   AD:
     type: device
     at: bottom
@@ -109,7 +109,8 @@ parts:
     at: bottom
     label: Crystal earphone
     pins: [A, B]
-  L1: inductor/axial b12 b16 250u
+  L1a: inductor/axial b12 b8 220u
+  L1b: inductor/axial e8 i8 33u cap=left
   C1: capacitor/ceramic d12 d18 22p
   RS: resistor e12 i12 100k cap=left
   Rb: resistor b18 b22 220k
@@ -119,9 +120,10 @@ parts:
   C3: capacitor/ceramic f24 f28 0.001u
   R3: resistor i24 i28 100k
 wires:
-  - ANT.1 -- c12 yellow
+  - VC1.E -- -t10 black
   - VC1.A -- a12 yellow
-  - VC1.E -- -t14 black
+  - ANT.1 -- a14 yellow
+  - c12 -- c14 yellow
   - AD.W1 -- j12 orange
   - AD.2+ -- j19 blue
   - AD.1+ -- j22 blue
@@ -130,7 +132,7 @@ wires:
   - AD.2- -- -b16 black
   - AD.GND -- -b18 black
   - +t30 -- +b30 red
-  - a16 -- -t16 black
+  - j8 -- -b8 black
   - e18 -- f18 orange
   - f19 -- e19 blue
   - a19 -- a22 blue
@@ -147,16 +149,17 @@ wires:
 
 - Put V+ of the AD3 (5 V of Supplies) in the bottom red rail (column 14) and GND in the bottom blue rail (column 18).
   At column 30 the top and bottom + rails are joined, and so are the − rails.
-- Column 12 collects the antenna, VC1, L1 and C1. The right pin of L1 (column 16) goes to the top − rail.
-- Q1 goes in row h of the lower block, in three adjacent columns (column 18 B, column 19 C, column 20 E).
+- Column 12 collects VC1, L1a and C1. The antenna goes into `a14` and is joined to column 12 by a short yellow wire in row c.
+- As in 9-2, L1 is L1a (220 µH) and L1b (33 µH) in series. L1a runs in row b from column 12 left to column 8.
+  L1b is plugged in vertically across the center gap in column 8 (`e8` and `i8`), and `j8` goes to the bottom − rail.
+- Q1 goes in row h of the lower block, in columns 18–20 (B, C, E).
   With its flat face toward the upper block, the 2SC1815 reads B, C, E from the left. The emitter (column 20) goes to the bottom − rail.
 - The base (column 18) comes out to column 18 of the upper block with a short e–f wire, and the left pins of C1 and Rb go there.
   The collector (column 19) also comes out to column 19 of the upper block with an e–f wire, and goes to column 22 with a blue wire in row a.
-  Column 22 collects the right pin of Rb, Rc and D1.
 - The right pin of Rc (column 26) goes to the top + rail. D1 crosses the gap at column 22, with the anode on top (collector) and
-  the cathode below (detector output). Column 22 of the lower block is carried to column 24 by a short green wire in row g, and column 24 takes the left pins of C3 (row f) and R3 (row i) and terminal A of EAR (`j24`).
+  the cathode below (detector output). Column 22 of the lower block is carried to column 24 by a short green wire in row g, and column 24 takes the left pins of C3 and R3 and terminal A of EAR (`j24`).
   The right pins of C3 and R3 (column 28) go from `j28` to the bottom − rail, and terminal B of EAR goes directly to the bottom − rail.
-- For testing in place of broadcast waves, feed W1 of the AD3 through RS (100 kΩ) into column 12 of the tuned circuit. Disconnect the ANT wire when you do this.
+- For testing, in place of the broadcast, feed W1 of the AD3 through RS (100 kΩ) into column 12 and disconnect the ANT wire.
   RS is large so that W1, whose output resistance is nearly 0 Ω, does not pull down the Q of the tuned circuit.
   RS is inserted vertically across the gap (`e12` and `i12`), and W1 goes into `j12`.
 - 1+ goes to the detector output (`j22`), 2+ to the collector of Q1 (`j19`), and 1− and 2− to the bottom − rail (columns 15 and 16).
@@ -188,21 +191,21 @@ cursors: [250us, 750us]
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/03-one-transistor-radio.svg)
 
-- Fig. 3 is a screen based on an LTspice calculation (the assumptions are in "Verification with LTspice" below). It is not a measurement.
+- Fig. 3 is a screen based on the calculation in "Verification with LTspice" below. It is not a measurement.
 - CH2 (collector) shows a DC level of about 2.46 V with the 1 MHz carrier on top. The amplitude swells and shrinks at 1 kHz, with a maximum of about 0.83 V<sub>p</sub>.
   At that moment the tuned circuit has about 0.14 V<sub>p</sub> and the base about 13 mV<sub>p</sub>, so the effective gain is about 66 times.
   It is smaller than the 98 times above because the load of D1, C3, R3 and the earphone is added to Rc.
 - CH1 averages about 2.8 V, and the 1 kHz swing is about 0.49 Vpp (2.55–3.04 V).
 - **Checking the tuning**: Turn off the Modulation of W1 and move the frequency up and down, and read the 2 points where the amplitude of CH2 is 0.71 times its peak
   (the values are in "Values to check"). In the test RS is also a load, so the peak is broader than in reception.
-- L1 and VC1 are the same as in 9-2. To remove only these two from the circuit and look at them with the LiteVNA64, follow the procedure and the screen in
+- To remove only L1 and VC1 from the circuit and look at them with the LiteVNA64, see the procedure and the screen in
   "Looking at the tuned circuit alone with the VNA" in 01-circuits/09-rf/02-crystal-radio.md (9-2).
 
 ## Parts
 
 | Symbol | Part | Value |
 | --- | --- | --- |
-| L1 | Inductor (axial) | 250 µH (220 µH and 33 µH in series; see Parts in 9-2) |
+| L1 (L1a and L1b in Fig. 2) | Inductor (axial), 2 pcs | 250 µH (L1a 220 µH and L1b 33 µH in series; see 9-2) |
 | VC1 | Polyvaricon | 20–260 pF |
 | C1 | Ceramic capacitor | 22 pF |
 | Rb | Resistor | 220 kΩ |
@@ -212,7 +215,7 @@ cursors: [250us, 750us]
 | C3 | Ceramic capacitor | 1 nF |
 | R3 | Resistor | 100 kΩ |
 | EAR | Crystal earphone | Capacitance about 15 nF |
-| RS | Resistor (for testing; feeds W1 into the tuned circuit) | 100 kΩ |
+| RS | Resistor (for testing) | 100 kΩ |
 | — | Power supply, test signal source and oscilloscope | Analog Discovery 3 (V+ = 5 V, W1, Scope 1 and 2) |
 
 ## Values to check

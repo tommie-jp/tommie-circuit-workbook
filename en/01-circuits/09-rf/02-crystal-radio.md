@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 360f1358bedb87734e891cf10af60801a8721c10
+ja: a69ec95db1ceb3ec17d296524d3c9199d05c49da
 ---
 
 # 9-2 Germanium Radio
@@ -107,8 +107,9 @@ parts:
     at: bottom
     label: Analog Discovery 3 (test)
     pins: [W1, 2+, 1+, 1-, 2-, GND]
-  L1: inductor/axial b5 b9 250u
-  D1: diode d5(A) d12(K) 1N60
+  L1a: inductor/axial b5 b9 220u
+  L1b: inductor/axial e9 i9 33u cap=right
+  D1: diode d5(A) d12(K) 1N60 cap=below:-2,0
   C2: capacitor/ceramic b12 b14 1n
   R1: resistor h12 h17 100k
   RS: resistor e3 i3 1k cap=left
@@ -117,7 +118,6 @@ wires:
   - c3 -- c5 yellow
   - VC1.A -- a5 yellow
   - VC1.E -- -t7 black
-  - a9 -- -t9 black
   - EAR.A -- a12 green
   - EAR.B -- -t16 black
   - a14 -- -t14 black
@@ -129,6 +129,7 @@ wires:
   - AD.1- -- -b14 black
   - AD.2- -- -b15 black
   - AD.GND -- -b16 black
+  - j9 -- -b9 black
   - j17 -- -b17 black
   - -t30 -- -b30 black
 ```
@@ -138,8 +139,10 @@ wires:
 - **The antenna wire is 5–10 m** of insulated wire, strung outdoors or by a window. The longer it is, the more stations you can receive. How it compares with a ferrite bar and an air-core loop is in 2-12 of 05-etc ([2-12](../../../05-etc/02-radio-clock/12-antenna-compare.md), Japanese only).
 - Connect the top −t rail (blue) to a **real earth ground**. Run a wire to a water pipe or a ground rod
   (this is not only the common line of the circuit; it is a path that really sends current into the earth).
-- Columns 3 and 5 are the antenna net (ANT, A of VC1, the left pin of L1, the anode of D1, the upper pin of RS).
-  Columns 3 and 5 are joined by a short yellow wire in row c. The right pin of L1 (column 9) goes to the − rail.
+- Columns 3 and 5 are the antenna net (ANT, A of VC1, the left pin of L1a, the anode of D1, the upper pin of RS).
+  Columns 3 and 5 are joined by a short yellow wire in row c.
+- L1 of the schematic is made of two inductors in series, L1a (220 µH) and L1b (33 µH). L1a sits in row b from column 5 to column 9.
+  L1b is plugged in vertically across the center gap in column 9 (`e9` and `i9`), and `j9` goes to the bottom − rail. Nothing else goes in column 9 of the upper half.
 - Column 12 is the detector-output net (the cathode of D1, the left pin of C2, A of EAR). The right pin of C2 (column 14) and B of EAR go to the top − rail.
   Column 12 is carried to column 12 of the lower half by a short green wire across the center gap, and R1 (100 kΩ) sits in row h of the lower half. The right pin of R1 (column 17) goes to the bottom − rail.
 - The top and bottom − rails are joined by the black wire at column 30.
@@ -217,7 +220,7 @@ markers:
 
 | Symbol | Part | Value |
 | --- | --- | --- |
-| L1 | Inductor (axial) | 250 µH — 220 µH and 33 µH in series (253 µH. The 1 % difference is absorbed by tuning VC1) |
+| L1 (L1a and L1b in Fig. 2) | Inductor (axial), 2 pcs | 250 µH — L1a 220 µH and L1b 33 µH in series (253 µH. The 1 % difference is absorbed by tuning VC1) |
 | VC1 | Polyvaricon | 20–260 pF |
 | D1 | Germanium diode | 1N60 |
 | C2 | Ceramic capacitor | 1 nF |
@@ -226,8 +229,7 @@ markers:
 | RS | Resistor (for testing; feeds W1 into the tuned circuit) | 1 kΩ |
 | — | Signal source and oscilloscope for testing | Analog Discovery 3 (W1, Scope 1 and 2). No battery or Supplies |
 
-For L1, first twist one pin of each inductor together and solder them, then plug the two remaining pins into the L1 holes of Fig. 2 (`b5` and `b9`).
-Keep the joint from touching the pins of other parts.
+Do not solder the two inductors of L1; plug them in separately as in Fig. 2.
 
 ## Values to check
 
