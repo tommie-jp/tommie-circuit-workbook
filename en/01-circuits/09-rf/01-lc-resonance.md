@@ -6,14 +6,14 @@ title: LC Tuning — Seeing Resonance with an LED
 tier: 50
 source: 自作
 board: BB
-ja: b4d40924a432f2e74d51105b252682588f7547b6
+ja: 6c87a9cfbc342e959d98002f178b96f3e7b2ce36
 ---
 
 # 9-1 LC Tuning — Seeing Resonance with an LED
 
 When a coil and a capacitor are connected in series, the impedance (how hard it is for AC to flow) becomes smallest at one frequency only.
 This is **series resonance**, and its frequency f<sub>0</sub> is given by 1 / (2π√(LC)). Sweep the frequency of the
-function generator and watch the LED light only near the resonance point. This is the same principle as the tuning circuit of a radio.
+signal generator and watch the LED light only near the resonance point. This is the same principle as the tuning circuit of a radio.
 You also read the current in the loop with the scope and draw a **graph of current against frequency (the resonance curve)**.
 
 ## Schematic
@@ -70,8 +70,8 @@ L1, C1 and R1 form one series loop. The LED is outside this loop and is lit from
 
 **Keep the LED out of the loop.** It chops the loop current into narrow peaks, one per half cycle, and disturbs the resonance (the LTspice values are in 9-32).
 
-**R1 goes on the GND side.** With the lower end of R1 at GND,
-measuring the upper end of R1 with CH2 is enough to find the loop current as I = V<sub>R1</sub> / 100 Ω. CH1 watches the generator output.
+**R1 goes on the GND side.** With its lower end at GND,
+measuring the upper end with CH2 is enough to find the loop current as I = V<sub>R1</sub> / 100 Ω. CH1 watches the generator output.
 
 ## Wiring diagram
 
@@ -182,18 +182,18 @@ In many generators the 50 Ω at the output adds in series with the loop, so the 
 | 32 kHz | 0.39 Vpp | 2.0 mA | 0 | 0.40 Vpp | 2.0 mA | | |
 
 - **The current is largest at f<sub>0</sub>.** The only resistance left in the loop is R1, the winding, and the 50 Ω output of the generator, 170 Ω in total.
-  The sharpness of the peak is expressed by Q. For series resonance Q = (1/R) × √(L/C).
-  Q = (1/170 Ω) × √(10 mH / 10 nF) = 1000 Ω / 170 Ω ≈ 5.9 (with ≈ 0 Ω output the total is 120 Ω and Q ≈ 8.3)
+  The sharpness of the peak is expressed by Q. For series resonance Q = (1/R) × √(L/C)
+  = (1/170 Ω) × √(10 mH / 10 nF) = 1000 Ω / 170 Ω ≈ 5.9 (with ≈ 0 Ω output the total is 120 Ω and Q ≈ 8.3)
 - **The LED lights only between 14 and 18 kHz** (with a 50 Ω output. On the AD3 it is 13 to 20 kHz, faintly at both ends). It shows only the slice near the top of the peak,
   so the brightness does not tell you how sharp the peak is. Read the shape of the peak from CH2.
 - **At resonance, about Q times the generator voltage appears across C1.** The reactance of C1 at 15.9 kHz is about 1 kΩ, so
   17.6 mA × 1 kΩ ≈ 17.6 V<sub>p</sub> (about 25 V<sub>p</sub> with ≈ 0 Ω output), far larger than the 3 V<sub>p</sub> of the generator.
-  Use a ceramic capacitor rated 50 V for C1.
+  This is why C1 is rated 50 V.
 
 ### Drawing the graph
 
-Plot the measured I<sub>peak</sub> on semi-log paper with frequency on the horizontal axis (logarithmic) and current on the vertical axis,
-and look for a peak (the resonance curve) with its top at f<sub>0</sub> = 15.9 kHz. The curve you should see is Fig. 3 (the values in the table above).
+Plot the measured I<sub>peak</sub> on semi-log paper (logarithmic frequency on the horizontal axis, current on the vertical axis)
+and compare with the 2 curves of Fig. 3 (the values in the table above).
 
 ```graph
 # Graph (tommie-fence graph fence)
@@ -240,8 +240,6 @@ notes:
 
 ![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/graph/01-lc-resonance.svg)
 
-Plot the measured points on the same axes and compare with these 2 curves.
-
 - If the peak is off from 15.9 kHz, the actual values of L1 and C1 are off
   (if L and C are both 10 % larger, f<sub>0</sub> is about 9 % lower).
 - If the height of the peak differs from the table, measure the winding resistance r of the coil with a multimeter. The peak current is
@@ -252,7 +250,7 @@ Plot the measured points on the same axes and compare with these 2 curves.
 
 ### Looking at the waveform shape too
 
-The screen seen with a generator of 50 Ω output (with the AD3, CH1 is 6 Vpp and CH2 is 4.99 Vpp).
+The screen seen with a generator of 50 Ω output (with the AD3, CH1 is 6 Vpp and CH2 is 4.99 Vpp). CH1 is at 2 V/div and CH2 at 1 V/div, so compare the sizes by the Vpp readings.
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
@@ -274,7 +272,7 @@ measure: [vpp, freq, phase]
 **Checking the calculation (LTspice)**: The table above was checked by running `sim/01-lc-resonance.cir` again as a transient analysis (30 periods; the Vpp of CH2 and the average current in R3 are read over the last 2 periods).
 It includes all the parts of Fig. 1 (L1 with a winding of 20 Ω). Q1 is a substitute model for the 2SC1815
 (the same as in `sim/agc.cir`; an assumption made from typical values, not measured), and the red LED is a provisional diode that gives about 1.8 V at 3 mA.
-The Vpp of CH2 agreed with the table within 0.03 V at all 14 frequencies × 2 output resistances (example: at 15.9 kHz, 3.52 Vpp with a 50 Ω output and 4.99 Vpp with ≈ 0 Ω; 0.077 Vpp at 2 kHz and 0.39 Vpp at 32 kHz).
+The Vpp of CH2 agreed with the table within 0.03 V at all 14 frequencies × 2 output resistances (example: 0.077 Vpp at 2 kHz).
 The average LED current (50 Ω output) also flows only between 14 and 18 kHz: 1.2 mA at 14 kHz, 2.6 mA at 15 kHz, 3.0 mA at 15.9 kHz, 2.5 mA at 17 kHz and 1.3 mA at 18 kHz,
 which agrees with the table (1.1, 2.7, 3.1, 2.6 and 1.2 mA) to about 0.1 mA. 13 kHz (0.11 mA; the table has 0.03 mA) and 20 kHz (0.02 mA; the table has 0)
 are at the border between turning on and not, where the result is sensitive to the provisional LED model, so look only at the order of magnitude.

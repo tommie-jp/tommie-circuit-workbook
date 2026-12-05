@@ -27,13 +27,13 @@ title: 図1 エミッタフォロア (W1 で入れ、CH2 と CH1 で比べる)
 parts:
   VCC: vcc 8,2 5V
   R1: resistor 6,2 6,4 22k
-  R2: resistor 6,4 6,6 10k
-  G2: ground 6,6
+  R2: resistor 6,5 6,7 10k
+  G2: ground 6,7
   Q1: npn 8,4
-  CIN: ecap 5,4 4,4 10u
-  W1: sine 2,4 2,6 l=$\mathrm{W1}$
-  M2: voltmeter 4,4 4,6 l=$\mathrm{CH2}$
-  G5: ground 4,6
+  CIN: ecap 6,5 4,5 10u
+  W1: sine 2,5 2,7 l=$\mathrm{W1}$
+  M2: voltmeter 4,5 4,7 l=$\mathrm{CH2}$
+  G5: ground 4,7
   RE: resistor 8,6 8,8 1k
   G3: ground 8,8
   COUT: ecap 8,6 11,6 10u
@@ -44,10 +44,11 @@ parts:
 wires:
   - 6,2 -- 8,2
   - 8,2 -- Q1.C
-  - 5,4 -- 6,4 -- Q1.B
+  - 6,4 -- Q1.B
+  - 6,4 -- 6,5
   - Q1.E -- 8,6
-  - 2,4 -- 4,4
-  - 2,6 -- 4,6
+  - 2,5 -- 4,5
+  - 2,7 -- 4,7
   - 11,6 -- 13,6
   - 11,8 -- 13,8
 style:
@@ -90,13 +91,14 @@ parts:
     type: device
     at: top
     label: Analog Discovery
-    pins: [GND, 2-, W1, 2+, 1+, 1-, V+]
+    pins: [V+, GND, 2+, W1, 2-, 1+, 1-]
 wires:
-  - AD.V+ -- +t24 red
-  - AD.GND -- -t1 black
-  - AD.2- -- -t2 black
-  - AD.2+ -- b4 blue
+  - AD.V+ -- +t1 red
+  - AD.GND -- -t2 black
+  - AD.2+ -- a3 blue
+  - e3 -- e4 blue
   - AD.W1 -- a4 yellow
+  - AD.2- -- -t7 black
   - AD.1+ -- c18 orange
   - AD.1- -- -t21 black
   - +t5 -- a5 red
@@ -106,15 +108,16 @@ wires:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
 
 部品はすべて上半分に挿す。`Q1` は 2-1 と同じ向き (平らな面を奥) で、ピンを 1 列おきに広げて挿す。5 V は WaveForms の Supplies で V+ を 5 V にし、
-上の + レールへ赤線で入れる。この回路が流すのは 1 mA ほどなので V+ で足りる。
+上の + レールの左端 (`+t1`) へ赤線で入れる。この回路が流すのは 1 mA ほどなので V+ で足りる。
 
 - **ベース (列 10)**: `R1` の右端・`R2` の上端・`CIN` の + 側・`Q1` の B が同じ列に
   並ぶので、線は要らない。`R1` の左端 (列 5) は赤線で +5 V へ
 - **コレクタ (列 12)**: 赤線で +5 V レールへ直接
 - **エミッタ (列 14)**: `RE` と `COUT` の + 側が同じ列
-- **入力 (列 4)**: `CIN` の − 側。W1 (黄) を `a4`、CH2 の 2+ (青) を `b4` に挿す
+- **入力 (列 4)**: `CIN` の − 側。W1 (黄) を `a4` に、CH2 の 2+ (青) は `a3` に挿して
+  `e3`–`e4` で渡す
 - **出力 (列 18)**: `COUT` の − 側と `RL`。CH1 の 1+ (橙) は `c18` に挿す
-- AD の GND・2−・1− (黒) は上の − レールへ
+- AD の GND・2−・1− (黒) は上の − レールへ (列 2・7・21)
 
 ## オシロで見る
 
@@ -148,7 +151,7 @@ dB (1-5 で見た) で表す (0 dB が 1 倍)。S11 は入力で跳ね返って�
 - VNA の出力はこの回路には大きすぎる (出力が 50 Ω を駆動するとエミッタの
   0.83 mA では下の半分が切れる)。**CH0 に 20 dB の SMA アッテネータを付け、
   付けたまま THRU で校正する** (アッテネータの分は校正で消える)
-- 電源は今までどおり AD の V+ (5 V)
+- 電源は今までどおり AD の V+ (5 V) を左端の列 1・2 へ
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -161,6 +164,11 @@ parts:
   Q1: transistor e10(B) e12(C) e14(E) 2SC1815
   RE: resistor a14 -t14 1k
   COUT: capacitor/electrolytic b14(+) b18(-) 10uF v=16V
+  AD:
+    type: device
+    at: top
+    label: AD (電源)
+    pins: [V+, GND]
   CH0:
     type: device
     at: top
@@ -171,18 +179,13 @@ parts:
     at: top
     label: CH1
     pins: [芯線, 外皮]
-  AD:
-    type: device
-    at: top
-    label: AD (電源)
-    pins: [GND, V+]
 wires:
+  - AD.V+ -- +t1 red
+  - AD.GND -- -t2 black
   - CH0.芯線 -- a4 yellow
   - CH0.外皮 -- -t3 black
   - CH1.芯線 -- a18 orange
   - CH1.外皮 -- -t19 black
-  - AD.GND -- -t24 black
-  - AD.V+ -- +t25 red
   - +t5 -- a5 red
   - +t12 -- a12 red
 ```

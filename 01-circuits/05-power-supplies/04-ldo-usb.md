@@ -78,13 +78,21 @@ parts:
   Cout: capacitor/electrolytic g10 g13 22uF v=16V
   Rled: resistor b14 b20 150
   Dled: led d20(A) d23(K) red i=8.7mA vf=2.0V
-  AD:
+  PS:
+    type: device
+    at: top
+    label: AD3 Supplies 5V
+    pins: [V+, GND]
+  SC:
     type: device
     at: bottom
-    label: Analog Discovery (Supplies V+ と Scope)
-    pins: [GND, V+, 1+, 1-]
+    label: AD3 Scope 1
+    pins: [1+, 1-]
 wires:
-  - AD.V+ -- i8 red
+  - PS.V+ -- +t1 red
+  - PS.GND -- -t2 black
+  - +t29 -- +b29 red
+  - +b8 -- j8 red
   - e8 -- f8 red
   - e9 -- f9 black
   - j9 -- -b9 black
@@ -93,22 +101,21 @@ wires:
   - e10 -- f10 orange
   - d10 -- d14 orange
   - a23 -- -t23 black
-  - -t29 -- -b29 black
-  - AD.GND -- -b4 black
-  - AD.1+ -- i10 orange
-  - AD.1- -- -b11 black
+  - -t28 -- -b28 black
+  - SC.1+ -- i10 orange
+  - SC.1- -- -b11 black
 ```
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/04-ldo-usb.svg)
 
-- 入力の 5 V は Analog Discovery の Supplies の V+ (WaveForms で 5 V にする) から、IN の 8 列 (`i8`) へ入れる。
-  入力の電流は約 14 mA (見るべき値の表) で、Supplies の各レール 50 mA (USB 給電で 250 mW) に収まる。GND は下の − レール (`-b4`) へ。
+- 入力の 5 V は AD3 の Supplies の V+ (WaveForms で 5 V にする) から、上の + レールの左端 (`+t1`) へ入れる。29 列で下の + レールへ渡し、IN の 8 列 (`j8`) へ引く。
+  入力の電流は約 14 mA (見るべき値の表) で、USB 給電の Supplies で足りる (AD3 の Reference Manual: USB 給電では本体と合わせて 5.5 W まで)。GND は上の − レール (`-t2`) へ。
   実機の USB 給電にするなら、USB-C の電源取り出しモジュール基板の VBUS を V+ の代わりに、GND を GND の代わりに挿す。
   CC に 5.1 kΩ のプルダウンが載ったものを選ぶ (載っているかは商品の説明で確かめる)。USB の D+・D− は使わない
-- Analog Discovery の 1+ (橙) は OUT の 10 列 (`i10`)、1− (黒) は下の − レール (`-b11`) へ
+- AD3 の Scope の 1+ (橙) は OUT の 10 列 (`i10`)、1− (黒) は下の − レール (`-b11`) へ
 - U1 のピン (IN・GND・OUT = 8・9・10 列) は、上のブロックの e 行から線で下のブロックへ渡す。
   Cin (5・8 列) と Cout (10・13 列) は下のブロックに挿し、出力は d10 から 14 列の Rled へ渡す (`d10`〜`d14`)。
-  上下の − レールは 29 列でつなぐ
+  上下の − レールは 28 列でつなぐ
 - AMS1117 の実物は SOT-223 (面実装) だけで、ブレッドボードへ直接は挿せない。
   図2 で 3 ピンの部品として描いているのは、市販の「AMS1117 3.3 V 固定出力モジュール」基板
   (SOT-223 を 3 本のピンヘッダに出したもの) を挿す想定。
@@ -196,7 +203,6 @@ style:
   Cout は極性があり、+ 側を 17 行 (OUT) につなぐ。Rled (Q17・Q14) と Dled (Q12・Q9) は 3.3 V の表示
 - AD3 は半田付けしない。測るときだけ、J2 のパッドにクリップで挟む。1+ は VBUS につながる W6 (3.3 V)、1− は GND の筋の T6 で、どちらも黄色の丸で囲み、
   丸の 1 行上 (7 行目) に赤の太字で書いた。出力のコネクタで、3.3 V が実際に出ているかを見る。AD は測るだけで電力は供給しない
-- 線は縦と横だけで、交わる線は無い
 
 ## 部品
 
@@ -242,10 +248,9 @@ USB の 5 V はスマートフォンの充電器でもモバイルバッテリ�
 ## LTspice での確かめ (対象外)
 
 AMS1117-3.3 は IC の内部で出力を保つ部品で、SPICE で確かめられる内部のモデルを持たない (値はデータシートの代表値)。
-本文の数字は算術で確かめた。Dled の電流は (3.3 V − 2.0 V) ÷ 150 Ω ≈ 8.7 mA、U1 の損失は (5 V − 3.3 V) × 8.7 mA ≈ 15 mW に静止電流の分 5 V × 5 mA = 25 mW を足して約 40 mW、
-300 mA のときは 1.7 V × 0.3 A ≈ 0.5 W。
+本文の数字 (Dled の約 8.7 mA、U1 の損失 約 40 mW、300 mA のときの約 0.5 W) は算術で確かめた。
 
 ## 出典
 
 自作。
-参考: [TI LM1117 のデータシート](https://www.ti.com/lit/ds/symlink/lm1117.pdf)、[AMS1117 のデータシート](http://www.advanced-monolithic.com/pdf/ds1117.pdf)、[Low-dropout regulator (Wikipedia)](https://en.wikipedia.org/wiki/Low-dropout_regulator)
+参考: [TI LM1117 のデータシート](https://www.ti.com/lit/ds/symlink/lm1117.pdf)、[AMS1117 のデータシート](http://www.advanced-monolithic.com/pdf/ds1117.pdf)、[Analog Discovery 3 Reference Manual (Farnell の写し)](https://www.farnell.com/datasheets/4376826.pdf)、[Low-dropout regulator (Wikipedia)](https://en.wikipedia.org/wiki/Low-dropout_regulator)

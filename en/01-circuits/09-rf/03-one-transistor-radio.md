@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 1cbde3d1c0171dee8d035c22b3a4b1d23eb0403f
+ja: ac0d16c3cbf350c58f7bd850aeb60c02ee52baae
 ---
 
 # 9-3 One-Transistor Radio — RF Amplification and Diode Detection
@@ -31,7 +31,7 @@ parts:
   Q1: npn 10,5
   VCC: vcc 10,1 5V
   Rc: resistor 10,3 10,1 1.5k
-  Rb: resistor 8,3 10,3 220k
+  Rb: resistor 10,4 8,4 220k
   GE: ground 10,6
   D1: diode 11,3 13,3 1N60
   C3: capacitor 14,3 14,5 0.001u
@@ -44,8 +44,9 @@ wires:
   - 1,5 -- 6,5
   - 7,5 -- 8,5
   - 8,5 -- Q1.B
-  - 8,3 -- 8,5
-  - 10,3 -- Q1.C
+  - 8,4 -- 8,5
+  - Q1.C -- 10,4
+  - 10,4 -- 10,3
   - Q1.E -- 10,6
   - 10,3 -- 11,3
   - 13,3 -- 17,3

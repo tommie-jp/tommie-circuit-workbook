@@ -6,7 +6,7 @@ title: Goodnight Timer — 555 Monostable + MOSFET
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: 4470f41fd096d9b0474b2396126f4a808d1c04d8
+ja: e8e32c5b8e77c8f4d7b4f293b6f6827e42be307f
 ---
 
 # 12-1 Goodnight Timer — 555 Monostable + MOSFET
@@ -26,7 +26,7 @@ parts:
   U1: ic 8,7 TLC555
   Gu1: ground 8,9
   Rt: resistor 5,2 5,4 4.7M
-  Ct: capacitor 5,7 5,8 220u
+  Ct: ecap 5,7 5,8 220u
   Get: ground 5,8
   VCC: vcc 3,7 5V
   Rtrig: resistor 3,7 3,9 100k l=$R_\mathrm{trig}$
@@ -82,17 +82,17 @@ style:
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
 title: Fig. 2 Building it on the breadboard
-board: full
+board: half
 parts:
   U1: dip8 @ e10 TLC555
   Rtrig: resistor b2 b5 100k
   SWtrig: button @ e3
   Rt: resistor b15 b12 4.7M
   Ct: capacitor/electrolytic c11 c8 220u v=25V
-  Rg: resistor g46 g41 220
-  Q1: transistor b40(S) b41(G) b42(D) 2N7000
-  RLED: resistor b52 b49 470
-  DLED: led c49(A) c46(K) red i=6.4mA vf=2.0V
+  Rg: resistor g22 g17 220
+  Q1: transistor b16(S) b17(G) b18(D) 2N7000
+  RLED: resistor b28 b25 470
+  DLED: led c25(A) c22(K) red i=6.4mA vf=2.0V
   PS:
     type: device
     at: top
@@ -108,8 +108,8 @@ wires:
   - PS.GND -- -t1 black
   - SC.1+ -- j12 yellow
   - SC.1- -- -b21 black
-  - -t62 -- -b62 black
-  - +t63 -- +b63 red
+  - -t29 -- -b29 black
+  - +t30 -- +b30 red
   - a10 -- +t10 red
   - j10 -- -b10 black
   - j13 -- +b13 red
@@ -121,39 +121,37 @@ wires:
   - c6 -- c5 orange
   - a2 -- +t2 red
   - j3 -- -b3 black
-  - i12 -- i46 blue
-  - e41 -- f41 blue
-  - e40 -- f40 black
-  - j40 -- -b40 black
-  - e42 -- e46 green
-  - a52 -- +t52 red
+  - i12 -- i22 blue
+  - e17 -- f17 blue
+  - e16 -- f16 black
+  - j16 -- -b16 black
+  - e18 -- e22 green
+  - a28 -- +t28 red
 ```
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/breadboard/01-goodnight-timer.svg)
 
-- The top and bottom rails are joined at the right end (columns 62 and 63). Connect PIN 8 of U1 (upper side of column 10) and
+- The top and bottom rails are joined at the right end (columns 29 and 30). Connect PIN 8 of U1 (upper side of column 10) and
   PIN 4 (lower side of column 13) to the + rail, and PIN 1 (lower side of column 10) to the − rail
 - PIN 2 (TRIG, lower side of column 11) goes up to column 5 of the upper block through column 6 by an orange wire.
   There Rtrig pulls up to the + rail, and pressing SWtrig (e3) pulls it down to the bottom − rail.
   **Use two diagonal pins** of SWtrig: the TRIG node at the upper right (top of column 5) and GND at the lower left (bottom of column 3, `j3`).
-  The 4 pins are connected in pairs inside, but two diagonal pins connect only while the button is pressed, whatever the orientation
+  Two diagonal pins connect only while the button is pressed, whatever the orientation
 - PIN 6 and 7 (THRES and DISCH, upper side of columns 12 and 11) are joined on row d. Rt goes from column 12 to
   the + rail, and Ct goes from column 11 to the − rail at column 8
-- PIN 3 (OUT, lower side of column 12) is carried by a blue wire (row i) to column 46 and goes through Rg to the gate of Q1
-  (column 41). Q1 is plugged into the upper block (row b, columns 40 to 42), and goes down across the center gap by
-  short wires from row e (S to GND, G to Rg). D (column 42) is carried by a green wire to column 46
+- PIN 3 (OUT, lower side of column 12) is carried by a blue wire (row i) to column 22 and goes through Rg to the gate of Q1
+  (column 17). Q1 is plugged into the upper block (row b, columns 16 to 18), and goes down across the center gap by
+  short wires from row e (S to GND, G to Rg). D (column 18) is carried by a green wire to column 22
   and on to the cathode of DLED; the anode goes through RLED to the + rail.
-  Looking at the flat face of the 2N7000, the pins are S, G, D from the left (the same as in 2-5). Plug it in with the flat face toward the lower block (the gap side)
-  Note: **verify on the real part: onsemi's 2007 figure shows S G D but its 2022 table shows D G S, and they disagree; this book follows the 2007 version (S G D). Check the real part with a multimeter**
+  Looking at the flat face of the 2N7000, the pins are S, G, D from the left. Plug it in with the flat face toward the lower block (the gap side)
+  Note: **verify the pin order of the 2N7000 on the real part.** The onsemi datasheets disagree between editions (the outline drawing in the 2007 edition shows S, G, D; the table in the text of the 2022 edition shows D, G, S), and the figures in this book follow the 2007 edition. Check with a multimeter before plugging it in
 - The power supply is Supplies on the AD3 (0-3), with V+ set to 5 V going to the top red rail (column 1) and
   GND going to the top blue rail (below column 1). On the AD3 Scope, plug 1+ (yellow) into the OUT column (lower side of column 12, `j12`),
-  and connect 1− (black) to the bottom − rail (GND). Fig. 2 draws the same AD3 as two boxes (Supplies and Scope).
+  and connect 1− (black) to the bottom − rail (GND).
   **Do not put the Scope or a multimeter on the Ct column (upper side of column 11)** (the reason is in "Instrument settings").
-  The current, DLED and the TLC555 together, is about 7 mA, within the rough guide for V+ of the AD3 on USB power (50 mA at 5 V)
+  The current, DLED and the TLC555 together, is about 7 mA, which V+ of the AD3 on USB power can deliver (5-4)
 
 ## Building it on a perfboard
-
-To keep it as a finished project, build the same circuit on a perfboard as well.
 
 ```perfboard
 # Perfboard wiring diagram (tommie-fence perfboard fence)
@@ -218,10 +216,9 @@ wires:
 
 ![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/perfboard/01-goodnight-timer.svg)
 
-- Seen from the component side. Run one rail each for power along row 18 (top, red) and GND along row 5 (bottom, black),
+- Run one rail each for power along row 18 (top, red) and GND along row 5 (bottom, black),
   and connect the supply at a18 and a5 at the left end
-- Insert U1 (e14, DIP8) with the notch on the left (the upper row e14 to h14 is PIN 8 to 5, the lower row e11 to h11 is PIN 1 to 4).
-  PIN 8 goes up column E to row 18, and PIN 1 goes down column E to row 5
+- Insert U1 (e14, DIP8) with the notch on the left (the upper row e14 to h14 is PIN 8 to 5, the lower row e11 to h11 is PIN 1 to 4)
 - PIN 4 (RESET) exits to column J on row 11 and goes up column J to row 18 (VCC). From j14 on the way,
   row 14 runs to the right to carry VCC to RLED in the output stage. PIN 5 (CONT) works even if left floating
   (to connect it, add 0.01 µF from here to GND)
@@ -238,9 +235,22 @@ wires:
 - There are two crossings with insulated wire. The orange row 15 (to Ct) crosses the red column J (RESET), and
   the yellow row 9 (TRIG) crosses the black column E (GND of U1)
 
+## Parts
+
+| Symbol | Part | Value |
+| --- | --- | --- |
+| U1 | Timer IC (CMOS 555, DIP-8) | TLC555 |
+| Rt, Rtrig, Rg, RLED | Resistor (1/4 W) | 4.7 MΩ, 100 kΩ, 220 Ω, 470 Ω |
+| Ct | Electrolytic capacitor (polarized; rated 25 V or more, or a low-leakage type) | 220 µF |
+| DLED | LED (red, 5 mm) | V<sub>F</sub> ≈ 2.0 V |
+| Q1 | N-channel MOSFET (TO-92) | 2N7000 |
+| SWtrig | Tactile switch (4 pins) | — |
+| — | Board | Breadboard (half size), perfboard 5×7 cm (with pads) |
+| — | Power and instruments | Supplies and Scope on the AD3 |
+
 ## Instrument settings
 
-The instruments are Supplies and Scope on the AD3. In one press, watch **OUT go H from the moment SWtrig is pressed and return to L about 19 minutes later**.
+The instruments are Supplies (V+ = 5 V) and Scope on the AD3. In one press, watch **OUT go H from the moment SWtrig is pressed and return to L about 19 minutes later**.
 It is a long event, so put the Scope in Record mode (2-11 in the Analog Discovery book).
 Fig. 4 shows the first 9 minutes after the press (60 s/div is the longest range that can be drawn in a figure).
 
@@ -252,13 +262,11 @@ Watch only OUT (PIN 3).
 
 | Item | Value |
 | --- | --- |
-| Power | V+ of Supplies at 5 V; V− is not used |
-| CH1 (1+) | OUT (PIN 3 of U1). 1 V/div, 0 V one division up from the bottom |
-| 1− | GND |
-| Time range | 60 s/div (Record mode, first 9 minutes in Fig. 4). To see T, lengthen the record to 20 minutes or more |
+| CH1 (1+, 1−) | OUT (PIN 3 of U1) and GND. 1 V/div, 0 V one division up from the bottom |
+| Time range | 60 s/div (Record mode). To see T, lengthen the record to 20 minutes or more |
 | Trigger | Rising edge of CH1, 2.5 V. Place the trigger point one division from the left (the time SWtrig is pressed is t = 0) |
 | Measurements | Maximum |
-| Cursors | When the record is lengthened to 20 minutes or more, place X1 on the rising edge of OUT and X2 on the falling edge. ΔX is T |
+| Cursors | When the record is lengthened, place X1 on the rising edge of OUT and X2 on the falling edge. ΔX is T |
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
@@ -271,12 +279,12 @@ measure: [vmax]
 
 ![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/scope/01-goodnight-timer.svg)
 
-- CH1 (OUT) in Fig. 4 rises from 0 V to about 5 V at the moment of the press (t = 0) and stays H throughout the figure
-- Meanwhile the voltage of Ct rises in a curve from 0 V toward 5 V (followed by calculation).
+- CH1 (OUT) in Fig. 4 rises to about 5 V at the moment of the press (t = 0) and stays H throughout the figure
+- Meanwhile the voltage of Ct rises in a curve from 0 V toward 5 V.
   The time constant is τ (tau) = Rt × Ct = 4.7 MΩ × 220 µF = 1034 s, giving 5 V × (1 − e<sup>−60/1034</sup>) ≈ 0.28 V after 60 s
-  and 5 V × (1 − e<sup>−480/1034</sup>) ≈ 1.86 V after 480 s (calculated values)
+  and about 1.86 V after 480 s (calculated values)
 - At T = 1.1 × τ ≈ 1137 s, Ct reaches 5 V × (1 − e<sup>−1.1</sup>) ≈ 3.33 V (2/3 of the supply), the 555 stops and OUT returns to L.
-  DISCH then discharges Ct back to 0 V. This change is outside Fig. 4 (about 19 divisions from the origin) and is to be checked by a record on real hardware
+  This change is outside Fig. 4 (about 19 divisions from the origin) and is to be checked by a record on real hardware
 - The real T varies with the capacitance tolerance of the electrolytic capacitor (about ±20 %) and with leakage
 
 ## Values to check
@@ -286,11 +294,11 @@ The values are calculated. Measure voltages against GND with the multimeter on a
 | Where to measure | Expected value |
 | --- | --- |
 | PIN 3 (OUT) of U1 just after SWtrig is pressed | Goes H and DLED lights. About 5 V |
-| Time lit | T = 1.1 × 4.7 MΩ × 220 µF ≈ 1137 s (about 19 minutes, calculated value) |
-| Current in DLED | About 6.4 mA ((5 V − 2.0 V) / 470 Ω, red LED, calculated value). Check by dividing the voltage across RLED (about 3.0 V) by 470 Ω |
-| PIN 3 after 19 minutes | Returns to L (0 V) and DLED goes out |
+| Time lit | T ≈ 1137 s (about 19 minutes) |
+| Current in DLED | About 6.4 mA ((5 V − 2.0 V) / 470 Ω). Check by dividing the voltage across RLED (about 3.0 V) by 470 Ω |
+| PIN 3 after about 19 minutes | Returns to L (0 V) and DLED goes out |
 
-Replacing Ct (220 µF) with 100 µF gives T ≈ 8.6 minutes (calculated value).
+Replacing Ct (220 µF) with 100 µF gives T ≈ 8.6 minutes.
 
 If the LED does not go out after 30 minutes, the leakage is beating the charging current. Lowering Rt to
 2.2 MΩ (charging current about 2.3 µA, T ≈ 9 minutes) gives some margin. If you need a long time, such as 40 minutes,
@@ -310,9 +318,8 @@ for C<sub>t</sub> to reach 2/3 V<sub>CC</sub>. The 555 is ideal (no input bias c
 | Current in DLED (OUT = 5 V) | about 6.4 mA | 6.37 mA (0.02 V across D-S of Q1) | Agrees |
 | T when the leakage of the electrolytic capacitor is represented by a 20 MΩ parallel resistor (about 0.25 µA at 5 V) | "gets longer" (no number) | 1451 s (about 24 minutes) | Added note (below) |
 
-Even a leakage of about 0.25 µA lengthens T by about 30 %, from 19 to 24 minutes.
-For Rt = 2.2 MΩ, T = 1.1 × 2.2 MΩ × 220 µF ≈ 532 s (about 9 minutes) and the charging current is 5 V / 2.2 MΩ ≈ 2.3 µA;
-for C<sub>t</sub> = 100 µF, 1.1 × 4.7 MΩ × 100 µF ≈ 517 s (about 8.6 minutes). Both agree with the numbers in the text (arithmetic).
+Even a leakage of about 0.25 µA lengthens T by about 30 %.
+For R<sub>t</sub> = 2.2 MΩ, T ≈ 532 s (about 9 minutes) and the charging current ≈ 2.3 µA; for C<sub>t</sub> = 100 µF, T ≈ 517 s (about 8.6 minutes). Both agree with the numbers in the text (arithmetic).
 
 ## Sources
 

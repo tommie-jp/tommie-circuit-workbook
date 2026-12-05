@@ -120,9 +120,9 @@ title: 図3 マイクの代わりに W1 を分圧して入れる (CH2 は入力�
 parts:
   W1: sine 2,4 2,6 l=$\mathrm{W1}$
   G0: ground 2,6
-  RS: resistor 2,4 5,4 10k
-  VCC: vcc 5,2 5V
-  R1: resistor 5,2 5,4 2.2k
+  RS: resistor 2,4 4,4 10k
+  VCC: vcc 4,2 5V
+  R1: resistor 4,2 4,4 2.2k
   RD: resistor 5,4 5,6 100
   G1: ground 5,6
   M2: voltmeter 6,5 6,7 l=$\mathrm{CH2}$
@@ -138,7 +138,7 @@ parts:
   M1: voltmeter 12,5 12,7 l=$\mathrm{CH1}$
   G4: ground 12,7
 wires:
-  - 5,4 -- 6,4
+  - 4,4 -- 5,4 -- 6,4
   - 6,4 -- 6,5
   - 8,4 |- Q1.B
   - 10,5 -- Q1.C

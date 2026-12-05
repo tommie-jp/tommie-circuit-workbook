@@ -30,15 +30,15 @@ reviewed: 2026-12-06
 title: 図1 自己バイアスのエミッタ接地増幅 (W1 で入れ、CH2 と CH1 で比べる)
 parts:
   VCC: vcc 6,2 5V
-  R1: resistor 6,2 6,5 20k
-  R2: resistor 6,5 6,7 10k
-  G2: ground 6,7
+  R1: resistor 6,2 6,4 20k
+  R2: resistor 6,6 6,8 10k
+  G2: ground 6,8
   RC: resistor 8,2 8,4 2.2k
   Q1: npn 8,5
-  CIN: capacitor 6,5 4,5 1u
-  W1: sine 2,5 2,7 l=$\mathrm{W1}$
-  M2: voltmeter 4,5 4,7 l=$\mathrm{CH2}$
-  G4: ground 4,7
+  CIN: capacitor 6,6 4,6 1u
+  W1: sine 2,6 2,8 l=$\mathrm{W1}$
+  M2: voltmeter 4,6 4,8 l=$\mathrm{CH2}$
+  G4: ground 4,8
   RE: resistor 8,7 8,9 1k
   G3: ground 8,9
   CE: ecap 10,7 10,9 100u
@@ -48,10 +48,11 @@ parts:
   G5: ground 12,6
 wires:
   - 6,2 -- 8,2
-  - 2,5 -- 4,5
-  - 2,7 -- 4,7
+  - 2,6 -- 4,6
+  - 2,8 -- 4,8
   - 11,4 -- 12,4
   - 6,5 -- Q1.B
+  - 6,4 -- 6,6
   - 8,4 -- Q1.C
   - 8,4 -- 9,4
   - Q1.E -- 8,7
@@ -141,7 +142,7 @@ W1 を 1 kHz・10 mVpp の正弦波にする。CH2 (入力) は 2 mV/div、CH1 (
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
-title: 図3 入力 (CH2) と出力 (CH1) — 出力は約 79 倍で逆位相
+title: 図3 入力 (CH2、2 mV/div) と出力 (CH1、200 mV/div) — 約 79 倍で逆位相
 time: 200us/div
 trigger: ch2 rising 0V
 ch1: {wave: sine 1kHz 790mVpp phase -180deg, range: 200mV/div}

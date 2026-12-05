@@ -6,7 +6,7 @@ title: Emitter Follower
 tier: 50
 source: 自作
 board: BB
-ja: f347278c5b6c75cb94e9d309c6e4475c4b6854c1
+ja: 67b25efa937f34cb9ecbe0d0643f47d3c37774a7
 ---
 
 # 2-2 Emitter Follower
@@ -27,13 +27,13 @@ title: Fig. 1 Emitter follower, driven by W1, compare CH2 and CH1
 parts:
   VCC: vcc 8,2 5V
   R1: resistor 6,2 6,4 22k
-  R2: resistor 6,4 6,6 10k
-  G2: ground 6,6
+  R2: resistor 6,5 6,7 10k
+  G2: ground 6,7
   Q1: npn 8,4
-  CIN: ecap 5,4 4,4 10u
-  W1: sine 2,4 2,6 l=$\mathrm{W1}$
-  M2: voltmeter 4,4 4,6 l=$\mathrm{CH2}$
-  G5: ground 4,6
+  CIN: ecap 6,5 4,5 10u
+  W1: sine 2,5 2,7 l=$\mathrm{W1}$
+  M2: voltmeter 4,5 4,7 l=$\mathrm{CH2}$
+  G5: ground 4,7
   RE: resistor 8,6 8,8 1k
   G3: ground 8,8
   COUT: ecap 8,6 11,6 10u
@@ -44,10 +44,11 @@ parts:
 wires:
   - 6,2 -- 8,2
   - 8,2 -- Q1.C
-  - 5,4 -- 6,4 -- Q1.B
+  - 6,4 -- Q1.B
+  - 6,4 -- 6,5
   - Q1.E -- 8,6
-  - 2,4 -- 4,4
-  - 2,6 -- 4,6
+  - 2,5 -- 4,5
+  - 2,7 -- 4,7
   - 11,6 -- 13,6
   - 11,8 -- 13,8
 style:
@@ -90,13 +91,14 @@ parts:
     type: device
     at: top
     label: Analog Discovery
-    pins: [GND, 2-, W1, 2+, 1+, 1-, V+]
+    pins: [V+, GND, 2+, W1, 2-, 1+, 1-]
 wires:
-  - AD.V+ -- +t24 red
-  - AD.GND -- -t1 black
-  - AD.2- -- -t2 black
-  - AD.2+ -- b4 blue
+  - AD.V+ -- +t1 red
+  - AD.GND -- -t2 black
+  - AD.2+ -- a3 blue
+  - e3 -- e4 blue
   - AD.W1 -- a4 yellow
+  - AD.2- -- -t7 black
   - AD.1+ -- c18 orange
   - AD.1- -- -t21 black
   - +t5 -- a5 red
@@ -106,15 +108,16 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
 
 All the parts are plugged into the upper half. `Q1` faces the same way as in 2-1 (flat face toward the back), with its pins spread one column apart. For the 5 V, set V+ to 5 V in the WaveForms Supplies
-and bring it to the top + rail with a red wire. This circuit draws only about 1 mA, so V+ is enough.
+and bring it to the left end of the top + rail (`+t1`) with a red wire. This circuit draws only about 1 mA, so V+ is enough.
 
 - **Base (column 10)**: the right end of `R1`, the top end of `R2`, the + side of `CIN` and B of `Q1` are all in the same column,
   so no wire is needed. The left end of `R1` (column 5) goes to +5 V with a red wire
 - **Collector (column 12)**: a red wire goes straight to the +5 V rail
 - **Emitter (column 14)**: `RE` and the + side of `COUT` are in the same column
-- **Input (column 4)**: the − side of `CIN`. Plug W1 (yellow) into `a4` and 2+ (blue) of CH2 into `b4`
+- **Input (column 4)**: the − side of `CIN`. Plug W1 (yellow) into `a4`; plug 2+ (blue) of CH2 into `a3`
+  and carry it across with `e3`–`e4`
 - **Output (column 18)**: the − side of `COUT` and `RL`. Plug 1+ (orange) of CH1 into `c18`
-- Connect GND, 2− and 1− (black) of the AD to the top − rail
+- Connect GND, 2− and 1− (black) of the AD to the top − rail (columns 2, 7 and 21)
 
 ## Viewing on the oscilloscope
 
@@ -148,7 +151,7 @@ expressed in dB (seen in 1-5; 0 dB is 1 times). S11 is the fraction that is refl
 - The VNA output is too large for this circuit (if the output drives 50 Ω, the emitter's
   0.83 mA cuts off the lower half of the wave). **Attach a 20 dB SMA attenuator to CH0 and
   calibrate with THRU with it attached** (the calibration removes the attenuator's share)
-- The power comes from V+ (5 V) of the AD, as before
+- The power comes from V+ (5 V) of the AD, as before, into columns 1 and 2 at the left end
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -161,6 +164,11 @@ parts:
   Q1: transistor e10(B) e12(C) e14(E) 2SC1815
   RE: resistor a14 -t14 1k
   COUT: capacitor/electrolytic b14(+) b18(-) 10uF v=16V
+  AD:
+    type: device
+    at: top
+    label: AD (power)
+    pins: [V+, GND]
   CH0:
     type: device
     at: top
@@ -171,18 +179,13 @@ parts:
     at: top
     label: CH1
     pins: [Core, Shield]
-  AD:
-    type: device
-    at: top
-    label: AD (power)
-    pins: [GND, V+]
 wires:
+  - AD.V+ -- +t1 red
+  - AD.GND -- -t2 black
   - CH0.Core -- a4 yellow
   - CH0.Shield -- -t3 black
   - CH1.Core -- a18 orange
   - CH1.Shield -- -t19 black
-  - AD.GND -- -t24 black
-  - AD.V+ -- +t25 red
   - +t5 -- a5 red
   - +t12 -- a12 red
 ```

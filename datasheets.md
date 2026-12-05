@@ -41,6 +41,7 @@
 | LM393 | 2 回路コンパレータ | SLCS005AH (2025-04) | [PDF](https://www.ti.com/lit/ds/symlink/lm393.pdf) | [Wayback](https://web.archive.org/web/20261006194001/https://www.ti.com/lit/ds/symlink/lm393.pdf) |
 | LM386 | 低電圧のオーディオ電力増幅 | SNAS545D (2023-08) | [PDF](https://www.ti.com/lit/ds/symlink/lm386.pdf) | [Wayback](https://web.archive.org/web/20261001143649/https://www.ti.com/lit/ds/symlink/lm386.pdf) |
 | NE555 | タイマー IC | SLFS022K (2026-03) | [PDF](https://www.ti.com/lit/ds/symlink/ne555.pdf) | [Wayback](https://web.archive.org/web/20261006194200/https://www.ti.com/lit/ds/symlink/ne555.pdf) |
+| TA7642 (UTC 7642) | AM ラジオ IC (TO-92。互換品の資料。東芝の原本は見つからない) | Unisonic QW-R110-015.C (2018) | [PDF](https://www.kyohritsu.com/eclib/PDF/7/7642.pdf)。旧版 QW-R110-015,A は [秋月の写し](https://akizukidenshi.com/goodsaffix/UTC7642.pdf)。2026-12-06 に両方を開いて確かめた: TO-92 のピンは 1 GND・2 入力・3 出力 (.C の表)、VCC 1.2 / 1.3 / 1.6 V、静止電流 0.14 / 0.20 / 0.30 mA、絶対最大 6 V、入力抵抗 3 MΩ、試験回路と応用回路 (100 kΩ・0.01 µF・RAGC 1〜1.5 kΩ・1.5 V) | — |
 
 ### 電源 IC
 
@@ -132,7 +133,7 @@
 | 3SK291 | デュアルゲート MOSFET (東芝) | [electronicsdatasheets.com の資料](https://www.electronicsdatasheets.com/download/101912.pdf?format=pdf)。東芝の製品ページ (toshiba-semicon-storage.com の 3SK291) でも見られる |
 | 1SS108 / 1SV149 / 1N5231B ほか | 検波・可変容量・ツェナー | 型番で [alldatasheet.com](https://www.alldatasheet.com/) を検索 |
 | SA612A | 平衡ミキサ + 局発 IC | NXP の資料 (公式の URL は移動した。型番で検索) |
-| LMF501T / TA7642 | AM ラジオ IC | 型番で [alldatasheet.com](https://www.alldatasheet.com/) を検索 |
+| LMF501T | AM ラジオ IC (三ツ美電機。TA7642 と同じ使い方の 3 ピン IC) | 型番で [alldatasheet.com](https://www.alldatasheet.com/) を検索。ピンの並びは入手した個体の資料で確かめる |
 | SFU455B | セラミックフィルタ 455 kHz (村田) | 村田製作所 (murata.com) の SFU 系の資料 |
 | 7905 | −5 V 三端子レギュレータ | TI の LM79xx・onsemi の MC7900 の資料 (型番で検索) |
 | AD9833 / ADF4350 | DDS / PLL シンセサイザ | Analog Devices (analog.com) の製品ページ |
