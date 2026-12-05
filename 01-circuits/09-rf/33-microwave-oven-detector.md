@@ -387,8 +387,8 @@ parts:
   C7: capacitor d8 a8 0.1u
   R5: resistor l3 i3 1k
   C3: capacitor/electrolytic h3 h2 10u
-  R6: resistor h4 l4 1M
-  C4: capacitor i7 i5 470p
+  R6: resistor i7 i4 1M
+  C4: capacitor j7 j4 470p
   R4: resistor m6 m2 1M
   C2: capacitor/film o6 o4 0.1u
   R3: resistor q4 q1 470k
@@ -452,10 +452,11 @@ wires:
   - l3 -- l4 yellow
   - l4 -- l5 yellow
   - l5 -- l7 yellow
-  - i5 -- l5 yellow
-  - k7 -- i7 blue
+  - i4 -- j4 yellow
+  - j4 -- l4 yellow
+  - k7 -- j7 blue
+  - j7 -- i7 blue
   - i7 -- h7 blue
-  - h4 -- h7 blue
   - h7 -- g7 blue
   - g7 -- g11 blue
   - SC.2+ -- g11 blue
