@@ -6,7 +6,7 @@ title: おやすみタイマー — 555 単安定 + MOSFET
 tier: 50
 source: 自作
 board: [BB, PF]
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 12-1 おやすみタイマー — 555 単安定 + MOSFET
@@ -59,9 +59,9 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/01-goodnight-timer.svg)
 
-- U1 の PIN 2 (TRIG) は Rtrig (100 kΩ) で普段は H。SWtrig を押した瞬間に L になり、
+- U1 の PIN 2 (TRIG) は Rtrig (100 kΩ (キロオーム)) で普段は H。SWtrig を押した瞬間に L になり、
   単安定が始まる
-- PIN 6・7 (THRES・DISCH) につながる Rt (4.7 MΩ)・Ct (220 µF) が時間を決める:
+- PIN 6・7 (THRES・DISCH) につながる Rt (4.7 MΩ)・Ct (220 µF (マイクロファラド)) が時間を決める:
   T = 1.1 × Rt × Ct = 1.1 × 4.7 MΩ × 220 µF ≈ 1137 秒 (約 19 分、計算値)
 - U1 はバイポーラの NE555 ではなく、CMOS 版の TLC555 を使う。
   THRES・TRIG の入力に流れ込む電流 (入力バイアス電流) は、NE555 では数百 nA になることがあり、
@@ -273,7 +273,7 @@ measure: [vmax]
 
 - 図4 の CH1 (OUT) は押した瞬間 (t = 0) に 0 V から約 5 V へ上がり、図の間ずっと H のまま
 - その間、Ct の電圧は 0 V から 5 V に向かって曲線で上がっている (計算で追う)。
-  時定数 τ = Rt × Ct = 4.7 MΩ × 220 µF = 1034 秒で、60 秒後に 5 V × (1 − e<sup>−60/1034</sup>) ≈ 0.28 V、
+  時定数 τ (タウ) = Rt × Ct = 4.7 MΩ × 220 µF = 1034 秒で、60 秒後に 5 V × (1 − e<sup>−60/1034</sup>) ≈ 0.28 V、
   480 秒後に 5 V × (1 − e<sup>−480/1034</sup>) ≈ 1.86 V (計算値)
 - T = 1.1 × τ ≈ 1137 秒のとき Ct は 5 V × (1 − e<sup>−1.1</sup>) ≈ 3.33 V (電源の 2/3) になり、555 が止まって OUT が L に戻る。
   DISCH が Ct を放電して 0 V に戻す。この変化は図4 の外 (原点から約 19 目盛) で、実機の記録で確かめる

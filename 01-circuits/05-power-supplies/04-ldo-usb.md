@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: [BB, PF]
 era: 今
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 5-4 LDO — USB 5 V → 3.3 V

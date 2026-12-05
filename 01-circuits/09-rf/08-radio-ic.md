@@ -6,6 +6,7 @@ title: ラジオ IC (LMF501T / TA7642)
 tier: 100
 source: 自作
 board: BB
+reviewed: 2026-12-06
 ---
 
 # 9-8 ラジオ IC (LMF501T / TA7642)
@@ -171,7 +172,6 @@ wires:
 - PIN 3 (12 列) は溝をまたぐ紫の短い線で上の 12 列へ出す。上の 12 列から Rload で +5 V (16 列) へ、Cout で 15 列へ。
   Csup は + のピンを 16 列に挿し、− のピン (20 列) は上の − レールへ。15 列は溝をまたぐ緑の線で下の 15 列へ渡し、
   i 行の短い線で 16 列にも分け、j16 から EAR の A 端子へ
-
 - AD3 を足した。V+ (Supplies、5 V) が + レール、GND が − レールにつながる。この回路の電流は 0.25 mA ほどで、
   AD3 の V+ の上限 (約 50 mA) に十分収まる。放送の電波が弱くて確かめにくいときは、W1 (Wavegen) の AM 信号を
   RS (1 kΩ) を通して同調回路 (9 列) へ入れる試験ができる (そのときは ANT の線を外す)。
@@ -203,8 +203,8 @@ VC1 は約 100 pF に回しておく (f<sub>0</sub> = 1 / (2π√(250 µH × 100
 | --- | --- |
 | Supplies V+ | +5 V (Rload を通して PIN 3 へ) |
 | Wavegen W1 | 搬送波 Sine 1 MHz、振幅 10 mV<sub>p</sub>、Modulation: AM、変調波 Sine 1 kHz、変調度 50 % |
-| Scope CH1 (1+ = Cout の出口) | Coupling DC (Cout が直流を切っている)、5 mV/div |
-| Scope CH2 (2+ = W1 の出力側) | Coupling DC、10 mV/div |
+| Scope CH1 (1+ = Cout の出口) | Coupling DC (Cout が直流を切っている)、5 mV/div、Offset +10 mV (0 V を画面の中央より 2 目盛上へ) |
+| Scope CH2 (2+ = W1 の出力側) | Coupling DC、10 mV/div、Offset −15 mV (0 V を中央より 1.5 目盛下へ) |
 | Scope 時間軸・トリガ | 200 µs/div、CH1 の立ち上がり |
 
 ```scope

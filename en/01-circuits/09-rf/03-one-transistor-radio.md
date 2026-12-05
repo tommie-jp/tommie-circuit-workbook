@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: a5d6e1bd1e47a890112a3ba3f44b281dcfd8fa87
+ja: 1cbde3d1c0171dee8d035c22b3a4b1d23eb0403f
 ---
 
 # 9-3 One-Transistor Radio — RF Amplification and Diode Detection
@@ -63,8 +63,8 @@ wires:
 - C3 drops the remaining high frequency to GND. R3 is the load of the detector and also the path for the bias current of D1.
   EAR (crystal earphone, does not pass DC; see 9-2) is connected in parallel with R3.
 - **Why C1 is small (Q of the tuned circuit)**: The input resistance at the base of Q1 is only about 1.6 kΩ
-  (r<sub>π</sub> = h<sub>FE</sub> / g<sub>m</sub> ≈ 3 kΩ in parallel with 220 kΩ / 61 ≈ 3.6 kΩ, which is Rb made smaller by the gain).
-  That is about the same as the reactance of L1 at 1 MHz (2π (pi) × 1 MHz × 250 µH ≈ 1.57 kΩ), so
+  (r<sub>π</sub> (pi) = h<sub>FE</sub> / g<sub>m</sub> ≈ 3 kΩ in parallel with 220 kΩ / 61 ≈ 3.6 kΩ, which is Rb made smaller by the gain (about 60)).
+  That is about the same as the reactance of L1 at 1 MHz (2π × 1 MHz × 250 µH ≈ 1.57 kΩ), so
   connecting it directly through a large C1 (such as 0.01 µF) pulls the Q of the tuned circuit down to about 1 and stations cannot be separated.
 - The reactance of C1 = 22 pF is about 7.2 kΩ at 1 MHz. The base side is the input resistance in parallel with the input capacitance (about 200 pF in the substitute model),
   about 0.7 kΩ, so the base receives **about 1/11** of the voltage of the tuned circuit. In return, the base side seen from the tuned circuit

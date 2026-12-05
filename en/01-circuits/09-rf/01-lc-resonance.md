@@ -6,7 +6,7 @@ title: LC Tuning — Seeing Resonance with an LED
 tier: 50
 source: 自作
 board: BB
-ja: 2ed07b19c781a28023bc6ede865ccd4883b470e9
+ja: b4d40924a432f2e74d51105b252682588f7547b6
 ---
 
 # 9-1 LC Tuning — Seeing Resonance with an LED
@@ -65,7 +65,7 @@ L1, C1 and R1 form one series loop. The LED is outside this loop and is lit from
   Q1 is on only near the top of the positive half cycle, so the average is about 3 mA.
 - In the negative half cycle the voltage across R1 pushes the base of Q1 in the reverse direction, but at most by 2.5 V
   (with a generator of ≈ 0 Ω output), which is below the 5 V emitter-base breakdown voltage of the 2SC1815.
-- A MOSFET (such as the 2N7000) is not used: its threshold voltage varies from 0.8 to 3 V, and at the voltage across R1 (about 1.8 V at resonance)
+- A MOSFET (such as the 2N7000) is not used: its threshold voltage varies from 0.8 to 3 V, and at the voltage across R1 (1.8 to 2.5 V at resonance)
   some individual parts would not turn on.
 
 **Keep the LED out of the loop.** It chops the loop current into narrow peaks, one per half cycle, and disturbs the resonance (the LTspice values are in 9-32).
@@ -252,7 +252,7 @@ Plot the measured points on the same axes and compare with these 2 curves.
 
 ### Looking at the waveform shape too
 
-The screen seen with a generator of 50 Ω output.
+The screen seen with a generator of 50 Ω output (with the AD3, CH1 is 6 Vpp and CH2 is 4.99 Vpp).
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)

@@ -6,7 +6,7 @@ title: Responding to Sound with a Microphone
 tier: 50
 source: 自作
 board: BB
-ja: 227a9a204ec9cb8fbea9bebf7fc404e4ee214a8d
+ja: 530d7f0b222d44c82a0e5507e5ea1a6a78830a1c
 ---
 
 # 8-4 Responding to Sound with a Microphone
@@ -99,7 +99,7 @@ notes:
 - In the upper block, place R1 (columns 3 to 7), C1 (columns 7 to 12) and R2 (columns 12 to 16). Column 7 is the node
   of the microphone and column 12 is the node of the base of Q1
 - C1 is a multilayer ceramic capacitor (1 µF) with no polarity. The DC level of column 7 is about 4.3 V in Fig. 2 and
-  about 0.2 V in Fig. 4, so which side is higher than the base (about 0.7 V) swaps, and a polarized electrolytic
+  about 0.22 V in Fig. 4, so which side is higher than the base (about 0.7 V) swaps, and a polarized electrolytic
   capacitor is not suitable
 - Plug the microphone (ECM) into columns 7 and 10 of the lower block, connect column 7 to column 7 of the upper block
   with a yellow wire, and column 10 to the lower − rail.
@@ -117,7 +117,7 @@ If the signal generator W1 of the Analog Discovery feeds in a 1 kHz sine wave in
 you can check the amplification again and again with a signal of the same size.
 
 The output of an electret microphone is a few mV to a few tens of mV (RMS) for the loudness of speech.
-The output of W1 is too large (a few tens of mV at the least, usually around 1 V), so a divider of 10 kΩ (R<sub>S</sub>)
+W1 shows noticeable noise when turned down to a few mV (a guide), so it outputs 1 V and a divider of 10 kΩ (R<sub>S</sub>)
 and 100 Ω (R<sub>D</sub>) lowers it to about 1/100 and feeds it to the node where the microphone was (between R1 and
 C1) (Fig. 3).
 
@@ -164,11 +164,11 @@ style:
   makes 96 Ω (a ratio of about 1/106). In addition, the input resistance of Q1 beyond C1 (about 160 Ω at 1 kHz) is a
   load: about 0.6 kΩ (= h<sub>FE</sub> × 26 mV / 4.3 mA). Together these bring the AC at the node to about 1/119 of W1,
   16.8 mVpp (about 5.9 mV RMS), the same order as the microphone for speech
-- The DC at the node is about 0.2 V, set by the divider of R1 and R<sub>D</sub>. C1 blocks it, so it does not affect the
+- The DC at the node is about 0.22 V, set by the divider of R1 and R<sub>D</sub>. C1 blocks it, so it does not affect the
   bias of Q1. About 2 mA flows from the supply through R<sub>D</sub>, but V+ has margin
 - Put CH2 (2+) on the node and CH1 (1+) on the collector of Q1 (the cathode side of the LED), with 2− and 1− on GND.
   CH1 has the swing on top of 2.1 V DC. The inputs of the AD3 are DC-coupled only, so cancel the DC with
-  **Offset** in WaveForms. With Offset at −2.1 V for CH1 and −0.2 V for CH2, the DC moves to the center of the screen,
+  **Offset** in WaveForms. With Offset at −2.1 V for CH1 and −0.22 V for CH2, the DC moves to the center of the screen,
   and only the swing is seen on a fine scale (the scales are in the instrument settings table).
   The DC differs a little between parts, so if the wave drifts from the center, set Offset again to the value you read
   with the multimeter
@@ -231,9 +231,9 @@ Set V+ to 5 V in Supplies of WaveForms, then turn W1 on.
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 5 Input (CH2) and output (CH1), inverted
 time: 200us/div
-trigger: ch2 rising 0.2V
+trigger: ch2 rising 0.22V
 ch1: {wave: sine 1kHz 0.50Vpp phase 193deg offset 2.1V, range: 200mV/div, position: -10.5div}
-ch2: {wave: sine 1kHz 16.8mVpp offset 0.2V, range: 5mV/div, position: -40div}
+ch2: {wave: sine 1kHz 16.8mVpp offset 0.22V, range: 5mV/div, position: -44div}
 measure: [vpp, freq, avg]
 ```
 
@@ -248,7 +248,7 @@ At 1 kHz the wavering of the LED is too fast to see, and it looks almost steadil
 The swing of the collector is about 0.25 V (amplitude), and the LED current swings by about ±1 mA (= 0.25 V ÷ 233 Ω).
 To get this much swing from the microphone, you need a sound as loud as a hand clap right in front of it (table below).
 The center of the screen is the DC level cancelled by Offset, and Avg in Measurements shows the DC values, 2.10 V (CH1)
-and 200 mV (CH2).
+and 220 mV (CH2).
 
 ## Instrument settings
 
@@ -262,7 +262,7 @@ hole of the breadboard.
 | Supplies | V+ = 5 V, output ON |
 | Wavegen W1 | Sine, 1 kHz, amplitude 1 V (2 Vpp), offset 0 V |
 | Scope CH1 (1+ on the collector, 1− on GND) | 200 mV/div, Offset −2.1 V (cancels the DC), time base 200 µs/div |
-| Scope CH2 (2+ on the node, 2− on GND) | 5 mV/div, Offset −0.2 V. Trigger on a rising edge of CH2 at 0.2 V (the middle of the wave) |
+| Scope CH2 (2+ on the node, 2− on GND) | 5 mV/div, Offset −0.22 V. Trigger on a rising edge of CH2 at 0.22 V (the middle of the wave) |
 
 Fig. 5 is the waveform you see with these settings.
 

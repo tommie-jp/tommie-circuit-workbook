@@ -6,7 +6,7 @@ title: Common-Emitter Amplifier (Self-Bias)
 tier: 50
 source: 自作
 board: BB
-ja: d46884a5909987c10e19bb2dd6724f90c5b92db1
+ja: 07d0e2be910562e51bf14e3b3853cbf30a9672a8
 ---
 
 # 2-3 Common-Emitter Amplifier (Self-Bias)
@@ -41,7 +41,7 @@ parts:
   G4: ground 4,7
   RE: resistor 8,7 8,9 1k
   G3: ground 8,9
-  CE: capacitor 10,7 10,9 100u
+  CE: ecap 10,7 10,9 100u
   COUT: capacitor 9,4 11,4 1u
   OUT: port 11,4
   M1: voltmeter 12,4 12,6 l=$\mathrm{CH1}$
@@ -67,7 +67,7 @@ style:
 The input goes from W1 to `CIN`, and CH2 reads the input while CH1 reads the output. `CE` (the bypass capacitor)
 lets only the AC bypass `RE` so that the gain is at its maximum.
 
-With the values commonly used for a 9 V supply (R1 = 47 kΩ), a 5 V supply would pull Vb down by almost 0.9 V and leave
+With the values commonly used for a 9 V supply (R1 = 47 kΩ), a 5 V supply would pull Vb down to just under 0.9 V and leave
 only about 0.2 V at Ve, so the operating point would swing widely with the spread in hFE.
 **R1 was lowered to 20 kΩ**.
 
@@ -125,8 +125,8 @@ wires:
 For the 5 V, set V+ to 5 V in Supplies in WaveForms and bring it to the top + rail with a red wire. It draws only about 1 mA, so V+ is enough.
 
 - **Q1 is in the upper block** (`e19` B, `e20` C, `e21` E). No wire has to cross the center gap
-- **Base (column 9)**: the bottom end of `R1`, the top end of `R2` and the right end of `CIN` are in the same column. One orange wire (`e9`–`d19`) goes to B of Q1
-- **Collector (column 20)**: the bottom end of `RC` and the left end of `COUT` are in the same column as C of Q1
+- **Base (column 9)**: the right end of `R1`, the left end of `R2` and the right end of `CIN` are in the same column. One orange wire (`e9`–`d19`) goes to B of Q1
+- **Collector (column 20)**: the right end of `RC` and the left end of `COUT` are in the same column as C of Q1
 - **Emitter (column 21)**: `RE` and the + side of `CE` are in the same column
 - **Input (column 5)**: the left end of `CIN`. Plug W1 (yellow) into `a5` and 2+ of CH2 (blue) into `a4`, and
   carry it across with `e4`–`e5`
@@ -213,7 +213,7 @@ wires:
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-2.svg)
 
-Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π)
+Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π (pi))
 (it is not a VNA screen).
 
 ```graph
@@ -282,10 +282,10 @@ notes:
 
 - The dashed 0 dB line is the through connection. At low frequency S21 is **about +10.6 dB
   (|S21| ≈ 3.4) with phase 180°** (inverted). It is much smaller than the 79 times (+38 dB) seen on the oscilloscope because
-  **the 50 Ω of CH1 loads the collector through `COUT`**. The gain falls to gm × (RC ‖ 50 Ω)
+  **the 50 Ω of CH1 loads the collector through `COUT`**. The gain falls to gm × (RC ∥ 50 Ω)
   = 35.8 mA/V × 48.9 Ω ≈ **1.75 times**
-- On the input side, the input impedance of the amplifier seen from the 50 Ω of CH0 is as high as R1 ‖ R2 ‖ β·re
-  = 6.7 kΩ ‖ 4.2 kΩ ≈ **2.6 kΩ** (β = hFE = 150, and re = 26 mV ÷ Ie ≈ 28 Ω is the resistance inside the emitter seen in 2-2). It hardly draws any current from the 50 Ω, so the base gets about twice the voltage it would get
+- On the input side, the input impedance of the amplifier seen from the 50 Ω of CH0 is as high as R1 ∥ R2 ∥ β·re
+  = 6.7 kΩ ∥ 4.2 kΩ ≈ **2.6 kΩ** (β (beta) = hFE = 150, and re = 26 mV ÷ Ie ≈ 28 Ω is the resistance inside the emitter seen in 2-2). It hardly draws any current from the 50 Ω, so the base gets about twice the voltage it would get
   when connected directly to a 50 Ω line. S21 ≈ 2 × 1.75 ≈ 3.4 (+10.6 dB) is the product of these two.
   S11 (Fig. 6) sits near the right end of the Smith chart for the same reason: the input has a high impedance
 - **There is no corner on the low side.** `CIN` forms about 60 Hz with 50 Ω + 2.6 kΩ, `COUT` about 70 Hz with

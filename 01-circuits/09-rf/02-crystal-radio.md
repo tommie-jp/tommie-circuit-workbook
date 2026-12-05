@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 9-2 ゲルマラジオ
@@ -162,8 +162,8 @@ wires:
 | 項目 | 値 |
 | --- | --- |
 | Wavegen W1 | 搬送波 Sine 1 MHz、振幅 1 V<sub>p</sub>、Modulation: AM、変調波 Sine 1 kHz、変調度 50 % |
-| Scope CH1 (1+ = 検波出力) | Coupling DC、100 mV/div、Offset −1.1 V 前後 (1 V の高さを画面の中央の 1 目盛下へ下げ、CH2 の帯と重ならないようにする) |
-| Scope CH2 (2+ = 同調回路) | Coupling DC、1 V/div |
+| Scope CH1 (1+ = 検波出力) | Coupling DC、100 mV/div、Offset −1.1 V (1 V の高さを中央の 1 目盛下へ。CH2 の帯と重ねない) |
+| Scope CH2 (2+ = 同調回路) | Coupling DC、1 V/div、Offset +2.5 V |
 | Scope 時間軸・トリガ | 200 µs/div、CH1 の立ち上がり |
 
 ```scope

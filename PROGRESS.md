@@ -14,13 +14,13 @@
 
 | 冊 | 計画 | 作成 | 目で確認 | Fable で確認 | 実測 | 1.0 まで |
 | --- | --- | --- | --- | --- | --- | --- |
-| [回路の教科書](01-circuits/README.md) | 234 | 229 | 0 | 50 | 0 | 必須の実測 50・入門の確認 65・中級の執筆 5 |
+| [回路の教科書](01-circuits/README.md) | 234 | 229 | 0 | 52 | 0 | 必須の実測 50・入門の確認 65・中級の執筆 5 |
 | [Analog Discovery の教科書](02-analog-discovery/README.md) | 202 | 202 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 53 | 37 | 0 | 0 | 0 | — |
 | [FPGA の教科書](06-fpga/README.md) | 249 | 249 | 0 | 0 | 0 | 必須の実測 50・入門の確認 68・中級の執筆 0 |
-| **計** | **1115** | **1088** | **0** | **50** | **0** | |
+| **計** | **1115** | **1088** | **0** | **52** | **0** | |
 
 ## 回路の教科書
 
@@ -66,8 +66,8 @@
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
 | 2-1 | [トランジスタスイッチ (LED)](01-circuits/02-transistors/01-transistor-switch.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
-| 2-2 | [エミッタフォロア](01-circuits/02-transistors/02-emitter-follower.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
-| 2-3 | [エミッタ接地増幅 (自己バイアス)](01-circuits/02-transistors/03-common-emitter.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
+| 2-2 | [エミッタフォロア](01-circuits/02-transistors/02-emitter-follower.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
+| 2-3 | [エミッタ接地増幅 (自己バイアス)](01-circuits/02-transistors/03-common-emitter.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
 | 2-4 | [ダーリントン — 指で触れて点く](01-circuits/02-transistors/04-darlington-touch.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
 | 2-5 | [MOSFET スイッチ (2N7000、ロジックレベル)](01-circuits/02-transistors/05-mosfet-switch.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
 | 2-6 | [差動増幅](01-circuits/02-transistors/06-differential-amp.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
@@ -140,7 +140,7 @@
 | 5-1 | [半波・全波・ブリッジ整流と平滑 (低圧 AC)](01-circuits/05-power-supplies/01-rectifier-filter.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
 | 5-2 | [ツェナー + Tr のシリーズレギュレータ](01-circuits/05-power-supplies/02-zener-series-regulator.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
 | 5-3 | [3 端子レギュレータ (7805)](01-circuits/05-power-supplies/03-three-terminal-regulator.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
-| 5-4 | [LDO — USB 5 V → 3.3 V](01-circuits/05-power-supplies/04-ldo-usb.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
+| 5-4 | [LDO — USB 5 V → 3.3 V](01-circuits/05-power-supplies/04-ldo-usb.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
 | 5-5 | [昇圧 — Joule thief](01-circuits/05-power-supplies/05-joule-thief.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
 | 5-6 | [降圧スイッチング (MC34063 かモジュール)](01-circuits/05-power-supplies/06-buck-converter.md) | ✓ | [ ] | — | — |
 | 5-7 | [チャージポンプ — 555 で負電圧](01-circuits/05-power-supplies/07-charge-pump-negative.md) | ✓ | [ ] | — | — |
@@ -197,7 +197,7 @@
 | 8-1 | [CdS で暗くなると点く](01-circuits/08-sensors/01-cds.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
 | 8-2 | [サーミスタで温度アラーム](01-circuits/08-sensors/02-thermistor-alarm.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
 | 8-3 | [タッチスイッチ (人体)](01-circuits/08-sensors/03-touch-switch.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
-| 8-4 | [マイクで音に反応](01-circuits/08-sensors/04-mic.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
+| 8-4 | [マイクで音に反応](01-circuits/08-sensors/04-mic.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
 | 8-5 | [赤外線 LED とフォトトランジスタ — 遮光検出](01-circuits/08-sensors/05-photointerrupter.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
 | 8-6 | [人感 (PIR モジュール)](01-circuits/08-sensors/06-pir.md) | ✓ | [ ] | — | — |
 | 8-7 | [超音波 (HC-SR04)](01-circuits/08-sensors/07-ultrasonic.md) | ✓ | [ ] | — | — |
@@ -219,14 +219,14 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 9-1 | [LC 同調 — 共振を LED で見る](01-circuits/09-rf/01-lc-resonance.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
-| 9-2 | [ゲルマラジオ](01-circuits/09-rf/02-crystal-radio.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
-| 9-3 | [1 石ラジオ — トランジスタの高周波増幅とダイオード検波](01-circuits/09-rf/03-one-transistor-radio.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
+| 9-1 | [LC 同調 — 共振を LED で見る](01-circuits/09-rf/01-lc-resonance.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
+| 9-2 | [ゲルマラジオ](01-circuits/09-rf/02-crystal-radio.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
+| 9-3 | [1 石ラジオ — トランジスタの高周波増幅とダイオード検波](01-circuits/09-rf/03-one-transistor-radio.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
 | 9-4 | [FM 送信機 (1 石)](01-circuits/09-rf/04-fm-transmitter.md) | ✓ | [ ] | — | — |
-| 9-5 | [1 石レフレックスラジオ](01-circuits/09-rf/05-reflex-radio.md) | ✓ | [ ] | — | — |
+| 9-5 | [1 石レフレックスラジオ](01-circuits/09-rf/05-reflex-radio.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
 | 9-6 | [超再生 FM ラジオ](01-circuits/09-rf/06-superregen-fm.md) | ✓ | [ ] | — | — |
 | 9-7 | [AM 変調 — 555 の搬送波を音声で振る](01-circuits/09-rf/07-am-modulation.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
-| 9-8 | [ラジオ IC (LMF501T / TA7642)](01-circuits/09-rf/08-radio-ic.md) | ✓ | [ ] | — | — |
+| 9-8 | [ラジオ IC (LMF501T / TA7642)](01-circuits/09-rf/08-radio-ic.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
 | 9-9 | [2 石ラジオ — 高周波増幅 + 低周波増幅](01-circuits/09-rf/09-two-transistor-radio.md) | ✓ | [ ] | — | — |
 | 9-10 | [スーパーヘテロダイン (6 石、IF 455 kHz)](01-circuits/09-rf/10-superheterodyne.md) | ✓ | [ ] | — | — |
 | 9-11 | [ダイオード検波とトランジスタ検波の比較](01-circuits/09-rf/11-detector-comparison.md) | ✓ | [ ] | — | — |
@@ -294,7 +294,7 @@
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 12-1 | [おやすみタイマー — 555 単安定 + MOSFET](01-circuits/12-projects/01-goodnight-timer.md) | ✓ | [ ] | ✓ 2026-12-05 | — |
+| 12-1 | [おやすみタイマー — 555 単安定 + MOSFET](01-circuits/12-projects/01-goodnight-timer.md) | ✓ | [ ] | ✓ 2026-12-06 | — |
 | 12-2 | [人感ライト — PIR + CdS + MOSFET](01-circuits/12-projects/02-motion-light.md) | ✓ | [ ] | — | — |
 | 12-3 | [水漏れ・水位アラーム](01-circuits/12-projects/03-water-alarm.md) | ✓ | [ ] | — | — |
 | 12-4 | [電子ホタル — フェードイン・アウト](01-circuits/12-projects/04-electronic-firefly.md) | ✓ | [ ] | — | — |

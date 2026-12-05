@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: a69ec95db1ceb3ec17d296524d3c9199d05c49da
+ja: 6f79c854fc424834857ed42c5eb6ac37a3dadb61
 ---
 
 # 9-2 Germanium Radio
@@ -162,8 +162,8 @@ The signal has a 1 MHz carrier, which is within the range of Scope (10 MHz or le
 | Item | Value |
 | --- | --- |
 | Wavegen W1 | Carrier Sine 1 MHz, amplitude 1 V<sub>p</sub>, Modulation: AM, modulating wave Sine 1 kHz, modulation depth 50 % |
-| Scope CH1 (1+ = detector output) | Coupling DC, 100 mV/div, Offset around −1.1 V (moves the 1 V level to 1 division below the center of the screen so that it does not overlap the band of CH2) |
-| Scope CH2 (2+ = tuned circuit) | Coupling DC, 1 V/div |
+| Scope CH1 (1+ = detector output) | Coupling DC, 100 mV/div, Offset −1.1 V (puts the 1 V level 1 division below the center, clear of the band of CH2) |
+| Scope CH2 (2+ = tuned circuit) | Coupling DC, 1 V/div, Offset +2.5 V |
 | Scope time base and trigger | 200 µs/div, rising edge of CH1 |
 
 ```scope

@@ -6,7 +6,7 @@ title: Goodnight Timer — 555 Monostable + MOSFET
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: 60a68335a9d06d168b6d38bc8b516c460fdc243f
+ja: 4470f41fd096d9b0474b2396126f4a808d1c04d8
 ---
 
 # 12-1 Goodnight Timer — 555 Monostable + MOSFET
@@ -273,7 +273,7 @@ measure: [vmax]
 
 - CH1 (OUT) in Fig. 4 rises from 0 V to about 5 V at the moment of the press (t = 0) and stays H throughout the figure
 - Meanwhile the voltage of Ct rises in a curve from 0 V toward 5 V (followed by calculation).
-  The time constant is τ = Rt × Ct = 4.7 MΩ × 220 µF = 1034 s, giving 5 V × (1 − e<sup>−60/1034</sup>) ≈ 0.28 V after 60 s
+  The time constant is τ (tau) = Rt × Ct = 4.7 MΩ × 220 µF = 1034 s, giving 5 V × (1 − e<sup>−60/1034</sup>) ≈ 0.28 V after 60 s
   and 5 V × (1 − e<sup>−480/1034</sup>) ≈ 1.86 V after 480 s (calculated values)
 - At T = 1.1 × τ ≈ 1137 s, Ct reaches 5 V × (1 − e<sup>−1.1</sup>) ≈ 3.33 V (2/3 of the supply), the 555 stops and OUT returns to L.
   DISCH then discharges Ct back to 0 V. This change is outside Fig. 4 (about 19 divisions from the origin) and is to be checked by a record on real hardware
