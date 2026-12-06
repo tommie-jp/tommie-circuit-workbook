@@ -17,8 +17,8 @@ Analog Discovery 2 / 3 と付属ソフトウェア WaveForms で、DC〜10 MHz �
   基板の浮遊容量を含む目安と題に書く。第 8 章はブレッドボードの限界そのものを測る章なので、10 MHz まで組んでよい
 - **機種の印**: AD3 = Analog Discovery 3 でしかできない題 (CZT・25 MHz の
   インピーダンスなど)。本文に AD2 での代わりのやり方を書く。印の無い題は AD2 でも AD3 でも同じ
-- **安全**: 入力は ±25 V まで。電源は USB 給電で 1 系統 250 mW まで。
-  商用電源は扱わない
+- **安全**: 入力は ±25 V まで。電源 (Supplies) は USB 給電で 2 レール合わせて 1 W (5 V で 200 mA) までを目安にする
+  (AD3。教科書の [README](../README.md) の書き方。AD2 は 1 系統 250 mW・合計 500 mW まで)。商用電源は扱わない
 - 10 MHz より上 (数 GHz まで) は [NanoVNA と tinySA の教科書](../03-nanovna/README.md) で測る
 
 <!-- toc:start -->

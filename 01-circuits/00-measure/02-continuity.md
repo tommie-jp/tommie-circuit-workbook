@@ -72,7 +72,7 @@ wires:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/02-continuity.svg)
 
 - 電源は Analog Discovery 3 (AD) の Supplies の V+ (WaveForms で 5 V にする)。V+ を上の + レール、
-  GND を上の − レールへつなぐ。LED 2 個で約 18 mA 流れ、AD の電源 (各レール約 50 mA まで) に収まる。
+  GND を上の − レールへつなぐ。LED 2 個で約 18 mA 流れ、AD の電源 (USB 給電の目安は 2 レールで 1 W、5 V で 200 mA) に収まる。
 - 図2 の `R1` は列 8 の `b8`、`R2` も列 8 の `c8` に挿してある。別の穴だが同じ列
   (上ブロック a〜e) なので、線を引かなくても中でつながっている。電源は
   どちらか片方 (図では空いている `a8`) に 1 本挿すだけでよい。`R1` は右へ、

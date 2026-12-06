@@ -72,7 +72,7 @@ wires:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/02-series-parallel.svg)
 
-5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ を使う (WaveForms で V+ を 5 V にして出力を入れる)。図2 の上の箱がそれで、V+ を上の + レール、GND を上の − レールへつなぐ。電流は全部で約 2.5 mA で、ブレッドボードの範囲と AD3 の電源 (各レール約 50 mA まで) に収まる。
+5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ を使う (WaveForms で V+ を 5 V にして出力を入れる)。図2 の上の箱がそれで、V+ を上の + レール、GND を上の − レールへつなぐ。電流は全部で約 2.5 mA で、ブレッドボードの範囲と AD3 の電源 (USB 給電の目安は 2 レールで 1 W、5 V で 200 mA) に収まる。
 
 図2 の `R2` と `R3` の上端はどちらも列 10 (上ブロック) なので、ジャンパ線なしで
 `R1` の下端とつながる。下端も列 15 でつながっていて、そこから GND レールへ

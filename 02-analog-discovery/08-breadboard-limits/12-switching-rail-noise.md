@@ -117,7 +117,7 @@ wires:
 | Scope | CH1、Offset −5 V (直流の 5 V を引いて揺れだけを見る)、Range はいちばん細かい所 (図4 は 200 µV/div で描いた。選べる Range は未確認)、時間軸 200 ns/div、Average 16 回 |
 | 手順 | フィルタなし (L<sub>f</sub> を線、C<sub>f</sub> なし) → フィルタあり、の 2 通り |
 
-Supplies の電力は、モジュールの入力が 5 V × 19 mA ≒ 95 mW (変換の効率 85 % の仮定) で、USB 給電の 250 mW に収まる。
+Supplies の電力は、モジュールの入力が 5 V × 19 mA ≒ 95 mW (変換の効率 85 % の仮定) で、USB 給電の Supplies の目安 (2 レールで 1 W) に収まる。
 Scope の Offset と細かい Range の組み合わせが選べないときは、Spectrum だけで読む (Offset の範囲は未確認)。
 
 ```spectrum
@@ -164,7 +164,7 @@ measure: [vpp, freq]
 | L<sub>f</sub> | 10 µH、アキシャルのリード品 (DCR 0.1 Ω ほど) | 電流は 0.25 mA ほどなので小さい品でよい |
 | C<sub>f</sub> | 10 µF、積層セラミック (X7R、リード付き) | 5 V では容量が表示より減る (6-9) |
 | R<sub>Q</sub> | 20 kΩ、1/4 W | 静かな回路の代わり |
-| 電源 | AD3 の Supplies 5 V | モジュールの入力の 95 mW を含めて 250 mW に収まる |
+| 電源 | AD3 の Supplies 5 V | モジュールの入力の 95 mW を含めて目安の 1 W に収まる |
 
 ## 見るべき値
 

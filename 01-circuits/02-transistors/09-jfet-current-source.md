@@ -76,7 +76,7 @@ V<sub>GS(off)</sub> を測り、絶対値がおよそ 1.5 V 以下の個体を�
 
 ## 実体配線図
 
-電源は Analog Discovery 3 (AD3) の Supplies の +5 V。電流は約 0.8 mA で、各レール約 50 mA・1 穴 200 mA の範囲に収まる。
+電源は Analog Discovery 3 (AD3) の Supplies の +5 V。電流は約 0.8 mA で、1 穴 200 mA の範囲と、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる。
 RS の両端の電圧は AD3 の Scope の 1+ / 1− を電圧計として当てて読む (÷470 Ω で I<sub>D</sub>。テスターの DCV でもよい)。
 直流の電流・電圧だけを見るので、オシロの波形の図は付けない。
 

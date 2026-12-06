@@ -108,7 +108,7 @@ notes:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/09-differentiator.svg)
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 (三角波) に当たる。電源のレールの分け方は 4-2 と同じ
-  (下の青レールは −5 V で、GND ではない)。電流は数 mA で、各レール約 50 mA の範囲に収まる
+  (下の青レールは −5 V で、GND ではない)。電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - W1 (黄) は 4 列へ。Rs (1 kΩ、4 列〜7 列) の先に Cin (100 nF、7 列〜IN− の 11 列) を直列に挿す
 - 帰還の Rf (7.5 kΩ) は IC のピンの隣に挿せないので、線で右へ広げる。IN− (PIN 2、11 列) は `h11 → h15`、
   出力 (PIN 1、10 列) は `g10 → g18`。Rf は 15 列と 18 列の間に挿す

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: ce424b683c70c1cc04039cab3358032c034e5867
+ja: a83bf5802e844087d137059c7ef05e978c42efe6
 ---
 
 # 8-3 Touch switch (human body)
@@ -118,8 +118,8 @@ notes:
 ## Instrument settings
 
 The instruments are Supplies (the power supply) of the Analog Discovery 3 and a multimeter. Set V+ of the AD3 to 5 V
-and turn the output on. The circuit draws about 8.5 mA for the LED, plus a few µA through the finger and R1, within the
-roughly 50 mA of one supply channel of the AD3. The current through one hole of the breadboard is also 200 mA or less,
+and turn the output on. The circuit draws about 8.5 mA for the LED, plus a few µA through the finger and R1, within
+the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V). The current through one hole of the breadboard is also 200 mA or less,
 within the range of the breadboard.
 
 This exercise has no oscilloscope figure. What you look at is the DC voltage and the lit LED when a finger touches the

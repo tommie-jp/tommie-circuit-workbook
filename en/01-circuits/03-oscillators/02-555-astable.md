@@ -6,7 +6,7 @@ title: 555 Astable, Blinking an LED
 tier: 50
 source: 自作
 board: BB
-ja: fcb42168f285cb1565d7b598fdbbb74c176c43fb
+ja: 1e3c4da27d0fa415c3fb130207cdd5c892569e68
 ---
 
 # 3-2 555 Astable, Blinking an LED
@@ -123,7 +123,7 @@ wires:
 - Pin 4 (RESET) is not used, so it is fixed to +5 V (`i13 -- +b13`). Left floating, it
   can cause malfunctions
 
-- Power comes from the Supplies tool of the AD3 (set V+ to 5 V). The circuit draws about 6.8 mA for the LED and a few mA for the 555, within the 50 mA of V+ (250 mW on USB power).
+- Power comes from the Supplies tool of the AD3 (set V+ to 5 V). The circuit draws about 6.8 mA for the LED and a few mA for the 555, within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V).
   V+ goes to the top + rail and GND to the top − rail, and the wires in column 1 carry them to the bottom rails
 - The Scope is drawn as a separate box (AD3 Scope) below the breadboard. Plug 1+ (yellow) into `j12` of pin 3 (OUT, column 12), and plug 1− (black) into the bottom − rail (GND)
 

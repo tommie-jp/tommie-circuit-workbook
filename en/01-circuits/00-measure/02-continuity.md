@@ -6,7 +6,7 @@ title: Breadboard Continuity and Reading a Schematic — Columns, Rails and Nets
 tier: 50
 source: 自作
 board: BB
-ja: 5ba64e7d834081279686a9bb789f4af19a69317c
+ja: 0e9173bcd1c55e8dfca2b2ea3e6316a719b81e33
 ---
 
 # 0-2 Breadboard Continuity and Reading a Schematic — Columns, Rails and Nets
@@ -72,7 +72,7 @@ wires:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/breadboard/02-continuity.svg)
 
 - The power comes from V+ of Supplies on the Analog Discovery 3 (AD) (set it to 5 V in WaveForms). Connect V+ to the top + rail and
-  GND to the top − rail. Two LEDs draw about 18 mA, within what the AD supply can deliver (up to about 50 mA per rail).
+  GND to the top − rail. Two LEDs draw about 18 mA, within what the AD supply can deliver (the book's guide on USB power is 1 W for both rails, 200 mA at 5 V).
 - In Fig. 2, `R1` is plugged into `b8` in column 8, and `R2` into `c8`, also in column 8. They are different holes, but in the same column
   (upper block, a to e), so they are connected inside without a wire. Plug the supply wire into
   just one of them (in the figure, the free hole `a8`). `R1` extends to the right and

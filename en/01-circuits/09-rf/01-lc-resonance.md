@@ -6,7 +6,7 @@ title: LC Tuning — Seeing Resonance with an LED
 tier: 50
 source: 自作
 board: BB
-ja: 6c87a9cfbc342e959d98002f178b96f3e7b2ce36
+ja: e4956440c21f483cfef34ac43c9dc6a32efba529
 ---
 
 # 9-1 LC Tuning — Seeing Resonance with an LED
@@ -154,7 +154,7 @@ Oscilloscope:
 | Trigger | CH1, rising edge, level 0 V |
 | Measurement | Vpp of CH2 (use the automatic measurement if available) |
 
-The 5 V current that lights the LED (about 3–9 mA) fits within about 50 mA for one supply channel of the AD3.
+The 5 V current that lights the LED (about 3–9 mA) fits within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V).
 Away from resonance CH2 shrinks to about 0.1 Vpp, so lower the CH2 range if it is hard to read.
 
 ## Values to check

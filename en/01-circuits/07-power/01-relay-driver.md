@@ -6,7 +6,7 @@ title: Relay driver — transistor and flyback diode
 tier: 50
 source: 自作
 board: BB
-ja: 9d7fd174a3d4bd324478fe327e147117d1c8dca7
+ja: 0140fc3761ad35821eb31fc156b488f59b2d9007
 ---
 
 # 7-1 Relay driver — transistor and flyback diode
@@ -121,9 +121,9 @@ notes:
   and its cathode in column 13 (the same column as `COM1`, which g13 connects to the + rail).
   That puts it in parallel with the coil and in the reverse direction (`A2` of the coil goes from the upper block of
   column 10 to the + rail)
-- Use a separate 5 V supply (a 5 V AC adapter or a bench power supply). The coil draws about 100 mA and the LED about 9 mA,
-  which exceeds the 50 mA per rail of Supplies on the Analog Discovery (250 mW on USB power), so the AD3 is used only for
-  the signal (W1) and the oscilloscope (Scope)
+- Use a separate 5 V supply (a 5 V AC adapter or a bench power supply). The coil draws about 100 mA and the LED about 9 mA
+  (about 0.55 W at 5 V). That is within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V), but to protect
+  the AD3 from the back-EMF of the coil, the AD3 is used only for the signal (W1) and the oscilloscope (Scope)
 - Feed IN (column 1) from W1 of the AD (orange). 1+ (blue) is in the same column 1 (`i1`) and reads IN, and 2+ (green)
   is on column 5 (`j5`), the collector of Q1. 1−, 2− and GND (black) go to the lower − rail. W1 has an output impedance of about 0 Ω
   and supplies up to 30 mA, so the base current of about 4.3 mA is well within its reach
@@ -139,7 +139,7 @@ notes:
 | D1 | Small-signal diode (for flyback) | 1N4148 |
 | R2 | Resistor | 330 Ω |
 | D2 | LED (red) | V<sub>F</sub> ≈ 2.0 V |
-| — | Power supply | A 5 V AC adapter or bench power supply (the load of about 110 mA exceeds the 50 mA of Supplies on the AD3) |
+| — | Power supply | A 5 V AC adapter or bench power supply (the load is about 110 mA; this protects the AD3 from the back-EMF of the relay coil) |
 | — | Instruments and input | W1 of the Analog Discovery 3 (IN, a 0 V / 5 V square wave, 1 Hz) and Scope (1+ = IN, 2+ = collector, 1− and 2− = GND) |
 
 ## Instrument settings

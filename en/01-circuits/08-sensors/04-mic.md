@@ -6,7 +6,7 @@ title: Responding to Sound with a Microphone
 tier: 50
 source: 自作
 board: BB
-ja: 3e5b47593b4673ae4e02ef6f03bf1dc9fb70163e
+ja: 1d695e11c0422c2e9168ba84fee6bd59dbbae5ee
 ---
 
 # 8-4 Responding to Sound with a Microphone
@@ -254,7 +254,7 @@ and 220 mV (CH2).
 
 The instrument is the Analog Discovery 3 (AD3). One unit serves as the power supply, the signal source (W1) and the oscilloscope,
 and Scope can show the 1 kHz waveform. The current drawn is about 7 mA in total: about 4.3 mA for the LED, about 2 mA in the divider and about
-0.3 mA for the bias of the microphone. This is within the roughly 50 mA of one supply channel and within the 200 mA per
+0.3 mA for the bias of the microphone. This is within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V) and within the 200 mA per
 hole of the breadboard.
 
 | Instrument | Setting |

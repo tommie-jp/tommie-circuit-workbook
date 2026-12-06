@@ -6,7 +6,7 @@ title: RS Latch (NAND)
 tier: 50
 source: 自作
 board: BB
-ja: 817cf9cc121b6f1cb40fc7c7241d251e08ebcbff
+ja: 3f8d4fd9700e9fefd9ed14daf68d11a5a84c3283
 ---
 
 # 10-2 RS Latch (NAND)
@@ -168,7 +168,7 @@ This exercise has no oscilloscope figure. It shows the DC 0 and 1 (the held stat
 and there is no waveform over time to keep on a screen.
 
 The current through the breadboard is a few mA, adding one LED (about 2 mA with 1 kΩ) and the pull-up of the pressed button (5 V / 10 kΩ = 0.5 mA).
-That fits within the limits of the breadboard (200 mA per hole, 500 mA for the whole breadboard) and within the guide for using V+ of the AD3 on USB power (50 mA at 5 V).
+That fits within the limits of the breadboard (200 mA per hole, 500 mA for the whole breadboard) and within the book's guide for V+ of the AD3 on USB power (1 W for both rails, 200 mA at 5 V).
 
 ## Values to check
 

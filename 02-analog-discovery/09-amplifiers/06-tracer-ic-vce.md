@@ -106,7 +106,7 @@ wires:
 | Tracer (自動、AD3) | DUT 種別 = NPN トランジスタ、Ib を 3 段階 (自動)、Vce 掃引 0〜5 V |
 | 専用アダプタ無しの手動法 (この題の回路) | Wavegen: W1 Triangle、Offset 2.5 V、振幅 2.5 V、10 Hz (ゆっくり)。Scope: XY モード (X = CH1 = Vce、Y = CH2 = Rs の両端)。Rb を差し替えて 3 回繰り返す |
 
-計器は Analog Discovery 3 の Supplies (V+ = 5 V。Ib の電流は数十 µA、Ic は最大 8.6 mA で各レール 50 mA に収まる)、Wavegen、Scope。
+計器は Analog Discovery 3 の Supplies (V+ = 5 V。Ib の電流は数十 µA、Ic は最大 8.6 mA でUSB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA)に収まる)、Wavegen、Scope。
 
 手動法の XY 画面 (Rb = 220 kΩ の 1 本) を図3 に示す。W1 の 0〜5 V の三角波から Rs の電圧降下 (3.91 mA × 100 Ω = 0.39 V) を引いた Vce は 0〜約 4.6 V の範囲を往復するので、X は 0〜4.6 V。
 Y は Rs の両端で、Ic × 100 Ω = 3.91 mA × 100 Ω = 0.391 V の高さで頭打ち。立ち上がりは 0.2 V 付近 (飽和領域) で膝になる。

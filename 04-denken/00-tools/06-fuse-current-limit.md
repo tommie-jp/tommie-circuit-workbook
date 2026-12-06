@@ -53,8 +53,8 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/06-fuse-current-limit.svg)
 
-- E1 は USB の 5 V (1 A 以上出せる USB アダプタと USB の端子の変換基板)。AD の Supplies は 50 mA ほどしか
-  出せないので使わない
+- E1 は USB の 5 V (1 A 以上出せる USB アダプタと USB の端子の変換基板)。故障の 0.5 A は USB 給電の AD の
+  Supplies の目安 (5 V で 200 mA) を超えるので使わない
 - F1 はポリスイッチ RXEF010 (保持電流 0.10 A・動作電流 0.20 A)。0.10 A までは働かず、0.20 A を超えると必ず働く
 - RL = 220 Ω がふだんの負荷 (22 mA)。S1 を閉じると RF = 4.7 Ω が並列に入り、**短絡に近い故障**になる
 - Rs = 1 Ω がシャント。GND 側に置いたので、CH1 は 1 本で電流を読める (1 mV = 1 mA)
@@ -69,7 +69,7 @@ wires:
 | RF | セメント抵抗 5 W | 4.7 Ω (故障のとき 1.1 W) |
 | Rs | 金属皮膜抵抗 1 W | 1 Ω (故障のとき 0.26 W) |
 | S1 | スライドスイッチ | 1 A 以上。無ければ線を挿して閉じる |
-| — | 電源 | 5 V (USB アダプタ、1 A 以上) — 故障の電流 0.5 A を流すため。AD の Supplies (USB 給電で 1 本 250 mW) では足りない |
+| — | 電源 | 5 V (USB アダプタ、1 A 以上) — 故障の電流 0.5 A を流すため。USB 給電の AD の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) を超える |
 
 ## 実体配線図
 

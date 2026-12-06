@@ -142,7 +142,7 @@ notes:
 
 | 計器 | 設定 |
 | --- | --- |
-| Supplies | V+ = 5 V、Master Enable (発振器の電流は 10〜20 mA ほどが目安、USB 給電の 250 mW の内側) |
+| Supplies | V+ = 5 V、Master Enable (発振器の電流は 10〜20 mA ほどが目安、USB 給電の Supplies の目安 1 W の内側) |
 | 接続 | BNC アダプタを付け、J1 → SMA-BNC の同軸 → 50 Ω の終端 → CH1 |
 | Scope (CH1) | DC、50 mV/div、Time 10 ns/div、Trigger CH1 の立ち上がり 0 V |
 | サンプリング | 最速 (125 MS/s。システムクロックを 125 MHz にする、2-10) |

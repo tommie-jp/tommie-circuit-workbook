@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 16fbd335d4d344755be9b92c786f4a08b5051476
+ja: 6d5788c8ef09ffef8e16c6bf6fa27adef9997562
 ---
 
 # 5-5 Boost converter — Joule thief
@@ -116,9 +116,8 @@ wires:
 - B1 (column 9) goes through Rb (columns 9 to 18) and a green wire connects it to the base (column 18) in the lower
   block. The emitter (column 16) goes to the lower − rail
 - The 1+ (orange) of the Analog Discovery goes to column 17 of the Q1 collector (`j17`) and 1− (black) goes to the lower
-  − rail (`-b20`). The power is one battery. The average battery current is about 50 mA (SPICE; the peak is about 90 mA),
-  which leaves no margin against the 50 mA per rail of Supplies (250 mW on USB power), so the Supplies of the AD3 is not used
-  and only the Scope is used
+  − rail (`-b20`). The power is the subject of this exercise, one AA battery (the average current is about 50 mA, SPICE; the peak is
+  about 90 mA). The Supplies of the AD3 is not used, only the Scope
 - Q1 (2SC1815) has pins E, C, B from the left when you look at it with the flat face toward you (the row j side). Plug
   it as it is into columns 16, 17, 18 of row g
 - Plug the LED with the anode in column 7 (connected to the same node as the collector) and the cathode in column 3, and

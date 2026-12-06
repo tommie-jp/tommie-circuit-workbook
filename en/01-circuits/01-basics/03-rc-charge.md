@@ -6,7 +6,7 @@ title: Charging and Discharging a Capacitor — Seeing the RC Time Constant with
 tier: 50
 source: 自作
 board: BB
-ja: 231ba71f2cfd180b140c8ea72e22e8ada2d343ea
+ja: 63dfa46ec1af47e4c0d5a8ea84a4353b4a52d7a3
 ---
 
 # 1-3 Charging and Discharging a Capacitor — Seeing the RC Time Constant with an LED
@@ -94,7 +94,7 @@ wires:
 
 The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD3). Set it to 5 V in WaveForms and turn the output on. It is the box at the top of Fig. 2.
 The current is at most 5 mA at the start of charging and about 3 mA while the LED is lit,
-within what the AD3 supply can deliver (up to about 50 mA per rail).
+within what the AD3 supply can deliver (the book's guide on USB power is 1 W for both rails, 200 mA at 5 V).
 
 In Fig. 2, the lower end of `R1` (`b15`) and pin `1` of the switch (`e15`) are connected through the same column, 15.
 The switch's `C` (common) goes from column 16 to the + side of the capacitor with two orange wires (`b16`–`b18`, and `e18`–`f18` across the gap), and pin `2` is wired to `R2` on the discharge side.

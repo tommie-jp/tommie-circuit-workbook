@@ -6,7 +6,7 @@ title: Three-terminal regulator (7805)
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: 278d49333ea8a31cb2a088fdec54af1d7d726e1b
+ja: 8b6c8a588ad438672427cd9ae200e3cd1280922f
 ---
 
 # 5-3 Three-terminal regulator (7805)
@@ -50,7 +50,7 @@ style:
 - Cin (0.33 µF) is the input-side capacitor and Cout (0.1 µF) is the output-side capacitor. Both prevent oscillation
   and improve the response to sudden load changes. These are the standard values the datasheet specifies
 - RL (1 kΩ) is the main load. Rled (680 Ω) and Dled form an indicator LED that shows the power is on.
-  The load is kept light to stay within the limits of Supplies on the AD3 (50 mA per rail, and 250 mW in total on USB power).
+  The load is kept light to stay within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V).
   The total current is 5 + 4.4 mA plus a few mA drawn by the 7805 itself, about 14 mA, and about 140 mW at a 10 V input
 - The input V1 is the voltage between V+ and V− of Supplies on the AD3. **Connect the GND pin of the 7805 to V−**. The input
   becomes V+ − V−, and the output is 5 V measured from the GND pin (V−). Set V+ and V− to the same magnitude
@@ -267,8 +267,8 @@ and the cursors. Find the currents by dividing the measured voltage by the resis
 | Input lowered to 6 V (±3 V) | The output starts to fall below 5 V | When the input-output difference drops below the dropout voltage (about 2 V), the output can no longer be held. About 2 V is the typical value at 1 A; with the light load of this exercise (about 9 mA) it is smaller, and the output may still hold 5 V at 6 V. In that case lower the input to ±2.75 V (5.5 V) |
 
 Increasing the load current (making RL smaller) increases the heating of U1. As it approaches 1 A, a heat sink is
-needed (calculate it from the thermal resistance in the datasheet; covered in 7-12). Supplies on the AD3 supplies up to
-50 mA per rail, so do not make the load heavier than in this exercise.
+needed (calculate it from the thermal resistance in the datasheet; covered in 7-12). On USB power, the guide for Supplies on the AD3 is
+1 W for both rails, so to make the load heavier than in this exercise, plug in the AUX supply or use a separate supply.
 
 ## Verification with LTspice (not applicable)
 

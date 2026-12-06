@@ -94,7 +94,7 @@ wires:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/07-wheatstone-bridge.svg)
 
 直流のブリッジなので、オシロの波形の図は付けない。電源は Analog Discovery 3 (AD3) の
-Supplies の +5 V (電流は約 5 mA で、各レール約 50 mA の範囲に収まる)。図2 では検流計の代わりに
+Supplies の +5 V (電流は約 5 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる)。図2 では検流計の代わりに
 **AD3 の Scope (1+ / 1−) を DC の電圧計として**2 つの中点の間に当て (テスターの DCV でもよい)、
 差の電圧が 0 V になるまで `R3` を回す。Scope は 1 V/div から始め、0 V に近づいたら 10 mV/div まで上げる。平衡したら電源を外し、`R3` をブレッドボードから抜いて、1 と W の間の抵抗を
 テスターの Ω レンジで測る。その値が `RX` の値になる (多回転トリマには目盛りが無いため)。

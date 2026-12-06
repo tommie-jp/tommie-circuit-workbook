@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: ac0d16c3cbf350c58f7bd850aeb60c02ee52baae
+ja: 6570a728cbd19011c982d7425519163e3ac04e04
 ---
 
 # 9-3 One-Transistor Radio — RF Amplification and Diode Detection
@@ -168,7 +168,7 @@ wires:
 ## Instrument settings
 
 The instrument is the Analog Discovery 3. The 1 MHz carrier is within the range of Scope (10 MHz or less), and the supply current of about 1.7 mA
-is within the about 50 mA of one supply channel. Turn VC1 to where the band of CH2 (collector) is widest
+is within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V). Turn VC1 to where the band of CH2 (collector) is widest
 (about 81 pF by calculation. With the about 20 pF from C1, f<sub>0</sub> ≈ 1.00 MHz. On the real board the wiring capacitance means a slightly smaller setting).
 
 | Item | Value |

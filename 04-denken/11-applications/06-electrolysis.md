@@ -52,7 +52,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/06-electrolysis.svg)
 
-- V1 は AD3 の Supplies の V+ (5 V)。15 mA × 5 V = 75 mW で、Supplies の範囲 (1 レール 50 mA) に収まる
+- V1 は AD3 の Supplies の V+ (5 V)。15 mA × 5 V = 75 mW で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - E1 は電解槽 (重曹水と 2 本の電極)。+ が陽極、− が陰極。電解槽はモデルにすると「分解電圧 + 液の抵抗」に近い。
   水の分解の理論の電圧は 1.23 V だが、電極の表面で余分な電圧 (過電圧) が要り、泡が出始めるのは 2 V 近くから
 - R1 (100 Ω (オーム)) は電流を抑える抵抗と、電流を測る抵抗を兼ねる。CH1 で R1 の電圧を測り、I = V / 100 Ω とする

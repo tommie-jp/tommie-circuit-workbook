@@ -132,7 +132,7 @@ wires:
 | Scope | CH1 = Y、CH2 = X。どちらも GND 基準。Time base 5 µs/div |
 | Measure | CH1 の Average、CH2 の Maximum・Minimum・Frequency |
 
-**D は 60 % より上げない。** 75 % では理想で 15 V になり、入力の電力が Supplies の 1 レールの 250 mW を超える (計算値で 0.48 W)。
+**D は 60 % より上げない。** D を上げるほど出力と電流が急に増え、75 % では理想で 15 V・入力 0.48 W (計算値。60 % の 4 倍あまり)、100 % では L1 が −5 V を短絡する。
 Offset を 0 V にすると (0〜5 V)、V_GS が 5〜10 V になってオンのままになり、L1 が −5 V を GND へ短絡する。必ず −2.5 V にしてから Supplies を入れる。
 
 ```scope

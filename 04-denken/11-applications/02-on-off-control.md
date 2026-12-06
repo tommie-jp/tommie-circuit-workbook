@@ -70,11 +70,6 @@ wires:
 title: 図2 ブレッドボードとヒータ
 board: half
 parts:
-  PWR:
-    type: device
-    at: top
-    label: 電源 5V
-    pins: ["+", "-"]
   Rfix: resistor d3 d6 10000
   NTC1: thermistor-ntc a6 -t6
   VR1: potentiometer e8(1) e9(W) e10(3) 10k
@@ -85,11 +80,11 @@ parts:
   AD:
     type: device
     at: top
-    label: Analog Discovery (Scope)
-    pins: [1+, 1-, 2+, 2-]
+    label: Analog Discovery 3
+    pins: [V+, GND, 1+, 1-, 2+, 2-]
 wires:
-  - PWR.+ -- +t1 red
-  - PWR.- -- -t2 black
+  - AD.V+ -- +t1 red
+  - AD.GND -- -t2 black
   - +t3 -- a3 red
   - b6 -- b13 orange
   - +t8 -- a8 red
@@ -108,7 +103,7 @@ wires:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/02-on-off-control.svg)
 
-- 電源 5 V (PWR) を上の赤・青レールへ入れる。U1 の V+ (8 番) だけが下のブロックに
+- AD3 の V+ (5 V) と GND を上の赤・青レールへ入れる。U1 の V+ (8 番) だけが下のブロックに
   出るので、右端 (29 列) の赤い線で下の赤レールにも 5 V を渡してある
 - U1 (LM358) は 8 ピンの DIP を 180° 回して置く (アンカー e12、`r180`)。1〜4 番が
   上側に右から並ぶ。1 番 (OUT1、15 列の上側) を Rb へ、2 番 (IN1−、14 列の上側) を
@@ -116,8 +111,8 @@ wires:
   4 番 (V−、12 列の上側) を GND、8 番 (V+、15 列の下側) を +5 V に挿す
 - Rfix (3〜6 列) と NTC1 (6 列と青レールの間に立てる) が分圧、VR1 (8〜10 列) の
   摺動子がしきい値。信号は左から右へ、分圧・しきい値 → U1 → Rb → Q1 → Rh と流れる
-- AD は Scope だけをつなぐ。CH1 の 1+ は分圧点 (橙の線でつないだ U1 の 3 番の列、13 列の a)、CH2 の 2+ は U1 の出力 (15 列)、
-  1−・2− は − レール。電源 PWR はヒータの電流 (約 50 mA) があるので AD の Supplies ではなく別の 5 V にする
+- AD の Scope: CH1 の 1+ は分圧点 (橙の線でつないだ U1 の 3 番の列、13 列の a)、CH2 の 2+ は U1 の出力 (15 列)、
+  1−・2− は − レール。ヒータの電流 (約 50 mA) を足しても V+ は 0.26 W ほどで、USB 給電の Supplies の目安 (2 レールで 1 W) に収まる
 - Rb (4.7 kΩ、15〜19 列) が Q1 のベース抵抗。Rh (100 Ω、20〜25 列、セメント抵抗
   などヒータ役。オンで約 0.23 W 出るので 1 W 以上のもの) が Q1 のコレクタ (20 列) から +5 V (25 列) への負荷。100 Ω に
   したのは、2SC1815 の I_C 定格 (150 mA) に対して余裕を持たせるため
@@ -129,7 +124,7 @@ wires:
 
 | 計器 | 設定 |
 | --- | --- |
-| 電源 | 5 V の別の電源 (USB アダプタなど)。ヒータ Rh が約 50 mA 流れ、AD の Supplies (各レール約 50 mA まで) では足りないので、AD は Scope だけに使う |
+| Supplies (AD) | V+ = 5 V。ヒータ Rh の約 50 mA を含めて 52 mA ほど (0.26 W) で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる |
 | Scope (AD) | CH1 = 分圧点 (6 列と橙の線でつながる 13 列の a 行、GND 基準で Vsense)、CH2 = 比較器の出力 (U1 の 1 番、15 列)。グランドクリップ (1−・2−) は − レール |
 | テスター | NTC1 の両端の抵抗、または分圧点の電圧を読む |
 | VR1 | 摺動子を回して Vref を設定温度に合わせる |

@@ -59,7 +59,7 @@ style:
 
 ## 実体配線図
 
-電源は Analog Discovery 3 (AD3) の Supplies の +5 V (LM35 の消費電流は 60 µA 未満 (データシート) で、各レール約 50 mA の範囲に収まる)。
+電源は Analog Discovery 3 (AD3) の Supplies の +5 V (LM35 の消費電流は 60 µA 未満 (データシート) で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる)。
 V<sub>out</sub> は AD3 の Scope の 1+ / 1− を直流の電圧計として当てて読む (テスターの DCV でも同じ値が読める)。
 この題は直流の電圧だけを見るので、オシロの波形の図は付けない。
 

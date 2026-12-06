@@ -6,7 +6,7 @@ title: 555 monostable — a timer
 tier: 50
 source: 自作
 board: BB
-ja: d42134ae12f5f4a621831f98dc3b84bc3b7f05d9
+ja: 0e710488b7c766ddc8b581a76f8b320467d496f7
 ---
 
 # 3-3 555 monostable — a timer
@@ -125,7 +125,7 @@ wires:
   they conduct only while the button is pressed. If in doubt, check with the continuity test of a multimeter
 - Pin 4 (RESET) is unused, so it is tied to +5 V (`i13 -- +b13`)
 
-- Power comes from the AD3 Supplies (set V+ to 5 V). The circuit draws about 4.5 mA for the LED ((3.5 V − 2.0 V) ÷ 330 Ω) and a few mA for the 555, within the 50 mA of V+ (250 mW on USB power)
+- Power comes from the AD3 Supplies (set V+ to 5 V). The circuit draws about 4.5 mA for the LED ((3.5 V − 2.0 V) ÷ 330 Ω) and a few mA for the 555, within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V)
 - The Scope is drawn as a separate box (AD3 Scope) below the breadboard. 2+ (green) goes to `j11`, pin 2 (TRIG, column 11), and 1+ (yellow) goes to `j12`, pin 3 (OUT, column 12).
   1− and 2− (black) go to the bottom − rail (GND)
 

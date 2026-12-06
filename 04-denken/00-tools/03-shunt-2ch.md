@@ -84,7 +84,7 @@ wires:
 ## 計器の設定
 
 この題の計器は Analog Discovery 3 (AD3) の Supplies と Scope。V+ が電源、Scope の CH1 と CH2 が電圧を読む。
-電流は 10 mA 余りで、Supplies の各レール約 50 mA の範囲に収まる。
+電流は 10 mA 余りで、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる。
 
 | 計器 | 設定 |
 | --- | --- |

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: 3baf6964b99108cba8789ef4cb151b3248a1e0c4
+ja: 15cf05947f17e4c9f32d438601b1ab777a8ea5ba
 ---
 
 # 9-27 Transistor and Board of the FM Transmitter — Why the 2SC3355 and a Copper-Clad Board, and an Estimate of Why the Oscillation Frequency Drops
@@ -100,7 +100,7 @@ Either way, read it as the island, pins and Cant can lower it to 70–75 MHz, an
 **Current**: The 0.75 mA of 9-4 is the value without oscillation. While oscillating, the swings of C1 and C2 rectify the base and raise the average I<sub>C</sub>; in this model it reached the 3 mA range,
 and the collector swing was 12–13 Vpp (up and down around the 5 V supply). This size is a rough guide that moves a lot with the model of Q1 and the coupling assumptions, and it is not measured
 (it does not exceed V<sub>CBO</sub> of 20 V, but it is close to V<sub>CEO</sub> of 12 V. In the real circuit the swing should be smaller because of the losses of L1 and Q1). The supply current is expected from the 1 mA range to the 3 mA range,
-and the power is under 20 mW, within the AD3 supply (about 50 mA) and the range of the copper-clad board (100 mW or less).
+and the power is under 20 mW, within the book's guide for the AD3 Supplies on USB power (1 W for both rails) and the range of the copper-clad board (100 mW or less).
 
 ## Sources
 

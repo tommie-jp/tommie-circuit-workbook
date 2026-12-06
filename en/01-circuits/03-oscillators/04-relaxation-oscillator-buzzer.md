@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 4b13fe688cf4e76b7bc0d9371659ac6a1182d1b3
+ja: e50b47bd7b69767db50837af9415616f22bf4f2f
 ---
 
 # 3-4 Relaxation oscillation — a buzzer with two transistors
@@ -131,7 +131,7 @@ wires:
   This leaves the lower right free for the buzzer branch
 - **R5 and BZ1 branch off from the collector of Q2 (column 23) through the purple wire to column 26. The path is R5 (columns 26 to 29) → the BZ1 pin in column 29 → the BZ1 pin in column 27, which goes down to the bottom − rail.**
   Only one extra branch that makes the sound is added, in parallel with the LED (D2). The top and bottom − rails are joined at column 30 on the right edge
-- Power comes from the AD3 Supplies (set V+ to 5 V). The current is about 8 mA for the LED plus the buzzer branch, within the 50 mA of V+ (250 mW on USB power).
+- Power comes from the AD3 Supplies (set V+ to 5 V). The current is about 8 mA for the LED plus the buzzer branch, within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V).
   V+ goes to the top + rail and GND to the top − rail. The +5 V wires stand at columns 2, 12, 18 and 28, and the emitter GND wires at columns 6 and 24
 - The Scope is drawn as a separate box (AD3 Scope) below the breadboard. 1+ (orange) goes to `j7`, column 7, the collector of Q1, and 2+ (green) goes to `j23`, column 23, the collector of Q2.
   1− and 2− (black) go to the bottom − rail (GND)

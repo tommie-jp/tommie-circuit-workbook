@@ -93,7 +93,7 @@ wires:
 
 ## 計器の設定
 
-この題の計器は Analog Discovery 3 (AD3) の Supplies (電源) とテスター。電流は 1 辺あたり 1.5 mA 前後で、各レール約 50 mA (USB 給電で 250 mW) とブレッドボードの 1 穴 200 mA に収まる。
+この題の計器は Analog Discovery 3 (AD3) の Supplies (電源) とテスター。電流は 1 辺あたり 1.5 mA 前後で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) とブレッドボードの 1 穴 200 mA に収まる。
 
 | 計器 | 設定 |
 | --- | --- |

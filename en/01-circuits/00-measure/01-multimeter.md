@@ -6,7 +6,7 @@ title: Measuring Voltage, Current and Resistance with a Multimeter — Using a V
 tier: 50
 source: 自作
 board: BB
-ja: a263ccd7ea9117885a77dc27ecc25e5c5ffa3e23
+ja: faddfecf4c0feb82389f47ccad09cf46bdad507d
 ---
 
 # 0-1 Measuring Voltage, Current and Resistance with a Multimeter — Using a Voltage Divider
@@ -83,7 +83,7 @@ wires:
 
 The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD below). Set V+ to 5 V in WaveForms and turn the output on.
 It is the box at the top of Fig. 2: connect V+ to the top + rail and GND to the top − rail.
-The current in this exercise is 0.25 mA, well within what the AD supply can deliver (up to about 50 mA per rail).
+The current in this exercise is 0.25 mA, well within what the AD supply can deliver (the book's guide on USB power is 1 W for both rails, 200 mA at 5 V).
 
 On a breadboard, the five holes in a vertical column (a to e of the same column) are connected inside the breadboard
 (the next exercise, 0-2, covers how this works). The hole addresses in Fig. 2 are written as a row letter plus a column number.

@@ -58,7 +58,7 @@ wires:
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/04-pwm-speed-control.svg)
 
 - B1 は単 3 電池 3 本 (4.5 V)。起動の一瞬はモータに Vs / Ra = 1.5 A ほど流れる (巻線が止まっていて E = 0 のため)。
-  AD の Supplies (1 レール 250 mW) では足りないので電池にする
+  USB 給電の AD の Supplies の目安 (5 V で 200 mA) を超え、モータの突入と逆起電力から AD3 を守るためにも電池にする
 - W1 は AD の波形発生器 (Wavegen) の方形波 (0〜5 V、20 kHz)。RG (470 Ω) はゲートの容量を充電する電流の山を 5 V ÷ 470 Ω ≒ 11 mA に抑え (Wavegen の目安 10 mA 程度)、
   RGS (10 kΩ) は W1 を外したときに RG を通してゲートを GND に落とし、Q1 を切る
 - Q1 は IRLZ44N (ロジックレベルの N チャネル MOSFET、ゲート 5 V でオン抵抗 0.035 Ω 以下)。

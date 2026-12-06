@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 9d4441c8dd0f459af7ad1e99f0f98170c029805e
+ja: a87c6b8f693f079288c056210baef8c058af2f79
 ---
 
 # 0-3 Viewing Waveforms on an Oscilloscope — The 555 Output on a PC Oscilloscope or the AD3
@@ -120,7 +120,7 @@ Columns 10 to 13 in the upper block are pins 8 to 5, and columns 10 to 13 in the
 - C1 runs from column 15 of the lower block to column 18. Column 18 goes to the lower blue rail (GND) with a black wire
 - Pin 1 (column 10) goes to the lower blue rail with a black wire, and pin 4 (column 13) to the lower red rail with a red wire
 - The power comes from Supplies on the Analog Discovery 3 (AD3). Connect V+ (red) to the lower + rail and GND (black) to the lower − rail.
-  Set V+ to 5 V in the WaveForms Supplies and turn the output on. The current of the 555 is a few mA, within what the AD3 supply can deliver (up to about 50 mA per rail)
+  Set V+ to 5 V in the WaveForms Supplies and turn the output on. The current of the 555 is a few mA, within what the AD3 supply can deliver (the book's guide on USB power is 1 W for both rails, 200 mA at 5 V)
 - Connect 1+ (gray) of Scope to pin 3 (column 12) and 1− (black) to the lower blue rail (GND)
 - The top and bottom rails are joined by the black wire in column 28 and the red wire in column 29 at the right end, so that
   it makes no difference which rail you feed the power into

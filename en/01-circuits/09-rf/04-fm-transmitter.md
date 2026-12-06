@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: e77a51403e35048dfe19325e539c2305088e1bf4
+ja: 2b1ca2463ed24321dfeea63b8d0fbce923fd1525
 ---
 
 # 9-4 FM Transmitter (1 Transistor)
@@ -235,7 +235,7 @@ wires:
 | Re | 470 Ω | |
 | Rmic | 2.2 kΩ | For biasing the microphone |
 | MIC | Electret microphone | When trying it with your voice |
-| Power supply | 5 V (V+ of Supplies on the AD3) | Consumption is about 1–3 mA (it rises while oscillating, as in "Verification with LTspice" of 9-27), within about 50 mA for one supply channel of the AD3. The current through the board is also within the range of the copper-clad board (500 mA) |
+| Power supply | 5 V (V+ of Supplies on the AD3) | Consumption is about 1–3 mA (it rises while oscillating, as in "Verification with LTspice" of 9-27), within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V). The current through the board is also within the range of the copper-clad board (500 mA) |
 | Instrument | tinySA Ultra | For confirming 9-28. It picks up with its supplied antenna (not connected directly to the copper-clad board) |
 
 ## Instrument settings

@@ -117,7 +117,7 @@ notes:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/14-transimpedance.svg)
 
-- AD3 の V+ は上の赤レール、GND は上の青レール、V− は左端を回して下の青レールへ。電流は LED の 6.4 mA (W1 から) と数 mA で、各レール約 50 mA の範囲に収まる
+- AD3 の V+ は上の赤レール、GND は上の青レール、V− は左端を回して下の青レールへ。電流は LED の 6.4 mA (W1 から) と数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - LM358 は 14 列〜17 列。**上ブロック側の回路 (PIN 5〜7) を使う**。+ 入力 (PIN 5、17 列) は `a17 → -t17` で GND、PIN 8 (14 列) は `a14 → +t14` で +5 V、PIN 4 (17 列) は `j17 → -b17` で −5 V
 - **16 列が − 入力 (PIN 6)**。D2 (BPW34) の陰極 (K) を 16 列、陽極 (A) を 19 列に挿し、19 列は `a19 → -t19` で GND。出力 (PIN 7、15 列) は緑 `c15 → c10` で 10 列へ出す。
   Rf (b 段) と Cf (d 段) は 16 列と 10 列の間に並べる

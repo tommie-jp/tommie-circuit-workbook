@@ -66,7 +66,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/15-servo-feedback.svg)
 
-- VCC は USB の 5 V (1 A 以上のアダプタ)。サーボは動く瞬間に数百 mA を流すので、AD3 の Supplies (1 本 250 mW) ではなく USB にする。SG90 の電源は 4.8 V (〜5 V)
+- VCC は USB の 5 V (1 A 以上のアダプタ)。サーボは動く瞬間に数百 mA を流すので、AD3 を守るため Supplies ではなく USB にする。SG90 の電源は 4.8 V (〜5 V)
 - W1 は AD3 の波形発生器のパルス (0〜5 V、50 Hz)。幅 tw が目標の角度。サーボの SIG の入力は数 µA ほどしか流れない
 - Rs (1 Ω) はサーボの GND 側のシャント。CH1 = I × 1 Ω。CH2 は W1 (パルス)
 - Rs の電圧降下は 0.18 A で 0.18 V。サーボには 4.8 V ほどが掛かり、データシートの電源電圧に収まる
@@ -78,7 +78,7 @@ wires:
 | U1 | マイクロサーボ | SG90 (コネクタの線は茶 = GND、赤 = VCC、橙 = SIG)。ホーン (腕) を 1 本付ける |
 | Rs | 金属皮膜抵抗 1 W | 1 Ω (動く間 0.18 A で 32 mW。押し続けたときも 0.5 A で 0.25 W) |
 | — | ピンヘッダ | 3 ピン (サーボのコネクタを挿す) |
-| — | 電源 | USB 5 V (1 A 以上) — サーボの動く瞬間の電流が AD3 の Supplies を超えるため |
+| — | 電源 | USB 5 V (1 A 以上) — サーボの動く瞬間の電流 (数百 mA) から AD3 を守るため |
 | — | 計器 | Analog Discovery 3 の Wavegen (W1) と Scope (2 ch) |
 
 ## 実体配線図

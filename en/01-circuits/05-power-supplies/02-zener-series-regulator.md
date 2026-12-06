@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 22b2a7383bcbbfdcfded3933e79bb4fb848a97b7
+ja: 04851467bb2bfda57ee257a4a50b3b5a889ab451
 ---
 
 # 5-2 Series regulator with a zener diode and a transistor
@@ -101,7 +101,7 @@ wires:
 - Insert Q1 with E, C and B in columns 7, 8 and 9 of row g. The collector (column 8) goes directly from j8 to the bottom + rail (+12 V), and
   the base (column 9) connects to the junction of DZ and Rz with the wire across the gap from e9 to f9. The emitter (column 7) is the output, and
   RL (220 Ω, columns 7 to 13) is the load. Column 13 goes down to the − rail from j13
-- The 12 V comes from an AC adapter (or a bench power supply). The Supplies of the Analog Discovery gives +5 V with up to 50 mA per rail (250 mW on USB power),
+- The 12 V comes from an AC adapter (or a bench power supply). The Supplies of the Analog Discovery gives at most ±5 V,
   so it cannot give 12 V. The AD3 is used only as an instrument to watch the output (1+ on output column 7, `j7`, and 1− on the GND − rail, `-b20`)
 - The upper and lower rails are joined at the right end (+ at column 29, − at column 30)
 

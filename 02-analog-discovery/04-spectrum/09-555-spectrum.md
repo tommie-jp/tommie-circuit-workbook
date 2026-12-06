@@ -108,7 +108,7 @@ wires:
 
 | 計器 | 設定 |
 | --- | --- |
-| Supplies | V+ = 5 V、Master Enable (555 は数 mA で、各レール約 50 mA に収まる) |
+| Supplies | V+ = 5 V、Master Enable (555 は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA)に収まる) |
 | Spectrum | Source: Channel 1。Start 0 Hz、Stop 9 kHz。サンプル周波数 20 kHz、FFT 点数 32768。Window: Flat-top。単位: dBm |
 
 出力を 0〜5 V・デューティ 52.4% の理想の方形波として描くと次のようになる。

@@ -12,7 +12,8 @@ board: BB
 
 Analog Discovery 3 (AD3) の Supplies (電源) は、USB だけで給電すると AD3 全体で 5.5 W までしか使えない。
 AD3 は計器を動かしていないときでも USB から最大 700 mA (約 3.5 W) を取るので、Supplies に回せるのは
-残りの約 2 W が目安になる。背面の DC ジャックに 5 V の外部電源 (AC アダプタ) をつなぐと、
+残りの約 2 W まで。計器を動かすと本体の消費が増えるので、この教科書は USB だけのときは
+2 系統あわせて 1 W (5 V で 200 mA) を目安にする。背面の DC ジャックに 5 V の外部電源 (AC アダプタ) をつなぐと、
 **1 系統あたり 800 mA か 2.4 W の、先に当たるほう**まで出せる。
 
 この題では外部電源をつなぎ、V+ に 4.7 Ω (オーム) の負荷を付けて電圧を 3 段に上げ、約 700 mA まで流す。
@@ -86,8 +87,8 @@ AD3 の Supplies が読み返すのは**ホスト (USB か外部電源) から�
 | V+ の設定 | CH2 (シャント) | 電流 | CH1 (負荷) | V+ が出す電力 | 分かること |
 | --- | --- | --- | --- | --- | --- |
 | 1.0 V | 20.8 mV | 208 mA | 0.979 V | 0.21 W | USB だけでも出る |
-| 2.0 V | 41.7 mV | 417 mA | 1.96 V | 0.83 W | USB だけでも出る範囲 (約 2 W の目安の内側) |
-| 3.3 V | 68.8 mV | **688 mA** | 3.23 V | **2.27 W** | USB の目安 (約 2 W) を超えるので外部電源が要る。2.4 W の上限の 95 % |
+| 2.0 V | 41.7 mV | 417 mA | 1.96 V | 0.83 W | USB だけでも出る範囲 (1 W の目安の内側) |
+| 3.3 V | 68.8 mV | **688 mA** | 3.23 V | **2.27 W** | USB の残り (約 2 W) を超えるので外部電源が要る。2.4 W の上限の 95 % |
 
 - 3.3 V の段で、Supplies の画面のホストの電流が外部電源の側で増えるのを見る (読み値は電源の効率で変わるので数は決めない)
 - 外部電源を外して USB だけで 3.3 V の段を試すと、Max Power の上限に当たって出力が落ちるか、電源が切れるはず
@@ -132,5 +133,5 @@ R2 の電力は I² × 4.7 Ω で 3.3 V のとき 2.22 W、R1 は 47 mW。上限
 [Analog Discovery 3 Reference Manual](https://assets.testequity.com/te1/Documents/pdf/digilent/Digilent_Analog-Discovery-3-Reference-Manual_1123.pdf)
 (Power Supplies の節) と
 [Analog Discovery 3 Specifications](https://assets.testequity.com/te1/Documents/pdf/digilent/Digilent_Analog-Discovery-3-Specifications_1123.pdf)
-(Programmable Power Supply・Power Requirements の節) による。USB の残りの約 2 W は、この 2 つの数の差から出した目安。
+(Programmable Power Supply・Power Requirements の節) による。USB の残りの約 2 W は、この 2 つの数の差から出した値。1 W は計器の消費の分を見込んだこの教科書の目安。
 AD2 の 700 mA は AD2 の公式の仕様の数で、ここでは確かめていない。

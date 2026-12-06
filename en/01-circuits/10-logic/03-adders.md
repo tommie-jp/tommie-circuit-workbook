@@ -6,7 +6,7 @@ title: Half Adder and Full Adder (XOR + AND)
 tier: 50
 source: 自作
 board: BB
-ja: 8b6c851b6766b07c4da1c149e7fd94a5ba290dab
+ja: 94632dd2e1afcd736bfb5a21a26a81633a4ffb74
 ---
 
 # 10-3 Half Adder and Full Adder (XOR + AND)
@@ -242,8 +242,8 @@ The only AD3 instrument used is Supplies (the power supply); the sum and carry a
 This exercise has no oscilloscope figure. It looks only at DC 0 and 1 for inputs set by switches, and nothing changes with time.
 
 The current through the breadboard is about 2.2 mA × 4 ≈ 9 mA with all four LEDs lit, plus 0.5 mA × 3 for the three pull-downs,
-about 11 mA in total. This is within the breadboard limits (200 mA per hole, 500 mA for the whole breadboard) and within the
-rough guide for V+ of the AD3 on USB power (50 mA at 5 V).
+about 11 mA in total. This is within the breadboard limits (200 mA per hole, 500 mA for the whole breadboard) and within
+the book's guide for V+ of the AD3 on USB power (1 W for both rails, 200 mA at 5 V).
 
 ## Values to check
 

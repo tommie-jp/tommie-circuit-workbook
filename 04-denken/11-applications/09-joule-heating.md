@@ -59,7 +59,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/09-joule-heating.svg)
 
-- 左がヒータの回路。V1 は 5 V・1 A 以上の USB の AC アダプタ、R1 は 10 Ω・5 W のセメント抵抗。電流 0.5 A は AD3 の Supplies (1 レール 50 mA) では出せない。
+- 左がヒータの回路。V1 は 5 V・1 A 以上の USB の AC アダプタ、R1 は 10 Ω・5 W のセメント抵抗。電流 0.5 A (2.5 W) は USB 給電の AD3 の Supplies の目安 (2 レールで 1 W) を超える。
   CH2 で R1 の両端の電圧を測り、P = CH2² / R1 とする (R1 は使う前にテスターで測る)
 - 右が温度計。LM35 は 10 mV/°C で、25 °C で 0.25 V を出す。電源の +5 V は AD3 の Supplies の V+ (LM35 の消費は 60 µA (マイクロアンペア) ほど)。
   CH1 で出力を読む

@@ -108,7 +108,7 @@ notes:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/06-integrator.svg)
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 (方形波) に当たる。電源のレールの分け方は 4-2 と同じ
-  (下の青レールは −5 V で、GND ではない)。OP アンプ 1 個と抵抗の電流は数 mA で、各レール約 50 mA の範囲に収まる
+  (下の青レールは −5 V で、GND ではない)。OP アンプ 1 個と抵抗の電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - W1 (黄) は 18 列へ。Rin (10 kΩ) が 18 列から IN− (PIN 2、11 列) へ渡す (`h18`〜`h11`)
 - 帰還の 2 本は IN− (11 列) から左の 7 列へ挿す。Cf (100 nF) は `g11`〜`g7`、Rbleed (1 MΩ) は `i11`〜`i7` (並列)。
   7 列は緑の短い線 `h7 → h10` で出力 (PIN 1、10 列) へつなぐ

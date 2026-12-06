@@ -62,7 +62,7 @@ notes:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/05-torque-current.svg)
 
-- B1 は単 3 電池 3 本 (4.5 V)。M1 (駆動) の電流 I1 は最大 0.2 A ほどになり、AD の Supplies では足りない
+- B1 は単 3 電池 3 本 (4.5 V)。M1 (駆動) の電流 I1 は最大 0.2 A ほどになり、モータの突入と逆起電力から AD3 を守るため、AD の Supplies は使わない
 - Rs (1 Ω) は I1 を読むシャント。**M1 の GND 側に置く**ので、CH1 は GND 基準で Rs の電圧 (= I1 × 1 Ω) を読める
 - M2 (発電機) の出力を RL で閉じる。RL の電流 I2 = CH2 ÷ RL。M2 の − を GND につないで CH2 の基準にする
   (M2 の回路は M1 の回路と電気的に別なので、1 点でつないでも電流の道は増えない)

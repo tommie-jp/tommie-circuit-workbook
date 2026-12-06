@@ -6,7 +6,7 @@ title: A CdS cell lights an LED when it gets dark
 tier: 50
 source: 自作
 board: BB
-ja: 65e5bd53526eb23016a11f6a0e3af00c73a157e5
+ja: 7e9a91ce185b1777d70686a33539b6766dd6225c
 ---
 
 # 8-1 A CdS cell lights an LED when it gets dark
@@ -100,8 +100,8 @@ notes:
 ## Instrument settings
 
 The instruments are Supplies (the power supply) of the Analog Discovery 3 and a multimeter. Set V+ of the AD3 to 5 V
-and turn the output on. The circuit draws about 9 mA for the LED and a few hundred µA for the divider, within the
-roughly 50 mA of one supply channel of the AD3. The current through one hole of the breadboard is also 200 mA or less,
+and turn the output on. The circuit draws about 9 mA for the LED and a few hundred µA for the divider, within
+the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V). The current through one hole of the breadboard is also 200 mA or less,
 within the range of the breadboard.
 
 This exercise has no oscilloscope figure. What you look at is a DC voltage that changes slowly with brightness, not a

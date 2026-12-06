@@ -6,7 +6,7 @@ title: Binary Counter (4 bits, 4040)
 tier: 50
 source: 自作
 board: BB
-ja: b187d1df3519a7450e11133e43c056b8aa2678f8
+ja: dd8b7b805ff37e2c48aa8003108053cbeb3117e8
 ---
 
 # 10-4 Binary Counter (4 bits, 4040)
@@ -206,8 +206,8 @@ wires:
 - The AD3 oscilloscope: plug 1+ (yellow) into the clock column 21 (`a21`, partway along the blue wire from PIN 3 of the 555 to PIN 10 of U40),
   and 2+ (blue) into the Q1 column 29 (`b29`). 1− and 2− (black) go to the top blue rail (GND)
 - The current through the breadboard is about 2.2 mA × 4 ≈ 9 mA with all four LEDs lit, plus about 3 mA for the NE555 itself (datasheet typical value)
-  and a few hundred µA in R1, about 13 mA in total. This is within the breadboard limits (200 mA per hole, 500 mA for the whole breadboard) and within the rough guide for
-  V+ of the AD3 on USB power (50 mA at 5 V)
+  and a few hundred µA in R1, about 13 mA in total. This is within the breadboard limits (200 mA per hole, 500 mA for the whole breadboard) and within
+  the book's guide for V+ of the AD3 on USB power (1 W for both rails, 200 mA at 5 V)
 
 ## Instrument settings
 

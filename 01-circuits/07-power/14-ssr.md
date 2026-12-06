@@ -142,7 +142,7 @@ wires:
 ## 計器の設定
 
 計器は Analog Discovery 3 の V+ (入力の LED の電源)、W1 (SSR を開閉する信号) と Scope (W1 と負荷の電圧)。
-入力を切ってから出力が切れるまでの遅れは時間の波形で見る。Supplies の V+ は 5 V (LED に 21 mA。50 mA の内側)。
+入力を切ってから出力が切れるまでの遅れは時間の波形で見る。Supplies の V+ は 5 V (LED に 21 mA。USB 給電の目安 (2 レールで 1 W、5 V で 200 mA) の内側)。
 W1 は Simple の Square、Frequency 4 Hz、Amplitude 2.5 V、Offset 2.5 V (0〜5 V)、Symmetry 50 % (125 ms ON・125 ms OFF)。
 Scope は 1+ を Q1 のゲート (W1)、2+・2− を RL の両端にして、CH1 を 2 V/div、CH2 を 10 V/div、20 ms/div。トリガは CH1 の立ち上がり。
 AC の周期と W1 の周期は揃っていないので、図3 の負荷の波の位相は 1 回ごとに変わる。

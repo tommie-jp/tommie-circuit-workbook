@@ -6,7 +6,7 @@ title: A temperature alarm with a thermistor
 tier: 50
 source: 自作
 board: BB
-ja: 238a36e4794f7d9a578d9bb556a2e615666d4dab
+ja: ac8d4a3615dfa4d40ed3508c1df08f2a562743b5
 ---
 
 # 8-2 A temperature alarm with a thermistor
@@ -122,8 +122,8 @@ notes:
 
 The instruments are Supplies (the power supply) of the Analog Discovery 3 and a multimeter. Set V+ of the AD3 to 5 V
 and turn the output on. The current drawn is from a few mA up to around 30 mA for the buzzer (it depends on the part;
-check the rating of the real part), and under 1 mA for the divider and the base of Q1, within the roughly 50 mA of one
-supply channel of the AD3. The current through one hole of the breadboard is also 200 mA or less, within the range of
+check the rating of the real part), and under 1 mA for the divider and the base of Q1, within
+the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V). The current through one hole of the breadboard is also 200 mA or less, within the range of
 the breadboard.
 
 This exercise has no oscilloscope figure. What you look at is a DC voltage that changes slowly with temperature, not

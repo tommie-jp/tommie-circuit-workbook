@@ -116,7 +116,7 @@ notes:
 
 ## 計器の設定
 
-この題の計器は Analog Discovery 3 (AD3) の Supplies (電源) とテスター。E1 が Supplies の V+ (5 V)。E2 を残す測り方では E2 は単 3 電池 2 本 (3 V) で、E1 側 (3 列) を GND レールへ直結する。電流は最大でも 10.7 mA で、各レール約 50 mA (USB 給電で 250 mW) とブレッドボードの 1 穴 200 mA に収まる。
+この題の計器は Analog Discovery 3 (AD3) の Supplies (電源) とテスター。E1 が Supplies の V+ (5 V)。E2 を残す測り方では E2 は単 3 電池 2 本 (3 V) で、E1 側 (3 列) を GND レールへ直結する。電流は最大でも 10.7 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) とブレッドボードの 1 穴 200 mA に収まる。
 
 | 計器 | 設定 |
 | --- | --- |

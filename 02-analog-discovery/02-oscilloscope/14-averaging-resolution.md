@@ -35,7 +35,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/14-averaging-resolution.svg)
 
-2-4 とまったく同じ回路。V+（5 V）→ R1（330 Ω (オーム)）→ LED → Rs（1 Ω）→ GND。V+ は AD3 の Supplies で、流れる電流は約 9 mA と各レールの上限 (約 50 mA) に収まる。CH1 は
+2-4 とまったく同じ回路。V+（5 V）→ R1（330 Ω (オーム)）→ LED → Rs（1 Ω）→ GND。V+ は AD3 の Supplies で、流れる電流は約 9 mA とUSB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA)に収まる。CH1 は
 Rs の両端（≈ 9.1 mV、mV の値がそのまま mA の値）。
 
 ## 実体配線図

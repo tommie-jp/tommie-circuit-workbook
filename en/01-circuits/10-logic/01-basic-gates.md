@@ -6,7 +6,7 @@ title: Basic Gates — AND / OR / NOT with Switches and LEDs
 tier: 50
 source: 自作
 board: BB
-ja: 276914583c1fa87632a0c5704b53f5e4460602d7
+ja: d279d500ea4fece141bfc42406e236cc5bfba222
 ---
 
 # 10-1 Basic Gates — AND / OR / NOT with Switches and LEDs
@@ -230,7 +230,7 @@ This exercise has no oscilloscope figure. It only looks at DC voltages (0 or 1) 
 
 The current through the breadboard is about 2.2 mA × 3 ≈ 7 mA even with all 3 LEDs lit, plus the pull-down of the closed switches,
 5 V / 10 kΩ = 0.5 mA × 3, for a total under 10 mA. That fits within the limits of the breadboard (200 mA per hole, 500 mA for the whole breadboard) and
-within the guide for using V+ of the AD3 on USB power (50 mA at 5 V).
+within the book's guide for V+ of the AD3 on USB power (1 W for both rails, 200 mA at 5 V).
 
 ## Values to check
 

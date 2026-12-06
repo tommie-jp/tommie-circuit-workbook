@@ -135,7 +135,7 @@ notes:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/12-precision-rectifier.svg)
 
 - AD3 の Supplies の V+ は上の赤レール、GND は上の青レール、V− は下の青レールへ入れる (4-10 と同じ分け方。下の赤レールは使わない)。
-  電流は数 mA で、各レール約 50 mA の範囲に収まる
+  電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - LM358 は 20 列〜23 列。**上ブロック側の回路 (PIN 5〜7) が U1 (精密整流)、下ブロック側 (PIN 1〜3) が U2 (ピークホールド)**。
   PIN 8 (20 列) は `+t20 → a20` で +5 V、PIN 4 (23 列) は `j23 → -b23` で −5 V、U1 の + 入力 (PIN 5、23 列) は `a23 → -t23` で GND
 - **22 列が U1 の − 入力 (PIN 6)**。W1 (黄) は 27 列へ入り、R1 (d 段) で 22 列へ。R2 (b 段) は 22 列と RECT の 16 列の間

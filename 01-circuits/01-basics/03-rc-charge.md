@@ -93,7 +93,7 @@ wires:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/03-rc-charge-1.svg)
 
 5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ (WaveForms で 5 V にして出力を入れる)。図2 の上の箱がそれで、
-電流は充電の最初で最大 5 mA、LED の点灯で 3 mA ほど、AD3 の電源 (各レール約 50 mA まで) に収まる。
+電流は充電の最初で最大 5 mA、LED の点灯で 3 mA ほど、AD3 の電源 (USB 給電の目安は 2 レールで 1 W、5 V で 200 mA) に収まる。
 
 図2 の `R1` の下端 (`b15`) とスイッチの `1` 番 (`e15`) は同じ列 15 でつながる。
 スイッチの `C` (共通) は列 16 から橙の線 2 本 (`b16`–`b18`、溝をまたぐ `e18`–`f18`) でコンデンサの + 側へ、`2` 番は放電側の `R2` へ配線した。

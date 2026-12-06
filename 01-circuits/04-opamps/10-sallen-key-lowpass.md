@@ -111,7 +111,7 @@ notes:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/10-sallen-key-lowpass.svg)
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 に当たる。電源のレールの分け方は 4-2 と同じ
-  (下の青レールは −5 V で、GND ではない)。電流は数 mA で、各レール約 50 mA の範囲に収まる
+  (下の青レールは −5 V で、GND ではない)。電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - 出力 (PIN 1、10 列) は `g10 → g11` で − 入力 (PIN 2、11 列) に直結する (フォロア)。出力は `h10 → h28` で右の 28 列へも広げる
 - 前段の節点 (図1 の c5) は **22 列**。上ブロックの R1 (10 kΩ、22 列〜26 列) の先で、橙の線 `e22 → f22` で溝をまたいで下ブロックへ下ろす。
   R1 の入力側 (26 列) に W1 (黄) と Scope 1+ (橙) をつなぐ

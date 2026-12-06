@@ -58,7 +58,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/16-starting-current.svg)
 
-- B1 は単 3 電池 3 本 (4.5 V)。始動の一瞬に 1 A を超えて流れ、AD3 の Supplies (1 本 250 mW) では足りないので 9-1 と同じ電池にする
+- B1 は単 3 電池 3 本 (4.5 V)。始動の一瞬に 1 A を超えて流れ、USB 給電の AD3 の Supplies の目安 (5 V で 200 mA) を超えるので 9-1 と同じ電池にする
 - S1 が電源のスイッチ。S2 は始動抵抗 Rst (10 Ω) を短絡するスイッチで、**閉じておけば直入れ、開いておけば Rst を通した始動**
 - Rs (1 Ω) は電流を読むシャント。モータの GND 側に置いたので、CH1 は GND 基準で I × 1 Ω を読む (1 mV = 1 mA)
 - CH2 はモータの + 側 (GND 基準)。直入れなら電池の 4.5 V のまま、Rst を通すと 4.5 V − I × Rst まで下がる。モータの両端の電圧は CH2 − CH1

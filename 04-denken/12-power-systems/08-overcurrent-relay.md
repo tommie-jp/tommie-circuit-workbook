@@ -92,7 +92,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/08-overcurrent-relay.svg)
 
-- 電源は 5 V の USB AC アダプタ (0.5 A 以上)。リレーのコイルが 100 mA 流すので、AD の Supplies は使わない
+- 電源は 5 V の USB AC アダプタ (0.5 A 以上)。リレーのコイル (100 mA) の逆起電力から AD3 を守るため、AD の Supplies は使わない
 - 負荷: RL1 (470 Ω) が常時の負荷で 10.4 mA。S1 を閉じると RL2 が並列に入る (事故)。RL2 は 330 Ω と
   150 Ω を差し替えて、事故の大きさを 2 段にする。電流は K1 の b 接点 (COM2–NC2) を通り、Rs (10 Ω) で
   GND へ戻る。Rs の上の端が M (CH1)
@@ -193,7 +193,7 @@ wires:
 | RL2 | 抵抗 (差し替え) | 330 Ω と 150 Ω (1/2 W)。動かない例に 1 kΩ |
 | S1 | スイッチ | 事故を起こす |
 | RST | 押すと開くボタン (b 接点) | 自己保持を解く |
-| — | 電源 | 5 V の USB AC アダプタ (0.5 A 以上) — リレーのコイルの 100 mA が AD の Supplies (50 mA ほど) を超えるため |
+| — | 電源 | 5 V の USB AC アダプタ (0.5 A 以上) — リレーのコイル (100 mA) の逆起電力から AD3 を守るため (電力は USB 給電の Supplies の目安 1 W に収まる) |
 | — | 計器 | Analog Discovery 3 の Scope (CH1 = M、CH2 = T)。GND を電源の − と共通にする |
 
 ## 計器の設定

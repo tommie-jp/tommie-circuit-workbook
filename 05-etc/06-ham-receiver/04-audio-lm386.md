@@ -203,7 +203,7 @@ wires:
 
 | 計器 | 設定 |
 | --- | --- |
-| Supplies | V+ = 5 V。Master Enable を入れる (出力 0.75 V<sub>p</sub> で平均 11 mA ほど、56 mW。USB 給電の 250 mW の内側) |
+| Supplies | V+ = 5 V。Master Enable を入れる (出力 0.75 V<sub>p</sub> で平均 11 mA ほど、56 mW。USB 給電の Supplies の目安 1 W の内側) |
 | Wavegen | W1: Sine、700 Hz、Amplitude 500 mV、Offset 0 V |
 | Scope | CH1 200 mV/div、CH2 500 mV/div、500 µs/div、トリガは CH1 の立ち上がり 0 V |
 | Network | 掃引 20 Hz〜20 kHz、点数 101、振幅 500 mV、Reference = CH1、DUT = CH2 |

@@ -84,7 +84,7 @@ wires:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/05-hfe-checker.svg)
 
 5 V は Analog Discovery 3 (AD3) の Supplies の V+ から上の + レールへ、GND は上の − レールへ。
-電流は 3 mA ほどで、ブレッドボードの範囲と AD3 の電源 (各レール約 50 mA まで) に収まる。
+電流は 3 mA ほどで、ブレッドボードの範囲と AD3 の電源 (USB 給電の目安は 2 レールで 1 W、5 V で 200 mA) に収まる。
 `RB` の下端 (列 12) はベース、`RC` の下端 (列 13) はコレクタと同じ列で、エミッタ (列 14) は黒線で − レールへ落とす。
 `Q1` は平らな面を奥に向けて挿す (2-1 と同じ)。
 

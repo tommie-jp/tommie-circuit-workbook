@@ -116,7 +116,7 @@ wires:
 | Wavegen | W1: Sine、**1 kHz** (スルーレートの影響を避けるため低め)、振幅を 10・20・40・60・80・90・100 mV と段階的に上げる |
 | Scope | CH1 = 入力 (バイアス点)、CH2 = 出力。それぞれ Amplitude を測定し、その都度利得 (dB) を計算する |
 
-計器は Analog Discovery 3 の Supplies (+5 V、LM358 の消費電流は数 mA で各レール 50 mA に収まる)、Wavegen、Scope。
+計器は Analog Discovery 3 の Supplies (+5 V、LM358 の消費電流は数 mA でUSB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA)に収まる)、Wavegen、Scope。
 
 振幅を上限の 90.9 mV より大きい 100 mV にしたときの画面を図3 に示す。
 CH1 (入力) は 2.5 V のバイアスに 100 mV が乗る。出力の交流分は 100 mV × 11 = 1.1 V だが、上側は 3.5 V (2.5 V + 1.0 V) で頭打ちになる。

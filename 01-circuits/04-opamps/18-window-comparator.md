@@ -114,7 +114,7 @@ notes:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/18-window-comparator.svg)
 
-- 5 V の単電源。AD3 の V+ は上の赤レール、GND は上の青レールへ。下の青レールは 1 列の黒で GND をもらう。電流は LED の 3 mA と数 mA で、AD3 の 5 V の約 50 mA の範囲に収まる
+- 5 V の単電源。AD3 の V+ は上の赤レール、GND は上の青レールへ。下の青レールは 1 列の黒で GND をもらう。電流は LED の 3 mA と数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - LM393 は 14 列〜17 列。**下ブロック側の回路 (PIN 1〜3) が U1A、上ブロック側 (PIN 5〜7) が U1B**。PIN 8 (14 列) は `a14 → +t14` で +5 V、PIN 4 (17 列) は `j17 → -b17` で GND
 - **しきい値 (右上)**: R1 (b 段、20 kΩ) は 27 列 (`a27 → +t27` で +5 V) と 22 列 (V<sub>H</sub>) の間、R2 (c 段、10 kΩ) は 22 列と 25 列 (V<sub>L</sub>) の間、R3 は 25 列から GND へ。
   V<sub>H</sub> は橙 `d17 → d22` で U1B の + 入力 (PIN 5、17 列) へ。V<sub>L</sub> は青 `e25 → f25` で下ブロックへ下ろし、`h25 → h15` で U1A の − 入力 (PIN 2、15 列) へ

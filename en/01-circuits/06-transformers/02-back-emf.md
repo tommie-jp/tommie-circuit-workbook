@@ -6,7 +6,7 @@ title: Back EMF of a coil — an LED lights the moment you switch off, the flyba
 tier: 50
 source: 自作
 board: BB
-ja: 784636aed081aa7821d68fa9d2e2ae9b89b59bf1
+ja: f41fd0e59d7914a4fb2ebbc5f5c8c0d32e3a952f
 ---
 
 # 6-2 Back EMF of a coil — an LED lights the moment you switch off, the flyback diode
@@ -82,7 +82,7 @@ notes:
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/breadboard/02-back-emf.svg)
 
 - The 5 V comes from V+ of Supplies on the Analog Discovery (set to 5 V in WaveForms) to the upper + rail, and GND goes to
-  the − rail. The circuit current is about 24 mA, within the 50 mA per rail of Supplies (250 mW on USB power).
+  the − rail. The circuit current is about 24 mA, within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V).
   Connect 1+ (orange) of Scope to column 15, the top of L1 (`a15`), and 1− (black) to the − rail (`-t10`)
 - The supply + goes from column 3 through S1 (columns 3 and 5) → R1 (columns 8 and 12) → L1 (columns 15 and 20) by wires,
   and column 20 is dropped to the − rail

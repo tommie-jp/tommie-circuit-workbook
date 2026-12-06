@@ -57,7 +57,7 @@ style:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/05-wire-size-heating.svg)
 
-- V1 は USB の 5 V (0.2 A 以上出せるもの。1-9 と同じ)。AD の Supplies は USB 給電で 250 mW までなので使わない
+- V1 は USB の 5 V (0.2 A 以上出せるもの。1-9 と同じ)。0.76 W なので USB 給電の Supplies の目安 (2 レールで 1 W) にも収まるが、1-9 と同じ組み方にした
 - R_W は電線そのものの抵抗 (等価回路)。部品ではない。R_L (22 Ω、1 W) が負荷
 - CH1 は電線の両端 (差動、4 端子)。CH2 は負荷の電圧 (GND 基準)。電流は I = CH2 ÷ 22 Ω、電線の抵抗は R_W = CH1 ÷ I
 

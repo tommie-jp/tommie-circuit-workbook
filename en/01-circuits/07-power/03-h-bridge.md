@@ -6,7 +6,7 @@ title: H-bridge — forward and reverse
 tier: 50
 source: 自作
 board: BB
-ja: 2b91efca65fcfc93285094d9405f597ae71cef17
+ja: f3cda33df8caf752eefba60cc9a43cddcfcc95c1
 ---
 
 # 7-3 H-bridge — forward and reverse
@@ -114,8 +114,8 @@ notes:
 - Insert both SW1 and SW2 in the upper block and use the +5 V and GND of the upper rails.
   Connect pin 1 (columns 5 and 12) to the + rail and pin 2 (columns 7 and 14) to the − rail
 - Use a separate 5 V supply (a 5 V AC adapter or a bench power supply). With the shaft stopped the current is about
-  0.19 A (the calculation above), which exceeds the 50 mA per rail of Supplies on the Analog Discovery (250 mW on USB
-  power), so the AD3 is used only for the oscilloscope (Scope). W1 is not used either (the circuit is switched by
+  0.19 A (the calculation above, about 0.95 W at 5 V). To protect the AD3 from the back-EMF and inrush current of the
+  motor, the AD3 is used only for the oscilloscope (Scope). W1 is not used either (the circuit is switched by
   hand and needs no signal source)
 - 1+ (blue) of Scope is on column 6 (`e6`), the c of SW1, and 1− (green) is on column 13 (`e13`), the c of SW2.
   They read the voltage across the M1 and R1 pair (positive when the 1+ side is +).
@@ -134,7 +134,7 @@ notes:
 | M1 | DC motor (the same low-current type as in 7-2) | Mabuchi RF-300CA-11440 (0.7–5.0 V; at 2 V, no load 0.018 A, stall 0.17 A) |
 | R1 | Resistor (limits the motor current, 1 W) | 15 Ω |
 | SW1, SW2 | Slide switch (SPDT, changeover) | — |
-| — | Power supply | A 5 V AC adapter or bench power supply (the stall current of about 0.19 A exceeds the 50 mA of Supplies on the AD3) |
+| — | Power supply | A 5 V AC adapter or bench power supply (the stall current is about 0.19 A; this protects the AD3 from the back-EMF and inrush current of the motor) |
 | — | Instruments | Scope of the Analog Discovery 3 (1+ = c of SW1, 1− = c of SW2; the voltage across the M1 and R1 pair) |
 
 ## Instrument settings

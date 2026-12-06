@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 8abea17432125a7b8314bfffe13ec14272e7fd5d
+ja: e09939dfc43c8f0dba7e249b9f68cf0a6996671d
 ---
 
 # 7-2 PWM control of a DC motor (MOSFET)
@@ -144,8 +144,8 @@ notes:
   disagree; the pin names in the figures of this book follow the 2007 version (S G D). Check the real part with a multimeter**
 - Connect the GND of the PWM signal to the − rail
 - Use a separate 5 V supply (a 5 V AC adapter or a bench power supply). The running current is tens of mA, and with
-  the shaft stopped it is about 0.16 A (the calculation above), which exceeds the 50 mA per rail of Supplies on the
-  Analog Discovery (250 mW on USB power). So the AD3 is used only for the PWM signal (W1) and the oscilloscope (Scope)
+  the shaft stopped it is about 0.16 A (the calculation above, about 0.8 W at 5 V). To protect the AD3 from the
+  back-EMF and inrush current of the motor, the AD3 is used only for the PWM signal (W1) and the oscilloscope (Scope)
 - Feed the PWM from W1 of the AD (yellow) into column 14 (`e14`), the right end of R1. 1+ (blue) is in the same
   column 14 (`c14`) and reads PWM, and 2+ (green) is on column 8 (`j8`), the drain of Q1. 1−, 2− and GND (black) go to
   the lower − rail. W1 supplies up to 30 mA, and the current the gate needs (about 0.5 mA through R2) is far smaller
@@ -160,7 +160,7 @@ notes:
 | D1 | Rectifier diode (for flyback) | 1N4001 |
 | R1 | Resistor (series gate) | 100 Ω |
 | R2 | Resistor (gate pull-down) | 10 kΩ |
-| — | Power supply | A 5 V AC adapter or bench power supply (the stall current of about 0.16 A exceeds the 50 mA of Supplies on the AD3) |
+| — | Power supply | A 5 V AC adapter or bench power supply (the stall current is about 0.16 A; this protects the AD3 from the back-EMF and inrush current of the motor) |
 | — | Instruments and PWM source | W1 of the Analog Discovery 3 (PWM, a 0 V / 5 V square wave at 1 kHz) and Scope (1+ = PWM, 2+ = drain of Q1, 1− and 2− = GND) |
 
 ## Instrument settings

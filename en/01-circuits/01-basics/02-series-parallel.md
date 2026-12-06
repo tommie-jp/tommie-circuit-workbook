@@ -6,7 +6,7 @@ title: Series, Parallel and Voltage Dividers
 tier: 50
 source: 自作
 board: BB
-ja: 006b81f55350ae4cb151b3dfe98ff6bd6a9e3f98
+ja: 1613c39cf590baec19559f53c1bdd826570eaa01
 ---
 
 # 1-2 Series, Parallel and Voltage Dividers
@@ -75,7 +75,7 @@ wires:
 
 The 5 V comes from V+ of the Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on.
 It is the box at the top of Fig. 2: connect V+ to the top + rail and GND to the top − rail.
-The total current is about 2.5 mA, within the limits of the breadboard and of the AD3 supply (up to about 50 mA per rail).
+The total current is about 2.5 mA, within the limits of the breadboard and of the AD3 supply (the book's guide on USB power is 1 W for both rails, 200 mA at 5 V).
 
 The top ends of `R2` and `R3` in Fig. 2 are both in column 10 (upper block), so they connect to the bottom end of
 `R1` without a jumper wire. Their bottom ends are also joined in column 15, so one wire from there to the GND

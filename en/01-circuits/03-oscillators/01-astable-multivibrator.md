@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 1b841603d8c824870e4edcd1087f5fdea3c3f4d8
+ja: d6e436753a3e3c3dfe5824f91fca5da88e91e6fa
 ---
 
 # 3-1 Astable Multivibrator, LEDs Blinking Alternately
@@ -125,7 +125,7 @@ as a mirror image. The upper half of the breadboard (rows a to e) corresponds to
 to the transistors.
 
 - Power comes from the Supplies tool of the AD3 (set V+ to 5 V). V+ goes to the top + rail and GND to the top − rail. The circuit draws only
-  about 8.5 mA, one LED's worth, so it stays within the 50 mA of V+ (250 mW on USB power). To each resistor's supply-side pin,
+  about 8.5 mA, one LED's worth, so it stays within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V). To each resistor's supply-side pin,
   run one red wire straight down from the + rail (columns 2, 12, 18, 28). The emitters go to the bottom − rail with black wires (columns 6 and 24),
   and the top and bottom − rails are joined by the black wire in column 29 at the right end
 - **The 2SC1815, viewed from the flat face, is E, C, B from the left.** Q1 has the flat face toward you (the row j side), with

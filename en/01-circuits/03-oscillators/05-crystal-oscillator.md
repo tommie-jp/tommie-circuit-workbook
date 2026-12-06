@@ -6,7 +6,7 @@ title: Crystal oscillation — CMOS inverter plus crystal
 tier: 50
 source: 自作
 board: BB
-ja: 0d281df29626666122f43dfe40cd54fc03ab083e
+ja: 1796c7302fd01d0d96b52eb86b412ce643a7df02
 ---
 
 # 3-5 Crystal oscillation — CMOS inverter plus crystal
@@ -133,7 +133,7 @@ The pins are short, the supply is 5 V and the current is a few mA, well within t
 What this experiment is meant to show is how the oscillator works and its waveform, not the accuracy of the frequency
 (a reading slightly off 4.000 MHz does not defeat the purpose of the experiment).
 
-- Power comes from the AD3 Supplies (set V+ to 5 V). The 74HC04 draws a few mA at 4 MHz, within the 50 mA of V+ (250 mW on USB power).
+- Power comes from the AD3 Supplies (set V+ to 5 V). The 74HC04 draws a few mA at 4 MHz, within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V).
   V+ goes to the top + rail and GND to the top − rail
 - The Scope is drawn as a separate box (AD3 Scope) below the breadboard. 1+ (gray) goes to the output of U1B (pin 4, column 11, `j11`), and 1− (black) goes to the bottom − rail (GND)
 

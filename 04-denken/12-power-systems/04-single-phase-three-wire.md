@@ -102,7 +102,7 @@ wires:
 
 | 計器 | 設定 |
 | --- | --- |
-| Supplies | V+ = 5 V、V− = −5 V。電流は V− 側で最大 10.6 mA (53 mW)、USB の 250 mW に収まる |
+| Supplies | V+ = 5 V、V− = −5 V。電流は V− 側で最大 10.6 mA (53 mW)、USB 給電の Supplies の目安 (2 レールで 1 W) に収まる |
 | Voltmeter | CH1 = Va (Ra の両端)、CH2 = Vb (Rb の両端)。どちらも DC |
 
 この題はオシロの図を付けない — 見るのは時間で変わらない直流の電圧だけで、Voltmeter (テスターの読み値) で足りる。

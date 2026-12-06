@@ -6,7 +6,7 @@ title: Voltage follower
 tier: 50
 source: 自作
 board: BB
-ja: 03d6358159a7efc926f096dd56300cae810920e9
+ja: 8948c59af116fcda966e29f33ce7afff4d177bf9
 ---
 
 # 4-1 Voltage follower
@@ -61,7 +61,7 @@ style:
 - VP and VN in Fig. 1 are two 5 V supplies in series. With the midpoint as GND, the top is +5 V and the bottom is −5 V,
   a dual supply. In this chapter it is made with the Supplies tool of the Analog Discovery 3 (AD3). Set V+ to +5 V and V− to −5 V,
   and VP corresponds to V+, VN to V−, and the midpoint to the GND of the AD3 (the same as 2-10). The power pins of the op amp are omitted from the figure
-- When powered by USB only, the AD3 Supplies have a rough upper limit of 250 mW per rail (50 mA at 5 V).
+- When powered by USB only, this book uses a guide of 1 W for both rails of the AD3 Supplies together (200 mA at 5 V).
   The current in this exercise is the supply current of the op amp (around 1 mA), 1.8 mA in RL and 0.07 mA in R1 and R2,
   a few mA per rail. If you build it with batteries, you can make ±5 V from two 006P (9 V) batteries with a 7805 and a 7905
 - R1 and R2 divide ±5 V to make Vin with a high impedance (R1∥R2 ≈ 32 kΩ).

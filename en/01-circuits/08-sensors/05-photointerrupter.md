@@ -6,7 +6,7 @@ title: Infrared LED and Phototransistor — Detecting Interrupted Light
 tier: 50
 source: 自作
 board: BB
-ja: 4e08dfd6e94e49d0bb00d49839cf436e84f2a215
+ja: a780d1f9517f575b5b3751673a8d8ce4c9fcb930
 ---
 
 # 8-5 Infrared LED and Phototransistor — Detecting Interrupted Light
@@ -115,7 +115,7 @@ notes:
 
 The instruments are the Supplies (power supply) of the Analog Discovery 3 and a multimeter. Set V+ of the AD3 to 5 V and turn the output ON.
 The supply current is about 17.3 mA for D1, about 8.5 mA for D2 while the light is blocked, and under 1 mA for everything else, about 26 mA in total.
-This fits within about 50 mA of one supply channel of the AD3, and within the 200 mA per hole of the breadboard.
+This fits within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V), and within the 200 mA per hole of the breadboard.
 
 This exercise has no oscilloscope figure. What you read is a DC voltage that depends on whether the light is blocked, not a waveform that changes with time.
 Multimeter readings are enough.

@@ -62,7 +62,7 @@ wires:
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/08-peltier.svg)
 
-- V1 は 5 V・2 A 以上の USB の AC アダプタ。電流が 0.9〜1.2 A 流れ、AD3 の Supplies (1 レール 50 mA) では足りない
+- V1 は 5 V・2 A 以上の USB の AC アダプタ。電流が 0.9〜1.2 A 流れ、USB 給電の AD3 の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) を超える
 - P1 が TEC1-12706 (40 mm 角)。赤い線が +、黒い線が −。+ から − へ流すと、多くの品で字の刷られた面が冷える (品によって違うので、最初の 1 回は指で触れて確かめる)
 - R1 (2.2 Ω、5 W のセメント抵抗) で電流を抑える。素子だけに 5 V を掛けると 2.5 A 流れ、アダプタの上限を超える。
   R1 は CH2 で電流を測る抵抗も兼ねる (I = CH2 / 2.2 Ω)
