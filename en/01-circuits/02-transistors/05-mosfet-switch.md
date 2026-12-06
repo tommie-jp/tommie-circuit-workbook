@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 era: 今
 board: BB
-ja: b2c9686cea9af2bb7bb069cfa426e61a98af706c
+ja: e68a0aaa31c95cb6b48e480f17f4cf3a32738e40
 ---
 
 # 2-5 MOSFET Switch (2N7000, Logic Level)
@@ -111,7 +111,7 @@ As in Fig. 2, the 5 V goes from V+ (red) of the Analog Discovery to `+t1` of the
 - **Q1 goes into row e of the upper block, rotated 180 degrees** (`e13` D, `e14` G, `e15` S).
   The 2N7000, **viewed from the flat face, is S, G, D from the left** (the order differs from the 2SC1815, so be careful), so
   after rotating it is D, G, S from the left and the wires do not overlap
-  Note: **verify on the real part. The 2007 edition of the onsemi drawing says S G D and the 2022 edition of the table says D G S, which disagree; this text follows the 2007 edition (S G D). Check the real part with a multimeter**
+  Note: **verify on the real part. The 2007 edition of the onsemi drawing says S G D and the 2022 edition of the table says D G S, which disagree; the pin names in the figures of this book follow the 2007 edition (S G D). Check the real part with a multimeter**
 - **Drain (column 13)**: an orange wire `b9`–`b13` from the LED cathode (column 9). Plug 1+ of CH1 (orange) into `a9`
 - **Gate (column 14)**: the left end of `RG` (`b14`) and `RPD`, inserted vertically to the − rail (`a14`), are in the same column.
   Plug 2+ of CH2 (blue) into `a16` and carry it over to the gate column with the blue wire `d16`–`d14`

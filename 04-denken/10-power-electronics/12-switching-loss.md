@@ -95,7 +95,7 @@ wires:
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/12-switching-loss.svg)
 
 - Q1 は平らな面を手前にして左から S・G・D (5・6・7 列)。S は a5 から青レールへ
-  ※ **実物で確かめる: onsemi の 2007 年版の図は S G D、2022 年版の表は D G S で食い違い、表は 2007 年版 (S G D) に従う。実物はテスタで確かめる**
+  ※ **実物で確かめる: onsemi の 2007 年版の図は S G D、2022 年版の表は D G S で食い違う。この教科書の図のピンの名前は 2007 年版 (S G D) に従う。実物はテスタで確かめる**
 - Rg (b1〜b6) は W1 (a1) からゲート (6 列) へ。RL (b7〜b15) はドレイン (7 列) から 15 列、a15 から赤レールへ
 - AD の 2+ はゲート (a6)、1+ はドレイン (a7)。1−・2−・GND は青レール。V+ は赤レール (12 列)
 

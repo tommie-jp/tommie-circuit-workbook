@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: e011317843fbc1a3345af01f55ba3ce8e07f1494
+ja: 8abea17432125a7b8314bfffe13ec14272e7fd5d
 ---
 
 # 7-2 PWM control of a DC motor (MOSFET)
@@ -141,7 +141,7 @@ notes:
   2SC1815). Here it is inserted with the flat side facing the back (the a-row side), so it reads D, G, S from the
   left and goes into columns 8, 9 and 10 of row h. Connect the source (S, column 10) to the lower − rail
   Note: **check on the real part. The 2007 onsemi figure shows S G D, while the 2022 table shows D G S, and they
-  disagree; the table follows the 2007 version (S G D). Check the real part with a multimeter**
+  disagree; the pin names in the figures of this book follow the 2007 version (S G D). Check the real part with a multimeter**
 - Connect the GND of the PWM signal to the − rail
 - Use a separate 5 V supply (a 5 V AC adapter or a bench power supply). The running current is tens of mA, and with
   the shaft stopped it is about 0.16 A (the calculation above), which exceeds the 50 mA per rail of Supplies on the
