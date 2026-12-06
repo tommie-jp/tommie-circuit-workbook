@@ -1,0 +1,344 @@
+---
+book: fpga
+chapter: 15
+id: 15-9
+title: 20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える
+tier: 200
+source: 自作
+board: —
+device: FPGA
+---
+
+# 15-9 20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える
+
+> [!WARNING]
+> **この題は実機で組んでいない。** Verilog は Verilator の lint を通し、PC のシミュレーションで数えた値を UART の字に戻して読み、
+> Yosys・nextpnr・gowin_pack で Tang Nano 20K 向けの合成・配置配線・ビットストリーム作りまで通した。
+> 書き込みと、MS5351 の設定・PC の端末での読み取りはしていない。「見るべき値」は計算値とシミュレーションの値。
+
+Tang Nano 20K には、27 MHz の水晶のほかに、**周波数を PC から変えられるクロック**が 3 本ある。
+作っているのはクロック生成 IC の MS5351 で、設定はボードの書き込みの石 (BL616) の端末から打つ。**FPGA を書き直さずに、回路へ入るクロックを変えられる。**
+
+この題では、MS5351 の出力の 1 本 (CLK1、FPGA の 11 番ピン) を FPGA の中の**周波数カウンタ**で数え、
+ボードの USB シリアル (8-26) で PC へ送る。基準は 27 MHz の水晶。
+
+新しい原理は 2 つ。
+
+1. **無関係な 2 つのクロックの間で、数を受け渡す方法。** 数える側は MS5351 のクロックで動き、1 秒を計る側は水晶で動く。
+   またぐ信号を 1 ビットに絞り、多ビットの数は止まってから読む (9-7・9-8 の続き)
+2. **±1 カウントの誤差。** 1 秒の窓の端と、数える波の端は揃っていない。数は 1 だけ動く
+
+実体配線図・Analog Discovery 3・計器の画面の図は入れない (ボードの上の配線だけで動き、読むのは PC の端末に出る数。
+Tang Nano 20K はこの本の図の部品にまだ無い)。
+
+## MS5351 を設定する
+
+Sipeed の wiki (Tang Nano 20K の Unbox の頁) の手順。**どれも実行していない。**
+
+1. PC の端末でボードのシリアルポートを開く (115 200 bps。8-26)
+2. `Ctrl+x`、`Ctrl+c` と打ち、Enter を押す。BL616 の端末に入る
+3. 次の命令を打つ
+
+| 命令 | すること |
+| --- | --- |
+| `pll_clk O1=50M` | CLK1 に 50 MHz を出す |
+| `pll_clk` | 今の設定を見る (`[EN]` は出ている、`[DIS]` は止めてある) |
+| `pll_clk O1` | CLK1 を止める |
+| `pll_clk -s` | 設定を保存する (`pll_clk O2=100M -s` のように、設定と一緒にも書ける) |
+| `choose uart` | BL616 の端末から、FPGA の UART とつながる状態へ戻る |
+
+| MS5351 の出力 | 命令の名前 | FPGA のピン |
+| --- | --- | --- |
+| CLK0 | `O0` | 10 番 |
+| CLK1 | `O1` | 11 番 |
+| CLK2 | `O2` | 13 番 |
+
+- CLK1 と `O1` の組は、wiki が「CLK1 に 50 M を出す」として `pll_clk O1=50M` を挙げているので確か。`O0` が CLK0 に当たることは wiki に書かれていない (番号からの見込み)
+- **MS5351 が出せる周波数の範囲と刻みは確かめていない。** wiki の例は 50 MHz と 100 MHz
+- 買ったときのボードには、Sipeed の書いた回路 (LiteX の端末) が入っている。MS5351 の買ったときの設定は確かめていない
+
+## 2 つのクロックをまたぐ
+
+```plantuml
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam rectangle {
+  RoundCorner 6
+}
+title 図1 またぐのは 1 ビットの反転が 2 本。数 (32 ビット) は止まってから読む
+
+rectangle "基準の側 (clk、27 MHz の水晶)" as REF #E8F0FE {
+  rectangle "ゲート\n27 000 000 クロックごとに\ngate_tgl を反転" as GATE
+  rectangle "受け取り\ndone_tgl の変わり目で\nxlatch を value に写す" as CAP
+  rectangle "10 進にして\nUART で送る" as DEC
+}
+rectangle "測る側 (clk_x、MS5351 の CLK1)" as X #FFF8E1 {
+  rectangle "2 段で受ける\n変わり目 = ゲートの境目" as SYNC
+  rectangle "xcnt で立ち上がりを数える\n境目で xlatch に控え、\ndone_tgl を反転" as CNT
+}
+
+GATE -right-> SYNC : gate_tgl (1 ビット)
+SYNC -down-> CNT : 境目
+GATE -[hidden]down-> CAP
+CNT -left-> CAP : done_tgl (1 ビット)
+CNT -left-> CAP : xlatch (32 ビット。\n次の境目まで動かない)
+CAP -down-> DEC : value・valid
+@enduml
+```
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/09-ms5351-clock.svg)
+
+- **基準の側**は、27 000 000 クロック (1 秒) ごとに `gate_tgl` を反転する。パルスではなく反転にするのは、測る側のクロックが遅くても見落とさないため (9-7)
+- **測る側**は、`gate_tgl` をフリップフロップ 2 段で受け (9-2)、値が変わったクロックを**ゲートの境目**とする。境目で、それまでの数 `xcnt` を `xlatch` に控え、`xcnt` を 1 に戻す。同時に `done_tgl` を反転して、控えたことを基準の側へ知らせる
+- **基準の側**は、`done_tgl` を 2 段で受け、変わり目で `xlatch` を `value` に写す。`xlatch` が次に変わるのは 1 秒後の境目なので、
+  読むときには 32 本とも止まっている。**多ビットの数を、動いている最中に別のクロックで読まない**のが要点 (読むと、ビットごとに新旧が混ざる。9-8)
+- 境目は測る側のクロックで決まる。2 段で受ける遅れ (測る側の 2〜3 クロック) は、窓の始まりと終わりの両方に同じだけ掛かるので、窓の長さには残らない
+
+### ±1 カウントの誤差
+
+窓の長さは 1 秒でも、窓の端が測る波のどこに来るかは決まっていない。窓に入る立ち上がりの数は、
+周波数が f [Hz] なら f を切り捨てた数か、それより 1 多い数になる。**1 秒のゲートなら、読みは ±1 Hz 動く。**
+
+- 50 MHz を測るとき、±1 Hz は ±0.02 ppm。水晶のずれ (ふつう数十 ppm。このボードの値は確かめていない) よりずっと小さい
+- 1 kHz を測るとき、±1 Hz は ±0.1 %。低い周波数は、この数え方では粗くなる。周期のほうを基準のクロックで数える (01-circuits 0-9)
+- 読みを何回か平均すると、端数が見える。シミュレーションでは 12 345 679 Hz 相当の波で、24 691 と 24 692 が 25 回と 13 回出た (平均 24 691.34、真の値 24 691.36)
+- **読みが正しいのは、基準の 27 MHz が正しい分だけ。** 水晶が +20 ppm ずれていれば、窓が 20 ppm 短くなり、読みは 20 ppm 小さく出る
+
+## Verilog
+
+### fcount.v — ゲートと数える所
+
+```verilog
+// 周波数カウンタ。基準のクロック clk で GATE クロックぶんの窓 (ゲート) を作り、その間に測る側のクロック clk_x が
+// 何回立ち上がったかを数える。2 つのクロックは無関係なので、またぐ信号は 1 ビットの「反転」だけにして 2 段で受ける (9-7)。
+// 数えた値 (多ビット) は、変わってから十分あとで読む (9-8 のグレイコードを使わずに済む形)
+module fcount #(
+    parameter GATE = 27_000_000        // ゲートのクロック数 (27 MHz で 1 秒。数えた値がそのまま Hz)
+) (
+    input             clk,             // 基準。ボードの 27 MHz
+    input             rst,
+    input             clk_x,           // 測る側
+    output reg [31:0] value,           // 直前のゲートで数えた数
+    output reg        valid            // value を更新したクロックだけ 1 (ゲートごとに 1 回)
+);
+    localparam integer W = $clog2(GATE);
+
+    // --- 基準の側: GATE クロックごとに gate_tgl を反転する ---
+    reg [W-1:0] gcnt;
+    reg         gate_tgl;
+    wire        tick = (gcnt == GATE[W-1:0] - 1'b1);
+    always @(posedge clk)
+        if (rst) begin
+            gcnt <= {W{1'b0}}; gate_tgl <= 1'b0;
+        end else if (tick) begin
+            gcnt <= {W{1'b0}}; gate_tgl <= ~gate_tgl;
+        end else
+            gcnt <= gcnt + 1'b1;
+
+    // --- 測る側: gate_tgl を 2 段で受け、変わり目で数を控えて数え直す ---
+    reg [2:0]  gx;                     // gx[1] が 2 段めの出力、gx[2] は 1 クロック前の値
+    reg [31:0] xcnt, xlatch;
+    reg        done_tgl;
+    initial begin gx = 3'b000; xcnt = 32'd0; xlatch = 32'd0; done_tgl = 1'b0; end
+    always @(posedge clk_x) begin
+        gx <= {gx[1:0], gate_tgl};
+        if (gx[2] != gx[1]) begin      // ゲートの境目
+            xlatch   <= xcnt;
+            xcnt     <= 32'd1;         // 境目のクロックを次のゲートの 1 回めに数える
+            done_tgl <= ~done_tgl;
+        end else
+            xcnt <= xcnt + 32'd1;
+    end
+
+    // --- 基準の側へ戻す: done_tgl を 2 段で受ける。xlatch は次の境目 (1 ゲート後) まで動かない ---
+    reg [2:0] dx;
+    reg       fresh;                   // このゲートの間に測る側から答えが来た
+    always @(posedge clk)
+        if (rst) begin
+            dx <= 3'b000; fresh <= 1'b0; value <= 32'd0; valid <= 1'b0;
+        end else begin
+            dx    <= {dx[1:0], done_tgl};
+            valid <= 1'b0;
+            if (dx[2] != dx[1]) begin
+                value <= xlatch;
+                fresh <= 1'b1;
+            end
+            // ゲートの真ん中で報告する。答えが来ていなければ clk_x は止まっているので 0 にする
+            if (gcnt == GATE[W-1:0] / 2) begin
+                if (!fresh) value <= 32'd0;
+                valid <= 1'b1;
+                fresh <= 1'b0;
+            end
+        end
+endmodule
+```
+
+- 測る側にはリセットを入れていない。`clk_x` が止まっていると、同期のリセットは効かないからである。初期値は `initial` で与える (2-18。Gowin の FPGA では書き込んだ直後の値になる)
+- `clk_x` が止まっていると `done_tgl` が来ない。そこでゲートの真ん中で `fresh` を見て、来ていなければ 0 を報告する
+- 書き込んだ直後の 1・2 行めは、窓が 1 秒に満たない数なので捨てる
+
+### dec_tx.v — 10 進にして送る
+
+32 ビットの数を 10 桁の 10 進にして、`0050000000` と改行を送る。変換は「各桁が 5 以上なら 3 を足し、全体を 1 ビット左へ送る」を 32 回くり返す方法で、
+割り算を使わない。送信は 7-1 の `uart_tx` (27 MHz・115 200 bps。8-26)。全文は `sim/09-ms5351-clock-dec.v` にある。
+
+```verilog
+    // 各桁が 5 以上なら 3 を足す (左へ送ると 10 以上になる桁を、先に繰り上がる形にしておく)
+    function [39:0] add3(input [39:0] d);
+        integer k;
+        begin
+            add3 = d;
+            for (k = 0; k < 10; k = k + 1)
+                if (d[4*k +: 4] >= 4'd5) add3[4*k +: 4] = d[4*k +: 4] + 4'd3;
+        end
+    endfunction
+```
+
+5 を 2 倍すると 10 で、4 ビットの桁からあふれずに 1010 になってしまう。先に 3 を足して 8 にしておくと、左へ送ったとき 1 0000 になり、上の桁へ 1 が繰り上がって下の桁が 0 になる。
+
+### top.v — Tang Nano 20K に載せる最上位
+
+```verilog
+// Tang Nano 20K の最上位。MS5351 の出力 CLK1 (11 番ピン) の周波数を、27 MHz の水晶を基準に 1 秒ごとに数え、
+// ボードの USB シリアルへ 10 進 10 桁で送る
+module top #(
+    parameter GATE = 27_000_000
+) (
+    input  clk,                        // 4 番ピン。ボードの 27 MHz (基準)
+    input  rst,                        // 88 番ピン。ボタン S1 (押すと 1)
+    input  clk_x,                      // 11 番ピン。MS5351 の CLK1 (測る側)
+    output txd,                        // 69 番ピン。FPGA → PC (ボードの USB シリアル)
+    output led_n                       // 15 番ピン。ボードの LED (0 で点く)。報告のたびに反転
+);
+    wire [31:0] value;
+    wire        valid, busy;
+    reg         led;
+
+    fcount #(.GATE(GATE)) u_cnt (.clk(clk), .rst(rst), .clk_x(clk_x), .value(value), .valid(valid));
+    dec_tx u_dec (.clk(clk), .rst(rst), .value(value), .start(valid), .txd(txd), .busy(busy));
+
+    always @(posedge clk)
+        if (rst)        led <= 1'b0;
+        else if (valid) led <= ~led;
+    assign led_n = ~led;
+
+    wire unused = busy;
+endmodule
+```
+
+制約ファイル `top.cst`。CLK0 か CLK2 を測るときは、`clk_x` の 11 を 10 か 13 に書き換える。
+
+```text
+IO_LOC "clk" 4;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "clk_x" 11;
+IO_PORT "clk_x" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "txd" 69;
+IO_PORT "txd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "led_n" 15;
+IO_PORT "led_n" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+## 動かす (シミュレーション)
+
+テストベンチ (`sim/09-ms5351-clock-tb.v`) は、ゲートを 54 000 クロック (2 ms) に縮めて、`txd` を 115 200 bps で読んで行に戻す。
+数は 2 ms の間の立ち上がりの数なので、周波数 [Hz] は数 × 500。測る側のクロックは周期 `XPER_PS` (ps) で与える。
+
+```bash
+iverilog -g2012 -P tb_fcount.XPER_PS=20000 -s tb_fcount -o tb \
+    09-ms5351-clock-tb.v 09-ms5351-clock-top.v 09-ms5351-clock-fcount.v 09-ms5351-clock-dec.v 01-uart-tx.v
+vvp tb
+```
+
+```text
+1 行め: 0000000000 (2.038 ms、LED = 1)
+2 行め: 0000100016 (4.038 ms、LED = 0)
+3 行め: 0000100000 (6.038 ms、LED = 1)
+4 行め: 0000100000 (8.038 ms、LED = 0)
+5 行め: 0000100000 (10.038 ms、LED = 1)
+```
+
+| 測る側の周期 (周波数) | 2 ms の窓で見込む数 | 3 行めからの読み |
+| --- | --- | --- |
+| 20 ns (50 MHz) | 100 000.0 | 100 000 |
+| 10 ns (100 MHz) | 200 000.0 | 200 000 |
+| 5 ns (200 MHz) | 400 000.0 | 400 000 |
+| 3.333 ns (300.03 MHz) | 600 060.0 | 600 060 |
+| 81 ns (12.345 679 MHz) | 24 691.36 | 24 691 と 24 692 (40 行のうち 25 回と 13 回) |
+| 1 µs (マイクロ秒) (1 MHz) | 2 000.0 | 2 000 |
+| 止める | 0 | 0 |
+
+- 1 行めは答えがまだ来ていないので 0、2 行めは最初の窓が長い (書き込みの直後から数えている) ので多い。3 行めから正しい
+- 割り切れる周波数では、2 つのクロックの位相の関係が毎回同じになり、読みが動かなかった。実機の 2 つの発振器は無関係なので、最後の桁が ±1 動く
+- シミュレーションに遅れは無い。300 MHz が数えられたのは回路の理屈の上の話で、実機の上限は下の配置配線の見積りと入力のピンで決まる
+
+## 合成・配置配線
+
+```bash
+yosys -p "read_verilog top.v fcount.v dec_tx.v uart_tx.v; synth_gowin -family gw2a -top top -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
+gowin_pack -d GW2A-18C -o top.fs pnr.json
+openFPGALoader -b tangnano20k top.fs
+```
+
+書き込み (4 行目) は未実行。
+
+| 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63) |
+| --- | --- |
+| nextpnr の LUT4・ALU・DFF・IOB | 518・210・244・5 |
+| 最高の周波数の見積り (`clk`、基準の側) | 289.77 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り (`clk_x`、測る側) | 396.67 MHz |
+| `top.fs` の大きさ | 4,618,782 バイト |
+
+- 測る側で一番長い道は、32 ビットの `xcnt + 1` の桁上げ (8-15)。見積りは 396 MHz だが、**入力のピンと MS5351 がそこまで出せるかは別の話** (未確認)。数えられる上限は実機で確かめる
+- `--freq 27` は両方のクロックを 27 MHz で確かめさせるだけ。`clk_x` に 100 MHz を入れるなら、見積りが 100 MHz を超えていることを自分で読む (9-9)
+- 2 つのクロックの間の道 (`gate_tgl`・`done_tgl`・`xlatch`) は、道具が同じクロックと見なして確かめることがある。ここは 2 段で受ける作りで守っていて、報告の数は当てにしない (9-7)
+
+## 見るべき値
+
+計算値とシミュレーションの値。実機で確かめていない。PC の端末 (`python3 -m serial.tools.miniterm <ポート> 115200`) に、1 秒に 1 行出る。
+
+| 操作 | 見るべき行 | 実機 (読んで書く) |
+| --- | --- | --- |
+| `pll_clk O1=50M` のあと `choose uart` | `0050000000` の前後。最後の桁が ±1 動く | |
+| `pll_clk O1=100M` | `0100000000` の前後 | |
+| `pll_clk O1` (止める) | `0000000000` | |
+| ボードの LED (15 番) | 1 秒ごとに点いたり消えたりする (報告のしるし) | |
+| 50 MHz からのずれ | 水晶と MS5351 のずれの差が出る (例: 読みが 50 000 500 なら +10 ppm) | |
+
+- MS5351 の出力は、MS5351 につながる水晶から作られる。それが FPGA の 27 MHz の水晶と同じ物か、別の物かは**確かめていない**。
+  同じ水晶なら、ずれは打ち消し合って読みは設定の値とほぼ同じになる。別なら 2 つの水晶の差が出る
+- 設定できない周波数を打ったとき、何が出るかは確かめていない。`pll_clk` で今の設定を見てから読みと比べる
+
+## シミュレーションでの確かめ
+
+Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+`sim/09-ms5351-clock-top.v`・`-fcount.v`・`-dec.v`・`.cst`・`-tb.v` と 7-1 の `sim/01-uart-tx.v` を通した。
+
+| 項目 | 本文の数字 | 実行結果 | 判定 |
+| --- | --- | --- | --- |
+| lint (`-Wall -Wno-DECLFILENAME`、`top`) | 警告 0 件 | 0 件 | 合った |
+| 50・100・200 MHz (3 行めから) | 100 000・200 000・400 000 | 同じ | 合った |
+| 300.03 MHz・1 MHz | 600 060・2 000 | 同じ | 合った |
+| 12.345 679 MHz (40 行) | 24 691 が 25 回、24 692 が 13 回 | 同じ (ほかに 1 行めの 0 と 2 行めの 24 697) | 合った |
+| 止めたとき | 0 | 0 が続く | 合った |
+| 行の形 | 10 桁と改行 | 10 桁・CR・LF | 合った |
+| 配置配線 | LUT4 518・ALU 210・DFF 244・IOB 5、289.77 MHz と 396.67 MHz | 同じ (周波数は配置のたびに動く) | 合った |
+| 10 番・13 番ピンに替えたとき | 配置配線が通る | 通った | 合った |
+| ビットストリーム | 4,618,782 バイト | 同じ | 合った |
+
+確かめていない事: 書き込み、BL616 の端末の操作、`O0` と CLK0 の組、MS5351 の周波数の範囲と刻み・買ったときの設定・基準の水晶、
+入力のピンが受けられる上限、実機の読み。
+
+## 出典
+
+自作。`uart_tx` は 7-1 の原本。
+
+- MS5351 と `pll_clk`・`choose` の命令、CLK0〜CLK2 と 10・11・13 番ピン: Sipeed の [Tang Nano 20K の Unbox の頁](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/unbox.html)
+- ボードの仕様 (MS5351・BL616・27 MHz の水晶): Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+- UART のピン (69 番・70 番): Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の [`uart/src/top.cst`](https://github.com/sipeed/TangNano-20K-example/blob/main/uart/src/top.cst)
+- 20K の打ち方: [Apicula](https://github.com/YosysHQ/apicula) の `examples/Makefile`

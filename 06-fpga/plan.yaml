@@ -167,6 +167,8 @@
 - { id: 8-22, tier: 100, board: BB, device: FPGA, title: TD4 を FPGA で動かす — TD4.v を変えずに、分周した 5 Hz をクロックに }
 - { id: 8-23, tier: 100, board: —, device: FPGA, title: 使われないレジスタは合成で消える — TD4 の 17 ビットが 12 個になる理由 }
 - { id: 8-24, tier: 100, board: —, device: FPGA, title: ROM の初期値を $readmemh で入れる — ブロック RAM に入れるか LUT にするか }
+- { id: 8-25, tier: 100, board: —, device: FPGA, title: Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える }
+- { id: 8-26, tier: 100, board: BB, device: FPGA, title: ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で }
 - { id: 9-1, tier: 50, board: —, device: SIM, title: セットアップとホールド — クロックの前後で動かしてはいけない時間 }
 - { id: 9-2, tier: 50, board: BB, device: FPGA, title: 外から来る信号はフリップフロップ 2 段で受ける }
 - { id: 9-3, tier: 100, board: —, device: FPGA, title: 最高の動作周波数 — タイミングの報告を読む }
@@ -253,3 +255,14 @@
 - { id: 14-11, tier: 300, board: —, device: SIM, title: SETD — C のプログラムの最初の命令は無視されるトラップ }
 - { id: 14-12, tier: 300, board: —, device: WEB, title: ed と cc で Hello を作る — 1975 年の C コンパイラを通す }
 - { id: 14-13, tier: 300, board: —, device: SIM, title: CPU を試験する — 命令の試験・起動の試験・SIMH との突き合わせ }
+- { id: 15-1, tier: 200, board: —, device: FPGA, title: 20K のボードの RGB LED (WS2812) を光らせる — 7-12 の回路を 27 MHz で }
+- { id: 15-2, tier: 200, board: —, device: FPGA, title: 9K の PSRAM を読み書きする — パッケージの中の 64 Mbit のメモリ }
+- { id: 15-3, tier: 200, board: —, device: FPGA, title: 20K の SDRAM を読み書きする — 初期化・リフレッシュ・CAS レイテンシ }
+- { id: 15-4, tier: 200, board: —, device: FPGA, title: フレームバッファ — 160 × 120 の絵をブロック RAM に置いて HDMI に出す }
+- { id: 15-5, tier: 200, board: —, device: FPGA, title: 40 ピンの RGB 液晶に出す — 480 × 272 を 9 MHz のドットクロックで }
+- { id: 15-6, tier: 200, board: —, device: FPGA, title: SPI フラッシュからデータを読む — 書き込みに使うフラッシュを回路から読む }
+- { id: 15-7, tier: 200, board: —, device: FPGA, title: TF カードを SPI モードで読む — 初期化と 1 ブロック 512 バイト }
+- { id: 15-8, tier: 200, board: —, device: FPGA, title: 規模の差を数で見る — 同じ設計を 9K と 20K に合成して比べる }
+- { id: 15-9, tier: 200, board: —, device: FPGA, title: 20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える }
+- { id: 15-10, tier: 200, board: —, device: FPGA, title: 20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る }
+- { id: 15-11, tier: 300, board: —, device: FPGA, title: RISC-V を 20K に載せ、SDRAM を主記憶にする }

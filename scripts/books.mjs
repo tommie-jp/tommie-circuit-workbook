@@ -153,6 +153,7 @@ export const BOOKS = [
       [12, 'projects', '作品'],
       [13, 'linux', 'Linux を起こす — RISC-V の RTL を PC とブラウザで回す'],
       [14, 'unix-v6', 'UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す'],
+      [15, 'tang-nano', 'Tang Nano のボードの部品を使う — 9K の PSRAM・20K の SDRAM・液晶・TF カード'],
     ],
   },
 ].map((book) => ({
