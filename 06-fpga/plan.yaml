@@ -266,3 +266,10 @@
 - { id: 15-9, tier: 200, board: —, device: FPGA, title: 20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える }
 - { id: 15-10, tier: 200, board: —, device: FPGA, title: 20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る }
 - { id: 15-11, tier: 300, board: —, device: FPGA, title: RISC-V を 20K に載せ、SDRAM を主記憶にする }
+- { id: 16-1, tier: 300, board: PF, device: FPGA, title: 60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の基板の Pico 2 を Tang Nano 9K に替える }
+- { id: 16-2, tier: 300, board: PF, device: FPGA, title: フレームを 1 個送る — マンチェスターと CRC-32 を回路で作り、FCS をシミュレーションで確かめる }
+- { id: 16-3, tier: 300, board: PF, device: FPGA, title: 受信 — 60 MHz で 6 倍に標本化してマンチェスターを復号し、送信を戻す試験で確かめる }
+- { id: 16-4, tier: 300, board: PF, device: FPGA, title: フレームを読み下す — 宛先の MAC と CRC を回路で調べ、ヘッダを USB シリアルに出す }
+- { id: 16-5, tier: 300, board: PF, device: FPGA, title: ARP と ping に答える — 状態機械だけで IP アドレスを持たせる }
+- { id: 16-6, tier: 300, board: PF, device: FPGA, title: UDP エコー — 受けたデータグラムをそのまま送り返す }
+- { id: 16-7, tier: 300, board: PF, device: FPGA, title: FLP バーストで全二重を名乗る — オートネゴシエーションの Ack まで }
