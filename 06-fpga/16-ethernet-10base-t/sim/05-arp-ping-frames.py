@@ -19,6 +19,7 @@ OTHER_IP = bytes((192, 168, 1, 1))
 PING_DATA = b"abcdefghijklmnopqrstuvwabcdefghi"      # 32 バイト
 UDP_DATA = b"hello from PC to FPGA 16-6\n"
 UDP_PORT = 1234
+UDP_BIG = bytes(range(256)) * 5 + bytes(range(192))    # 1,472 バイト。1 フレームに入る最大の UDP のデータ
 CLOCKS_PER_SYMBOL = 3
 
 
@@ -65,12 +66,15 @@ FRAMES = {
     "other": ethernet(b"\xff" * 6, PC_MAC, 0x0806, arp(1, PC_MAC, PC_IP, bytes(6), OTHER_IP)),
     "ping": ethernet(MY_MAC, PC_MAC, 0x0800, ipv4(1, PC_IP, MY_IP, icmp_echo(8, PING_DATA))),
     "udp": ethernet(MY_MAC, PC_MAC, 0x0800, ipv4(17, PC_IP, MY_IP, udp(PC_IP, MY_IP, 40000, UDP_PORT, UDP_DATA))),
+    "udp9999": ethernet(MY_MAC, PC_MAC, 0x0800, ipv4(17, PC_IP, MY_IP, udp(PC_IP, MY_IP, 40000, 9999, UDP_DATA))),
+    "udpbig": ethernet(MY_MAC, PC_MAC, 0x0800, ipv4(17, PC_IP, MY_IP, udp(PC_IP, MY_IP, 40000, UDP_PORT, UDP_BIG))),
 }
 REPLIES = {
     # 回路が返すはずの物 (一から組み立てる)
     "arp": ethernet(PC_MAC, MY_MAC, 0x0806, arp(2, MY_MAC, MY_IP, PC_MAC, PC_IP)),
     "ping": ethernet(PC_MAC, MY_MAC, 0x0800, ipv4(1, MY_IP, PC_IP, icmp_echo(0, PING_DATA))),
     "udp": ethernet(PC_MAC, MY_MAC, 0x0800, ipv4(17, MY_IP, PC_IP, udp(MY_IP, PC_IP, UDP_PORT, 40000, UDP_DATA))),
+    "udpbig": ethernet(PC_MAC, MY_MAC, 0x0800, ipv4(17, MY_IP, PC_IP, udp(MY_IP, PC_IP, UDP_PORT, 40000, UDP_BIG))),
 }
 
 
@@ -111,7 +115,7 @@ def check(path: str, expected: list[str]) -> None:
             rows.append(("IP ヘッダの検査和 (足し直すと 0)", checksum(body[14:34]), 0))
         if name == "ping":
             rows.append(("ICMP の検査和 (足し直すと 0)", checksum(body[34:]), 0))
-        if name == "udp":
+        if name.startswith("udp"):
             pseudo = body[26:34] + struct.pack(">BBH", 0, 17, len(body) - 34)
             rows.append(("UDP の検査和 (疑似ヘッダと足し直すと 0)", checksum(pseudo + body[34:]), 0))
         print(f"--- {name} の返事")
