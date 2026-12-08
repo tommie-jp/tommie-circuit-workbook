@@ -154,7 +154,7 @@ export const BOOKS = [
       [13, 'linux', 'Linux を起こす — RISC-V の RTL を PC とブラウザで回す'],
       [14, 'unix-v6', 'UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す'],
       [15, 'tang-nano', 'Tang Nano のボードの部品を使う — 9K の PSRAM・20K の SDRAM・液晶・TF カード'],
-      [16, 'ethernet-10base-t', '10BASE-T を FPGA で — 番外 第 5 章の基板に Tang Nano をつなぎ、UDP まで回路で'],
+      [16, 'ethernet-10base-t', '10BASE-T を FPGA で — 番外 第 5 章の回路を Tang Nano 9K に移し、UDP まで回路で'],
     ],
   },
 ].map((book) => ({

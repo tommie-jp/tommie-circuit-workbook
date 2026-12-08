@@ -1,0 +1,442 @@
+---
+book: fpga
+chapter: 16
+id: 16-1
+title: 60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の回路の Pico 2 を Tang Nano 9K に替える
+tier: 300
+source: 回路は番外 5-2 (kingyoPiyo の Pico-10BASE-T の方式) と同じ。Verilog は自作
+board: PF
+device: FPGA
+---
+
+# 16-1 60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の回路の Pico 2 を Tang Nano 9K に替える
+
+> [!WARNING]
+> **この題は実機で組んでいない。** PLL の設定値は `gowin_pll` で求め、リンクパルスの回路は Verilator で動かし、
+> 合成・配置配線・ビットストリーム作りまで手元の PC で通した。書き込みと、ルータがリンクするかの確かめ、AD3 での測定は実行していない。
+> 「見るべき値」は計算値と道具の値で、測った値ではない。
+
+番外の工作の第 5 章 ([5-2](../../05-etc/05-ethernet-10base-t/02-tx-link-pulse.md)) は、Raspberry Pi Pico 2 の PIO と抵抗 2 本で 10BASE-T を送った。
+この章は同じ回路の Pico 2 を Tang Nano 9K に替え、PIO がしていた仕事を Verilog で書く。
+ブレッドボードでなくユニバーサル基板に組むのは 5-2 と同じ理由で、線の上の信号が 10 MHz になるため (ブレッドボードの範囲は 3 MHz まで)。
+電源は Tang Nano 9K の USB-C (5 V) から取り、回路は 3.3 V で動く。
+
+## ねらい
+
+最初の題では**フレームを送らない**。何も送っていない間に出し続ける**リンクパルス** (NLP。幅 100 ns、16 ms ごと) だけを出し、
+ルータの LAN ポートの LED を点ける。LED が点けば、クロック・ピン・抵抗・RJ45 の配線が合っている。フレームは 16-2 で足す。
+
+新しい事は 2 つ。
+
+1. **60 MHz を PLL で作る。** 10BASE-T はマンチェスター符号で、1 ビット (100 ns) を 2 つのシンボル (50 ns ずつ) で送る。
+   要るのは 20 MHz の刻みだが、ボードの 27 MHz からは 20 MHz が作れない (下の表)
+2. **リンクパルスをカウンタで作る。** 60 MHz を 3 つに割って 20 MHz の刻み (`sym_en`) にし、シンボルを 320,000 個数えるごとに 2 シンボルだけ H にする
+
+ルータの側は、リンクパルスだけを出す相手を 10BASE-T の半二重の機器とみなしてリンクする (並列検出。5-1)。
+
+## 60 MHz を選ぶわけ
+
+PLL の出力は CLKOUT = 27 MHz × (`FBDIV_SEL` + 1) ÷ (`IDIV_SEL` + 1) で決まり (8-10)、位相を比べる周波数 (PFD = 27 MHz ÷ (`IDIV_SEL` + 1)) は
+3 MHz 以上でなければならない。27 と 20 は共通の約数を持たないので、20 MHz の整数倍にするには 27 MHz を 9 で割った 3 MHz から作るしかない。
+`gowin_pll` に 20 MHz の整数倍を頼んだ結果が次の表。
+
+| 頼んだ周波数 | 作れた周波数 | `IDIV_SEL` | `FBDIV_SEL` | `ODIV_SEL` | PFD | VCO |
+| --- | --- | --- | --- | --- | --- | --- |
+| 20 MHz | **20.25 MHz** | 3 | 2 | 32 | 6.75 MHz | 648 MHz |
+| 40 MHz | **40.5 MHz** | 1 | 2 | 16 | 13.5 MHz | 648 MHz |
+| 60 MHz | 60.000 MHz | 8 | 19 | 8 | 3.0 MHz | 480 MHz |
+| 80 MHz | **81 MHz** | 0 | 2 | 8 | 27 MHz | 648 MHz |
+| 100 MHz | **100.286 MHz** | 6 | 25 | 4 | 3.857 MHz | 401.14 MHz |
+| 120 MHz | 120.000 MHz | 8 | 39 | 4 | 3.0 MHz | 480 MHz |
+
+- **ずれずに作れるのは 60 MHz と 120 MHz だけ。** 20.25 MHz は 1.25 % (12,500 ppm) 速い。受ける側の PHY は基準のクロックに ±50 ppm を求める品があり
+  (出典の DP83848C)、桁が 2 つ違う
+- 60 MHz を選んだ。3 つに割れば送信の 20 MHz になり、16-3 の受信では 1 シンボルを 3 回、1 ビットを 6 回見るクロックになる。
+  120 MHz より遅いので、配置配線の余裕も大きい
+- **PFD の 3.0 MHz は下限ちょうど**で、余裕が無い (GW1NR-9 のデータシート DS117 の表は 3〜400 MHz)。LED (下の `led_lock_n`) が点かなければ、ここを疑う
+- Tang Nano 20K (GW2AR-18) でも同じ 60 MHz が作れる。VCO の下限が 500 MHz なので、`gowin_pll` は `ODIV_SEL` を 16 (VCO 960 MHz) にした。この題は 9K で通す
+
+## 回路図
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図1 Tang Nano 9K の 2 本のピンと抵抗 2 本でリンクパルスを送る
+parts:
+  U1: tang-nano-9k 3,6 mirror
+  R2: resistor 6.5,4.5 8.5,4.5 47
+  R1: resistor 6.5,5.75 8.5,5.75 47
+  J1:
+    type: device
+    at: 11.5,4.75
+    label: RJ45 (105404)
+    pins: [P1, P2, P3, P6]
+  LA:
+    type: device
+    at: 7.5,1.75
+    label: AD3 Logic
+    pins: [DIO2, DIO1, DIO0, GND]
+  SC:
+    type: device
+    at: 12,7.25
+    label: AD3 Scope
+    pins: [1+, 1-]
+  G1: ground 1.5,9.5
+  G2: ground 6,3
+wires:
+  - U1.IO26 -| 4.75,4.5
+  - 4.75,4.5 -- 6.5,4.5
+  - U1.IO27 -| 5.5,4.75
+  - 5.5,4.75 -- 5.5,5.75 -- 6.5,5.75
+  - J1.P1 -| 10.25,4.5
+  - 10.25,4.5 -- 8.5,4.5
+  - 8.5,5.75 -- 9.75,5.75
+  - J1.P2 -| 9.75,5.75
+  - U1.IO25 -| 4.25,4.25
+  - LA.DIO2 -| 4.25,4.25
+  - LA.DIO1 -| 4.75,4.5
+  - LA.DIO0 -| 5.5,4.75
+  - LA.GND -| 6,3
+  - U1.GND -| 1.5,9.5
+  - SC.1+ -| 10.25,4.5
+  - SC.1- -| 9,5.75
+notes:
+  - text 4.5,7.5 small left: IO26 が tx_p (TX+)、IO27 が tx_m (TX-)、IO25 が beat
+  - text 4.5,8 small left: 差動の振幅は 3.3 V の 100 / 194 で 1.70 V (内部抵抗 0 の計算)
+```
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/circuit/01-link-pulse.svg)
+
+| 部品 | 値 | 備考 |
+| --- | --- | --- |
+| U1 | Tang Nano 9K | IO26 = TX+ (`tx_p`)、IO27 = TX− (`tx_m`)、IO25 = `beat`。3 本とも 3.3 V のピン (1.8 V の IO79〜IO86 ではない。8-5) |
+| R1・R2 | 47 Ω (オーム) | 直列抵抗。5-2 と同じ値で、線路 (100 Ω) との分圧で振幅を決める |
+| J1 | 秋月 LAN コネクターDIP化キット ([105404](https://akizukidenshi.com/catalog/g/g105404/)) | ヘッダのピン 1 = TX+、2 = TX−。3・6 (受信) は 16-3 で使う。仕様と導通の確かめ方は 5-1 |
+| 電源 | USB-C 5 V → Tang Nano 9K の 3.3 V | 回路は FPGA のピンの 3.3 V で動くので、別の電源は要らない |
+
+- TX+ と TX− のピンは `DRIVE=24` (24 mA) にする。5-2 の計算では H のピンが 3.3 V ÷ 194 Ω = 17 mA を流すので、8 mA や 16 mA の設定では足りない
+- 線路の差動の振幅は、ピンの内部抵抗を 0 とすれば 3.3 V × 100 ÷ 194 = **1.70 V** (5-2 の LTspice と同じ)。
+  24 mA の設定の出力の抵抗を 16.7 Ω 以下と見ると (8-17 の見積り)、下の端は 3.3 V × 100 ÷ (194 + 33.4) = **1.45 V**。
+  規格の送信の振幅 (2.2〜2.8 V) より低いが、受ける側は 585 mV 以上あれば受ける (出典の UNH-IOL の試験仕様)
+- アイドルのときは 2 本とも L で、差動は 0 V。リンクパルスは TX+ だけを 100 ns の間 H にする
+- **PoE (電源を重畳するスイッチ) にはつながない。** パルストランスが無いので、48 V が FPGA のピンに入る。
+  相手は 5-1 で使った「使わなくなったルータ」にし、家の LAN にはつながない (トランスを足すのは番外 5-6)
+
+## 実体配線図
+
+```perf
+# ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
+title: 図2 Tang Nano 9K と送信回路のユニバーサル基板 (9×7 cm 横置き、部品面)
+board:
+  size: 9x7cm
+  silk: board
+  h: 1.6mm
+  material: FR-4
+  slots: on
+style:
+  check: off
+parts:
+  U1: tang-nano-9k z2 r180
+  J1: sip8 h24 r90 105404 blue
+  R2: resistor l24 o24 47
+  R1: resistor l23 o23 47
+wires:
+  - h24 -- l24 white
+  - o24 -- u24 white
+  - u24 -- u11 white
+  - h23 -- l23 green
+  - o23 -- t23 green
+  - t23 -- t11 green
+notes:
+  - mark p24 orange
+  - mark p23 blue
+  - text l-1 black: 橙の丸 (P24) はオシロの 1+ (TX+)、青の丸 (P23) は 1- (TX-)
+unused: [J1.P3, J1.P4, J1.P5, J1.P6, J1.P7, J1.P8]
+```
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/perfboard/01-link-pulse.svg)
+
+- **5-2 の基板は使い回せない。** Tang Nano 9K はピンの 2 列の間が 9 ピッチで、Pico 2 (7 ピッチ) を挿していた場所には挿さらない。
+  同じ大きさの基板 (**7×9 cm を横に置いた 9×7 cm**、厚さ 1.6 mm の FR-4) を新しく起こす。
+  5×7 cm の基板は横に置いても 24 列で、Tang Nano 9K (ピン 24 本と両端の張り出しで 28 列分) が載らない
+- Tang Nano 9K は USB-C を右にして、ピンを C〜Z 列の 2 行と 11 行に挿す (フェンスの `r180`)。上の 11 行に 1〜24 番のピンが右から並び、
+  IO26 が U 列、IO27 が T 列、IO25 が V 列に来る。HDMI の口は左の縁から少し出る
+- RJ45 は 5-2 と同じ場所 (ヘッダを H 列の 24〜17 行、キットの基板とジャックは A〜H 列の 16〜25 行)。その範囲には部品も線も置かない
+- ピン 1 (H24) の白い線は 24 行を走り、R2 (L〜O 列) を通って U 列を下り、IO26 (`u11`) へ。
+  ピン 2 (H23) の緑の線は 23 行を走り、R1 (L〜O 列) を通って T 列を下り、IO27 (`t11`) へ。
+  **2 本は交差しない** (5-2 は GP16・GP17 の並びのせいで 1 か所跨いだ。FPGA はピンを選べるので、跨がない並びにした)
+- 橙と青の丸 (`p24`・`p23`) が、オシロの 1+ と 1− を当てる所 (抵抗の先 = 線路の側)。ロジアナの DIO0〜DIO2 は Tang Nano 9K の
+  IO27・IO26・IO25 のピンに直接当て、GND は 26 番のピン (D 列の 2 行)
+- 12〜22 行の I〜S 列は空けてある。16-3 の受信回路 (100 Ω の終端と 74HC14) を置く場所
+- Tang Nano 9K の使わないピンは ERC が言い続けるので `style: check: off` で検査を外した。つなぐ 2 本は check のネットリストで確かめた。
+  周波数は 10 MHz 以下、電圧は 3.3 V で、ユニバーサル基板の範囲に入る。R1・R2 から RJ45 までの 2 本は短くする
+
+## Verilog
+
+`pll60.v` は `gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 60 -m pll60 -f pll60.v` の出力のまま (中身は 8-10 の `pll108.v` と同じ形で、
+`IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 8)。新しく書くのは `nlp_tx.v` と `top_nlp.v`。
+
+```verilog
+// 60 MHz を 3 つに割って 20 MHz のシンボルの刻みを作り、16 ms ごとにリンクパルス (NLP) を出す。
+// シンボルは 2 ビット: 00 = アイドル (差動 0 V)、01 = LOW (TX- が H)、10 = HIGH (TX+ が H)。番外 5-2 と同じ決め
+module nlp_tx #(
+    parameter INTERVAL_SYM = 320000   // リンクパルスの間隔。320,000 シンボル × 50 ns = 16 ms
+) (
+    input      clk,      // PLL の 60 MHz
+    input      rst,      // 1 のあいだ止める
+    output reg tx_p,     // TX+
+    output reg tx_m,     // TX-
+    output reg beat      // リンクパルスを 32 発出すごとに反転する (LED で約 1 Hz)
+);
+    reg [1:0]  phase;    // 0, 1, 2。2 のときが 1 シンボルの終わり
+    reg [18:0] sym;      // 0 から INTERVAL_SYM - 1 まで
+    reg [4:0]  count;    // リンクパルスを数える
+
+    wire       sym_en = (phase == 2'd2);
+    wire       last   = (sym == INTERVAL_SYM - 1);
+    wire [1:0] symbol = (sym < 19'd2) ? 2'b10 : 2'b00;   // 先頭の 2 シンボル (100 ns) だけ HIGH
+
+    always @(posedge clk)
+        if (rst) begin
+            phase <= 2'd0;
+            sym   <= 19'd0;
+            count <= 5'd0;
+            beat  <= 1'b0;
+            tx_p  <= 1'b0;
+            tx_m  <= 1'b0;
+        end else begin
+            phase <= sym_en ? 2'd0 : phase + 2'd1;
+            if (sym_en) begin
+                {tx_p, tx_m} <= symbol;
+                sym <= last ? 19'd0 : sym + 19'd1;
+                if (last) begin
+                    count <= count + 5'd1;
+                    if (count == 5'd31) beat <= ~beat;
+                end
+            end
+        end
+endmodule
+```
+
+- `phase` が 60 MHz を 3 つに割り、`sym_en` が 3 クロックに 1 回だけ 1 になる。**クロックを割って別のクロックを作らず、
+  同じ 60 MHz のまま「3 回に 1 回だけ動く」ようにする** (クロックイネーブル。9 章)。16-3 の受信も同じ 60 MHz で動かせる
+- `tx_p` と `tx_m` は同じクロックのフリップフロップから出すので、2 本の変わり目がそろう。5-2 の PIO の `out pins, 2` に当たる
+- シンボルの 2 ビットの決め (`00` `01` `10`) は 5-2 と同じにした。16-2 でフレームを足すとき、`symbol` の式にマンチェスターのシンボルを足すだけで済む
+- `beat` は測るための線。リンクパルスの幅 (100 ns) と間隔 (16 ms) は 16 万倍違い、AD3 の Logic では 1 回で両方を撮れない (下の「計器の設定」)
+
+```verilog
+// 27 MHz を PLL で 60 MHz にし、リンクパルスを IO26 (TX+)・IO27 (TX-) に出す
+module top_nlp (
+    input  clk,        // 52 番ピン。ボードの 27 MHz
+    output tx_p,       // IO26。R2 (47 Ω) を通って RJ45 のピン 1
+    output tx_m,       // IO27。R1 (47 Ω) を通って RJ45 のピン 2
+    output beat,       // IO25。リンクパルス 32 発ごとに反転する。間隔を測る線
+    output led_lock_n, // 10 番ピン。PLL が locked したら点く
+    output led_beat_n  // 11 番ピン。beat と同じ動きを LED で見る
+);
+    wire clk60;
+    wire locked;
+    reg  [1:0] rst_sync = 2'b11;   // locked を 60 MHz の FF 2 段で受けてからリセットに使う
+
+    pll60 pll (.clock_in(clk), .clock_out(clk60), .locked(locked));
+
+    always @(posedge clk60)
+        rst_sync <= {rst_sync[0], ~locked};
+
+    nlp_tx nlp (.clk(clk60), .rst(rst_sync[1]), .tx_p(tx_p), .tx_m(tx_m), .beat(beat));
+
+    assign led_lock_n = ~locked;
+    assign led_beat_n = ~beat;
+endmodule
+```
+
+制約ファイル `top.cst`。TX の 2 本だけ `DRIVE=24`。
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "tx_p" 26;
+IO_PORT "tx_p" IO_TYPE=LVCMOS33 DRIVE=24;
+IO_LOC "tx_m" 27;
+IO_PORT "tx_m" IO_TYPE=LVCMOS33 DRIVE=24;
+IO_LOC "beat" 25;
+IO_PORT "beat" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "led_lock_n" 10;
+IO_PORT "led_lock_n" PULL_MODE=UP DRIVE=8;
+IO_LOC "led_beat_n" 11;
+IO_PORT "led_beat_n" PULL_MODE=UP DRIVE=8;
+```
+
+### lint とシミュレーション
+
+```bash
+verilator --lint-only -Wall nlp_tx.v
+verilator --binary --timing --top-module tb_nlp tb.v nlp_tx.v
+./obj_dir/Vtb_nlp
+```
+
+`nlp_tx.v` は警告 0 件。PLL の中身はシミュレーションできない (8-10) ので、`nlp_tx` だけを 60 MHz に当たるクロックで動かし、
+変わり目の間のクロックを数えた (試験台は `sim/01-link-pulse-tb.v`)。
+
+```text
+立ち下がり: 幅 6 クロック
+立ち上がり: 前の立ち上がりから 960000 クロック
+立ち下がり: 幅 6 クロック
+立ち上がり: 前の立ち上がりから 960000 クロック
+立ち下がり: 幅 6 クロック
+beat の反転: 前の反転から 30720000 クロック (リンクパルス 64 発め)
+beat の反転: 前の反転から 30720000 クロック (リンクパルス 96 発め)
+TX- が H だったクロックの数: 0
+```
+
+60 MHz の 1 クロックは 16.67 ns なので、6 クロックは 100 ns、960,000 クロックは 16 ms、30,720,000 クロックは 512 ms (計算値)。
+
+## 合成・配置配線
+
+8-4 と同じ手順。配置配線のクロックの指定は PLL の出力の 60 MHz にした。4 行目の書き込みは**未実行**。
+
+```bash
+yosys -p "read_verilog top_nlp.v pll60.v nlp_tx.v; synth_gowin -top top_nlp -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 60
+gowin_pack -d GW1N-9C -o top.fs pnr.json
+openFPGALoader -b tangnano9k top.fs
+```
+
+| 見る所 | 結果 |
+| --- | --- |
+| nextpnr の使った量 | IOB 6 / 276・LUT4 82 / 8,640・ALU 46 / 6,480・DFF 30 / 6,480・**rPLL 1 / 2** |
+| `pnr.json` の rPLL の設定 | `FCLKIN` 27.0・`IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 8 |
+| 60 MHz の最高の周波数の見積り | 161.08 MHz (PASS at 60.00 MHz) |
+
+## 計器の設定
+
+計器は Analog Discovery 3。ピンの H と L は Logic (3.3 V、125 MS/s)、線路の差動の波形は Scope (BNC アダプタ基板、1 MΩ、差動入力) で見る。
+どちらも 10 MHz 以下の信号なので範囲に入る。
+
+| 項目 | 設定 |
+| --- | --- |
+| Logic (幅を見る。図3) | DIO1 = IO26 (`tx_p`)、DIO0 = IO27 (`tx_m`)、GND = Tang Nano 9K の GND。125 MS/s (8 ns)。トリガは DIO1 の立ち上がり |
+| Logic (間隔を見る。図4) | DIO2 = IO25 (`beat`)。1 kS/s。トリガは DIO2 の立ち上がり |
+| Scope ch1 (図5) | 1+ を R2 の先 (TX+)、1− を R1 の先 (TX−)。GND はつながない。500 mV/div、0 V を下から 1 目盛 |
+| Scope のトリガと時間軸 | Normal、ch1 立ち上がり 0.85 V。100 ns/div |
+
+- **幅と間隔は別々に撮る。** AD3 の Logic は 1 本 32,768 標本までなので、125 MS/s で撮れる長さは 262 µs (マイクロ秒)。
+  16 ms の間隔を 1 回で撮るには 1 MS/s ほどに下げることになり、そこでは幅 100 ns のパルスが標本の間に落ちる
+- そこで間隔は `beat` で測る。`beat` はリンクパルス 32 発ごとに反転するので、周期は 64 発分 = 1.024 s。測った周期を 64 で割れば間隔になる
+
+### Logic に見えるはずの画面
+
+```logic
+# ロジックアナライザの画面 (tommie-fence の logic フェンス)
+title: 図3 リンクパルス — tx_p だけが 100 ns の間 H
+device: ad3
+time: 100ns/div
+sample: 125MHz
+signals:
+  tx_p: dio1 pulse 300ns 100ns
+  tx_m: dio0 low
+cursors: [350ns, 450ns]
+trigger: tx_p rising at 300ns
+```
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/01-link-pulse-1.svg)
+
+X1 (350 ns) はパルスの中、X2 (450 ns) はパルスが終わった後に置いた。ΔX (Δ はデルタ) = 100 ns がパルスの幅と同じ長さ。
+125 MS/s では 100 ns が 12 か 13 標本で、幅は 8 ns 刻みで読める。
+
+```logic
+# ロジックアナライザの画面 (tommie-fence の logic フェンス)
+title: 図4 beat はリンクパルス 32 発ごとに反転する — 周期 1.024 s
+device: ad3
+time: 200ms/div
+start: -200ms
+sample: 1kHz
+signals:
+  beat: dio2 clock 0.9765625Hz
+cursors: [256ms, 1.28s]
+trigger: beat rising at 0s
+```
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/01-link-pulse-2.svg)
+
+カーソルは H の真ん中 (立ち上がりから 256 ms 後) に、1 周期あけて置いた。ΔX が周期 (1.024 s) で、64 で割ると 16.0 ms。
+
+### Scope に見えるはずの画面
+
+```scope
+# オシロスコープの画面 (tommie-fence の scope フェンス)
+title: 図5 線路のリンクパルス — 幅 100 ns、振幅は内部抵抗 0 の計算で 1.7 V
+time: 100ns/div
+trigger: ch1 rising 0.85V at -3div
+ch1: {wave: pulse 62.5Hz 0.85V offset 0.85V duty 0.000625%, range: 500mV/div, position: -3div}
+cursors: [0, 100ns]
+measure: [vmax, vmin]
+```
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/scope/01-link-pulse.svg)
+
+理想の方形で描いた。実物は角が丸く、振幅は 1.45〜1.70 V の間に来る見積り (回路図の節)。
+相手のパルストランスを通った後の形 (負に振れてから戻る。5-1) は、ルータの側でしか見えない。
+
+## 見るべき値
+
+計算値と道具の値。実機で測っていない。
+
+| 何を | 値 | 根拠 |
+| --- | --- | --- |
+| PLL の出力 | 60.000 MHz (PFD 3.0 MHz、VCO 480 MHz) | `gowin_pll` の出力 |
+| ボードの LED (10 番) | PLL が locked してから点く | `led_lock_n = ~locked` |
+| ボードの LED (11 番) | 約 1 Hz で点滅 (0.512 s ごとに反転) | `beat` |
+| リンクパルスの幅 (図3・図5 の ΔX) | 100 ns (6 クロック) | 試験台の「幅 6 クロック」 |
+| リンクパルスの間隔 | 16.0 ms (960,000 クロック)。規格は 16 ms ± 8 ms | 試験台と、図4 の ΔX ÷ 64 |
+| `beat` の周期 (図4 の ΔX) | 1.024 s (1/ΔX は 0.977 Hz) | 30,720,000 クロック × 2 |
+| 線路の差動の振幅 (図5 の Vmax) | 1.45〜1.70 V (見積り) | 3.3 V × 100 ÷ (194〜227) |
+| ルータの LAN ポートの LED | 点く (10 Mb/s、半二重) | 並列検出。リンクパルスを続けて受けてから |
+| nextpnr の使った量 | LUT4 82・DFF 30・rPLL 1 / 2 | 配置配線の出力 |
+
+実際の周波数と間隔は、ボードの発振器のずれ (ppm) の分だけずれる。ルータの LED が点いても、この題では何も届かない (フレームを送っていない)。
+
+## 動かないとき
+
+上から順に見ると、原因を 1 か所に絞れる。
+
+1. **10 番の LED が点かない** — PLL が locked していない。PFD が下限ちょうどなので、まずここを疑う。
+   `pll60.v` を 8-10 の `pll108.v` (PFD 27 MHz) に替えて LED が点くなら PLL の設定の問題。
+   その場合の 60 MHz の作り方 (180 MHz を作って 3 分周の出力 `CLKOUTD3` を使う。PFD 9 MHz) は、この題では試していない
+2. **10 番は点くが 11 番が点滅しない** — `nlp_tx` が動いていない。リセット (`rst_sync`) を見る
+3. **11 番は点滅するが、図3 のパルスが IO26 に出ない** — 制約ファイルのピンの番号を見る (番号は FPGA のピンの番号。8-5)
+4. **IO26 にパルスは出るが、R2 の先 (図5) に出ない** — 抵抗と RJ45 までの配線。RJ45 のピン 1・2 の導通は 5-1 の確かめ方で見る
+5. **図5 は出るが、ルータの LED が点かない** — TX+ と TX− の入れ違い (パルスが負になる)、ケーブル、相手のポートが 10 Mb/s を受けるかを見る。
+   ここまで合っていて点かなければ振幅の不足を疑い、R1・R2 を 33 Ω に下げる (ピンの電流が増えるので、24 mA の設定のまま)
+
+## シミュレーションでの確かめ (対象外を含む)
+
+Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack・`gowin_pll` (OSS CAD Suite) で、本文のファイルを走らせた。
+置き場は `sim/01-link-pulse-nlp.v` `sim/01-link-pulse.v` `sim/01-link-pulse-pll60.v` `sim/01-link-pulse-tb.v` `sim/01-link-pulse.cst`。
+
+| 項目 | 本文の数字 | 実行結果 | 判定 |
+| --- | --- | --- | --- |
+| lint (`nlp_tx.v`、`-Wall`) | 警告 0 件 | 0 件 (ファイル名とモジュール名の違いの警告は `-Wno-DECLFILENAME` で外した) | 合った |
+| lint (最上位と `pll60.v` を合わせて) | (記載なし) | `pll60.v` に出力の空きの警告 3 件。`rPLL` のモデルが無く MODMISSING で止まる (8-10 と同じ) | 対象外 |
+| リンクパルスの幅 | 100 ns | 6 クロック | 合った |
+| リンクパルスの間隔 | 16 ms | 960,000 クロック | 合った |
+| `beat` の反転の間隔 | 512 ms | 30,720,000 クロック | 合った |
+| TX− が H になる | ならない | 0 クロック | 合った |
+| `gowin_pll` の表 (GW1NR-9 C6/I5) | 6 行 | 6 行とも同じ | 合った |
+| `gowin_pll` (GW2AR-18 C8/I7、60 MHz) | `ODIV_SEL` 16・VCO 960 MHz | 同じ | 合った |
+| nextpnr の使用量 | IOB 6・LUT4 82・ALU 46・DFF 30・rPLL 1 / 2 | 同じ | 合った |
+| `pnr.json` の rPLL の設定 | `IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 8 | 同じ | 合った |
+| 60 MHz の最高の周波数 | 161.08 MHz | 161.08 MHz (PASS at 60.00 MHz) | 合った |
+| 線路の差動の振幅 (内部抵抗 0) | 1.70 V | 番外 5-2 の LTspice (1.701 V) と同じ回路・同じ値 | 5-2 で確かめ済み |
+
+確かめていない数: 60 MHz が実際に出ること (PLL の中身はシミュレーションできない)、ピンの出力の抵抗と線路の振幅、ルータがリンクすること、AD3 の測定。
+
+## 出典
+
+回路は [kingyoPiyo/Pico-10BASE-T](https://github.com/kingyoPiyo/Pico-10BASE-T) (MIT License) の方式 (抵抗 47 Ω × 2 で直に送る) を番外 5-2 から引き継いだ。Verilog は自作。
+
+- [fpga4fun.com の 10BASE-T FPGA interface](https://www.fpga4fun.com/10BASE-T.html) — FPGA の 2 本のピンで 10BASE-T を送る先行例。20 MHz のクロックとカウンタでリンクパルスを作る。この題は 27 MHz のボードに合わせて 60 MHz から作り直した
+- [GW1NR series of FPGA Products Data Sheet (DS117)](http://cdn.gowinsemi.com.cn/DS117E.pdf) — PLL の範囲 (PFD 3〜400 MHz・VCO 400〜1200 MHz・CLKOUT 3.125〜600 MHz) と、LVCMOS33 の出力の強さ (4・8・12・16・24 mA)
+- [Apicula](https://github.com/YosysHQ/apicula) の `gowin_pll` — PLL の設定値。データシートと同じ範囲の表を持つ
+- [UNH-IOL の 10BASE-T MAU の試験仕様 (v5.1)](https://www.iol.unh.edu/sites/default/files/testsuites/ethernet/CL14_MAU/MAU_Test_Suite_v5.1.pdf) — リンクパルスの間隔 (16 ms ± 8 ms)、送信の振幅 (2.2〜2.8 V)、受信が受ける振幅 (585 mV〜3.1 V)。IEEE 802.3 の 14 節の値を引いた試験の文書で、規格の本文は読んでいない
+- [DP83848C のデータシート (Texas Instruments)](https://www.ti.com/lit/ds/symlink/dp83848c.pdf) — PHY が基準のクロックに求める精度 (25 MHz ± 50 ppm) とリンクパルスの幅 (100 ns)
