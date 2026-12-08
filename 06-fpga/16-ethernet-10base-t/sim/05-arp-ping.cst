@@ -1,0 +1,16 @@
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rxd" 49;
+IO_PORT "rxd" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "tx_p" 32;
+IO_PORT "tx_p" IO_TYPE=LVCMOS33 DRIVE=24;
+IO_LOC "tx_m" 31;
+IO_PORT "tx_m" IO_TYPE=LVCMOS33 DRIVE=24;
+IO_LOC "tx_busy" 48;
+IO_PORT "tx_busy" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "led_lock_n" 10;
+IO_PORT "led_lock_n" PULL_MODE=UP DRIVE=8;
+IO_LOC "led_reply_n" 11;
+IO_PORT "led_reply_n" PULL_MODE=UP DRIVE=8;
+IO_LOC "uart_txd" 17;
+IO_PORT "uart_txd" IO_TYPE=LVCMOS33 DRIVE=8;
