@@ -62,53 +62,55 @@ PLL の出力は CLKOUT = 27 MHz × (`FBDIV_SEL` + 1) ÷ (`IDIV_SEL` + 1) で決
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Tang Nano 9K の 2 本のピンと抵抗 2 本でリンクパルスを送る
 parts:
-  U1: tang-nano-9k 3,6 mirror
-  R2: resistor 6.5,4.5 8.5,4.5 47
-  R1: resistor 6.5,5.75 8.5,5.75 47
+  U1: tang-nano-9k 3,6
+  R1: resistor 6.5,7 8.5,7 47
+  R2: resistor 6.5,8.5 8.5,8.5 47
   J1:
     type: device
-    at: 11.5,4.75
+    at: 11.5,7.25
     label: RJ45 (105404)
-    pins: [P1, P2, P3, P6]
+    pins: [P2, P1, P3, P6]
   LA:
     type: device
-    at: 7.5,1.75
+    at: 8,3.5
     label: AD3 Logic
-    pins: [DIO2, DIO1, DIO0, GND]
+    pins: [DIO2, DIO0, DIO1, GND]
   SC:
     type: device
-    at: 12,7.25
+    at: 12,9.75
     label: AD3 Scope
-    pins: [1+, 1-]
-  G1: ground 1.5,9.5
-  G2: ground 6,3
+    pins: [1-, 1+]
+  G1: ground 4.5,9.75
+  G2: ground 6.75,5
 wires:
-  - U1.IO26 -| 4.75,4.5
-  - 4.75,4.5 -- 6.5,4.5
-  - U1.IO27 -| 5.5,4.75
-  - 5.5,4.75 -- 5.5,5.75 -- 6.5,5.75
-  - J1.P1 -| 10.25,4.5
-  - 10.25,4.5 -- 8.5,4.5
-  - 8.5,5.75 -- 9.75,5.75
-  - J1.P2 -| 9.75,5.75
-  - U1.IO25 -| 4.25,4.25
-  - LA.DIO2 -| 4.25,4.25
-  - LA.DIO1 -| 4.75,4.5
-  - LA.DIO0 -| 5.5,4.75
-  - LA.GND -| 6,3
-  - U1.GND -| 1.5,9.5
-  - SC.1+ -| 10.25,4.5
-  - SC.1- -| 9,5.75
+  - U1.IO31 -| 5.5,8.25
+  - 5.5,8.25 -- 5.5,7 -- 5.75,7
+  - 5.75,7 -- 6.5,7
+  - U1.IO32 -| 6.25,8.5
+  - 6.25,8.5 -- 6.5,8.5
+  - J1.P2 -| 10.25,7
+  - 10.25,7 -- 8.5,7
+  - 8.5,8.5 -- 9.25,8.5
+  - 9.25,8.5 -- 9.75,8.5
+  - J1.P1 -| 9.75,8.5
+  - U1.IO48 -| 4.5,7.75
+  - LA.DIO2 -| 4.5,7.75
+  - LA.DIO0 -| 5.75,7
+  - LA.DIO1 -| 6.25,8.5
+  - LA.GND -| 6.75,5
+  - U1.GND -| 4.5,9.75
+  - SC.1+ -| 9.25,8.5
+  - SC.1- -| 10.25,7
 notes:
-  - text 4.5,7.5 small left: IO26 が tx_p (TX+)、IO27 が tx_m (TX-)、IO25 が beat
-  - text 4.5,8 small left: 差動の振幅は 3.3 V の 100 / 194 で 1.70 V (内部抵抗 0 の計算)
+  - text 4.5,10.75 small left: IO32 が tx_p (TX+)、IO31 が tx_m (TX-)、IO48 が beat
+  - text 4.5,11.25 small left: 差動の振幅は 3.3 V の 100 / 194 で 1.70 V (内部抵抗 0 の計算)
 ```
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/circuit/01-link-pulse.svg)
 
 | 部品 | 値 | 備考 |
 | --- | --- | --- |
-| U1 | Tang Nano 9K | IO26 = TX+ (`tx_p`)、IO27 = TX− (`tx_m`)、IO25 = `beat`。3 本とも 3.3 V のピン (1.8 V の IO79〜IO86 ではない。8-5) |
+| U1 | Tang Nano 9K | IO32 = TX+ (`tx_p`)、IO31 = TX− (`tx_m`)、IO48 = `beat`。3 本とも 3.3 V のピン (1.8 V の IO79〜IO86 ではない。8-5)。12-4 でも出力に使ったピン |
 | R1・R2 | 47 Ω (オーム) | 直列抵抗。5-2 と同じ値で、線路 (100 Ω) との分圧で振幅を決める |
 | J1 | 秋月 LAN コネクターDIP化キット ([105404](https://akizukidenshi.com/catalog/g/g105404/)) | ヘッダのピン 1 = TX+、2 = TX−。3・6 (受信) は 16-3 で使う。仕様と導通の確かめ方は 5-1 |
 | 電源 | USB-C 5 V → Tang Nano 9K の 3.3 V | 回路は FPGA のピンの 3.3 V で動くので、別の電源は要らない |
@@ -135,21 +137,21 @@ board:
 style:
   check: off
 parts:
-  U1: tang-nano-9k z2 r180
+  U1: tang-nano-9k c11
   J1: sip8 h24 r90 105404 blue
-  R2: resistor l24 o24 47
-  R1: resistor l23 o23 47
+  R2: resistor q24 t24 47
+  R1: resistor q23 t23 47
 wires:
-  - h24 -- l24 white
-  - o24 -- u24 white
-  - u24 -- u11 white
-  - h23 -- l23 green
-  - o23 -- t23 green
-  - t23 -- t11 green
+  - h24 -- q24 white
+  - t24 -- x24 white
+  - x24 -- x11 white
+  - h23 -- q23 green
+  - t23 -- w23 green
+  - w23 -- w11 green
 notes:
-  - mark p24 orange
-  - mark p23 blue
-  - text l-1 black: 橙の丸 (P24) はオシロの 1+ (TX+)、青の丸 (P23) は 1- (TX-)
+  - mark u24 orange
+  - mark u23 blue
+  - text l-1 black: 橙の丸 (U24) はオシロの 1+ (TX+)、青の丸 (U23) は 1- (TX-)
 unused: [J1.P3, J1.P4, J1.P5, J1.P6, J1.P7, J1.P8]
 ```
 
@@ -158,15 +160,19 @@ unused: [J1.P3, J1.P4, J1.P5, J1.P6, J1.P7, J1.P8]
 - **5-2 の基板は使い回せない。** Tang Nano 9K はピンの 2 列の間が 9 ピッチで、Pico 2 (7 ピッチ) を挿していた場所には挿さらない。
   同じ大きさの基板 (**7×9 cm を横に置いた 9×7 cm**、厚さ 1.6 mm の FR-4) を新しく起こす。
   5×7 cm の基板は横に置いても 24 列で、Tang Nano 9K (ピン 24 本と両端の張り出しで 28 列分) が載らない
-- Tang Nano 9K は USB-C を右にして、ピンを C〜Z 列の 2 行と 11 行に挿す (フェンスの `r180`)。上の 11 行に 1〜24 番のピンが右から並び、
-  IO26 が U 列、IO27 が T 列、IO25 が V 列に来る。HDMI の口は左の縁から少し出る
+- Tang Nano 9K は USB-C を左にして、ピンを C〜Z 列の 2 行と 11 行に挿す。上の 11 行には 48〜25 番のピンが左から並び、
+  **右の端に IO48 (U 列)・IO49 (V 列)・IO31 (W 列)・IO32 (X 列)・GND (Y 列)・3V3 (Z 列) がまとまる**。
+  この章で使う信号と電源は、この 6 本で足りる (IO49 は 16-3 の受信に使う)
+- **11 行の D〜K 列 (IO86〜IO79) は 1.8 V のピン**。何もつながない (8-5)。L〜S 列 (IO77〜IO70) は HDMI の口と共用で、これも使わない
 - RJ45 は 5-2 と同じ場所 (ヘッダを H 列の 24〜17 行、キットの基板とジャックは A〜H 列の 16〜25 行)。その範囲には部品も線も置かない
-- ピン 1 (H24) の白い線は 24 行を走り、R2 (L〜O 列) を通って U 列を下り、IO26 (`u11`) へ。
-  ピン 2 (H23) の緑の線は 23 行を走り、R1 (L〜O 列) を通って T 列を下り、IO27 (`t11`) へ。
+- ピン 1 (H24) の白い線は 24 行を走り、R2 (Q〜T 列) を通って X 列を下り、IO32 (`x11`) へ。
+  ピン 2 (H23) の緑の線は 23 行を走り、R1 (Q〜T 列) を通って W 列を下り、IO31 (`w11`) へ。
   **2 本は交差しない** (5-2 は GP16・GP17 の並びのせいで 1 か所跨いだ。FPGA はピンを選べるので、跨がない並びにした)
-- 橙と青の丸 (`p24`・`p23`) が、オシロの 1+ と 1− を当てる所 (抵抗の先 = 線路の側)。ロジアナの DIO0〜DIO2 は Tang Nano 9K の
-  IO27・IO26・IO25 のピンに直接当て、GND は 26 番のピン (D 列の 2 行)
-- 12〜22 行の I〜S 列は空けてある。16-3 の受信回路 (100 Ω の終端と 74HC14) を置く場所
+- **送信の 2 本を、信号のピンのうち一番右に置いた。** RJ45 のピン 1・2 (送信) はピン 3・6 (受信) の上にあるので、送信の 2 本は受信回路を
+  外から囲む形になる。囲みの内側の IO48・IO49 を、受信 (16-3) と測る線に残した
+- 橙と青の丸 (`u24`・`u23`) が、オシロの 1+ と 1− を当てる所 (抵抗の先 = 線路の側)。ロジアナの DIO0〜DIO2 は Tang Nano 9K の
+  IO31・IO32・IO48 のピンに直接当て、GND は 26 番のピン (Y 列の 11 行)
+- 12〜22 行の I〜V 列は空けてある。16-3 の受信回路 (100 Ω の終端と 74HC14) を置く場所
 - Tang Nano 9K の使わないピンは ERC が言い続けるので `style: check: off` で検査を外した。つなぐ 2 本は check のネットリストで確かめた。
   周波数は 10 MHz 以下、電圧は 3.3 V で、ユニバーサル基板の範囲に入る。R1・R2 から RJ45 までの 2 本は短くする
 
@@ -224,12 +230,12 @@ endmodule
 - `beat` は測るための線。リンクパルスの幅 (100 ns) と間隔 (16 ms) は 16 万倍違い、AD3 の Logic では 1 回で両方を撮れない (下の「計器の設定」)
 
 ```verilog
-// 27 MHz を PLL で 60 MHz にし、リンクパルスを IO26 (TX+)・IO27 (TX-) に出す
+// 27 MHz を PLL で 60 MHz にし、リンクパルスを IO32 (TX+)・IO31 (TX-) に出す
 module top_nlp (
     input  clk,        // 52 番ピン。ボードの 27 MHz
-    output tx_p,       // IO26。R2 (47 Ω) を通って RJ45 のピン 1
-    output tx_m,       // IO27。R1 (47 Ω) を通って RJ45 のピン 2
-    output beat,       // IO25。リンクパルス 32 発ごとに反転する。間隔を測る線
+    output tx_p,       // IO32。R2 (47 Ω) を通って RJ45 のピン 1
+    output tx_m,       // IO31。R1 (47 Ω) を通って RJ45 のピン 2
+    output beat,       // IO48。リンクパルス 32 発ごとに反転する。間隔を測る線
     output led_lock_n, // 10 番ピン。PLL が locked したら点く
     output led_beat_n  // 11 番ピン。beat と同じ動きを LED で見る
 );
@@ -254,11 +260,11 @@ endmodule
 ```text
 IO_LOC "clk" 52;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "tx_p" 26;
+IO_LOC "tx_p" 32;
 IO_PORT "tx_p" IO_TYPE=LVCMOS33 DRIVE=24;
-IO_LOC "tx_m" 27;
+IO_LOC "tx_m" 31;
 IO_PORT "tx_m" IO_TYPE=LVCMOS33 DRIVE=24;
-IO_LOC "beat" 25;
+IO_LOC "beat" 48;
 IO_PORT "beat" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "led_lock_n" 10;
 IO_PORT "led_lock_n" PULL_MODE=UP DRIVE=8;
@@ -306,7 +312,7 @@ openFPGALoader -b tangnano9k top.fs
 | --- | --- |
 | nextpnr の使った量 | IOB 6 / 276・LUT4 82 / 8,640・ALU 46 / 6,480・DFF 30 / 6,480・**rPLL 1 / 2** |
 | `pnr.json` の rPLL の設定 | `FCLKIN` 27.0・`IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 8 |
-| 60 MHz の最高の周波数の見積り | 161.08 MHz (PASS at 60.00 MHz) |
+| 60 MHz の最高の周波数の見積り | 144.68 MHz (PASS at 60.00 MHz) |
 
 ## 計器の設定
 
@@ -315,8 +321,8 @@ openFPGALoader -b tangnano9k top.fs
 
 | 項目 | 設定 |
 | --- | --- |
-| Logic (幅を見る。図3) | DIO1 = IO26 (`tx_p`)、DIO0 = IO27 (`tx_m`)、GND = Tang Nano 9K の GND。125 MS/s (8 ns)。トリガは DIO1 の立ち上がり |
-| Logic (間隔を見る。図4) | DIO2 = IO25 (`beat`)。1 kS/s。トリガは DIO2 の立ち上がり |
+| Logic (幅を見る。図3) | DIO1 = IO32 (`tx_p`)、DIO0 = IO31 (`tx_m`)、GND = Tang Nano 9K の GND。125 MS/s (8 ns)。トリガは DIO1 の立ち上がり |
+| Logic (間隔を見る。図4) | DIO2 = IO48 (`beat`)。1 kS/s。トリガは DIO2 の立ち上がり |
 | Scope ch1 (図5) | 1+ を R2 の先 (TX+)、1− を R1 の先 (TX−)。GND はつながない。500 mV/div、0 V を下から 1 目盛 |
 | Scope のトリガと時間軸 | Normal、ch1 立ち上がり 0.85 V。100 ns/div |
 
@@ -404,8 +410,8 @@ measure: [vmax, vmin]
    `pll60.v` を 8-10 の `pll108.v` (PFD 27 MHz) に替えて LED が点くなら PLL の設定の問題。
    その場合の 60 MHz の作り方 (180 MHz を作って 3 分周の出力 `CLKOUTD3` を使う。PFD 9 MHz) は、この題では試していない
 2. **10 番は点くが 11 番が点滅しない** — `nlp_tx` が動いていない。リセット (`rst_sync`) を見る
-3. **11 番は点滅するが、図3 のパルスが IO26 に出ない** — 制約ファイルのピンの番号を見る (番号は FPGA のピンの番号。8-5)
-4. **IO26 にパルスは出るが、R2 の先 (図5) に出ない** — 抵抗と RJ45 までの配線。RJ45 のピン 1・2 の導通は 5-1 の確かめ方で見る
+3. **11 番は点滅するが、図3 のパルスが IO32 に出ない** — 制約ファイルのピンの番号を見る (番号は FPGA のピンの番号。8-5)
+4. **IO32 にパルスは出るが、R2 の先 (図5) に出ない** — 抵抗と RJ45 までの配線。RJ45 のピン 1・2 の導通は 5-1 の確かめ方で見る
 5. **図5 は出るが、ルータの LED が点かない** — TX+ と TX− の入れ違い (パルスが負になる)、ケーブル、相手のポートが 10 Mb/s を受けるかを見る。
    ここまで合っていて点かなければ振幅の不足を疑い、R1・R2 を 33 Ω に下げる (ピンの電流が増えるので、24 mA の設定のまま)
 
@@ -426,7 +432,7 @@ Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack・`g
 | `gowin_pll` (GW2AR-18 C8/I7、60 MHz) | `ODIV_SEL` 16・VCO 960 MHz | 同じ | 合った |
 | nextpnr の使用量 | IOB 6・LUT4 82・ALU 46・DFF 30・rPLL 1 / 2 | 同じ | 合った |
 | `pnr.json` の rPLL の設定 | `IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 8 | 同じ | 合った |
-| 60 MHz の最高の周波数 | 161.08 MHz | 161.08 MHz (PASS at 60.00 MHz) | 合った |
+| 60 MHz の最高の周波数 | 144.68 MHz | 144.68 MHz (PASS at 60.00 MHz) | 合った |
 | 線路の差動の振幅 (内部抵抗 0) | 1.70 V | 番外 5-2 の LTspice (1.701 V) と同じ回路・同じ値 | 5-2 で確かめ済み |
 
 確かめていない数: 60 MHz が実際に出ること (PLL の中身はシミュレーションできない)、ピンの出力の抵抗と線路の振幅、ルータがリンクすること、AD3 の測定。

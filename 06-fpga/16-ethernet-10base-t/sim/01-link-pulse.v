@@ -1,9 +1,9 @@
-// 27 MHz を PLL で 60 MHz にし、リンクパルスを IO26 (TX+)・IO27 (TX-) に出す
+// 27 MHz を PLL で 60 MHz にし、リンクパルスを IO32 (TX+)・IO31 (TX-) に出す
 module top_nlp (
     input  clk,        // 52 番ピン。ボードの 27 MHz
-    output tx_p,       // IO26。R2 (47 Ω) を通って RJ45 のピン 1
-    output tx_m,       // IO27。R1 (47 Ω) を通って RJ45 のピン 2
-    output beat,       // IO25。リンクパルス 32 発ごとに反転する。間隔を測る線
+    output tx_p,       // IO32。R2 (47 Ω) を通って RJ45 のピン 1
+    output tx_m,       // IO31。R1 (47 Ω) を通って RJ45 のピン 2
+    output beat,       // IO48。リンクパルス 32 発ごとに反転する。間隔を測る線
     output led_lock_n, // 10 番ピン。PLL が locked したら点く
     output led_beat_n  // 11 番ピン。beat と同じ動きを LED で見る
 );

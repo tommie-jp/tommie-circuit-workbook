@@ -1,9 +1,9 @@
 // 27 MHz を PLL で 60 MHz にし、1 秒ごとに決まった UDP のフレームを 1 個送る
 module top_tx (
     input  clk,        // 52 番ピン。ボードの 27 MHz
-    output tx_p,       // IO26。R2 (47 Ω) を通って RJ45 のピン 1
-    output tx_m,       // IO27。R1 (47 Ω) を通って RJ45 のピン 2
-    output tx_busy,    // IO25。フレームを送っている間 1。AD3 のトリガに使う
+    output tx_p,       // IO32。R2 (47 Ω) を通って RJ45 のピン 1
+    output tx_m,       // IO31。R1 (47 Ω) を通って RJ45 のピン 2
+    output tx_busy,    // IO48。フレームを送っている間 1。AD3 のトリガに使う
     output led_lock_n, // 10 番ピン。PLL が locked したら点く
     output led_tx_n    // 11 番ピン。フレームを送るたびに点いたり消えたりする
 );

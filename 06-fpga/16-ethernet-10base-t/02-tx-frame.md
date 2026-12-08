@@ -205,7 +205,7 @@ endmodule
 - `start` はいつ来てもよい。リンクパルスの直後なら、`GAP_SYM` (9.7 µs) たつまで待ってから送る
 
 最上位 `top_tx.v` は、60 バイトのフレームを `$readmemh` で読んだ表 (8-24) に置き、1 秒ごとに `start` を出す。
-`tx_busy` (IO25) はフレームを送っている間 1 になり、AD3 のトリガに使う。全文は `sim/02-tx-frame.v`、PLL は 16-1 の `pll60.v`。
+`tx_busy` (IO48) はフレームを送っている間 1 になり、AD3 のトリガに使う。全文は `sim/02-tx-frame.v`、PLL は 16-1 の `pll60.v`。
 
 ```verilog
     reg [7:0] frame [0:63];
@@ -272,7 +272,7 @@ IP 192.168.1.251 → 255.255.255.255  UDP 1234 → 1234  データ 'FPGA 10BASE-
 | 見る所 | 結果 |
 | --- | --- |
 | nextpnr の使った量 | IOB 6 / 276・LUT4 367 / 8,640・ALU 112 / 6,480・DFF 126 / 6,480・BSRAM 0 / 26・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 110.12 MHz (PASS at 60.00 MHz) |
+| 60 MHz の最高の周波数の見積り | 106.73 MHz (PASS at 60.00 MHz) |
 
 60 バイトの表はブロック RAM にならず、LUT で組まれた (BSRAM 0)。使った LUT は 9K の 4 % ほど。
 
@@ -282,7 +282,7 @@ IP 192.168.1.251 → 255.255.255.255  UDP 1234 → 1234  データ 'FPGA 10BASE-
 
 | 項目 | 設定 |
 | --- | --- |
-| Logic | DIO2 = IO25 (`tx_busy`)、DIO1 = IO26 (`tx_p`)、DIO0 = IO27 (`tx_m`)、GND = Tang Nano 9K の GND |
+| Logic | DIO2 = IO48 (`tx_busy`)、DIO1 = IO32 (`tx_p`)、DIO0 = IO31 (`tx_m`)、GND = Tang Nano 9K の GND |
 | 標本化 | 125 MS/s (8 ns)。1 シンボル 50 ns に 6 標本 |
 | トリガ | DIO2 の立ち上がり。フレームは 1 秒ごとに来る |
 | 時間軸 | フレーム全体は 10 µs/div (図1)、プリアンブルの頭は 100 ns/div (図2) |
@@ -374,7 +374,7 @@ Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-
 | FCS | `zlib.crc32` と同じ | `83fb6662` で一致 | 合った |
 | IP ヘッダの検査和 | 足し直すと 0 | 0 | 合った |
 | nextpnr の使用量 | LUT4 367・ALU 112・DFF 126・BSRAM 0 | 同じ | 合った |
-| 60 MHz の最高の周波数 | 110.12 MHz | 110.12 MHz (PASS at 60.00 MHz) | 合った |
+| 60 MHz の最高の周波数 | 106.73 MHz | 106.73 MHz (PASS at 60.00 MHz) | 合った |
 
 確かめていない数: 線路の波形、ルータが受けて PC へ配ること、PC の `nc` に出ること (実機が要る)。
 
