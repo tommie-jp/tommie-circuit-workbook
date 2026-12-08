@@ -47,6 +47,8 @@
 - { id: 7-6, tier: 300, board: PF, title: キーイングの整形 — キークリックをオシロと tinySA で見る }
 - { id: 7-7, tier: 300, board: PF, title: Si5351 と BS170 の E 級終段 }
 - { id: 7-8, tier: 300, board: BB, title: Pico 2 のキーヤー — パドルの入力と速度の設定 }
+- { id: 7-9, tier: 300, board: —, title: 不要発射の測り方を練習する — 電波を出さずに、信号発生器 3 つを送信機に見立てて tinySA で測る }
+- { id: 7-10, tier: 300, board: —, title: 送信機の不要発射を測る — 搬送波・帯域外・スプリアス領域を記録表にまとめる }
 - { id: 8-1, tier: 300, board: PF, title: SWR ブリッジを作り、NanoVNA の値と比べる }
 - { id: 8-2, tier: 300, board: —, title: 半波長ダイポールと EFHW (49:1 トランス) を NanoVNA で合わせる }
 - { id: 8-3, tier: 300, board: PF, title: 送受の切り替え (セミブレークイン) とサイドトーン }
