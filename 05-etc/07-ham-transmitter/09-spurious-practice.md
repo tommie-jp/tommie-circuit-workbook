@@ -153,6 +153,7 @@ GC --> SA
 
 図は `EXT GAIN` を入れた後の画面で、縦軸は送信機の出力に換算した dBm。フロアも同じだけ上がるので、機種を `generic` にしてフロアを書いた
 (tinySA Ultra のフロア −102 dBm + 10 log<sub>10</sub>(RBW ÷ 30 kHz) + 内部の減衰 + 外の減衰)。
+4 枚とも REF 40 dBm・1 目盛 12 dB にそろえた (搬送波の +25 dBm が上端から 1 目盛余り下に来て、図2 のフロアまで画面に入る)。
 
 ### 1. 搬送波電力 (見立て A、無変調)
 
@@ -169,8 +170,10 @@ device: generic
 unit: dBm
 center: 7.1MHz
 span: 100kHz
+points: 450
 rbw: 1kHz
-ref: 30dBm
+ref: 40dBm
+scale: 12dB
 floor: -61.8dBm
 signal: sine 7.1MHz 25dBm
 markers: [peak]
@@ -195,8 +198,10 @@ device: generic
 unit: dBm
 center: 7.1MHz
 span: 20kHz
+points: 450
 rbw: 200Hz
-ref: 30dBm
+ref: 40dBm
+scale: 12dB
 floor: -68.8dBm
 signal: sine 7.1MHz 25dBm
 markers:
@@ -227,7 +232,8 @@ device: generic
 unit: dBm
 sweep: 0.15M-30M 450
 rbw: 10kHz
-ref: 30dBm
+ref: 40dBm
+scale: 12dB
 floor: -51.8dBm
 signal:
   - sine 7.1MHz 25dBm
@@ -237,6 +243,8 @@ markers: [7.1M, 14.2M, 21.3M]
 ```
 
 </details>
+
+段 3 の範囲 (150 kHz〜30 MHz) は参照帯域幅の区切りで決まるので、3 倍 (21.3 MHz) の右に空きが残る。
 
 ![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-4.svg)
 
@@ -249,16 +257,17 @@ device: generic
 unit: dBm
 sweep: 30M-800M 450
 rbw: 100kHz
-ref: 30dBm
+ref: 40dBm
+scale: 12dB
 floor: -42.8dBm
 signal: square 7.1MHz 22.9dBm
-markers: [35.5M, 49.7M, 205.9M, 788.1M]
+markers: [35.5M, 49.7M, 788.1M]
 ```
 
 </details>
 
-図4 は理想の方形波 (奇数次が 1/n) で描いた。本物の CH0 は立ち上がりが有限で、高い次数はこれより速く落ちる。
-それでも**高調波は 30 MHz の上にも続く**ので、段 4・5 を省けないことが分かる。
+図4 は理想の方形波 (奇数次が 1/n) で描いた。800 MHz 近くの 111 倍 (788.1 MHz) でも −15.9 dBm あり、許容値の −13 dBm まで 2.9 dB しか無い。
+本物の CH0 は立ち上がりが有限で、高い次数はこれより速く落ちる。それでも**高調波は 30 MHz の上にも続く**ので、段 4・5 を省けないことが分かる。
 
 ### 4. 山が本物かを確かめる
 
@@ -325,6 +334,7 @@ markers: [35.5M, 49.7M, 205.9M, 788.1M]
 | AD3 の W1 (1 V<sub>p</sub>、1 kΩ) | 47.6 mV<sub>p</sub>、−16.4 dBm | 47.6 mV<sub>p</sub>、−16.4 dBm | 合う |
 | 25 ボー | 短点 40 ms、12.5 Hz、30 WPM | 40 ms、12.5 Hz、30 WPM | 合う |
 | 方形波の 3・5・7 倍 | +15.5・+11.0・+8.1 dBm | +15.46・+11.02・+8.10 dBm | 合う |
+| 方形波の 111 倍 (788.1 MHz) と許容値までの差 | −15.9 dBm、2.9 dB | −15.91 dBm、2.9 dB | 合う |
 | フィルタの後の 3・5 倍 | −35.1・−62.7 dBm | −35.11・−62.66 dBm | 合う |
 | フロア (図1〜図4) | −61.8・−68.8・−51.8・−42.8 dBm | 同じ | 合う |
 | D/A 変換の像の sinc | −24.5・−25.4 dBc | −24.5・−25.4 dB | 合う |

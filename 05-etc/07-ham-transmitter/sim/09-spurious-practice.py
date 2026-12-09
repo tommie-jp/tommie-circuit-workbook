@@ -51,7 +51,10 @@ def main():
         att = lpf_s21_db(n * F0)
         after = sq + att - loss0
         print("%d  %5.1f  %7.2f  %7.2f  %8.2f  %7.2f / LPF 無し %.2f" % (n, n * F0 / 1e6, sq, att, after, CARRIER_DBM + after, CARRIER_DBM + sq))
-    for name, rbw, atten, ext in (("図2", 1e3, 10, 45), ("図3", 200, 10, 45), ("図4", 10e3, 10, 45), ("図5", 100e3, 0, 54)):
+    n = 111  # 図4 の右端 (800 MHz) に入る一番高い奇数次
+    print("方形波の %d 倍 %.1f MHz: %.2f dBm (許容値 -13 dBm まで %.1f dB)"
+          % (n, n * F0 / 1e6, CARRIER_DBM + 20 * math.log10(1 / n), -13 - (CARRIER_DBM + 20 * math.log10(1 / n))))
+    for name, rbw, atten, ext in (("図1", 1e3, 10, 45), ("図2", 200, 10, 45), ("図3", 10e3, 10, 45), ("図4", 100e3, 0, 54)):
         print("%s のフロア %.1f dBm" % (name, -102 + 10 * math.log10(rbw / 30e3) + atten + ext))
     fs = 125e6
     for f in (fs - F0, fs + F0):
