@@ -34,9 +34,9 @@
   },
   "devDependencies": {
     "breadboard-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/breadboard-fence-v0.79.0/breadboard-fence-0.79.0.tgz",
-    "circuit-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/circuit-fence-v0.55.1/circuit-fence-0.55.1.tgz",
+    "circuit-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/circuit-fence-v0.56.0/circuit-fence-0.56.0.tgz",
     "copper-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/copper-fence-v0.14.0/copper-fence-0.14.0.tgz",
-    "graph-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/graph-fence-v0.9.0/graph-fence-0.9.0.tgz",
+    "graph-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/graph-fence-v0.10.0/graph-fence-0.10.0.tgz",
     "logic-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/logic-fence-v0.7.0/logic-fence-0.7.0.tgz",
     "markdownlint-cli": "^0.50.1",
     "perfboard-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/perfboard-fence-v0.74.0/perfboard-fence-0.74.0.tgz",
