@@ -221,14 +221,30 @@ IO_LOC "din" 54;
 IO_PORT "din" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
+## スピーカーをつなぐ
+
+アンプの出力は、ボードの `SPEAKER_P` と `SPEAKER_N` の 2 本 (MAX98357A の OUTP と OUTN)。
+Sipeed のピンの図では、基板の表の「SPEAKER CONNECTOR」の所、裏で「SPK」と書かれた 2 つの穴に出ている
+(56 番ピンの側が P、54 番ピンの側が N)。FPGA のピンではなく、アンプの出力である。
+
+- **つなぐのはコイルのあるスピーカー (ダイナミックスピーカー) の 4 Ω か 8 Ω。** データシートの出力の値は 4 Ω と 8 Ω で書かれている。
+  扱いやすいのは 8 Ω・0.5〜1 W・直径 30〜40 mm くらいの小さなもの
+- この IC は出力に LC のフィルタを置かず、スピーカーのコイルのインダクタンスで方形波をならす (データシートは 10 µH より大きいものを求める。
+  ふつうの 8 Ω のスピーカーは 20〜100 µH)。**圧電スピーカー (圧電ブザー) はコイルが無いので、この出力にはつながない。**
+  ビープ音だけなら、アンプを通さず FPGA の別のピンから鳴らす
+- スピーカーの 2 本の線を P と N の間につなぐ。**どちらも GND につながない** (両方の線が動く BTL の出力。片方を GND に落とすと短絡になる)
+- 出力の上限 (5 V、1 % ひずみ): 4 Ω に 2.5 W、8 Ω に 1.4 W (10 % ひずみなら 3.2 W・1.8 W)。スピーカーの定格がこれより小さくても、
+  この題の振幅なら下の「音量」のとおり数十 mW までにとどまる
+- 出力の波形を見るときは、GND の付いたオシロのプローブを P や N に当てない (クリップが出力を GND に短絡する)。
+  Analog Discovery 3 なら 2 本の線を 1+ と 1− に当てて差で見る。見えるのはならす前の方形波 (PWM) である
+
 ## 音量
 
-**スピーカーは小さな音から試す。** MAX98357A は 5 V で 4 Ω (オーム) に 3.2 W を出せる IC で、一杯の値を送ると小さなスピーカーには大きすぎる。
+**スピーカーは小さな音から試す。** MAX98357A は 5 V で 4 Ω (オーム) に 3.2 W (10 % ひずみ) を出せる IC で、一杯の値を送ると小さなスピーカーには大きすぎる。
 
 - この題の振幅は一杯の 1/16 (−24 dB)。データシートのゲインの基準 (一杯で 2.1 dBV) から計算すると、ゲインが 9 dB のとき
   出力は 2.1 + 9 − 24 = −12.9 dBV = 0.23 V (実効値)、8 Ω のスピーカーで約 6 mW。ゲインが最大の 15 dB でも 0.45 V・約 25 mW (計算値)
 - **ボードのゲインの設定 (GAIN_SLOT ピンのつなぎ方) は確かめていない。** 3〜15 dB のどれかで、上の数はその幅で動く
-- スピーカーをつなぐ端子の形と、つなげるスピーカーの決まり (何 Ω から) は Sipeed の資料で確かめてからつなぐ (**未確認**)。出力はスピーカーの 2 本の線の両方が動く形 (BTL) なので、片方を GND につながない
 - もっと小さくするには、表の 2047 を 511 (−36 dB) などに書き換える。耳をスピーカーに近づけて試さない
 
 ## 動かす (シミュレーション)
@@ -340,8 +356,8 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | 配置配線 | LUT4 353・ALU 44・DFF 83・IOB 7、241.96 MHz | 同じ (周波数は配置のたびに動く) | 合った |
 | ビットストリーム | 4,618,782 バイト | 同じ | 合った |
 
-確かめていない事: 書き込み、音、46 875 Hz を MAX98357A が受け付けるか、PA_EN と SD_MODE のつながり、ボードのゲインの設定、
-スピーカーの端子とつなげるスピーカーの決まり、54〜56 番ピンがヘッダに出ているか。
+確かめていない事: 書き込み、音、46 875 Hz を MAX98357A が受け付けるか、PA_EN と SD_MODE のつながり、ボードのゲインの設定。
+スピーカーの穴と 54〜56 番ピンの位置は、Sipeed のピンの図で確かめた (回路図の PDF は見ていない)。
 
 ## 出典
 
@@ -349,6 +365,6 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 
 - I2S のピン (PA_EN 51・DIN 54・WS 55・BCK 56) と、1.5 MHz の BCLK: Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の
   [`audio/src/audio.cst`](https://github.com/sipeed/TangNano-20K-example/blob/main/audio/src/audio.cst)・`audio/src/top.v`・`audio/src/audio_drive.v`
-- ボードの仕様 (MAX98357A): Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
-- I2S の枠・BCLK と LRCLK の条件・ゲイン・SD_MODE・出力: Maxim の [MAX98357A / MAX98357B データシート](https://cdn-shop.adafruit.com/product-files/3006/MAX98357A-MAX98357B.pdf) (Adafruit の写し)
+- ボードの仕様 (MAX98357A)・`SPEAKER_P` と `SPEAKER_N` の穴の位置・54〜56 番ピンのヘッダの位置: Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) のピンの図と部品の配置図
+- I2S の枠・BCLK と LRCLK の条件・ゲイン・SD_MODE・出力 (4 Ω と 8 Ω の出力・スピーカーのインダクタンス 10 µH より大): Maxim の [MAX98357A / MAX98357B データシート](https://cdn-shop.adafruit.com/product-files/3006/MAX98357A-MAX98357B.pdf) (Adafruit の写し)
 - 20K の打ち方: [Apicula](https://github.com/YosysHQ/apicula) の `examples/Makefile`
