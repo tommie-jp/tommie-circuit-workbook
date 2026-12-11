@@ -214,23 +214,34 @@ wires:
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み。LED はボードの物を使う |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み (書き込んだあとは電池でも動かせる)。LED はボードの物を使う |
 | SW1 | DIP スイッチ 4 連 (2.54 mm ピッチ、8 ピン) | 1 | TD4 の入力 (gates では 1 番と 2 番だけ) |
 | — | ブレッドボード (full、63 列) | 1 | |
-| — | ジャンパ線 | 約 16 本 | |
+| — | ジャンパ線 | 約 19 本 | 電池の + の 3 本を含む |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 | AD | Analog Discovery 3 | 1 | Logic で `out` と `td4_clk` を読む |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
-ブレッドボードに電源は配らない。DIP スイッチは FPGA のピンを GND に落とすだけで、電源の線は要らない。
+ブレッドボードの + レールには電池の電圧 (約 4.2 V、計算値) だけが来て、ボードの `5V` のピンへ入る。DIP スイッチは FPGA のピンを GND に落とすだけで、+ レールにはつながない。
 
 ## 実体配線図
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図2 DIP スイッチは j 行の 4 本で、AD3 はヘッダの 1〜5 番から
+title: 図2 DIP スイッチは j 行の 4 本で、AD3 はヘッダの 1〜5 番から。電池でも動かせる
 board: full
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c34 c37 1N5819 cap=below:1,0
   SW1: dip-switch4 @ e28 r180
   AD:
     type: device
@@ -238,6 +249,10 @@ parts:
     label: AD3 Logic
     pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
 wires:
+  - BAT.+ -- a34 red
+  - BAT.- -- -t39 black
+  - a37 -- +t37 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
   - -t33 -- -b33 black
   - a28 -- -t28 black
@@ -254,19 +269,99 @@ wires:
   - AD.DIO0 -- j4 green
   - AD.DIO4 -- j5 purple
   - AD.GND -- -b10 black
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/06-same-verilog-on-fpga.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/06-same-verilog-on-fpga-1.svg)
 
 - Tang Nano 9K の置き方は 8-3 と同じ (`@ b1`)。DIP スイッチは溝をまたいで 28〜31 列に挿す。1〜4 番 (A の側) が下の列
 - 下の列 (A) に FPGA の 17〜20 番ピンから黄と橙の線を交互に引く。上の列 (B) は a 行から上の − レールへ落とす
 - 上の − レールは a23 で GND (26 番) につながる。下の − レールとは 33 列でつなぐ。AD3 の GND は下の − レールへ
-- 線の色: 黒は GND だけ。黄と橙は DIP スイッチ、緑は AD3 の DIO0〜DIO3、紫は TD4 のクロック。赤は使わない
-- 63 列の full のブレッドボードで、レールが中央で切れている品は、切れ目を線でまたぐ (この図では 33 列までしか − レールを使わない)
+- 線の色: 黒は GND だけ。黄と橙は DIP スイッチ、緑は AD3 の DIO0〜DIO3、紫は TD4 のクロック。赤は電池からボードの `5V` までの + だけ
+- 63 列の full のブレッドボードで、レールが中央で切れている品は、切れ目を線でまたぐ (図2 は − も + も 33 列の先まで使う)
 - 半分 (30 列) のブレッドボードには収まらない。Tang Nano 9K が 26 列まで覆うので、DIP スイッチの 4 列が入らない
 - 流れる電流は、ON の DIP スイッチ 1 個につき FPGA の中のプルアップの電流だけで、ごく小さい。信号は 5 Hz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
+- 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は DIP スイッチの右の 34〜37 列 (`c34` がアノード、`c37` がカソード) に置いた。
+  USB と電池を同時につないだときの逆流止めで、`5V` のピンから入れて動くかは確かめていない
+
+### Tang Nano 20K で組むとき
+
+置き方と電池の配線は 8-3 の図3 と同じ (`@ b10`、電池は左の 1〜9 列)。AD3 は 9K と同じヘッダの 1〜5 番 (`i10`〜`i14`) につなぐ。
+DIP スイッチは 9K と同じ 17〜20 列の穴から取るが、20K ではそこがヘッダの 8〜11 番 (IO27・IO28・IO25・IO26) になる。
+20K のボードは 30 列の近くまで覆うので、DIP スイッチは 32〜35 列に移した。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図3 20K で組むとき。DIP スイッチは 8〜11 番ピンへ
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  SW1: dip-switch4 @ e32 r180
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t36 -- -b36 black
+  - a32 -- -t32 black
+  - a33 -- -t33 black
+  - a34 -- -t34 black
+  - a35 -- -t35 black
+  - j17 -- j35 yellow [v24]
+  - j18 -- j34 orange [v17]
+  - j19 -- j33 yellow [v10]
+  - j20 -- j32 orange [v3]
+  - AD.DIO3 -- i10 green
+  - AD.DIO2 -- i11 green
+  - AD.DIO1 -- i12 green
+  - AD.DIO0 -- i13 green
+  - AD.DIO4 -- i14 purple
+  - AD.GND -- -b16 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/06-same-verilog-on-fpga-2.svg)
+
+| 信号 | 9K | 20K | 替わる所 |
+| --- | --- | --- | --- |
+| `out[3]`〜`out[0]` | 38・37・36・39 番 (ヘッダの 1〜4 番) | 73・74・75・85 番 (ヘッダの 1〜4 番) | ヘッダ |
+| `td4_clk` | 25 番 (ヘッダの 5 番) | 77 番 (ヘッダの 5 番) | ヘッダ |
+| `sw_n[3]`〜`sw_n[0]` | 51・53・54・55 番 (ヘッダの 17〜20 番) | 27・28・25・26 番 (ヘッダの 8〜11 番) | ヘッダ |
+| `led_n[0]`〜`led_n[3]` | 10・11・13・14 番 | 15・16・17・18 番 | ボードの上 |
+| `clk`・ボタン (TD4 だけ) | 52 番・4 番 (押すと 0) | 4 番・88 番 (**押すと 1**) | ボードの上 |
+
+- 9K の 17〜20 番の場所は、20K では IO19・IO18・3V3・GND になる。そのまま挿すと DIP スイッチが電源をつなぐので、番号を移した
+- 20K のヘッダの 6・7 番 (IO15・IO16) と 15〜18 番 (IO17・IO20・IO19・IO18) は、ボードの LED と同じピン (8-25)。
+  外へ出す信号や DIP スイッチに使うと LED も一緒に点くので、避けた
+- `gates.cst` の 20K の版は次のとおり (`IO_PORT` の行は 9K と同じ)。TD4 の `clk` とボタンの行は、ボタンの向きを替える話といっしょに 8-22 で扱う
+
+```text
+IO_LOC "sw_n[3]" 27;
+IO_LOC "sw_n[2]" 28;
+IO_LOC "led_n[0]" 15;
+IO_LOC "led_n[1]" 16;
+IO_LOC "led_n[2]" 17;
+IO_LOC "led_n[3]" 18;
+IO_LOC "out[3]" 73;
+IO_LOC "out[2]" 74;
+IO_LOC "out[1]" 75;
+IO_LOC "out[0]" 85;
+```
+
+`top_gates.v` はボタンもクロックも使わないので、20K でも 1 行も変えない。合成・配置配線・ビットストリーム作りは 8-25 の 20K の打ち方で通した (下の表。書き込みは未実行)。
 
 ## 計器の設定
 
@@ -298,6 +393,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で�
 | ゲート 4 通り | out = 0010・0110・0100・1100、led_n はその反転 | 同じ | 合った |
 | 合成 `top_gates` | LUT1 × 1・LUT2 × 4・FF 0 | 同じ | 合った |
 | nextpnr `top_gates` | クロックが無い | `No Fmax available; no interior timing paths found`。LUT4 5・IOB 10 (どちらの版でも) | 合った |
+| 20K (`sim/06-same-verilog-on-fpga-gates-20k.cst`、0.70+16) | (記載なし) | 配置配線とビットストリーム作りが通った。LUT4 5・IOB 10、`No Fmax available` | 通った (書き込みは未実行) |
 
 確かめていない数: 実機の DIP スイッチ・LED・AD3 の測定。
 

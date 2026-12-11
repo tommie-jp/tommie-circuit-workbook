@@ -232,7 +232,108 @@ MTBF の目安 (モデルの仮の値 W = 100 ps・τ = 50 ps による)。
 
 ## 回路図・実体配線図
 
-配線は 9-2 の図3・図4 のまま (IO36 ← DIO2、IO37 → DIO1、IO38 → DIO0)。同じ基板に書き込むビットストリームを替えるだけなので、図を再掲しない。
+回路図は 9-2 の図3 のまま (IO36 ← DIO2、IO37 → DIO1、IO38 → DIO0)。実体配線図も 9-2 の図4 と同じで、書き込むビットストリームを替えるだけである。
+電池の配線を描き込んだ形を図3 に再掲する。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図3 配線は 9-2 のまま。IO38 → DIO0 (err_out)、IO37 → DIO1、IO36 ← DIO2
+board: half
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic・Patterns
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j2 yellow
+  - AD.DIO2 -- j3 blue
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-1.svg)
+
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
+  **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
+- 板の LED (10 番ピン) はボードの上の物で、配線は要らない
+
+### Tang Nano 20K で組むとき
+
+9-2 の図5 と同じ配線 (`@ b10`、DIO0〜DIO2 を下の列の 1〜3 番ピン) で組める。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 20K で組むとき。DIO0〜DIO2 は 1〜3 番ピン (IO73〜IO75) へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic・Patterns
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+  - AD.DIO2 -- i12 blue
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-2.svg)
+
+| 信号 | 9K のピン | 20K のピン |
+| --- | --- | --- |
+| `clk` (ボードの 27 MHz) | 52 | 4 (8-25) |
+| `err_out` (DIO0) | ヘッダ 1 番 = IO38 | ヘッダ 1 番 = IO73 |
+| `sync_out` (DIO1) | ヘッダ 2 番 = IO37 | ヘッダ 2 番 = IO74 |
+| `async_in` (DIO2) | ヘッダ 3 番 = IO36 | ヘッダ 3 番 = IO75 |
+| `led_n` (板の LED、0 で点く) | 10 | 15 (8-25) |
+
+制約ファイルで替わるのは `IO_LOC` の 5 行だけ。置き場は `sim/06-metastable-20k.cst`。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "async_in" 75;
+IO_LOC "sync_out" 74;
+IO_LOC "err_out" 73;
+IO_LOC "led_n" 15;
+```
+
+- 合成・配置配線は 8-25 の 20K の 3 手 (`synth_gowin -family gw2a`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) で通した。
+  `dff1` の Gowin の `DFF` は 20K の品種 (GW2A) でも置けて、LUT4 43・ALU 18・DFF 21・IOB 5、`Max frequency` 1550.39 MHz (27 MHz で PASS)。書き込みは未実行
+- 20K は FPGA が別の品種なので、τ と窓の幅 (この題の仮の値) も 9K と同じとは限らない
 
 ## 部品
 
@@ -240,7 +341,9 @@ MTBF の目安 (モデルの仮の値 W = 100 ps・τ = 50 ps による)。
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
 | — | ブレッドボード (half、30 列) | 1 | 9-2 のまま |
-| — | ジャンパ線 | 6 本 | 9-2 のまま |
+| — | ジャンパ線 | 9 本 | 9-2 のまま (GND の 3 本、DIO の 3 本、電池の + の 3 本) |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | DIO2 は Patterns (出力)、DIO0・DIO1 は Logic (入力) |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。AD3 の DIO は 3.3 V にそろえる (0-4)。
@@ -259,7 +362,7 @@ MTBF の目安 (モデルの仮の値 W = 100 ps・τ = 50 ps による)。
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図3 3 秒の窓で err_out は一度も 1 にならない (MTBF の目安は 10^310 秒)
+title: 図5 3 秒の窓で err_out は一度も 1 にならない (MTBF の目安は 10^310 秒)
 device: ad3
 time: 300ms/div
 sample: 10kHz
@@ -287,7 +390,7 @@ cursors: [500ms, 2.5s]
 
 ## シミュレーションでの確かめ
 
-置き場は `sim/06-metastable.v`・`sim/06-metastable-top.v`・`sim/06-metastable.cst`・`sim/06-metastable-model.v`・`sim/06-metastable-tb.v`。
+置き場は `sim/06-metastable.v`・`sim/06-metastable-top.v`・`sim/06-metastable.cst`・`sim/06-metastable-20k.cst`・`sim/06-metastable-model.v`・`sim/06-metastable-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -297,6 +400,7 @@ cursors: [500ms, 2.5s]
 | 合成 (Yosys 0.70+16) | DFF 20・DFFE 1 | 同じ。`ra`・`rb` を `(* keep *)` 付きの普通の `reg` にすると FF 18 個 (DFF 2・DFFE 16) で `rb`・`err`・`seen` が消えた | 合った |
 | 配置配線 (nextpnr-himbaechel 0.11.1-63、`--freq 27`) | 1209.19 MHz、最小の余裕 36.21 ns | 同じ (PASS at 27.00 MHz)。LUT4 43・ALU 18・DFF 21 | 合った |
 | `gowin_pack` | ビットストリームができる | `.fs` ができた (書き込みは未実行) | 合った |
+| 20K (`sim/06-metastable-20k.cst`) | 合成・配置配線・ビットストリームが通る | LUT4 43・ALU 18・DFF 21・IOB 5、1550.39 MHz (PASS at 27.00 MHz)、`.fs` ができた | 合った |
 
 確かめていない数: GW1NR-9 の実物の τ と窓の幅 (データシートに無く、測るにはクロックを上げて食い違いの数を数える)、実機の食い違いの回数。
 

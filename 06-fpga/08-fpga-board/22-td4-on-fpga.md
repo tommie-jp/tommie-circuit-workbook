@@ -21,8 +21,144 @@ device: FPGA
 
 ## 回路図・実体配線図
 
-回路・部品・制約ファイル (`td4.cst`) は 8-6 と同じ (8-6 の図1 が回路図、図2 が実体配線図)。前の題と同じ基板なので再掲しない。
+回路・部品・制約ファイル (`td4.cst`) は 8-6 と同じ (回路図は 8-6 の図1)。実体配線図は 8-6 の配線に電池を足して、ここに描く (図1)。
 DIP スイッチの 4 本が TD4 の `in_port`、AD3 の DIO3〜DIO0 が `out`、DIO4 が `td4_clk` (ヘッダの 5 番、IO25) を読む。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図1 配線は 8-6 と同じ。電池と D1 は右の 35〜39 列
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c35 c39 1N5819 cap=below:1,0
+  SW1: dip-switch4 @ e28 r180
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
+wires:
+  - BAT.+ -- a35 red
+  - BAT.- -- -t37 black
+  - a39 -- +t39 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t33 -- -b33 black
+  - a28 -- -t28 black
+  - a29 -- -t29 black
+  - a30 -- -t30 black
+  - a31 -- -t31 black
+  - j17 -- j31 yellow [v24]
+  - j18 -- j30 orange [v17]
+  - j19 -- j29 yellow [v10]
+  - j20 -- j28 orange [v3]
+  - AD.DIO3 -- j1 green
+  - AD.DIO2 -- j2 green
+  - AD.DIO1 -- j3 green
+  - AD.DIO0 -- j4 green
+  - AD.DIO4 -- j5 purple
+  - AD.GND -- -b10 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-1.svg)
+
+- 置き方と線の色は 8-6 の図2 と同じ。DIP スイッチは 28〜31 列で、FPGA の 17〜20 番ピン (IO51・IO53・IO54・IO55) から黄と橙の線
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。DIP スイッチの右の 35〜39 列に置いた。
+  赤は電池からボードの `5V` (18 列) までの + だけで、上の + のレールから IO のピンへ線を引かない
+- 5 Hz の TD4 は電池で PC から離しても動く。書き込みだけは USB-C のケーブルで行う
+
+### Tang Nano 20K で組むとき
+
+20K は 10 列から挿す (8-3 の図3)。AD3 へ出す 5 本は 8-6 と同じくヘッダの 1〜5 番、DIP スイッチはその先の 8〜11 番に替えた。
+20K のヘッダの 6・7 番 (IO15・IO16) はボードの LED にもつながるピンなので、外へ出す信号には使わない (8-25)。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図2 Tang Nano 20K で組むとき。AD3 はヘッダの 1〜5 番、DIP スイッチは 8〜11 番
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  SW1: dip-switch4 @ e33 r180
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t38 -- -b38 black
+  - a33 -- -t33 black
+  - a34 -- -t34 black
+  - a35 -- -t35 black
+  - a36 -- -t36 black
+  - j17 -- j36 yellow [v24]
+  - j18 -- j35 orange [v17]
+  - j19 -- j34 yellow [v10]
+  - j20 -- j33 orange [v3]
+  - AD.DIO3 -- j10 green
+  - AD.DIO2 -- j11 green
+  - AD.DIO1 -- j12 green
+  - AD.DIO0 -- j13 green
+  - AD.DIO4 -- j14 purple
+  - AD.GND -- -b25 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-2.svg)
+
+| 信号 | 9K | 20K |
+| --- | --- | --- |
+| クロック `clk` (27 MHz) | 52 番 | 4 番 |
+| ボタン (S1) | 4 番 (`rst_n`、押すと 0) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) |
+| `out[3]`〜`out[0]` (AD3 の DIO3〜DIO0) | IO38・IO37・IO36・IO39 (ヘッダの 1〜4 番) | IO73・IO74・IO75・IO85 (ヘッダの 1〜4 番) |
+| `td4_clk` (AD3 の DIO4) | IO25 (ヘッダの 5 番) | IO77 (ヘッダの 5 番) |
+| `sw_n[3]`〜`sw_n[0]` (DIP スイッチ) | IO51・IO53・IO54・IO55 (ヘッダの 17〜20 番) | IO27・IO28・IO25・IO26 (ヘッダの 8〜11 番) |
+| `led_n[0]`〜`led_n[3]` (ボードの LED) | 10・11・13・14 番 | 15・16・17・18 番 |
+
+`top_td4` も `TD4.v` も変えず、ボタンを反転する包み `sim/22-td4-on-fpga-20k.v` (`top20k`) で包む。20K の制約ファイル `sim/22-td4-on-fpga-20k.cst` で替わる行。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "btn" 88;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "sw_n[3]" 27;
+IO_LOC "sw_n[2]" 28;
+IO_LOC "sw_n[1]" 25;
+IO_LOC "sw_n[0]" 26;
+IO_LOC "led_n[0]" 15;
+IO_LOC "led_n[1]" 16;
+IO_LOC "led_n[2]" 17;
+IO_LOC "led_n[3]" 18;
+IO_LOC "out[3]" 73;
+IO_LOC "out[2]" 74;
+IO_LOC "out[1]" 75;
+IO_LOC "out[0]" 85;
+IO_LOC "td4_clk" 77;
+```
+
+- **20K の IO25 はヘッダの 10 番で、9K の IO25 (ヘッダの 5 番) とは別のピンである。** 番号が同じでも場所は違うので、表の「ヘッダの何番」で挿す
+- 合成・配置配線・ビットストリーム作りは 8-25 の 4 手の 20K の側で通した (書き込みは未実行)。LUT4 62・ALU 34・DFF 35・IOB 15、
+  最高の周波数の見積りは 27 MHz のクロック 385.06 MHz・TD4 のクロック 406.67 MHz
 
 ## 論理図
 
@@ -34,7 +170,7 @@ skinparam defaultFontName "Noto Sans CJK JP"
 skinparam rectangle {
   RoundCorner 6
 }
-title 図1 top_td4 は TD4.v を変えずに入れ、クロック・入力・出力の向きだけを合わせる
+title 図3 top_td4 は TD4.v を変えずに入れ、クロック・入力・出力の向きだけを合わせる
 
 rectangle "52 番ピン\n27 MHz" as CLK
 rectangle "4 番ピン\n押しボタン (押すと 0)" as BTN
@@ -201,7 +337,7 @@ openFPGALoader -b tangnano9k top_td4.fs
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図2 TD4 の out は 5 Hz のクロックの立ち上がりで変わり、10 クロック (2 s) で 1 巡りする
+title: 図4 TD4 の out は 5 Hz のクロックの立ち上がりで変わり、10 クロック (2 s) で 1 巡りする
 device: ad3
 time: 250ms/div
 start: -150ms
@@ -249,12 +385,13 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で�
 | lint (`TD4.v`、`--no-timing`、`-Wall` なし) | 警告 0 件 | 0 件 | 合った |
 | lint (`top_td4.v blink.v TD4.v`、`-Wall`) | 10 件 (ASSIGNDLY 5・PROCASSINIT 2・SYNCASYNCNET 3) | 同じ 10 件。`top_td4.v` の `slow` が 1 件 | 合った |
 | TD4 の `out` の並び (12 クロック) | 0011 0110 1100 1000 1000 1100 0110 0011 0001 0001 0011 0110 | 同じ。pc は 1〜9、0、1、2 | 合った |
-| 図2 の 4 本の pattern | `out3`〜`out0` の 13 個ずつ | 上の並びから読み直して同じ | 合った |
+| 図4 の 4 本の pattern | `out3`〜`out0` の 13 個ずつ | 上の並びから読み直して同じ | 合った |
 | 合成 `top_td4` | LUT 50 (25・8・8・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 同じ | 合った |
 | nextpnr `top_td4` (0.33 の `json`) | 27 MHz のクロック 150.74 MHz、TD4 のクロック 226.24 MHz | 同じ (`div.clk` 150.74・`slow` 226.24。使用量は LUT4 86・ALU 36・DFF 35・IOB 15) | 合った |
 | nextpnr `top_td4` (0.70+16 の `json`) | (記載なし) | LUT 28 (LUT1 8・LUT2 1・LUT3 5・LUT4 14)・ALU 29・FF 35。LUT4 62。`div.clk` 207.34 MHz・`cpu.clock` 182.25 MHz (クロックの名前も版で変わる) | 近い (版の差。TD4 のクロックの数は 0.33 より低い) |
+| 20K (`top20k`、`sim/22-td4-on-fpga-20k.v`・`sim/22-td4-on-fpga-20k.cst`、0.70+16) | LUT4 62・ALU 34・DFF 35・IOB 15、385.06 MHz・406.67 MHz | 同じ (`u.clk`・`u.cpu.clock`)。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
 
-確かめていない数: 実機の DIP スイッチ・LED・AD3 の測定。
+確かめていない数: 実機 (9K・20K) の DIP スイッチ・LED・AD3 の測定。
 
 ## 出典
 

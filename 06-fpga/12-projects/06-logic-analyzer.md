@@ -152,11 +152,13 @@ notes:
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電、USB シリアルで PC とつながる |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 約 12 本 | |
+| — | ジャンパ線 | 約 15 本 | 電池の + の 3 本を含む |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Patterns で入力を出し、Logic で同じ線と `txd` の写しを読む |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
-ブレッドボードには電源を配らない。
+ブレッドボードの + レールには、電池で動かすときの電池の電圧 (約 4.2 V) だけが来る。IO のピンへはつながない。
 
 ## 実体配線図
 
@@ -166,12 +168,25 @@ title: 図3 AD3 の 10 本を Tang Nano 9K のピンの列にじかに挿す
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3
     pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
   - -t30 -- -b30 black
   - AD.DIO0 -- j13 green
@@ -184,16 +199,94 @@ wires:
   - AD.DIO7 -- j20 purple
   - AD.DIO8 -- j21 yellow
   - AD.GND -- -b26 black
-notes:
-  - text: 給電と PC への UART は Tang Nano 9K の USB-C から。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/06-logic-analyzer.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/06-logic-analyzer-1.svg)
 
 - Tang Nano 9K は溝をまたいで b 行と i 行に挿す (`@ b1`、12-4 と同じ)。1〜24 番が下の列で、j 行の 1 穴から線を取る。13〜21 番が j13〜j21
-- AD3 の線は j13〜j21 に挿す。DIO0〜DIO3 は緑、DIO4〜DIO7 は紫、`txd` の写しの DIO8 は黄。黒は GND だけ。赤は使わない (+ の電源が無い)
+- AD3 の線は j13〜j21 に挿す。DIO0〜DIO3 は緑、DIO4〜DIO7 は紫、`txd` の写しの DIO8 は黄。黒は GND だけ。赤は電池からボードの `5V` までの + だけ
 - FPGA の GND (26 番ピン、a23) を上の GND のレールへ、AD3 の GND を下のレールへつなぎ、2 本のレールを 30 列でつなぐ
 - 流れる電流は FPGA の入力へ向かうごく小さなもの (プルダウンの数十 µA (マイクロアンペア) ほど、見積り)。信号は 3 MHz 以下にして、ブレッドボードの範囲に収める
+- 電池の配線は 8-3 と同じ (電池の + から D<sub>1</sub> を通して上の + レールへ、+ レールからボードの `5V` (18 列) へ)。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れてボードが動くかは確かめていない (8-3)。
+  ただしこの題は設定を受けるのも貯めた物を送るのも USB-C の USB シリアルなので、ふだんは USB-C をつないだまま使う。電池の配線は、第 8 章から先の図とそろえて描いた
+
+### Tang Nano 20K で組むとき
+
+20K は b 行と h 行に挿し、10 列から挿して左の 1〜9 列を電池とダイオードに空ける (8-3 の図3 と同じ)。
+AD3 の 9 本は、ヘッダの 1〜5 番と 8〜11 番のピンに替えた。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 20K で組むとき。AD3 は 1〜5 番と 8〜11 番へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 green
+  - AD.DIO2 -- j12 green
+  - AD.DIO3 -- j13 green
+  - AD.DIO4 -- j14 purple
+  - AD.DIO5 -- j17 purple
+  - AD.DIO6 -- j18 purple
+  - AD.DIO7 -- j19 purple
+  - AD.DIO8 -- j20 yellow
+  - AD.GND -- -b26 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/06-logic-analyzer-2.svg)
+
+| 信号 | 9K のヘッダ (FPGA のピン) | 20K のヘッダ (FPGA のピン) |
+| --- | --- | --- |
+| `ch[0]` 〜 `ch[3]` | 13〜16 番 (IO40・IO35・IO41・IO42) | 1〜4 番 (IO73・IO74・IO75・IO85) |
+| `ch[4]` | 17 番 (IO51) | 5 番 (IO77) |
+| `ch[5]` 〜 `ch[7]` | 18〜20 番 (IO53・IO54・IO55) | 8〜10 番 (IO27・IO28・IO25) |
+| `txd_mon` | 21 番 (IO56) | 11 番 (IO26) |
+| `txd`・`rxd` (USB シリアル) | ボードの上 (17 番・18 番) | ボードの上 (69 番・70 番) |
+| `led_n[0]`・`led_n[1]` (LED) | ボードの上 (10 番・11 番) | ボードの上 (15 番・16 番) |
+| クロック (27 MHz) | ボードの上 (52 番) | ボードの上 (4 番) |
+
+- 20K の 6・7 番 (IO15・IO16) と 15〜18 番 (IO17〜IO20) のピンはボードの LED にもつながる (8-25)。LED と共用なので外の信号には使わず、5 番の次は 8 番へ飛ばした
+- `top.v` はボタンを使わないので、20K でも 1 行も替えない。替えるのは制約ファイルの `IO_LOC` の番号だけ (`IO_PORT` の行は 9K の `la.cst` と同じ。全体は `sim/06-la-20k.cst`)
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "ch[0]" 73;
+IO_LOC "ch[1]" 74;
+IO_LOC "ch[2]" 75;
+IO_LOC "ch[3]" 85;
+IO_LOC "ch[4]" 77;
+IO_LOC "ch[5]" 27;
+IO_LOC "ch[6]" 28;
+IO_LOC "ch[7]" 25;
+IO_LOC "rxd" 70;
+IO_LOC "txd" 69;
+IO_LOC "led_n[0]" 15;
+IO_LOC "led_n[1]" 16;
+IO_LOC "txd_mon" 26;
+```
+
+合成・配置配線・ビットストリーム作りは 20K の 3 手 (8-25) で通した (下の「シミュレーションでの確かめ」)。20K への書き込みと動作は確かめていない。
 
 ## Verilog
 
@@ -1033,7 +1126,7 @@ AD3 の Logic の 10 MS/s は、見る一番速い変化 (DIO0 の 1 µs) の 10
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 AD3 の Patterns が出す 1 MHz の 8 ビットのカウンタ。D7 の立ち上がりで 0x80
+title: 図5 AD3 の Patterns が出す 1 MHz の 8 ビットのカウンタ。D7 の立ち上がりで 0x80
 device: ad3
 time: 2us/div
 start: -10us
@@ -1057,13 +1150,13 @@ trigger: D7 rising at 0s
 
 カーソル X1 (−0.5 µs) でバスが 0x7F、X2 (0.5 µs) で 0x80。トリガ (D7 の立ち上がり) の所でカウンタが 0x80 になる。
 自作の物で同じパターンを `pattern:10000000` のトリガ・プリトリガ 1024 で読むと、VCD の 1024 µs (1024 番め) が 0x80 で、その前後も 1 ずつ増える (試験 1 と同じ)。
-GTKWave で `ch7`〜`ch0` をまとめて 16 進で出すと、図4 と同じ並びになるはずである。
+GTKWave で `ch7`〜`ch0` をまとめて 16 進で出すと、図5 と同じ並びになるはずである。
 
 ### 自作の物が PC へ送るバイト
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図5 自作の物が PC へ送る頭の 3 バイト (D・0x80・0x81) を DIO8 で見る
+title: 図6 自作の物が PC へ送る頭の 3 バイト (D・0x80・0x81) を DIO8 で見る
 device: ad3
 time: 30us/div
 sample: 10MHz
@@ -1089,11 +1182,11 @@ trigger: TXD falling at 17.333us
 | --- | --- | --- |
 | 深さ | 4096 サンプル (ブロック RAM 2 個) | 合成 (DP × 2)・配置配線 (BSRAM 2 / 26) |
 | いちばん速いサンプル | 27 MS/s (37.04 ns ごと) | 試験 2 |
-| 1 MS/s のカウンタ、トリガ 0x80、`pre` 1024 | 1024 番めが 0x80、4096 個が 1 ずつ増える | 試験 1・図4 |
+| 1 MS/s のカウンタ、トリガ 0x80、`pre` 1024 | 1024 番めが 0x80、4096 個が 1 ずつ増える | 試験 1・図5 |
 | ch3 の立ち上がりのトリガ (27 MS/s、`pre` 100) | 100 番めで 0 → 1、300 サンプルごとに 14 回 | 試験 2 |
 | `F` で止める | 4096 個とも 0x55 | 試験 3 |
 | 10 kHz を 100 kS/s で | 変わり目が 5 サンプルごと、819 回 | 試験 4 |
-| PC へ送る時間 | 0.355 s (4097 バイト、115 385 bps) | 計算・図5 |
+| PC へ送る時間 | 0.355 s (4097 バイト、115 385 bps) | 計算・図6 |
 | 送信・受信のずれ | +0.16 %・−2.34 % (7-6 の範囲 −4.35〜+5.55 % の内側) | 計算 |
 | VCD の時刻 | 1 MS/s で 1 µs ごと、トリガは 1 024 000 000 ps | `test_la.py` |
 | 配置配線の速さ | 121.5〜127.4 MHz で、27 MHz に余裕 | nextpnr |
@@ -1116,10 +1209,11 @@ Verilator 5.042・Icarus Verilog・Python 3.12・Yosys 0.33・Yosys 0.70+16・ne
 | 合成 (Yosys 0.33) | (本文に無い) | LUT 373 (125 + 65 + 80 + 103)、FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9)、ALU 135、DP 2、IBUF 10・OBUF 4 | 補足 |
 | 配置配線 (`--freq 27`) | 121.5〜127.4 MHz | `Max frequency` 121.48〜127.39 MHz (`--seed` 1・2・3 と指定なしの 4 回、127.39 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 507、ALU 162、DFF 270、BSRAM 2 / 26、IOB 14 | 合った |
 | `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
-| 図4・図5 の読み | X1 0x7F・X2 0x80、読み下し 0x44・0x80・0x81 | `logic-fence check` の読みと同じ | 合った |
+| 20K の合成・配置配線・`.fs` (`top.v` はそのまま、`sim/06-la-20k.cst`、Yosys 0.70+16) | 通る | LUT4 507・DFF 270・BSRAM 2 / 46・IOB 14、最高周波数 262.12 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回)。nextpnr は `ch[4]` (77 番) の線を専用の道で引けないと警告 1 件を出し、ふつうの配線で引いた | 合った |
+| 図5・図6 の読み | X1 0x7F・X2 0x80、読み下し 0x44・0x80・0x81 | `logic-fence check` の読みと同じ | 合った |
 
 GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個なので、どちらも 5 % ほどに収まる。
-確かめていない数: 実機の USB シリアル (BL702 が 115 200 bps を通すか)・入力のプルダウンの電流・AD3 の Logic との見比べ。
+確かめていない数: 実機の USB シリアル (BL702 が 115 200 bps を通すか)・入力のプルダウンの電流・AD3 の Logic との見比べ・20K での書き込みと動作。
 
 ## 出典
 

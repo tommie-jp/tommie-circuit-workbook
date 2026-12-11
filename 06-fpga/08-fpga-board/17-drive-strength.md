@@ -14,7 +14,7 @@ device: FPGA
 > [!WARNING]
 > **この題は実機で組んでいない。** Verilog は Verilator で動かして値を確かめ、合成・配置配線・ビットストリーム作りまで
 > 手元の PC で通した。書き込みと、AD3 での測定は実行していない。
-> 図4 の波形と「見るべき値」の立ち上がりの時間は、データシートの値から作った**目安のモデル**で、測った値ではない。
+> 図5 の波形と「見るべき値」の立ち上がりの時間は、データシートの値から作った**目安のモデル**で、測った値ではない。
 
 これまでの題の制約ファイルには、出力のピンごとに `DRIVE=8` と書いてきた (8-5)。これは**駆動の強さ**で、
 ピンが何 mA まで流しても決まった電圧を保てるかを決める。強さを変えても 0 と 1 は変わらない。変わるのは、
@@ -85,7 +85,7 @@ endmodule
 ```text
 IO_LOC "sq_4ma" 38;
 IO_PORT "sq_4ma" IO_TYPE=LVCMOS33 DRIVE=4;
-IO_LOC "sq_24ma" 37;
+IO_LOC "sq_24ma" 57;
 IO_PORT "sq_24ma" IO_TYPE=LVCMOS33 DRIVE=24;
 ```
 
@@ -165,10 +165,12 @@ wires:
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み (書き込んだあとは電池でも動かせる) |
 | C1・C2 | 4.7 nF (472)、セラミック | 2 | ピンに付ける負荷の容量 |
 | — | ブレッドボード (full、63 列) | 1 | |
-| — | ジャンパ線 | 10 本 | |
+| — | ジャンパ線 | 13 本 | 図3 の 10 本と、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 | AD | Analog Discovery 3 | 1 | Scope の 1+・2+ で 2 本のピンを見る |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
@@ -181,17 +183,30 @@ title: 図3 IO38 は左の 16 列、IO57 は右の 47 列へ線を渡し、4.7 n
 board: full
 parts:
   U1: tang-nano-9k @ b20
-  C1: capacitor g16 g14 4.7n
+  C1: capacitor i16 i14 4.7n cap=left
   C2: capacitor g47 g49 4.7n
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c45 c48 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Scope
     pins: [1-, 1+, 2+, 2-]
 wires:
+  - BAT.+ -- a45 red
+  - BAT.- -- -t46 black
+  - a48 -- +t48 red
+  - +t37 -- a37 red
   - a42 -- -t42 black
   - -t52 -- -b52 black
-  - j20 -- f16 yellow
+  - j20 -- h16 yellow [h-70, v-40]
   - j41 -- f47 blue
   - j14 -- -b14 black
   - j49 -- -b49 black
@@ -199,15 +214,84 @@ wires:
   - AD.1- -- -b13 black
   - AD.2+ -- j47 blue
   - AD.2- -- -b50 black
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/17-drive-strength.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/17-drive-strength-1.svg)
 
-- full のブレッドボードの真ん中 (`@ b20`) に Tang Nano 9K を挿し、両側に空いた列を作る。IO38 (1 番ピン) は 20 列、IO57 (22 番ピン) は 41 列の j の穴から、それぞれ左の 16 列・右の 47 列の f の穴へ短い線を渡す
-- コンデンサは g の行に寝かせ、もう片方のピンの列 (14 列・49 列) を j の穴から下の GND のレールへつなぐ。AD3 の 1+・2+ は 16 列・47 列の j の穴に挿す
+- full のブレッドボードの真ん中 (`@ b20`) に Tang Nano 9K を挿し、両側に空いた列を作る。IO38 (1 番ピン) は 20 列、IO57 (22 番ピン) は 41 列の j の穴から、それぞれ左の 16 列 (h の穴)・右の 47 列 (f の穴) へ短い線を渡す
+- コンデンサは C<sub>1</sub> を i の行、C<sub>2</sub> を g の行に寝かせ、もう片方のピンの列 (14 列・49 列) を j の穴から下の GND のレールへつなぐ。AD3 の 1+・2+ は 16 列・47 列の j の穴に挿す
 - 2 本のピンを基板の両端から選んだのは、コンデンサと AD3 の線を交差させずに置くため。IO57 は 3.3 V のピンで、1.8 V の IO79〜IO86 (8-5) ではない
+- 電池の配線は 8-3 の「電池で動かす」と同じで、9K を 19 列右へずらしたぶん、D<sub>1</sub> は `c45`→`c48`、+ レールからボードの `5V` (31 番ピン) へは 37 列へ下ろす。
+  D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れて動くかは確かめていない
+- USB-C のケーブルの絵が左の c〜g 行にかぶるので、C<sub>1</sub> は i 行に寝かせ、IO38 の線は `j20` から `h16` へ渡す (右の C<sub>2</sub> は g 行のまま)
+
+### Tang Nano 20K で組むとき
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 20K で組むとき。4 mA は IO73、24 mA は IO31
+board: full
+parts:
+  U1: tang-nano-20k @ b20
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b11 b15 1N5819 cap=above
+  C1: capacitor i16 i14 4.7n cap=left
+  C2: capacitor i43 i45 4.7n cap=right
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Scope
+    pins: [1-, 1+, 2+, 2-]
+wires:
+  - BAT.+ -- a11 red
+  - BAT.- -- -t13 black
+  - a15 -- +t15 red
+  - +t20 -- a20 red
+  - -t21 -- a21 black
+  - -t52 -- -b52 black
+  - j20 -- h16 yellow [h-70, v-40]
+  - j33 -- h43 blue [v-10, h190, v-30]
+  - j14 -- -b14 black
+  - j45 -- -b45 black
+  - AD.1+ -- j16 yellow
+  - AD.1- -- -b13 black
+  - AD.2+ -- j43 blue
+  - AD.2- -- -b46 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/17-drive-strength-2.svg)
+
+- 20K も full の 20 列 (`@ b20`) に挿す。`5V` (40 番) は 20 列、`GND` (39 番) は 21 列で、電池は左の a・b 行に置く (D<sub>1</sub> は `b11`→`b15`。USB-C のケーブルの絵を避けて b 行)
+- 4 mA の側は 9K と同じヘッダの 1 番 (IO73、20 列)。24 mA の側は右の端に近い 14 番 (IO31、33 列)。
+  15〜18 番 (IO17〜IO20) はボードの LED にもつながる番号 (8-25) で、LED の負荷が付くと立ち上がりの比べ合いにならないので避けた
+- 20K の FPGA (GW2AR-18) でも `DRIVE` を変えるとビットストリームの数行が変わった (下の「シミュレーションでの確かめ」)。
+  GW2AR-18 のデータシートで選べる強さは読んでいない (**未確認**)。9K と同じ 5 つから選ぶ
+
+| 信号 | 9K のピン | 20K のピン | 替わる所 |
+| --- | --- | --- | --- |
+| `clk` | 52 番 | 4 番 | ボードの 27 MHz (8-25) |
+| リセット | 4 番 (`rst_n`、押すと 0) | 88 番 (`rst`、押すと 1) | 20K の最上位 `top_drive20k` で反転して `top_drive` の `rst_n` へ |
+| `sq_4ma` | IO38 (ヘッダ 1 番) | IO73 (ヘッダ 1 番) | |
+| `sq_24ma` | IO57 (ヘッダ 22 番) | IO31 (ヘッダ 14 番) | |
+
+20K の制約ファイル `sim/17-drive-strength-20k.cst` で替わる行。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "sq_4ma" 73;
+IO_LOC "sq_24ma" 31;
+```
+
+合成・配置配線・ビットストリーム作りは 8-25 の 20K の打ち方で通した (書き込みは未実行)。
 
 ## 計器の設定
 
@@ -223,7 +307,7 @@ notes:
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
-title: 図4 同じ方形波でも、4 mA のピンは 4.7 nF をゆっくり充電する (目安のモデル)
+title: 図5 同じ方形波でも、4 mA のピンは 4.7 nF をゆっくり充電する (目安のモデル)
 time: 500ns/div
 trigger: ch2 rising 1.65V at -4div
 ch1: {wave: square 50kHz 1.65V offset 1.65V | rc 470ns, range: 500mV/div, position: -3div}
@@ -239,7 +323,7 @@ measure: [rise, vmax]
 
 ## 実機で確かめる手順
 
-1. `sim/17-drive-strength.cst` のまま書き込み、図4 と同じ設定で 2 本の立ち上がりを測る
+1. `sim/17-drive-strength.cst` のまま書き込み、図5 と同じ設定で 2 本の立ち上がりを測る
 2. IO57 の `DRIVE` を 8・12・16 に変えて書き込み直し、立ち上がりを並べる (1 回ごとに 3 手を回す。8-4)
 3. コンデンサを外して同じことをする。立ち上がりが AD3 の帯域 (目安 39 ns) より速くなり、強さの差が読めなくなるはずである
 
@@ -258,6 +342,7 @@ measure: [rise, vmax]
 ## シミュレーションでの確かめ
 
 Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength.cst` を走らせ直した。
+20K の分は `sim/17-drive-strength-20k.v` (`top_drive` をそのまま入れ、ボタンの向きだけ反転する最上位) と `sim/17-drive-strength-20k.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -265,7 +350,9 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | H・L のクロック数 (5400 クロック) | 2700・2700、2 本の違い 0 | 同じ | 合った |
 | 配置配線 (0.70+16 の `json`) | LUT4 21・ALU 10・DFF 10・203.71 MHz | 同じ (IOB 4) | 合った |
 | `.fs` の違う行 (DRIVE=4 と比べて) | 6: 5・8: 5・12: 5・16: 3・24: 4、6 と 8 は 0 | 同じ | 合った |
-| 図4 の立ち上がり | 1.032 µs・171.4 ns | scope フェンスの `check` で同じ | 合った |
+| 20K (`sim/17-drive-strength-20k.v` と `.cst`、0.70+16) | (記載なし) | 配置配線は通った。LUT4 20・ALU 10・DFF 10・IOB 4、最高の周波数 397.14 MHz (27 MHz で PASS)。`.fs` は 1,358 行 | 通った (書き込みは未実行) |
+| 20K の `.fs` の違う行 (`sq_24ma` の DRIVE を 4 と比べて) | (記載なし) | 6: 4・8: 4・12: 3・16: 2・24: 3、6 と 8 は 0 | 9K と同じく、6 は 8 と同じ |
+| 図5 の立ち上がり | 1.032 µs・171.4 ns | scope フェンスの `check` で同じ | 合った |
 | 2.2 τ の計算 | 1.03 µs・172 ns | 2.197 × 470 ns = 1.033 µs、2.197 × 78.3 ns = 172 ns | 合った |
 
 立ち上がりは計算と図のモデルだけで、LTspice は回していない (抵抗 1 本と容量 1 個の充電で、式で決まる)。実物の出力の形は確かめていない。

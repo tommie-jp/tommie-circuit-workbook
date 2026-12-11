@@ -275,9 +275,11 @@ wires:
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み (書き込んだあとは電池でも動かせる) |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 3 本 | GND の 2 本と IO38 の 1 本 |
+| — | ジャンパ線 | 7 本 | GND の 3 本、IO38 の 1 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 | AD | Analog Discovery 3 | 1 | Logic で IO38 を測る |
 
 電源は既定の 5 V でなく **3.3 V** (FPGA のピン。5 V を入れると壊れる。0-3)。
@@ -286,28 +288,96 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 配線は 8-3 のまま。IO38 (j1) を DIO0 へ
+title: 図3 配線は 8-3 のまま。IO38 (j1) を DIO0 へ。電池でも動かせる
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/10-pll.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/10-pll-1.svg)
 
 - 置き方と線の色は 8-3 と同じ。IO38 は 1 番ピン (j1)
+- 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して動かすときに使う。`5V` のピンから入れて動くかは確かめていない
 - 108 MHz は範囲 (3 MHz 以下) を超えるのでピンに出さない (8-13)
+
+### Tang Nano 20K で組むとき
+
+置き方と電池の配線は 8-3 の図3 と同じ (`@ b10`、電池とダイオードは左の 1〜9 列)。2 MHz はヘッダの 1 番ピン (IO73) へ出す。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 20K で組む。IO73 (1 番) を DIO0 へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/10-pll-2.svg)
+
+| 信号 | 9K | 20K | 20K のヘッダ |
+| --- | --- | --- | --- |
+| `clk` (27 MHz) | 52 | 4 | ボードの上 (8-25) |
+| `out_2m` | 38 (IO38) | 73 (IO73) | 1 番 (下の列の 10 列) |
+| `led_n` | 10 | 15 | ボードの LED (8-25。0 で点く) |
+
+20K の制約ファイルは次の 3 行が替わる (置き場は `sim/10-pll-20k.cst`)。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "out_2m" 73;
+IO_LOC "led_n" 15;
+```
+
+**PLL の設定値も替わる。** 20K の FPGA (GW2AR-18) は VCO の範囲が 500〜1250 MHz で、9K の `pll108.v` の VCO 432 MHz は範囲の外になる。
+`gowin_pll -d "GW2AR-18 C8/I7" -i 27 -o 108 -f pll108.v -m pll108` で作り直すと、`IDIV_SEL` 0・`FBDIV_SEL` 3 は同じで、`ODIV_SEL` が 8 (VCO 864 MHz) になった
+(`gowin_pll` の一覧ではこの型番は「untested」)。`top_pll.v` と `div2m.v` は変えない。
+合成・配置配線・`.fs` 作りまでは通した (下の「シミュレーションでの確かめ」)。書き込みと測定は未実行。
 
 ## 計器の設定
 
@@ -322,7 +392,7 @@ notes:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 IO38 は周期 500 ns の方形波。H と L が 250 ns ずつ
+title: 図5 IO38 は周期 500 ns の方形波。H と L が 250 ns ずつ
 device: ad3
 time: 500ns/div
 start: -500ns
@@ -371,6 +441,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | `pll.clock_in` の配線 | 専用のクロックの配線だけで通る | `net was routed using global resources only` | 合った |
 | 108 MHz の最高の周波数 | 216.73 MHz (PASS at 108.00 MHz) | 216.73 MHz (0.70+16 の `json`)。0.33 の `json` では 202.88 MHz | 合った (0.33 は版の差で近い) |
 | `top.fs` の大きさ | (記載なし) | 2,069,320 バイト | 合った |
+| 20K で合成・配置配線 (`sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst`。`top_pll.v` `div2m.v` は同じ。`-family gw2a`、`GW2AR-LV18QN88C8/I7`) | 図4 の下の表の 3 本のピンと `ODIV_SEL` 8 で通る | 通った。部品は 9K と同じ数 (rPLL 1・ALU 5・DFFR 5・DFFRE 1・LUT1 7・LUT4 2・MUX2_LUT5 3・MUX2_LUT6 1)。IOB 3 / 384・LUT4 15 / 20,736・rPLL 1 / 2、108 MHz の最高の周波数の見積り 442.87 MHz (PASS)。`pnr.json` の rPLL は `ODIV_SEL` 8。`.fs` は 1,358 行・4,618,782 文字 | 通った (書き込みは未実行) |
 
 確かめていない数: 108 MHz が実際に出ること (PLL の中身はシミュレーションできない)、AD3 の測定 (実機が要る)。
 

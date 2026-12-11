@@ -286,7 +286,9 @@ wires:
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 6 本 | GND 3 本と DIO 3 本 |
+| — | ジャンパ線 | 9 本 | GND 3 本、DIO 3 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | DIO2 は Patterns (出力)、DIO0・DIO1 は Logic (入力) |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
@@ -300,26 +302,98 @@ title: 図4 配線は 8-3 のまま、DIO2 (j3) を足す。IO36 は下の列の
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic・Patterns
     pins: [DIO0, DIO1, DIO2, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
   - AD.DIO2 -- j3 blue
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/02-sync-two-ff.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/02-sync-two-ff-1.svg)
 
 - 緑 (IO38・2 段目)・黄 (IO37・1 段目) は Logic の入力、青 (IO36) は Patterns の出力
 - 信号は 1 MHz 以下で、ブレッドボードの範囲 (3 MHz 以下) に収まる。27 MHz のクロックはボードの上だけを通る
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
+  **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
+
+### Tang Nano 20K で組むとき
+
+8-3 の図3 と同じ置き方 (`@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0〜DIO2 を下の列の 1〜3 番ピンへつなぐ。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図5 20K で組むとき。DIO0〜DIO2 は 1〜3 番ピン (IO73〜IO75) へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic・Patterns
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+  - AD.DIO2 -- i12 blue
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/02-sync-two-ff-2.svg)
+
+| 信号 | 9K のピン | 20K のピン |
+| --- | --- | --- |
+| `clk` (ボードの 27 MHz) | 52 | 4 (8-25) |
+| `sync_out` (DIO0) | ヘッダ 1 番 = IO38 | ヘッダ 1 番 = IO73 |
+| `ff1_out` (DIO1) | ヘッダ 2 番 = IO37 | ヘッダ 2 番 = IO74 |
+| `async_in` (DIO2) | ヘッダ 3 番 = IO36 | ヘッダ 3 番 = IO75 |
+
+制約ファイルで替わるのは `IO_LOC` の 4 行だけ (`IO_PORT` の行は 9K と同じ)。置き場は `sim/02-sync-two-ff-20k.cst`。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "async_in" 75;
+IO_LOC "sync_out" 73;
+IO_LOC "ff1_out" 74;
+```
+
+- 合成・配置配線は 8-25 の 20K の 4 手のうち 3 手 (`synth_gowin -family gw2a`・`--device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C`・`gowin_pack -d GW2A-18C`) で通した。
+  DFF 2・IOB 4・LUT4 0 で、27 MHz で PASS。書き込みは未実行
+- 20K の `5V` は 40 番 (10 列)、`GND` は 39 番 (11 列) で、9K と場所が違う (8-3)
 
 ## 計器の設定
 
@@ -333,13 +407,13 @@ notes:
 
 ## Logic に見えるはずの画面
 
-図5は、図2の最初の変化 (100 ns。IN → Q1 が 29.6 ns、IN → Q が 66.7 ns) を AD3 の 8 ns 刻みで読んだ形で、
+図6は、図2の最初の変化 (100 ns。IN → Q1 が 29.6 ns、IN → Q が 66.7 ns) を AD3 の 8 ns 刻みで読んだ形で、
 DIO1 は 32 ns、DIO0 は 72 ns の標本で初めて 1 になる。実機では AD3 と FPGA のクロックが独立なので、トリガのたびに遅れが変わる。
 **図の値はシミュレーションの位相の例である。**
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図5 DIO2 の立ち上がりを 0 に。DIO1 は 32 ns、DIO0 は 72 ns の標本で 1
+title: 図6 DIO2 の立ち上がりを 0 に。DIO1 は 32 ns、DIO0 は 72 ns の標本で 1
 device: ad3
 time: 20ns/div
 start: -40ns
@@ -381,10 +455,11 @@ DIO0 − DIO1 が 37.04 ns に近いことを確かめる (8 ns 刻みなので�
 | 入力から Q までの遅れ | 66.7・63.0・47.4・54.5・65.6 ns | 同じ | 合った |
 | Q1 の変化 | 129.6・425.9・870.4・907.4・1018.5 ns | 同じ | 合った |
 | 700・800 ns のパルス | 取りこぼし | Q1・Q に変化なし | 合った |
-| 図5 | 29.6 ns・66.7 ns を 8 ns 刻みで読む | 29.6 → 32、66.7 → 72 | 合った |
+| 図6 | 29.6 ns・66.7 ns を 8 ns 刻みで読む | 29.6 → 32、66.7 → 72 | 合った |
 | 合成 (`synth_gowin`、Yosys 0.33 と 0.70+16) | DFF 2・IBUF 2・OBUF 2・LUT 0 | 同じ (cells 6) | 合った |
 | 配置配線 (nextpnr-himbaechel 0.11.1-63、`--freq 27`) | `Max frequency` 1166.86 MHz (PASS at 27.00 MHz) | 同じ。LUT4 0・DFF 2 | 合った |
 | `gowin_pack` | ビットストリームができる | `.fs` ができた (書き込みは未実行) | 合った |
+| 20K (`sim/02-sync-two-ff-20k.cst`、Yosys 0.70+16・nextpnr 0.11.1-63) | 合成・配置配線・ビットストリームが通る | DFF 2・IOB 4・LUT4 0、27 MHz で PASS、`.fs` ができた | 合った |
 
 配置配線は表の版で走らせ直した (本文は Yosys 0.69+274・nextpnr 0.11.1-54)。制約ファイルは `sim/02-sync-two-ff.cst`。
 確かめていない数: ピンの遅れ・AD3 での実測・メタステーブルの波形 (実機が要る)。

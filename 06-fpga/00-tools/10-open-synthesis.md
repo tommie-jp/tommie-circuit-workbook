@@ -5,7 +5,7 @@ id: 0-10
 title: 開いた道具で FPGA を合成する — Yosys と nextpnr
 tier: 200
 source: 自作
-board: —
+board: BB
 device: FPGA
 ---
 
@@ -18,7 +18,8 @@ FPGA のメーカーは自前の道具 (Tang Nano 9K なら Gowin EDA) を配っ
 この題では、OSS CAD Suite を入れ、1-6 の全加算器を Tang Nano 9K 向けに、合成から書き込む直前のファイルまで通す。
 ボードはまだ要らない。書き込みと点灯は 8-3・8-4 で行う。
 
-この題は組まない題で、実体配線図と Analog Discovery 3 は付けない。PC の中で道具を回すだけの題なので、ロジックアナライザの画面の図も付けない。
+この題の本体は PC の中で道具を回すだけで、ボードは要らない。8-3・8-4 を済ませて書き込んで確かめるときのために、実体配線図 (9K と 20K) を「見るべき値」の前に置く。
+Analog Discovery 3 とロジックアナライザの画面の図は付けない。結果はボードの LED 2 つで見え、時間で変わらない組み合わせ回路なので、波形を見る物が無い。
 
 > [!NOTE]
 > 書き込み (`openFPGALoader`) と、ボードでの点灯は実行していない。合成・配置配線・ビットストリームまでを PC で回した。
@@ -182,6 +183,108 @@ Info: No Fmax available; no interior timing paths found in design.
 `fa_top.fs` は 2,069,320 バイトだった。8-4 の点滅の回路と同じ大きさだ。ビットストリームは FPGA の全部の設定を並べたもので、回路が小さくても大きさは変わらない。
 `gowin_pack` は `Numpy is not available` などの警告を出すが、遅くなるだけで結果は変わらない (8-4)。
 
+## 実体配線図 (書き込んで確かめるとき)
+
+8-4 の手順で書き込んで確かめるときの配線。ボードの置き方 (`@ b1`) と電池の配線は 8-3 の「電池で動かす」と同じで、DIP スイッチの置き方は 8-6 と同じ。
+
+| 部品 | 値・型番 | 数 | 役 |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| SW1 | DIP スイッチ 4 回路 | 1 | a・b・cin (3 回路を使う) |
+| — | ブレッドボード (full、63 列) | 1 | DIP スイッチまで入れると half (30 列) には収まらない (8-6) |
+| — | ジャンパ線 | 9 本 | GND の 4 本、DIP スイッチの 3 本、電池の + の 2 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図1 DIP スイッチ 3 つを 55・54・53 番へ。電池でも動かせる
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c34 c37 1N5819 cap=below:1,0
+  SW1: dip-switch4 @ e28 r180
+wires:
+  - BAT.+ -- a34 red
+  - BAT.- -- -t39 black
+  - a37 -- +t37 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - a28 -- -t28 black
+  - a29 -- -t29 black
+  - a30 -- -t30 black
+  - j18 -- j30 orange [v17]
+  - j19 -- j29 yellow [v10]
+  - j20 -- j28 orange [v3]
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/10-open-synthesis-1.svg)
+
+- DIP スイッチは溝をまたいで 28〜31 列に挿す (8-6 と同じ)。下の列 (j 行) に FPGA の 18〜20 番ピン (IO53・IO54・IO55) から橙と黄の線を引き、
+  上の列は a 行から上の − レール (GND) へ落とす。ON にするとピンが 0 になる (FPGA の中のプルアップ、`PULL_MODE=UP`)。31 列のスイッチは使わない
+- 28・29・30 列のスイッチが `sw_n[0]` (a、55 番)・`sw_n[1]` (b、54 番)・`sw_n[2]` (cin、53 番)
+- sum と cout はボードの LED (10 番・11 番) に出るので、ブレッドボードに LED は要らない
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
+  この図では D<sub>1</sub> を 34〜37 列に置いた (8-3 の 26〜29 列は DIP スイッチの GND の線と重なるため)。赤は電池から `5V` までの + だけで、IO には引かない
+- 線の色: 黒は GND だけ。橙と黄は DIP スイッチ
+
+### Tang Nano 20K で組むとき
+
+20K (8-2・8-25) は 8-3 の図3 と同じく `@ b10` に挿す。DIP スイッチは 4 列右の 32〜35 列に置き、同じ 18〜20 列のピンから線を引く。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図2 Tang Nano 20K で組むとき。DIP スイッチは 9〜11 番ピン (IO28・IO25・IO26) へ
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  SW1: dip-switch4 @ e32 r180
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - a32 -- -t32 black
+  - a33 -- -t33 black
+  - a34 -- -t34 black
+  - j18 -- j34 orange [v17]
+  - j19 -- j33 yellow [v10]
+  - j20 -- j32 orange [v3]
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/10-open-synthesis-2.svg)
+
+| 信号 | 9K のピン | 20K のピン | 20K の制約ファイル |
+| --- | --- | --- | --- |
+| `sw_n[0]` (a) | 55 番 (ヘッダの 20 番、20 列) | IO26 (ヘッダの 11 番、20 列) | `IO_LOC "sw_n[0]" 26;` |
+| `sw_n[1]` (b) | 54 番 (ヘッダの 19 番、19 列) | IO25 (ヘッダの 10 番、19 列) | `IO_LOC "sw_n[1]" 25;` |
+| `sw_n[2]` (cin) | 53 番 (ヘッダの 18 番、18 列) | IO28 (ヘッダの 9 番、18 列) | `IO_LOC "sw_n[2]" 28;` |
+| `led_n[0]` (sum) | 10 番 (ボードの LED) | 15 番 (ボードの LED) | `IO_LOC "led_n[0]" 15;` |
+| `led_n[1]` (cout) | 11 番 (ボードの LED) | 16 番 (ボードの LED) | `IO_LOC "led_n[1]" 16;` |
+
+- Verilog (`fa_top.v`) は 1 行も変えない。ボタンを使わない回路なので、20K のボタンの向き (8-25) も関わらない
+- スイッチの線はブレッドボードの同じ 18〜20 列から取る。20K ではそこに IO28・IO25・IO26 が来る。20K の IO15〜IO20 はボードの LED と共用なので、スイッチには使わない (8-25)
+- 打ち方は 8-25 の 3 手 (`synth_gowin -family gw2a`、`--device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C`、`gowin_pack -d GW2A-18C`)。
+  `sim/10-open-synthesis-20k.cst` で通した (下の「シミュレーションでの確かめ」)。書き込みは未実行
+
 ## 見るべき値
 
 | 確かめること | 値 |
@@ -209,6 +312,7 @@ Info: No Fmax available; no interior timing paths found in design.
 | 配置配線 | IOB 5・LUT4 2・Fmax なし | 同じ | 合った |
 | 制約を 13 番に変える | 出力の置き場所が変わる | `X0Y14/IOBA` → `X0Y20/IOBB` | 合った |
 | `fa_top.fs` | 2,069,320 バイト | 同じ | 合った |
+| 20K (`sim/10-open-synthesis-20k.cst`、8-25 の 3 手) | 配置配線とビットストリームが通る | IOB 5・LUT4 2・Fmax なし、`fa_top.fs` 4,618,782 バイト | 合った |
 
 この全加算器の論理そのものは、1-6 で 8 通りを確かめてある。この題では配置配線の後のシミュレーションはしていない。
 

@@ -135,9 +135,11 @@ wires:
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み (書き込んだあとは電池でも動かせる) |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 5 本 | |
+| — | ジャンパ線 | 8 本 | GND の 3 本、DIO の 2 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 | AD | Analog Discovery 3 | 1 | Logic で IO37 を測る |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
@@ -146,29 +148,93 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図2 配線は 8-3 のまま。IO37 (j2) を DIO1 で読む
+title: 図2 配線は 8-3 のまま。IO37 (j2) を DIO1 で読む。電池でも動かせる
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/05-constraints.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/05-constraints-1.svg)
 
 - IO37 は 2 番ピンで、下の列の 2 列 (j2)。8-3 で黄の線を挿してある
 - 信号は 1 Hz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
+- 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れて動くかは確かめていない
+
+### Tang Nano 20K で組むとき
+
+置き方と電池の配線は 8-3 の図3 と同じ。8-4 の 20K の制約ファイル (`blink_out` が 73 番 = ヘッダの 1 番) から、
+`blink_out` を 9K の IO37 と同じ 2 番ピン (IO74、i11) に移す。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図3 20K で組むとき。点滅は 2 番ピン (IO74) へ移る
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/05-constraints-2.svg)
+
+| 制約ファイル | 9K | 20K |
+| --- | --- | --- |
+| 移す前 (8-4) | `IO_LOC "blink_out" 38;` (ヘッダの 1 番) | `IO_LOC "blink_out" 73;` (ヘッダの 1 番) |
+| 移したあと (この題) | `IO_LOC "blink_out" 37;` (ヘッダの 2 番) | `IO_LOC "blink_out" 74;` (ヘッダの 2 番) |
+
+```bash
+sed 's/"blink_out" 73/"blink_out" 74/' top.cst > a74.cst
+```
+
+20K の `top.v` と `top.cst` は 8-4 の「Tang Nano 20K で組むとき」の物で、配置配線から先は 8-25 の 20K の打ち方 (`GW2AR-LV18QN88C8/I7`・`GW2A-18C`) で通した (書き込みは未実行)。
+9K の 38 番と 37 番は FPGA の中で隣り合う組だったが、20K の 73 番と 74 番は `X39Y0` と `X33Y0` で、同じ組ではなかった (下の「シミュレーションでの確かめ」)。ヘッダで隣でも、FPGA の中で隣とは限らない。
+ヘッダの 1・2 番の並びは 9K と同じなので、配線は挿し直さない。
 
 ## 計器の設定
 
@@ -179,13 +245,13 @@ notes:
 | 標本化 | 1 kS/s |
 | トリガ | DIO1 の立ち上がり |
 
-8-4 の図4 と同じ設定で、レーンだけを DIO0 から DIO1 に替えた。
+8-4 の図5 と同じ設定で、レーンだけを DIO0 から DIO1 に替えた。
 
 ## Logic に見えるはずの画面
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図3 点滅は DIO1 (IO37) に移る。周期は 8-4 と同じ 1 s
+title: 図4 点滅は DIO1 (IO37) に移る。周期は 8-4 と同じ 1 s
 device: ad3
 time: 250ms/div
 start: -250ms
@@ -226,6 +292,7 @@ nextpnr-himbaechel 0.11.1-63 と gowin_pack (OSS CAD Suite、yosys 0.70+16) で�
 | 2 つの出力を同じピン (10) | `ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`・止まる | 同じ | 合った |
 | Verilog に無い名前 (`nosuch`) | `Info: Cell nosuch not found`・止まらない | 同じ。gowin_pack も `.fs` を作った | 合った |
 | 1.8 V の 79 番に `LVCMOS33` | 何も言わない・gowin_pack も `.fs` を作る | 同じ (エラーも警告も無い) | 合った |
+| 20K で 73 番 → 74 番 (`sim/04-blink-flow-20k.v`・`sim/05-constraints-20k.cst`) | (記載なし) | 配置配線とビットストリーム作りが通った。`blink_out` のバッファは `X39Y0/IOBA` (73 番) → `X33Y0/IOBB` (74 番)。最高の周波数 297.27 MHz (27 MHz で PASS) | 通った (書き込みは未実行) |
 
 `Cell O_psram_ck[0] not found` のような `Info` が、制約ファイルが正しいときにも 26 行ほど出る (nextpnr が持つ既定の制約の分)。
 `nosuch` の行はその中から探すと 1 行見つかる。実機での確かめは、この題では行っていない。

@@ -9,7 +9,7 @@
 - { id: 0-7, tier: 100, board: —, device: SIM, title: Verilator の lint で書き間違いを見つける }
 - { id: 0-8, tier: 200, board: —, device: SIM, title: Windows (MSYS2) で道具を入れる }
 - { id: 0-9, tier: 200, board: BB, device: PICO, title: Debug Probe で Pico 2 に書き込み、UART のログを見る }
-- { id: 0-10, tier: 200, board: —, device: FPGA, title: 開いた道具で FPGA を合成する — Yosys と nextpnr }
+- { id: 0-10, tier: 200, board: BB, device: FPGA, title: 開いた道具で FPGA を合成する — Yosys と nextpnr }
 - { id: 0-11, tier: 200, board: —, device: SIM, title: CI で回帰を回す — GitHub Actions で Verilator の試験 }
 - { id: 1-1, tier: 50, board: —, device: SIM, title: assign で AND・OR・NOT — 論理図と Verilog を並べる }
 - { id: 1-2, tier: 50, board: —, device: SIM, title: module と port — 回路を箱にして呼ぶ }
@@ -154,21 +154,21 @@
 - { id: 8-9, tier: 100, board: BB, device: FPGA, title: 押しボタンと 7 セグをつなぐ }
 - { id: 8-10, tier: 100, board: BB, device: FPGA, title: PLL でクロックを作る }
 - { id: 8-11, tier: 100, board: —, device: FPGA, title: ブロック RAM }
-- { id: 8-12, tier: 100, board: —, device: FPGA, title: 電源を切ると消える書き込みと、残る書き込み }
+- { id: 8-12, tier: 100, board: BB, device: FPGA, title: 電源を切ると消える書き込みと、残る書き込み }
 - { id: 8-13, tier: 100, board: BB, device: FPGA, title: ブレッドボードに出す信号は 3 MHz まで — 速いクロックは分周して出す }
 - { id: 8-14, tier: 200, board: —, device: FPGA, title: LUT 1 個に何が入るか — 4 入力の関数 }
 - { id: 8-15, tier: 200, board: —, device: FPGA, title: 桁上げの専用の回路 }
-- { id: 8-16, tier: 200, board: —, device: FPGA, title: FPGA の中にロジックアナライザを入れる }
+- { id: 8-16, tier: 200, board: BB, device: FPGA, title: FPGA の中にロジックアナライザを入れる }
 - { id: 8-17, tier: 200, board: BB, device: FPGA, title: ピンの駆動の強さと立ち上がりを波形で見る }
-- { id: 8-18, tier: 200, board: —, device: FPGA, title: 開いた道具とメーカーの道具で結果を比べる }
-- { id: 8-19, tier: 200, board: —, device: FPGA, title: HDMI に絵を出す }
+- { id: 8-18, tier: 200, board: BB, device: FPGA, title: 開いた道具とメーカーの道具で結果を比べる }
+- { id: 8-19, tier: 200, board: BB, device: FPGA, title: HDMI に絵を出す }
 - { id: 8-20, tier: 200, board: BB, device: FPGA, title: 5 V の回路とつなぐ — レベル変換 }
-- { id: 8-21, tier: 200, board: —, device: FPGA, title: 配置を図で見る }
+- { id: 8-21, tier: 200, board: BB, device: FPGA, title: 配置を図で見る }
 - { id: 8-22, tier: 100, board: BB, device: FPGA, title: TD4 を FPGA で動かす — TD4.v を変えずに、分周した 5 Hz をクロックに }
 - { id: 8-23, tier: 100, board: —, device: FPGA, title: 使われないレジスタは合成で消える — TD4 の 17 ビットが 12 個になる理由 }
 - { id: 8-24, tier: 100, board: —, device: FPGA, title: ROM の初期値を $readmemh で入れる — ブロック RAM に入れるか LUT にするか }
 - { id: 8-27, tier: 100, board: BB, device: FPGA, title: Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる }
-- { id: 8-25, tier: 100, board: —, device: FPGA, title: Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える }
+- { id: 8-25, tier: 100, board: BB, device: FPGA, title: Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える }
 - { id: 8-26, tier: 100, board: BB, device: FPGA, title: ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で }
 - { id: 9-1, tier: 50, board: —, device: SIM, title: セットアップとホールド — クロックの前後で動かしてはいけない時間 }
 - { id: 9-2, tier: 50, board: BB, device: FPGA, title: 外から来る信号はフリップフロップ 2 段で受ける }

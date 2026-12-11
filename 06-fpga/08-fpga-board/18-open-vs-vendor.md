@@ -5,7 +5,7 @@ id: 8-18
 title: 開いた道具とメーカーの道具で結果を比べる
 tier: 200
 source: 自作
-board: —
+board: BB
 device: FPGA
 ---
 
@@ -21,7 +21,8 @@ FPGA のメーカーも自前の道具を配っていて、Tang Nano 9K の FPGA
 同じ Verilog と同じ制約ファイルを両方に通すと、使う LUT の数も、最高の周波数の見積りも同じにはならない。
 この題では、比べる物と比べ方を決め、開いた道具の側の数を取る。メーカーの道具の側は、手順を書いて空けておく。
 
-実体配線図・Analog Discovery 3・`logic` の図は入れない (**組まない題**。道具の出力を比べるだけで、配線も信号も無い)。
+Analog Discovery 3 の設定と `logic` の図は入れない (道具の出力を比べるのが主で、信号の形は 8-13 と同じ)。
+実体配線図は、2 つの `.fs` を書き込んで 8-13 の 3 つの周波数を測るとき (下の手順の 4) の配線を描く (図2)。
 
 ## 2 つの道筋
 
@@ -128,6 +129,47 @@ Gowin EDA は手元に無いので、次の手順で数を取り、上の表の�
 - **LUT の数は違ってよい。** 数え方も違う。nextpnr の `LUT4` には ALU の数も入っている (8-8)。メーカーの道具の表がどう数えるかを先に読む
 - **最高の周波数は、遅れのモデルが違うので、そのままでは比べられない。** どちらも見積りで、本物は実機でしか分からない (9-4 のリングオシレータで FPGA の遅れを測る)
 - 27 MHz で使うかぎり、上の 3 つはどちらの道具でも余裕がある (開いた道具の見積りで 4 倍以上) はずである。差が効くのは、PLL で速いクロックを使うとき (8-10) である
+
+### 2 つの `.fs` を測るときの配線
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図2 配線は 8-13 のまま。j1〜j3 を DIO0〜DIO2 へ
+board: half
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j2 yellow
+  - AD.DIO2 -- j3 orange
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/18-open-vs-vendor.svg)
+
+- 8-13 の図3 と同じ配線に、8-3 と同じ電池の配線を足した (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)
+- どちらの `.fs` も同じ配線で測る。書き込むたびに USB-C のケーブルが要る
+- Tang Nano 20K の図は描かない。この題はメーカーの道具を 9K の FPGA (`GW1NR-LV9QN88PC6/I5`) で比べる題で、20K で同じ比べをするなら Gowin EDA の側から測り直しになる。開いた道具での 9K と 20K の比べは 15-8
 
 ## 見るべき値
 

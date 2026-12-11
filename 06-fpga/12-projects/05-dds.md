@@ -35,7 +35,7 @@ device: FPGA
 | 出す周波数の上限 | ブレッドボードでは 3 MHz 以下。この抵抗では 0.5 MHz あたりから振幅が落ちる | 帯域は R-2R の出力抵抗 (10 kΩ) とオシロの入力容量で決まる (下の「R-2R の値」) |
 | 周波数の設定 | ボタン (4 番ピン) でプリセットを順に。UART (9600 bps) で `ftw` を 16 進 8 桁 + 改行 | ボタンは配線が要らない。UART は 7-2 の `uart_rx` を 27 MHz・9600 bps (7-6 の表で −0.12 %) で使う |
 | 同期の出力 | `sync` = 位相の前半 (0〜π (パイ)) で 1 の方形波を 32 番ピンに出す | オシロのトリガに使う。正弦が真ん中を上へ横切る所で立ち上がる |
-| 電源 | USB-C から Tang Nano 9K へ。ブレッドボードに電源は配らない | R-2R はピンの 3.3 V で動かす。電源レールは GND だけ使う |
+| 電源 | USB-C から Tang Nano 9K へ。PC から離すときは単 3 電池 3 本をボードの `5V` へ (8-3) | R-2R はピンの 3.3 V で動かす。+ レールには電池の電圧だけが来て、R-2R へはつながない |
 
 FPGA のピンは 3.3 V (0-3)。使うピンは全部 3.3 V の列で、1.8 V の `IO79`〜`IO86` は使わない。
 
@@ -189,20 +189,31 @@ DNL (微分非直線性) は、隣どうしのコードの電圧差が 1 LSB (3.
 | R0〜R7、RT | 20 kΩ (E24)、1 %、1/4 W | 9 | R-2R の 2R |
 | R8〜R14 | 10 kΩ (E24)、1 %、1/4 W | 7 | R-2R の R |
 | — | ブレッドボード (full、63 列) | 1 | |
-| — | ジャンパ線 | 約 15 本 | |
+| — | ジャンパ線 | 約 18 本 | 電池の + の 3 本を含む |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Scope の 1 で出力、2 で `sync` を見る。Spectrum で 1 を見る |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
-ブレッドボードには電源を配らず、R-2R は FPGA のピンの 3.3 V で動かす。
+R-2R は FPGA のピンの 3.3 V で動かす。ブレッドボードの + レールには、電池で動かすときの電池の電圧 (約 4.2 V) だけが来る。
 
 ## 実体配線図
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 R-2R をブレッドボードの右半分に組む。電源は USB-C から Tang Nano 9K へ
+title: 図3 R-2R をブレッドボードの右半分に組む。電源は USB-C か電池から Tang Nano 9K へ
 board: full
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c57 c60 1N5819 cap=below
   R7: resistor e30 f30 20k
   R6: resistor e33 f33 20k
   R5: resistor e36 f36 20k
@@ -225,6 +236,10 @@ parts:
     label: AD3
     pins: [GND, 2+, 1-, 2-, 1+]
 wires:
+  - BAT.+ -- a57 red
+  - BAT.- -- -t59 black
+  - a60 -- +t60 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
   - a54 -- -t54 black
   - j20 -- j30 purple [h10, v12, h180]
@@ -240,19 +255,130 @@ wires:
   - AD.1+ -- a30 green
   - AD.1- -- -t27 black
   - AD.2- -- -t28 black
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/05-dds.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/05-dds-1.svg)
 
 - Tang Nano 9K は溝をまたいで b 行と i 行に挿す (`@ b1`、12-4 と同じ)。1〜24 番が下の列で、j 行の 1 穴から線を取る
 - R-2R は回路図と左右が逆に並ぶ。`dac[7]` (20 番ピン) の R<sub>7</sub> が左の 30 列、`dac[0]` (13 番ピン) の R<sub>0</sub> が右の 51 列。こうすると 8 本の線が入れ子になる。内側の線 (紫) ほど浅く、外側の線 (白) ほど深く基板の下の縁へ回したので、線どうしは交わらない
 - 2R (R<sub>0</sub>〜R<sub>7</sub>) は溝をまたいで縦に挿す。下の列 (f〜j) に FPGA から線が来て、上の列 (a〜e) が R-2R の節になる。節どうしを R (R<sub>8</sub>〜R<sub>14</sub>) が b 行と c 行で交互につなぐ
 - R<sub>T</sub> は 51 列の節から 54 列へ。54 列を GND のレールへ落とす
 - 出力は 30 列の節 (`dac[7]` の節) から AD3 の 1+ へ。`sync` は上の列の 22 列 (27 番ピン、`IO32`) から 2+ へ。AD3 のピンは左から GND・2+・1−・2−・1+ と、挿す列の順に並べた (線が交わらない)
-- 線の色: 黒は GND だけ。FPGA から R-2R への 8 本は、`dac[0]` から順に白・灰・茶・橙・黄・緑・青・紫。赤は使わない (+ の電源が無い)
+- 線の色: 黒は GND だけ。FPGA から R-2R への 8 本は、`dac[0]` から順に白・灰・茶・橙・黄・緑・青・紫。赤は電池からボードの `5V` までの + だけ
 - 流れる電流は 1 本のピンで最大 0.11 mA ほど (3.3 V ÷ 30 kΩ)。信号は 3 MHz 以下で、ブレッドボードの範囲に収まる
+- 電池の配線は 8-3 と同じ形で、左は AD3 の線で埋まっているので右端に置いた。電池の + を 57 列へ入れ、D<sub>1</sub> (`c57` がアノード、`c60` がカソード) を通して上の + レールへ、+ レールからボードの `5V` (18 列) へ。
+  D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れてボードが動くかは確かめていない (8-3)。電池だけのときは UART で周波数を決められないので、ボタンのプリセットで選ぶ
+
+### Tang Nano 20K で組むとき
+
+20K は b 行と h 行に挿し、10 列から挿して左の 1〜9 列を電池とダイオードに空ける (8-3 の図3 と同じ)。
+20K のボードの右の端が 29 列まで来るので、R-2R は 9K の図より 3 列右 (33〜57 列) に組む。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 20K で組むとき。R-2R は 3 列右へ、dac は 1〜5 番と 8〜10 番へ
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  R7: resistor e33 f33 20k
+  R6: resistor e36 f36 20k
+  R5: resistor e39 f39 20k
+  R4: resistor e42 f42 20k
+  R3: resistor e45 f45 20k
+  R2: resistor e48 f48 20k
+  R1: resistor e51 f51 20k
+  R0: resistor e54 f54 20k
+  RT: resistor d54 d57 20k
+  R14: resistor c33 c36 10k
+  R13: resistor b36 b39 10k
+  R12: resistor c39 c42 10k
+  R11: resistor b42 b45 10k
+  R10: resistor c45 c48 10k
+  R9: resistor b48 b51 10k
+  R8: resistor c51 c54 10k
+  AD:
+    type: device
+    at: top
+    label: AD3
+    pins: [GND, 1-, 2-, 2+, 1+]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - a57 -- -t57 black
+  - j19 -- j33 purple [h10, v12, h260]
+  - j18 -- j36 blue [h10, v19, h340]
+  - j17 -- j39 green [h10, v26, h420]
+  - j14 -- j42 yellow [h10, v33, h540]
+  - j13 -- j45 orange [h10, v40, h620]
+  - j12 -- j48 brown [h10, v47, h700]
+  - j11 -- j51 gray [h10, v54, h780]
+  - j10 -- j54 white [h10, v61, h860]
+  - AD.GND -- -t22 black
+  - AD.1- -- -t24 black
+  - AD.2- -- -t26 black
+  - AD.2+ -- a29 pink
+  - AD.1+ -- a33 green
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/05-dds-2.svg)
+
+| 信号 | 9K のヘッダ (FPGA のピン) | 20K のヘッダ (FPGA のピン) |
+| --- | --- | --- |
+| `dac[0]` 〜 `dac[3]` | 13〜16 番 (IO40・IO35・IO41・IO42) | 1〜4 番 (IO73・IO74・IO75・IO85) |
+| `dac[4]` | 17 番 (IO51) | 5 番 (IO77) |
+| `dac[5]` 〜 `dac[7]` | 18〜20 番 (IO53・IO54・IO55) | 8〜10 番 (IO27・IO28・IO25) |
+| `sync` | 27 番 (IO32) | 21 番 (IO52) |
+| `rxd` (USB シリアル) | ボードの上 (18 番) | ボードの上 (70 番) |
+| ボタン | ボードの上 (4 番、押すと 0) | ボードの上 (88 番、**押すと 1**) |
+| クロック (27 MHz) | ボードの上 (52 番) | ボードの上 (4 番) |
+
+- 20K の 6・7 番 (IO15・IO16) と 15〜18 番 (IO17〜IO20) のピンはボードの LED にもつながる (8-25)。LED と共用なので R-2R には使わず、5 番の次は 8 番へ飛ばした
+- `sync` は AD3 が上にあるので、上の列の 21 番 (29 列) から取った。AD3 のピンは左から GND・1−・2−・2+・1+ に並べ替えた (挿す列の順。線が交わらない)
+- `top.v` は替えず、ボタンを反転する包みで入れる (11-12 の 20K と同じ形)
+
+```verilog
+// 12-5 の top を Tang Nano 20K に載せる包み。20K のボタンは押すと 1 なので反転して btn_n へ
+module top20k (
+    input        clk,      // 4 番ピン。27 MHz
+    input        btn,      // 88 番ピン。S1 (押すと 1)
+    input        rxd,      // 70 番ピン。ボードの USB シリアル (BL616) から FPGA へ
+    output [7:0] dac,      // ヘッダの 1〜5・8〜10 番 (FPGA の 73・74・75・85・77・27・28・25 番)
+    output       sync      // ヘッダの 21 番 (FPGA の 52 番)
+);
+    top u (.clk(clk), .btn_n(~btn), .rxd(rxd), .dac(dac), .sync(sync));
+endmodule
+```
+
+20K の制約ファイルで替わる `IO_LOC` の行 (全体は `sim/05-dds-20k.cst`。ボタンは `PULL_MODE=DOWN`)。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "btn" 88;
+IO_LOC "rxd" 70;
+IO_LOC "dac[0]" 73;
+IO_LOC "dac[1]" 74;
+IO_LOC "dac[2]" 75;
+IO_LOC "dac[3]" 85;
+IO_LOC "dac[4]" 77;
+IO_LOC "dac[5]" 27;
+IO_LOC "dac[6]" 28;
+IO_LOC "dac[7]" 25;
+IO_LOC "sync" 52;
+```
+
+合成・配置配線・ビットストリーム作りは 20K の 3 手 (8-25) で通した (下の「シミュレーションでの確かめ」)。20K への書き込みと R-2R の出力は確かめていない。
 
 ## Verilog
 
@@ -774,7 +900,7 @@ python3 -c "print(f'{round(440 * 2**32 / 27e6):08X}')"     # 440 Hz の ftw → 
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
-title: 図4 100 kHz の正弦と sync。正弦は R-2R と入力容量で 10 度ほど遅れる
+title: 図5 100 kHz の正弦と sync。正弦は R-2R と入力容量で 10 度ほど遅れる
 time: 2us/div
 trigger: ch2 rising 1.65V at -5div
 ch1: {wave: sine 100kHz 1.64V offset 1.64V | delay 37ns | rc 300ns, range: 1V/div, position: -2div}
@@ -793,7 +919,7 @@ measure: [vpp, avg, freq]
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
-title: 図5 0.999893 MHz の線と、位相の切り捨てのスプリアス (見積り)
+title: 図6 0.999893 MHz の線と、位相の切り捨てのスプリアス (見積り)
 device: ad3
 sweep: 0-10MHz
 samples: 8192
@@ -841,12 +967,12 @@ markers: [999.893kHz, 1.109482MHz, 3.109268MHz]
 | 位相の切り捨てのスプリアス (SFDR) | −60.19 dBc (目安 −60.2 dBc) | FFT と計算 |
 | 表を 4096 語にした SFDR | 67.94 dBc | FFT |
 | R-2R の帯域 | f<sub>c</sub> = 531 kHz (30 pF の見積り) | 計算 |
-| 100 kHz の Vpp | 3.22 V (図4) | scope の理想の波 |
-| 0.999893 MHz の線の高さ | 7.71 dBm (図5、見積り) | 計算 |
+| 100 kHz の Vpp | 3.22 V (図5) | scope の理想の波 |
+| 0.999893 MHz の線の高さ | 7.71 dBm (図6、見積り) | 計算 |
 | R-2R の最大 DNL (出力抵抗 25〜50 Ω) | 0.10〜0.21 LSB | 節の式を解いた計算 |
 
 実機で確かめる数: 出力の Vpp と遅れ (100 kHz・1 MHz)、Spectrum の線の高さとスプリアス、AD3 の床。
-測った CSV は題のファイルの隣に置いて、図4・図5 に `data:` で重ねる。
+測った CSV は題のファイルの隣に置いて、図5・図6 に `data:` で重ねる。
 
 ## シミュレーションでの確かめ (対象外を含む)
 
@@ -866,11 +992,12 @@ Verilator 5.042・Python 3.12 (numpy 1.26)・Yosys 0.33・Yosys 0.70+16・nextpn
 | 合成 4096 語 (Yosys 0.33) | ブロック RAM 2 個 | SP × 2 (ほかは同じ数) | 合った |
 | 配置配線 (`--freq 27`) | (本文に無い) | `Max frequency` 96.46〜103.95 MHz (`--seed` 1・2・3 と指定なしの 4 回、99.03 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 341、ALU 148、DFF 170、BSRAM 1 / 26、IOB 12 | 補足 |
 | `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
+| 20K の合成・配置配線・`.fs` (`sim/05-dds-20k.v` の包みと `sim/05-dds-20k.cst`、Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63) | 通る | LUT4 393・DFF 170・BSRAM 1 / 46・IOB 12、最高周波数 185.15 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回) | 合った |
 | R-2R の DNL | 10 kΩ で 0.10・0.21 LSB、1 kΩ で 1.02・2.03 LSB | 8 節の節点方程式を numpy で解いた | 計算 |
-| 図5 の高さ | 7.71・−53.22・−61.55 dBm | 14.32 dBm + dBc + 低域 + sinc | 計算 |
+| 図6 の高さ | 7.71・−53.22・−61.55 dBm | 14.32 dBm + dBc + 低域 + sinc | 計算 |
 
 GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個なので、どちらも 2〜4 % に収まる。
-確かめていない数: 実機の出力・ピンの出力抵抗 (25〜50 Ω)・入力容量 (30 pF)・図4・図5 の AD3 の測定。
+確かめていない数: 実機の出力・ピンの出力抵抗 (25〜50 Ω)・入力容量 (30 pF)・図5・図6 の AD3 の測定・20K での書き込みと出力。
 
 ## 出典
 

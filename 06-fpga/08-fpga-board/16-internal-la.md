@@ -5,7 +5,7 @@ id: 8-16
 title: FPGA の中にロジックアナライザを入れる
 tier: 200
 source: 自作
-board: —
+board: BB
 device: FPGA
 ---
 
@@ -23,7 +23,7 @@ AD3 の Logic で見られるのは、**ピンに出した信号**だけであ�
 そこで、**ロジックアナライザそのものを FPGA の中に入れる**。中の信号を FPGA のクロックで読み、ブロック RAM に貯め、
 あとで PC へ送る。この題では、12-6 で作るロジックアナライザ (`la`) を、ピンの代わりに中の信号へつなぐ。見られる側は 8-13 の分周の回路である。
 
-実体配線図・Analog Discovery 3 は入れない (**組まない題**。ボードの USB だけで済み、ブレッドボードに何も足さない)。
+Analog Discovery 3 は入れない (中の信号はボードの USB で PC へ送るので、AD3 が要らない)。実体配線図は、ボードを挿して電池の配線を足した形だけを描く (図3・図4)。
 画面の図は、AD3 ではなく、この中のロジックアナライザが返した値を波形にした物 (図2) にする。
 
 ## 2 つのやり方
@@ -215,6 +215,104 @@ LUT4 が 8,772 / 8,640 (101 %) になり、nextpnr は `Unable to place cell …
 同じ 0.33 でも `-json` を付けなければ `DP` 2 個に入る。0.33 の `synth_gowin -h` は `-json` を「nextpnr-gowin がまだ対応していない機能を止める」と説明している。
 **メモリの大きい回路は、OSS CAD Suite の新しい yosys (この題では 0.70+16) で合成する。** 12-6 の回路も同じである。
 
+## 実体配線図
+
+ボードをブレッドボードに挿し、USB-C のケーブルと電池をつなぐだけである。ブレッドボードには信号の線を足さない。
+
+| 部品 | 値・型番 | 数 | 役 |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電・書き込み・USB シリアル |
+| — | ブレッドボード (half、30 列) | 1 | |
+| — | ジャンパ線 | 4 本 | GND の 1 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図3 Tang Nano 9K を挿し、USB-C と電池をつなぐ。信号の線は足さない
+board: half
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
+wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-1.svg)
+
+- 置き方と電池の配線は 8-3 と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れて動くかは確かめていない
+- **この題は貯めた値を USB シリアルで PC へ送るので、USB-C のケーブルはつないだまま使う。** 電池は、書き込んだあと PC から離して `out_3m` などを出し続けるときだけ役に立つ
+- ピンに出している IO38・IO37・IO36 を AD3 で見比べるとき (下の手順 4) は、8-13 の図3 と同じく j1〜j3 を DIO0〜DIO2 へ、GND を − レールへつなぐ
+
+### Tang Nano 20K で組むとき
+
+置き方と電池の配線は 8-3 の図3 と同じ (`@ b10`、電池とダイオードは左の 1〜9 列)。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 20K で組むとき。USB-C と電池だけをつなぐ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-2.svg)
+
+| 信号 | 9K のピン | 20K のピン |
+| --- | --- | --- |
+| `out_3m`・`out_1m`・`out_100k` | IO38・IO37・IO36 (ヘッダの 1〜3 番) | IO73・IO74・IO75 (ヘッダの 1〜3 番) |
+| `clk` (ボードの 27 MHz) | 52 | 4 |
+| リセットの押しボタン | 4 (`rst_n`。押すと 0) | 88 (`rst`。押すと 1) |
+| `rxd` (PC → FPGA) | 18 | 70 |
+| `txd` (FPGA → PC) | 17 | 69 |
+| `led_n[0]`・`led_n[1]` (ボードの LED) | 10・11 | 15・16 |
+
+20K の制約ファイルで替わる行は次のとおり (全体は `sim/16-internal-la-20k.cst`)。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "out_3m" 73;
+IO_LOC "out_1m" 74;
+IO_LOC "out_100k" 75;
+IO_LOC "rxd" 70;
+IO_LOC "txd" 69;
+IO_LOC "led_n[0]" 15;
+IO_LOC "led_n[1]" 16;
+```
+
+- 20K のボタンは押すと 1 なので、最上位はリセットの入力を `rst` にして `wire rst = ~rst_n;` の 1 行を外す (8-25)。`la` と `clkdiv` は変えない。最上位は `sim/16-internal-la-20k.v` (`top_ila_20k`)
+- 20K の USB シリアルは 69・70 番 (8-25)。`la.py` の `--port` には 20K の USB シリアルの名前を渡す
+- 書き込みは `openFPGALoader -b tangnano20k` (8-25)。20K での書き込みと `la.py` のやり取りは実行していない
+
 ## 実機で確かめる手順
 
 1. `yosys` (0.70+16)・`nextpnr-himbaechel`・`gowin_pack` で `top_ila.fs` を作り、`openFPGALoader -b tangnano9k` で書き込む (8-4)
@@ -251,6 +349,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 0.33 (`-json` あり) | `RAM16SDP4` 512・LUT4 101 %・配置配線が止まる | 同じ | 合った |
 | 0.33 (`-json` なし) | `DP` 2 | 同じ | 合った |
 | ビットストリーム | `gowin_pack` が通る | 通った (3,556,680 バイト) | 合った |
+| 20K で合成・配置配線 (`sim/16-internal-la-20k.v`・`-20k.cst`、`synth_gowin -family gw2a`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) | 通る | 通った (0.70+16。lint は `DECLFILENAME` を除き 0 件。LUT4 573・ALU 210・DFF 296・BSRAM 2 / 46・IOB 9、257.93 MHz で 27 MHz を PASS、`.fs` は 7,261,470 バイト) | 合った |
 
 図2 は試験の数 (周期 9・27・270 個、`p3` の幅 1 個) から描いた。`la.py` で VCD にする所は 12-6 の試験 (`test_la.py`) で確かめてあり、この題では回していない。
 

@@ -339,7 +339,9 @@ wires:
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 6 本 | GND の 3 本と DIO の 3 本 |
+| — | ジャンパ線 | 9 本 | GND の 3 本、DIO の 3 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Logic で IO38・IO37・IO36 を読む |
 
 電源は既定の 5 V ではなく **3.3 V** (FPGA のピン)。5 V を入れると壊れるため (0-3)。
@@ -353,26 +355,98 @@ title: 図4 配線は 8-3 のまま、DIO2 (j3) を足す。IO38・IO37・IO36 �
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
   - AD.DIO2 -- j3 blue
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/05-glitch.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/05-glitch-1.svg)
 
 - a は 1.6875 MHz で、ブレッドボードの範囲 (3 MHz 以下) に収まる。細いパルスの中身は、それより速い成分を含む。
   **ブレッドボードの線の寄生容量が ns のパルスをなまらせる**ことがある。見えなくなったら線を短くする
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
+  **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
+
+### Tang Nano 20K で組むとき
+
+8-3 の図3 と同じ置き方 (`@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0〜DIO2 を下の列の 1〜3 番ピンへつなぐ。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図5 20K で組むとき。DIO0〜DIO2 は 1〜3 番ピン (IO73〜IO75) へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+  - AD.DIO2 -- i12 blue
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/05-glitch-2.svg)
+
+| 信号 | 9K のピン | 20K のピン |
+| --- | --- | --- |
+| `clk` (ボードの 27 MHz) | 52 | 4 (8-25) |
+| `a_out` (DIO0) | ヘッダ 1 番 = IO38 | ヘッダ 1 番 = IO73 |
+| `y_raw` (DIO1) | ヘッダ 2 番 = IO37 | ヘッダ 2 番 = IO74 |
+| `y_reg` (DIO2) | ヘッダ 3 番 = IO36 | ヘッダ 3 番 = IO75 |
+
+制約ファイルで替わるのは `IO_LOC` の 4 行だけ。置き場は `sim/05-glitch-20k.cst`。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "a_out" 73;
+IO_LOC "y_raw" 74;
+IO_LOC "y_reg" 75;
+```
+
+- 合成・配置配線は 8-25 の 20K の 3 手 (`synth_gowin -family gw2a`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) で通した (M = 16)。
+  nextpnr の LUT4 24・ALU 6・DFF 5・IOB 4、`Max frequency` 648.93 MHz (27 MHz で PASS)。書き込みは未実行
+- 20K は FPGA が別の品種 (GW2AR-18) なので、**パルスの幅 (遅れる経路の LUT 16 個の遅れ) は 9K と同じとは限らない**。測って書く
 
 ## 計器の設定
 
@@ -385,12 +459,12 @@ notes:
 
 ## Logic に見えるはずの画面
 
-図5は、**パルスの幅を仮に 24 ns (3 標本) とした例**。実物の幅は、遅れる経路の LUT 16 個の遅れで決まり、測るまで分からない。
+図6は、**パルスの幅を仮に 24 ns (3 標本) とした例**。実物の幅は、遅れる経路の LUT 16 個の遅れで決まり、測るまで分からない。
 8 ns より細ければ、Logic の画面には出ないか、1 標本だけ現れる。
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図5 仮の例 (幅 24 ns)。y_raw は a_out の変わり目に細いパルス。y_reg は 0 のまま
+title: 図6 仮の例 (幅 24 ns)。y_raw は a_out の変わり目に細いパルス。y_reg は 0 のまま
 device: ad3
 time: 100ns/div
 start: -100ns
@@ -439,6 +513,7 @@ Logic で見えない幅なら、AD3 の Scope で `y_raw` を読む (帯域と�
 | nextpnr の `Max frequency` (M = 16、`--freq 27`) | 334.45 MHz | 334.45 MHz (PASS at 27.00 MHz) | 合った |
 | M = 4・16・64・256・1024 の `Max frequency` | どれも 334.45 MHz で動かない | 5 つとも 334.45 MHz (LUT1 は M + 1 個) | 合った |
 | `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた (M = 16) | 合った |
+| 20K (`sim/05-glitch-20k.cst`、M = 16) | 合成・配置配線・ビットストリームが通る | LUT4 24・ALU 6・DFF 5・IOB 4、648.93 MHz (PASS at 27.00 MHz)、`.fs` ができた | 合った |
 
 配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせ直した (本文は 0.69+274 と 0.11.1-54)。
 制約ファイルは `sim/05-glitch.cst`。クロックの名前は `clk_IBUF_I_O` と報告された。

@@ -5,7 +5,7 @@ id: 8-21
 title: 配置を図で見る
 tier: 200
 source: 自作
-board: —
+board: BB
 device: FPGA
 ---
 
@@ -18,7 +18,8 @@ device: FPGA
 8-1 で、配置配線は「LUT と FF を FPGA の中のどこに置き、どのスイッチをオンにするかを決める手順」だと書いた。
 この題では、その「どこに置いたか」を図にして読む。回路は 8-13 の 3 つの分周 (`top_div`) である。
 
-実体配線図・Analog Discovery 3・`logic` の図は入れない (**組まない題**。道具の出力を読むだけで、配線も信号も無い)。
+Analog Discovery 3 の設定と `logic` の図は入れない (道具の出力を読む題で、信号の形は 8-13 と同じ)。
+実体配線図は、ピンを動かした制約ファイルで書き込んで確かめるときの配線を描く (図1。組んでいない)。
 
 ## 置いた場所はどこに書いてあるか
 
@@ -132,6 +133,48 @@ Y28  .......P..P....................................
 - 出力のピンは Y28 の X7 と X10 に移り、分周のまとまりも左下の X1〜6・Y19〜22 へ**ピンについて動いた**
 - 最高の周波数の見積りは 225.58 MHz で、元のピンの seed 1 と同じだった。この回路ではピンの場所は速さに効いていない
 - **制約ファイルのピンの割り当て (8-5) は、ピンだけでなく、中の回路の置き場所まで決める。** 回路が大きくなると、ピンを離れた辺に散らすと線が長くなり、遅くなりうる
+
+### ピンを動かした回路を書き込むなら
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図1 出力を 25〜27 番にしたら、AD3 はヘッダの 5〜7 番へ
+board: half
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- j5 green
+  - AD.DIO1 -- j6 yellow
+  - AD.DIO2 -- j7 orange
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/21-placement.svg)
+
+- `sim/21-placement-other-pins.cst` の 25・26・27 番は FPGA のピンの番号で、ヘッダでは 5・6・7 番 (下の列の 5〜7 列) に当たる。8-13 の図3 の j1〜j3 から、AD3 の線を挿し替えるだけで測れる
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)
+- 置き場所が変わっても、3 つの周波数は 8-13 と同じに出るはず (**確かめていない**)。速さの見積りも同じ 225.58 MHz で、27 MHz に対して余裕がある
+- Tang Nano 20K の図は描かない。上の字の図は 9K の FPGA (GW1NR-9) のタイルの番地 (X 0〜46・Y 0〜28) で、20K の FPGA (GW2AR-18) は升目の数から違う。20K で同じ図を作るなら、20K の配置配線の出力で描き直す
 
 ## 道具が描く図
 

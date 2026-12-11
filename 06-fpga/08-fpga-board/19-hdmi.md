@@ -5,7 +5,7 @@ id: 8-19
 title: HDMI に絵を出す
 tier: 200
 source: 自作
-board: —
+board: BB
 device: FPGA
 ---
 
@@ -19,8 +19,8 @@ device: FPGA
 Tang Nano 9K には HDMI の受け口が付いている。FPGA のピンから直に配線されていて、間に映像の IC は無い。
 **HDMI の信号は FPGA が全部作る。** この題では 640 × 480・60 Hz の画面に 8 本のカラーバーを出す。
 
-実体配線図・Analog Discovery 3 は入れない (ボードと HDMI のケーブルとモニタだけで、ブレッドボードを使わない。HDMI の線の 1 本は 252 Mbps で、AD3 の Logic の 125 MS/s の外)。
-画面の図は、シミュレーションで数えた走査のタイミング (図2) にする。
+Analog Discovery 3 は入れない (HDMI の線の 1 本は 252 Mbps で、AD3 の Logic の 125 MS/s の外)。
+画面の図は、シミュレーションで数えた走査のタイミング (図2) にする。実体配線図は、ボードを電池でも動かせるようにブレッドボードに挿し、HDMI のケーブルでモニタへつなぐ形 (図3・図4) を描く。
 
 ## HDMI の中身
 
@@ -204,9 +204,110 @@ nextpnr の判定は `--freq 27` に対して PASS と出る。本当に使う�
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
-| — | HDMI のケーブル | 1 | ボードの受け口からモニタへ |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から書き込み。給電は USB-C か電池 (図3) |
+| — | ブレッドボード (full、63 列) | 1 | ボードと電池と D<sub>1</sub> を挿す |
+| — | ジャンパ線 | 5 本 | 電池の + の 3 本、GND の 2 本 |
+| W<sub>1</sub> | USB-C のケーブル (データの通る物) | 1 | PC とボード。書き込みのときだけ要る |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
+| W<sub>2</sub> | HDMI のケーブル (Type A – Type A) | 1 | ボードの受け口 (USB-C と反対の端) からモニタへ |
 | — | HDMI の入力のあるモニタ | 1 | 640 × 480・60 Hz を映せる物 |
+
+## 実体配線図
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図3 Tang Nano 9K を電池でも動かせるように挿し、HDMI でモニタへつなぐ
+board: full
+parts:
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  U1: tang-nano-9k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  W2:
+    type: hdmi-cable
+    from: U1.HDMI
+  D1: schottky c1 c5 1N5819 cap=above
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - -t32 -- a32 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/19-hdmi-1.svg)
+
+- 配線は 15-4 の図3 と同じ。HDMI の口は USB-C と反対の端にあり、W<sub>2</sub> は図の右へ伸びる
+- 電池の配線の考えは 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
+  ボードを 10 列から挿し、左の 1〜9 列を電池と D<sub>1</sub> に空けた。`5V` (31 番ピン) は 27 列、`GND` (26 番ピン) は 32 列
+- ヘッダの信号のピンには何もつながない。23・24 番 (IO68・IO69) は HDMI の線と同じピンなので、特にこの 2 本は空けておく
+
+### Tang Nano 20K で組むとき
+
+20K にも HDMI の受け口があり、USB-C と反対の端に付いている。挿し方は 8-3 の図3 と同じ。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 20K で組むとき。HDMI の口は 20K でも USB-C と反対の端
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  W2:
+    type: hdmi-cable
+    from: U1.HDMI
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/19-hdmi-2.svg)
+
+20K の HDMI の口は FPGA の別のピンにつながっていて、**差動の出力の部品の名前も替わる** (15-8)。9K の HDMI の口のピンは抵抗で差動を真似る `ELVDS_OBUF` で出すが、
+20K の口のピンは本物の差動 (True LVDS) のピンで、`TLVDS_OBUF` でないとビットストリーム作りが止まる。
+
+| 信号 | 9K | 20K |
+| --- | --- | --- |
+| クロック `clk` (27 MHz) | 52 番 | 4 番 |
+| ボタン (S1) | 4 番 (`rst_n`、押すと 0) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) |
+| HDMI のクロック (p・n) | 69・68 番 | 33・34 番 |
+| HDMI のデータ 0・1・2 (p・n) | 71・70 / 73・72 / 75・74 番 | 35・36 / 37・38 / 39・40 番 |
+| 差動の出力の部品 | `ELVDS_OBUF`・`IO_TYPE=LVDS25E` | `TLVDS_OBUF`・`IO_TYPE=LVDS25` |
+
+20K の制約ファイル `sim/19-hdmi-20k.cst` (15-8 の物と同じ) は、p と n を 1 本ずつ書く。替わる行はこうなる (データ 1・2 も同じ形)。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "btn" 88;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "tmds_clk_p" 33;
+IO_PORT "tmds_clk_p" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=3.5;
+IO_LOC "tmds_clk_n" 34;
+IO_PORT "tmds_clk_n" IO_TYPE=LVDS25 PULL_MODE=NONE DRIVE=3.5;
+IO_LOC "tmds_d_p[0]" 35;
+IO_LOC "tmds_d_n[0]" 36;
+```
+
+- `top_hdmi` の `ELVDS_OBUF` を `TLVDS_OBUF` に書き替え (2 か所。`sed 's/ELVDS_OBUF/TLVDS_OBUF/g'`)、ボタンを反転する包み `sim/19-hdmi-20k.v` (`top20k`) で包む。PLL の値 (126 MHz) は 9K と同じまま通った
+- 合成・配置配線・ビットストリーム作りは 8-25 の 4 手の 20K の側で通した。LUT4 335・ALU 178・DFF 70・IOLOGICO 3・IOB 10、画素のクロックの最高の周波数の見積り 144.15 MHz (15-8 と同じ)
+- **20K の HDMI に絵が出るかは確かめていない。** 書き込みも未実行
 
 ## 実機で確かめる手順
 
@@ -243,6 +344,7 @@ Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63�
 | ビットストリーム | `gowin_pack` が通る | 通った (2,069,320 バイト) | 合った |
 | PLL の値 | 2・13・4 で 126 MHz | `gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 126` の出力と同じ。Sipeed の例の PLL の値とも同じ | 合った |
 | `OSER10` と差動の出力の動き | — | シミュレーションしていない (PLL と `CLKDIV` のモデルがクロックを作らない) | 対象外 |
+| 20K (`top20k`、`TLVDS_OBUF` に替えた `top_hdmi`・`sim/19-hdmi-20k.v`・`sim/19-hdmi-20k.cst`) | LUT4 335・ALU 178・DFF 70・IOLOGICO 3・IOB 10・144.15 MHz | 同じ。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
 
 ## 出典
 

@@ -194,7 +194,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 | LUT (LUT1〜LUT4) | 31 | 9 |
 | nextpnr の最高の周波数の見積り | 256.28 MHz (27 MHz で PASS) | 245.52 MHz (27 MHz で PASS) |
 
-- FF 29 個のうち 24 個は `phase`。`dac` の 8 本は 5 個にまとめられた。表の値のビットには、0 ビット目と 2 ビット目、1 ビット目と 3 ビット目のように、16 語とも同じ並びになる物があり、合成が 1 つにした (図4 の D0 と D2、D1 と D3 は同じ波形)
+- FF 29 個のうち 24 個は `phase`。`dac` の 8 本は 5 個にまとめられた。表の値のビットには、0 ビット目と 2 ビット目、1 ビット目と 3 ビット目のように、16 語とも同じ並びになる物があり、合成が 1 つにした (図5 の D0 と D2、D1 と D3 は同じ波形)
 - 24 ビットの足し算は ALU (桁上げの専用の回路) を並べた形になった
 - 0.70+16 の結果を nextpnr に通すと、LUT4 33・ALU 24・DFF 29・IOB 11 で、BSRAM と乗算器 (DSP) は 0 だった。`gowin_pack` はエラー無しで `.fs` を書いた
 
@@ -240,7 +240,9 @@ wires:
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 12 本 | DIO の 9 本と GND の 3 本 |
+| — | ジャンパ線 | 15 本 | DIO の 9 本、GND の 3 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Logic で 9 本を読む |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
@@ -253,14 +255,27 @@ title: 図3 j1 から j9 を DIO0 から DIO8 へ。GND は下のレールから
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
@@ -271,15 +286,104 @@ wires:
   - AD.DIO6 -- j7 white
   - AD.DIO7 -- j8 brown [v-45, h-132]
   - AD.DIO8 -- j9 pink [v-55, h-152]
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/08-dds.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/08-dds-1.svg)
 
 - 置き方は 8-3・8-13 と同じ (`@ b1`)。下の列の 1〜9 番ピンが j1〜j9 に出る
-- 線の色: 黒は GND だけ。`dac[0]` から順に緑・黄・橙・青・紫・灰・白・茶、`sync` が桃。赤は使わない (+ の電源が無い)
+- 線の色: 黒は GND だけ。`dac[0]` から順に緑・黄・橙・青・紫・灰・白・茶、`sync` が桃。赤は電池からボードの `5V` までの + だけ
 - 出る信号は、いちばん速い `dac` のビットでも 1 段 6.25 µs (160 kHz) ごとにしか変わらない。ブレッドボードの範囲 (3 MHz 以下) に収まる
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
+  **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
+
+### Tang Nano 20K で組むとき
+
+8-3 の図3 と同じ置き方 (`@ b10`。左の 1〜9 列に電池とダイオード) で、下の列のヘッダの 1〜5 番と 8〜11 番を使う。
+**6・7 番 (IO15・IO16) と 15〜18 番 (IO17〜IO20) は 20K ではボードの LED にもつながる番号** (8-25) なので、外へ出す信号には使わない。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 20K で組むとき。LED と共用の 6・7 番ピンを飛ばして 9 本を読む
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
+  - AD.DIO2 -- j12 orange
+  - AD.DIO3 -- j13 blue
+  - AD.DIO4 -- j14 purple
+  - AD.DIO5 -- j17 gray
+  - AD.DIO6 -- j18 white
+  - AD.DIO7 -- j19 brown
+  - AD.DIO8 -- j20 pink
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/08-dds-2.svg)
+
+| 信号 | 9K のピン | 20K のピン |
+| --- | --- | --- |
+| `clk` (ボードの 27 MHz) | 52 | 4 (8-25) |
+| リセット (ボードの押しボタン S1) | 4 (`rst_n`。押すと 0) | 88 (`rst`。**押すと 1**、8-25) |
+| `dac[0]`〜`dac[4]` (DIO0〜DIO4) | ヘッダ 1〜5 番 = IO38・IO37・IO36・IO39・IO25 | ヘッダ 1〜5 番 = IO73・IO74・IO75・IO85・IO77 |
+| `dac[5]`〜`dac[7]` (DIO5〜DIO7) | ヘッダ 6〜8 番 = IO26・IO27・IO28 | ヘッダ 8〜10 番 = IO27・IO28・IO25 |
+| `sync` (DIO8) | ヘッダ 9 番 = IO29 | ヘッダ 11 番 = IO26 |
+
+20K のボタンは押すと 1 なので、`dds16` の `rst_n` へは反転して入れる (8-25 と同じ考え)。最上位を 1 つ足す (`sim/08-dds-20k.v`)。
+
+```verilog
+// top_dds20k.v  Tang Nano 20K に載せる最上位。S1 は押すと 1 なので、反転して rst_n へ
+module top_dds20k (
+    input        clk,    // 4 番ピン。ボードの 27 MHz
+    input        rst,    // 88 番ピン。ボードの押しボタン S1 (押すと 1)
+    output [7:0] dac,
+    output       sync
+);
+    dds16 u (.clk(clk), .rst_n(~rst), .dac(dac), .sync(sync));
+endmodule
+```
+
+制約ファイルで替わる行 (`sim/08-dds-20k.cst`)。`rst` は `IO_PORT` も `PULL_MODE=DOWN` に替える。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "dac[0]" 73;
+IO_LOC "dac[1]" 74;
+IO_LOC "dac[2]" 75;
+IO_LOC "dac[3]" 85;
+IO_LOC "dac[4]" 77;
+IO_LOC "dac[5]" 27;
+IO_LOC "dac[6]" 28;
+IO_LOC "dac[7]" 25;
+IO_LOC "sync" 26;
+```
+
+- 合成・配置配線は 8-25 の 20K の 3 手 (`synth_gowin -family gw2a -top top_dds20k`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) で通した。
+  LUT4 32・ALU 24・DFF 29・IOB 11、`Max frequency` 453.31 MHz (27 MHz で PASS)。書き込みは未実行
+- 20K のヘッダは全部 3.3 V (8-25) なので、9K のように 1.8 V の列を避ける必要は無い
 
 ## 計器の設定
 
@@ -296,7 +400,7 @@ notes:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 DAC は 128 から 255 へ上り 0 へ下りて 100 us で 128 に戻る
+title: 図5 DAC は 128 から 255 へ上り 0 へ下りて 100 us で 128 に戻る
 device: ad3
 time: 11us/div
 sample: 10MHz
@@ -322,7 +426,7 @@ DAC のバスの値を時刻に対して描くと、次のような階段にな�
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
-title: 図5 16 段の階段が正弦をなぞる。段は位相が 22.5° 進むごとに変わる
+title: 図6 16 段の階段が正弦をなぞる。段は位相が 22.5° 進むごとに変わる
 x: 時間 µs 0..100
 y: dac の値 LSB 0..255
 lines:
@@ -351,7 +455,7 @@ notes:
 | DAC が SYNC より遅れる | 1 クロック (37 ns) | シミュレーション | 測って書く (10 MS/s では見えない。125 MS/s にすれば 4.6 標本) |
 | 使った量 | LUT4 33・ALU 24・DFF 29・IOB 11 | nextpnr (0.70+16 の合成) | — |
 
-図4のカーソル X1 = 30 µs では DAC = 255 (表の頂上)、X2 = 80 µs では DAC = 0 (表の谷)。ΔX = 50 µs は半周期 (1/ΔX の 20 kHz は周波数ではない)。SYNC は 50 µs に下がり、100 µs に立ち上がる (トリガの T)。もう 1 周期を見たいときは、窓を 220 µs (22 µs/div) にする (バスの数字は細かくて読めなくなる)。
+図5のカーソル X1 = 30 µs では DAC = 255 (表の頂上)、X2 = 80 µs では DAC = 0 (表の谷)。ΔX = 50 µs は半周期 (1/ΔX の 20 kHz は周波数ではない)。SYNC は 50 µs に下がり、100 µs に立ち上がる (トリガの T)。もう 1 周期を見たいときは、窓を 220 µs (22 µs/div) にする (バスの数字は細かくて読めなくなる)。
 
 ## シミュレーションでの確かめ
 
@@ -362,12 +466,13 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | lint (`-Wall`) | 警告 0 件 | 0 件 | 合った |
 | 1 秒の SYNC の立ち上がり | 10 000 回 | 10000 回 | 合った |
 | 1 段の長さ・SYNC の H と L | 168〜169・1 349〜1 350 クロック | 同じ | 合った |
-| DAC の並び・変わる時刻 | 図4 | テストベンチが出したクロックの番号を 27 で割って作った | 合った |
+| DAC の並び・変わる時刻 | 図5 | テストベンチが出したクロックの番号を 27 で割って作った | 合った |
 | 合成 (0.33 / 0.70+16) | 上の表 | 同じ | 合った |
 | nextpnr | 256.28 MHz / 245.52 MHz、LUT4 33・ALU 24・DFF 29・IOB 11 (0.70+16) | 同じ | 合った |
 | `gowin_pack` | エラー無し | `.fs` 2 069 320 字 (どちらの版の合成でも) | 合った |
+| 20K (`sim/08-dds-20k.v`・`sim/08-dds-20k.cst`、0.70+16) | 合成・配置配線・ビットストリームが通る | lint 0 件。LUT4 32・ALU 24・DFF 29・IOB 11、453.31 MHz (PASS at 27.00 MHz)、`.fs` ができた | 合った |
 
-図5の階段と正弦は算術の値で、シミュレーションで確かめたのは 16 段の値と段の長さである。
+図6の階段と正弦は算術の値で、シミュレーションで確かめたのは 16 段の値と段の長さである。
 nextpnr の `Max frequency` は 1 回の実行の値で、`--seed` は振っていない。実機は無いので、実機で出る数は確かめていない。
 
 ## 出典

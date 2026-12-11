@@ -212,9 +212,11 @@ wires:
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み (書き込んだあとは電池でも動かせる) |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 5 本 | |
+| — | ジャンパ線 | 8 本 | GND の 3 本、DIO の 2 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 | AD | Analog Discovery 3 | 1 | Logic で q3・q4 を測る |
 | — | Raspberry Pi Pico 2 と 5-5 の配線 | 1 式 | 比べる相手。5-5 の題のまま |
 
@@ -228,25 +230,94 @@ title: 図3 配線は 8-3 のまま。q3 (j1) を DIO0、q4 (j2) を DIO1 へ
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/07-speed-soft-vs-fpga.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/07-speed-soft-vs-fpga-1.svg)
 
 - 速い方の `q3` は 1.6875 MHz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
 - Pico 2 の Soft-FPGA は、5-5 の題の配線のまま別のブレッドボードで測る。AD3 は付け替える
+- 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れて動くかは確かめていない
+
+### Tang Nano 20K で組むとき
+
+置き方と電池の配線は 8-3 の図3 と同じ。`q3` と `q4` は 9K と同じヘッダの 1 番・2 番 (IO73・IO74) に出す。20K の発振器も 27 MHz なので、見るべき値は最高の周波数の見積りのほかは変わらない (計算値)。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 20K で組むとき。q3 は 1 番ピン (IO73)、q4 は 2 番 (IO74)
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/07-speed-soft-vs-fpga-2.svg)
+
+| 信号 | 9K | 20K | 替わる所 |
+| --- | --- | --- | --- |
+| `clk` (27 MHz) | 52 番 | 4 番 | ボードの上 |
+| ボタン | 4 番 (押すと 0)。名前は `rst_n` | 88 番 (S1、**押すと 1**)。名前は `rst` | ボードの上。`top_count.v` も替える |
+| `q3` | 38 番 (ヘッダの 1 番、j1) | 73 番 (ヘッダの 1 番、i10) | ヘッダ |
+| `q4` | 37 番 (ヘッダの 2 番、j2) | 74 番 (ヘッダの 2 番、i11) | ヘッダ |
+
+20K の `top_count.v` は、8-25 と同じくボタンの反転を外す (`input rst` にして `.rst(rst)` を渡す)。制約ファイルで替わる行は次のとおり。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "q3" 73;
+IO_LOC "q4" 74;
+```
+
+合成・配置配線・ビットストリーム作りは 8-25 の 20K の打ち方で通した (下の「シミュレーションでの確かめ」。書き込みは未実行)。
 
 ## 計器の設定
 
@@ -263,7 +334,7 @@ notes:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 q3 は 27 MHz の 16 分の 1 (1.6875 MHz)。q4 はその半分
+title: 図5 q3 は 27 MHz の 16 分の 1 (1.6875 MHz)。q4 はその半分
 device: ad3
 time: 400ns/div
 start: -200ns
@@ -313,19 +384,20 @@ trigger: q3 rising at 0s
 ## シミュレーションでの確かめ (対象外を含む)
 
 Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_count.v` `tb_count.v` と 2-4 の `counter.v` を走らせ直した。
-置き場は `sim/07-speed-soft-vs-fpga.v` と `sim/07-speed-soft-vs-fpga-tb.v`。
+置き場は `sim/07-speed-soft-vs-fpga.v` と `sim/07-speed-soft-vs-fpga-tb.v`。20K の分は `sim/07-speed-soft-vs-fpga-20k.v` と `sim/07-speed-soft-vs-fpga-20k.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (`-Wall`) | 警告 0 件 | 0 件 | 合った |
 | `q3` の変わり目 | 8 クロックごと (clock 8・16・24・32) | 同じ | 合った |
 | `q4` の変わり目 | 16 クロックごと (clock 16・32・48)、`q3` が下がるのと同じクロック | 同じ | 合った |
-| 図4 の `q4` の pattern | 00110011001100110 (296.3 ns/ビット) | 上の変わり目から読み直して同じ | 合った |
+| 図5 の `q4` の pattern | 00110011001100110 (296.3 ns/ビット) | 上の変わり目から読み直して同じ | 合った |
 | 合成 (0.33) | DFFR 5・ALU 5・LUT1 5 | 同じ | 合った |
 | 合成 (0.70+16) | (記載なし) | DFFR 5・ALU 5・LUT1 2 (LUT1 は版で 5 → 2) | 合った (版の差) |
 | nextpnr の最高の周波数 (0.33 の `json`) | 295.60 MHz | 295.60 MHz (27 MHz で PASS。LUT4 11・ALU 6・DFF 5) | 合った |
 | nextpnr の最高の周波数 (0.70+16 の `json`) | (記載なし) | 283.61 MHz (LUT4 8・ALU 6・DFF 5) | 近い (版の差) |
 | 8-22 の TD4 の 226.24 MHz | 226.24 MHz | 8-22 の表で同じ値を確かめた | 合った |
+| 20K (`sim/07-speed-soft-vs-fpga-20k.v` と `.cst`、0.70+16) | (記載なし) | 配置配線は通った。LUT4 7・ALU 6・DFF 5・IOB 4、最高の周波数 634.52 MHz (27 MHz で PASS) | 通った (書き込みは未実行) |
 
 確かめていない数: Soft-FPGA との速さの比 (本文でも未測定)、AD3 の測定 (実機が要る)。
 

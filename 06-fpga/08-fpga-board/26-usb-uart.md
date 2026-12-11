@@ -179,7 +179,10 @@ wires:
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電・書き込み・USB シリアル |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 5 本 | |
+| — | ジャンパ線 | 8 本 | GND の 3 本、DIO の 2 本、電池の + の 3 本 |
+| — | USB-C のケーブル (データの通る物) | 1 | PC とボード。書き込みと USB シリアル |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。この題では使わない |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Logic で IO38・IO37 を読む |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
@@ -192,22 +195,100 @@ title: 図3 配線は 8-3 のまま。IO38 (j1) を DIO0、IO37 (j2) を DIO1 �
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
-notes:
-  - text: 給電と PC との通信は Tang Nano 9K の USB-C。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/26-usb-uart.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/26-usb-uart-1.svg)
+
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
+  **この題は USB-C で PC と字をやり取りするので、USB-C のケーブルは外さない。** 電池は、書き込んだエコーを PC から離して置くときだけの物で、そのときは字のやり取りもできない
+
+### Tang Nano 20K で組むとき
+
+20K でも USB-C が USB シリアルを兼ねる。並びは 8-3 の図4 と同じで、写しの 2 本を 1 番・2 番ピン (IO73・IO74) に出す。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 20K で組むとき。写しは 1 番・2 番ピン (IO73・IO74) へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/26-usb-uart-2.svg)
+
+| 信号 | 9K | 20K |
+| --- | --- | --- |
+| クロック `clk` (27 MHz) | 52 番 | 4 番 |
+| ボタン (S1) | 4 番 (`rst_n`、押すと 0) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) |
+| `rxd` (PC → FPGA) | 18 番 | 70 番 |
+| `txd` (FPGA → PC) | 17 番 | 69 番 |
+| `err_n` (ボードの LED) | 10 番 | 15 番 |
+| `rxd_mon` (DIO0 へ) | 38 番 (ヘッダの 1 番) | 73 番 (ヘッダの 1 番) |
+| `txd_mon` (DIO1 へ) | 37 番 (ヘッダの 2 番) | 74 番 (ヘッダの 2 番) |
+
+`top.v` は変えず、ボタンを反転する包み `sim/26-usb-uart-20k.v` (`top20k`) で包む。20K の制約ファイル `sim/26-usb-uart-20k.cst` で替わる行はこれだけ。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "btn" 88;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "rxd" 70;
+IO_LOC "txd" 69;
+IO_LOC "err_n" 15;
+IO_LOC "rxd_mon" 73;
+IO_LOC "txd_mon" 74;
+```
+
+- 合成・配置配線・ビットストリーム作りは 8-25 の 4 手の 20K の側で通した (書き込みは未実行)。使った量は LUT4 117・ALU 32・DFF 75・IOB 7、最高の周波数の見積りは 360.10 MHz
+- 20K の USB シリアルの石は BL616 で、PC に見えるポートの名前は 9K と違うかもしれない (**未確認**)
 
 信号は 115 200 bps (一番細いパルスで 8.7 µs (マイクロ秒)) で、ブレッドボードの範囲 (3 MHz 以下) に収まる。
 
@@ -226,7 +307,7 @@ notes:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 "A" (0x41) を打つと、85 µs 後に同じ "A" が返る
+title: 図5 "A" (0x41) を打つと、85 µs 後に同じ "A" が返る
 device: ad3
 time: 20us/div
 start: -20us
@@ -281,8 +362,9 @@ Icarus Verilog 12.0 と Verilator 5.042 で、本文の `top.v` を 7-7・7-1・
 | nextpnr の使用量 | LUT4 112・ALU 32・DFF 75・IOB 7 | 同じ | 合った |
 | 最高の周波数 | 180.90 MHz | 180.90 MHz (配置のたびに数 MHz 動く) | 合った |
 | `gowin_pack` | `.fs` ができる | 2,069,320 バイト | 合った |
+| 20K (`top20k`、`sim/26-usb-uart-20k.v`・`sim/26-usb-uart-20k.cst`) | LUT4 117・ALU 32・DFF 75・IOB 7、360.10 MHz | 同じ。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
 
-確かめていない数: 書き込み、PC のポートの名前、USB シリアルの実際のボーレート、AD3 の測定 (実機が要る)。
+確かめていない数: 書き込み (9K・20K)、PC のポートの名前、USB シリアルの実際のボーレート、AD3 の測定 (実機が要る)。
 
 ## 出典
 

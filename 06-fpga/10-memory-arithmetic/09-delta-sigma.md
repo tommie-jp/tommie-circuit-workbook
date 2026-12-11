@@ -200,10 +200,12 @@ wires:
 | R1 | 10 kΩ (E24)、1/4 W | 1 | RC の R |
 | C1 | 10 nF (103、E12)、積層セラミックかフィルム | 1 | RC の C |
 | — | ブレッドボード (full、63 列) | 1 | |
-| — | ジャンパ線 | 約 9 本 | |
+| — | ジャンパ線 | 約 11 本 | 電池の + の 2 本を含む |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Scope の 1 で RC の出力、Logic の DIO0 でビット列、DIO1 で `sync` を見る |
 
-電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。ブレッドボードに電源は配らない。
+電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。ボードは USB-C の 5 V (または電池の約 4.2 V を `5V` のピンへ) で動く。ブレッドボードの + レールには電池の電圧だけが来る。
 
 ## 実体配線図
 
@@ -220,12 +222,25 @@ parts:
     at: top
     label: AD3 Scope
     pins: [1+, 1-]
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c38 c41 1N5819 cap=below:1,0
   LA:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [GND, DIO1, DIO0]
 wires:
+  - BAT.+ -- a38 red
+  - BAT.- -- -t40 black
+  - a41 -- +t41 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
   - -t35 -- -b35 black
   - j31 -- -b31 black
@@ -235,17 +250,109 @@ wires:
   - LA.GND -- -b20 black
   - LA.DIO1 -- j22 pink
   - LA.DIO0 -- j23 yellow
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/09-delta-sigma.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/09-delta-sigma-1.svg)
 
 - Tang Nano 9K は 8-3 と同じ置き方 (`@ b1`)。22・23・24 番ピン (IO57・IO68・IO69) が j22・j23・j24 に出る
 - R<sub>1</sub> は j24 から j28 へ。28 列の下の組が RC の節で、C<sub>1</sub> を i28 から i31 へ挿し、31 列を下の − レールへ落とす
 - AD3 の Scope の線は板の上から挿すので (breadboard-wiring の #26)、28 列の節を緑の短い線 (f28 → e28) で溝の上の組へ渡し、a28 から 1+ を取る
 - Logic の線は板の下から j22・j23 へ。上下の − レールは 35 列の黒い線でつないだ
-- 線の色: 黒は GND だけ。赤は使わない (+ の電源が無い)。信号は 3 MHz 以下で、ブレッドボードの範囲に収まる
+- 線の色: 黒は GND だけ。赤は電池からボードの `5V` までの + だけ。信号は 3 MHz 以下で、ブレッドボードの範囲に収まる
+- 電池の配線は 8-3 と同じ考え (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。28 列は RC の節に使うので、D<sub>1</sub> は 38〜41 列 (`c38` がアノード、`c41` がカソード) に置き、
+  上の + レールから `5V` (`a18`) へ下ろした。**`5V` のピンから入れてボードが動くかは確かめていない** (8-3)
+- **電池で動かすときは、Scope と Spectrum の床に電池の配線の雑音が乗るかもしれない** (どれだけかは測って書く)
+
+### Tang Nano 20K で組むとき
+
+20K は `@ b10` で挿し、左の 1〜9 列を電池とダイオードに空ける (8-3 の図3)。ボードが 29 列まで来るので、RC は上の列の右端の 21 番ピン (IO52、29 列) から右へ置いた。
+Logic で読む 2 本は下の列の若い番号の 1・2 番ピン (IO73・IO74) へ移した。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 20K で組むとき。RC は 21 番ピン (IO52) から、Logic は 1・2 番ピンへ
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  R1: resistor c31 c35 10k
+  C1: capacitor e35 e38 10n
+  SC:
+    type: device
+    at: top
+    label: AD3 Scope
+    pins: [1+, 1-]
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  LA:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t45 -- -b45 black
+  - a29 -- a31 blue
+  - a38 -- -t38 black
+  - SC.1+ -- a35 green
+  - SC.1- -- -t36 black
+  - LA.GND -- -b15 black
+  - LA.DIO1 -- j11 pink
+  - LA.DIO0 -- j10 yellow
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/09-delta-sigma-2.svg)
+
+| 信号 | 9K のピン | 20K のピン |
+| --- | --- | --- |
+| `clk` (ボードの 27 MHz) | 52 | 4 (8-25) |
+| リセット (ボードの押しボタン S1) | 4 (`rst_n`。押すと 0) | 88 (`rst`。**押すと 1**、8-25) |
+| `out_rc` (R<sub>1</sub> へ) | ヘッダ 24 番 = IO69 | ヘッダ 21 番 = IO52 |
+| `out_la` (DIO0) | ヘッダ 23 番 = IO68 | ヘッダ 1 番 = IO73 |
+| `sync` (DIO1) | ヘッダ 22 番 = IO57 | ヘッダ 2 番 = IO74 |
+
+- 21 番ピンの節で空いている穴は `a29` だけ (b29 がピン、c〜e 行はボードの下) なので、青の短い線で 31 列へ渡し、R<sub>1</sub> を `c31` から `c35` へ、C<sub>1</sub> を `e35` から `e38` へ挿した。
+  35 列の上の組が RC の節で、Scope の 1+ は `a35` から取る。C<sub>1</sub> の 38 列は上の − レールへ落とす
+- 下の列の 15〜18 番 (IO17〜IO20) は 20K ではボードの LED にもつながる番号 (8-25) で、19・20 番は 3V3 と GND なので、9K のように下の列の右端は使えない
+- 20K のボタンは押すと 1 なので、`dsdac` の `rst_n` へは反転して入れる。最上位を 1 つ足す (`sim/09-delta-sigma-20k.v`)
+
+```verilog
+// top_ds20k.v  Tang Nano 20K に載せる最上位。S1 は押すと 1 なので、反転して rst_n へ
+module top_ds20k (
+    input  clk,       // 4 番ピン。ボードの 27 MHz
+    input  rst,       // 88 番ピン。ボードの押しボタン S1 (押すと 1)
+    output out_rc,    // ヘッダ 21 番 (IO52)。RC へ
+    output out_la,    // ヘッダ 1 番 (IO73)。Logic の DIO0 へ
+    output sync       // ヘッダ 2 番 (IO74)。Logic の DIO1 へ
+);
+    dsdac u (.clk(clk), .rst_n(~rst), .out_rc(out_rc), .out_la(out_la), .sync(sync));
+endmodule
+```
+
+制約ファイルで替わる行 (`sim/09-delta-sigma-20k.cst`)。`rst` は `IO_PORT` も `PULL_MODE=DOWN` に替える。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "out_rc" 52;
+IO_LOC "out_la" 73;
+IO_LOC "sync" 74;
+```
+
+- 合成・配置配線は 8-25 の 20K の 3 手 (`synth_gowin -family gw2a -top top_ds20k`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) で通した。
+  LUT4 158・ALU 38・DFF 42・IOB 5、BSRAM 0、`Max frequency` 468.16 MHz (27 MHz で PASS)。書き込みは未実行
+- RC の値と、Scope・Spectrum に見えるはずの画面 (図6) は 9K と同じ。20K のピンの H の電圧と出力抵抗が 9K と同じかは確かめていない
 
 ## 計器の設定
 
@@ -261,7 +368,7 @@ notes:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 初めは 1 と 0 が交互で正弦が上るにつれ 1 が多くなる
+title: 図5 初めは 1 と 0 が交互で正弦が上るにつれ 1 が多くなる
 device: ad3
 time: 6us/div
 sample: 20MHz
@@ -288,7 +395,7 @@ Python の FFT で出た線を、大きい順に 4 本選んで描いた (計算
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
-title: 図5 1 kHz の線が立ち 3 kHz の高調波は約 68 dB 下
+title: 図6 1 kHz の線が立ち 3 kHz の高調波は約 68 dB 下
 device: ad3
 sweep: 0-20kHz
 samples: 8192
@@ -344,9 +451,10 @@ Verilator 5.042・Python 3 (NumPy)・Yosys 0.33・Yosys 0.70+16・nextpnr-himbae
 | lint (`-Wall`) | 警告 0 件 | 0 件 | 合った |
 | 1 の割合 | 0.4981 (600 000 ビット中 298 838) | 同じ | 合った |
 | RC の後の振幅・高調波・SN 比 | 上の表 | `sim/09-delta-sigma-fft.py` の出力と同じ | 合った |
-| 図4の変わり目 | 0.37 µs から 333 ns 刻み | テストベンチのクロックの番号 (10・19・28 …) ÷ 27 と同じ | 合った |
+| 図5の変わり目 | 0.37 µs から 333 ns 刻み | テストベンチのクロックの番号 (10・19・28 …) ÷ 27 と同じ | 合った |
 | 60 ビットごとの 1 の割合 | 0.517・0.583・0.633 | 同じ | 合った |
 | 合成・配置配線 | 上の表 | 同じ | 合った |
+| 20K (`sim/09-delta-sigma-20k.v`・`sim/09-delta-sigma-20k.cst`、0.70+16) | 合成・配置配線・ビットストリームが通る | lint 0 件。LUT4 158・ALU 38・DFF 42・IOB 5、468.16 MHz (PASS at 27.00 MHz)、`.fs` ができた | 合った |
 
 RC は理想の 1 次のモデルで、部品の誤差・AD3 の入力の容量・ピンの出力抵抗は入れていない。nextpnr の `Max frequency` は 1 回の実行の値で、`--seed` は振っていない。
 実機は無いので、実機で出る数は確かめていない。

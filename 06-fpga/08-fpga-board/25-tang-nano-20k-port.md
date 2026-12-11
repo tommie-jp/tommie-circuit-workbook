@@ -5,7 +5,7 @@ id: 8-25
 title: Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える
 tier: 100
 source: 自作
-board: —
+board: BB
 device: FPGA
 ---
 
@@ -25,7 +25,8 @@ device: FPGA
 
 題材は 8-4 の LED の点滅。8-4 を 9K で通してから読む。
 
-実体配線図・Analog Discovery 3・Logic の図は入れない (20K はボードの LED だけで見る。ブレッドボードに挿す図の部品が 9K の物しか無く、点滅の周期の測り方は 8-4 と同じ)。
+Analog Discovery 3・Logic の図は入れない (20K の `top` はヘッダへ何も出さず、ボードの LED だけで見る。点滅の周期の測り方は 8-4 と同じ)。
+実体配線図は、20K をブレッドボードに挿して電池でも動かせる形を描く (図2)。
 
 ## 9K と 20K の違い
 
@@ -136,6 +137,48 @@ Info:                   DFF:      25/  15552     0%
 Info:                 BSRAM:       0/     46     0%
 Info: Max frequency for clock 'u.clk': 303.49 MHz (PASS at 27.00 MHz)
 ```
+
+## 実体配線図
+
+20K のヘッダの列の間は 8 ピッチなので、b 行と h 行に挿す (8-3 の図3)。10 列から挿して、左の 1〜9 列を電池とダイオードに空ける。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図2 Tang Nano 20K を b 行と h 行に挿し、電池でも動かせる
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/25-tang-nano-20k-port.svg)
+
+- 電池の配線は 8-3 の図3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
+  `5V` は 40 番ピン (10 列)、`GND` は 39 番ピン (11 列) で、9K と場所が違う
+- この題はボードの LED だけで見るので、ヘッダの信号のピンには何もつながない。書き込みには USB-C のケーブルが要る
+
+| 部品 | 値・型番 | 数 | 役 |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA ボード。USB-C から書き込み。給電は USB-C か電池 |
+| — | ブレッドボード (half、30 列) | 1 | |
+| — | ジャンパ線 | 5 本 | 電池の + の 3 本と GND の 2 本 |
+| — | USB-C のケーブル (データの通る物) | 1 | PC とボード |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 
 ## 見るべき値
 

@@ -1,0 +1,10 @@
+IO_LOC "clk" 4;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "async_in" 75;
+IO_PORT "async_in" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "sync_out" 74;
+IO_PORT "sync_out" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "err_out" 73;
+IO_PORT "err_out" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "led_n" 15;
+IO_PORT "led_n" PULL_MODE=UP DRIVE=8;

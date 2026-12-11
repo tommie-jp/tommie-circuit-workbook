@@ -14,7 +14,7 @@ device: FPGA
 > [!WARNING]
 > **この題は実機で組んでいない。** 合成・配置配線・ビットストリーム作りまで手元の PC で通したが、
 > 書き込みと AD3 での測定はしていない。**インバータ 1 段の遅れ (伝搬遅延) の数は書いていない。**
-> 測ってから表に書き加える。図4 のモデルの遅れは**わざと入れた仮の値**。
+> 測ってから表に書き加える。図5 のモデルの遅れは**わざと入れた仮の値**。
 
 9-3 では、配置配線の道具が見積もった遅れを読んだ。この題では、FPGA の中の**インバータ 1 段の遅れ**を自分で測る。
 遅れは速すぎて 1 回の変化を AD3 では見られない。そこで**インバータを奇数個、輪にして**発振させ、その周波数から 1 段の遅れを逆算する。
@@ -243,7 +243,9 @@ wires:
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 5 本 | GND の 3 本と DIO の 2 本 |
+| — | ジャンパ線 | 8 本 | GND の 3 本、DIO の 2 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | DIO0 は Logic で読む、DIO1 は Static IO で 1 にする |
 
 電源は既定の 5 V ではなく **3.3 V** (FPGA のピン)。5 V を入れると壊れるため (0-3)。
@@ -257,25 +259,92 @@ title: 図3 DIO0 (j1) で div_out を読み、DIO1 (j3) から en を 1 にす�
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic・Static IO
     pins: [DIO0, DIO1, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j3 blue
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/04-ring-oscillator.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/04-ring-oscillator-1.svg)
 
 - 置き方と GND の線は 8-3 と同じ。IO38 は 1 番ピン (j1)、IO36 は 3 番ピン (j3)
 - 輪の信号 (数十〜数百 MHz のはず) は FPGA の中だけ。ブレッドボードに出るのは 1/1024 の `div_out` だけで、3 MHz 以下
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
+  **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
+
+### Tang Nano 20K で組むとき
+
+8-3 の図3 と同じ置き方 (`@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0 を 1 番ピン、DIO1 を 3 番ピンへつなぐ。9K と同じヘッダの番号を使う。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 20K で組むとき。DIO0 は 1 番 (IO73)、DIO1 は 3 番 (IO75) へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic・Static IO
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i12 blue
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/04-ring-oscillator-2.svg)
+
+| 信号 | 9K のピン | 20K のピン |
+| --- | --- | --- |
+| `div_out` (DIO0) | ヘッダ 1 番 = IO38 | ヘッダ 1 番 = IO73 |
+| `en` (DIO1) | ヘッダ 3 番 = IO36 | ヘッダ 3 番 = IO75 |
+
+制約ファイルで替わるのは `IO_LOC` の 2 行だけ。この回路はボードのクロック・ボタン・LED を使わない。置き場は `sim/04-ring-oscillator-20k.cst`。
+
+```text
+IO_LOC "en" 75;
+IO_LOC "div_out" 73;
+```
+
+- 合成・配置配線は 8-25 の 20K の 3 手 (`synth_gowin -family gw2a`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) で通した (N = 5)。
+  nextpnr の LUT4 15・DFF 10・IOB 2 で、9K と同じく `No Fmax available` と出た。書き込みは未実行
+- 20K は FPGA が別の品種 (GW2AR-18) なので、**1 段の遅れも輪の周波数も 9K と同じとは限らない**。測って書く
 
 ## 計器の設定
 
@@ -294,7 +363,7 @@ notes:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 モデルの例 (1 段 0.5 ns, N = 5)。div_out は 195.3 kHz。実物の値は測って書く
+title: 図5 モデルの例 (1 段 0.5 ns, N = 5)。div_out は 195.3 kHz。実物の値は測って書く
 device: ad3
 time: 2us/div
 sample: 50MHz
@@ -348,11 +417,12 @@ Verilator 5.042 と Yosys 0.33 で、本文の `ring.v` `half.v` `top_ring.v` �
 | `lint_off UNOPTFLAT` を消した lint | UNOPTFLAT の警告 | UNOPTFLAT (`top_ring.r.w[0]`) | 合った |
 | 合成の LUT1 (N = 3・5・7・9) | 12・14・16・18 | 同じ | 合った |
 | 合成の LUT2・DFF | 1・10 | 1・10 | 合った |
-| 図4 の `div_out` | 200 MHz ÷ 1024 = 195.3 kHz | 計算どおり (モデルの値) | 合った |
+| 図5 の `div_out` | 200 MHz ÷ 1024 = 195.3 kHz | 計算どおり (モデルの値) | 合った |
 | nextpnr の LUT4 の数 (N = 3・5・7・9) | 13・15・17・19 | 同じ | 合った |
 | nextpnr の最後の行 | `No Fmax available; no interior timing paths found in design.` | 4 つとも同じ行 | 合った |
 | 「消されてしまう」(`assign w[i] = ~w[i-1];` と `(* keep *)`、K = 8) | 輪の LUT は LUT2 の 2 個だけ、分周の 1 段目は `DFFN` | LUT2 2・DFFN 1 (ほかに DFF 7、LUT1 8) | 合った |
 | `gowin_pack` (N = 5) | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
+| 20K (`sim/04-ring-oscillator-20k.cst`、N = 5) | 合成・配置配線・ビットストリームが通る | LUT4 15・DFF 10・IOB 2、`No Fmax available`、`.fs` ができた | 合った |
 
 配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせ直した (本文は 0.69+274 と 0.11.1-54)。
 制約ファイルは `sim/04-ring-oscillator.cst`。「消されてしまう」の版は `ring` を `assign` と `(* keep *)` の `wire` で書き直して作った (置いていない)。

@@ -94,7 +94,7 @@
 | 0-7 | [Verilator の lint で書き間違いを見つける](00-tools/07-verilator-lint.md) | 入門 | — | SIM |
 | 0-8 | [Windows (MSYS2) で道具を入れる](00-tools/08-msys2-windows.md) | 中級 | — | SIM |
 | 0-9 | [Debug Probe で Pico 2 に書き込み、UART のログを見る](00-tools/09-debug-probe-uart.md) | 中級 | BB | PICO |
-| 0-10 | [開いた道具で FPGA を合成する — Yosys と nextpnr](00-tools/10-open-synthesis.md) | 中級 | — | FPGA |
+| 0-10 | [開いた道具で FPGA を合成する — Yosys と nextpnr](00-tools/10-open-synthesis.md) | 中級 | BB | FPGA |
 | 0-11 | [CI で回帰を回す — GitHub Actions で Verilator の試験](00-tools/11-ci-regression.md) | 中級 | — | SIM |
 
 ## 第 1 章 組み合わせ回路を Verilog で書く
@@ -279,20 +279,20 @@
 | 8-9 | [押しボタンと 7 セグをつなぐ](08-fpga-board/09-button-seg7.md) | 入門 | BB | FPGA |
 | 8-10 | [PLL でクロックを作る](08-fpga-board/10-pll.md) | 入門 | BB | FPGA |
 | 8-11 | [ブロック RAM](08-fpga-board/11-block-ram.md) | 入門 | — | FPGA |
-| 8-12 | [電源を切ると消える書き込みと、残る書き込み](08-fpga-board/12-sram-vs-flash.md) | 入門 | — | FPGA |
+| 8-12 | [電源を切ると消える書き込みと、残る書き込み](08-fpga-board/12-sram-vs-flash.md) | 入門 | BB | FPGA |
 | 8-13 | [ブレッドボードに出す信号は 3 MHz まで — 速いクロックは分周して出す](08-fpga-board/13-divide-for-breadboard.md) | 入門 | BB | FPGA |
 | 8-14 | [LUT 1 個に何が入るか — 4 入力の関数](08-fpga-board/14-lut4-function.md) | 中級 | — | FPGA |
 | 8-15 | [桁上げの専用の回路](08-fpga-board/15-carry-chain.md) | 中級 | — | FPGA |
-| 8-16 | [FPGA の中にロジックアナライザを入れる](08-fpga-board/16-internal-la.md) | 中級 | — | FPGA |
+| 8-16 | [FPGA の中にロジックアナライザを入れる](08-fpga-board/16-internal-la.md) | 中級 | BB | FPGA |
 | 8-17 | [ピンの駆動の強さと立ち上がりを波形で見る](08-fpga-board/17-drive-strength.md) | 中級 | BB | FPGA |
-| 8-18 | [開いた道具とメーカーの道具で結果を比べる](08-fpga-board/18-open-vs-vendor.md) | 中級 | — | FPGA |
-| 8-19 | [HDMI に絵を出す](08-fpga-board/19-hdmi.md) | 中級 | — | FPGA |
+| 8-18 | [開いた道具とメーカーの道具で結果を比べる](08-fpga-board/18-open-vs-vendor.md) | 中級 | BB | FPGA |
+| 8-19 | [HDMI に絵を出す](08-fpga-board/19-hdmi.md) | 中級 | BB | FPGA |
 | 8-20 | [5 V の回路とつなぐ — レベル変換](08-fpga-board/20-level-shift.md) | 中級 | BB | FPGA |
-| 8-21 | [配置を図で見る](08-fpga-board/21-placement.md) | 中級 | — | FPGA |
+| 8-21 | [配置を図で見る](08-fpga-board/21-placement.md) | 中級 | BB | FPGA |
 | 8-22 | [TD4 を FPGA で動かす — TD4.v を変えずに、分周した 5 Hz をクロックに](08-fpga-board/22-td4-on-fpga.md) | 入門 | BB | FPGA |
 | 8-23 | [使われないレジスタは合成で消える — TD4 の 17 ビットが 12 個になる理由](08-fpga-board/23-unused-registers.md) | 入門 | — | FPGA |
 | 8-24 | [ROM の初期値を $readmemh で入れる — ブロック RAM に入れるか LUT にするか](08-fpga-board/24-rom-readmemh.md) | 入門 | — | FPGA |
-| 8-25 | [Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える](08-fpga-board/25-tang-nano-20k-port.md) | 入門 | — | FPGA |
+| 8-25 | [Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える](08-fpga-board/25-tang-nano-20k-port.md) | 入門 | BB | FPGA |
 | 8-26 | [ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で](08-fpga-board/26-usb-uart.md) | 入門 | BB | FPGA |
 | 8-27 | [Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる](08-fpga-board/27-tang-nano-20k-first-test.md) | 入門 | BB | FPGA |
 

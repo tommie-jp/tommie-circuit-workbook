@@ -150,7 +150,9 @@ style:
 | U2 | 74HC595 (SN74HC595N など。16 ピン DIP) | 1 | 外の IC。8 ビットのシフトレジスタ |
 | C1 | 0.1 µF (積層セラミック) | 1 | 74HC595 の電源のパスコン |
 | — | ブレッドボード (full、63 列) | 1 | |
-| — | ジャンパ線 | 18 本 | 信号 4 本、電源と GND 9 本、AD3 5 本 |
+| — | ジャンパ線 | 19 本 | 信号 4 本、電源と GND 9 本、AD3 5 本、電池の + を `5V` へ渡す 1 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Logic で SRCLK・SER・RCLK・QH' を読む |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (Tang Nano 9K の 3V3)。FPGA のピンに 5 V を入れないため (0-3)。
@@ -166,12 +168,24 @@ parts:
   U1: tang-nano-9k @ b1
   U2: dip16 @ e30 r180 74HC595
   C1: capacitor/ceramic h37 h39 100n
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c29 c26 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO3, DIO0, DIO2, DIO1, GND]
 wires:
+  - BAT.+ -- a29 red
+  - BAT.- -- -t32 black
+  - a26 -- a18 red [v-60, h-160, v60]
   - a24 -- +t24 red
   - a23 -- -t23 black
   - +t63 -- +b63 red
@@ -191,16 +205,105 @@ wires:
   - AD.DIO1 -- j35 yellow
   - AD.GND -- -b41 black
 notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。74HC595 は Tang Nano 9K の 3V3 から 3.3 V
+  - text: + レールは 3V3 の 3.3 V (74HC595 の電源)。電池の約 4.2 V は + レールを通さず、D1 から 5V のピン (a18) へ直に入れる
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/13-io-delay.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/13-io-delay-1.svg)
 
 - Tang Nano 9K は 9-2 と同じ `@ b1` で、下の列 (j 行) の 1〜4 列が IO38・IO37・IO36・IO39。上の列の 23 列が GND、24 列が 3V3
 - 74HC595 は 7-18 と同じく溝をまたぎ、切り欠きを右にして `@ e30 r180`。下の列に 9 番 QH' (30 列)〜16 番 VCC (37 列)、上の列の 30 列が 8 番 GND
 - 信号の線は Tang Nano 9K の j 行からブレッドボードの下へ出て、ボードの右の 26〜29 列から上がる (QH' 青・SRCLK 緑・RCLK 橙・SER 黄)。
   AD3 の線も同じ色で、74HC595 の側の j 行 (30・32・33・35 列) に挿す
 - C1 は VCC (37 列) と GND に落とした 39 列の間 (h37・h39)。信号は 1.6875 MHz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
+- 電池の配線は 8-3 と同じ考え (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め) だが、**+ レールはこの図では 3V3 の 3.3 V なので、電池の約 4.2 V を混ぜない**。
+  電池の + は 29 列 (`a29`) へ入れ、D<sub>1</sub> (`c29` がアノード、帯の側のカソードが `c26`) を通して、`a26` から `5V` (31 番ピン、`a18`) へ赤の線で直に渡す。
+  この線は + レールの上を越えるが、レールの穴には挿さない
+- **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
+
+### Tang Nano 20K で組むとき
+
+20K は `@ b10` で挿し、左の 1〜9 列を電池とダイオードに空ける (8-3 の図3)。ボードが 29 列まで来るので、74HC595 は 5 列右へずらして `@ e35 r180` にした。
+ほかの配線の考えは図4 と同じで、+ レールは 3V3 (25 番ピン、25 列)、電池は D<sub>1</sub> から `5V` (40 番ピン、`a10`) へ直に入れる。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図5 20K で組むとき。1〜4 番ピン (IO73・IO74・IO75・IO85) を 74HC595 へ
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  U2: dip16 @ e35 r180 74HC595
+  C1: capacitor/ceramic h42 h44 100n
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO3, DIO0, DIO2, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- a10 red [v-10, h100, v10]
+  - a25 -- +t25 red
+  - a11 -- -t11 black
+  - +t63 -- +b63 red
+  - -t63 -- -b63 black
+  - j13 -- g40 yellow [v12, h10, v64, h360, v-146]
+  - j11 -- i37 green [v12, h10, v80, h427, v-122]
+  - j12 -- h38 orange [v12, h10, v72, h394, v-134]
+  - j10 -- i35 blue [v12, h10, v88, h466, v-110]
+  - j42 -- +b42 red
+  - j36 -- +b36 red
+  - j39 -- -b39 black
+  - a35 -- -t35 black
+  - j44 -- -b44 black
+  - AD.DIO3 -- j35 blue
+  - AD.DIO0 -- j37 green
+  - AD.DIO2 -- j38 orange
+  - AD.DIO1 -- j40 yellow
+  - AD.GND -- -b46 black
+notes:
+  - text: + レールは 3V3 の 3.3 V (74HC595 の電源)。電池の約 4.2 V は + レールを通さず、D1 から 5V のピン (a10) へ直に入れる
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/13-io-delay-2.svg)
+
+| 信号 | 9K のピン | 20K のピン |
+| --- | --- | --- |
+| `clk` (ボードの 27 MHz) | 52 | 4 (8-25) |
+| `qh` (74HC595 の QH' から、DIO3) | ヘッダ 1 番 = IO38 | ヘッダ 1 番 = IO73 |
+| `srclk` (DIO0) | ヘッダ 2 番 = IO37 | ヘッダ 2 番 = IO74 |
+| `rclk` (DIO2) | ヘッダ 3 番 = IO36 | ヘッダ 3 番 = IO75 |
+| `ser` (DIO1) | ヘッダ 4 番 = IO39 | ヘッダ 4 番 = IO85 |
+| `led_n[0]`〜`led_n[5]` (板の LED) | 10・11・13・14・15・16 | 15・16・17・18・19・20 (8-25) |
+| 3V3 (74HC595 の電源) | 25 番ピン (24 列) | 25 番ピン `3V3_25` (25 列) |
+
+制約ファイルで替わるのは `IO_LOC` の 11 行。置き場は `sim/13-io-delay-20k.cst`。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "qh" 73;
+IO_LOC "ser" 85;
+IO_LOC "srclk" 74;
+IO_LOC "rclk" 75;
+IO_LOC "led_n[0]" 15;
+IO_LOC "led_n[1]" 16;
+IO_LOC "led_n[2]" 17;
+IO_LOC "led_n[3]" 18;
+IO_LOC "led_n[4]" 19;
+IO_LOC "led_n[5]" 20;
+```
+
+- 合成・配置配線は 8-25 の 20K の 3 手 (`synth_gowin -family gw2a`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) で通した。
+  LUT4 69・ALU 24・DFF 40・IOB 11、`Max frequency` 338.64 MHz (27 MHz で PASS)。書き込みは未実行
+- 20K のピンの遅れは 9K と同じとは限らない。この題の 2 ns・3 ns は決めた値で、どちらの板でも測って書く
 
 ## 計器の設定
 
@@ -218,7 +321,7 @@ QH' の遅れはモデルの 200 ns (2 V の最大) で、3.3 V の実物はも�
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図5 SER は SRCLK の立ち上がりの 296 ns 前に変わる。QH は前の 0xA5 を返す
+title: 図6 SER は SRCLK の立ち上がりの 296 ns 前に変わる。QH は前の 0xA5 を返す
 device: ad3
 time: 600ns/div
 start: -500ns
@@ -240,7 +343,7 @@ trigger: SRCLK rising at 0s
 
 | 項目 | データシート (2 V / 4.5 V) | この回路 | どこで得たか |
 | --- | --- | --- | --- |
-| セットアップ (SER → SRCLK↑) | 125 / 25 ns 以上 | 296.3 ns (− 配線の差)。図5の ΔX = 296 ns | 計算値とシミュレーション。**実測は測って書く** (8 ns 刻み) |
+| セットアップ (SER → SRCLK↑) | 125 / 25 ns 以上 | 296.3 ns (− 配線の差)。図6の ΔX = 296 ns | 計算値とシミュレーション。**実測は測って書く** (8 ns 刻み) |
 | ホールド (SRCLK↑ → SER) | 0 / 0 ns 以上 | 296.3 ns (次の立ち下がりまで変えない) | 計算値 |
 | SRCLK の H・L の幅 | 100 / 20 ns 以上 | 296.3 ns (最後のビットの H だけ 259.3 ns) | シミュレーション |
 | SRCLK↑ → RCLK↑ | 94 / 19 ns 以上 | 296.3 ns (4148.3 ns → 4444.6 ns) | シミュレーション |
@@ -257,9 +360,10 @@ trigger: SRCLK rising at 0s
 | --- | --- | --- | --- |
 | lint (Verilator 5.042、`-Wall`、`top_io`) | 警告 0 件 | 0 件 (`-Wno-DECLFILENAME` を足した。LED に出さない `rx` の下 2 ビットと `busy` は `lint_off` で囲んだ) | 合った |
 | テストベンチ (Icarus Verilog 12.0、`-Wall`) | 本文の `text` の 4 行 | 同じ | 合った |
-| 図5 の時刻 | SRCLK・SER・RCLK・QH' の変わり目 | VCD の値から 5796.4 ns を引いた (0.1 ns に丸めた) | 合った |
+| 図6 の時刻 | SRCLK・SER・RCLK・QH' の変わり目 | VCD の値から 5796.4 ns を引いた (0.1 ns に丸めた) | 合った |
 | 合成と配置配線 | LUT4 69・ALU 24・DFF 40・IOB 11、168.95 MHz | 同じ | 合った |
 | `gowin_pack` | ビットストリームができる | `.fs` ができた | 合った |
+| 20K (`sim/13-io-delay-20k.cst`) | 合成・配置配線・ビットストリームが通る | LUT4 69・ALU 24・DFF 40・IOB 11、338.64 MHz (PASS at 27.00 MHz)、`.fs` ができた | 合った |
 | データシートの数 | 表のとおり | SCLS041J の 6.6 Timing Requirements と 6.7 の表を読んだ | 合った |
 
 確かめていない数: 3.3 V での 74HC595 の窓と遅れ (データシートに無い。2 V の値で見積もった)、Tang Nano 9K のピンの遅れ、実機の波形。

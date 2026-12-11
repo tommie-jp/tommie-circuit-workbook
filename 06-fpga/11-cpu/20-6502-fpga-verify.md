@@ -311,6 +311,7 @@ OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で数えた。
 - 6502 のコアだけで LUT の大半を使う。それでも GW1NR-9 の 2 割に満たないので、横にほかの回路 (7 セグ・VGA など) を足す余地がある
 
 書き込むには `openFPGALoader -b tangnano9k apple1.fs` (8-4)。この題では `.fs` ができるところまでを確かめた。書き込みは未実行。
+Tang Nano 20K に向けた包み・制約ファイルと、20K での合成・配置配線の結果は 11-12 の「Tang Nano 20K で組むとき」にある。
 
 ## 見るべき値
 

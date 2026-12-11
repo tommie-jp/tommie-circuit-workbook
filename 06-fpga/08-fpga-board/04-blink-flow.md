@@ -211,9 +211,11 @@ wires:
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み (書き込んだあとは電池でも動かせる) |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 5 本 | |
+| — | ジャンパ線 | 8 本 | GND の 3 本、DIO の 2 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 | AD | Analog Discovery 3 | 1 | Logic で IO38 を測る |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
@@ -222,29 +224,100 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 配線は 8-3 のまま。IO38 (j1) を DIO0 へ
+title: 図3 配線は 8-3 のまま。IO38 (j1) を DIO0 へ。電池でも動かせる
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/04-blink-flow.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/04-blink-flow-1.svg)
 
 - 置き方と線の色は 8-3 と同じ。IO38 は 1 番ピンで、下の列の 1 列 (j1)
+- 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して点滅させるときに使う。`5V` のピンから入れて動くかは確かめていない
 - 流れる電流は AD3 の DIO の入力へ向かうごく小さなもの。信号は 1 Hz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
+
+### Tang Nano 20K で組むとき
+
+20K の置き方と電池の配線は 8-3 の図3 と同じ。`blink_out` は 9K の IO38 と同じ 1 番ピン (IO73、i10) に出す。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 20K で組むとき。blink_out は 1 番ピン (IO73)
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/04-blink-flow-2.svg)
+
+9K から替えたピン。ボードの上の物の番号は 8-25 の表のもの。
+
+| 信号 | 9K | 20K | 替わる所 |
+| --- | --- | --- | --- |
+| `clk` (27 MHz) | 52 番 | 4 番 | ボードの上 |
+| ボタン | 4 番 (S1、押すと 0)。入出力の名前は `rst_n` | 88 番 (S1、**押すと 1**)。名前は `rst` | ボードの上。`top.v` も替える |
+| `led_n` | 10 番 | 15 番 | ボードの上 |
+| `blink_out` | 38 番 (ヘッダの 1 番、j1) | 73 番 (ヘッダの 1 番、i10) | ヘッダ |
+
+20K の `top.v` は、8-25 と同じくボタンの反転を外す (`input rst` にして `.rst(rst)` を渡す)。ほかの行は同じ。制約ファイルで替わる行は次のとおり。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "led_n" 15;
+IO_LOC "blink_out" 73;
+```
+
+合成・配置配線・ビットストリーム作りは 8-25 の 20K の打ち方 (`-family gw2a`・`GW2AR-LV18QN88C8/I7`・`GW2A-18C`) で通した (下の「シミュレーションでの確かめ」)。書き込みは未実行。
 
 ## 計器の設定
 
@@ -259,7 +332,7 @@ notes:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 IO38 は 1 s の周期で 0.5 s ずつ H と L をくり返す
+title: 図5 IO38 は 1 s の周期で 0.5 s ずつ H と L をくり返す
 device: ad3
 time: 250ms/div
 start: -250ms
@@ -294,6 +367,7 @@ trigger: blink_out rising at 0s
 
 Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の `top.v` と 2-7 の `blink.v` を走らせ直した。
 置き場は `sim/04-blink-flow.v` `sim/04-blink-flow-blink.v` `sim/04-blink-flow-tb.v` (27 MHz で 2.3 s 回して `blink_out` の変わり目を書く試験)。
+20K の分は `sim/04-blink-flow-20k.v` と `sim/04-blink-flow-20k.cst` (合成は 8-25 の 4 手のうち 3 手)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -307,6 +381,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | nextpnr の使用量 (0.70+16 の `top.json`) | (記載なし) | LUT4 42・ALU 26・DFF 25・IOB 4 | 合った (LUT4 は版で 46 → 42) |
 | 最高の周波数 (0.70+16 の `top.json`) | (記載なし) | 170.97 MHz (PASS at 27 MHz) | 近い (版の差。配置のシードでも数 MHz 動く) |
 | `top.fs` の大きさ | 2,069,320 バイト | 2,069,320 バイト (どちらの版でも同じ) | 合った |
+| 20K (`sim/04-blink-flow-20k.v` と `.cst`、0.70+16) | (記載なし) | 配置配線は通った。LUT4 41・ALU 26・DFF 25・IOB 4、最高の周波数 295.07 MHz (27 MHz で PASS)、`blink_out` は `X39Y0/IOBA`、`.fs` は 4,618,782 バイト | 通った (書き込みは未実行) |
 
 確かめていない数: 書き込みと AD3 の測定 (実機が要る)。
 

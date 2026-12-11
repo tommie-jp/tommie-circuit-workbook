@@ -268,9 +268,11 @@ wires:
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み (書き込んだあとは電池でも動かせる) |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 5 本 | GND の 2 本と DIO の 3 本 |
+| — | ジャンパ線 | 9 本 | GND の 3 本、DIO の 3 本、電池の + の 3 本 |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 | AD | Analog Discovery 3 | 1 | Logic で IO38・IO37・IO36 を測る |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
@@ -279,30 +281,103 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 配線は 8-3 のまま。j1〜j3 を DIO0〜DIO2 へ
+title: 図3 配線は 8-3 のまま。j1〜j3 を DIO0〜DIO2 へ。電池でも動かせる
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
   - AD.DIO2 -- j3 orange
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard-1.svg)
 
 - 置き方と線の色は 8-3 と同じ。IO38・IO37・IO36 は 1・2・3 番ピンで、下の列の 1・2・3 列
+- 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して動かすときに使う。`5V` のピンから入れて動くかは確かめていない
 - 出す信号は 3 MHz 以下。線は短いほうがよい
+
+### Tang Nano 20K で組むとき
+
+置き方と電池の配線は 8-3 の図3 と同じ (`@ b10`、電池とダイオードは左の 1〜9 列)。3 本の出力は 9K と同じヘッダの 1〜3 番ピンに置き、DIO0〜DIO2 を i 行から取る。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 20K で組むとき。1〜3 番ピン (IO73〜IO75) へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+  - AD.DIO2 -- i12 orange
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard-2.svg)
+
+| 信号 | 9K のピン (ヘッダの番号) | 20K のピン (ヘッダの番号) |
+| --- | --- | --- |
+| `out_3m` | IO38 (1 番) | IO73 (1 番) |
+| `out_1m` | IO37 (2 番) | IO74 (2 番) |
+| `out_100k` | IO36 (3 番) | IO75 (3 番) |
+| `clk` (ボードの 27 MHz) | 52 | 4 |
+| リセットの押しボタン | 4 (`rst_n`。押すと 0) | 88 (`rst`。押すと 1) |
+
+20K の制約ファイルで替わる行は次のとおり (全体は `sim/13-divide-for-breadboard-20k.cst`)。
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "out_3m" 73;
+IO_LOC "out_1m" 74;
+IO_LOC "out_100k" 75;
+```
+
+- 20K のボタンは押すと 1 なので、最上位はリセットの入力を `rst` にして `~rst_n` の NOT を外す (8-25)。`clkdiv` は 1 行も変えない。最上位は `sim/13-divide-for-breadboard-20k.v` (`top_div_20k`)
+- 20K のヘッダの 6・7 番 (IO15・IO16) はボードの LED と共用なので、出力を 4 本以上に増やすときも避け、4 番 (IO85)・5 番 (IO77)・8 番 (IO27) の順に使う
 
 ## 計器の設定
 
@@ -317,7 +392,7 @@ notes:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 同じ 27 MHz から、3 MHz・1 MHz・100 kHz が立ち上がりをそろえて出る
+title: 図5 同じ 27 MHz から、3 MHz・1 MHz・100 kHz が立ち上がりをそろえて出る
 device: ad3
 time: 200ns/div
 start: -200ns
@@ -371,8 +446,9 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | nextpnr (0.33 の `json`) | LUT4 98・151.38 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5) | 合った |
 | nextpnr (0.70+16 の `json`) | LUT4 75・222.22 MHz | 同じ | 合った |
 | `top_raw` の配置配線・ビットストリーム | エラー無し・IOB 2 / 276・`.fs` 2,069,320 | 同じ (`No Fmax available`。どちらの版でも) | 合った |
+| 20K で合成・配置配線 (`sim/13-divide-for-breadboard-20k.v`・`-20k.cst`、`synth_gowin -family gw2a`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) | 通る | 通った (0.70+16。lint は `DECLFILENAME` を除き 0 件。LUT4 74・ALU 42・DFF 21・IOB 5、416.84 MHz で 27 MHz を PASS、`.fs` は 4,618,782 文字) | 合った |
 
-本文の 0.69+274 の列の数は、手元の 0.70+16 で同じだった。確かめていない数は無い。
+本文の 0.69+274 の列の数は、手元の 0.70+16 で同じだった。確かめていない数は無い (20K の書き込みと測定は実行していない)。
 
 ## 出典
 

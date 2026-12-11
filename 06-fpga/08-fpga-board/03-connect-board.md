@@ -129,45 +129,116 @@ wires:
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電 |
 | — | ブレッドボード (half、30 列) | 1 | |
-| — | ジャンパ線 | 5 本 | GND の 3 本と DIO の 2 本 |
+| — | ジャンパ線 | 8 本 | GND の 3 本、DIO の 2 本、電池の + の 3 本 |
 | — | USB-C のケーブル (データの通る物) | 1 | PC とボード |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源。リード線をブレッドボードに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Logic で IO38・IO37 を読む (8-4 から) |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
-ブレッドボードには電源を配らない。ボードは USB-C の 5 V で動き、ボードの上で 3.3 V を作る。
+ボードは USB-C の 5 V (または電池の約 4.2 V を `5V` のピンへ) で動き、ボードの上で 3.3 V を作る。ブレッドボードの + レールには電池の電圧だけが来る。
 
 ## 実体配線図
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図2 Tang Nano 9K を溝をまたいで挿し、AD3 をつなぐ
+title: 図2 Tang Nano 9K を溝をまたいで挿し、AD3 をつなぐ。電池でも動かせる
 board: half
 parts:
   U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c26 c29 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
+  - BAT.+ -- a26 red
+  - BAT.- -- -t27 black
+  - a29 -- +t29 red
+  - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t29 -- -b29 black
+  - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
-notes:
-  - text: 給電は Tang Nano 9K の USB-C (5 V)。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/03-connect-board.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/03-connect-board-1.svg)
 
 - Tang Nano 9K は 2 列のヘッダの間が 9 ピッチ (22.8 mm) ある。ブレッドボードの溝をまたいで、b 行と i 行に挿す (`@ b1`)。
   向かいに挿せる組は a↔h・b↔i・c↔j の 3 つで、b↔i なら外側に 1 穴 (a 行・j 行) が残る
 - 1〜24 番のピンが下の列 (i 行)、25〜48 番が上の列 (b 行)。USB-C は 1 番ピンの側 (左) にある
 - 線は外側の 1 穴から取る。c〜h 行の穴はボードの基板の下になるので使わない
-- GND (26 番) は上の列の 23 列。a23 から上の − レールへ下ろし、右端 (29 列) で上と下の − レールをつなぐ
-- 線の色: 黒は GND だけ。緑と黄は AD3 の DIO。赤は使わない (+ の電源をブレッドボードに配らないため)
+- GND (26 番) は上の列の 23 列。a23 から上の − レールへ下ろし、右端 (30 列) で上と下の − レールをつなぐ
+- 線の色: 黒は GND だけ。緑と黄は AD3 の DIO。赤は電池からボードの `5V` までの + だけ
 - ピンヘッダの付いていない品は、先にヘッダを半田付けする。ヘッダが曲がっていると 2 列が同時に入らない
+
+### 電池で動かす
+
+書き込んだあとのボードは、PC から外して単 3 電池 3 本 (4.5 V) でも動かせる。第 8 章から先の題の実体配線図は、どれもこの配線を描き込んである。
+書き込みと PC との UART には USB-C のケーブルが要るので、電池は書き込んだ回路を PC から離して動かすときに使う。
+
+- 電池の + は 26 列 (`a26`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c26` がアノード、帯の側のカソードが `c29`) を通して
+  上の + レール (`a29` から) へ。+ レールからボードの `5V` (31 番ピン、18 列) へ赤の線を下ろす。電池の − は上の − レールへ
+- **D<sub>1</sub> は、USB のケーブルと電池を同時につないだとき、USB の 5 V が電池へ流れ込むのを止める** (01-circuits 11-11 で Pico 2 の VSYS に入れたのと同じ考え)。
+  電池の 4.5 V は D<sub>1</sub> で 0.3 V ほど下がり、`5V` には約 4.2 V が入る (計算値)。USB をつなぐと USB の 5 V のほうが高いので、ボードは USB から電気を取る
+- 上の + レールに来るのは約 4.2 V で、FPGA の IO (3.3 V) より高い。**+ レールから IO のピンへ線を引かない** (0-3)
+- **`5V` のピンから入れた電気でボードが動くか、4.2 V でボードの中の電源 (3.3 V ほか) が出るかは確かめていない**。
+  動かないときは、ニッケル水素電池 4 本 (4.8 V) に替えるか、USB-C から給電する
+- ブレッドボードを流れるのはボードの電流 (100 mA 前後の見込み。測っていない) だけで、板の範囲 (1 穴 200 mA・全体 500 mA) に収まる
+
+### Tang Nano 20K で組むとき
+
+20K (8-2・8-25) も同じ形で挿せる。ヘッダの列の間が 8 ピッチ (20.32 mm) なので b 行と h 行に挿し、ボードが 20 列ぶんと短いので 10 列から挿して、左の 1〜9 列を電池とダイオードに空ける。
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図3 Tang Nano 20K で組むとき。AD3 は 1 番・2 番ピン (IO73・IO74) へ
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t30 -- -b30 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - AD.DIO1 -- i11 yellow
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/03-connect-board-2.svg)
+
+- 1〜20 番のピンが下の列 (h 行)、21〜40 番が上の列 (b 行)。`5V` は 40 番 (10 列)、`GND` は 39 番 (11 列) で、9K と場所が違う
+- 9K の IO38・IO37 (1 番・2 番ピン) の場所には、20K では IO73・IO74 が来る。8-4 から先の題を 20K で組むときは、
+  制約ファイルの `IO_LOC` の番号を 9K の物から 20K の物に替える (クロック・ボタン・LED・USB シリアルの番号の替え方は 8-25)
+- ボードを見つけるときのボードの名前は `tangnano20k` (`openFPGALoader -b tangnano20k --detect`。未実行)
+- 電池とダイオードの配線は 9K と同じ。D<sub>1</sub> は USB-C のケーブルの絵を避けて b 行に置いた
 
 ## 計器の設定
 
