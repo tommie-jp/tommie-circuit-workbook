@@ -420,7 +420,7 @@
 | 15-7 | [TF カードを SPI モードで読む — 初期化と 1 ブロック 512 バイト](15-tang-nano/07-tf-card-spi.md) | 中級 | — | FPGA |
 | 15-8 | [規模の差を数で見る — 同じ設計を 9K と 20K に合成して比べる](15-tang-nano/08-size-9k-vs-20k.md) | 中級 | — | FPGA |
 | 15-9 | [20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える](15-tang-nano/09-ms5351-clock.md) | 中級 | — | FPGA |
-| 15-10 | [20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る](15-tang-nano/10-i2s-audio.md) | 中級 | — | FPGA |
+| 15-10 | [20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る](15-tang-nano/10-i2s-audio.md) | 中級 | BB | FPGA |
 | 15-11 | RISC-V を 20K に載せ、SDRAM を主記憶にする | 発展 | — | FPGA |
 
 ## 第 16 章 10BASE-T を FPGA で — 番外 第 5 章の回路を Tang Nano 9K に移し、UDP まで回路で

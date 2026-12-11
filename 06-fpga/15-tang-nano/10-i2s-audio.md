@@ -5,7 +5,7 @@ id: 15-10
 title: 20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る
 tier: 200
 source: 自作
-board: —
+board: BB
 device: FPGA
 ---
 
@@ -23,8 +23,6 @@ DAC とアンプが 1 つになっていて、FPGA からは **I2S** という 3
 この題では I2S の枠を作り、10-8 の DDS と同じ作りの正弦波 (440 Hz と 1 kHz) を送る。新しい原理は **I2S の枠の決まり**である。
 
 **題名は 48 kHz だが、この題が出す標本の速さは 46 875 Hz** (48 kHz より 2.34 % 遅い)。27 MHz を整数で割って作るためで、理由は下に書く。
-
-実体配線図・Analog Discovery 3 は入れない (ボードの上の IC だけで動き、ブレッドボードを使わない。Tang Nano 20K はこの本の図の部品にまだ無い)。
 
 ## I2S の 3 本の線
 
@@ -238,6 +236,32 @@ Sipeed のピンの図では、基板の表の「SPEAKER CONNECTOR」の所、�
 - 出力の波形を見るときは、GND の付いたオシロのプローブを P や N に当てない (クリップが出力を GND に短絡する)。
   Analog Discovery 3 なら 2 本の線を 1+ と 1− に当てて差で見る。見えるのはならす前の方形波 (PWM) である
 
+図1 は、ボードをブレッドボードに挿してスピーカーを鳴らし、出力を Analog Discovery 3 で差で見る配線。P と N の線は、どちらも GND ではないので赤と黒を使わない。ボードの電源と書き込みは USB-C のケーブル 1 本。
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 Tang Nano 20K にスピーカーをつなぐ
+board: full
+parts:
+  AD:
+    type: device
+    at: bottom
+    label: Analog Discovery 3
+    pins: [1-, 1+]
+  U1: tang-nano-20k @ b5
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+  - AD.1+ -- e36 yellow
+  - AD.1- -- e32 green
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/10-i2s-audio.svg)
+
 ## 音量
 
 **スピーカーは小さな音から試す。** MAX98357A は 5 V で 4 Ω (オーム) に 3.2 W (10 % ひずみ) を出せる IC で、一杯の値を送ると小さなスピーカーには大きすぎる。
@@ -302,7 +326,7 @@ openFPGALoader -b tangnano20k top.fs
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図1 I2S の 1 フレーム。0x062E の最上位ビットは LRCLK が変わった 1 BCLK 後から
+title: 図2 I2S の 1 フレーム。0x062E の最上位ビットは LRCLK が変わった 1 BCLK 後から
 device: ad3
 time: 2.5us/div
 start: -1.5us
@@ -352,7 +376,7 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | S2 の周波数 | 1000.0002 Hz (計算値) | 999.62 Hz (0 を横切る時刻から。28 周期の平均) | 近い (表の刻みによる時刻の揺れ) |
 | S1 の周波数 | 439.9996 Hz (計算値) | 439.93 Hz (20 周期の平均) | 近い (同上) |
 | 離している間 | 0 を送り、PA_EN = 0 | 0 でない標本・PA_EN = 1 のフレームは 0 | 合った |
-| 図1 の変わり目 | 0x062E のフレーム | DIN の変わり目の時刻が同じ | 合った |
+| 図2 の変わり目 | 0x062E のフレーム | DIN の変わり目の時刻が同じ | 合った |
 | 配置配線 | LUT4 353・ALU 44・DFF 83・IOB 7、241.96 MHz | 同じ (周波数は配置のたびに動く) | 合った |
 | ビットストリーム | 4,618,782 バイト | 同じ | 合った |
 
