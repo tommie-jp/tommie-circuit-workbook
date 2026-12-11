@@ -111,9 +111,35 @@ WSL2 は Windows の USB の機器を自分からは見ない。Windows の側�
    lsusb | grep 0403:6010
    ```
 
-- **挿し直すと `attach` は外れる** (`bind` は残る)。書き込むたびに挿し直すなら、Windows の PowerShell で `usbipd attach --wsl --busid 2-11 --auto-attach` を開いたままにする
+- **挿し直すと `attach` は外れる** (`bind` は残る)。書き込むたびに挿し直すなら、Windows の PowerShell で `usbipd attach --wsl --busid 2-11 --auto-attach` を開いたままにする。WSL2 の bash からなら `sh sim/27-usb-attach.sh` が同じことをする (BUSID は `0403:6010` の行から探す。止めるときは Ctrl+C)
 - `attach` している間は Windows の側から見えない。Windows 版の Gowin の IDE で書き込むときは、Windows の PowerShell で `usbipd detach --busid 2-11` を打って戻す
 - 2026-12-12 に、作者の PC (usbipd-win、Ubuntu 24.04 の WSL2) で 1〜4 を通し、`lsusb` に上の行が出るのを確かめた
+
+### シリアルのポート (`/dev/ttyUSB*`) を見つける
+
+`attach` すると、Linux の `ftdi_sio` のドライバが書き込み器を FT2232 の 2 口と見て、シリアルのポートを 2 つ作る。
+FPGA の UART (8-26) につながるのは **2 つめ (`if01`)** で、1 つめ (`if00`) は書き込み (JTAG) の口になる。
+
+```bash
+# WSL2 の bash
+ls -l /dev/serial/by-id/
+```
+
+手元の PC では次の行が出た (2026-12-12)。`2025030317` はボードごとの番号で、ボードが替われば変わる。
+
+```text
+usb-SIPEED_USB_Debugger_2025030317-if00-port0 -> ../../ttyUSB0
+usb-SIPEED_USB_Debugger_2025030317-if01-port0 -> ../../ttyUSB1
+```
+
+| ポート | by-id の名前の末尾 | 使い道 |
+| --- | --- | --- |
+| `/dev/ttyUSB0` | `-if00-port0` | 書き込み (JTAG)。openFPGALoader が使う。端末で開かない |
+| `/dev/ttyUSB1` | `-if01-port0` | FPGA の UART。端末 (`miniterm` など) で開くのはこちら |
+
+- `ttyUSB` の番号は、ほかの USB シリアルの機器を先につないでいたり、挿し直したりすると変わる。決まった名前で開くなら `/dev/serial/by-id/usb-SIPEED_USB_Debugger_…-if01-port0` を使う
+- `/dev/serial/by-id/` が無く `ttyUSB` も出ないときは、`attach` がまだ (上の 3)。`lsusb` に出るのに `ttyUSB` が出ないときは、`dmesg | tail` で `FTDI USB Serial Device converter now attached to ttyUSB…` の行を探す
+- ポートの持ち主は `root:plugdev` (読み書きは組まで)。ユーザーが `plugdev` か `dialout` の組に入っていれば (`id` で見る)、`sudo` なしで開ける
 
 ## 3. 自己テストを書き込む
 
