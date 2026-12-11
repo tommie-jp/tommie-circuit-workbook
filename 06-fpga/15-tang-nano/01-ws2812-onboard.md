@@ -23,7 +23,7 @@ Tang Nano 20K のボードには、1 本の線で色を受ける RGB LED (WS2812
 - 新しく書くのは最上位だけ。7-12 は赤・緑・青の 3 色を切り替えた。この題は**色をなめらかに 1 周させる** (赤 → 黄 → 緑 → 水色 → 青 → 紫 → 赤)
 - ボタンの向きが 9K と逆 (20K は押すと 1) なので、リセットの NOT が要らない (8-25)
 
-Analog Discovery 3 は入れない (ボードの上の LED だけで動き、ヘッダから外へ出す線が無い)。実体配線図は、ボードを電池で動かす配線 (図2) だけを描く。
+Analog Discovery 3 は入れない (ボードの上の LED だけで動き、ヘッダから外へ出す線が要らない)。実体配線図は、ボードを電池で動かす配線 (図2) だけを描く。
 
 ## タイミング
 
@@ -200,7 +200,7 @@ openFPGALoader -b tangnano20k top.fs
 ## 見えるはずの波形
 
 シミュレーションの最初のフレーム (赤。G 0x00・R 0x1f・B 0x00) の変わり目を写した。最初の立ち上がりを 0 s とした。
-**これは測る画面ではない。** 79 番ピンがヘッダに出ているかは確かめていないので、AD3 をつなぐ図にしていない。
+**これは測る画面ではない。** 79 番ピンはヘッダの 27 番にも出ている (Sipeed のピン配置図の `2812_DIN`) が、実機で測っていないので、AD3 をつなぐ図にしていない。
 図の枠は、7-12 の Logic の設定 (4 µs/div、100 MS/s) に合わせてある。
 
 ```logic
@@ -294,7 +294,7 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | 配置配線 | LUT4 174・IOB 4・282.57 MHz | 同じ (周波数は配置のたびに動く) | 合った |
 | ビットストリーム | 4,618,782 バイト | 同じ | 合った |
 
-確かめていない事: 書き込み、LED の色と明るさ、ボードの LED の型番・電源の電圧・入力の 1 の電圧、79 番ピンがヘッダに出ているか。
+確かめていない事: 書き込み、LED の色と明るさ、ボードの LED の型番・電源の電圧・入力の 1 の電圧、ヘッダの 27 番 (79 番ピン) で見た波形。
 1 周 3.000 s は `STEP` の既定の値からの計算値で、シミュレーションは `STEP` を縮めて回した。
 
 ## 出典
@@ -303,6 +303,6 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 
 - 79 番ピン (WS2812)・4 番 (クロック)・88 番と 87 番 (ボタン): Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の
   [`ws2812/src/ws2812.cst`](https://github.com/sipeed/TangNano-20K-example/blob/main/ws2812/src/ws2812.cst)・`led/blink_leds/src/blink_leds.cst`・`hdmi/src/hdmi.cst`
-- ボードの仕様: Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+- ボードの仕様・79 番ピンのヘッダの位置 (ピン配置図): Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
 - WS2812B のタイミング・GRB の順: Worldsemi の [WS2812B データシート](https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf) (Adafruit の写し)
 - 20K の打ち方 (`--device`・`family=GW2A-18C`): [Apicula](https://github.com/YosysHQ/apicula) の `examples/Makefile`
