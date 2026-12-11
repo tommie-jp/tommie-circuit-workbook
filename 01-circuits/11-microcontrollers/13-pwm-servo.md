@@ -15,7 +15,78 @@ era: 今
 サーボの角度を PWM のパルス幅で決めるプログラムを動かし、GP14 のパルスをオシロで測る。
 サーボの信号の約束 (20 ms 周期、パルス幅 1.0〜2.0 ms)・別電源の注意・PWM のスライスの説明は 11-4 のまま。
 
-11-4 の図3 の基板と AD3 のつなぎ方をそのまま使い、プログラムと測り方だけを足す題なので、回路図と実体配線図は再掲しない。
+## 回路図
+
+11-4 の図2 と同じ回路。サーボは別の 5 V 電源で動かし、信号線 (SIG) だけを GP14 につなぐ。GND は Pico 2 と共通にする。
+
+回路図のサーボのピンは、線が交わらないよう VCC・SIG・GND の順に並べた。SG90 のコネクタの並びは茶 (GND)・赤 (VCC)・橙 (SIG) で、図とは違う。
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図1 GP14 でサーボの角度を決める (サーボは別電源 5V)
+parts:
+  U1: pico2 8,7 mirror
+  GP: ground 6,5
+  M1:
+    type: device
+    at: 12,10.6
+    label: Servo
+    pins: [VCC, SIG, GND]
+  V5: vcc 11,9 5V
+  GM: ground 11,12
+wires:
+  - U1.GND38 -| 6,5
+  - U1.GP14 -- M1.SIG
+  - M1.VCC -| 11,9
+  - M1.GND -| 11,12
+style:
+  pitch: 1.2
+  grid: on
+```
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/13-pwm-servo.svg)
+
+## 実体配線図
+
+11-4 の図3 の基板から、この題で使うサーボと AD3 の線だけを抜き出した図。11-4 の LED (GP15) の部分は挿したままでよい (この題のプログラムは GP15 を使わない)。
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図2 サーボ (GP14) を組む (AD3 は Scope の 2+ だけ、サーボは別電源)
+board: full
+parts:
+  MCU: pico2 @ h5
+  PS:
+    type: device
+    at: bottom
+    label: 電源 5V (別電源)
+    pins: ["-", "+"]
+  SV:
+    type: device
+    at: bottom
+    label: サーボ SG90
+    pins: [VCC, GND, SIG]
+  SC:
+    type: device
+    at: bottom
+    label: AD3 Scope
+    pins: [2+, 2-]
+wires:
+  - SC.2+ -- i23 blue [v-36, h-86, v-100]
+  - SC.2- -- -b35 black
+  - j22 -- -b22 black
+  - SV.SIG -- j23 yellow [v-26, h-40]
+  - PS.+ -- SV.VCC red
+  - PS.- -- SV.GND black
+  - PS.- -- -b4 black [h-17, v-72]
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/13-pwm-servo.svg)
+
+- サーボの信号線 (SIG、黄) は GP14 (ピン 19、23 列) の j23 から出す。電源線 (VCC、赤) は別の 5 V 電源の + へ、GND (黒) は電源の − へ直接つなぐ。
+  サーボの電流 (SG90 の目安: 動作中 100〜250 mA、起動や停止で 500 mA 超) がブレッドボードを通らないようにするため
+- 電源の − をブレッドボードの − レール (4 列) にも 1 本つなぎ、Pico 2 の GND (ピン 18、22 列) も j22 から − レールへ渡す。これで信号の基準がそろう
+- AD3 は電源に使わず、**オシロ (Scope) だけ**をつなぐ。2+ (青) を GP14 の列 (`i23`) に、2− (黒) を − レールへ挿す。Pico 2 の電源は USB
 
 ## 計器の設定
 
@@ -25,23 +96,23 @@ era: 今
 | --- | --- |
 | 電源 | Pico 2 の USB (AD3 の Supplies は使わない) |
 | CH2 (2+) | GP14 (サーボ)。1 V/div |
-| 1−・2− | GND |
-| サーボのとき (図1) | 時間レンジ 500 µs/div (マイクロ秒)、トリガ CH2 の立ち上がり 1.65 V。パルスの幅 (1.5 ms = 3 目盛) を目盛で読む。カーソル X1 を H の中 (750 µs)、X2 を L の中 (3 ms) に置く。周期 20 ms は 5 ms/div に替えると 2 周期見える |
+| 2− | GND |
+| サーボのとき (図3) | 時間レンジ 500 µs/div (マイクロ秒)、トリガ CH2 の立ち上がり 1.65 V。パルスの幅 (1.5 ms = 3 目盛) を目盛で読む。カーソル X1 を H の中 (750 µs)、X2 を L の中 (3 ms) に置く。周期 20 ms は 5 ms/div に替えると 2 周期見える |
 | Measurements | Maximum・Minimum |
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
-title: 図1 GP14 のサーボ信号 — 周期 20ms、パルス幅 1.5ms (中央)
+title: 図3 GP14 のサーボ信号 — 周期 20ms、パルス幅 1.5ms (中央)
 time: 500us/div
-trigger: ch1 rising 1.65V at -4div
-ch1: {wave: pulse 50Hz 1.65V offset 1.65V duty 7.5%, range: 1V/div, position: -3div}
+trigger: ch2 rising 1.65V at -4div
+ch2: {wave: pulse 50Hz 1.65V offset 1.65V duty 7.5%, range: 1V/div, position: -3div}
 cursors: [750us, 3ms]
 measure: [vmax, vmin]
 ```
 
 ![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/13-pwm-servo.svg)
 
-- 図1 の H の幅は 1.5 ms (500 µs/div で 3 目盛) で、周期 20 ms の 7.5%。X1 は H の中で 3.30 V、X2 は L の中で 0 V。1.0 ms なら 5%、2.0 ms なら 10%。トリガを立ち上がりにするとパルスの始まりが左端に固定される
+- 図3 の H の幅は 1.5 ms (500 µs/div で 3 目盛) で、周期 20 ms の 7.5%。X1 は H の中で 3.30 V、X2 は L の中で 0 V。1.0 ms なら 5%、2.0 ms なら 10%。トリガを立ち上がりにするとパルスの始まりが左端に固定される
 - 図は理想の形。実機のエッジはなまり、H は 3.3 V に少し足りないことがある
 
 ## プログラム
