@@ -29,17 +29,29 @@ Tang Nano 20K を買ったら、自分の回路を載せる前に**ボードが�
 HDMI・SDRAM・RGB LED・TF カード・スピーカーはこの題で見ない (第 15 章の各題が確かめになる)。
 オシロの図は入れない (見るのは 0 か 1 かと順序なので、Logic の図にする)。回路図も入れない (足す部品は電池と D<sub>1</sub> だけで、図1 で足りる)。
 
+コマンドは Windows 11 の WSL2 (Ubuntu) で打つ。コマンドの枠の 1 行目に、打つ所を `# WSL2 の bash` か `# Windows の PowerShell` と書いた。Linux の PC なら、bash の枠だけを打ち、PowerShell の枠は飛ばす。
+
 ## 1. USB をつないで出荷時の動きを見る
 
 USB-C のケーブルで PC につなぐ。ピンヘッダの付いていない品は、ブレッドボードに挿す前でもこの確かめはできる。
 
-- Sipeed の開封のページによると、出荷時の回路は LiteX (FPGA の中に作った小さなコンピュータ) で、**電源を入れると LED が流れる**
+- Sipeed の開封のページによると、出荷時の回路は LiteX (FPGA の中に作った小さなコンピュータ。下の「LiteX とは」) で、**電源を入れると LED が流れる**
 - 同じページによると、PC にシリアルポートが現れ、115 200 bps で開くと LiteX の端末が出る。`leds 62` と打つと LED が 1 個だけ点く
 - LED が流れなければ、ケーブル (充電専用でないか) と USB の口を替える。フラッシュを書き換えた品は流れないので、手順 2 へ進む
+
+### LiteX とは
+
+[LiteX](https://github.com/enjoy-digital/litex) は、FPGA の中に CPU・メモリ・UART・タイマーなどを並べた小さなコンピュータ (SoC) を組み立てる、オープンソースの道具 (BSD-2-Clause)。
+
+- ボード (ピン・クロック) と SoC の中身を Python で書くと、LiteX が Verilog と制約ファイルを作り、合成の道具を呼び、CPU で動かす BIOS まで作る
+- 20K の出荷時の回路は、LiteX に付いている 20K 向けの定義から作る (Sipeed の作り方では、RISC-V のコンパイラを入れてコマンド 1 行)。この定義に、LED 6 個を順に流す回路 (`LedChaser`) が入っている。手順 1 で LED が流れるのはこの回路
+- 端末は BIOS の物。`leds` は LED のレジスタに値を書くコマンドで、62 は 2 進の 111110。LED は 0 で点くので 1 個だけ点く (LiteX のソースからの読みで、実機では見ていない)
+- 13-2 の Linux を起こすモデルも、同じ LiteX の UART とタイマーを使う
 
 ## 2. PC から FPGA を見つける
 
 ```bash
+# WSL2 の bash
 lsusb | grep 0403:6010
 openFPGALoader -b tangnano20k --detect
 ```
@@ -60,6 +72,7 @@ openFPGALoader -b tangnano20k --detect
 - `lsusb` に出るのに `--detect` が `unable to open ftdi device: -4 (usb_open() failed)` で止まるときは、udev の規則が入っていない (一般のユーザーが書き込み器を開けない)。openFPGALoader のリポジトリの `99-openfpgaloader.rules` を入れ、規則を読み直す。ユーザーが `plugdev` の組に入っていること (`id` で見る)
 
   ```bash
+  # WSL2 の bash
   sudo cp 99-openfpgaloader.rules /etc/udev/rules.d/
   sudo udevadm control --reload-rules && sudo udevadm trigger
   ```
@@ -70,23 +83,36 @@ openFPGALoader -b tangnano20k --detect
 
 WSL2 は Windows の USB の機器を自分からは見ない。Windows の側の usbipd-win で、機器を 1 台ずつ WSL2 に渡す。
 
-1. Windows の PowerShell で `usbipd list` を打ち、`0403:6010` (`USB Serial Converter A, USB Serial Converter B`) の行を探す。行が無ければ、Windows もボードを見ていない。ケーブル (充電専用でないか) と USB の口を替える
+1. Windows の PowerShell で次を打ち、`0403:6010` (`USB Serial Converter A, USB Serial Converter B`) の行を探す。行が無ければ、Windows もボードを見ていない。ケーブル (充電専用でないか) と USB の口を替える
+
+   ```powershell
+   # Windows の PowerShell
+   usbipd list
+   ```
+
 2. その行の `BUSID` (例: `2-11`。挿す口で変わる) で共有する。**管理者の PowerShell** で、初回だけ打つ。`STATE` が `Shared` になる
 
    ```powershell
+   # Windows の PowerShell (管理者として実行)
    usbipd bind --busid 2-11
    ```
 
-3. 普通の PowerShell で WSL2 につなぐ
+3. 普通の PowerShell (管理者でなくてよい) で WSL2 につなぐ
 
    ```powershell
+   # Windows の PowerShell
    usbipd attach --wsl --busid 2-11
    ```
 
-4. WSL2 で `lsusb | grep 0403:6010` を打ち、`Future Technology Devices International, Ltd FT2232C/D/H Dual UART/FIFO IC` の行が出ればよい
+4. WSL2 の bash で次を打ち、`Future Technology Devices International, Ltd FT2232C/D/H Dual UART/FIFO IC` の行が出ればよい
 
-- **挿し直すと `attach` は外れる** (`bind` は残る)。書き込むたびに挿し直すなら、`usbipd attach --wsl --busid 2-11 --auto-attach` を開いたままにする
-- `attach` している間は Windows の側から見えない。Windows 版の Gowin の IDE で書き込むときは `usbipd detach --busid 2-11` で戻す
+   ```bash
+   # WSL2 の bash
+   lsusb | grep 0403:6010
+   ```
+
+- **挿し直すと `attach` は外れる** (`bind` は残る)。書き込むたびに挿し直すなら、Windows の PowerShell で `usbipd attach --wsl --busid 2-11 --auto-attach` を開いたままにする
+- `attach` している間は Windows の側から見えない。Windows 版の Gowin の IDE で書き込むときは、Windows の PowerShell で `usbipd detach --busid 2-11` を打って戻す
 - 2026-12-12 に、作者の PC (usbipd-win、Ubuntu 24.04 の WSL2) で 1〜4 を通し、`lsusb` に上の行が出るのを確かめた
 
 ## 3. 自己テストを書き込む
@@ -153,6 +179,7 @@ IO_PORT "led_n[5]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
 ```
 
 ```bash
+# WSL2 の bash (top.v と top.cst を置いたフォルダで)
 yosys -p "read_verilog top.v; synth_gowin -family gw2a -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
@@ -297,7 +324,11 @@ Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.70+16・nextpnr-
 自作。
 
 - 出荷時の LiteX・電源を入れると LED が流れる・115 200 bps の端末と `leds` のコマンド: Sipeed の [Tang Nano 20K Unbox](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/unbox.html)。
-  LiteX の元は [TangNano-20K-example の litex](https://github.com/sipeed/TangNano-20K-example/tree/main/litex)
+  LiteX の元は [TangNano-20K-example の litex](https://github.com/sipeed/TangNano-20K-example/tree/main/litex) (作り方は `how_to_build.md`)
+- LiteX とは: [LiteX の README](https://github.com/enjoy-digital/litex)。20K 向けの定義は litex-boards の
+  [`targets/sipeed_tang_nano_20k.py`](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/targets/sipeed_tang_nano_20k.py)、
+  `leds` のコマンドは [`bios/cmds/cmd_bios.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/bios/cmds/cmd_bios.c)、
+  LED の向きは [`cores/led.py`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/cores/led.py)
 - ボードの仕様 (BL616・LED は 0 で点く・ボタン 2 個): Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
 - ピンの番号: [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の
   [`led/blink_leds/src/blink_leds.cst`](https://github.com/sipeed/TangNano-20K-example/blob/main/led/blink_leds/src/blink_leds.cst) (クロック・LED) と
