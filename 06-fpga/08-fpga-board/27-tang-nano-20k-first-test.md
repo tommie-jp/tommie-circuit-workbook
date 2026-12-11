@@ -57,7 +57,7 @@ openFPGALoader -b tangnano20k --detect
 ```
 
 - openFPGALoader は 20K の書き込み器を `ft2232` (USB の番号 `0403:6010`) として扱う (`--list-boards` と `--list-cables` の表)。1 行目でその番号が出れば、PC は書き込み器を見ている
-- `--detect` は書き込み器を通して FPGA の型番 (IDCODE) を読む。20K の FPGA は `0x0000081b` で、`GW2A(R)-18(C)` の名前が出れば FPGA まで届いている (`--list-fpga` の表)。手元の PC では次の行が出た (2026-12-12)
+- `--detect` は書き込み器を通して FPGA の型番 (IDCODE) を読む。20K の FPGA は `0x0000081b` で、`GW2A(R)-18(C)` の名前が出れば FPGA まで届いている (`--list-fpga` の表)。手元の PC (openFPGALoader v1.1.1) では次の行が出た (2026-12-12)
 
   ```text
   Jtag frequency : requested 6.00MHz    -> real 6.00MHz
@@ -365,8 +365,23 @@ IO_LOC "led_n[5]" 20;
 IO_PORT "led_n[5]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
 ```
 
+合成から書き込みまでは、台本 `sim/27-build.sh` 1 本で打てる。上の Verilog と制約は `sim/` に写してある (`27-tang-nano-20k-first-test-top.v`・`27-tang-nano-20k-first-test.cst`)。
+
 ```bash
-# WSL2 の bash (top.v と top.cst を置いたフォルダで)
+# WSL2 の bash (この題のフォルダ 06-fpga/08-fpga-board で)
+sh sim/27-build.sh                    # 合成・配置配線・ビットストリーム・書き込みまで
+NOLOAD=1 sh sim/27-build.sh           # ボードが無いときは top.fs を作るところまで
+sh sim/27-build.sh top.v top.cst      # 自分で直した top.v と top.cst を使う
+```
+
+- 最初に道具の版 (Yosys・nextpnr-himbaechel・gowin_pack の Apicula・openFPGALoader) を出す。結果を書き留めるときは版も書く
+- 作った物 (`top.json`・`pnr.json`・`top.fs`) は `/tmp/build-8-27` に置く (`OUT=…` で変えられる)
+- 道具が見つからないと止まる。OSS CAD Suite の `bin` を `PATH` に足す (0-10)
+
+台本は中で次の 4 手を順に打つ。手で打つときもこのとおり。
+
+```bash
+# 27-build.sh の中身 (抜粋。top.v と top.cst を置いたフォルダで)
 yosys -p "read_verilog top.v; synth_gowin -family gw2a -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
@@ -374,8 +389,21 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
 
-2026-12-12 に、作者の PC (WSL2) から最後の行まで通し、`Load SRAM ... 100.00%` の後に `Done` と出た。この打ち方は FPGA の中の SRAM に書く (8-12)。**フラッシュは書き換えないので、電源を入れ直すと出荷時の LiteX に戻る。**
+2026-12-12 に、作者の PC (WSL2、OSS CAD Suite 2026-10-14 の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3)・openFPGALoader v1.1.1) から最後の行まで通し、`Load SRAM ... 100.00%` の後に `Done` と出た。台本 `sim/27-build.sh` でも同じ日に書き込みまで通った。この打ち方は FPGA の中の SRAM に書く (8-12)。**フラッシュは書き換えないので、電源を入れ直すと出荷時の LiteX に戻る。**
 配置配線の結果は LUT4 58 / 20,736・DFF 27・IOB 9、最高の周波数の見積りは 292.57 MHz、`top.fs` は 4,618,782 バイトだった。
+
+途中で次の行が出るが、どちらも誤りではない。
+
+- `Info: Cell O_sdram_clk not found` から `IO_sdram_dq[31]` まで 55 行: 20K の FPGA の包みには SDRAM が入っていて、nextpnr はその端子の決まった配置を当てにいく。この回路は SDRAM を使わないので、その名前の部品が無いと知らせるだけ (`Info` の行)
+- `gowin_pack` の `UserWarning: Numpy is not available` (`Msgspec`・`fastcrc` も): OSS CAD Suite の中の Python に、速くするための部品が無いという知らせ。`top.fs` の中身は変わらない (4,618,782 バイトで同じ)。
+  消すには、OSS CAD Suite の中の Python (3.11) に 3 つを入れる。`pip3` は `bin` ではなく `py3bin` にある (`bin` に足した `PATH` では見つからない)。
+  OSS CAD Suite を新しい日付の版に入れ替えたら、もう一度入れる
+
+  ```bash
+  # WSL2 の bash
+  ~/tools/oss-cad-suite/py3bin/pip3 install numpy msgspec fastcrc
+  NOLOAD=1 sh sim/27-build.sh 2>&1 | sed -n '/== 3/,$p'    # == 3 の下に UserWarning が出なければ消えた
+  ```
 
 ## 実体配線図
 
@@ -490,8 +518,8 @@ trigger: led_n0 falling at 0s
 
 ## シミュレーションでの確かめ
 
-Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
-`sim/27-tang-nano-20k-first-test-top.v`・`sim/27-tang-nano-20k-first-test.cst`・`sim/27-tang-nano-20k-first-test-tb.v` を通した
+Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、
+`sim/27-tang-nano-20k-first-test-top.v`・`sim/27-tang-nano-20k-first-test.cst`・`sim/27-tang-nano-20k-first-test-tb.v` を通した。配置配線と `gowin_pack` の行は、2026-12-12 に `NOLOAD=1 sh sim/27-build.sh` で走らせ直して同じ数だった
 (27 MHz で 4.6 s 回し、3.2 s から S1、3.7 s から S2 を 0.2 s ずつ押す試験)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -516,6 +544,7 @@ Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.70+16・nextpnr-
   [`targets/sipeed_tang_nano_20k.py`](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/targets/sipeed_tang_nano_20k.py)、
   `leds` のコマンドは [`bios/cmds/cmd_bios.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/bios/cmds/cmd_bios.c)、
   LED の向きは [`cores/led.py`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/cores/led.py)
+- `mem_test`・`mem_speed`・`mem_write`・`mem_read`・`mem_cmp` と `sdram_test` の使い方と出力: LiteX の [`bios/cmds/cmd_mem.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/bios/cmds/cmd_mem.c)・[`bios/cmds/cmd_litedram.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/bios/cmds/cmd_litedram.c)・[`libbase/memtest.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/libbase/memtest.c)。出力は出荷時の 20K (2023-03-13 版の BIOS) で打って取った
 - ボードの仕様 (BL616・LED は 0 で点く・ボタン 2 個): Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
 - ピンの番号: [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の
   [`led/blink_leds/src/blink_leds.cst`](https://github.com/sipeed/TangNano-20K-example/blob/main/led/blink_leds/src/blink_leds.cst) (クロック・LED) と
