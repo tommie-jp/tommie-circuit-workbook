@@ -91,6 +91,9 @@ title: 図3 LED (GP15) とサーボ (GP14) を組む (AD3 は Scope だけ、サ
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor i24 i28 330 cap=above
   D1: led h28(A) h30(K) red i=3.9mA vf=2.0V
   PS:

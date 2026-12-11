@@ -87,6 +87,9 @@ title: 図2 ブレッドボードに組む (Pico 2 は USB から、モータは
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R5: resistor a3 +t3 10k
   R6: resistor c3 c1 10k
   R3: resistor c27 c34 10k

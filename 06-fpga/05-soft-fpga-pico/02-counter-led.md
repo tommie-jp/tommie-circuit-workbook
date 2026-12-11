@@ -97,6 +97,9 @@ title: 図2 GP14 の LED を AD3 の Logic (DIO0) で見る
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor h26 h29 330
   D1: led f29(A) f30(K) red cap=above i=3.9mA vf=2.0V
   LOG:

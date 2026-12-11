@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: ee221ed4ca2cac14f1a0ab82480a42816055be53
+ja: 8e4829fd03e33e59f91fe5e3dd40dc60f79d906d
 ---
 
 # 11-2 Button Input and a Pull-Up
@@ -54,6 +54,9 @@ title: Fig. 2 Building it on the breadboard
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor b36 b33 10k
   SW1: button @ e35
   SC:

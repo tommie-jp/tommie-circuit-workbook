@@ -75,6 +75,9 @@ title: 図2 ブレッドボードに組む (Pico 2 は USB から給電)
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor g26 g30 1k
   R2: resistor b24 b29 10k
   C2: capacitor c29 c31 10n

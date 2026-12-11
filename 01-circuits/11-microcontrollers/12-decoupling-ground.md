@@ -69,6 +69,9 @@ title: 図2 74HC04 の VCC (35 列の上) の真横に C1 を挿す。外すと 
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   U2: dip14 @ e35 74HC04
   C1: capacitor b35 b33 100n
   C2: capacitor h36 h31 100p

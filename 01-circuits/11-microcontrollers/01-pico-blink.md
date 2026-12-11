@@ -59,6 +59,9 @@ title: 図2 ブレッドボードに組む
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor i24 i28 330
   D1: led g28(A) g30(K) red i=3.9mA vf=2.0V
   SC:

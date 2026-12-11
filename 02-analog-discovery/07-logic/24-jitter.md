@@ -58,6 +58,9 @@ title: 図2 ブレッドボードに組む (Pico 2 は USB から給電)
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   AD:
     type: device
     at: top

@@ -154,6 +154,9 @@ title: 図3 送る側をブレッドボードに組む
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   RF:
     type: device
     model: NRF24L01+
@@ -189,6 +192,9 @@ title: 図4 受ける側をブレッドボードに組む
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   RF:
     type: device
     model: NRF24L01+

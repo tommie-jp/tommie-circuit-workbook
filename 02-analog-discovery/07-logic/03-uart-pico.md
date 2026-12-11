@@ -50,6 +50,9 @@ title: 図2 ブレッドボードと Analog Discovery
 board: half
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   AD:
     type: device
     at: bottom

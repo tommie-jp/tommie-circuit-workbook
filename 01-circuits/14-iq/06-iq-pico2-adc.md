@@ -422,6 +422,9 @@ parts:
     label: Analog Discovery 3 (Scope)
     pins: [1+, 2+, 1-, 2-]
   U5: pico2 @ i5
+  W1:
+    type: usb-cable
+    from: U5.USB
 wires:
   - b9 -- +t9 red
   - a7 -- -t7 black

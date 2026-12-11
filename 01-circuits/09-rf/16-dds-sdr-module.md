@@ -149,6 +149,9 @@ title: 図2 ブレッドボードに組む
 board: half
 parts:
   U1: pico2 @ h2
+  W1:
+    type: usb-cable
+    from: U1.USB
   U2:
     type: device
     model: GY-9833

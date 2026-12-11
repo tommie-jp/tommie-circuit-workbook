@@ -51,6 +51,9 @@ title: 図2 ブレッドボードに組む (11-3 の Pico 2 を Pico 2 W に替�
 board: full
 parts:
   MCU: pico2-w @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   CDS1: photoresistor b33 b30 GL5528 cap=right
   R1: resistor c30 c40 10k
   SC:

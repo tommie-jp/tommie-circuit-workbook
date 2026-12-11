@@ -102,6 +102,9 @@ title: 図2 ブレッドボードに組む (74HC595 は向きを逆に挿す。A
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   U1: dip16 @ e30 r180 74HC595
   C1: capacitor i34 i37 100n
   DS1: seg7 @ e44

@@ -207,6 +207,9 @@ title: 図3 5-3 と同じ配線。SW1 が a、SW2 が b、D1 が AND、D2 が OR
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor h26 h29 330
   D1: led f29(A) f30(K) red cap=above i=3.9mA vf=2.0V
   R2: resistor h33 h36 330

@@ -73,6 +73,9 @@ title: 図2 3V3 の線を LED に引き、AD3 の DIO0 で見る
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor a30 a33 330
   D1: led c33(A) c36(K) red i=3.9mA vf=2.0V
   AD:

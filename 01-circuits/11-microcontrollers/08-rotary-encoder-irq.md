@@ -67,6 +67,9 @@ title: 図2 KY-040 を GP13〜GP15 につなぐ (AD3 は Scope だけ)
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   M1: sip5 @ a40 KY-040
   C1: capacitor d40 d44 10n cap=left
   C2: capacitor c41 c44 10n cap=left

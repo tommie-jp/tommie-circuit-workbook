@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 181187db763fa810caf859c2713e7258aeee1f91
+ja: 52175d1dbedb46b1e03316a7720b07e41f9830b6
 ---
 
 # 11-1 Blinking an LED on the Pico 2
@@ -58,6 +58,9 @@ title: Fig. 2 Building it on the breadboard
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor i24 i28 330
   D1: led g28(A) g30(K) red i=3.9mA vf=2.0V
   SC:

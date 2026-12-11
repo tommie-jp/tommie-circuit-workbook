@@ -56,6 +56,9 @@ title: 図2 サーボ (GP14) を組む (AD3 は Scope の 2+ だけ、サーボ�
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   PS:
     type: device
     at: bottom

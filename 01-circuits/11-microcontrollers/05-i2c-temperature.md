@@ -77,6 +77,9 @@ title: 図2 MCP9808 モジュールを I2C0 (GP0/GP1) につなぐ (Pico 2 は U
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   M1: sip8 @ b34 ADAFRUIT-1782
   Rsda: resistor d37 d44 4.7k
   Rscl: resistor d36 d31 4.7k

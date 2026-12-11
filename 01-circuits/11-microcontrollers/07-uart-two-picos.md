@@ -60,7 +60,13 @@ title: 図2 Pico 2 を 2 台並べる (どちらも USB で給電。つなぐの
 board: full
 parts:
   A: pico2 @ h5
-  B: pico2 @ h40
+  W2:
+    type: usb-cable
+    from: A.USB
+  B: pico2 @ h40 r180
+  W1:
+    type: usb-cable
+    from: B.USB
   R1: resistor j27 j31 1k
   R2: resistor f33 f29 1k
   SC:
@@ -70,10 +76,10 @@ parts:
     pins: [1+, 2+, 1-, 2-]
 wires:
   - A.GND38 -- -t7 black
-  - B.GND38 -- -t42 black
+  - j57 -- -b57 black
   - A.GP0 -- i27 yellow
-  - i31 -- B.GP1 yellow
-  - B.GP0 -- h33 green
+  - a58 -- i31 yellow [v-70, h-590]
+  - a59 -- h33 green [v-80, h-510]
   - h29 -- A.GP1 green
   - SC.1+ -- g27 orange
   - SC.2+ -- g31 yellow
@@ -84,9 +90,11 @@ wires:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/07-uart-two-picos.svg)
 
-- A (左) は h5、B (右) は h40 に挿す。どちらも上の列の 7 列目 (A は 7 列、B は 42 列) の `GND` を上の − レールへ。これで 2 台の GND がつながる
-- A の GP0 (5 列の下) を黄の線で 27 列へ運び、R1 (27〜31 列、j 行) を通して 31 列から B の GP1 (41 列の下) へ
-- B の GP0 (40 列の下) を緑の線で 33 列へ運び、R2 (33〜29 列、f 行) を通して 29 列から A の GP1 (6 列の下) へ
+- A (左) は h5 に USB を左へ向けて、B (右) は h40 に 180 度回して (`r180`) USB を右へ向けて挿す。USB ケーブルがどちらも基板の外へ出て、もう 1 台の上を通らない
+- 2 台とも USB で PC から給電する (ケーブルは図の左右の端)
+- A は上の列の 7 列目の `GND` を上の − レールへ、B は下の列の 57 列目の `GND` を下の − レールへ。上下の − レールは右端の線でつながるので、2 台の GND がつながる
+- A の GP0 (5 列の下) を黄の線で 27 列へ運び、R1 (27〜31 列、j 行) を通して 31 列から B の GP1 (58 列の上) へ。B の側の線は基板の上を回る
+- B の GP0 (59 列の上) を緑の線で基板の上を回して 33 列へ運び、R2 (33〜29 列、f 行) を通して 29 列から A の GP1 (6 列の下) へ
 - AD3 は電源に使わず、Scope だけをつなぐ。1+ を R1 の A の側 (27 列の `g27`)、2+ を R1 の B の側 (31 列の `g31`) へ、1−・2− を下の − レールへ。
   下の − レールは右端の線で上の − レールとつなぐ
 - ブレッドボードを流れる電流は、RX の入力が引く分だけでほぼ 0 (µA (マイクロアンペア) 以下)

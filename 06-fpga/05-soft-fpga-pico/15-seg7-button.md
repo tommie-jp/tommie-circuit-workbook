@@ -243,11 +243,14 @@ style:
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
-title: 図3 Pico 2 の右に 7 セグメントと抵抗 7 本、左に押しボタン、上に AD3 の Logic
+title: 図3 Pico 2 の右に 7 セグメントと抵抗 7 本、右端に押しボタン、上に AD3 の Logic
 board: full
 parts:
-  SW1: button @ e2
+  SW1: button @ e50
   MCU: pico2 @ g8
+  W1:
+    type: usb-cable
+    from: MCU.USB
   DS1: seg7 @ d33 r180
   R3: resistor c34 c29 330 cap=below
   R4: resistor b36 b30 330 cap=above
@@ -260,13 +263,13 @@ parts:
     type: device
     at: top
     label: AD3 Logic
-    pins: [GND, DIO0, DIO1, DIO2, DIO3, DIO4]
+    pins: [GND, DIO1, DIO2, DIO3, DIO4, DIO0]
 wires:
-  - j4 -- -b4 black
+  - j52 -- -b52 black
   - a35 -- -t35 black
   - h20 -- -b20 black
   - -t60 -- -b60 black
-  - a17 -- a4 purple
+  - a17 -- a52 purple
   - a27 -- a29 yellow
   - a26 -- a30 yellow
   - a24 -- a41 yellow
@@ -275,7 +278,7 @@ wires:
   - h21 -- h40 gray
   - h19 -- h41 blue
   - AD.GND -- -t1 black
-  - AD.DIO0 -- a2 green
+  - AD.DIO0 -- a50 green
   - AD.DIO1 -- a19 green
   - AD.DIO2 -- a21 green
   - AD.DIO3 -- a22 green
@@ -288,7 +291,8 @@ wires:
 - 7 セグ DS1 (5161AS) は 180 度回して (`r180`) d↔h の行に挿す。上の列のピンは左から dp・c・COM1・d・e、下の列は左から b・a・COM2・f・g
 - 抵抗は 7 セグのピンの列から横へ 4〜6 穴伸ばし、その端の列に Pico 2 の線を挿す。**抵抗のリード線と線の端を同じ穴に挿さない**
 - Pico 2 から抵抗への線は、見分けるため色を替えた (黄 c・d・e、茶 b、橙 a、灰 f、青 g)
-- 紫の線が GP26 から押しボタンの上側 (a4) へ、下側は黒の線で GND (j4 → − レール) へ
+- 押しボタン SW1 は右端の 50〜52 列に挿す (Pico 2 の左は USB ケーブルが通るので空ける)
+- 紫の線が GP26 から基板の上を回って押しボタンの上側 (a52) へ、下側は黒の線で GND (j52 → − レール) へ
 - 緑の線 (AD3 の DIO0〜DIO4) は押しボタンの列と GP22・GP21・GP20・GP19 へ
 - 上下の − レールは右端の黒の線でつなぐ。GND は GND13 (h20) から下のレールへ、COM は上のレールへ
 - 電源は Pico 2 の USB から取り、+ レールは使わない

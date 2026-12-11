@@ -93,6 +93,9 @@ title: 図2 Probe の U を GP0・GP1・GND に、AD3 を GP0 と GND の列に
 board: full
 parts:
   MCU: pico2 @ h15 use=GP0:UART0_TX,GP1:UART0_RX
+  W1:
+    type: usb-cable
+    from: MCU.USB
   AD:
     type: device
     at: bottom
@@ -125,6 +128,9 @@ title: 図3 Debug Probe の D を SWD のパッドに (SWCLK・GND・SWDIO)
 board: full
 parts:
   MCU: pico2 @ h15
+  W1:
+    type: usb-cable
+    from: MCU.USB
   PROBE:
     type: device
     model: RPI-DEBUG-PROBE

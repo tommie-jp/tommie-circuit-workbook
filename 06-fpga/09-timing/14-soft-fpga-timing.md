@@ -229,6 +229,9 @@ title: 図3 GP16 に Patterns の DIO0、GP10 から GP14 を Logic へ
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   PAT:
     type: device
     at: top

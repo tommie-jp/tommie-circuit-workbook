@@ -378,6 +378,9 @@ title: 図4 局発をブレッドボードに組む (I2C と 3.3 V だけ)
 board: half
 parts:
   U3: pico2 @ h2
+  W1:
+    type: usb-cable
+    from: U3.USB
   SW1: button @ e23
   SW2: button @ e26
   M1:

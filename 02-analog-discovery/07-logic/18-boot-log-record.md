@@ -70,6 +70,9 @@ title: 図2 ブレッドボードに組む (Pico 2 は USB を左に。SW1 は�
 board: half
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   SW1: button @ e27
   AD:
     type: device

@@ -54,6 +54,9 @@ title: 図2 ブレッドボードに組む
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor b36 b33 10k
   SW1: button @ e35
   SC:

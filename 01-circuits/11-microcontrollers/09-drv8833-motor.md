@@ -73,6 +73,9 @@ title: 図2 DRV8833 のモジュールとモータは基板の外。モータの
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor i48 i53 15
   PS:
     type: device

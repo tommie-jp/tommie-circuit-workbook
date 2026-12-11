@@ -55,6 +55,11 @@ parts:
     at: top
     label: 信号発生器 1kHz 0.5V
     pins: [GND, OUT]
+  PS:
+    type: device
+    at: top
+    label: 電源 5V
+    pins: [+5V, GND]
   SA:
     type: device
     at: bottom
@@ -77,6 +82,8 @@ parts:
 wires:
   - GEN.OUT -- a10 green
   - GEN.GND -- -t8 black
+  - PS.+5V -- +t3 red
+  - PS.GND -- -t4 black
   - +t12 -- a12 red
   - a20 -- a16 orange
   - e16 -- f16 orange
@@ -103,6 +110,7 @@ notes:
 - 9-7 の図2 から足したのは Rsa (i14〜i19)・Csa (f10〜f14)・紫の線 (j19〜j22) と、スペアナの 2 本。赤い丸は線をつなぐ穴
   (PIN 3 の取り出し口 j22、入力の h10、GND の − レール)。Rsa (10 kΩ) と Csa (0.01 µF) で PIN 3 の方形波を小さくし、直流を切ってから入力へ渡す。
   **PIN 3 を直に入力へつながない**
+- 上の赤いレールに 5 V を入れる (9-7 と同じく AD3 の Supplies の V+ でよい)。Rmod (220 Ω) を通して 555 の電源 (PIN 8) へ届く
 - オシロのプローブ (9-7 の図3) を外してからつなぐ。どちらも PIN 3 の j22 を使う
 
 ## 部品

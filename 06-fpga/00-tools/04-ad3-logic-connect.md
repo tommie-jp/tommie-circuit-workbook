@@ -59,6 +59,9 @@ title: 図2 ブレッドボードに Pico 2 を挿し、AD3 の DIO0・DIO1・GN
 board: half
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   AD:
     type: device
     at: bottom

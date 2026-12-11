@@ -132,6 +132,11 @@ parts:
   Rb: resistor c11 c12 3.3k
   C1: capacitor i11 i7 1n
   Cc: capacitor d13 d20 10n
+  PS:
+    type: device
+    at: top
+    label: 電源 5V
+    pins: [+5V, GND]
   ATT:
     type: device
     at: bottom
@@ -143,6 +148,8 @@ parts:
     label: tinySA
     pins: [RF, GND]
 wires:
+  - PS.+5V -- +t3 red
+  - PS.GND -- -t4 black
   - +t1 -- +b1 red
   - -t1 -- -b1 black
   - +t10 -- a10 red
@@ -158,6 +165,7 @@ wires:
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/breadboard/05-square-wave-harmonics.svg)
 
+- 上の赤いレールに 5 V を入れる (Analog Discovery 3 の Supplies の V+ か、USB の 5 V)。上下のレールは 1 列で渡してある
 - DIP8 の挿し方と電源・RESET の考え方は回路の教科書の 3-2 と同じ (溝をまたいで挿す、
   4 番は +5 V に固定)
 - 2 番 (TRIG) と 6 番 (THR) は、IC の左を回る橙の線 (g11 → g9 → b9 → b12) で結ぶ。

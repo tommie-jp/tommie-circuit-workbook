@@ -227,6 +227,9 @@ title: 図3 DIP スイッチ 2 本を GP17・GP16 に、LED 2 個を GP14・GP15
 board: full
 parts:
   MCU: pico2 @ h5
+  W1:
+    type: usb-cable
+    from: MCU.USB
   R1: resistor h26 h29 330
   D1: led f29(A) f30(K) red cap=above i=3.9mA vf=2.0V
   R2: resistor h33 h36 330
