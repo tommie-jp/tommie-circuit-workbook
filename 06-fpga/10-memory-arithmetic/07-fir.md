@@ -5,8 +5,8 @@ id: 10-7
 title: FIR フィルタ
 tier: 200
 source: 自作
-board: —
-device: SIM
+board: BB
+device: FPGA
 ---
 
 # 10-7 FIR フィルタ
@@ -15,11 +15,18 @@ device: SIM
 重み (係数) の選び方で、遅い変化を通して速い変化を消す (低域通過) フィルタにも、その逆にもなる。
 アナログの RC のフィルタ (回路の教科書の 1-5) を、数の列の上で行う物と考えてよい。
 
-この題では、係数が 1・4・6・4・1 の 5 タップの低域通過フィルタを書く。
+この題で書くのは、係数が 1・4・6・4・1 の 5 タップの **低域通過フィルタ (LPF、ローパスフィルタ)** である。
+直流と遅い変化はそのまま通し、標本化の周波数 f<sub>s</sub> の半分に近い速い変化ほど小さくする。
+f<sub>s</sub> = 40 kHz で動かすと、利得が −3 dB に下がるのは約 5 kHz、f<sub>s</sub> ÷ 2 = 20 kHz で 0 になる。
+なぜ 1・4・6・4・1 で低域通過になるかは、説明の「なぜ低域通過になるか」に書く。
+
+前半は PC の Verilator で回路を確かめる。
 インパルス (1 標本だけの値) を入れると係数がそのまま出てくること、ステップの立ち上がりがなだらかになること、
 一番速い振動 (255 と 0 の交互) が消えることを波形で確かめ、乱数 10 000 標本で参照のモデルと突き合わせる。
 
-この題は PC の Verilator だけで動かす。組まない題なので、実体配線図と Analog Discovery 3 は入れない。
+後半は Tang Nano 20K に載せる。A/D 変換器 MCP3008 で読んだ電圧を `fir5` に通し、R-2R の抵抗網で電圧に戻して、
+Analog Discovery 3 (AD3) の Network Analyzer で利得の周波数特性 (横軸が周波数、縦軸が利得) を描く。
+**実機ではまだ組んでいない。** 図の数は計算と、ADC の模型をつないだシミュレーションの値である。
 
 ## 説明
 
@@ -39,6 +46,30 @@ y = (1·x<sub>0</sub> + 4·x<sub>1</sub> + 6·x<sub>2</sub> + 4·x<sub>3</sub> +
 | 利得 \|H\| (計算値) | 1 | 0.729 | 0.25 | 0.021 | 0 |
 
 f<sub>s</sub> ÷ 2 は 1 標本ごとに上下する一番速い振動で、利得は 0。255 と 0 を交互に入れると、出力は振れずに真ん中の 127.5 (四捨五入で 128) になる。
+
+### なぜ低域通過になるか
+
+係数 1・4・6・4・1 は、**隣どうしの平均を 4 回重ねた形**である。1 回ずつ見ると分かりやすい。
+
+1. **隣どうしの平均 (1, 1) ÷ 2**: 今の標本と 1 つ前の標本を足して 2 で割る。
+   一定の入力 (直流) は平均しても変わらない。255 と 0 の交互は、隣と足すと必ず 255 になるので、平均は 127.5 で振れが消える。
+   その間の周波数では、2 つの標本の位相が 2π f ÷ f<sub>s</sub> だけずれているので、足すと一部が打ち消し合い、振幅は cos(π f ÷ f<sub>s</sub>) 倍になる
+   (sin θ + sin(θ − φ) = 2 cos(φ ÷ 2) sin(θ − φ ÷ 2) で、φ = 2π f ÷ f<sub>s</sub>)。
+   ずれの小さい遅い変化はほとんど打ち消されず、ずれが半周期に近い速い変化ほど打ち消される。これが低域通過の元である
+2. **平均を重ねると係数が二項係数になる**: (1, 1) の平均の出力に、もう一度 (1, 1) の平均を掛けると、係数は (1, 2, 1) になる。
+   3 回で (1, 3, 3, 1)、4 回で (1, 4, 6, 4, 1)。パスカルの三角形の段を 1 つずつ下りるのと同じである
+3. **4 回重ねたので利得は cos の 4 乗**: 1 回で cos(π f ÷ f<sub>s</sub>) 倍だから、4 回では cos<sup>4</sup>(π f ÷ f<sub>s</sub>) 倍。
+   f<sub>s</sub> ÷ 4 では 1 回で 0.707 倍、4 回で 0.25 倍。直流の近くは 4 回重ねてもほぼ 1 のまま残り、速い変化だけが早く小さくなる
+
+| 重ねた回数 | 係数 | 合計 | f<sub>s</sub> ÷ 4 の利得 |
+| --- | --- | --- | --- |
+| 1 | 1 1 | 2 | 0.707 |
+| 2 | 1 2 1 | 4 | 0.5 |
+| 3 | 1 3 3 1 | 8 | 0.354 |
+| 4 (この題) | 1 4 6 4 1 | 16 | 0.25 |
+
+覚え方: **係数が全部正で山の形なら、重みを付けた平均なので低域通過**になる。
+反対に隣との差 (1, −1) を取ると、直流が 0 になり、速い振動ほど大きく出る (高域通過)。
 
 - **丸め**: 和に 8 (16 の半分) を足してから 16 で割る。切り捨てると出力が平均で 0.5 小さく偏る (10-5)
 - **ビット数**: 和の最大は 255 × 16 = 4 080 で 12 ビットに入る。16 で割ると 8 ビットに戻る。係数を変えるときは、和の最大で幅を決める
@@ -85,13 +116,14 @@ DIV --> Y
 ## Verilog
 
 ```verilog
-// fir5.v  5 タップの FIR フィルタ。係数は 1 4 6 4 1 (合計 16)。8 ビット符号なしの入力を 1 クロックに 1 標本
+// fir5.v  5 タップの FIR フィルタ。係数は 1 4 6 4 1 (合計 16)。8 ビット符号なしの入力を、ce が 1 のクロックごとに 1 標本
 //   y = (x0 + 4 x1 + 6 x2 + 4 x3 + x4 + 8) / 16   (x0 が今の標本、x4 が 4 標本前。+8 は四捨五入)
 module fir5 (
     input  wire       clk,
     input  wire       rst,
-    input  wire [7:0] x,        // 入力の標本。立ち上がりで取り込む
-    output reg  [7:0] y         // 出力。取り込んだ標本を含む和を、次の立ち上がりで出す
+    input  wire       ce,       // 1 の立ち上がりで 1 標本を進める (毎クロックなら 1 に固定)
+    input  wire [7:0] x,        // 入力の標本。ce が 1 の立ち上がりで取り込む
+    output reg  [7:0] y         // 出力。取り込んだ標本を含む和を、次の ce の立ち上がりで出す
 );
     reg  [7:0]  d0, d1, d2, d3, d4;          // 遅延の列 (d0 が今の標本)
 
@@ -109,7 +141,7 @@ module fir5 (
         if (rst) begin
             {d0, d1, d2, d3, d4} <= 40'd0;
             y <= 8'd0;
-        end else begin
+        end else if (ce) begin
             {d0, d1, d2, d3, d4} <= {x, d0, d1, d2, d3};   // 1 つずつ奥へ送る
             y <= sum[11:4];                                // 16 で割る (+8 を足してあるので四捨五入)
         end
@@ -120,12 +152,13 @@ endmodule
 - `{d0, d1, d2, d3, d4} <= {x, d0, d1, d2, d3};` の 1 行で、5 つのレジスタを 1 つずつ奥へ送る。`<=` なので、右辺は全部、立ち上がりの前の値である (2-2)
 - `{2'd0, d1, 2'd0}` は d1 の下に 0 を 2 つ付けた数で、4 × d1 と同じ。掛け算の記号を書かずに済む
 - `sum` の下の 4 ビットは使わない。lint (`-Wall`) が「使っていないビット」と言うので、その行だけ黙らせた
-- `y` もレジスタにした。x を取り込んだ立ち上がりの次の立ち上がりで、その標本を含む和が y に出る (**1 クロックの遅れ**)
+- `y` もレジスタにした。x を取り込んだ立ち上がりの次の (ce が 1 の) 立ち上がりで、その標本を含む和が y に出る (**1 標本の遅れ**)
+- `ce` (クロックイネーブル) が 1 のクロックだけ標本を進める。PC で回すテストベンチは `ce` を 1 に固めて、毎クロック 1 標本にする。20K では 27 MHz のクロックのまま、40 kHz ごとに 1 クロックだけ `ce` を 1 にする (下の「Tang Nano 20K で組む」)。クロックを分けずにイネーブルで遅くするのは 2-5 と同じ考え (分けたクロックを使わない理由は 2-17)
 
 ## テストベンチ
 
 インパルス (160 を 1 標本)・ステップ (0 から 160 へ)・255 と 0 の交互を続けて入れて、波形に残す。
-次に乱数を 10 000 標本入れ、テストベンチの中で整数で計算した (x<sub>0</sub> + 4x<sub>1</sub> + 6x<sub>2</sub> + 4x<sub>3</sub> + x<sub>4</sub> + 8) ÷ 16 と、1 クロック遅らせて比べる。全体は `sim/07-fir-tb.v` にある。
+次に乱数を 10 000 標本入れ、テストベンチの中で整数で計算した (x<sub>0</sub> + 4x<sub>1</sub> + 6x<sub>2</sub> + 4x<sub>3</sub> + x<sub>4</sub> + 8) ÷ 16 と、1 クロック遅らせて比べる。全体は `sim/07-fir-tb.v` にある。`fir5` の `ce` は 1 に固める (`.ce(1'b1)`)。
 
 ```verilog
 put(8'd160);                                  // インパルス (1 標本だけ 160)
@@ -234,21 +267,397 @@ yosys -p "read_verilog fir5.v; synth_gowin -top fir5 -json f.json; stat"
 
 | 部品 | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
 | --- | --- | --- |
-| DFF (DFFR) | 48 | 48 |
+| DFF (DFFRE) | 48 | 48 |
 | ALU | 12 | 12 |
 | LUT (LUT1〜LUT4) | 133 | 205 |
 | MUX2_LUT | 67 | 134 |
 | 乗算器 (MULT9X9 など) | 0 | 0 |
 
-- DFF 48 個は、遅延の列 8 ビット × 5 と y の 8 ビット
+- DFF 48 個は、遅延の列 8 ビット × 5 と y の 8 ビット。`ce` は DFF のイネーブルの入力 (CE) に入るので DFFRE になり、LUT と MUX の数は `ce` の無い形と同じだった
 - 係数はずらしと足し算で書いたので、乗算器は使われていない。定数の掛け算 (`12'd6 * d2`) で書いても乗算器は 0 個だった (どちらの版も。下の確かめ)
 - 5 つの数の和は、ALU (2 つの数の加算器) を並べるのではなく、大半が LUT で組まれた。版で LUT の数が 1.5 倍ほど違う
 - タップを増やすと、掛けて足す数がそのまま増える。係数が 2 の累乗の和で書けない値なら、乗算器か、10-4 の繰り返しの掛け算を使う
 - 数は合成の結果である。実機で動かしたものではない
 
+## Tang Nano 20K で組む — AD3 で利得を測る
+
+ここからは `fir5` を実物の FPGA に載せ、電圧を入れて電圧を出し、利得の周波数特性を測る。
+
+- **計器は AD3 の Network Analyzer** にする。NanoVNA (LiteVNA64・NanoVNA-H4) は 50 kHz より下を掃引できない。
+  この回路は 40 kHz で標本化するので、見たいのは 0〜20 kHz で、NanoVNA の範囲の外にある。
+  AD3 の Network Analyzer は低い周波数から掃引でき、W1 で正弦を出して 1+ (入力) と 2+ (出力) の振幅の比を dB で描く。
+  NanoVNA で見るなら、標本化を数 MHz に上げ、速い ADC と DAC を使うことになる (この題では扱わない)
+- **標本化は 40 kHz**: 27 MHz を 27 で割った 1 MHz を SPI の CLK にし、24 クロックで 1 標本を読み、1 クロック分休む。
+  25 クロック × 1 µs = 25 µs ごと、つまり 40 kHz。MCP3008 は 2.7 V でも CLK 1.35 MHz・75 ksps まで動く (データシート) ので、3.3 V の 1 MHz・40 ksps は範囲に収まる
+- **ADC と DAC の刻みをそろえる**: MCP3008 は VREF = 3.3 V の 10 ビットで、上位 8 ビット (B9〜B2) を使うと 1 LSB = 3.3 V ÷ 256 = 12.9 mV。
+  R-2R (12-5 と同じ 10 kΩ / 20 kΩ) の出力も 3.3 V × `dac` ÷ 256 なので、通過域の利得は 1 (0 dB) になる
+- **入力は 1.65 V を中心に振幅 1 V** (0.65〜2.65 V)。MCP3008 の入力は 0〜VREF なので、AD3 の W1 に直流 (Offset) を足して真ん中に置く
+
+### 回路図
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図3 MCP3008 で読み、20K の fir5 を通し、R-2R で電圧に戻す
+parts:
+  IN: port 2.25,9
+  U2: dip16 4,8 MCP3008
+  VCC: vcc 6,6.5 3.3V
+  C1: capacitor 7.25,6.75 7.25,7.75 0.1u
+  G1: ground 7.25,9.5
+  CLK: port 5.5,8
+  DOUT: port 5.5,8.25
+  DIN: port 5.5,8.5
+  CS: port 5.5,8.75
+  U1: tang-nano-20k 12,8.5 mirror
+  VCC: vcc 10,9.25 3.3V
+  G2: ground 10.75,9.75 r90
+  CS: port 10.5,10.25
+  DIN: port 10.5,10.5
+  DOUT: port 10.5,10.75
+  CLK: port 10.5,11
+  RT: resistor 14,4 14,6 20k
+  GT: ground 14,6
+  R0: resistor 16,4 16,6 20k
+  R1: resistor 18,4 18,6 20k
+  R2: resistor 20,4 20,6 20k
+  R3: resistor 22,4 22,6 20k
+  R4: resistor 24,4 24,6 20k
+  R5: resistor 26,4 26,6 20k
+  R6: resistor 28,4 28,6 20k
+  R7: resistor 30,4 30,6 20k
+  R8: resistor 16,4 18,4 10k
+  R9: resistor 18,4 20,4 10k
+  R10: resistor 20,4 22,4 10k
+  R11: resistor 22,4 24,4 10k
+  R12: resistor 24,4 26,4 10k
+  R13: resistor 26,4 28,4 10k
+  R14: resistor 28,4 30,4 10k
+  AD:
+    type: device
+    at: 33,4.5
+    label: AD3
+    pins: [2+, W1, 1+, 1-, 2-, GND]
+  IN: port 31,6
+  G3: ground 32.25,5.5
+wires:
+  - U2.CH7 -- 2.25,9
+  - U2.VDD -- 6,7.25
+  - U2.VREF -- 6,7.5
+  - 6,7.5 -- 6,7.25 -- 6,6.75 -- 6,6.5
+  - 6,6.75 -- 7.25,6.75
+  - U2.AGND -- 7.25,7.75
+  - U2.DGND -- 7.25,9
+  - 7.25,7.75 -- 7.25,9 -- 7.25,9.5
+  - U2.CLK -- 5.5,8
+  - U2.DOUT -- 5.5,8.25
+  - U2.DIN -- 5.5,8.5
+  - U2.CS/SHDN -- 5.5,8.75
+  - U1.3V3_25 -| 10,9.25
+  - U1.GND26 -- 10.75,9.75
+  - U1.IO72 -- 10.5,10.25
+  - U1.IO71 -- 10.5,10.5
+  - U1.IO53 -- 10.5,10.75
+  - U1.IO52 -- 10.5,11
+  - 14,4 -- 16,4
+  - U1.IO75 -| 16,6
+  - U1.IO27 -| 18,6
+  - U1.IO28 -| 20,6
+  - U1.IO25 -| 22,6
+  - U1.IO26 -| 24,6
+  - U1.IO29 -| 26,6
+  - U1.IO30 -| 28,6
+  - U1.IO31 -| 30,6
+  - 30,4 -- AD.2+
+  - AD.W1 -- 31.75,4.25
+  - AD.1+ -- 31.75,4.5
+  - 31.75,4.25 -- 31.75,6 -- 31,6
+  - AD.1- -- 32.25,4.75
+  - AD.2- -- 32.25,5
+  - AD.GND -- 32.25,5.25
+  - 32.25,4.75 -- 32.25,5.5
+```
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/07-fir.svg)
+
+- 信号は左から右へ: AD3 の W1 (左下の `IN`) → MCP3008 の CH7 → SPI → 20K の `fir5` → 8 本のピン → R-2R → AD3 の 2+。W1 と 1+ は同じ `IN` の札でつながる
+- MCP3008 と 20K の間の SPI 4 本 (`CLK` `DOUT` `DIN` `CS`) は、同じ名前の札でつないだ。
+  20K の 21〜24 番ピンは下から IO52・IO53・IO71・IO72 の順で、MCP3008 の CLK・DOUT・DIN・CS の並びと上下が逆になる。
+  線で直につなぐと 6 か所で交わるので札にした (実体配線図では直につなぐ)
+- VDD と VREF を 3.3 V に、AGND と DGND を GND に。C<sub>1</sub> (0.1 µF) は VDD の近くのパスコン
+- R-2R は 12-5 と同じ値と形で、右端の節の電圧が V<sub>out</sub> = 3.3 V × `dac` ÷ 256。ピンの出力抵抗による誤差は 12-5 の表のとおり (DNL 0.1〜0.2 LSB)
+- R-2R の出口の抵抗は 10 kΩ。AD3 の 2+ (1 MΩ ‖ 24 pF) と線の容量 (約 30 pF) で決まる 1 次の遮断は 12-5 の 531 kHz で、20 kHz までの測定には効かない (20 kHz で −0.006 dB。計算値)
+
+#### ピンの選び方
+
+20K のヘッダには、ボードの上の部品とつながっているピンがある。Sipeed の例の制約ファイルで確かめ、次を避けた。
+
+| ピン | つながっている物 |
+| --- | --- |
+| 15〜20 | ボードの LED |
+| 51・54・55・56 | I2S のアンプ (MAX98357A) の PA_EN・DIN・WS・BCK (15-10) |
+| 79 | WS2812 (15-1) |
+| 80・85 | TF カード |
+
+- SPI の 52・53・71・72 は、Sipeed の NES の例が外付けのジョイスティック (SPI) に使っているピンで、ヘッダの 21〜24 番に並ぶ
+- R-2R の 27〜31 は液晶の端子 (40 ピンの FPC) と共用。この題は液晶をつながないので使える。25・26・75 は Sipeed の例のどれにも出てこない (空いていると見たが、ボードの回路図では確かめていない)
+- ヘッダのピンはどれも 3.3 V (8-25)
+
+### 部品
+
+| 部品 | 値・型番 | 数 | 役 |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA ボード。USB-C から給電し、3V3 のピンから MCP3008 に配る |
+| U2 | MCP3008-I/P (DIP16) | 1 | 10 ビット 8 チャネルの A/D 変換器 (SPI)。CH7 だけ使う |
+| C1 | 0.1 µF、積層セラミック | 1 | MCP3008 のパスコン |
+| R0〜R7、RT | 20 kΩ (E24)、1 %、1/4 W | 9 | R-2R の 2R |
+| R8〜R14 | 10 kΩ (E24)、1 %、1/4 W | 7 | R-2R の R |
+| — | ブレッドボード (full、63 列) | 1 | |
+| — | ジャンパ線 | 約 25 本 | |
+| AD | Analog Discovery 3 | 1 | Network Analyzer。W1 で入れ、1+ で入力、2+ で出力を見る |
+
+電源は教科書の既定の 5 V ではなく **3.3 V** (20K の 3V3 のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
+MCP3008 も 3.3 V で動かすと、DOUT の H が 3.3 V になり、FPGA のピンにそのまま入れられる。
+
+### 実体配線図
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 20K・MCP3008・R-2R を 1 枚のブレッドボードに組む
+board: full
+parts:
+  U1: tang-nano-20k @ b5
+  U2: dip16 @ e26 MCP3008
+  C1: capacitor b26 b28 0.1u
+  R7: resistor e36 f36 20k
+  R6: resistor e39 f39 20k
+  R5: resistor e42 f42 20k
+  R4: resistor e45 f45 20k
+  R3: resistor e48 f48 20k
+  R2: resistor e51 f51 20k
+  R1: resistor e54 f54 20k
+  R0: resistor e57 f57 20k
+  RT: resistor d57 d60 20k
+  R14: resistor c36 c39 10k
+  R13: resistor b39 b42 10k
+  R12: resistor c42 c45 10k
+  R11: resistor b45 b48 10k
+  R10: resistor c48 c51 10k
+  R9: resistor b51 b54 10k
+  R8: resistor c54 c57 10k
+  AD:
+    type: device
+    at: top
+    label: Analog Discovery 3
+    pins: [W1, 1+, 2+, 1-, 2-, GND]
+wires:
+  - a20 -- +t20 red
+  - a19 -- -t19 black
+  - +t26 -- a26 red
+  - +t27 -- a27 red
+  - -t28 -- a28 black
+  - -t33 -- a33 black
+  - a24 -- a29 yellow [h10, v-110, h100]
+  - a23 -- a30 green [h10, v-120, h140]
+  - a22 -- a31 blue [h10, v-130, h180]
+  - a21 -- a32 orange [h10, v-140, h220]
+  - j18 -- j36 purple [h10, v12, h350]
+  - j17 -- j39 blue [h10, v19, h430]
+  - j16 -- j42 green [h10, v26, h510]
+  - j15 -- j45 yellow [h10, v33, h590]
+  - j14 -- j48 orange [h10, v40, h670]
+  - j13 -- j51 brown [h10, v47, h750]
+  - j12 -- j54 gray [h10, v54, h830]
+  - j7 -- j57 white [h10, v61, h990]
+  - a60 -- -t60 black
+  - AD.W1 -- i33 pink
+  - AD.1+ -- j33 pink
+  - AD.2+ -- a36 green
+  - AD.1- -- -t43 black
+  - AD.2- -- -t44 black
+  - AD.GND -- -t45 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/07-fir.svg)
+
+- 20K は溝をまたいで b 行と h 行に挿す (`@ b5`)。上の列 (b) は左から 40〜21 番、下の列 (h) は左から 1〜20 番。b の上の a 行と、h の下の i・j 行から線を取る
+- MCP3008 は 26〜33 列に、切り欠きを左にして挿す (25 列を空けないと 20K の基板と胴がぶつかる)。上の列 (e26〜e33) が 16 VDD・15 VREF・14 AGND・13 CLK・12 DOUT・11 DIN・10 CS・9 DGND、下の列 (f26〜f33) が CH0〜CH7
+- SPI の 4 本は、20K の a21〜a24 から板の上の外を回して MCP3008 の a29〜a32 へ入れる。内側 (黄) ほど低く、外側 (橙) ほど高く回したので、線どうしも電源の短い線 (26〜28・33 列) とも交わらない
+- 入力は CH7 (f33)。CH0 (f26) だと、上から来る AD3 の線が SPI の線を横切る。CH7 の列の i33 に W1、j33 に 1+ を挿す
+- R-2R は 12-5 と同じ組み方を 36〜60 列に置いた。`dac[7]` (31 番ピン、h18) が 36 列の R<sub>7</sub>、`dac[0]` (75 番ピン、h7) が 57 列の R<sub>0</sub>。8 本は入れ子で、内側 (紫) ほど浅く、外側 (白) ほど深く基板の下の縁へ回した
+- 出力は 36 列の節 (`dac[7]` の節) の a36 から AD3 の 2+ へ。R<sub>T</sub> は 57 列の節から 60 列へ、60 列を GND のレールへ落とす
+- 電源: 20K の 3V3 (25 番ピン、a20) を上の + のレールへ、GND (26 番ピン、a19) を − のレールへ。MCP3008 の VDD・VREF (a26・a27) は + のレールから、AGND・DGND (a28・a33) は − のレールから取る
+- 線の色: 赤は 3.3 V、黒は GND だけ。R-2R への 8 本は `dac[0]` から順に白・灰・茶・橙・黄・緑・青・紫 (12-5 と同じ)
+- 信号は 1 MHz (SPI の CLK) 以下で、ブレッドボードの範囲 (3 MHz 以下) に収まる
+
+### Verilog (20K の上の回路)
+
+```verilog
+// fir_top.v  Tang Nano 20K で fir5 を動かす。MCP3008 (10 ビットの ADC) の CH7 を 40 kHz ごとに読み、
+//   上位 8 ビットを fir5 に入れ、出力を 8 本のピンから R-2R の抵抗網へ出す
+//   27 MHz を 27 で割った 1 MHz が SPI のクロック。1 標本は 25 クロック分 (24 クロックで読み、1 クロック分は CS を上げて休む)
+//   = 675 クロック = 25 us = 40 kHz
+module fir_top (
+    input  wire       clk,         // 4 番ピン。ボードの 27 MHz
+    input  wire       rst,         // 88 番ピン。ボードの押しボタン S1 (押すと 1)
+    output reg        adc_cs_n,    // MCP3008 の CS/SHDN (10 番)
+    output reg        adc_sclk,    // MCP3008 の CLK (13 番)
+    output reg        adc_din,     // MCP3008 の DIN (11 番)。FPGA から ADC へ
+    input  wire       adc_dout,    // MCP3008 の DOUT (12 番)。ADC から FPGA へ
+    output wire [7:0] dac          // R-2R へ。dac[7] が最上位
+);
+    // 送る 24 ビット: 0x01 (スタートビット)、0xF0 (SGL/DIFF = 1・D2 D1 D0 = 111 で CH7)、0x00。上の桁から 1 つずつ出す
+    localparam [23:0] CMD = 24'h01_F0_00;
+
+    reg  [4:0] ph;       // SPI の 1 クロックの中の位置 0〜26 (0〜12 は CLK が 0、13〜26 は 1)
+    reg  [4:0] slot;     // 何クロック目か 0〜24 (0〜23 で読み、24 は休み)
+    reg  [7:0] got;      // 読んだ B9〜B2 (10 ビットの上位 8 ビット)
+    reg  [7:0] x;        // fir5 に入れる標本
+    reg        ce;       // 1 標本ごとに 1 クロックだけ 1
+
+    always @(posedge clk) begin
+        if (rst) begin
+            ph <= 5'd0; slot <= 5'd0;
+            adc_cs_n <= 1'b1; adc_sclk <= 1'b0; adc_din <= 1'b0;
+            got <= 8'd0; x <= 8'd0; ce <= 1'b0;
+        end else begin
+            ce <= 1'b0;
+            ph <= (ph == 5'd26) ? 5'd0 : ph + 5'd1;
+            if (ph == 5'd26) slot <= (slot == 5'd24) ? 5'd0 : slot + 5'd1;
+
+            if (ph == 5'd0) begin                        // CLK を下げ、次のビットを DIN に置く
+                adc_sclk <= 1'b0;
+                adc_cs_n <= (slot == 5'd24);             // 24 番目は CS を上げて休む
+                adc_din  <= (slot < 5'd24) ? CMD[5'd23 - slot] : 1'b0;
+                if (slot == 5'd24) begin                 // 読み終えた標本を fir5 へ渡す
+                    x  <= got;
+                    ce <= 1'b1;
+                end
+            end
+            if (ph == 5'd13 && slot < 5'd24) begin       // CLK を上げる。ADC は前の立ち下がりで DOUT を出してある
+                adc_sclk <= 1'b1;
+                if (slot >= 5'd14 && slot <= 5'd21)      // 14〜21 番目 (15〜22 クロック目) が B9〜B2
+                    got <= {got[6:0], adc_dout};
+            end
+        end
+    end
+
+    fir5 u_fir (.clk(clk), .rst(rst), .ce(ce), .x(x), .y(dac));
+endmodule
+```
+
+- `ph` が 0〜26 を回って SPI の 1 クロック (1 µs) を作る。0 で CLK を下げて DIN に次のビットを置き、13 で CLK を上げる。MCP3008 は CLK の立ち上がりで DIN を取り込み、立ち下がりで DOUT を出すので、FPGA は立ち上がりの時に DOUT を読む (立ち下がりから 481 ns 後。データシートの t<sub>DO</sub> は 2.7 V でも 200 ns 以内)
+- 24 ビットの並びは Analog Discovery の冊の [7-5](../../02-analog-discovery/07-logic/05-spi.md) (AD3 の Protocol で MCP3008 を読む題) と同じ (そちらは CH0 で 2 バイト目が 0x80、この題は CH7 で 0xF0): 8 クロック目がスタートビット、9 クロック目が SGL/DIFF、10〜12 クロック目がチャネル、14 クロック目が null、15〜24 クロック目が B9〜B0。B1・B0 は読み捨てる
+- 25 番目 (`slot` = 24) は CS を上げて休む。CS の H は 1 µs で、データシートの t<sub>CSH</sub> (270 ns 以上) を満たす。この時に読んだ値を `x` に渡し、`ce` を 1 クロックだけ 1 にする
+- 制約ファイル `07-fir-top.cst`:
+
+```text
+// 07-fir-top.cst  Tang Nano 20K の制約。番号は FPGA のピン番号 (ボードの印字の数)
+IO_LOC "clk" 4;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+// MCP3008 へ。ヘッダの 21〜24 番 (Sipeed の例ではジョイスティックの SPI に使うピン)
+IO_LOC "adc_sclk" 52;
+IO_PORT "adc_sclk" IO_TYPE=LVCMOS33;
+IO_LOC "adc_dout" 53;
+IO_PORT "adc_dout" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "adc_din" 71;
+IO_PORT "adc_din" IO_TYPE=LVCMOS33;
+IO_LOC "adc_cs_n" 72;
+IO_PORT "adc_cs_n" IO_TYPE=LVCMOS33;
+// R-2R へ。27〜31 番は液晶の端子と共用 (液晶はつながない)、25・26・75 番は例で使われていない
+IO_LOC "dac[7]" 31;
+IO_LOC "dac[6]" 30;
+IO_LOC "dac[5]" 29;
+IO_LOC "dac[4]" 26;
+IO_LOC "dac[3]" 25;
+IO_LOC "dac[2]" 28;
+IO_LOC "dac[1]" 27;
+IO_LOC "dac[0]" 75;
+IO_PORT "dac[7]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[6]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[5]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[4]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[3]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[2]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[1]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[0]" IO_TYPE=LVCMOS33;
+```
+
+### 動かす
+
+```bash
+verilator --lint-only -Wall fir_top.v fir5.v
+verilator --binary --timing --top-module tb_fir_sweep fir5.v fir_top.v tb_fir_sweep.v
+./obj_dir/Vtb_fir_sweep
+yosys -p "read_verilog fir_top.v fir5.v; synth_gowin -family gw2a -top fir_top -json top.json"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C \
+    --vopt cst=fir_top.cst --freq 27
+gowin_pack -d GW2A-18C -o fir_top.fs pnr.json
+openFPGALoader -b tangnano20k fir_top.fs
+```
+
+テストベンチ `tb_fir_sweep` (`sim/07-fir-sweep-tb.v`) は、MCP3008 の振る舞いを真似た模型を `fir_top` につなぐ。
+模型は CLK の 13 回目の立ち下がりで入力の電圧を 10 ビットに固め、14 回目から B9〜B0 を出す。
+入力の正弦の周波数を 100 Hz〜19.5 kHz の 23 点で変え、`dac` を 3.3 V × `dac` ÷ 256 の電圧と見て、27 MHz の毎クロックで入力と同じ周波数の成分を取る (Network Analyzer と同じ量)。
+結果は `07-fir-sweep.csv` に書き、図5 に ○ で重ねた。lint は警告 0 件、配置配線は 27 MHz で通った (最大 151.5 MHz)。
+
+### 計器の設定
+
+| 計器 | 設定 |
+| --- | --- |
+| Network Analyzer | Start 100 Hz、Stop 20 kHz、Scale **Linear** (横軸を線形に)、Steps 200 |
+| 同 (Wavegen) | W1、Amplitude 1 V、**Offset 1.65 V** (MCP3008 の入力の真ん中) |
+| 同 (Scope) | Reference は Channel 1 (1+ = 入力)、Channel 2 (2+ = 出力) の Magnitude を dB で見る。Range は 2 つとも 5 V |
+
+- 横軸を線形にしたのは、FIR の特性が f ÷ f<sub>s</sub> だけで決まり、f<sub>s</sub> ÷ 8・÷ 4・÷ 2 が等間隔に並んで読みやすいため (教科書のほかの図は対数の軸が多い)
+- 20 kHz の近くは出力が数 mV より小さく、雑音に埋もれる。各点で測る周期の数を増やす (Network Analyzer の Periods の設定) と読みやすくなる (この設定の名前は WaveForms の版で確かめる)
+
+### 見えるはずのグラフ
+
+```graph
+# グラフ (tommie-fence の graph フェンス)
+title: 図5 40 kHz で標本化した fir5 の利得。横軸は線形
+x: 周波数 Hz 100..20k
+y: 利得 dB -80..5
+lines:
+  FIR だけ dB: 20*log10(max(cos(pi*x/40k)^4, 100u))
+  FIR と保持 dB: 20*log10(max(cos(pi*x/40k)^4 * sin(pi*x/40k)/(pi*x/40k), 100u))
+data: 07-fir-sweep.csv シミュレーション
+notes:
+  - mark 5k
+  - mark 10k
+  - mark 15k
+  - text below: 保持 = R-2R が次の標本まで値を保つ (0 次ホールド)\n○ は Verilator で回した値 (実機で測った値ではない)
+```
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/graph/07-fir.svg)
+
+- **FIR だけ** は cos<sup>4</sup>(π f ÷ f<sub>s</sub>)。**FIR と保持** はそれに sin(π f ÷ f<sub>s</sub>) ÷ (π f ÷ f<sub>s</sub>) を掛けた線。
+  R-2R は次の標本が来るまで 25 µs 同じ電圧を保つ (階段になる) ので、その分だけ高い周波数が少し下がる。AD3 で測るのはこちらの線になる
+- 階段の角が作る 40 kHz の周りの成分 (折り返しの像) も出力に含まれる。Network Analyzer は W1 と同じ周波数の成分だけを取るので、図には出ない。オシロで見ると、正弦が 25 µs の階段になって見える
+- ○ は 8 ビットに丸めた分だけ線から外れる。17 kHz より上では ○ が線より上に残る (丸めの誤差が −50〜−75 dB の床になる)。実機ではこれに ADC と R-2R の誤差・雑音が加わる
+
+### 見るべき値 (計算とシミュレーション)
+
+| 周波数 | 計算 (FIR だけ) | 計算 (FIR と保持) | シミュレーション | 実機 |
+| --- | --- | --- | --- | --- |
+| 1 kHz | −0.11 dB | −0.12 dB | −0.13 dB | 測って書く |
+| 5 kHz (f<sub>s</sub> ÷ 8) | −2.75 dB | −2.98 dB | −2.94 dB | 測って書く |
+| 10 kHz (f<sub>s</sub> ÷ 4) | −12.0 dB | −13.0 dB | −12.8 dB | 測って書く |
+| 15 kHz (3 f<sub>s</sub> ÷ 8) | −33.4 dB | −35.5 dB | −35.9 dB | 測って書く |
+| −3 dB になる周波数 | 5.22 kHz | 5.03 kHz | — | 測って書く |
+
+- 図5のマーカー 5 kHz・10 kHz・15 kHz が上の表の 3 行。−3 dB は約 5 kHz で、f<sub>s</sub> の約 1/8 に当たる
+- 通過域 (1 kHz 以下) は 0 dB で平ら。ADC と DAC の刻みをそろえたので、利得の目盛の 0 dB がそのまま「素通し」になる
+- 20 kHz に近づくと利得はいくらでも下がるはずだが、実機では雑音と ADC・R-2R の誤差の床で止まる。どこで止まるかは測って書く
+- 測ったら WaveForms の Network Analyzer の結果を CSV で書き出し (Export)、題のファイルの隣に置いて、図5 の `data:` に足す
+
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/07-fir.v` (`fir5`) と `sim/07-fir-tb.v` (`tb_fir`) を走らせた。
+Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/07-fir.v` (`fir5`)・`sim/07-fir-tb.v` (`tb_fir`)・`sim/07-fir-top.v` (`fir_top`)・`sim/07-fir-top.cst`・`sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) を走らせた。
+`fir5` に `ce` を足した後に、前半の項目を全部走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -260,12 +669,22 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/07-fir.v` (`fir5`) と `
 | 図2の Y の並び | 上の 3 行 | VCD と同じ | 合った |
 | 合成 (0.33 / 0.70+16) | 上の表 | 同じ | 合った |
 | 定数の `*` で書いた形の合成 (0.33 / 0.70+16) | 乗算器 0 個 | ALU 22・DFF 48 / ALU 22・DFF 48、乗算器はどちらも 0 (`sim/07-fir-mul.v`) | 合った |
+| 20K の回路の lint (`-Wall`) | 警告 0 件 | 0 件 | 合った |
+| SPI の命令と CLK の数 | 0x01 0xF0 0x00 (CH7)・CLK 24 回 | 10 483 標本とも (PASS) | 合った |
+| 標本化の周波数 | 40 kHz | 262 ms で 10 483 標本 (40.0 kHz) | 合った |
+| 掃引の利得 (図5の ○) | 計算 (FIR と保持) 5 kHz −2.98 dB・10 kHz −13.0 dB・15 kHz −35.5 dB | −2.94・−12.8・−35.9 dB | 合った (差は 8 ビットに丸めた分) |
+| 配置配線 (20K、27 MHz) | 通る | 最大 151.5 MHz。LUT4 189・ALU 60・DFF 78・IOB 14 | 合った |
+| 図3と図4のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |
 
-利得の表 (cos<sup>4</sup>) は算術で出した値で、シミュレーションで確かめたのは f<sub>s</sub> ÷ 2 の 0 と直流の 1 (ステップの 160 → 160) の 2 点である。
-実機は無いので、実機で出る数は確かめていない。
+利得の表 (cos<sup>4</sup>) は算術で出した値で、MCP3008 の模型をつないだ掃引 (図5) で 23 点を確かめた。模型は CLK の数え方と B9〜B0 の出し方だけを真似ていて、ADC の誤差・雑音・入力の容量は入っていない。
+実機は無いので、書き込み・ピンの位置・実機で出る数は確かめていない。
 
 ## 出典
 
 自作。係数 1・4・6・4・1 は二項係数 (パスカルの三角形の 5 段目) で、整数だけで作れる低域通過の FIR の例としてよく使われる。
 
 参考: [FIR フィルタ (Wikipedia)](https://ja.wikipedia.org/wiki/FIRフィルタ)、[Finite impulse response (Wikipedia)](https://en.wikipedia.org/wiki/Finite_impulse_response)
+
+- MCP3008 の速さ (2.7 V で 75 ksps・CLK 1.35 MHz)・t<sub>DO</sub>・t<sub>CSH</sub>: Microchip の [MCP3004/3008 のデータシート](https://cdn-shop.adafruit.com/datasheets/MCP3008.pdf)
+- 20K のヘッダのピンとボードの上の部品の共用: Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の制約ファイル (`led/blink_leds`・`audio`・`ws2812`・`rgb_lcd`・`nestang` の `.cst`)
+- 20K のピンの並びと電圧: Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)

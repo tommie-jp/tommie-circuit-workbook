@@ -325,7 +325,7 @@
 | 10-4 | [掛け算 — 演算子と、シフトと加算の繰り返し](10-memory-arithmetic/04-multiplier.md) | 入門 | — | SIM |
 | 10-5 | [固定小数点](10-memory-arithmetic/05-fixed-point.md) | 中級 | — | SIM |
 | 10-6 | [割り算](10-memory-arithmetic/06-divider.md) | 中級 | — | SIM |
-| 10-7 | [FIR フィルタ](10-memory-arithmetic/07-fir.md) | 中級 | — | SIM |
+| 10-7 | [FIR フィルタ](10-memory-arithmetic/07-fir.md) | 中級 | BB | FPGA |
 | 10-8 | [DDS — 位相を足し続けて正弦波を作る](10-memory-arithmetic/08-dds.md) | 中級 | BB | FPGA |
 | 10-9 | [1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る](10-memory-arithmetic/09-delta-sigma.md) | 中級 | BB | FPGA |
 | 10-10 | [PWM の DAC とひずみ](10-memory-arithmetic/10-pwm-dac.md) | 中級 | BB | FPGA |

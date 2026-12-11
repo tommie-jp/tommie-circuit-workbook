@@ -190,7 +190,7 @@
 - { id: 10-4, tier: 100, board: —, device: SIM, title: 掛け算 — 演算子と、シフトと加算の繰り返し }
 - { id: 10-5, tier: 200, board: —, device: SIM, title: 固定小数点 }
 - { id: 10-6, tier: 200, board: —, device: SIM, title: 割り算 }
-- { id: 10-7, tier: 200, board: —, device: SIM, title: FIR フィルタ }
+- { id: 10-7, tier: 200, board: BB, device: FPGA, title: FIR フィルタ }
 - { id: 10-8, tier: 200, board: BB, device: FPGA, title: DDS — 位相を足し続けて正弦波を作る }
 - { id: 10-9, tier: 200, board: BB, device: FPGA, title: 1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る }
 - { id: 10-10, tier: 200, board: BB, device: FPGA, title: PWM の DAC とひずみ }

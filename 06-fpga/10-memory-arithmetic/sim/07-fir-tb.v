@@ -10,7 +10,7 @@ module tb_fir;
     integer    want;
     reg [31:0] r32;
 
-    fir5 u (.clk(clk), .rst(rst), .x(x), .y(y));
+    fir5 u (.clk(clk), .rst(rst), .ce(1'b1), .x(x), .y(y));
 
     always #5 clk = ~clk;        // 立ち上がりは 5, 15, 25, ... us
 
