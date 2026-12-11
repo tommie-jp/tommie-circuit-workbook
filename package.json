@@ -45,5 +45,9 @@
     "subset-font": "^2.9.0",
     "vna-fence": "https://github.com/tommie-jp/tommie-fence/releases/download/vna-fence-v0.13.0/vna-fence-0.13.0.tgz",
     "yaml": "^2.9.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "katex": "^0.18.2"
   }
 }
