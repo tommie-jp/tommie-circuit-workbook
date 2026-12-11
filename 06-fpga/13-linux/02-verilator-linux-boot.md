@@ -103,6 +103,7 @@ CARD --> SD
 RISC-V のクロスコンパイラは要らない (カーネルと OpenSBI は作り済みの像を使い、BusyBox は Debian の riscv64 の `busybox-static` を取ってくる)。
 
 ```bash
+# WSL2 の bash
 git clone --recurse-submodules https://github.com/tommie-jp/soft-fpga-riscv-linux.git
 cd soft-fpga-riscv-linux
 make rootfs                 # BusyBox の木を作る (Debian の .deb を取ってきて、sha256 を確かめる)

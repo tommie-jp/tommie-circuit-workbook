@@ -297,6 +297,7 @@ wires:
 0〜2 ms は離したまま、次の 30 ms は S2、2 ms あけて 50 ms は S1 を押す。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -s tb_i2s -o tb 10-i2s-audio-tb.v 10-i2s-audio-top.v 10-i2s-audio-i2s.v
 vvp tb
 ```
@@ -323,6 +324,7 @@ BCLK の周期 666.667〜666.667 ns、1 の幅 333.333〜333.333 ns、LRCLK の�
 ## 合成・配置配線
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v i2s_tx.v; synth_gowin -family gw2a -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27

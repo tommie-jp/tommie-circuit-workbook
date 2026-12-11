@@ -200,6 +200,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module pri_cmp pri_cmp.v pri_casez.v pri_if.v pri_gates.v
 verilator -Wall --cc --exe --build --top-module pri_cmp pri_cmp.v pri_casez.v pri_if.v pri_gates.v tb_pri_cmp.cpp
 ./obj_dir/Vpri_cmp

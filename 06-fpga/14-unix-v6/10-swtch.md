@@ -114,6 +114,7 @@ SSAV -right-> F5 : aretu が読む
 要る物は Node (22 以上) と、[soft-fpga](https://github.com/tommie-jp/soft-fpga) の写しだけである。試験用の Wasm のモデルはリポジトリに入っているので、ビルドは要らない。
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/tommie-jp/soft-fpga.git
 node <教科書>/06-fpga/14-unix-v6/sim/10-swtch-sswap.mjs soft-fpga
 ```

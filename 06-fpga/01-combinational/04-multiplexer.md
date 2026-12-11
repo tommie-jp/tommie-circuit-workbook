@@ -109,6 +109,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall mux2.v
 verilator -Wall --cc --exe --build mux2.v tb_mux2.cpp
 ./obj_dir/Vmux2

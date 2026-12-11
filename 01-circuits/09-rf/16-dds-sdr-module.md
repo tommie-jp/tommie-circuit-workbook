@@ -269,6 +269,7 @@ pico_add_extra_outputs(dds7mhz)
 環境変数 `PICO_SDK_PATH` に SDK のフォルダを指しておき、次でビルドする。
 
 ```sh
+# WSL2 の bash
 cmake -B build -DPICO_BOARD=pico2
 cmake --build build
 ```

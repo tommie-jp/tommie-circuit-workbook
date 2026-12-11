@@ -80,6 +80,7 @@ WebAssembly と JavaScript の境目をまたぐ呼び出しは、1 回ごとに
 0-2 で作った Docker の `build-wasm` コンテナが、Emscripten を持っている。
 
 ```bash
+# WSL2 の bash
 docker compose -f docker/compose.yml run --rm build-wasm scripts/build-wasm.sh
 ```
 

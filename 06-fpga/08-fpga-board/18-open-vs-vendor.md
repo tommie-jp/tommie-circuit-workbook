@@ -88,6 +88,7 @@ FS2 --> L
 nextpnr は `--seed` を 1・2・3 にして 3 回回した。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_div.v clkdiv.v; synth_gowin -top top_div -json div.json"
 for s in 1 2 3; do
   nextpnr-himbaechel --json div.json --write div-p$s.json \

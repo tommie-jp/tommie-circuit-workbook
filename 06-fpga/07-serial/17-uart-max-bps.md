@@ -63,6 +63,7 @@ Verilator の lint は `-Wall -Wno-DECLFILENAME` で、`OS` = 16・8・4 のど�
 ずれを −8 % から +8 % まで 0.25 % 刻みで変え、正しく受けた字を数える。ずれごとに、送り始めの時刻をクロックに対して少しずつずらした。
 
 ```bash
+# WSL2 の bash
 for os in 16 8 4; do
   verilator --binary --timing --top-module tb_os -GOS=$os 17-uart-rx-os-tb.v 17-uart-rx-os.v
   ./obj_dir/Vtb_os

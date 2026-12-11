@@ -153,6 +153,7 @@ endmodule
 元の絵を 4 倍に引き伸ばしたものと 307,200 画素を 1 つずつ比べる。
 
 ```bash
+# WSL2 の bash
 python3 04-framebuffer-image.py > 04-framebuffer-image.hex
 iverilog -g2012 -o tb 04-framebuffer-tb.v 04-framebuffer-core.v 04-framebuffer-ram.v \
     ../../08-fpga-board/sim/19-hdmi-timing.v ../../08-fpga-board/sim/19-hdmi-tmds.v
@@ -194,6 +195,7 @@ yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` で通した (書�
 `$readmemh` はファイルを今いる場所から探すので、`04-framebuffer-image.hex` のある場所で打つ。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog 04-framebuffer-top.v 04-framebuffer-core.v 04-framebuffer-ram.v \
     19-hdmi-timing.v 19-hdmi-tmds.v; synth_gowin -top top_fb -json top.json"
 nextpnr-himbaechel --json top.json --write pnr.json \

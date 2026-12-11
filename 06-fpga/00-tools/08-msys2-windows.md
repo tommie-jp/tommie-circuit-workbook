@@ -59,12 +59,14 @@ S --> C
 3. 全部を最新にする。途中で端末を閉じるよう言われたら、閉じてから UCRT64 を開き直し、もう一度打つ
 
 ```bash
+# MSYS2 UCRT64 の端末 (Windows)
 pacman -Syu
 ```
 
 ## 2. 道具を入れる
 
 ```bash
+# MSYS2 UCRT64 の端末 (Windows)
 pacman -S --needed \
     mingw-w64-ucrt-x86_64-verilator \
     mingw-w64-ucrt-x86_64-gcc \
@@ -96,6 +98,7 @@ pacman -S --needed \
 教科書のリポジトリを取ってきて、`06-fpga` の中で確かめのスクリプトを回す。
 
 ```bash
+# MSYS2 UCRT64 の端末 (Windows)
 cd /c/Users/<名前>
 git clone https://github.com/tommie-jp/tommie-circuit-workbook.git
 cd tommie-circuit-workbook/06-fpga

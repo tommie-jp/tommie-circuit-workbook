@@ -248,6 +248,7 @@ IO_PORT "led_n" IO_TYPE=LVCMOS33 DRIVE=8;
 数は 2 ms の間の立ち上がりの数なので、周波数 [Hz] は数 × 500。測る側のクロックは周期 `XPER_PS` (ps) で与える。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -P tb_fcount.XPER_PS=20000 -s tb_fcount -o tb \
     09-ms5351-clock-tb.v 09-ms5351-clock-top.v 09-ms5351-clock-fcount.v 09-ms5351-clock-dec.v 01-uart-tx.v
 vvp tb
@@ -278,6 +279,7 @@ vvp tb
 ## 合成・配置配線
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v fcount.v dec_tx.v uart_tx.v; synth_gowin -family gw2a -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27

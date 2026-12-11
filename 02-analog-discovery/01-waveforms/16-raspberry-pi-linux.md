@@ -46,6 +46,7 @@ Raspberry Pi の GPIO は使わない (AD3 は USB だけでつなぐ)。
 3. **Adept Runtime を先に**、WaveForms を後に入れる。足りない部品は最後の 1 行で入る
 
 ```bash
+# Raspberry Pi の bash
 dpkg --print-architecture                  # arm64 か armhf か
 sudo dpkg -i <Adept Runtime の .deb>
 sudo dpkg -i <WaveForms の .deb>

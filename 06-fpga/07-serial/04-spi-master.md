@@ -295,6 +295,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_spi tb_spi.v spi_top.v spi_master.v
 ./obj_dir/Vtb_spi
 ```

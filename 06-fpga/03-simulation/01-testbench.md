@@ -107,6 +107,7 @@ int main() {
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall counter4.v
 verilator -Wall --cc --exe --build counter4.v tb_counter4.cpp
 ./obj_dir/Vcounter4

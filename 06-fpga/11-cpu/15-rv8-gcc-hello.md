@@ -120,6 +120,7 @@ JALR は、飛び先の番地を直前の ADDI で作ってから飛ぶ (2 回�
 ## 動かす
 
 ```bash
+# WSL2 の bash
 cd 06-fpga/11-cpu/sim
 PICORV32=<取ってきた所>/picorv32/picorv32.v sh 15-rv8-run.sh
 ```

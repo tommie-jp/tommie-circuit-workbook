@@ -152,6 +152,7 @@ IO_PORT "y_reg" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top_glitch.v glitch.v
 ```
 
@@ -227,6 +228,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only --timing -Wall glitch_model.v
 verilator --timescale 1ns/1ps --binary --timing --trace --top-module tb_glitch glitch.v glitch_model.v tb_glitch.v
 ./obj_dir/Vtb_glitch
@@ -291,6 +293,7 @@ cursors: [279ns, 318ns]
 8-4 の 3 手を通した (OSS CAD Suite の yosys 0.69+274・nextpnr 0.11.1-54・gowin_pack。書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_glitch.v glitch.v; synth_gowin -top top_glitch -json g.json; stat"
 nextpnr-himbaechel --json g.json --write pg.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=glitch.cst --freq 27

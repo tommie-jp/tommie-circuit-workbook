@@ -166,6 +166,7 @@ for (i = 0; i < 256; i = i + 1)
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall div8_op.v
 verilator --lint-only -Wall div8_seq.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_div div8_op.v div8_seq.v tb_div.v
@@ -239,6 +240,7 @@ cursors: [70us, 110us]
 ## FPGA に載せるとき
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog div8_op.v; synth_gowin -top div8_op -json d.json; stat"
 yosys -p "read_verilog div8_seq.v; synth_gowin -top div8_seq -json d.json; stat"
 ```

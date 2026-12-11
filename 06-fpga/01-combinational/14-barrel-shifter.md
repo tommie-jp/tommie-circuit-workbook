@@ -112,6 +112,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module barrel_cmp barrel_cmp.v barrel_shl.v barrel_rol.v shl_op.v shl_case.v
 verilator -Wall --cc --exe --build --top-module barrel_cmp barrel_cmp.v barrel_shl.v barrel_rol.v shl_op.v shl_case.v tb_barrel_cmp.cpp
 ./obj_dir/Vbarrel_cmp

@@ -124,6 +124,7 @@ IO_PORT "ff1_out" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top_sync2.v sync2.v
 ```
 
@@ -183,6 +184,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --timescale 1ns/1ps --binary --timing --trace --top-module tb_sync2 sync2.v tb_sync2.v
 ./obj_dir/Vtb_sync2
 ```
@@ -239,6 +241,7 @@ cursors: [140ns, 180ns]
 8-4 の 3 手を通した (OSS CAD Suite の yosys 0.69+274・nextpnr 0.11.1-54・gowin_pack。書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_sync2.v sync2.v; synth_gowin -top top_sync2 -json t.json; stat"
 nextpnr-himbaechel --json t.json --write p.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=sync2.cst --freq 27

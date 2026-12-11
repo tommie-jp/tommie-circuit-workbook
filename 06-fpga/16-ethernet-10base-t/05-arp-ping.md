@@ -308,6 +308,7 @@ PC が送るフレームと、返ってくるはずのフレームは `sim/05-ar
 一から組み立てる** (検査和も全部を足し直す)。回路の「`0x0800` を足すだけ」が正しければ、2 つは 1 バイトも違わないはず。
 
 ```bash
+# WSL2 の bash
 python3 -I 05-arp-ping-frames.py gen .
 verilator --binary --timing --top-module tb_reply tb.v eth_tx.v eth_rx.v eth_reply.v
 ./obj_dir/Vtb_reply
@@ -363,6 +364,7 @@ AD3 の Logic で見るなら、DIO0 を `RXD` (16-3 の図2 の紫の丸)、DIO
 PC を同じルータにつなぎ、`ping` を打つ。IP アドレスは `MY_IP` に合わせる。
 
 ```bash
+# Linux の PC の bash (WSL2 は既定の NAT で LAN に直に出ないため)
 ping -c 4 192.168.1.251
 ip neigh show 192.168.1.251
 ```

@@ -214,6 +214,7 @@ LED (11 番) は `good` のたびに反転する。全文は `sim/04-rx-header.v
 | 4 | ブロードキャスト | データの途中の 1 ビットを反転 | 出る。`NG` |
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module eth_hdr eth_hdr.v uart_tx.v
 verilator --binary --timing --top-module tb_hdr tb.v eth_tx.v eth_rx.v eth_hdr.v uart_tx.v
 ./obj_dir/Vtb_hdr
@@ -247,6 +248,7 @@ good が 1 になった回数: 2
 PC とボードを USB-C でつなぎ、8-26 と同じ打ち方で端末を開く (115,200 bps・8N1)。
 
 ```bash
+# WSL2 の bash
 openFPGALoader -b tangnano9k top.fs
 python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ```
@@ -255,6 +257,7 @@ python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ARP の問い合わせ (EtherType `0806`、宛先はブロードキャスト) を出す。
 
 ```bash
+# WSL2 の bash
 ping -c 3 192.168.1.250
 ```
 

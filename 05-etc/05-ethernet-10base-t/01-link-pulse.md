@@ -264,6 +264,7 @@ unused: [J1.P4, J1.P5, J1.P7, J1.P8, J2.P4, J2.P5, J2.P7, J2.P8]
 Linux (`ethtool`):
 
 ```bash
+# Linux の PC の bash (WSL2 は既定の NAT で LAN に直に出ないため)
 sudo ethtool -s enp3s0 advertise 0x002   # 10BASE-T 全二重だけを申し出る (0x001 なら半二重)
 ethtool enp3s0 | grep -E 'Speed|Duplex'  # Speed: 10Mb/s になったことを確かめる
 sudo ethtool -s enp3s0 advertise 0x0ff   # 戻すとき (元の値は事前に ethtool enp3s0 で控える)

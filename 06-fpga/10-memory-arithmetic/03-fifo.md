@@ -196,6 +196,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall fifo4x4.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_fifo fifo4x4.v tb_fifo.v
 ./obj_dir/Vtb_fifo
@@ -264,6 +265,7 @@ cursors: [60us, 120us]
 合成の道具の結果を yosys で確かめた。コマンドは次のとおり。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog fifo4x4.v; synth_gowin -top fifo4x4 -json f.json; stat"
 ```
 

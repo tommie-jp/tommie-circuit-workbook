@@ -225,6 +225,7 @@ IO_PORT "tf_miso" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 合成から書き込みまでは 8-4 と同じ 4 手 (15-6 の `--mspi_as_gpio` は要らない)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v sd_read.v spi_byte.v uart_tx.v; synth_gowin -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \

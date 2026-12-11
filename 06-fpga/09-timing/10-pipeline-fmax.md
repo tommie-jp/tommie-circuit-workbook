@@ -96,6 +96,7 @@ P3 --> Y1
 (あふれて 0xFFFFFFF8)、残り 10 回は `$random`。`sum8` は 1 クロック後、`sum8_pipe` は 3 クロック後の出力を、テストベンチで計算した和と比べる。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -o sum8.out sum8.v tb_sum8.v
 vvp -n sum8.out
 ```
@@ -116,6 +117,7 @@ vvp -n sum8.out
 OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 (`--freq 27`)。`PIPE` は Yosys の `chparam` で変える (9-3)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_sum8.v sum8.v; chparam -set PIPE 1 top_sum8; \
           synth_gowin -top top_sum8 -json s1.json"
 nextpnr-himbaechel --json s1.json --write ps1.json \

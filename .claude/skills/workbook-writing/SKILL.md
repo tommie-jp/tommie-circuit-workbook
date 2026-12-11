@@ -93,6 +93,32 @@ CPU に載せる OS や言語処理系) か、複数の計器の組み合わせ�
    `measured: YYYY-MM-DD` を書く。測って合わなければ本文を実測に合わせ、差の理由を 1 行書く。
    冊の完成 1.0 の条件 (必須が全部 `measured`・入門が全部 `seen`・中級が全部書けた) は README の「完成の基準」
 
+### コマンドの枠 (どこで打つかを 1 行目に)
+
+読者の標準は Windows 11 の WSL2 (Ubuntu)。WSL2 の bash と Windows の PowerShell を行き来するので、
+**コマンドの枠 (` ```bash ` ` ```sh ` ` ```powershell `) の 1 行目に、打つ所をコメントで書く** (2026-12-12 に決め、既存の 358 枠に書いた)。
+`#` は bash でも PowerShell でもコメントなので、枠ごと貼ってもそのまま動く。
+
+| 1 行目 | 使う所 |
+| --- | --- |
+| `# WSL2 の bash` | 既定。道具 (Verilator・Yosys・openFPGALoader)・git・docker・make・Pico SDK のビルド・USB の機器 (usbipd で渡した後) |
+| `# Windows の PowerShell` | usbipd・winget など Windows の側の操作。管理者が要るときは `# Windows の PowerShell (管理者として実行)` |
+| `# MSYS2 UCRT64 の端末 (Windows)` | MSYS2 で Windows に直に入れる題 (0-8) |
+| `# コンテナの中の bash` | `docker compose ... run` で開いたプロンプトの後 (`docker run` そのものは WSL2 の bash) |
+| `# モデルの中の Linux のシェル` | エミュレータの中で起こした Linux の端末 (第 13 章) |
+| `# Raspberry Pi の bash` | Raspberry Pi の上で打つ物 |
+| `# Linux の PC の bash` | LAN の口を直に使う物 (`ethtool`・`nc -ul` の受け・`ip neigh`)。WSL2 は既定の NAT で LAN に直に出ないので、理由を括弧に書く |
+
+- 名前の後に `(注)` を足してよい (`# WSL2 の bash (top.v と top.cst を置いたフォルダで)`)。名前は上の表の字のまま
+- 付けない枠: スクリプトのファイルの中身 (`#!/bin/sh` で始まる) と、名前を挙げたファイルの抜き書き (`# check-tools.sh (抜粋)`)。
+  どこで回すかは枠の前の文に書く
+- 本文の中のコマンド (`` `usbipd list` ``) も、打つ所が変わる所では「Windows の PowerShell で」「WSL2 の bash で」と書く。
+  手順の中で打つ所が替わるなら、本文に埋めずに枠に出す
+- Linux の PC の読者は、bash の枠をそのまま打ち、PowerShell の枠は飛ばす
+- `npm run check` が 1 行目を見る (`scripts/shell-place.mjs`。表の名前を足すときはここも直す)
+- 英語版は `# WSL2 bash`・`# Windows PowerShell`・`# MSYS2 UCRT64 terminal (Windows)`・`# bash inside the container`・
+  `# shell of Linux inside the model`・`# bash on the Raspberry Pi`・`# bash on a Linux PC` と訳す
+
 ### 書くモデルの分け方
 
 題を書くのは Opus を基本にし、書いた束ごとに別のセッションの Fable で確認して `reviewed:` を書く。

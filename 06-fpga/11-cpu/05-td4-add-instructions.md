@@ -352,6 +352,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 cd 06-fpga/11-cpu/sim
 sh 05-td4x-run.sh
 ```
@@ -432,6 +433,7 @@ cursors: [205us, 225us]
 11-4 の `td4_xrom` (元の TD4) と `td4x` を、yosys の `synth_gowin` で合成して比べた。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog td4x.v; synth_gowin -top td4x; stat"
 ```
 

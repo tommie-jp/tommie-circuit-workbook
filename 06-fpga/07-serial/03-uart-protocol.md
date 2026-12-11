@@ -235,6 +235,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_count tb_count.v count_top.v uart_tx.v
 ./obj_dir/Vtb_count
 ```

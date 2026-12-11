@@ -107,6 +107,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall bits.v
 verilator -Wall --cc --exe --build bits.v tb_bits.cpp
 ./obj_dir/Vbits

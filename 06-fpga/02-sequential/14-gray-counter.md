@@ -125,6 +125,7 @@ endmodule
 - 変わるビットのうち、どれが古い値でどれが新しい値かを全部の組み合わせで混ぜたとき、読める値が何通りあるか (変わるビットが k 本なら 2^k 通り)
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module gray_counter gray_counter.v   # gray2bin も同じく
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_gray_counter gray_counter.v tb_gray_counter.v
 ./obj_dir/Vtb_gray_counter

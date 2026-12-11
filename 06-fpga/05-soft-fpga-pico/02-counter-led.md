@@ -193,6 +193,7 @@ RP2350 のエミュレータ [picoemu](https://github.com/danish9661/pico-emulat
 ほかに、PWM のレジスタ書き込み (`PICOEMU_PWM_LOG=1`) と `gpio_put` の呼び出し回数 (`PICOEMU_PUT_LOG=<ピン>`) を標準エラーに出す環境変数を足した。
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/danish9661/pico-emulator && cd pico-emulator
 git checkout b83786f && git apply <このフォルダ>/sim/picoemu-m33.patch && ./build.sh
 ./picoemu blink_pico.uf2 -arch m33 -clock 150 -gpio-trace blink.vcd -max-steps 30000000

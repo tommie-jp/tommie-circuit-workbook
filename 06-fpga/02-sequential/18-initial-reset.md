@@ -124,6 +124,7 @@ endmodule
 立ち上がりの 1 µs 後ごとに 3 つの値を出す。同じテストベンチを 3 通りに回した。
 
 ```bash
+# WSL2 の bash
 # 1. Icarus Verilog (4 値。決まらない値は x)
 iverilog -g2012 -o a.out initial_reset.v tb_initial_reset.v && vvp a.out
 # 2. Verilator の既定 (2 値。決まらない値は 0)

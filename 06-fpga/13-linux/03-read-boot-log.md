@@ -62,6 +62,7 @@ device: SIM
 道具は `sim/03-boot-milestones.py` (この題のために書いた。Python 3 だけで動く)。
 
 ```bash
+# WSL2 の bash
 make linux-sd < /dev/null 2>&1 | python3 03-boot-milestones.py --stamp > boot.log   # 行の頭に [実時間 秒] を付ける
 python3 03-boot-milestones.py boot.log > 03-boot-milestones.csv                     # 区切りを抜く
 ```

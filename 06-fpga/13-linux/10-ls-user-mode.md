@@ -91,6 +91,7 @@ C ..> K : ecall
 用意は 13-9 と同じ。
 
 ```bash
+# WSL2 の bash
 node <教科書>/06-fpga/13-linux/sim/10-ls-privilege.mjs <soft-fpga-riscv-linux の場所> --zoom getpid
 ```
 

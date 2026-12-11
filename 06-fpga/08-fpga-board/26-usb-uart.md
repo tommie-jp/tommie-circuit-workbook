@@ -125,6 +125,7 @@ IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 合成から書き込みまでは 8-4 と同じ 4 手。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v echo_top.v uart_tx.v uart_rx.v; synth_gowin -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
@@ -136,6 +137,7 @@ openFPGALoader -b tangnano9k top.fs
 書き込み (4 行目) は**未実行**。書き込んだら、PC で端末を開く。
 
 ```bash
+# WSL2 の bash
 python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ```
 

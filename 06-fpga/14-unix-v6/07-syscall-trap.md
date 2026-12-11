@@ -80,6 +80,7 @@ C のプログラムは `sys write` を直に実行しない。引数が呼ぶ�
 公開リポジトリを取ってくる。試験用のモデル (`examples/09-pdp11/tests/sim-test.wasm`) はリポジトリに入っているので、ビルドは要らない。
 
 ```bash
+# WSL2 の bash
 git clone --recurse-submodules https://github.com/tommie-jp/soft-fpga.git
 node <教科書>/06-fpga/14-unix-v6/sim/07-syscall.mjs soft-fpga            # echo hi
 node <教科書>/06-fpga/14-unix-v6/sim/07-syscall.mjs soft-fpga date       # 別の行で

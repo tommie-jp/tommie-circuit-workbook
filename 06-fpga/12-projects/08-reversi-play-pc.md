@@ -269,6 +269,7 @@ UART1 に届いた写しが、UART0 に送った字と同じかも比べる。
 GP2 の印と GP16〜GP18 の状態は picoemu では見ていない。picoemu は走り切って終わるときにしか `-gpio-trace` の VCD を閉じず、対局の途中で止めると書きかけで切れるため (12-2 の層 A で見た)。
 
 ```bash
+# WSL2 の bash
 docker run --rm -v "$PWD":/w -w /w wb-picoemu python3 -I 02-reversi-uart-emu.py build/reversi122.uf2 ./reversi_c 200
 ```
 

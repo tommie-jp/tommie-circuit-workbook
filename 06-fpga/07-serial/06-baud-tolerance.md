@@ -150,6 +150,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_skew tb_skew.v uart_rx.v
 ./obj_dir/Vtb_skew
 ```

@@ -137,6 +137,7 @@ main()
 ### PC でクロックを数える
 
 ```bash
+# WSL2 の bash
 node <教科書>/06-fpga/14-unix-v6/sim/12-cc-hello.mjs soft-fpga unix_v6_rk05.dsk      # 捨てファイル 2 つ (上の手順)
 node <教科書>/06-fpga/14-unix-v6/sim/12-cc-hello.mjs soft-fpga unix_v6_rk05.dsk 0    # 捨てファイルなし
 python3 <教科書>/06-fpga/14-unix-v6/sim/12-freelist.py unix_v6_rk05.dsk
@@ -255,6 +256,7 @@ V6 には、ファイルシステムを調べる `icheck` がある。`-s` を�
 PC の端末版 (14-2) で、公開ページのディスクの写しを直した。
 
 ```bash
+# WSL2 の bash
 sh <教科書>/06-fpga/14-unix-v6/sim/12-repair-disk.sh soft-fpga unix_v6_rk05.dsk fixed.dsk
 node <教科書>/06-fpga/14-unix-v6/sim/12-cc-hello.mjs soft-fpga fixed.dsk 0
 ```

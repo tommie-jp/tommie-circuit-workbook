@@ -204,6 +204,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module adder_param_cmp adder_param_cmp.v adder_n.v full_adder.v half_adder.v
 verilator -Wall --cc --exe --build --top-module adder_param_cmp adder_param_cmp.v adder_n.v full_adder.v half_adder.v tb_adder_param_cmp.cpp
 ./obj_dir/Vadder_param_cmp

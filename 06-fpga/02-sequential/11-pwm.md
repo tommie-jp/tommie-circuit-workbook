@@ -119,6 +119,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall pwm.v
 verilator --lint-only -Wall -GW=8 pwm.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_pwm tb_pwm.v pwm.v

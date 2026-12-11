@@ -145,6 +145,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall ram16x8.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_ram ram16x8.v tb_ram.v
 ./obj_dir/Vtb_ram
@@ -216,6 +217,7 @@ cursors: [60us, 70us]
 合成の道具が、この書き方をどの部品にするかを yosys で確かめた。コマンドは次のとおり。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog ram16x8.v; synth_gowin -top ram16x8 -json r.json; stat"
 ```
 

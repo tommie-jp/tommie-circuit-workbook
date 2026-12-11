@@ -372,6 +372,7 @@ endmodule
 lint は `BLANK = 0` と `BLANK = 1` のどちらも警告 0 件 (Verilator 5.042)。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module dyn7seg dyn7seg.v tick.v bcd_digit.v seg7.v
 verilator --lint-only -Wall -GBLANK=1 --top-module dyn7seg dyn7seg.v tick.v bcd_digit.v seg7.v
 ```
@@ -504,6 +505,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_dyn7seg tb_dyn7seg.v dyn7seg.v tick.v bcd_digit.v seg7.v
 ./obj_dir/Vtb_dyn7seg
 ```

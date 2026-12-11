@@ -124,6 +124,7 @@ for (int a = 0; a < 256; a++) {
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall gcd8.v
 verilator -Wall --cc --exe --build gcd8.v tb_gcd.cpp
 ./obj_dir/Vgcd8 ; echo "終了コード $?"

@@ -109,6 +109,7 @@ IO_PORT "msb" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top_fmax.v counter.v
 ```
 
@@ -120,6 +121,7 @@ lint は警告 0 件で通った。
 桁数は yosys の `chparam` で変える。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_fmax.v counter.v; chparam -set W 32 top_fmax; \
           synth_gowin -top top_fmax -json t32.json"
 nextpnr-himbaechel --json t32.json --write p32.json \

@@ -182,6 +182,7 @@ Verilator の lint は `-Wall` で警告 0 件 (`-Wno-DECLFILENAME` を足した
 マスタの時刻はクロックと関係なく決め、SCK の速さを変えて 10 回走らせた。
 
 ```bash
+# WSL2 の bash
 for f in 1000 2000 5000 10000 12000 15000 19000 25000 30000 38000; do
   verilator --binary --timing --top-module tb_spi_slave -GSCK_HZ=$f.0 \
             08-spi-slave-595-tb.v 08-spi-slave-595.v

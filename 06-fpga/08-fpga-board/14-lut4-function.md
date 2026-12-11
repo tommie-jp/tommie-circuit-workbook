@@ -95,6 +95,7 @@ endmodule
 `PRIMES` の下の 16 ビットは 0x28AC で、ビット 2・3・5・7・11・13 が 1 である。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall -Wno-DECLFILENAME --top-module prime4 14-lut4-function.v
 yosys -p "read_verilog 14-lut4-function.v; synth_gowin -top prime4; stat; write_verilog -noattr prime4_net.v"
 ```
@@ -160,6 +161,7 @@ end
 ```
 
 ```bash
+# WSL2 の bash
 iverilog -o net.out 14-lut4-function-tb.v all_net033.v /usr/share/yosys/gowin/cells_sim.v
 vvp -n net.out
 ```

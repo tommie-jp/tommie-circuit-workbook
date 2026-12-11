@@ -95,6 +95,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only --timing -Wall ring_model.v
 verilator --timescale 1ns/1ps --binary --timing --trace --top-module tb_ring_model ring_model.v tb_ring_model.v
 ./obj_dir/Vtb_ring_model

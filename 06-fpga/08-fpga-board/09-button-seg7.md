@@ -117,6 +117,7 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 ピンはすべて 3.3 V (1.8 V の IO79〜IO86 は使わない。0-3)。HDMI の IO68〜IO77 も避けた。番号は FPGA のピンの番号 (8-5)。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top_btn_seg.v debounce.v seg7_decoder.v
 ```
 
@@ -162,6 +163,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_btn_seg tb.v top_btn_seg.v debounce.v seg7_decoder.v
 ./obj_dir/Vtb_btn_seg
 ```
@@ -218,6 +220,7 @@ endmodule
 8-4 と同じ 3 手を通した (書き込みは未実行。yosys 0.33 と 0.69+274、nextpnr-himbaechel 0.11.1-54)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_btn_seg.v debounce.v seg7_decoder.v; synth_gowin -top top_btn_seg -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 27

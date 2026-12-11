@@ -116,6 +116,7 @@ endmodule
 ## lint を掛ける
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall bad.v
 ```
 
@@ -192,6 +193,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall good.v
 ```
 

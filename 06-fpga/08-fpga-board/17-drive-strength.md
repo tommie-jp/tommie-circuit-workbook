@@ -94,6 +94,7 @@ IO_PORT "sq_24ma" IO_TYPE=LVCMOS33 DRIVE=24;
 ## 動かす (シミュレーション)
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall -Wno-DECLFILENAME 17-drive-strength.v
 verilator --binary --timing --top-module tb_drive 17-drive-strength-tb.v 17-drive-strength.v
 ./obj_dir/Vtb_drive

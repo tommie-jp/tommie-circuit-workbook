@@ -226,6 +226,7 @@ IP ヘッダの検査和は中身が決まっていれば決まった数なの�
 `sim/02-tx-frame-frame.py` の `gen` が 60 バイトを 1 行 1 バイトの 16 進で書き出す。
 
 ```bash
+# WSL2 の bash
 python3 -I 02-tx-frame-frame.py gen > frame.hex
 ```
 
@@ -245,6 +246,7 @@ python3 -I 02-tx-frame-frame.py gen > frame.hex
 それを同じスクリプトの `check` が読み下す。**回路と別の計算で確かめる**ため、CRC は Python の `zlib.crc32` で計算し直す。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall eth_tx.v
 verilator --binary --timing --top-module tb_tx tb.v eth_tx.v
 ./obj_dir/Vtb_tx
@@ -345,6 +347,7 @@ trigger: tx_busy rising at 50ns
 PC で受けるには、同じルータにつないだ PC (Linux) で次を動かす。1 秒ごとに 1 行ずつ出れば成功。Wireshark でも見える (`udp.port == 1234`)。
 
 ```bash
+# Linux の PC の bash (WSL2 は既定の NAT で LAN に直に出ないため)
 nc -ul 1234
 ```
 

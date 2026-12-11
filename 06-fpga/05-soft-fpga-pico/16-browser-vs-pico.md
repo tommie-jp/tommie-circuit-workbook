@@ -199,6 +199,7 @@ wires:
 `verilate.sh` の最後に、次の 1 行を足す。
 
 ```bash
+# WSL2 の bash
 verilator --cc --no-timing --no-trace -Wall --prefix Vcounter43 --Mdir v_counter43 div43/counter.v
 ```
 

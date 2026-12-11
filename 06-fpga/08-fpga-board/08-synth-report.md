@@ -77,6 +77,7 @@ FF の名前は `DFF` + 非同期の指定 (`C` か `P`、無ければ同期の 
 8-4 の `top`、8-22 の `top_td4`、1-8 の `seg7_decoder` を合成する。コマンドは 8-4 と同じ。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v blink.v; synth_gowin -top top -json top.json; stat"
 yosys -p "read_verilog top_td4.v blink.v TD4.v; synth_gowin -top top_td4 -json top_td4.json; stat"
 yosys -p "read_verilog seg7_decoder.v; synth_gowin -top seg7_decoder; stat"
@@ -104,6 +105,7 @@ yosys -p "read_verilog seg7_decoder.v; synth_gowin -top seg7_decoder; stat"
 8-4 と同じ打ち方で配置配線を通し (nextpnr-himbaechel 0.11.1-54)、最後の `Device utilisation` から主な行を抜く。
 
 ```bash
+# WSL2 の bash
 nextpnr-himbaechel --json top_td4.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
     --vopt cst=td4.cst --freq 27

@@ -153,6 +153,7 @@ endmodule
 `pri_n #(.N(8))` の答えは、C++ で求めた「1 のビットのいちばん大きい番号」と比べる。`v` の全部 (256 通り) を試す。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module fn_cmp fn_cmp.v seg7x2.v pri_n.v seg7_decoder.v pri_casez.v
 verilator -Wall --cc --exe --build --top-module fn_cmp fn_cmp.v seg7x2.v pri_n.v seg7_decoder.v pri_casez.v tb_fn_cmp.cpp
 ./obj_dir/Vfn_cmp

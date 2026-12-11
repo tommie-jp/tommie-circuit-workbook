@@ -632,6 +632,7 @@ pico_add_extra_outputs(iqread)
 ```
 
 ```sh
+# WSL2 の bash
 cmake -B build -DPICO_BOARD=pico2
 cmake --build build
 ```

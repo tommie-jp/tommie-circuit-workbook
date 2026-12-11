@@ -121,6 +121,7 @@ end
 ## 動かす
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -o a.vvp 11-xz.v tb_xz.v && vvp -n a.vvp
 verilator --binary --timing --top-module tb_xz 11-xz.v tb_xz.v && ./obj_dir/Vtb_xz
 verilator --binary --timing --x-initial unique --top-module tb_xz -Mdir objx 11-xz.v tb_xz.v

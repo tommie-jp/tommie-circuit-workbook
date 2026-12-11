@@ -113,6 +113,7 @@ LA --> PC
 `la` の 8 本の入力はピンにつながないので、制約ファイルに書かない。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall -Wno-DECLFILENAME --top-module top_ila \
     16-internal-la-top.v clkdiv.v la.v capture.v uart_tx.v uart_rx.v
 ```
@@ -129,6 +130,7 @@ lint は、ファイル名の警告 `DECLFILENAME` を除いて 0 件。
 | 2 | 1 MS/s (27) | 同じ | 16 |
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_ila 16-internal-la-tb.v 16-internal-la-top.v \
     clkdiv.v la.v capture.v uart_tx.v uart_rx.v
 ./obj_dir/Vtb_ila

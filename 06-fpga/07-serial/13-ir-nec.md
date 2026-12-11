@@ -180,6 +180,7 @@ Verilator の lint は `-Wall -Wno-DECLFILENAME` で警告 0 件。
 `WIDEN` で 0 を長く (1 を同じだけ短く) する。アドレス 0x00 に、コマンド 0x40〜0x47 を送る。
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_ir 13-ir-nec-tb.v 13-ir-nec.v
 ./obj_dir/Vtb_ir | grep -v edge
 ```

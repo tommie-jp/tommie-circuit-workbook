@@ -530,6 +530,7 @@ var Module = { onRuntimeInitialized: function () {
    この例は Logic Analyzer の関数を持たないので `${LA_EXPORTS}` を消し、JS が `HEAPU8` を読むので `EXPORTED_RUNTIME_METHODS` を `HEAPU8` にする
 
    ```bash
+   # WSL2 の bash
    verilator --cc "$EXAMPLE/verilog/pong.v" --Mdir "$OBJ_DIR"
    # … (wasm_compile_verilated_cpp まで 02 と同じ)
    em++ $COMMON_FLAGS "$OBJ_DIR"/V*.cpp "$OBJ_DIR/verilated.wasm.o" "$EXAMPLE/cxx/harness.cpp" \
@@ -541,6 +542,7 @@ var Module = { onRuntimeInitialized: function () {
 3. 4-3 と同じく docker の `build-wasm` で回す
 
    ```bash
+   # WSL2 の bash
    docker compose -f docker/compose.yml run --rm build-wasm scripts/build-wasm-91.sh
    ```
 
@@ -601,6 +603,7 @@ soft-fpga は f89a885 の写しに 91-pong を足して確かめた。
 ## FPGA に載せるとき
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog pong.v; synth_gowin -top pong; stat"
 ```
 

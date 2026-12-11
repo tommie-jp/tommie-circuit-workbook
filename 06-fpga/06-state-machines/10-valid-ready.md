@@ -120,6 +120,7 @@ endmodule
 - 見張りが働くことを確かめるため、満杯でも上書きする壊れた段 (`pipe_bad`) も同じ試験に掛ける
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -o tb sim/10-valid-ready.v sim/10-valid-ready-tb.v && vvp -n tb
 ```
 

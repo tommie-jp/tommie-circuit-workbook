@@ -777,6 +777,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall capture.v
 verilator --lint-only -Wall --top-module la la.v capture.v uart_tx.v uart_rx.v
 verilator --lint-only -Wall --top-module top top.v la.v capture.v uart_tx.v uart_rx.v
@@ -1086,6 +1087,7 @@ if __name__ == "__main__":
 ```
 
 ```bash
+# WSL2 の bash
 ./obj_dir/Vtb_la          # la_dump*.txt を書く
 python3 test_la.py
 ```

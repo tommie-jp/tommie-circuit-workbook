@@ -194,6 +194,7 @@ pico_add_extra_outputs(blink)
 Pico 2 で動く形に変換) する。
 
 ```sh
+# WSL2 の bash
 cmake -B build -DPICO_BOARD=pico2
 cmake --build build
 ```

@@ -347,6 +347,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_debounce tb_debounce.v debounce_top.v debounce.v
 ./obj_dir/Vtb_debounce
 ```

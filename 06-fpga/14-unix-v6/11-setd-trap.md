@@ -88,6 +88,7 @@ SIG --> UN : rtt
 要る物は Node (22 以上) と [soft-fpga](https://github.com/tommie-jp/soft-fpga) の写しである。ビルドは要らない (14-10 と同じ)。
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/tommie-jp/soft-fpga.git
 node <教科書>/06-fpga/14-unix-v6/sim/11-setd-trap.mjs soft-fpga
 ```

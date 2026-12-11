@@ -86,6 +86,7 @@ ring は既定では 4 クロックに 1 サンプルしか取らない。書き
 公開リポジトリと、公開ページのディスクを取ってくる。Wasm のモデルはリポジトリに入っているので、ビルドは要らない。
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/tommie-jp/soft-fpga.git
 curl -O https://tommie-jp.github.io/soft-fpga/examples/09-pdp11/web/disk/unix_v6_rk05.dsk
 node <教科書>/06-fpga/14-unix-v6/sim/03-boot-milestones.mjs soft-fpga unix_v6_rk05.dsk

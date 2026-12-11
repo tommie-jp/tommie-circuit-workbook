@@ -146,6 +146,7 @@ endmodule
 Icarus Verilog は、Ubuntu なら `sudo apt install iverilog` で入る (確かめた版は 12.0)。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -Wno-timescale -o sim.vvp counter4.v tb_counter4.v
 vvp sim.vvp
 ```
@@ -166,6 +167,7 @@ tb_counter4.v:42: $finish called at 216000 (1ps)
 同じ 2 つのファイルを Verilator で動かすと次のとおりで、`PASS` は同じだった。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall counter4.v
 verilator --binary --timing --timescale 1ns/1ps -Wall --top-module tb_counter4 counter4.v tb_counter4.v
 ./obj_dir/Vtb_counter4

@@ -91,6 +91,7 @@ R2 --> RG : rst_n
 1.5 ns 後まで 0.4 ns ずつ動かし、6 クロック回した後の 4 ビットを見る。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -o rst.out rst_sync.v tb_rst.v
 vvp -n rst.out
 ```

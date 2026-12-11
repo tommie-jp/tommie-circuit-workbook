@@ -245,6 +245,7 @@ pico_enable_stdio_uart(serial514 0)
 TinyUSB 入りの Pico SDK (`git clone --recurse-submodules` か `git submodule update --init`) を `-v ... :/psdk:ro` で渡し、`PICO_SDK_PATH=/psdk` でビルドした。
 
 ```bash
+# WSL2 の bash
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work -v "$HOME/pico-sdk":/psdk:ro -w /work -e PICO_SDK_PATH=/psdk wb-pico-sdk \
   bash -c 'cp /psdk/external/pico_sdk_import.cmake . && cmake -S . -B build_usb -DPICO_BOARD=pico2 && cmake --build build_usb --target serial514'
 ```

@@ -103,6 +103,7 @@ IO_PORT "td4_clk" IO_TYPE=LVCMOS33 DRIVE=8;
 ### lint
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top_gates.v gates.v
 ```
 
@@ -133,6 +134,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_gates tb_gates.v top_gates.v gates.v
 ./obj_dir/Vtb_gates
 ```

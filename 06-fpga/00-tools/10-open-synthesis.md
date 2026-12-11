@@ -72,6 +72,7 @@ F --> L
 Linux (WSL2 を含む) なら、次の 3 行で入る。Windows 用 (`oss-cad-suite-windows-x64-….tgz`) もある (この題では試していない)。
 
 ```bash
+# WSL2 の bash
 wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-10-14/oss-cad-suite-linux-x64-20261014.tgz
 tar xzf oss-cad-suite-linux-x64-20261014.tgz
 source oss-cad-suite/environment
@@ -82,6 +83,7 @@ source oss-cad-suite/environment
 - 版は日付で固定する。毎日の版で結果の数が少しずつ変わる (8-4 で LUT の数が版で変わった)
 
 ```bash
+# WSL2 の bash
 yosys -V
 nextpnr-himbaechel --version
 ```

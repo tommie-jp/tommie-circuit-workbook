@@ -125,6 +125,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall ff_sync_rst.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_rst ff_sync_rst.v ff_async_rst.v tb_rst.v
 ./obj_dir/Vtb_rst

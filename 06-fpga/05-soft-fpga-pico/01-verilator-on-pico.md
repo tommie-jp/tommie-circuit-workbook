@@ -116,6 +116,7 @@ Verilator が出す C++ とランタイム (`verilated.cpp`) は PC の Linux �
 Soft-FPGA-Reversi の 3 つは、この本で確かめたコミット (`5be3b16`) から取る。
 
 ```bash
+# WSL2 の bash
 R=https://raw.githubusercontent.com/tommie-jp/Soft-FPGA-Reversi/5be3b16ef907e9ce9c3b622187ad32672e432831/firmware/src
 curl -fsSLO $R/stub_mutex.h
 curl -fsSLO $R/cxx_minimal.cpp
@@ -236,6 +237,7 @@ extern "C" void* __aeabi_read_tp(void) {
 作業用のフォルダで次の 2 行を打つ。1 行目が Verilog から C++ (`sfa-dev:local`)、2 行目が C++ から `.uf2` (`wb-pico-sdk`)。どちらも 0-2 で作ったコンテナ。
 
 ```bash
+# WSL2 の bash
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work -w /work sfa-dev:local sh verilate.sh
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work -w /work wb-pico-sdk \
   bash -c 'cp /opt/pico-sdk/external/pico_sdk_import.cmake . && cmake -S . -B build -DPICO_BOARD=pico2 && cmake --build build -j8'

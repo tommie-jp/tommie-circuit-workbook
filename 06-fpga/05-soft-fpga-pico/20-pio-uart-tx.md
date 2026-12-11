@@ -195,6 +195,7 @@ int main() {
 `verilate.sh` と `CMakeLists.txt` の最後に次を足す。`pico_generate_pio_header` が `pioasm` で `tx8n1.pio` を `tx8n1.pio.h` (命令の並びと `tx8n1_program_get_default_config`) にする。
 
 ```bash
+# WSL2 の bash
 verilator --cc --no-timing --no-trace -Wall --prefix Vhello_pio -GCLK_HZ=1000 --Mdir v_hello_pio hello_pio.v
 ```
 

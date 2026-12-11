@@ -147,6 +147,7 @@ end else begin
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall qmul.v
 verilator --lint-only -Wall -GW=16 -GF=8 qmul.v
 verilator --lint-only -Wall -GROUND=0 qmul.v
@@ -233,6 +234,7 @@ cursors: [35us, 45us]
 ## FPGA に載せるとき
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog qmul.v; chparam -set W 8 -set F 4 qmul; synth_gowin -top qmul -json q.json; stat"
 ```
 

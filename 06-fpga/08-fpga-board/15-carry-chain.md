@@ -108,6 +108,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall -Wno-DECLFILENAME 15-carry-chain-add8.v
 yosys -p "read_verilog 15-carry-chain-add8.v; synth_gowin -top add8; stat; write_verilog -noattr add8_net.v"
 yosys -p "read_verilog 15-carry-chain-add8.v; synth_gowin -top add8 -noalu; stat"
@@ -133,6 +134,7 @@ lint は警告 0 件 (ファイル名とモジュール名が違う警告 `DECLF
 道具は yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`--freq 27`、`--seed` は既定。打ち方は 9-3 と同じで、合成に `-noalu` を足すだけ。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_fmax.v counter.v; chparam -set W 32 top_fmax; \
           synth_gowin -top top_fmax -noalu -json t32n.json"
 nextpnr-himbaechel --json t32n.json --write p32n.json \
@@ -169,6 +171,7 @@ for (i = 0; i < 256; i = i + 1)
 ```
 
 ```bash
+# WSL2 の bash
 iverilog -o net.out 15-carry-chain-tb.v add8_net.v /usr/share/yosys/gowin/cells_sim.v
 vvp -n net.out
 ```

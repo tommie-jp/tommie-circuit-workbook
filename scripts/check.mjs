@@ -6,6 +6,7 @@ import { problemOf, runFenceCheck } from './fence-check.mjs';
 import { withFigures } from './figures.mjs';
 import { PLAN_FILE } from './plan.mjs';
 import { checkPlantuml } from './plantuml.mjs';
+import { shellBlockProblems } from './shell-place.mjs';
 import { mergedRows, plannedReadmes } from './toc.mjs';
 import { readFrontMatter, validateFrontMatter } from './validate-entry.mjs';
 
@@ -29,6 +30,7 @@ function main(args) {
     }
 
     for (const error of read.errors) problems.push(`${read.path}: ${error}`);
+    for (const { line, message } of shellBlockProblems(read.text)) problems.push(`${read.path}:${line}: ${message}`);
   }
 
   const validEntries = reads.filter((read) => read.entry !== null).map((read) => read.entry);

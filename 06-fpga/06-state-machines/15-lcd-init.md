@@ -405,6 +405,7 @@ verilator --cc --no-timing --no-trace -Wall --prefix Vlcd_init --top-module lcd_
 同時に、上の表の「資料の待ち」と E の幅 (450 ns)、E が 1 の間に RS と D が変わらないことを数える。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -o tb sim/15-lcd-init.v sim/15-lcd-init-tb.v && vvp -n tb
 ```
 

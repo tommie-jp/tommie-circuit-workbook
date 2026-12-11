@@ -307,6 +307,7 @@ verilator --cc --no-timing --no-trace -Wall --prefix Vtime_signal --top-module t
 2. 時報の入る時刻を 0〜120 ms まで 5 ms ずつずらした 25 通りで、正時パルスがちょうど 1 つ出るか。880 Hz の頭からパルスまでの遅れも測る
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -o tb sim/13-time-signal.v sim/13-time-signal-tb.v && vvp -n tb
 ```
 

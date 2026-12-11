@@ -527,6 +527,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 cd 06-fpga/11-cpu/sim
 sh 10-cpu8i-run.sh
 ```

@@ -231,6 +231,7 @@ msg:
 ```
 
 ```bash
+# WSL2 の bash
 riscv-none-elf-gcc -march=rv32i -mabi=ilp32 -nostdlib -T link.ld -o hello.elf hello.S
 riscv-none-elf-objdump -d -M no-aliases hello.elf
 ```
@@ -269,6 +270,7 @@ LBU が符号を広げないこと、SW と LBU の読み戻し、後ろへ飛�
 ## 動かす
 
 ```bash
+# WSL2 の bash
 cd 06-fpga/11-cpu/sim
 PICORV32=<取ってきた所>/picorv32/picorv32.v sh 14-rv4-run.sh
 ```

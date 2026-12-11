@@ -32,6 +32,7 @@ VCO    = CLKOUT × ODIV_SEL
 `IDIV_SEL` は入口の分周、`FBDIV_SEL` は戻しの分周 (倍率)、`ODIV_SEL` は出口の分周。`VCO` は PLL の中の発振器の周波数で、決まった範囲に入れる。値は OSS CAD Suite の `gowin_pll` (Apicula の道具) で求める。
 
 ```bash
+# WSL2 の bash
 gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 108 -f pll108.v -m pll108
 ```
 
@@ -166,6 +167,7 @@ IO_PORT "led_n" PULL_MODE=UP DRIVE=8;
 ### lint とシミュレーション
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall div2m.v
 ```
 
@@ -206,6 +208,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_div2m tb.v div2m.v
 ./obj_dir/Vtb_div2m
 ```
@@ -226,6 +229,7 @@ out=0  前の変わり目から 27 クロック
 8-4 と同じ 3 手を通した (書き込みは未実行)。配置配線のクロックの指定は PLL の出力の 108 MHz にした。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_pll.v pll108.v div2m.v; synth_gowin -top top_pll -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 108

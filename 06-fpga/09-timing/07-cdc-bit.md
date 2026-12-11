@@ -137,6 +137,7 @@ endmodule
 B の立ち上がりで `pulse_b` が 1 だった回数を数える。B の位相は A から 5 ns ずらした (仮の値)。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -o cdc1.out pulse_sync.v tb_cdc1.v
 vvp -n cdc1.out
 ```

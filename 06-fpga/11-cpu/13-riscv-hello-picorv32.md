@@ -132,6 +132,7 @@ int main(void)
 - `-ffreestanding -nostdlib` で、標準ライブラリも既定の起動の処理もつながない
 
 ```bash
+# WSL2 の bash
 riscv-none-elf-gcc -march=rv32i -mabi=ilp32 -Os -ffreestanding -nostdlib -Wall \
   -T link.ld -o hello.elf start.S hello.c
 riscv-none-elf-objcopy -O binary hello.elf hello.bin
@@ -367,6 +368,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/YosysHQ/picorv32
 cd 06-fpga/11-cpu/sim
 PICORV32=<取ってきた所>/picorv32/picorv32.v sh 13-rv-run.sh

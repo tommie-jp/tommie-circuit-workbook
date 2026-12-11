@@ -144,6 +144,7 @@ e = ci - $rtoi($cos(a) * 16384.0 + 0.5); ...
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall cordic.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_cordic cordic.v tb_cordic.v
 ./obj_dir/Vtb_cordic
@@ -217,6 +218,7 @@ cursors: [50us, 168us]
 ## FPGA に載せるとき
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog cordic.v; synth_gowin -top cordic -json c.json; stat"
 ```
 

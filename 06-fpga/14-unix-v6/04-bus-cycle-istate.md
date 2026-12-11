@@ -90,6 +90,7 @@ E -right-> W
 ### PC で数える
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/tommie-jp/soft-fpga.git
 curl -O https://tommie-jp.github.io/soft-fpga/examples/09-pdp11/web/disk/unix_v6_rk05.dsk
 node <教科書>/06-fpga/14-unix-v6/sim/04-instr-clocks.mjs soft-fpga unix_v6_rk05.dsk

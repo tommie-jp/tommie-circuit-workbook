@@ -387,6 +387,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_mul tb_mul.v mul_top.v mul_ctl.v mul_dp.v mul_flat.v
 ./obj_dir/Vtb_mul
 ```

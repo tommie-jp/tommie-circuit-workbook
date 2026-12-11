@@ -212,6 +212,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall mul8_op.v
 verilator --lint-only -Wall mul8_seq.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_mul mul8_op.v mul8_seq.v tb_mul.v
@@ -292,6 +293,7 @@ cursors: [50us, 110us]
 2 つの回路を、合成の道具 (yosys) に通した結果を並べる。コマンドは次のとおり。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog mul8_op.v; synth_gowin -top mul8_op -json m.json; stat"
 yosys -p "read_verilog mul8_seq.v; synth_gowin -top mul8_seq -json m.json; stat"
 ```

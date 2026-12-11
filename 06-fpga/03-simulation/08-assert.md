@@ -142,6 +142,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall dec_counter.v
 iverilog -g2012 -Wall -Wno-timescale -o a.vvp dec_counter.v tb_assert.v
 vvp a.vvp

@@ -76,6 +76,7 @@ std::printf("%ld クロック、%.3f 秒、%.3g クロック/秒、out=0x%08x\n"
 ## 動かす
 
 ```bash
+# WSL2 の bash
 for N in 1 16 256 1024; do
   verilator -Wall --cc --exe --build --top-module speed_top -GN=$N -Mdir obj$N speed_top.v tb_speed.cpp
   ./obj$N/Vspeed_top 10000000

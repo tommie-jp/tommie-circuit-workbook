@@ -236,6 +236,7 @@ measure: [vpp, freq]
 PC で受けるには、同じ LAN の PC で次を動かす (Linux)。Wireshark でも見える (`udp.port == 1234`)。
 
 ```bash
+# Linux の PC の bash (WSL2 は既定の NAT で LAN に直に出ないため)
 nc -ul 1234            # Pico 2 のフレームが 1 秒ごとに表示される
 ```
 

@@ -109,6 +109,7 @@ IO_PORT "q4" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top_count.v counter.v
 ```
 
@@ -147,6 +148,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_count tb_count.v top_count.v counter.v
 ./obj_dir/Vtb_count
 ```
@@ -169,6 +171,7 @@ q4=1 at clock 48 (16 clocks)
 8-4 と同じ 3 手を通した (yosys 0.33・nextpnr 0.11.1-54・gowin_pack。書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_count.v counter.v; synth_gowin -top top_count -json top_count.json; stat"
 nextpnr-himbaechel --json top_count.json --write pnr_count.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=count.cst --freq 27

@@ -91,6 +91,7 @@ stop
 ## 動かす
 
 ```bash
+# WSL2 の bash
 yosys -p 'read_verilog -formal dec_counter.v; prep -top dec_counter;
           sat -tempinduct -prove-asserts -set-init-zero -verify'
 ```

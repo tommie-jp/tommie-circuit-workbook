@@ -148,6 +148,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall signed_demo.v
 verilator -Wall --cc --exe --build signed_demo.v tb_signed_demo.cpp
 ./obj_dir/Vsigned_demo

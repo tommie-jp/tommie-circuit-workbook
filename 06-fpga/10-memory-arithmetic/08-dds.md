@@ -149,6 +149,7 @@ always @(negedge clk) if (n > 0) begin
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall dds16.v
 verilator --binary --timing --top-module tb_dds dds16.v tb_dds.v
 ./obj_dir/Vtb_dds
@@ -181,6 +182,7 @@ dac の 1 段: 168〜169 クロック、sync の H・L: 1349〜1350 クロック
 8-4 と同じ 3 手を通した (書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog dds16.v; synth_gowin -top dds16 -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=dds.cst --freq 27

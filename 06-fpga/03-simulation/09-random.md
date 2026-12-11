@@ -131,6 +131,7 @@ std::printf("種 %u・%s・%d 通りで不一致 %d 件\n", seed, corner ? "端�
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall adder32.v
 verilator -Wall --cc --exe --build adder32.v tb_random.cpp
 ./obj_dir/Vadder32 1 ; echo "終了コード $?"      # 種 1、一様

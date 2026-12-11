@@ -134,6 +134,7 @@ IO_PORT "tmds_d_n[0]" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
 **ヘッダの 23・24 番 (IO68・IO69) は HDMI の線と同じピンである。** HDMI を使うときは、ヘッダのこの 2 本に何もつながない。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall -Wno-DECLFILENAME --top-module video_core \
     19-hdmi-video.v 19-hdmi-timing.v 19-hdmi-tmds.v
 ```
@@ -146,6 +147,7 @@ lint は警告 0 件 (最上位も、Gowin の部品のモデルと一緒に掛�
 1 画面の中のタイミングを数え、出てきた 10 ビットをテストベンチの中で元の 8 ビットに戻して、カラーバーの色と全画素で比べる。
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_hdmi 19-hdmi-tb.v 19-hdmi-video.v 19-hdmi-timing.v 19-hdmi-tmds.v
 ./obj_dir/Vtb_hdmi
 ```

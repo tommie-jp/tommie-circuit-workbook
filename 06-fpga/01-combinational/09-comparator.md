@@ -225,6 +225,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module cmp4_cmp cmp4_cmp.v cmp4_bits.v cmp4_op.v cmp1.v
 verilator -Wall --cc --exe --build --top-module cmp4_cmp cmp4_cmp.v cmp4_bits.v cmp4_op.v cmp1.v tb_cmp4_cmp.cpp
 ./obj_dir/Vcmp4_cmp

@@ -73,6 +73,7 @@ IO_PORT "blink_out" IO_TYPE=LVCMOS33 DRIVE=8;
 制約ファイルは配置配線から先にしか使わないからである。
 
 ```bash
+# WSL2 の bash
 sed 's/"blink_out" 38/"blink_out" 37/' top.cst > a37.cst
 nextpnr-himbaechel --json top.json --write pnr37.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
@@ -229,6 +230,7 @@ wires:
 | 移したあと (この題) | `IO_LOC "blink_out" 37;` (ヘッダの 2 番) | `IO_LOC "blink_out" 74;` (ヘッダの 2 番) |
 
 ```bash
+# WSL2 の bash
 sed 's/"blink_out" 73/"blink_out" 74/' top.cst > a74.cst
 ```
 

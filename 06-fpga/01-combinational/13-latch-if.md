@@ -147,6 +147,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module latch_bad latch_bad.v
 verilator --lint-only -Wall --top-module latch_two latch_two.v
 verilator --lint-only -Wall --top-module latch_fix latch_fix.v

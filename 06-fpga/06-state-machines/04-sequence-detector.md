@@ -247,6 +247,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_seq tb_seq.v seq_moore.v seq_mealy.v
 ./obj_dir/Vtb_seq
 ```

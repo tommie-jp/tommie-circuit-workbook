@@ -30,6 +30,7 @@ nextpnr の `--write` で書き出した `pnr.json` には、部品ごとに `NE
 `sim/21-placement-map.py` は、この属性を読み、タイルの升目に字を置いて描く短いプログラムである。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_div.v clkdiv.v; synth_gowin -top top_div -json d.json"
 nextpnr-himbaechel --json d.json --write pnr.json --device GW1NR-LV9QN88PC6/I5 \
     --vopt family=GW1N-9C --vopt cst=top.cst --freq 27 --seed 1
@@ -181,6 +182,7 @@ wires:
 nextpnr には、置いた結果を SVG にする `--placed-svg` という指定がある。
 
 ```bash
+# WSL2 の bash
 nextpnr-himbaechel ... --seed 1 --placed-svg placed.svg
 ```
 

@@ -111,6 +111,7 @@ int main(int argc, char** argv) {
 - `rst_n` は `half == 4` の回で 1 にした。3-1 では `half == 3` の回に当たる (3-1 は先に反転してから出力を数えるので、数え方が 1 つずれている)
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall counter4.v
 verilator -Wall --cc --exe --build --trace counter4.v tb_trace.cpp
 ./obj_dir/Vcounter4
@@ -203,6 +204,7 @@ for tick in range(last + 1):
 ```
 
 ```bash
+# WSL2 の bash
 python3 vcd2out.py counter4.vcd "clk rst_n q" > out.txt
 ```
 

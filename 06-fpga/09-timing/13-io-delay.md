@@ -68,6 +68,7 @@ FPGA のピンから**外の IC** へ信号を出すときは、相手の IC の
 | 悪い側 B | 立ち上がりと同時 (EARLY = 0) | 2 ns (1 ns 早く着く) | 3 ns |
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -o io.out hc595_tx.v hc595_model.v tb_io.v
 vvp -n io.out
 ```

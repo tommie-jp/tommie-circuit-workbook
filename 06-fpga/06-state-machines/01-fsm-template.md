@@ -245,6 +245,7 @@ endmodule
 `traffic_fsm.v` は 4-4 の Verilog (soft-fpga の `examples/02-traffic-fsm/verilog/traffic_fsm.v`) をそのまま置く。
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_fsm2 tb_fsm2.v traffic_fsm.v traffic_fsm2.v
 ./obj_dir/Vtb_fsm2
 ```

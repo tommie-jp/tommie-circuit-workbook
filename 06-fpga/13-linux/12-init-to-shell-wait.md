@@ -80,6 +80,7 @@ TMR --> SCH : 刻みで起こす
 13-6 の保存ファイルから始め、キャッシュを捨ててから SD カードを直に読む。2 回読んで、キャッシュに無い時とある時を比べる。
 
 ```bash
+# WSL2 の bash
 cd soft-fpga-riscv-linux
 printf '%s\n' 'cat /proc/interrupts' \
   'echo 3 > /proc/sys/vm/drop_caches' \
@@ -122,6 +123,7 @@ sys     0m 0.04s
 - S モードの外部割り込みとタイマー割り込みのトラップ (語 0 のトラップと原因)
 
 ```bash
+# WSL2 の bash
 SIM_MJS=soft-fpga-riscv-linux/build/mmrisc2/wasm/sim.mjs \
   node sim/12-sd-read-trace.mjs soft-fpga-riscv-linux/state/mmrisc2-67c16bf6.state.gz > reads.csv
 ```
@@ -214,6 +216,7 @@ trigger: IRQ_TIMER rising at 53.4327ms
 どこで寝ているかを、関数の名前で確かめた。カーネルは `CONFIG_KALLSYMS=y` なので、モデルの中のシェルで `/proc/kallsyms` を引けば関数の番地が分かる。
 
 ```bash
+# モデルの中の Linux のシェル
 grep -F -w -e usleep_range_state -e schedule -e litex_mmc_send_cmd \
   -e litex_mmc_sdcard_wait_done -e mmc_request_done -e wait_for_completion /proc/kallsyms
 ```

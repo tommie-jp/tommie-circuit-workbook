@@ -154,6 +154,7 @@ void read_regs(uint64_t* dst) {
 用意は 13-9 と同じ。
 
 ```bash
+# WSL2 の bash
 node <教科書>/06-fpga/13-linux/sim/11-regs-at.mjs <soft-fpga-riscv-linux の場所>          # ls / の途中で止める
 node <教科書>/06-fpga/13-linux/sim/11-regs-at.mjs <soft-fpga-riscv-linux の場所> 1        # 事象のあるクロックだけ
 node <教科書>/06-fpga/13-linux/sim/11-regs-at.mjs <soft-fpga-riscv-linux の場所> 0 idle   # 寝ている所で止める

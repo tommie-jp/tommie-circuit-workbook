@@ -222,6 +222,7 @@ int main(int argc, char** argv) {
 ```
 
 ```bash
+# WSL2 の bash
 H=<soft-fpga>/examples/04-6502/verilog/hoglet
 verilator --lint-only -Wall lint.vlt --top-module top \
   top.v apple1_fpga.v pia_uart.v uart_tx.v uart_rx.v $H/cpu_65c02.v $H/ALU.v
@@ -276,6 +277,7 @@ PASS
 ## 合成と配置配線
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v apple1_fpga.v pia_uart.v uart_tx.v uart_rx.v cpu_65c02.v ALU.v; \
   rename ALU alu6502; chtype -map ALU alu6502 cpu_65c02; \
   synth_gowin -top top -json apple1.json; stat"

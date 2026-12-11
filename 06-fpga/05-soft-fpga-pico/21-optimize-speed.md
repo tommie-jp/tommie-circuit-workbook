@@ -86,6 +86,7 @@ int main() {
 `verilate.sh` の最後に、Verilator の最適化を替えた 2 行を足す。クラスの名前は同じ `Vmany` で、置くフォルダだけを分ける。
 
 ```bash
+# WSL2 の bash
 verilator --cc --no-timing --no-trace -Wall --prefix Vmany -GN=256 -O0 --Mdir v_many_vo0 many.v
 verilator --cc --no-timing --no-trace -Wall --prefix Vmany -GN=256 -O3 --Mdir v_many_vo3 many.v
 ```

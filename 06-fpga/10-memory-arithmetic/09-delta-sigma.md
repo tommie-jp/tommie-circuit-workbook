@@ -126,6 +126,7 @@ endmodule
 最初の 600 µs (マイクロ秒) は `out_la` が変わったクロックの番号も出す。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall dsdac.v
 verilator --binary --timing --top-module tb_ds dsdac.v tb_ds.v
 ./obj_dir/Vtb_ds

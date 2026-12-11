@@ -98,6 +98,7 @@ endmodule
 - 書いたのと同じクロックで同じ番地を読むと、`dout` には書く前の古い値が出る (`<=` なので)
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall ram.v
 ```
 
@@ -143,6 +144,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_ram tb.v ram.v
 ./obj_dir/Vtb_ram
 ```
@@ -165,6 +167,7 @@ t=76  we=0 addr=20 din=00  dout=00
 `ABITS` と `WIDTH` を `chparam` で変えて合成した (ほかは 8-4 と同じ)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog ram.v; chparam -set ABITS 8 -set WIDTH 8 ram; synth_gowin -top ram; stat"
 ```
 

@@ -147,6 +147,7 @@ IO_PORT "din" IO_TYPE=LVCMOS33 DRIVE=8;
 1 段を `STEP = 10000` クロック (370 µs) に縮めて 1 周を通し、途中の 20 ms から 5 ms の間 `hold` を 1 にする。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -s tb_ws2812_onboard -o tb 01-ws2812-onboard-tb.v 01-ws2812-onboard-top.v 12-ws2812.v
 vvp tb
 ```
@@ -175,6 +176,7 @@ vvp tb
 8-25 の 20K の打ち方で 3 手を通した (書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v 12-ws2812.v; synth_gowin -family gw2a -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27

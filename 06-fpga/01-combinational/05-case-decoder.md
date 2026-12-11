@@ -126,6 +126,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall decoder2to4.v
 verilator -Wall --cc --exe --build decoder2to4.v tb_decoder2to4.cpp
 ./obj_dir/Vdecoder2to4

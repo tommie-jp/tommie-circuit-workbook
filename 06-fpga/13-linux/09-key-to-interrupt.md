@@ -95,6 +95,7 @@ ASH --> UART : エコー (TX)
 公開リポジトリを取ってきて Wasm のモデルと保存ファイルを作り (13-6・13-8)、この題のスクリプトに場所を渡す。
 
 ```bash
+# WSL2 の bash
 git clone --recurse-submodules https://github.com/tommie-jp/soft-fpga-riscv-linux.git
 cd soft-fpga-riscv-linux
 make rootfs && make linux-sd-save < /dev/null && make state-gz && make wasm   # 起動して保存 (PC で約 14 分)

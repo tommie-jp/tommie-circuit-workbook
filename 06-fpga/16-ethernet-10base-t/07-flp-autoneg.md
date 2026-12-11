@@ -273,6 +273,7 @@ LED を 2 個足した。13 番が「終わった」、14 番が「全二重で�
 | 16-2 の `eth_tx` (リンクパルスだけ) | 並列検出で終わり、半二重になる |
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall flp_an.v
 verilator --binary --timing --top-module tb_an -GMODE=0 tb.v flp_an.v eth_tx.v
 ./obj_dir/Vtb_an
@@ -322,6 +323,7 @@ A が終わった: 2940009 クロックめ (49 ms)、相手の語 0000、全二�
 書き込んで、13 番と 14 番の LED を見る。PC を**直につないだ**ときは、PC の側でも結果が読める (最近の LAN の口には、送受の対を自動で入れ替える物が多い)。
 
 ```bash
+# Linux の PC の bash (WSL2 は既定の NAT で LAN に直に出ないため)
 ethtool <LAN の口の名前>
 ```
 

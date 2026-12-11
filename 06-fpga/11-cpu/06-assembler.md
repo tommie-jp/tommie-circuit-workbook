@@ -562,6 +562,7 @@ halt:   JMP halt
 `--list` で番地と語を見る。
 
 ```bash
+# WSL2 の bash
 python3 asm.py --isa td4x sum.s --list
 python3 asm.py --isa td4x sum.s -o sum.hex
 ```
@@ -663,6 +664,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 cd 06-fpga/11-cpu/sim
 sh 06-asm-run.sh
 ```

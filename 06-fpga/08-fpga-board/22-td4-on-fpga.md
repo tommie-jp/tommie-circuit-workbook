@@ -240,6 +240,7 @@ endmodule
 ### lint
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --no-timing top_td4.v blink.v TD4.v
 verilator --lint-only --no-timing TD4.v
 ```
@@ -279,6 +280,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing -Wno-fatal --top-module tb_td4 tb_td4.v top_td4.v blink.v TD4.v
 ./obj_dir/Vtb_td4 | grep after
 ```
@@ -307,6 +309,7 @@ after TD4 clock 11: pc=2 out=0110
 8-4 と同じ 3 手を通した (yosys 0.33・nextpnr 0.11.1-54・gowin_pack。書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_td4.v blink.v TD4.v; synth_gowin -top top_td4 -json top_td4.json; stat"
 nextpnr-himbaechel --json top_td4.json --write pnr_td4.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=td4.cst --freq 27

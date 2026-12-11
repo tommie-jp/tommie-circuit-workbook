@@ -110,6 +110,7 @@ pico_add_extra_outputs(hazard118)
 RISC-V でビルドするには、RISC-V 用の GCC が要る。11-13 の xPack の GCC (`riscv-none-elf-gcc`) を `wb-pico-sdk` のコンテナに見せて、名前の頭を教える。
 
 ```bash
+# WSL2 の bash
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work -v <GCC を展開した所>:/gcc:ro -w /work wb-pico-sdk \
   bash -c 'cp /opt/pico-sdk/external/pico_sdk_import.cmake . && \
   cmake -S . -B build-riscv -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-riscv \

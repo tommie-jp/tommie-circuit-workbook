@@ -194,6 +194,7 @@ pico_add_extra_outputs(tick)
 ### Debug Probe で書き込む
 
 ```bash
+# WSL2 の bash
 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 5000" \
     -c "program build/tick.elf verify reset exit"
 ```
@@ -206,6 +207,7 @@ openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg -c "adapter speed 5000" 
 ### ログを読む
 
 ```bash
+# WSL2 の bash
 minicom -b 115200 -o -D /dev/ttyACM0
 ```
 

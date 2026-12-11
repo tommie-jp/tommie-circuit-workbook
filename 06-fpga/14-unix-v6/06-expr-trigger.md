@@ -110,6 +110,7 @@ WR.rising && ADDR == 0o777566
 ### PC で確かめる
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/tommie-jp/soft-fpga.git
 curl -O https://tommie-jp.github.io/soft-fpga/examples/09-pdp11/web/disk/unix_v6_rk05.dsk
 node <教科書>/06-fpga/14-unix-v6/sim/06-expr-trigger.mjs soft-fpga unix_v6_rk05.dsk

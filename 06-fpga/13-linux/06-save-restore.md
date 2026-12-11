@@ -139,6 +139,7 @@ STATE      ?= $(ROOT)/state/$(CORE)-$(MODEL_HASH).state
 13-4 と同じ公開リポジトリで回す。
 
 ```bash
+# WSL2 の bash
 make linux-sd-save < /dev/null   # 起動して最初のプロンプトで state/ に保存 (PC で約 14 分、1 度だけ)
 make restore < /dev/null         # 保存した所から始め、すぐ止まる (残りの 20 000 クロックだけ回す)
 printf 'ls /\ncat /proc/cpuinfo\n' | make restore   # 2 行を打って、最後のプロンプトで止まる

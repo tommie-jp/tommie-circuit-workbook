@@ -134,6 +134,7 @@ Recoding FSM `$fsm$\st$49' from module `\cycle5' using `auto' encoding:
 `go` を押し続ける場合 (1) と押さない場合 (0) の 2 通りを回す。
 
 ```bash
+# WSL2 の bash
 # sim/ の 11-undefined-state.v と 11-undefined-state-syn.ys を作業用のフォルダに写して打つ
 yosys -q -s 11-undefined-state-syn.ys     # cycle5_syn.v と cycle5_keep_syn.v ができる
 iverilog -g2012 -o tb 11-undefined-state.v cycle5_syn.v cycle5_keep_syn.v 11-undefined-state-tb.v && vvp -n tb

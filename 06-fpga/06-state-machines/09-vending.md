@@ -138,6 +138,7 @@ endmodule
 各クロックで 1/16 ずつの確率で 10・50・100 円を入れ、1/128 の確率で返却ボタンを押す。
 
 ```bash
+# WSL2 の bash
 iverilog -o tb sim/09-vending-tb.v sim/09-vending.v && vvp -n tb
 ```
 

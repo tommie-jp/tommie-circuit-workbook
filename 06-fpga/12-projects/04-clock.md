@@ -746,6 +746,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall clock.v tick.v button.v digit.v seg7dec.v
 verilator --lint-only -Wall --top-module top top.v clock.v tick.v button.v digit.v seg7dec.v
 verilator --binary --timing --top-module tb_clock tb_clock.v clock.v tick.v button.v digit.v seg7dec.v
@@ -815,6 +816,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_clock27m tb_clock27m.v clock.v tick.v button.v digit.v seg7dec.v
 ./obj_dir/Vtb_clock27m
 ```
@@ -835,6 +837,7 @@ sec tick at clock 67500000 (27000000 clocks after the previous one) now=000002
 ### 合成
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v clock.v tick.v button.v digit.v seg7dec.v; synth_gowin -top top; stat"
 ```
 

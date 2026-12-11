@@ -192,6 +192,7 @@ Supplies を合わせて USB 全体で 5.5 W まで使える。5 V の AUX 電�
 ## 検査
 
 ```bash
+# WSL2 の bash
 npm ci
 npm run all    # 試験・Markdown の lint・全題の検査 (CI と同じ)
 npm run toc    # 題を足したら目次を書き直す (README の印の間だけ)

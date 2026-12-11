@@ -24,6 +24,7 @@ device: FPGA
 PC から UDP で送った字が、そのまま返ってくるようにする。**自分のプログラムと FPGA が、ネットワークごしにデータをやり取りする**最初の形になる。
 
 ```bash
+# Linux の PC の bash (WSL2 は既定の NAT で LAN に直に出ないため)
 nc -u 192.168.1.251 1234
 ```
 
@@ -111,6 +112,7 @@ UDP の検査和は、UDP のヘッダとデータに加えて、**IP の送り�
 5 個めは、1 つのフレームに入る最大の長さ。返事の期待値は 16-5 と同じく一から組み立て、UDP の検査和も疑似ヘッダから足し直す。
 
 ```bash
+# WSL2 の bash
 python3 -I 05-arp-ping-frames.py gen .
 verilator --binary --timing --top-module tb_reply tb.v eth_tx.v eth_rx.v eth_reply.v
 ./obj_dir/Vtb_reply
@@ -166,6 +168,7 @@ python3 -I 05-arp-ping-frames.py check dump.txt arp ping udp udpbig
 PC を同じルータにつなぐ。1 つの端末で `nc` を動かし、字を打って Enter を押す。
 
 ```bash
+# Linux の PC の bash (WSL2 は既定の NAT で LAN に直に出ないため)
 nc -u 192.168.1.251 1234
 hello
 hello

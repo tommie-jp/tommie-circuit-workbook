@@ -88,12 +88,14 @@ endmodule
 2. lint を掛ける
 
    ```bash
+   # WSL2 の bash
    verilator --lint-only -Wall examples/01-counter/verilog/counter.v
    ```
 
 3. PC で動かして、差し替えが効いたかを見る (任意)
 
    ```bash
+   # WSL2 の bash
    cmake -S examples/01-counter -B /tmp/b1
    cmake --build /tmp/b1
    /tmp/b1/sim
@@ -106,12 +108,14 @@ endmodule
 4. ブラウザ用にビルドする (4-1 のコマンド)
 
    ```bash
+   # WSL2 の bash
    docker compose -f docker/compose.yml run --rm build-wasm scripts/build-wasm.sh
    ```
 
 5. Web サーバを立てて開く
 
    ```bash
+   # WSL2 の bash
    examples/01-counter/web/doStartWebServer.sh
    ```
 

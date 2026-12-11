@@ -123,6 +123,7 @@ VerilatedCov::write("coverage.dat");          // 通った行と、変わった�
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall alu4.v
 verilator -Wall --cc --exe --build --coverage alu4.v tb_cov.cpp
 ./obj_dir/Valu4 2 ; echo "終了コード $?"         # 足す・引くだけ
@@ -168,6 +169,7 @@ See lines with '%00' in ann
 XOR の行を通らないのだから、間違いに気づけない。カバレッジが「OR の行は試していない」と言ったので、試す op を 4 種類に増やす。
 
 ```bash
+# WSL2 の bash
 ./obj_dir/Valu4 4 ; echo "終了コード $?"
 ```
 

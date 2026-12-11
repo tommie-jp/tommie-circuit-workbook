@@ -146,6 +146,7 @@ PC で保存した状態を、32 ビットの Wasm でそのまま読めた。�
 soft-fpga-riscv-linux を取ってきて、13-6 の手順で保存ファイルを作っておく。Wasm 版には [emsdk](https://emscripten.org/docs/getting_started/downloads.html) (`em++`) と Node.js が要る。
 
 ```bash
+# WSL2 の bash
 make wasm                        # build/mmrisc2/wasm/sim.mjs と sim.wasm
 make wasm-restore LINES="'ls /' 'cat /proc/cpuinfo'"   # 保存した所から Node で回す
 make web-serve                   # ブラウザ版を http://localhost:8059/ で配る
@@ -154,6 +155,7 @@ make web-serve                   # ブラウザ版を http://localhost:8059/ で
 PC 版と比べるには、この題の `sim/08-speed.sh` を使う。PC 版と Wasm 版に同じ 2 行を打ち、出た字と速さを並べる。
 
 ```bash
+# WSL2 の bash
 sh sim/08-speed.sh soft-fpga-riscv-linux 3
 ```
 

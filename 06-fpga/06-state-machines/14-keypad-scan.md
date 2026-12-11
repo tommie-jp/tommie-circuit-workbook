@@ -407,6 +407,7 @@ verilator --cc --no-timing --no-trace -Wall --prefix Vkeypad_scan --top-module k
 押し始めと離し際の 5 ms は、0.5 ms ごとにでたらめに付いたり離れたりする (跳ね)。押している時間は 100 ms、押す時刻は走査に対して 1 ms ずつずらした。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -o tb sim/14-keypad-scan.v sim/14-keypad-scan-tb.v && vvp -n tb
 ```
 

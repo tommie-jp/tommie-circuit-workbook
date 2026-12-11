@@ -95,12 +95,14 @@ Exception: X23Y54/IOBA (tmds_clk_p_OBUF_O) cannot be placed - location is a True
 4 つの設計 × 2 つのボードを 1 本の台本で回す。
 
 ```bash
+# WSL2 の bash
 PICORV32=<picorv32.v の置き場> sh sim/08-size-run.sh
 ```
 
 1 つぶんの打ち方は 8-4・8-25 と同じ。20K は 3 か所が替わる。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog -DWRAP_ECHO top.v echo_top.v uart_tx.v uart_rx.v wrap20k.v; \
           synth_gowin -family gw2a -top top20k -json echo-20k.json; stat"
 nextpnr-himbaechel --json echo-20k.json --write echo-20k-pnr.json \

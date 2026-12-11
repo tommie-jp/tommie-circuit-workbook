@@ -81,6 +81,7 @@ Verilator の lint は `-Wall -Wno-DECLFILENAME` で警告 0 件。Pico 2 のピ
 7-2 の `uart_rx` に読ませた数も並べる。
 
 ```bash
+# WSL2 の bash
 for sk in 1.0 0.95 1.05 0.9 1.1 0.8 1.2 0.75 1.25 0.7 1.3 0.6 1.4; do
   verilator --binary --timing --top-module tb_manch -GSKEW=$sk 15-manchester-tb.v 15-manchester.v 02-uart-rx.v
   ./obj_dir/Vtb_manch | grep SKEW

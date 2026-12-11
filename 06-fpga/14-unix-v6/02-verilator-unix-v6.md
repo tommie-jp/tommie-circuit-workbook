@@ -100,6 +100,7 @@ BIN <--> DSK : 読み書き
 ### ビルドして起動する
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/tommie-jp/soft-fpga.git
 cd soft-fpga
 git submodule update --init vendor/cpus-pdp11
@@ -157,6 +158,7 @@ expect #
 この題のスクリプトは、段を 1 つずつ延ばした 5 本を作って流し、段ごとの `t=` と秒を出す。ディスクは毎回、渡したファイルの写しを使う。
 
 ```bash
+# WSL2 の bash
 sh <教科書>/06-fpga/14-unix-v6/sim/02-native-run.sh . ~/unix_v6_rk05.orig.dsk
 ```
 
@@ -171,6 +173,7 @@ date の後の #               t=  22014966   7.17 秒  3.07 M クロック/秒
 ### SIMH で同じディスクを起こす
 
 ```bash
+# WSL2 の bash
 sudo apt install simh
 python3 <教科書>/06-fpga/14-unix-v6/sim/02-simh-run.py ~/unix_v6_rk05.orig.dsk
 ```

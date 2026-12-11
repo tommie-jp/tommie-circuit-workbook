@@ -330,6 +330,7 @@ if __name__ == "__main__":
 ```
 
 ```bash
+# WSL2 の bash
 python3 jitter.py main_01.csv main_02.csv main_03.csv 0     # 主ループ (DIO0 = 0)
 python3 jitter.py timer_01.csv timer_02.csv 0               # タイマ割り込み
 ```

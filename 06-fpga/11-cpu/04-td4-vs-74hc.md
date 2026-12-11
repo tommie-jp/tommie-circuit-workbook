@@ -349,6 +349,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 cd 06-fpga/11-cpu/sim
 sh 04-td4-74-run.sh
 ```
@@ -476,6 +477,7 @@ cursors: [50ns, 238ns]
 LUT と DFF は yosys の `synth_gowin`、最高の周波数は nextpnr-himbaechel の見積り (GW1NR-9、`--freq 27`、ピンは仮の番号)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog td4_xrom.v; synth_gowin -top td4_xrom -json x.json; stat"
 nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
     --vopt family=GW1N-9C --vopt cst=td4_xrom.cst --freq 27

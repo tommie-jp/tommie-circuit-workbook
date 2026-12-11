@@ -345,6 +345,7 @@ IO_PORT "led_n[2]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
 ## 動かす
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v sdram_ctrl.v mem_test.v uart_tx.v; synth_gowin -family gw2a -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C \

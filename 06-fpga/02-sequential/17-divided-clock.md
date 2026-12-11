@@ -125,6 +125,7 @@ endmodule
 テストベンチ (`sim/17-divided-clock-tb.v`) は、`div_bad`・`div_good`・`div_bad_delay` の 2 通り (`D_DIV` = 1 ns と 3 ns) の 4 つを同じ `clk` で回し、立ち上がりの 1 µs (マイクロ秒) 後に `cap` を並べて出す。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --timing --top-module div_bad divided_clock.v     # div_good・div_bad_delay も同じく
 verilator --binary --timing --trace --top-module tb_divided_clock divided_clock.v tb_divided_clock.v
 ./obj_dir/Vtb_divided_clock

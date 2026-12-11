@@ -199,6 +199,7 @@ requestAnimationFrame(loop);
      残すと、無い関数を出そうとしてリンクが `symbol exported via --export not found` で止まる (確かめた)
 
      ```bash
+     # WSL2 の bash
      -s EXPORTED_FUNCTIONS="[\"_sim_init\",\"_step\",\"_set_sw\",\"_press_btn\",\"_get_out\",\"_get_cycles\"]" \
      ```
 
@@ -207,6 +208,7 @@ requestAnimationFrame(loop);
 5. SW0 と SW1 を押して、AND と OR の丸が 5-4 の真理値表どおりに点くのを見る。BTN を押すたびに `presses` が 1 増える
 
 ```bash
+# WSL2 の bash
 docker compose -f docker/compose.yml run --rm build-wasm scripts/build-wasm-90.sh
 cd examples
 python3 -m http.server 8081

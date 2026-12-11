@@ -170,6 +170,7 @@ IO_PORT "div_out" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top_ring.v ring.v half.v
 ```
 
@@ -182,6 +183,7 @@ lint は警告 0 件で通った (Verilator 5.042)。
 8-4 の 3 手を通した (OSS CAD Suite の yosys 0.69+274・nextpnr 0.11.1-54・gowin_pack。書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_ring.v ring.v half.v; chparam -set N 5 top_ring; \
           synth_gowin -top top_ring -json r5.json; stat"
 nextpnr-himbaechel --json r5.json --write pr5.json \

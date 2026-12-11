@@ -22,6 +22,7 @@ Verilog は 6-5・6-8 の本文のものをそのまま使い、ここには載�
 6-5 の `seq_enc.v` (`ENC` で 2 進・ワンホット・グレイを選ぶ) と `seq_onehot.v` (ワンホットらしく書いた物) を合成する。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog -sv seq_enc.v; hierarchy -top seq_enc; chparam -set ENC 1 seq_enc; synth_gowin -top seq_enc; stat"
 ```
 
@@ -44,6 +45,7 @@ yosys -p "read_verilog -sv seq_enc.v; hierarchy -top seq_enc; chparam -set ENC 1
 6-8 の分けた版 (`mul_top`・`mul_ctl`・`mul_dp`) と分けない版 (`mul_flat`) を合成する。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog -sv mul_top.v mul_ctl.v mul_dp.v; hierarchy -top mul_top; synth_gowin -top mul_top; stat"
 ```
 

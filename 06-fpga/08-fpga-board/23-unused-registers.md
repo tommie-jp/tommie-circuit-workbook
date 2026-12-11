@@ -43,6 +43,7 @@ device: FPGA
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only --no-timing TD4_b.v
 yosys -p "read_verilog top_td4.v blink.v TD4_b.v; synth_gowin -top top_td4; stat"
 ```

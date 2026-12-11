@@ -242,6 +242,7 @@ int main() {
 ビルドは 11-7 の `07-wozmon-tb.cpp` を `08-integer-basic-tb.cpp` に替えるだけ。
 
 ```bash
+# WSL2 の bash
 SRC=examples/04-6502
 verilator --cc --exe --build -j 8 --top-module apple1_top --prefix Vapple1_top \
   -Wno-CASEX -Wno-CASEINCOMPLETE -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-CASEOVERLAP \

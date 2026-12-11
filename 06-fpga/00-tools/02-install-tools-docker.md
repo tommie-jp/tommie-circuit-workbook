@@ -52,6 +52,7 @@ B --> U : C のソース
 soft-fpga のリポジトリが、Verilator 入りのコンテナを用意している。
 
 ```bash
+# WSL2 の bash
 git clone https://github.com/tommie-jp/soft-fpga.git
 cd soft-fpga
 docker compose -f docker/compose.yml run --rm dev
@@ -63,6 +64,7 @@ docker compose -f docker/compose.yml run --rm dev
 プロンプトが出たら、コンテナの中で次を打つ。リポジトリは `/work` にある。
 
 ```bash
+# コンテナの中の bash (リポジトリは /work)
 verilator --version
 cmake -S examples/01-counter -B /tmp/b1
 cmake --build /tmp/b1
@@ -74,6 +76,7 @@ cmake --build /tmp/b1
 Verilog の書き間違いを見る lint は、次の 1 行。0-7 で詳しく使う。
 
 ```bash
+# コンテナの中の bash (リポジトリは /work)
 verilator --lint-only -Wall examples/01-counter/verilog/counter.v
 ```
 
@@ -98,6 +101,7 @@ CMD ["bash"]
 ```
 
 ```bash
+# WSL2 の bash
 docker build -t wb-pico-sdk .
 ```
 
@@ -136,6 +140,7 @@ pico_add_extra_outputs(blink)
 `pico_sdk_import.cmake` は Pico SDK の `external/` にあるものをコピーする (コンテナの中なら `/opt/pico-sdk/external/pico_sdk_import.cmake`)。
 
 ```bash
+# WSL2 の bash
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work wb-pico-sdk \
   bash -c 'cmake -S . -B build -DPICO_BOARD=pico2 && cmake --build build -j8'
 ```

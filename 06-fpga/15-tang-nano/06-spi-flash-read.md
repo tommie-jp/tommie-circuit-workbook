@@ -247,6 +247,7 @@ Gowin のピンの表 (UG803) では、この 4 本は MCLK・MCS_N・MO・MI �
 ## 動かす
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v flash_read.v spi_byte.v uart_tx.v; synth_gowin -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
@@ -282,6 +283,7 @@ openFPGALoader の `--help` には、番地を指定する `-o` (`--offset`、�
 `--external-flash` がある。
 
 ```bash
+# WSL2 の bash
 printf 'Hello, Tang 9K!\n' > data.bin
 openFPGALoader -b tangnano9k --external-flash -o 0x100000 data.bin
 ```

@@ -101,6 +101,7 @@ int main() {
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall adder4_cmp.v adder4_ripple.v adder4_plus.v full_adder.v half_adder.v
 verilator -Wall --cc --exe --build adder4_cmp.v adder4_ripple.v adder4_plus.v full_adder.v half_adder.v tb_exhaustive.cpp
 ./obj_dir/Vadder4_cmp ; echo "終了コード $?"
@@ -187,6 +188,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator -Wall --cc --exe --build --top-module adder4_cmp -Mdir obj_pick adder4_cmp.v adder4_ripple.v adder4_plus.v full_adder.v half_adder.v tb_pick.cpp
 ./obj_pick/Vadder4_cmp
 ```

@@ -105,6 +105,7 @@ IO_PORT "blink_out" IO_TYPE=LVCMOS33 DRIVE=8;
 52 番 (クロック)・4 番 (ボタン)・10 番 (LED) は、Sipeed の例 (TangNano-9K-example の `led/src/9K_LED_project.cst`) と同じ番号と書き方にした。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top.v blink.v
 ```
 
@@ -113,6 +114,7 @@ lint は警告 0 件。
 ## 1. 合成
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top.v blink.v; synth_gowin -top top -json top.json; stat"
 ```
 
@@ -132,6 +134,7 @@ MUX2_LUT7 は無くなった (FF と ALU の数は同じ)。**合成の結果は
 ## 2. 配置配線
 
 ```bash
+# WSL2 の bash
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
     --vopt cst=top.cst --freq 27
@@ -158,6 +161,7 @@ Info: Max frequency for clock 'u.clk': 150.31 MHz (PASS at 27.00 MHz)
 ## 3. ビットストリームを作る
 
 ```bash
+# WSL2 の bash
 gowin_pack -d GW1N-9C -o top.fs pnr.json
 ```
 
@@ -168,6 +172,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 ## 4. 書き込む
 
 ```bash
+# WSL2 の bash
 openFPGALoader -b tangnano9k top.fs
 ```
 

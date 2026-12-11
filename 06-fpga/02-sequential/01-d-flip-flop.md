@@ -93,6 +93,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall dff.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_dff dff.v tb_dff.v
 ./obj_dir/Vtb_dff

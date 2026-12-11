@@ -36,6 +36,7 @@ OSS CAD Suite は、YosysHQ が日付ごとに出している tgz をほどく�
 手元では Linux (x64) 用の 2026-10-10 の版を入れた。
 
 ```bash
+# WSL2 の bash
 # https://github.com/YosysHQ/oss-cad-suite-build/releases から自分の OS 用の tgz を取る
 tar xzf oss-cad-suite-linux-x64-20261010.tgz
 source oss-cad-suite/environment      # この端末の PATH に道具を足す
@@ -44,6 +45,7 @@ source oss-cad-suite/environment      # この端末の PATH に道具を足す
 入ったかどうかは、版を出して確かめる。手元の結果を並べる。
 
 ```bash
+# WSL2 の bash
 yosys -V
 nextpnr-himbaechel --version
 openFPGALoader --Version
@@ -58,6 +60,7 @@ openFPGALoader v1.1.1
 openFPGALoader が Tang Nano 9K を知っているかは、ボードの一覧で確かめる。
 
 ```bash
+# WSL2 の bash
 openFPGALoader --list-boards | grep tangnano9k
 openFPGALoader --list-fpga | grep GW1N
 ```
@@ -79,6 +82,7 @@ Tang Nano 9K の FPGA (GW1NR-9C) は、一覧の `GW1N(R)-9C` の行に当たる
 USB-C のケーブルでボードを PC につなぎ、次の 2 つを打つ。
 
 ```bash
+# WSL2 の bash
 openFPGALoader --scan-usb
 openFPGALoader -b tangnano9k --detect
 ```

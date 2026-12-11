@@ -146,6 +146,7 @@ endmodule
 `prog.hex` は、実行するディレクトリ (`obj_dir` の 1 つ上) に置く。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall rom16x8.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_rom rom16x8.v tb_rom.v
 ./obj_dir/Vtb_rom
@@ -247,6 +248,7 @@ cursors: [0.5us, 9.5us]
 FPGA に焼くと、この ROM は何になるか。合成の道具 Yosys 0.33 で、Tang Nano 9K の品種 (Gowin) 向けに合成だけしてみた。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog rom16x8.v; synth_gowin -top rom16x8; stat"
 ```
 

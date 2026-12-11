@@ -176,6 +176,7 @@ Verilator の lint は `-Wall -Wno-DECLFILENAME` で警告 0 件。
 立ち上がりで読む (**仮定**。AD3 の実際の時刻は測って確かめる)。0x00〜0xFF を書いては読み返し、最後に 0x43 へ書く。
 
 ```bash
+# WSL2 の bash
 for f in 1000 2000 5000 8000 10000 12000 15000 20000; do
   iverilog -g2012 -o a.out -Ptb_i2c_slave.SCL_HZ=$f.0 09-i2c-slave-tb.v 09-i2c-slave.v
   vvp -n a.out | grep SCL

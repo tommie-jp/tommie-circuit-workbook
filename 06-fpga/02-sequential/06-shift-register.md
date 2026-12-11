@@ -125,6 +125,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall shift4.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_shift4 shift4.v tb_shift4.v
 ./obj_dir/Vtb_shift4

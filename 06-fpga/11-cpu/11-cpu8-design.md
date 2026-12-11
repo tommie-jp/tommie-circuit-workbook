@@ -526,6 +526,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 cd 06-fpga/11-cpu/sim
 sh 11-cpu8-run.sh
 ```
@@ -614,6 +615,7 @@ cursors: [105us, 165us]
 `cpu8` (メモリを除く) を yosys の `synth_gowin` で合成した。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog cpu8.v; synth_gowin -top cpu8; stat"
 ```
 

@@ -551,6 +551,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_i2c tb_i2c.v i2c_temp_top.v i2c_read.v uart_tx.v
 ./obj_dir/Vtb_i2c
 ```

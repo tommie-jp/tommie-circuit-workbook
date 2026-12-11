@@ -111,6 +111,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall counter.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_counter counter.v tb_counter.v
 ./obj_dir/Vtb_counter

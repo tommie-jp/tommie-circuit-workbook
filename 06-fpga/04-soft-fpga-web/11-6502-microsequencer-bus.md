@@ -140,6 +140,7 @@ int main(int argc, char** argv) {
 soft-fpga を取ってきて (0-2)、RTL のサブモジュールを入れる。
 
 ```bash
+# WSL2 の bash
 git submodule update --init examples/04-6502/verilog/hoglet
 ```
 
@@ -147,6 +148,7 @@ git submodule update --init examples/04-6502/verilog/hoglet
 `-Wno-…` は soft-fpga の `examples/04-6502/CMakeLists.txt` と同じ並び。
 
 ```bash
+# WSL2 の bash
 SRC=examples/04-6502
 verilator --cc --exe --build -j 8 --top-module apple1_top --prefix Vapple1_top \
   -Wno-CASEX -Wno-CASEINCOMPLETE -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-CASEOVERLAP \

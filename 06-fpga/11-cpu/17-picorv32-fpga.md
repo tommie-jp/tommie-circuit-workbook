@@ -153,6 +153,7 @@ IO_LOC "dbg_trap" 74;
 ## 動かす (PC での確かめと合成)
 
 ```bash
+# WSL2 の bash
 cd 06-fpga/11-cpu/sim
 PICORV32=<取ってきた所>/picorv32/picorv32.v sh 17-rv-top-run.sh
 ```
@@ -160,6 +161,7 @@ PICORV32=<取ってきた所>/picorv32/picorv32.v sh 17-rv-top-run.sh
 `17-rv-top-run.sh` は、本文のファイル名で作業用のフォルダに並べてから、lint・試験台・合成・配置配線・ビットストリーム作りを回す。中で打つのは次の 3 行である。
 
 ```bash
+# WSL2 の bash (17-rv-top-run.sh が中で打つ 3 行)
 yosys -p "read_verilog -defer top.v rv_frame.v rv_cpu.v uart_tx.v picorv32.v; synth_gowin -top top -json rv.json; stat"
 nextpnr-himbaechel --json rv.json --write rv_pnr.json --device GW1NR-LV9QN88PC6/I5 \
   --vopt family=GW1N-9C --vopt cst=rv.cst --freq 27

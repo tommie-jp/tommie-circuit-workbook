@@ -419,6 +419,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_rx tb_rx.v uart_rx.v uart_tx.v
 ./obj_dir/Vtb_rx
 ```

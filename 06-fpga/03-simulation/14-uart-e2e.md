@@ -105,6 +105,7 @@ struct Receiver {                           // C++ の UART の受け手
 7-7 の 3 つのファイルをそのまま使う。
 
 ```bash
+# WSL2 の bash
 E=../07-serial/sim
 verilator --lint-only -Wall --top-module echo_top $E/07-echo.v $E/01-uart-tx.v $E/02-uart-rx.v
 verilator -Wall --cc --exe --build --top-module echo_top \

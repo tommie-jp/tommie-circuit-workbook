@@ -197,6 +197,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module seg7_cmp seg7_cmp.v seg7_decoder.v seg_e_gates.v
 verilator -Wall --cc --exe --build --top-module seg7_cmp seg7_cmp.v seg7_decoder.v seg_e_gates.v tb_seg7_cmp.cpp
 ./obj_dir/Vseg7_cmp

@@ -142,6 +142,7 @@ Python の仮想環境 (venv) に cocotb を入れる。Icarus Verilog は 3-6 �
 確かめた版は、cocotb 2.1.0、Python 3.12、Icarus Verilog 12.0。
 
 ```bash
+# WSL2 の bash
 python3 -m venv .venv
 . .venv/bin/activate
 pip install cocotb
@@ -160,6 +161,7 @@ include $(shell cocotb-config --makefiles)/Makefile.sim
 ```
 
 ```bash
+# WSL2 の bash
 make
 ```
 

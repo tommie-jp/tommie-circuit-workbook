@@ -195,6 +195,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_rows tb_rows.v skew_top.v hello_top.v uart_tx.v uart_rx.v
 ./obj_dir/Vtb_rows
 ```

@@ -278,6 +278,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_top tb_top.v traffic_top.v traffic_fsm2.v
 ./obj_dir/Vtb_top
 ```

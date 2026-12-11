@@ -163,6 +163,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall full_adder.v half_adder.v
 verilator -Wall --cc --exe --build full_adder.v half_adder.v tb_full_adder.cpp
 ./obj_dir/Vfull_adder

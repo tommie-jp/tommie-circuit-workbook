@@ -186,6 +186,7 @@ endmodule
 3. `mul_uctl` と `mul_dp` で 8 ビット × 8 ビットの全 65 536 組を掛け、積と、`start` から `done` までのクロック数 (2b + 2、6-8) を調べる
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -o tb sim/12-microprogram.v sim/04-sequence-detector-moore.v \
   sim/08-datapath-multiplier-ctl.v sim/08-datapath-multiplier-dp.v sim/12-microprogram-tb.v && vvp -n tb
 ```

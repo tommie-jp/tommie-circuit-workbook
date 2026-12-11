@@ -136,6 +136,7 @@ FFa は上下を返して描いた (CLK のピンが上)。CLK の線は左で I
 8-4 の 3 手を、OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で通した (書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_meta.v meta_detect.v; synth_gowin -top top_meta -json m.json; stat"
 nextpnr-himbaechel --json m.json --write pm.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=meta.cst --freq 27
@@ -157,6 +158,7 @@ gowin_pack -d GW1N-9C -o m.fs pm.json
 1 段目のモデルの後ろに、9-2 と同じく 1 クロック待って受ける 2 段目を 2 つ置いた。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -o meta.out meta_ff.v tb_meta.v
 vvp -n meta.out
 ```

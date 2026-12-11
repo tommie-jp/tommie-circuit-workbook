@@ -144,6 +144,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall dff.v
 verilator --timescale 1ns/100ps --binary --timing --trace --top-module tb_setup_hold dff.v tb_setup_hold.v
 ./obj_dir/Vtb_setup_hold

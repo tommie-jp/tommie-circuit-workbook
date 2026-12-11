@@ -139,6 +139,7 @@ BusyBox の ash は、プロンプトを出すたびに端末へカーソルの�
 13-4 と同じ公開リポジトリで回す。起動から打つと 14 分待つので、13-6 の保存した所から始める手順を先に使う (保存ファイルの作り方は 13-6)。
 
 ```bash
+# WSL2 の bash
 printf 'ls /\ncat /proc/cpuinfo\n' | make restore   # 2 行を打って、最後のプロンプトで止まる
 make restore                                         # 端末から対話。Ctrl-] で終わる
 ```
@@ -147,6 +148,7 @@ make restore                                         # 端末から対話。Ctrl
 Logic Analyzer 用の記録 (13-9) から受信・割り込みの線・トラップ・特権モード・送信を読む。
 
 ```bash
+# WSL2 の bash
 make wasm-restore            # Wasm 版のモデルと、gzip した保存ファイルを作る (1 度だけ)
 REPO=$PWD node <この題の sim>/05-uart-rx-key.mjs 'ls /'
 ```

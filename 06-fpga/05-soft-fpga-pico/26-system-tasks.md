@@ -157,6 +157,7 @@ if __name__ == "__main__":
 ```
 
 ```bash
+# WSL2 の bash
 python3 hex2init.py rom.hex rom > rom_init.vh
 ```
 

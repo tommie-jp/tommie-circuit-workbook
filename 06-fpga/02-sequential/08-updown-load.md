@@ -142,6 +142,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall updown.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_updown updown.v tb_updown.v
 ./obj_dir/Vtb_updown

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 80d8cfe563c0cb2fcd17c8d48e12c7cf1f489a46
+ja: 181187db763fa810caf859c2713e7258aeee1f91
 ---
 
 # 11-1 Blinking an LED on the Pico 2
@@ -192,6 +192,7 @@ Point the environment variable `PICO_SDK_PATH` at the SDK folder, then build wit
 that runs on the Pico 2).
 
 ```sh
+# WSL2 bash
 cmake -B build -DPICO_BOARD=pico2
 cmake --build build
 ```

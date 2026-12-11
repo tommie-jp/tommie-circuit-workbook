@@ -175,6 +175,7 @@ cursors: [30ns, 40ns]
 公開リポジトリ ([tommie-jp/soft-fpga-riscv-linux](https://github.com/tommie-jp/soft-fpga-riscv-linux)) を取り、13-2 と同じ道具 (Verilator 5.042 など) で回す。
 
 ```bash
+# WSL2 の bash
 git clone --recurse-submodules https://github.com/tommie-jp/soft-fpga-riscv-linux.git
 cd soft-fpga-riscv-linux
 make rootfs                 # BusyBox の木 (1 度だけ)

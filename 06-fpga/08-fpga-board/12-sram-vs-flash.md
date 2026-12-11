@@ -70,6 +70,7 @@ openFPGALoader の Gowin の頁 (`doc/vendors/gowin.rst`) を読んで、次の�
 - 「内蔵のフラッシュ」が Tang Nano 9K の FPGA に載っているかは、この題では確かめていない (**未確認**)
 
 ```bash
+# WSL2 の bash
 # 試しながら直すとき (SRAM。電源を切ると消える)
 openFPGALoader -b tangnano9k top.fs
 

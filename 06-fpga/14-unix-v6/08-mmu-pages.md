@@ -95,6 +95,7 @@ U7 --> PS : PAR 1411
 公開リポジトリを取ってきて、スクリプトに場所を渡す。試験用のモデルはリポジトリに入っているので、ビルドは要らない。
 
 ```bash
+# WSL2 の bash
 git clone --recurse-submodules https://github.com/tommie-jp/soft-fpga.git
 node <教科書>/06-fpga/14-unix-v6/sim/08-mmu.mjs soft-fpga
 ```

@@ -184,6 +184,7 @@ const forms = {
 3. Emscripten の容器でビルドする
 
    ```bash
+   # WSL2 の bash
    docker compose -f docker/compose.yml run --rm build-wasm bench/build.sh
    ```
 

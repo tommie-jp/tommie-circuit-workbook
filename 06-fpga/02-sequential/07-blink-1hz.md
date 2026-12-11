@@ -116,6 +116,7 @@ endmodule
 lint は、`CLK_HZ` を何通りか変えても警告 0 件で通った。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall blink.v
 verilator --lint-only -Wall -GCLK_HZ=16 blink.v
 verilator --lint-only -Wall -GCLK_HZ=2 blink.v
@@ -149,6 +150,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall blink.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_blink16 blink.v tb_blink16.v
 ./obj_dir/Vtb_blink16
@@ -194,6 +196,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --timescale 1us/1ns --binary --timing --top-module tb_blink27m blink.v tb_blink27m.v
 ./obj_dir/Vtb_blink27m
 ```

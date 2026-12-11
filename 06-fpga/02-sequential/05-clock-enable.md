@@ -111,6 +111,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall clk_enable.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_clk_enable clk_enable.v tb_clk_enable.v
 ./obj_dir/Vtb_clk_enable

@@ -96,6 +96,7 @@ endmodule
 FFT は 10-9 の `sim/09-delta-sigma-fft.py` を同じ RC (10 kΩ・10 nF) で使った。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall pwmdac.v
 verilator --lint-only -Wall -GBITS=6 pwmdac.v
 verilator --binary --timing --top-module tb_pwm -GBITS=8 pwmdac.v tb_pwm.v

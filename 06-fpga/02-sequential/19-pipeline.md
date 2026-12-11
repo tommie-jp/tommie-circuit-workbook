@@ -140,6 +140,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module sum4_comb pipeline.v      # sum4_pipe も同じく
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_pipeline pipeline.v tb_pipeline.v
 ./obj_dir/Vtb_pipeline
@@ -164,6 +165,7 @@ vectors in=1003 comb out=1003 mismatches=0, pipe out=1003 mismatches=0
 フリップフロップと部品の数は `synth_gowin` (Tang Nano 9K の GW1NR-9 向け) の `stat` で数えた。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog pipeline.v; hierarchy -top sum4_comb; synth -top sum4_comb -lut 4; ltp -noff; stat"
 yosys -p "read_verilog pipeline.v; hierarchy -top sum4_comb; synth_gowin -top sum4_comb; stat"
 ```

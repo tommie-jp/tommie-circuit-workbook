@@ -137,6 +137,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall counter4.v
 verilator --binary --timing --timescale 1ns/1ps --top-module tb_display counter4.v tb_display.v
 ./obj_dir/Vtb_display

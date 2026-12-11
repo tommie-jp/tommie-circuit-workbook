@@ -360,6 +360,7 @@ static int hw_pick(u64 own, u64 opp, int* gain, int* clocks, int* found) {
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall legal_bb.v
 verilator --lint-only -Wall flip_calc.v
 verilator --lint-only -Wall reversi_accel.v legal_bb.v flip_calc.v
@@ -477,6 +478,7 @@ cursors: [30us, 90us]
 3 つの回路を、合成の道具 (yosys) の `synth_gowin` に通した。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog reversi_accel.v legal_bb.v flip_calc.v; synth_gowin -top legal_bb; stat"
 yosys -p "read_verilog reversi_accel.v legal_bb.v flip_calc.v; synth_gowin -top reversi_accel; stat"
 ```

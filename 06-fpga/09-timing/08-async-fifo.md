@@ -95,6 +95,7 @@ S2 --> W : wq2_rgray
 後半では、4 ビットの位置が 1 つ進むときに途中で読める値の数を、2 進とグレイで数える。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -o afifo.out async_fifo.v tb_afifo.v
 vvp -n afifo.out
 ```

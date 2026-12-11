@@ -156,6 +156,7 @@ jobs:
 ### 手元で回す
 
 ```bash
+# WSL2 の bash
 sh tests/run-tests.sh
 echo $?
 ```

@@ -100,6 +100,7 @@ GitHub Pages は `.wasm` を `application/wasm` で返す。手元の `python3 -
 2. Pages と同じ形にファイルを並べる。`my-fpga` はリポジトリの名前の代わり
 
    ```bash
+   # WSL2 の bash
    mkdir -p site/my-fpga/divider/js
    cp examples/01-counter/web/{index.html,sim.js,sim.wasm} site/my-fpga/divider/
    cp js/{sft-counter-la-defs,rtlscope-la,sft-la-toolbar,sft-la-ctrl,sft-la-glue}.js site/my-fpga/divider/js/
@@ -112,6 +113,7 @@ GitHub Pages は `.wasm` を `application/wasm` で返す。手元の `python3 -
 3. `site/` を根にして Web サーバを立て、`http://localhost:8000/my-fpga/divider/` を開く。これで、Pages の `https://<ユーザ>.github.io/my-fpga/divider/` と同じ深さになる
 
    ```bash
+   # WSL2 の bash
    cd site
    python3 -m http.server 8000
    ```

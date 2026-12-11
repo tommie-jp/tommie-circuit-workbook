@@ -110,6 +110,7 @@ end
 ## 動かす
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -Wall -o a.vvp 12-race.v tb_race.v
 vvp -n a.vvp ; vvp -n a.vvp +tbrace ; vvp -n a.vvp +tbnb
 verilator --binary --timing -Wno-fatal --top-module tb_race 12-race.v tb_race.v

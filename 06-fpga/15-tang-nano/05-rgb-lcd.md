@@ -163,6 +163,7 @@ trigger: lcd_de rising at 0s
 `sim/05-rgb-lcd-compare.py` が、同じ絵を Python で作ったものと 1 画素ずつ比べる。
 
 ```bash
+# WSL2 の bash
 iverilog -g2012 -o tb 05-rgb-lcd-tb.v 05-rgb-lcd-top.v 05-rgb-lcd-timing.v
 vvp tb
 python3 05-rgb-lcd-compare.py frame.txt screen.png
@@ -208,6 +209,7 @@ trigger: lcd_de rising at 0s
 yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` で通した (書き込みは未実行)。制約ファイルは `sim/05-rgb-lcd.cst`。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog 05-rgb-lcd-top.v 05-rgb-lcd-timing.v; synth_gowin -top top_lcd -json top.json"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=05-rgb-lcd.cst --freq 27

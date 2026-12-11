@@ -119,6 +119,7 @@ int main() {
 そのあと C++ にして組み立て、実行する。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall gates.v
 verilator -Wall --cc --exe --build gates.v tb_gates.cpp
 ./obj_dir/Vgates

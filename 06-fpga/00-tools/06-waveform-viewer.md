@@ -115,6 +115,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall counter4.v
 verilator --binary --trace -Wall --timing tb_counter4.v counter4.v --top-module tb_counter4
 ./obj_dir/Vtb_counter4
@@ -139,6 +140,7 @@ q = 10
 ### GTKWave
 
 ```bash
+# WSL2 の bash
 gtkwave counter4.vcd
 ```
 
@@ -156,6 +158,7 @@ gtkwave counter4.vcd
 ### Surfer
 
 ```bash
+# WSL2 の bash
 surfer counter4.vcd
 ```
 

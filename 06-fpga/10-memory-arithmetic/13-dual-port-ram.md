@@ -105,6 +105,7 @@ step(0, 4'd0, 8'h00, 4'd1, 8'h22);      // 1 番地を読む → 22
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall sdpram.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_sdp sdpram.v tb_sdp.v
 ./obj_dir/Vtb_sdp
@@ -180,6 +181,7 @@ cursors: [30us, 40us]
 ## 合成して、何に入ったかを読む
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog sdpram.v; chparam -set ABITS 8 -set WIDTH 8 sdpram; synth_gowin -top sdpram -json s.json; stat"
 ```
 

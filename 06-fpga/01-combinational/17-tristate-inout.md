@@ -124,6 +124,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall tri_bus.v
 verilator --lint-only -Wall bidir.v
 iverilog -g2005 -o tri.vvp tri_bus.v bidir.v tb_tristate.v

@@ -288,6 +288,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 for cfg in "1.0 0" "1.0 4" "0.99 0" "0.96 0" "1.04 0"; do set -- $cfg
   verilator --binary --timing --top-module tb_echo -GSKEW=$1 -GGAP_CLK=$2 \
             tb_echo.v echo_top.v uart_rx.v uart_tx.v

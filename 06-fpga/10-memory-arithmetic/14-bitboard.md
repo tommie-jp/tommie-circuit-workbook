@@ -167,6 +167,7 @@ show(64'h0000_081C_3E00_0000, 64'h0000_3422_0000_0000);   // 中盤らしい形
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall bitboard.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_bb bitboard.v tb_bb.v
 ./obj_dir/Vtb_bb
@@ -241,6 +242,7 @@ cursors: [5us, 35us]
 ## FPGA に載せるとき
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog bitboard.v; synth_gowin -top bitboard -json b.json; stat"
 ```
 

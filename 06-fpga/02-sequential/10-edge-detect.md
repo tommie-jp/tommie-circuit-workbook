@@ -139,6 +139,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall edge_detect.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_edge_detect edge_detect.v tb_edge_detect.v
 ./obj_dir/Vtb_edge_detect

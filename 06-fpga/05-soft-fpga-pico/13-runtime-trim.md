@@ -43,6 +43,7 @@ Verilator が作る C++ は、回路の計算 (`eval()`) だけを持つ。`$dis
 5-1 で取った `verilated.cpp` (Soft-FPGA-Reversi のコミット `5be3b16`) と、`sfa-dev` の Verilator 5.048 が持つ `verilated.cpp` を `diff` に掛けた。
 
 ```bash
+# WSL2 の bash
 docker run --rm sfa-dev:local cat /usr/local/share/verilator/include/verilated.cpp > orig_verilated.cpp
 diff orig_verilated.cpp verilated.cpp
 ```

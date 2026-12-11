@@ -206,6 +206,7 @@ CP/M の BIOS と CCP+BDOS の作り方は soft-fpga の `scripts/setup-cpm22.sh
 (BIOS は `make -C examples/06-8080/sw/cpm`、CCP+BDOS は `examples/06-8080/rom/cpm22.bin` に置く 5632 バイト)。
 
 ```bash
+# WSL2 の bash
 git submodule update --init examples/06-8080/verilog/vm80a
 make -C examples/06-8080/sw/cpm
 ```
@@ -221,6 +222,7 @@ verilate(probe8080 PREFIX Vcpm_top
 ```
 
 ```bash
+# WSL2 の bash
 cd examples/06-8080
 cmake -S . -B build && cmake --build build --target probe8080
 ./build/probe8080 out $PWD

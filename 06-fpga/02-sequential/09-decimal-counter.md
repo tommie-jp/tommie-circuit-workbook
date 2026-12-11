@@ -162,6 +162,7 @@ endmodule
 lint は、`CLK_HZ` を既定 (27 000 000) と 4 の 2 通りで警告 0 件で通った。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall bcd_digit.v
 verilator --lint-only -Wall bcd2.v bcd_digit.v
 verilator --lint-only -Wall seg7.v
@@ -205,6 +206,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_bcd2 tb_bcd2.v bcd2.v bcd_digit.v
 ./obj_dir/Vtb_bcd2
 ```
@@ -259,6 +261,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --timescale 1us/1ns --binary --timing --top-module tb_stopwatch tb_stopwatch.v stopwatch.v bcd2.v bcd_digit.v seg7.v
 ./obj_dir/Vtb_stopwatch
 ```

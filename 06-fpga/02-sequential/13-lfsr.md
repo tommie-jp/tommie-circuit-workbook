@@ -168,6 +168,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall lfsr.v
 verilator --lint-only -Wall -GW=4 "-GTAPS=4'b1100" -GSEED=1 lfsr.v
 verilator --lint-only -Wall counter.v

@@ -156,6 +156,7 @@ int main() {
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall parity3.v my_xor.v
 verilator -Wall --cc --exe --build parity3.v my_xor.v tb_parity3.cpp
 ./obj_dir/Vparity3

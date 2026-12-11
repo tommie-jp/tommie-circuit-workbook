@@ -47,6 +47,7 @@ create_clock -period 98.765 -name clk_b [get_nets {clk_b}]
 - 線の名前は**合成した後の名前**で書く。9-7 の報告に出た `'pll.clock_in'` と `'clk_b'` を写した
 
 ```bash
+# WSL2 の bash
 nextpnr-himbaechel --json t.json --write p.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
     --vopt cst=cdc1.cst --sdc timing.sdc

@@ -294,6 +294,7 @@ IO_PORT "led_beat_n" PULL_MODE=UP DRIVE=8;
 ### lint とシミュレーション
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall nlp_tx.v
 verilator --binary --timing --top-module tb_nlp tb.v nlp_tx.v
 ./obj_dir/Vtb_nlp
@@ -320,6 +321,7 @@ TX- が H だったクロックの数: 0
 8-4 と同じ手順。配置配線のクロックの指定は PLL の出力の 60 MHz にした。4 行目の書き込みは**未実行**。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_nlp.v pll60.v nlp_tx.v; synth_gowin -top top_nlp -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 60

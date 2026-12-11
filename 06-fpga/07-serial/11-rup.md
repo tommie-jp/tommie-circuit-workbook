@@ -86,6 +86,7 @@ Verilator の lint は `-Wall -Wno-DECLFILENAME` で警告 0 件 (`rup_top` を�
 行と行の間は 100 ビット (20.8 ms) あける。100 ms のタイムアウトは、`P` を送って 150 ms 待ってから `I` CR LF を送って確かめる。
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_rup 11-rup-tb.v 11-rup.v 01-uart-tx.v 02-uart-rx.v
 ./obj_dir/Vtb_rup | grep -v edge
 ```

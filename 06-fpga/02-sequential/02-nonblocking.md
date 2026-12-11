@@ -166,6 +166,7 @@ endmodule
 テストベンチは D を、1 クロックぶんだけ 1 にする (8 µs (マイクロ秒) に立てて 18 µs に戻す。立ち上がりは 15 µs の 1 回だけ掛かる)。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall shift_nb.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_nb shift_nb.v shift_bl.v shift_bl_rev.v tb_nb.v
 ./obj_dir/Vtb_nb
@@ -174,6 +175,7 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_nb shift
 `=` の版を lint に掛けると、Verilator が止める。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall shift_bl.v
 ```
 

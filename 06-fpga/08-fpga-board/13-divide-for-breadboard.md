@@ -143,6 +143,7 @@ IO_PORT "out_100k" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall top_div.v clkdiv.v
 ```
 
@@ -186,6 +187,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_div tb.v top_div.v clkdiv.v
 ./obj_dir/Vtb_div
 ```
@@ -204,6 +206,7 @@ out_100k : H 1350 クロック・L 1350 クロック
 8-4 と同じ 3 手を通した (書き込みは未実行)。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog top_div.v clkdiv.v; synth_gowin -top top_div -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 27

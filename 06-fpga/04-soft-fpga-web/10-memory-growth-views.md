@@ -141,12 +141,14 @@ console.log('作り直したビュー', { 'ringNew.length': ringNew.length, 'rin
 2. Emscripten の容器でビルドする
 
    ```bash
+   # WSL2 の bash
    docker compose -f docker/compose.yml run --rm build-wasm grow/build.sh
    ```
 
 3. node で 2 通り動かす
 
    ```bash
+   # WSL2 の bash
    cd grow
    node grow.mjs 1
    node grow.mjs 0

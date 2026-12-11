@@ -463,6 +463,7 @@ if __name__ == "__main__":
 ```
 
 ```bash
+# WSL2 の bash
 python3 sine.py
 ```
 
@@ -746,6 +747,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 python3 sine.py
 verilator --lint-only -Wall dds.v
 verilator --lint-only -Wall ftw_cmd.v
@@ -836,6 +838,7 @@ if __name__ == "__main__":
 ```
 
 ```bash
+# WSL2 の bash
 python3 fft.py dds_samples.txt
 python3 fft.py dds_samples_100k.txt
 ```
@@ -891,6 +894,7 @@ PASS
 PC からは、Tang Nano 9K の USB シリアル (Linux では 2 つ出るうちの片方。`/dev/ttyUSB1` のことが多い。確かめていない) を 9600 bps にして送る。
 
 ```bash
+# WSL2 の bash
 stty -F /dev/ttyUSB1 9600 raw
 printf '097B0000\r' > /dev/ttyUSB1
 python3 -c "print(f'{round(440 * 2**32 / 27e6):08X}')"     # 440 Hz の ftw → 00011168

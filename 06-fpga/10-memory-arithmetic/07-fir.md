@@ -175,6 +175,7 @@ want = (h[0] + 4 * h[1] + 6 * h[2] + 4 * h[3] + h[4] + 8) / 16;
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall fir5.v
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_fir fir5.v tb_fir.v
 ./obj_dir/Vtb_fir
@@ -262,6 +263,7 @@ cursors: [50us, 190us]
 ## FPGA に載せるとき
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog fir5.v; synth_gowin -top fir5 -json f.json; stat"
 ```
 
@@ -587,6 +589,7 @@ IO_PORT "dac[0]" IO_TYPE=LVCMOS33;
 ### 動かす
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall fir_top.v fir5.v
 verilator --binary --timing --top-module tb_fir_sweep fir5.v fir_top.v tb_fir_sweep.v
 ./obj_dir/Vtb_fir_sweep

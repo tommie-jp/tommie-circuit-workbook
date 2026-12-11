@@ -89,6 +89,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall maj3.v
 yosys -p "read_verilog maj3.v; synth_gowin -top maj3; stat; write_verilog -noattr maj3_net.v"
 ```
@@ -154,6 +155,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall count2.v
 yosys -p "read_verilog count2.v; synth_gowin -top count2; stat; write_verilog -noattr count2_net.v"
 ```

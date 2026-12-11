@@ -63,6 +63,7 @@ SIMH -left-> L3 : 出る字を比べる
 要る物は Verilator (5 系)・g++・Node (22 以上)・SIMH の PDP-11 (`pdp11`。Debian と Ubuntu では `apt install simh`) である。
 
 ```bash
+# WSL2 の bash
 git clone --recurse-submodules https://github.com/tommie-jp/soft-fpga.git
 cd soft-fpga
 bash scripts/build-host-09.sh          # PC 用のモデル pdp11_sim を作る (約 16 秒)

@@ -185,6 +185,7 @@ endmodule
 ## 動かす
 
 ```bash
+# WSL2 の bash
 verilator --binary --timing --top-module tb_crc8 16-crc8-tb.v 16-crc8.v
 ./obj_dir/Vtb_crc8 | grep -v edge
 ```

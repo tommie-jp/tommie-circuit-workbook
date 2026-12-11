@@ -261,6 +261,7 @@ endmodule
 ```
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module ring4 ring_johnson.v      # ring4_fix・johnson4 も同じく
 verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_ring_johnson ring_johnson.v tb_ring_johnson.v
 ./obj_dir/Vtb_ring_johnson

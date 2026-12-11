@@ -138,6 +138,7 @@ endmodule
 `cla4` だけは全部の入力 (512 通り) を Icarus Verilog で試す。
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall --top-module adder16_cmp adder16_cmp.v cla16.v cla4.v ripple_n.v full_adder.v half_adder.v
 verilator -Wall --cc --exe --build --top-module adder16_cmp adder16_cmp.v cla16.v cla4.v ripple_n.v full_adder.v half_adder.v tb_adder16_cmp.cpp
 ./obj_dir/Vadder16_cmp
@@ -162,6 +163,7 @@ abcd 5432 1 0000 1 1
 Yosys の `synth -noabc -flatten` で 2 入力のゲート (AND・OR・XOR) に直し、`ltp -noff` で入力から出力までのいちばん長い道のゲートの数を数えた。
 
 ```bash
+# WSL2 の bash
 yosys -p "read_verilog 15-carry-lookahead.v; synth -noabc -flatten -top cla16; ltp -noff; stat"
 ```
 

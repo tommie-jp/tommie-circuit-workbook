@@ -331,6 +331,7 @@ endmodule
 - 相手のトランスを通ると、線が黙ったあとに `RXD` が L へ戻る (5-3)。それを真似た場合 (`IDLE_LOW` = 1) も試す
 
 ```bash
+# WSL2 の bash
 verilator --lint-only -Wall eth_rx.v
 verilator --binary --timing --top-module tb_rx -GRX_HALF=8250 tb.v eth_tx.v eth_rx.v
 ./obj_dir/Vtb_rx

@@ -139,6 +139,7 @@ soft-fpga の写しで、次の 3 か所を直す。どれも元の行の名前�
 あとは 4-3 と同じく、docker の `build-wasm` で `scripts/build-wasm-03.sh` を回し、`examples/03-uart/web/` で Web サーバを立てて開く。
 
 ```bash
+# WSL2 の bash
 docker compose -f docker/compose.yml run --rm build-wasm scripts/build-wasm-03.sh
 ln -sfn ../../../js examples/03-uart/web/js
 cd examples/03-uart/web

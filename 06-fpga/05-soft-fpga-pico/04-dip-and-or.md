@@ -95,6 +95,7 @@ endmodule
 C++ にするのは 5-1 の `verilate.sh` で、最後の行を次に替える。`-Wall` の lint は警告なしで通った (Verilator 5.048)。
 
 ```bash
+# WSL2 の bash
 verilator --cc --no-timing --no-trace -Wall --prefix Vgates --Mdir v_gates gates.v
 ```
 

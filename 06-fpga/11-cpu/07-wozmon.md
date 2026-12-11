@@ -271,6 +271,7 @@ soft-fpga を取ってきて (0-2)、RTL のサブモジュールを入れる (4
 上の C++ を `07-wozmon-tb.cpp` に保存し、ハーネスと一緒にビルドする。
 
 ```bash
+# WSL2 の bash
 git submodule update --init examples/04-6502/verilog/hoglet
 SRC=examples/04-6502
 verilator --cc --exe --build -j 8 --top-module apple1_top --prefix Vapple1_top \

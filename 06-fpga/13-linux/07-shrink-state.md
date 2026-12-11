@@ -68,6 +68,7 @@ soft-fpga-riscv-linux を取ってきて、13-6 の手順で保存ファイル�
 数えるスクリプトはこの題の `sim/07-state-stats.py`。保存ファイルは読むだけで、書き換えない。
 
 ```bash
+# WSL2 の bash
 STATE=$(make -s -C soft-fpga-riscv-linux/sim state-name)   # state/mmrisc2-<md5>.state
 python3 sim/07-state-stats.py "$STATE" --compress \
   --region mem:340561:268435456 --region sd:268915313:67108864
