@@ -5,7 +5,7 @@ id: 15-8
 title: 規模の差を数で見る — 同じ設計を 9K と 20K に合成して比べる
 tier: 200
 source: 自作
-board: —
+board: BB
 device: FPGA
 ---
 
@@ -24,7 +24,7 @@ Tang Nano 20K の LUT は 9K の 2.4 倍ある (8-2)。では、同じ回路を�
 - **最高の周波数の見積りは 20K が 1.7〜2.0 倍。** 速度の等級が違う
 - **そのまま移せない部品がある。** HDMI の差動の出力は、9K と 20K で部品の名前が違う
 
-実体配線図・Analog Discovery 3・Logic の図は入れない (合成と配置配線の報告を比べる題で、組む物も測る信号も無い)。
+Analog Discovery 3・Logic の図は入れない (合成と配置配線の報告を比べる題で、測る信号が無い)。実体配線図は、2 つのボードを電池で動かす配線 (図1・図2) だけを描く。
 
 ## 比べる 4 つの設計
 
@@ -111,6 +111,71 @@ gowin_pack -d GW2A-18C -o echo-20k.fs echo-20k-pnr.json
 
 - `-DWRAP_ECHO` は、包みのファイル (3 つの包みを `ifdef` で分けてある) から echo の物を選ぶ
 - 配置配線は、置き方を決める乱数の種 (`--seed`) で結果が動く。台本は種なし・1・2・3 の 4 回を回して、最高の周波数の幅を出す
+
+## 電池で動かす
+
+図1・図2 は、書き込んだあとのボードを単 3 電池 3 本 (4.5 V) で動かす配線。2 つのボードで `5V` と `GND` のピンの位置が違うので、2 枚に分けて描く。
+配線の形は同じで、ボードを 10 列から挿し、左の 1〜9 列を電池とダイオードに空ける。
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 Tang Nano 9K を単 3 電池 3 本で動かす
+board: full
+parts:
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  U1: tang-nano-9k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  D1: schottky c1 c5 1N5819 cap=above
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - -t32 -- a32 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/08-size-9k-vs-20k-1.svg)
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図2 Tang Nano 20K を単 3 電池 3 本で動かす
+board: full
+parts:
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  D1: schottky c1 c5 1N5819 cap=above
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/08-size-9k-vs-20k-2.svg)
+
+- 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
+  上の + レール (`a5` から) へ。+ レールからボードの `5V` へ赤の線を下ろす (9K は 31 番ピンの 27 列、20K は 40 番ピンの 10 列)。
+  電池の − は上の − レールへ、ボードの `GND` も − レールへ (9K は 26 番ピンの 32 列、20K は 39 番ピンの 11 列)
+- **D<sub>1</sub> は、USB のケーブルと電池を同時につないだとき、USB の 5 V が電池へ流れ込むのを止める** (01-circuits 11-11 で Pico 2 の VSYS に入れたのと同じ考え)。
+  電池の 4.5 V は D<sub>1</sub> で 0.3 V ほど下がり、`5V` には約 4.2 V が入る (計算値)。USB をつなぐと USB の 5 V のほうが高いので、ボードは USB から電気を取る
+- USB-C のケーブルは書き込みのとき (図の左) だけ要る
+- **`5V` のピンから入れた電気でボードが動くか、4.2 V でボードの中の電源 (3.3 V ほか) が出るかは確かめていない** (ボードの回路図を読めていない)。
+  動かないときは、ニッケル水素電池 4 本 (4.8 V) に替えるか、USB-C から給電する
+- ブレッドボードを流れるのはボードの電流 (100 mA 前後の見込み。測っていない) だけで、板の範囲 (1 穴 200 mA・全体 500 mA) に収まる
 
 ## 見るべき値 — 使った量
 

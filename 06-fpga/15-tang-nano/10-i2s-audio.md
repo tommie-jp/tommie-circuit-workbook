@@ -236,7 +236,7 @@ Sipeed のピンの図では、基板の表の「SPEAKER CONNECTOR」の所、�
 - 出力の波形を見るときは、GND の付いたオシロのプローブを P や N に当てない (クリップが出力を GND に短絡する)。
   Analog Discovery 3 なら 2 本の線を 1+ と 1− に当てて差で見る。見えるのはならす前の方形波 (PWM) である
 
-図1 は、ボードをブレッドボードに挿してスピーカーを鳴らし、出力を Analog Discovery 3 で差で見る配線。P と N の線は、どちらも GND ではないので赤と黒を使わない。ボードの電源と書き込みは USB-C のケーブル 1 本。
+図1 は、ボードをブレッドボードに挿してスピーカーを鳴らし、出力を Analog Discovery 3 で差で見る配線。P と N の線は、どちらも GND ではないので赤と黒を使わない。書き込みは USB-C のケーブルで行い、書き込んだあとは単 3 電池 3 本 (4.5 V) でも動かせる (左上)。
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -248,12 +248,23 @@ parts:
     at: bottom
     label: Analog Discovery 3
     pins: [1-, 1+]
-  U1: tang-nano-20k @ b5
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  U1: tang-nano-20k @ b10
   W1:
     type: usb-cable
     from: U1.USB
+  D1: schottky c1 c5 1N5819 cap=above
   SP1: speaker b36 b32 8Ω
 wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
   - U1.SPEAKER_P -- a36 orange
   - U1.SPEAKER_N -- a32 blue
   - AD.1+ -- e36 yellow
@@ -261,6 +272,15 @@ wires:
 ```
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/10-i2s-audio.svg)
+
+- 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
+  上の + レール (`a5` から) へ。+ レールからボードの `5V` (40 番ピン、10 列) へ赤の線を下ろす。
+  電池の − は上の − レールへ、ボードの `GND` (39 番ピン、11 列) も − レールへ
+- **D<sub>1</sub> は、USB のケーブルと電池を同時につないだとき、USB の 5 V が電池へ流れ込むのを止める** (01-circuits 11-11 で Pico 2 の VSYS に入れたのと同じ考え)。
+  電池の 4.5 V は D<sub>1</sub> で 0.3 V ほど下がり、`5V` には約 4.2 V が入る (計算値)。USB をつなぐと USB の 5 V のほうが高いので、ボードは USB から電気を取る
+- **`5V` のピンから入れた電気でボードとアンプが動くか、4.2 V でボードの中の電源 (3.3 V ほか) が出るかは確かめていない** (ボードの回路図を読めていない)。
+  アンプは大きな音のときに電流が増えるので、音が割れる・止まるときは USB-C から給電して比べる
+- ブレッドボードを流れるのはボードとアンプの電流だけ。この題の音量 (下の「音量」の数十 mW まで) なら 200 mA を超えない見込み (測っていない) で、板の範囲 (1 穴 200 mA・全体 500 mA) に収まる
 
 ## 音量
 

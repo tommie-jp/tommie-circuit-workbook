@@ -411,15 +411,15 @@
 
 | # | 題 | 段 | 基板 | 機種 |
 | --- | --- | --- | --- | --- |
-| 15-1 | [20K のボードの RGB LED (WS2812) を光らせる — 7-12 の回路を 27 MHz で](15-tang-nano/01-ws2812-onboard.md) | 中級 | — | FPGA |
-| 15-2 | [9K の PSRAM を読み書きする — パッケージの中の 64 Mbit のメモリ](15-tang-nano/02-psram-9k.md) | 中級 | — | FPGA |
-| 15-3 | [20K の SDRAM を読み書きする — 初期化・リフレッシュ・CAS レイテンシ](15-tang-nano/03-sdram-20k.md) | 中級 | — | FPGA |
-| 15-4 | [フレームバッファ — 160 × 120 の絵をブロック RAM に置いて HDMI に出す](15-tang-nano/04-framebuffer-hdmi.md) | 中級 | — | FPGA |
-| 15-5 | [40 ピンの RGB 液晶に出す — 480 × 272 を 9 MHz のドットクロックで](15-tang-nano/05-rgb-lcd.md) | 中級 | — | FPGA |
-| 15-6 | [SPI フラッシュからデータを読む — 書き込みに使うフラッシュを回路から読む](15-tang-nano/06-spi-flash-read.md) | 中級 | — | FPGA |
-| 15-7 | [TF カードを SPI モードで読む — 初期化と 1 ブロック 512 バイト](15-tang-nano/07-tf-card-spi.md) | 中級 | — | FPGA |
-| 15-8 | [規模の差を数で見る — 同じ設計を 9K と 20K に合成して比べる](15-tang-nano/08-size-9k-vs-20k.md) | 中級 | — | FPGA |
-| 15-9 | [20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える](15-tang-nano/09-ms5351-clock.md) | 中級 | — | FPGA |
+| 15-1 | [20K のボードの RGB LED (WS2812) を光らせる — 7-12 の回路を 27 MHz で](15-tang-nano/01-ws2812-onboard.md) | 中級 | BB | FPGA |
+| 15-2 | [9K の PSRAM を読み書きする — パッケージの中の 64 Mbit のメモリ](15-tang-nano/02-psram-9k.md) | 中級 | BB | FPGA |
+| 15-3 | [20K の SDRAM を読み書きする — 初期化・リフレッシュ・CAS レイテンシ](15-tang-nano/03-sdram-20k.md) | 中級 | BB | FPGA |
+| 15-4 | [フレームバッファ — 160 × 120 の絵をブロック RAM に置いて HDMI に出す](15-tang-nano/04-framebuffer-hdmi.md) | 中級 | BB | FPGA |
+| 15-5 | [40 ピンの RGB 液晶に出す — 480 × 272 を 9 MHz のドットクロックで](15-tang-nano/05-rgb-lcd.md) | 中級 | BB | FPGA |
+| 15-6 | [SPI フラッシュからデータを読む — 書き込みに使うフラッシュを回路から読む](15-tang-nano/06-spi-flash-read.md) | 中級 | BB | FPGA |
+| 15-7 | [TF カードを SPI モードで読む — 初期化と 1 ブロック 512 バイト](15-tang-nano/07-tf-card-spi.md) | 中級 | BB | FPGA |
+| 15-8 | [規模の差を数で見る — 同じ設計を 9K と 20K に合成して比べる](15-tang-nano/08-size-9k-vs-20k.md) | 中級 | BB | FPGA |
+| 15-9 | [20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える](15-tang-nano/09-ms5351-clock.md) | 中級 | BB | FPGA |
 | 15-10 | [20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る](15-tang-nano/10-i2s-audio.md) | 中級 | BB | FPGA |
 | 15-11 | RISC-V を 20K に載せ、SDRAM を主記憶にする | 発展 | — | FPGA |
 
