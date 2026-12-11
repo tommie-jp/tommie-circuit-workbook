@@ -36,7 +36,7 @@ HDMI・SDRAM・RGB LED・TF カード・スピーカーはこの題で見ない 
 USB-C のケーブルで PC につなぐ。ピンヘッダの付いていない品は、ブレッドボードに挿す前でもこの確かめはできる。
 
 - Sipeed の開封のページによると、出荷時の回路は LiteX (FPGA の中に作った小さなコンピュータ。下の「LiteX とは」) で、**電源を入れると LED が流れる**
-- 同じページによると、PC にシリアルポートが現れ、115 200 bps で開くと LiteX の端末が出る。`leds 62` と打つと LED が 1 個だけ点く
+- 同じページによると、PC にシリアルポートが現れ、115 200 bps で開くと LiteX の端末が出る。`leds 62` と打つと LED が 1 個だけ点く。端末が出るところまでは手元でも確かめた (下の「例: VS Code の Serial Monitor で…」)
 - LED が流れなければ、ケーブル (充電専用でないか) と USB の口を替える。フラッシュを書き換えた品は流れないので、手順 2 へ進む
 
 ### LiteX とは
@@ -140,6 +140,167 @@ usb-SIPEED_USB_Debugger_2025030317-if01-port0 -> ../../ttyUSB1
 - `ttyUSB` の番号は、ほかの USB シリアルの機器を先につないでいたり、挿し直したりすると変わる。決まった名前で開くなら `/dev/serial/by-id/usb-SIPEED_USB_Debugger_…-if01-port0` を使う
 - `/dev/serial/by-id/` が無く `ttyUSB` も出ないときは、`attach` がまだ (上の 3)。`lsusb` に出るのに `ttyUSB` が出ないときは、`dmesg | tail` で `FTDI USB Serial Device converter now attached to ttyUSB…` の行を探す
 - ポートの持ち主は `root:plugdev` (読み書きは組まで)。ユーザーが `plugdev` か `dialout` の組に入っていれば (`id` で見る)、`sudo` なしで開ける
+
+### 例: VS Code の Serial Monitor で出荷時の LiteX の端末を開く
+
+手順 1 の LiteX の端末は、VS Code の拡張 [Serial Monitor](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-serial-monitor) (Microsoft) でも開ける。
+WSL2 につないだ VS Code に入れると、下のパネルに「Serial Monitor」のタブが出る。そこで次のように選んで「Start Monitoring」を押す。
+
+| 欄 | 選ぶ値 |
+| --- | --- |
+| Monitor Mode | Serial |
+| View Mode | Text |
+| Port | `/dev/ttyUSB1 - SIPEED` (`ttyUSB0` は JTAG の口なので選ばない) |
+| Baud rate | 115200 |
+| Line ending | CRLF |
+
+開いて Enter を押すと `litex>` の札が出る。下の欄に `help` と打って送ると、BIOS のコマンドの一覧が返る。
+手元の PC (出荷時のままの 20K) では次のとおりだった (2026-12-12)。
+
+```text
+---- Opened the serial port /dev/ttyUSB1 ----
+---- Sent utf8 encoded message: "help\r\n" ----
+help
+
+LiteX BIOS, available commands:
+
+leds                     - Set Leds value
+buttons                  - Get Buttons value
+flush_l2_cache           - Flush L2 cache
+flush_cpu_dcache         - Flush CPU data cache
+crc                      - Compute CRC32 of a part of the address space
+ident                    - Identifier of the system
+help                     - Print this help
+
+serialboot               - Boot from Serial (SFL)
+reboot                   - Reboot
+boot                     - Boot from Memory
+
+mem_cmp                  - Compare memory content
+mem_speed                - Test memory speed
+mem_test                 - Test memory access
+mem_copy                 - Copy address space
+mem_write                - Write address space
+mem_read                 - Read address space
+mem_list                 - List available memory regions
+
+sdram_mr_write           - Write SDRAM Mode Register
+sdram_test               - Test SDRAM
+sdram_init               - Initialize SDRAM (Init + Calibration)
+
+
+litex>
+litex>
+```
+
+- 一覧に `leds` と `buttons` があるので、手順 1 の `leds 62` (LED を 1 個だけ点ける) はこの端末から打てる。`buttons` はボタン 2 個の状態を読む
+- `sdram_` の 3 つは、20K の FPGA の包みの中にある SDRAM を扱うコマンド
+- 一覧が出れば、PC → USB シリアル (`ttyUSB1`) → FPGA の中の LiteX → PC の一巡りが通っている。8-26 のエコーも同じ口を使う
+- 字が何も返らないときは、Port が `ttyUSB0` になっていないか、Baud rate が 115200 かを見る。フラッシュを書き換えた品は LiteX が入っていないので何も返らない
+
+### LiteX の端末でボードを試す — `mem_list`・`mem_test`・`mem_speed`
+
+出荷時の LiteX の BIOS は、メモリを書いて読み返す試験と、速さを測るコマンドを持っている。
+自分の回路を書き込む前に、FPGA・その包みの中の SDRAM・USB シリアルがそろって動くことをここで確かめておける。
+下の出力はどれも、出荷時のままの 20K で打った物 (2026-12-12)。
+
+#### 1. 何が載っているかを見る
+
+```text
+litex> ident
+Ident: LiteX SoC on Tang Nano 20K 2023-03-13 17:09:34
+litex> mem_list
+Available memory regions:
+ROM       0x00000000 0x20000
+SRAM      0x10000000 0x2000
+MAIN_RAM  0x40000000 0x800000
+CSR       0xf0000000 0x10000
+```
+
+| 領域 | 番地 | 大きさ | 中身 |
+| --- | --- | --- | --- |
+| ROM | `0x00000000` | 128 KiB | BIOS のプログラム |
+| SRAM | `0x10000000` | 8 KiB | FPGA の中のブロック RAM。BIOS が変数とスタックに使う |
+| MAIN_RAM | `0x40000000` | 8 MiB | 包みの中の SDRAM (64 Mbit) |
+| CSR | `0xf0000000` | 64 KiB | LED・UART・タイマーなどのレジスタ |
+
+- `ident` の日付は、この LiteX の回路を作った日。ボードの出荷の時期で違うかもしれない
+- **試験は MAIN_RAM (`0x40000000`) で行う。** SRAM を `mem_test` で書くと、BIOS の変数とスタックを壊して端末が止まる (LiteX のソースの注)。止まったら USB を挿し直す
+
+#### 2. 書いて読み返す — `mem_test` と `sdram_test`
+
+使い方は、引数を付けずに打つと出る。
+
+```text
+litex> mem_test
+mem_test <addr> [<maxsize>]
+```
+
+`<addr>` から `<maxsize>` バイトに疑似乱数の列を書き、読み返して比べる。大きさは省かずに書く (省いたときの大きさは LiteX の版で違う)。
+
+```text
+litex> mem_test 0x40000000 0x100000
+Memtest at 0x40000000 (1.0MiB)...
+  Write: 0x40000000-0x40100000 1.0MiB
+   Read: 0x40000000-0x40100000 1.0MiB
+Memtest OK
+```
+
+- `Write:` と `Read:` の行は、進むにつれて同じ行に書き直される (128 KiB ごと)。上は終わったときの字
+- 最後が `Memtest OK` ならよい。データ線・番地線・中身のどれかが合わないと、`memtest_data error @ …` のような行と誤りの数 (`bus errors`・`addr errors`・`data errors`) が出て、最後が `Memtest KO` になる
+- `sdram_test` は MAIN_RAM の頭から、大きさの 1/32 (8 MiB なら 256 KiB) を同じように試す近道。`sdram_test 0x800000` で全部を試せる (全部は打っていない)
+
+```text
+litex> sdram_test
+Memtest at 0x40000000 (256.0KiB)...
+  Write: 0x40000000-0x40040000 256.0KiB
+   Read: 0x40000000-0x40040000 256.0KiB
+Memtest OK
+```
+
+#### 3. 速さを測る — `mem_speed`
+
+```text
+litex> mem_speed
+mem_speed <addr> <size> [<readonly>] [<random>]
+```
+
+`<readonly>` を `1` にすると読むだけ、`<random>` を `1` にすると順番でなくばらばらの番地を読み書きする。
+
+| 打ったコマンド | 何を測るか | 書く | 読む |
+| --- | --- | --- | --- |
+| `mem_speed 0x40000000 0x100000` | SDRAM を 1 MiB、順番に | 12.9 MiB/s | 16.1 MiB/s |
+| `mem_speed 0x40000000 0x100000 1` | 同じ所を読むだけ | — | 16.1 MiB/s |
+| `mem_speed 0x40000000 0x100000 0 1` | 同じ所をばらばらの番地で | 12.9 MiB/s | 67.3 KiB/s |
+| `mem_speed 0x10000000 0x1000 1` | SRAM を 4 KiB、読むだけ | — | 20.8 MiB/s |
+
+```text
+litex> mem_speed 0x40000000 0x100000
+Memspeed at 0x40000000 (Sequential, 1.0MiB)...
+  Write speed: 12.9MiB/s
+   Read speed: 16.1MiB/s
+```
+
+- 速さは BIOS の CPU (1 語ずつ読み書きする小さな RISC-V) が回す繰り返しの速さで、SDRAM そのものの限界ではない。自分の回路で SDRAM を使うときの目安にはならない
+- ばらばらの番地で読むと 1/250 ほどに落ちる。順番に読むときと違って、読むたびに別の所を開き直す手間がかかるためと見られる (中身までは確かめていない)
+- SRAM は読むだけなら試してよい (`1` を付けて読むだけにする)
+
+#### 4. 1 語ずつ書いて読む — `mem_write`・`mem_read`・`mem_cmp`
+
+```text
+litex> mem_write 0x40000000 0x12345678 4
+litex> mem_read 0x40000000 32
+Memory dump:
+0x40000000  78 56 34 12 78 56 34 12 78 56 34 12 78 56 34 12  xV4.xV4.xV4.xV4.
+0x40000010  ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff  ................
+litex> mem_cmp 0x40000000 0x40000004 3
+mem_cmp finished, same content.
+```
+
+- `mem_write <番地> <値> [個数] [大きさ]` は、32 ビットの値を個数だけ並べて書く。`mem_read <番地> [バイト数]` は 16 バイトずつ並べて見せる
+- `78 56 34 12` と逆に並ぶのは、RISC-V が小さい桁を先の番地に置く (リトルエンディアン) から
+- `mem_cmp <番地1> <番地2> <語数>` は 2 か所を比べる。同じ値を 4 語書いたので、1 語ずらして比べても同じになる
+- `buttons` は何も押さずに `Buttons value: 0x3` だった。押したときの値は見ていない
 
 ## 3. 自己テストを書き込む
 
