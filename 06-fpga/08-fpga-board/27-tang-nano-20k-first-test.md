@@ -248,13 +248,24 @@ Memtest OK
 
 - `Write:` と `Read:` の行は、進むにつれて同じ行に書き直される (128 KiB ごと)。上は終わったときの字
 - 最後が `Memtest OK` ならよい。データ線・番地線・中身のどれかが合わないと、`memtest_data error @ …` のような行と誤りの数 (`bus errors`・`addr errors`・`data errors`) が出て、最後が `Memtest KO` になる
-- `sdram_test` は MAIN_RAM の頭から、大きさの 1/32 (8 MiB なら 256 KiB) を同じように試す近道。`sdram_test 0x800000` で全部を試せる (全部は打っていない)
+- `sdram_test` は MAIN_RAM の頭から、大きさの 1/32 (8 MiB なら 256 KiB) を同じように試す近道
 
 ```text
 litex> sdram_test
 Memtest at 0x40000000 (256.0KiB)...
   Write: 0x40000000-0x40040000 256.0KiB
    Read: 0x40000000-0x40040000 256.0KiB
+Memtest OK
+```
+
+- **出荷時の BIOS の `sdram_test` は大きさを受け付けない。** 今の LiteX は `sdram_test [size]` で大きさを選べるが、`sdram_test 0x800000` と打っても `Memtest at 0x40000000 (256.0KiB)...` と出て、256 KiB しか試さなかった (エラーも出ない)
+- SDRAM の 8 MiB を全部試すときは `mem_test` に大きさを書く。手元では 9 秒ほどで終わった (BIOS の札が戻るまで)
+
+```text
+litex> mem_test 0x40000000 0x800000
+Memtest at 0x40000000 (8.0MiB)...
+  Write: 0x40000000-0x40800000 8.0MiB
+   Read: 0x40000000-0x40800000 8.0MiB
 Memtest OK
 ```
 
