@@ -191,7 +191,7 @@ ALIGN = 1: 1 画面 (420000 クロック) の中の de 307200 クロック、hsy
 
 ## 合成・配置配線
 
-yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` で通した (書き込みは未実行)。制約ファイルは 8-19 と同じ (`sim/04-framebuffer.cst`)。
+yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3) で通した (書き込みは未実行)。制約ファイルは 8-19 と同じ (`sim/04-framebuffer.cst`)。
 `$readmemh` はファイルを今いる場所から探すので、`04-framebuffer-image.hex` のある場所で打つ。
 
 ```bash
@@ -295,7 +295,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint)・Icarus Verilog 12.0・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で走らせた。
+Verilator 5.042 (lint)・Icarus Verilog 12.0・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
 置き場は `sim/04-framebuffer-ram.v` (`fb_ram`)・`sim/04-framebuffer-core.v` (`fb_core` と `fb_pen`)・`sim/04-framebuffer-top.v`・`sim/04-framebuffer.cst`・
 `sim/04-framebuffer-tb.v`・`sim/04-framebuffer-image.py`・`sim/04-framebuffer-image.hex`・`sim/04-framebuffer-compare.py`。走査と符号器は 8-19 の `sim/19-hdmi-timing.v`・`sim/19-hdmi-tmds.v`。
 

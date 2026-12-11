@@ -370,7 +370,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula)。
+Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula 0.35.dev3)。
 置き場は `sim/02-psram-9k-ctrl.v`・`-test.v`・`-top.v`・`.cst`、モデル `-model.v`、試験台 `-tb.v` (送信は 7-1 の `sim/01-uart-tx.v`、場所を調べるのは 15-3 の `sim/03-sdram-20k-sipcheck.py`)。
 
 モデルは命令と番地を両方の変わり目で読み、設定レジスタ 0・書き込み (RWDS のマスクつき)・読み出しを真似る。待ち (150 µs)・CS# の時間 (4 µs)・データの前後の時間 (0.6 ns)・CK# が CK の逆かを調べて、破った数を数える。

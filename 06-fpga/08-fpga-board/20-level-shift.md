@@ -360,7 +360,7 @@ measure: [vmax, vmin, freq]
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Icarus Verilog・LTspice・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (OSS CAD Suite) で、`sim/20-level-shift.v` `sim/20-level-shift-tb.v`
+Verilator 5.042・Icarus Verilog 12.0・LTspice・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3。3 つとも OSS CAD Suite 2026-10-14) で、`sim/20-level-shift.v` `sim/20-level-shift-tb.v`
 `sim/20-level-shift.cst` `sim/20-level-shift.cir` を走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

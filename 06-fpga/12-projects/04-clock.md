@@ -849,7 +849,7 @@ yosys -p "read_verilog top.v clock.v tick.v button.v digit.v seg7dec.v; synth_go
 | 入出力のバッファ (IBUF・OBUF) | 4 + 13 |
 
 GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個 (Sipeed の Tang Nano 9K のページ) なので、どちらも 1〜2 % に収まる。
-書き込むには、配置配線 (nextpnr か Gowin の IDE) を通して `.fs` を作り、`openFPGALoader` で書く (8-4)。この題では nextpnr と gowin_pack で `.fs` を作るところまで確かめた (Yosys 0.70+16 では LUT 113・ALU 90 と数えた。書き込みは未実行)。
+書き込むには、配置配線 (nextpnr か Gowin の IDE) を通して `.fs` を作り、`openFPGALoader` で書く (8-4)。この題では nextpnr-himbaechel 0.11.1-63 と gowin_pack (Apicula 0.35.dev3) で `.fs` を作るところまで確かめた (Yosys 0.70+16 では LUT 113・ALU 90 と数えた。書き込みは未実行)。
 
 ## 計器の設定
 

@@ -384,7 +384,7 @@ trigger: LRCLK falling at 0s
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、
 `sim/10-i2s-audio-top.v`・`sim/10-i2s-audio-i2s.v`・`sim/10-i2s-audio.cst`・`sim/10-i2s-audio-tb.v` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

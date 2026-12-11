@@ -392,7 +392,7 @@ ip neigh show 192.168.1.251
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で走らせた。
+Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
 置き場は `sim/05-arp-ping-eth-reply.v` `sim/05-arp-ping.v` `sim/05-arp-ping-tb.v` `sim/05-arp-ping-frames.py` `sim/05-arp-ping.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

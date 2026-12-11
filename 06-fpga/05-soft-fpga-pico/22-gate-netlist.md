@@ -321,7 +321,7 @@ trigger: A falling at 0s
 
 ## シミュレーションでの確かめ
 
-同じ全加算器を Icarus Verilog のゲート (`xor #1`・`and #1`・`or #1`、1 時刻の遅れ) で書き、同じ入力の並びを 10 時刻ごとに入れた (`sim/22-gate-netlist-tb.v`、iverilog と vvp)。
+同じ全加算器を Icarus Verilog のゲート (`xor #1`・`and #1`・`or #1`、1 時刻の遅れ) で書き、同じ入力の並びを 10 時刻ごとに入れた (`sim/22-gate-netlist-tb.v`、Icarus Verilog 12.0 の iverilog と vvp。14.0 でも同じ出力)。
 C の表の方式の出力と、`sim/22-gate-netlist-cmp.py` で突き合わせた。
 
 | 項目 | C の表の方式 | Verilog の `#1` のゲート | 判定 |

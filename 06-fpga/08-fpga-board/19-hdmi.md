@@ -188,7 +188,7 @@ trigger: de rising at 0s
 
 ## 合成・配置配線
 
-yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` で通した (書き込みは未実行)。8-16 と同じく新しい yosys を使う。
+yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3) で通した (書き込みは未実行)。8-16 と同じく新しい yosys を使う。
 
 | 見る所 | 値 |
 | --- | --- |
@@ -334,7 +334,7 @@ IO_LOC "tmds_d_n[0]" 36;
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/19-hdmi-timing.v` `sim/19-hdmi-tmds.v` `sim/19-hdmi-video.v`
+Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/19-hdmi-timing.v` `sim/19-hdmi-tmds.v` `sim/19-hdmi-video.v`
 `sim/19-hdmi-top.v` `sim/19-hdmi-tb.v` `sim/19-hdmi.cst` を走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

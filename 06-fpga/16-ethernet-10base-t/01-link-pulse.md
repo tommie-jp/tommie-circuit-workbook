@@ -438,7 +438,7 @@ measure: [vmax, vmin]
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack・`gowin_pll` (OSS CAD Suite) で、本文のファイルを走らせた。
+Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3)・`gowin_pll` (OSS CAD Suite) で、本文のファイルを走らせた。
 置き場は `sim/01-link-pulse-nlp.v` `sim/01-link-pulse.v` `sim/01-link-pulse-pll60.v` `sim/01-link-pulse-tb.v` `sim/01-link-pulse.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

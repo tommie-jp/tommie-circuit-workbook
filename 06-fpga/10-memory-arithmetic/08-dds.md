@@ -461,7 +461,7 @@ notes:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/08-dds.v` (`dds16`)・`sim/08-dds-tb.v` (`tb_dds`)・`sim/08-dds.cst` を走らせた。
+Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/08-dds.v` (`dds16`)・`sim/08-dds-tb.v` (`tb_dds`)・`sim/08-dds.cst` を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |

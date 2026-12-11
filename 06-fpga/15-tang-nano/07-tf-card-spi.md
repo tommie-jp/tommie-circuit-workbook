@@ -342,7 +342,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack。
+Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula 0.35.dev3)。
 置き場は `sim/07-tf-card-spi.v`・`sim/07-tf-card-spi-top.v`・`sim/07-tf-card-spi.cst` と、試験の `sim/07-tf-card-spi-model.v`・`sim/07-tf-card-spi-tb.v`。
 `spi_byte` は 15-6 の原本 (`sim/06-spi-flash-read-spi-byte.v`)、`uart_tx` は 7-1 の原本。
 

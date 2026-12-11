@@ -88,7 +88,7 @@ vvp -n io.out
 
 ## 合成と配置配線
 
-OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 (`--freq 27`)・gowin_pack で通した (書き込みは未実行)。
+OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 (`--freq 27`)・gowin_pack (Apicula 0.35.dev3) で通した (書き込みは未実行)。
 LUT4 69・ALU 24・DFF 40・IOB 11。`Max frequency` は 168.95 MHz (PASS at 27.00 MHz)。
 **この数は FPGA の中の経路だけ**で、ピンから 74HC595 までの遅れは入っていない。
 

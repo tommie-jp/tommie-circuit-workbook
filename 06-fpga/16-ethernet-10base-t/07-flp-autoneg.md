@@ -365,7 +365,7 @@ ethtool <LAN の口の名前>
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で走らせた。
+Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
 置き場は `sim/07-flp-autoneg-flp-an.v` `sim/07-flp-autoneg.v` `sim/07-flp-autoneg-tb.v` `sim/07-flp-autoneg-check.py` `sim/07-flp-autoneg.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

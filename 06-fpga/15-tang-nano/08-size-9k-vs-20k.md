@@ -237,7 +237,7 @@ nextpnr の `Device utilisation` の数 (種なしの回)。( ) の中は器に�
 
 ## シミュレーションでの確かめ
 
-`sim/08-size-run.sh` を OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で走らせた。
+`sim/08-size-run.sh` を OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
 置き場は `sim/08-size-run.sh` (台本)・`sim/08-size-wrap20k.v` (3 つの包み)・`sim/08-size-echo-20k.cst`・`sim/08-size-hdmi-20k.cst`・`sim/08-size-rv-20k.cst`。
 設計の原本は元の題の `sim/` の物をそのまま読む (blink の 20K は 8-25 の `sim/25-tang-nano-20k-port-top.v` と `.cst`)。
 回路の動きの試験は元の題 (8-4・8-25・8-26・8-19・11-17) にあり、この題では足していない。

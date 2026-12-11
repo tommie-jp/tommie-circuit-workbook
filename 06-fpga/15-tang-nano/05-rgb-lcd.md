@@ -206,7 +206,7 @@ trigger: lcd_de rising at 0s
 
 ## 合成・配置配線
 
-yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` で通した (書き込みは未実行)。制約ファイルは `sim/05-rgb-lcd.cst`。
+yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3) で通した (書き込みは未実行)。制約ファイルは `sim/05-rgb-lcd.cst`。
 
 ```bash
 # WSL2 の bash
@@ -304,7 +304,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint)・Icarus Verilog 12.0・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で走らせた。
+Verilator 5.042 (lint)・Icarus Verilog 12.0・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
 置き場は `sim/05-rgb-lcd-timing.v` (`lcd_timing`)・`sim/05-rgb-lcd-top.v` (`top_lcd` と `lcd_pattern`)・`sim/05-rgb-lcd.cst`・`sim/05-rgb-lcd-tb.v`・`sim/05-rgb-lcd-compare.py`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

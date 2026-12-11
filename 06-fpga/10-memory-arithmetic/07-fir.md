@@ -659,7 +659,7 @@ notes:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/07-fir.v` (`fir5`)・`sim/07-fir-tb.v` (`tb_fir`)・`sim/07-fir-top.v` (`fir_top`)・`sim/07-fir-top.cst`・`sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) を走らせた。
+Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/07-fir.v` (`fir5`)・`sim/07-fir-tb.v` (`tb_fir`)・`sim/07-fir-top.v` (`fir_top`)・`sim/07-fir-top.cst`・`sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) を走らせた。
 `fir5` に `ce` を足した後に、前半の項目を全部走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

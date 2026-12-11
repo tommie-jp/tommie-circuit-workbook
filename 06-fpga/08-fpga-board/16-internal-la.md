@@ -338,7 +338,7 @@ IO_LOC "led_n[1]" 16;
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-internal-la.cst` と、
+Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-internal-la.cst` と、
 8-13 の `sim/13-divide-for-breadboard-clkdiv.v`、12-6 の `sim/06-la.v` `sim/06-la-capture.v` `sim/06-la-uart-tx.v` `sim/06-la-uart-rx.v` を走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

@@ -444,7 +444,7 @@ markers: [1kHz, 3kHz, 5kHz, 8.29kHz]
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Python 3 (NumPy)・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+Verilator 5.042・Python 3 (NumPy)・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、
 `sim/09-delta-sigma.v` (`dsdac`)・`sim/09-delta-sigma-tb.v` (`tb_ds`)・`sim/09-delta-sigma-sine.hex`・`sim/09-delta-sigma.cst`・`sim/09-delta-sigma-fft.py` を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

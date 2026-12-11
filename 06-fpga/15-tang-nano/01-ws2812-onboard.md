@@ -278,7 +278,7 @@ S1 を押している間、`ws2812_tx` は何も送らない。WS2812 は最後�
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、
 `sim/01-ws2812-onboard-top.v`・`sim/01-ws2812-onboard.cst`・`sim/01-ws2812-onboard-tb.v` と 7-12 の `sim/12-ws2812.v` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

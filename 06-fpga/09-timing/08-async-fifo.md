@@ -163,7 +163,7 @@ cursors: [300ns, 380ns]
 ## 合成と配置配線
 
 最上位 `top_afifo` (`sim/08-async-fifo-top.v`) は、27 MHz で 0, 1, 2, … を書き、9-7 と同じ PLL の 10.125 MHz で読んで、
-順番が違えば `err` (38 番ピン) を 1 にする。OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で通した
+順番が違えば `err` (38 番ピン) を 1 にする。OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した
 (`--freq 27`、制約は `sim/08-async-fifo.cst`)。
 
 ```text

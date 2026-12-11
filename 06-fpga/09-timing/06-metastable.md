@@ -133,7 +133,7 @@ FFa は上下を返して描いた (CLK のピンが上)。CLK の線は左で I
 
 ## 合成と配置配線
 
-8-4 の 3 手を、OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で通した (書き込みは未実行)。
+8-4 の 3 手を、OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した (書き込みは未実行)。
 
 ```bash
 # WSL2 の bash

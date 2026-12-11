@@ -376,7 +376,7 @@ ID の 3 バイト目が 0x16 でなければ、容量が 32 Mbit でない石�
 
 ## シミュレーションでの確かめ
 
-Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack。
+Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula 0.35.dev3)。
 置き場は `sim/06-spi-flash-read-spi-byte.v`・`sim/06-spi-flash-read.v`・`sim/06-spi-flash-read-top.v`・`sim/06-spi-flash-read.cst` と、
 試験の `sim/06-spi-flash-read-model.v` (0xAB で起き、0x9F と 0x03 に答える自作のフラッシュのモデル)・`sim/06-spi-flash-read-tb.v` (UART を PC の代わりに受けて期待の 19 バイトと比べる)。
 `uart_tx` は 7-1 の原本 (`06-fpga/07-serial/sim/01-uart-tx.v`)。

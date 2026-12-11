@@ -157,7 +157,7 @@ cursors: [1080ns, 1150ns]
 
 ## 合成と配置配線
 
-OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で通した (`--freq 27`、制約は `sim/11-reset-sync.cst`)。
+OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した (`--freq 27`、制約は `sim/11-reset-sync.cst`)。
 
 - 合成すると、リセット付きの FF は Gowin の `DFFC` (0 に消す)・`DFFCE`・`DFFPE` (1 にする。リングの `q[0]`) になった
 - 配置配線の後は LUT4 42・ALU 26・DFF 30。`Max frequency` は 168.83 MHz (PASS at 27.00 MHz)。`gowin_pack` でビットストリームができた (書き込みは未実行)

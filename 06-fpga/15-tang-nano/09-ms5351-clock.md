@@ -357,7 +357,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、
 `sim/09-ms5351-clock-top.v`・`-fcount.v`・`-dec.v`・`.cst`・`-tb.v` と 7-1 の `sim/01-uart-tx.v` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

@@ -188,7 +188,7 @@ cursors: [620ns, 1020ns]
 
 最上位 `top_cdc1` (`sim/07-cdc-bit-top.v`) は、27 MHz で 10 クロックごとのパルスを作り、PLL (`sim/07-cdc-bit-pll10.v`、
 `gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 10` の出力のまま) の 10.125 MHz で 2 通りに受けて数える。
-OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で通した (`--freq 27`、制約は `sim/07-cdc-bit.cst`)。
+OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した (`--freq 27`、制約は `sim/07-cdc-bit.cst`)。
 
 ```text
 (配置の直後の見積り)

@@ -363,7 +363,7 @@ nc -ul 1234
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で走らせた。
+Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
 置き場は `sim/02-tx-frame-eth-tx.v` `sim/02-tx-frame.v` `sim/02-tx-frame-tb.v` `sim/02-tx-frame-frame.py` `sim/02-tx-frame-frame.hex` `sim/02-tx-frame.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

@@ -203,7 +203,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Icarus Verilog 12.0・Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の `top.v` と 2-7 の `blink.v` を走らせた。
+Icarus Verilog 12.0・Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文の `top.v` と 2-7 の `blink.v` を走らせた。
 置き場は `sim/25-tang-nano-20k-port-top.v`・`sim/25-tang-nano-20k-port.cst`・`sim/25-tang-nano-20k-port-tb.v`
 (27 MHz で 3.2 s 回し、1.7 s から 0.3 s の間 `rst` を 1 にする試験)。`blink.v` は `sim/04-blink-flow-blink.v`。
 

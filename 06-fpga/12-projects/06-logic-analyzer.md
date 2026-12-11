@@ -1197,7 +1197,7 @@ trigger: TXD falling at 17.333us
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Icarus Verilog・Python 3.12・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の Verilog と Python を取り出して走らせた。
+Verilator 5.042・Icarus Verilog 12.0・Python 3.12・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の Verilog と Python を取り出して走らせた。
 置き場は `sim/06-la-capture.v` (`capture.v`)・`sim/06-la.v` (`la.v`)・`sim/06-la-top.v` (`top.v`)・`sim/06-la-tb.v` (`tb_la.v`)・`sim/06-la.cst` (`la.cst`)・
 `sim/06-la.py` (`la.py`)・`sim/06-la-test.py` (`test_la.py`)。7-1 の `uart_tx.v` と 7-2 の `uart_rx.v` の写しを `sim/06-la-uart-tx.v`・`sim/06-la-uart-rx.v` に置いた (中身は元と同じ)。
 `test_la.py` は、隣に `la.py` が無ければ `06-la.py` を読むので、`sim/` の名前のままでも回る。

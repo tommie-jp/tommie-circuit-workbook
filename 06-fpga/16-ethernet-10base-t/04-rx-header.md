@@ -279,7 +279,7 @@ ping -c 3 192.168.1.250
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で走らせた。
+Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
 置き場は `sim/04-rx-header-eth-hdr.v` `sim/04-rx-header.v` `sim/04-rx-header-tb.v` `sim/04-rx-header.cst` (送受信は 16-2・16-3、UART は `07-serial/sim/01-uart-tx.v`)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

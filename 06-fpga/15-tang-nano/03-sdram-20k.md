@@ -452,7 +452,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula)。
+Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula 0.35.dev3)。
 置き場は `sim/03-sdram-20k-ctrl.v`・`-test.v`・`-top.v`・`.cst`、モデル `-model.v`、試験台 `-tb.v`、場所を調べる `-sipcheck.py` (送信は 7-1 の `sim/01-uart-tx.v`)。
 
 モデルは命令を読んで配列を読み書きし、初期化の順 (200 µs の待ち・PRECHARGE・REFRESH 8 回・MODE) と、上の表の待ち時間・リフレッシュの間隔を自分で調べて、破った数を数える。
