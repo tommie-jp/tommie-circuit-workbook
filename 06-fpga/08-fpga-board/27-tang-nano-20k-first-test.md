@@ -1,0 +1,266 @@
+---
+book: fpga
+chapter: 8
+id: 8-27
+title: Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる
+tier: 100
+source: 自作
+board: BB
+device: FPGA
+---
+
+# 8-27 Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる
+
+> [!WARNING]
+> **この題は実機で組んでいない。** Verilog は Verilator の lint を通し、PC のシミュレーションで LED の順とボタンを確かめ、
+> 合成・配置配線・ビットストリーム作りまで手元の PC で通した。USB の接続・書き込み・LED・電池での動作は確かめていない。
+> 「見るべき値」は計算値と資料の値で、測った値ではない。
+
+Tang Nano 20K を買ったら、自分の回路を載せる前に**ボードが壊れていないか**を確かめる。
+動かない原因を、後で「自分の Verilog」と「ボード」に分けられるようにするためである。確かめは軽いものから 4 つ、順に進める。
+
+1. **USB をつなぐだけ** — 出荷時に入っている回路で LED が流れるか
+2. **PC から見つける** — 書き込み器 (BL616) の先に FPGA が見えるか
+3. **自己テストを書き込む** — 発振器・LED 6 個・ボタン 2 個・ヘッダのピンを 1 つずつ見る
+4. **USB を抜く** — ヘッダの `5V` に入れた電池でボードが動くか
+
+道具の入れ方は 8-3、合成から書き込みまでの 4 手の意味は 8-4、20K 向けの打ち方は 8-25 にある。
+HDMI・SDRAM・RGB LED・TF カード・スピーカーはこの題で見ない (第 15 章の各題が確かめになる)。
+オシロの図は入れない (見るのは 0 か 1 かと順序なので、Logic の図にする)。
+
+## 1. USB をつないで出荷時の動きを見る
+
+USB-C のケーブルで PC につなぐ。ピンヘッダの付いていない品は、ブレッドボードに挿す前でもこの確かめはできる。
+
+- Sipeed の開封のページによると、出荷時のフラッシュには LiteX (FPGA の中に作った小さなコンピュータ) が入っていて、**電源を入れると LED が流れる**
+- 同じページによると、PC にシリアルポートが現れ、115 200 bps で開くと LiteX の端末が出る。`leds 62` と打つと LED が 1 個だけ点く
+- LED が流れなければ、ケーブル (充電専用でないか) と USB の口を替える。前の持ち主がフラッシュを書き換えた品は流れないので、手順 2 へ進む
+
+## 2. PC から FPGA を見つける
+
+```bash
+lsusb | grep 0403:6010
+openFPGALoader -b tangnano20k --detect
+```
+
+- openFPGALoader は 20K の書き込み器を `ft2232` (USB の番号 `0403:6010`) として扱う (`--list-boards` と `--list-cables` の表)。1 行目でその番号が出れば、PC は書き込み器を見ている
+- `--detect` は書き込み器を通して FPGA の型番 (IDCODE) を読む。20K の FPGA は `0x0000081b` で、`GW2A(R)-18(C)` の名前が出れば FPGA まで届いている (`--list-fpga` の表。出る行の形は未確認)
+- 見つからないときは、udev の規則と、WSL2 なら usbipd の設定を疑う (8-3)。それでも駄目なら、Sipeed のページにある書き込み器のファームウェアの更新を試す
+
+## 3. 自己テストを書き込む
+
+LED 6 個を 0.5 秒ごとに 1 個ずつ順に点ける。ボタン S1 を押している間は 6 個とも点き、S2 を押している間は 6 個とも消える。
+
+```verilog
+// Tang Nano 20K が届いたときの自己テスト。ボードの LED 6 個を 0.5 秒ごとに 1 個ずつ順に点け、ボタン 2 個で全点灯・全消灯にする
+module top #(
+    parameter STEP = 13_500_000        // 1 個を点けておくクロック数 (27 MHz で 0.5 s。6 個で 1 周 3 s)
+) (
+    input        clk,                  // 4 番ピン。ボードの 27 MHz
+    input        s1,                   // 88 番ピン。ボタン S1 (押すと 1)。押している間は 6 個とも点く
+    input        s2,                   // 87 番ピン。ボタン S2 (押すと 1)。押している間は 6 個とも消える
+    output [5:0] led_n                 // 15〜20 番ピン。ボードの LED (0 で点く)
+);
+    localparam integer W = $clog2(STEP);
+    reg [W-1:0] cnt;
+    reg [2:0]   pos;                   // 0〜5。今どの LED を点けるか
+
+    initial begin                      // リセットは置かない。書き込んだ直後の値をここで決める
+        cnt = {W{1'b0}};
+        pos = 3'd0;
+    end
+
+    always @(posedge clk)
+        if (cnt == STEP[W-1:0] - 1'b1) begin
+            cnt <= {W{1'b0}};
+            pos <= (pos >= 3'd5) ? 3'd0 : pos + 3'd1;   // 6・7 から始まっても 0 に戻る
+        end else
+            cnt <= cnt + 1'b1;
+
+    wire [5:0] walk = 6'b000001 << pos;                  // 1 個だけ 1
+    wire [5:0] led  = s1 ? 6'b111111 : s2 ? 6'b000000 : walk;
+
+    assign led_n = ~led;
+endmodule
+```
+
+- ボタンをリセットに使わないので、**どちらのボタンも押さなくても LED が動く**。ボタンが壊れていても、発振器と LED は確かめられる
+- 1 個が 0.5 s、1 周が 3.000 s。時計で 10 周を計って 30 s なら、27 MHz の発振器が働いている
+
+制約ファイル `top.cst` (番号は Sipeed の例と同じ。ボタンは 8-25 と同じく `PULL_MODE=DOWN`)。
+
+```text
+IO_LOC "clk" 4;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "s1" 88;
+IO_PORT "s1" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "s2" 87;
+IO_PORT "s2" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "led_n[0]" 15;
+IO_PORT "led_n[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[1]" 16;
+IO_PORT "led_n[1]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[2]" 17;
+IO_PORT "led_n[2]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[3]" 18;
+IO_PORT "led_n[3]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[4]" 19;
+IO_PORT "led_n[4]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[5]" 20;
+IO_PORT "led_n[5]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+```
+
+```bash
+yosys -p "read_verilog top.v; synth_gowin -family gw2a -top top -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
+gowin_pack -d GW2A-18C -o top.fs pnr.json
+openFPGALoader -b tangnano20k top.fs
+```
+
+4 行目 (書き込み) は**未実行**。この打ち方は FPGA の中の SRAM に書く (8-12)。**フラッシュは書き換えないので、電源を入れ直すと出荷時の LiteX に戻る。**
+配置配線の結果は LUT4 58 / 20,736・DFF 27・IOB 9、最高の周波数の見積りは 292.57 MHz、`top.fs` は 4,618,782 バイトだった。
+
+## 実体配線図
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 Tang Nano 20K に電池と AD3 の Logic をつなぐ
+board: full
+parts:
+  AD:
+    type: device
+    at: bottom
+    label: Analog Discovery 3
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, GND]
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  D1: schottky c1 c5 1N5819 cap=above
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - AD.DIO0 -- j15 yellow
+  - AD.DIO1 -- j16 green
+  - AD.DIO2 -- j24 blue
+  - AD.DIO3 -- j25 orange
+  - AD.DIO4 -- j26 purple
+  - AD.DIO5 -- j27 brown
+  - AD.GND -- j29 black
+```
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/27-tang-nano-20k-first-test.svg)
+
+- ボードは 10 列から挿す。下の列の左から 6・7 番めが `IO15` `IO16`、15〜18 番めが `IO17` `IO20` `IO19` `IO18` (番号の順ではない)、20 番めが `GND`
+- AD3 の DIO0〜DIO5 を、線が交わらないよう左から順に `IO15` `IO16` `IO17` `IO20` `IO19` `IO18` の列へ、GND を `GND` の列へつなぐ。
+  **DIO3 が `led_n[5]`、DIO5 が `led_n[3]` と入れ替わる**ので、Logic では線に名前を付けて並べ直す。AD3 の DIO は 3.3 V にする (0-4)。
+  **ここで 0 と 1 が読めれば、ヘッダの半田付けも確かめたことになる**
+- 電池の + は 1 列へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側が `c5`) を通して上の + レールへ。
+  ボードの `5V` (10 列) は + レールへ、`GND` (11 列) は − レールへつなぐ
+- D<sub>1</sub> は、USB と電池を同時につないだとき、USB の 5 V が電池へ流れ込むのを止める (01-circuits 11-11 と同じ考え)。
+  `5V` に入るのは電池の 4.5 V から約 0.3 V 下がった約 4.2 V (計算値)。USB をつなぐと、高いほうの USB から電気を取る
+- 電池が無ければ、電池と D<sub>1</sub> を省いて手順 3 まで進める
+
+## 計器の設定
+
+| 項目 | 設定 |
+| --- | --- |
+| Logic | DIO0〜DIO5 を Enable。名前は DIO0〜2 が `led_n0`〜`2`、DIO5・4・3 が `led_n3`・`4`・`5`。DIO は 3.3 V。GND を共通にする (0-4) |
+| 時間軸 | 500 ms/div (窓 5 s)。トリガの前を 500 ms 見せる |
+| 標本化 | 1 kS/s。見る一番速い変化 (0.5 s ごと) よりずっと速い |
+| トリガ | DIO0 の立ち下がり (1 個めの LED が点く瞬間) |
+
+## Logic に見えるはずの画面
+
+```logic
+# ロジックアナライザの画面 (tommie-fence の logic フェンス)
+title: 図2 0 (点灯) が led_n[0] から led_n[5] へ 0.5 s ごとに移り、3 s で 1 周する
+device: ad3
+time: 500ms/div
+start: -500ms
+sample: 1kHz
+signals:
+  led_n0: dio0 edges -500ms=1 0s=0 500ms=1 3000ms=0 3500ms=1
+  led_n1: dio1 edges -500ms=1 500ms=0 1000ms=1 3500ms=0 4000ms=1
+  led_n2: dio2 edges -500ms=1 1000ms=0 1500ms=1 4000ms=0
+  led_n3: dio5 edges -500ms=1 1500ms=0 2000ms=1
+  led_n4: dio4 edges -500ms=1 2000ms=0 2500ms=1
+  led_n5: dio3 edges -500ms=0 0s=1 2500ms=0 3000ms=1
+cursors: [250ms, 3250ms]
+trigger: led_n0 falling at 0s
+```
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/27-tang-nano-20k-first-test.svg)
+
+カーソルは `led_n[0]` の 0 の真ん中に 2 本、1 周あけて置いた。ΔX (Δ はデルタ) が 1 周の 3.000 s になる。
+1 本だけ 0 にならない線があれば、その LED のピンかヘッダの半田付けを疑う。
+
+## 4. USB を抜いて電池で動かす
+
+図1 のまま、USB のケーブルを抜く。
+
+- LED が流れ続ければ、ボードは `5V` のピンから入れた電池で動いている (SRAM の中身は、電気が切れない限り残る)
+- 電池も外して入れ直すと、SRAM が消えて出荷時の LiteX に戻る (手順 1 と同じ流れ方になる)
+- **`5V` のピンからの給電と、約 4.2 V でボードの中の電源が出るかは確かめていない** (第 15 章の題も同じ配線を使うので、ここで最初に確かめる)。
+  USB を抜いて止まるなら、ニッケル水素電池 4 本 (4.8 V) に替えるか、USB-C から給電する
+
+## 見るべき値
+
+計算値と資料の値。実機で確かめていない。
+
+| 手順 | 項目 | 見るべき値 | 実機 (見て書く) |
+| --- | --- | --- | --- |
+| 1 | USB をつないだ直後 | LED が流れる (Sipeed の開封のページ) | |
+| 2 | `lsusb` | `0403:6010` の行が出る | |
+| 2 | `--detect` | `GW2A(R)-18(C)` (IDCODE `0x0000081b`) | |
+| 3 | LED | 1 個ずつ順に点く。1 個 0.500 s、1 周 3.000 s (10 周で 30 s) | |
+| 3 | S1 を押している間 | 6 個とも点く | |
+| 3 | S2 を押している間 | 6 個とも消える | |
+| 3 | Logic | 図2。`led_n0`〜`led_n5` が順に 0.5 s ずつ 0、ΔX = 3.000 s | |
+| 4 | USB を抜く | LED は流れ続ける | |
+| 4 | 電池も入れ直す | 出荷時の流れ方に戻る | |
+
+- ボードの上で LED が並びの順に点くか (15 番から 20 番の順が左から右か) は確かめていない。順が飛んでも、6 個が 1 回ずつ点けばよい
+- 手順 3 だけが通らないときは、ボタンの向きを疑う。S1 が「押すと 0」のボードなら 6 個とも点いたままになる (8-25)
+
+## シミュレーションでの確かめ
+
+Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+`sim/27-tang-nano-20k-first-test-top.v`・`sim/27-tang-nano-20k-first-test.cst`・`sim/27-tang-nano-20k-first-test-tb.v` を通した
+(27 MHz で 4.6 s 回し、3.2 s から S1、3.7 s から S2 を 0.2 s ずつ押す試験)。
+
+| 項目 | 本文の数字 | 実行結果 | 判定 |
+| --- | --- | --- | --- |
+| lint (`-Wall -Wno-DECLFILENAME`) | 警告 0 件 | 0 件 | 合った |
+| LED の順 | `led_n[0]` から `[5]` へ 1 個ずつ | 111110 → 111101 → … → 011111 → 111110 | 合った |
+| 1 個の時間・1 周 | 0.500 s・3.000 s | 0.500013 s ごと・3.000078 s (試験のクロックの半周期を丸めたぶん) | 合った |
+| S1 を押している間 | 6 個とも点く | 3.2〜3.4 s に 000000 | 合った |
+| S2 を押している間 | 6 個とも消える | 3.7〜3.9 s に 111111 | 合った |
+| 合成の部品 | — | ALU 30・DFFR 24・DFFRE 3・LUT 22・MUX2_LUT5 5・IBUF 3・OBUF 6 | — |
+| 配置配線 | LUT4 58・DFF 27・IOB 9・292.57 MHz | 同じ (周波数は配置のたびに動く) | 合った |
+| `gowin_pack` | 4,618,782 バイト | 4,618,782 バイト | 合った |
+| openFPGALoader の表 | `tangnano20k` は `ft2232`、`ft2232` は `0403:6010`、`0x0000081b` は `GW2A(R)-18(C)` | `--list-boards`・`--list-cables`・`--list-fpga` に同じ行 | 合った |
+
+確かめていない事: 手順 1〜4 の実機での動き全部 (出荷時の LED・`lsusb`・`--detect`・書き込み・ボタンの向き・電池での動作)。
+
+## 出典
+
+自作。
+
+- 出荷時の LiteX・電源を入れると LED が流れる・115 200 bps の端末と `leds` のコマンド: Sipeed の [Tang Nano 20K Unbox](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/unbox.html)。
+  LiteX の元は [TangNano-20K-example の litex](https://github.com/sipeed/TangNano-20K-example/tree/main/litex)
+- ボードの仕様 (BL616・LED は 0 で点く・ボタン 2 個): Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+- ピンの番号: [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の
+  [`led/blink_leds/src/blink_leds.cst`](https://github.com/sipeed/TangNano-20K-example/blob/main/led/blink_leds/src/blink_leds.cst) (クロック・LED) と
+  [`hdmi/src/hdmi.cst`](https://github.com/sipeed/TangNano-20K-example/blob/main/hdmi/src/hdmi.cst) (ボタン)
+- 書き込み器の扱いと IDCODE: [openFPGALoader](https://github.com/trabucayre/openFPGALoader) の `--list-boards`・`--list-cables`・`--list-fpga`
+- 20K の打ち方: [Apicula](https://github.com/YosysHQ/apicula) の `examples/Makefile`

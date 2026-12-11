@@ -167,6 +167,7 @@
 - { id: 8-22, tier: 100, board: BB, device: FPGA, title: TD4 を FPGA で動かす — TD4.v を変えずに、分周した 5 Hz をクロックに }
 - { id: 8-23, tier: 100, board: —, device: FPGA, title: 使われないレジスタは合成で消える — TD4 の 17 ビットが 12 個になる理由 }
 - { id: 8-24, tier: 100, board: —, device: FPGA, title: ROM の初期値を $readmemh で入れる — ブロック RAM に入れるか LUT にするか }
+- { id: 8-27, tier: 100, board: BB, device: FPGA, title: Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる }
 - { id: 8-25, tier: 100, board: —, device: FPGA, title: Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える }
 - { id: 8-26, tier: 100, board: BB, device: FPGA, title: ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で }
 - { id: 9-1, tier: 50, board: —, device: SIM, title: セットアップとホールド — クロックの前後で動かしてはいけない時間 }
