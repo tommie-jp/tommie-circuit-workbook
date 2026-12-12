@@ -14,10 +14,10 @@ AD2 と NanoVNA-H4 / V2 は歴史的な機種 (比較のために残す)。一�
 
 - 1 題 1 ファイル: `<NN-冊>/<NN-章>/<NN-題>.md` (冊は 01-circuits / 02-analog-discovery /
   03-nanovna / 04-denken)。冊と章の表は `scripts/books.mjs`。front matter の `book` は番号を除いた名前
-- 頭に front matter (鍵と値の決まりは README の「書き方」と `scripts/entry.mjs`)。
+- 頭に front matter (鍵と値の決まりは CONTRIBUTING.md の「書き方」と `scripts/entry.mjs`)。
   本文の最初の見出しは `# <id> <title>`
 - 本文の順: 説明 → 回路図 → 実体配線図 → 計器の設定 → 見るべき値 → 出典
-- **特に理由がなければ、どの題にも実体配線図・Analog Discovery 3 (基板の外の機器)・オシロの図 (`scope`) を入れる**。入れないときは理由を題に 1 行。理由になることは README の「書き方」の表
+- **特に理由がなければ、どの題にも実体配線図・Analog Discovery 3 (基板の外の機器)・オシロの図 (`scope`) を入れる**。入れないときは理由を題に 1 行。理由になることは CONTRIBUTING.md の「書き方」の表
 - 題を足す手順と、段ごとの周波数の絞り (必須・入門は 3 MHz 以下) は `.claude/skills/workbook-writing/SKILL.md`。
   書くのは Opus が基本で Fable が確認する。原理と計算が主役の章 (RF・I/Q・GHz 帯・Smith チャート・CPU) と手本の無い形の題は最初から Fable で書く (skill の 2 の「書くモデルの分け方」)
 - **英語版は `en/` に置く** (日本語が原本で、英語は訳。04-denken は訳さない)。決めと用語は `en/GLOSSARY.md`、
@@ -28,10 +28,10 @@ AD2 と NanoVNA-H4 / V2 は歴史的な機種 (比較のために残す)。一�
   `npm run toc` が `plan.yaml` と front matter から書く。**手で直さない**
   (印の外の前書きは手で書く)。書いた題は link、まだの題は字だけ
 - 借りた回路は `source` と本文の出典に出所を書く。図と文は写さず描き直す
-- 出典には URL を付ける (名指しの出所は語にリンク、「自作。」の題は `参考:` の 1 行)。実在を確かめた URL だけ。詳しくは README の「書き方」
+- 出典には URL を付ける (名指しの出所は語にリンク、「自作。」の題は `参考:` の 1 行)。実在を確かめた URL だけ。詳しくは CONTRIBUTING.md の「書き方」
 - 扱わないもの: 真空管、商用電源 (AC 100 V) に直に繋ぐ回路
-- 電源は既定で 5 V (両電源は ±5 V)。外すときは部品表に理由を書く。詳しくは README の「書き方」
-- 部品の値は E24 (C と L は E12 を優先)。系列に無い値は E24 の 2 本で作ってよい (部品表に書く)。詳しくは README の「書き方」
+- 電源は既定で 5 V (両電源は ±5 V)。外すときは部品表に理由を書く。詳しくは CONTRIBUTING.md の「書き方」
+- 部品の値は E24 (C と L は E12 を優先)。系列に無い値は E24 の 2 本で作ってよい (部品表に書く)。詳しくは CONTRIBUTING.md の「書き方」
 - 電験三種の冊は過去問を写さない (問題文・数値・図とも)。試験の範囲の単元から実験を起こす。
   回路図は `style:` に `standard: jis` (現行の JIS C 0617 = 試験の図と同じ記号。抵抗は箱、
   コイルは半円の連なり。旧 JIS C 0301 のギザギザではない)
@@ -76,7 +76,7 @@ npm run all   # 試験・lint・全題の検査 (CI と同じ)
 - 題を目で確認したら `PROGRESS.md` の箱を `[x]` にする (`npm run progress` が front matter に `seen: <今日>` を書き戻す)。
   Claude (Fable) で確認したら front matter に `reviewed: YYYY-MM-DD` を書く。確認の後に書き換えた題は △ で出て箱が空く。
   実機で組んで測ったら、測った値を題に書いてから front matter に `measured: YYYY-MM-DD` を書く。
-  冊の完成 1.0 = 必須が全部 `measured`・入門が全部 `seen`・中級が全部書けた (README の「完成の基準」。足りない数は PROGRESS.md の「1.0 まで」)
+  冊の完成 1.0 = 必須が全部 `measured`・入門が全部 `seen`・中級が全部書けた (CONTRIBUTING.md の「完成の基準」。足りない数は PROGRESS.md の「1.0 まで」)
 - `out/` (図) はコミットしない。測った値 (Touchstone・CSV) はコミットする
 - コミットは conventional commits (`docs:` が中心、スクリプトは `feat:` / `fix:`)。
   マージは fast-forward のみ

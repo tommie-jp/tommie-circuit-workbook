@@ -11,7 +11,8 @@ Four of the five books are being translated, in this order: 01-circuits, 02-anal
 06-fpga, then the extra projects in 05-etc. 04-denken prepares for a Japanese licensing exam and is not translated.
 
 Figures are drawn from [tommie-fence](https://github.com/tommie-jp/tommie-fence) fences. GitHub does not draw them,
-so each fence is followed by an image of the figure.
+so each figure is shown as an image first, and its fence is folded under "Figure source" below it.
+How to write and check the exercises is in [CONTRIBUTING.md](../CONTRIBUTING.md) (Japanese).
 
 [![The figures are written as tommie-fence fences: schematic, breadboard, perfboard, oscilloscope, NanoVNA](../images/social-card.png)](https://github.com/tommie-jp/tommie-fence)
 

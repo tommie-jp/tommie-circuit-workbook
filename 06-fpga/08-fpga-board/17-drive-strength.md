@@ -380,6 +380,6 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 
 - 選べる強さ・V<sub>OL</sub>・V<sub>OH</sub>・出力の最高の周波数: Gowin の [GW1NR series of FPGA Products Data Sheet (DS117)](https://cdn.gowinsemi.com.cn/DS117E.pdf) の表 2-1・表 3-12・表 3-18
 - 配置配線とビットストリーム: [nextpnr](https://github.com/YosysHQ/nextpnr)・[Apicula](https://github.com/YosysHQ/apicula)
-- AD3 のオシロの帯域の扱い: この本の README の「段と周波数」 (8-13 と同じ)
+- AD3 のオシロの帯域の扱い: CONTRIBUTING.md の「段と周波数」 (8-13 と同じ)
 
 参考: [時定数 (Wikipedia)](https://ja.wikipedia.org/wiki/時定数)

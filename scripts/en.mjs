@@ -185,7 +185,7 @@ export function compareFence(ja, en) {
 const UNIT = String.raw`(?:[kMGmµnp]?Ω|[kMG]?Hz|[mkµ]?V(?:pp|rms)?|[mµ]A|[pnµm]F|[nµm]H|[mµn]?s|[mµnk]?W|dBm?)`;
 const NO_SPACE = new RegExp(String.raw`(?<![\w.])\d+(?:\.\d+)?${UNIT}(?![A-Za-z<µ\d])`);
 
-/** 単位の書き方 (README の「単位の書き方」)。インラインコードとリンク先は見ない。 */
+/** 単位の書き方 (CONTRIBUTING.md の「単位の書き方」)。インラインコードとリンク先は見ない。 */
 export function unitProblems(line) {
   const text = line.replace(/`[^`]*`/g, '').replace(/\]\([^)]*\)/g, '');
   const found = [];

@@ -18,7 +18,7 @@
  * - **実測** — front matter の `measured: YYYY-MM-DD` (作者が実機で組んで測った日。手で書く)
  *
  * 冊の表には **1.0 まで** の欄を出す。冊の完成 1.0 = 必須 50 が全部 実測、入門が全部 目で確認、
- * 中級が全部 作成 (README の「完成の基準」)。足りない数を「必須の実測 N・入門の確認 N・中級の執筆 N」で言い、
+ * 中級が全部 作成 (CONTRIBUTING.md の「完成の基準」)。足りない数を「必須の実測 N・入門の確認 N・中級の執筆 N」で言い、
  * 全部 0 なら「1.0」。必須の無い冊 (番外) は —。
  *
  * 確認した日より後にファイルが変わっていれば (git の最後の commit の日か、作業ツリーで変えた今日が
@@ -54,7 +54,7 @@ const HEADER = `# 進捗
   題の front matter に \`seen: <今日>\` が入り、日付がここに出る。\`[ ]\` に戻せば \`seen\` が消える
 - **${MARK_NAMES.reviewed}** — 題の front matter の \`reviewed: YYYY-MM-DD\` (Claude (Fable) で確認した日。${NONE} はまだ)
 - **${MARK_NAMES.measured}** — 題の front matter の \`measured: YYYY-MM-DD\` (作者が実機で組んで測った日。測った値を題に書いてから手で書く。${NONE} はまだ)
-- **${RELEASE}** — 冊の完成 1.0 (必須が全部 ${MARK_NAMES.measured}、入門が全部 ${MARK_NAMES.seen}、中級が全部 ${WRITTEN}。README の「完成の基準」) に足りない数。全部そろえば 1.0
+- **${RELEASE}** — 冊の完成 1.0 (必須が全部 ${MARK_NAMES.measured}、入門が全部 ${MARK_NAMES.seen}、中級が全部 ${WRITTEN}。CONTRIBUTING.md の「完成の基準」) に足りない数。全部そろえば 1.0
 
 確認した日より後に題を書き換えていれば ${DONE} でなく ${STALE} で出し、箱を空にして数に入れない (確認し直して、また箱を付ける)。`;
 

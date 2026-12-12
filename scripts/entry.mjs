@@ -19,7 +19,7 @@ const KEYS = new Set([
  * 確認の印。`seen` は人が目で確認した日、`reviewed` は Claude (Fable) で確認した日、
  * `measured` は作者が実機で組んで測った日。どれも `YYYY-MM-DD`。
  * 進捗の表 (`progress.mjs`) がこれを読み、確認した後にファイルが変わっていれば △ で言う。
- * 冊の完成 (1.0) の条件 (README の「完成の基準」) もこの印で数える。
+ * 冊の完成 (1.0) の条件 (CONTRIBUTING.md の「完成の基準」) もこの印で数える。
  */
 export const REVIEW_MARKS = ['seen', 'reviewed', 'measured'];
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
