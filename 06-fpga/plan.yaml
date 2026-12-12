@@ -219,6 +219,7 @@
 - { id: 11-18, tier: 300, board: BB, device: PICO, title: Pico 2 の中の RISC-V (Hazard3) で同じ機械語を走らせる }
 - { id: 11-19, tier: 100, board: —, device: WEB, title: TD4 の中をブラウザの画面に出す — ハーネスにレーンを足す }
 - { id: 11-20, tier: 200, board: —, device: FPGA, title: 6502 の FPGA を PC で確かめる — UART のピンの試験台と合成 }
+- { id: 11-21, tier: 300, board: —, title: FPGA に CPU を載せる意味 — 遅いマイコンにならないか、定番のコア、載せない応用 }
 - { id: 12-1, tier: 300, board: —, device: SIM, title: リバーシのアクセラレータ — 合法手と裏返しを回路で }
 - { id: 12-2, tier: 300, board: BB, device: PICO, title: リバーシを UART で PC と対戦させる }
 - { id: 12-3, tier: 300, board: —, device: WEB, title: Pong — ゲートだけで動くゲーム }
