@@ -47,6 +47,7 @@ USB-C のケーブルで PC につなぐ。ピンヘッダの付いていない�
 - 20K の出荷時の回路は、LiteX に付いている 20K 向けの定義から作る (Sipeed の作り方では、RISC-V のコンパイラを入れてコマンド 1 行)。この定義に、LED 6 個を順に流す回路 (`LedChaser`) が入っている。手順 1 で LED が流れるのはこの回路
 - 端末は BIOS の物。`leds` は LED のレジスタに値を書くコマンドで、62 は 2 進の 111110。LED は 0 で点くので 1 個だけ点く (LiteX のソースからの読みで、実機では見ていない)
 - 13-2 の Linux を起こすモデルも、同じ LiteX の UART とタイマーを使う
+- LiteX を PC に入れて SoC を自分で作り、ボードの要らない模擬 (`litex_sim`) で自分の C を載せるところまでは、[おまけ: LiteX で SoC を自分で組む](27-litex/README.md) で通した
 
 ## 2. PC から FPGA を見つける
 
@@ -320,7 +321,7 @@ RAM -> TERM : app.bin が動き、\n出力を同じ UART に出す
   - 1 行目の作り直しは litex-boards の 20K の定義を使う。合成の道具の既定は Gowin EDA (`--toolchain=apicula` で開いた道具にもできるが、20K で SoC 全体が動いた記録はまだ見当たらない)。**この 2 行は実物では打っていない**
   - LiteX の UART は 1 ビットの長さをシステムクロックで数えて作る。48 MHz なら 921 600 bps でも 1 ビットに約 52 クロックある
 - 転送の初めに `device reported a serial frame error` と出ることがある。`litex_term` が自分で区切りを縮めて送り直すので、待てばよい (LiteX の模擬 `litex_sim` で確かめた)
-- **実物の 20K では、まだ自分の C を載せていない。** 上の流れは LiteX のソースと模擬で確かめた分
+- **実物の 20K では、まだ自分の C を載せていない。** 上の流れは LiteX のソースと模擬で確かめた分 (模擬の打ち方は [おまけ: LiteX で SoC を自分で組む](27-litex/README.md))
 
 ### LiteX の端末でボードを試す — `mem_list`・`mem_test`・`mem_speed`
 

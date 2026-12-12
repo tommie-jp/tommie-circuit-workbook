@@ -76,7 +76,7 @@ CARD --> SD
 </details>
 
 - **Verilator が C++ にするのは、CPU だけではない**。主記憶・UART・SD カードも Verilog で書いたモデルで、CPU と一緒に 1 クロックずつ計算される。
-  CPU の側から見ると、実物のボードの SoC ([LiteX](https://github.com/enjoy-digital/litex) で組んだ物) と同じ番地に同じレジスタが見える。だから、実物と同じカーネルの像がそのまま動く
+  CPU の側から見ると、実物のボードの SoC ([LiteX](https://github.com/enjoy-digital/litex) で組んだ物) と同じ番地に同じレジスタが見える。だから、実物と同じカーネルの像がそのまま動く (LiteX で SoC を自分で作って模擬で動かす例は、8-27 の [おまけ](../08-fpga-board/27-litex/README.md))
 - CPU の RTL は 22 100 行 (mmRISC-2 の `RTL/` の SystemVerilog)。Verilator が出す C++ は 16 ファイル、約 13.5 万行になる。
   4-2 のカウンタは 1 行の足し算だった。規模の違いが、そのまま 1 クロックの重さの違いになる (3-16・5-6)
 - 主記憶は 256 MB。64 ビットの語の配列で、モデルのプロセスのメモリの大半を占める
