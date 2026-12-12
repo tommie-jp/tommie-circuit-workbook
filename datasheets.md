@@ -115,6 +115,7 @@
 | 型番 | 内容 | 版 | データシート | 控え |
 | --- | --- | --- | --- | --- |
 | AE-RJ-45-LAN-DIP-A (秋月 105404) | LAN コネクターDIP化キットの基板。25.36 × 15 mm、8 ピンを 2.54 mm の 1 列に出す | 記載なし | [PDF](https://akizukidenshi.com/goodsaffix/AE-RJ-45-LAN-DIP-A.pdf)。基板の穴加工図・パターン図・実装参考図の 9 ページだけで、ピンの番号と電気の仕様は書かれていない。ヘッダ 1〜8 番とジャックの 1〜8 番の対応は、組む前にテスターで確かめる | — |
+| AE-pulse-DIP_K (秋月 109374) | パルストランス内蔵モジュラージャックDIP化キット。中は TAIMAG RJLD-260YC1 (10/100BASE-TX、絶縁 2,250 V DC)。基板は 22.1 × 22.1 mm、CN1・CN2 の 6 ピンずつを 2 列に出す (06-fpga 16-8 と番外 5-6 で使う) | 記載なし | [PDF](https://akizukidenshi.com/goodsaffix/AE-pulse-DIP_RJLD-260YC1.pdf)。RJLD-260YC1 の資料に、キットの Board Pin Assign (部品面から見て CN1 は 1 番から GREEN-C・GREEN-A・TD−・TD+・RD−・RD+、CN2 は YELLOW-C・YELLOW-A・GND・GND・TD-TCT・RD-TCT) が付く。列の間 (約 20.3 mm) と基板の中心のずれは写真からの目安 | — |
 
 ### トランス
 
@@ -140,7 +141,6 @@
 | DS3231 | RTC (I2C) | Analog Devices (analog.com) の製品ページ |
 | GL5528 | CdS 光センサー | メーカーの資料 (型番で検索) |
 | DHT11 / MT3608 | 温湿度センサー / 昇圧モジュール | 型番で検索 |
-| AE-pulse-DIP_K (秋月 109374) | パルストランス内蔵モジュラージャックDIP化キット (5-6 で使う) | 商品ページ [akizukidenshi.com/catalog/g/g109374/](https://akizukidenshi.com/catalog/g/g109374/) のデータシートのリンク (RJLD-260YC1.pdf) は、取得すると PDF でなく HTML が返った。ブラウザで開いてピンの並びを確かめる |
 
 ## 計器
 

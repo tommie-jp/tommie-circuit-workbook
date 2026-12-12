@@ -11,5 +11,6 @@
   { "file": "04-denken/01-dc-circuits/03-kirchhoff.md", "board": "図2 ブレッドボードに組む", "reason": "電流計の隙間を実体配線図では開けたまま (テスターを入れる)。R1 は実体配線図で R1a・R1b の 2 本" },
   { "file": "04-denken/01-dc-circuits/04-superposition.md", "board": "図3 E1 だけを残す配線 (E2 の代わりに線)", "reason": "電流計の隙間を実体配線図では開けたまま (テスターを入れる)。R1 は実体配線図で R1a・R1b の 2 本" },
   { "file": "02-analog-discovery/08-breadboard-limits/09-decoupling-placement.md", "board": "図2 近い C2 (20・22 列) と遠い C1 (2・4 列)。どちらか 1 個だけ挿す", "reason": "回路図はレールとジャンパのインダクタンスを Lpath の等価回路で描き、実体配線図では + と − のレールそのものになる。C1 と C2 は同じ部品を挿す場所の違いで、回路図では等価回路の側に入る" },
-  { "file": "04-denken/12-power-systems/08-overcurrent-relay.md", "board": "図2 ブレッドボードと電源・Analog Discovery", "reason": "回路図の比較器の記号は電源のピンを描かず、リレーの使わない接点 (NC1・NO2) は実体配線図にだけ出る。同じ +5 V のネットでこの 2 部品を同時に外すと組が合わなくなる見かけの違い (ネットは目で突き合わせて一致)" }
+  { "file": "04-denken/12-power-systems/08-overcurrent-relay.md", "board": "図2 ブレッドボードと電源・Analog Discovery", "reason": "回路図の比較器の記号は電源のピンを描かず、リレーの使わない接点 (NC1・NO2) は実体配線図にだけ出る。同じ +5 V のネットでこの 2 部品を同時に外すと組が合わなくなる見かけの違い (ネットは目で突き合わせて一致)" },
+  { "file": "06-fpga/16-ethernet-10base-t/08-liteeth.md", "board": "図2 20K とトランス入りの RJ45 キット (9×7 cm 横置き、部品面)", "reason": "実体配線図はキットの緑の LED の陰極 (J1 の GREEN-C) を U1 の GND39 へ、ほかの GND を GND20 へつなぐ。2 本は 20K の基板の中でつながっているが、ネットリストでは別のネットに見える (回路図はどちらも GND の記号の 1 本)" }
 ]

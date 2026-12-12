@@ -15,7 +15,7 @@ device: FPGA
 > **この題は実機で組んでいない。** LiteEth に付いている 10BASE-T の PHY の試験 (8 件) を手元で走らせて通し、
 > この題の SoC を Tang Nano 20K 向けに開いた道具 (Yosys・nextpnr・apicula) で合成・配置配線し、ビットストリームまで作った。
 > 書き込み、ルータとのリンク、ping・Etherbone・TFTP の確かめは実行していない。
-> キットの中点 (TD-TCT・RD-TCT) の扱いと送信の振幅は見積りで、測っていない。
+> キットの中点 (TD-TCT・RD-TCT) の扱いと送信の振幅は見積りで、測っていない。図2 のキットの列の間と基板の位置は写真からの目安。
 
 16-1〜16-7 では、10BASE-T の PHY から ARP・ping・UDP までを、自分の Verilog で 1 つずつ作った。
 この題では同じ仕事を **LiteEth** (LiteX のイーサネットの部品) に任せる。LiteEth には、FPGA のピンで直接 10BASE-T を出す PHY
@@ -135,7 +135,7 @@ parts:
   R1: resistor 6,3 8,3 47
   R2: resistor 9,4.25 11,4.25 47
   R3: resistor 6.5,4.5 6.5,6 100
-  U2C: not 12,6 74HC14
+  U2D: not 12,6 74HC14
   V1: vcc 7,6.75 3.3V
   R4: resistor 7,6.75 7,8.25 1k
   R5: resistor 7,8.25 7,9.75 1k
@@ -164,8 +164,8 @@ wires:
   - J1.RD- -- 5.5,4.75
   - 5.5,4.75 -- 5.5,6
   - 5.5,6 -- 6.5,6
-  - 6.5,6 -- U2C.in
-  - U2C.out -- 16.75,6
+  - 6.5,6 -- U2D.in
+  - U2D.out -- 16.75,6
   - U1.IO77 -| 16.75,6
   - J2.RD-TCT -- 7,8.25
   - J2.TD-TCT -- 5.5,8.5
@@ -178,8 +178,8 @@ notes:
   - text 9,2.75 small: 送信 (U1 から R1・R2 を通って J1 へ)
   - text 8.5,5.75 small: 受信
   - text 1,10.75 small left: +3.3V は U1 の 3V3 (19 番) から取る
-  - text 1,11.25 small left: U2 (74HC14) の 14 番は 3.3 V、7 番は GND。そばに 100 nF を置く
-  - text 1,11.75 small left: 使わない入力は 1A・2A を RD- に、4A・5A・6A を 3.3 V に (16-3 と同じ)
+  - text 1,11.25 small left: U2 (74HC14) の 14 番は 3.3 V、7 番は GND。そばに 100 nF (図2 の C2) を置く
+  - text 1,11.75 small left: 使わない入力は 1A・2A・3A を GND に、5A・6A を 3.3 V に
   - text 1,12.25 small left: J1 と J2 は同じキットの両側の端子。J2 の GND はキットのシールドで、回路の GND につなぐ
 ```
 
@@ -193,18 +193,128 @@ notes:
 | R3 | 100 Ω | 受信の終端。中点はトランスの RD-TCT から取るので、16-3 の 51 Ω × 2 を 1 本にした |
 | R4・R5 | 1 kΩ | 3.3 V を 2 つに分けて 1.65 V を作り、RD-TCT に入れる |
 | C1 | 100 nF (セラミック) | TD-TCT を交流だけ GND へ |
-| U2 | 74HC14 (3.3 V) | 3 番め (5 番 → 6 番) で RD− を反転する。向きが逆でも PHY が直す。電源のそばに 100 nF (図に無い) |
+| U2 | 74HC14 (3.3 V) | 4 番め (9 番 → 8 番) で RD− を反転する。向きが逆でも PHY が直す。16-3 の 3 番めから替えたのは、図2 で 8 番の出力を IO77 の真上から下ろせるため |
+| C2 | 100 nF (セラミック) | U2 の電源のバイパス。図1 には書かず、図2 に置く |
 | R6 | 330 Ω | キットの緑の LED。(3.3 V − 約 2 V) ÷ 330 Ω ≈ 4 mA (LED の順電圧はキットの資料に無く、見積り) |
 | 電源 | USB-C 5 V → 20K の 3.3 V | 回路は 3.3 V で動く。PC の USB から給電する |
 
-- 部品は新しく 8 個 (抵抗 5・コンデンサ 2・IC 1) とキット。16-3 から R3a・R3b を R3 1 本に、RJ45 をキットに替えた形
+- 部品は新しく 9 個 (抵抗 6・コンデンサ 2・IC 1) とキット。16-3 から R3a・R3b を R3 1 本に、RJ45 をキットに替えた形
 - **PoE のスイッチにつないでも、48 V はトランスの向こう側で止まる。** ただし作っている途中は、壊れたフレームを出し続けても困らないよう、使っていないルータで試す
 
 ## 実体配線図
 
-**この題では載せない。** キット (109374) が tommie-fence の部品に未登録で、CN1 と CN2 の間隔 (キットの基板の寸法) が資料に無いため、
-ユニバーサル基板の上の位置を描けない。部品を登録してから足す。組むときは 16-3 の図2 (9K) の並べ方が手本になる。
-信号は 10 MHz なので、ブレッドボードでなくユニバーサル基板に組む (16-1 と同じ理由)。
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/perfboard/08-liteeth.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
+
+```perf
+# ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
+title: 図2 20K とトランス入りの RJ45 キット (9×7 cm 横置き、部品面)
+board:
+  size: 9x7cm
+  silk: board
+  h: 1.6mm
+  material: FR-4
+  slots: on
+parts:
+  U1: tang-nano-20k v3 r180
+  W1:
+    type: usb-cable
+    from: U1.USB
+    size: small
+  J1: sip6 o24 r90 109374-CN1 blue
+  J2: sip6 g24 r90 109374-CN2 blue
+  R6: resistor s23 v23 330
+  R2: resistor p22 s22 47
+  R1: resistor u21 u17 47
+  R3: resistor p19 s19 100
+  U2: dip14 k16 74HC14
+  C2: capacitor/ceramic h14 h12 100n
+  R4: resistor c15 c18 1k
+  R5: resistor c19 c22 1k
+  C1: capacitor/ceramic e20 e22 100n
+wires:
+  # リンクの LED: GREEN-A → R6 → IO73。GREEN-C は 25 行から右の端を下りて GND39 (u3) へ
+  - o23 -- s23 green
+  - v23 -- v11 green
+  - o24 -- p24 black
+  - p24 -- p25 black
+  - p25 -- y25 black
+  - y25 -- y2 black
+  - y2 -- u2 black
+  - u2 -- u3 black
+  # 送信: TD- → R2 → IO75、TD+ → R1 → IO74 (TD+ は 21 行で TD- の線を跨ぎ、R1 は u 列に立てる)
+  - o22 -- p22 white
+  - s22 -- t22 white
+  - t22 -- t11 white
+  - o21 -- u21 orange
+  - u17 -- u11 orange
+  # 受信: RD+ と RD- の間に R3。RD- は 18 行を通って U2 の 4A (9 番) へ
+  - o19 -- p19 yellow
+  - o20 -- s20 blue
+  - s20 -- s19 blue
+  - s19 -- s18 blue
+  - s18 -- p18 blue
+  - p18 -- p16 blue
+  # 4Y (8 番) → IO77
+  - q16 -- q17 purple
+  - q17 -- r17 purple
+  - r17 -- r11 purple
+  # GND: U2 の 7 番と使わない 1A・2A・3A を 12 行で束ね、3.3 V の線を跨いで b 列へ。GND20 (c11) も b 列へ
+  - q12 -- q13 black
+  - o12 -- o13 black
+  - m12 -- m13 black
+  - k12 -- k13 black
+  - q12 -- o12 black
+  - o12 -- m12 black
+  - m12 -- k12 black
+  - k12 -- h12 black
+  - h12 -- e12 black
+  - e12 -- e13 black
+  - e13 -- b13 black
+  - c11 -- c12 black
+  - c12 -- b12 black
+  - b12 -- b13 black
+  - b13 -- b22 black
+  # 3.3 V: 3V3 (19 番、d11) から 14 行で U2 の 14 番と使わない 5A・6A へ。d15 から R4 へ
+  - d11 -- d14 red
+  - d14 -- h14 red
+  - h14 -- h16 red
+  - h16 -- k16 red
+  - k16 -- k17 red
+  - k17 -- l17 red
+  - l17 -- n17 red
+  - l17 -- l16 red
+  - n17 -- n16 red
+  - d14 -- d15 red
+  - d15 -- c15 red
+  # キットの中点: RD-TCT に R4 (3.3 V から) と R5 (GND へ)、TD-TCT に C1
+  - c18 -- c19 brown
+  - c19 -- g19 brown
+  - g20 -- e20 gray
+  - g22 -- e22 black
+  - e22 -- c22 black
+  - c22 -- b22 black
+notes:
+  - mark p21 orange
+  - mark p22 white
+  - mark r14 purple
+  - mark v15 green
+  - mark f12 black
+  - text l-1 black: 橙の丸 (P21) はオシロの 1+ (TD+)、白の丸 (P22) は 1- (TD-)。どちらも R1・R2 の J1 の側
+  - text l-2 black: 紫の丸 (R14) はロジアナの DIO0 (IO77)、緑の丸 (V15) は DIO1 (IO73)、黒の丸 (F12) は GND
+unused: [J2.YELLOW-C, J2.YELLOW-A, J2.GND2, U2.1Y, U2.2Y, U2.3Y, U2.5Y, U2.6Y]
+```
+
+</details>
+
+- **電源は PC の USB から。** 図の右の USB ケーブルを U1 の口に挿し、3.3 V は U1 の 3V3 (19 番、d11) から赤い線で、GND は GND20 (c11) から黒い線で取る。
+  キットの緑の LED の陰極 (GREEN-C) だけは、右の端を下りて U1 の GND39 (u3) へつなぐ
+- **キット (J1・J2) は口を基板の上の縁へ向けて挿す。** CN1 (J1) を o 列に、CN2 (J2) を 8 穴左の g 列に、どちらも 1 番を上にそろえる。
+  キットの基板は CN1 から CN2 の側へ張り出し、ジャックの口は 1 番の端にある (列の間と基板の位置は写真からの目安。挿す前に実物を当てて確かめる)
+- 線が交わるのは 2 か所 (TD+ の線が 21 行で TD− の線を、GND の線が 13 行で 3.3 V の線を跨ぐ)。どちらも被覆線で上を渡す
+- 74HC14 の使わない入力 (1A・2A・3A) は 12 行の GND に、(5A・6A) は 17 行の 3.3 V に落とす。浮かせると入力が中途の電位で揺れ、電流が増える
+- 信号は 10 MHz なので、ブレッドボードでなくユニバーサル基板に組む (16-1 と同じ理由)。送信の R1・R2 から J1 までの線は短く、2 本をそろえる
 
 ## SoC を作る
 
@@ -340,9 +450,9 @@ Booting from boot.bin...
 
 | 見る物 | 計器 | 当てる所 |
 | --- | --- | --- |
-| 受信を戻した線 | Logic DIO0 (3.3 V) | U1 の IO77 (U2 の 6 番) |
-| リンク | Logic DIO1 | U1 の IO73 (`link_up`) |
-| 送信の差動 | Scope 1+・1− | R1 と R2 の J1 の側 (チップの側。ケーブルの側はキットの中で触れない) |
+| 受信を戻した線 | Logic DIO0 (3.3 V) | U1 の IO77 (U2 の 8 番。図2 の紫の丸) |
+| リンク | Logic DIO1 | U1 の IO73 (`link_up`。図2 の緑の丸) |
+| 送信の差動 | Scope 1+・1− | R1 と R2 の J1 の側 (図2 の橙と白の丸。チップの側。ケーブルの側はキットの中で触れない) |
 
 **オシロとロジアナの画面の図は載せない。** 線の上の形はリンクパルスもフレームも 16-1・16-3 と同じで、
 トランスの有り無しで波形がどう変わるかは番外 5-6 (計画) の題にする。この題で見る物は PC の端末の字。
