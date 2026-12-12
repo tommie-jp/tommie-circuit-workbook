@@ -27,7 +27,7 @@ Tang Nano 20K を買ったら、自分の回路を載せる前に**ボードが�
 
 道具の入れ方は 8-3、合成から書き込みまでの 4 手の意味は 8-4、20K 向けの打ち方は 8-25 にある。
 HDMI・SDRAM・RGB LED・TF カード・スピーカーはこの題で見ない (第 15 章の各題が確かめになる)。
-オシロの図は入れない (見るのは 0 か 1 かと順序なので、Logic の図にする)。回路図も入れない (足す部品は電池と D<sub>1</sub> だけで、図1 で足りる)。
+オシロの図は入れない (見るのは 0 か 1 かと順序なので、Logic の図にする)。回路図も入れない (足す部品は電池と D<sub>1</sub> だけで、図3 で足りる)。
 
 コマンドは Windows 11 の WSL2 (Ubuntu) で打つ。コマンドの枠の 1 行目に、打つ所を `# WSL2 の bash` か `# Windows の PowerShell` と書いた。Linux の PC なら、bash の枠だけを打ち、PowerShell の枠は飛ばす。
 
@@ -196,7 +196,131 @@ litex>
 - 一覧に `leds` と `buttons` があるので、手順 1 の `leds 62` (LED を 1 個だけ点ける) はこの端末から打てる。`buttons` はボタン 2 個の状態を読む
 - `sdram_` の 3 つは、20K の FPGA の包みの中にある SDRAM を扱うコマンド
 - 一覧が出れば、PC → USB シリアル (`ttyUSB1`) → FPGA の中の LiteX → PC の一巡りが通っている。8-26 のエコーも同じ口を使う
-- 字が何も返らないときは、Port が `ttyUSB0` になっていないか、Baud rate が 115200 かを見る。フラッシュを書き換えた品は LiteX が入っていないので何も返らない
+- 字が何も返らないときは、Port が `ttyUSB0` になっていないか、Baud rate が 115200 かを見る。フラッシュを書き換えた品は LiteX が入っていないので何も返らない。どれでもなければ USB を挿し直す ([おまけ](27-uart-limit/README.md) の「UART の道だけが止まったとき」)
+
+### `serialboot` とは — 自分の C を USB シリアルで載せて動かす
+
+一覧の `serialboot` は、PC で作ったプログラムを USB シリアル越しに主記憶へ送り、そこへ飛んで動かすコマンド。PC と 20K は USB-C のケーブル 1 本でつながり、その中に書き込み (JTAG) と UART の 2 本の道が通っている (図1)。
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/27-tang-nano-20k-first-test-1.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam rectangle {
+  RoundCorner 6
+}
+title 図1 PC と Tang Nano 20K は USB-C の 1 本でつながり、中に JTAG と UART の 2 本の道がある
+
+rectangle "PC (WSL2)" as PC {
+  rectangle "main.c" as SRC
+  rectangle "riscv64-unknown-elf-gcc\n+ objcopy" as GCC #FFF8E1
+  rectangle "app.bin" as BIN
+  rectangle "litex_term\n(/dev/ttyUSB1)" as TERM #E6F4EA
+  rectangle "openFPGALoader\n(/dev/ttyUSB0 の口)" as OFL #E3F2FD
+}
+
+rectangle "USB-C の\nケーブル" as CABLE
+
+rectangle "Tang Nano 20K" as BOARD {
+  rectangle "BL616\n(PC からは FT2232 の\n2 口に見える)" as BL #EEEEEE
+  rectangle "FPGA GW2AR-18 (LiteX の SoC)" as FPGA {
+    rectangle "UART" as UART #E6F4EA
+    rectangle "RISC-V の CPU\n+ BIOS (ROM)" as CPU
+    rectangle "MAIN_RAM\nSDRAM 8 MiB\n0x40000000" as RAM #FFF8E1
+  }
+}
+
+SRC --> GCC
+GCC --> BIN
+BIN --> TERM
+TERM --> CABLE : 2 口め (if01)\n115 200 bps
+OFL --> CABLE : 1 口め (if00)\nビットストリーム
+CABLE --> BL
+BL --> UART : UART
+BL --> FPGA : JTAG
+UART --> CPU
+CPU --> RAM : app.bin を置き、\nそこへ飛ぶ
+@enduml
+```
+
+</details>
+
+- 図の左は PC の中の流れ。C をクロスコンパイルして `app.bin` を作り、`litex_term` が USB シリアルの 2 口め (`/dev/ttyUSB1`) へ流す
+- ケーブルの先の BL616 が USB を JTAG と UART の 2 本に分ける (手順 2 の表)。`serialboot` が使うのは UART の道だけで、JTAG の道は SoC そのものを書き込むとき (openFPGALoader) に使う
+- FPGA の中では、BIOS が UART から受けた字を `MAIN_RAM` に並べ、送り終わるとそこへ飛ぶ
+
+流れは次の 4 段。
+
+1. **PC でクロスコンパイルする。** PC の `gcc` (x86 向け) ではなく、FPGA の中の CPU (RISC-V) 向けの `riscv64-unknown-elf-gcc` を使う。番地は SoC の番地の表に合わせ、主記憶 `MAIN_RAM` (`0x40000000`、下の `mem_list`) に置く形でリンクする。LiteX が SoC を作るときに出す C のヘッダ (`csr.h`・`mem.h`) と小さな C の文庫 (`libbase`) を使う。最後に `objcopy -O binary` で、ELF から中身だけのバイナリ (`.bin`) にする
+2. **FPGA に SoC を入れておく。** `serialboot` が送るのはプログラムだけ。CPU と UART の回路 (出荷時の LiteX か、自分で作った LiteX の SoC) は先に FPGA に入っている必要がある
+3. **送る。** 受け取るのは FPGA の中の BIOS で、PC の側は LiteX に付いている端末 `litex_term`。BIOS は起動のたびと `serialboot` と打ったときに合図の文字列を UART に出し、`litex_term` が答えると、SFL (Serial Flash Loader) という CRC 付きの区切りで受け取る
+
+   ```bash
+   # WSL2 の bash
+   litex_term /dev/ttyUSB1 --kernel=app.bin --kernel-adr=0x40000000
+   # 端末が開いたら、litex> に serialboot と打つ (電源を入れ直しても始まる)
+   ```
+
+4. **動かす。** 送り終わると BIOS が `0x40000000` へ飛び、`Executing booted program at 0x40000000` の後に自分のプログラムの出力が出る
+
+3 と 4 の UART の上のやり取りを、時間の順に並べると図2 になる。
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/27-tang-nano-20k-first-test-2.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
+```plantuml
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+title 図2 serialboot のやり取り — 合図・区切りごとの送受・飛ぶ
+
+participant "人" as USER
+participant "litex_term\n(PC)" as TERM
+participant "BIOS\n(FPGA の中の CPU)" as BIOS
+participant "MAIN_RAM\n(SDRAM)" as RAM
+
+USER -> TERM : serialboot と打つ\n(か、電源を入れ直す)
+TERM -> BIOS : litex> serialboot
+BIOS -> TERM : 合図 sL5DdSMmkekro
+TERM -> BIOS : 答え z6IHG7cYDID6o
+loop app.bin を送り終えるまで
+  TERM -> BIOS : 区切り 1 つ\n(番地・データ・CRC)
+  BIOS -> RAM : CRC が合えば書く
+  BIOS -> TERM : 受けた (合わなければ送り直しを頼む)
+end
+TERM -> BIOS : 「0x40000000 から動かせ」の区切り
+BIOS -> RAM : 0x40000000 へ飛ぶ
+RAM -> TERM : app.bin が動き、\n出力を同じ UART に出す
+@enduml
+```
+
+</details>
+
+- 合図と答えの文字列は LiteX のソースに書かれた決まった並び。`litex_term` は、端末に流れてくる字の中からこの合図を見つけると、自分で答えて送り始める
+- 区切りごとに CRC で確かめ、合わなければ送り直す。`device reported a serial frame error` (下) は、この送り直しの知らせ
+- 送り終えた後の出力も同じ UART に出るので、`litex_term` の画面でそのまま読める
+
+- 「LiteX が載せる」というより、**FPGA の中の BIOS と PC の `litex_term` の組**が載せる
+- 主記憶は FPGA の包みの中の SDRAM。電源を切ると消えるので、フラッシュの出荷時の LiteX は残る
+- 115 200 bps では 1 秒に約 10 KB しか送れず、1 MB に約 100 秒かかる。大きなプログラムを送るなら、SoC の UART を **921 600 bps** にして作り直し、`litex_term` も同じ速さで開く。この値は実物を測って決めた ([おまけ: USB シリアルは何 bps まで通るか](27-uart-limit/README.md)。Windows から送るなら 230 400 bps)
+
+  ```bash
+  # WSL2 の bash
+  # SoC を 921 600 bps の UART で作り直して書き込む (出荷時の LiteX は 115 200 bps のまま)
+  python3 -m litex_boards.targets.sipeed_tang_nano_20k --uart-baudrate=921600 --build --load
+  litex_term /dev/ttyUSB1 --speed=921600 --kernel=app.bin --kernel-adr=0x40000000
+  ```
+
+  - 1 行目の作り直しは litex-boards の 20K の定義を使う。合成の道具の既定は Gowin EDA (`--toolchain=apicula` で開いた道具にもできるが、20K で SoC 全体が動いた記録はまだ見当たらない)。**この 2 行は実物では打っていない**
+  - LiteX の UART は 1 ビットの長さをシステムクロックで数えて作る。48 MHz なら 921 600 bps でも 1 ビットに約 52 クロックある
+- 転送の初めに `device reported a serial frame error` と出ることがある。`litex_term` が自分で区切りを縮めて送り直すので、待てばよい (LiteX の模擬 `litex_sim` で確かめた)
+- **実物の 20K では、まだ自分の C を載せていない。** 上の流れは LiteX のソースと模擬で確かめた分
 
 ### LiteX の端末でボードを試す — `mem_list`・`mem_test`・`mem_speed`
 
@@ -424,7 +548,7 @@ openFPGALoader -b tangnano20k top.fs
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
-title: 図1 Tang Nano 20K に電池と AD3 の Logic をつなぐ
+title: 図3 Tang Nano 20K に電池と AD3 の Logic をつなぐ
 board: full
 parts:
   AD:
@@ -486,7 +610,7 @@ wires:
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図2 0 (点灯) が led_n[0] から led_n[5] へ 0.5 s ごとに移り、3 s で 1 周する
+title: 図4 0 (点灯) が led_n[0] から led_n[5] へ 0.5 s ごとに移り、3 s で 1 周する
 device: ad3
 time: 500ms/div
 start: -500ms
@@ -509,7 +633,7 @@ trigger: led_n0 falling at 0s
 
 ## 4. USB を抜いて電池で動かす
 
-図1 のまま、USB のケーブルを抜く。
+図3 のまま、USB のケーブルを抜く。
 
 - LED が流れ続ければ、ボードは `5V` のピンから入れた電池で動いている (SRAM の中身は、電気が切れない限り残る)
 - 電池も外して入れ直すと、SRAM が消えて出荷時の LiteX に戻る (手順 1 と同じ流れ方になる)
@@ -528,7 +652,7 @@ trigger: led_n0 falling at 0s
 | 3 | LED | 1 個ずつ順に点く。1 個 0.500 s、1 周 3.000 s (10 周で 30 s) | 1 個ずつ順に点いた (目で見た。時間は Logic で測っていない) |
 | 3 | S1 を押している間 | 6 個とも点く | 点いた |
 | 3 | S2 を押している間 | 6 個とも消える | 消えた |
-| 3 | Logic | 図2。`led_n0`〜`led_n5` が順に 0.5 s ずつ 0、ΔX = 3.000 s | |
+| 3 | Logic | 図4。`led_n0`〜`led_n5` が順に 0.5 s ずつ 0、ΔX = 3.000 s | |
 | 4 | USB を抜く | LED は流れ続ける | |
 | 4 | 電池も入れ直す | 出荷時の流れ方に戻る | |
 
@@ -563,6 +687,7 @@ Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.70+16・nextpnr-
   [`targets/sipeed_tang_nano_20k.py`](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/targets/sipeed_tang_nano_20k.py)、
   `leds` のコマンドは [`bios/cmds/cmd_bios.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/bios/cmds/cmd_bios.c)、
   LED の向きは [`cores/led.py`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/cores/led.py)
+- `serialboot` の流れ (合図の文字列・SFL・飛ぶ番地): LiteX の [`bios/boot.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/bios/boot.c) と [`tools/litex_term.py`](https://github.com/enjoy-digital/litex/blob/master/litex/tools/litex_term.py)。C の手本は [`software/demo/main.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/demo/main.c)
 - `mem_test`・`mem_speed`・`mem_write`・`mem_read`・`mem_cmp` と `sdram_test` の使い方と出力: LiteX の [`bios/cmds/cmd_mem.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/bios/cmds/cmd_mem.c)・[`bios/cmds/cmd_litedram.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/bios/cmds/cmd_litedram.c)・[`libbase/memtest.c`](https://github.com/enjoy-digital/litex/blob/master/litex/soc/software/libbase/memtest.c)。出力は出荷時の 20K (2023-03-13 版の BIOS) で打って取った
 - ボードの仕様 (BL616・LED は 0 で点く・ボタン 2 個): Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
 - ピンの番号: [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の
