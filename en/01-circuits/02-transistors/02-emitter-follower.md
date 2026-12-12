@@ -6,7 +6,7 @@ title: Emitter Follower
 tier: 50
 source: 自作
 board: BB
-ja: f5fa75b8c648c9a5109afa87000d97c7cb5056fe
+ja: 71aa50b306762f906edb1eb33b264c77fe74f08d
 ---
 
 # 2-2 Emitter Follower
@@ -78,7 +78,7 @@ The `+5V` in Fig. 1 is the supply output V+ of the Analog Discovery. `R1` (22 k�
 
 ## Wiring diagram
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower.svg)
 
 <details><summary>Figure source (breadboard fence)</summary>
 
@@ -152,188 +152,7 @@ is about 16 Hz, so at 1 kHz the phase shift is only about 1°, which cannot be s
 
 ## Viewing the frequency response with a VNA
 
-In place of W1, CH1 and CH2 of the AD, connect a VNA (vector network analyzer; this book's standard is the LiteVNA64) (Fig. 4)
-and look at how the circuit passes signals (S21) from 50 kHz to 100 MHz (Fig. 5). The NanoVNA-H4 can measure it by the same procedure too.
-S21 is the fraction of the signal sent out of CH0 that reaches CH1,
-expressed in dB (seen in 1-5; 0 dB is 1 times). S11 is the fraction that is reflected back at the input.
-
-- Connect CH0 (through an attenuator) to the − side of `CIN` (column 4, the input) and
-  CH1 to the − side of `COUT` (column 18, the output) (Fig. 4). **Remove RL** — the 50 Ω of CH1 becomes the load as it is. Plug the SMA-to-clip cables into the breadboard **with the core and the shield as a pair**. Put the shield on
-  the − rail right next to the signal hole, with the wire as short as possible (if the GND return is long, the response breaks up from around 10 MHz)
-- The VNA output is too large for this circuit (if the output drives 50 Ω, the emitter's
-  0.83 mA cuts off the lower half of the wave). **Attach a 20 dB SMA attenuator to CH0 and
-  calibrate with THRU with it attached** (the calibration removes the attenuator's share)
-- The power comes from V+ (5 V) of the AD, as before, into columns 1 and 2 at the left end
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-2.svg)
-
-<details><summary>Figure source (breadboard fence)</summary>
-
-```breadboard
-# Breadboard wiring diagram (tommie-fence breadboard fence)
-title: Fig. 4 VNA connection (core and shield in pairs, RL removed)
-board: half
-parts:
-  R1: resistor b5 b10 22k
-  R2: resistor a10 -t10 10k
-  CIN: capacitor/electrolytic d4(-) d10(+) 10uF v=16V
-  Q1: transistor e10(B) e12(C) e14(E) 2SC1815
-  RE: resistor a14 -t14 1k
-  COUT: capacitor/electrolytic b14(+) b18(-) 10uF v=16V
-  AD:
-    type: device
-    at: top
-    label: AD (power)
-    pins: [V+, GND]
-  CH0:
-    type: device
-    at: top
-    label: CH0 (via 20 dB attenuator)
-    pins: [Shield, Core]
-  CH1:
-    type: device
-    at: top
-    label: CH1
-    pins: [Core, Shield]
-wires:
-  - AD.V+ -- +t1 red
-  - AD.GND -- -t2 black
-  - CH0.Core -- a4 yellow
-  - CH0.Shield -- -t3 black
-  - CH1.Core -- a18 orange
-  - CH1.Shield -- -t19 black
-  - +t5 -- a5 red
-  - +t12 -- a12 red
-```
-
-</details>
-
-Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π (pi))
-(it is not a VNA screen).
-
-![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/graph/02-emitter-follower.svg)
-
-<details><summary>Figure source (graph fence)</summary>
-
-```graph
-# Graph (tommie-fence graph fence)
-title: Fig. 5 S21 (calculated), +1.5 dB low, falls from a few MHz
-x: Frequency Hz log 50k..100M
-y:
-  - Magnitude dB
-  - Phase deg
-lines:
-  S21 (calculated) dB:
-    - 50k 1.52
-    - 549.8k 1.52
-    - 1.05M 1.51
-    - 2.049M 1.49
-    - 3.049M 1.46
-    - 4.048M 1.41
-    - 5.048M 1.36
-    - 7.046M 1.22
-    - 9.046M 1.04
-    - 11.04M 0.84
-    - 13.04M 0.63
-    - 15.04M 0.40
-    - 20.04M -0.17
-    - 25.04M -0.70
-    - 30.04M -1.16
-    - 40.03M -1.85
-    - 50.02M -2.29
-    - 60.02M -2.55
-    - 70.02M -2.68
-    - 80.01M -2.71
-    - 90M -2.68
-    - 100M -2.59
-  S21 phase (calculated) deg:
-    - 50k 0.1
-    - 549.8k -1.0
-    - 1.05M -2.0
-    - 2.049M -3.9
-    - 3.049M -5.8
-    - 4.048M -7.6
-    - 5.048M -9.4
-    - 7.046M -12.9
-    - 9.046M -16.2
-    - 11.04M -19.3
-    - 13.04M -22.1
-    - 15.04M -24.7
-    - 20.04M -30.2
-    - 25.04M -34.6
-    - 30.04M -38.3
-    - 40.03M -44.6
-    - 50.02M -50.3
-    - 60.02M -56.0
-    - 70.02M -62.0
-    - 80.01M -68.5
-    - 90M -75.5
-    - 100M -83.2
-notes:
-  - level 0dB
-  - mark 1M
-  - mark 20M
-  - mark 50M
-```
-
-</details>
-
-- The 0 dB dashed line is the through connection, with CH0 and CH1 joined directly. S21 sits above it, at
-  **about +1.5 dB at low frequencies (|S21| ≈ 1.19)**. The voltage gain is below 1 times, yet S21 exceeds 1, because
-  the input has a high impedance (about 4.4 kΩ at low frequencies) and hardly loads the 50 Ω of CH0, while the output has a low
-  impedance (about 32 Ω) and can drive the 50 Ω of CH1. The circuit receives twice the voltage it would get when
-  connected directly to a 50 Ω line, and hands 0.6 of that to the 50 Ω — this is impedance conversion
-- **It falls from a few MHz.** It is +1.5 dB at 1 MHz, about 0 dB at 20 MHz (the same as the through) and about −2.3 dB at 50 MHz.
-  Three reasons add up:
-  - The fT of the 2SC1815 falls as the current and V<sub>CE</sub> get smaller. The datasheet's 80 MHz (minimum) is the value at
-    V<sub>CE</sub> 10 V and I<sub>C</sub> 1 mA, and for this circuit (0.83 mA, about 4.2 V) it was assumed to be around 40 MHz
-    (fT is the frequency at which the current gain falls to 1). As the frequency rises, the AC current gain β (beta) falls and the output impedance rises
-  - The base spreading resistance (rbb′ about 50 Ω) and C<sub>ob</sub> (3 pF at VCB about 4 V) also create a pole on the input side
-  - The clip lead of the SMA cable (about 80 nH per 10 cm) and the stray capacitance of the breadboard holes (a few pF per place)
-- The values used in the calculation for Fig. 5: Ie 0.83 mA, hFE 150, fT 40 MHz, Cob 3 pF and rbb′ 50 Ω, with the 80 nH of the clip leads (input and output)
-  and 5 pF of stray capacitance at each node added. The shorter the leads, the higher the frequency to which the response stays flat
-
-For the input side (S11), if you replace the circuit seen from the base with an equivalent circuit made only of resistors, capacitors and coils,
-you can draw it directly on the VNA screen (Fig. 6). From CH0 in order, place the clip lead (80 nH), the stray capacitance at the base node (5 pF),
-the bias R1 ∥ R2 (6.9 kΩ), C<sub>ob</sub> (3 pF), rbb′ plus the emitter-side resistance (50 Ω + RE ∥ 50 Ω ≈ 98 Ω),
-and finally the transistor input (rπ ∥ Cπ). The emitter moves together with the signal, so rπ (4.7 kΩ) looks
-1 + gm × 47.6 Ω ≈ 2.5 times larger, 11.8 kΩ, and Cπ (127 pF) looks 1/2.5 as large, 50 pF
-(gm = Ie / 26 mV ≈ 31.9 mA/V, Cπ = gm / (2π × fT)).
-
-![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/vna/02-emitter-follower.svg)
-
-<details><summary>Figure source (vna fence)</summary>
-
-```vna
-# NanoVNA screen (tommie-fence vna fence)
-device: litevna64
-sweep: 50k-100M 201
-title: Fig. 6 Input S11 (equivalent circuit), right end of Smith
-dut:
-  - series L 80n
-  - shunt C 5p
-  - shunt R 6k9
-  - shunt C 3p
-  - series R 98
-  - shunt R 11k8
-  - shunt C 50p
-  - open
-traces:
-  - S11 logmag
-  - S11 smith
-markers:
-  - 1M
-  - 20M
-  - 50M
-```
-
-</details>
-
-- At low frequencies S11 (Fig. 6) is near the right edge of the Smith chart. The Smith chart turns S11 into a map of impedance:
-  the right edge is open, the center is 50 Ω and the left edge is a short. As the frequency rises, the transistor's capacitance
-  makes it swing round toward the bottom (capacitive)
-- Fig. 5 and Fig. 6 are calculated, not measured. When you measure, put the VNA's Touchstone file (`.s2p`) next to this exercise's file
-  and write `data: <file name>.s2p` in the fence of Fig. 6; the measured line is then overlaid as a solid line
+Viewing the transmission (S21) and the input (S11) from 50 kHz to 100 MHz with a 50 Ω VNA (LiteVNA64) is in a side note, [2-2 the emitter follower on the VNA (in Japanese)](../../../01-circuits/02-transistors/02-emitter-follower-vna/README.md). S21 is about +1.5 dB at low frequencies (above 1 even though the voltage gain is below 1: impedance conversion) and falls from a few MHz (calculated).
 
 ## Parts
 
@@ -361,8 +180,7 @@ Measure the DC voltages (base, emitter, collector) with the multimeter's DC volt
 ## Verification with LTspice
 
 `sim/02-emitter-follower.cir` gave the operating point and the AC gain of Fig. 1. Q1 is a substitute model for the 2SC1815 (the same IS, BF, VAF and IKF as `09-rf/sim/agc.cir`,
-with a capacitance and TF added to put f<sub>T</sub> around 40 MHz (C<sub>π</sub> ≈ 125 pF). It was made from rough guides, so it is an assumption, not a measurement). S21 uses the VNA arrangement
-with the source and load at 50 Ω and R<sub>L</sub> removed; the clip leads and stray capacitance are not included.
+with a capacitance and TF added to put f<sub>T</sub> around 40 MHz (C<sub>π</sub> ≈ 125 pF). It was made from rough guides, so it is an assumption, not a measurement).
 
 <details><summary>Results table</summary>
 
@@ -373,10 +191,6 @@ with the source and load at 50 Ω and R<sub>L</sub> removed; the clip leads and 
 | Voltage gain (1 kHz, R<sub>L</sub> = 1 kΩ) | 0.94 times | 0.94 times (−0.51 dB) | Match |
 | Output (1 kHz, 0.5 Vpp input; the same model switched to a transient analysis) | about 0.47 Vpp | 0.469 Vpp (+0.236 V / −0.232 V) | Match |
 | Output (1 kHz, 1 Vpp input; same as above) | about +0.47 V on top, about −0.42 V at the bottom | +0.468 V / −0.434 V (2.9 % distortion) | Match (the model's I<sub>E</sub> is 0.90 mA, so the bottom limit is 0.02 V deeper) |
-| S21 (1 MHz) | +1.5 dB | +1.7 dB | Match |
-| S21 (20 MHz) | about −0.2 dB | +0.1 dB | Match |
-| S21 (50 MHz) | about −2.3 dB | −2.3 dB | Match |
-| S21 (100 MHz) | about −2.6 dB | −3.5 dB | The trend matches (Fig. 5 is calculated with the 80 nH lead and 5 pF stray capacitance, and differs by 1 dB) |
 
 </details>
 
