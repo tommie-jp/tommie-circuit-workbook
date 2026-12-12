@@ -11,11 +11,13 @@ reviewed: 2026-12-05
 
 # 4-3 反転増幅
 
-信号を − 入力へ抵抗 (Rin) で入れ、出力から同じ − 入力へ抵抗 (Rf) で帰還をかける。
-非反転入力 (+ 入力) は GND に直結。利得は −Rf/Rin で、**符号が反転**する。OP アンプの
-基本形の 3 つ目。この題では 1 kHz の正弦波を入れ、出力が 10 倍の大きさで逆向きに出ることを確かめる。
+入力を 10 倍にし、**向きを逆にして**出す OP アンプの回路。1 kHz の正弦波を入れて確かめる。
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/03-inverting-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -46,18 +48,33 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/03-inverting-amp.svg)
+</details>
 
-- 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
-- **+ 入力を GND に直結**したのが反転増幅の印。OP アンプは + 入力 = − 入力になるように出力を
-  動かすので、− 入力は GND につながっていないのに 0 V に保たれる。これを**仮想接地**と呼ぶ
-- Rin (10 kΩ (キロオーム)) が入力インピーダンス、Rf (100 kΩ) が帰還。
-  **利得 = −Rf/Rin = −10 倍**
-- − 入力が 0 V なので、Rin には 入力 ÷ Rin の電流が流れる。OP アンプの入力には電流が
-  流れ込まないので、この電流はそのまま Rf を通って出力へ抜ける。Rf の両端の電圧は
-  電流 × Rf なので、出力 = −入力 × Rf/Rin になる
+- **+ 入力を GND に直結**したのが反転増幅の印
+- 利得は −Rf/Rin = −100 kΩ / 10 kΩ = **−10 倍**。マイナスは向きが逆になることを表す
+- 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る
+
+## この題で確かめること
+
+- 0.1 V (振幅) の入力が、1.0 V の出力になる (10 倍)
+- 入力が上がるとき出力は下がる (位相が 180° ずれる)
+
+## 部品
+
+| 記号 | 部品 | 値 |
+| --- | --- | --- |
+| U1 | オペアンプ (2 回路入りの片方) | LM358 |
+| Rin | 抵抗 (入力) | 10 kΩ |
+| Rf | 抵抗 (帰還) | 100 kΩ |
+| — | 信号源 | 1 kHz、振幅 0.1 V |
+| — | 電源 | ±5 V (AD3 の Supplies。V+ = +5 V、V− = −5 V) |
+| — | 計器 | AD3 の W1 (信号源)・Scope 1+/2+ (入力と出力) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/03-inverting-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -97,22 +114,24 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/03-inverting-amp.svg)
+</details>
 
-- 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 (信号発生器) に当たる。
-  電源のレールの分け方は 4-1 と同じ (下の青レールは −5 V で、GND ではない)
-- **IN+ (PIN 3、12 列) は GND に直結。** `h12--h15`、溝をまたぐ線、`a15--(-t15)` の
-  3 本の黒い線で上の青レールへつなぐ。分圧は要らない
-- **IN− (PIN 2、11 列) に Rin と Rf の両方が集まる。** W1 の信号は 6 列で溝をまたいで下ブロックへ下り、
-  Rin (6→11 列) を通ってここへ入る。Rf はここから出力 (PIN 1、10 列) へ戻す
-- Scope はブレッドボードの下に別の箱 (AD3 Scope) で描いた。1+ (橙) は入力の 6 列 (`j6`)、2+ (緑) は出力の 10 列 (`j10`) に挿し、
-  1− と 2− (黒) は GND につながる 15 列 (`j15`・`i15`) へ挿す
-- コンデンサ (直流カット) は無い。信号発生器 (W1) は 0 V を中心に振れるので直結でよい
+- 上のレールは +5 V (赤) と GND (青)。**下の青いレールは −5 V で、GND ではない**
+- IN+ (PIN 3) は GND へ、IN− (PIN 2) には Rin と Rf の両方をつなぐ
+- Scope の 1+ (橙) を入力に、2+ (緑) を出力に挿す。1− と 2− (黒) は GND へ
+
+<details><summary>配線の細かいこと</summary>
+
+- 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 (信号発生器) に当たる
+- IN+ (PIN 3、12 列) は、`h12--h15`、溝をまたぐ線、`a15--(-t15)` の 3 本の黒い線で上の青いレールへつなぐ
+- W1 の信号は 6 列で溝をまたいで下のブロックへ下り、Rin (6→11 列) を通って IN− (11 列) へ入る。
+  Rf は 11 列から出力 (PIN 1、10 列) へ戻す
+- Scope の 1+ は入力の 6 列 (`j6`)、2+ は出力の 10 列 (`j10`)、1− と 2− は GND につながる 15 列 (`j15`・`i15`) に挿す
+- 直流を切るコンデンサは無い。信号発生器 (W1) は 0 V を中心に振れるので直結でよい
+
+</details>
 
 ## 計器の設定
-
-オシロには AD3 の Scope を使う。1 kHz の正弦波の振幅と向き (反転) を見る題で、10 MHz よりずっと低いから。
-W1 は 4-2 と同じ 1 kHz・振幅 0.1 V・オフセット 0 V。Scope は CH1 を入力 (6 列)、CH2 を出力 (10 列) にする。
 
 | 設定 | 値 |
 | --- | --- |
@@ -121,6 +140,10 @@ W1 は 4-2 と同じ 1 kHz・振幅 0.1 V・オフセット 0 V。Scope は CH1 
 | Scope CH2 (出力、10 列) | DC、500 mV/div |
 | Time | 200 µs/div (マイクロ秒) |
 | Trigger | CH1、立ち上がり、0 V |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/03-inverting-amp.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -132,25 +155,14 @@ ch2: {wave: sine 1kHz 1V phase 180deg, range: 500mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/03-inverting-amp.svg)
+</details>
 
-図3 は 2 本とも 500 mV/div。CH1 (入力) は 0.2 Vpp、CH2 (出力) は 2.0 Vpp で、高さは 10 倍。
-入力が上がるとき出力は下がり、山と谷が入れ替わる (位相 180°)。
-
-## 部品
-
-| 記号 | 部品 | 値 |
-| --- | --- | --- |
-| U1 | オペアンプ (2 回路入りの片方) | LM358 |
-| Rin | 抵抗 (入力) | 10 kΩ |
-| Rf | 抵抗 (帰還) | 100 kΩ |
-| — | 信号源 | 1 kHz、振幅 0.1 V |
-| — | 電源 | ±5 V (AD3 の Supplies。V+ = +5 V、V− = −5 V) |
-| — | 計器 | AD3 の W1 (信号源)・Scope 1+/2+ (入力と出力) |
+図3 は 2 本とも 500 mV/div。CH1 (入力) は 0.2 Vpp、CH2 (出力) は 2.0 Vpp で、高さが 10 倍になる。
+山と谷が入れ替わる (位相 180°)。
 
 ## 見るべき値
 
-測り方は 4-2 と同じ (信号発生器は AD3 の W1、Scope の CH1 を入力の 6 列、CH2 を出力の 10 列。図3)。表の値は計算値。利得 A = −Rf/Rin。
+表の値は計算値。
 
 | 測る所 | 期待する値 | 分かること |
 | --- | --- | --- |
@@ -162,9 +174,22 @@ measure: [vpp, freq, phase]
 **入力インピーダンスが Rin で決まってしまう**のが反転増幅の弱点。
 高いインピーダンスが欲しい信号源には 4-2 の非反転を使う。
 
+## 詳しく — なぜ −Rf/Rin 倍になるか
+
+OP アンプは、+ 入力と − 入力が同じ電圧になるように出力を動かす。+ 入力は GND なので、
+− 入力も GND につながっていないのに 0 V に保たれる。これを**仮想接地**と呼ぶ。
+
+− 入力が 0 V なので、Rin には「入力 ÷ Rin」の電流が流れる。OP アンプの入力には電流が流れ込まないので、
+この電流はそのまま Rf を通って出力へ抜ける。Rf の両端の電圧は「電流 × Rf」で、
+− 入力の側が 0 V だから、出力 = −入力 × Rf/Rin になる。
+
 ## LTspice での確かめ
 
-`sim/03-inverting-amp.cir` で図1 を過渡解析で走らせた (1 kHz、0.1 V)。オペアンプは 1 極の簡易モデル
+`sim/03-inverting-amp.cir` で図1 を過渡解析で走らせた (1 kHz、0.1 V)。本文の数字はすべて合う。
+
+<details><summary>結果の表</summary>
+
+オペアンプは 1 極の簡易モデル
 (GBW 1 MHz、SR 0.3 V/µs、出力は V+ − 1.5 V と V− + 0.1 V で頭打ち。LM358 相当の**仮定**で、実測ではない)。
 
 | 項目 | 本文の数字 | LTspice | 判定 |
@@ -173,6 +198,8 @@ measure: [vpp, freq, phase]
 | 位相 | 180° ずれる | 反転 (出力のゼロ交差が 1.7 µs 遅れるだけ。1 kHz で位相の遅れは 0.6°) | 合う |
 | − 入力 (仮想接地) | 0 V に保たれる | ±1.0 mV | 合う |
 | 入力インピーダンス | 10 kΩ | (R<sub>in</sub> そのもの。算術) | 本文のとおり |
+
+</details>
 
 ## 出典
 
