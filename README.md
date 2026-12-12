@@ -9,6 +9,8 @@
 電験三種・FPGA の 5 冊と、番外の工作がある。1 題に 1 つの回路で、回路図と実体配線図を並べ、
 計器で見えるはずの画面と、測って比べる値を書いてある。
 
+![組んで、測って、確かめる電子回路の教科書: 回路・Analog Discovery・NanoVNA と tinySA・電験三種・番外の工作・FPGA の図](images/social-card.ja.png)
+
 ## たとえば 1 題め
 
 [1-1 LED を点ける — 抵抗で電流を決める](01-circuits/01-basics/01-led.md)。
@@ -69,8 +71,6 @@
 - 図は [tommie-fence](https://github.com/tommie-jp/tommie-fence) の Markdown フェンスで書いてある
   (回路図・実体配線図・計器の画面・グラフ)。フェンスの字の読み方は
   [YAML の書き方](https://github.com/tommie-jp/tommie-fence/blob/main/examples/yaml.ja.md)
-
-  [![この本の図は tommie-fence で書く: 回路図・ブレッドボード・ユニバーサル基板・オシロ・NanoVNA](images/social-card.ja.png)](https://github.com/tommie-jp/tommie-fence)
 
 - 部品の型番のデータシートは [部品のデータシート (リンク集)](datasheets.md)
 - 標準の計器は Analog Discovery 3・LiteVNA64・tinySA Ultra ZS405、マイコンは Raspberry Pi Pico 2
