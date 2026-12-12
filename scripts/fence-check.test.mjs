@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fenceCheckArgs, findFenceCheck, problemOf } from './fence-check.mjs';
+import { fenceCheckArgs, findFenceCheck, mainCheckoutOf, problemOf } from './fence-check.mjs';
+import { ROOT } from './collect.mjs';
 
 /** 教科書と、隣に置いた公開側の monorepo を作る。`built` なら dist まで。 */
 function sideBySide(built) {
@@ -19,6 +20,17 @@ function sideBySide(built) {
 test('finds fence-check in the monorepo next to the book', () => {
   const { book, cli } = sideBySide(true);
   assert.deepEqual(findFenceCheck(book, {}), { path: cli, reason: null });
+});
+
+test('in a git worktree, also finds the monorepo next to the main checkout', () => {
+  const { book, cli } = sideBySide(true);
+  const worktree = mkdtempSync(join(tmpdir(), 'fence-check-wt-'));
+  assert.deepEqual(findFenceCheck(worktree, {}, book), { path: cli, reason: null });
+});
+
+test('mainCheckoutOf gives the main checkout of a worktree, and null outside git', () => {
+  assert.equal(mainCheckoutOf(mkdtempSync(join(tmpdir(), 'fence-check-'))), null);
+  assert.equal(mainCheckoutOf(ROOT) !== null, true);
 });
 
 test('FENCE_CHECK wins over the monorepo next to the book', () => {

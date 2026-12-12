@@ -216,7 +216,7 @@ npm run check -- --verbose   # ネットリストも出す。意図した回路�
 | --- | --- | --- | --- |
 | 置き場・front matter・フェンスの読み・計画とのずれ | `scripts/check.mjs` | `npm run check` (`all`) | — |
 | 回路図と実体配線図のつながりの一致 | `scripts/netlist-parity.mjs` | `npm run parity` (`all`) | — |
-| 図の崩れ (部品の重なり・線が胴を通る・十字・名札の衝突) が増えていないか | `scripts/fence-check.mjs` (tommie-fence の `fence-check`) | `npm run check` (`all`)。公開側の monorepo が隣に無ければ飛ばす | — |
+| 図の崩れ (部品の重なり・線が胴を通る・十字・名札の衝突) が増えていないか | `scripts/fence-check.mjs` (tommie-fence の `fence-check`) | `npm run check` (`all`)。公開側の monorepo が隣に無ければ飛ばす (git の worktree では、元の作業ツリーの隣も探す) | — |
 | アナログ回路の数 | LTspice (または算術) | 手元 | `## LTspice での確かめ` |
 | Verilog | iverilog・Verilator・Yosys・cocotb | 手元 | `## シミュレーションでの確かめ` |
 | Pico 2 のプログラム (C・MicroPython) | SDK のモック・`machine` のスタブ・PIO エミュレータ (`tests/pico/`) | `npm run pico:test` (`all`) | `## プログラムでの確かめ` |

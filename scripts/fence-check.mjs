@@ -3,7 +3,9 @@
  *
  * 道具は tommie-fence の `packages/fence-check`。Release の tgz には出していないので、
  * **公開側の monorepo を教科書の隣に置いたときだけ回る** (`../tommie-fence`、または
- * 環境変数 `FENCE_CHECK` に `dist/cli.cjs` の場所)。無ければ 1 行言って飛ばす —
+ * 環境変数 `FENCE_CHECK` に `dist/cli.cjs` の場所)。git の worktree で回すときは、worktree の隣に
+ * 無ければ元の作業ツリー (main の checkout) の隣も探す — worktree を別の場所に切ると黙って飛ばされ、
+ * 図の崩れを見落としたため (2026-12-13、06-fpga 16-8)。無ければ 1 行言って飛ばす —
  * 教科書だけを clone した人の check を赤くしない。
  *
  *   npm run fence-check                 基準に無い件だけを出す (check も同じものを回す)
@@ -15,25 +17,43 @@
 
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './collect.mjs';
 
 export const BASELINE_FILE = 'fence-check.json';
 export const ALLOW_FILE = 'fence-check-allow.json';
 
-/** fence-check の CLI の所在。見つからなければ path は null で、理由を 1 行。 */
-export function findFenceCheck(root = ROOT, env = process.env) {
+/**
+ * worktree の元の作業ツリー (main の checkout) の場所。git の外なら null。
+ * worktree の中でなければ自分自身が返る (共通の .git の親)。
+ */
+export function mainCheckoutOf(root) {
+  const run = spawnSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd: root, encoding: 'utf8' });
+  if (run.status !== 0) return null;
+  const common = run.stdout.trim();
+  return basename(common) === '.git' ? dirname(common) : null;
+}
+
+/**
+ * fence-check の CLI の所在。見つからなければ path は null で、理由を 1 行。
+ * 探すのは `FENCE_CHECK`、教科書の隣、worktree なら元の作業ツリーの隣の順。
+ */
+export function findFenceCheck(root = ROOT, env = process.env, main = mainCheckoutOf(root)) {
   if (env.FENCE_CHECK) {
     return existsSync(env.FENCE_CHECK)
       ? { path: env.FENCE_CHECK, reason: null }
       : { path: null, reason: `FENCE_CHECK の場所に fence-check がありません: ${env.FENCE_CHECK}` };
   }
-  const monorepo = resolve(root, '..', 'tommie-fence');
-  const cli = join(monorepo, 'packages', 'fence-check', 'dist', 'cli.cjs');
-  if (existsSync(cli)) return { path: cli, reason: null };
-  if (existsSync(join(monorepo, 'packages', 'fence-check'))) {
-    return { path: null, reason: `fence-check を組んでいません (${monorepo} で npm run build -w fence-check)` };
+  const books = [...new Set([root, main].filter((dir) => dir !== null).map((dir) => resolve(dir)))];
+  const monorepos = books.map((book) => resolve(book, '..', 'tommie-fence'));
+  for (const monorepo of monorepos) {
+    const cli = join(monorepo, 'packages', 'fence-check', 'dist', 'cli.cjs');
+    if (existsSync(cli)) return { path: cli, reason: null };
+  }
+  const unbuilt = monorepos.find((monorepo) => existsSync(join(monorepo, 'packages', 'fence-check')));
+  if (unbuilt !== undefined) {
+    return { path: null, reason: `fence-check を組んでいません (${unbuilt} で npm run build -w fence-check)` };
   }
   return { path: null, reason: 'fence-check 無し (公開側の tommie-fence を教科書の隣に置くと回る)' };
 }
