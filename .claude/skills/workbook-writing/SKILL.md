@@ -141,6 +141,17 @@ CPU に載せる OS や言語処理系) か、複数の計器の組み合わせ�
 - 英語版は `# WSL2 bash`・`# Windows PowerShell`・`# MSYS2 UCRT64 terminal (Windows)`・`# bash inside the container`・
   `# shell of Linux inside the model`・`# bash on the Raspberry Pi`・`# bash on a Linux PC` と訳す
 
+### おまけ (本文から外す読み物)
+
+本文はなるべく短くする。題が無くても進められる読み物 (仕組みの深掘り・別の計器での寄り道・背景・作者の環境の記録) は、
+題の隣のフォルダの `README.md` (例 `08-fpga-board/27-litex/README.md`) におまけとして書き、元の題から結論 1 文とリンクで指す。
+おまけは題ではない (front matter・`plan.yaml`・目次・進捗の表に出ない)。決まりの本体と、節を移す手順は CONTRIBUTING.md の「おまけ」。
+
+- 題を書きながら節が長くなったら、まず「題の手順と見るべき値に要るか」を問う。要らなければおまけへ
+- おまけにしない: 回路図・実体配線図・計器の設定・見るべき値、題名に出てくる計器の節
+- フェンスはおまけにも書ける。`npm run check` と `npm run figures` が題と同じく扱う。図の番号はおまけの中で 1 から
+- 英語版のある題から節を移したら、英語版からも抜いて `ja:` を付け直す (フェンスの数がずれると `npm run en:check` が落ちる)
+
 ### 書くモデルの分け方
 
 題を書くのは Opus を基本にし、書いた束ごとに別のセッションの Fable で確認して `reviewed:` を書く。
