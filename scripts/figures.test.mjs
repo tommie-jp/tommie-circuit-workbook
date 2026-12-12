@@ -5,6 +5,9 @@ import { FENCES, fencesIn } from './fences.mjs';
 
 const PATH = '01-circuits/01-basics/03-rc-charge.md';
 
+/** 畳んだフェンスの形: 画像の行、空行、`<details>`、空行、フェンス、空行、`</details>`。 */
+const folded = (image, summary, fence) => [image, '', `<details><summary>${summary}</summary>`, '', ...fence, '', '</details>'];
+
 test('names figures the way the fence tools name their output', () => {
   const { blocks } = fencesIn('```circuit\n```\n\n```scope\n```\n\n```scope\n```\n');
 
@@ -15,16 +18,39 @@ test('names figures the way the fence tools name their output', () => {
   ]);
 });
 
-test('puts an image line right after each fence, skipping other code blocks', () => {
+test('folds each figure fence in <details> with its image above, skipping other code blocks', () => {
   const text = '# t\n\n```circuit\nparts:\n```\n\n```text\n```\n\n```bread\n```\n\nend\n';
 
-  assert.equal(withFigures(PATH, text), [
-    '# t', '', '```circuit', '# 回路図 (tommie-fence の circuit フェンス)', 'parts:', '```', '',
-    `![回路図](${PAGES_URL}/01-circuits/01-basics/circuit/03-rc-charge.svg)`, '',
-    '```text', '```', '', '```bread', '# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)', '```', '',
-    `![ブレッドボードの実体配線図](${PAGES_URL}/01-circuits/01-basics/breadboard/03-rc-charge.svg)`, '',
+  const written = withFigures(PATH, text);
+
+  assert.equal(written, [
+    '# t', '',
+    ...folded(`![回路図](${PAGES_URL}/01-circuits/01-basics/circuit/03-rc-charge.svg)`, '図の元 (circuit フェンス)',
+      ['```circuit', '# 回路図 (tommie-fence の circuit フェンス)', 'parts:', '```']), '',
+    '```text', '```', '',
+    ...folded(`![ブレッドボードの実体配線図](${PAGES_URL}/01-circuits/01-basics/breadboard/03-rc-charge.svg)`,
+      '図の元 (bread フェンス)', ['```bread', '# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)', '```']), '',
     'end', '',
   ].join('\n'));
+  assert.equal(withFigures(PATH, written), written);
+});
+
+test('keeps paragraphs apart when a fence touches text above or below', () => {
+  const written = withFigures(PATH, 'above\n```circuit\n```\nbelow\n');
+
+  assert.match(written, /^above\n\n!\[/);
+  assert.match(written, /\n```\n\n<\/details>\n\nbelow\n$/);
+  assert.equal(withFigures(PATH, written), written);
+});
+
+test('turns the old layout (image after the fence) into the folded one', () => {
+  const old = `\`\`\`circuit\n\`\`\`\n\n![回路図](${PAGES_URL}/01-circuits/01-basics/circuit/03-rc-charge.svg)\n\ntext\n`;
+
+  const lines = withFigures(PATH, old).split('\n');
+
+  assert.equal(lines[0], `![回路図](${PAGES_URL}/01-circuits/01-basics/circuit/03-rc-charge.svg)`);
+  assert.equal(lines.filter((line) => line.startsWith('![')).length, 1);
+  assert.deepEqual(lines.slice(-4), ['</details>', '', 'text', '']);
 });
 
 test('rewriting twice changes nothing, and stale lines are replaced', () => {
@@ -56,8 +82,8 @@ test('labels the copper fence as a dimension drawing', () => {
   const text = '```copper\n```\n';
 
   assert.equal(withFigures(PATH, text), [
-    '```copper', '# 銅張り基板の寸法図 (tommie-fence の copper フェンス)', '```', '',
-    `![銅張り基板の寸法図](${PAGES_URL}/01-circuits/01-basics/copper/03-rc-charge.svg)`, '',
+    ...folded(`![銅張り基板の寸法図](${PAGES_URL}/01-circuits/01-basics/copper/03-rc-charge.svg)`, '図の元 (copper フェンス)',
+      ['```copper', '# 銅張り基板の寸法図 (tommie-fence の copper フェンス)', '```']), '',
   ].join('\n'));
 });
 
@@ -65,8 +91,8 @@ test('labels the logic fence as a logic analyser screen', () => {
   const text = '```logic\n```\n';
 
   assert.equal(withFigures(PATH, text), [
-    '```logic', '# ロジックアナライザの画面 (tommie-fence の logic フェンス)', '```', '',
-    `![ロジックアナライザの画面](${PAGES_URL}/01-circuits/01-basics/logic/03-rc-charge.svg)`, '',
+    ...folded(`![ロジックアナライザの画面](${PAGES_URL}/01-circuits/01-basics/logic/03-rc-charge.svg)`, '図の元 (logic フェンス)',
+      ['```logic', '# ロジックアナライザの画面 (tommie-fence の logic フェンス)', '```']), '',
   ].join('\n'));
 });
 
@@ -85,6 +111,7 @@ test('rewrites a stale name comment, keeps the author comment, and skips plantum
   assert.match(fixed, /```scope\n# オシロスコープの画面 \(tommie-fence の scope フェンス\)\n# 書き手の注\ntitle: a/);
   assert.doesNotMatch(fixed, /古い名/);
   assert.doesNotMatch(withFigures(PATH, '```plantuml\n@startuml\n```\n'), /tommie-fence の/);
+  assert.match(withFigures(PATH, '```plantuml\n@startuml\n```\n'), /<summary>図の元 \(PlantUML\)<\/summary>/);
 });
 
 test('English entries get English labels and figures under en/', () => {
@@ -94,10 +121,11 @@ test('English entries get English labels and figures under en/', () => {
   const written = withFigures(path, text);
 
   assert.equal(written, [
-    '# t', '', '```circuit', '# Schematic (tommie-fence circuit fence)', 'parts:', '```', '',
-    `![Schematic](${PAGES_URL}/en/01-circuits/01-basics/circuit/03-rc-charge.svg)`, '',
-    '```scope', '# Oscilloscope screen (tommie-fence scope fence)', '```', '',
-    `![Oscilloscope screen](${PAGES_URL}/en/01-circuits/01-basics/scope/03-rc-charge.svg)`, '',
+    '# t', '',
+    ...folded(`![Schematic](${PAGES_URL}/en/01-circuits/01-basics/circuit/03-rc-charge.svg)`, 'Figure source (circuit fence)',
+      ['```circuit', '# Schematic (tommie-fence circuit fence)', 'parts:', '```']), '',
+    ...folded(`![Oscilloscope screen](${PAGES_URL}/en/01-circuits/01-basics/scope/03-rc-charge.svg)`,
+      'Figure source (scope fence)', ['```scope', '# Oscilloscope screen (tommie-fence scope fence)', '```']), '',
   ].join('\n'));
   assert.equal(withFigures(path, written), written);
 });

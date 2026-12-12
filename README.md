@@ -67,14 +67,16 @@
 
 - 部品の型番のデータシートは [部品のデータシート (リンク集)](datasheets.md)
 
-- GitHub では、各フェンス (YAML の字) の直後に、その図が画像で出る。図は main に push するたびに
+- GitHub では、図が画像で先に出て、その元のフェンス (YAML の字) は「図の元」の `<details>` に畳んである
+  (開いたときだけ見える)。LTspice の節の結果の表も同じく畳んである。図は main に push するたびに
   [GitHub Pages](https://tommie-jp.github.io/tommie-circuit-workbook/) へ描き直して載せる
   (`.github/workflows/pages.yml`)。push の直後の数分は前の図が出る
 - GitHub はフェンスの言語名を出さないので、各フェンスの 1 行目に `# 回路図 (tommie-fence の circuit フェンス)` の
   ようなコメントを置く。画像の行と同じく `npm run figures` が書くので、手で書かない (図とプレビューには出ない)
 - 書きながら図を見るには VS Code 拡張 tommie-fence
   ([Release](https://github.com/tommie-jp/tommie-fence/releases) の `.vsix`) を入れて
-  Markdown のプレビューを開く (プレビューでは画像の行を `.vscode/hide-github-figures.css` で隠す)
+  Markdown のプレビューを開く (プレビューでは画像の行を `.vscode/hide-github-figures.css` で隠し、
+  畳んだ `<details>` を開いて拡張の描いた図を見せる)
 - フェンスの字は YAML。読み方・直し方の要点は
   [YAML の書き方](https://github.com/tommie-jp/tommie-fence/blob/main/examples/yaml.ja.md)
 - 手元で SVG に書き出すなら `npm ci && npm run render` (`out/` に出る。コミットしない)
@@ -199,7 +201,7 @@ npm ci
 npm run all    # 試験・Markdown の lint・全題の検査 (CI と同じ)
 npm run toc    # 題を足したら目次を書き直す (README の印の間だけ)
 npm run progress   # 題を足した・PROGRESS.md の箱を付けた・reviewed を書いたら。箱を題の seen に書き戻してから表を書き直す
-npm run figures   # フェンスを足した・消した・動かしたら、GitHub で見せる画像の行を書き直す
+npm run figures   # フェンスを足した・消した・動かしたら、GitHub で見せる画像の行を書き直す (フェンスを <details> に畳み、画像の行をその上に置く)
 npm run check -- --verbose   # ネットリストも出す。意図した回路と突き合わせる
 ```
 

@@ -1,8 +1,8 @@
 /**
  * GitHub で図を見せるための画像の行。
  *
- * GitHub はフェンスを図にしないので、図になるフェンスの閉じの直後に、GitHub Pages に
- * 置いた SVG への画像の行を 1 行ずつ置く。**この行は `npm run figures` が書く。手で直さない。**
+ * GitHub はフェンスを図にしないので、図になるフェンスごとに、GitHub Pages に置いた SVG への
+ * 画像の行を 1 行ずつ置く。フェンスは `<details>` に畳み、画像の行はその上に置く (`withFigures`)。**この行は `npm run figures` が書く。手で直さない。**
  * 図そのものは `.github/workflows/pages.yml` が main の push ごとに描いて Pages に載せる
  * (置き方は `out/` と同じ `<NN-冊>/<NN-章>/<フェンス>/<NN-題>.svg`)。
  *
@@ -114,17 +114,27 @@ function foldedAt(lines, open) {
   return lines[open - 1] === '' && DETAILS_OPEN.test(lines[open - 2] ?? '') ? open - 2 : null;
 }
 
-/** 前に書いた画像の行を (前の空行ごと) 除く。 */
+/** 前に書いた画像の行を (前の空行ごと。文書の頭なら後ろの空行ごと) 除く。 */
 function withoutFigures(lines) {
   return lines.filter((line, index) => {
     if (FIGURE_LINE.test(line) || LABEL_LINE.test(line)) return false;
+    if (line === '' && index === 1 && FIGURE_LINE.test(lines[0])) return false;
     return !(line === '' && FIGURE_LINE.test(lines[index + 1] ?? ''));
   });
 }
 
+/** 畳むときの `<summary>` の字。plantuml は名の知れた言語なので名前だけ。 */
+function summaryOf(spelling, fence, english) {
+  if (fence === 'plantuml') return english ? 'Figure source (PlantUML)' : '図の元 (PlantUML)';
+  return english ? `Figure source (${spelling} fence)` : `図の元 (${spelling} フェンス)`;
+}
+
 /**
- * 画像の行を書き直した本文。書いてあるものは消してから、フェンスの閉じの直後に置き直す。
- * `<details>` に畳んだフェンスは、閉じの直後でなく `<details>` の上に置く。
+ * 画像の行を書き直した本文。書いてあるものは消してから置き直す。
+ *
+ * **図のフェンスは `<details>` に畳み、画像の行をその上に置く** — GitHub で図が先に出て、
+ * YAML は開いたときだけ見える。畳んでいないフェンスはここで畳む。
+ * 字下げしたフェンス (箇条書きの中) は畳まず、今までどおり閉じの直後に画像の行を置く。
  */
 export function withFigures(path, text) {
   const lines = withoutFigures(text.split('\n'));
@@ -139,17 +149,25 @@ export function withFigures(path, text) {
     if (block.close === null) return;
     const indent = /^ */.exec(lines[block.open])[0];
     const image = `${indent}![${labelsOf[block.fence]}](${PAGES_URL}/${figures[index]})`;
-    const folded = foldedAt(lines, block.open);
-    if (folded === null) after.set(block.close, image);
-    else before.set(folded, image);
     const spelling = /^ *(?:`{3,}|~{3,}) *(\S+)/.exec(lines[block.open])?.[1];
+    const folded = foldedAt(lines, block.open);
+    if (folded !== null) {
+      before.set(folded, [image, '']);
+    } else if (indent !== '') {
+      after.set(block.close, ['', image]);
+    } else {
+      const gapAbove = (lines[block.open - 1] ?? '') === '' ? [] : [''];
+      const gapBelow = (lines[block.close + 1] ?? '') === '' ? [] : [''];
+      before.set(block.open, [...gapAbove, image, '', `<details><summary>${summaryOf(spelling, block.fence, english)}</summary>`, '']);
+      after.set(block.close, ['', '</details>', ...gapBelow]);
+    }
     if (block.fence !== 'plantuml' && spelling) labels.set(block.open, labelLine(indent, spelling, block.fence, english));
   });
-  return lines.flatMap((line, index) => {
-    const head = before.has(index) ? [before.get(index), ''] : [];
-    const out = [...head, ...(labels.has(index) ? [line, labels.get(index)] : [line])];
-    return after.has(index) ? [...out, '', after.get(index)] : out;
-  }).join('\n');
+  return lines.flatMap((line, index) => [
+    ...(before.get(index) ?? []),
+    ...(labels.has(index) ? [line, labels.get(index)] : [line]),
+    ...(after.get(index) ?? []),
+  ]).join('\n');
 }
 
 /** 日本語の題と、英語版の題 (`en/`)。英語版は front matter の検査をここでは掛けない (en-check.mjs が見る)。 */
