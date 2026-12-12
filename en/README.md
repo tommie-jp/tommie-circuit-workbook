@@ -13,4 +13,6 @@ Four of the five books are being translated, in this order: 01-circuits, 02-anal
 Figures are drawn from [tommie-fence](https://github.com/tommie-jp/tommie-fence) fences. GitHub does not draw them,
 so each fence is followed by an image of the figure.
 
+[![The figures are written as tommie-fence fences: schematic, breadboard, perfboard, oscilloscope, NanoVNA](../images/social-card.png)](https://github.com/tommie-jp/tommie-fence)
+
 License: CC BY 4.0.

@@ -11,6 +11,8 @@
 (` ```circuit ` / ` ```breadboard ` / ` ```perfboard `)、銅張り基板の寸法図は ` ```copper `、NanoVNA の画面は ` ```vna `、オシロスコープの画面は ` ```scope `、ロジックアナライザの画面は ` ```logic `、
 周波数特性や特性曲線のグラフは ` ```graph ` で書く。
 
+[![この本の図は tommie-fence で書く: 回路図・ブレッドボード・ユニバーサル基板・オシロ・NanoVNA](images/social-card.ja.png)](https://github.com/tommie-jp/tommie-fence)
+
 標準の計器は Analog Discovery 3・LiteVNA64・tinySA Ultra ZS405、マイコンは Raspberry Pi Pico 2
 (プログラムは C / C++ が第 1、MicroPython が第 2 で併記)。一覧は [回路の教科書](01-circuits/README.md) にある。
 
