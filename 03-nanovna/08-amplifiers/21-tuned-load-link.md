@@ -418,7 +418,7 @@ f<sub>T</sub> 200 MHz では C<sub>π</sub> が小さくベースの電圧が落
 
 ## 出典
 
-自作。共通の段と等価回路は 8-1・8-20 (同調負荷は 8-22)、T37-2 の A<sub>L</sub> (4.0 nH/回²) は 4-14 と 01-circuits の README の「部品の形と周波数の範囲」と同じ値。
+自作。共通の段と等価回路は 8-1・8-20 (同調負荷は 8-22)、T37-2 の A<sub>L</sub> (4.0 nH/回²) は 4-14 と 01-circuits の rules.md の「部品の形と周波数の範囲」と同じ値。
 整合で電力が最大になる条件 (反射した抵抗 = 源の並列抵抗) は交流回路の教科書に共通する内容による。
 
 参考: [インピーダンス整合 (Wikipedia)](https://ja.wikipedia.org/wiki/インピーダンス整合)、[Q値 (Wikipedia)](https://ja.wikipedia.org/wiki/Q値)、[Miller effect (Wikipedia)](https://en.wikipedia.org/wiki/Miller_effect)、[Toroidal inductors and transformers (Wikipedia)](https://en.wikipedia.org/wiki/Toroidal_inductors_and_transformers)

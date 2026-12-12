@@ -74,7 +74,7 @@
 
 - 部品の型番のデータシートは [部品のデータシート (リンク集)](datasheets.md)
 - 標準の計器は Analog Discovery 3・LiteVNA64・tinySA Ultra ZS405、マイコンは Raspberry Pi Pico 2
-  (プログラムは C / C++ が第 1、MicroPython が第 2 で併記)。一覧と使える範囲は [回路の教科書](01-circuits/README.md) にある
+  (プログラムは C / C++ が第 1、MicroPython が第 2 で併記)。一覧と使える範囲は [回路の教科書の決まり](01-circuits/rules.md) にある
 
 ## 書く人へ
 

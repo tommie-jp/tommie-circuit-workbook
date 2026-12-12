@@ -1,5 +1,5 @@
 /**
- * 全部の冊の題のファイルを集めて読む。`README.md` (目次) は題ではないので外す。
+ * 全部の冊の題のファイルを集めて読む。`README.md` (目次) と冊の直下の .md (`rules.md` など) は題ではないので外す。
  *
  * 目次 (`toc.mjs`)・検査 (`check.mjs`)・図 (`render.mjs`) が同じ集め方をする。
  * 集め方が食い違うと「検査は通ったのに目次に無い」題が出るため、1 か所に置く。
@@ -13,9 +13,13 @@ import { validateEntry } from './entry.mjs';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-/** 冊のディレクトリの下の .md を全部 (深さを問わず)。README.md は除く。 */
+/**
+ * 冊の章のディレクトリの下の .md を全部 (深さを問わず)。README.md は除く。
+ * 冊の直下の .md (目次の README.md、決まりの rules.md) は題ではないので外す。
+ */
 export function listEntryPaths(root = ROOT) {
-  return BOOKS.flatMap((book) => walk(join(root, book.dir)))
+  const inChapter = (book) => (path) => relative(join(root, book.dir), path).includes(sep);
+  return BOOKS.flatMap((book) => walk(join(root, book.dir)).filter(inChapter(book)))
     .filter((path) => path.endsWith('.md') && !path.endsWith(`${sep}README.md`))
     .map((path) => relative(root, path).split(sep).join('/'))
     .sort();
