@@ -6,7 +6,7 @@ title: Crystal oscillation — CMOS inverter plus crystal
 tier: 50
 source: 自作
 board: BB
-ja: 76b8679b8701a2f915031a77f0df4672fdcd7852
+ja: 9c743d893ec826c9ecefea6dd2e1e9b13a186b98
 ---
 
 # 3-5 Crystal oscillation — CMOS inverter plus crystal
@@ -181,41 +181,9 @@ measure: [vpp, freq]
 Fig. 3 is an expected waveform from calculation, not a measurement. A 5 V square wave is overlaid with the 9 MHz bandwidth of the AD3 as a first-order lag (time constant 17.7 ns = 1 ÷ (2π (π is pi) × 9 MHz)).
 The 250 ns gap between the cursors is one period, which corresponds to 4 MHz. The rounded edges come almost entirely from the bandwidth of the instrument, not from the delay of the 74HC04 itself.
 
-### Looking at the crystal alone with a VNA (supplement)
+### Looking at the crystal alone with a VNA
 
-Before building the oscillator, you can check the resonance of the crystal itself with the S21 of a LiteVNA64 (the lower limit is 50 kHz, so 4 MHz is in range).
-As with the series fixture of 3-1 in the NanoVNA book, insert the crystal in series between CH0 and CH1, calibrate, and then sweep the Log Mag of S21 over 3.99–4.02 MHz.
-At the series resonance f<sub>s</sub> the signal passes well, and at the parallel resonance f<sub>p</sub> just above it the signal does not pass.
-The frequency of the oscillator comes between these two (at the point set by the 22 pF load capacitance). For the measurement method and how to read the result, see
-03-nanovna/04-components/06-crystal.md (4-6).
-
-The expected screen (an ideal model; a rough guide assuming typical values for a 4 MHz HC-49/U: C<sub>m</sub> = 31.66 fF, L<sub>m</sub> = 50 mH, R<sub>m</sub> = 50 Ω, C<sub>0</sub> = 5 pF. It is not a measurement).
-
-![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/vna/05-crystal-oscillator.svg)
-
-<details><summary>Figure source (vna fence)</summary>
-
-```vna
-# NanoVNA screen (tommie-fence vna fence)
-device: litevna64
-sweep: 3.99M-4.02M 401
-title: Fig. 4 S21 of a 4 MHz crystal, fs (passes) and fp (blocks)
-dut:
-  - series C 31.66f esl 50m esr 50 cp 5p
-traces:
-  - S21 logmag
-markers:
-  - 4.0001M
-  - 4.0127M
-```
-
-</details>
-
-f<sub>p</sub> = f<sub>s</sub>·√(1 + C<sub>m</sub>/C<sub>0</sub>) ≈ 4.0127 MHz, which is about 13 kHz above f<sub>s</sub>.
-The readings in the figure are −4.0 dB at f<sub>s</sub> (4.000 MHz) (it is not 0 dB because R<sub>m</sub> = 50 Ω is in series between two 50 Ω terminations) and
-−76 dB at f<sub>p</sub> (4.013 MHz).
-The marking on the crystal (4.000 MHz) is the frequency with the load capacitance attached (here about 11 pF, C1 and C2 in series),
-so it is correct for it to fall between the f<sub>s</sub> and f<sub>p</sub> measured on the crystal alone.
+Checking the resonance of the crystal itself with the S21 of a LiteVNA64 before building the oscillator is in a side note, [3-5 the crystal on the VNA (in Japanese)](../../../01-circuits/03-oscillators/05-crystal-vna/README.md). It passes at the series resonance f<sub>s</sub> (4.000 MHz) and blocks at the parallel resonance f<sub>p</sub> about 13 kHz above. The oscillation frequency falls between the two (calculated).
 
 ## Parts
 

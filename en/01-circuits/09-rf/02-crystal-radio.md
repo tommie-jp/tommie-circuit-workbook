@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 2be302bf3a7777d9b90385207f497e9918a8f257
+ja: f764a48437d4845c6cdc3a62e7c4207c4c851d36
 ---
 
 # 9-2 Germanium Radio
@@ -199,38 +199,9 @@ cursors: [250us, 750us]
 - Turn VC1 to where the band of CH2 is widest. The input of the Scope (about 24 pF) and the wiring capacitance add to VC1, so this is a little less than the calculated 100 pF.
   In this test RS (1 kΩ) acts in parallel with the tuned circuit and the peak is broad (Q is below 1), so a rough setting is enough.
 
-### Looking at the tuned circuit alone with the VNA (supplement)
+### Looking at the tuned circuit alone with the VNA
 
-If you use the LiteVNA64 in place of W1 and Scope, you can measure the resonant frequency and sharpness of the tuned circuit (L1 and VC1 in parallel)
-without broadcast waves (medium wave is within the range starting at 50 kHz). Remove the parallel L1 and VC1 from the circuit and insert them
-**in series** between CH0 and CH1, like the series fixture in 03-nanovna/03-fixtures/01-series-fixture.md (3-1), and sweep the Log Mag of S21 over 0.8–1.3 MHz.
-At parallel resonance the impedance of L1 and VC1 in parallel becomes very large and the signal does not pass, so S21 has a deep dip at f<sub>0</sub> only.
-The position of the dip is the tuning frequency, and it moves when you turn VC1.
-
-The screen you should see (an ideal model: VC1 = 100 pF, with the loss of L1 taken as 158 kΩ in parallel (Q = 100). A rough guide, not a measurement).
-
-![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/vna/02-crystal-radio.svg)
-
-<details><summary>Figure source (vna fence)</summary>
-
-```vna
-# NanoVNA screen (tommie-fence vna fence)
-device: litevna64
-sweep: 0.8M-1.3M 401
-title: Fig. 4 S21 of the tuned circuit, deep dip at f0
-dut:
-  - series L 250u cp 100p rp 158k
-traces:
-  - S21 logmag
-markers:
-  - 1.007M
-```
-
-</details>
-
-- The position of the dip is f<sub>0</sub> = 1 / (2π√(250 µH × 100 pF)) ≈ 1.007 MHz. The figure reads about −64 dB at 1.007 MHz.
-- The narrower the dip, the smaller the loss of L1 (the higher the Q). A real circuit does not get as deep as −64 dB; the Q of the coil and leakage in the fixture make it shallower.
-- Turning VC1 over 20–260 pF moves the dip from about 2.2 MHz down to 0.62 MHz (calculated values; stray capacitance of the wiring lowers it somewhat).
+Taking the tuned circuit (L1 in parallel with VC1) out of the circuit and measuring its resonant frequency and sharpness with a LiteVNA64, without a broadcast signal, is in a side note, [9-2 the tuned circuit on the VNA (in Japanese)](../../../01-circuits/09-rf/02-crystal-radio-vna/README.md). S21 shows a deep dip at f<sub>0</sub> ≈ 1.007 MHz, and the dip moves as VC1 is turned (calculated).
 
 ## Parts
 
@@ -267,7 +238,7 @@ L1 (250 µH) and VC1 (100 pF) in parallel, and the circuit through D1, C2, R1 an
 The 1N60 is assumed to have IS = 0.2 µA and RS = 25 Ω, with a capacitance of 1 pF (rough guides, not measured values).
 The detector output (CH1) averages 1.01 V and swings 0.81–1.21 V (0.40 Vpp), and the maximum carrier of the tuned circuit (CH2) is 1.39 V<sub>p</sub>,
 which agrees with the about 1.0 V, 0.39 Vpp and about 1.4 V in the text. Verdict: agrees (the text is not changed).
-f<sub>0</sub> and the time constant are calculated from formulas, and the VNA dip in Fig. 4 (−64 dB) is a rough guide from an ideal model; they were not run here.
+f<sub>0</sub> and the time constant are calculated from formulas; they were not run here.
 The strength of real broadcast waves received by an antenna is outside the scope of the simulation.
 
 ## Sources

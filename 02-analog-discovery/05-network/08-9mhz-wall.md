@@ -156,61 +156,13 @@ notes:
   5-22 のように DUT 自身が 25 MHz まで伸びる測定では、この壁を差し引いて
   考える必要がある
 
-### 壁の外は VNA で測る (補足)
+### 壁の外は VNA で測る
 
-AD の Network で 9 MHz より上のフィルタを測ると、DUT の特性に AD 自身の壁が重なって、本当の遮断周波数が分からない。
-遮断周波数が 10 MHz を超えるフィルタは、LiteVNA64 (50 kHz〜6.3 GHz) の S21 で測る。AD の 2×15 ヘッダに頼らず、
-SMA の治具で DUT を CH0 と CH1 の間に挿し、校正してから掃引する。校正でケーブルと治具の分が消えるので、壁は現れない。
-
-例として、遮断周波数 28.4 MHz の 7 次ローパス (03-nanovna/06-filters/01-lc-lowpass.md の 6-1) を見る。
-AD では 9 MHz の壁が先に効いて、この −3 dB 点 (28.4 MHz) は読めない。VNA なら −3 dB 点と阻止域まで見える。
-見えるはずの画面 (理想のモデルで、実測ではない)。
-
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/vna/08-9mhz-wall.svg)
-
-<details><summary>図の元 (vna フェンス)</summary>
-
-```vna
-# NanoVNA の画面 (tommie-fence の vna フェンス)
-device: litevna64
-sweep: 1M-100M 201
-title: 図4 28.4 MHz の 7 次ローパス — AD の壁 (9 MHz) の先の −3 dB 点と阻止域
-dut:
-  - shunt C 47p
-  - series L 330n
-  - shunt C 200p
-  - series L 560n
-  - shunt C 200p
-  - series L 330n
-  - shunt C 47p
-traces:
-  - S21 logmag
-markers:
-  - 9M
-  - 28.4M
-  - 100M
-```
-
-</details>
-
-図の読み値は、9 MHz で 0.00 dB (壁のない値)、28.4 MHz で −3.0 dB、100 MHz で −74 dB。
+遮断周波数が 10 MHz を超えるフィルタは、AD ではなく LiteVNA64 の S21 で測る。校正でケーブルと治具の分が消えるので、壁は現れない。28.4 MHz の 7 次ローパスを例にした画面は [おまけ: 5-8 の壁の外を VNA で測る](08-9mhz-wall-vna/README.md) に分けた。
 
 ## LTspice での確かめ
 
 壁の表 (9 MHz の 1 次ローパスと見立てた式) は算術で確かめた: 1 MHz で −10 log(1 + (1/9)²) = −0.053 dB、−6.3°、5 MHz で −1.17 dB、−29.1°、9 MHz で −3.01 dB、−45.0°、10 MHz で −3.49 dB、−48.0°。本文の表と合う。
-
-補足の 7 次ローパス (28.4 MHz) は `sim/08-9mhz-wall.cir` で 50 Ω (オーム) の系の S21 (= 2 V(out) / V(src)) を読んだ (理想の L・C)。
-
-<details><summary>結果の表</summary>
-
-| 周波数 | 本文の数字 | LTspice | 判定 |
-| --- | --- | --- | --- |
-| 9 MHz | 0.00 dB | −0.00 dB (S21) | 合う |
-| 28.4 MHz | −3.0 dB | −2.99 dB | 合う |
-| 100 MHz | −74 dB | −74.4 dB | 合う |
-| −3 dB 点 | 28.4 MHz | 28.42 MHz | 合う |
-
-</details>
 
 ## 出典
 
