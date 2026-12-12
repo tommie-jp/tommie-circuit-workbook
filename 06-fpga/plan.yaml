@@ -275,3 +275,4 @@
 - { id: 16-5, tier: 300, board: PF, device: FPGA, title: ARP と ping に答える — 状態機械だけで IP アドレスを持たせる }
 - { id: 16-6, tier: 300, board: PF, device: FPGA, title: UDP エコー — 受けたデータグラムをそのまま送り返す }
 - { id: 16-7, tier: 300, board: PF, device: FPGA, title: FLP バーストで全二重を名乗る — オートネゴシエーションの Ack まで }
+- { id: 16-8, tier: 300, board: PF, device: FPGA, title: LiteEth を 20K に載せる — トランス入りの RJ45 で絶縁し、ping・Etherbone・TFTP 起動 }

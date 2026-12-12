@@ -19,8 +19,8 @@
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 55 | 39 | 0 | 0 | 0 | — |
-| [FPGA の教科書](06-fpga/README.md) | 271 | 270 | 0 | 1 | 0 | 必須の実測 50・入門の確認 71・中級の執筆 0 |
-| **計** | **1139** | **1111** | **0** | **1** | **0** | |
+| [FPGA の教科書](06-fpga/README.md) | 272 | 271 | 0 | 0 | 0 | 必須の実測 50・入門の確認 71・中級の執筆 0 |
+| **計** | **1140** | **1112** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1425,7 +1425,7 @@
 | 8-24 | [ROM の初期値を $readmemh で入れる — ブロック RAM に入れるか LUT にするか](06-fpga/08-fpga-board/24-rom-readmemh.md) | ✓ | [ ] | — | — |
 | 8-25 | [Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える](06-fpga/08-fpga-board/25-tang-nano-20k-port.md) | ✓ | [ ] | — | — |
 | 8-26 | [ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で](06-fpga/08-fpga-board/26-usb-uart.md) | ✓ | [ ] | — | — |
-| 8-27 | [Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる](06-fpga/08-fpga-board/27-tang-nano-20k-first-test.md) | ✓ | [ ] | ✓ 2026-12-12 | — |
+| 8-27 | [Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる](06-fpga/08-fpga-board/27-tang-nano-20k-first-test.md) | ✓ | [ ] | △ 2026-12-12 | — |
 
 ### 第 9 章 タイミング
 
@@ -1567,3 +1567,4 @@
 | 16-5 | [ARP と ping に答える — 状態機械だけで IP アドレスを持たせる](06-fpga/16-ethernet-10base-t/05-arp-ping.md) | ✓ | [ ] | — | — |
 | 16-6 | [UDP エコー — 受けたデータグラムをそのまま送り返す](06-fpga/16-ethernet-10base-t/06-udp-echo.md) | ✓ | [ ] | — | — |
 | 16-7 | [FLP バーストで全二重を名乗る — オートネゴシエーションの Ack まで](06-fpga/16-ethernet-10base-t/07-flp-autoneg.md) | ✓ | [ ] | — | — |
+| 16-8 | [LiteEth を 20K に載せる — トランス入りの RJ45 で絶縁し、ping・Etherbone・TFTP 起動](06-fpga/16-ethernet-10base-t/08-liteeth.md) | ✓ | [ ] | — | — |

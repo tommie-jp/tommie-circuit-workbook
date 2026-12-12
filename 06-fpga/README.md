@@ -78,8 +78,8 @@
 | 13 | Linux を起こす — RISC-V の RTL を PC とブラウザで回す | 0 | 0 | 0 | 12 | 12 |
 | 14 | UNIX V6 を起こす — PDP-11 の RTL をブラウザと PC で回す | 0 | 0 | 0 | 13 | 13 |
 | 15 | Tang Nano のボードの部品を使う — 9K の PSRAM・20K の SDRAM・液晶・TF カード | 0 | 0 | 10 | 11 | 10 |
-| 16 | 10BASE-T を FPGA で — 番外 第 5 章の回路を Tang Nano 9K に移し、UDP まで回路で | 0 | 0 | 0 | 7 | 7 |
-| **計** | | **50** | **121** | **219** | **271** | **270** |
+| 16 | 10BASE-T を FPGA で — 番外 第 5 章の回路を Tang Nano 9K に移し、UDP まで回路で | 0 | 0 | 0 | 8 | 8 |
+| **計** | | **50** | **121** | **219** | **272** | **271** |
 
 ## 第 0 章 道具と準備
 
@@ -436,5 +436,6 @@
 | 16-5 | [ARP と ping に答える — 状態機械だけで IP アドレスを持たせる](16-ethernet-10base-t/05-arp-ping.md) | 発展 | PF | FPGA |
 | 16-6 | [UDP エコー — 受けたデータグラムをそのまま送り返す](16-ethernet-10base-t/06-udp-echo.md) | 発展 | PF | FPGA |
 | 16-7 | [FLP バーストで全二重を名乗る — オートネゴシエーションの Ack まで](16-ethernet-10base-t/07-flp-autoneg.md) | 発展 | PF | FPGA |
+| 16-8 | [LiteEth を 20K に載せる — トランス入りの RJ45 で絶縁し、ping・Etherbone・TFTP 起動](16-ethernet-10base-t/08-liteeth.md) | 発展 | PF | FPGA |
 
 <!-- toc:end -->
