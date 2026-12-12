@@ -99,6 +99,21 @@ export function figurePaths(path, blocks) {
   });
 }
 
+/**
+ * フェンスを畳む `<details>` の開き。この形で畳んだフェンスは、図の行を `<details>` の上に置く
+ * (GitHub で図が先に出て、YAML は開いたときだけ見える)。
+ *
+ *   <details><summary>図の元 (circuit フェンス)</summary>
+ *   (空行)
+ *   ```circuit
+ */
+const DETAILS_OPEN = /^ {0,3}<details>.*<\/summary>\s*$/;
+
+/** フェンスが `<details>` に畳まれていれば、その開きの行番号。畳まれていなければ null。 */
+function foldedAt(lines, open) {
+  return lines[open - 1] === '' && DETAILS_OPEN.test(lines[open - 2] ?? '') ? open - 2 : null;
+}
+
 /** 前に書いた画像の行を (前の空行ごと) 除く。 */
 function withoutFigures(lines) {
   return lines.filter((line, index) => {
@@ -107,7 +122,10 @@ function withoutFigures(lines) {
   });
 }
 
-/** 画像の行を書き直した本文。書いてあるものは消してから、フェンスの閉じの直後に置き直す。 */
+/**
+ * 画像の行を書き直した本文。書いてあるものは消してから、フェンスの閉じの直後に置き直す。
+ * `<details>` に畳んだフェンスは、閉じの直後でなく `<details>` の上に置く。
+ */
 export function withFigures(path, text) {
   const lines = withoutFigures(text.split('\n'));
   const { blocks } = fencesIn(lines.join('\n'));
@@ -115,16 +133,21 @@ export function withFigures(path, text) {
   const english = isEnglish(path);
   const labelsOf = english ? LABELS_EN : LABELS;
   const after = new Map();
+  const before = new Map();
   const labels = new Map();
   blocks.forEach((block, index) => {
     if (block.close === null) return;
     const indent = /^ */.exec(lines[block.open])[0];
-    after.set(block.close, `${indent}![${labelsOf[block.fence]}](${PAGES_URL}/${figures[index]})`);
+    const image = `${indent}![${labelsOf[block.fence]}](${PAGES_URL}/${figures[index]})`;
+    const folded = foldedAt(lines, block.open);
+    if (folded === null) after.set(block.close, image);
+    else before.set(folded, image);
     const spelling = /^ *(?:`{3,}|~{3,}) *(\S+)/.exec(lines[block.open])?.[1];
     if (block.fence !== 'plantuml' && spelling) labels.set(block.open, labelLine(indent, spelling, block.fence, english));
   });
   return lines.flatMap((line, index) => {
-    const out = labels.has(index) ? [line, labels.get(index)] : [line];
+    const head = before.has(index) ? [before.get(index), ''] : [];
+    const out = [...head, ...(labels.has(index) ? [line, labels.get(index)] : [line])];
     return after.has(index) ? [...out, '', after.get(index)] : out;
   }).join('\n');
 }

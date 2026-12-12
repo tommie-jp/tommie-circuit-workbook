@@ -5,3 +5,13 @@
 img[src^="https://tommie-jp.github.io/tommie-circuit-workbook/"] {
   display: none;
 }
+
+/*
+ * 図のフェンスは <details> に畳んで、GitHub では画像の行を先に見せる (npm run figures)。
+ * プレビューでは画像の行を隠すので、代わりに畳んだ中身 (拡張が描いた図) を開いて見せる。
+ * 書く人は全部を見たいので、配線の細かいことや LTspice の表の <details> も開く。
+ */
+details::details-content {
+  content-visibility: visible;
+  display: block;
+}

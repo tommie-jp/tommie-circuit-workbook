@@ -101,3 +101,31 @@ test('English entries get English labels and figures under en/', () => {
   ].join('\n'));
   assert.equal(withFigures(path, written), written);
 });
+
+test('puts the image above a fence folded in <details>, so the figure comes before its YAML', () => {
+  const text = [
+    '## 回路図', '', '<details><summary>図の元 (circuit フェンス)</summary>', '',
+    '```circuit', 'parts:', '```', '', '</details>', '', 'end', '',
+  ].join('\n');
+
+  const written = withFigures(PATH, text);
+
+  assert.equal(written, [
+    '## 回路図', '', `![回路図](${PAGES_URL}/01-circuits/01-basics/circuit/03-rc-charge.svg)`, '',
+    '<details><summary>図の元 (circuit フェンス)</summary>', '',
+    '```circuit', '# 回路図 (tommie-fence の circuit フェンス)', 'parts:', '```', '', '</details>', '', 'end', '',
+  ].join('\n'));
+  assert.equal(withFigures(PATH, written), written);
+});
+
+test('moves a stale image line out from under a folded fence', () => {
+  const stale = [
+    '<details><summary>s</summary>', '', '```circuit', '```', '',
+    `![回路図](${PAGES_URL}/01-circuits/01-basics/circuit/03-rc-charge.svg)`, '', '</details>', '',
+  ].join('\n');
+
+  const lines = withFigures(PATH, stale).split('\n');
+
+  assert.equal(lines.findIndex((line) => line.startsWith('![')), 0);
+  assert.equal(lines.filter((line) => line.startsWith('![')).length, 1);
+});
