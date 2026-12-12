@@ -1,5 +1,5 @@
 /**
- * 全部の冊の題のファイルを集めて読む。`README.md` (目次) と冊の直下の .md (`rules.md` など) は題ではないので外す。
+ * 全部の冊の題のファイルを集めて読む。`README.md` (目次とおまけ) と冊の直下の .md (`rules.md` など) は題ではないので外す。
  *
  * 目次 (`toc.mjs`)・検査 (`check.mjs`)・図 (`render.mjs`) が同じ集め方をする。
  * 集め方が食い違うと「検査は通ったのに目次に無い」題が出るため、1 か所に置く。
@@ -23,6 +23,24 @@ export function listEntryPaths(root = ROOT) {
     .filter((path) => path.endsWith('.md') && !path.endsWith(`${sep}README.md`))
     .map((path) => relative(root, path).split(sep).join('/'))
     .sort();
+}
+
+/**
+ * おまけ: 章のディレクトリの下のフォルダに置いた `README.md` (例 `06-fpga/08-fpga-board/27-litex/README.md`)。
+ * 題ではない (front matter も目次の行も無い) が、図のフェンスを持つことがあるので、検査 (`check.mjs`) と
+ * 図 (`figures.mjs`・`render.mjs`) は題と一緒に回す。章の目次の `README.md` は入れない。
+ */
+export function listExtraPaths(root = ROOT) {
+  const inFolder = (book) => (path) => relative(join(root, book.dir), path).split(sep).length >= 3;
+  return BOOKS.flatMap((book) => walk(join(root, book.dir)).filter(inFolder(book)))
+    .filter((path) => path.endsWith(`${sep}README.md`))
+    .map((path) => relative(root, path).split(sep).join('/'))
+    .sort();
+}
+
+/** おまけを読む (front matter の検査はしない)。 */
+export function readExtras(root = ROOT) {
+  return listExtraPaths(root).map((path) => ({ path, text: readFileSync(join(root, path), 'utf8') }));
 }
 
 /** 題を読んで検査する。`errors` が空でない題も返す (呼ぶ側が言う)。 */

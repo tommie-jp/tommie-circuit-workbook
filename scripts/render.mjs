@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, readEntries } from './collect.mjs';
+import { ROOT, readEntries, readExtras } from './collect.mjs';
 import { listEnglish } from './en-check.mjs';
 import { CJK } from './en.mjs';
 import { cliPath, fencesIn } from './fences.mjs';
@@ -58,15 +58,17 @@ function main(args) {
   // `--en` は英語版 (`en/`) の図を `out/en/` に書き出す。日本語版と同じ `<冊>/<章>/<フェンス>/<名前>.svg`
   const reads = (english
     ? listEnglish().map((path) => ({ path, text: readFileSync(join(ROOT, path), 'utf8') }))
-    : readEntries()
+    : [...readEntries(), ...readExtras()]
   ).filter((read) => books.size === 0 || books.has(read.path.split('/')[english ? 1 : 0]));
   const manifest = loadManifest();
 
   const groups = new Map();
   for (const read of reads) {
-    const [book, chapter] = read.path.split('/').slice(english ? 1 : 0);
+    // おまけ (`<冊>/<章>/<フォルダ>/README.md`) の図は、そのフォルダの下に置く (figures.mjs の figurePaths と同じ)
+    const [book, chapter, ...rest] = read.path.split('/').slice(english ? 1 : 0);
+    const folders = rest.slice(0, -1);
     for (const fence of fencesIn(read.text).found) {
-      const out = join('out', ...(english ? ['en'] : []), book, chapter, fence);
+      const out = join('out', ...(english ? ['en'] : []), book, chapter, ...folders, fence);
       groups.set(out, [...(groups.get(out) ?? []), { fence, path: read.path }]);
     }
   }

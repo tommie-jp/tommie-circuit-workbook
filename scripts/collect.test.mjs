@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { listEntryPaths } from './collect.mjs';
+import { listEntryPaths, listExtraPaths } from './collect.mjs';
 
 test('lists exercises in chapter folders, not the files at the top of a book', () => {
   const root = mkdtempSync(join(tmpdir(), 'collect-'));
@@ -13,4 +13,15 @@ test('lists exercises in chapter folders, not the files at the top of a book', (
   }
 
   assert.deepEqual(listEntryPaths(root), ['01-circuits/01-basics/01-led.md']);
+});
+
+test('lists the extras (おまけ) as README.md in a folder beside the exercises, not the chapter README', () => {
+  const root = mkdtempSync(join(tmpdir(), 'collect-'));
+  mkdirSync(join(root, '06-fpga', '08-fpga-board', '27-litex'), { recursive: true });
+  for (const name of ['README.md', '08-fpga-board/README.md', '08-fpga-board/27-board.md', '08-fpga-board/27-litex/README.md']) {
+    writeFileSync(join(root, '06-fpga', name), '# x\n');
+  }
+
+  assert.deepEqual(listExtraPaths(root), ['06-fpga/08-fpga-board/27-litex/README.md']);
+  assert.deepEqual(listEntryPaths(root), ['06-fpga/08-fpga-board/27-board.md']);
 });

@@ -17,7 +17,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, readEntries } from './collect.mjs';
+import { ROOT, readEntries, readExtras } from './collect.mjs';
 import { listEnglish } from './en-check.mjs';
 import { fencesIn } from './fences.mjs';
 
@@ -85,8 +85,11 @@ function loadManifest() {
  */
 export function figurePaths(path, blocks) {
   // 英語版は `en/<冊>/<章>/<題>.md`。図も `en/<冊>/<章>/<フェンス>/<名前>.svg` に置く
+  // おまけは `<冊>/<章>/<フォルダ>/README.md`。図は `<冊>/<章>/<フォルダ>/<フェンス>/README.svg` に置き、おまけ同士でぶつけない
   const parts = path.split('/');
-  const [prefix, book, chapter, file] = isEnglish(path) ? ['en/', ...parts.slice(1)] : ['', ...parts];
+  const [prefix, book, chapter, ...rest] = isEnglish(path) ? ['en/', ...parts.slice(1)] : ['', ...parts];
+  const file = rest.at(-1);
+  const folders = rest.slice(0, -1).map((folder) => `${folder}/`).join('');
   const base = file.replace(/\.md$/, '');
   const totals = new Map();
   for (const { fence } of blocks) totals.set(fence, (totals.get(fence) ?? 0) + 1);
@@ -95,7 +98,7 @@ export function figurePaths(path, blocks) {
     const nth = (seen.get(fence) ?? 0) + 1;
     seen.set(fence, nth);
     const name = totals.get(fence) === 1 ? base : `${base}-${nth}`;
-    return `${prefix}${book}/${chapter}/${fence}/${name}.svg`;
+    return `${prefix}${book}/${chapter}/${folders}${fence}/${name}.svg`;
   });
 }
 
@@ -170,10 +173,10 @@ export function withFigures(path, text) {
   ]).join('\n');
 }
 
-/** 日本語の題と、英語版の題 (`en/`)。英語版は front matter の検査をここでは掛けない (en-check.mjs が見る)。 */
+/** 日本語の題とおまけ、英語版の題 (`en/`)。英語版は front matter の検査をここでは掛けない (en-check.mjs が見る)。 */
 function allEntries() {
   const english = listEnglish().map((path) => ({ path, text: readFileSync(join(ROOT, path), 'utf8') }));
-  return [...readEntries(), ...english];
+  return [...readEntries(), ...readExtras(), ...english];
 }
 
 function main(args) {

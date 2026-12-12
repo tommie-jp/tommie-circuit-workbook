@@ -18,6 +18,16 @@ test('names figures the way the fence tools name their output', () => {
   ]);
 });
 
+test('puts the figures of an extra (おまけ) in its own folder, named after README', () => {
+  const blocks = [{ fence: 'plantuml' }, { fence: 'vna' }, { fence: 'vna' }];
+
+  assert.deepEqual(figurePaths('01-circuits/02-transistors/03-common-emitter-vna/README.md', blocks), [
+    '01-circuits/02-transistors/03-common-emitter-vna/plantuml/README.svg',
+    '01-circuits/02-transistors/03-common-emitter-vna/vna/README-1.svg',
+    '01-circuits/02-transistors/03-common-emitter-vna/vna/README-2.svg',
+  ]);
+});
+
 test('folds each figure fence in <details> with its image above, skipping other code blocks', () => {
   const text = '# t\n\n```circuit\nparts:\n```\n\n```text\n```\n\n```bread\n```\n\nend\n';
 
