@@ -27,6 +27,10 @@ device: SIM
 図 1 は 1 ビットぶんの回路だ。NOT で sel を反転し、2 つの AND の片方に a と反転した sel、
 もう片方に b と sel を入れて、OR で合わせる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/04-multiplexer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 ビットのマルチプレクサ (sel が 1 なら b、0 なら a)
@@ -61,7 +65,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/04-multiplexer.svg)
+</details>
 
 - sel が 0 のとき、G1 の出力が 1 になり、G2 が a をそのまま通す。G3 には sel の 0 が入るので 0 のままで、G4 は a を出す
 - sel が 1 のとき、G2 には 0 が入って 0 のまま。G3 が b を通し、G4 は b を出す
@@ -132,6 +136,10 @@ sel・a・b を 6 通り流した結果 (16 進) は次のとおりだった。
 組まない題なので、計器は使わない。実行結果をロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/04-multiplexer.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 sel と a と b を変えたときの y (Verilator の実行結果から作った計算の図)
@@ -157,7 +165,7 @@ buses:
   y: y3 y2 y1 y0 hex
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/04-multiplexer.svg)
+</details>
 
 ## 見るべき値
 

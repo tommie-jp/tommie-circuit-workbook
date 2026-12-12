@@ -17,6 +17,10 @@ fs と fp の 2 つを読む。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/11-crystal-fs-fp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗と 4 MHz の水晶
@@ -41,7 +45,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/11-crystal-fs-fp.svg)
+</details>
 
 - X1 は 4 MHz の水晶振動子 (HC-49/U、回路の教科書の 3-5 と同じ物)
 - Rref (基準抵抗) は 1 kΩ (オーム)。fs の 40 Ω から fp の数 MΩ まで \|Z\| が 5 桁動くので、どれかに合わせると
@@ -49,6 +53,10 @@ wires:
 - 図1 には描いていないが、水晶の**等価回路**は L<sub>m</sub>・C<sub>m</sub>・R<sub>m</sub> の直列に C<sub>0</sub> が並列 (値は下の「見るべき値」)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/11-crystal-fs-fp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -72,7 +80,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/11-crystal-fs-fp.svg)
+</details>
 
 - 配線は 6-2 と同じで、10 列が Rref と水晶の中点。水晶は極性が無い
 - **ブレッドボードで測ってよい理由。** 4 MHz はブレッドボードの範囲 (3 MHz) を少し超える。ただし fs は水晶の中の
@@ -94,6 +102,10 @@ wires:
 **水晶に入る電力は小さくする。** W1 の振幅 1 V なら fs で 37 µW (マイクロワット。= (1 V / 1040 Ω)² × 40 Ω)。
 HC-49/U の駆動レベルの上限 (多くは 100〜500 µW、データシートで確かめる) より十分小さい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/11-crystal-fs-fp.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 fs (4.000 MHz) では水晶は 40 Ω の抵抗 — CH2 は CH1 と同じ位相で 1/25
@@ -104,7 +116,7 @@ ch2: {wave: sine 4MHz 38.5mV phase -0.2deg, range: 20mV/div, position: -2div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/11-crystal-fs-fp.svg)
+</details>
 
 CH1 と CH2 は振幅が 25 倍違うので、尺度を 500 mV/div と 20 mV/div に分けた。そのままでは 2 本が重なるので、CH1 を 2 目盛上、CH2 を 2 目盛下にずらしてある。fs から 4 kHz 上 (4.004 MHz) では
 CH2 が 0.99 V に増え、位相は +89° (コイルの側) に変わる。
@@ -131,6 +143,10 @@ C<sub>0</sub> = 4 pF、L<sub>m</sub> = 1 / ((2π (パイ) × 4 MHz)² × C<sub>m
 | fs と fp の間 (4.004 MHz) | \|Z\| = 11.4 kΩ、+89.1° | **ここだけコイル** (水晶の発振はこの区間で起きる) |
 | 浮遊容量 2 pF を足したとき | fp = 4.005 00 MHz (2.5 kHz 下がる)、fs は動かない | C<sub>0</sub> = 6 pF で計算 |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/11-crystal-fs-fp.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 fs (4.000 MHz) で谷、fp (4.0075 MHz) で山。その間だけ位相が +90° (コイル)
@@ -148,7 +164,7 @@ notes:
   - level 0deg
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/11-crystal-fs-fp.svg)
+</details>
 
 図4 は式の線で、点の刻みが共振の幅より粗いので、fs の谷と fp の山の頂は線の上では浅く描かれる (値は表のとおり)。
 
@@ -165,6 +181,8 @@ notes:
 `sim/11-crystal-fs-fp.cir` で図1 (Rref 1 kΩ、水晶は L<sub>m</sub> 0.1055 H・C<sub>m</sub> 15 fF・R<sub>m</sub> 40 Ω の直列に C<sub>0</sub> 4 pF を並列、
 W1 の振幅 1 V) を 3.99〜4.02 MHz で 0.1 Hz 刻みに交流解析した。等価回路の値は本文の仮定で、**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | fs と \|Z\| | 4.000 000 MHz、40 Ω | 3.999 9998 MHz、40.00 Ω | 合う |
@@ -172,6 +190,8 @@ W1 の振幅 1 V) を 3.99〜4.02 MHz で 0.1 Hz 刻みに交流解析した。�
 | CH1・CH2 (fs) | 0.962 V・38.5 mV | 0.9615 V・38.46 mV | 合う |
 | \|Z\| (3.990 MHz・4.004 MHz) | 5.7 kΩ・11.4 kΩ | 5.695 kΩ・11.37 kΩ | 合う |
 | fp (C<sub>0</sub> = 6 pF) | 4.005 00 MHz | 4.004 998 MHz (山は 1.10 MΩ に下がる) | 合う |
+
+</details>
 
 ## 出典
 

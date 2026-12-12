@@ -67,6 +67,10 @@ device: WEB
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/03-pong.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -101,7 +105,7 @@ HIT --> POS : 向きを返す・点を足す
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/03-pong.svg)
+</details>
 
 - 黄の箱がレジスタ (カウンタ)、緑の箱が組み合わせ回路。左のカウンタと右の比較器だけで画面が描ける
 - 位置のレジスタは、`frame_end` のクロックでだけ書き換わる。ほかの 19 199 クロックは、描くために読まれるだけ
@@ -321,6 +325,10 @@ Holden の回路解析では、ヒットは水平同期 15 731 Hz を 32 に割�
 - 点の音の長さ 16 画面は、この題で決めた値。元の 555 の時定数の数値は確かめられなかった (別の測定には 257 ms とするものがある)
 - `v` は 119 の次に 0 へ戻る。16 行や 32 行の整数倍でないので、画面の境目で矩形波の位相が 1 回飛び、1 画面の山は 450 Hz のとき 7 個、225 Hz のとき 4 個になる。平均すると 420 Hz と 240 Hz で、60 Hz の「うなり」が乗る
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/03-pong-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 ヒットの音。次の 1 画面だけ v[3] が sound に出る
@@ -335,7 +343,7 @@ signals:
 cursors: [16.6667ms, 33.3333ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/03-pong-1.svg)
+</details>
 
 - 左の 1 画面 (0〜16.7 ms) で、球がラケットに当たる (`hit_l`)。画面の最後 (X1) で `snd_n` に 1 が入り、次の 1 画面 (X1〜X2) だけ `snd_on` が 1 になる。X2 で残りが 0 に戻り、鳴り止む
 - `v3` は `v[3]` の矩形波で、毎画面同じ形。`sound` は `snd_on` が 1 の画面だけ、それがそのまま出る (横軸は 1 秒に 60 画面と置いた、1 行 = 138.9 µs (マイクロ秒))
@@ -554,6 +562,10 @@ var Module = { onRuntimeInitialized: function () {
 開いた直後 (1 画面め) の 58〜61 行め。1 クロックを 1 µs と置いた仮の目盛で、`pixel` を Logic で見たように描いた。
 リセットのあと、球は (78, 58)、ラケットはどちらも 52〜67 行にいる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/03-pong-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 1 行の中で、比較器が形に入った所だけ pixel が 1 になる (1 クロック = 1 µs と置いた)
@@ -568,7 +580,7 @@ signals:
 cursors: [6us, 78us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/03-pong-2.svg)
+</details>
 
 | 行 | `pixel` が 1 の `h` | 何か |
 | --- | --- | --- |

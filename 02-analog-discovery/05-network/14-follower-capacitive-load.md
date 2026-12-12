@@ -21,6 +21,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/14-follower-capacitive-load.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 フォロアの出力に Riso と CL。Riso を 0 Ω (ジャンパ) にすると CL を直に駆動する
@@ -44,7 +48,7 @@ wires:
   - 11,3 -- 13,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/14-follower-capacitive-load.svg)
+</details>
 
 - U1 は利得 1 倍のフォロア。帰還は U1 の出力 (R<sub>iso</sub> の手前) から取る
 - **測定 A〜C は R<sub>iso</sub> を 0 Ω (オーム) のジャンパに替え**、C<sub>L</sub> を 0 (外す)・470 pF・1 nF と替える。
@@ -52,6 +56,10 @@ wires:
 - CH2 の入力容量 24 pF (AD3 の仕様、1 MΩ ∥ 24 pF) も C<sub>L</sub> に足される。C<sub>L</sub> を外しても 24 pF は残る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/14-follower-capacitive-load.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -83,7 +91,7 @@ wires:
   - AD.2- -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/14-follower-capacitive-load.svg)
+</details>
 
 - U1 (LM358) の 1 回路目をフォロアにする。1 番 OUT1 (8 列) と 2 番 IN1− (9 列) を白の短い線でつなぎ、
   3 番 IN1+ (10 列) に W1 と CH1 (1+) を挿す。使わない 2 回路目は 5-6 と同じくフォロアにして入力を GND に固定する
@@ -105,6 +113,10 @@ W1 を 10 mV と小さくするのは、山の上でも出力の傾きを LM358 
 
 測定 B の山の上、933 kHz の時間波形が図3 (計算値)。出力は入力の 2.31 倍に膨らみ、97° 遅れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/14-follower-capacitive-load.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CL 470 pF・933 kHz — 出力 (CH2) は入力の 2.31 倍で 97° 遅れる
@@ -115,7 +127,7 @@ ch2: {wave: sine 933kHz 23.1mV phase -97deg, range: 10mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/14-follower-capacitive-load.svg)
+</details>
 
 ## 部品
 
@@ -137,6 +149,10 @@ measure: [vpp, phase]
 | B | C<sub>L</sub> 470 pF | **+7.27 dB (2.31 倍)** | 933 kHz | 1.41 MHz | 26° |
 | C | C<sub>L</sub> 1 nF | **+11.5 dB (3.75 倍)** | 733 kHz | 1.10 MHz | 16° |
 | D | R<sub>iso</sub> 1 kΩ + 470 pF (C で) | 山なし (0 dB) | — | 358 kHz | 58° (容量が輪の外に出た) |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/14-follower-capacitive-load.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -254,7 +270,7 @@ notes:
   - level -3dB
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/14-follower-capacitive-load.svg)
+</details>
 
 分かること:
 
@@ -274,6 +290,8 @@ notes:
 (利得 1 倍で 0 pF のとき約 58°、330 pF のとき約 33°) に合うように選んだ**仮定**で、実測ではない。
 C<sub>L</sub> を 24 pF・494 pF・1.024 nF、R<sub>iso</sub> を 0.001 Ω・1 kΩ に振った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A の山・−3 dB 点 | +0.70 dB・1.68 MHz | 1.084 倍 (+0.70 dB)・1.684 MHz | 合う |
@@ -282,6 +300,8 @@ C<sub>L</sub> を 24 pF・494 pF・1.024 nF、R<sub>iso</sub> を 0.001 Ω・1 k
 | C の山・周波数・−3 dB 点 | +11.5 dB・733 kHz・1.10 MHz | 3.755 倍 (+11.49 dB)・733 kHz・1.104 MHz | 合う |
 | D の C の山・−3 dB 点 | 山なし・358 kHz | 1.000 倍・358.3 kHz | 合う |
 | D の U1 の出力の山 | (小さい) | 1.078 倍 (+0.65 dB) | 参考 |
+
+</details>
 
 ## 出典
 

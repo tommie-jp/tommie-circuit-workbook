@@ -24,6 +24,10 @@ device: FPGA
 回路・部品・制約ファイル (`td4.cst`) は 8-6 と同じ (回路図は 8-6 の図1)。実体配線図は 8-6 の配線に電池を足して、ここに描く (図1)。
 DIP スイッチの 4 本が TD4 の `in_port`、AD3 の DIO3〜DIO0 が `out`、DIO4 が `td4_clk` (ヘッダの 5 番、IO25) を読む。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図1 配線は 8-6 と同じ。電池と D1 は右の 35〜39 列
@@ -68,7 +72,7 @@ wires:
   - AD.GND -- -b10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-1.svg)
+</details>
 
 - 置き方と線の色は 8-6 の図2 と同じ。DIP スイッチは 28〜31 列で、FPGA の 17〜20 番ピン (IO51・IO53・IO54・IO55) から黄と橙の線
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。DIP スイッチの右の 35〜39 列に置いた。
@@ -79,6 +83,10 @@ wires:
 
 20K は 10 列から挿す (8-3 の図3)。AD3 へ出す 5 本は 8-6 と同じくヘッダの 1〜5 番、DIP スイッチはその先の 8〜11 番に替えた。
 20K のヘッダの 6・7 番 (IO15・IO16) はボードの LED にもつながるピンなので、外へ出す信号には使わない (8-25)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -124,7 +132,7 @@ wires:
   - AD.GND -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-2.svg)
+</details>
 
 | 信号 | 9K | 20K |
 | --- | --- | --- |
@@ -162,6 +170,10 @@ IO_LOC "td4_clk" 77;
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/22-td4-on-fpga.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -196,7 +208,7 @@ CPU --> OUT : out_port
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/22-td4-on-fpga.svg)
+</details>
 
 ## Verilog
 
@@ -338,6 +350,10 @@ openFPGALoader -b tangnano9k top_td4.fs
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/22-td4-on-fpga.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 TD4 の out は 5 Hz のクロックの立ち上がりで変わり、10 クロック (2 s) で 1 巡りする
@@ -357,7 +373,7 @@ cursors: [150ms, 2150ms]
 trigger: td4_clk rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/22-td4-on-fpga.svg)
+</details>
 
 - t = 0 の立ち上がりは `JMP 0000` を実行するクロック。`OUT` は 0001 のまま残り、次の立ち上がり (200 ms) から 0011 → 0110 → 1100 → 1000 と進む
 - カーソルはクロックの L の真ん中 (立ち上がりから 150 ms) に、10 クロックあけて置いた。ΔX (Δ はデルタ) が 1 巡りの 2 s になる

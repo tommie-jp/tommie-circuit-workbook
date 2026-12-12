@@ -20,6 +20,10 @@ source: 自作
 
 まずワイパーに何もつながない (無負荷) 状態。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/06-potentiometer-divider-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ポテンショメータの無負荷の出力
@@ -36,7 +40,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/06-potentiometer-divider-1.svg)
+</details>
 
 図1 の `P1` (10 kΩ (キロオーム)) の上端が +5 V、下端が GND。ワイパーを**下端 (GND 側) から**測って
 全体の **x** (0〜1) の位置にすると、無負荷の出力は単純な分圧と同じ式になる。
@@ -45,6 +49,10 @@ style:
 - x = 0.25 で 1.25 V、x = 0.5 で 2.5 V、x = 0.75 で 3.75 V (計算値)
 
 次にワイパーへ 10 kΩ の負荷 `RL` をつないで (図2)、無負荷の値とどれだけ違うかを見る。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/06-potentiometer-divider-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -63,7 +71,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/06-potentiometer-divider-2.svg)
+</details>
 
 `RL` (10 kΩ) は `P1` の下側の抵抗と並列になるので、ワイパーより下の抵抗が
 見かけ上小さくなり、出力が無負荷より**下がる**。x = 0.5 (ちょうど中点、
@@ -82,6 +90,10 @@ style:
 Supplies の +5 V (電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる)。出力の電圧は AD3 の Scope の
 1+ / 1− を電圧計として当てて読む (テスターの DCV でも同じ値が読める)。
 この題は直流の電圧だけを見るので、オシロの波形の図は付けない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/06-potentiometer-divider.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -111,7 +123,7 @@ wires:
   - SC.1- -- d11 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/06-potentiometer-divider.svg)
+</details>
 
 - `P1` の 3 ピンを `b5` `b6` `b7` に挿す。端のピン `b5` が +5 V 側 (赤の線で
   上の赤いレールから `a5` へ)、反対の端 `b7` が GND 側 (黒の線で `a7` から
@@ -150,6 +162,8 @@ x = 0.5 のまま RL を 1 kΩ に替えると、出力は 5 V × (5k∥1k) / (5
 
 `sim/06-potentiometer-divider.cir` で、ワイパーの位置 x と負荷 R<sub>L</sub> を振って出力を直流で解いた (10 kΩ のポテンショメータ、5 V)。
 
+<details><summary>結果の表</summary>
+
 | x | R<sub>L</sub> | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 0.25 | 無負荷 | 1.25 V | 1.250 V | 合う |
@@ -159,6 +173,8 @@ x = 0.5 のまま RL を 1 kΩ に替えると、出力は 5 V × (5k∥1k) / (5
 | 0.50 | 10 kΩ | 約 2.00 V | 2.000 V | 合う |
 | 0.75 | 10 kΩ | 約 3.16 V | 3.158 V | 合う |
 | 0.50 | 1 kΩ | 約 0.71 V | 0.714 V | 合う |
+
+</details>
 
 ## 出典
 

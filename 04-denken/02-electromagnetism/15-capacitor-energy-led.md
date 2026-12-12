@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/15-capacitor-energy-led.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 充電 (S1 を上) と LED での放電 (S1 を下)
@@ -54,7 +58,7 @@ wires:
   - 1,11 -- 3,11
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/15-capacitor-energy-led.svg)
+</details>
 
 - VCC は AD3 の Supplies の V+ (5 V)。S1 を上にすると R1 = 220 Ω (オーム) を通して C1 を充電する (最大 22.7 mA、
   時定数 1.03 s。6 秒で 99.7 %)
@@ -63,6 +67,10 @@ wires:
 - C1 を 2200 µF に替えて比べる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/15-capacitor-energy-led.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -93,7 +101,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/15-capacitor-energy-led.svg)
+</details>
 
 - 上の + レールが AD3 の V+ (5 V)、上の − レールが GND。下の − レールは右端の黒い線で上の − レールとつなぐ
 - R1 は 12〜17 列 (17 列から + レール)。S1 はスライドスイッチで、1 が 12 列、C (共通) が 11 列、2 が 10 列
@@ -134,6 +142,10 @@ wires:
 
 4700 µF の放電 (図3)。電流は 3.06 mA から落ち、5.44 s で 1 mA、18.4 s で 0.1 mA になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/15-capacitor-energy-led.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 放電 — C の電圧 (CH1) と R2 の電圧 = 電流 × 1 kΩ (CH2)
@@ -145,7 +157,7 @@ cursors: [5.44s, 18.39s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/15-capacitor-energy-led.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -196,6 +208,8 @@ measure: [vmax, vmin]
 充電の回路も並べた)。LED のモデル (IS = 3 × 10⁻²⁰ A、N = 1.9、RS = 5 Ω) は赤の LED を当てた仮定。
 図3 の波形は、この放電の式 (下の算術) を指数 2 つの和に当てはめて描いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 始めの電流 | 3.06 mA | 3.059 mA | 合う |
@@ -206,6 +220,8 @@ measure: [vmax, vmin]
 | 60 s の C1 の電圧 | 1.64 V | 1.635 V | 合う |
 | R1 で消える充電の熱 | 58.8 mJ | 58.76 mJ | 合う |
 | 時刻の式 t = C (R ln (I0 / I) + nV_T (1/I − 1/I0)) (算術、R = 1005 Ω、nV_T = 49.1 mV) | 5.44 s・18.4 s | 5.44 s・18.39 s | 合う |
+
+</details>
 
 ## 出典
 

@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/09-reactance-frequency.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 リアクタンスを測る (1 回目 L1、2 回目 C1)
@@ -49,13 +53,17 @@ notes:
   - text 2,5 blue: 2 回目は L1 を C1 (1 µF) に替える
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/09-reactance-frequency.svg)
+</details>
 
 - V1 は AD の波形発生器 W1。CH1 は測る部品 (L1 か C1) の両端 (差動)、CH2 は Rs の上 (GND 基準)。
   CH2 ÷ 100 Ω (オーム) が電流 I
 - 1 回目は L1 (10 mH)、2 回目は同じ穴に C1 (1 µF (マイクロファラド)) を挿して、同じ 5 つの周波数で測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/09-reactance-frequency.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -81,7 +89,7 @@ notes:
   - text: 2 回目は L1 を抜き、C1 (1 µF のフィルムコンデンサ) を同じ c5–c12 に挿す
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/09-reactance-frequency.svg)
+</details>
 
 - 5 列が W1、12 列が L1 と Rs のつなぎ目、17 列が GND 側 (黒い線で GND のレールへ)
 - CH1 は 1+ を 5 列、1− を 12 列に挿して L1 の両端を差動で読む。**1− を GND につながない**
@@ -100,6 +108,10 @@ notes:
 
 1 kHz の 2 つの画面。L1 では電流 (CH2) が電圧 (CH1) より 90° 遅れ、C1 では 90° 進む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/09-reactance-frequency-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 L1、1 kHz — 電流 (CH2) は V_L (CH1) より 90° 遅れる
@@ -110,7 +122,11 @@ ch2: {wave: sine 1kHz 0.423V phase -90deg, range: 200mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/09-reactance-frequency-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/09-reactance-frequency-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -122,7 +138,7 @@ ch2: {wave: sine 1kHz 0.266V phase 90deg, range: 200mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/09-reactance-frequency-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -155,6 +171,10 @@ AD の CH1 は部品の両端を差動で挟む (1− が 12 列)。汎用オシ
 
 CH1 に対する CH2 の位相は、L1 で −90° (電流が遅れる)、C1 で +90° (電流が進む)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/09-reactance-frequency.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 X_L は右上がり、X_C は右下がり。1.59 kHz で交わる (両対数)
@@ -169,7 +189,7 @@ notes:
   - mark 8k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/09-reactance-frequency.svg)
+</details>
 
 分かること:
 
@@ -188,6 +208,8 @@ notes:
 
 `sim/09-reactance-frequency.cir` で L1 = 10 mH (巻線抵抗は 0) と C1 = 1 µF を Rs = 100 Ω と直列にして、振幅 0.5 V の AC 解析を行った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 500 Hz | L: 0.150 / 0.477 V、C: 0.477 / 0.150 V | L: 0.150 / 0.477 V、C: 0.477 / 0.150 V | 合う |
@@ -196,6 +218,8 @@ notes:
 | 4 kHz | 0.465 / 0.185 V | 0.465 / 0.185 V | 合う |
 | 8 kHz | 0.490 / 0.098 V | 0.490 / 0.098 V | 合う |
 | CH1 に対する CH2 の位相 | L −90°、C +90° | L −90.0°、C +90.0° (CH2 − CH1) | 合う |
+
+</details>
 
 ## 出典
 

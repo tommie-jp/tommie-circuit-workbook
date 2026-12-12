@@ -21,6 +21,10 @@ W1 (CH1) から VCC (CH2) への利得を 10 Hz〜1 MHz で掃引する。時間
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/05-decoupling.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 雑音の乗った電源 (W1) を R1 とコンデンサで落とし、VCC の揺れを測る
@@ -44,13 +48,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/05-decoupling.svg)
+</details>
 
 - W1 は雑音の乗った電源の代わり。Offset 1 V に振幅 0.5 V の正弦波を乗せる (電解コンデンサにいつも順の電圧がかかる)。R1 に流れる電流は 5 mA 以下
 - R1 (100 Ω) がデカップリングの抵抗、VCC が IC の電源のピンに当たる点。CH1 は W1、CH2 は VCC
 - C1 (0.1 µF (マイクロファラド) のセラミック)、C2 (100 µF の電解)、C3 (10 µF のセラミック) を、下の表の組で抜き差しする。直流の負荷は無い (直流の電圧降下は 5-14 で見た)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/05-decoupling.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -76,7 +84,7 @@ wires:
   - a8 -- +t8 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/05-decoupling.svg)
+</details>
 
 - W1 (緑) と 1+ (橙) を 4 列へ。R1 (4〜8 列) の先の 8 列から上の赤レールへ渡す。**上の赤レールが VCC**、上の青レールが GND
 - C2 (+ を赤レール)・C3・C1 はレールの間に挿す (13・17・21 列)。比べるときに片方ずつ抜き差しする
@@ -91,6 +99,10 @@ wires:
 
 10 kHz の雑音が VCC にどれだけ残るかを、時間波形に描くと図3 になる (計算)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/05-decoupling.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 10 kHz の残り — 0.1 µF (CH2) は 0.42 V、100 µF (CH3) は 1.7 mV
@@ -102,10 +114,14 @@ ch3: {wave: sine 10kHz 1.7mV phase -28deg, range: 1mV/div}
 measure: [vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/05-decoupling.svg)
+</details>
 
 CH2 は C1 (0.1 µF) だけのとき。時定数 100 Ω × 0.1 µF = 10 µs は 10 kHz に対して短く、雑音はほとんど減らない。
 CH3 は C2 (100 µF、ESR 0.3 Ω と仮定) のときの揺れ (直流の 1 V を除いた分、尺度は 1 mV/div)。0.5 V の雑音が 1.7 mV になり、約 300 分の 1。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/graph/05-decoupling.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -152,7 +168,7 @@ notes:
   - mark 100k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/graph/05-decoupling.svg)
+</details>
 
 ## 部品
 
@@ -185,6 +201,8 @@ notes:
 
 `sim/05-decoupling.cir` で図1 を交流解析した。パラメータ `k` で 4 つの組に替えた。ESR と ESL は上の仮定。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | C1 の折れ点 | 15.9 kHz | 15.9 kHz (10 kHz で −1.45 dB) | 合う |
@@ -192,6 +210,8 @@ notes:
 | C2 の底 (100 kHz) | −50.5 dB | −50.5 dB | 合う |
 | C2 + C3 の 100 kHz・1 MHz | −57 dB・−84 dB | −57.4 dB・−83.7 dB | 合う (ESR・ESL は仮定) |
 | 図3 の CH2・CH3 の振幅 | 0.42 V・1.7 mV | 0.423 V・1.70 mV | 合う |
+
+</details>
 
 ## 出典
 

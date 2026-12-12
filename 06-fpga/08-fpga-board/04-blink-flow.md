@@ -37,6 +37,10 @@ FPGA に載せるまでには 4 つの手順がある。
 `blink` の中身は 2-7 の図1 と同じ (カウンタが `HALF` 回数えるたびに `led` を反転する)。
 ここでは、それをボードのピンにつなぐ最上位 (`top`) の図を描く。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/04-blink-flow.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -62,7 +66,7 @@ B --> OUT : led
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/04-blink-flow.svg)
+</details>
 
 - ボードの押しボタンは押すと 0 になるので、NOT を通して `blink` の `rst` (1 でリセット) に合わせる
 - ボードの LED は 0 で点く。Sipeed の例 (`9K_LED_project.cst` と `LED.v`) は、リセットで 6 個のうち 1 個のビットだけ 0 を入れて 1 個を点けている。そこで LED へは `led` を反転して出す
@@ -186,6 +190,10 @@ openFPGALoader -b tangnano9k top.fs
 
 接続は 8-3 と同じ。この題では IO38 だけを測り、IO37 は 8-5 で使う。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/04-blink-flow.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 IO38 の点滅を AD3 の DIO0 で読む。接続は 8-3 と同じ
@@ -208,7 +216,7 @@ wires:
   - U1.GND -| 10.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/04-blink-flow.svg)
+</details>
 
 ボードの LED (10 番ピン) とクロック (52 番)・押しボタン (4 番) は、ボードの上で FPGA につながっていて、ヘッダには出ていない。
 
@@ -226,6 +234,10 @@ wires:
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/04-blink-flow-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -259,7 +271,7 @@ wires:
   - AD.DIO1 -- j2 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/04-blink-flow-1.svg)
+</details>
 
 - 置き方と線の色は 8-3 と同じ。IO38 は 1 番ピンで、下の列の 1 列 (j1)
 - 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して点滅させるときに使う。`5V` のピンから入れて動くかは確かめていない
@@ -268,6 +280,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 20K の置き方と電池の配線は 8-3 の図3 と同じ。`blink_out` は 9K の IO38 と同じ 1 番ピン (IO73、i10) に出す。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/04-blink-flow-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -301,7 +317,7 @@ wires:
   - AD.DIO1 -- i11 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/04-blink-flow-2.svg)
+</details>
 
 9K から替えたピン。ボードの上の物の番号は 8-25 の表のもの。
 
@@ -335,6 +351,10 @@ IO_LOC "blink_out" 73;
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/04-blink-flow.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 IO38 は 1 s の周期で 0.5 s ずつ H と L をくり返す
@@ -348,7 +368,7 @@ cursors: [250ms, 1250ms]
 trigger: blink_out rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/04-blink-flow.svg)
+</details>
 
 カーソルは H の真ん中 (立ち上がりから 250 ms 後) に 2 本、1 周期あけて置いた。ΔX (Δ はデルタ) が 1 周期、1/ΔX が点滅の周波数になる。
 

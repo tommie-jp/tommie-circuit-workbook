@@ -24,6 +24,10 @@ AD のオシロスコープが直に読めるのは電圧だけで、電流は�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/03-shunt-2ch-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 シャント抵抗で電流を電圧に
@@ -43,7 +47,7 @@ wires:
   - 1,7 -- 5,7 -- 8,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/03-shunt-2ch-1.svg)
+</details>
 
 - V1 は AD の Supplies (V+)。5 V を出す
 - Rs (10 Ω (オーム)) が電流を測るシャント。CH2 は Rs の両端 (差動入力) で、読みを 10 で
@@ -51,6 +55,10 @@ wires:
 - CH1 は負荷 R1 (470 Ω) の両端の電圧。負荷の電圧そのもの
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/03-shunt-2ch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -74,7 +82,7 @@ wires:
   - d15 -- -t15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/03-shunt-2ch.svg)
+</details>
 
 - Rs と R1 は 10 列でつながる直列 (Rs の右リードと R1 の左リードが同じ列)
 - CH2 (2+/2-) は Rs の両端 (5 列と 10 列) の差動入力。**GND にはつながない**
@@ -91,6 +99,10 @@ wires:
 | Supplies | V+ = 5 V。Enable してから Master Enable を入れる |
 | Scope | CH1・CH2 とも DC。CH2 の Range は小さめ (200 mV/div 程度) にして分解能を上げる |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/03-shunt-2ch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 直流を見る — CH1 (R1) 4.90 V、CH2 (Rs) 104 mV
@@ -101,7 +113,7 @@ ch2: {wave: dc 104mV, range: 20mV/div, position: -2div}
 measure: [avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/03-shunt-2ch.svg)
+</details>
 
 - 直流なので画面は水平線 2 本になり、トリガは掛からない (Mode を Auto にしておく)。CH1 は 4.90 V、CH2 は 104 mV (Measure の Average で読む)。
   0 V の位置を下げて (CH1 は 3 目盛り、CH2 は 2 目盛り)、2 本の線を画面に入れる。CH2 は 20 mV/div で 104 mV が約 5 目盛り
@@ -126,6 +138,10 @@ AD の CH2 は差動入力なので、Rs の両端 (5 列と 10 列) を 2+ と 
 流れる電流は変わらない。Rs の上の端は GND から 104 mV しか上がらないので、1 本の先端で直に読める。
 試験の図は電流計を電源の + 側に描くことが多いが、直列なら電流計の位置で読みは変わらない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/03-shunt-2ch-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図4 汎用オシロでの測り方
@@ -145,7 +161,7 @@ wires:
   - 1,7 -- 3,7 -- 7,7 -- 9,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/03-shunt-2ch-2.svg)
+</details>
 
 | 図1 (AD) | 図4 (汎用) |
 | --- | --- |
@@ -189,12 +205,16 @@ wires:
 
 `sim/03-shunt-2ch.cir` で、5 V、Rs = 10 Ω、R1 = 470 Ω の動作点を解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 (R1 の電圧) | 4.90 V | 4.896 V | 合う |
 | CH2 (Rs の電圧) | 104 mV | 104.2 mV | 合う |
 | 電流 | 10.4 mA | 10.42 mA | 合う |
 | R1 単体の電流 | 10.6 mA | (算術) 5 V ÷ 470 Ω = 10.64 mA | 合う |
+
+</details>
 
 ## 出典
 

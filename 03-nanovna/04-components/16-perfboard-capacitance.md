@@ -22,6 +22,10 @@ S パラメータを見る題なので、オシロの図は使わない (vna の
 
 2 本の線の間の容量をコンデンサ C1 として描いた等価回路。部品は何も挿さない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/16-perfboard-capacitance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 並んだ 2 本の線は小さなコンデンサ (等価回路)
@@ -40,9 +44,13 @@ notes:
   - text 5,1 center: 線どうしの容量
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/16-perfboard-capacitance.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/16-perfboard-capacitance.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -67,7 +75,7 @@ notes:
   - text h20: 並んだ 10 穴 (約 2.3 cm)
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/16-perfboard-capacitance.svg)
+</details>
 
 - i 行 (CH0 側) と g 行 (CH1 側) の線が、4〜13 列の 10 穴ぶん 2 穴 (5.08 mm) 離れて並ぶ。
   **2 本はどこでもつながっていない**。線はどちらも 0.5 mm のスズめっき線をユニバーサル基板に沿わせる
@@ -81,6 +89,10 @@ notes:
 
 同じ測り方で、**ブレッドボードの隣り合う 2 列**も測って比べる。ブレッドボードの列は長い金属の板で、隣の列の板と
 約 1.5 cm 並んで走る。perfboard の細い線 2 本より、向かい合う金属がずっと広い。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/breadboard/16-perfboard-capacitance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +116,7 @@ wires:
   - P1.RF -- e11 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/breadboard/16-perfboard-capacitance.svg)
+</details>
 
 - 10 列と 11 列は**どこでもつながっていない**。SMA の変換基板から出る線は 5 cm 以下にし、両方の線は離して挿す
 - 校正と掃引の設定は perfboard と同じ。線を挿さない状態 (変換基板だけ) を先に測って基準にする
@@ -148,6 +160,10 @@ C' ≈ 23 pF/m = 0.23 pF/cm。並んだ約 2.3 cm (10 穴の 9 間隔) で **約
 
 0.5 pF のときに見えるはずの画面 (直列治具に 0.5 pF)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/16-perfboard-capacitance.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -164,7 +180,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/16-perfboard-capacitance.svg)
+</details>
 
 ## 見るべき値
 
@@ -194,11 +210,15 @@ markers:
 `sim/16-perfboard-capacitance.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10 MHz | S21 / S21 位相 | −50.06 dB / 89.82° | −50.06 dB / 89.8° | 合う |
 | 図3 | 100 MHz | S21 / S21 位相 | −30.06 dB / 88.20° | −30.06 dB / 88.2° | 合う |
 | 図3 | 300 MHz | S21 / S21 位相 | −20.55 dB / 84.62° | −20.55 dB / 84.6° | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

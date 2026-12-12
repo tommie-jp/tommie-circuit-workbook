@@ -17,6 +17,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/10-solar-garden-light.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 昼は太陽電池で電池を充電し、暗くなると Q2 が白い LED を点ける
@@ -49,7 +53,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/10-solar-garden-light.svg)
+</details>
 
 - 昼: PV1 (太陽電池、目安で開放 5 V 前後の小型品) の電流が D1 (1N5819) を通って BT1 (ニッケル水素電池 3 本、3.6 V) を充電する。
   夜は PV1 の電圧が 0 V 近くまで下がるが、D1 が電池から太陽電池への逆流を止める
@@ -62,6 +66,10 @@ style:
 ## ユニバーサル基板に組む
 
 作品として屋外に置くので、perfboard に組む。太陽電池と電池はピンヘッダ (PV1・BT1) に線でつなぐ。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/10-solar-garden-light.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -129,7 +137,7 @@ notes:
   - text q10 red large bold right: 2+
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/10-solar-garden-light.svg)
+</details>
 
 - 部品面から見た図。上の 17 行が電池の +、下の 5 行が GND。PV1 (b7・c7) の 1 番が太陽電池の +、2 番が −。BT1 (w10・x10) も 1 番が +
 - PV1 の + (b7) は B 列を上って b9 で分かれ、上は D1 (b12〜b16、帯が上 = カソードが上) から電池の + へ、右は R2 (e9〜i9) へ
@@ -170,6 +178,10 @@ notes:
 | トリガ | CH1 の立ち下がり、1.3 V。トリガの点を左から 3 目盛に置く |
 | カーソル | X1 を 0.5 s (暗い)、X2 を 2.5 s (明るい) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/10-solar-garden-light.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 (太陽電池の代わり) が 1.3 V を切ると Q2 のコレクタが落ちる (LED が点く)
@@ -181,7 +193,7 @@ cursors: [0.5s, 2.5s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/10-solar-garden-light.svg)
+</details>
 
 - 図の CH2 は、W1 が 1.33 V より低い間だけ 0.15 V (Q2 が飽和して LED が点いている)。高い間は 1.9 V ほど (LED がほとんど電流を流さない電圧。LED と温度で変わる)
 - 点くしきい値と消えるしきい値はほぼ同じ (ヒステリシスが無い) ので、夕方の薄暗い間は LED が少しずつ明るくなる。図は理想の切り替わりで描いた
@@ -201,6 +213,8 @@ measure: [vmax, vmin]
 `sim/10-solar-garden-light.cir` で、太陽電池の電圧を 0〜3.3 V に振る直流の掃引をした。電池は 3.6 V の源、太陽電池は理想の電圧源、
 Q1・Q2 は 2SC1815 の代用、白い LED は 10 mA で約 3.0 V の仮定のモデルで表した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | LED が消えるしきい値 (2 mA を切る所) | 約 1.3 V | 1.33 V | 合う |
@@ -208,6 +222,8 @@ Q1・Q2 は 2SC1815 の代用、白い LED は 10 mA で約 3.0 V の仮定の�
 | 夜の Q2 のコレクタ | 約 0.15 V | 0.155 V | 合う |
 | 夜に電池から出る電流 | 約 10 mA | 9.82 mA | 合う |
 | 昼 (3.3 V) の LED の電流・Q2 のコレクタ | ほぼ 0・1.9 V ほど | 2 pA・1.91 V | 合う (コレクタの値は LED のモデルしだい) |
+
+</details>
 
 ## 出典
 

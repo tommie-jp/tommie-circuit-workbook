@@ -27,6 +27,10 @@ Vm = 5 V なら、α = 90° で Vavg = 5 / (2π) = 0.796 V。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/05-thyristor-phase-control.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 サイリスタの半波の位相制御
@@ -52,7 +56,7 @@ wires:
   - 1,9 -- 3,9 -- 10,9 -- 14,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/05-thyristor-phase-control.svg)
+</details>
 
 - W1 は AD の Wavegen の 1 ch 目 (Sine、50 Hz、振幅 5 V)。商用の周波数に見立てた低い電圧の交流
 - W2 は 2 ch 目のパルス (0〜5 V、50 Hz、幅 1 ms)。W1 に同期させ、位相を α だけずらす。RG (1 kΩ (キロオーム)) でゲートの電流を約 4.4 mA にする
@@ -64,6 +68,10 @@ wires:
 - M1 (CH1) は W1 (電源の電圧)、M2 (CH2) は RL の両端 (差動、負荷の電圧)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/05-thyristor-phase-control.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - AD.1- -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/05-thyristor-phase-control.svg)
+</details>
 
 - Q1 (2N5064) は平らな面を手前にして左から K・G・A (14・15・16 列)。K を青レール (GND) へ
 - 8 列が W1。溝を渡って下の 8 列から RL (h8→h16) が 16 列 (A) へ。16 列は溝を渡る白い線で上の A とつなぐ
@@ -113,6 +121,10 @@ W2 の Phase の向き (進みか遅れか) は画面で確かめる。W2 の立
 
 α = 90° の画面。CH2 は W1 の山の頂点 (90°) から後だけが出る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/05-thyristor-phase-control.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 α 90° — 負荷の電圧 (CH2) は 90° から 180° だけ、平均 0.796 V
@@ -123,7 +135,7 @@ ch2: {wave: = 5V * sin(2 * pi * 50Hz * t) * step(sin(2 * pi * 50Hz * t)) * step(
 measure: [avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/05-thyristor-phase-control.svg)
+</details>
 
 図はサイリスタの電圧降下を 0 とした理想。実物ではオンの間 Q1 に約 0.8 V (目安) が残り、CH2 の山がその分低い。
 
@@ -169,12 +181,16 @@ Q1 が短絡され、位相制御にならない (RL に交流がそのまま掛
 `sim/05-thyristor-phase-control.cir` で、5 V 振幅・50 Hz、RL = 470 Ω、1 ms のゲートパルスを α に合わせて入れ、
 負荷の平均電圧を過渡解析した。サイリスタは NPN + PNP の 2 トランジスタモデル (2N5064 の代用の仮定で、オン電圧は 0.88 V ほど)。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | α | 本文の Vavg (理想) | LTspice (オン電圧 0.88 V のモデル) | 差 | 判定 |
 | --- | --- | --- | --- | --- |
 | 30° | 1.48 V | 1.13 V | 0.35 V | オン電圧の分 (0.88 V × 150/360 = 0.37 V) |
 | 60° | 1.19 V | 0.91 V | 0.28 V | 同 (0.29 V) |
 | 90° | 0.796 V | 0.587 V | 0.21 V | 同 (0.22 V) |
 | 120° | 0.398 V | 0.264 V | 0.13 V | 同 (0.15 V) |
+
+</details>
 
 理想の式 (Vm / 2π)(1 + cos α) は、本文の表と算術で合う (1.485 / 1.194 / 0.796 / 0.398 V)。
 実物のオン電圧による低下は、本文の注記を LTspice に合わせて直した (流れている間だけ引かれる)。

@@ -29,6 +29,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/10-lc-free-oscillation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 L と C の直列に方形波を加え、跳びの後の自由振動を見る
@@ -51,7 +55,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/10-lc-free-oscillation.svg)
+</details>
 
 - L1 = 10 mH、C1 = 10 nF で f₀ = 15.9 kHz。2 回目は C1 を 47 nF に替える (f₀ = 7.34 kHz)
 - Rs (10 Ω) は電流を見る抵抗。AD の CH1 を差動にして Rs の両端を測る (1 mA が 10 mV)
@@ -61,6 +65,10 @@ style:
   電流の山はおよそ 2 V / √(L/C) で、10 nF で 2.0 mA、47 nF で 4.3 mA。どちらも 10 mA より小さい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/10-lc-free-oscillation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - -t1 -- -b1 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/10-lc-free-oscillation.svg)
+</details>
 
 - 5〜8 列が Rs、8〜14 列が L1 (軸物のインダクタ)。14 列から青の短い線で溝を渡り、下の段の 14 列から C1 を下の − のレールへ
 - CH1 は Rs の両端を差動で測る (1+ を 5 列、1− を 8 列)。CH2 (2+) は 14 列 (C1 の上の端)、2− は GND のレール
@@ -101,6 +109,10 @@ wires:
 | Cursors | X1 = 最初の山、X2 = X1 から 10 周期後 (10 nF) か 5 周期後 (47 nF) の山 |
 | Measure | CH2 の Maximum。山の時刻の差から周期を、山の高さの比から減衰を読む |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/10-lc-free-oscillation-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C1 = 10 nF — 15.9 kHz で揺れ、10 周期 (628 µs) で振れが 0.39 倍に
@@ -112,7 +124,11 @@ cursors: [31.42us, 659.8us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/10-lc-free-oscillation-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/10-lc-free-oscillation-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -125,7 +141,7 @@ cursors: [68.14us, 749.6us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/10-lc-free-oscillation-2.svg)
+</details>
 
 図の 2 本は、R = 30 Ω・L = 10 mH の直列 RLC に 0 → 2 V の段を加えた式で描いた理想の波形である。
 上が電流 (CH1)、下がコンデンサの電圧 (CH2)。どちらも包絡線は同じ e^(−t/667 µs) で縮む。
@@ -175,6 +191,8 @@ R = −2L ln k / (n T)。10 nF で k = 0.743 / 1.908 = 0.39、n = 10 なら R = 
 `sim/10-lc-free-oscillation.cir` で、0 → 2 V の段を R = 30 Ω (Rs 10 Ω と巻線抵抗 20 Ω の仮定)・L = 10 mH・C1 に
 加え、C1 = 10 nF と 47 nF を 1 回ずつ走らせた (W1 の出力の抵抗は 0)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 10 nF の最初の山 / 10 周期後の山 | 3.91 V / 2.74 V | 3.908 V / 2.743 V | 合う |
@@ -182,6 +200,8 @@ R = −2L ln k / (n T)。10 nF で k = 0.743 / 1.908 = 0.39、n = 10 なら R = 
 | 47 nF の最初の山 / 5 周期後の山 | 3.81 V / 2.65 V | 3.806 V / 2.650 V | 合う |
 | 47 nF の周期 | 136 µs | 136.3 µs | 合う |
 | 電流の最初の山 (10 nF / 47 nF) | 1.95 mA / 4.12 mA | 1.954 mA / 4.124 mA | 合う |
+
+</details>
 
 ## 出典
 

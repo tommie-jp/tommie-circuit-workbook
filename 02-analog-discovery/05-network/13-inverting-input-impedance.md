@@ -21,6 +21,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/13-inverting-input-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 反転増幅 (利得 -10 倍) の入力に Rs を入れて、X の電圧を測る
@@ -45,7 +49,7 @@ wires:
   - U1.out -- 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/13-inverting-input-impedance.svg)
+</details>
 
 - R<sub>s</sub> (10 kΩ (キロオーム)) は測るための抵抗で、増幅の回路の一部ではない。R<sub>in</sub> と同じ値にしたので、
   仮想接地が効く低い周波数では H = 1/2 (−6.02 dB) になる
@@ -53,6 +57,10 @@ wires:
 - 利得 −R<sub>f</sub>/R<sub>in</sub> = −10 倍。OUT は何にもつながない (出力の電圧は測らない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/13-inverting-input-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -85,7 +93,7 @@ wires:
   - AD.2- -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/13-inverting-input-impedance.svg)
+</details>
 
 - U1 (LM358) の 1 回路目を使う。1 番 OUT1 (8 列)・2 番 IN1− (9 列)・3 番 IN1+ (10 列)・4 番 V− (11 列)。
   使わない 2 回路目は 5-6 と同じくフォロアにして (7 番と 6 番を短絡、5 番を GND)、入力を固定する
@@ -107,6 +115,10 @@ wires:
 掃引の途中の 1 点、100 kHz の時間波形が図3 (計算値)。X の振幅は W1 の 0.65 倍 (−3.76 dB) に増え、
 しかも W1 より 11° **進む**。抵抗だけなら 0.5 倍・0° のはずで、進みは Z<sub>in</sub> が誘導性 (コイルのよう) になった印である。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/13-inverting-input-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 100 kHz — X (CH2) は W1 の 0.65 倍で、11° 進む
@@ -117,7 +129,7 @@ ch2: {wave: sine 100kHz 0.129V phase 11.3deg, range: 100mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/13-inverting-input-impedance.svg)
+</details>
 
 ## 部品
 
@@ -150,6 +162,10 @@ f = R<sub>in</sub>/(2πL) ≈ 100 kHz で、閉ループの帯域 (GBW/(1 + R<su
 | (上限) | 100 kΩ | 110 kΩ | −0.76 dB | — |
 
 -6.06 dB が −6.02 dB より少し低いのは、CH2 の入力抵抗 1 MΩ が Z<sub>in</sub> に並列に入るから (1 MΩ ∥ 10 kΩ = 9.9 kΩ)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/13-inverting-input-impedance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -200,7 +216,7 @@ notes:
   - mark 100k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/13-inverting-input-impedance.svg)
+</details>
 
 分かること:
 
@@ -218,6 +234,8 @@ notes:
 `sim/13-inverting-input-impedance.cir` で図1 を解いた。オペアンプは 5-6 と同じ 1 次のモデル (DC 利得 100 dB、GBW 1 MHz。
 LM358 の代表値からの仮定で、実測ではない)。CH2 は 1 MΩ ∥ 24 pF とし、24 pF を 1 fF (無し) と 24 pF に振った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 kHz の利得 (OUT/X) | −10 倍 | 9.998 倍 | 合う |
@@ -227,6 +245,8 @@ LM358 の代表値からの仮定で、実測ではない)。CH2 は 1 MΩ ∥ 2
 | H (100 kHz、24 pF なし / あり) | −3.96 dB 16.7° / −3.76 dB 11.3° | 0.6335 16.66° / 0.6485 11.28° | 合う |
 | H (300 kHz、なし / あり) | −1.61 dB / −1.54 dB | 0.8305 / 0.8373 | 合う |
 | H (1 MHz、なし / あり) | −0.92 dB / −5.13 dB | 0.8998 / 0.5537 | 合う |
+
+</details>
 
 ## 出典
 

@@ -32,6 +32,10 @@ device: WEB
 
 カウンタの中身は、8 ビットのレジスタ `r` と、1 を加える回路だけ。クロックの立ち上がりごとに `r` が `r + 1` に変わる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/05-first-counter-web.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -51,7 +55,7 @@ R --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/05-first-counter-web.svg)
+</details>
 
 `rst` が 1 になると、`r` は 0 に戻る (非同期リセット。違いは 2-3)。
 
@@ -94,6 +98,10 @@ Run を押して、少し走らせてから Run をもう一度押して止め�
 画面の波形の見え方を、`logic` のフェンスで先に描くと次のようになる。ブラウザの画面には時間の単位が無く、横の 1 ピクセルが 1 クロックに当たる。
 ここでは 1 クロックを 1 ms と置いて描いた (数え方を見るための仮の目盛)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/05-first-counter-web.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 リセットの後、count が 1 → 2 → 3 … と数える
@@ -108,7 +116,7 @@ cursors: [2.25ms, 6.25ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/05-first-counter-web.svg)
+</details>
 
 ## 見るべき値
 

@@ -23,6 +23,10 @@ SDA・SCL・VDD・GND をピンヘッダに出したブレイクアウトモジ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/05-i2c-temperature.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 MCP9808をI2C0(GP0/GP1)で読む
@@ -58,7 +62,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/05-i2c-temperature.svg)
+</details>
 
 - SDA (GP0、ピン 1) と SCL (GP1、ピン 2) が Pico 2 の I2C0。どちらもプルアップ抵抗
   (Rsda・Rscl、4.7 kΩ (キロオーム)) で 3.3 V に持ち上げておく。I2C はオープンドレインの規格で、
@@ -70,6 +74,10 @@ style:
   分解能 0.0625 °C、精度は目安 ±0.25 °C (typ)、±0.5 °C (max、−20〜+100 °C)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/05-i2c-temperature.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -103,7 +111,7 @@ wires:
   - SC.2- -- -t45 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/05-i2c-temperature.svg)
+</details>
 
 - 電源は Pico 2 の USB。`3V3` (ピン 36、9 列の上) を上の + レールへ、`GND` (ピン 38、7 列の上) を上の − レールへ出す (11-2 と同じ)
 - モジュール (M1) は Adafruit 1782 (8 本のピンヘッダ) で、34〜41 列の b 行に挿す。並びは左から `VDD` `GND` `SCL` `SDA` `ALERT` `A0` `A1` `A2`
@@ -141,6 +149,10 @@ wires:
 | トリガ | CH2 (SDA) の立ち下がり、1.65 V。START (SCL が H のまま SDA が H から L へ落ちる) を捕まえる。トリガの点を左端に置く |
 | カーソル | X1 を 30 µs (3 ビット目)、X2 を 80 µs (8 ビット目) に置く。どちらもクロックの H の間 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/05-i2c-temperature.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 アドレス 0x18 に書く 1 バイト (0x30) と ACK — SCL (CH1) と SDA (CH2)
@@ -152,7 +164,7 @@ cursors: [30us, 80us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/05-i2c-temperature.svg)
+</details>
 
 - 図3 の左端 (0 µs) で SDA が H から L に落ちる (START)。そのあと SCL が 7.5 µs・17.5 µs… と立ち上がるたびに、SDA が 1 ビットずつ読まれる。
   読まれる値は上位ビットから 0・0・1・1・0・0・0・0。7 ビットのアドレス 0x18 (001 1000) と、書き込みを表す 0 の 8 ビットで、16 進で 0x30
@@ -280,12 +292,16 @@ SDA/SCL のプルアップ忘れか、SDA と SCL の取り違えを疑う。
 `sim/05-i2c-temperature.cir` で、SDA のプルアップ 4.7 kΩ (3.3 V) とバスの容量で立ち上がる時間を読んだ。
 ドライバはオープンドレインの理想のスイッチ (オン抵抗 50 Ω) で表した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | L に引いたときの電流 | 3.3 V ÷ 4.7 kΩ ≈ 0.7 mA | 0.69 mA (SDA は 0.03 V) | 合う |
 | 立ち上がり 30 %→70 % (C = 50 pF) | 数百 ns〜1 µs | 0.20 µs | 合う |
 | 同 (C = 100 pF) | 同上 | 0.40 µs | 合う |
 | 同 (C = 400 pF、I2C の上限) | 同上 | 1.6 µs | 範囲の外 (標準モードの上限 1 µs を超える。配線を短く、容量を小さくする) |
+
+</details>
 
 100 kHz の 1 ビットは 10 µs で、立ち上がりの 0.4 µs はその 4 % なので通信には影響しない。
 MCP9808 のレジスタの値 (0x0190 → 25.0 °C、0x1F60 → −10.0 °C) と 0x18 の書き込みバイト 0x30 は算術で確かめた

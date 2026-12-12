@@ -19,6 +19,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/05-servo-pulse-angle.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 サーボにパルス幅で角度を指示する
@@ -41,7 +45,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/05-servo-pulse-angle.svg)
+</details>
 
 - M1 (SG90 マイクロサーボ) は VCC・SIG・GND の 3 本の線を持つ。VCC は 5 V (USB や
   電池)、SIG (信号) は 3.3 V・5 V どちらのロジックのパルスでもよい
@@ -58,6 +62,10 @@ style:
 この題のブレッドボードに載る部品は無い。SG90 は 3 本の線 (茶 = GND、赤 = VCC、橙 = SIG) の付いたモジュールで、組むのは配線だけだ。
 ただしサーボの電流は無負荷で約 100 mA、動き出しは 600 mA を超えることがあり、ブレッドボードの 1 穴 200 mA・ブレッドボード全体 500 mA の上限を超える。
 そこで、**サーボの電源 (赤と茶) はブレッドボードを通さず、別の 5 V 電源から直接つなぐ**。ブレッドボードを通るのは信号 (SIG) と、基準の GND だけにする。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/05-servo-pulse-angle.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -90,7 +98,7 @@ wires:
   - AD.GND -- -t26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/05-servo-pulse-angle.svg)
+</details>
 
 - 5 V の電源は別の電源 (USB アダプタなど。1 A 以上流せるもの)。サーボの赤 (VCC) を + へ、茶 (GND) を − へ、ブレッドボードを通さずに直接つなぐ
 - ブレッドボードに入る線は、AD3 の W1 (黄、PWM の信号源) を 15 列の `a15` へ、サーボの橙 (SIG) を同じ 15 列の `b15` へ、Scope の 1+ (青) を `c15` へ。この 3 本が同じ 5 穴の組なので、W1 の信号がそのままサーボと Scope に届く
@@ -112,6 +120,10 @@ wires:
 W1 は Simple の Square、Frequency 50 Hz (周期 20 ms)、Amplitude 1.65 V、Offset 1.65 V (0〜3.3 V)、Symmetry 7.5 % (パルス幅 1.5 ms)。
 Scope は 1+ を SIG、1 ch を 500 mV/div、500 µs/div (マイクロ秒) にして、1 回のパルスの幅を見る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/05-servo-pulse-angle.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 パルス幅 1.5 ms (90°、中央) をカーソルで読む
@@ -122,7 +134,7 @@ cursors: [0, 1.5ms]
 measure: [vmax, vmin, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/05-servo-pulse-angle.svg)
+</details>
 
 図3 は理想の形。SIG は 3.3 V のパルスで、立ち上がり (0) から立ち下がり (1.5 ms) までがパルス幅。カーソルは立ち上がり (X1 = 0) と立ち下がり (X2 = 1.5 ms) の縁に置いたので、縁の途中の電圧は読まず、ΔX (Δ はデルタ) = 1.500 ms だけを読む。ΔX が 1.5 ms なら、サーボは 90° (中央) を指す。
 Symmetry を 5 % にすると幅は 1.0 ms (0°)、10 % にすると 2.0 ms (180°)。窓 (5 ms) は周期 20 ms より短いので、次のパルスは見えない。

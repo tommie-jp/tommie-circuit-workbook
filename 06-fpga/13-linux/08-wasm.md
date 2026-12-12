@@ -28,6 +28,10 @@ device: WEB
 
 ## 作り
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/08-wasm.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -61,7 +65,7 @@ UI --> B : 打った字
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/08-wasm.svg)
+</details>
 
 ### ビルド
 

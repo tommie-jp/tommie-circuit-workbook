@@ -18,6 +18,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/02-ceramic-capacitor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具にセラミックコンデンサを挿す
@@ -34,9 +38,13 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/02-ceramic-capacitor.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/02-ceramic-capacitor.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -57,7 +65,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/02-ceramic-capacitor.svg)
+</details>
 
 部品はリード付きの積層セラミック (ラジアル形) を使い、リードを数 mm に切りつめて
 挿す。リードが短いほど ESL は小さい。ここでは短いリードと基板の穴までの配線を
@@ -75,6 +83,10 @@ wires:
 | 表示 | S11 の \|Z\| (対数)。最後を短絡にして 1 端子の Z 測定にする |
 
 見えるはずの画面 (理想のモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/02-ceramic-capacitor-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -94,9 +106,13 @@ notes:
   - text 60M 0.2Ω: 谷の底 0.05 Ω (ESR) は枠の下端 0.1 Ω より下
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/02-ceramic-capacitor-1.svg)
+</details>
 
 SRF の近く (5〜17.5 MHz) を広げ、|Z| に X を重ねて線形の目盛で見る。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/02-ceramic-capacitor-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -115,7 +131,7 @@ notes:
   - text 9M -0.15Ω: SRF で X = 0、|Z| = ESR (0.05 Ω)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/02-ceramic-capacitor-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -143,12 +159,16 @@ notes:
 `sim/02-ceramic-capacitor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | \|Z\| | 1.6 Ω | 1.58 Ω | 合う |
 | 図3 | 11.25 MHz | \|Z\| | 0.1 Ω | 0.05 Ω (図の 0.1 Ω は表示の丸め) | 合う |
 | 図3 | 100 MHz | \|Z\| | 1.2 Ω | 1.24 Ω | 合う |
 | 図4 | 11.25 MHz | \|Z\| / X | 0.1 Ω / 0.0 Ω | 0.05 Ω / 0.00 Ω (図の 0.1 Ω は表示の丸め) | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

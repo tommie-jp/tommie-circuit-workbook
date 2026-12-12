@@ -115,6 +115,10 @@ if __name__ == "__main__":
 CAL 出力 (30 MHz) を RF につないで、`rbw 300` のあと `scan 0 449000000 450 3` を送ったときに
 **読めるはずの値** (計算値。方形波のデューティを 50 % と仮定し、奇数次が 1/n で並ぶとした)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/13-pc-logging.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 CAL 出力 30 MHz — 基本波 −35.6 dBm と 3 倍・5 倍
@@ -127,7 +131,7 @@ signal: square 30MHz -37.7dBm
 markers: [30M, 90M, 150M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/13-pc-logging.svg)
+</details>
 
 - 1 点 = 1 MHz なので、30 MHz の倍数が点の真上に載る。`scan` の返事の 31 行目 (0 Hz から数えて) が 30 MHz
 - 図の `square` の振幅 −37.7 dBm は「同じ高さの正弦波の電力」で、方形波の基本波はその 4/π (パイ) 倍 (+2.10 dB) の

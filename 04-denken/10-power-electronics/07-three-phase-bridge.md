@@ -30,6 +30,10 @@ W1・W2 は振幅 5 V・50 Hz。Vm = 5 V、V_L = 3.54 V なので、理想の Vd
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/07-three-phase-bridge.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 V 結線の三相で 6 個のダイオードのブリッジ
@@ -72,7 +76,7 @@ notes:
   - text 14,11.6 blue: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/07-three-phase-bridge.svg)
+</details>
 
 - W1 は AD の Wavegen 1 (振幅 5 V、50 Hz、位相 0°) で a 相、W2 は Wavegen 2 (振幅 5 V、50 Hz、位相 +60°) で c 相。
   b 相は GND。W1 と W2 は b を共通にした 2 つの線間電圧で、これが V 結線 (4-10)
@@ -83,6 +87,10 @@ notes:
 - CH1 は P と N の間 (差動) で出力を読む。CH2 は W1 (a 相を b 相から見た電圧)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/07-three-phase-bridge.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -129,7 +137,7 @@ wires:
   - ADW.W2 -- j20 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/07-three-phase-bridge.svg)
+</details>
 
 - 上の 2 本のレールを出力に使う。赤レール (+t) が P、青レール (−t) が N。電源のレールではないので、線の色は橙 (P) と白 (N) にした
 - 1 つの相は 2 列で作る (a 相は 4・6 列、b 相は 12・14 列、c 相は 20・22 列)。下のブロックの h 行の短い線で 2 列をつなぐ
@@ -149,6 +157,10 @@ wires:
 W2 の位相の符号の約束は機種で違う。CH1 の山が 1 周期に 6 つそろって同じ高さに並べば合っている。
 逆 (−60°) にすると線間電圧の 1 つが √3 倍の大きさになり、山の高さが 3 つおきに違う。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/07-three-phase-bridge-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 三相 — 出力 (CH1) は 1 周期に 6 つの山、リップルは 0.67 Vpp
@@ -159,10 +171,14 @@ ch2: {wave: sine 50Hz 5V, range: 2V/div, position: -1.5div}
 measure: [avg, vpp, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/07-three-phase-bridge-1.svg)
+</details>
 
 図はダイオード 2 個分の順電圧を 0.46 V 一定として引いた。次に W2 の線 (j20) を抜く。c 相が浮き、a と b の間だけの
 単相の全波整流 (10-1 と同じ形) になる。CH1 を 1 V/div に戻して比べる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/07-three-phase-bridge-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -174,7 +190,7 @@ ch2: {wave: sine 50Hz 5V, range: 2V/div, position: -1.5div}
 measure: [avg, vpp, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/07-three-phase-bridge-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -212,6 +228,8 @@ measure: [avg, vpp, vmin, freq]
 1N5819 に似せたモデル (D5819、仮定) の 6 個のブリッジと 4.7 kΩ で過渡解析した。波形発生器は出力抵抗 0 の理想。
 単相は W2 を 1 GΩ で切り離した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 三相の Average | 4.31 V | 4.306 V | 合う |
@@ -221,6 +239,8 @@ measure: [avg, vpp, vmin, freq]
 | 単相の Average | 2.74 V | 2.760 V | 合う |
 | 単相の周波数 | 100 Hz | 100.0 Hz | 合う |
 | W1 の電流 (山) | 1 mA ほど | 0.97 mA | 合う |
+
+</details>
 
 ## 出典
 

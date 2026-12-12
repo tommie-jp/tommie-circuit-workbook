@@ -42,6 +42,10 @@ LoRa などの無線モジュールに付ける、SMA の小さなホイップ (
 ホイップを給電点の等価回路 (直列 R-L-C) で表す。920 MHz 用と 868 MHz 用で違うのは
 C1 (エレメントの長さ) だけ。基板は使わず、NanoVNA の CH0 に直にねじ込む。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/12-lora-module-antenna.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 モジュール用ホイップの給電点 (直列 RLC の等価回路)
@@ -58,7 +62,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/12-lora-module-antenna.svg)
+</details>
 
 | アンテナ | C1 | 共振 f<sub>0</sub> |
 | --- | --- | --- |
@@ -91,6 +95,10 @@ H4 は 300 MHz より上を高調波で測るので、ダイナミックレン�
 
 920 MHz 用のアンテナの**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/12-lora-module-antenna-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -112,9 +120,13 @@ notes:
   - band 920.6M 928M: 920 MHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/12-lora-module-antenna-1.svg)
+</details>
 
 868 MHz 用 (欧州向け) のアンテナの**見えるはずの画面** (設定は図2 と同じ。C1 だけ違う)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/12-lora-module-antenna-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -137,7 +149,7 @@ notes:
   - band 920.6M 928M: 920 MHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/12-lora-module-antenna-2.svg)
+</details>
 
 - SWR の枠は 2 枚とも同じ目盛。X の枠の目盛は図ごとに自動で決まるので、X は読み値で比べる
 - 図2 は 920 MHz 帯の中で SWR 1.39 で平ら。X は帯の中で 0 をまたぐ
@@ -169,6 +181,8 @@ notes:
 `sim/12-lora-module-antenna.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 868 MHz | SWR / X | 2.01 / −26.8 Ω | 2.01 / −26.8 Ω | 合う |
@@ -177,6 +191,8 @@ notes:
 | 図3 | 868 MHz | SWR / X | 1.39 / 0.1 Ω | 1.39 / 0.0766 Ω | 合う |
 | 図3 | 920.6 MHz | SWR / X | 1.90 / 23.8 Ω | 1.90 / 23.8 Ω | 合う |
 | 図3 | 928 MHz | SWR / X | 2.02 / 27.1 Ω | 2.02 / 27.1 Ω | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

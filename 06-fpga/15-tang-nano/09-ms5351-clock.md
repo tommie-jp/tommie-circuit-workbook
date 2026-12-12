@@ -59,6 +59,10 @@ Sipeed の wiki (Tang Nano 20K の Unbox の頁) の手順。**どれも実行�
 
 ## 2 つのクロックをまたぐ
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/09-ms5351-clock.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -87,7 +91,7 @@ CAP -down-> DEC : value・valid
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/09-ms5351-clock.svg)
+</details>
 
 - **基準の側**は、27 000 000 クロック (1 秒) ごとに `gate_tgl` を反転する。パルスではなく反転にするのは、測る側のクロックが遅くても見落とさないため (9-7)
 - **測る側**は、`gate_tgl` をフリップフロップ 2 段で受け (9-2)、値が変わったクロックを**ゲートの境目**とする。境目で、それまでの数 `xcnt` を `xlatch` に控え、`xcnt` を 1 に戻す。同時に `done_tgl` を反転して、控えたことを基準の側へ知らせる
@@ -304,6 +308,10 @@ openFPGALoader -b tangnano20k top.fs
 
 図2 は、書き込んだあとの Tang Nano 20K を単 3 電池 3 本 (4.5 V) で動かす配線。MS5351 の設定と数の読み取りは USB で PC から行うので、そのあいだは USB をつないだままにする (D<sub>1</sub> があるので電池をつないだままでもよい)。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/09-ms5351-clock.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 Tang Nano 20K を単 3 電池 3 本で動かす
@@ -327,7 +335,7 @@ wires:
   - -t11 -- a11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/09-ms5351-clock.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` (40 番ピン、10 列) へ赤の線を下ろす。

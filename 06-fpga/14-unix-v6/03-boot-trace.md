@@ -32,6 +32,10 @@ device: SIM
 
 ## 4 つのプログラムの受け渡し
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/03-boot-trace.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -52,7 +56,7 @@ KERNEL --> USER : ユーザーモードの PC ← 0\n(T = 8,265,952)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/03-boot-trace.svg)
+</details>
 
 3 回とも行き先は番地 0 だが、指している場所は違う。1 回めと 2 回めは MMU が切れていて、番地 0 は物理の 0 番地である。3 回めは MMU が入っていて、ユーザーモードの番地 0 は物理の 125300 番地に写る (ページの話は 14-8)。
 
@@ -136,6 +140,10 @@ rkunix の読み込み: 間接ブロック 1469 を 57 回、中身のブロッ�
 
 区切りを図にする。図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛で、行は ring の信号そのものではない。上の出力の区切りで 0 から 1 に変わる、図のための行である。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/03-boot-trace-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 リセットから login まで 1,376 万クロック (X1〜X2 は 496 万)
@@ -153,7 +161,7 @@ cursors: [3.301342s, 8.265952s]
 trigger: Kernel rising at 3.301342s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/03-boot-trace-1.svg)
+</details>
 
 | 行 | 1 になる時 |
 | --- | --- |
@@ -181,6 +189,10 @@ trigger: Kernel rising at 3.301342s
 
 最初の 3 万クロックを拡大する。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/03-boot-trace-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 最初の 3 万クロック — ROM がブロック 0 を読み、プログラムが自分を移す
@@ -195,7 +207,7 @@ cursors: [18.795ms, 26.558ms]
 trigger: ROM rising at 130us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/03-boot-trace-2.svg)
+</details>
 
 `ROM` は PC が 173000 台にある間、`RK` は RK11 の状態機械が 0 でない間、`Low` と `High` は PC が番地 0 台と 137000 台にある間に 1 になる。
 

@@ -48,6 +48,10 @@ FPGA のピンは 3.3 V (0-3)。この題で使うピンは全部 3.3 V の列�
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/04-clock.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -92,7 +96,7 @@ MUX --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/04-clock.svg)
+</details>
 
 - `tick` は `CLK_HZ` を数えて、`TICK_HZ` の速さで 1 クロックだけ `en` を 1 にする。2 Hz・1 kHz・100 Hz の 3 つを使う
 - 秒は 2 Hz の合図を 2 回に 1 回だけ通して作る。通さなかった側の 0.5 s が「秒の後半」で、点を消す
@@ -100,6 +104,10 @@ MUX --> OUT
 - 押したボタンは `press` を 1 クロックだけ 1 にする。分のボタンと正時の合図は秒を 0 にする
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/04-clock.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -224,7 +232,7 @@ wires:
   - AD.GND |- 2.5,3.25 -- 2.5,3.6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/04-clock.svg)
+</details>
 
 - 線で結ぶ代わりに、**同じ名前の端子 (白丸と名前) どうしがつながっている**。U1 のピンから出た `SA` は、R1 の左の `SA` とつながる
 - U1 のピンの名前は Sipeed のピン配置図の FPGA のピン番号に `IO` を付けたもの (`IO42` は FPGA の 42 番ピン)。制約ファイル (`clock.cst`) の番号と同じ
@@ -252,6 +260,10 @@ wires:
 7 セグは FPGA のピンの 3.3 V で光らせる。ブレッドボードの上の + レールには、電池で動かすときの電池の電圧 (4.5 V) だけが来る。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/04-clock.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -335,7 +347,7 @@ wires:
   - AD.DIO3 -- j60 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/04-clock.svg)
+</details>
 
 - Tang Nano 9K は溝をまたいで b 行と i 行に挿す (`@ b1`)。1〜24 番が下の列 (i 行)、25〜48 番が上の列 (b 行)。基板の外側の 1 穴 (a 行・j 行) から線を取る。内側の穴はボードの基板の下になるので使わない
 - 7 セグ (DS1) も溝をまたぐ。胴は 50 mm あり、ピンの列の左右に約 7 列ずつはみ出す。胴の下 (b〜f 行) の穴は使えないので、上のピンは a 行、下のピンは g〜j 行から線を取る
@@ -866,6 +878,10 @@ GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個 (Sipeed の 
 
 ### 桁の切り替え
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/04-clock-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 4 つの桁を 1 ms ずつ順に光らせる。1 つの桁は 4 ms に 1 回
@@ -882,12 +898,16 @@ cursors: [0.5ms, 4.5ms]
 trigger: DIG1 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/04-clock-1.svg)
+</details>
 
 1 つの桁は 4 ms に 1 回、1 ms だけ光る (デューティ 1/4)。カーソルの間隔 4 ms は 1 つの桁が光る周期で、1/ΔX (Δ はデルタ) = 250 Hz。
 目にちらつきが見えるのは数十 Hz より遅いときなので、250 Hz なら 4 桁が同時に点いて見える。
 
 ### 秒
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/04-clock-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -902,7 +922,7 @@ cursors: [250ms, 1250ms]
 trigger: SEC rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/04-clock-2.svg)
+</details>
 
 `sec` は 1 s のうち前半の 0.5 s が 1。時の 1 の位の点 (dp) が同じ時間だけ光る。
 

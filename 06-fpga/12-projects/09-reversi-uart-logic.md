@@ -61,6 +61,10 @@ Debug Probe でつないでいるときは、DIO6 を GP1 (Probe → Pico 2 の�
 PC から 4 ms おきに `SW` `MOd3` `MOz9` `PI` `EW` の 5 行を送ったところ (送る間隔は例として決めた。play.py は答えを待ってすぐ送るので、もっと詰まる)。
 変わり目の時刻は、各行の LF を受けた所 (行の最後の字のストップビットの終わり) に置いた。行を調べる時間 (数十 µs (マイクロ秒)、見積り) はこの尺度では見えない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/09-reversi-uart-logic-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 SW で対局が始まり、MOz9 で誤り、PI で消え、EW で終わる
@@ -76,7 +80,7 @@ cursors: [1ms, 5ms, 9ms, 13ms, 17ms]
 trigger: D1-GAME-GP16 rising at 1ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/09-reversi-uart-logic-1.svg)
+</details>
 
 - レーンの名前とピンの対応は、上の「計器の設定」の表のとおり
 - 行き来した行は図に描かず、次の表に書いた。2 ms/div では 1 字が約 3 px で、UART の線 (`RX-GP1`・`COPY-GP4`・`TX-GP0`) は塗りつぶしになり、読み下しの箱にも字が入らないため。字の中身は図2 のように 100 µs/div に拡大して読む
@@ -104,6 +108,10 @@ trigger: D1-GAME-GP16 rising at 1ms
 図1 の 13 ms (`PI`) のあたりを 100 µs/div に拡大した。図1 が上の段 (全体)、図2 が下の段 (1 行の字のタイミング) の 2 段で読む。
 時刻の置き方は 12-2 の図4 と同じ (行を調べる時間 0.035 ms と、LED を書き直すまでの 0.002 ms は仮の値)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/09-reversi-uart-logic-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 図1 の 13 ms を拡大。PI を受け終えて +PI を返し、D3-ERR が消える
@@ -128,7 +136,7 @@ cursors: [13ms, 13.035ms]
 trigger: BUSY-GP2 rising at 13ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/09-reversi-uart-logic-2.svg)
+</details>
 
 - `RX-GP1` で `PI` の LF を受け終えた所 (13.000 ms) で BUSY-GP2 が H になる。受け始めは 12.653 ms (4 字で 0.347 ms)
 - `COPY-GP4` は受け終えた後の 13.007 ms から写しを出す。`TX-GP0` は BUSY-GP2 が L に戻る 13.035 ms から `+PI` を返す

@@ -60,6 +60,10 @@ device: SA
 ゼロスパン・Vrms の画面を、時間の軸の図 (scope の図) で描いた。**見えるはずの画面** (計算値。
 RBW 10 kHz の窓で側波が 0.1 dB ほど削れる分は下の表)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/scope/11-zero-span.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図1 ゼロスパンの包絡線 (Vrms) — 最大と最小から m = 0.30
@@ -69,7 +73,7 @@ ch1: {wave: sine 1kHz 2.93mV offset 9.846mV, range: 1mV/div, position: -9.846div
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/scope/11-zero-span.svg)
+</details>
 
 - 縦は tinySA の読み (RBW の窓に入った成分の実効値)。中央の 9.85 mV が搬送波だけの大きさ (−27.1 dBm)
 - 横は時間。1 kHz の振れが 5 周期入る
@@ -101,10 +105,14 @@ measure: [vmax, vmin, freq]
 (686 kHz で I/Q に下ろし、RBW の半分を角にした 1 次の RC で絞り、√(I² + Q²) を実効値にする) に通し、
 10〜12 ms の包絡線の最大・最小を読んだ。RBW のモデルは 1 次の RC で、tinySA の本当のフィルタの形ではない (仮定)。
 
+<details><summary>結果の表</summary>
+
 | RBW | 本文の数字 (最大 / 最小 / m) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 10 kHz | 12.78 / 6.92 mV / 0.297 | 12.78 / 6.92 mV / 0.297 | 合う |
 | 200 Hz | ほぼ平ら、m = 0.03 | 10.14 / 9.55 mV / 0.030 | 合う |
+
+</details>
 
 搬送波 9.84 mV rms (−27.1 dBm)、dBm に直した最大・最小 (−24.8・−30.2 dBm)、
 3 倍の高調波の −9.7 dB は算術と 11-7 の LTspice の値で合う。AGC の乱れは計器の性質で、SPICE の対象外。

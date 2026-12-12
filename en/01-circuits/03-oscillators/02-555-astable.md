@@ -6,7 +6,7 @@ title: 555 Astable, Blinking an LED
 tier: 50
 source: 自作
 board: BB
-ja: 1e3c4da27d0fa415c3fb130207cdd5c892569e68
+ja: 16ebfc145530e24c3c220fb73f48ef78e84fe9dc
 ---
 
 # 3-2 555 Astable, Blinking an LED
@@ -19,6 +19,10 @@ When the voltage of C1 rises to 2/3 of the supply (2/3 of Vcc), the output goes 
 when it falls to 1/3, the output returns to High and C1 charges. This repeats the charging and discharging.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/02-555-astable.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -58,7 +62,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/02-555-astable.svg)
+</details>
 
 - **Connecting pin 2 (TRIG) directly to pin 6 (THRES)** in Fig. 1 is the mark of the astable connection. The voltage at this one point
   keeps moving up and down between 1/3 Vcc and 2/3 Vcc, and pin 3 (OUT) flips in step with it
@@ -69,6 +73,10 @@ style:
   but it is standard practice to add it
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/02-555-astable.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -113,7 +121,7 @@ wires:
   - SC.1- -- -b14 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/02-555-astable.svg)
+</details>
 
 - In Fig. 2, the **DIP8 (8-pin IC) is plugged in across the gap** (rows e and f). Pin 1 (GND) is f10 at the lower left and pin 8 (VCC) is
   e10 at the upper left. Point the notch to the left
@@ -138,6 +146,10 @@ Connect pin 3 (OUT) to CH1 and read the High time and the period.
 | Time | 200 ms/div (about 2.8 periods fit in 2 s) |
 | Trigger | CH1, rising edge, 1.8 V |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/02-555-astable.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 555 output (pin 3), High about 0.40 s, period 0.72 s
@@ -148,7 +160,7 @@ cursors: [1ms, 396ms]
 measure: [vmax, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/02-555-astable.svg)
+</details>
 
 Fig. 3 is an expected waveform from calculated values (High about 3.5 V, Low taken as 0 V), not a measurement. The cursor spacing of 395 ms is the High time (while the LED is on).
 Subtracting it from one period (about 0.72 s) leaves the Low time of about 0.33 s. High is slightly longer, so the duty cycle is about 55 %.
@@ -192,6 +204,8 @@ To set the duty cycle freely, see the PWM circuit with a diode in 3-6.
 The NE555 is a behavioral model (a divider of 5 kΩ × 3, two comparators and an SR latch, an output of V<sub>CC</sub> − 1.5 V for High and 0.1 V for Low, and a discharge of 10 Ω) set
 from datasheet values, so it is an **assumption and not a measurement**. The LED is a model that gives 2 V (near 8 mA).
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Frequency (period) | about 1.39 Hz (0.72 s) | 1.41 Hz (0.709 s) | Match (about 1.5 % shorter from the discharge 10 Ω and the difference in the comparator thresholds) |
@@ -200,6 +214,8 @@ from datasheet values, so it is an **assumption and not a measurement**. The LED
 | Duty cycle (fraction of High) | about 55 % | 54.7 % | Match |
 | Output High | about 3.5 V (V<sub>CC</sub> − 1.5 V) | 3.5 V (assumed) | As set in the model |
 | LED current (while on) | about 6.8 mA | 6.8 mA | Match |
+
+</details>
 
 ## Sources
 

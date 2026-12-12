@@ -6,7 +6,7 @@ title: Viewing the RC Filter with the Spectrum and a VNA — Choosing an Instrum
 tier: 100
 source: 自作
 board: BB
-ja: b0c721d9e2f8fd297c2cbdf53d743cfae262f3d1
+ja: b3ae67bf00a6bc97b4c562e0652cb01738ff8591
 ---
 
 # 1-17 Viewing the RC Filter with the Spectrum and a VNA — Choosing an Instrument
@@ -64,6 +64,10 @@ The connection is the same as in Fig. 5 and Fig. 6 of 1-5. Set W1 to a square wa
 | Wavegen | W1: Square, **500 Hz**, Amplitude 1 V, Offset 0 V, Duty 50 % |
 | Spectrum | Show Channel 1 and Channel 2, **Start 0 Hz, Stop 10 kHz**, Window: Flat-top, unit: dBm |
 
+![Spectrum analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/spectrum/17-rc-filter-spectrum-vna-1.svg)
+
+<details><summary>Figure source (spectrum fence)</summary>
+
 ```spectrum
 # Spectrum analyzer screen (tommie-fence spectrum fence)
 title: Fig. 1 Input (CH1), harmonics of a 500 Hz square wave
@@ -77,7 +81,11 @@ signal: square 500Hz 1V
 markers: [500Hz, 1.5kHz, 4.5kHz, 9.5kHz]
 ```
 
-![Spectrum analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/spectrum/17-rc-filter-spectrum-vna-1.svg)
+</details>
+
+![Spectrum analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/spectrum/17-rc-filter-spectrum-vna-2.svg)
+
+<details><summary>Figure source (spectrum fence)</summary>
 
 ```spectrum
 # Spectrum analyzer screen (tommie-fence spectrum fence)
@@ -102,7 +110,7 @@ signal:
 markers: [500Hz, 1.5kHz, 4.5kHz, 9.5kHz]
 ```
 
-![Spectrum analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/spectrum/17-rc-filter-spectrum-vna-2.svg)
+</details>
 
 | Harmonic | Frequency | CH1 (calculated) | CH2 (calculated) | Difference = filter gain |
 | --- | --- | --- | --- | --- |
@@ -143,6 +151,10 @@ So **remove R1 and let the 50 Ω of the VNA play the part of R**. Placing a sing
 - High-pass: place C in series with the signal line. R is 50 Ω + 50 Ω = **100 Ω**.
   f<sub>c</sub> = 1 / (2π × 100 Ω × 10 nF) = **159 kHz**
 
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/17-rc-filter-spectrum-vna.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
 ```circuit
 # Schematic (tommie-fence circuit fence)
 title: Fig. 3 Low-pass with the 50 Ω of the VNA as R (C1 10 nF)
@@ -161,7 +173,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/17-rc-filter-spectrum-vna.svg)
+</details>
 
 C1 is a 10 nF (103) ceramic capacitor. Connect it to the breadboard with two SMA-to-clip (or pin) cables,
 and gather the two GNDs in the same column on the GND side of C1. For the high-pass, put C1 in series between CH0 and CH1,
@@ -174,6 +186,10 @@ and just join the GNDs of the two cables.
 | Points | 201 |
 | Calibration | Take THRU at the ends of the cables (the clips). SOLT if possible (1-1 of the NanoVNA book) |
 | Display | Log Mag and Phase of S21 |
+
+![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/vna/17-rc-filter-spectrum-vna.svg)
+
+<details><summary>Figure source (vna fence)</summary>
 
 ```vna
 # NanoVNA screen (tommie-fence vna fence)
@@ -191,7 +207,7 @@ markers:
   - 6.37M
 ```
 
-![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/vna/17-rc-filter-spectrum-vna.svg)
+</details>
 
 | Frequency | Low-pass S21 (calculated) | High-pass S21 (calculated) |
 | --- | --- | --- |
@@ -217,11 +233,15 @@ What it shows:
 
 `sim/05-rc-filter.cir` (the 1.5 kΩ + 100 nF of 1-5; Fig. 1 and Fig. 2) and `sim/17-rc-filter-vna.cir` (the 50 Ω + 10 nF of Fig. 3 and Fig. 4) were run as AC analyses.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Harmonic gain at 500 Hz, 1.5 kHz, 4.5 kHz and 9.5 kHz (difference of Fig. 1 and Fig. 2) | −0.87, −4.77, −12.78, −19.09 dB | −0.87, −4.77, −12.78, −19.09 dB | Match |
 | VNA low-pass S21 at 50 kHz, 159 kHz, 637 kHz and 6.37 MHz | −0.03, −0.26, −3.01, −20.05 dB | −0.03, −0.26, −3.01, −20.05 dB | Match |
 | VNA high-pass S21 at 50 kHz, 159 kHz, 637 kHz and 6.37 MHz | −10.47, −3.01, −0.26, 0.00 dB | −10.47, −3.01, −0.26, 0.00 dB | Match |
+
+</details>
 
 ## Sources
 

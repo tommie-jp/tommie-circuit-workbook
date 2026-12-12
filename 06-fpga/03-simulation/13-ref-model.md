@@ -33,6 +33,10 @@ C++ の `std::gcd` と 65,536 組の全部で突き合わせる。止まって�
 
 図 1 は、1 取引ぶんの流れだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/13-ref-model.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -56,7 +60,7 @@ stop
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/13-ref-model.svg)
+</details>
 
 ## Verilog
 
@@ -161,6 +165,10 @@ NG: gcd(1, 3) が 600 クロック待っても終わらない
 実機で測った波形ではない。1 クロックを 1 µs (マイクロ秒) と見なし、`start` を受けた立ち上がりを 1 µs に置いた。
 `y` の始めの 1 は、前の取引 gcd(12, 17) の答えが残っているもの。カーソル X1 は `done` が 1 の間の真ん中 (8.5 µs) に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/13-ref-model.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 gcd(12, 18) の 1 取引。start から 7 クロックで done、y = 6
@@ -185,7 +193,7 @@ buses:
 cursors: [8.5us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/13-ref-model.svg)
+</details>
 
 ## 見るべき値
 

@@ -23,6 +23,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/13-solar-supercap.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 太陽電池でスーパーキャパシタを充電し、LED を光らせる
@@ -46,7 +50,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/13-solar-supercap.svg)
+</details>
 
 - PV1 は小型の太陽電池パネル (5 V 級。開放電圧 約 6 V・短絡電流 約 60 mA を仮定。机のライトの下での値はパネルと距離で変わる)
 - D1 (1N5819、ショットキー) は逆流止め。暗くなるとパネルはただのダイオードの並びになり、C1 の電気がパネルへ戻ろうとする。D1 がそれを止める。
@@ -57,6 +61,10 @@ style:
 - CH1 は C1 の電圧、CH2 はパネルの電圧 (D1 の手前)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/13-solar-supercap.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - AD.1- -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/13-solar-supercap.svg)
+</details>
 
 - パネルは基板の外に置き、+ (赤) を 4 列 (`a4`)、− (黒) を上の青いレールへ。D1 は 4 列から 8 列へ (`b4`–`b8`。帯のある側がカソードで 8 列)
 - 8・10・12・16 列を橙の線でつなぐ (`d8`–`d10`、`e10`–`e12`、`d12`–`d16`)。ここが C1 の電圧の節点
@@ -111,6 +119,10 @@ wires:
 3. パネルを机のライトか窓の光に向けると充電が始まる (t = 0)
 4. 120 秒で、パネルを手か箱で覆い、同時に SW1 を入れる。あとは 600 秒まで待つ
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/13-solar-supercap.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 充電 (0〜120 s) と、光を遮って LED を点けた放電 (120 s から)
@@ -125,7 +137,7 @@ notes:
   - text 350s 3V: C1 が LED を光らせる
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/13-solar-supercap.svg)
+</details>
 
 図3 は理想 (計算) の画面で、下の LTspice の結果に合わせて描いた (パネルは仮定のモデル)。読み方は次のとおり。
 
@@ -168,6 +180,8 @@ notes:
 `sim/13-solar-supercap.cir` で図1 を 600 秒動かした。0〜120 s はパネルを 60 mA の電流源 + 開放電圧 6.0 V のダイオードとし (仮定)、
 120 s で電流を 0 にして SW1 を入れる。C1 は 1 F + ESR 0.5 Ω、DZ は 1N4733A を「49 mA で 5.1 V・動作抵抗 7 Ω」に合わせた仮定、D1 は 1N5819 のモデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 2.0 V・4.0 V・5.0 V に届く時刻 | 34 s・69 s・93 s | 33.6 s・68.9 s・92.5 s | 本文の値は LTspice の読み |
@@ -178,6 +192,8 @@ notes:
 | 覆った直後の LED の電流 | 13.5 mA | 13.5 mA | 合う |
 | 3.0 V・2.5 V まで下がる時刻 | 348.7 s・490 s | 348.7 s・489.7 s | 本文の値は LTspice の読み |
 | 600 s の電圧 | 約 2.3 V | 2.27 V | 合う |
+
+</details>
 
 図3 の放電の線は 1.85 V + 3.24 V × e<sup>−t/220 s</sup> で近似した (3.0 V の時刻は LTspice と一致、2.5 V では 0.05 V 低い)。
 実物のパネルの電流は光で大きく変わるので、充電の時刻は測った値で読み替える。

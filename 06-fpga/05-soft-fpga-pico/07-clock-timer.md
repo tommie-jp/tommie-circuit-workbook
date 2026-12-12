@@ -35,6 +35,10 @@ device: PICO
 
 図1・図2 は 5-5 と同じ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/07-clock-timer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -98,9 +102,13 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/07-clock-timer.svg)
+</details>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/07-clock-timer.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -150,7 +158,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/07-clock-timer.svg)
+</details>
 
 - 配線は 5-5 と同じ。AD3 は DIO0 (CLK)・DIO1 (BUSY)・DIO2 (OUT0、`blink` の LED) を読む
 - `blink` を選ぶと、ブレッドボードの左端の LED (OUT0) が点滅する
@@ -222,6 +230,10 @@ int main() {
 
 図3 と図4 の周期は、プログラムで決めた設計値 (1 kHz と 1 Hz) で描いた。BUSY の幅は測っていないので描いていない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/07-clock-timer-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 タイマで回すと CLK は 1 kHz に決まる
@@ -235,7 +247,11 @@ cursors: [250us, 1.25ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/07-clock-timer-1.svg)
+</details>
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/07-clock-timer-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -250,7 +266,7 @@ cursors: [250ms, 1.25s]
 trigger: MON0 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/07-clock-timer-2.svg)
+</details>
 
 - 図4 の時間軸では CLK は 1 目盛に 500 周期入り、線が塗りになるので載せていない
 - t = 0 は LED が点いた所 (トリガ)。0.5 s ごとに点く・消えるを繰り返す

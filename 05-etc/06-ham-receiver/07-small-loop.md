@@ -52,6 +52,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/07-small-loop.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 同調式スモールループの結線と寸法
@@ -77,7 +81,7 @@ notes:
   - text 11,1.6 small center: 同軸で受信機へ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/07-small-loop.svg)
+</details>
 
 - **L1 (主ループ)** は φ2 (φ はファイ) mm の銅線を直径 60 cm の輪にしたもの。輪の切れ目 (上) にコンデンサをつなぐ。
   **主ループは受信機にも GND にもつながない** (青い枠の中で閉じている)
@@ -116,6 +120,10 @@ notes:
 | トレース | S11 の SWR と Smith | 同調点は SWR の底、結合の強さは Smith の円の大きさで読む |
 | マーカー | SWR の底、その両側 | 底の周波数と SWR、幅を読む |
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/vna/07-small-loop.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 title: 図2 結合ループから見た S11 (7.1 MHz に合わせたとき)
@@ -139,7 +147,7 @@ expect:
     why: 同調を外れた輪はほぼ全部を反射する。底の周りを読む尺度にした
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/vna/07-small-loop.svg)
+</details>
 
 - 図2 のモデルは、2 つの輪を T 型の等価回路に直したもの: 直列に L2 − M (345 nH)、GND へ M (103 nH)、
   同じ節から GND へ「L1 − M (2077 nH)・C (230.5 pF)・損失 0.45 Ω の直列」
@@ -169,6 +177,10 @@ expect:
 | 基準レベル | −60 dBm | 搬送波 (−70 dBm) が上から 1 目盛。6-2 の図と同じ |
 | LNA | on | 輪の出力が小さいので、計器のフロアを下げる |
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/spectrum/07-small-loop-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 輪の面を雑音源に向けたとき (雑音が最大)
@@ -187,7 +199,11 @@ signal:
 markers: [7.26M, 7.28M, 7.215M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/spectrum/07-small-loop-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/spectrum/07-small-loop-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -207,7 +223,7 @@ signal:
 markers: [7.26M, 7.28M, 7.215M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/spectrum/07-small-loop-2.svg)
+</details>
 
 - 図3・図4 は**見積り**。7.260 MHz の線は放送の搬送波で、6-2 と同じく電界 50 dBµV/m (316 µV/m) の強い局を仮定した。
   損失の無い等方性アンテナなら −44.4 dBm、この輪は指向性 1.5 倍と効率 −27.6 dB で **−70 dBm** (計算値)。
@@ -263,6 +279,8 @@ markers: [7.26M, 7.28M, 7.215M]
 回路を走らせる部分が無い。算術 (Python) で確かめた。デッキは `sim/07-small-loop.py`
 (相互インダクタンスは Neumann の式を数値で積分した)。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | 算術の値 | 判定 |
 | --- | --- | --- | --- |
 | L1・L2 | 2.18 µH・0.45 µH | 2.180 µH・0.449 µH | 合う |
@@ -275,6 +293,8 @@ markers: [7.26M, 7.28M, 7.215M]
 | 12 cm の結合ループ | 21 Ω・SWR 2.6 | 20.8 Ω・SWR 2.63 | 合う |
 | 50 dBµV/m の局のレベル | −70 dBm | −70.3 dBm | 合う |
 | 軸から 6° の感度 | −20 dB | −19.6 dB | 合う |
+
+</details>
 
 見積りのままの値: コンデンサの Q (400 と置いた)、浮遊容量 (5 pF)、実物のヌルの深さ、雑音の線の強さ。
 線の抵抗は表皮の深さ (24.5 µm) から出した値で、継ぎ目の抵抗は入れていない。

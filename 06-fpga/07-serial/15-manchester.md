@@ -127,6 +127,10 @@ Patterns の Custom の入れ方は Digilent の「Using the Pattern Generator�
 
 シミュレーションの 0xA5 の 1 フレームと、その送り返しの変わり目を写した。送るフレームの頭 (スタートの前半の始まり) を 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/15-manchester.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 0xA5 を送ると、約 1.8 ms 後に同じ形の 0xA5 が返る
@@ -141,7 +145,7 @@ cursors: [156us, 1967.2us]
 trigger: RX rising at 104us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/15-manchester.svg)
+</details>
 
 - 104 µs の立ち上がりがスタートの 1 の真ん中。そこから 208 µs ごとに真ん中が来て、向きが 1・0・1・0・0・1・0・1 (下位から読んで 0xA5)
 - 1040 µs の立ち上がりは、0 が 2 つ続いた**境目**の変わり目 (読まない)。その後の 1144 µs の立ち下がりが 5 ビット目 (0) の真ん中

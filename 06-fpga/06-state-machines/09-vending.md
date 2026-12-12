@@ -32,6 +32,10 @@ device: WEB
 
 ## 状態遷移図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/09-vending.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -52,7 +56,7 @@ CHANGE --> COLLECT : 金額 = 0
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/09-vending.svg)
+</details>
 
 - COLLECT で 150 円に達した次のクロックに VEND へ移る。足した結果を確かめてから移るので、足すクロックと出すクロックが分かれる
 - CHANGE の自分へ戻る矢印は、1 回通るたびに金額を 50 か 10 減らす。返す枚数だけ回る
@@ -212,6 +216,10 @@ soft-fpga の PC 用ハーネス (`cxx/main_linux.cpp`) は元のカウンタの
 
 `sim/09-vending-counter-tb.v` で `counter` を回し、クロックごとの値を書き出した。1 クロックを 1 ms と置いた仮の目盛で描く。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/09-vending.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 160 円で 1 本と 10 円、200 円で 1 本と 50 円、50 円は返却で 50 円
@@ -235,7 +243,7 @@ cursors: [7.5ms, 9.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/09-vending.svg)
+</details>
 
 - 2・4・6 ms に 100・10・50 円が入り、金額は 10 → 11 → 16 (160 円) と増える。X1 (7.5 ms) は 160 円に達したクロックで、まだ COLLECT (0)
 - 8 ms に VEND (1) へ移って `VEND` が 1。9 ms は CHANGE (2) で 10 円を 1 枚返す (X2 = 9.5 ms、金額 1 = 10 円)。ΔX = 2 ms は、達してから 10 円を返すまでの 2 クロック

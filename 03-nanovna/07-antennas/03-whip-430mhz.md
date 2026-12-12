@@ -23,6 +23,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/03-whip-430mhz.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ホイップの給電点 (直列 RLC の等価回路)
@@ -39,7 +43,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/03-whip-430mhz.svg)
+</details>
 
 - R1 = 36 Ω が放射抵抗。L1・C1 は自分の共振が 425 MHz (**やや長すぎる状態**) に
   なるよう選んだ
@@ -62,6 +66,10 @@ wires:
 (322 MHz〜10 GHz) (電波法施行規則 第 6 条)。1 mW に満たない出力 (0-3) でもアンテナから
 出ればこれを超えうるので、**掃引は測る間だけにし、つないだまま掃引を続けない**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/03-whip-430mhz.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -80,7 +88,7 @@ markers:
   - 430M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/03-whip-430mhz.svg)
+</details>
 
 - 自分の共振 (425 MHz) は Smith の実軸上 (r = 0.72、36 Ω)。430 MHz では
   わずかに +jX 側 (誘導性) にずれる — まだ少し長い
@@ -107,10 +115,14 @@ markers:
 `sim/03-whip-430mhz.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 425 MHz | SWR | 1.39 | 1.39 | 合う |
 | 図2 | 430 MHz | SWR | 1.41 | 1.41 | 合う |
+
+</details>
 
 2 点すべて図の読み値と合う。
 

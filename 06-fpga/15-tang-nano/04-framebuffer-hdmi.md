@@ -41,6 +41,10 @@ Analog Discovery 3 は入れない (HDMI の線は 252 Mbps で AD3 の Logic �
 
 ## 仕組み
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/04-framebuffer-hdmi.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -68,7 +72,7 @@ TM --> PEN : 見える所の終わり
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/04-framebuffer-hdmi.svg)
+</details>
 
 ### 座標から番地を作る
 
@@ -222,6 +226,10 @@ gowin_pack -d GW1N-9C -o top_fb.fs pnr.json
 
 図3 は、書き込んだあとの Tang Nano 9K を単 3 電池 3 本 (4.5 V) で動かし、HDMI のケーブルでモニタへつなぐ配線。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/04-framebuffer-hdmi.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図3 Tang Nano 9K を単 3 電池 3 本で動かし、HDMI でモニタへつなぐ
@@ -248,7 +256,7 @@ wires:
   - -t32 -- a32 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/04-framebuffer-hdmi.svg)
+</details>
 
 - **HDMI のケーブル (W<sub>2</sub>) は、ボードの USB-C と反対の端の HDMI の口 (Type A、ふつうの大きさ) に挿す。** 図の右へ伸びる太いケーブルで、向こうの端をモニタの HDMI の入力へ挿す。USB-C (W<sub>1</sub>、図の左) は書き込みのときだけ要る
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して

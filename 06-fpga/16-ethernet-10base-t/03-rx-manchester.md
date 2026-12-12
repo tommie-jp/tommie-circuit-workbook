@@ -49,6 +49,10 @@ device: FPGA
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/circuit/03-rx-manchester.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 受信回路の終端と中点のバイアスと 74HC14 の 1 段 (送信の R1・R2 は 16-1 と同じ)
@@ -108,7 +112,7 @@ notes:
   - text 3,11.5 small left: AD3 Scope は 1+ を RX+、1- を RX- に当てる (GND はつながない)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/circuit/03-rx-manchester.svg)
+</details>
 
 | 部品 | 値 | 備考 |
 | --- | --- | --- |
@@ -127,6 +131,10 @@ notes:
 - 線が黙っているとき、`RXD` は最後の向きを保つ (74HC14 のヒステリシス)。リンクパルスでは 100 ns ほど H になる (5-3 の図3)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/perfboard/03-rx-manchester.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -220,7 +228,7 @@ notes:
 unused: [J1.P4, J1.P5, J1.P7, J1.P8, U2.2, U2.4, U2.8, U2.10, U2.12]
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/perfboard/03-rx-manchester.svg)
+</details>
 
 - 受信回路は、送信の 2 本 (24・23 行と W・X 列) に囲まれた内側に置いた。RJ45 のピン 3・6 から近く、`RXD` は内側の IO49 (V 列) へそのまま下りる
 - **電源の 2 本だけが、送信の 2 本を跨ぐ。** 3.3 V (25 番、Z 列) と GND (26 番、Y 列) は送信のピンの外側にあるので、
@@ -380,6 +388,10 @@ verilator --binary --timing --top-module tb_rx -GRX_HALF=8250 tb.v eth_tx.v eth_
 
 ### Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/03-rx-manchester.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 SFD の最後のビットを拾った所で rx_active が上がる
@@ -394,7 +406,7 @@ cursors: [6.275us, 6.375us]
 trigger: rx_active rising at 6.4us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/03-rx-manchester.svg)
+</details>
 
 時刻はフレームの頭からの時間。SFD (`0xD5`) は 5.6 µs (マイクロ秒) から 6.4 µs までの 8 ビットで、線の上では 1, 0, 1, 0, 1, 0, 1, 1 と来る。
 図3 はその後ろの 7 ビットと、宛先 MAC の頭 (ブロードキャストなら 1 が続く) を見ている。

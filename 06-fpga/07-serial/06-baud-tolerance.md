@@ -208,6 +208,10 @@ skew(%)   ok  bad  lost  frame_err
 **全部の字が通る範囲は −4.35 % から +5.55 %**。式の −5.0 % 〜 +5.56 % のうち、下側が 0.65 % 狭い。
 これは受け手が最大 1 クロック (13 µs) 遅れて読むぶん (1 字 160 クロックの 0.6 %) に合う。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/graph/06-baud-tolerance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 送り手のビットのずれと、正しく受けられた字 (256 字中)
@@ -234,7 +238,7 @@ notes:
   - mark 0
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/graph/06-baud-tolerance.svg)
+</details>
 
 境目の外では、ほとんど読めない (0〜数十字)。境目の数 (ずれ −4.4 % 付近で 23 字、−4.5 % 付近で 6〜10 字) は、
 送り手と受け手のクロックの位相の合い方で少し変わる。

@@ -40,6 +40,10 @@ device: FPGA
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/08-async-fifo.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -65,7 +69,7 @@ S2 --> W : wq2_rgray
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/08-async-fifo.svg)
+</details>
 
 ## Verilog
 
@@ -118,6 +122,10 @@ vvp -n afifo.out
 
 VCD を読んで描いた (シミュレーションの値)。W は書く位置 `wgray`、R は読む側で 2 段で受けた `rq2_wgray` (どちらも 2 進の字で書いたグレイ)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/08-async-fifo.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 書く位置 (W) はグレイで 1 ビットずつ変わる。読む側 (R) は飛ばして見るが、どれも本物の位置
@@ -142,7 +150,7 @@ buses:
 cursors: [300ns, 380ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/08-async-fifo.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

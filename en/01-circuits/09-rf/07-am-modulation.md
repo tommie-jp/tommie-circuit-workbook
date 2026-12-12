@@ -6,7 +6,7 @@ title: AM Modulation — Swinging a 555 Carrier with Audio
 tier: 50
 source: 自作
 board: BB
-ja: e3923d7dbc72d4eff702e5442321883019f57b6b
+ja: 92c773565a47e577733301bcbe8ba67bd9b8e9ed
 ---
 
 # 9-7 AM Modulation — Swinging a 555 Carrier with Audio
@@ -23,6 +23,10 @@ The voltage divider in the audio path and the sidebands seen on a spectrum analy
 > **do not lengthen the wire loop and do not add an amplifier after it**.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/07-am-modulation.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -74,7 +78,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/07-am-modulation.svg)
+</details>
 
 - **Carrier**: a 555 astable with R1 (1 kΩ), R2 (10 kΩ) and C1 (100 pF).
   f = 1.44/((R1+2R2)C) = 1.44/((1k+20k)×100p) **≈ 686 kHz**, inside the
@@ -109,6 +113,10 @@ The swing at ANT is 0.87 times (+1.84 / −1.99 V). All of these agree with the 
 The DC at PIN 8 (about 4.4 to 4.5 V) and reception on a radio are out of scope.
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/07-am-modulation-1.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -150,7 +158,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/07-am-modulation-1.svg)
+</details>
 
 - The top red rail is +5 V (V+ of the AD3 Supplies) and the blue rail is GND. Column 30 links the top and bottom − rails
 - U555 sits across the gap in columns 20 to 23 (pin 1 is f20, at the lower left). Column 16 is the net of the 555 supply (a wire in row a from PIN 8, a wire in row g from PIN 4). It is fed from +5 V through Rmod,
@@ -195,6 +203,10 @@ Use the AD3 Scope through the BNC adapter with 10:1 probes (set the probe factor
   to C1 (100 pF) and lowers the carrier frequency by about 10 %
 
 ### Connecting the AD3 Scope
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/07-am-modulation-2.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -249,7 +261,7 @@ notes:
   - circle -b17
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/07-am-modulation-2.svg)
+</details>
 
 - The red circles mark the probes and the GND clip (bottom − rail)
 - Move the wire loop to j28 and put CH2 on the freed j27 (do not let the wires touch)
@@ -273,6 +285,10 @@ Calculated values. t<sub>H</sub> = 0.693(R1+R2)C ≈ 0.76 µs, t<sub>L</sub> = 0
 The figures are calculated too. First set the amplitude of V1 to 0 V and look at the carrier and ANT
 (do not disconnect the W1 wire. Without it the pulsation of about 4.4 mA through R1 drops across Rmod, and PIN 8 swings by about 1 V).
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/07-am-modulation-1.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 4 Unmodulated carrier, PIN 3 (CH1) and ANT (CH2)
@@ -283,7 +299,7 @@ ch2: {wave: ch1 | gain 0.87 | offset -1.99V, range: 1V/div, position: -1.5div}
 measure: [vpp, vmax, vmin, freq, duty]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/07-am-modulation-1.svg)
+</details>
 
 - PIN 3 (CH1) is a 0 to 4.4 V square wave. H is the voltage at PIN 8
 - ANT (CH2) has its DC cut by Cant and **swings about 0 V**. The average becomes 0 V,
@@ -293,6 +309,10 @@ measure: [vpp, vmax, vmin, freq, duty]
 Next set V1 to 1 kHz, 0.5 V and look at the modulated PIN 3. At 200 µs/div the carrier cannot be seen one wave at a time,
 and **the envelope formed by the tops of H** looks like a band swinging at 1 kHz (this screen cannot be drawn with the scope figure, so check it with the values in the table below).
 Spread the peak and trough of the envelope to 0.5 µs/div and compare them.
+
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/07-am-modulation-2.svg)
+
+<details><summary>Figure source (scope fence)</summary>
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
@@ -304,7 +324,7 @@ ch2: {wave: square 686kHz 2.025V offset 2.025V duty 52%, range: 1V/div, position
 measure: [vmax, freq, period]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/07-am-modulation-2.svg)
+</details>
 
 - In the figure, CH1 is the peak kept as a Reference, and CH2 is the trough captured afterwards
 - **Only the heights (4.75 V and 4.05 V) differ. The period is the same 1.458 µs**. The frequency does not move and only the amplitude does. This is AM

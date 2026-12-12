@@ -46,6 +46,10 @@ I の LO を高域側 (+45°)、Q の LO を低域側 (−45°) にしたので�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/03-image-reject-hartley.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 位相法のイメージ除去 (W1 が LO、W2 が RF)
@@ -180,7 +184,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/03-image-reject-hartley.svg)
+</details>
 
 図1 の `+5V` は AD3 の Supplies の V+ (5 V)。W1 と W2 も AD3 の Wavegen。
 
@@ -200,6 +204,10 @@ style:
   AD3 のスコープの入力は差動なので (9-12)、2.5 V の直流を引いた交流だけが画面に出る。入力は約 1 MΩ で、網の負荷にはほぼならない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/03-image-reject-hartley.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -286,7 +294,7 @@ wires:
   - SC.2- -- j54 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/03-image-reject-hartley.svg)
+</details>
 
 - ブレッドボードは full (63 列)。IC が 4 個あるので half には収まらない。上の 2 本のレールが +5 V (外側の赤) と GND (内側の青)。
   下の青い GND レールは 63 列の黒い線で上の GND とつなぐ。下の赤いレールは使わない。full のレールが途中で切れている製品なら、切れ目を線で渡す
@@ -357,6 +365,10 @@ PIN 4 の 470 pF で 0.98 倍になり、**I (CH1) は 48.9 mV<sub>p</sub>**。�
 (網の 0.707 倍が加算の 100 kΩ の負荷でわずかに下がる) で同じ向きに足し合わさり、**48.9 mV × 1.37 = 66.9 mV<sub>p</sub>**。
 上 (547.8 kHz) のときは ±5 % の部品で 30 dB 下がったとして **2.1 mV** で描いた。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/03-image-reject-hartley-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W2 = 448.2 kHz (LO の下) — 出力 (CH2) に 49.8 kHz が残る
@@ -367,7 +379,11 @@ ch2: {wave: sine 49.8kHz 66.9mV phase 136.9deg, range: 20mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/03-image-reject-hartley-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/03-image-reject-hartley-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -379,7 +395,7 @@ ch2: {wave: sine 49.8kHz 2.1mV, range: 20mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/03-image-reject-hartley-2.svg)
+</details>
 
 - 図3 と図4 は同じ尺度 (どちらも 20 mV/div・5 µs/div)。CH1 の I は W2 を切り替えても同じ 97.8 mVpp で、出力 (CH2) だけが 134 mVpp から 4.2 mVpp に下がる
 - 図3 の出力は I より 136.9° 進んで見える。I 側の網の −43.1° と、反転加算の 180° を足した値 (理想の演算増幅器の計算値)。MCP6002 の GBW 1 MHz を入れた LTspice では約 8° 遅れて 128.6° になる
@@ -406,6 +422,8 @@ measure: [vpp, freq]
 **MCP6002 は GBW 1 MHz の 1 次のモデル** (開ループ利得 100 k、極 10 Hz) で、これも実測ではない。
 抑圧の深さ (理想の部品・部品のずれ) の確かめは 14-9 に分けた。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | W2 = 448.2 kHz の I (CH1) | 48.9 mV<sub>p</sub> (目安) | 47.2 mV<sub>p</sub> | 目安の範囲 (下記) |
@@ -413,6 +431,8 @@ measure: [vpp, freq]
 | 出力の位相 (I に対して) | 136.9° (−43.1° + 180°) | 128.6° | 直した (下記) |
 | 網の通り (I 側 0.683 倍 ∠−43.1°) | 加算で 1.37 倍 | 式で 1.367 倍 ∠136.9° (理想の演算増幅器) | 合う |
 | PIN 4 の 470 pF | 0.98 倍、fc ≈ 226 kHz | 式で 0.98 倍、226 kHz | 合う |
+
+</details>
 
 - **位相は 136.9° → 128.6°**: 136.9° は理想の演算増幅器の値。MCP6002 の GBW 1 MHz だと、雑音利得 2 の反転加算の閉ループの極が 500 kHz になり、49.8 kHz で約 8° 遅れる (式でも 128.5°)。図3 は計算値の 136.9° のままにして、本文に注を足した
 - 振幅の差 (48.9 → 47.2 mV、66.9 → 64.0 mV) は、LTspice が PIN 6 の 10 kΩ の負荷 (網の出口 0.707 → 0.683 倍) を含むため (14-2 と同じ)。PIN 6 の入力抵抗は実物で確かめていないので、図の数字は目安のまま直していない

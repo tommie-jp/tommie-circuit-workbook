@@ -30,6 +30,10 @@ V<sub>T+</sub> と V<sub>T−</sub> は 74HC14 の入力のしきい値 (上が�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/09-debounce.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC で跳ねをならし 74HC14 で 0 と 1 に戻す
@@ -64,7 +68,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/09-debounce.svg)
+</details>
 
 - 押していないとき、A は R1 (10 kΩ (キロオーム)) で +5 V に引き上げられ、C1 (1 µF (マイクロファラド)) は R1 と R2 を通して 5 V に充電されている。
   U1A (1 番入力・2 番出力) の入力 B は H なので、出力 Y1 は L で D1 は消えている
@@ -81,6 +85,10 @@ style:
 - 図1 の U1A・U1B は同じ 74HC14 (1 個に 6 回路) の中のインバータ。記号はふつうのインバータで描いた
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/09-debounce.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -131,7 +139,7 @@ wires:
   - LA.DIO1 -- j15 purple
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/09-debounce.svg)
+</details>
 
 - 電源は AD3 の Supplies の V+ (5 V) を上の赤レールへ、GND を上の青レールへ。下の青レールは 30 列 (右端) で上とつなぐ
 - SW (タクトスイッチ) は 3〜5 列で溝をまたぐ。上の 3 列と 5 列が A (中でつながっている)、下の 3 列が GND。
@@ -159,6 +167,10 @@ wires:
 | Scope のカーソル | X1 = 10.8 ms (B が V<sub>T−</sub> を下回る)、X2 = 66.4 ms (B が V<sub>T+</sub> を越える。離したのは 50 ms) |
 | Logic | DIO0 (Yraw)・DIO1 (Y1)。標本化 1 MHz、2 ms/div、トリガは DIO0 の立ち上がり、Single |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/09-debounce.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 A (CH1) は押すと 0 V、B (CH2) は 10 ms と 20 ms の時定数でなまる (計算)
@@ -173,13 +185,17 @@ notes:
   - text ch2 66.4ms 2.8V: VT+ 2.8 V
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/09-debounce.svg)
+</details>
 
 - CH1 (A) は押した 0 ms で 0 V に落ち、跳ねの 2 回だけ 5 V に戻る (この時間軸では細い針)。
   50 ms で離すと 2.5 V まで跳ね上がり、そこから B の半分を足した値で 5 V へ戻る (A は R1 と R2 の真ん中なので)
 - CH2 (B) は押すと 10 ms の時定数で下がり、カーソル X1 (10.8 ms) で V<sub>T−</sub> を切る。
   離すと 20 ms の時定数で上がり、X2 (66.4 ms、離してから 16.4 ms) で V<sub>T+</sub> を切る。跳ねは B にはほとんど出ない。
   図3 は跳ねで B が少し戻る分を入れていない。入れた LTspice では 11.4 ms と 16.9 ms (下の表)
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/09-debounce.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -195,7 +211,7 @@ cursors: [1.3ms, 10.8ms]
 trigger: YRAW rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/09-debounce.svg)
+</details>
 
 - YRAW は 0・0.6・1.3 ms の 3 回立ち上がる。これをカウンタのクロックに入れると、1 回押しただけで 3 つ進む
 - Y1 は 10.8 ms (跳ねを入れた LTspice では 11.4 ms) に 1 回だけ立ち上がる。押してから出力が変わるまで 11 ms ほど遅れるのが、RC で跳ねを消す代わりに払う値
@@ -237,6 +253,8 @@ trigger: YRAW rising at 0s
 `sim/09-debounce.cir` で、ボタンを電圧で開閉するスイッチ (跳ねは上の仮定) に、74HC14 を LTspice の SCHMITT 素子
 (しきい値 2.8 V / 1.7 V) に置き換えて流した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 押してから Y1 が H | 計算 10.8 ms、跳ね込みで約 11 ms | 11.4 ms | 合う |
@@ -245,6 +263,8 @@ trigger: YRAW rising at 0s
 | 離した直後 (接点が開いた) の A | 約 2.5 V | 2.54 V | 合う |
 | Y1 の立ち上がりの数 | 1 回 | 1 回 (2 回目は無い) | 合う |
 | Yraw の立ち上がりの数 (押したとき) | 3 回 | 3 回 (3 回目が 1.30 ms) | 合う |
+
+</details>
 
 離したときの跳ねは Yraw にも出ない。接点が開いた瞬間の A は約 2.5 V で、V<sub>T+</sub> と V<sub>T−</sub> の間に入るので、
 シュミットの出力は B が 0.6 V を越えて A が 2.8 V に届くまで変わらない (LTspice では 53.0 ms に 1 回だけ下がる)。

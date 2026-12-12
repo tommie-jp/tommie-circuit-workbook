@@ -22,6 +22,10 @@ PC に直接入れると、版の違いで手順が崩れやすい。そこで D
 
 ## 道具の全体
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/02-install-tools-docker.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -45,7 +49,7 @@ B --> U : C のソース
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/02-install-tools-docker.svg)
+</details>
 
 ## 1. Verilator (soft-fpga の Docker)
 

@@ -64,6 +64,10 @@ Verilog の全文は 4-3 にある。ここでは置かない (二重にしな�
 
 図1・図2 は 5-5 と同じ。DIP スイッチは使わない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/16-browser-vs-pico.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -127,12 +131,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/16-browser-vs-pico.svg)
+</details>
 
 - 配線は 5-5 と同じ。AD3 の DIO2 (`led`)・DIO3 (`tick`)・DIO4 (`ticks[0]`)・DIO5 (`ticks[1]`) を読む。DIO0 は CLK
 - LED (GP2〜GP5) は `count[3:0]` の上から順 (GP2 が `ticks[1]`、GP5 が `led`)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/16-browser-vs-pico.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -182,7 +190,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/16-browser-vs-pico.svg)
+</details>
 
 - 配線は 5-5 と同じ。AD3 は DIO0 (白、CLK) と DIO2〜DIO5 (緑)
 - LED は左から OUT0・OUT1・OUT2・OUT3 (左が下の桁)。OUT0 が `led`
@@ -266,6 +274,10 @@ add_soft_fpga(clock516 clock516.cpp counter43)
 図3 は 4-3 のブラウザの画面 (1 クロックを 1 ms と置いて描いた図)。図4 は同じ Verilog を Pico 2 で 100 Hz に固定して動かしたときの Logic。
 **値の並びは同じで、横軸の目盛だけが 10 倍違う**。ブラウザの画面の時間は仮の目盛、Pico 2 の画面はタイマの設計値。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/16-browser-vs-pico-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 ブラウザ (4-3) の画面。1 クロックを 1 ms と置いた仮の目盛
@@ -283,7 +295,11 @@ cursors: [4.5ms, 12.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/16-browser-vs-pico-1.svg)
+</details>
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/16-browser-vs-pico-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -304,7 +320,7 @@ cursors: [45ms, 125ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/16-browser-vs-pico-2.svg)
+</details>
 
 - 図3 と図4 の `led` は、どちらも 3 つ目の立ち上がりの次 (4 つ目) で H になり、4 クロックのあいだ H。時間だけが 1 ms と 10 ms
 - `tick` は `led` が変わる 1 クロック前に立つ。図3 では 2 ms、図4 では 20 ms (どちらも 3 つ目の立ち上がり)

@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/02-transmission-line-model-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 送電線のモデル (R + L、S1 で L を短絡)
@@ -48,7 +52,7 @@ wires:
   - 1,7 -- 3,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/02-transmission-line-model-1.svg)
+</details>
 
 - W1 は AD の波形発生器。1 kHz、振幅 1 V。Rline (10 Ω (オーム)) が線路の抵抗を兼ねる
   電流検出用シャント、Lline (10 mH) が線路のリアクタンス
@@ -56,6 +60,10 @@ wires:
 - CH1 (M1) が受電端電圧 Vr (Rload の両端)、CH2 (M2) が Rline の両端 (線電流 I)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/02-transmission-line-model.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -84,7 +92,7 @@ wires:
   - e16 -- f16 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/02-transmission-line-model.svg)
+</details>
 
 - W1 (3 列) は黄の線で 12 列へ延ばし、Rline (12・16 列) の入口にする。16 列と
   8 列は溝をまたぐ短い線で下のブロックへ降ろしてある
@@ -104,6 +112,10 @@ CH2 は CH1 のちょうど 1/10 なので、CH2 を 50 mV/div にすると 2 �
 2 div ずつずらして並べた。CH1 と CH2 はどちらも抵抗の両端で同じ電流を見ているので、位相はそろう。
 線路の L による遅れは W1 に対するもので、この 2 ch の間には出ない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/02-transmission-line-model-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S1 を開く (R + L の線路) — CH1 は 500 mV/div、CH2 は 50 mV/div
@@ -114,7 +126,11 @@ ch2: {wave: sine 1kHz 78.9mV, range: 50mV/div, position: -2div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/02-transmission-line-model-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/02-transmission-line-model-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -126,7 +142,7 @@ ch2: {wave: sine 1kHz 90.9mV, range: 50mV/div, position: -2div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/02-transmission-line-model-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -138,6 +154,10 @@ W1 は FG の OUT (High-Z、1 kHz、振幅 1 V。Vpp で入れる機種なら 2 
 出力を GND へ短絡する。Rline の電圧は 80〜90 mV で、振れ (1 V) の 1 割に満たず、CH1 − CH2 では
 8 bit の分解能に埋もれる。そこで **Rline を戻りの線 (Rload と GND の間) へ移す** (図5)。
 線路の抵抗は行きと帰りのどちらにあっても、直列なので電流と損失は変わらない。試験の図とは位置が変わる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/02-transmission-line-model-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -163,7 +183,7 @@ wires:
   - 1,7 -- 8,7 -- 11,7 -- 14,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/02-transmission-line-model-2.svg)
+</details>
 
 - ブレッドボードの変え方: Rline を 12〜16 列から抜き、3 列からの黄の線を 12 列でなく 16 列へ挿す。
   4 列から青レールへの黒い線を抜き、代わりに Rline を 4 列と青レールの間に挿す
@@ -195,12 +215,16 @@ Vs の 1 V を超えてしまう — 両者の位相がずれているため、�
 
 `sim/02-transmission-line-model.cir` で、1 V・1 kHz の AC 解析を S1 開 (R + L) と閉 (R だけ) について行った (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (S1 開 / 閉) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I (振幅) | 7.89 mA / 9.09 mA | 7.89 mA / 9.09 mA | 合う |
 | Vr | 0.789 V / 0.909 V | 0.789 V / 0.909 V | 合う |
 | 線路の電圧降下 (S1 開) | 約 0.502 V | 0.502 V | 合う |
 | 線路の損失 | 0.312 mW / 0.413 mW | (算術) 0.311 mW / 0.413 mW | 合う |
+
+</details>
 
 ## 出典
 

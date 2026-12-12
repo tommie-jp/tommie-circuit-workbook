@@ -39,6 +39,10 @@ device: FPGA
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/07-cdc-bit.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 トグル式。A の側でパルスごとに反転し、B の側はレベルを 2 段で受けて変わり目を見る
@@ -95,7 +99,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/07-cdc-bit.svg)
+</details>
 
 `tog_a` の FF と XOR (X1) は A のクロックで、`s_b0`〜`s_b2` は B のクロックで動く。またぐ線は `tog_a` から `s_b0` への 1 本だけ。
 `s_b0` は 9-2 の 1 段目で、迷うかもしれない。中の回路が使うのは `s_b1` から先である。
@@ -152,6 +156,10 @@ vvp -n cdc1.out
 
 VCD を読んで描いた (シミュレーションの値)。10 クロックごとに送った最初の 4 個。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/07-cdc-bit.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 トグル式 (P_TOG) は 4 個とも届き、そのまま (P_NAIVE) は 1 個目と 4 個目だけ
@@ -167,7 +175,7 @@ signals:
 cursors: [620ns, 1020ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/07-cdc-bit.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

@@ -76,6 +76,10 @@ f<sub>s</sub> ÷ 2 は 1 標本ごとに上下する一番速い振動で、利�
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/07-fir.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -111,7 +115,7 @@ DIV --> Y
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/07-fir.svg)
+</details>
 
 ## Verilog
 
@@ -214,6 +218,10 @@ PASS: 乱数 10000 標本とも参照のモデルと同じ
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 1 クロックが 1 標本で、立ち上がりは 10 µs (マイクロ秒) ごと。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/07-fir.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 インパルスは 10 40 60 40 10 に、255 と 0 の交互は 128 一定になる
@@ -243,7 +251,7 @@ buses:
 cursors: [50us, 190us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/07-fir.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 
@@ -296,6 +304,10 @@ yosys -p "read_verilog fir5.v; synth_gowin -top fir5 -json f.json; stat"
 - **入力は 1.65 V を中心に振幅 1 V** (0.65〜2.65 V)。MCP3008 の入力は 0〜VREF なので、AD3 の W1 に直流 (Offset) を足して真ん中に置く
 
 ### 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/07-fir.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -379,7 +391,7 @@ wires:
   - 32.25,4.75 -- 32.25,5.5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/07-fir.svg)
+</details>
 
 - 信号は左から右へ: AD3 の W1 (左下の `IN`) → MCP3008 の CH7 → SPI → 20K の `fir5` → 8 本のピン → R-2R → AD3 の 2+。W1 と 1+ は同じ `IN` の札でつながる
 - MCP3008 と 20K の間の SPI 4 本 (`CLK` `DOUT` `DIN` `CS`) は、同じ名前の札でつないだ。
@@ -421,6 +433,10 @@ wires:
 MCP3008 も 3.3 V で動かすと、DOUT の H が 3.3 V になり、FPGA のピンにそのまま入れられる。
 
 ### 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/07-fir.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -479,7 +495,7 @@ wires:
   - AD.GND -- -t45 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/07-fir.svg)
+</details>
 
 - 20K は溝をまたいで b 行と h 行に挿す (`@ b5`)。上の列 (b) は左から 40〜21 番、下の列 (h) は左から 1〜20 番。b の上の a 行と、h の下の i・j 行から線を取る
 - MCP3008 は 26〜33 列に、切り欠きを左にして挿す (25 列を空けないと 20K の基板と胴がぶつかる)。上の列 (e26〜e33) が 16 VDD・15 VREF・14 AGND・13 CLK・12 DOUT・11 DIN・10 CS・9 DGND、下の列 (f26〜f33) が CH0〜CH7
@@ -619,6 +635,10 @@ openFPGALoader -b tangnano20k fir_top.fs
 
 ### 見えるはずのグラフ
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/graph/07-fir.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 40 kHz で標本化した fir5 の利得。横軸は線形
@@ -635,7 +655,7 @@ notes:
   - text below: 保持 = R-2R が次の標本まで値を保つ (0 次ホールド)\n○ は Verilator で回した値 (実機で測った値ではない)
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/graph/07-fir.svg)
+</details>
 
 - **FIR だけ** は cos<sup>4</sup>(π f ÷ f<sub>s</sub>)。**FIR と保持** はそれに sin(π f ÷ f<sub>s</sub>) ÷ (π f ÷ f<sub>s</sub>) を掛けた線。
   R-2R は次の標本が来るまで 25 µs 同じ電圧を保つ (階段になる) ので、その分だけ高い周波数が少し下がる。AD3 で測るのはこちらの線になる

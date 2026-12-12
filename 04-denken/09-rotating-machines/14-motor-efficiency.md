@@ -33,6 +33,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/14-motor-efficiency.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電池・モータ・シャントと 2 ch (9-5 の M1 の回路)
@@ -55,7 +59,7 @@ notes:
   - text 8,4.8 small left: 糸で 40 g のおもりを 1 m 持ち上げる
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/14-motor-efficiency.svg)
+</details>
 
 - B1 は単 3 電池 1・2・3 本 (1.5 / 3.0 / 4.5 V)。電圧を段で変えるので 9-1 と同じく電池の本数で作る
 - Rs (1 Ω) はモータの GND 側のシャントで、CH1 = I × 1 Ω。CH2 は電池の + (9-5 の上の赤レール)。モータの端子電圧は V = CH2 − CH1
@@ -82,6 +86,10 @@ notes:
 
 おもりが上がっている間 (0.7〜3 秒) に Run で読み、終わる前に Stop を押す。1 m 上がったら、電池の + の線を赤レールから抜いて止める (9-5 の基板にはスイッチが無い)。止めるとおもりの重さで軸が逆に回るので、先におもりを手で受ける。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/14-motor-efficiency.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 4.5 V で持ち上げ中の電流 — 平均 168 mA、リップル 571 Hz (5710 rpm)
@@ -91,7 +99,7 @@ ch1: {wave: sine 571Hz 15mV offset 168.3mV, range: 10mV/div, position: -16.8div}
 measure: [avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/14-motor-efficiency.svg)
+</details>
 
 図はモデルの理想の形で、リップルの形と振幅 (±15 mA) は**仮の値** (整流子の作りで違う)。電流の平均 168 mA が入力を、
 リップルの周波数 571 Hz が回転数を言う。リップルが小さいときは 9-5 と同じく AC 結合で Frequency を読む。
@@ -132,6 +140,8 @@ GND 基準の題で、測る所は図1 のまま ([回路の本の 0-3](../../01
 おもりのトルクを電流に直した 153.28 mA を負荷として足して解いた。電池 1.5・3・4.5 V を別々に回した。
 **モータの値とおもり・巻き胴は仮定で、実測ではない。**
 
+<details><summary>結果の表</summary>
+
 | 電池 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 1.5 V | I / V / N | 168 mA / 1.33 V / 1234 rpm | 168.3 mA / 1.332 V / 1234 rpm | 合う |
@@ -140,6 +150,8 @@ GND 基準の題で、測る所は図1 のまま ([回路の本の 0-3](../../01
 | 3.0 V | P1 / P2 / η | 0.477 W / 0.357 W / 74.8 % | 0.4765 W / 0.3567 W / 74.8 % | 合う |
 | 4.5 V | I / V / N | 168 mA / 4.33 V / 5712 rpm | 168.3 mA / 4.332 V / 5712 rpm | 合う |
 | 4.5 V | P1 / P2 / η | 0.729 W / 0.587 W / 80.5 % | 0.7289 W / 0.5866 W / 80.5 % | 合う |
+
+</details>
 
 v・1 m の時間・損失の内訳は、LTspice の N と I からの算術 (v = 2π N r / 60、銅損 = I² × 3 Ω、機械損 = 0.67 mV × N × 15 mA)。
 損失の合計が P1 − P2 に一致することも確かめた。

@@ -52,6 +52,10 @@ Ic = h<sub>FE</sub> × Ib = 4.3 mA (8-1 と同じ動作点)。h<sub>FE</sub> は
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/04-bias-tee-transistor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 バイアス T 2 つで 2SC1815 に直流を与える
@@ -84,7 +88,7 @@ wires:
   - J2.2 -- 14,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/04-bias-tee-transistor.svg)
+</details>
 
 - C1・L1 が入力側のバイアス T、C2・L2 が出力側のバイアス T。コンデンサ (0.1 µF) は
   直流を止めて交流を通し、コイル (100 µH) は直流を通して交流を止める
@@ -93,6 +97,10 @@ wires:
 - Cd (10 µF) は 5 V の線を交流的に GND へ落とす。RB と Rs の上の端は交流では GND
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/04-bias-tee-transistor.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -141,7 +149,7 @@ wires:
   - u9 -- u6 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/04-bias-tee-transistor.svg)
+</details>
 
 - Q1 は 8-1 と同じく変換基板に載せた TO-92。ピンは実物 (1 = E、2 = C、3 = B) に
   合わせる。**エミッタ (j12) から GND の線 (m 行) までは短く太く**。ここの
@@ -167,6 +175,10 @@ S21 が小さく読める)。CH0 の出力を 20 dB 下げておけば抑えら�
 **バイアス T だけ** (Q1 を外し、i10 と i11 を線でつないだ) の**見えるはずの画面**。
 コイルには巻線の容量 (3 pF と仮定) が並列に付く。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/04-bias-tee-transistor-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -188,7 +200,7 @@ notes:
   - text 60M -60dB: S21 は 0 dB で枠の上端に乗る
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/04-bias-tee-transistor-1.svg)
+</details>
 
 - 1 MHz では 2 つのコイル (並列で 50 µH、314 Ω)、150 MHz では巻線の容量 (2 つで 6 pF) が、信号を少し GND へ逃がす。S21 はどこでも 0.1 dB も落ちないので、
   **この範囲ならバイアス T は測定をほとんど邪魔しない** (S11 が −20 dB を超える
@@ -199,6 +211,10 @@ notes:
 **トランジスタを挿した後の入力側** (S11)。ハイブリッド π のうち入力に効く部分
 (r<sub>bb′</sub>・r<sub>π</sub>・C<sub>π</sub> と、C<sub>µ</sub> のミラー効果の 18 pF) を並べた**等価回路**の
 見えるはずの画面。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/04-bias-tee-transistor-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -219,7 +235,7 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/04-bias-tee-transistor-2.svg)
+</details>
 
 - 5 MHz では C<sub>π</sub> と r<sub>π</sub> がまだ見えて 57 Ω − j91 Ω (S11 −3.8 dB)。100 MHz では
   C<sub>π</sub> がほぼ短絡し、r<sub>bb′</sub> の 50 Ω だけが残って S11 は −27 dB
@@ -256,6 +272,8 @@ markers:
 `sim/04-bias-tee-transistor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 / S11 | −0.01 dB / −26.59 dB | −0.01 dB / −26.59 dB | 合う |
@@ -273,6 +291,8 @@ markers:
 | 5 MHz | −3.75 dB | −3.70 dB | +20.6 dB | +20.6 dB | −47.8 dB | −47.8 dB | −0.45 dB | −0.45 dB |
 | 30 MHz | −16.5 dB | −16.4 dB | +7.95 dB | +7.95 dB | −44.9 dB | −44.9 dB | −0.89 dB | −0.88 dB |
 | 100 MHz | −26.8 dB | −26.7 dB | −2.41 dB | −2.41 dB | −44.8 dB | −44.8 dB | −0.91 dB | −0.91 dB |
+
+</details>
 
 S11 だけ 0.05〜0.1 dB 本文より小さく出る (本文の S11 は図4 の簡略の等価回路の値)。他は合う。バイアス T の RFC (100 µH) を実物の値で入れると、1 MHz の S22 が −0.28 dB、S21 が +23.4 dB に動く (5 MHz より上は変わらない)。
 

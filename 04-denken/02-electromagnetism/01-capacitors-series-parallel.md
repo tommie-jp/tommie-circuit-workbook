@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/01-capacitors-series-parallel-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列つなぎ
@@ -48,7 +52,11 @@ wires:
   - 1,5 -- 9,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/01-capacitors-series-parallel-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/01-capacitors-series-parallel-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -68,7 +76,7 @@ wires:
   - 1,5 -- 7,5 -- 10,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/01-capacitors-series-parallel-2.svg)
+</details>
 
 - E1 は 5 V の電源 (USB の 5 V か AD の Supplies。単 3 電池 3 本の 4.5 V でも可)
 - R1 (10 kΩ (キロオーム)) は充電の突入電流を抑える電流制限抵抗。S1 を閉じるとコンデンサが
@@ -76,6 +84,10 @@ wires:
 - 図1 は C1・C2 が 1 本道 (直列)、図2 は両方とも電源に直接つながる (並列)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/01-capacitors-series-parallel.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -101,7 +113,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/01-capacitors-series-parallel.svg)
+</details>
 
 - AD の V+ が 3 列 (R1 の左端)、GND が青レール。CH1 (1+・1−) は C1 の両端 (10 列と 15 列)、
   CH2 (2+・2−) は C2 の両端 (15 列と 20 列)。C2 の右リード (20 列) も青レールにつなぐ
@@ -121,6 +133,10 @@ AD の Supplies で 5 V を出し、Scope で C1 と C2 の電圧を同時に見
 | Scope | CH1 = C1 の両端、CH2 = C2 の両端 (どちらも差動)。DC 結合、1 V/div、Time base 20 ms/div。Trigger は CH1 の立ち上がり 0.1 V、Single |
 | テスター | 直流電圧レンジ。S1 を閉じて 1 秒ほど待ってから、各コンデンサの両端に当てる |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/01-capacitors-series-parallel.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 S1 を閉じると C1 (CH1) は 3.41 V、C2 (CH2) は 1.59 V まで充電される
@@ -132,7 +148,7 @@ cursors: [0, 15ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/01-capacitors-series-parallel.svg)
+</details>
 
 2 つの電圧は同じ時定数 15 ms (= R1 × 直列の合成容量 10 kΩ × 1.5 µF) で立ち上がり、
 最後に 3.41 V : 1.59 V (= C2 : C1 = 4.7 : 2.2) に落ち着く。
@@ -170,6 +186,8 @@ C1 の電圧は Math の CH1 − CH2 で読む。
 
 `sim/01-capacitors-series-parallel.cir` で 10 kΩ を通して 5 V で充電し、十分待った値を読んだ (放電状態から立ち上げ。理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 直列 V1 (C1) | 3.41 V | 3.406 V | 合う |
@@ -177,6 +195,8 @@ C1 の電圧は Math の CH1 − CH2 で読む。
 | 直列の電荷 | 合成 1.5 µF × 5 V = 7.5 µC | 7.49 µC | 合う |
 | 並列 電圧 | 5.0 V | 5.00 V (0.5 s 後) | 合う |
 | 並列 Q1 / Q2 | 11.0 / 23.5 µC | 11.0 / 23.5 µC | 合う |
+
+</details>
 
 ## 出典
 

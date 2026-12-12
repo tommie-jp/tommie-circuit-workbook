@@ -85,6 +85,10 @@ BFO は通過帯域の中心から 700 Hz 離して置く。音の高さは「BF
 ラダーフィルタは上側の裾が急なので (水晶の並列共振が上にあるため)、**BFO は上に置く**。このとき受信周波数を上げると音は低くなる。
 BFO の位置は、フィルタの裾で −40 dB の所にあたる。BFO そのものが IF の経路に漏れても、第 2 ミキサーでは直流になるだけで音にはならない。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/graph/10-cw-superhet.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 ラダーフィルタの裾と BFO の位置 (IF の中心を 0 Hz・0 dB に置く)
@@ -170,7 +174,7 @@ notes:
   - text 1950 -58dB: 逆サイド
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/graph/10-cw-superhet.svg)
+</details>
 
 図5 の線は計算値 (SA612 の 1.5 kΩ・L 型の整合・水晶 4 個)。−3 dB の幅 464 Hz を帯で示した。
 音にすると、聞こえるのは 468〜932 Hz の高さの信号だけで、それより高い音・低い音になる局は急に小さくなる。
@@ -198,6 +202,10 @@ Si5351A には PLL が 2 つ (A・B) ある。6-5 と同じく「PLL を分数�
 レジスタの番号と意味は Skyworks の AN619 による。**実機では動かしていない。**
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/10-cw-superhet-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -259,7 +267,11 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/10-cw-superhet-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/10-cw-superhet-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -321,7 +333,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/10-cw-superhet-2.svg)
+</details>
 
 - **入力の同調 (T1・C1・TC1)** は 6-3 と同じ。2 次の巻線は U1 の IN_A と IN_B の間に入れ、IN_B を C2 (10 nF) で GND に落とす。
   IN_A・IN_B は IC の中でバイアスされているので、巻線の片側を GND に直結しない
@@ -358,6 +370,10 @@ IF の増幅段も AGC (自動利得制御) も入れていない。理由は 3 
 7 MHz と 4.9 MHz はユニバーサル基板の範囲 (10 MHz 以下・短い配線) の内。ブレッドボードは穴の列の間の容量 (数 pF) が同調回路と整合を狂わせ、
 フィルタの裾も回り込みで浅くなるので使わない。基板は 2 枚に分けた。分け目は L1 と C7 の間で、ここは約 240 Ω と低く、線を延ばしても乱れにくい。
 フィルタの入口と出口を離すため、IF の基板は 7×9 cm を横に使い、信号を左から右へ一直線に並べた (5×7 cm では折り返しが要り、入口と出口が近づく)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/10-cw-superhet-1.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -436,7 +452,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/10-cw-superhet-1.svg)
+</details>
 
 - 番地は基板の刷りどおり (英字が列、数字が下からの行)。J1 は端面の SMA で、アンテナか試験の信号をつなぐ
 - GND は 2 行 (下) と 18 行 (上) の筋で、右端の X 列でつないだ。上の筋には C3・C4 と R2 が落ちる
@@ -444,6 +460,10 @@ style:
 - T1 は左がリンク 4 回 (d10・d7)、右が 2 次 32 回 (h10・h7)。**TC1 はトリマコンデンサ** (L10・L8。ピンの間隔が 5 mm なので 1 穴空け、L8 から L7 の青の線へ短い線でつなぐ)
 - L1 (FT37-61 に 18 回) は s10 と w10 の間。C6 (47 pF) は U1 の 4 番のすぐ下
 - 黄色の丸は Analog Discovery 3 で挟む所 (1+ が IF、1− が GND)。半田付けはしない
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/10-cw-superhet-2.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -530,7 +550,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/10-cw-superhet-2.svg)
+</details>
 
 - 16 行が信号の筋。左の縁の銅箔 (IF) から C7・X1〜X4・C11・L2 と並び、U2 の 1 番 (aa16) に入る。並列の 220 pF (C8〜C10) は 13 行の GND の筋へ落とす
 - 水晶のケースは、4 個を細い線で結んで GND の筋に半田付けすると、手を近づけたときの変化が減る (図には描いていない)
@@ -553,6 +573,10 @@ style:
 
 AD3 を図3 の基板の図に箱で描かないのは、測るときだけ挟む接続だから (黄色の丸で示した)。W1 は SMA のケーブルで J1 へ入れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/10-cw-superhet.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図6 音声出力 (W1 = 7.030000 MHz、局発 2.114486 MHz、BFO 4.916214 MHz)
@@ -563,7 +587,7 @@ cursors: [0, 1.4286ms]
 measure: [freq, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/10-cw-superhet.svg)
+</details>
 
 **基板 1 枚ずつ確かめる。** 動かないときは、この順で原因を 1 枚に絞る。
 
@@ -625,6 +649,8 @@ Si5351 モジュールと Pico 2 は 6-5、LM386 の音声段は 6-4 の物を�
 この題は**算術 (Python) で確かめた**。回路で決まる数は、6-9 の水晶のモデルと 6-3 の同調回路の式の組み合わせで出るので、それぞれの題のスクリプトを呼んで計算した
 ([sim/10-superhet.py](sim/10-superhet.py)。`python3 -I 10-superhet.py`)。ミキサー (SA612) の中身は SPICE のモデルが無く、変換利得は資料の代表値を置いた。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | 算術の値 | 判定 |
 | --- | --- | --- | --- |
 | フィルタと整合: 損失・幅・中心 | 4.5 dB (Q 80 で 4.8 dB)・464 Hz・4.915514 MHz | 4.47 dB (4.78 dB)・464 Hz・4.915514 MHz | 合う (6-9 と同じ) |
@@ -634,6 +660,8 @@ Si5351 モジュールと Pico 2 は 6-5、LM386 の音声段は 6-4 の物を�
 | 同調回路: 幅と Q | 6-3 の 1.32 MHz・5.4 | 1.32 MHz・5.4 | 合う (6-3 と同じ) |
 | Si5351: CLK0 と CLK1 の a・b | 25 + 391991/1048575、29 + 521440/1048575 | 実際の出力 2114486.01 Hz・4916214.07 Hz | 合う |
 | 利得の合計 | 約 72.8 dB | 72.8 dB | 合う (各段は見積り) |
+
+</details>
 
 確かめていない物: SA612 の変換利得と平衡、基板の上の回り込み、水晶の実物の定数、Si5351 の 2 つの出力の間の漏れ。どれも実機で測る物。
 

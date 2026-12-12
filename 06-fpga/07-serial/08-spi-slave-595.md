@@ -35,6 +35,10 @@ device: PICO
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/08-spi-slave-595.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AD3 の DIO0 から DIO3 が SPI のマスタ。DIO4 から DIO7 で QA から QD を読む
@@ -87,7 +91,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/08-spi-slave-595.svg)
+</details>
 
 - 同じ名前の端子どうしがつながっている (6-2 と同じ描き方)。SCK・MOSI・CS は AD3 が出し、MISO と QA〜QD は Pico 2 が出す
 - QE〜QH は Verilog の中にあるが、ピンに出さない
@@ -105,6 +109,10 @@ style:
 電源は教科書の既定の 5 V ではなく **3.3 V** (Pico 2 のピン。0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/08-spi-slave-595.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -129,7 +137,7 @@ wires:
   - AD.GND -- j17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/08-spi-slave-595.svg)
+</details>
 
 - `pico2 @ h5` は 0-4 と同じ向き。下の列の 4 番 GP2 (8 列) から 12 番 GP9 (16 列) まで、同じ列の j 行に挿す (8 番の GND の 12 列は空ける)。GND は 13 番 (17 列)
 - 信号は 5 kHz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
@@ -224,6 +232,10 @@ SCK  38000 Hz (1 周期 2 クロック): 256 字のうち q の違い 0、MISO �
 
 シミュレーションの 2 字目 (0xA5) の変わり目を写した。CS の立ち下がりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/08-spi-slave-595.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 0xA5 を送ると MISO から 0x5A が返り、Q は 0x5 になる
@@ -246,7 +258,7 @@ cursors: [50us, 250us]
 trigger: CS falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/08-spi-slave-595.svg)
+</details>
 
 - MOSI は SCK の立ち下がりで変わり、立ち上がりの時には 0xA5 = 1010 0101 の 1・0・1・0・0・1・0・1
 - MISO の立ち上がりの直前の値を並べると 0・1・0・1・1・0・1・0 = 0x5A。1 つ前の字が返った

@@ -22,6 +22,10 @@ device: LV64
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/06-l-match.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 L 形整合回路 (24 Ω を 50 Ω に見せる)
@@ -43,7 +47,7 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/06-l-match.svg)
+</details>
 
 - 負荷 R1 (24 Ω) の**先に直列で L1 (3.9 µH)、入口に並列で C1 (3.3 nF)**。ケーブルの側から見ると、C1 が先、L1 がその次、R1 が最後
 - 値の求め方 (1 MHz): 負荷が R_L = 24 Ω、基準が 50 Ω のとき、**Q = √(50 / 24 − 1) = 1.04**。直列のリアクタンス X_L = Q × R_L = 25 Ω → L = X_L / (2π (π はパイ) × 1 MHz) = **3.98 µH**
@@ -51,6 +55,10 @@ style:
 - **Smith チャート上の手順と式は同じこと**を見ている。チャートは、式の Q と X をグラフにしたもの
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/perfboard/06-l-match.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -80,7 +88,7 @@ wires:
   - e2 -- k2 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/perfboard/06-l-match.svg)
+</details>
 
 - SMA (A10) から、10 行の線で E10 へ。**E10 が C1 の上端** (E9〜E4 の縦のコンデンサ) で、そのまま F10 から K10 の **L1 (3.9 µH)**。K10 の先が **R1 (24 Ω)** の上端 (K9〜K4 の縦の抵抗)
 - GND は 2 行の線で、C1 の下端 (E2) と R1 の下端 (K2) と SMA の GND (09 → 02) をつなぐ。**C1 と R1 のリードは短く**する
@@ -90,6 +98,10 @@ wires:
 ## ブレッドボードで組む
 
 perfboard の治具を作る前に、同じ回路をブレッドボードで組んで試せる。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/06-l-match.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -109,7 +121,7 @@ wires:
   - VNA.RF -- e6 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/06-l-match.svg)
+</details>
 
 - 6 列目が入口 (オレンジの線が VNA の RF)。**C1 (3.3 nF) が 6 列目から上の − レール (GND) へ、L1 (3.9 µH) が 6 列目から 11 列目へ渡り、R1 (24 Ω) が 11 列目から GND へ**。回路図の C1 → L1 → R1 の並びそのまま
 - 上の − レールが GND で、黒い線で VNA の GND へ。校正はこのブレッドボードの上で取り、オレンジの線は校正したときのまま替えない ([03-nanovna/12-smith-chart/01-map.md](01-map.md) の「測る前に」)
@@ -135,6 +147,10 @@ wires:
 
 以下は、**理想のモデルから計算した画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/06-l-match-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 sweep: 500k-2M 151
@@ -149,7 +165,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/06-l-match-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/06-l-match-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -166,7 +186,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/06-l-match-2.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/06-l-match-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -186,7 +210,7 @@ markers:
   - 1.4M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/06-l-match-3.svg)
+</details>
 
 - 図 3 から図 4 への動きは**直列の L**で、実部が 24 Ω のまま上へ (24 + j24.5 Ω)。図 4 から図 5 への動きは**並列の C**で、g の円の上を中心へ
 - 図 5 の SWR は **1 MHz でほぼ 1**、その周波数から離れると上がる。**整合は 1 つの周波数でしか完全には取れない**。SWR が 1.5 以下に収まるのは**約 680 kHz〜1.26 MHz** (計算)。図の 700 kHz は 35 + j6.6 Ω (SWR 1.48)、1.4 MHz は 49 − j34 Ω (SWR 1.96)
@@ -210,6 +234,8 @@ markers:
 `sim/06-l-match.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | SWR | 2.08 | 2.08 | 合う |
@@ -217,6 +243,8 @@ markers:
 | 図5 | 700 kHz | SWR | 1.48 | 1.48 | 合う |
 | 図5 | 1 MHz | SWR | 1.02 | 1.02 | 合う |
 | 図5 | 1.4 MHz | SWR | 1.96 | 1.96 | 合う |
+
+</details>
 
 5 点すべて図の読み値と合う。
 

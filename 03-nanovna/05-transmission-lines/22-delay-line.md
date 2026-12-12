@@ -31,6 +31,10 @@ NanoVNA の群遅延は、**隣り合う 2 点の位相の差**を周波数の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/22-delay-line.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0-CH1 間に 5 m のケーブル (50 Ω か 75 Ω)
@@ -49,7 +53,7 @@ notes:
   - text 5.5,2.7 center: 5 m・50 Ω か 75 Ω
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/22-delay-line.svg)
+</details>
 
 - TL1 は RG-58 相当 (50 Ω) か、3C-2V などのテレビ用 (75 Ω)。どちらも速度係数 0.66 前後 (ポリエチレン)
 - 75 Ω のケーブルは F 形などの端子なので、SMA への変換を両端に付ける。変換の長さ (数 cm) も遅れに入る
@@ -69,6 +73,10 @@ notes:
 
 50 Ω の 5 m の見えるはずの画面 (理想のモデル、損失は見ない)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/22-delay-line-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -85,9 +93,13 @@ markers:
   - 250M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/22-delay-line-1.svg)
+</details>
 
 75 Ω の 5 m。群遅延だけを見る。マーカーは揺れの山 (138.5 MHz) と谷 (148.4 MHz)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/22-delay-line-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -103,7 +115,7 @@ markers:
   - 148.4M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/22-delay-line-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -129,12 +141,16 @@ markers:
 
 `sim/22-delay-line.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、損失の無い T 素子)。群遅延は、マーカーの周波数の ±25 kHz の 2 点で S21 の位相を読み、差を 50 kHz で割って出した (NanoVNA と同じ求め方)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (50 Ω) | 50 MHz | 群遅延 | 25.27 ns | 25.270 ns | 合う |
 | 図2 | 50 MHz | 位相 | −94.86° | −94.86° | 合う |
 | 図3 (75 Ω) | 138.5 MHz | 群遅延 (山) | 27.37 ns | 27.376 ns | 合う |
 | 図3 | 148.4 MHz | 群遅延 (谷) | 23.33 ns | 23.326 ns | 合う |
+
+</details>
 
 .meas は値を大きさで返すので、位相には 1000 を足して符号を残し、読んだあとで引いた。138.5 MHz では位相が 180° の近くで折り返すので、
 −S21 の位相 (180° ずらした物) で差を取った。揺れの山と谷の式 τ (1 ± Γ²) / (1 ∓ Γ²) の算術は 27.38 ns と 23.33 ns。図3 の読み (27.366 ns) は式より 0.01 ns 低い (処理系が群遅延を位相の差で出すための差と見られる。表は図の読みに合わせて 27.37 ns とした)。

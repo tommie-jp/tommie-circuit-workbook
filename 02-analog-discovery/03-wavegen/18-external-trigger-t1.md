@@ -18,6 +18,10 @@ AD3 のヘッダには、計器のほかに **T1・T2** (外部トリガの入�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/18-external-trigger-t1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 DIO0 の合図を T1 に入れ、W1 を T1 で起動する
@@ -36,7 +40,7 @@ wires:
   - 1,6 -- 3,6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/18-external-trigger-t1.svg)
+</details>
 
 - V2 (DIO0) は Patterns の Clock 100 Hz (0 V / 3.3 V)。これを T1 と CH2 (2+) に配る。外の機械を使うときは、その合図の出力をここに置き換える
 - T1 の入力の電圧は DIO と同じ 3.3 V の LVCMOS で、5 V までは耐える (仕様)。5 V の論理の合図はそのまま入れてよいが、それより高い電圧は分圧してから入れる
@@ -59,6 +63,10 @@ WaveForms の画面の項目の名前は版で違うことがある (**目安**)
 T1 の立ち上がりのたびに W1 は 0 V から正弦の 3 周期を出して止まり、次の合図を待つ (図2)。Scope も同じ T1 で捕まえるので、
 画面は毎回同じ所で止まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/18-external-trigger-t1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 T1 の合図 (CH2) の立ち上がりで W1 (CH1) が 3 周期だけ出る
@@ -70,7 +78,7 @@ cursors: [0, 3ms]
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/18-external-trigger-t1.svg)
+</details>
 
 図2 では CH2 の立ち上がりでトリガを掛けて描いたが、実機の Scope は T1 (CH2 と同じ線) で掛かる。
 

@@ -17,6 +17,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/09-differentiator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 微分器
@@ -47,7 +51,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/09-differentiator.svg)
+</details>
 
 - 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - V1 は 1 kHz・振幅 ±1 V の**三角波**。Cin (100 nF) が − 入力へ交流電流を送り、
@@ -65,6 +69,10 @@ style:
   LM358 の出力上限 (Vcc−1.5 V ≈ +3.5 V) を超えてしまうため
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/09-differentiator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/09-differentiator.svg)
+</details>
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 (三角波) に当たる。電源のレールの分け方は 4-2 と同じ
   (下の青レールは −5 V で、GND ではない)。電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
@@ -128,6 +136,10 @@ W1 は 1 kHz・振幅 1 V の三角波 (オフセット 0 V)、Scope は CH1 を
 | Time | 200 µs/div (マイクロ秒、1 kHz が 2 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/09-differentiator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力の三角波 (CH1) と出力の方形波 (CH2)
@@ -139,7 +151,7 @@ cursors: [200us, 700us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/09-differentiator.svg)
+</details>
 
 図3 の CH2 は、Rs・Cin (時定数 0.1 ms) の遅れまで入れた想定図。CH1 は 2 Vpp (4 目盛) の三角波、CH2 は傾きの符号で ±3 V ほどの方形波に近い波形になる。
 トリガは CH1 が 0 V を上る点 (t = 0) で、三角波は 250 µs で山、750 µs で谷になる。上りの区間 (X1、200 µs) で CH2 は約 −2.9 V、下りの区間 (X2、700 µs) で約 +2.9 V。理想の ∓3 V に届かないのは、切り替わりが時定数 0.1 ms で丸くなり、区間の途中でもまだ 3 V に落ち着ききらないから。
@@ -178,11 +190,15 @@ measure: [vpp, freq]
 `sim/09-differentiator.cir` で図1 を過渡解析で走らせた (1 kHz・±1 V の三角波)。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz、SR 0.3 V/µs、出力は V+ − 1.5 V と V− + 0.1 V で頭打ち。LM358 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力 (傾きが一定の区間、R<sub>f</sub> = 7.5 kΩ) | 約 ∓3 V | ∓2.96 V (折り返しの 0.1 ms 後) | 合う |
 | 傾きが一定の区間の途中 (折り返しの 0.4〜0.7 ms 後) | 約 ∓3 V | 下り +2.58 V、上り −2.58 V | 傾き区間の半ばまでは折り返しの丸み (R<sub>s</sub>C<sub>in</sub> = 0.1 ms) が残る |
 | R<sub>f</sub> = 10 kΩ にしたとき | 出力が 3.5 V を超えて頭打ち | +3.5 V・−4.9 V で頭打ち | 合う (頭打ちはモデルに置いた値) |
+
+</details>
 
 ## 出典
 

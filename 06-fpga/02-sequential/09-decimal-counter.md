@@ -27,6 +27,10 @@ device: WEB
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/09-decimal-counter.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -54,7 +58,7 @@ S1 --> O1
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/09-decimal-counter.svg)
+</details>
 
 ## Verilog
 
@@ -282,6 +286,10 @@ sec=101 tens=0111111 ones=0000110
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/09-decimal-counter.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 1 の位が 9 のとき C0 が 1 になり、次の立ち上がりで 10 の位が進む
@@ -304,7 +312,7 @@ buses:
 cursors: [40us, 50us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/09-decimal-counter.svg)
+</details>
 
 図2の時刻は、元のシミュレーションの 60 µs (マイクロ秒) を 0 にずらして書いてある。元の時刻では、`ones` が 9 になるのが 95 µs、10 の位が進むのが 105 µs である。
 

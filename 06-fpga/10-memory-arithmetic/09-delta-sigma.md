@@ -40,6 +40,10 @@ FPGA のピンは 0 か 3.3 V しか出せない。それでも、**1 になる�
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/09-delta-sigma.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -68,7 +72,7 @@ RC --> AD
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/09-delta-sigma.svg)
+</details>
 
 ## Verilog
 
@@ -160,6 +164,10 @@ fo 999.93 Hz amp 1.3916 Vp = 12.87 dBm, mean 1.6437 V
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/09-delta-sigma.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 IO69 の 1 ビットを R1 と C1 で均して AD3 の 1+ へ
@@ -187,7 +195,7 @@ wires:
   - U1.GND -| 1.5,9.5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/09-delta-sigma.svg)
+</details>
 
 - R<sub>1</sub> と C<sub>1</sub> の 1 次の低域通過。AD3 の入力 (1 MΩ ‖ 24 pF、AD3 の仕様) は 10 nF に比べて小さく、ほとんど影響しない
 - `sync` (IO57) は DIO1 へ。図に無いピン: 27 MHz のクロック (52 番) と押しボタン (4 番) はボードの上で FPGA につながっている
@@ -209,6 +217,10 @@ wires:
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。ボードは USB-C の 5 V (または電池の約 4.2 V を `5V` のピンへ) で動く。ブレッドボードの + レールには電池の電圧だけが来る。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/09-delta-sigma-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -253,7 +265,7 @@ wires:
   - LA.DIO0 -- j23 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/09-delta-sigma-1.svg)
+</details>
 
 - Tang Nano 9K は 8-3 と同じ置き方 (`@ b1`)。22・23・24 番ピン (IO57・IO68・IO69) が j22・j23・j24 に出る
 - R<sub>1</sub> は j24 から j28 へ。28 列の下の組が RC の節で、C<sub>1</sub> を i28 から i31 へ挿し、31 列を下の − レールへ落とす
@@ -268,6 +280,10 @@ wires:
 
 20K は `@ b10` で挿し、左の 1〜9 列を電池とダイオードに空ける (8-3 の図3)。ボードが 29 列まで来るので、RC は上の列の右端の 21 番ピン (IO52、29 列) から右へ置いた。
 Logic で読む 2 本は下の列の若い番号の 1・2 番ピン (IO73・IO74) へ移した。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/09-delta-sigma-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -312,7 +328,7 @@ wires:
   - LA.DIO0 -- j10 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/09-delta-sigma-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン |
 | --- | --- | --- |
@@ -367,6 +383,10 @@ IO_LOC "sync" 74;
 
 テストベンチがクロックの番号で出した変わり目を、1 クロック = 1/27 µs で時刻に直して描いた (測った値ではない)。t = 0 はリセットを解いた立ち上がり。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/09-delta-sigma.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 初めは 1 と 0 が交互で正弦が上るにつれ 1 が多くなる
@@ -379,7 +399,7 @@ signals:
 cursors: [0.37us, 30.37us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/09-delta-sigma.svg)
+</details>
 
 | 時刻 | 入力 x (表の値) | 1 の割合 (60 ビット) | x ÷ 256 |
 | --- | --- | --- | --- |
@@ -393,6 +413,10 @@ cursors: [0.37us, 30.37us]
 ## Spectrum に見えるはずの画面
 
 Python の FFT で出た線を、大きい順に 4 本選んで描いた (計算値)。直流 (1.64 V) と、細かな雑音の床は描いていない。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/spectrum/09-delta-sigma.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -410,7 +434,7 @@ signal:
 markers: [1kHz, 3kHz, 5kHz, 8.29kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/spectrum/09-delta-sigma.svg)
+</details>
 
 ## 見るべき値
 

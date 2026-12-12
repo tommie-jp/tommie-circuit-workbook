@@ -20,6 +20,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/15-rtl-dtl.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RTL の NOR (上) と DTL の NAND (下)。入力 A と B は両方に入る
@@ -77,7 +81,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/15-rtl-dtl.svg)
+</details>
 
 - **RTL の NOR**: A と B がそれぞれ Rb1・Rb2 (10 kΩ (キロオーム)) を通して Q1・Q2 のベースに入る。コレクタは共通で、Rc1 (1 kΩ) で 5 V へ。
   どちらかの入力が H (5 V) なら、そのトランジスタがオンして出力を 0.1 V ほどに引き下げる。両方 L のときだけ出力は H。
@@ -93,6 +97,10 @@ style:
 - 図1 の A・B は同じ名前の端子どうしがつながっている (1 組の入力を両方のゲートに入れる)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/15-rtl-dtl.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -139,7 +147,7 @@ wires:
   - AD.2- -- -b27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/15-rtl-dtl.svg)
+</details>
 
 - 電源は AD3 の Supplies の V+ (5 V) を下のレールへ入れ、右端の 30 列で上のレールとつなぐ
 - 入力 A は 10 列、B は 12 列。下のブロックで AD3 の W1・W2 を受け、溝をまたぐ黄と緑の線で上のブロックへも渡す
@@ -169,6 +177,10 @@ wires:
 | カーソル | X1 = 0.25 ms (A = B = 1)、X2 = 1.75 ms (A = B = 0) |
 | Logic | DIO0〜3 を A・B・NOR・NAND。標本化 1 MHz、250 µs/div |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/15-rtl-dtl.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 NOR (CH1、上) と NAND (CH2、下) (計算)
@@ -180,13 +192,17 @@ cursors: [250us, 1.75ms]
 measure: [vmax, vmin, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/15-rtl-dtl.svg)
+</details>
 
 - 図3 は計算で作った理想の波形 (L の 0.1 V は LTspice の値)。トリガの点 (0 ms) で A と B が同時に立ち上がる。
   0〜0.5 ms は A = B = 1、0.5〜1 ms は A = 0・B = 1、1〜1.5 ms は A = 1・B = 0、1.5〜2 ms は A = B = 0
 - CH1 (NOR、上) は 1.5〜2 ms の間だけ 5 V で、デューティ 25 %。CH2 (NAND、下) は 0〜0.5 ms の間だけ 0.1 V で、デューティ 75 %
 - 図3 の時間軸 (1 目盛 0.5 ms) では見えないが、RTL と DTL の出力の立ち上がりは Rc (1 kΩ) と配線・プローブの容量で決まり、
   立ち下がり (トランジスタが引く) より遅い。74HC と比べて遅いのは、この抵抗で引き上げる形のため
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/15-rtl-dtl.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -203,7 +219,7 @@ cursors: [250us, 1.75ms]
 trigger: B rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/15-rtl-dtl.svg)
+</details>
 
 ## 部品
 
@@ -245,6 +261,8 @@ Rc1・Rc2 の電力は出力が L のとき 5 V × 5 mA = 25 mW で、1/4 W の�
 `sim/15-rtl-dtl.cir` で入力の 4 通りを .op で、`sim/15-rtl-dtl-sweep.cir` で A を 0〜5 V に掃いた伝達特性を解いた。
 2SC1815 と 1N4148 は他の題と同じ近似モデル (仮定)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | NOR の出力 (A, B) = (0,0) / (0,1) / (1,0) / (1,1) | H / L / L / L | 5.00 / 0.099 / 0.099 / 0.069 V | 合う |
@@ -255,6 +273,8 @@ Rc1・Rc2 の電力は出力が L のとき 5 V × 5 mA = 25 mW で、1/4 W の�
 | DTL の入力 1 本が流し出す電流 (両方 L) | 0.47 mA | 0.473 mA | 合う |
 | NOR のしきい値 (出力 2.5 V) | 0.76 V | 0.763 V | 合う |
 | NAND のしきい値 (出力 2.5 V) | 1.03 V | 1.034 V | 合う |
+
+</details>
 
 手で積んだ見積り (ダイオードとベース・エミッタ 0.65 V ずつで DTL のしきい値 1.3 V) は、電流の小さい所の順方向電圧が 0.5 V 台に下がる分だけ、
 LTspice より高い。しきい値の近くは電流が小さいので、0.65 V で数えると外れる。

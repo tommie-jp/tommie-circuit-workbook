@@ -34,6 +34,10 @@ Icarus Verilog と Verilator で動かし、答えが割れる所を見る。
 
 図 1 は、テストベンチ `tb_race` が並べた 3 つのシフトレジスタだ。どれも `d → q1 → q2` の 2 段で、書き方だけが違う。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/12-race.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -59,7 +63,7 @@ NB --> OUT : q1, q2
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/12-race.svg)
+</details>
 
 ## Verilog
 
@@ -159,6 +163,10 @@ Verilator 5.042 では、3 つとも 9 回全部が `nb` と同じ (正しい 2 
 ロジックアナライザの画面と同じ形の図 2 に描く。実機で測った波形ではない。15 ns より前は q2 が X なので省いた。
 カーソル X1 (16 ns) は `blk` が潰れた所、X2 (26 ns) は `rev` が潰れた所に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/12-race.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 = のシフトレジスタは Icarus で潰れる (blk 16 ns・rev 26 ns)
@@ -178,7 +186,7 @@ signals:
 cursors: [16ns, 26ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/12-race.svg)
+</details>
 
 ## 見るべき値
 

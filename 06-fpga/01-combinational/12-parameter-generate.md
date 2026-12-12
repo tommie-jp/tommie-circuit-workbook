@@ -33,6 +33,10 @@ device: SIM
 図 1 は、`adder_n` の中身の切り替えを描いたブロック図だ。
 `USE_PLUS` が 0 なら全加算器を N 個並べ、0 でなければ `+` を 1 つ置く。どちらも同じポートで外に見える。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/12-parameter-generate.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -51,7 +55,7 @@ TOP --> P : USE_PLUS が 0 以外
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/12-parameter-generate.svg)
+</details>
 
 - g_ripple の中の `generate for` は、N が 4 なら 4 個、8 なら 8 個の `full_adder` を作る。個々の名前は `g_ripple.g_fa[0].u_fa` のように、階層の名前が付く
 - 桁上げの線 `c[0]` 〜 `c[N]` は、`c[0]` が `cin`、`c[N]` が `cout` に当たる。1-7 の `c1`・`c2`・`c3` を、番号で一般化したものだ
@@ -228,6 +232,10 @@ ff ff 1 ff 1 f 1 1 1
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 a と b は表に書き、図には答え (sum8・sum4) と桁上げを出す。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/12-parameter-generate.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 幅 8 と幅 4 の答え (Verilator の実行結果から作った計算の図)
@@ -256,7 +264,7 @@ buses:
   sum4: t3 t2 t1 t0 hex
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/12-parameter-generate.svg)
+</details>
 
 ## 見るべき値
 

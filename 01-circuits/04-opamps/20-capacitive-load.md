@@ -25,6 +25,10 @@ OP アンプの出力には内部の抵抗 (開ループの出力抵抗、R<sub>
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/20-capacitive-load.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 容量負荷のフォロア 2 つ (U1 は CL を直に、U2 は Riso を挟む)
@@ -66,7 +70,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/20-capacitive-load.svg)
+</details>
 
 - 右上の VP・VN は ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - **U1** は 4-1 のフォロアの出力に C<sub>L1</sub> (470 pF) を直につないだもの。R<sub>O</sub> と C<sub>L1</sub> のローパスが帰還の輪の中に入る
@@ -78,6 +82,10 @@ style:
 - W1 は ±0.1 V (0.2 Vpp) の小さな方形波。大きくするとスルーレート (LM358 で約 0.3 V/µs) で角が丸まり、跳ねの大きさが読めなくなる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/20-capacitive-load.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -119,7 +127,7 @@ notes:
   - text below: 赤レール = +5V、青レール = GND (上下とも)。−5V は V− から PIN 4 へ直に
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/20-capacitive-load.svg)
+</details>
 
 - 上下の青レールはどちらも GND (1 列の黒で渡す)。**−5 V はレールに置かず、AD3 の V− から PIN 4 (17 列) へ直に入れる** (4-16 と同じ)。
   C<sub>L1</sub> と C<sub>L2</sub> を、どちらも最短で GND に落とすため。電流は数 mA
@@ -143,6 +151,10 @@ W1 は 10 kHz・±0.1 V の方形波。CH1 で U1 の出力、CH2 で C<sub>L2</
 | Time | 1 µs/div。トリガの点を左から 1 目盛に置く |
 | Trigger | CH2、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/20-capacitive-load.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CL を直に (CH1) は 43 % 跳ねて揺れ、Riso を挟む (CH2) は跳ねない
@@ -154,7 +166,7 @@ cursors: [0.52us, 2.15us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/20-capacitive-load.svg)
+</details>
 
 図3 は LTspice の波形に合わせた想定図 (CH1 は 2 次のローパス、CH2 は 1 次のローパスで近似した)。CH1 は −0.1 V から +0.1 V へ上がるとき、
 最初の山で約 0.186 V まで行き過ぎ (段の 0.2 V の 43 %)、周期 約 1.6 µs で揺れながら 10 µs ほどかけて収まる。CH2 は行き過ぎずに 0.1 V へ近づく。
@@ -191,6 +203,8 @@ measure: [vmax, vmin]
 オペアンプは 2 極と開ループの出力抵抗を持つモデル (GBW 1.2 MHz、第 2 の極 1.33 MHz、R<sub>O</sub> 800 Ω。**仮定**で、実測ではない)。
 R<sub>O</sub> と第 2 の極は、TI の LM358B のデータシートの図 (利得 1 倍の小信号の行き過ぎと容量の関係) に合うように選んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 行き過ぎ (C<sub>L</sub> 0 pF・160 pF・330 pF) | データシートの図 約 8 %・28 %・40 % | 8.3 %・26.6 %・37.4 % | 合う (モデルをこの図に合わせた) |
@@ -200,6 +214,8 @@ R<sub>O</sub> と第 2 の極は、TI の LM358B のデータシートの図 (�
 | C の行き過ぎ (R<sub>iso</sub> 1 kΩ) | 0 % | 0 %、2 % に収まるまで 1.7 µs | 合う |
 | C の立ち上がり (R<sub>iso</sub> 1 kΩ) | 約 0.9 µs | 0.90 µs | 合う |
 | R<sub>iso</sub> 100 Ω・470 Ω・2.2 kΩ の行き過ぎ | 約 35 %・14 %・0 % | 35.5 %・14.3 %・0 % (2.2 kΩ は立ち上がり 2.2 µs) | 合う |
+
+</details>
 
 ## 出典
 

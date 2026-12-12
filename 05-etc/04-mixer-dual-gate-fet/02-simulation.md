@@ -51,6 +51,10 @@ LO 電力と G2 バイアスへの依存、入出力インピーダンス、出�
 
 ## 変換利得の周波数特性
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-1.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 変換利得の周波数特性 (RF -30 dBm、LO は RF + 455 kHz)
@@ -111,11 +115,15 @@ lines:
     - 1.6M 2.25
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-1.svg)
+</details>
 
 LO は RF + 455 kHz に追従させて掃引した。LO 電力が高いほど利得が上がり、中波の全域で平ら。
 
 ## IF の通過特性と影像応答
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-2.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -160,7 +168,7 @@ notes:
   - peak
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-2.svg)
+</details>
 
 LO を 1.455 MHz に固定し、RF を 1.0 MHz 付近 (希望波) と 1.91 MHz 付近 (影像) で動かした。
 2 つの応答は IF 周波数で見ると**重なる**。この回路は影像を落とさない。通過帯域は
@@ -168,6 +176,10 @@ LO を 1.455 MHz に固定し、RF を 1.0 MHz 付近 (希望波) と 1.91 MHz �
 449.5〜461.1 kHz の間にある。
 
 ## LO 電力と G2 バイアスへの依存
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-3.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -189,9 +201,13 @@ lines:
     - 14 2.71
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-3.svg)
+</details>
 
 LO を上げるほど利得が上がるが、+10 dBm を超えると傾きは緩む。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-4.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -216,7 +232,7 @@ notes:
   - band 4.4 4.5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-4.svg)
+</details>
 
 **G2 の電圧が最も大きく効く。** 1.3〜1.4 V で利得が最大 (+1.2〜+1.4 dB)、**2.5 V 以上では変換がほぼ起きない** (−27 dB)。
 データシートの測定条件の VG2S = 4.5 V (図の右端の帯) は増幅器の条件で、G2 を LO で振るミキサーにはならない。
@@ -258,6 +274,10 @@ RF IN と LO IN は、ポートの 51 Ω (R1・R3) とゲートの高い入力�
 **周波数によらず 51 Ω と 50.7 Ω で平ら**。表は上の要約を見る。
 
 IF OUT の出力インピーダンスは、セラミックフィルタの通過帯域の中だけ意味がある (外は L2 と C5 の低域通過だけが見える)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-5.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -367,7 +387,7 @@ notes:
   - mark 455k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-5.svg)
+</details>
 
 455 kHz で 50.2 − j5.2 Ω、リターンロスは 25.7 dB。リターンロス 10 dB 以上の範囲は 452.5〜458.5 kHz と狭い。
 フィルタの通過帯域の外では 50 Ω にならない。
@@ -391,6 +411,10 @@ RF 1.000 MHz (−30 dBm) + LO 1.455 MHz (+7 dBm) を入れたときのスペク�
 
 ## 入出力特性
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-6.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図6 RF 入力電力と IF 出力電力 (LO +7 dBm)
@@ -411,7 +435,7 @@ lines:
     - 0 -0.2
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-6.svg)
+</details>
 
 小信号では傾き 1 (利得一定)。RF 0 dBm で利得が 1.5 dB 落ちる。代用モデルは平方則の MOSFET なので、
 実機よりも楽観的に出る。
@@ -424,6 +448,10 @@ lines:
 3. **フィルタの終端 (R7 = 2 kΩ を追加)**: R7 が無いと IF OUT は 6.6 − j12.6 Ω (リターンロス 2 dB) で 50 Ω にならなかった。
    1.5 kΩ ではリターンロス 20 dB、3 kΩ では 14 dB で、2 kΩ が最もよかった。代わりに変換利得は約 5 dB 下がる (+6.3 dB → +1.2 dB。信号源 0 Ω、LO +7 dBm)。
    R7 を外すと通過帯域の形も崩れる (下の図 7)
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-7.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -479,7 +507,7 @@ notes:
   - mark 455k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/graph/02-simulation-7.svg)
+</details>
 
 | 項目 | R7 あり (2 kΩ) | R7 なし |
 | --- | --- | --- |

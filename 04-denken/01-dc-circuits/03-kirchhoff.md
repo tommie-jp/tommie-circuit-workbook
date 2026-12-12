@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/03-kirchhoff.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 電源とキルヒホッフの法則
@@ -45,13 +49,17 @@ wires:
   - 5,5 -- 9,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/03-kirchhoff.svg)
+</details>
 
 - 節点 B (A1・A2・A3 が集まる所) に電流則を当てはめる: I1 + I2 = I3
 - E1 と R1 の枝、E2 と R2 の枝、R3 の枝が節点 B で合流する。
   A1・A2・A3 はそれぞれの枝の電流を測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/03-kirchhoff.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ notes:
   - text: "A2 (mA)。18 列と 20 列の間に直列に入れる"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/03-kirchhoff.svg)
+</details>
 
 - 3 列と 5 列の間、13 列と 15 列の間 (下段)、18 列と 20 列の間は、
   それぞれ A1・A3・A2 (テスターの電流レンジ) を直列に入れる隙間
@@ -145,12 +153,16 @@ E2 の閉路 = I2 R2 + I3 R3 = 7.14 mA × 200 Ω + 15.71 mA × 100 Ω
 
 `sim/03-kirchhoff.cir` で図1 を直流で走らせた。計器は理想。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I1 | 8.57 mA | 8.571 mA | 合う |
 | I2 | 7.14 mA | 7.143 mA | 合う |
 | I3 | 15.71 mA | 15.714 mA | 合う |
 | 節点 B | 1.57 V | 1.571 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -29,6 +29,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/12-bldc-generator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 BLDC の 3 つの巻線 (起電力の Y) と AD の 2 ch
@@ -62,7 +66,7 @@ notes:
   - text 10,8.5: W
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/12-bldc-generator.svg)
+</details>
 
 - 破線の箱が BLDC。中の 3 つの巻線は Y に結ばれ、中性点は外に出ていない。E_U・E_V・E_W が回したときの起電力、RU・RV・RW が巻線の抵抗
   (相間 約 10 Ω (オーム) を 1 相 5 Ω と読む、9-6)
@@ -99,6 +103,10 @@ notes:
 3. 速さを変えて何回か回し、Frequency と Amplitude を表にする。Amplitude ÷ Frequency がほぼ一定 (起電力 ∝ 速さ)
 4. Time base を 1 s/div にし、軸の小旗を見ながら**ちょうど 1 回転だけ**ゆっくり回す。CH1 の山の数を数える (7 個)
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/12-bldc-generator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 2 回/s (14 Hz) — v_VW (CH2) は v_UV (CH1) より 120° 遅れる
@@ -110,7 +118,7 @@ math: {expr: -(ch1 + ch2), unit: V, range: 500mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/12-bldc-generator.svg)
+</details>
 
 図は一定の速さで回したときの理想の波。手で回すと速さが揺れるので、周波数と振幅は 1 回ごとに少し違う。
 
@@ -153,6 +161,8 @@ measure: [vmax, freq, phase]
 `sim/12-bldc-generator.cir` で 14 Hz の AC 解析を行った。発電機は相の振幅 0.462 V (= 0.8 V/√3) の起電力 3 つの Y と巻線 5 Ω、
 AD の入力は 1 MΩ の簡単なモデル (仮定)。回転・磁石・極数は SPICE の対象外なので、f = pN/120 は算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice / 算術 | 判定 |
 | --- | --- | --- | --- |
 | 3 つの線間電圧の振幅 | 0.8 V | 0.8000 / 0.8000 / 0.8000 V | 合う |
@@ -160,6 +170,8 @@ AD の入力は 1 MΩ の簡単なモデル (仮定)。回転・磁石・極数�
 | v_WU の位相 (v_UV に対して) | +120° | 150.0° − 30.0° = +120° | 合う |
 | f (1・2・4 回/s) | 7・14・28 Hz | 14 × 60 / 120 = 7、× 2、× 4 | 合う (算術) |
 | 1 回転の山の数 | 7 | p/2 = 14/2 | 合う (算術) |
+
+</details>
 
 ## 出典
 

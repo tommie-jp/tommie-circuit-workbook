@@ -34,6 +34,10 @@ f₀ = 21 MHz、Δ = 0.10、R = 50 Ω (オーム) での計算値: シャント 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/03-lc-bandpass.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 共振器バンドパス (シャント-直列-シャント)
@@ -59,7 +63,7 @@ wires:
   - J2.2 -- 21,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/03-lc-bandpass.svg)
+</details>
 
 - L1・C1 が並列で入口のシャント共振器、L3・C3 が出口のシャント共振器 (どちらも
   21 MHz で並列共振し、そこだけ高いインピーダンスで地に落とさない)
@@ -67,6 +71,10 @@ wires:
   インピーダンスがほぼ 0 になって通す)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/03-lc-bandpass.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -107,7 +115,7 @@ wires:
   - w9 -- w7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/03-lc-bandpass.svg)
+</details>
 
 - L1/C1 と L3/C3 はそれぞれ k 行で 1 本にまとめてから GND バス (l 行) へ落とす
   (2 素子が同じ節点から並列に地へ落ちる)
@@ -122,6 +130,10 @@ wires:
 | 点数 | 301 |
 | 校正 | SOLT |
 | 表示 | S21 の Log Mag (S11 は帯域の中の 2 MHz ほどでしか動かず、1〜60 MHz の掃引では針になるので出さない) |
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/03-lc-bandpass-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -142,9 +154,13 @@ markers:
   - 40M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/03-lc-bandpass-1.svg)
+</details>
 
 通過帯域の中を見るには、掃引を 16〜26 MHz に狭める (帯域幅の約 5 倍)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/03-lc-bandpass-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -169,7 +185,7 @@ notes:
   - band 20.04M 22.3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/03-lc-bandpass-2.svg)
+</details>
 
 - 丸めた値でのピークは**約 21.91 MHz** (ほぼ 0 dB)。−3 dB の帯域は
   約 20.04 MHz〜22.30 MHz (帯域幅 約 2.27 MHz、比帯域 約 11%。計算値)
@@ -197,6 +213,8 @@ E12 の丸めで理論どおりぴったり 1 点には共振しないので、�
 `sim/03-lc-bandpass.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 21.91 MHz | S21 | 0.00 dB | 0.00 dB | 合う |
@@ -205,6 +223,8 @@ E12 の丸めで理論どおりぴったり 1 点には共振しないので、�
 | 図4 | 21.22 MHz | S21 | −0.89 dB | −0.89 dB | 合う |
 | 図4 | 21.91 MHz | S21 | 0.00 dB | 0.00 dB | 合う |
 | 図4 | 22.3 MHz | S21 | −2.95 dB | −2.95 dB | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

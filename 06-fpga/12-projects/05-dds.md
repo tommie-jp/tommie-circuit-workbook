@@ -61,6 +61,10 @@ f<sub>clk</sub> = 27 MHz のとき、`ftw` を 1 増やすと f<sub>out</sub> �
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/05-dds.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -94,13 +98,17 @@ R2R --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/05-dds.svg)
+</details>
 
 - `phase` は 2^32 で折り返す。折り返しが 1 周期で、そのたびに `sync` が 1 回立ち上がる
 - 表を引くのは `phase` の上位 10 ビット (`phase[31:22]`)。下の 22 ビットは周波数の細かさのためだけにある
 - 表の出力はクロックに合わせて取り込む (8-11)。`dac` は `phase` より 1 クロック (37 ns) 遅れる
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/05-dds.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -153,7 +161,7 @@ wires:
   - 23.5,3 -- 23.5,3.25 -- 23.5,3.5 -- 23.5,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/05-dds.svg)
+</details>
 
 - R-2R は、`dac[k]` から 20 kΩ (R<sub>k</sub>) で節に入り、節どうしを 10 kΩ (R<sub>8</sub>〜R<sub>14</sub>) でつなぐ。左端の節は 20 kΩ (R<sub>T</sub>) で GND へ落とす
 - 右端の節の電圧は V<sub>out</sub> = 3.3 V × `dac` ÷ 256 (ピンの H が 3.3 V ちょうどのとき)。`dac` = 255 で 3.287 V、128 で 1.650 V
@@ -198,6 +206,10 @@ DNL (微分非直線性) は、隣どうしのコードの電圧差が 1 LSB (3.
 R-2R は FPGA のピンの 3.3 V で動かす。ブレッドボードの + レールには、電池で動かすときの電池の電圧 (約 4.2 V) だけが来る。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/05-dds-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -257,7 +269,7 @@ wires:
   - AD.2- -- -t28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/05-dds-1.svg)
+</details>
 
 - Tang Nano 9K は溝をまたいで b 行と i 行に挿す (`@ b1`、12-4 と同じ)。1〜24 番が下の列で、j 行の 1 穴から線を取る
 - R-2R は回路図と左右が逆に並ぶ。`dac[7]` (20 番ピン) の R<sub>7</sub> が左の 30 列、`dac[0]` (13 番ピン) の R<sub>0</sub> が右の 51 列。こうすると 8 本の線が入れ子になる。内側の線 (紫) ほど浅く、外側の線 (白) ほど深く基板の下の縁へ回したので、線どうしは交わらない
@@ -273,6 +285,10 @@ wires:
 
 20K は b 行と h 行に挿し、10 列から挿して左の 1〜9 列を電池とダイオードに空ける (8-3 の図3 と同じ)。
 20K のボードの右の端が 29 列まで来るので、R-2R は 9K の図より 3 列右 (33〜57 列) に組む。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/05-dds-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -332,7 +348,7 @@ wires:
   - AD.1+ -- a33 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/05-dds-2.svg)
+</details>
 
 | 信号 | 9K のヘッダ (FPGA のピン) | 20K のヘッダ (FPGA のピン) |
 | --- | --- | --- |
@@ -902,6 +918,10 @@ python3 -c "print(f'{round(440 * 2**32 / 27e6):08X}')"     # 440 Hz の ftw → 
 
 ## Scope に見えるはずの画面
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/scope/05-dds.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 100 kHz の正弦と sync。正弦は R-2R と入力容量で 10 度ほど遅れる
@@ -913,13 +933,17 @@ cursors: [0, 2.8us]
 measure: [vpp, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/scope/05-dds.svg)
+</details>
 
 - CH1 は振幅 1.64 V (`dac` の 127.5 LSB × 12.9 mV) を、`dac` の 1 クロックの遅れ (37 ns) と、R-2R の 10 kΩ と 30 pF の 1 次の低域 (τ (タウ) = 300 ns、見積り) に通した理想の波
 - 100 kHz では振幅が 0.15 dB だけ下がり (Vpp 3.29 V → 3.22 V)、位相が 10.7° (0.30 µs) 遅れる。カーソル X2 の 2.8 µs は、遅れが無ければ 2.5 µs (1/4 周期) にある頂上の位置
 - 1 周期は 27 MHz の 270 クロックで、270 段の階段になっている。1 段は 37 ns で、10 kΩ と 30 pF の τ (300 ns) より短いので、オシロでは段は見えずなめらかな正弦に見える (見積り)。段を見たければ 1 kHz にして縦を 20 mV/div まで拡げる (1 段 12.9 mV)
 
 ## Spectrum に見えるはずの画面
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/spectrum/05-dds.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -938,7 +962,7 @@ signal:
 markers: [999.893kHz, 1.109482MHz, 3.109268MHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/spectrum/05-dds.svg)
+</details>
 
 各線の高さは、シミュレーションの dBc に次の 3 つを足した見積りである。
 

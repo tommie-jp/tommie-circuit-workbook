@@ -31,6 +31,10 @@ device: PICO
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/plantuml/15-seg7-button.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -59,7 +63,7 @@ WR --> PIN_OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/plantuml/15-seg7-button.svg)
+</details>
 
 ## Verilog
 
@@ -126,6 +130,10 @@ verilator --cc --no-timing --no-trace -Wall --prefix Vseg_counter --Mdir v_seg_c
 - `count` を 4 本写すのは、**回路の内部の値をピンに出す**ため (5-5 と同じ)。7 セグの 7 本を Logic で読むより配線が少ない
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/15-seg7-button.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -232,7 +240,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/15-seg7-button.svg)
+</details>
 
 - 同じ名前の端子どうしがつながる (`SEGa` など)。抵抗は R1 が a、R7 が g
 - 抵抗 (330 Ω (オーム)、E24) は 1 セグメントに 1 本。COM1 と COM2 は GND へ
@@ -240,6 +248,10 @@ style:
 - AD3 は DIO0 でボタンの電圧、DIO1〜DIO4 で `count` の 4 ビットを読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/15-seg7-button.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -285,7 +297,7 @@ wires:
   - AD.DIO4 -- a23 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/15-seg7-button.svg)
+</details>
 
 - 7 本は、Pico 2 の**上の列** (GP16・GP17・GP18) は上の端 (a 行)、**下の列** (GP9〜GP12) は下の端 (h 行) から出す
 - 7 セグ DS1 (5161AS) は 180 度回して (`r180`) d↔h の行に挿す。上の列のピンは左から dp・c・COM1・d・e、下の列は左から b・a・COM2・f・g
@@ -386,6 +398,10 @@ AD3 の Logic で、ボタン (DIO0) と `count` の 4 ビット (DIO1〜DIO4) �
 
 図4 は**押し 2 回**。1 回目はきれいに押せた場合、2 回目は 1 度跳ねた場合 (跳ねの幅は例)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/15-seg7-button.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 1 回目の押しは 1 つ進み、跳ねた 2 回目の押しは 2 つ進む (跳ねの形は例。測った波形ではない)
@@ -404,7 +420,7 @@ buses:
 trigger: BTN falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/15-seg7-button.svg)
+</details>
 
 - BTN が L の間が押している間。1 回目は 6 ms 押して、COUNT は 0 → 1
 - 2 回目は 12 ms 目と 14 ms 目の 2 回 L に落ち、COUNT は 1 → 2 → 3 と**2 つ進む**。7 セグは一瞬 2 を経て 3 になる

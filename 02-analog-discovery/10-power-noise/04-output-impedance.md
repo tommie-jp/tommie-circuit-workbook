@@ -21,6 +21,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/04-output-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 7805 の出力に R4 を通して W1 の電流を流し、出力の揺れを測る
@@ -54,7 +58,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/04-output-impedance.svg)
+</details>
 
 - 入力の側 (V<sub>P</sub>・V<sub>M</sub>・R1・C1・7805) は 10-3 と同じ。入力のリップルを足す R3・C3 は外す
 - W1 は C4 (10 µF (マイクロファラド)) で直流を止め、R4 (100 Ω) を通して出力に電流を出し入れする。W1 の振幅 0.5 V で電流は 5 mA (振幅) 以下
@@ -63,6 +67,10 @@ style:
 - 出力には C2 (0.1 µF) と R2 (1 kΩ) がつながったまま。測るのはそれらと 7805 を並べた、出力の端子から見たインピーダンス
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/04-output-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -96,7 +104,7 @@ wires:
   - j25 -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/04-output-impedance.svg)
+</details>
 
 - 10-3 の図2 から R3・C3 を抜く。R2 は f20〜f25 へ移し、OUT (17 列) と 20 列を黄の線でつなぐ
 - R4 (20〜24 列) と C4 (24〜28 列) を足す。W1 は 28 列、1+ は 24 列、1− は 20 列 (出力)、2+ は 17 列、2− は青レール (V−)
@@ -112,6 +120,10 @@ wires:
 
 100 kHz で Network が取り出す 2 つの成分を、時間波形に描くと図3 になる (計算。CH2 は直流 5 V を除いた揺れだけで、Scope で直に見えるものではない)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/04-output-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 100 kHz — CH1 (R4 の両端) 0.5 V に対し CH2 (出力) は 1.04 mV で 76° 進む
@@ -122,11 +134,15 @@ ch2: {wave: sine 100kHz 1.04mV phase 76deg, range: 500uV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/04-output-impedance.svg)
+</details>
 
 CH2 の振幅は 4.99 mA × 0.208 Ω = 1.04 mV。CH2 が CH1 より進むのは、出力がコイルのように見えるからだ (コイルの電圧は電流より 90° 進む。抵抗分があるので 76°)。
 
 見えるはずの Z<sub>out</sub> は図4。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/graph/04-output-impedance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -170,7 +186,7 @@ notes:
   - mark 1M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/graph/04-output-impedance.svg)
+</details>
 
 ## 部品
 
@@ -204,6 +220,8 @@ notes:
 
 `sim/04-output-impedance.cir` で図1 を交流解析した。7805 は 10-3 と同じモデル (仮定)、電解の ESR は 0.3 Ω (仮定)。`.step` で 3 通りに替えた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Z<sub>out</sub> 1 kHz | 19 mΩ | 19.0 mΩ | 合う (モデル) |
@@ -211,6 +229,8 @@ notes:
 | Z<sub>out</sub> の山 (C2) | 871 kHz で 1.21 Ω | 871 kHz で 1.21 Ω | 合う |
 | Z<sub>out</sub> 1 MHz (電解) | 0.24 Ω | 0.240 Ω | 合う |
 | CH1 の振幅 1 kHz (W1 0.5 V) | 0.49 V | 0.494 V (W1 1 V で 0.987 V) | 合う |
+
+</details>
 
 ## 出典
 

@@ -53,6 +53,10 @@ Logic は 1 回の取り込みで 32 768 標本を持つ (5-5)。標本化 10 MH
 
 図1・図2 は 5-5 と同じ。DIP スイッチは起動時に動かし方を選ぶ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/10-clock-jitter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -116,12 +120,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/10-clock-jitter.svg)
+</details>
 
 - AD3 は GP16 (CLK) を DIO0 で読む。ほかの DIO はつながったままでよい
 - DIP スイッチは起動時に 1 度だけ読む。替えたら USB をつなぎ直す (または RUN を一瞬 GND につなぐ)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/10-clock-jitter.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -171,7 +179,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/10-clock-jitter.svg)
+</details>
 
 - AD3 は DIO0 (CLK、白) を読む
 - DIP スイッチは下の列の左から 4・3・2・1。**右端が SW1**
@@ -342,6 +350,10 @@ python3 jitter.py timer_01.csv timer_02.csv 0               # タイマ割り込
 
 図3 は、タイマ割り込みの半周期 20 µs で動く CLK (設計値)。**ばらつきは測っていないので描いていない。**
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/10-clock-jitter.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 タイマ割り込みの半周期 20 µs の CLK は 25 kHz (周期 40 µs)
@@ -355,7 +367,7 @@ cursors: [10us, 50us]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/10-clock-jitter.svg)
+</details>
 
 - カーソルは H の真ん中で、間隔 40 µs が CLK の 1 周期
 - 実機では、トリガから離れた周期ほど立ち上がりの位置が揺れて見える。揺れの幅が、ここで測るジッタ

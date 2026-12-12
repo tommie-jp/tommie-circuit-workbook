@@ -57,6 +57,10 @@ endmodule
 
 図 1 は、見張りの位置だ。テストベンチが `clk`・`rst_n`・`en` を与え、`q` を 2 つの決まりで見張る。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/08-assert.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -80,7 +84,7 @@ DUT --> A2 : q
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/08-assert.svg)
+</details>
 
 ## テストベンチ
 
@@ -232,6 +236,10 @@ Icarus を使うなら、即時アサーションまでにする。並行アサ�
 VCD の変化の時刻から作った図で、実機で測った波形ではない。
 カーソル X1 (110 ns) は 9 のとき、X2 (120 ns) は **見張りが鳴った谷** で、`q` は 10 だった。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/08-assert.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 9 の次が 10 になる (間違い 1)。120 ns の谷で assert が鳴る
@@ -248,7 +256,7 @@ buses:
 cursors: [110ns, 120ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/08-assert.svg)
+</details>
 
 ## 見るべき値
 

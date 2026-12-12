@@ -6,7 +6,7 @@ title: Relay driver — transistor and flyback diode
 tier: 50
 source: 自作
 board: BB
-ja: 0140fc3761ad35821eb31fc156b488f59b2d9007
+ja: eab3591c4f36a194bac080231d723637fc41d1ca
 ---
 
 # 7-1 Relay driver — transistor and flyback diode
@@ -19,6 +19,10 @@ with the coil protects the transistor from the back EMF (seen in 6-2) at the mom
 In 6-2 the back EMF lit an LED; here a diode absorbs it and cancels it.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/circuit/01-relay-driver.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -55,7 +59,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/circuit/01-relay-driver.svg)
+</details>
 
 - When IN (a GPIO, for example) goes High (5 V here), base current flows through R1 (1 kΩ).
   Q1 saturates (fully ON, as in 2-1), current flows in the coil (A1–A2 of K1), and the relay pulls its contact
@@ -69,6 +73,10 @@ style:
   100 V AC appliance, and so on). This book does not connect 100 V AC
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/breadboard/01-relay-driver.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -111,7 +119,7 @@ notes:
   - text: Orange wire = IN. W1 at 5 V pulls the relay, LED lights
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/breadboard/01-relay-driver.svg)
+</details>
 
 - Place the relay with the left edge of its body at column 10, straddling the center gap. The pins are numbered as seen
   from above with the relay's notch on the left (pin 1, `A1`, is at the lower left, f10)
@@ -149,6 +157,10 @@ shows at the transitions of the waveform, so set W1 to 1 Hz (slow enough to foll
 switching too fast shortens the life of the contacts) and overlay CH1 (IN) and CH2 (collector) at the same
 1 V/div. In WaveForms, set W1 to Simple, Square, Frequency 1 Hz, Amplitude 2.5 V, Offset 2.5 V. Set the Scope time base to 200 ms/div.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/scope/01-relay-driver.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 IN (CH1) vs. collector (CH2), inverted
@@ -159,7 +171,7 @@ ch2: {wave: square 1Hz 2.35V offset 2.65V phase 180deg, range: 1V/div, position:
 measure: [vmax, vmin, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/scope/01-relay-driver.svg)
+</details>
 
 Fig. 3 shows the ideal shape. CH2 moves opposite to CH1, between 5 V (Q1 off, so the coil end sits at 5 V) and 0.3 V
 (saturated; the SPICE value below). In a real circuit, at the moment Q1 turns off, the back EMF of the coil turns D1

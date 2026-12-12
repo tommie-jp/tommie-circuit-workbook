@@ -17,6 +17,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/05-ferrite-bead.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具にフェライトビーズを挿す
@@ -35,11 +39,15 @@ notes:
   - text 4,2.7 center: フェライトビーズ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/05-ferrite-bead.svg)
+</details>
 
 フェライトビーズは塗りつぶした箱の記号で描く。
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/05-ferrite-bead.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -62,7 +70,7 @@ notes:
   - text v10: J2 に SMA の短絡プラグ
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/05-ferrite-bead.svg)
+</details>
 
 - ビーズは**リード付き (アキシャル) のフェライトビーズ**を使う。面実装 (SMD) の
   ビーズはユニバーサル基板の穴に挿せない。ピンは 4 穴分 (i6〜i9) に曲げて挿す
@@ -95,6 +103,10 @@ L・R・C の並列をつないだ形。
 
 見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/05-ferrite-bead-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -112,9 +124,13 @@ markers:
   - 457M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/05-ferrite-bead-1.svg)
+</details>
 
 R が X を抜く 59 MHz と、R の山の 164 MHz を広げて見る。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/05-ferrite-bead-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -133,7 +149,7 @@ markers:
   - 164M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/05-ferrite-bead-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -168,6 +184,8 @@ markers:
 `sim/05-ferrite-bead.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 59 MHz | R / X | 100.0 Ω / 99.8 Ω | 100.0 Ω / 99.8 Ω | 合う |
@@ -176,6 +194,8 @@ markers:
 | 図4 | 59 MHz | R / X | 100.0 Ω / 99.8 Ω | 100.0 Ω / 99.8 Ω | 合う |
 | 図4 | 100 MHz | R / X | 169.2 Ω / 72.0 Ω | 169.2 Ω / 72.0 Ω | 合う |
 | 図4 | 164 MHz | R / X | 199.9 Ω / 0.2 Ω | 199.9 Ω / 0.157 Ω | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

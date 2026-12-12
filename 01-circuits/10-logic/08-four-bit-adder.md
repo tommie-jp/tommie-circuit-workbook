@@ -15,6 +15,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/08-four-bit-adder.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 74HC283で4bit同士を足す
@@ -107,7 +111,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/08-four-bit-adder.svg)
+</details>
 
 - A1〜A4 (PIN 5・3・14・12) と B1〜B4 (PIN 6・2・15・11) がそれぞれ 4 bit の
   A・B (1 が最下位の桁)。スイッチを開けると 0、閉じると 1
@@ -122,6 +126,10 @@ style:
   桁上げを先に計算する回路 (桁上げ先見) で速く、外に桁上げの配線も要らない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/08-four-bit-adder.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -168,7 +176,7 @@ wires:
   - AD.DIO8 -- a41 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/08-four-bit-adder.svg)
+</details>
 
 - **この図は回路図の 8 本のスイッチと 5 組の LED を、AD3 の DIO に置き換えた形**。スイッチ 8 本・プルダウン 8 本・LED 5 組をブレッドボードに並べると線が込み入って追えなくなる。
   AD3 の Patterns (入力) と Logic (出力) なら、同じ入力を決まった順に正確に送れ、結果を時間軸で読める。スイッチと LED で組みたいときは、図1 のとおりにピンを結べばよい
@@ -199,6 +207,10 @@ wires:
 | Logic | DIO0〜12 を表示。A (DIO0〜3)・B (DIO4〜7)・Σ (DIO8〜11) を 10 進のバスにまとめる。標本化 1 kHz、時間 150 ms/div (全体で 1.5 秒) |
 | カーソル | X1 = 0.25 秒 (5 + 3)、X2 = 1.25 秒 (9 + 9) |
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/08-four-bit-adder.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 5+3、9+1、9+9 を順に足す — Σ は 8、10、2 で、9+9 のときだけ C4 が 1 (計算)
@@ -219,7 +231,7 @@ cursors: [0.25s, 1.25s]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/08-four-bit-adder.svg)
+</details>
 
 - 図3 は計算で作った理想の形で、実測ではない。C0 は GND に固定なので 3 回分 (下の「見るべき値」の表の 1〜3 行目)。4 行目 (C0 = 1) は、C0 を GND から外して 電源 (+) へつなぎ替えて試す
 - X1 (0.25 秒) で A = 5、B = 3、Σ = 8、C4 = 0。X2 (1.25 秒) で A = 9、B = 9、Σ = 2、C4 = 1。18 − 16 = 2 が Σ に残り、16 が C4 に出る
@@ -244,12 +256,16 @@ trigger: CLK rising at 0s
 
 74HC283 の内部は SPICE の対象外で、加算 S = (A + B + C0) mod 16・C4 = (A + B + C0) ≥ 16 の算術を `sim/08-four-bit-adder.cir` の .meas で計算して確かめた。
 
+<details><summary>結果の表</summary>
+
 | A | B | C0 | 和 (本文) | 和 (算術) | Σ (本文) | Σ (算術) | C4 (本文 / 算術) | 判定 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5 | 3 | 0 | 8 | 8 | 1000 | 1000 | 0 / 0 | 合う |
 | 9 | 1 | 0 | 10 | 10 | 1010 | 1010 | 0 / 0 | 合う |
 | 9 | 9 | 0 | 18 | 18 | 0010 | 0010 (2) | 1 / 1 | 合う |
 | 7 | 1 | 1 | 9 | 9 | 1001 | 1001 | 0 / 0 | 合う |
+
+</details>
 
 ## 出典
 

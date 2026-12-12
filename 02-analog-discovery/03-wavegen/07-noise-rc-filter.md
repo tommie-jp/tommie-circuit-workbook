@@ -16,6 +16,10 @@ Wavegen の Function には **Noise** (乱数のような波形) もある。3-2
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/07-noise-rc-filter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパス (ノイズを通す)
@@ -32,13 +36,17 @@ wires:
   - 7,1 -- 9,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/07-noise-rc-filter.svg)
+</details>
 
 V1 の記号は正弦だが、実際は Wavegen の Function を **Noise** にして使う (3-1 と
 同じ考え方)。R1 (1 kΩ (キロオーム))・C1 で 3-2 と同じ RC ローパス。CH1 が入力 (ノイズその
 もの)、CH2 が出力 (フィルタを通ったあと)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/07-noise-rc-filter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -63,7 +71,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/07-noise-rc-filter.svg)
+</details>
 
 3-2 と同じ配線 (R1 1 kΩ、C1 100 nF)。この後の測定で C1 を 1 µF (マイクロファラド) に差し替える。
 
@@ -79,6 +87,10 @@ wires:
 フィルタ 1 (C1 = 100 nF) では 1/√2 倍、フィルタ 2 (C1 = 1 µF) では約 1/10 倍になることを、時間波形で見せる。
 CH1 は入力、CH2 はフィルタ 1 の出力、CH3 はフィルタ 2 の出力で、3 本とも 500 mV/div にそろえた。Vpp は CH1 が 2.00 V、CH2 が 1.41 V (2.00 × 0.707)、CH3 が 199 mV (2.00 × 0.0996) で、計算値と一致する。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/07-noise-rc-filter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1.59 kHz の成分は 0.71 倍 (100 nF)、約 0.1 倍 (1 µF) に減る
@@ -90,7 +102,7 @@ ch3: {wave: ch1 | rc 1ms, range: 500mV/div}
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/07-noise-rc-filter.svg)
+</details>
 
 ## 見るべき値
 
@@ -108,6 +120,10 @@ measure: [vpp]
 
 2 つのフィルタの利得を同じ図 (図4) に描くと、f<sub>c</sub> が 10 倍違う分だけ、雑音を通す帯域が狭くなるのが分かる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/graph/07-noise-rc-filter.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 C1 を 1 µF にすると遮断周波数が 1/10 になり、雑音を通す帯域も 1/10
@@ -122,7 +138,7 @@ notes:
   - mark 1.59k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/graph/07-noise-rc-filter.svg)
+</details>
 
 分かること:
 
@@ -142,6 +158,8 @@ notes:
 
 `sim/07-noise-rc-filter.cir` で、1 V/√Hz の理想の白色雑音源を R1 1 kΩ + C1 (100 nF / 1 µF) に通し、出力の雑音電力 ∫|H|² df を読んだ (交流解析)。Wavegen の Noise の中身 (分布・帯域) は非公開なので、白色と仮定したモデルで、**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | フィルタ 1 (100 nF) の f<sub>c</sub> | 1.59 kHz | 1591.5 Hz | 合う |
@@ -150,6 +168,8 @@ notes:
 | フィルタ 2 の ENBW | 250 Hz | 249 Hz | 合う |
 | RMS の比 (フィルタ 1 ÷ 2) | 3.16 倍 (10.0 dB) | √(2499 / 249) = 3.17 倍 | 合う |
 | 1.59 kHz の成分の減衰 | 0.71 倍 (100 nF)、約 0.1 倍 (1 µF) | −3.01 dB、−20.03 dB (= 0.0996 倍) | 合う |
+
+</details>
 
 ## 出典
 

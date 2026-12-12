@@ -18,6 +18,10 @@ Scope ではエンベロープ (包絡線) の山と谷から m を求め、Spec
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/13-am-depth-sidebands.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -30,7 +34,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/13-am-depth-sidebands.svg)
+</details>
 
 実体配線図は 3-3 の図2 と同じ (W1 と 1+ をブレッドボードの同じ列に挿し、GND と 1− を − レールへ)。前の題の配線をそのまま使い、測り方だけを足す題なので再掲しない。
 
@@ -48,6 +52,10 @@ Depth が 100 % を超える設定 (過変調) が選べるかは**未確認**�
 図2 は Depth 100 % の画面。エンベロープの谷が 0 V まで落ちる。
 カーソルを変調の山 (252.5 µs) と谷 (752.5 µs) の搬送波の頭 (100 kHz の 1/4 周期 2.5 µs だけ後ろ) に置くと、エンベロープの大きさ A<sub>max</sub>・A<sub>min</sub> が読める (図2 の X1 が 1.99 V なのは、画面の点の間隔で搬送波の頭を少し外すため。2.00 V と読んでよい)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/13-am-depth-sidebands.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 Depth 100 % — エンベロープは 2 V と 0 V の間を振れる
@@ -58,9 +66,13 @@ cursors: [252.5us, 752.5us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/13-am-depth-sidebands.svg)
+</details>
 
 図3 は Depth 25 % のスペクトル。側波帯は搬送波の 18 dB 下に ±1 kHz で 1 本ずつ立つ。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/spectrum/13-am-depth-sidebands.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -78,7 +90,7 @@ signal:
 markers: [100kHz, 99kHz, 101kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/spectrum/13-am-depth-sidebands.svg)
+</details>
 
 ## 見るべき値
 

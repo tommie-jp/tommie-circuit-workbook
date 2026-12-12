@@ -32,6 +32,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/05-torque-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 モータ M1 で発電機 M2 を回し、RL で負荷を掛ける
@@ -60,7 +64,7 @@ notes:
   - text 14,8 small: (1 W。100・47・22 Ω に替える)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/05-torque-current.svg)
+</details>
 
 - B1 は単 3 電池 3 本 (4.5 V)。M1 (駆動) の電流 I1 は最大 0.2 A ほどになり、モータの突入と逆起電力から AD3 を守るため、AD の Supplies は使わない
 - Rs (1 Ω) は I1 を読むシャント。**M1 の GND 側に置く**ので、CH1 は GND 基準で Rs の電圧 (= I1 × 1 Ω) を読める
@@ -69,6 +73,10 @@ notes:
 - RL は電力が 0.5 W まで上がるので **1 W の抵抗** (酸化金属皮膜) を使う (22 Ω で 0.50 W)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/05-torque-current.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -117,7 +125,7 @@ wires:
   - AD.2- -- -b16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/05-torque-current.svg)
+</details>
 
 - M1 の + は赤レール、− は 10 列。Rs (1 Ω) が 10 列から 14 列、14 列は青レール (GND) へ
 - M2 の + は 20 列、− は青レール。RL が 20 列から 24 列、24 列は青レールへ。RL は差し替える
@@ -168,6 +176,10 @@ T は発電機に掛かるブレーキのトルク (= Kt × I2)。
   (Ra が小さいほど下がり方が小さい)
 - 実物では継手の損失と、2 台の摩擦の違いで、I1 − I0 が I2 より少し大きく出る
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/graph/05-torque-current.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 負荷のトルクに比例して電流が増え、回転数は少し下がる
@@ -182,7 +194,7 @@ notes:
   - mark 0.52
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/graph/05-torque-current.svg)
+</details>
 
 ## LTspice での確かめ
 
@@ -190,12 +202,16 @@ notes:
 トルクのつり合い I1 − I0 − I2 = 0 (I0 = 30 mA) になるまで回転数を緩和させて解いた (4.5 V、Rs = 1 Ω)。
 モータのモデルは仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | RL | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 開放 | I1 / N / CH2 | 30.0 mA / 6540 rpm / 4.38 V | 30.0 mA / 6537 rpm / 4.380 V | 合う |
 | 100 Ω | I1 / I2 / N / CH2 | 70.9 mA / 40.9 mA / 6290 rpm / 4.09 V | 70.9 mA / 40.9 mA / 6293 rpm / 4.093 V | 合う |
 | 47 Ω | I1 / I2 / N / CH2 | 111 mA / 81.1 mA / 6050 rpm / 3.81 V | 111 mA / 81.1 mA / 6053 rpm / 3.812 V | 合う |
 | 22 Ω | I1 / I2 / N / CH2 | 181 mA / 151 mA / 5640 rpm / 3.32 V | 181 mA / 151 mA / 5636 rpm / 3.323 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -25,6 +25,10 @@ device: PICO
 
 図1 は 1-6 の図2 と同じ全加算器。線の名前をこの題の表に合わせた。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/22-gate-netlist.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 結線の表の 5 行 (ゲートの名前と、出力の線の名前 X1・S・G1・G2・COUT)
@@ -71,7 +75,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/22-gate-netlist.svg)
+</details>
 
 ## 結線の表
 
@@ -286,6 +290,10 @@ A B CIN | S COUT | t
 
 図2 は上の 111 → 011 の字を波形にした物 (1 時刻を 1 µs と置いた)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/22-gate-netlist.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 A だけを 1 から 0 にすると、COUT が 1 時刻だけ 0 に落ちる (1 µs を 1 時刻と置いた)
@@ -305,7 +313,7 @@ cursors: [2.5us, 3.5us]
 trigger: A falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/22-gate-netlist.svg)
+</details>
 
 - A が落ちると、G1 は 1 時刻後に 0 になるが、G2 が 1 になるのは X1 を通るのでもう 1 時刻後。その 1 時刻の間、OR の入力が両方 0 になり COUT が落ちる
 - このひげを**静的ハザード**と呼ぶ。Verilator の 1 クロックの計算では、COUT は 1 のままで見えない。実物のゲートでは遅れは ns (ナノ秒) で、ひげの幅もゲートの遅れの差で決まる

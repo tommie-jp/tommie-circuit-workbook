@@ -51,6 +51,10 @@ S21 の Smith は通過の係数を描いたもので読み方が違うので、
 
 フィルタの例は 2-2 と同じ 3 次 LC ローパス (68 pF・180 nH・68 pF)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/08-four-traces.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 と CH1 の間に 3 次 LC ローパス
@@ -71,9 +75,13 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/08-four-traces.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/perfboard/08-four-traces.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -104,7 +112,7 @@ wires:
   - b9 -- GND black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/perfboard/08-four-traces.svg)
+</details>
 
 J1 に CH0、J2 に CH1 のケーブルをつなぐ。C1・C2 (68 pF) は中心導体から GND へ立てる。L1 (180 nH) は C1 と C2 の間に横にはさむ。
 ユニバーサル基板に流れる電流は、NanoVNA の出力が 0 dBm 以下なので数 mA 以下で、ユニバーサル基板の範囲 (1 穴 200 mA) に収まる。
@@ -123,6 +131,10 @@ J1 に CH0、J2 に CH1 のケーブルをつなぐ。C1・C2 (68 pF) は中心�
 **フィルタ (2 ポート) は既定の 4 本がそのまま役に立つ。** 通過 (S21 LOGMAG)、
 反射 (S11 LOGMAG)、整合 (S11 SMITH)、位相 (S21 PHASE) が 1 画面に揃う。
 この図は 4 本の割り当てそのものを見せるため、4 本を 1 枚に描いた。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/08-four-traces-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -146,7 +158,7 @@ notes:
   - text 72M -40dB: 印 2 (69 MHz) で S21 も S11 も約 −3 dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/08-four-traces-1.svg)
+</details>
 
 - 同じ単位のトレース (1 本目の S11 LOGMAG と 2 本目の S21 LOGMAG) は 1 つの枠に重なる。
   実機は 4 本を 1 つの格子に重ねて描き、目盛はトレースごとに SCALE で決める
@@ -155,6 +167,10 @@ notes:
 **アンテナ (1 ポート) では S21 のトレースは意味が無い** (CH1 に何もつながない)。
 2 本を S11 の SWR と X に割り当て、残りの 2 本は消す。アンテナは 2-1 と同じ直列共振の
 等価回路 (R 35 Ω (オーム)・L 220 nH・C 6.2 pF、先を短絡)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/08-four-traces-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -175,7 +191,7 @@ notes:
   - text 124M 6: SWR の谷と X = 0 が同じ周波数
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/08-four-traces-2.svg)
+</details>
 
 - SWR の谷 (1.43) と X の 0 の交わり (−0.8 Ω) が同じ 136 MHz に来る。**共振の周波数は X、
   整合の良さは SWR** で読む (7-1)
@@ -210,12 +226,16 @@ notes:
 
 `sim/08-four-traces.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 30 MHz | S11 / S21 / Smith / S21 位相 | −15.91 dB / −0.11 dB / 37.7 Ω − j6.9 Ω / −56.10° | −15.91 dB / −0.11 dB / 37.72 Ω − j6.92 Ω / −56.1° | 合う |
 | 図3 | 69 MHz | 同 | −3.00 dB / −3.02 dB / 26.5 Ω − j69.0 Ω / −156.75° | −3.00 dB / −3.02 dB / 26.49 Ω − j69.02 Ω / −156.7° | 合う |
 | 図3 | 150 MHz | 同 | −0.02 dB / −24.05 dB / 0.1 Ω − j17.3 Ω / 128.26° | −0.02 dB / −24.05 dB / 0.06 Ω − j17.34 Ω / 128.3° | 合う |
 | 図4 | 136 MHz | SWR / X | 1.43 / −0.8 Ω | 1.43 / −0.76 Ω | 合う |
+
+</details>
 
 ## 出典
 

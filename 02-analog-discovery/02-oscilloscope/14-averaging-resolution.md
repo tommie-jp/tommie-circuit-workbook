@@ -18,6 +18,10 @@ AD3 の Scope の ADC は 14 bit。公式仕様では「平均化を使うと 16
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/14-averaging-resolution.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LED の電流を 1 Ω で測る (2-4 と同じ)
@@ -33,12 +37,16 @@ wires:
   - 1,4 -- 5,4 -- 7,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/14-averaging-resolution.svg)
+</details>
 
 2-4 とまったく同じ回路。V+（5 V）→ R1（330 Ω (オーム)）→ LED → Rs（1 Ω）→ GND。V+ は AD3 の Supplies で、流れる電流は約 9 mA とUSB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA)に収まる。CH1 は
 Rs の両端（≈ 9.1 mV、mV の値がそのまま mA の値）。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/14-averaging-resolution.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -61,7 +69,7 @@ wires:
   - AD.GND -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/14-averaging-resolution.svg)
+</details>
 
 ## 計器の設定
 

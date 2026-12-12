@@ -65,6 +65,10 @@ NanoVNA は CW で 5・10・15・20・25・28.4・30・35・40・45・50・60・
 P0 = −20 dBm と置いたときの**見えるはずの画面** (計算値。図は基本波の線だけを描いた)。
 P0 は発生器の機種と周波数で変わる (0-3) ので、自分のスルーの読みに置き換える。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/08-scalar-filter.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 1 点ずつ出した線の頭が 6-1 の通過特性をなぞる (MAX HOLD)
@@ -93,7 +97,7 @@ hold:
 markers: [20M, 28.4M, 40M, 80M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/08-scalar-filter.svg)
+</details>
 
 - ノイズフロアは RBW 100 kHz・減衰 10 dB で約 −86.8 dBm (−102 dBm @ 30 kHz からの換算、11-2)。
   90 MHz の線 (−88.1 dBm) はフロアよりわずかに頭を出すだけで、値は読めない。80 MHz のマーカーが −79.92 dBm と信号より 1 dB 高いのは、
@@ -127,6 +131,8 @@ markers: [20M, 28.4M, 40M, 80M]
 `sim/08-scalar-filter.cir` で、6-1 と同じ理想のモデル (50 Ω の電源と 50 Ω の終端) の |S21| を
 15 点で読み、P0 = −20 dBm を足して tinySA の読みにした。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 (S21) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 20 MHz | −0.06 dB | −0.06 dB | 合う (6-1 の図3 と同じ) |
@@ -134,6 +140,8 @@ markers: [20M, 28.4M, 40M, 80M]
 | 40 MHz | −19.55 dB | −19.55 dB | 合う |
 | 80 MHz | −60.93 dB | −60.93 dB | 合う |
 | 90 MHz | −68.05 dB | −68.05 dB | 合う |
+
+</details>
 
 図1 の残りの 10 点 (5〜15・25・30・35・45・50・60・70 MHz) も同じ計算の値をそのまま書いた。
 ノイズフロア (−86.8 dBm)・ダイナミックレンジ (約 67 dB)・80 MHz の読み (−80.93 dBm と −86.77 dBm の電力の和で −79.92 dBm) は算術。発生器の P0 は仮定で、実測ではない。

@@ -31,6 +31,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/07-autotransformer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 単巻変圧器の回路 (分路巻線 40 回・直列巻線 20 回)
@@ -67,7 +71,7 @@ notes:
   - text 4.7,4.5 right small: 分路巻線 40 回
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/07-autotransformer.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。500 kHz、振幅 1 V。Rs1 (10 Ω) は 1 次電流 I1 を読むシャント
 - T1 は 1 つのリングに巻いた 2 つの巻線。A1–A2 が分路巻線 (40 回)、B1–B2 が直列巻線 (20 回)。
@@ -90,6 +94,10 @@ notes:
 向きを取り違えて差動につなぐと、出力は V1 × (40 − 20) / 40 = 0.5 倍に下がる (1 回目の CH2 で分かる)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/07-autotransformer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -116,7 +124,7 @@ wires:
   - j27 -- -b27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/07-autotransformer.svg)
+</details>
 
 - T1 のリングは溝の上に置き、4 本のリードを下のブロックに挿す。A1 = f6、B1 = f8、A2 = f20、B2 = f22
 - 6 列と 8 列を緑の線でつなぐ (タップ)。Rs1 (2〜6 列) の先がタップ、W1 は 2 列
@@ -133,6 +141,10 @@ wires:
 | Scope (2 回目) | CH1 = Rs1 の両端 (差動、I1 = 読み ÷ 10 Ω)、CH2 = Rc の電圧 (I_A = 読み ÷ 10 Ω) |
 | Measure | Amplitude と CH1 に対する CH2 の Phase。2 回目は Average を 16 回 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/07-autotransformer-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 — V2 (CH2) は V1 (CH1) の 1.49 倍、位相はそろう
@@ -143,7 +155,11 @@ ch2: {wave: sine 500kHz 1.423V, range: 500mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/07-autotransformer-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/07-autotransformer-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -155,7 +171,7 @@ ch2: {wave: sine 500kHz 16.1mV phase -12.7deg, range: 20mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/07-autotransformer-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -199,12 +215,16 @@ LTspice の計算値 (A<sub>L</sub> の目安と結合係数 0.999 の仮定)。
 `sim/07-autotransformer.cir` で 500 kHz の AC 解析。L_A = 560 µH・L_B = 140 µH (A<sub>L</sub> 350 nH/回² の目安)、結合 k = 0.999、
 巻線抵抗 0.3 Ω・0.15 Ω、鉄損なし。どれも仮定で、実物のリングの測定値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V1 / V2 | 0.955 V / 1.423 V | 0.9546 V / 1.4231 V | 合う |
 | I1 / I2 / I_A | 4.57 / 3.03 / 1.61 mA | 4.575 / 3.028 / 1.607 mA | 合う |
 | I1 と I_A の位相 (W1 に対して) | 6.4° 遅れ・19.1° 遅れ (差 12.7°) | 6.39°・19.09° | 合う |
 | 自己容量 / 線路容量 | 0.33 | 0.329 (算術) | 合う |
+
+</details>
 
 ## 出典
 

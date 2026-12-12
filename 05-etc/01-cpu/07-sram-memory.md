@@ -35,6 +35,10 @@ board: BB
 
 回路図は 4 枚に分ける。同じ名前の端子 (A0〜A3・ENT・LDn・P0〜P2・DQ1・DQ6・DQ7・SD0〜SD7・OEn・WEn・Yn・CLR) は、図をまたいで同じ線だ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/07-sram-memory-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 SRAM (AS6C62256) とデータ線
@@ -131,7 +135,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/07-sram-memory-1.svg)
+</details>
 
 - **図1 は SRAM 本体**。U3 (AS6C62256) は 28 ピン。左が番地 (PIN 10〜7 が A0〜A3)、右がデータ (DQ0〜DQ7)、
   下が VSS (PIN 14)・CE (PIN 20)・OE (PIN 22)・WE (PIN 27)、上が VCC (PIN 28)。番地の A4〜A14 は GND に、CE も GND に固定した
@@ -140,6 +144,10 @@ style:
   しきい値 (3.15 V 以上) に届かないことがある。プルアップが出力を 5 V まで持ち上げる。SRAM の出力の L は 2 mA で 0.4 V 以下で、
   プルアップの 0.5 mA には十分だ
 - OEn は SRAM の OE (PIN 22)、WEn は WE (PIN 27) につなぐ端子。動作で決まる (図4)
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/07-sram-memory-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -192,12 +200,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/07-sram-memory-2.svg)
+</details>
 
 - **図2 は書き込みのバス**。U4 (74HC245、8 ビットのバストランシーバ) の A1〜A8 (PIN 2〜9) が、スイッチの SD0〜SD7 (図3)、
   B1〜B8 (PIN 18〜11) が DQ0〜DQ7 につながる。DIR (PIN 1) は +5 V で、A から B へ向かう向きに固定した。
   OE (PIN 19) は Yn。**Yn が L のときだけ**、スイッチの値が DQ に出る。H のときは出力が浮き (ハイインピーダンス)、SRAM の出力と
   ぶつからない
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/07-sram-memory-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -278,12 +290,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/07-sram-memory-3.svg)
+</details>
 
 - **図3 は語を作るスイッチ**。SW1 (4 連) の 1〜4 番が SD0〜SD3、SW2 (4 連) の 1〜4 番が SD4〜SD7。
   SD0 = ENT、SD1 = CLR、SD2 = LDn、SD3 = P0、SD4 = P1、SD5 = P2 で、SD6・SD7 は使わない (DQ6・DQ7、書いても読んでも何も起きない)。
   **ON (閉) が 0、OFF (開) が 1**。全部 OFF が `FF` で、[1-6](06-dip-switch-memory.md) の DIP スイッチのメモリと同じ並びだ (SW1 の 3 番と SW2 の 2 番を ON にすると `B3`)。
   SD0〜SD7 は 10 kΩ で H に引いてあり、U4 の入力を浮かせない
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/07-sram-memory-4.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -334,7 +350,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/07-sram-memory-4.svg)
+</details>
 
 - **図4 は動作の切り替えと CLR**。S3 は SPDT のスライドスイッチで、共通のピンが GND。RUN の側は OEn (SRAM の OE) を L にし、
   PROG の側は Yn (U4 の OE) を L にする。**どちらの側にも倒していない間 (切り替えの途中) は、OEn も Yn も R27・R28 で H になり、
@@ -358,6 +374,10 @@ AS6C62256-55PCN は **600 mil (幅 0.6 インチ) の DIP** で、図5 はフェ
 
 基板 2 は、基板 1 から A0〜A3 (下の箱)・ENT・LDn (下の箱)・P0〜P2 (上の箱)・CLR と電源 (右上の箱) を受ける。
 基板 3 へは、DQ0〜DQ7・SD0〜SD7・Yn・CLR・電源を渡す。箱のピンの名前が同じもの (基板 2 の「基板 3 へ」の箱と、基板 3 の「基板 2 から」の箱) を 1 本ずつつなぐ。図5 は、この 2 枚を 1 つの図に縦に並べた。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/07-sram-memory.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -521,7 +541,7 @@ sheets:
       - BB.SD7 -- j16 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/07-sram-memory.svg)
+</details>
 
 - **U3 (AS6C62256) は 15〜28 列** (`@ d15`)、切り欠きが左。上の行 (d 行) に 28 番 (VCC、15 列) から 15 番 (DQ3、28 列) まで、
   下の行 (h 行) に 1 番 (A14、15 列) から 14 番 (VSS、28 列) まで並ぶ。ピンの番号は胴の縁、名前はそのすぐ内側に出る
@@ -698,9 +718,13 @@ R30 を 4.7 kΩ にすれば上限は上がるが、この題は 1 Hz で使う�
 
 SRAM・74HC245・カウンタの論理は SPICE の対象外で、本文の表とデータシートの値による。アナログの値は 1-1 と同じ `sim/01-cpu-like.cir` で確かめた (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | SRAM 版 (10 kΩ × 45 pF、0.7 V から 3.15 V) | 約 0.38 µs | 0.38 µs | 合う |
+
+</details>
 
 ## 出典
 

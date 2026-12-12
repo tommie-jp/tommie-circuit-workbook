@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/08-parallel-resonance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RLC 並列 (電流は Rs で読む)
@@ -48,7 +52,7 @@ wires:
   - 1,9 -- 3,9 -- 11,9 -- 13,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/08-parallel-resonance.svg)
+</details>
 
 - V1 は AD の波形発生器 W1。R1・L1・C1 が並列の回路 (並列共振回路、タンク回路とも呼ぶ)
 - Rs (100 Ω (オーム)) は電源の電流 I を測るシャント。GND 側に置いたので、CH2 は Rs の上を
@@ -59,6 +63,10 @@ wires:
   表の右の 2 列は r = 235 Ω (データシートの上限) のときの計算値
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/08-parallel-resonance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -88,7 +96,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/08-parallel-resonance.svg)
+</details>
 
 - 10 列が並列の回路の上の端 (電源の側)、15 列が下の端。C1 は上の段、R1 と L1 は下の段に置き、
   e10–f10・e15–f15 の緑の線で溝を渡して 3 つを並列にする
@@ -108,6 +116,10 @@ wires:
 共振 (1.59 kHz) と 1 kHz の 2 つの画面。CH1 は 2 枚とも 500 mV/div。CH2 は小さいので CH1 と違う V/div にし、
 共振の画面は 1 kHz の画面より CH2 を 2.5 倍に拡げてある。高さではなく位相と Measure の数を見る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/08-parallel-resonance-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 理想のコイルの共振 (1.59 kHz) — 電流 (CH2) は 0.21 mA で電圧と同相
@@ -118,7 +130,11 @@ ch2: {wave: sine 1.59kHz 20.8mV, range: 20mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/08-parallel-resonance-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/08-parallel-resonance-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -130,7 +146,7 @@ ch2: {wave: sine 1kHz 96.2mV phase -72.2deg, range: 50mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/08-parallel-resonance-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -166,6 +182,10 @@ X_L = X_C = 1000 Ω。位相は CH1 (電源の電圧) に対する CH2 (電流)�
 それぞれ **0.98 mA** (= 0.979 V ÷ 1000 Ω) が流れていて、電源の電流の 4.7 倍になる。
 L1 と C1 の電流は向きが逆で、2 つの間を行ったり来たりするだけなので、電源からは見えない。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/08-parallel-resonance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 電源の電流は共振 (1.59 kHz) で谷になる
@@ -179,7 +199,7 @@ notes:
   - mark 5k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/08-parallel-resonance.svg)
+</details>
 
 分かること:
 
@@ -196,6 +216,8 @@ notes:
 
 `sim/08-parallel-resonance.cir` で R1 = 4.7 kΩ、L1 = 100 mH、C1 = 100 nF、Rs = 100 Ω、W1 = 1 V の AC 解析を行った。コイルは理想 (r = 0) と r = 235 Ω の 2 組。位相は電源の電圧に対する Rs の電圧の角。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 500 Hz | 2.71 mA、−70° / 2.07 mA、−36° | 2.71 mA、−70.1° / 2.07 mA、−36.4° | 合う |
@@ -206,6 +228,8 @@ notes:
 | 3 kHz | 1.33 mA、+74° / 1.34 mA、+71° | 1.33 mA、+73.5° / 1.34 mA、+70.9° | 合う |
 | 5 kHz | 2.67 mA、+70° / 2.67 mA、+70° | 2.67 mA、+70.2° / 2.67 mA、+69.8° | 合う |
 | 共振の並列部の電圧 | 0.979 V | 0.979 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -23,6 +23,10 @@ LC 同調 (9-1 の共振) で選び、ゲルマニウムダイオードで検波
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/02-crystal-radio.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ゲルマラジオ
@@ -44,7 +48,7 @@ wires:
   - 10,1 -- 16,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/02-crystal-radio.svg)
+</details>
 
 - L1 と VC1 が並列の同調回路。VC1 はポリバリコン (薄いポリエチレンの膜を挟んだ可変コンデンサ。
   軸を回すと容量が変わる)。L と C を並列にした同調回路は**タンク** (タンク回路) とも呼ぶ。
@@ -81,6 +85,10 @@ wires:
 足されると、実際の範囲は少し下へずれる)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/02-crystal-radio.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -134,7 +142,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/02-crystal-radio.svg)
+</details>
 
 - **アンテナ線は 5〜10m** の被覆線を屋外か窓際に張る。長いほど受かる局が増える。フェライトバー・空芯ループとの比べ方は 05-etc の [2-12](../../05-etc/02-radio-clock/12-antenna-compare.md)
 - 上の -t レール (青) は**実物の大地アース**につなぐ。水道管やアース棒に線を
@@ -166,6 +174,10 @@ wires:
 | Scope CH2 (2+ = 同調回路) | Coupling DC、1 V/div、Offset +2.5 V |
 | Scope 時間軸・トリガ | 200 µs/div、CH1 の立ち上がり |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/02-crystal-radio.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 AM 信号の試験 — 同調回路 (CH2) は太り細り、検波出力 (CH1) は 1 kHz
@@ -177,7 +189,7 @@ measure: [vpp, avg, freq]
 cursors: [250us, 750us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/02-crystal-radio.svg)
+</details>
 
 - 図3 は LTspice の計算 (1N60 は IS = 0.2 µA・RS = 25 Ω と仮定した目安) をもとにした画面。実測ではない
 - CH1 は平均 約 1.0 V、1 kHz の振れは約 0.39 Vpp (0.80〜1.19 V)。包絡線 (CH2 の帯の外形。約 0.47〜1.40 V) の振れ幅 (約 0.93 V) の半分に満たない。
@@ -197,6 +209,10 @@ CH0 と CH1 の間に**直列**に挿して、S21 の Log Mag を 0.8〜1.3 MHz 
 
 見えるはずの画面 (理想のモデル。VC1 = 100 pF、L1 の損失を並列の 158 kΩ (Q = 100) とした目安で、実測ではない)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/vna/02-crystal-radio.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: litevna64
@@ -210,7 +226,7 @@ markers:
   - 1.007M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/vna/02-crystal-radio.svg)
+</details>
 
 - 谷の位置は f<sub>0</sub> = 1 / (2π√(250 µH × 100 pF)) ≈ 1.007 MHz。図の読み値は 1.007 MHz で約 −64 dB
 - 谷の幅が狭いほど L1 の損失が小さい (Q が高い)。実物は −64 dB まで深くならず、コイルの Q と治具の漏れで浅くなる

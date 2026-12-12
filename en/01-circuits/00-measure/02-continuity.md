@@ -6,7 +6,7 @@ title: Breadboard Continuity and Reading a Schematic — Columns, Rails and Nets
 tier: 50
 source: 自作
 board: BB
-ja: 0e9173bcd1c55e8dfca2b2ea3e6316a719b81e33
+ja: 4a028ee1bcd33749d53292420dc54ac5f20f3b6d
 ---
 
 # 0-2 Breadboard Continuity and Reading a Schematic — Columns, Rails and Nets
@@ -18,6 +18,10 @@ you can read a schematic and a wiring diagram (a drawing of which holes the part
 You build a circuit with two LEDs and check the connections with the multimeter's continuity test.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/circuit/02-continuity.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -37,7 +41,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/circuit/02-continuity.svg)
+</details>
 
 In Fig. 1, `R1` and `R2` both come from the same + terminal of the supply (in a schematic, points joined by a line are
 the same net). Of an LED's pins, the one where current enters is called the **anode** (A) and the one where it leaves
@@ -45,6 +49,10 @@ is the **cathode** (K) (in the schematic symbol, current flows in the direction 
 The cathodes of `D1` and `D2` meet at the same GND net. The relation between an LED and its resistor is covered in 1-1.
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/breadboard/02-continuity.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -69,7 +77,7 @@ wires:
   - b3 -- -t3 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/breadboard/02-continuity.svg)
+</details>
 
 - The power comes from V+ of Supplies on the Analog Discovery 3 (AD) (set it to 5 V in WaveForms). Connect V+ to the top + rail and
   GND to the top − rail. Two LEDs draw about 18 mA, within what the AD supply can deliver (the book's guide on USB power is 1 W for both rails, 200 mA at 5 V).
@@ -122,10 +130,14 @@ of this exercise.
 `sim/02-continuity.cir` solves the two parallel LEDs in Fig. 1. The LED model uses the same assumptions as 1-1 (red V<sub>F</sub> about 2.0 V @ 9 mA).
 For green, V<sub>F</sub> is assumed to be about 0.1 V higher. This is not a measured value.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Current in D1 (red) | about 9.1 mA (V<sub>F</sub> 2.0 V) | 9.08 mA (V<sub>F</sub> = 2.00 V) | Match |
 | Current in D2 (green) | about 8.8 mA (V<sub>F</sub> 2.1 V) | 8.84 mA (V<sub>F</sub> = 2.08 V) | Match |
+
+</details>
 
 The continuity table (which holes are connected) is about wiring, not circuit values, so it is out of scope for SPICE.
 

@@ -34,6 +34,10 @@ Verilator は、信号の変化をそのまま **VCD** (Value Change Dump) と�
 
 図 1 は、テストベンチが VCD を作り、そこから図を作るまでの流れだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/02-waveform.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -55,7 +59,7 @@ VCD --> VIEW : 読む
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/02-waveform.svg)
+</details>
 
 ## Verilog
 
@@ -211,6 +215,10 @@ python3 vcd2out.py counter4.vcd "clk rst_n q" > out.txt
 できた表は、3-1 の実行結果と全部の行が一致した (`diff` で確かめた)。
 図は実機で測った波形ではなく、この表から作った計算の図で、1 刻みを 0.5 ms と見なした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/02-waveform.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 VCD から読み出した counter4 (1 刻みを 0.5 ms と見なした計算の図)
@@ -227,7 +235,7 @@ buses:
   q: q3 q2 q1 q0 dec
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/02-waveform.svg)
+</details>
 
 ## 見るべき値
 

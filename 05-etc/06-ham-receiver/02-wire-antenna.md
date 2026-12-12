@@ -52,6 +52,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/02-wire-antenna-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ワイヤ5mとカウンターポイズをtinySAにつなぐ
@@ -73,7 +77,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/02-wire-antenna-1.svg)
+</details>
 
 - **ANT1 (ワイヤ)** は tinySA の入力 (SMA の中心導体) へ。入力は通常モードの側 (100 kHz〜800 MHz)
 - **CP (カウンターポイズ)** は SMA の外皮 (GND) へ。先はどこにもつながず、被覆のまま床に伸ばす
@@ -82,6 +86,10 @@ style:
 - 整合の回路は入れない。受信機につなぐときの同調回路は [6-3](03-input-tuning.md) で作る
 
 **等価回路。** アンテナは「起電力 e と、直列の R<sub>r</sub> と C<sub>a</sub>」に置き換えられる。計器の入力は 50 Ω である。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/02-wire-antenna-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -106,7 +114,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/02-wire-antenna-2.svg)
+</details>
 
 - 図2 は等価回路で、R<sub>r</sub> 5.5 Ω と C<sub>a</sub> 36 pF は部品ではない (買って付ける物ではないので E24 に丸めていない)
 - **カウンターポイズがあるとき**は C<sub>ret</sub> を短絡と見る。50 Ω に出る電圧は e × 50 ÷ |55.5 − j626| = e × 0.080 (**−22.0 dB**)。
@@ -181,6 +189,10 @@ tinySA Ultra は**電池で動かし、USB ケーブルを抜く**。PC につ�
 | 縦の目盛 | 10 dB/div | 既定 |
 | マーカー | 高い線 (短波放送) に 1〜3、線の無い所 (7.1 MHz) に 4 | 1〜3 が放送の強さ、4 が雑音の床の読み |
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/spectrum/02-wire-antenna.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図4 夜の41mバンドの例 (見積り。線の周波数と強さは例)
@@ -201,7 +213,7 @@ markers:
   - 7.1M: 局の無い所 (床を読む)
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/spectrum/02-wire-antenna.svg)
+</details>
 
 図4 のマーカー 1〜3 は**実在の局を指していない**。夜の 41 m バンドに立つ短波放送の線の例で、周波数も強さも仮に置いた
 (電界 50・40・45 dBµV/m)。短波放送の局は季節ごとに周波数を変え、時刻で入れ替わるので、自分の画面では別の所に別の本数の線が立つ。
@@ -273,6 +285,8 @@ markers:
 この題は **SPICE の対象外**: 決まる値はモノポールの式 (リアクタンス・放射抵抗・実効高) と、R と C の直列の分圧だけである。
 算術 (Python) で確かめた。スクリプトは [sim/02-wire-antenna.py](sim/02-wire-antenna.py)。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | 算術の値 | 判定 |
 | --- | --- | --- | --- |
 | 波長と λ/4 | 42.2 m・10.6 m | 42.22 m・10.56 m | 合う |
@@ -283,6 +297,8 @@ markers:
 | 50・40 dBµV/m の読み | −71・−81 dBm | −71.0・−81.0 dBm | 合う |
 | 住宅地の外来雑音 (RBW 3 kHz、入力で) | −116 dBm 前後 | −115.8 dBm (有能雑音 −90.3 dBm) | 合う |
 | 計器の床 (RBW 3 kHz、LNA 入) | −128〜−132 dBm | −128.0 dBm (16 dB)・−132.0 dBm (20 dB) | 合う |
+
+</details>
 
 確かめていない物: 室内に斜めに張った実際のワイヤのインピーダンス、帰り道の容量 (20 pF は仮定)、放送の電界の強さ (50 dBµV/m は例)、
 建物の減衰、実際の場所の雑音 (統計の中央値から ±10 dB は外れる)。どれも測って書き直す値である。

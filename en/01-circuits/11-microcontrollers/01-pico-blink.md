@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 52175d1dbedb46b1e03316a7720b07e41f9830b6
+ja: 0bd54122e3069a879ed3dbf3e09e13e6051775e8
 ---
 
 # 11-1 Blinking an LED on the Pico 2
@@ -22,6 +22,10 @@ The LED is an external one, not the on-board one
 (the on-board LED is fixed to GP25 inside the board, so it gives no practice in wiring).
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/circuit/01-pico-blink.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -39,7 +43,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/circuit/01-pico-blink.svg)
+</details>
 
 - GP15 (lower right of Fig. 1, pin 20) is set as an output, and the program switches it between H (3.3 V) and L (0 V).
   The H of a Pico 2 GPIO is 3.3 V, not 5 V
@@ -51,6 +55,10 @@ style:
   3.9 mA also fits within the default 4 mA
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/breadboard/01-pico-blink.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -78,7 +86,7 @@ wires:
   - -t50 -- -b50 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/breadboard/01-pico-blink.svg)
+</details>
 
 - `pico2 @ h5` refers to the left end of the board (row h, pin 1 = GP0). The pin layout is that of the real
   board with the USB connector facing left
@@ -112,6 +120,10 @@ so set the time range to 200 ms/div (2 s per screen, 2 periods).
 | Measurements | Frequency, Vmax |
 | Cursors | Place X1 inside the lit time (250 ms) and X2 inside the off time (750 ms). ΔX (Δ is delta) is the half period, 500 ms |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/scope/01-pico-blink.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 GP15 (CH1) and LED anode (CH2), every 0.5 s
@@ -123,7 +135,7 @@ cursors: [250ms, 750ms]
 measure: [freq, vmax]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/scope/01-pico-blink.svg)
+</details>
 
 - CH1 (GP15) in Fig. 3 swings between 0 V and 3.3 V. High lasts 0.5 s and Low lasts 0.5 s, so the frequency is 1 Hz
   (two `sleep_ms(500)` calls in the program make one period)
@@ -232,11 +244,15 @@ not yet been tested on hardware. The MicroPython program has not been run (not v
 `sim/01-pico-blink.cir` solves Fig. 1 with GP15 at H (an ideal 3.3 V source). The LED uses the same assumed model as in 1-1
 (V<sub>F</sub> about 2.0 V at 9 mA; not measured). The output resistance of the GPIO is not included.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Across R1 | about 1.3 V | 1.34 V | Agrees |
 | Across the LED | about 2.0 V | 1.96 V (V<sub>F</sub> is also lower because the current is below 9 mA) | Agrees |
 | Current | about 3.9 mA | 4.06 mA | Agrees (4 % from the arithmetic that takes V<sub>F</sub> as 2.0 V) |
+
+</details>
 
 4.06 mA still nearly fits the rough guide of the default 4 mA setting. The H/L switching and the 1 Hz period come from
 two `sleep_ms(500)` calls in the program, not from circuit values (outside what SPICE handles).

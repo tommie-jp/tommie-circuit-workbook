@@ -43,6 +43,10 @@ LM386 そのものの周波数特性と歪みは [02-analog-discovery/09-amplifi
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/04-audio-lm386.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM386 の音声段 (利得 200 倍)。R1・R2 は SA612 の出力の代わり
@@ -118,7 +122,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/04-audio-lm386.svg)
+</details>
 
 - **R1・R2 (1.5 kΩ)** は SA612 の OUT_A・OUT_B の代わり。SA612 の出力は IC の中で 1.5 kΩ を通って電源につながっていて、
   交流では「1.5 kΩ で GND につながった点」に見える。そこで A 点と B 点を 1.5 kΩ で GND へ落とす
@@ -136,6 +140,10 @@ style:
 - CH1 は W1 (R3 の手前)、CH2 は RL の両端
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/breadboard/04-audio-lm386.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -186,7 +194,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/breadboard/04-audio-lm386.svg)
+</details>
 
 - ブレッドボードは **half**。音声 (20 kHz 以下) だけの回路で、電流も 20 mA に届かないので、ブレッドボードの範囲 (3 MHz・500 mA) に収まる
 - U1 は `r180` で置く ([02-analog-discovery/09-amplifiers/14-lm386.md](../../02-analog-discovery/09-amplifiers/14-lm386.md) と同じ)。
@@ -209,6 +217,10 @@ wires:
 | Network | 掃引 20 Hz〜20 kHz、点数 101、振幅 500 mV、Reference = CH1、DUT = CH2 |
 | Spectrum (雑音) | W1 を止め、CH2、0〜5 kHz、窓 Hann、単位 dBm |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/04-audio-lm386.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 700 Hz・W1 0.5 V (CH1) で、RL の両端 (CH2) は 1.49 Vpp (計算)
@@ -220,7 +232,7 @@ cursors: [0, 1.4286ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/04-audio-lm386.svg)
+</details>
 
 図3 は下のモデルの計算値。W1 から RL までの利得は 1.49 倍 (+3.5 dB) で、その内訳は
 R3 と R1 の分圧 −40.1 dB、C1 の低域 −1.6 dB、C2・C3 の高域通過 −0.8 dB、LM386 の +46.0 dB、出力の 0.06 dB の損。
@@ -243,6 +255,10 @@ LM386 を振る舞いのモデルで置いた計算値 (下の「LTspice での�
 | 3 kHz | 頂上から −6.8 dB | −3.3 dB |
 | RL の両端 (W1 0.5 V、700 Hz) | 1.49 Vpp | 図3 の CH2 |
 | クリップが始まる出力 | 約 3 Vpp (W1 を約 1 V まで上げたとき。目安) | — |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/graph/04-audio-lm386.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -303,7 +319,7 @@ notes:
   - level 40.6dB
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/graph/04-audio-lm386.svg)
+</details>
 
 図4 は A 点の信号源から RL までの利得 (RL = 33 Ω)。横の破線は 10 nF の線の頂上から 3 dB 下 (40.6 dB)。
 100 nF では 50 Hz が 43.5 dB でほぼ素通りし、10 nF では 29.0 dB まで下がる。高い側は C1 で決まるので 2 本が重なる。
@@ -360,6 +376,8 @@ LM386 の SPICE のモデルは手元に無いので、[sim/04-audio-lm386.cir](
 出力の直流 2.5 V、出力抵抗 0.2 Ω。**モデルは仮定で、歪み・雑音・クリップは入っていない。**
 同じモデルを節点方程式で解く [sim/04-audio-lm386.py](sim/04-audio-lm386.py) とも突き合わせた (位相はこちらの値)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 算術 | 判定 |
 | --- | --- | --- | --- | --- |
 | 頂上の利得 (W1 基準)・周波数 | 1.50 倍 (A 点から 43.6 dB)、602 Hz | 1.5009 倍、603 Hz | 1.5009 倍、602 Hz | 合う |
@@ -369,6 +387,8 @@ LM386 の SPICE のモデルは手元に無いので、[sim/04-audio-lm386.cir](
 | 8.2 Ω の負荷: 頂上・下の端 | 43.4 dB・232 Hz | 1.4605 倍 (43.4 dB)・232 Hz | 43.38 dB・232 Hz | 合う |
 | C2・C3 = 100 nF: 下の端・50 Hz | 39 Hz・頂上から −1.9 dB | 39.1 Hz・−1.9 dB | 39 Hz・−1.9 dB | 合う |
 | 700 Hz の位相 (CH2 − CH1) | −6.6° | — | −6.6° | 算術だけ |
+
+</details>
 
 確かめていない値: クリップの 3 Vpp (資料の 6 V の値からの見積り)、雑音 (熱雑音の計算だけ)、発振の有無 (モデルには戻り道が無い)。
 

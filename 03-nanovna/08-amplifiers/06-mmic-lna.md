@@ -45,6 +45,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/06-mmic-lna.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ERA-3SM+ の 1 段 (5 V、Rbias 51 Ω + RFC)
@@ -82,7 +86,7 @@ wires:
   - J2.2 -- 14,6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/06-mmic-lna.svg)
+</details>
 
 - U1 のピンは 1 = IN、2・4 = GND (図では 1 本にまとめた)、3 = OUT と電源。
   **GND のピンはビアで裏のベタへ最短で**落とす。ここのインダクタンスは MMIC の帰還を
@@ -95,6 +99,10 @@ wires:
 
 基板は FR4 (厚さ 1.6 mm、比誘電率 4.4 と仮定) の両面銅張りで、5×7 cm の銅張り基板に収まる。裏は全面 GND。
 J1 に CH0 のケーブルを、J2 に 20 dB アッテネータ経由で CH1 のケーブルをつなぐ。電源の 5 V は USB アダプタなどから取る。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/copper/06-mmic-lna.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -148,7 +156,7 @@ sheets:
       J4: sma right 10 CH1
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/copper/06-mmic-lna.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -188,6 +196,10 @@ sheets:
 利得のある画面はこのフェンスのモデルでは描けないので、
 **先にアッテネータ単体の基準** (校正に含めない場合の −20 dB) を示す (8-1 と同じやり方)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/06-mmic-lna-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -207,11 +219,15 @@ notes:
   - text 150M -40dB: MMIC を挟むと +3.4 dB (100 MHz)・+1.0 dB (1 GHz) (計算)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/06-mmic-lna-1.svg)
+</details>
 
 入力の反射 (S11) は受け身の画面なので描ける。データシートの入力反射損失
 (100 MHz で 30 dB、1 GHz で 19 dB) に**大きさだけ合わせた等価回路**
 (50 Ω に 3 Ω と 1.8 nH が直列) で描く。位相は合わせていない。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/06-mmic-lna-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -231,7 +247,7 @@ markers:
   - 1.5G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/06-mmic-lna-2.svg)
+</details>
 
 - どの周波数でも S11 は −15 dB より下 (SWR 1.4 以下)。Smith では**中心のすぐ近く**に
   留まる。8-2・8-4 のトランジスタ (外周の近く) と比べると、整合済みの意味が分かる
@@ -265,6 +281,8 @@ markers:
 `sim/06-mmic-lna.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 100 MHz | S21 | −20.00 dB | −20.00 dB | 合う |
@@ -273,6 +291,8 @@ markers:
 | 図4 | 100 MHz | S11 | −30.14 dB | −30.14 dB | 合う |
 | 図4 | 1 GHz | S11 | −18.94 dB | −18.94 dB | 合う |
 | 図4 | 1.5 GHz | S11 | −15.65 dB | −15.65 dB | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

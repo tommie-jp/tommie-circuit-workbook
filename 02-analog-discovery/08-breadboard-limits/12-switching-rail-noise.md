@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/12-switching-rail-noise.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 5 V のレールに MT3608 を載せ、静かな回路は LC のフィルタの先から電源を取る
@@ -54,7 +58,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/12-switching-rail-noise.svg)
+</details>
 
 - V1 は AD3 の Supplies の V+ (5 V)。U1 は MT3608 の昇圧モジュール (出力を半固定抵抗で 9.0 V に合わせておく) で、R<sub>L</sub> 1 kΩ (キロオーム) が負荷
 - R<sub>Q</sub> 20 kΩ は静かな回路 (オペアンプやセンサー) の代わり。L<sub>f</sub> と C<sub>f</sub> がその電源の入口のフィルタ
@@ -62,6 +66,10 @@ style:
 - CH2 はモジュールの入口 (VIN+ を挿す所)、CH1 は静かな回路の電源。どちらも GND に対して読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/12-switching-rail-noise.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - a28 -- -t28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/12-switching-rail-noise.svg)
+</details>
 
 - 電源 (AD3 の V+) は左上の端 (+t の 1 列) から入れる。静かな回路への枝は 5 列、モジュールの VIN+ は 20 列で、どちらも同じ + レールから取る。
   CH2 (2+) はモジュールの入口のすぐ隣 (+t の 19 列)
@@ -120,6 +128,10 @@ wires:
 Supplies の電力は、モジュールの入力が 5 V × 19 mA ≒ 95 mW (変換の効率 85 % の仮定) で、USB 給電の Supplies の目安 (2 レールで 1 W) に収まる。
 Scope の Offset と細かい Range の組み合わせが選べないときは、Spectrum だけで読む (Offset の範囲は未確認)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/spectrum/12-switching-rail-noise.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 フィルタなしの静かな回路の電源 — 1.2 MHz と、その整数倍に線が並ぶ
@@ -139,10 +151,14 @@ signal:
 markers: [1.2MHz, 2.4MHz, 4.8MHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/spectrum/12-switching-rail-noise.svg)
+</details>
 
 図4 は同じ揺れの時間波形 (4 次までの線の和で描いた。sin の中の 7.540 MHz は 2π (π はパイ) × 1.2 MHz の角周波数。
 実物は 5 次より上の線も乗るので、切り替えの瞬間がもっと尖り、1.09 mVpp になる)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/12-switching-rail-noise.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -153,7 +169,7 @@ ch1: {wave: "= 0.278mV*sin(7.540MHz*t+3.410) + 0.141mV*sin(15.08MHz*t+2.117) + 0
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/12-switching-rail-noise.svg)
+</details>
 
 ## 部品
 
@@ -198,6 +214,8 @@ GND の戻りも分けると (8-10 の 1 点接地) さらに効く。
 配線の L と静かな回路 (R<sub>Q</sub>・L<sub>f</sub>・C<sub>f</sub>) をつないで過渡解析した。0.9〜1 ms の 30 周期を取り、
 周期に合わせた FFT で線の大きさを出した (FFT は LTspice の波形を Python で処理)。
 
+<details><summary>結果の表</summary>
+
 | 量 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 入力の電流 (平均・揺れ) | 19 mA・56.5 mApp | 18.98 mA・56.49 mApp | 合う |
@@ -205,6 +223,8 @@ GND の戻りも分けると (8-10 の 1 点接地) さらに効く。
 | CH1 の揺れ (フィルタなし) | 1.09 mVpp、−61.1 / −67.0 / −73.6 dBm | 1.090 mVpp、−61.1 / −67.0 / −73.6 dBm | 合う |
 | CH2 の揺れ (フィルタなし / あり) | 1.34 / 1.47 mVpp | 1.341 / 1.472 mVpp | 合う |
 | CH1 の 1.2 MHz (フィルタあり) | −139 dBm | −139.1 dBm | 合う |
+
+</details>
 
 図4 の時間波形は、この FFT の 4 次までの大きさと位相で描いた。
 

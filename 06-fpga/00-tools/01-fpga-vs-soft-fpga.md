@@ -45,6 +45,10 @@ top->clk = 1; top->eval();   // クロックを上げて計算 (ここで FF の
 
 ## 図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/01-fpga-vs-soft-fpga.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -67,7 +71,7 @@ V --> F : Verilog のまま
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/01-fpga-vs-soft-fpga.svg)
+</details>
 
 ## 同じ Verilog が 2 通りに動く
 

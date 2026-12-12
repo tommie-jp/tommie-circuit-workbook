@@ -34,6 +34,10 @@ device: SIM
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/11-cordic.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -60,7 +64,7 @@ XY --> OUT : 14 段目
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/11-cordic.svg)
+</details>
 
 ## Verilog
 
@@ -178,6 +182,10 @@ lint は警告 0 件で通った (Verilator 5.042)。実行した結果は次の
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 x・y・z は 17 ビットあって画面に収まらないので、段の番号 I と向き DIR だけを出した (値は上の表)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/11-cordic.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 14 段のあいだ DIR が z の符号で切り替わり 165 us に DONE
@@ -198,7 +206,7 @@ buses:
 cursors: [50us, 168us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/11-cordic.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

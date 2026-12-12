@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/17-debounce-evaluation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 10-9 の RC + 74HC14 の 2 本の出力を 74HC393 で数える
@@ -82,7 +86,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/17-debounce-evaluation.svg)
+</details>
 
 - 左半分は 10-9 と同じ。押していないとき A と B は 5 V、押すと A は 0 V に落ち、B は R2・C1 で τ (タウ) = 10 kΩ (オーム) × 1 µF (マイクロファラド) = 10 ms でなまって下がる
 - U1A (1 番入力・2 番出力) は B を受けて Y1、U1B (3 番・4 番) は A をそのまま受けて Yraw。どちらも押すと H になる
@@ -91,6 +95,10 @@ style:
 - 1QA〜1QD を DIO0〜DIO3、2QA〜2QD を DIO4〜DIO7 へ。5 V の出力が DIO に入るが、AD3 の DIO は 5 V まで耐える (7-9)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/17-debounce-evaluation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -158,7 +166,7 @@ wires:
   - LB.DIO7 -- a30 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/17-debounce-evaluation.svg)
+</details>
 
 - 1〜20 列は 10-9 の図2 と同じ (R3 と LED は外し、Logic の線も外す)。U1 は 14〜20 列
 - U2 (74HC393) は 24〜30 列、1 番 (1CLK) が左下の f24。14 番 VCC (24 列の上) を + レール、7 番 GND (30 列の下)・2 番 1CLR (25 列の下)・12 番 2CLR (26 列の上) を − レールへ
@@ -178,6 +186,10 @@ wires:
 (3) 2 つの数がいくつ進んだかを読む。4 ビットなので 16 で 0 に戻る。1 回に読むのは 5 回までにすると、一周して取り違えない。
 (4) これを 3 回くり返し、15 回ぶんの合計で見る。(5) C1 を 0.1 µF、0.01 µF に替えて同じことをする。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/17-debounce-evaluation.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 押した直後 — A (CH1) は跳ねるが、B (CH2) はゆっくり下がるだけ
@@ -189,7 +201,7 @@ cursors: [0.45ms, 1.15ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/17-debounce-evaluation.svg)
+</details>
 
 図3 は跳ねを仮定して計算した理想の画面で、実測ではない (押した直後の 0.3〜0.6 ms と 1.0〜1.3 ms に接点が開くとした。10-9 と同じ仮定)。
 X1・X2 は跳ねで A が 5 V に戻った所で、B は 4.78 V・4.46 V。74HC14 の V<sub>T−</sub> (約 1.7 V、5 V での目安) よりずっと上なので、Y1 は動かない。
@@ -227,12 +239,16 @@ X1・X2 は跳ねで A が 5 V に戻った所で、B は 4.78 V・4.46 V。74HC
 `sim/17-debounce-count.cir` で、10-9 と同じ回路と跳ねの仮定 (押す・離すの直後に 2 回ずつ 0.3 ms 跳ねる) で 3 回押し、C1 を 1 µF・0.1 µF・0.01 µF に振って、
 Y1 と Yraw の立ち下がり (74HC393 が数える向き) を数えた。74HC14 は LTspice の SCHMITT 素子 (しきい値 2.8 V・1.7 V、目安) で置き換えた。跳ねもしきい値も仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Y1 の立ち下がり (1 µF・0.1 µF・0.01 µF) | 3・3・15 | 3・3・15 | 合う |
 | Yraw の立ち下がり (同) | 9・15・15 | 9・15・15 | 合う |
 | 押してから Y1 が H (1 µF・0.1 µF・0.01 µF) | 約 11 ms・約 1.9 ms・0.1 ms ほど | 11.4 ms・1.85 ms・0.11 ms | 合う (1 µF は 10-9 と同じ) |
 | 離してから Y1 が L (1 µF・0.1 µF) | 約 17 ms・約 2.5 ms | 16.9 ms・2.5 ms | 合う |
+
+</details>
 
 図3 の CH2 は 5 V × e<sup>−t/10 ms</sup> の算術で、0.45 ms で 4.78 V、1.15 ms で 4.46 V。
 

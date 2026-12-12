@@ -21,6 +21,10 @@ Z<sub>out</sub> = RL × (V<sub>o</sub> / V<sub>L</sub> − 1)
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/11-output-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 エミッタフォロアの出力に RL を付け外しして、出力の下がり方を測る
@@ -59,7 +63,7 @@ wires:
   - 12,9.5 -- 15,9.5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/11-output-impedance.svg)
+</details>
 
 - R1 (22 kΩ)・R2 (10 kΩ)・RE (1 kΩ)・Cin (10 µF。µ はマイクロ) は 2-2 と同じ。I<sub>e</sub> ≈ 0.83 mA
 - Cout は 2-2 の 10 µF を **100 µF** に替えた。47 Ω と組むと 10 µF では 339 Hz から下が落ちるが、100 µF なら 34 Hz で、
@@ -67,6 +71,10 @@ wires:
 - CH1 (1+) は W1 (入力)、CH2 (2+) は Cout の後ろ (出力)。どちらも直流が乗らないので、細かい目盛で見られる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/11-output-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -103,7 +111,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/11-output-impedance.svg)
+</details>
 
 - Q1 の向きは 9-1 と同じ (平らな面を奥)。ベース (20 列)・コレクタ (21 列)・エミッタ (22 列) を溝越しの短い線で上ブロックへ渡す。
   コレクタは `a21 -- +t21` で + レールへ
@@ -123,6 +131,10 @@ wires:
 負の半周期にトランジスタが流す電流が 0 になる所は I<sub>e</sub> × (RE ∥ RL) = 0.83 mA × 44.9 Ω = 37 mV で、
 入力 20 mV (出力 12 mV) ならその 1/3 に収まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/11-output-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 RL 47 Ω を付けると出力 (CH2) は入力 (CH1) の 0.59 倍に下がる (計算)
@@ -133,7 +145,7 @@ ch2: {wave: sine 10kHz 11.8mV, range: 5mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/11-output-impedance.svg)
+</details>
 
 図3 は RL を挿したときの計算値。RL を抜くと CH2 は 19.4 mV (38.8 mVpp) に戻る。
 CH1 と CH2 は同じ 5 mV/div にしてあり、高さの比がそのまま利得になる。
@@ -174,6 +186,8 @@ CH1 と CH2 は同じ 5 mV/div にしてあり、高さの比がそのまま利�
 `sim/11-output-impedance.cir` (交流) と `sim/11-output-impedance-tran.cir` (過渡、入力 20 mV) で図1 を解き、RL を 1 MΩ (抜いた) と 47 Ω に替えて走らせた。
 Q1 は 9-1 と同じ 2SC1815 のモデル (BF を 2-2 の仮定に合わせて 150)。**仮定で、実測の値ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I<sub>e</sub> | 0.83 mA | 0.889 mA | モデルの V<sub>BE</sub> が 0.7 V より小さい分だけ多い |
@@ -181,6 +195,8 @@ Q1 は 9-1 と同じ 2SC1815 のモデル (BF を 2-2 の仮定に合わせて 1
 | Z<sub>out</sub> = 47 Ω × (V<sub>o</sub> / V<sub>L</sub> − 1) (10 kHz) | 30.3 Ω | 29.6 Ω | 合う (I<sub>e</sub> が多い分 r<sub>e</sub>′ が小さい) |
 | 同じ式で 100 Hz | — | 31.4 Ω | 100 µF のリアクタンス (16 Ω) が少し混ざる。測るのは 10 kHz にする |
 | 出力の振幅 (RL なし・47 Ω、過渡) | 19.4・11.8 mV | 19.4・+12.2 / −11.5 mV | 合う。付けたときの上下の差は本文の注記どおり |
+
+</details>
 
 ## 出典
 

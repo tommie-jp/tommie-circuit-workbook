@@ -39,6 +39,10 @@ I2C の線と決まり (オープンドレイン・ACK・スタートとスト�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/09-i2c-slave.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP15 を SDA、GP16 を SCL にし、10 kΩ で 3.3 V へ引き上げる
@@ -75,7 +79,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/09-i2c-slave.svg)
+</details>
 
 - 同じ名前の端子どうしがつながっている (6-2 と同じ描き方)。SDA は GP15 (20 番)、SCL は GP16 (21 番)。
   Pico 2 の右下の角を挟む 2 本で、ブレッドボードでは同じ列の上と下に出る (図2)
@@ -95,6 +99,10 @@ style:
 電源は教科書の既定の 5 V ではなく **3.3 V** (Pico 2 のピン。0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/09-i2c-slave.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -124,7 +132,7 @@ wires:
   - AD.GND -- j17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/09-i2c-slave.svg)
+</details>
 
 - `pico2 @ h5` は 0-4 と同じ向き。24 列の下 (h 行) が 20 番 GP15、上 (c 行) が 21 番 GP16
 - R2 は上の列の b24 から b26 へ、R1 は下の列の i24 から i26 へ。26 列は上下とも赤の線で + レールへ。3V3 (36 番、9 列) から上の + レール、上下のレールは 30 列でつなぐ
@@ -214,6 +222,10 @@ SCL  20000 Hz: 256 回書いて読み返し、違い 0、NACK 512。0x43 宛て�
 
 シミュレーションの書き込み (0x42 に 0x5A) の最初の 9 ビットの変わり目を写した。スタートの SDA の立ち下がりの 50 µs 前を 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/09-i2c-slave.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 書き込みの最初の 9 ビット。0x84 の後の ACK はスレーブが SDA を引く
@@ -228,7 +240,7 @@ cursors: [1650us, 1850us]
 trigger: SDA falling at 50us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/09-i2c-slave.svg)
+</details>
 
 - 50 µs の SDA の立ち下がり (SCL は 1) がスタート。ストップは書き込みの終わりの 3850 µs (窓の外)
 - SCL の立ち上がり (200・400 … 1600 µs) で読む SDA は 1・0・0・0・0・1・0・0 = 0x84 (0x42 と書きの 0)。続くデータ 0x5A も同じ読み方 (窓の外)

@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/10-decibel.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1/2 に減らす分圧 (A) と 4 倍の非反転増幅 (B) をつなぐ
@@ -54,7 +58,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/10-decibel.svg)
+</details>
 
 - Ra と Rb (どちらも 10 kΩ (キロオーム)) の分圧で、A の電圧は入力の 1/2 (**−6.02 dB**)
 - U1 (TL072 の 1 回路目) は非反転増幅。増幅度 1 + Rf / R1 = 1 + 30k/10k = 4 倍 (**+12.04 dB**)。
@@ -62,6 +66,10 @@ style:
 - 入力は AD の Wavegen (W1) の正弦波、1 kHz、振幅 0.5 V。電源は AD の Supplies の ±5 V
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/10-decibel.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -100,7 +108,7 @@ notes:
   - text small: 2 回目は AD.2+ を a29 (出力 B) に挿し替える。使わない 2 回路目は 5 番を GND、6・7 番をつなぐ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/10-decibel.svg)
+</details>
 
 - 5〜12 列が Ra。12 列が A で、緑の短い線で溝を渡り、下の段の 12 列から Rb を下の − のレールへ
 - TL072 は `r180` で置き、上の段 (e20〜e23) が 4・3・2・1 番。A から緑の線 (d 行) で 21 列 (3 番、IN1+) へ
@@ -119,6 +127,10 @@ notes:
 | Scope (2 回目) | CH2 = B (出力) |
 | Measure | CH1・CH2 の Amplitude。比を dB にする (WaveForms の Network を使えば dB で直接出る) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/10-decibel-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 — A (CH2) は入力の 1/2。20 log₁₀ 0.5 = −6.02 dB
@@ -129,7 +141,11 @@ ch2: {wave: ch1 | gain 0.5, range: 200mV/div}
 measure: [vpp, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/10-decibel-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/10-decibel-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -141,7 +157,7 @@ ch2: {wave: ch1 | gain 2, range: 500mV/div}
 measure: [vpp, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/10-decibel-2.svg)
+</details>
 
 2 枚とも、2 ch を同じ V/div にそろえ、高さの比がそのまま倍率になるようにした。
 
@@ -197,11 +213,15 @@ measure: [vpp, vmax]
 `sim/10-decibel.cir` で理想のオペアンプ (利得 10⁶) を使い、0.5 V、1 kHz で AC 解析を行った。
 dB は LTspice の振幅から 20 log₁₀ で出した (`.meas` の dB の向きを当てにしないため)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A の振幅 / dB | 0.25 V / −6.02 dB | 0.2500 V / −6.021 dB | 合う |
 | B の振幅 / dB | 1.00 V / +6.02 dB | 1.0000 V / +6.021 dB | 合う |
 | 増幅の段 (B ÷ A) | 4 倍 / +12.04 dB | 4.000 倍 / +12.04 dB | 合う |
+
+</details>
 
 ## 出典
 

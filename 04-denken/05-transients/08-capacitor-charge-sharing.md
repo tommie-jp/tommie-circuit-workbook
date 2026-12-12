@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/08-capacitor-charge-sharing.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 C1 を 5 V に充電してから、R1 を通して C2 へつなぐ
@@ -52,7 +56,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/08-capacitor-charge-sharing.svg)
+</details>
 
 - SW1 (スライドスイッチ) を 1 側に倒すと C1 (1 µF (マイクロファラド)) が AD の Supplies の 5 V に
   じかにつながり、5 V まで充電される。2 側に倒すと C1 は電源から外れ、R1 (1 kΩ (キロオーム)) を通して
@@ -61,6 +65,10 @@ style:
 - C1 と C2 は同じ型番のフィルムコンデンサにし、テスターで容量を測っておく (表の値は C1 = C2 で計算した)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/08-capacitor-charge-sharing.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ notes:
   - text small: 1 回ごとに、C2 の両端 (h16 と下の − のレール) を線でしばらくつないで空にしてから SW1 を 1 側 → 2 側へ倒す
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/08-capacitor-charge-sharing.svg)
+</details>
 
 - SW1 の真ん中 (9 列) が共通。9 列に CH1 (1+)。橙の短い線で溝を渡り、下の段の 9 列から C1 を下の − のレールへ
 - 1 側 (8 列) は赤の線で + のレール (V+ = 5 V) へ。2 側 (10 列) から R1 (10〜16 列) を通って 16 列へ
@@ -113,6 +121,10 @@ SW1 を手で倒すので、Scope は Single で待たせておき、SW1 を 2 �
 トリガは v2 が 0.1 V を越えた所で掛かり、これはつないでから 0.04 τ (τ × ln(2.5 / 2.4)) 後になる。
 カーソル X1 をその分だけ前に置き、つないだ瞬間から測る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/08-capacitor-charge-sharing-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R1 = 1 kΩ — 5 V と 0 V が τ = 0.5 ms で 2.5 V に寄る
@@ -124,7 +136,11 @@ cursors: [-20us, 480us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/08-capacitor-charge-sharing-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/08-capacitor-charge-sharing-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -137,7 +153,7 @@ cursors: [-204us, 4.796ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/08-capacitor-charge-sharing-2.svg)
+</details>
 
 図の 2 本は、C1 = C2 = 1 µF の式で描いた理想の波形である。図3 と図4 は時間の目盛だけが 10 倍違い、
 線の形も最後の値 (2.5 V) も同じになる。
@@ -192,11 +208,15 @@ R1 で熱になる分を電流から確かめるには、AD の Math で (C1 −
 `sim/08-capacitor-charge-sharing.cir` で、5 V に充電した C1 = 1 µF を t = 0 に R1 を通して空の C2 = 1 µF へ
 つなぎ (`.ic` で初めの電圧を決めた)、R1 = 1 kΩ と 10 kΩ を 1 回ずつ走らせた (理想の部品、計器の入力の抵抗は入れていない)。R1 の熱は R1 の電力を時間で積んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 τ 後の v1 / v2 (1 kΩ・10 kΩ とも) | 3.42 V / 1.58 V | 3.420 V / 1.580 V | 合う |
 | 最後の v1 = v2 (20 τ 後) | 2.50 V | 2.500 V | 合う |
 | R1 の熱 (1 kΩ / 10 kΩ) | 6.25 µJ / 6.25 µJ | 6.251 µJ / 6.251 µJ | 合う |
+
+</details>
 
 ## 出典
 

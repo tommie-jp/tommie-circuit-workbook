@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/06-switching-noise.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 降圧モジュール (LM2596) の出力の雑音を CH1 で見る
@@ -45,13 +49,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/06-switching-noise.svg)
+</details>
 
 - V1 は 12 V の AC アダプタ (DC 出力)。M1 は 5 V に合わせたモジュール (合わせ方は 5-6)
 - R1 (100 Ω (オーム)、1/2 W) が負荷で 50 mA。OUT− は描いていない。このモジュールは入力と出力の GND が基板の中でつながっている (5-6)
 - CH1 は出力。AD3 の BNC アダプタの AC 結合で、5 V の直流を除いて揺れだけを見る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/06-switching-noise.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - SC.1- -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/06-switching-noise.svg)
+</details>
 
 - 5-6 の図2 から表示の LED を外した配線。12 V はアダプタからモジュールの IN+ へ直に渡し、ブレッドボードのレールに入れない
 - 上の赤レールが 5 V (OUT+)、青レールが GND。R1 は 10〜14 列。CH1 は BNC ケーブル (先がクリップのもの) の芯を赤レール、外皮を青レールに当てる
@@ -103,6 +111,10 @@ AD3 本体のピンは DC 結合だけで、5 V の直流を細かい目盛で�
 
 LTspice のモデル (下の節) で出た波形を、方形のパルスを丸めた形で近づけて描いたのが図3 (計算)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/06-switching-noise.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力の揺れ (AC 結合) — 150 kHz ごとに 30 mVpp の山
@@ -113,11 +125,15 @@ cursors: [0, 6.67us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/06-switching-noise.svg)
+</details>
 
 山はスイッチが入っている約 1.1 µs (1 周期 6.67 µs の 17 %) に立つ。コイルの電流が出力のコンデンサの ESR (等価直列抵抗) を流れ、電圧が跳ねる。
 スイッチが切れた後、コイルの電流は 0 まで落ちて止まる (電流不連続。負荷が軽いため)。この間、実物ではスイッチの点の電圧が小さく振動する
 (データシートの 8.4.1 節。「帰還の不安定ではなく正常」と書いてある)。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/spectrum/06-switching-noise.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -139,7 +155,7 @@ signal:
 markers: [150k, 300k, 450k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/spectrum/06-switching-noise.svg)
+</details>
 
 ## 部品
 
@@ -174,6 +190,8 @@ markers: [150k, 300k, 450k]
 スイッチの ON 抵抗 0.2 Ω、汎用のショットキーのモデル)。LM2596 の帰還は省き、出力が 5 V に近くなるデューティ (17.2 %) を固定で与えた。
 FFT は LTspice の波形を 15 周期ぶん取り出して計算した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の直流 | 5.0 V | 4.96 V | 合う (デューティを合わせた) |
@@ -181,6 +199,8 @@ FFT は LTspice の波形を 15 周期ぶん取り出して計算した。
 | コイルの電流の山 | 約 0.26 A (不連続) | 0.257 A、最小 −0.012 A | 合う |
 | FFT 150・300・450 kHz | −31・−35・−42 dBm | −31.0・−34.8・−42.0 dBm | 合う (図4 は LTspice の値で描いた) |
 | 入力の電流 | — | 21.7 mA (効率 95 %。LM2596 自身の消費は入れていない) | 参考 |
+
+</details>
 
 ## 出典
 

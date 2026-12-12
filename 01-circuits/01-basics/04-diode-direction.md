@@ -19,6 +19,10 @@ LED はさらに、色によって**順方向電圧 (V<sub>F</sub>、1-1)** が�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/04-diode-direction.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 色の違う LED と逆向きの LED
@@ -43,7 +47,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/04-diode-direction.svg)
+</details>
 
 図1 の D1 (赤) と D2 (青) は向きをそろえて挿し、D3 (赤) だけ**わざと逆向き**に
 挿してある。電源はどれも同じ 5 V、抵抗もどれも 330 Ω (オーム)。
@@ -56,6 +60,10 @@ style:
   抵抗が入っているので流れる電流は 5 V/330 Ω ≈ 15 mA 以下に抑えられ、壊れない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/04-diode-direction.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -85,7 +93,7 @@ wires:
   - a23 -- -t23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/04-diode-direction.svg)
+</details>
 
 5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ を使う (WaveForms で V+ を 5 V にして出力を入れる)。図2 の上の箱がそれで、V+ を上の + レール、GND を上の − レールへつなぐ。電流は全部で約 15 mA で、ブレッドボードの範囲と AD3 の電源 (USB 給電の目安は 2 レールで 1 W、5 V で 200 mA) に収まる。
 
@@ -120,11 +128,15 @@ wires:
 
 `sim/04-diode-direction.cir` で図1 を直流で解いた。LED は仮定のモデル (赤は 1-1 と同じ、青は V<sub>F</sub> が 5.5 mA で 3.2 V になるよう IS を合わせた。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | D1 (赤) の両端・電流 | 約 2.0 V・約 9.1 mA | 2.00 V・9.08 mA | 合う |
 | D2 (青) の両端・電流 | 約 3.2 V・約 5.5 mA | 3.20 V・5.44 mA | 合う |
 | D3 (逆向き) の両端・電流 | 約 5 V・ほぼ 0 | 5.00 V・0.1 nA | 合う |
+
+</details>
 
 ## 出典
 

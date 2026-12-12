@@ -21,6 +21,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/14-two-tone-imd.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1・W2 を 1 kΩ ずつで足し、エミッタ接地 1 段 (2SC1815) に入れる
@@ -58,7 +62,7 @@ wires:
   - 7,8 -- 9,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/14-two-tone-imd.svg)
+</details>
 
 - W1・W2 を 1 kΩ (キロオーム) ずつで足す (4-6 と同じ)。和の点を CH2 で見る。トランジスタの入力 (RB1 ∥ RB2 ∥ h<sub>ie</sub>、約 2.6 kΩ) が
   和の点に負荷として付くので、和の点の 1 本ぶんは W の振幅の半分より少し小さい (W 10 mV で 4.23 mV)
@@ -67,6 +71,10 @@ wires:
 - **わざと非線形を大きくしてある**。RE をバイパスしないと、帰還で IMD がずっと小さくなる (「分かること」)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/14-two-tone-imd.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -107,7 +115,7 @@ wires:
   - WG.2- -- -b10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/14-two-tone-imd.svg)
+</details>
 
 - 電源は AD3 の Supplies の V+ (5 V)。Q1 は 2SC1815 のピンを 4 穴ずつ広げ、B・C・E を 12・16・20 列に挿す
 - RB1 は + レールから 8 列へ、白の線で 8 列をベース (12 列) へ。C1 は 8 列から溝をまたいで下半分の 8 列 (和の点) へ、+ をベースの側に
@@ -122,6 +130,10 @@ wires:
 | Wavegen | W1: Sine 10 kHz、Amplitude 10 mV。W2: Sine 11 kHz、Amplitude 10 mV。次に両方を 5 mV にする |
 | Scope | CH1: 200 mV/div (出力)、CH2: 5 mV/div (和の点)。Time 500 µs/div。Trigger: CH1 |
 | Spectrum | Source: Channel 1 (次に Channel 2)。Start 0 Hz、Stop 25 kHz、FFT 点数 8192、Window: Flat-top。単位: dBm |
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/14-two-tone-imd.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -145,10 +157,14 @@ signal:
 markers: [10kHz, 9kHz, 12kHz, 1kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/14-two-tone-imd.svg)
+</details>
 
 図3 の線の高さは LTspice の値 (下の表)。20 kHz・22 kHz は各トーンの 2 次高調波 (2f<sub>1</sub>・2f<sub>2</sub>)。
 CH2 (和の点) に替えると、10・11 kHz の 2 本だけが −37.47 dBm に立ち、IMD の線は出ない (抵抗の足し算は線形)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/14-two-tone-imd.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -161,7 +177,7 @@ cursors: [0, 1ms]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/14-two-tone-imd.svg)
+</details>
 
 うなりの周期 1 ms (カーソルの間隔) が f<sub>2</sub> − f<sub>1</sub> = 1 kHz。Scope の画面では IMD (振幅の 0.1% ほど) は見えないので、Spectrum で読む。
 CH2 は 2 本の和の Vpp 16.9 mV、CH1 は Vpp 1.00 V (約 60 倍)。図4 は理想の 2 本の和で、歪みは描いていない。
@@ -193,6 +209,10 @@ LTspice の値 (2SC1815 は仮定のモデル、下の節)。dBc は 1 本の基
 | 2 次高調波 | 20・22 kHz | −32.51 dBm | −30.5 dBc | −44.5 dBm | 12.0 dB |
 | 和の点 (CH2) の 1 本 | 10・11 kHz | −37.47 dBm (4.23 mV) | — | −43.50 dBm | 6.0 dB |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/graph/14-two-tone-imd.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 入力と出力の線 — 基本波は傾き 1、IM3 は傾き 3 (理論) で動く
@@ -211,7 +231,7 @@ notes:
   - mark -37.47
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/graph/14-two-tone-imd.svg)
+</details>
 
 傾き 3 の線は W 10 mV の点 (−37.47 dBm) で LTspice に合わせて引いた。
 
@@ -229,6 +249,8 @@ notes:
 `sim/14-two-tone-imd.cir` で図1 を過渡解析し (10 kHz と 11 kHz、W 10 mV と 5 mV)、2〜22 ms の 20 ms を FFT した (1 kHz の整数倍の線がビンにちょうど乗る)。
 2SC1815 は 01-circuits の `09-rf/sim/agc.cir` と同じ仮定のモデル (BF = 250)。**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ベースの電圧 | 0.82 V | 0.822 V | 合う |
@@ -238,6 +260,8 @@ notes:
 | IM3 (9 kHz、W 10 mV) | −58.7 dBc | −60.77 dBm (基本波 −2.04 dBm) | 合う |
 | IM2 の傾き | 6 dB で 12 dB | 12.0 dB | 合う |
 | IM3 の傾き | 6 dB で 18 dB 以上 | 21.2・22.2 dB | 合う (理論 18 dB より多い、上の注) |
+
+</details>
 
 手計算の目安: エミッタ電流 0.17 V ÷ 100 Ω = 1.7 mA、g<sub>m</sub> = 1.7 mA ÷ 25.9 mV = 65.6 mS で、利得 g<sub>m</sub> × RC = 66 倍
 (LTspice の 59 倍はベースの広がり抵抗のぶん小さい)。IM2 の目安は入力の振幅 ÷ (2 × 25.9 mV) = 4.23 ÷ 51.8 = −21.8 dBc (LTspice −24.5 dBc)。

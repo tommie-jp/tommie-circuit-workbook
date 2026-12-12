@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/14-rectifier-power-factor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 全波整流とコンデンサ。Rs (100 Ω) の電圧で電源の電流を見る
@@ -59,7 +63,7 @@ notes:
   - text 5.4,3.6 blue: A
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/14-rectifier-power-factor.svg)
+</details>
 
 - 10-2 と同じ 1N4148 の全波ブリッジ。C1 (47 µF (マイクロファラド)) と RL (4.7 kΩ (キロオーム)) が平滑と負荷
 - W1 は AD の Wavegen (振幅 5 V、50 Hz)。電流は山で 3.6 mA ほど (計算値) で、AD3 の上限 10 mA の内。RL を 4.7 kΩ にしたのはそのため
@@ -67,6 +71,10 @@ notes:
 - 比べる回路: C1 を抜く (抵抗の負荷だけの全波整流、10-1 と同じ形)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/14-rectifier-power-factor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - ADB.2- -- j4 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/14-rectifier-power-factor.svg)
+</details>
 
 - 10-2 の図2 の配置に Rs を足した。W1 は a2 から入り、溝を渡って下の 2 列へ。Rs (h2〜h4) を通って 4 列 (ブリッジの入口 A) へ戻る
 - c2〜c3 の短い線で W1 を 3 列にも出し、CH1 (1+) を a3 に当てる。CH2 は下から 2+ を j2 (W1 の側)、2− を j4 (A の側)
@@ -122,6 +130,10 @@ wires:
 
 力率は Measure の読みから P / (V × I) で計算する。I は CH2 の RMS ÷ 100 Ω。図の電流は、山の形を式で近づけて描いた (下の LTspice の値に合わせた)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/14-rectifier-power-factor-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C1 あり — 電流 (CH2) は山の前後だけの細い山、力率 0.70
@@ -133,7 +145,11 @@ math: {expr: ch1 * ch2 / 100, unit: W, range: 5mW/div, position: -3div}
 measure: [rms, avg, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/14-rectifier-power-factor-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/14-rectifier-power-factor-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -146,7 +162,7 @@ math: {expr: ch1 * ch2 / 100, unit: W, range: 1mW/div, position: -2div}
 measure: [rms, avg, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/14-rectifier-power-factor-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -187,6 +203,8 @@ measure: [rms, avg, vmax]
 `sim/14-rectifier-power-factor.cir` で、振幅 5 V・50 Hz の理想の電源、Rs 100 Ω、1N4148 のモデル (10-1 と同じ、仮定) の全波ブリッジ、
 C1 47 µF・RL 4.7 kΩ と、C1 を外した場合を過渡解析した (立ち上がりの 1.8 s を捨てて 10 周期を見た)。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | C1 あり: I / 電流の山 | 1.39 mA / 3.6 mA | 1.395 mA / 3.617 mA | 合う |
@@ -196,6 +214,8 @@ C1 47 µF・RL 4.7 kΩ と、C1 を外した場合を過渡解析した (立ち�
 | C1 なし: I / 電流の山 / P | 0.53 mA / 0.80 mA / 1.85 mW | 0.529 mA / 0.802 mA / 1.845 mW | 合う |
 | C1 なし: 力率 / THD | 0.99 / 12 % | 0.986 / 11.7 % | 合う |
 | C1 ありの直流 / リップル | 3.35 V / 0.11 Vpp | 3.347 V / 0.105 Vpp | 合う |
+
+</details>
 
 ## 出典
 

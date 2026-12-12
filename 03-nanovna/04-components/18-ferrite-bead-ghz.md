@@ -37,6 +37,10 @@ device: V2
 
 治具の等価回路 (ビーズ A の値)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/18-ferrite-bead-ghz.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 マイクロストリップにチップのビーズを直列に (等価回路)
@@ -68,7 +72,7 @@ wires:
   - J2.2 -- 12,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/18-ferrite-bead-ghz.svg)
+</details>
 
 - R1・L1・R2・C1 の 4 つで 1 個のビーズ。ビーズ B は値だけが替わる
 - T1・T2 は 50 Ω の線路で、S21 の大きさは変えない
@@ -76,6 +80,10 @@ wires:
 ## 実体配線図
 
 4-17 と同じく、5×7 cm の両面の銅張り基板から 40 mm × 20 mm を切り出す。線路の真ん中を 0.8 mm 切り、その隙間を跨いでビーズを半田付けする。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/copper/18-ferrite-bead-ghz.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -95,7 +103,7 @@ notes:
   - text 23,14: 線路を 0.8 mm 切って FB1 を跨がせる
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/copper/18-ferrite-bead-ghz.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -132,6 +140,10 @@ AD3 とオシロは使わない (S パラメータを見る題)。
 
 ビーズ A (汎用) の見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/18-ferrite-bead-ghz-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -148,9 +160,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/18-ferrite-bead-ghz-1.svg)
+</details>
 
 ビーズ B (GHz 帯向け) に付け替えたときの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/18-ferrite-bead-ghz-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -171,7 +187,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/18-ferrite-bead-ghz-2.svg)
+</details>
 
 - 直列のビーズは、Z が大きいほど S21 が下がる。S21 の**谷**がビーズの \|Z\| の**山**
 - ビーズは反射ではなく熱で止める部品だが、50 Ω の系では Z が大きければ反射も増える。
@@ -211,6 +227,8 @@ markers:
 `sim/18-ferrite-bead-ghz.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。
 LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (A) | 100 MHz | S21 | −16.25 dB | −16.25 dB | 合う |
@@ -220,6 +238,8 @@ LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想
 | 図4 (B) | 100 MHz | S21 | −3.39 dB | −3.39 dB | 合う |
 | 図4 (B) | 1.061 GHz | S21 | −16.90 dB | −16.90 dB | 合う |
 | 図4 (B) | 2.4 GHz | S21 | −13.60 dB | −13.60 dB | 合う |
+
+</details>
 
 7 点すべて合う。Z の逆算の式 Z = 100·(1/S21 − 1) は表の Z と S21 の組で算術で確かめた。
 

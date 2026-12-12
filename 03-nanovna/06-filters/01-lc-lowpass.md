@@ -29,6 +29,10 @@ C1 = C7 = 47 pF、L2 = L6 = 330 nH、C3 = C5 = 200 pF、L4 = 560 nH になる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/01-lc-lowpass.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 7 次 LC ローパス (C-L-C-L-C-L-C)
@@ -57,7 +61,7 @@ wires:
   - J2.2 -- 18,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/01-lc-lowpass.svg)
+</details>
 
 - 両端が並列コンデンサ (shunt C) の π 型。直列側はコイル
 - 式の添字は g の番号 (C1・L2・…・C7) で、図の部品番号とは違う。図では 47 pF の
@@ -65,6 +69,10 @@ wires:
   560 nH の L2 が直列側。次数が奇数なので両端の素子は同じ種類 (コンデンサ) になる
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/01-lc-lowpass.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -114,7 +122,7 @@ wires:
   - f33 -- h33 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/01-lc-lowpass.svg)
+</details>
 
 - e 行が信号の通り道。6 つのコンデンサの下側のピン (f 行) を h 行の GND バスへ落とす
 - 回路図の C2・C3 (200 pF) は、それぞれ 100 pF 2 個 (C2a・C2b、C3a・C3b) の並列
@@ -141,6 +149,10 @@ wires:
 
 丸めた値 (47p/330n/200p/560n) で計算した**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/01-lc-lowpass.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -166,7 +178,7 @@ notes:
   - band 1M 28.4M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/01-lc-lowpass.svg)
+</details>
 
 - 部品を E12/E24 系列に丸めたので、実際のカットオフ (−3 dB) は設計の 30 MHz より
   やや低い**約 28.4 MHz**になる (計算値)
@@ -193,6 +205,8 @@ notes:
 `sim/01-lc-lowpass.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 20 MHz | S21 / S11 | −0.06 dB / −18.76 dB | −0.06 dB / −18.76 dB | 合う |
@@ -215,6 +229,8 @@ h 行の GND バス (4-7 の 7 nH/cm)。
 | 同じ部品、GND をベタに | −0.57 dB | −3.9 dB | −20.6 dB | 27.4 MHz |
 | T37-2 手巻き Q = 150 (目安)、図2 の基板 | −0.20 dB | −4.1 dB | −22.1 dB | 27.4 MHz |
 | チップ 2012 (Q = 40)、銅張り基板 | −0.70 dB | −4.0 dB | −20.5 dB | 27.3 MHz |
+
+</details>
 
 - 実測で効くのは**コイルの Q と部品の許容差** (6-11) で、SRF ではない。通過帯域に 0.5 dB ほどの挿入損失が出て、
   カットオフは 1〜1.5 MHz 下がる

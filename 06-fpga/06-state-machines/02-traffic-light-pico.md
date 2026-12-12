@@ -31,6 +31,10 @@ Verilog は 6-1 の `traffic_fsm2` をそのまま使い、長さだけを秒に
 
 6-1 と同じ。長さを秒にした。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/02-traffic-light-pico.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -45,7 +49,7 @@ WALK --> GREEN : 5 s\nbtn_req を 0 に戻す
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/02-traffic-light-pico.svg)
+</details>
 
 | 状態 | 青 (GP15) | 黄 (GP14) | 赤 (GP16) | 歩行者 (GP25) | 長さ |
 | --- | --- | --- | --- | --- | --- |
@@ -55,6 +59,10 @@ WALK --> GREEN : 5 s\nbtn_req を 0 に戻す
 | WALK | 0 | 0 | 1 | 1 | 5 s |
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/02-traffic-light-pico.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -108,7 +116,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/02-traffic-light-pico.svg)
+</details>
 
 - 線で結ぶ代わりに、**同じ名前の端子 (白丸と名前) どうしがつながっている**。U1 の GP15 から出た `GRN` は、D1 の上の `GRN` と AD3 の DIO0 の `GRN` につながる
 - LED は GPIO が 1 (3.3 V) のとき光る。330 Ω (オーム) は LED のカソードと GND の間に置いた
@@ -134,6 +142,10 @@ style:
 LED の電流は (3.3 V − 2.0 V) ÷ 330 Ω ≈ 4 mA (見積り。LED の順電圧を 2.0 V と置いた)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/02-traffic-light-pico.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -170,7 +182,7 @@ wires:
   - AD.GND -- -b50 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/02-traffic-light-pico.svg)
+</details>
 
 - Pico 2 は USB を左に向けて `@ h5` に挿す (0-4 と同じ)。下の列 (h 行) の 19 番 GP14 は 23 列、20 番 GP15 は 24 列。上の列 (c 行) の 21 番 GP16 は 24 列、38 番 GND は 7 列
 - 青 (D1) は GP15 から白の線で 30 列へ。黄 (D2) は GP14 から橙の線 2 本 (j 行で 26 列へ、h 行で 36 列へ) で運ぶ。赤 (D3) は GP16 から灰の線で上の列の 42 列へ運び、溝をまたぐ短い灰の線で下の列へ下ろす
@@ -311,6 +323,10 @@ verilator --binary --timing --top-module tb_top tb_top.v traffic_top.v traffic_f
 シミュレーションの時刻をそのまま写した。ボタンは 1.0 s から 0.2 s だけ押したとした。
 ボタンの跳ね (チャタリング) は描いていない (6-3 で見る)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/02-traffic-light-pico.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 ボタンを押すと、黄の後の赤が 5 s (歩行者)、押さなければ 4 s
@@ -327,7 +343,7 @@ cursors: [10.5s, 23s]
 trigger: BTN falling at 1s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/02-traffic-light-pico.svg)
+</details>
 
 - X1 (10.5 s) は 1 周目の WALK の中。RED が 1 (歩行者の灯は GP25 なので Logic には出ない)
 - X2 (23 s) は 2 周目の RED の中。どちらも RED は 1 だが、続く長さが違う (8〜13 s の 5 s と、21〜25 s の 4 s)

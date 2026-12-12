@@ -34,6 +34,10 @@ mmRISC-2 の RTL を Verilator で C++ にし、電源を入れた直後の状�
 
 ## モデルに入っている物
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/02-verilator-linux-boot.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -69,7 +73,7 @@ CARD --> SD
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/02-verilator-linux-boot.svg)
+</details>
 
 - **Verilator が C++ にするのは、CPU だけではない**。主記憶・UART・SD カードも Verilog で書いたモデルで、CPU と一緒に 1 クロックずつ計算される。
   CPU の側から見ると、実物のボードの SoC ([LiteX](https://github.com/enjoy-digital/litex) で組んだ物) と同じ番地に同じレジスタが見える。だから、実物と同じカーネルの像がそのまま動く

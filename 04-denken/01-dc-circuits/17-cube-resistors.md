@@ -34,6 +34,10 @@ R = 1.2 kΩ にすると、5R/6 = 1000 Ω、3R/4 = 900 Ω、7R/12 = 700 Ω (オ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/17-cube-resistors.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 抵抗 12 本の立方体 (平らに描いた形)
@@ -64,7 +68,7 @@ notes:
   - text 5.5,7.5: H
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/17-cube-resistors.svg)
+</details>
 
 - 立方体を真上から覗いた形 (外の四角が手前の面、内の四角が奥の面)。斜めの R9〜R12 が奥行きの辺
 - 体対角線は A-G (手前の左上と奥の右下)、面対角線は A-C (手前の面の対角)、辺は A-B
@@ -81,6 +85,10 @@ notes:
 1 本の抵抗の電力は最大でも 5 V × 4.17 mA = 20.8 mW (辺 A-B に 5 V を掛けたときの R1。A-B に直に掛かる) で、1/4 W の定格に十分な余裕がある。
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/perfboard/17-cube-resistors.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -143,7 +151,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/perfboard/17-cube-resistors.svg)
+</details>
 
 - 図1 と同じ形に並べた。頂点は A = B17、B = W17、C = W2、D = B2 (外の四角)、E = H12、F = Q12、G = Q7、H = H7 (内の四角)
 - 白い線が手前の面の辺 (R1〜R4) への線、橙が奥の面の辺 (R5〜R8)、黄色が奥行きの辺 (R9〜R12) への線
@@ -188,6 +196,8 @@ B・D・E は同じ 5 V − 1.67 mA × 1.2 kΩ = 3.00 V。同じく G に入る 
 
 `sim/17-cube.cir` で、図1 の 12 本に 5 V を体対角線 A-G・面対角線 A-C・辺 A-B の 3 通りに掛けて直流で解いた。電源は理想。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A-G の合成抵抗・電流 | 1000 Ω・5.00 mA | 1000.0 Ω・5.000 mA | 合う |
@@ -196,6 +206,8 @@ B・D・E は同じ 5 V − 1.67 mA × 1.2 kΩ = 3.00 V。同じく G に入る 
 | A-C の E / B・D・F・H / G の電圧 | 3.33 V / 2.50 V / 1.67 V | 3.333 V / 2.500 V (4 点とも) / 1.667 V | 合う |
 | A-B の合成抵抗・電流 | 700 Ω・7.14 mA | 700.0 Ω・7.143 mA | 合う |
 | A-B の D・E / H / G / C・F の電圧 | 3.21 V / 2.86 V / 2.14 V / 1.79 V | 3.214 V / 2.857 V / 2.143 V / 1.786 V | 合う |
+
+</details>
 
 ## 出典
 

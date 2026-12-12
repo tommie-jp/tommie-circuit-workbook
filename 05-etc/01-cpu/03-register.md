@@ -24,6 +24,10 @@ CPU は計算の途中の値を**レジスタ**に覚えておく。レジスタ
 
 ## 全体の構成
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/03-register.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -51,7 +55,7 @@ U1 --> LED : Q0〜Q3
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/03-register.svg)
+</details>
 
 1. LOAD = 1 のとき、U2 は B (スイッチの IN) を選ぶ。次のクロックの立ち上がりで U1 が IN を取り込む
 2. LOAD = 0 のとき、U2 は A (U1 の Q、今の値) を選ぶ。立ち上がりで U1 は**今の値をもう一度取り込む**ので、値は変わらない
@@ -108,6 +112,10 @@ U1 --> LED : Q0〜Q3
 回路図は 3 枚に分ける。図1 が入力、図2 がセレクタとレジスタ、図3 が表示だ。
 **同じ名前の端子 (IN0〜IN3・LOAD・Q0〜Q3・CLK) は、図をまたいで同じ線**になる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/03-register-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 入力のスイッチ (書き込む値 IN0 から IN3 と LOAD)
@@ -148,10 +156,14 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/03-register-1.svg)
+</details>
 
 - スイッチは DIP スイッチの 1 つ 1 つを別に描いた。SW1 の 1〜4 番が IN0〜IN3、SW2 の 1 番が LOAD。
   ON で 1 (+5 V)、OFF で 0 (10 kΩ (キロオーム) で GND へ)。SW2 の 2〜4 番は使わない
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/03-register-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -221,7 +233,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/03-register-2.svg)
+</details>
 
 - U2 (74HC157) と U1 (74HC273) は**働きでピンを並べた記号**で描いた。箱の中の `02 1A` は PIN 2 が 1A だ。
   実物の DIP のピンの順とは違うので、組むときは PIN の番号で探す
@@ -230,6 +242,10 @@ style:
 - U2 の Y (1Y〜4Y) が U1 の D (1D〜4D) へまっすぐ入る。U1 の 5D〜8D は GND につなぐ
 - U1 の CLK (PIN 11) に AD3 の W1 (0〜5 V、1 Hz) をつなぐ。CLR (PIN 1) は R6 (10 kΩ) で +5 V へ引き、S1 を押すと GND に落ちる
 - U1 の Q (1Q〜4Q) は Q0〜Q3 の線になり、図3 の LED と、U2 の A へ戻る。**この戻る線が「覚えたまま」を作る**。5Q〜8Q は使わない
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/03-register-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -261,7 +277,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/03-register-3.svg)
+</details>
 
 - Q0〜Q3 に、820 Ω と赤の LED を 1 つずつつなぐ。1 が点灯。電流は (5 − 1.9) ÷ 820 ≒ 3.8 mA (順方向電圧 1.9 V は仮定) で、
   74HC の出力の保証 (±4 mA) に収まる
@@ -271,6 +287,10 @@ style:
 **ブレッドボードは full 1 枚。** 左から、DIP スイッチ 2 個と集合抵抗、U2 (74HC157)、U1 (74HC273)、S1、LED 4 つの順に置く。
 線は交差させていない (行に沿う線と、行と行の間を通す線で入れ子にした)。
 IC 2 個 (18 列) と DIP スイッチ 2 個 (8 列) と LED 4 つ (12 列) は half (30 列) に収まらない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/03-register.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -367,7 +387,7 @@ wires:
   - AD.DIO0 -- a32 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/03-register.svg)
+</details>
 
 - **電源**: AD3 の V+ (5 V、赤) を上の + レールの 62 列に、GND (黒) を上の − レールの 61 列に入れる
   (AD3 の線を左右に振り分けて、箱から下りる線どうしが重ならないようにした)。上と下のレールは、
@@ -451,6 +471,10 @@ Logic を走らせ、下の表のとおりにスイッチを倒す。**スイッ
 図5 は、上の手順で見えるはずの Logic の画面だ (計算で作った理想の形で、実測ではない)。
 カーソルは **X1 = 3.75 s** (IN は A に変わったが、Q は 5 のまま) と **X2 = 5.25 s** (5 s の立ち上がりで A を覚えた) に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/logic/03-register.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 LOAD が 1 の間の立ち上がりだけ、IN を Q に覚える (計算)
@@ -472,7 +496,7 @@ cursors: [3.75s, 5.25s]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/logic/03-register.svg)
+</details>
 
 ## 見るべき値 (目安)
 
@@ -530,11 +554,15 @@ trigger: CLK rising at 0s
 
 レジスタ (74HC273) の論理は SPICE の対象外で、本文の動作表とデータシートの値による。電流と周波数の算術を `sim/03-register.cir` の .meas で確かめた (V<sub>F</sub> 1.9 V の仮定。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | LED 1 つの電流 (820 Ω) | 約 3.8 mA | 3.78 mA | 合う |
 | 全体の電流 (LED 4 つ + プルダウン 5 本 + R6) | 最大でも約 18 mA | 18.1 mA | 合う |
 | クロックの上限の見積り (32 ns + 20 ns + 25 ns の逆数) | 約 13 MHz | 13.0 MHz | 合う (ブレッドボードでは 3 MHz までにとどめる) |
+
+</details>
 
 ## 出典
 

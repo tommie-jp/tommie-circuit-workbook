@@ -23,6 +23,10 @@ device: FPGA
 
 LUT とフリップフロップ (FF) の数は 2 回出る。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/08-synth-report.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -48,7 +52,7 @@ N --> U : 2 回目
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/08-synth-report.svg)
+</details>
 
 | 場所 | 出る物 | 分かること |
 | --- | --- | --- |

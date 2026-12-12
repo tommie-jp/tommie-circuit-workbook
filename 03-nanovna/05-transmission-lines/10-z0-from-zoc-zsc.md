@@ -28,6 +28,10 @@ Zoc = −jZ₀、Zsc = +jZ₀ と、**リアクタンスの大きさがそのま
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/10-z0-from-zoc-zsc.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 中身の分からない 1 m のケーブルの先を開放・短絡
@@ -45,7 +49,7 @@ notes:
   - text 4.5,2.7 center: 1 m・Z0 は未知
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/10-z0-from-zoc-zsc.svg)
+</details>
 
 - S1 は「先端を開放 (開) か短絡 (閉) にする」ことを表す。実物にスイッチは
   入れず、先端の SMA に何も挿さない (開放) / 短絡プラグを挿す (短絡)
@@ -66,6 +70,10 @@ notes:
 
 見えるはずの画面 (理想のモデル)。まず先端開放。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/10-z0-from-zoc-zsc-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -82,9 +90,13 @@ markers:
   - 24.73M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/10-z0-from-zoc-zsc-1.svg)
+</details>
 
 先端短絡。掃引とマーカーは図2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/10-z0-from-zoc-zsc-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -102,7 +114,7 @@ markers:
   - 24.73M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/10-z0-from-zoc-zsc-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -131,12 +143,16 @@ markers:
 `sim/10-z0-from-zoc-zsc.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 10 MHz | X | −228.2 Ω | −228.2 Ω | 合う |
 | 図2 | 24.73 MHz | X | −75.0 Ω | −75.0 Ω | 合う |
 | 図3 | 10 MHz | X | 24.7 Ω | 24.7 Ω | 合う |
 | 図3 | 24.73 MHz | X | 75.0 Ω | 75.0 Ω | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

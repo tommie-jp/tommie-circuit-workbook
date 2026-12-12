@@ -18,6 +18,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/06-crystal.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具に水晶を挿す
@@ -34,9 +38,13 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/06-crystal.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/06-crystal.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -57,7 +65,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/06-crystal.svg)
+</details>
 
 10 MHz の HC-49 水晶の等価回路は代表的な値として、モーショナル容量
 Cm ≈ 12 fF、モーショナル抵抗 Rm ≈ 25 Ω (オーム)、電極の容量 Co ≈ 4 pF、
@@ -79,6 +87,10 @@ Q = (1/Rm)√(Lm/Cm) ≈ 5.3 万 — 水晶が Q の高さで知られるとお�
 
 見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/06-crystal.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -96,7 +108,7 @@ notes:
   - band 10.00203M 10.01702M: fs と fp の間 15 kHz
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/06-crystal.svg)
+</details>
 
 ## 見るべき値
 
@@ -128,10 +140,14 @@ Co を大きくする (水晶に並列にコンデンサを足す) と fp は fs
 `sim/06-crystal.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10.002 MHz | S21 / S21 位相 | −1.94 dB / 0.43° | −1.94 dB / 0.4° | 合う |
 | 図3 | 10.017 MHz | S21 / S21 位相 | −75.99 dB / −2.53° | −75.99 dB / −2.5° | 合う |
+
+</details>
 
 2 点すべて図の読み値と合う。
 

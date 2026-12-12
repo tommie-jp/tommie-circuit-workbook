@@ -28,6 +28,10 @@ Vd = 5 V なら vo は ±5 V、Vpp 10 V、実効値 5 V、基本波の実効値 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/06-single-phase-inverter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 単相フルブリッジインバータ (スイッチは DRV8833 の中)
@@ -59,7 +63,7 @@ notes:
   - text 13.5,4.5 blue: B
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/06-single-phase-inverter.svg)
+</details>
 
 - 試験の図と同じく、スイッチ 4 つで描いた。S1〜S4 は DRV8833 の中の MOSFET で、AIN1 = H・AIN2 = L なら S1・S4 がオン (A が +)、
   AIN1 = L・AIN2 = H なら S3・S2 がオン (B が +)。上下の 2 つが同時にオンになって短絡しないよう、IC の中で切り替えの間を空けている
@@ -68,6 +72,10 @@ notes:
 - M1 (CH1) は A と B の間 (差動)。出力 vo = vA − vB
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/06-single-phase-inverter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -114,7 +122,7 @@ wires:
   - AD.2- -- -b12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/06-single-phase-inverter.svg)
+</details>
 
 - DRV8833 のモジュールはブレッドボードの外に置き、線でつなぐ。ピンの名前は IC の名前で書いた (モジュールによって IN1・OUT1・EEP などと印字が違う)。
   nSLEEP (EEP) を 5 V にしないと IC が眠ったままになる
@@ -133,6 +141,10 @@ wires:
 
 Frequency を 1 Hz に下げると、D1 と D2 が 0.5 秒ずつ交互に光るのが見える。50 Hz では目が追いつかず、2 つとも光って見える。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/06-single-phase-inverter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 50 Hz — 出力 vo (CH1) は ±5 V の方形波、AIN1 (CH2) と同じ向き
@@ -143,7 +155,7 @@ ch2: {wave: square 50Hz 1.65V offset 1.65V, range: 1V/div, position: -3.8div}
 measure: [vpp, rms, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/06-single-phase-inverter.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -183,6 +195,8 @@ AD の CH1 は A (10 列) と B (18 列) を差動で挟んでいる。B は GND
 `sim/06-single-phase-inverter.cir` で、Vd = 5 V、50 Hz のフルブリッジ (スイッチのオン抵抗 0.2 Ω ずつの仮定)、
 負荷は 220 Ω + 逆並列の LED (順電圧 1.9 V ほどのモデル) を過渡解析した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 の Peak-Peak | 10.0 V | 9.99 V | 合う |
@@ -190,6 +204,8 @@ AD の CH1 は A (10 列) と B (18 列) を差動で挟んでいる。B は GND
 | 基本波の実効値 | 4.50 V | 6.359 V (振幅) ÷ √2 = 4.50 V | 合う |
 | 3 次の高調波 | (1/3) | 2.12 V = 基本波の 33.3 % | 合う |
 | 負荷の電流 | ±14 mA | 14.2 mA | 合う |
+
+</details>
 
 ## 出典
 

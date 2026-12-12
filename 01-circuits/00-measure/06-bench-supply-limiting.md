@@ -21,6 +21,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/06-bench-supply-limiting-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 安定化電源の CV / CC の切り替わり
@@ -42,7 +46,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/06-bench-supply-limiting-1.svg)
+</details>
 
 図1 の電源を **5 V、電流制限 10 mA** に設定し、負荷 `RL` (1 kΩ (キロオーム) の可変抵抗) を 1 kΩ と 100 Ω に
 合わせて、出力の電圧を電源の表示かテスターで読む。
@@ -61,6 +65,10 @@ CC に入ると出力電圧が設定値より下がる。これが**電流制限
 次に、電流制限を掛けたまま、トランジスタで LED を点滅させる回路 (図2) を FG の方形波で動かす。
 トランジスタ Q1 は、ベースに電流が入っている間だけ LED の電流を通すスイッチとして働く
 (しくみは 2-1 で扱う。ここでは電源と FG の使い方だけを見る)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/06-bench-supply-limiting-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -98,7 +106,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/06-bench-supply-limiting-2.svg)
+</details>
 
 回路の中身は 2-1 と同じ (`R1` = 330 Ω、`RB` = 10 kΩ、Q1 = 2SC1815)。
 2-1 では電池と手で切り替えるスイッチで動かす回路を、ここでは安定化電源と FG の方形波で動かす。
@@ -117,6 +125,10 @@ FG は **0 V/5 V の方形波、1 Hz** に設定する (人の目で点滅が分
 2-1 で Analog Discovery の V+ と W1 から取っていた 5 V と入力を、ここでは安定化電源 (PSU) と FG から取る。
 Analog Discovery 3 (AD3) は電源にも信号発生器にも使わず、Scope だけで波形を見る。この題は安定化電源そのものが題材で、
 AD3 の Supplies には電流制限を決める設定が無いため、電源は PSU を使う。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/06-bench-supply-limiting.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -157,7 +169,7 @@ wires:
   - AD.2- -- -t16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/06-bench-supply-limiting.svg)
+</details>
 
 LED の電流は 8.5 mA で、ブレッドボードの範囲 (1 穴 200 mA、ブレッドボード全体 500 mA) と PSU の電流制限 20 mA に収まる。
 `Q1` は平らな面を奥に向けて挿す (2-1 と同じ)。
@@ -210,6 +222,10 @@ AD で Amplitude 1 V の題は、FG では 2 Vpp にする。
 計器は、図3 の入力 (CH2) とコレクタ (CH1) を見る AD3 の Scope。FG の 1 Hz は 10 MHz よりずっと遅く、Scope の範囲に収まる。
 時間は 200 ms/div (2 周期が画面に入る)、電圧は両方 1 V/div、トリガは CH2 の立ち上がり 2.5 V。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/06-bench-supply-limiting.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 FG の 1 Hz 方形波 (CH2) と、点滅するコレクタ (CH1)
@@ -221,7 +237,7 @@ cursors: [0, 500ms]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/06-bench-supply-limiting.svg)
+</details>
 
 CH2 が 5 V の 0.5 秒だけ LED が点き、その間コレクタは約 0.2 V に落ちる。CH2 が 0 V の間は LED が消え、コレクタは約 3.5 V (2-1 と同じ値)。
 
@@ -242,6 +258,8 @@ CH2 が 5 V の 0.5 秒だけ LED が点き、その間コレクタは約 0.2 V 
 `sim/06-bench-supply-limiting.cir` で図1・図2 を解いた。電源は 10 mA の定電流源を 5 V でクランプした等価 (CV/CC の切り替わりを表す)。
 図2 の LED は 1-1 と同じ仮定のモデル (V<sub>F</sub> 約 2.0 V @ 9 mA)、Q1 は 2SC1815。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 図1、RL = 1 kΩ の出力 | 5.0 V (CV) | 5.0 V | 合う |
@@ -249,6 +267,8 @@ CH2 が 5 V の 0.5 秒だけ LED が点き、その間コレクタは約 0.2 V 
 | 図2、点灯時の R1 の両端 | 約 2.8 V | 2.86 V | 合う |
 | 図2、点灯時の電流 | 約 8.5 mA | 8.67 mA | 合う |
 | 図2、点灯時のコレクタ | 約 0.2 V | 0.14 V | 合う (飽和の深さはモデルで 0.1〜0.2 V と動く) |
+
+</details>
 
 消灯時のコレクタ約 3.5 V (オシロの入力抵抗 1 MΩ を含む) は 2-1 で確かめてある。
 

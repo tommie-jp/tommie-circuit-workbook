@@ -52,6 +52,10 @@ Analog Discovery 3 だけを使う。Supplies・W1・W2 は 14-3 と同じで、
 数は計算値 (目安)。出力の大きさの見積りは 14-3 の計器の画面と同じで、W2 = 448.2 kHz のとき 66.9 mV<sub>p</sub> (−13.5 dBm)。
 547.8 kHz のときは ±5 % の部品で 30 dB 下がったとして 2.1 mV で描いた。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/09-image-reject-depth-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 W2 = 448.2 kHz — 49.8 kHz の線が立つ
@@ -69,7 +73,11 @@ signal:
 markers: [49.8k, 498k, 946.2k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/09-image-reject-depth-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/09-image-reject-depth-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -88,7 +96,7 @@ signal:
 markers: [49.8k, 498k, 1045.8k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/09-image-reject-depth-2.svg)
+</details>
 
 - 図1 と図2 は同じ尺度 (Top 3 dBm、20 dB/div)。10 dB/div だと図2 の一番高い線が上端から 4 目盛下に潰れる
 - マーカー 1 (49.8 kHz) が **−13.5 dBm から −43.6 dBm へ、約 30 dB** 下がる。これがイメージ除去の比 (±5 % の部品の目安。理想の部品なら 85 dB 以上)
@@ -116,11 +124,15 @@ markers: [49.8k, 498k, 1045.8k]
 デッキは 14-3 と同じ `sim/03-image-reject-hartley.cir` (過渡解析。モデルの仮定は 14-3 の「LTspice での確かめ」)。
 LTspice は `reltol = 1e-6` で走らせた (既定の 1e-3 だと、深い打ち消しの数字は数値の誤差で 70 dB 付近に頭打ちになる)。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 理想の部品でのイメージ除去 | 59 dB | 86 dB (LTspice、数値の底)、式で 95 dB | 直した (下記) |
 | U2 の利得が 5 % 違う | 32 dB (20 log(2 / 0.05)) | 32.3 dB | 合う |
 | IF の網の C16 が +5 % | (本文に無い) | 35.1 dB | 参考 |
+
+</details>
 
 - **「理想の部品で 59 dB」は誤りだった**: 加算の 100 kΩ の負荷は I 側 (R3 と C14) と Q 側 (C16 と R4) に対称に付くので、負荷込みでも打ち消しは崩れない (式で 95 dB、`reltol = 1e-6` の LTspice で 86 dB)。
   59 dB は既定の許容誤差による数値の頭打ちと見て、**「理想の部品なら 85 dB 以上」** に直した。実物の抑圧は部品のばらつきで 25〜35 dB 程度に決まるので、結論は変わらない

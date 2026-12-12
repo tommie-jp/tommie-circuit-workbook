@@ -28,6 +28,10 @@ R = 50 Ω なら Γ = 0 (SWR = 1、反射なし)。R が大きくても小さく
 
 抵抗を SMA コネクタに直付けした 1 端子の負荷 (基板は使わない)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/01-swr-impedance-reading.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 抵抗 1 個の負荷
@@ -41,9 +45,13 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/01-swr-impedance-reading.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/01-swr-impedance-reading.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -63,7 +71,7 @@ wires:
   - g9 -- 09 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/01-swr-impedance-reading.svg)
+</details>
 
 R1 を 25 Ω・50 Ω・100 Ω・200 Ω と挿し替えて、SWR と Smith チャートの動きを見る
 (E24 に無い値は 5-5 の表の作り方で作る)。ユニバーサル基板に流れる電流は数 mA 以下で、ユニバーサル基板の範囲に収まる。
@@ -81,6 +89,10 @@ R1 を 25 Ω・50 Ω・100 Ω・200 Ω と挿し替えて、SWR と Smith チャ
 
 100 Ω を負荷にしたときの**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/01-swr-impedance-reading.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -96,7 +108,7 @@ markers:
   - 50M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/01-swr-impedance-reading.svg)
+</details>
 
 - Smith チャートでは実軸上、中心 (50 Ω) より右の r = 2 (100 Ω) の点で止まったまま
   動かない (純抵抗、周波数に依らない)
@@ -125,9 +137,13 @@ markers:
 `sim/01-swr-impedance-reading.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 50 MHz | SWR | 2.00 | 2.00 | 合う |
+
+</details>
 
 1 点すべて図の読み値と合う。
 

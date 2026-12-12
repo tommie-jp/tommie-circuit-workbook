@@ -38,6 +38,10 @@ De-embedding のいちばん簡単な形。直列の Z を引くだけ)。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/circuit/03-batch-measurement.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具に 100 pF を挿す (挿し替えて 10 回)
@@ -56,9 +60,13 @@ notes:
   - text 5,3.2 blue center: C1 の代わりに銅線も 1 回測る
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/circuit/03-batch-measurement.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/perfboard/03-batch-measurement.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -79,7 +87,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/perfboard/03-batch-measurement.svg)
+</details>
 
 - 3-1 の治具の部品の穴 (f10・i10) に、IC ソケットのばらしたピン 2 本を半田付けしておくと、半田ごてを当てずに 10 個を挿し替えられる。
   ピンの分の線も「治具の線」に入り、銅線の掃引で一緒に引かれる
@@ -100,6 +108,10 @@ wires:
 
 治具の線 45 nH と 100 pF (ESL 5 nH、目安) を挿したときに見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/03-batch-measurement.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -115,7 +127,7 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/03-batch-measurement.svg)
+</details>
 
 S21 の位相が正 (進み) なのは容量性だから。銅線だけなら 10 MHz で −0.00 dB・−1.6° (誘導性で遅れ) になる。
 
@@ -213,12 +225,16 @@ if __name__ == "__main__":
 S21 の実部・虚部から Z と C を出した (スクリプトと同じ式)。理想のモデルで、実測ではない。読み値の虚部は符号が落ちて返るので、
 符号は位相から付けた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 銅線の Z | +j2.83 Ω (45 nH) | +j2.827 Ω (45.0 nH) | 合う |
 | 100 pF の S21 (図3) | −5.36 dB・+57.3° | −5.36 dB・+57.3° | 合う |
 | 100 pF、引かない | 102.0 pF | 102.01 pF | 合う |
 | 95・100・105 pF、引いた後 | 95.2・100.2・105.2 pF (+0.2 %) | 95.18・100.20・105.22 pF | 合う |
+
+</details>
 
 1 / (1 − (2π × 10 MHz)² × 45 nH × 100 pF) = 1.018、同じく 5 nH なら 1.002 (算術)。
 

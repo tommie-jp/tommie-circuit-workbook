@@ -22,6 +22,10 @@ TVS が電圧を押さえて回路を守り、その大きな電流で PTC が�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/15-ptc-tvs-protection.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 PTC と TVS で 5 V の回路を守る (電源は電流制限つきの電源装置)
@@ -53,7 +57,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/15-ptc-tvs-protection.svg)
+</details>
 
 - PSU は電流制限つきの電源装置。普段は 5.0 V、電流制限 200 mA。「まちがえて 9 V」の代わりに、電圧のつまみを 9.0 V に上げる
 - PTC1 は MF-R005 (保持電流 50 mA・切れ始めの電流 100 mA、冷えた抵抗 7.3〜11.1 Ω (オーム)、データシートの値)
@@ -62,6 +66,10 @@ style:
 - RS (1 Ω) は回路全体の電流を見るシャント。CH2 が RS の両端 (1 mA で 1 mV)、CH1 が回路の電圧 VL
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/15-ptc-tvs-protection.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -96,7 +104,7 @@ wires:
   - AD.2- -- -b13 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/15-ptc-tvs-protection.svg)
+</details>
 
 - 電源装置の + (赤) は 3 列、− (黒) は上の青いレールへ。PTC1 (`b3`–`b7`) を通った 7 列が VL
 - TVS1 は帯 (カソード) を 7 列 (`c7`)、アノードを 11 列 (`c11`) に挿す。R1 (`a7`–`a14`) と LED (`c14`–`c17`) の先も 11 列へ (橙の線 `b17`–`b11`)
@@ -113,6 +121,10 @@ wires:
 3. 電源装置の電圧のつまみを 9.0 V まで素早く回す (t = 0)。40 秒ほど待つ
 4. 電圧を 5.0 V に戻し、1 分ほど待って PTC1 が冷えると、元の電流 (約 9 mA) に戻る
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/15-ptc-tvs-protection.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 電源を 5 V から 9 V に上げる — TVS が 7 V に止め、PTC が電流を絞る
@@ -127,7 +139,7 @@ notes:
   - text ch2 25s 33mV: PTC が温まって 33 mA に絞る
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/15-ptc-tvs-protection.svg)
+</details>
 
 図3 は理想 (計算) の画面で、下の LTspice の結果 (PTC は仮定の熱のモデル) をなめらかな式で近似して描いた。読み方は次のとおり。
 
@@ -174,6 +186,8 @@ PTC1 の切れ始めの時間と落ち着く電流は、PTC1 の個体・周り�
 PTC1 は仮定の熱のモデル (冷えた抵抗 9.2 Ω、熱抵抗 600 K/W、熱容量 0.1 J/K、80 °C を超えると抵抗が急に上がる)。保持 50 mA で 11 K しか温まらず、
 100 mA でほぼ 80 °C に届くように、データシートの保持・切れ始めの電流に合わせた。TVS1 は降伏 6.8 V・動作抵抗 0.065 Ω の仮定。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ふだんの VL・電流 | 4.92 V・8.8 mA | 4.919 V・8.81 mA | 合う |
@@ -183,6 +197,8 @@ PTC1 は仮定の熱のモデル (冷えた抵抗 9.2 Ω、熱抵抗 600 K/W、�
 | 100 mA を割るまで | 約 12 s | 12.1 s | 本文の値は LTspice の読み (仮定のモデル) |
 | 落ち着いた後の電流・VL | 33 mA・6.85 V | 32.7 mA・6.849 V | 合う |
 | 落ち着いた後の PTC1 の温度・損失 | 65 °C・70 mW | 65.2 °C・70.4 mW | 本文の値は LTspice の読み (仮定のモデル) |
+
+</details>
 
 切れるまでの時間と釣り合いの電流は PTC の熱の仮定で決まる。ここで確かめたのは、TVS が押さえ PTC が絞る順番と、そのときの電圧・電流の釣り合いの算術。
 

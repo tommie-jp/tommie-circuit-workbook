@@ -293,6 +293,10 @@ PC の端末 (8-26 と同じ打ち方) には `PASS` か `FAIL` が 1 秒ごと�
 
 シミュレーションの時刻を写した。CS# を下げた時刻を 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/02-psram-9k.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 命令と番地を 3 クロックで送り、3 番めから 6 クロックあと (X2) にデータが出る
@@ -308,7 +312,7 @@ signals:
 cursors: [518.5ns, 1407.4ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/02-psram-9k.svg)
+</details>
 
 - `DQ_HOST` は FPGA が、`DQ_MEM` は PSRAM (モデル) がデータの線を出している間。命令と番地は CK の 1〜3 番め、読んだデータは 9 番めに載る
 - X1 が 3 番めの CK の立ち上がり、X2 が 9 番めの立ち上がり。ΔX (Δ はデルタ) = 888.9 ns は CK の 6 周期で、レイテンシ 3 クロックの 2 倍
@@ -317,6 +321,10 @@ cursors: [518.5ns, 1407.4ns]
 ## 電池で動かす
 
 図2 は、書き込んだあとの Tang Nano 9K を単 3 電池 3 本 (4.5 V) で動かす配線。結果はボードの上の LED で見るので、書き込んだあとは USB を抜いてよい。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/02-psram-9k.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -341,7 +349,7 @@ wires:
   - -t32 -- a32 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/02-psram-9k.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` (31 番ピン、27 列) へ赤の線を下ろす。

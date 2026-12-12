@@ -33,6 +33,10 @@ device: SIM
 
 図 1 は、2 つの書き直しの形。`seg7x2` は同じ関数を 2 回呼び、`pri_n` は `N` から幅 `W` を求めてからポートの幅を決める。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/18-function-localparam.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -67,7 +71,7 @@ W ..> C : 幅を決める
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/18-function-localparam.svg)
+</details>
 
 - `seg7()` の 1 回目と 2 回目は、別々の回路になる。Tang Nano 9K 向けに合成すると、1-8 のデコーダ 1 つが LUT4 7 個、`seg7x2` が 14 個だった (下の表)
 - `clog2` は回路にならない。エラボレーションで 3 (N = 8) や 2 (N = 4) という数になり、ポートの幅に使われるだけだ
@@ -188,6 +192,10 @@ bad_override.v:7: error: Cannot override localparam `SA` in `bad_override.u`.
 組まない題なので、計器は使わない。`pri_n #(.N(8))` の例 8 つを、ロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、1 例を 1 ms とした。カーソル X1 は `v = 0x13` (6.5 ms)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/18-function-localparam.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 N = 8 の pri_n は 1 のビットのいちばん大きい番号を出す (実行結果から作った図)
@@ -213,7 +221,7 @@ buses:
 cursors: [6.5ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/18-function-localparam.svg)
+</details>
 
 ## 見るべき値 (実行結果)
 

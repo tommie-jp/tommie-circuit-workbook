@@ -25,6 +25,10 @@ soft-fpga の 06-8080 は RTL (vm80a) をクロックごとに動かすので、
 
 T ステートは、4-12 で見た `SYNC` で区切って数える。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/14-count-t-states.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -45,7 +49,7 @@ stop
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/14-count-t-states.svg)
+</details>
 
 - `SYNC` の立ち上がりがマシンサイクルの頭。その頭の status に M1 ビットが立っていれば、新しい命令の取り込み
 - M1 の頭から次の M1 の頭までが 1 命令。間の `step()` の数を 2 で割ると T ステート数になる。vm80a は `clk` を `f1`・`f2` の 2 相に分けて動くので、1 T は `clk` 2 周期
@@ -102,6 +106,10 @@ PAD=$(printf '00 %.0s' $(seq 12))   # 0034〜003F の NOP
 `PUSH B` の 1 命令を `logic` のフェンスで描く。PC で取った 24 サンプルで、1 T を 1 ms と置いた仮の目盛。
 `T` は soft-fpga の `t_state` のレーンと同じ、マシンサイクルの中の T ステートの番号。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/14-count-t-states.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 PUSH B は 5 + 3 + 3 = 11 T で、スタックへ書く 2 つのサイクルで WR_N が下がる
@@ -119,7 +127,7 @@ cursors: [0ms, 11ms]
 trigger: SYNC rising at 5ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/14-count-t-states.svg)
+</details>
 
 | 時刻 (ms) | マシンサイクル | status | 何をしているか |
 | --- | --- | --- | --- |

@@ -19,6 +19,10 @@ SRF (約 7 MHz) をまたいで見るのが題材なので、3 MHz を超えて 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/04-self-resonance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗と 100 µH のコイル (掃引)
@@ -46,13 +50,17 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/04-self-resonance.svg)
+</details>
 
 - L<sub>DUT</sub> と並列に描いた **Cp (5 pF)** は実装した部品ではなく、コイルの巻線間に
   できる寄生容量。実物には無いラベルだが、SRF を計算するために書いてある
 - SRF = 1 / (2π√(L·Cp) (π はパイ)) ≈ **7.12 MHz** (Cp は仮定値。実測の SRF から逆算もできる)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/04-self-resonance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -76,7 +84,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/04-self-resonance.svg)
+</details>
 
 配線の考え方は 6-1〜6-3 と同じ。寄生容量はブレッドボードの上には現れない (コイルの中の話)
 ので、実体配線図には出てこない。
@@ -93,6 +101,10 @@ Rref (10 kΩ (キロオーム)) は**共振点付近に合わせてある**。�
 Rref よりずっと小さく、CH2 の読みが小さくなって誤差が増えるが、この題の目的は
 正確な \|Z\| そのものより**位相が反転する周波数を見つけること**なので実害は小さい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/04-self-resonance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 SRF の上 (7.5 MHz) では CH2 (コイルの両端) が CH1 (電流) より約 90° 遅れる
@@ -104,7 +116,7 @@ cursors: [33.3ns, 66.5ns]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/04-self-resonance.svg)
+</details>
 
 図3 は 7.5 MHz の 1 点を、オシロの時間波形で見た画面 (計算値)。CH1 (Rref の両端) は電流に比例し、CH2 は L<sub>DUT</sub> の電圧。
 コンデンサは電圧が電流より 90° 遅れるので、CH2 が CH1 より 1/4 周期 (33 ns) 遅れる。SRF の下の 7.0 MHz では CH2 が約 89° 進む。
@@ -129,6 +141,10 @@ CH1 は 100 mV/div、CH2 は 500 mV/div と尺度を変えてあり、CH2 の Vp
 
 掃引で記録した \|Z\| と位相を周波数に対して並べると、次の形になる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/04-self-resonance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 7.12 MHz (SRF) で |Z| が山になり、位相が +90° から −90° へ反転する
@@ -146,7 +162,7 @@ notes:
   - level 0deg
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/04-self-resonance.svg)
+</details>
 
 分かること:
 
@@ -158,6 +174,8 @@ notes:
 
 `sim/04-self-resonance.cir` で図1 (Rref 10 kΩ、100 µH に巻線抵抗 3 Ω を直列し、並列に Cp 5 pF) を交流解析した。Rs・Cp は本文の仮定で、**実測ではない**。|Z| = Rref × |V(CH2) / (V(CH1))|。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 100 kHz | 63 Ω、+87.3° | 62.9 Ω、+87.3° | 合う |
@@ -166,6 +184,8 @@ notes:
 | 7.5 MHz | 43 kΩ、−89.7° | 42.8 kΩ、−89.7° | 合う |
 | 7.5 MHz の CH1・CH2 | 0.228 V・0.972 V | 0.228 V・0.972 V | 合う |
 | SRF | 7.12 MHz | 1 / (2π√(100 µH × 5 pF)) = 7.118 MHz (\|Z\| のピークは 6.5 MΩ) | 合う |
+
+</details>
 
 ## 出典
 

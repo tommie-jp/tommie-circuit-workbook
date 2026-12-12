@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/11-battery-efficiency.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 S1 で充電 (1 側、Rc から) と放電 (2 側、Rd へ) を切り替える
@@ -55,7 +59,7 @@ notes:
   - text 2.6,5 blue: 放電
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/11-battery-efficiency.svg)
+</details>
 
 - 5 V は AD3 の Supplies (V+)。S1 を 1 側に倒すと、5 V から Rc (180 Ω (オーム)) を通して電池 B1 を充電する。
   2 側に倒すと、B1 が Rd (56 Ω) に放電する。Rc と Rd が、蓄電所の変換器 (PCS) の代わり
@@ -64,6 +68,10 @@ notes:
 - 電池は単 3 形のニッケル水素電池 (1.2 V)。アルカリ電池は充電できないので使わない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/11-battery-efficiency.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -100,7 +108,7 @@ wires:
   - BAT.- -- j22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/11-battery-efficiency.svg)
+</details>
 
 - 上の赤いレールが V+ (5 V)、青いレールが GND。Rc (4〜10 列) は赤いレールから S1 の 1 側 (10 列) へ
 - S1 (スライドスイッチ、10〜12 列) の中央 (11 列) が電池の +。11 列は溝をまたぐ橙の線で下の段へ降り、
@@ -164,6 +172,10 @@ Rs の両端の電圧 (÷ 10 Ω で電流)。テスターの電流レンジを�
 | 電池の電力量 | 13.03 mWh (入れた) | 11.88 mWh (取り出した) |
 | 電源から出た・負荷に届いた電力量 | 47.9 mWh (5 V から) | 10.1 mWh (Rd に) |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/graph/11-battery-efficiency.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 30 分充電し、同じ電荷を放電する (目安の一定値で描いた)
@@ -181,7 +193,7 @@ lines:
     - 60.6 -18.8
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/graph/11-battery-efficiency.svg)
+</details>
 
 分かること:
 
@@ -200,6 +212,8 @@ lines:
 `sim/11-battery-efficiency.cir` で、電池を充電中 1.36 V・放電中 1.24 V の電圧源 (仮定) に置き、動作点を解いた。
 時間と電力量は算術。電池の電圧は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 充電の電流・CH1・CH2 | 19.2 mA、1.552 V、+0.192 V | 19.16 mA、1.552 V、+0.192 V | 合う |
@@ -207,6 +221,8 @@ lines:
 | 放電の時間 | 30.6 分 | (算術) 9.579 mAh ÷ 18.79 mA = 0.510 h | 合う |
 | 電池の電力量 | 13.03 / 11.88 mWh | (算術) 1.36 × 19.16 × 0.5 = 13.03、1.24 × 18.79 × 0.510 = 11.88 | 合う |
 | 全体の電力量 | 47.9 / 10.1 mWh | (算術) 5 × 19.16 × 0.5 = 47.9、18.79² × 56 × 0.510 = 10.1 | 合う |
+
+</details>
 
 ## 出典
 

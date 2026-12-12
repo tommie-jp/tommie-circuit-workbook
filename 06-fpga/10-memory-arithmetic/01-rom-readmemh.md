@@ -37,6 +37,10 @@ Soft-FPGA-TD4 の `TD4.v` は、ROM の 16 語を `rom[4'b0000] = 8'b1011_0011;`
 
 図 1 は、ROM と中身のファイルの関係だ。番地を入れると語が出る。ファイルは始める前に 1 回だけ読まれる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/01-rom-readmemh.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -57,7 +61,7 @@ HEX ..> ROM : $readmemh\n(始める前に 1 回)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/01-rom-readmemh.svg)
+</details>
 
 ## Verilog
 
@@ -197,6 +201,10 @@ PASS: 16 語とも期待値と同じ
 A3〜A0 は `addr`、D7〜D0 は `data` の各ビットで、バスの値は 16 進で読む。
 窓は最初の 10 µs で、プログラムのある番地 0〜9 を描いた。番地 3 と 4 は同じ `b8` なので、DATA の箱は 1 つにつながる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/01-rom-readmemh.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 番地 (ADDR) を 1 us ごとに進めると、prog.hex の語が DATA に出る
@@ -221,7 +229,7 @@ buses:
 cursors: [0.5us, 9.5us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/01-rom-readmemh.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

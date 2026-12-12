@@ -25,6 +25,10 @@ board: BB
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/07-clock.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 top to bottom direction
@@ -74,7 +78,7 @@ GATE --> HOUR : 時を +1
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/07-clock.svg)
+</details>
 
 ## 時刻の初期設定 — 時と分は +1 ボタンで、秒は最初の正時パルスで
 
@@ -213,6 +217,10 @@ IC の電源 (PIN 14 または 16) と GND (PIN 7 または 8) は、図の下�
 
 ### ユニット 3: 分
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 分のカウンタ (ユニット 3)
@@ -336,13 +344,17 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-1.svg)
+</details>
 
 - 秒とほぼ同じ作りで、イネーブルは ENM (秒からの桁上がり ENMU と、分 +1 のボタンの OR。図3) から始まる。データ入力はすべて GND。
 - 一の位 (U23) の出力 MU0〜MU3 を右へ伸ばし、その下の U34A (9 の判定 MU9)・U34B (十の位を進める ENMT)・U42C (LOAD を作る LDMU) へ直接つないだ。LDMU は上を回って U23 の LOAD へ戻る。十の位 (U24・U34C・U34D・U42D) も同じ形で、U34D の出力が時へ行く桁上がり CM。
 - U34D の CM (分が 59 で桁上がり) は、時のユニットへ行く。
 
 ### ユニット 4: 時
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -484,7 +496,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-2.svg)
+</details>
 
 - 時のイネーブル ENH は、CMB と、正時の +1 (HP) の OR だ (U40C)。CMB は、分の桁上がり CM と時 +1 のボタンの OR (図3)。
 - U35A は時の一の位が 9。U35B は、9 で ENH が来たとき (ENHT) で、十の位を 1 つ進める。
@@ -492,6 +504,10 @@ style:
 - データ入力はすべて GND。
 
 ### ユニット 5: +1 ボタン
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -546,7 +562,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-3.svg)
+</details>
 
 - ボタンは設定ボタン (図5) と同じ作りで、10 kΩ で +5 V に引き上げ、1 µF で 10 ms ほどのチャタリング除去を入れ、
   シュミットのインバータ (U47、74HC14) で整える。押すと BM・BH が H になる。
@@ -556,6 +572,10 @@ style:
 - 74HC14 の使わない 4 回路の入力 (PIN 5・9・11・13) と、74HC32 の使わない 2 回路の入力 (PIN 9・10・12・13) は GND につなぐ。
 
 ### ユニット 6: 窓判定
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-4.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -670,7 +690,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-4.svg)
+</details>
 
 - 左上は「秒が 30 以上か」(U36C・U39C で X)、「分が 30 以上か」(U36D・U40B で M30)、「分が 59 か」(U36B で M59 = MT5 かつ MU9。MT5・MU9 は図1の U34 から来る)。
 - 左下は、分の 7 ビットのどれか 1 つでも 1 かどうか (U38A〜U38D・U39A・U39B で OF)。OF が L のときだけ、分は 00。
@@ -678,6 +698,10 @@ style:
 - 未同期なら O3 は 1 になるので、ACC = P で、窓を見ずに受け付ける。
 
 ### ユニット 7: 同期と設定
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-5.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -771,7 +795,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-5.svg)
+</details>
 
 - 設定ボタンは、10 kΩ で +5 V に引き上げ、1 µF で 10 ms ほどのチャタリング除去を入れ、シュミットのインバータ (U45A) で BTN にする。押すと BTN が H。
 - パワーオンは、100 kΩ と 10 µF (時定数 1 秒) の立ち上がりをシュミットのインバータ (U45B) に通す。電源を入れてから約 0.9 秒、PON が H になる。
@@ -779,6 +803,10 @@ style:
 - 同期済み SY は、74HC74 の D フリップフロップ 1 つ。D = (SY または ACC) かつ SETN。正時パルスを受け付けると 1 になり、設定中は 0 に戻る。74HC74 の CLR・PRE は +5 V、使わないほうの D と CLK は GND につなぐ。NSY で赤い LED が点く (未同期)。
 
 ### ユニット 8: 表示
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-6.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -853,7 +881,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/07-clock-6.svg)
+</details>
 
 - CD4511B は BCD を 7 セグメントの信号にする。LT と BL を +5 V、LE を GND にすると、入力がそのまま表示になる。
 - 図は秒の一の位 (SU0〜SU3) の例。ほかの 5 桁も同じ回路で、入力だけが下の表のとおり違う。1 セグメントに 330 Ω を直列に入れ、約 9 mA で光らせる。7 セグメントは共通カソード。
@@ -914,6 +942,10 @@ style:
 窓判定と同期と設定を半田付けで残すときの、同じ回路のユニバーサル基板の図は [2-11](11-clock-perfboard.md) に分けた。
 
 ### ブレッドボード 2・3: 窓判定
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/07-clock-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -998,7 +1030,11 @@ wires:
   - g19 -- g21 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/07-clock-1.svg)
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/07-clock-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -1074,12 +1110,16 @@ wires:
   - i16 -- i18 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/07-clock-2.svg)
+</details>
 
 - 2 枚で窓判定の 6 個の IC (U36〜U40、U43) を載せる。ブレッドボードの外から来る信号 (ST0〜ST2、MT0〜MT2、MU0〜MU3 など) は、上の箱から入れ、出す信号 (ACC、LDHU など) は下の箱へ出す。
 - ACC は図7 の基板で作り、図9 の基板 (U41・U44) へ渡す。
 
 ### ブレッドボード 4: 同期と設定
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/07-clock-3.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -1172,9 +1212,13 @@ wires:
   - i33 -- i34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/07-clock-3.svg)
+</details>
 
 ### ブレッドボード 5: +1 ボタン
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/07-clock-4.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -1228,7 +1272,7 @@ wires:
   - XB.CMB -- j26 purple
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/07-clock-4.svg)
+</details>
 
 - ボタン S1 (分 +1) と S2 (時 +1) は溝をまたいで挿す。上の組を − レールへ、下の組がボタンの点で、R1・R2 (10 kΩ) で + レールへ引き、C3・C4 (1 µF) を − レールへ。
 - ボタンの点を U47 (74HC14) の 1A・2A へ (白)、1Y・2Y を U48 (74HC32) の 1B・2B へ (緑)。
@@ -1285,6 +1329,10 @@ ENP (PIN 7) と ENT (PIN 10) は同じ信号につなぐ。
 
 ### 正時パルスでリセットする
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/logic/07-clock.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図11 正時パルスで分と秒が 0 に戻り、時が +1 になる (計算)
@@ -1306,7 +1354,7 @@ buses:
 cursors: [0.5625s, 1.5625s]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/logic/07-clock.svg)
+</details>
 
 ## 見るべき値
 
@@ -1344,11 +1392,15 @@ cursors: [0.5625s, 1.5625s]
 
 カウンタ・窓判定・同期の論理は SPICE の対象外。アナログの値だけを `sim/07-clock.cir` で確かめた (LED は赤の仮定のモデル、CD4511B の出力抵抗 100 Ω は仮定。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | パワーオンの PON が H の時間 (100 kΩ × 10 µF、しきい値 2.9 V) | 約 0.9 秒 | 0.87 秒 (しきい値 2.2〜3.6 V で 0.58〜1.27 秒) | 合う |
 | 設定ボタン・+1 ボタンのチャタリング除去 (10 kΩ × 1 µF) | 約 10 ms | 10 ms | 合う |
 | 7 セグメント 1 セグメントの電流 (330 Ω) | 約 9 mA | 7.0 mA (出力抵抗 100 Ω のとき。0 Ω なら 9.1 mA) | 合う (CD4511B の出力抵抗で 7〜9 mA) |
+
+</details>
 
 水晶の負荷容量と 8 Hz の分周比は、2-5 の「LTspice での確かめ」で確かめた。
 

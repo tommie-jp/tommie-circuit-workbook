@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/10-freewheel-diode.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 誘導負荷 (L1 と R1) を 2N7000 で切る。D1 が還流ダイオード
@@ -58,7 +62,7 @@ notes:
   - text 9.5,7.6 blue: D
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/10-freewheel-diode.svg)
+</details>
 
 - L1 (10 mH) と R1 (100 Ω) が誘導負荷。L1 は巻線の抵抗を 15 Ω ほどとした (仮定。10-8 と同じ物。買った物をテスターで測って計算をやり直す)
 - Q1 (2N7000) はローサイドのスイッチ。ゲートに W1 (方形波、10 kHz、0〜5 V、デューティ比 50 %)
@@ -67,6 +71,10 @@ notes:
 - 比べる回路: D1 を抜き、同じ穴に 470 Ω の抵抗 (R2) を挿す。電流は R2 を通って回り、470 Ω で熱になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/10-freewheel-diode.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -103,7 +111,7 @@ wires:
   - ADB.1- -- j7 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/10-freewheel-diode.svg)
+</details>
 
 - Q1 (2N7000) は平らな面を手前にして左から S・G・D (5・6・7 列)。S を青レール、G に W1
   ※ **実物で確かめる: onsemi の 2007 年版の図は S G D、2022 年版の表は D G S で食い違う。この教科書の図のピンの名前は 2007 年版 (S G D) に従う。実物はテスタで確かめる**
@@ -123,6 +131,10 @@ wires:
 図は Q1 を切った瞬間 (ドレインが立ち上がる所) を中央に置いた 1 周期 (左半分がオン、右半分がオフ)。
 CH1 の 0.5 V/div は 5 mA/div に当たる。2 つの図は同じ目盛で並べた。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/10-freewheel-diode-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 D1 あり — 切っても電流 (CH1) は流れ続け、ゆっくり下がる
@@ -133,7 +145,11 @@ ch2: {wave: = step(t) * 5.33V + step(-t) * 0.034 * ch1, range: 2V/div, position:
 measure: [vmax, vmin, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/10-freewheel-diode-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/10-freewheel-diode-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -145,7 +161,7 @@ ch2: {wave: = step(t) * (5V + 4.7 * ch1) + step(-t) * 0.034 * ch1, range: 2V/div
 measure: [vmax, vmin, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/10-freewheel-diode-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -185,6 +201,8 @@ measure: [vmax, vmin, avg]
 1N5819 に似せたモデル (どちらも仮定)、L1 10 mH (巻線の抵抗 15 Ω、仮定) で、D1 あり・470 Ω・どちらも無しの 3 通りを
 過渡解析した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | D1 あり: CH1 の Max / Min / Avg | 2.64 / 1.36 / 2.00 V | 2.642 / 1.367 / 2.005 V | 合う |
@@ -193,6 +211,8 @@ measure: [vmax, vmin, avg]
 | 470 Ω: CH1 の Max / Min / Avg | 1.93 / 0.10 / 0.86 V | 1.930 / 0.104 / 0.867 V | 合う |
 | 470 Ω: ドレインの山 | 14.1 V | 14.05 V | 合う |
 | どちらも無し: ドレインの山 | 400 V 超 | 426.7 V (降伏を入れないモデル) | 壊れる大きさ |
+
+</details>
 
 ## 出典
 

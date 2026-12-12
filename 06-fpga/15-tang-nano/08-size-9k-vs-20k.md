@@ -119,6 +119,10 @@ gowin_pack -d GW2A-18C -o echo-20k.fs echo-20k-pnr.json
 図1・図2 は、書き込んだあとのボードを単 3 電池 3 本 (4.5 V) で動かす配線。2 つのボードで `5V` と `GND` のピンの位置が違うので、2 枚に分けて描く。
 配線の形は同じで、ボードを 10 列から挿し、左の 1〜9 列を電池とダイオードに空ける。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/08-size-9k-vs-20k-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図1 Tang Nano 9K を単 3 電池 3 本で動かす
@@ -142,7 +146,11 @@ wires:
   - -t32 -- a32 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/08-size-9k-vs-20k-1.svg)
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/08-size-9k-vs-20k-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -167,7 +175,7 @@ wires:
   - -t11 -- a11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/08-size-9k-vs-20k-2.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` へ赤の線を下ろす (9K は 31 番ピンの 27 列、20K は 40 番ピンの 10 列)。

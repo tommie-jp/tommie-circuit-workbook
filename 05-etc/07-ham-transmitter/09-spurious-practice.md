@@ -52,6 +52,10 @@ board: —
 tinySA に「外に 45 dB の減衰器がある」と教えれば (`EXT GAIN` に −45)、画面は送信機の出力をそのまま表示し、上の表の −10 dBm と −13 dBm をそのまま当てられる。
 これは資料の「Reference Offset に減衰値を入れる」手順の練習になる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/plantuml/09-spurious-practice.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -85,7 +89,7 @@ GC --> SA
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/plantuml/09-spurious-practice.svg)
+</details>
 
 | 見立て | 信号発生器 | つなぎ方 (前の題の図) | 役 |
 | --- | --- | --- | --- |
@@ -154,6 +158,10 @@ GC --> SA
 
 発生器を 7.1 MHz・−20 dBm にし、スペアナの `EXT GAIN` を −45 にする。ピークを読んで記録する。これが後の比 (dBc) の基準になる。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 搬送波 — EXT GAIN −45 で +25 dBm (0.32 W) と読む
@@ -168,13 +176,17 @@ signal: sine 7.1MHz 25dBm
 markers: [peak]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-1.svg)
+</details>
 
 B と C は出力が決まっていないので、先に `EXT GAIN` を 0 にして搬送波を読み、**読み − 25** を `EXT GAIN` に入れる (−29 dBm なら −54)。
 
 ### 2. 帯域外領域 (無変調)
 
 無変調のまま、スパンを 20 kHz、RBW を 200 Hz にする。±250 Hz の外から ±10 kHz までに、−10 dBm を超える成分が無いかを見る。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -194,7 +206,7 @@ markers:
   - 7.11M: スプリアス領域との境界
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-2.svg)
+</details>
 
 画面の山の幅は**送信機の広がりではなく、RBW のフィルタの形**。理想のフィルタで描いた図2 でも、±250 Hz の読みは +6.9 dBm で許容値の −10 dBm より上にあり、
 帯域外領域の内側の端は判定できない。図では ±1 kHz でフロアまで下がるが、実機の裾はフィルタの形と局部発振の雑音でこれより広い。そこで、**先に見立て A (きれいな正弦波) で裾を測っておき、送信機の画面と重ねて比べる**。
@@ -203,6 +215,10 @@ A の画面より膨らんだ所が、送信機の出した成分になる。
 ### 3. スプリアス領域 (キーイングして MAX HOLD)
 
 キーイングをかけ、MAX HOLD にして段 2〜5 を順に掃引する。−13 dBm を超える山を探し、見つけた山は周波数と値を記録する。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-3.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -220,7 +236,11 @@ signal:
 markers: [7.1M, 14.2M, 21.3M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-3.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-4.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -235,7 +255,7 @@ signal: square 7.1MHz 22.9dBm
 markers: [35.5M, 49.7M, 205.9M, 788.1M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/spectrum/09-spurious-practice-4.svg)
+</details>
 
 図4 は理想の方形波 (奇数次が 1/n) で描いた。本物の CH0 は立ち上がりが有限で、高い次数はこれより速く落ちる。
 それでも**高調波は 30 MHz の上にも続く**ので、段 4・5 を省けないことが分かる。
@@ -296,6 +316,8 @@ markers: [35.5M, 49.7M, 205.9M, 788.1M]
 
 新しい回路が無く、数は算術で確かめた (`sim/09-spurious-practice.py`)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | 100 µW・50 µW | −10 dBm・−13 dBm | −10.0・−13.0 dBm | 合う |
@@ -306,6 +328,8 @@ markers: [35.5M, 49.7M, 205.9M, 788.1M]
 | フィルタの後の 3・5 倍 | −35.1・−62.7 dBm | −35.11・−62.66 dBm | 合う |
 | フロア (図1〜図4) | −61.8・−68.8・−51.8・−42.8 dBm | 同じ | 合う |
 | D/A 変換の像の sinc | −24.5・−25.4 dBc | −24.5・−25.4 dB | 合う |
+
+</details>
 
 ローパスフィルタの 21.3 MHz の減衰 (−50.72 dB) は 6-17 の `sim/17-qrp-harmonic-lpf.cir` (LTspice) と同じ値。35.5 MHz (−73.84 dB) は同じモデルを数値で解いた。
 発生器の高調波・スペアナの中の歪み・D/A 変換の後ろのフィルタは計器の性質で、SPICE の対象外。

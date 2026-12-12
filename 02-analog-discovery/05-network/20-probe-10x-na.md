@@ -20,6 +20,10 @@ Network の CH2 を、インピーダンスの高い節点 (100 kΩ (キロオ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/20-probe-10x-na.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパスを 10:1 プローブで測る (プローブと CH2 は等価回路)
@@ -51,7 +55,7 @@ wires:
   - 14,2 -- 16,2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/20-probe-10x-na.svg)
+</details>
 
 - R1・C1 が測る回路 (DUT)。出力 X は 100 kΩ の先で、インピーダンスが高い
 - R<sub>tip</sub>・C<sub>tip</sub> は 10:1 プローブの先端、R<sub>in</sub>・C<sub>in</sub> は CH2 の入力 (1 MΩ ∥ 24 pF、AD3 の仕様) とプローブの線 (90 pF と仮定) を
@@ -61,6 +65,10 @@ wires:
 - 1:1 で測るときは、プローブを外して CH2 を同軸 (線の容量 90 pF と仮定) で X に直につなぐ。X に 1 MΩ ∥ 114 pF が直に掛かる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/20-probe-10x-na.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -90,7 +98,7 @@ wires:
   - -b1 -- -t1 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/20-probe-10x-na.svg)
+</details>
 
 - R1 は 5 列 (W1・CH1) から 10 列 (X)、C1 は 10 列から上の − レールへ。10 列は白の線で溝を渡して下のブロックへ延ばし、
   プローブの先端 (TIP) を `i10` に掛ける。プローブの GND の線は下の − レールへ短く
@@ -111,6 +119,10 @@ wires:
 10:1 プローブ (補正が合う) で 10 kHz の時間波形が図3 (計算値。減衰比 10× を入れた表示)。CH2 は 0.81 倍で 35° 遅れる。
 プローブなしの理想 (0.85 倍・32°) にほぼ近い。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/20-probe-10x-na.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 10:1 プローブ・10 kHz — CH2 は 0.81 倍で 35° 遅れる
@@ -121,7 +133,7 @@ ch2: {wave: sine 10kHz 0.814V phase -34.7deg, range: 500mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/20-probe-10x-na.svg)
+</details>
 
 ## 部品
 
@@ -145,6 +157,10 @@ measure: [vpp, phase]
 | 10:1 (補正が合う) | −0.09 dB | −0.11 dB | **14.4 kHz** |
 | 10:1 (C<sub>tip</sub> 20 % 多い、補正しすぎ) | −0.08 dB | **+0.44 dB** | 18.8 kHz |
 | 10:1 (C<sub>tip</sub> 20 % 少ない、補正が足りない) | −0.09 dB | **−0.61 dB** | 8.7 kHz |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/20-probe-10x-na.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -210,7 +226,7 @@ notes:
   - mark 14.4k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/20-probe-10x-na.svg)
+</details>
 
 分かること:
 
@@ -228,6 +244,8 @@ notes:
 `sim/20-probe-10x-na.cir` で図1 を AC 解析した。CH2 と線は 1 MΩ ∥ 114 pF、プローブは 9 MΩ ∥ (114 pF/9 × m) とした (**仮定**)。
 1:1 と、10:1 の m = 1・1.2・0.8 の 4 通りに振り、10:1 は 10 倍して読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1:1 の直流・f<sub>c</sub> | −0.83 dB・8.2 kHz | 0.9091 倍 (−0.83 dB)・8.16 kHz | 合う |
@@ -235,6 +253,8 @@ notes:
 | 10:1 (合う) の 10 kHz | 0.81 倍 | 0.8138 倍 | 合う |
 | 10:1 (しすぎ) の 1 kHz・f<sub>c</sub> | +0.44 dB・18.8 kHz | 1.0516 倍 (+0.44 dB)・18.76 kHz | 合う |
 | 10:1 (足りない) の 1 kHz・f<sub>c</sub> | −0.61 dB・8.7 kHz | 0.9318 倍 (−0.61 dB)・8.66 kHz | 合う |
+
+</details>
 
 ## 出典
 

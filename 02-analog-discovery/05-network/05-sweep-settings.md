@@ -17,6 +17,10 @@ CH1 と CH2 の両方に直結すれば、理想的には**どの周波数でも
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/05-sweep-settings.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スルー (基準) の結線
@@ -30,11 +34,15 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/05-sweep-settings.svg)
+</details>
 
 W1 を CH1・CH2 の両方に直結する (5-8 で使うスルー基準と同じ考え方。配線は図2)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/05-sweep-settings.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -55,7 +63,7 @@ wires:
   - AD.2- -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/05-sweep-settings.svg)
+</details>
 
 W1・1+・2+ を同じ 5 列に挿す。GND・1−・2− は上の − レールにまとめる。部品は無い。
 
@@ -65,6 +73,10 @@ W1・1+・2+ を同じ 5 列に挿す。GND・1−・2− は上の − レー�
 | --- | --- |
 | Wavegen | W1: Amplitude を変えて比較 (下表) |
 | Network | Start・Stop・Steps・Type (Linear/Log)・Average を下表のとおり変える |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/05-sweep-settings.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -76,7 +88,7 @@ ch2: {wave: sine 100kHz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/05-sweep-settings.svg)
+</details>
 
 図3 はスルーの 100 kHz の 1 点をオシロの時間波形で見た画面 (計算値)。2 本が重なって 1 本に見えるのが 0 dB・0° で、
 掃引設定のずれは、この重なりからの外れとして現れる。
@@ -92,6 +104,10 @@ measure: [vpp, freq]
 
 図4 は Steps 201 の各点の周波数を、ステップの番号に対して描いたもの。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/05-sweep-settings.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 Linear は 1 歩目で 5.1 kHz に飛び、Log は 50 歩で 1 桁ずつ進む
@@ -106,7 +122,7 @@ notes:
   - mark 100
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/05-sweep-settings.svg)
+</details>
 
 分かること (図4):
 

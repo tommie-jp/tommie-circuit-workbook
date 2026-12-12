@@ -38,6 +38,10 @@ COUT = S ? CIN : I0;     // 伝わるなら下の桁の桁上げを、伝わら�
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/15-carry-chain.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ALU 1 個 (足し算の形) をゲートで描く。桁上げは CIN から COUT へ切り替え 1 段で抜ける
@@ -77,7 +81,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/15-carry-chain.svg)
+</details>
 
 X1 の出力が S。A1・N1・A2・O1 の 4 つで `S ? CIN : I0` の切り替えを描いた。
 **CIN から COUT までは AND 1 つと OR 1 つ**で、I0・I1 から来る道 (XOR を通る) より短い。

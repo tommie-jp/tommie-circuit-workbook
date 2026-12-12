@@ -44,6 +44,10 @@ FPGA の中ならこの速さで動く。しかし、**ブレッドボードに�
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/13-divide-for-breadboard.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -71,7 +75,7 @@ D3 --> O3
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/13-divide-for-breadboard.svg)
+</details>
 
 3 つの `clkdiv` は、どれも 27 MHz のクロック (`clk`) で動くカウンタで、出力は FF の出力そのまま。
 **分周した信号をほかの回路のクロックにしない。** ピンへ出すだけにする (2-17)。
@@ -239,6 +243,10 @@ FF は 21 個で、カウンタ 4 + 5 + 9 ビットと、出力の FF 3 個 (4 +
 
 接続は 8-3 と同じ。この題では IO38・IO37・IO36 の 3 本を測る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 IO38・IO37・IO36 を AD3 の DIO0・DIO1・DIO2 で読む。GND は共通
@@ -263,7 +271,7 @@ wires:
   - U1.GND |- 10.5,8.74 -- 10.5,9.3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard.svg)
+</details>
 
 - 27 MHz のクロック (52 番) とリセットの押しボタン (4 番) は、ボードの上で FPGA につながっている
 
@@ -281,6 +289,10 @@ wires:
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -315,7 +327,7 @@ wires:
   - AD.DIO2 -- j3 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard-1.svg)
+</details>
 
 - 置き方と線の色は 8-3 と同じ。IO38・IO37・IO36 は 1・2・3 番ピンで、下の列の 1・2・3 列
 - 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して動かすときに使う。`5V` のピンから入れて動くかは確かめていない
@@ -324,6 +336,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 置き方と電池の配線は 8-3 の図3 と同じ (`@ b10`、電池とダイオードは左の 1〜9 列)。3 本の出力は 9K と同じヘッダの 1〜3 番ピンに置き、DIO0〜DIO2 を i 行から取る。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -358,7 +374,7 @@ wires:
   - AD.DIO2 -- i12 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard-2.svg)
+</details>
 
 | 信号 | 9K のピン (ヘッダの番号) | 20K のピン (ヘッダの番号) |
 | --- | --- | --- |
@@ -393,6 +409,10 @@ IO_LOC "out_100k" 75;
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/13-divide-for-breadboard.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 同じ 27 MHz から、3 MHz・1 MHz・100 kHz が立ち上がりをそろえて出る
@@ -408,7 +428,7 @@ cursors: [74ns, 1.074us]
 trigger: out_3m rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/13-divide-for-breadboard.svg)
+</details>
 
 - 3 つの信号は、リセットが解けたクロックで同時に立ち上がる (t = 0)。画面は、この立ち上がりにトリガをかけた形
 - カーソルは H の中 (立ち上がりから 74 ns 後) と、そこから 1 µs あとに置いた。ΔX (Δ はデルタ) が 1 µs、1/ΔX が 1 MHz

@@ -35,6 +35,10 @@ CH0 と CH1 に 1 本ずつ繋ぎ、片方から出た電波がもう片方に�
 CH0 と CH1 に同じ長さの同軸を付け、その先に 1:1 のバラン (7-8) とダイポールを付ける。
 基板は使わない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/21-antenna-coupling-s21.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 本のダイポールを CH0 と CH1 に付けて向かい合わせる
@@ -55,7 +59,7 @@ notes:
   - text 7,4.4 center: 同軸・バランは図から省く
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/21-antenna-coupling-s21.svg)
+</details>
 
 - E1・E2 は 435 MHz の半波長ダイポール。全長は 7-2 の l ≈ 143 / f[MHz] から約 33 cm (目安。切って合わせる)。
   先に 1 本ずつ CH0 で SWR を見て、2 本とも 435 MHz に共振させておく
@@ -89,6 +93,10 @@ H4 のダイナミックレンジは 300〜900 MHz で約 60 dB (0-1)。S21 が 
 
 d = 1 m の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/21-antenna-coupling-s21-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -106,9 +114,13 @@ markers:
   - 435M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/21-antenna-coupling-s21-1.svg)
+</details>
 
 d = 2 m の**見えるはずの画面** (設定は図2 と同じ。距離だけ違う)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/21-antenna-coupling-s21-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -127,7 +139,7 @@ markers:
   - 435M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/21-antenna-coupling-s21-2.svg)
+</details>
 
 - モデルの S21 は掃引の中で平ら。実物は 2 本のダイポールの共振 (7-6 の帯域) で、435 MHz から離れるほど下がる。
   **435 MHz の値で読む**
@@ -168,10 +180,14 @@ markers:
 空気の線路は損失の無い T 素子で TD = d / c)。フリスの式の値 (自由空間の損) そのものは LTspice では出せないので、
 上の表の算術で確かめた。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 435 MHz | S21 / 遅れ | −21.16 dB / 3.336 ns | −21.16 dB / 3.336 ns | 合う |
 | 図3 | 435 MHz | S21 / 遅れ | −27.18 dB / 6.671 ns | −27.18 dB / 6.671 ns | 合う |
+
+</details>
 
 2 点とも図の読み値と合う。遅れは 434.5 MHz と 435.5 MHz の位相の差 (1.201° と 2.402°) から出した。
 `.meas` の dB と位相は符号があてにならないので、大きさと差で比べた。

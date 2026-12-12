@@ -30,6 +30,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/08-data-logger.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電池 3 本で RL を温め、電池の電圧と RL の温度を記録する
@@ -61,7 +65,7 @@ notes:
   - text 3,9.3 blue: 単 3 を 3 本 (等価回路)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/08-data-logger.svg)
+</details>
 
 - 左が発熱の回路。点線の枠が単 3 アルカリ電池 3 本の直列で、1-7 の仮定 (1 本 E = 1.58 V・r = 0.2 Ω) を 3 本分にした (E = 4.74 V・r = 0.6 Ω)
 - RL は 22 Ω・5 W のセメント抵抗。電流は 0.21 A
@@ -108,6 +112,10 @@ notes:
 
 最初の 30 分は、電池の電圧を一定と見た (放電の化学反応はモデルに入れていない)。実際は少しずつ下がり、温度もその分だけ表より低くなる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/graph/08-data-logger.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 RL の温度 (CH2 × 100)。10 秒ごとの記録を線にしたもの (計算値、熱の定数は仮定)
@@ -120,7 +128,7 @@ notes:
   - mark 10
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/graph/08-data-logger.svg)
+</details>
 
 図2 の印は 2.5 分 (55.6 °C、上がり幅の 63 %) と 10 分 (72.5 °C、98 %)。
 
@@ -141,11 +149,15 @@ notes:
 `sim/08-data-logger.cir` で、電池 (4.74 V・0.6 Ω)・RL 22 Ω と、熱を電気に置き換えたモデル (熱抵抗 50 K/W を 50 Ω、熱容量 3 J/K を 3 F)・
 LM35 (10 mV/°C) を 30 分の過渡解析で解いた。熱の定数と電池の値は本文の仮定で、放電の化学反応は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流・電池の電圧 | 210 mA・4.61 V | 209.7 mA・4.614 V | 合う |
 | RL の電力 | 0.968 W | 0.9677 W | 合う |
 | CH2 (0 / 2.5 / 10 / 30 分) | 0.250 / 0.556 / 0.725 / 0.734 V | 0.2500 / 0.5560 / 0.7250 / 0.7339 V | 合う |
+
+</details>
 
 放電の 8 時間の形と、3.3 V で 0.50 W の値は算術 (3.3² / 22 = 0.495 W) だけで、LTspice では確かめていない。
 

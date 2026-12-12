@@ -20,6 +20,10 @@ device: SIM
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/03-reset.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -58,7 +62,7 @@ package "非同期リセット (ff_async_rst)" {
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/03-reset.svg)
+</details>
 
 ## Verilog
 
@@ -140,6 +144,10 @@ D は 1 のままにして、`rst` だけを 3 回動かす。
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/03-reset.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 RST が 22 us に立つと、非同期は即、同期は次のクロックで 0
@@ -154,7 +162,7 @@ signals:
 cursors: [23us, 26us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/03-reset.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

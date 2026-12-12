@@ -76,6 +76,10 @@ LO の大きさ (−5〜+16 dBm) と LO の源のインピーダンス (0 Ω で
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/circuit/02-balanced.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図01 2SC1815 差動対のミキサー (カレントミラーで差を 1 本に・IF 455 kHz・50 Ω 出力)
@@ -192,7 +196,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/circuit/02-balanced.svg)
+</details>
 
 左下の RF は C1 で Q3 のベースへ。Q3 のエミッタは RE1 (47 Ω) と RE2 (430 Ω) の直列で、RE2 だけを CE (1 µF) でバイパスする。直流では 477 Ω で約 0.79 mA の電流源、
 交流 (RF) では 47 Ω だけの負帰還になる。Q3 のコレクタ (尾) に Q1・Q2 のエミッタをつなぐ。Q1 のベースには LO を C2 で入れ、Q2 のベースは C9 で**交流的に GND** に落とす。
@@ -251,6 +255,10 @@ C4 から先 (R7・FL1・C5・L2) は 3-1 と同じ。青い数字は解析で�
 **ミラーの 2 本 (Q4・Q5) のエミッタは上の + レールから 220 Ω で給電する** (上の + レールは 1 列の赤い線で下の + レールとつなぐ)。
 Q2・Q5 は E・C・B を左右逆に挿し (平らな面を奥に)、左右対称にした。
 455 kHz の同調回路 (CT・LT・CTK) は右上、フィルタから先 (C4・R7・FL1・C5・L2・R8) は右下に置く。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/breadboard/02-balanced.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -344,7 +352,7 @@ style:
   text-size: 10
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/breadboard/02-balanced.svg)
+</details>
 
 - 電源: AD3 の V+ (Supplies で 5 V) を赤で +b8 へ、GND を黒で -b10 へ。下の + レールは 1 列の赤い線で上の + レールへ、下の − レールは 63 列の黒い線で上の − レールへつなぐ
 - 上の + レールから 2 列 (RM1) へ赤で落とす。RM2 は Q5 のエミッタの 22 列で溝をまたいで立て (e22〜f22)、下の 22 列から下の + レールへ赤で落とす (上の a 行を通る橙の線と交わらないように)。下の + レールは 6・15・22・23・26・43 列、− レールは 4・11・19・24・27・36・40・46・49・52・55・60 列から落とす
@@ -436,6 +444,10 @@ IF OUT の LO・RF・和は、モデルのフィルタ (理想の LC 梯子) で
 
 計算値。[sim/diff_output.py](sim/diff_output.py) の解析 (RF 1.000 MHz −20 dBm・LO 1.455 MHz 0 dBm) による。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/spectrum/02-balanced-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図03 ミラーの出力 (フィルタの前、CH2) のスペクトル (RF −20 dBm、LO 0 dBm)
@@ -453,11 +465,15 @@ signal:
 markers: [455k, 1M, 1.455M, 2.455M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/spectrum/02-balanced-1.svg)
+</details>
 
 - IF (455 kHz) と LO (1.455 MHz) が −4 dBm 前後で並ぶ。**RF (1.000 MHz) は −40.2 dBm** で、IF より 36 dB 低い (打ち消される)
 - 和 (2.455 MHz) は −21.1 dBm。同調回路 (約 454 kHz) が 455 kHz 以外を GND へ逃がすので、IF より 17 dB 低い
 - LO が消えないのはシングルバランスだから (上の説明)。フィルタの後ろでは IF だけが残る (図 04)
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/spectrum/02-balanced-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -473,7 +489,7 @@ signal:
 markers: [455k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/spectrum/02-balanced-2.svg)
+</details>
 
 - IF だけが −19.8 dBm で立つ。RF −20 dBm から見て **+0.2 dB の変換利得**
 - LO・RF・和はフィルタの阻止域の深さで決まる。モデルでは見えない高さで、図には描いていない (実物では数十 dB 下に見えるはず。未確認)

@@ -22,6 +22,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/06-uart-echo.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AD3 から Pico 2 へ送り、返信を受ける
@@ -39,7 +43,7 @@ wires:
   - AD.GND -- MCU.GND3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/06-uart-echo.svg)
+</details>
 
 - Pico 2 の **GP0 (UART0 TX)** を AD の DIO0 (Protocol の RX) へ、**GP1
   (UART0 RX)** を DIO1 (Protocol の TX) へつなぐ。7-3 は受信専用だったので
@@ -48,6 +52,10 @@ wires:
   同じ理由)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/06-uart-echo.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -69,7 +77,7 @@ wires:
   - AD.GND -- j7 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/06-uart-echo.svg)
+</details>
 
 - `pico2 @ h5` は 7-3 と同じ向き (USB を左に)。下の行 (h) の左端が GP0 (h5)、
   2 番目が GP1 (h6)、3 番目が GND (h7)
@@ -161,6 +169,10 @@ Protocol の送信と返信を、Logic で線の高低として見ると図3 の
 送信側 TX (DIO1) は t = 0 のスタートビット (L) から 86.8 µs (マイクロ秒) で 1 フレーム、データは下位ビットから 1 0 0 0 0 0 1 0 (0x41)。
 受信側 RX (DIO0) は少し遅れて 0x42 のフレームが出る。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/06-uart-echo.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 TX が 0x41 ('A') を送り、RX に 0x42 ('B') が返る
@@ -177,7 +189,7 @@ decode:
 trigger: TX falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/06-uart-echo.svg)
+</details>
 
 図3 の箱は 115200 baud・8N1・ASCII の読み下しで、それぞれ 'A' (0x41) と 'B' (0x42)。
 RX が始まるまでの 13.2 µs は**図のための仮の値**で、実際の遅れは Pico 2 のプログラムで決まる (下の表の 4 行目)。

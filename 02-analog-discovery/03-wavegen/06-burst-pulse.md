@@ -17,6 +17,10 @@ Wavegen は Repeat (くり返し回数) を 1 にすると、Run を押すたび
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/06-burst-pulse.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 バースト出力で LED を光らせる
@@ -32,7 +36,7 @@ wires:
   - 9,1 -- 9,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/06-burst-pulse.svg)
+</details>
 
 - V1 (W1) は Square、Idle は Offset の値。Repeat 1 にすると、山 (High) → 谷 (Low)
   の 1 組だけ出て Idle に戻る — 谷は Idle と同じ電圧なので、見えるのは**山 1 個の
@@ -41,6 +45,10 @@ wires:
   両端) を読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/06-burst-pulse.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -62,7 +70,7 @@ wires:
   - a12 -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/06-burst-pulse.svg)
+</details>
 
 R1 (100 Ω) と LED を直列にして 5〜12 列に組む。CH1 (`1+`) は W1 と同じ 5 列の
 別の穴から取る。
@@ -77,6 +85,10 @@ R1 (100 Ω) と LED を直列にして 5〜12 列に組む。CH1 (`1+`) は W1 �
 Offset 1.5 V ± Amplitude 1.5 V なので、Idle (Low) は **0 V**、山 (High) は
 **3.0 V**。2 kHz の半周期ぶんだけ High になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/06-burst-pulse.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Run 1 回で 0 V から 3.0 V に 250 µs だけ上がる
@@ -87,7 +99,7 @@ cursors: [0, 250us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/06-burst-pulse.svg)
+</details>
 
 ## 見るべき値
 

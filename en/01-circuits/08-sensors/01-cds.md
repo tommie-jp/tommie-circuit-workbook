@@ -6,7 +6,7 @@ title: A CdS cell lights an LED when it gets dark
 tier: 50
 source: 自作
 board: BB
-ja: 7e9a91ce185b1777d70686a33539b6766dd6225c
+ja: 076ddf485bda2548d8a7a72c1ebb0fa09b898726
 ---
 
 # 8-1 A CdS cell lights an LED when it gets dark
@@ -17,6 +17,10 @@ If that voltage turns a transistor ON and OFF, the result is a circuit in which 
 gets dark.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/01-cds.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -40,7 +44,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/01-cds.svg)
+</details>
 
 - R1 (fixed, 10 kΩ, top) and CDS1 (the CdS cell, bottom) form a voltage divider (seen in 1-2), and its midpoint goes
   straight to the base of Q1. The darker it is and the higher the resistance of the CdS, the closer the midpoint
@@ -53,6 +57,10 @@ style:
   is darker
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/01-cds.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -84,7 +92,7 @@ notes:
   - text: Column 7 is the divider midpoint. Green wire to Q1 base
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/01-cds.svg)
+</details>
 
 - Connect V+ (+5 V) and GND of the AD3 to the upper rails, and carry them to the lower rails at the right end
   (columns 29 and 30)
@@ -143,12 +151,16 @@ multimeter's DC voltage range.
 `sim/01-cds.cir` solves Fig. 1 in DC while sweeping the CdS resistance over 650 Ω, 2 kΩ, 10 kΩ and 500 kΩ. Q1 is a
 substitute model for the 2SC1815, and the LED is the same assumed model as in 1-1 (not measured).
 
+<details><summary>Results table</summary>
+
 | CdS resistance | Midpoint in the text (value without Q1) | Midpoint in LTspice (with Q1) | LED current (LTspice) | Verdict |
 | --- | --- | --- | --- | --- |
 | 650 Ω | about 0.3 V | 0.31 V | 0 (unlit) | agrees |
 | 2 kΩ | about 0.8 V | 0.71 V (Q1 clamps it at V<sub>BE</sub>) | 8.5 mA | agrees (ON; see the note below for the switch-over) |
 | 10 kΩ | about 2.5 V | 0.72 V | 8.7 mA | agrees |
 | 500 kΩ | about 4.9 V | 0.72 V | 8.7 mA | agrees |
+
+</details>
 
 The "value without Q1" for the midpoint is the arithmetic 5 V × R / (10 kΩ + R). With Q1 attached it levels off near
 0.7 V. The LED starts to light at a CdS resistance around 1.4 kΩ (0.4 mA), 1.6 kΩ (3.3 mA) and 1.8 kΩ (8.3 mA), which

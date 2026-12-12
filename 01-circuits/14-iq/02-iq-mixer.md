@@ -47,6 +47,10 @@ RF = cos(ω<sub>RF</sub>t) と掛けた差の成分は、Δω = ω<sub>RF</sub> 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/02-iq-mixer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 SA612 を 2 個並べた I/Q ミキサー (W2 が RF、W1 が LO)
@@ -132,7 +136,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/02-iq-mixer.svg)
+</details>
 
 図1 の `+5V` は AD3 の電源出力 V+ (Supplies で 5 V)。SA612 は 4.5〜8 V で動き、1 個 2.4 mA ほど (データシートの代表値)。
 2 個で 5 mA ほどなので Supplies で足りる。
@@ -161,6 +165,10 @@ style:
 - PIN 7 (発振のエミッタ) は開けておく。外から LO を注ぐ使い方なので使わない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/02-iq-mixer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -211,7 +219,7 @@ wires:
   - AD.2+ -- a26 purple
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/02-iq-mixer.svg)
+</details>
 
 - U1 は 4〜7 列、U2 は 22〜25 列で溝をまたぐ (切り欠きを左、PIN 1 は左下)。どちらも下の列が PIN 1〜4、上の列が PIN 8〜5。
   胴にはピンの番号と名前が出る
@@ -272,6 +280,10 @@ SA612 の切り替えが浅くなって利得も同じだけ下がると見て �
 LO が十分に大きく切り替えが深いままなら、×0.707 は掛からず 130 mV<sub>p</sub> ほどになる。
 利得は個体差もあるので、**大きさは目安、位相の関係が本題**だ。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/02-iq-mixer-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W2 = 547.8 kHz (LO の上) — Q が I より 1/4 周期先
@@ -283,7 +295,11 @@ cursors: [-5.02us, 0]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/02-iq-mixer-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/02-iq-mixer-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -296,7 +312,7 @@ cursors: [0, 5.02us]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/02-iq-mixer-2.svg)
+</details>
 
 - 図3 と図4 は同じ尺度 (50 mV/div・5 µs/div・CH1 の立ち上がりでトリガ) で、W2 だけを替えた
 - **図3 (上)**: CH2 (Q) は CH1 (I) より 5.02 µs 早く 0 V を上へ横切る。カーソル X1 を Q の、X2 を I の立ち上がりの 0 V に置くと
@@ -305,6 +321,10 @@ measure: [vpp, freq, phase]
 - 周波数と振幅は図3 と図4 で同じなので、**1 本だけでは区別できない**
 - 実物では、49.8 kHz の上に和の成分 (約 1 MHz) の細かい揺れが 11〜12 mV<sub>p</sub> ほど残る (C11・C12 で −19 dB、目安)。
   ずれを読む 0 V の横切りでは小さいので、位相の読みには効かない
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/02-iq-mixer-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -315,7 +335,7 @@ ch2: {wave: sine 49.8kHz 91.6mV phase 90deg, range: 50mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/02-iq-mixer-3.svg)
+</details>
 
 - 横 I、縦 Q で描くと、振幅がそろって 90° 離れた 2 本は**円**になる (02-analog-discovery/02-oscilloscope/05-xy-lissajous.md の図3 と同じ)。
   網の振幅がずれると楕円に、90° からずれると斜めの楕円になるので、I/Q がそろっているかの点検に使える
@@ -347,6 +367,8 @@ xy: ch1 ch2
 **SA612 は掛け算のモデルで、実測ではない仮定**: 差動の IF の peak を 142 mV × (LO の peak ÷ 0.25 V) とし (9-12 の変換利得 17 dB の目安)、出力は 1.5 kΩ × 2、PIN 6 の入力は 10 kΩ と置いた。
 位相の先後と網・C11 の効きは回路で決まる値で、IF の大きさはモデルの仮定による目安のままだ。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 網の出口の LO (498 kHz、無負荷) | 0.354 Vpp、差 90.0° | 0.3536 Vpp・0.3535 Vpp、90.0° | 合う |
@@ -358,6 +380,8 @@ xy: ch1 ch2
 | W2 = 547.8 kHz (LO の上) の Q と I | Q が 5.02 µs 先 (Phase +90°) | Q − I = +90.0° | 合う |
 | W2 = 448.2 kHz (LO の下) の Q と I | Q が 5.02 µs 後 (Phase −90°) | Q − I = −90.0° | 合う |
 | IF の振幅 | 約 183 mVpp (91.6 mV<sub>p</sub>、目安) | 177.6 mVpp (88.8 mV<sub>p</sub>)、I と Q の差 0.05 % | 目安の範囲 (下記) |
+
+</details>
 
 - IF の大きさの差 (183 → 177.6 mVpp、3 %) は、見積りが LO の網の出口を 0.707 倍としたのに対し、LTspice は PIN 6 の 10 kΩ の負荷で 0.683 倍に下がった分を含むため。
   PIN 6 の入力抵抗は実物で確かめていないので、数字は目安のまま直していない。位相の関係は負荷に左右されない

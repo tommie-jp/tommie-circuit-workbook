@@ -19,6 +19,10 @@ source: 自作
 
 コレクタ帰還バイアス (抵抗 2 本だけで組める、簡単だが hFE に弱い)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/08-bias-comparison-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コレクタ帰還バイアス
@@ -37,9 +41,13 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/08-bias-comparison-1.svg)
+</details>
 
 分圧バイアス (2-3 と同じ形。抵抗 4 本要るが hFE に強い)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/08-bias-comparison-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -63,7 +71,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/08-bias-comparison-2.svg)
+</details>
 
 どちらも `RC` = 4.7 kΩ (キロオーム) で揃え、2SC1815 の hFE の幅 (70〜700) を仮定して
 コレクタ電流 I<sub>C</sub> を計算する。
@@ -104,6 +112,10 @@ Supplies の +5 V で、どちらも電流は 1 mA 未満なのでUSB 給電の 
 ブレッドボードの 1 穴 200 mA の範囲にも収まる。電圧は AD3 の Scope の 1+ / 2+ を電圧計として当てて読む
 (テスターの DCV でもよい)。この題は直流の動作点だけを見るので、オシロの波形の図は付けない。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/08-bias-comparison-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図3 コレクタ帰還バイアスを組む (図1。Scope 1+ をコレクタへ)
@@ -133,13 +145,17 @@ wires:
   - SC.1- -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/08-bias-comparison-1.svg)
+</details>
 
 - Q1 を e5 (B)・e6 (C)・e7 (E) に挿す。2SC1815 は平らな面を見て左から E・C・B (2-1 で見た)。図は B・C・E の順に挿すので、平らな面を奥に向けて挿す
 - RC (4.7 kΩ) は b9 と b6 (コレクタの列) の間。+5 V は赤の線 `+t9 → a9` で RC の上端へ
 - RB (680 kΩ) はコレクタの列 6 (`a6`) から列 2 (`a2`) へ。列 2 から黄の線 `d2 → d5` でベースの列 5 へ戻す。これで RB がコレクタとベースをつなぐ
 - エミッタ (列 7) は黒の線 `a7 → -t7` で GND へ
 - Scope の 1+ (橙) をコレクタの列 6 (`c6`)、1− (黒) を GND のレールへ
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/08-bias-comparison-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -174,7 +190,7 @@ wires:
   - SC.2- -- -t28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/08-bias-comparison-2.svg)
+</details>
 
 - Q1 を e20 (B)・e21 (C)・e22 (E) に挿す。R1 (47 kΩ) は +5 V のレールから列 19 (`a19`) へ立てて挿し、黄の線 `b19 → b20` でベースの列 20 へつなぐ。R2 (15 kΩ) はベースの列 20 から列 16 へ渡し、黒の線 `a16 → -t16` で GND へ落とす
 - RC (4.7 kΩ) はコレクタの列 21 (b21) と列 24 (b24) の間。+5 V は赤の線 `+t24 → a24`
@@ -211,6 +227,8 @@ wires:
 `sim/08-bias-comparison.cir` で図1 と図2 を過渡解析し、hFE (BF) を 70 / 200 / 700 に振った。
 Q1 は 2SC1815 の代用モデル (`09-rf/sim/agc.cir` と同じ IS・VAF・IKF で BF だけ振る。目安から作った仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (V<sub>BE</sub> = 0.7 V) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 図1 I<sub>C</sub> (hFE 70・200・700) | 0.30・0.53・0.76 mA | 0.31・0.54・0.77 mA | 合う |
@@ -219,6 +237,8 @@ Q1 は 2SC1815 の代用モデル (`09-rf/sim/agc.cir` と同じ IS・VAF・IKF 
 | 図2 V<sub>C</sub> | 2.96・2.74・2.65 V | 2.64・2.40・2.29 V | 近い (同上。見るべき値の範囲を 2.3〜3.0 V にした) |
 | 図2 ベース電圧 | 約 1.1〜1.2 V | 1.13・1.18・1.20 V | 合う |
 | hFE 70→700 での I<sub>C</sub> の動き (図1・図2) | 約 2.5 倍・約 1.16 倍 | 2.5 倍・1.15 倍 | 合う |
+
+</details>
 
 ## 出典
 

@@ -24,6 +24,10 @@ MicroPython の両方で点滅させる。LED を点滅させる (L チカ) の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/01-pico-blink.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico2でLEDを点滅させる
@@ -40,7 +44,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/01-pico-blink.svg)
+</details>
 
 - GP15 (図1 の右下、ピン 20) を出力に設定し、プログラムで H (3.3 V) / L (0 V) を切り替える。
   Pico 2 の GPIO の H は 5 V ではなく 3.3 V
@@ -52,6 +56,10 @@ style:
   3.9 mA は既定の 4 mA にも収まる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/01-pico-blink.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -79,7 +87,7 @@ wires:
   - -t50 -- -b50 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/01-pico-blink.svg)
+</details>
 
 - `pico2 @ h5` は基板の左端 (h 行、ピン 1 = GP0) を指す。USB を左に向けた
   ときの実物のピン配置のまま
@@ -114,6 +122,10 @@ H のときだけ約 2.0 V (LED の順方向電圧) に上がる**のを見る�
 | Measurements | Frequency・Vmax |
 | カーソル | X1 を点灯の中 (250 ms)、X2 を消灯の中 (750 ms) に置く。ΔX (Δ はデルタ) が半周期 500 ms |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/01-pico-blink.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 GP15 (CH1) と LED のアノード (CH2) — 0.5 秒ごとに切り替わる
@@ -125,7 +137,7 @@ cursors: [250ms, 750ms]
 measure: [freq, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/01-pico-blink.svg)
+</details>
 
 - 図3 の CH1 (GP15) は 0 V と 3.3 V を行き来する。High が 0.5 秒、Low が 0.5 秒で、周波数は 1 Hz
   (プログラムの `sleep_ms(500)` の 2 回分が 1 周期)
@@ -236,11 +248,15 @@ C/C++ のプログラムは、この環境で `PICO_BOARD=pico2` の `.uf2` ま�
 `sim/01-pico-blink.cir` で、GP15 が H (理想の 3.3 V 源) のときの図1 を解いた。LED は 1-1 と同じ仮定のモデル
 (V<sub>F</sub> 約 2.0 V @ 9 mA。実測ではない)。GPIO の出力抵抗は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R1 の両端 | 約 1.3 V | 1.34 V | 合う |
 | LED の両端 | 約 2.0 V | 1.96 V (電流が 9 mA より少ないぶん V<sub>F</sub> も下がる) | 合う |
 | 電流 | 約 3.9 mA | 4.06 mA | 合う (V<sub>F</sub> を 2.0 V と置いた算術との差 4 %) |
+
+</details>
 
 4.06 mA でも既定の 4 mA の設定の目安にほぼ収まる。H・L の切り替えと 1 Hz の周期は
 プログラムの `sleep_ms(500)` の 2 回分で、回路の数値ではない (SPICE の対象外)。

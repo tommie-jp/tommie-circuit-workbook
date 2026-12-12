@@ -19,6 +19,10 @@ VCC・GND・OUT の 3 本をつなぐだけで使える。8-5 の遮光検出と
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/06-pir.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 PIR モジュールでインジケータを点ける
@@ -44,7 +48,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/06-pir.svg)
+</details>
 
 - M1 (HC-SR501) の OUT は、電源電圧によらず H が 3.3 V で出るのが
   代表的な仕様 (データシート値)。5 V で電源を取っても、OUT は 3.3 V までしか
@@ -57,6 +61,10 @@ style:
   インジケータで代用する
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/06-pir.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - b18 -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/06-pir.svg)
+</details>
 
 - 5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ (WaveForms で 5 V にして出力を入れる)。V+ を下の + レール、GND を下の − レールへつなぎ、右端の 2 本で上のレールへ渡す。HC-SR501 はブレッドボードに挿さず、VCC を上の + レール、GND を上の − レールへ線でつなぐ
 - OUT (黄) は 10 列へ。10 列の R1 (10→14 列) が D1 のアノード (14 列) に続き、D1 のカソード (18 列) を黒の線で − レールへ落とす。1+ (青) も同じ 10 列に挿して OUT を見る。1− は − レールへ
@@ -110,6 +118,10 @@ wires:
 計器は Analog Discovery 3 の Supplies (V+ = 5 V) と Scope。OUT が H を保つ時間は秒単位の変化なので、テスターの読みだけでは測れず、時間軸のあるオシロで見る。
 Scope は 1+ を OUT (10 列)、1− を GND に当て、Time base を 1 s/div、Range を 1 V/div、トリガは 1+ の立ち上がり 1.65 V (Single) にして、センサーの前で手を振る。基板の保持時間のトリマは、最短 (約 5 s) に回しておく。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/06-pir.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 検知してから OUT が H を保つ時間 (保持時間を最短にしたとき)
@@ -121,7 +133,7 @@ notes:
   - band 0 5s: 保持時間 約 5 s
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/06-pir.svg)
+</details>
 
 図3 は理想の形で、保持時間を最短 (約 5 s、基板の調整範囲の下端。データシートの目安) にして 1 回だけ検知した場合を描いた。検知の瞬間 (t = 0) に 0 V から 3.3 V へ立ち上がり、5 s 後に 0 V へ戻る。
 実機では、保持時間のトリマの位置と再トリガの設定で H の幅が変わり、立ち上がりの時刻も手を振った瞬間になる。塗った帯の幅 (0 から 5 s) が保持時間である。
@@ -142,10 +154,14 @@ notes:
 
 PIR モジュールの内部は SPICE の対象外で、OUT を 3.3 V の電圧源に置いて `sim/06-pir.cir` で R1・LED の側だけ解いた。LED は 1-1 と同じ仮定のモデル (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R1 に流れる電流 (検知したとき) | 約 8.7 mA | 8.65 mA | 合う |
 | LED の両端 | 約 2.0 V | 2.00 V | 合う |
+
+</details>
 
 保持時間 (5〜200 秒)・初期化時間はモジュールの内部で決まり、SPICE の対象外 (データシートの値を引いただけ)。
 

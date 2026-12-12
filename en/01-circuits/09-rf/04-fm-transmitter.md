@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: 2b1ca2463ed24321dfeea63b8d0fbce923fd1525
+ja: 7b75e9a77661ff04f924d7999a7f904454065ecf
 ---
 
 # 9-4 FM Transmitter (1 Transistor)
@@ -31,6 +31,10 @@ the procedure for seeing the carrier and harmonics with the tinySA is in 9-28; a
 The circuit works at 80 MHz (the FM broadcast band), above 3 MHz, but it is placed in the Introductory tier because its subject is the FM broadcast band and it is built on a copper-clad board.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/04-fm-transmitter.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -75,7 +79,7 @@ wires:
   - 8,3 -- 8,5
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/04-fm-transmitter.svg)
+</details>
 
 - **Tank**: L1 (a 260 nH hand-wound coil) and C1 and C2 (the Colpitts
   divider) form a parallel resonant circuit. A Colpitts oscillator sets its frequency by the resonance of one coil and two capacitors,
@@ -116,6 +120,10 @@ squeezing them together lowers it. In practice, adjusting by one turn moves it b
 **Building on a copper-clad board**: Because the circuit oscillates at 80 MHz, the parts are built on a copper-clad board whose back is an unbroken GND plane, by the Manhattan method,
 which bridges parts from island to island with short pins (the reasons are in 9-27).
 There is one island per node of the schematic, and the GND nodes are not islands: they go straight down to the GND plane on the back through a via (a drilled hole where the island on the front and the copper on the back are soldered together).
+
+![Copper-clad board dimension drawing](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/copper/04-fm-transmitter.svg)
+
+<details><summary>Figure source (copper fence)</summary>
 
 ```copper
 # Copper-clad board dimension drawing (tommie-fence copper fence)
@@ -184,7 +192,7 @@ wires:
   - WIRE.A -- ANT
 ```
 
-![Copper-clad board dimension drawing](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/copper/04-fm-transmitter.svg)
+</details>
 
 - The copper-clad board is 70×50 mm, a 5×7 cm board (the first of the standard ones) laid sideways. It is FR-4, 1.6 mm, double-sided 1 oz.
   Strip the copper on the front so that only the islands in the figure remain (or glue small pieces of copper sheet on as islands), and **make the copper on the back
@@ -260,10 +268,14 @@ A mix of calculated and measured values.
 Q1 is a substitute model for the 2SC3355 (the same IS, BF, VAF, IKF and RB as the 2SC1815 in `sim/agc.cir`, with TF = 23 ps to match an f<sub>T</sub> of 7 GHz,
 CJE = 1 pF and CJC = 0.6 pF; an assumption made from typical values, not measured).
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Operating point (DC without oscillation) | I<sub>C</sub> ≈ 0.75 mA, V<sub>CE</sub> ≈ 4.6 V | 0.69 mA, 4.67 V (V<sub>BE</sub> = 0.63 V) | Agrees (the text assumes V<sub>BE</sub> = 0.6 V. With 0.63 V the current is about 10% less) |
 | Oscillation frequency (ideal: no stray capacitance, no capacitance of Q1, no Cant) | ≈ 80.6 MHz | 80.4 MHz | Agrees |
+
+</details>
 
 The oscillation frequency with the capacitances of Q1, Cant, the stray capacitance of the islands and the inductance of the pins included (it drops to 70–75 MHz), and the current while oscillating, are in "Verification with LTspice" of 9-27.
 The tinySA heights and the dBm of the harmonics are estimates and were not run (out of scope, 9-28). The estimate of the modulation depth (β (beta) ≈ 1.6) is in 9-18.

@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/11-differential-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 差動対。B1 に W1、B2 は GND (差動) か B1 につなぐ (同相)
@@ -61,7 +65,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/11-differential-amp.svg)
+</details>
 
 - Q1・Q2 は 2SC1815 (2 個は同じランクのものを選ぶ。図1 は Q1 だけに型番を書いた)。R_C1 = R_C2 = 4.7 kΩ (キロオーム)、R_E = 4.7 kΩ
 - 電源は AD の Supplies の +5 V と −5 V (両電源。ベースを 0 V に置けるので、入力に直流を足さなくてよい)
@@ -71,6 +75,10 @@ style:
 - W1 の電流はベースの電流 (数 µA (マイクロアンペア)) だけで、10 mA よりずっと小さい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/11-differential-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -107,7 +115,7 @@ notes:
   - text small: 同相のときは a14 の線を抜き、c14 と c6 を線でつなぐ。差の出力を見るときは AD.2− を a4 (C1) へ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/11-differential-amp.svg)
+</details>
 
 - Q1 は平らな面を奥に向けて、左から B (6 列)・C (7 列)・E (8 列)。Q2 は平らな面を手前に向けて、
   左から E (12 列)・C (13 列)・B (14 列)。2 つのエミッタは緑の線で 10 列に集め、溝を渡って
@@ -135,6 +143,10 @@ notes:
 | 3 | B1 (同相) | 1 V | C2 / GND |
 | 4 | B1 (同相) | 1 V | C2 / C1 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/11-differential-amp-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 (差動) — 20 mVpp の入力が C2 で 0.79 Vpp (約 40 倍)
@@ -145,7 +157,11 @@ ch2: {wave: ch1 | gain 39.7 | offset 2.82V, range: 200mV/div, position: -16.1div
 measure: [vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/11-differential-amp-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/11-differential-amp-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -160,7 +176,7 @@ expect:
     why: CH1 と重ならないよう、CH2 を図3 より粗い 500 mV/div にして下へ寄せた
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/11-differential-amp-2.svg)
+</details>
 
 図3 の入力は図4 の 1/100 なのに、出力は同じくらいの大きさになる。これが「差は増幅し、共通分は増幅しない」の意味である。
 CH2 は 2.82 V を中心から 2 目盛下に置き、CH1 と重ならないようにした。図4 は CH2 を 500 mV/div にしてある (図3 の 200 mV/div では画面に収まらない)。
@@ -208,6 +224,8 @@ CMRR (片側の出力) = 40 / 0.49 = 80 (**38 dB**)。差の出力では 4 回�
 `sim/11-differential-amp.cir` で、2SC1815 の代用モデル (6-8 と同じ。h_FE = 250 と仮定、実測ではない) の差動対を
 ±5 V で動かし、差動 (振幅 10 mV、B2 = GND) と同相 (振幅 1 V、B2 = B1) を 1 回ずつ走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | テールの電流 / C2 の直流 | 0.93 mA / 2.82 V | 0.933 mA / 2.817 V | 合う |
@@ -215,6 +233,8 @@ CMRR (片側の出力) = 40 / 0.49 = 80 (**38 dB**)。差の出力では 4 回�
 | 2 回目 C2 − C1 (差動) | 1.60 Vpp | 1.598 Vpp | 合う |
 | 3 回目 C2 (同相、片側) | 0.99 Vpp | 0.989 Vpp | 合う |
 | 4 回目 C2 − C1 (同相) | ほぼ 0 | 0 V (2 個が同じモデルなので) | 合う |
+
+</details>
 
 式の 42 倍と LTspice の 40 倍の差は、モデルのベースとエミッタの抵抗 (RB = 30 Ω、RE = 1 Ω) が r_e に足される分と、
 10 mV の入力で差動対が少し曲がり始める分である。

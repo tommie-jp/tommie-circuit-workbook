@@ -30,6 +30,10 @@ device: H4
 
 範囲を変えて**やり直した**あとの Thru は、元の範囲のときと同じ理想値になる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/04-recalibrate-range.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -46,7 +50,7 @@ notes:
   - text 340M -40dB: 理想は平ら (S21 は 0 dB、S11 は −∞ で枠の下)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/04-recalibrate-range.svg)
+</details>
 
 - 再校正すれば、範囲が変わっても S21 = 0 dB・S11 は検出限界以下のまま
 - **再校正しないまま範囲だけ広げると**、新しい点の一部 (特に元の範囲の外)

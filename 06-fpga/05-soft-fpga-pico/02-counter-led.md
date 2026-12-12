@@ -66,6 +66,10 @@ PC の上の 1 周の時間は Pico 2 とは違うので、ここでは周回の
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/02-counter-led.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP14 から 330 Ω と LED を通して GND へ
@@ -82,7 +86,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/02-counter-led.svg)
+</details>
 
 - Pico 2 の箱は左右を入れ替えて描いた (`mirror`)。GP14 (19 番) が右に来て、信号が左から右へ流れる
 - LED の電流は (3.3 − 2.0) / 330 ≈ 3.9 mA (計算値。赤 LED の V<sub>F</sub> を 2.0 V と置いた)。0-3 と同じ
@@ -90,6 +94,10 @@ style:
 - Pico 2 の GND (38 番) と LED の GND は同じ GND。実体配線図では − レールでつながる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/02-counter-led.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -116,7 +124,7 @@ wires:
   - LOG.GND -- -b34 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/02-counter-led.svg)
+</details>
 
 - `pico2 @ h5` は 0-3・0-4 と同じ置き方。GP14 (19 番) は 23 列の h にある
 - GP14 から i23 → i26 の黄の線で R1 (h26〜h29) へ。R1 の先が LED のアノード (f29)、カソード (f30) は j30 から下の − レールへ
@@ -135,6 +143,10 @@ wires:
 5 kS/s は、仮の値どおりの 1 Hz の 5000 倍で、点滅が 1 kHz まで速くても、標本化は点滅の 4 倍以上ある。
 5 s の窓は 25 000 標本で、AD3 の 1 本 32 768 標本に収まる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/02-counter-led.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 仮の値どおりなら (1 クロック 10 µs) GP14 は 1 Hz で点滅する
@@ -147,7 +159,7 @@ cursors: [750ms, 1750ms]
 trigger: GP14 rising at 500ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/02-counter-led.svg)
+</details>
 
 図3 は、主ループの 1 周がちょうど 10 µs のときに見えるはずの画面で、**測った画面ではない**。
 実機では周期が 1 s からずれる。ずれた量がこの題で見たいもの。

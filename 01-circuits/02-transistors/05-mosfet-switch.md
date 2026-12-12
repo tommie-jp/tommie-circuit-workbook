@@ -24,6 +24,10 @@ MOSFET はゲートに電圧をかけるだけでオン・オフするスイッ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/05-mosfet-switch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2N7000 でスイッチする (CH2 でゲート、CH1 でドレインを見る)
@@ -53,7 +57,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/05-mosfet-switch.svg)
+</details>
 
 図1 の +5 V は Analog Discovery の電源出力 V+ (WaveForms の Supplies で 5 V にして入れる)。
 流れるのは LED の 9 mA ほどなので V+ で足りる。CH2 はゲート、CH1 はドレインの電圧を GND から測る。
@@ -71,6 +75,10 @@ style:
   定常時の電圧降下はほぼ無い
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/05-mosfet-switch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +112,7 @@ wires:
   - a15 -- -t15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/05-mosfet-switch.svg)
+</details>
 
 図2 のとおり、5 V は Analog Discovery の V+ (赤) から上の + レールの `+t1` へ、GND (黒) は `-t2` へ入れる。
 
@@ -130,6 +138,10 @@ V<sub>GS</sub> がしきい値を越えたところでドレインが落ちる (
 実際の画面では立ち上がりが 40 ns ほどに鈍り、点も数個しか乗らない。図3 の時間は目安で、ここで確かめるのは
 順番 (ゲートが上がってからドレインが落ちる) と前後の電圧。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/05-mosfet-switch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 SW を押した瞬間 — ゲート (CH2) が上がるとドレイン (CH1) が落ちる
@@ -140,7 +152,7 @@ ch2: {wave: "= 5V * step(t + 10ns) * (1 - exp(-(t + 10ns) / 15ns))", range: 1V/d
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/05-mosfet-switch.svg)
+</details>
 
 - CH2 は 0 V から約 5 V へ上がる (RG の電圧降下はほぼ 0)
 - CH1 は押す前が約 3.5 V。オフの MOSFET と CH1 の入力抵抗 (1 MΩ) で LED に µA (マイクロアンペア) ほどしか
@@ -177,6 +189,8 @@ measure: [vmax, vmin]
 LED は V<sub>F</sub> が約 1.5 V (1 µA)・約 2.0 V (8.5 mA) になる仮定のモデルで、CH1 は 1 MΩ の負荷として置いた。
 ゲートの立ち上がりの時間 (数十 ns) は入力容量を仮定した値で、ここでは走らせていない (対象外)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | SW を押した LED の電流 (V<sub>GS</sub> = 5 V、しきい値 2.1 V) | 約 9.1 mA | 9.0 mA | 合う |
@@ -185,6 +199,8 @@ LED は V<sub>F</sub> が約 1.5 V (1 µA)・約 2.0 V (8.5 mA) になる仮定�
 | 最大しきい値 3 V の個体で 5 V を掛けた LED の電流 | 確実にオン | 8.9 mA (D-S 間 0.045 V) | 合う |
 | しきい値 3 V の個体に 3.3 V を掛けた LED の電流 | オンが浅くなる | 4.4 mA (D-S 間 1.6 V) | 合う (半分ほどしか点かない) |
 | しきい値 2.1 V の個体に 3.3 V を掛けた LED の電流 | — | 8.8 mA (D-S 間 0.08 V) | 代表値なら 3.3 V でも点く |
+
+</details>
 
 ## 出典
 

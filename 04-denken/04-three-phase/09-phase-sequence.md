@@ -32,6 +32,10 @@ AD の W2 の位相を −120° から +120° に替えると相順が逆にな�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/09-phase-sequence-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相電源と相順検定器 (C と 2 本の R の Y、中性点は浮かせる)
@@ -79,11 +83,15 @@ notes:
   - text 20.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/09-phase-sequence-1.svg)
+</details>
 
 - 左は 4-1 の三相電源 (W1 = 1 相目 0°、W2 = 2 相目 −120°、U1 が 3 相目 +120°)
 - Ca (100 nF) が 1 相目、Rb・Rc (1.6 kΩ) が 2 相目・3 相目の「ランプ」。3 つの右の端を束ねた N は **どこにもつながない**
 - CH1 は Rb の両端、CH2 は Rc の両端 (どちらも差動)。1 kHz で Ca のリアクタンスは 1/(ωC) = 1,592 Ω で、R とほぼ等しい
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/09-phase-sequence-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -112,7 +120,7 @@ notes:
   - text 8.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/09-phase-sequence-2.svg)
+</details>
 
 - 相順が a → b → c なら L₁ が明るく L₂ が暗い。L₂ が明るければ相順は a → c → b
 
@@ -131,6 +139,10 @@ notes:
 Wavegen と TL071 の出力に十分小さい。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/09-phase-sequence.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -179,7 +191,7 @@ notes:
   - text small: 35・42・49 列が 1・2・3 相目。38・46・53 列を束ねた緑の線が N (GND につながない)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/09-phase-sequence.svg)
+</details>
 
 - 三相電源の部分 (13〜25 列) は 4-6 と同じ。g・j・h 行の線で 1・2・3 相目を 35・42・49 列へ運ぶ
 - Ca (35〜38 列)・Rb (42〜46 列)・Rc (49〜53 列) の右の端を d 行と c 行の緑の線で束ねて N にする。**N を GND のレールにつながない**
@@ -195,6 +207,10 @@ notes:
 | Scope | CH1 = Rb の両端 (差動、500 mV/div)、CH2 = Rc の両端 (差動、500 mV/div)。Trigger は CH1 の立ち上がり 0 V |
 | Measure | CH1・CH2 の Amplitude と RMS、CH1 に対する CH2 の Phase |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/09-phase-sequence-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 正相 (W2 −120°) — Rb (CH1) 1.50 V、Rc (CH2) 0.40 V
@@ -205,7 +221,11 @@ ch2: {wave: sine 1kHz 0.4016V phase -119.5deg, range: 500mV/div}
 measure: [vmax, rms, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/09-phase-sequence-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/09-phase-sequence-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -217,7 +237,7 @@ ch2: {wave: sine 1kHz 1.4988V phase 119.5deg, range: 500mV/div}
 measure: [vmax, rms, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/09-phase-sequence-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -264,6 +284,8 @@ C の値を替えたとき (正相、R = 1.6 kΩ のまま)。
 `sim/09-phase-sequence.cir` で 1 kHz の AC 解析を行った。正相と逆相の 2 組を 1 つのデッキに並べ、電源は 4-1 と同じく理想オペアンプの反転加算で 3 相目を作った。
 位相は `.meas` の符号が当てにならない (ツールの癖) ので、大きさを LTspice で、位相はフェーザの算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 正相の Rb / Rc の電圧 | 1.499 / 0.402 V | 1.4988 / 0.4016 V | 合う |
@@ -272,6 +294,8 @@ C の値を替えたとき (正相、R = 1.6 kΩ のまま)。
 | 1 相目の線電流 | 0.84 mA | 0.842 mA | 合う |
 | CH2 の位相 (CH1 に対して) | −119.5° | 算術 138.88° − (−101.65°) = 240.5° = −119.5° | 合う (算術) |
 | C を替えた表 (47 / 220 nF) | 1.204・0.536 / 1.811・0.834 V | 算術 (Python のフェーザ計算) | 合う (算術) |
+
+</details>
 
 ## 出典
 

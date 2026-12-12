@@ -63,6 +63,10 @@ Network での見方は 1-5。以下では Spectrum と VNA で実際に見る�
 | Wavegen | W1: Square、**500 Hz**、Amplitude 1 V、Offset 0 V、Duty 50 % |
 | Spectrum | Channel 1 と Channel 2 を表示、**Start 0 Hz、Stop 10 kHz**、Window: Flat-top、単位: dBm |
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/spectrum/17-rc-filter-spectrum-vna-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 入力 (CH1) — 方形波 500 Hz の高調波
@@ -76,7 +80,11 @@ signal: square 500Hz 1V
 markers: [500Hz, 1.5kHz, 4.5kHz, 9.5kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/spectrum/17-rc-filter-spectrum-vna-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/spectrum/17-rc-filter-spectrum-vna-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -101,7 +109,7 @@ signal:
 markers: [500Hz, 1.5kHz, 4.5kHz, 9.5kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/spectrum/17-rc-filter-spectrum-vna-2.svg)
+</details>
 
 | 高調波 | 周波数 | CH1 (計算値) | CH2 (計算値) | 差 = フィルタの利得 |
 | --- | --- | --- | --- | --- |
@@ -142,6 +150,10 @@ VNA (ベクトルネットワークアナライザ) は CH0 から信号を出�
 - ハイパス: C を信号の線に直列に置く。R は 50 Ω + 50 Ω = **100 Ω**。
   f<sub>c</sub> = 1 / (2π × 100 Ω × 10 nF) = **159 kHz**
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/17-rc-filter-spectrum-vna.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 VNA の入出力の抵抗を R にしたローパス (C1 は 10 nF)
@@ -160,7 +172,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/17-rc-filter-spectrum-vna.svg)
+</details>
 
 C1 は 10 nF (103) のセラミックコンデンサ。ブレッドボードへは SMA とワニ口 (かピン) のケーブル 2 本で
 つなぎ、2 本の GND は C1 の GND 側の同じ列に集める。ハイパスは C1 を CH0 と CH1 の間に
@@ -173,6 +185,10 @@ C1 は 10 nF (103) のセラミックコンデンサ。ブレッドボードへ�
 | 点数 | 201 |
 | 校正 | ケーブルの先 (ワニ口) で THRU を取る。できれば SOLT (NanoVNA の教科書の 1-1) |
 | 表示 | S21 の Log Mag と Phase |
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/vna/17-rc-filter-spectrum-vna.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -190,7 +206,7 @@ markers:
   - 6.37M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/vna/17-rc-filter-spectrum-vna.svg)
+</details>
 
 | 周波数 | ローパス S21 (計算値) | ハイパス S21 (計算値) |
 | --- | --- | --- |
@@ -217,11 +233,15 @@ markers:
 
 `sim/05-rc-filter.cir` (1-5 の 1.5 kΩ + 100 nF。図1・図2) と `sim/17-rc-filter-vna.cir` (図3・図4 の 50 Ω + 10 nF) を AC 解析した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 高調波の利得 500 Hz・1.5 kHz・4.5 kHz・9.5 kHz (図1・図2 の差) | −0.87・−4.77・−12.78・−19.09 dB | −0.87・−4.77・−12.78・−19.09 dB | 合う |
 | VNA ローパスの S21 50 kHz・159 kHz・637 kHz・6.37 MHz | −0.03・−0.26・−3.01・−20.05 dB | −0.03・−0.26・−3.01・−20.05 dB | 合う |
 | VNA ハイパスの S21 50 kHz・159 kHz・637 kHz・6.37 MHz | −10.47・−3.01・−0.26・0.00 dB | −10.47・−3.01・−0.26・0.00 dB | 合う |
+
+</details>
 
 ## 出典
 

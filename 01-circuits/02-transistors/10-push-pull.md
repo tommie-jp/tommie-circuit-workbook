@@ -23,6 +23,10 @@ PNP 形のトランジスタは、NPN 形 (2-1) と電圧・電流の向きが�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/10-push-pull.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 B 級プッシュプル (W1 で入れ、CH2 で入力・CH1 で出力を見る)
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/10-push-pull.svg)
+</details>
 
 図1 の +5 V と −5 V は Analog Discovery の V+ と V− (WaveForms の Supplies で ±5 V にする)。
 `Q1` のコレクタを +5 V、`Q2` のコレクタを −5 V につなぐ。
@@ -71,6 +75,10 @@ style:
 すき間は変わらないので、**振幅が小さい信号ほど歪の割合が目立つ**。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/10-push-pull.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +112,7 @@ wires:
   - j11 -- -b11 purple
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/10-push-pull.svg)
+</details>
 
 図2 では、`Q1` (NPN) は上半分、`Q2` (PNP) は下半分に挿し、ベースどうし (列 10) と
 エミッタどうし (列 12) を溝をまたぐ短い線でつなぐ。2SC1815 も 2SA1015 も平らな面を見て
@@ -124,6 +132,10 @@ wires:
 
 W1 を 100 Hz・6 Vpp (±3 V) の正弦波にし、CH2 (入力) と CH1 (出力) を同じ 1 V/div で重ねる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/10-push-pull-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH2) と出力 (CH1) — ゼロクロス付近で出力が 0V に張り付く
@@ -134,12 +146,16 @@ ch1: {wave: "= 3V * sin(2 * pi * 100Hz * t) - clip(3V * sin(2 * pi * 100Hz * t),
 measure: [vpp, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/10-push-pull-1.svg)
+</details>
 
 図3 の CH1 の山は +2.3 V、谷は −2.3 V (4.6 Vpp) で、入力 (6 Vpp) より上下とも 0.7 V ずつ低い。
 入力が ±0.7 V の間にいる間は CH1 が 0 V で平らになる — これがクロスオーバー歪。
 
 W1 を 2 Vpp (±1 V) に下げると、すき間の幅は変わらないので歪の割合が大きくなる (図4)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/10-push-pull-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -151,7 +167,7 @@ ch1: {wave: "= 1V * sin(2 * pi * 100Hz * t) - clip(1V * sin(2 * pi * 100Hz * t),
 measure: [vpp, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/10-push-pull-2.svg)
+</details>
 
 CH1 は 0.6 Vpp (山 +0.3 V・谷 −0.3 V) しか出ず、1 周期の半分近くが 0 V に張り付く。
 
@@ -182,12 +198,16 @@ W1 で正弦波 (6 Vpp = ±3 V、100 Hz) を入れ、CH2 (入力) と CH1 (出�
 `sim/10-push-pull.cir` で図1 を過渡解析し、100 Hz の正弦波の振幅 ±3 V と ±1 V で出力を読んだ。
 Q1 は 2SC1815、Q2 は 2SA1015 の代用モデル (`09-rf/sim/agc.cir` と同じ IS・BF・VAF・IKF で、Q2 は同じ値の PNP。目安から作った仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 入力 6 Vpp のときの CH1 の山・谷 | +2.3 V・−2.3 V | +2.25 V・−2.25 V | 合う (23 mA で V<sub>BE</sub> が 0.75 V) |
 | 入力 6 Vpp のときの CH1 の振幅 | 約 4.6 Vpp | 4.5 Vpp | 合う |
 | 出力が 0 V に張り付く入力の範囲 | ±0.7 V | ±0.67 V (出力が 50 mV に届く入力) | 合う |
 | 入力 2 Vpp のときの CH1 | 約 0.6 Vpp (±0.3 V) | 0.66 Vpp (±0.33 V) | 合う |
+
+</details>
 
 ## 出典
 

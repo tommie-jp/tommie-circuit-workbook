@@ -15,6 +15,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/01-trigger-basics.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 方形波を作って測る
@@ -28,12 +32,16 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/01-trigger-basics.svg)
+</details>
 
 W1 は振幅 1.65 V・オフセット 1.65 V の方形波 (0 V〜3.3 V を往復する)。
 R1 (1 kΩ (キロオーム)) は負荷、CH1 で読む。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/01-trigger-basics.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -53,7 +61,7 @@ wires:
   - AD.1- -- a10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/01-trigger-basics.svg)
+</details>
 
 ## 計器の設定
 
@@ -68,6 +76,10 @@ wires:
 立ち上がり (Rising) で止めると t = 0 (画面の中央) で波が上がり、
 立ち下がり (Falling) にすると同じ波が半周期 (250 µs (マイクロ秒)) ずれて中央で下がる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/01-trigger-basics-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Rising・1.65 V で止めると中央で立ち上がる
@@ -77,7 +89,11 @@ ch1: {wave: square 2kHz 1.65V offset 1.65V, range: 500mV/div, position: -3div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/01-trigger-basics-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/01-trigger-basics-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -88,7 +104,7 @@ ch1: {wave: square 2kHz 1.65V offset 1.65V, range: 500mV/div, position: -3div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/01-trigger-basics-2.svg)
+</details>
 
 ## 見るべき値
 

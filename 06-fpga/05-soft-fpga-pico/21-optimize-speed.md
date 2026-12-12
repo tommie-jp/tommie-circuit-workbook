@@ -136,6 +136,10 @@ pico_set_binary_type(opt521_ram copy_to_ram)    # 全部を RAM に写してか�
 
 図1 は基準 (`opt521`) を picoemu のモデルの値 (1 クロック 105.8 µs (マイクロ秒)) で描いた。**実機の値ではない**。見るのは読み方 (ΔX ÷ 2000)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/21-optimize-speed.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 AUX の 1 周期は 2000 クロック (picoemu のモデルの値。実測ではない)
@@ -149,7 +153,7 @@ cursors: [52.9ms, 264.5ms]
 trigger: AUX rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/21-optimize-speed.svg)
+</details>
 
 - ΔX = 211.6 ms ÷ 2000 = 105.8 µs が 1 クロック (picoemu のモデルの値)
 

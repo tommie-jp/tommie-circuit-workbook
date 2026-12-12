@@ -33,6 +33,10 @@ S パラメータを見る題なので、オシロの図は使わない (vna の
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/25-pin-diode-switch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1N4007 を PIN ダイオードとして使う直列の RF スイッチ
@@ -65,7 +69,7 @@ wires:
   - S1.2 -| 2,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/25-pin-diode-switch.svg)
+</details>
 
 - **D1 はアノードが CH0 側 (左)**。S1 を +5 V に倒すと、R1 → L1 → D1 → L2 → GND と
   (5 − 0.75) / 430 ≈ 9.9 mA が流れてオン。−5 V に倒すと、D1 のアノードが −5 V・カソードが 0 V で、
@@ -79,6 +83,10 @@ wires:
 
 3-1 の直列治具に、D1 とチョーク 2 本、バイアスの R1 と S1 を足す。GND の筋は L2 を落とすため
 5 行目を回す。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/25-pin-diode-switch.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -126,7 +134,7 @@ wires:
   - y5 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/25-pin-diode-switch.svg)
+</details>
 
 - D1 は帯 (カソード) を右 (i10) に向ける。ピンは f10–i10 の幅に曲げて短く
 - L1 と L2 はアキシアルのマイクロインダクタ (カラーコード付き)。RF の線 (10 行目) から縦に離して立てる
@@ -157,6 +165,10 @@ AD3 は電源だけに使う。
 
 **オン** — 見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/25-pin-diode-switch-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -180,9 +192,13 @@ expect:
     why: 低い端でチョークの X が下がって落ちるのを見せる図
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/25-pin-diode-switch-1.svg)
+</details>
 
 **オフ** — 同じ掃引。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/25-pin-diode-switch-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -204,7 +220,7 @@ markers:
   - 28M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/25-pin-diode-switch-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -237,6 +253,8 @@ markers:
 `sim/25-pin-diode-switch.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、
 S21 = 2·V(out) / Vs)。D1 は上の表の線形のモデルで、ダイオードの非線形 (整流) は入れていない。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 | −0.25 dB | −0.25 dB | 合う |
@@ -247,6 +265,8 @@ S21 = 2·V(out) / Vs)。D1 は上の表の線形のモデルで、ダイオー�
 | 図4 | 3.5 MHz | S21 | −29.67 dB | −29.67 dB | 合う |
 | 図4 | 14 MHz | S21 | −17.67 dB | −17.67 dB | 合う |
 | 図4 | 28 MHz | S21 | −11.90 dB | −11.90 dB | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。
 

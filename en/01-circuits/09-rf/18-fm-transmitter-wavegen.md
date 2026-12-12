@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: 75edcc73c3375611688869eea987af4a54234af0
+ja: 93d7d88d67589d35e90c74d82e3e19a277b1ca4a
 ---
 
 # 9-18 Modulating the FM Transmitter with the AD Signal Generator — 1 kHz in Place of the Microphone
@@ -31,6 +31,10 @@ The divider is two E24 resistors, Rin (10 kΩ) and Rd (100 Ω), and **the MIC no
 
 The Rmic (2.2 kΩ) for biasing the microphone is not needed here, so remove it (W1 passes no DC, and if Rmic stays it would sit in parallel
 with the lower side of the divider and shift the 100 Ω value).
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/18-fm-transmitter-wavegen.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -75,7 +79,7 @@ wires:
   - 8,3 -- 8,5
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/18-fm-transmitter-wavegen.svg)
+</details>
 
 ## Wiring diagram
 
@@ -84,6 +88,10 @@ The instruments outside the copper-clad board are the AD3 (V+ of Supplies, W1, G
 GND goes to the same GND island (on the back plane) as the − of the supply. V+ goes to the VCC strip as in Fig. 2 of 9-4. Rin (10 kΩ) goes from VIN to the MIC island, and Rd (100 Ω) goes from
 the MIC island to a GND island (via). The upper VA island in Fig. 2 of 9-4 is not used, so do not cut it out.
 The netlist of `copper-fence check` agrees with the schematic of Fig. 1 (VIN = the node of W1 and Rin, MIC = the node of Rin, Rd and Cmic).
+
+![Copper-clad board dimension drawing](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/copper/18-fm-transmitter-wavegen.svg)
+
+<details><summary>Figure source (copper fence)</summary>
 
 ```copper
 # Copper-clad board dimension drawing (tommie-fence copper fence)
@@ -147,7 +155,7 @@ wires:
   - WIRE.A -- ANT
 ```
 
-![Copper-clad board dimension drawing](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/copper/18-fm-transmitter-wavegen.svg)
+</details>
 
 ## Parts
 
@@ -198,6 +206,10 @@ J<sub>3</sub> = 0.073), and subtracting 20 log<sub>10</sub>|J<sub>n</sub>| from 
 | ±2 kHz | 80 MHz ± 2 kHz | −61.8 dBm |
 | ±3 kHz | 80 MHz ± 3 kHz | −72.8 dBm |
 
+![Spectrum analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/spectrum/18-fm-transmitter-wavegen.svg)
+
+<details><summary>Figure source (spectrum fence)</summary>
+
 ```spectrum
 # Spectrum analyzer screen (tommie-fence spectrum fence)
 title: Fig. 3 1kHz sidebands of the carrier (estimate)
@@ -219,7 +231,7 @@ signal:
 markers: [80M, 80.001M, 79.999M]
 ```
 
-![Spectrum analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/spectrum/18-fm-transmitter-wavegen.svg)
+</details>
 
 - The real carrier appears somewhere between 73 and 80 MHz, so the 80 MHz in the figure is how it looks after "spreading the coil to tune to 80 MHz"
   (the same assumption as Fig. 3 of 9-4). Center on the carrier of the real circuit.

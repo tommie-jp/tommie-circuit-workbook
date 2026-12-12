@@ -21,6 +21,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/14-jumper-length.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 74HC14 の出力 (U1A) からジャンパ Lj を通して U1B の入力へ
@@ -50,13 +54,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/14-jumper-length.svg)
+</details>
 
 - W1 は AD3 の Wavegen。10 MHz の正弦波 (0.5〜4.5 V) を U1A のシュミットトリガで方形波にする
 - L<sub>j</sub> は部品ではなく、試すジャンパの等価インダクタンス (等価回路。図は 20 cm の 227 nH)。8-3 の式で長さから見積もる
 - CH1 は U1A の出力 (送り側)、CH2 は U1B の入力 (受け側)。**CH2 の入力容量 24 pF も受け側の負荷になる** (U1B の入力 3 pF より大きい)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/14-jumper-length.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -96,7 +104,7 @@ wires:
   - AD.2- -- -b6 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/14-jumper-length.svg)
+</details>
 
 - U1 の PIN 1 (1A) が f10、PIN 2 (1Y) が f11、PIN 3 (2A) が f12。PIN 14 (VCC) は e10 で、a10 から + レールへ。C1 100 nF を VCC (10 列) と GND (8 列) の間に挿す
 - 使わない入力 (PIN 5・9・11・13) は黒の短い線で GND のレールへ落とす (CMOS の入力を浮かせない)
@@ -120,6 +128,10 @@ wires:
 画面の揺れは実際より小さく丸まって見える (30 cm の 51 MHz はまだ見え、5 cm の 148 MHz はほとんど見えない)。
 図3 は受け側の実際の電圧の計算 (20 cm)。測った波形の揺れが図より小さくても、それは計器の帯域のせいである。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/14-jumper-length.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 20 cm のジャンパでは、受け側 (CH2) が 6.7 V まで行き過ぎ、64 MHz で揺れる (計算)
@@ -130,7 +142,7 @@ ch2: {wave: ch1 | lc 64.3MHz 1.83, range: 2V/div, position: -2div}
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/14-jumper-length.svg)
+</details>
 
 ## 部品
 
@@ -169,6 +181,8 @@ measure: [vmax, vmin, freq]
 `sim/14-jumper-length.cir` で、台形の電源 (0→5 V、5 ns) → 50 Ω (→ R<sub>s</sub>) → ジャンパの L → 27 pF を過渡解析し、
 3 周期目の立ち上がりの最大と、5 V ± 0.25 V に入るまでの時間を波形から読んだ (L と出力のモデルは本文の仮定)。
 
+<details><summary>結果の表</summary>
+
 | ジャンパ | 本文の数字 (最大・落ち着き) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 5 cm | 5.19 V・6 ns | 5.19 V・6.0 ns | 合う |
@@ -176,6 +190,8 @@ measure: [vmax, vmin, freq]
 | 20 cm | 6.72 V・28 ns、最小 −1.72 V | 6.72 V・28.4 ns、−1.72 V | 合う |
 | 30 cm | 7.32 V・45 ns | 7.32 V・44.7 ns | 合う |
 | 20 cm + R<sub>s</sub> 100 Ω | 5.05 V・12 ns | 5.05 V・11.5 ns | 合う |
+
+</details>
 
 図3 は理想の方形波を RC (1.5 ns) と 2 次の低域 (64.3 MHz・Q 1.83) に通した描き方で、台形と 50 Ω のモデルとは角の形が少し違う。
 

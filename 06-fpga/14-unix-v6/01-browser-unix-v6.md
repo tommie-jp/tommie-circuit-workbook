@@ -39,6 +39,10 @@ device: WEB
 
 ## ページの作り
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/01-browser-unix-v6.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -61,7 +65,7 @@ UI --> W : 打鍵、Pause、\nトリガーの設定
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/01-browser-unix-v6.svg)
+</details>
 
 - ページが取ってくるのは、`sim.wasm` (165,008 バイト) と RK05 のディスクイメージ (2,494,464 バイト、転送は圧縮されて約 0.78 MB) である。RK05 は 1 枚 2.5 MB の取り外しできるディスクで、V6 の配布物はこの 1 枚に入る
 - `sim.wasm` の中身は CPU だけではない。MMU、ディスクの制御器 RK11、コンソール、60 Hz の時計も RTL のまま入っている。主記憶とディスクの中身だけを C++ のモデルが持つ

@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/04-error-correction-rate-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電流計が先で Rx を測る
@@ -42,7 +46,7 @@ style:
   pitch: 1.3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/04-error-correction-rate-1.svg)
+</details>
 
 - R_x は公称 1 kΩ (1 % 級) の抵抗。あらかじめ精密な方法 (7-10 の 4 端子法など)
   で真の値を測ると **992 Ω** だったとする (公称の −0.8 %、1 % の規格内)
@@ -52,6 +56,10 @@ style:
 - R_lim (3.9 kΩ) は電流を程よい大きさ (約 1 mA) に抑える抵抗
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/04-error-correction-rate.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -78,7 +86,7 @@ wires:
   - AD.2- -- -t19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/04-error-correction-rate.svg)
+</details>
 
 - CH1 (差動) は R_a (100 Ω) の両端で電流を読む。CH2 は R_a + R_x の両端
   (GND 基準) で電圧計の読みになる
@@ -102,6 +110,10 @@ AD の CH1 は R_a の両端 (100 mV) を差動で挟んでいる。CH2 (1.09 V)
 入れ替え)、CH1 の 1 本で直に読む (図3)。回路図は図1 (電流計が上) から変わるが、
 直列の順を入れ替えただけなので、電流 (1.00 mA) も CH2 (R_a + R_x の両端、1.09 V) も変わらない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/04-error-correction-rate-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方
@@ -122,7 +134,7 @@ style:
   pitch: 1.3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/04-error-correction-rate-2.svg)
+</details>
 
 - ブレッドボードは R_a (e7–e11) と R_x (c11–c15) を入れ替え、7〜11 列に R_x、11〜15 列に
   R_a を挿す。11 列が R_x と R_a の間になる
@@ -166,12 +178,16 @@ style:
 
 `sim/04-error-correction-rate.cir` で 5 V、R_lim = 3.9 kΩ、R_a = 100 Ω、R_x = 992 Ω を直流で走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 | 1.002 mA | 1.0016 mA | 合う |
 | CH2 | 1.094 V | 1.0938 V | 合う |
 | M = CH2 / CH1 | 1092 Ω | 1092 Ω | 合う |
 | 誤差率 / 補正率 (算術) | +10.1 % / −9.2 % | 100 / 992 = +10.08 %、−100 / 1092 = −9.16 % | 合う |
+
+</details>
 
 ## 出典
 

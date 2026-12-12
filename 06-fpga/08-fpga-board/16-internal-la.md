@@ -40,6 +40,10 @@ Gowin の GAO の手引き (SUG114) は、GAO を「FPGA が条件に合わせ�
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/16-internal-la.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -66,7 +70,7 @@ LA --> PC
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/16-internal-la.svg)
+</details>
 
 8 本の入力 (ch0〜ch7) には、次の物をつないだ。
 
@@ -168,6 +172,10 @@ PASS
 
 1 回めの値を 12-6 の `la.py` で VCD にして波形ビューア (0-6) で開くと、トリガの前後は次の形になるはずである (シミュレーションの値から描いた)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/16-internal-la.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 FPGA の中で 27 MS/s で読んだ 4 本。p3 はピンに出ていない 37 ns のパルス
@@ -187,7 +195,7 @@ expect:
     why: p3 は読む側と同じクロックで作った 1 クロック幅のパルスで、毎回ちょうど 1 標本に入る
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/16-internal-la.svg)
+</details>
 
 - 図の `device: generic` は、AD3 ではなく、この題の中のロジックアナライザの画面という意味である
 - カーソルは `p3` の 2 つのパルスの真ん中 (18.5 ns と 351.9 ns)。ΔX は 333.4 ns、1/ΔX は 2.999 MHz で、3 MHz の周期になる
@@ -229,6 +237,10 @@ LUT4 が 8,772 / 8,640 (101 %) になり、nextpnr は `Unable to place cell …
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図3 Tang Nano 9K を挿し、USB-C と電池をつなぐ。信号の線は足さない
@@ -252,7 +264,7 @@ wires:
   - a23 -- -t23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-1.svg)
+</details>
 
 - 置き方と電池の配線は 8-3 と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れて動くかは確かめていない
 - **この題は貯めた値を USB シリアルで PC へ送るので、USB-C のケーブルはつないだまま使う。** 電池は、書き込んだあと PC から離して `out_3m` などを出し続けるときだけ役に立つ
@@ -261,6 +273,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 置き方と電池の配線は 8-3 の図3 と同じ (`@ b10`、電池とダイオードは左の 1〜9 列)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -285,7 +301,7 @@ wires:
   - -t11 -- a11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン |
 | --- | --- | --- |

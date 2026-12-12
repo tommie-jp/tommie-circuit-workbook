@@ -18,6 +18,10 @@ Logic の UART の読み下しで 'A' に戻ることを確かめる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/17-wavegen-serial-source.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 正負 5 V のシリアルを 2SC1815 で 3.3 V の論理に直す
@@ -46,7 +50,7 @@ wires:
   - 9,6 -- 9,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/17-wavegen-serial-source.svg)
+</details>
 
 - V1 (W1) は Custom の 1 フレーム。R1 (10 kΩ (キロオーム)) がベース電流を決める。W1 が +5 V なら I<sub>B</sub> = (5 − 0.7) / 10 kΩ = 0.43 mA で Q1 が飽和し、
   コレクタは約 0 V。−5 V なら Q1 は切れ、R2 (4.7 kΩ) がコレクタを 3.3 V に引き上げる。W1 の向きが反転して出る
@@ -54,6 +58,10 @@ wires:
 - コレクタ (ポート DIO) を DIO0 に入れる。CH1 は W1、CH2 はコレクタ。3.3 V は Supplies の V+
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/17-wavegen-serial-source.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -83,7 +91,7 @@ wires:
   - AD.W1 -- a22 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/17-wavegen-serial-source.svg)
+</details>
 
 - Q1 (2SC1815) は平らな面を手前にして e 行の 14・15・16 列に挿す。左から E・C・B。E (14 列) は − レールへ
 - R1 は 22 列 (W1・1+) から 16 列 (B) へ。D1 はカソード (帯) を 16 列 (B)、アノードを 19 列に挿し、19 列を − レールへ
@@ -115,6 +123,10 @@ wires:
 1 周期 20 ビットのうち後ろの 10 ビットは待機 (−5 V) なので、フレームどうしの間が 1 ms あき、毎回スタートの辺で揃う。
 点の間を WaveForms が階段にするか直線で結ぶかは**未確認**。1 ビットを 10 点にしておけば、どちらでも辺の幅は 1 ビットの 1 割以下に収まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/17-wavegen-serial-source.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 (CH1) の ±5 V がコレクタ (CH2) では向きが反転した 0 V / 3.3 V になる
@@ -126,7 +138,11 @@ cursors: [52us, 156us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/17-wavegen-serial-source.svg)
+</details>
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/logic/17-wavegen-serial-source.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -143,7 +159,7 @@ cursors: [52us, 156us]
 trigger: RXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/logic/17-wavegen-serial-source.svg)
+</details>
 
 ## 見るべき値
 
@@ -169,6 +185,8 @@ Patterns の代わりに Wavegen を使うときの得失:
 `sim/17-wavegen-serial-source.cir` で、W1 を ±5 V の 'A' のフレーム (辺 1 µs の折れ線) にして図1 の回路を過渡解析した。
 2SC1815 は他の題と同じ近似のモデル、DIO0 は 1 MΩ と 10 pF (容量は仮定) で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH2 の低さ | 約 0.04 V | 0.038 V | 合う |
@@ -176,6 +194,8 @@ Patterns の代わりに Wavegen を使うときの得失:
 | ベースの最も負の電圧 | 約 −0.55 V | −0.548 V | 合う |
 | W1 の電流 | ±0.44 mA | +0.434 / −0.445 mA | 合う |
 | 辺の遅れ (1.65 V を通る時刻) | 1 ビットの 1 % 以下 | 下がり 0.71 µs・上がり 0.56 µs | 合う (104 µs の 0.7 %) |
+
+</details>
 
 読み下しの 'A' は logic フェンスの読み値で確かめた (図4。並び 1010000010 1 → 0x41)。
 

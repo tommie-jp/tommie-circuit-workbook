@@ -25,6 +25,10 @@ reviewed: 2026-12-06
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/03-common-emitter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 自己バイアスのエミッタ接地増幅 (W1 で入れ、CH2 と CH1 で比べる)
@@ -63,7 +67,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/03-common-emitter.svg)
+</details>
 
 入力は W1 から `CIN` へ入れ、CH2 で入力を、CH1 で出力を見る。`CE` (バイパスコンデンサ) は交流だけ
 `RE` を迂回させて利得を最大にする。
@@ -86,6 +90,10 @@ Ve が 0.2 V 程度しか残らず、hFE のばらつきで動作点が大きく
   まで下がる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/03-common-emitter-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -122,7 +130,7 @@ wires:
   - a26 -- -t26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/03-common-emitter-1.svg)
+</details>
 
 5 V は WaveForms の Supplies で V+ を 5 V にし、上の + レールへ赤線で入れる。流れるのは 1 mA ほどで、V+ で足りる。
 
@@ -140,6 +148,10 @@ wires:
 W1 を 1 kHz・10 mVpp の正弦波にする。CH2 (入力) は 2 mV/div、CH1 (出力) は 200 mV/div
 で並べる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/03-common-emitter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH2、2 mV/div) と出力 (CH1、200 mV/div) — 約 79 倍で逆位相
@@ -150,7 +162,7 @@ ch2: {wave: sine 1kHz 10mVpp, range: 2mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/03-common-emitter.svg)
+</details>
 
 図3 の CH1 は約 790 mVpp で、CH2 (10 mVpp) の約 79 倍。CH2 の山で CH1 が谷になる (位相 180°、反転増幅)。10 mVpp は W1 には小さい設定で、
 波形が細かく乱れて見えるときは平均 (Average) を使う。
@@ -168,6 +180,10 @@ S21・S11・Smith チャートの読み方と THRU の校正は 2-2 と同じ。
   アンプの入力は数 mV までに抑えたい。**CH0 に 20 dB の SMA アッテネータを 2 個 (計 40 dB) 重ね、
   付けたまま THRU で校正する** (アッテネータの分は校正で消える)。40 dB でベースの振幅は約 6 mVpp
   (20 dB 1 個だと約 55 mVpp で、コレクタ電流が振り切れて波形がつぶれる)
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/03-common-emitter-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -211,10 +227,14 @@ wires:
   - a26 -- -t26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/03-common-emitter-2.svg)
+</details>
 
 図5 は、トランジスタを小信号のモデル (ハイブリッド π (パイ)) に置き換えて**計算した** S21 のグラフ
 (VNA の画面ではない)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/graph/03-common-emitter.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -278,7 +298,7 @@ notes:
   - mark 50M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/graph/03-common-emitter.svg)
+</details>
 
 - 0 dB の破線はスルー。S21 は低い周波数で **約 +10.6 dB
   (|S21| ≈ 3.4)、位相 180°** (反転)。オシロで見た 79 倍 (+38 dB) よりずっと小さいのは、
@@ -309,6 +329,10 @@ notes:
 バイアスの R1 ∥ R2 (6.7 kΩ)、rbb′ (50 Ω)、最後にトランジスタの入力 rπ (= β / gm ≈ 4.2 kΩ) と、
 Cπ にミラー効果の分を足した容量 (127 pF + 11 pF ≈ 138 pF) を並列に置く。エミッタは `CE` で交流の GND に落ちている。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/vna/03-common-emitter.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: litevna64
@@ -331,7 +355,7 @@ markers:
   - 50M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/vna/03-common-emitter.svg)
+</details>
 
 - 図5 と図6 は計算で、実測ではない。測ったら Touchstone (`.s2p`) を題のファイルの隣に置き、図6 に `data:` で重ねる
 
@@ -366,6 +390,8 @@ markers:
 f<sub>T</sub> を 45 MHz 前後 (C<sub>π</sub> ≈ 130 pF) にする容量と TF を足した。目安から作った仮定で、実測ではない)。
 S21 は信号源と負荷を 50 Ω にした VNA の配置 (20 dB ATT なしの小信号) で、クリップのリード線と浮遊容量は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ベース電圧 | 約 1.63 V | 1.64 V | 合う |
@@ -376,6 +402,8 @@ S21 は信号源と負荷を 50 Ω にした VNA の配置 (20 dB ATT なしの�
 | S21 (1 MHz、50 Ω 負荷) | +10.6 dB | +10.9 dB | 合う |
 | S21 (13 MHz) | +7.6 dB (−3 dB の点) | +7.6 dB | 合う |
 | S21 (50 MHz) | 約 −1.0 dB | −1.7 dB | 合う (図5 はリード線 80 nH と浮遊容量 5 pF を含む) |
+
+</details>
 
 エミッタ・コレクタのずれ (0.07〜0.15 V) は 1 割以内で、本文の「約」の範囲に収まる。
 

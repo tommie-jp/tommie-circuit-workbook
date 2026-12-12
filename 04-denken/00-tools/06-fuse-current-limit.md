@@ -29,6 +29,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/06-fuse-current-limit.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ポリスイッチとシャントの回路
@@ -51,7 +55,7 @@ wires:
   - 1,9 -- 3,9 -- 4,9 -- 11,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/06-fuse-current-limit.svg)
+</details>
 
 - E1 は USB の 5 V (1 A 以上出せる USB アダプタと USB の端子の変換基板)。故障の 0.5 A は USB 給電の AD の
   Supplies の目安 (5 V で 200 mA) を超えるので使わない
@@ -72,6 +76,10 @@ wires:
 | — | 電源 | 5 V (USB アダプタ、1 A 以上) — 故障の電流 0.5 A を流すため。USB 給電の AD の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) を超える |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/06-fuse-current-limit.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +116,7 @@ notes:
   - text: "S1 (7〜10 列) を閉じると RF が RL と並列に入る (故障)"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/06-fuse-current-limit.svg)
+</details>
 
 - 上の + レールが 5 V、上の − レールが GND。AD の GND も同じ − レールにつなぐ (測る基準をそろえる)
 - F1 は 3〜7 列。7 列が F1 の後ろで、CH2 (緑) はここを読む
@@ -127,6 +135,10 @@ notes:
 F1 を冷ます。ポリスイッチが働いてからの形は品と温度で変わるので、画面の後半は**目安**で描いた
 (働くまで 2 秒、その後 0.3 秒ほどで絞られる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/06-fuse-current-limit.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S1 を閉じると 0.5 A 流れ、2 秒ほどで 84 mA に絞られる (後半は目安)
@@ -139,7 +151,7 @@ cursors: [1s, 6s]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/06-fuse-current-limit.svg)
+</details>
 
 - X1 (1 秒) は故障の直後、F1 が働く前。X2 (6 秒) は F1 が働いた後
 - CH1 の読みを mV から mA に読み替えると電流、Math の読みがシャントの電力
@@ -189,6 +201,8 @@ measure: [vmax]
 `sim/06-fuse-current-limit.cir` で、5 V、線と電源 0.3 Ω、F1 = 4 Ω (動作前) / 53 Ω (動作後、本文の仮定)、RL = 220 Ω、RF = 4.7 Ω、Rs = 1 Ω の動作点を 4 状態で解いた。
 ポリスイッチの抵抗の変化は本文の仮定を与えたもので、熱の動きは解いていない。
 
+<details><summary>結果の表</summary>
+
 | 状態 | 本文の CH1 / CH2 / 5 V − CH2 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ふだん | 22.2 mV / 4.90 V / 0.09 V | 22.2 mV / 4.905 V / 0.095 V | 合う |
@@ -197,6 +211,8 @@ measure: [vmax]
 | S1 を開いた直後 | 18 mV / 4.03 V / 0.97 V | 18.2 mV / 4.028 V / 0.972 V | 合う (本文の CH2 が 3.97 V だったのを直した) |
 | F1 の電力 (働いた後) | 0.38 W | 0.382 W | 合う |
 | Rs の電力 (故障の直後) | 255 mW | 255 mW | 合う |
+
+</details>
 
 ## 出典
 

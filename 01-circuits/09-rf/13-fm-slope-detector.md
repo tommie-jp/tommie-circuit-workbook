@@ -26,6 +26,10 @@ FM の信号を作り、本物の電波は使わずに原理だけを確かめ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/13-fm-slope-detector.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スロープ検波 (W1 の FM を L1・C1 の斜面で AM に変え、D1 で検波)
@@ -59,7 +63,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/13-fm-slope-detector.svg)
+</details>
 
 図1 では、W1 から R1 を通して、L1・C1 の並列同調回路 (タンク) に FM の信号を入れる。CH2 でタンクの
 電圧 (FM → AM に変わった搬送波) を、CH1 で D1・C2・R2 の包絡線検波の出力 (音) を見る。
@@ -89,6 +93,10 @@ style:
 振幅が**減る**ので、出てくる音は逆位相になる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/13-fm-slope-detector.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -120,7 +128,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/13-fm-slope-detector.svg)
+</details>
 
 電源は使わない。上の − レールを GND にし、AD の GND・2−・1− (黒) をそこへ挿す。
 
@@ -134,6 +142,10 @@ wires:
   C1 の 1000 pF に比べて小さく、f<sub>0</sub> はほとんど動かない
 
 ## 同調回路の山と動作点
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/graph/13-fm-slope-detector.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -149,7 +161,7 @@ notes:
   - peak
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/graph/13-fm-slope-detector.svg)
+</details>
 
 図3 のとおり、山の頂点 (503.3 kHz、1.642 V) ではなく、左の斜面の 490 kHz に搬送波を置く。帯の幅
 (±5 kHz) の中で線はほぼまっすぐなので、周波数の変化がそのまま振幅の変化になる。
@@ -171,6 +183,10 @@ W1 の出力の振幅は一定のまま (CH2 を W1 に付け替えると帯は�
 
 ## 計器の画面
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/13-fm-slope-detector.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 タンク (CH2) は搬送波が 1 kHz で太り細り、検波 (CH1) は 1 kHz の音
@@ -182,7 +198,7 @@ measure: [vpp, avg, freq]
 cursors: [250us, 750us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/13-fm-slope-detector.svg)
+</details>
 
 - 図4 の CH1 は 1 kHz の正弦で **約 0.32 Vpp**、平均 **約 1.15 V**。カーソル X1 (250 µs) が山、
   X2 (750 µs) が谷で、差が 0.32 V
@@ -213,6 +229,8 @@ L1 の Q とコンデンサの誤差で f<sub>0</sub> は数 % ずれる。ま�
 1N60 は I<sub>S</sub> = 0.5 µA・n = 1.2 (9-11 と同じ置き方)。目安から作った仮定で、実測の値ではない。
 過渡解析 5 ms のうち 3〜5 ms を読んだ (搬送波の振幅は無変調の山と谷、音は 1 kHz 成分の Vpp)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の計算値 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | タンクの振幅 503.3 kHz (頂点) | 1.642 V | 1.738 V | 近い (+6 %。検波の負荷の近似) |
@@ -223,6 +241,8 @@ L1 の Q とコンデンサの誤差で f<sub>0</sub> は数 % ずれる。ま�
 | 偏移 ±2.5 kHz | 約 0.16 Vpp | 0.178 Vpp | 近い (偏移に比例) |
 | 頂点 (503.3 kHz) に置く | 1 kHz がほぼ消え、2 kHz の波 | 1 kHz 0.054 Vpp、2 kHz 0.053 Vpp | 合う |
 | 517 kHz (上の斜面) | 逆位相 | 0.319 Vpp、位相が 179° 違う | 合う |
+
+</details>
 
 全体に 7〜8 % 大きいのは、検波の負荷を R2/2 (11 kΩ) と置いた近似のため (LTspice の値から逆算すると約 13 kΩ)。
 位置の関係 (頂点から 13 kHz 下、傾き、偏移に比例、上の斜面で逆位相) は変わらない。本文の計算値は近似として残した。

@@ -34,6 +34,10 @@ device: SIM
 - `code[0]` = r3 + (r2 の反転)·r1 (番号 3 のとき、または r2 が 0 で r1 が 1 のとき、下の桁が 1)
 - `valid` = r3 + r2 + r1 + r0
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/10-priority-encoder.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 プライオリティエンコーダ (入力は 4 本)
@@ -83,7 +87,7 @@ style:
   pitch: 0.8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/10-priority-encoder.svg)
+</details>
 
 - O2 が `code[1]` (r3 と r2 の OR)。その出力は、`valid` を作る O3 にも枝分かれして入る (黒丸の所)
 - O1 は r1 と r0 の OR。O3 で O2 の出力と OR して `valid` になる
@@ -234,6 +238,10 @@ same が 0 の入力: 0 通り
 組まない題なので、計器は使わない。実行結果をロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を 0 から F まで変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/10-priority-encoder.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 req を 0 から F まで変えたときの出力 (Verilator の結果から作った計算の図)
@@ -252,7 +260,7 @@ buses:
   code: c1 c0 dec
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/10-priority-encoder.svg)
+</details>
 
 ## 見るべき値
 

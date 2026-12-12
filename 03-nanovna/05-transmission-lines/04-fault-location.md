@@ -19,6 +19,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/04-fault-location.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 4 m の所で断線 (開放) したケーブル
@@ -34,7 +38,7 @@ notes:
   - text 8.2,2: 開放
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/04-fault-location.svg)
+</details>
 
 先 (b8) は断線した先という意味で、意図して開放のままにする。
 
@@ -53,6 +57,10 @@ notes:
 
 見えるはずの画面 (理想のモデル)。断線 (開放) の場合。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/04-fault-location-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -65,9 +73,13 @@ traces:
   - S11 tdr vf 0.66
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/04-fault-location-1.svg)
+</details>
 
 同じ距離で、断線ではなく**芯線とシールドが短絡**した場合。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/04-fault-location-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -81,7 +93,7 @@ traces:
   - S11 tdr vf 0.66
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/04-fault-location-2.svg)
+</details>
 
 ## 見るべき値
 

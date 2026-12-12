@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/01-three-phase-source.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相の信号を作る
@@ -62,7 +66,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/01-three-phase-source.svg)
+</details>
 
 - V1 (W1) が 1 相目 (0°)、V2 (W2) が 2 相目 (−120°)。Wavegen の出力インピーダンスは低いので、
   バッファなしで使ってよい
@@ -72,6 +76,10 @@ style:
   Wavegen の上限 30 mA (AD3 の仕様) より十分小さい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/01-three-phase-source-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -107,7 +115,7 @@ notes:
   - text small: 2 番 (IN-) に R1・R2・Rf が集まる。2 回目は AD.2+ を U1.6 に挿し替える
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/01-three-phase-source-1.svg)
+</details>
 
 - TL071 (dip8) は `r180` で置き、1 番が e16 に来る。上の段 (e13〜e16) が 4・3・2・1 番、
   下の段 (f13〜f16) が 5・6・7・8 番。ピン: 1 = OFFSET N1、2 = IN−、3 = IN+、4 = V−、
@@ -127,6 +135,10 @@ notes:
 | Scope (2 回目) | CH2 を U1 の 6 番 (3 相目) に挿し替える。CH1 は 1 相目のまま |
 | Measure | CH1 に対する CH2 の Phase (位相差) と、CH1・CH2 の振幅 (Amplitude) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/01-three-phase-source-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 — 2 相目 (CH2) は 1 相目 (CH1) より 120° 遅れる
@@ -137,7 +149,11 @@ ch2: {wave: sine 1kHz 1V phase -120deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/01-three-phase-source-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/01-three-phase-source-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -149,7 +165,7 @@ ch2: {wave: sine 1kHz 1V phase 120deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/01-three-phase-source-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -212,6 +228,10 @@ AD3 だけだ。
 AD-B の CH1 に **1 相目をもう一度入れる** のが要点。位相は 1 台の中の 2 ch どうしで読むので、
 2 台の時計のずれに左右されない。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/01-three-phase-source-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図5 AD3 を 2 台 (上が AD-A、下が AD-B)
@@ -259,7 +279,7 @@ notes:
   - text small: T2 どうしを 1 本でつなぐ (f29 と j29 は同じ 5 穴の列)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/01-three-phase-source-2.svg)
+</details>
 
 - 上の AD-A は 図2 と同じ配線。下の AD-B は、1+ を 1 相目 (j17。e17 と f17 を黄の線でつないで
   下の段へ渡す)、2+ を U1 の 6 番の列 (h14、3 相目)、1−・2−・GND を GND のレールにつなぐ
@@ -292,6 +312,10 @@ notes:
 3 つの相を、それぞれの画面に基準つきで並べる。カーソルは 1 相目の立ち上がり (0°) と、
 その相が 1 相目に遅れる時間に合わせる (1 kHz は周期 1 ms なので、120° = 333.3 µs (マイクロ秒)、240° = 666.7 µs)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/01-three-phase-source-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図6 AD-A の画面 — CH2 (2 相目) は CH1 (1 相目) より 120° 遅れる
@@ -303,7 +327,11 @@ ch2: {wave: sine 1kHz 1V phase -120deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/01-three-phase-source-3.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/01-three-phase-source-4.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -316,7 +344,7 @@ ch2: {wave: sine 1kHz 1V phase 120deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/01-three-phase-source-4.svg)
+</details>
 
 計算値 (どちらも 1 kHz)。
 
@@ -337,10 +365,14 @@ measure: [vmax, phase]
 
 `sim/01-three-phase-source.cir` で 1 kHz の AC 解析を行った。電源は 1 相目 0°、2 相目 −120°、反転加算 (R = 10 kΩ) の理想オペアンプで 3 相目 = −(v1 + v2) とした。TL071 の実物のオフセットや帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 3 つの振幅 | 1.00 V | 1.000 / 1.000 / 1.000 V | 合う |
 | 2 相目 / 3 相目の位相 (1 相目基準) | −120° / +120° | −120.00° / +120.00° | 合う |
+
+</details>
 
 ## 出典
 

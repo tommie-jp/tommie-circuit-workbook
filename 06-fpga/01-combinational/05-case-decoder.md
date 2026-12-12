@@ -33,6 +33,10 @@ device: SIM
 図 1 はゲートで描いたデコーダだ。a1・a0 とそれぞれを反転した線を 4 本用意し、
 その中から 2 本ずつを AND に入れる。4 つの AND のどれが 1 になるかが、a の値で決まる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/05-case-decoder.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 ビットから 4 本へのデコーダ
@@ -77,7 +81,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/05-case-decoder.svg)
+</details>
 
 - a1・a0 の縦線から横に伸びる線は、交わる所に黒丸が無い限りつながっていない。黒丸がある所だけで枝分かれしている
 - Y0 は a1 も a0 も 0 のとき (入力の反転どうしの AND)、Y3 は両方 1 のときに 1 になる
@@ -147,6 +151,10 @@ a を 0 から 3 まで順に与えた結果 (16 進) は次のとおりだっ�
 組まない題なので、計器は使わない。実行結果をロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/05-case-decoder.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 a を 0 から 3 まで変えたときの y (Verilator の実行結果から作った計算の図)
@@ -164,7 +172,7 @@ buses:
   y: y3 y2 y1 y0 hex
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/05-case-decoder.svg)
+</details>
 
 ## 見るべき値
 

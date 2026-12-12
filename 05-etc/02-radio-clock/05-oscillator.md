@@ -29,6 +29,10 @@ CLK は図1の CD4040B の Q12 で、[04-state-machine.md](04-state-machine.md) 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/05-oscillator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 発振と分周 (ユニット 1)
@@ -109,7 +113,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/05-oscillator.svg)
+</details>
 
 - 水晶 X1 (32.768 kHz) と CD4069UB の 1 つ目のインバータ U18A で、ピアース発振回路を作る。R<sub>f</sub> (10 MΩ (メガオーム)) はインバータの入出力を結んで動作点を決め、R<sub>d</sub> (270 kΩ) は水晶に加わる電力を抑える。C1・C2 (18 pF) と基板の浮遊容量が水晶の負荷容量になる。
 - 2 つ目のインバータ U18B で四角い波 (CK32) に整え、CD4040B (U19) に入れる。CD4040B は立ち下がりで数え、Q12 は 32768 ÷ 4096 で **8 Hz** になる。これが CLK だ。U19 の R は GND につなぎ、リセットしない。
@@ -123,6 +127,10 @@ style:
 各 IC の電源のそばには 0.1 µF (マイクロファラド) を挿す (図には描いていない)。電源と GND は、上と下のレールの両方に渡す。
 ブレッドボードの図のあとに、同じ回路のユニバーサル基板の図 (図2b) を足した。部品面から見た配置と配線の図で、線は半田面に通す。
 使わない出力のピンがつながっていないという検査の知らせは、組み立てとして正しいので止めてある (`style: check: off`)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/05-oscillator.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -210,7 +218,11 @@ wires:
   - g29 -- g30 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/05-oscillator.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/05-oscillator.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -333,7 +345,7 @@ notes:
   - parts
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/05-oscillator.svg)
+</details>
 
 図2b は、上の図2 と同じ回路をユニバーサル基板に組む図だ。発振と分周の 4 個の IC (U18・U19・U20・U46) と水晶まわりの 5 部品を、15×9 cm (54 列 × 33 行) のユニバーサル基板に 1 列に並べた。5×7 cm と 7×9 cm は、IC が 4 個で 1 列に 50 穴ほど要るので収まらない。
 
@@ -366,6 +378,10 @@ notes:
 
 ### 水晶の発振波形
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/05-oscillator-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 水晶発振の波形 (XOUT と CK32、推測)
@@ -377,7 +393,7 @@ cursors: [0, 30.52us]
 measure: [freq, vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/05-oscillator-1.svg)
+</details>
 
 | 見る所 | 見るべき値 | check の読み値 |
 | --- | --- | --- |
@@ -391,6 +407,10 @@ measure: [freq, vpp, avg]
 
 ### 8 Hz のクロックと TICK
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/05-oscillator-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 8 Hz の CLK と 1 Hz の TICK (推測)
@@ -402,7 +422,7 @@ cursors: [31.25ms, 156.25ms]
 measure: [freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/05-oscillator-2.svg)
+</details>
 
 | 見る所 | 見るべき値 | check の読み値 |
 | --- | --- | --- |
@@ -413,6 +433,10 @@ measure: [freq, duty]
 | ΔX | 125 ms = 1 ÷ 8 Hz | 125.0 ms (8.000 Hz) |
 
 ### 水晶のずれ
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/05-oscillator.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -430,7 +454,7 @@ notes:
   - mark 45
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/05-oscillator.svg)
+</details>
 
 | 見る所 | 見るべき値 | check の読み値 |
 | --- | --- | --- |
@@ -471,11 +495,15 @@ notes:
 
 分周の論理は SPICE の対象外。アナログの値と分周比を `sim/05-oscillator.cir` で確かめた (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 水晶の負荷容量 (18 pF 2 個の直列) | 12.5 pF を想定 | 9 pF + 浮遊容量 約 3.5 pF | 合う |
 | 8 Hz | 32768 / 4096 | 8 Hz | 合う |
 | TICK の周波数と H の長さ | 1 Hz、125 ms | 1 Hz、0.125 s | 合う |
+
+</details>
 
 ## 出典
 

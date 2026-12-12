@@ -6,7 +6,7 @@ title: Charging and Discharging a Capacitor — Seeing the RC Time Constant with
 tier: 50
 source: 自作
 board: BB
-ja: 63dfa46ec1af47e4c0d5a8ea84a4353b4a52d7a3
+ja: d9f3e4bbd9e3bbad578714adb5396f44a3376b15
 ---
 
 # 1-3 Charging and Discharging a Capacitor — Seeing the RC Time Constant with an LED
@@ -20,6 +20,10 @@ The second half, "Viewing the time constant on the oscilloscope (no LED)", shows
 from the charging curve itself, without an LED.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/03-rc-charge-1.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -43,7 +47,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/03-rc-charge-1.svg)
+</details>
 
 With the switch at position **1 (R1)**, only the path supply → R1 → C1 is connected,
 and C1 charges through R1. At position **2 (R2)**, C1 is cut off from the supply,
@@ -61,6 +65,10 @@ and the charge stored in C1 discharges through R2 and the LED.
   (how it looks depends on the LED and the room light, so this is a rough guide)
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/03-rc-charge-1.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -90,7 +98,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/03-rc-charge-1.svg)
+</details>
 
 The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD3). Set it to 5 V in WaveForms and turn the output on. It is the box at the top of Fig. 2.
 The current is at most 5 mA at the start of charging and about 3 mA while the LED is lit,
@@ -135,6 +143,10 @@ With τ = 1 s, you would wait several seconds to see one charge. Keep R and chan
 during the 5 V half (5 ms = 5τ) and discharges during the 0 V half, 100 times per second,
 so the waveform appears stationary.
 
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/03-rc-charge-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
 ```circuit
 # Schematic (tommie-fence circuit fence)
 title: Fig. 3 Square-wave RC charge and discharge, CH1 and CH2
@@ -154,10 +166,14 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/03-rc-charge-2.svg)
+</details>
 
 In Fig. 3, CH1 shows the input (square wave) and CH2 shows the voltage across C1. Connect the GND of both probes
 to the GND at the bottom of the figure (the same point as the GND of the signal generator).
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/03-rc-charge-2.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -181,7 +197,7 @@ wires:
   - AD.2- -- -t16 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/03-rc-charge-2.svg)
+</details>
 
 In Fig. 4, the right end of `R1` (`b15`) and the left end of `C1` (`c15`) are connected through the same column, 15. The output of the signal generator
 goes to column 10, the left end of `R1`, and the right end of `C1`, column 18, goes to the top − rail (GND).
@@ -205,6 +221,10 @@ so that the signal generator and the oscilloscope share the same GND.
 | Time range | 1 ms/div (one division is 1τ) |
 | Trigger | Rising edge of CH1, level 2.5 V |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/03-rc-charge-1.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 5 CH1 input, CH2 C1 voltage, 1τ cursors
@@ -216,7 +236,7 @@ cursors: [0, 1ms]
 measure: [vpp, vmax, rise]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/03-rc-charge-1.svg)
+</details>
 
 ### Reading τ with the cursors
 
@@ -235,6 +255,10 @@ If you change the trigger to the **falling edge** of CH1, the discharge curve st
 With X1 on the falling edge and X2 at 1 ms, CH2 falls from 4.97 V to **1.83 V (37 %)**.
 The time constant τ is the same as for charging, and the remainder drops to 37 % every 1τ.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/03-rc-charge-2.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 6 Discharge, 37 % after 1τ
@@ -246,11 +270,15 @@ cursors: [0, 1ms]
 measure: [vpp, vmin, period]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/03-rc-charge-2.svg)
+</details>
 
 If you raise the signal generator frequency to **1 kHz**, the half period is only 0.5 ms (0.5τ). C1 switches to
 discharge before it reaches full charge, and CH2 becomes a triangle wave with rounded corners that swings between 1.89 V and 3.11 V.
 The average is still 2.50 V in both cases. Set the time range to 200 µs/div.
+
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/03-rc-charge-3.svg)
+
+<details><summary>Figure source (scope fence)</summary>
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
@@ -262,7 +290,7 @@ ch2: {wave: ch1 | rc 1ms, range: 1V/div, position: -3div}
 measure: [vpp, vmax, vmin, avg]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/03-rc-charge-3.svg)
+</details>
 
 ### Values to check
 
@@ -285,6 +313,10 @@ stop at the trigger, so when the charging curve is on the screen, stop it with *
 begins to rise from 0 V), and X2 one second after it. The C1 voltage (CH1) is about 3.18 V (63 %).
 To put the start of charging in the middle, the figure is drawn as if triggered on a rising edge of 50 mV.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/03-rc-charge-4.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 8 Circuit of Fig. 1, switched every 5 s
@@ -295,11 +327,13 @@ cursors: [0, 1s]
 measure: [vmax, vmin, rise]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/03-rc-charge-4.svg)
+</details>
 
 ## Verification with LTspice
 
 `sim/03-rc-charge.cir` (Fig. 1: charging and discharging 1000 µF, switching to discharge at 5 s) and `sim/03b-rc-scope.cir` (Fig. 3: 1 µF, square wave 0 to 5 V) were run as transient analyses. The LED uses the same assumed model as in 1-1 (not measured).
+
+<details><summary>Results table</summary>
 
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
@@ -312,6 +346,8 @@ measure: [vmax, vmin, rise]
 | Fig. 3, end of the half period | about 4.97 V | 4.97 V | Agrees |
 | Fig. 3 Rise (10 to 90 %) | about 2.2 ms | 2.19 ms | Agrees |
 | Fig. 7 (1 kHz) swing | about 1.89 V to 3.11 V | 1.89 V to 3.11 V | Agrees |
+
+</details>
 
 ## Sources
 

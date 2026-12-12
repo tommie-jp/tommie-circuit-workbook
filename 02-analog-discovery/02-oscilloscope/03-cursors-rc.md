@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/03-cursors-rc.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパスのステップ応答
@@ -32,12 +36,16 @@ wires:
   - 1,3 -- 3,3 -- 5,3 -- 7,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/03-cursors-rc.svg)
+</details>
 
 W1 (100 Hz、0〜3.3 V の方形波) を R1 (10 kΩ (キロオーム))・C1 (100 nF) の直列に通す。
 CH1 は W1 の出力そのもの (方形波)、CH2 は C1 の両端 (充放電カーブ)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/03-cursors-rc.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -60,7 +68,7 @@ wires:
   - AD.2- -- c15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/03-cursors-rc.svg)
+</details>
 
 R1 と C1 は 10 列の穴で中点 (RC の接続点) を共有する。CH2 はその中点
 (b10) と GND (c15) から読む。
@@ -72,6 +80,10 @@ R1 と C1 は 10 列の穴で中点 (RC の接続点) を共有する。CH2 は�
 | Wavegen (W1) | 方形波、100 Hz、振幅 1.65 V、オフセット 1.65 V (0〜3.3 V) |
 | Scope (CH1・CH2) | DC、Time/div 1 ms 程度 |
 | カーソル | 縦カーソル 2 本を X (時間) モードにする |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/03-cursors-rc.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -86,7 +98,7 @@ notes:
   - text ch2 1ms 2.09V: 1 τ で 63.2 %
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/03-cursors-rc.svg)
+</details>
 
 CH1 と CH2 は同じ 500 mV/div・同じ基準で重ねてある。画面の左半分は前の半周期の放電。
 
@@ -105,11 +117,15 @@ CH1 と CH2 は同じ 500 mV/div・同じ基準で重ねてある。画面の左
 
 `sim/03-cursors-rc.cir` で、100 Hz・0〜3.3 V の方形波を R1 10 kΩ・C1 100 nF に通した (理想の素子、過渡解析)。2 周期目の立ち上がり (t = 10 ms) を起点に読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 立ち上がりから 1 τ = 1 ms 後の C の電圧 | 2.09 V (= 0.632 × 3.3 V。直す前は 2.08 V) | 2.095 V | 合う。0.632 × 3.3 = 2.086 V に、前の半周期の放電の残り 0.022 V が乗って 2.095 V。本文・図3・表の 2.08 V を 2.09 V に直した |
 | 半周期 (5 ms = 5 τ) の終わり | 3.3 V にほぼ達する (99.3 %) | 3.278 V (= 3.3 × 0.993) | 合う |
 | 立ち上がり直前 (放電の底) | 本文に無し | 0.022 V | 参考 (3.3 × e<sup>−5</sup>) |
+
+</details>
 
 ## 出典
 

@@ -24,6 +24,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/14-ssr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 MOC3021 と Z0103MA のソリッドステートリレー (入力は W1)
@@ -67,7 +71,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/14-ssr.svg)
+</details>
 
 - 入力: AD3 の V+ (5 V) から R1 (180 Ω (オーム)) を通して U1 の LED (U1A) に電流を流し、Q1 (2N7000) で開閉する。LED の電流は (5 − 1.15) V ÷ 180 Ω ≈ 21 mA
   (1.15 V は LED の順方向電圧の典型)。MOC3021 の LED を確実に点ける電流 I<sub>FT</sub> は最大 15 mA で、資料は I<sub>FT</sub> の最大と絶対最大 50 mA の間で使うよう勧めている
@@ -79,6 +83,10 @@ style:
   AC100 V を開閉する SSR を自作するときは、この教科書の範囲の外になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/14-ssr.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -125,7 +133,7 @@ wires:
   - ADW.1- -- -b12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/14-ssr.svg)
+</details>
 
 - U1 (MOC3021、DIP-6) は 10〜12 列で、溝をまたぐ。下の段が入力 (f10 が 1 番 A、f11 が 2 番 K、f12 が 3 番 NC)、上の段が出力 (e10 が 6 番、e11 が 5 番 (基板の中の基板につながるピンで、どこにもつながない)、e12 が 4 番)。
   資料のピンの並び (1 アノード・2 カソード・3 NC・4 主端子・5 基板・6 主端子) で確かめる
@@ -147,6 +155,10 @@ W1 は Simple の Square、Frequency 4 Hz、Amplitude 2.5 V、Offset 2.5 V (0〜
 Scope は 1+ を Q1 のゲート (W1)、2+・2− を RL の両端にして、CH1 を 2 V/div、CH2 を 10 V/div、20 ms/div。トリガは CH1 の立ち上がり。
 AC の周期と W1 の周期は揃っていないので、図3 の負荷の波の位相は 1 回ごとに変わる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/14-ssr.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 (CH1) を切っても負荷 (CH2) は次のゼロクロスまで流れる
@@ -158,7 +170,7 @@ cursors: [125.5ms, 133.5ms]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/14-ssr.svg)
+</details>
 
 図3 は理想の形で、点いている間の TR1 の電圧 (約 0.8 V) は 0 V として描いた。AC は 3 ms・13 ms・… がゼロクロスになるように置いた (図の都合)。
 
@@ -200,6 +212,8 @@ measure: [vmax, vmin, freq]
 `sim/14-ssr.cir` で図1 を回した。TR1 は 7-13 と同じ 2 組のサイリスタのモデル、U1 の出力も同じ形で、LED の電流の 1/10 を両方の組へ送る (光で点く、の仮定)。
 LED と 2N7000 のモデルも仮定で、実測ではない。AC は 12 V 実効値・50 Hz、W1 は 4 Hz。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | LED の電流 | 約 21 mA | 18.5 mA | 近い (モデルの LED の順方向電圧が 1.3 V ほどで、2N7000 の降下もある) |
@@ -209,6 +223,8 @@ LED と 2N7000 のモデルも仮定で、実測ではない。AC は 12 V 実�
 | W1 を L にしてから負荷が切れるまで | 図3 で 7.7 ms | 7.65 ms (132.65 ms で電流が 5 mA を切る) | 合う |
 | W1 を H にした瞬間 | すぐ点く | 250.0 ms (W1 の立ち上がり) で点く (13.7 V のとき) | 合う |
 | U1 を通るゲートの電流のピーク | 数 mA | 2.6 mA | 合う (フォトトライアックの 1 A の内側) |
+
+</details>
 
 ## 出典
 

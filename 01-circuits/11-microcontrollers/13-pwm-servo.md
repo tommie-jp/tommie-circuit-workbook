@@ -21,6 +21,10 @@ era: 今
 
 回路図のサーボのピンは、線が交わらないよう VCC・SIG・GND の順に並べた。SG90 のコネクタの並びは茶 (GND)・赤 (VCC)・橙 (SIG) で、図とは違う。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/13-pwm-servo.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP14 でサーボの角度を決める (サーボは別電源 5V)
@@ -44,11 +48,15 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/13-pwm-servo.svg)
+</details>
 
 ## 実体配線図
 
 11-4 の図3 の基板から、この題で使うサーボと AD3 の線だけを抜き出した図。11-4 の LED (GP15) の部分は挿したままでよい (この題のプログラムは GP15 を使わない)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/13-pwm-servo.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -84,7 +92,7 @@ wires:
   - PS.- -- -b4 black [h-17, v-72]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/13-pwm-servo.svg)
+</details>
 
 - サーボの信号線 (SIG、黄) は GP14 (ピン 19、23 列) の j23 から出す。電源線 (VCC、赤) は別の 5 V 電源の + へ、GND (黒) は電源の − へ直接つなぐ。
   サーボの電流 (SG90 の目安: 動作中 100〜250 mA、起動や停止で 500 mA 超) がブレッドボードを通らないようにするため
@@ -103,6 +111,10 @@ wires:
 | サーボのとき (図3) | 時間レンジ 500 µs/div (マイクロ秒)、トリガ CH2 の立ち上がり 1.65 V。パルスの幅 (1.5 ms = 3 目盛) を目盛で読む。カーソル X1 を H の中 (750 µs)、X2 を L の中 (3 ms) に置く。周期 20 ms は 5 ms/div に替えると 2 周期見える |
 | Measurements | Maximum・Minimum |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/13-pwm-servo.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 GP14 のサーボ信号 — 周期 20ms、パルス幅 1.5ms (中央)
@@ -113,7 +125,7 @@ cursors: [750us, 3ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/13-pwm-servo.svg)
+</details>
 
 - 図3 の H の幅は 1.5 ms (500 µs/div で 3 目盛) で、周期 20 ms の 7.5%。X1 は H の中で 3.30 V、X2 は L の中で 0 V。1.0 ms なら 5%、2.0 ms なら 10%。トリガを立ち上がりにするとパルスの始まりが左端に固定される
 - 図は理想の形。実機のエッジはなまり、H は 3.3 V に少し足りないことがある

@@ -38,6 +38,10 @@ SMBus (I2C の仲間)、SD カード、Ethernet、USB など、多くの通信�
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/16-crc.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CRC-8 の 1 ビットずつの回路。FF 8 個と XOR 3 個
@@ -122,7 +126,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/16-crc.svg)
+</details>
 
 - 8 個の D-FF (Q0〜Q7) が並んだシフトレジスタ。クロックごとに 1 つ右 (上の位) へ送る
 - 入ってきたビット DIN と、いちばん上からはみ出す Q7 の XOR が **fb** (帰り。X0 の出力)。fb を Q0 に入れ、Q1・Q2 の入口でも XOR する。
@@ -207,6 +211,10 @@ CRC を付けた 10 バイトの CRC: 0x00
 
 最初のバイト '1' (0x31 = 0011 0001) を 1 ビットずつ入れたときの `crc` の値。クロックは 10 µs (マイクロ秒) 周期にした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/16-crc.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 0x31 を上位ビットから入れると、8 クロックで CRC が 0x97 になる
@@ -223,7 +231,7 @@ cursors: [90us, 100us]
 trigger: CLK rising at 25us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/16-crc.svg)
+</details>
 
 - DIN は立ち上がりの 2 µs 前に変わり、立ち上がりで取り込まれる。25〜95 µs の 8 回の立ち上がりで 0・0・1・1・0・0・0・1 (0x31)
 - 3 回目 (45 µs) で初めて 1 が入り、fb = 1 なので CRC は 0x07 (Q0・Q1・Q2 に 1)。4〜7 回目は 0x09・0x12・0x24・0x48

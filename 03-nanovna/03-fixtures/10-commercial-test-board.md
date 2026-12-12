@@ -35,6 +35,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 2 つのスルーをモデルで描き比べる (等価回路)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/10-commercial-test-board.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スルーの等価回路 (上が自作、下が市販)
@@ -63,7 +67,7 @@ notes:
   - text 5,4 center: "市販、50 Ω のマイクロストリップ"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/10-commercial-test-board.svg)
+</details>
 
 - L1 (52 nH) は 3-6 で 8-3 の経験式から見積もった自作のスルーの寄生インダクタンス
 - T1 は市販の基板のスルーの線。長さ 3 cm、FR-4 のマイクロストリップ (VF 0.55、1-10 の表)
@@ -73,6 +77,10 @@ notes:
 
 自作の側は 3-6 のスルー治具 (5×7 cm のユニバーサル基板の幅いっぱい、中心導体の間 23 穴) をそのまま使う。市販の基板は
 perfboard ではないので描かない (基板の印刷でスルーの区画を探す)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/10-commercial-test-board.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/10-commercial-test-board.svg)
+</details>
 
 図 2 は自作のスルー治具 (部品面から見た図、3-6 の図 2 と同じ)。
 
@@ -103,6 +111,10 @@ wires:
 | 表示 | S11 の Log Mag と S21 の位相 |
 
 **1. 自作のスルー** — 見えるはずの画面 (3-6 と同じモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/10-commercial-test-board-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -119,9 +131,13 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/10-commercial-test-board-1.svg)
+</details>
 
 **2. 市販のテストボードのスルー** — 同じ設定で。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/10-commercial-test-board-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -140,7 +156,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/10-commercial-test-board-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -170,12 +186,16 @@ markers:
 
 `sim/10-commercial-test-board.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (自作、52.1 nH) | 100 MHz | S11 / S21 の位相 | −10.1 dB / −18.1° | −10.14 dB / −18.1° | 合う |
 | 図3 | 300 MHz | S11 / S21 の位相 | −3.1 dB / −44.5° | −3.09 dB / −44.5° | 合う |
 | 図4 (市販、0.5 nH + 3 cm・VF 0.55 + 0.5 nH) | 100 MHz | S11 / S21 の位相 | −44.1 dB / −6.9° | −44.10 dB / −6.9° | 合う |
 | 図4 | 300 MHz | S11 / S21 の位相 | −35.1 dB / −20.7° | −35.05 dB / −20.7° | 合う |
+
+</details>
 
 ## 出典
 

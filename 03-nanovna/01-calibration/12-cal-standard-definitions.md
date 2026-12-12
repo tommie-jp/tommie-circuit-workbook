@@ -57,6 +57,10 @@ A と B の位相の差は 3 GHz でも 0.01° より小さい。**自分で測�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/12-cal-standard-definitions.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 付属の Open のモデル (4 mm 奥で開放、縁に 50 fF)
@@ -82,7 +86,7 @@ notes:
   - text 6.5,4 blue center: C1 は縁の容量 50 fF (0.05 pF)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/12-cal-standard-definitions.svg)
+</details>
 
 T1 が Offset Delay (19.06 ps)、C1 が C0 (50 fF)。Short のモデルは Open と同じ 4 mm 奥で短絡 (L0 = 0。仮定)。
 
@@ -100,6 +104,10 @@ T1 が Offset Delay (19.06 ps)、C1 が C0 (50 fF)。Short のモデルは Open 
 | 表示 | S11 の位相と Smith |
 
 定義 A で書いた Open の**本当の姿** (仮定のモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/12-cal-standard-definitions-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -119,9 +127,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/12-cal-standard-definitions-1.svg)
+</details>
 
 定義 B (遅延 21.56 ps だけ。VF 0.7 の線なら 4.5246 mm) で書いた Open。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/12-cal-standard-definitions-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -140,7 +152,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/12-cal-standard-definitions-2.svg)
+</details>
 
 - 図2 と図3 は、マーカーの読みが小数 2 桁まで同じ。**画面で見分けられない物は、校正にとっても同じ**
 
@@ -180,6 +192,8 @@ markers:
 
 `sim/12-cal-standard-definitions.cir` で、図2・図3 の Open と、Short (4 mm 奥で短絡)・Load (50 Ω + 0.3 nH)・100 Ω のモデルを LTspice の AC 解析にかけた (50 Ω の電源、最後を開放か短絡)。理想のモデルどうしの比べで、実測ではない。定義を入れた校正の写し方は、LTspice の標準器の値と Saver の式で作った定義の値から 1 ポートの誤差の 3 項を解く算術で出した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 図2 の Open の位相 (定義 A) | 1 / 2 / 3 GHz | −15.52° / −31.05° / −46.57° | −15.52° / −31.05° / −46.57° | 合う |
@@ -188,6 +202,8 @@ markers:
 | Short の位相から出す遅延 | 同 | 19.06 ps | 19.061 ps (3 点とも) | 合う |
 | Load の反射から出す L | 3 GHz | 300 pH | 299.5 pH | 合う |
 | 定義を入れた後の 100 Ω の読み (A でも B でも) | 1 / 2 / 3 GHz | 100 Ω | 100.000 Ω (B は 3 GHz で −j0.003 Ω) | 合う |
+
+</details>
 
 ## 出典
 

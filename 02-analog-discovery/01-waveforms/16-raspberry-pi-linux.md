@@ -20,6 +20,10 @@ Raspberry Pi で違うのは**パッケージの CPU の種類**と**USB の電�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/16-raspberry-pi-linux.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック配線 (0-3 と同じ)
@@ -32,7 +36,7 @@ wires:
   - 1,4 -- 3,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/16-raspberry-pi-linux.svg)
+</details>
 
 この題は実体配線図を付けない — 0-3 と同じループバックで、W1 と 1+ の付属ワイヤを直に挿し合わせるだけ (基板を使わない)。
 Raspberry Pi の GPIO は使わない (AD3 は USB だけでつなぐ)。
@@ -77,6 +81,10 @@ Supplies で外の回路に電力を出す題 (0-7・1-11 など) を Raspberry 
 | Wavegen (W1) | 正弦波、1 kHz、振幅 1 V |
 | Scope (CH1) | DC、200 µs/div (マイクロ秒)、トリガは CH1 の立ち上がり 0 V。Measurements に Vpp・Frequency |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/16-raspberry-pi-linux.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 Raspberry Pi の WaveForms でも同じ画面 — Vpp 2.00 V・1.000 kHz
@@ -86,7 +94,7 @@ ch1: {wave: sine 1kHz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/16-raspberry-pi-linux.svg)
+</details>
 
 ## 見るべき値
 

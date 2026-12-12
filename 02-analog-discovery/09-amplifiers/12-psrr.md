@@ -24,6 +24,10 @@ Network で読めば、PSRR が周波数ごとに出る。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/12-psrr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM358 の V+ を W1 で揺らし、出力に漏れる分を測る
@@ -72,7 +76,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/12-psrr.svg)
+</details>
 
 - U1 (LM358) の 8=V+ は W1 だけにつなぐ。**ふだん V+ に付けるパスコンは付けない** (W1 の揺れを吸ってしまい、
   10 kHz で 0.1 µF (マイクロファラド) なら 160 Ω (オーム) と W1 に重い)
@@ -84,6 +88,10 @@ style:
 - 使わない 2 回路目は 9-2 と同じくフォロワにして 5=IN2+ を GND へ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/12-psrr.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -124,7 +132,7 @@ wires:
   - -t1 -- -b1 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/12-psrr.svg)
+</details>
 
 - U1 の置き方と帰還 (Rf・Rg・Cg) は 9-2 と同じ。8=V+ (f15) は `j15 -- +b15` で**下の + レール**へ。
   下の + レールは W1 (黄) だけが給電し、AD3 の V+ にはつながない (上下の + レールを渡さない)
@@ -143,6 +151,10 @@ wires:
 
 Network の W1 にも Offset を入れる (Network の Wavegen の欄の Offset。入れないと U1 の電源が 0 V を中心に振れる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/12-psrr.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 電源の揺れ 0.8 Vpp (CH1) が出力に 8 mVpp (CH2) 漏れる (80 dB の計算)
@@ -153,7 +165,7 @@ ch2: {wave: sine 1kHz 4.04mV, range: 2mV/div, position: -1.5div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/12-psrr.svg)
+</details>
 
 図3 は PSRR を 80 dB と置いた計算値 (1 kHz)。出力の揺れ = 0.4 V × 101 / 10,000 = 4.04 mV。CH1 と CH2 は
 尺度が 100 倍違う (揺れの大きさが 100 倍違うため)。高さの比ではなく Vpp の比で読む。位相は描いていない (実物で測る)。
@@ -184,6 +196,10 @@ LM358 の資料の PSRR は直流で代表 100 dB・最小 65 dB (V<sub>S</sub> 
 高い周波数ではそれも計算に入れる。100 dB の個体では 1 kHz の出力の揺れが 0.4 mV で、LM358 の雑音
 (40 nV/√Hz × 101 倍、10 kHz の幅で約 0.5 mV<sub>rms</sub>) と同じくらいになる。Network の平均を増やして読む。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/12-psrr.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 Network の読み (CH2/CH1)。平らな所の値から PSRR を出す (計算)
@@ -197,7 +213,7 @@ notes:
   - mark 9.9k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/12-psrr.svg)
+</details>
 
 - 平らな所 (1 kHz 付近) の読みから PSRR を出す。−40 dB なら 80 dB、−60 dB なら 100 dB
 - 10 kHz から上で下がるのは雑音利得の帯域のため。この回路で高い周波数の PSRR を測るなら、利得を下げて帯域を広げる
@@ -209,11 +225,15 @@ notes:
 1e-4 × V<sub>S</sub> (80 dB) の誤差電圧を足す」形で入れた。**PSRR の値は仮定 (資料の図の目安) で、LTspice は計算の筋道
 (雑音利得をかけて出力に出ること) を確かめただけ**。実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (80 dB) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の揺れ 100 Hz・1 kHz | 4.04 mV | 3.99・4.02 mV | 合う (100 Hz は Cg の分わずかに低い) |
 | 出力の揺れ 10 kHz | 2.87 mV (−42.9 dB) | 2.84 mV | 合う |
 | 出力の揺れ 100 kHz | 0.40 mV | 0.40 mV | 合う |
+
+</details>
 
 ## 出典
 

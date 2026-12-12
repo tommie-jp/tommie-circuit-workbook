@@ -37,6 +37,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 素通りする。外皮の外側へ回ろうとする**同相の電流**だけが 2 本を同じ向きに流れ、
 巻線のインピーダンスで止められる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/08-balun-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1:1 のチョーク型バランでダイポールへ
@@ -58,7 +62,7 @@ wires:
   - 2,3 -- 2,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/08-balun-1.svg)
+</details>
 
 - L1・L2 は**同じコア (FT-37-61) に 2 本そろえて 6 回巻いた 1 組**。図では 2 つの
   コイルに分けて描いた。0.4 mm のエナメル線 2 本を撚らずに並べて巻く
@@ -67,6 +71,10 @@ wires:
 同相の Z を測るときは、**入口の 2 本を束ね、出口の 2 本を束ねて**、1 本の線として
 CH0 と CH1 の間に入れる (3-1 の直列治具と同じ形)。2 本の巻線が並列の 1 本のコイルになる。
 その等価回路を下に描く (R・C は損失と巻線の間の容量で、**仮定の値**)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/08-balun-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -88,13 +96,17 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/08-balun-2.svg)
+</details>
 
 - L1 = 2.0 µH は A<sub>L</sub> から計算した値。R1 180 Ω (61 材の損失、144 MHz で Q ≈ 10) と
   C1 1 pF (巻線の間の容量) は**仮定**。**等価回路**なので、実際に測った S21 で合わせ直す
 - 自己共振は 1 / (2π√(L1 C1)) (π はパイ) ≈ **112.5 MHz**。そこで \|Z\| が一番高く、上では容量性になる
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/08-balun.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -121,7 +133,7 @@ notes:
   - text m8: B
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/08-balun.svg)
+</details>
 
 - T1 がトロイダルコア (FT-37-61) に 2 本巻いたバラン。**i4→i8 が 1 本目 (L1)、
   k4→k8 が 2 本目 (L2)**。2 本の巻き始めを同じ側 (4 列) にそろえる。逆にすると
@@ -141,6 +153,10 @@ notes:
 
 同相の Z を直列に入れた**見えるはずの画面** (図2 の等価回路)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/08-balun.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -157,7 +173,7 @@ notes:
   - text 200M -21dB: この高さ (−21 dB) より下なら 1 kΩ 以上
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/08-balun.svg)
+</details>
 
 - 自己共振 (112.5 MHz) で S21 の谷が一番深い (−41.1 dB)
 - 144 MHz でも −28.9 dB。\|Z\| にして約 2.8 kΩ で、目安の 1 kΩ を十分に超える
@@ -198,10 +214,14 @@ notes:
 `sim/08-balun.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図4 | 112.5 MHz | S21 | −41.06 dB | −41.06 dB | 合う |
 | 図4 | 144 MHz | S21 | −28.89 dB | −28.89 dB | 合う |
+
+</details>
 
 2 点すべて図の読み値と合う。
 

@@ -18,6 +18,10 @@ H の時間の長さが距離に比例するので、時間を測れば距離が
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/07-ultrasonic.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 HC-SR04 の ECHO を 3.3V 系に合わせて落とす
@@ -46,7 +50,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/07-ultrasonic.svg)
+</details>
 
 - TRIG に 10 µs (マイクロ秒) 以上の H のパルスを送ると、モジュールが自動で 40 kHz の
   超音波を 8 波出す
@@ -58,6 +62,10 @@ style:
   音は往復するので、1 cm 進んで戻るのに 2 × 0.01 m ÷ 343 m/s ≈ 58 µs かかる (音速 約 343 m/s)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/07-ultrasonic.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - b18 -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/07-ultrasonic.svg)
+</details>
 
 - 5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ (WaveForms で 5 V にして出力を入れる)。V+ を下の + レール、GND を下の − レールへつなぎ、右端の 2 本で上のレールへ渡す。HC-SR04 はブレッドボードに挿さず、VCC を上の + レール、GND を上の − レールへ線でつなぐ
 - TRIG (緑) は 6 列へ。AD3 の W1 (緑) も同じ 6 列に入れ、TRIG へパルスを送る。W1 は 30 mA まで出せ、TRIG の入力に要る電流はごく小さい
@@ -113,6 +121,10 @@ wires:
 計器は Analog Discovery 3 の Supplies (V+ = 5 V)、W1 (TRIG のパルス)、Scope。ECHO の H の幅は数 ms で、時間の波形でしか読めないので、オシロで見る。
 W1 は Simple の Pulse、Amplitude 2.5 V、Offset 2.5 V (0〜5 V)、幅 10 µs 以上、周期 60 ms 以上。Scope は 1+ を分圧後の ECHO (14 列)、1− を GND に当て、Time base 1 ms/div、Range 1 V/div、トリガは 1+ の立ち上がり 1.5 V にする。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/07-ultrasonic.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 分圧後の ECHO の H の幅 (物までの距離が 100 cm のとき)
@@ -124,7 +136,7 @@ notes:
   - band 0 5.83ms: H の幅 5.83 ms
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/07-ultrasonic.svg)
+</details>
 
 図3 は理想の形で、距離 100 cm の跳ね返りを 1 回だけ描いた。H の電圧は分圧後の 3.0 V、幅は t = 2 × 1 m ÷ 343 m/s ≈ 5.83 ms (下の表の 100 cm の行) である。
 塗った帯の幅を読むと距離が分かる (5.83 ms ÷ 58 µs/cm ≈ 100 cm)。距離を変えると帯の幅が比例して変わる。
@@ -154,6 +166,8 @@ t / 58 の式と比べた。
 
 HC-SR04 の内部 (超音波の送受信) は SPICE の対象外で、ECHO の分圧だけを `sim/07-ultrasonic.cir` で解いた。H の時間は t = 2d / 343 m/s の算術。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice (算術) | 判定 |
 | --- | --- | --- | --- |
 | 分圧後の ECHO (H のとき) | 3.0 V | 3.00 V | 合う |
@@ -161,6 +175,8 @@ HC-SR04 の内部 (超音波の送受信) は SPICE の対象外で、ECHO の�
 | 50 cm | 2.92 ms | 2.92 ms | 合う |
 | 100 cm | 5.83 ms | 5.83 ms | 合う |
 | 400 cm | 23.3 ms | 23.3 ms | 合う |
+
+</details>
 
 ## 出典
 

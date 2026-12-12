@@ -41,6 +41,10 @@ device: PICO
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/13-ir-nec.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 受光モジュールの OUT を GP14 へ。GP15 は正しく読めるたびに反転する
@@ -82,7 +86,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/13-ir-nec.svg)
+</details>
 
 - 同じ名前の端子どうしがつながっている (6-2 と同じ描き方)。受光モジュールは TSOP38438 (Vishay、38 kHz、1 番 OUT・2 番 GND・3 番 VS)
 - 電源は Pico 2 の 3V3。TSOP38438 は 2.0〜5.5 V で動き、出力の 1 は内部の 30 kΩ で VS まで引き上げられるので、3.3 V の電源なら GP14 にそのまま入れてよい
@@ -104,6 +108,10 @@ style:
 - NEC フォーマットのリモコンが無ければ、AD3 の Patterns で図3 の波を DIO から作り、受光モジュールを外して GP14 に入れても試せる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/13-ir-nec.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -129,7 +137,7 @@ wires:
   - AD.DIO0 -- j26 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/13-ir-nec.svg)
+</details>
 
 - `pico2 @ h5` は 0-4 と同じ向き。TSOP38438 は丸いレンズを手前 (外側) に向けて f26〜f28 に挿す。26 列が OUT、27 列が GND、28 列が VS
 - 黄の線は OUT (i26) から GP14 (19 番、i23)。AD3 の DIO0 も OUT の列 (j26)、DIO1 は GP15 (20 番、j24)
@@ -222,6 +230,10 @@ verilator --binary --timing --top-module tb_ir 13-ir-nec-tb.v 13-ir-nec.v
 
 シミュレーションの最初のフレーム (アドレス 0x00、コマンド 0x45) の変わり目を写した。リーダーの立ち下がりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/13-ir-nec.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 アドレス 0x00・コマンド 0x45 の 1 フレーム。最後の 0 の後に GP15 が変わる
@@ -236,7 +248,7 @@ cursors: [4.5ms, 41.906ms]
 trigger: IR falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/13-ir-nec.svg)
+</details>
 
 - 0〜9 ms がリーダーの 0、9〜13.5 ms がリーダーの 1。その後の 0 の短い区切りの間の 1 が、短ければ 0、長ければ 1
 - 最初の 8 ビット (13.5〜22.5 ms) は全部短い 1 で、アドレス 0x00。次の 8 ビット (22.5〜40.5 ms) は全部長い 1 で 0xFF (反転)

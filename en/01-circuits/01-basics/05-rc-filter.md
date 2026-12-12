@@ -6,7 +6,7 @@ title: RC Low-Pass and High-Pass
 tier: 50
 source: 自作
 board: BB
-ja: 14266cc9924690065495be883c8a9b89d5bb65e6
+ja: dfd098e66ec4cd9bd1629412adb1debe76b48c77
 ---
 
 # 1-5 RC Low-Pass and High-Pass
@@ -27,6 +27,10 @@ How to choose an instrument for each band, and how to look with a spectrum analy
 
 ## Schematic
 
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/05-rc-filter-1.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
 ```circuit
 # Schematic (tommie-fence circuit fence)
 title: Fig. 1 RC low-pass
@@ -42,11 +46,15 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/05-rc-filter-1.svg)
+</details>
 
 Taking the output **across the capacitor**, as in Fig. 1, gives a low-pass. A capacitor passes
 current more easily the higher the frequency (it passes almost none at low frequencies). So high frequencies
 escape to GND through the capacitor and are weakened, while low frequencies come out as they are.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/05-rc-filter-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -63,7 +71,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/05-rc-filter-2.svg)
+</details>
 
 **Swapping the order** of the capacitor and the resistor and taking the output **across the resistor**, as in Fig. 2, gives a high-pass.
 Low frequencies are blocked by the capacitor and weakened, and high frequencies come out as they are.
@@ -75,6 +83,10 @@ Low frequencies are blocked by the capacitor and weakened, and high frequencies 
   20 × log<sub>10</sub>A [dB]: 1 times is 0 dB, 0.707 times is −3 dB, 0.1 times is −20 dB and 0.01 times is −40 dB
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/05-rc-filter-1.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -98,7 +110,7 @@ wires:
   - AD.2- -- -t12 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/05-rc-filter-1.svg)
+</details>
 
 In Fig. 3, the right end of `R1` (`c10`) and the left end of `C1` (`d10`) are connected through the same column, 10. This column is the output.
 Column 13, the right end of `C1`, is dropped to the top − rail (GND) with a black wire.
@@ -139,6 +151,10 @@ The **high-pass** is the opposite (weak at 100 Hz, passes well at 11 kHz).
 Set W1 to a **1.06 kHz** sine wave of 1 V amplitude (the calculated f<sub>c</sub> is 1/(2π×1.5 kΩ×100 nF) = 1061 Hz), and overlay Scope 1+ (input) and 2+ (output) at the same 500 mV/div
 and a time range of 200 µs/div. The low-pass output (CH2 in the figure) has an amplitude of 1/√2 = **0.707 times** the input (CH1) and a phase **delayed by 45 degrees** (1/8 of the 943 µs period = 118 µs).
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/05-rc-filter.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 4 Low-pass at fc (1.06 kHz), CH2 is 0.707 of CH1
@@ -149,7 +165,7 @@ ch2: {wave: ch1 | rc 150us, range: 500mV/div, position: 0div}
 measure: [vpp, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/scope/05-rc-filter.svg)
+</details>
 
 The readings are Vpp 2.00 V for CH1 and Vpp 1.41 V for CH2 (both at 1.06 kHz). The ratio is 0.707, which matches the f<sub>c</sub> row of the table in Values to check.
 
@@ -170,6 +186,10 @@ The **Network** of the Analog Discovery (AD) changes the frequency of the W1 sin
 measures the gain and phase of CH2 (output) with respect to CH1 (input), and draws a graph.
 For detailed operation, see 5-1 (low-pass) and 5-2 (high-pass) of the Analog Discovery book.
 
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/05-rc-filter-3.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
 ```circuit
 # Schematic (tommie-fence circuit fence)
 title: Fig. 5 Sweeping with W1, comparing CH1 and CH2
@@ -188,7 +208,11 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/05-rc-filter-3.svg)
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/05-rc-filter-2.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -212,7 +236,7 @@ wires:
   - AD.2- -- -t12 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/05-rc-filter-2.svg)
+</details>
 
 The parts are plugged in as in Fig. 3. Plug W1 (yellow) and 1+ (orange) of CH1 into column 5, the input, and 2+ (blue) of CH2 into
 column 10, the output. Drop the GND of the AD and the − sides of CH1 and CH2 (1− and 2−) to the top − rail.
@@ -240,6 +264,10 @@ What it shows:
 
 The Bode plot that Network should show (calculated values). The top is the gain and the bottom is the phase, with the same frequency (log) on the horizontal axis.
 
+![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/graph/05-rc-filter.svg)
+
+<details><summary>Figure source (graph fence)</summary>
+
 ```graph
 # Graph (tommie-fence graph fence)
 title: Fig. 7 Bode plot from Network, −45° where the gain is −3 dB
@@ -258,7 +286,7 @@ notes:
   - mark 100k
 ```
 
-![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/graph/05-rc-filter.svg)
+</details>
 
 Fig. 7 was written with the graph fence. The four frequencies of the marks are the same as the four rows of the table above,
 and the readings under the figure are the same numbers as the table.
@@ -271,10 +299,14 @@ put the input on CH1 and the output on CH2.
 
 `sim/05-rc-filter.cir` (the 1.5 kΩ + 100 nF of Fig. 1 to Fig. 7) was run as an AC analysis.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Low-pass gain at 10 kHz and 100 kHz | −19.53 dB, −39.49 dB | −19.53 dB, −39.49 dB | Match |
 | High-pass gain at 100 Hz, 1.06 kHz and 10 kHz | −20.55 dB, −3.01 dB, −0.05 dB | −20.55 dB, −3.01 dB, −0.05 dB | Match |
+
+</details>
 
 ## Sources
 

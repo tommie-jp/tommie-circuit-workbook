@@ -28,6 +28,10 @@ device: FPGA
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/09-button-seg7.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -53,7 +57,7 @@ SEG --> LED
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/09-button-seg7.svg)
+</details>
 
 ## Verilog
 
@@ -244,6 +248,10 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/09-button-seg7.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 FPGA の 7 本のピンから抵抗を通して 7 セグを光らせる。押しボタンは IO25 と GND の間
@@ -322,7 +330,7 @@ wires:
   - AD.GND |- 2.5,3.5 -- 2.5,4.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/09-button-seg7.svg)
+</details>
 
 - **同じ名前の端子 (白丸と名前) どうしがつながっている**。U1 の `SA` は R3 の左の `SA` につながる
 - セグメント a〜g は IO36・IO39・IO49・IO31・IO32・IO37・IO38 から、R1〜R7 を通って DS1 の a〜g へ
@@ -357,6 +365,10 @@ wires:
   **FPGA 全体で何 mA まで流せるかは確かめていない**。抵抗を小さくするなら Gowin の資料で確かめてから
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/09-button-seg7-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -422,7 +434,7 @@ wires:
   - AD.GND -- -b61 black [v-16, h196]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/09-button-seg7-1.svg)
+</details>
 
 - Tang Nano 9K の置き方は 8-3 と同じ (`@ b1`)。1〜24 番は下の列 (j 行)、25〜48 番は上の列 (a 行) から線を取る
 - ボードが 27 列あたりまで覆うので、押しボタンは 28 列から
@@ -443,6 +455,10 @@ wires:
 
 20K は 8-3 の図3 と同じく `@ b10` に挿し、左の 1〜9 列を電池とダイオードに空ける。ボードが 30 列の近くまで覆うので、押しボタンは 31 列へ 3 列ずらした。
 抵抗・7 セグ・橙と黄と白の線は、この題の図3 と同じ穴である。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/09-button-seg7-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -493,7 +509,7 @@ wires:
   - i56 -- i49 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/09-button-seg7-2.svg)
+</details>
 
 9K の各ピンを 20K のどのピンに替えたか。下の列から出す 5 本は 8-3 の図3 (1 番 IO73・2 番 IO74) にならって同じ番号のピンへ、
 上の列から出す 3 本 (c・d・e) は上の列のいちばん若い 21〜23 番へ当てた。線の形が図3 と同じになる。
@@ -544,6 +560,10 @@ IO_LOC "seg[6]" 73;
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/09-button-seg7.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 ボタンを押すと 20 ms 後に 0 の形 (0111111) から 1 の形 (0000110) へ変わる
@@ -566,7 +586,7 @@ cursors: [2.6ms, 22.6ms]
 trigger: BTN falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/09-button-seg7.svg)
+</details>
 
 - ボタンは 0 s で落ち、3 回跳ねて 2.6 ms から押したままになる (跳ね方は例で、実物は押すたびに違う)
 - 数字は押したままになって `debounce` の 20 ms あとに変わる。カーソルは 2.6 ms と 22.6 ms で、ΔX (Δ はデルタ) が 20 ms

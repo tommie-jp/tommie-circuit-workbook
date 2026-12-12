@@ -35,6 +35,10 @@ Thru でつなぐ。9 つの手順で行い、最後にスロットへ保存す�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/01-solt.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 に Short をつなぐ (手順 3)
@@ -54,7 +58,7 @@ notes:
   - text 8,2 blue center: Short
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/01-solt.svg)
+</details>
 
 ## 掃引の設定
 
@@ -72,6 +76,10 @@ notes:
 校正が終わったら、**もう一度 Thru をつないで検算する**。理想は
 S21 = 0 dB、S11 は検出限界以下。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/01-solt.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -88,7 +96,7 @@ notes:
   - text 20M -40dB: 理想は平ら (S21 は 0 dB、S11 は −∞ で枠の下)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/01-solt.svg)
+</details>
 
 ## 見るべき値
 

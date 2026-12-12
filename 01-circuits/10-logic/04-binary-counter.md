@@ -28,6 +28,10 @@ Q4 がいちばん上の桁 (MSB)。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/04-binary-counter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555クロック + 4040バイナリカウンタ
@@ -92,7 +96,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/04-binary-counter.svg)
+</details>
 
 - 555 は標準の非安定 (R1 10 kΩ (キロオーム)、R2 47 kΩ、C1 10 µF (マイクロファラド))。
   T ≈ 0.69 × (10 kΩ + 2 × 47 kΩ) × 10 µF ≈ 0.72 秒、f = 1/T ≈ 1.4 Hz (計算値)
@@ -115,6 +119,10 @@ style:
   暗いときは高輝度 LED にするか、ピンの並びが同じ 74HC4040 に替える
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/04-binary-counter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -184,7 +192,7 @@ wires:
   - SC.2- -- -t31 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/04-binary-counter.svg)
+</details>
 
 - 電源は Analog Discovery 3 (AD3、0-3 で使った USB 計測器) の Supplies で、V+ を 5 V にする。
   左上の AD3 の V+ を上の赤レール (1 列)、GND を上の青レール (2 列) へ。
@@ -227,6 +235,10 @@ wires:
 | Measurements | Frequency・Duty |
 | カーソル | X1・X2 をクロックの続く 2 つの立ち下がりの直後に置く。ΔX (Δ はデルタ) がクロックの 1 周期 = Q1 の半周期 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/04-binary-counter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 クロック (CH1) と Q1 (CH2) — Q1 は立ち下がりで切り替わり、周波数は半分
@@ -238,7 +250,7 @@ cursors: [400ms, 1.117s]
 measure: [freq, duty, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/04-binary-counter.svg)
+</details>
 
 - 図3 の CH1 (クロック) は約 0.1 V と約 3.5 V を行き来する。High が約 0.39 秒、Low が約 0.32 秒
   (3-2 の式で tH = 0.69 × (R1 + R2) × C1、tL = 0.69 × R2 × C1。計算値)
@@ -272,12 +284,16 @@ Q2 はその 2 倍、Q3 は 4 倍、Q4 は 8 倍の間隔で入れ替わる。
 
 555 と 4040 の内部は SPICE の対象外 (555 の標準モデルは LTspice に無い) なので、非安定の式 T = ln 2 × (R1 + 2 R2) × C1 の算術を `sim/04-binary-counter.cir` の .meas で計算して確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | 周期 T | 約 0.72 秒 | 0.721 秒 (1.387 Hz) | 合う |
 | デューティ | 約 54.8 % (図3) | 54.8 % | 合う |
 | 16 クロックで 1 周 | 約 11.5 秒 | 11.5 秒 | 合う |
 | Q1 の周波数 (クロックの半分) | 約 0.69 Hz (図3 は 0.697 Hz) | 0.694 Hz | 合う (図3 は ln 2 を 0.69 に丸めた値) |
+
+</details>
 
 カウントの並び (0000 → 0101 → 1010 → 1111 → 0000) は 2 進数の数え上げで、SPICE で確かめる内容ではない。
 

@@ -38,6 +38,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/18-emitter-follower-zout.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 エミッタフォロアの出力をエミッタから CH0 で覗く (RB 1 kΩ)
@@ -74,7 +78,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/18-emitter-follower-zout.svg)
+</details>
 
 - 図は左がベース側 (バイアスと R<sub>B</sub>)、右がエミッタの出力。ふだんの信号は左から右へ流れ、VNA は右の J1 から逆向きに覗く
 - C<sub>B</sub> (0.1 µF) が R1・R2 の分圧を交流的に GND に落とすので、ベースが見る信号源の抵抗は R<sub>B</sub> だけ
@@ -82,6 +86,10 @@ style:
 - C<sub>V</sub> (0.1 µF) はコレクタを交流的に GND にする (コレクタ接地)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/18-emitter-follower-zout.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -136,7 +144,7 @@ wires:
   - s6 -- t6 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/18-emitter-follower-zout.svg)
+</details>
 
 - J1 (CH0) を左の縁に置き、エミッタの出力を SMA へ最短で出す。Q1 (2SC1815) は `i10` (E)・`j10` (C)・`k10` (B) の順 (印字面を手前に E・C・B)
 - **R<sub>B</sub> を 51 Ω に差し替えて** もう一度測る (下の表の 2 段め)。差し替えは `l10`〜`o10` の 1 本だけ
@@ -169,6 +177,10 @@ wires:
 **CH0 の出力の大きさに注意**: CH0 の波 (0 dBm 以下) はエミッタに直接かかる。エミッタの交流の電流 (数 mA) が I<sub>E</sub> (8.5 mA) に近づくと
 トランジスタが切れかけ、読みが動く。VNA の出力を下げられる機種なら下げる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/18-emitter-follower-zout.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -189,7 +201,7 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/18-emitter-follower-zout.svg)
+</details>
 
 - 等価回路は R<sub>E</sub> (180 Ω) と、9.75 Ω + 1.8 µH の直列の並列 (上の式の 2 項)。**1 MHz で X が R と同じくらいになり、上ではコイルとして振る舞う**
 - 数 MHz より上では、本物のトランジスタの β の下がり方が単純な式から外れる (下の LTspice の表)。等価回路は 3 MHz くらいまでの目安
@@ -215,6 +227,8 @@ LTspice の値 (CH0 から見たエミッタの Z。C<sub>out</sub> と R<sub>E<
 `sim/18-emitter-follower-zout.cir` で図1 を CH0 から `.ac` にかけ、Z = V(o) / I を読んだ (信号源 2 V・50 Ω)。R<sub>B</sub> は 1 kΩ と 51 Ω の 2 通り。
 2SC1815 のモデル (Q1815) は 8-1 などと同じ仮定の値。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | エミッタの電圧・I<sub>E</sub> | 約 1.54 V・8.5 mA | 1.535 V (8.53 mA) | 合う |
@@ -222,6 +236,8 @@ LTspice の値 (CH0 から見たエミッタの Z。C<sub>out</sub> と R<sub>E<
 | L<sub>eq</sub> (1 MHz の X から) | 1.8 µH (式) | 1.82 µH (11.45 Ω) | 合う |
 | Z の実部 (100 kHz、R<sub>B</sub> 51 Ω) | 約 4.3 Ω (式: 3.0 + 0.4 + 1 Ω) | 4.47 Ω | 合う |
 | 図3 の等価回路 (100 kHz・1 MHz) | 9.3 − j0.6 Ω・9.9 + j10.0 Ω | 9.25 − j0.50 Ω・10.28 + j11.45 Ω | 近い (等価回路は 1 MHz で X を 13 % 小さく出す) |
+
+</details>
 
 ## 出典
 

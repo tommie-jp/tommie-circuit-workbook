@@ -49,6 +49,10 @@ device: V2
 給電点から見た逆 F の**等価回路** (共振の近くだけで成り立つ)。R1 は放射と損失、L1 は短絡の線、
 C1 は腕の先の容量を表す。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/14-pcb-ifa.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 逆 F アンテナの給電点 (並列 RLC の等価回路)
@@ -69,7 +73,7 @@ wires:
   - 6,4 -- 8,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/14-pcb-ifa.svg)
+</details>
 
 | 状態 | C1 | 共振 f<sub>0</sub> | Q |
 | --- | --- | --- | --- |
@@ -83,6 +87,10 @@ R1 = 55 Ω (タップの間隔 6 mm で、少し高めに出た例)、L1 = 0.3 n
 
 5×7 cm の両面の FR4 (厚さ 1.6 mm、比誘電率 4.4 の目安) から 40 mm × 40 mm を切り出し、表の銅を剥がして線を残す。
 上の 12 mm は**裏の地も剥がす** (図の破線の枠。裏から見た図で銅の無い所)。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/copper/14-pcb-ifa.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -108,7 +116,7 @@ notes:
   - text 30,9: 裏の地を剥がす
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/copper/14-pcb-ifa.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -150,6 +158,10 @@ NanoVNA-H4 は 1.5 GHz までなので測れない。
 
 組んだまま (腕が長い) の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/14-pcb-ifa-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -170,9 +182,13 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/14-pcb-ifa-1.svg)
+</details>
 
 腕の先を 1.2 mm 切った後の**見えるはずの画面** (設定は図3 と同じ)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/14-pcb-ifa-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -194,7 +210,7 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/14-pcb-ifa-2.svg)
+</details>
 
 - 図3 は谷が帯域の左の外 (2.33 GHz) にある。帯域の中の点は Smith チャートの下半分
   (容量性) にあり、並列共振より上にいることが分かる
@@ -225,6 +241,8 @@ notes:
 理想のモデルどうしの比べで、実測ではない。銅の形から R・L・C を出すこと (電磁界の計算) は LTspice ではできないので、
 腕の長さと切る長さは上の式の算術による (目安)。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 2330 MHz | SWR | 1.11 | 1.107 | 合う |
@@ -234,6 +252,8 @@ notes:
 | 図4 | 2402 MHz | SWR | 1.43 | 1.426 | 合う |
 | 図4 | 2440 MHz | SWR / R | 1.10 / 55.0 Ω | 1.101 / 55.0 Ω | 合う |
 | 図4 | 2480 MHz | SWR | 1.48 | 1.484 | 合う |
+
+</details>
 
 ## 出典
 

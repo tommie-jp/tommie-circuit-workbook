@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/02-rc-discharging.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC 直列の放電 (5-1 と同じ回路)
@@ -42,13 +46,17 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/02-rc-discharging.svg)
+</details>
 
 - 回路は 5-1 と同じ (R1 = 10 kΩ (キロオーム)、C1 = 100 nF、τ = 1.0 ms)。**方形波の立ち下がり**
   (2 V → 0 V) の直後を見る所だけが 5-1 と違う
 - Wavegen が 0 V に落ちると、コンデンサに溜まった電荷は R1 を通って抜けていく
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/02-rc-discharging.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/02-rc-discharging.svg)
+</details>
 
 - 配線は 5-1 と同じ。Wavegen の設定と、スコープで見る区間 (立ち下がりのあと) だけが違う
 
@@ -83,6 +91,10 @@ wires:
 | --- | --- |
 | Wavegen | W1: Square、100 Hz、Amplitude 1 V、Offset 1 V (5-1 と同じ) |
 | Scope | CH1 = 入力、CH2 = 出力。Trigger は CH1 の**立ち下がり**にする |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/02-rc-discharging.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -95,7 +107,7 @@ cursors: [0, 1ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/02-rc-discharging.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -129,6 +141,8 @@ measure: [vmax, vmin]
 
 `sim/02-rc-discharging.cir` で 2 V (満充電) から 0 V への段を走らせた (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 0 | 2.00 V | 2.000 V | 合う |
@@ -136,6 +150,8 @@ measure: [vmax, vmin]
 | 2 τ | 0.27 V | 0.271 V | 合う |
 | 3 τ | 0.10 V | 0.100 V | 合う |
 | 5 τ | 0.01 V | 0.013 V | 合う |
+
+</details>
 
 ## 出典
 

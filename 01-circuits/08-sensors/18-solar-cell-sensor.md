@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/18-solar-cell-sensor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 太陽電池 (PV1) に 100 Ω を並べて短絡電流を読む
@@ -53,7 +57,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/18-solar-cell-sensor.svg)
+</details>
 
 - **PV1** は小型の太陽電池 (4 セル直列。開放 約 2 V・晴天の短絡 数十 mA の品の目安)。+ 側を CH1 の点、− 側を GND へ
 - **R1 (100 Ω)** を並べると、太陽電池の両端の電圧は I × 100 Ω と小さく (0.5 mA で 50 mV)、4 セルの接合のどれも 0.1 V に届かない。
@@ -66,6 +70,10 @@ style:
   W1 が出せる電流 (10 mA ほど) の内側
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/18-solar-cell-sensor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -100,7 +108,7 @@ wires:
   - SC.1- -- -b16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/18-solar-cell-sensor.svg)
+</details>
 
 - この題は電源を使わない (太陽電池が電源)。AD3 の GND を上の − レールへつなぎ、上下の − レールを左端でつなぐ
 - **PV1**: 太陽電池の線を、− 側を `g8` (列 8 は − レールへ)、+ 側を `g14` に挿す。線の無い品は、端子にリード線を半田付けしてから挿す。
@@ -118,6 +126,10 @@ wires:
 
 見えるはずの画面 (R1 を挿した状態。D2 の光で光電流が 0.5 mA 流れると**仮定**した計算値で、実測ではない)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/18-solar-cell-sensor.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R1 (100 Ω) で受けると、光の点滅がそのまま 50 mV の方形波になる
@@ -129,7 +141,7 @@ measure: [vmax, vmin, freq]
 cursors: [1ms, 6ms]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/18-solar-cell-sensor.svg)
+</details>
 
 - CH1 は CH2 と同じ 100 Hz の方形波で、高さは 50 mV (= 0.5 mA × 100 Ω)。高さを 100 Ω で割った値が、D2 の光による短絡電流
 - 手で影を作ると高さが減り、影の濃さに比例する。部屋の明かりを入れると、方形波全体が持ち上がる (室内の光の分の短絡電流)
@@ -168,6 +180,8 @@ R1 の決め方: 両端の電圧が 1 セルあたり 0.1 V (4 セルで 0.4 V) 
 `sim/18-solar-cell-sensor.cir` で図1 の太陽電池の側を解いた。太陽電池は「光電流 + ダイオード + 接合容量 50 nF」の等価回路で、
 ダイオードは 1 セルで「短絡 40 mA のとき開放 0.5 V」になるよう決めた (4 セル直列。どれも仮定)。R1 (100 Ω と 1 MΩ) と光電流 (0.1 mA と 0.5 mA) を `.step` で振った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R1 あり、0.5 mA | 約 50 mV | 50.0 mV | 合う |
@@ -177,6 +191,8 @@ R1 の決め方: 両端の電圧が 1 セルあたり 0.1 V (4 セルで 0.4 V) 
 | R1 なし、消えて 5 ms 後 | 0 V に戻らない | 0.48 V | 合う |
 | 立ち上がり (10〜90 %)、R1 あり | 約 11 µs | 11.2 µs | 合う |
 | 立ち上がり (10〜90 %)、R1 なし | 0.2〜0.6 ms | 0.16 ms (0.5 mA)・0.60 ms (0.1 mA) | 合う |
+
+</details>
 
 太陽電池の中の値 (ダイオードの係数・容量) は仮定で、品によって大きく違う。開放電圧の数字は品ごとに変わるが、
 「短絡電流は比例し、開放電圧は対数で遅い」という傾向は変わらない。

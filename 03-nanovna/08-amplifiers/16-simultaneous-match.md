@@ -55,6 +55,10 @@ S11 −18 dB・S22 −15 dB、LTspice) ので、**2 本ずつで作る**: L<sub>
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/16-simultaneous-match.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2SC3355 の段に入出力の L 形の整合 (21 MHz)
@@ -113,13 +117,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/16-simultaneous-match.svg)
+</details>
 
 - 左から入力の L 形 (L<sub>i1</sub>・L<sub>i2</sub> が直列、C<sub>i1</sub>・C<sub>i2</sub> が並列)、Q1 の段、出力の L 形 (C<sub>o1</sub>・C<sub>o2</sub> が並列、L<sub>o1</sub>・L<sub>o2</sub> が直列)
 - **R<sub>S</sub> と C<sub>S</sub> は安定化** (コレクタを 470 Ω で交流的に GND に落とし、出力の Q を下げる)。外すと発振のおそれ
 - 上の S パラメータは C<sub>in</sub>・R1・R2・Q1・R<sub>E</sub>・L1・R<sub>S</sub>・C<sub>S</sub>・C<sub>out</sub> をまとめた 2 ポートの値
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/16-simultaneous-match.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -203,7 +211,7 @@ wires:
   - y6 -- y10 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/16-simultaneous-match.svg)
+</details>
 
 - 信号は 10 行目を左から右へ。GND の筋は 6 行目、5 V の筋は 15 行目 (赤)。電源の − は左の縁のパッドを伝って J1 の腕 (GND) へ
 - Q1 (2SC3355) は `o10` (B)・`p10` (E)・`q10` (C) の順。**2SC3355 は印字面を手前にして B・E・C** (2SC1815 の E・C・B と違う)
@@ -245,6 +253,10 @@ wires:
 入力の側は、出力が整合しているときの Q1 の入力 (Z<sub>S</sub> の共役 = 759 − j444 Ω、21 MHz で 759 Ω と 17.1 pF の直列) を負荷にした**等価回路**で描ける。
 21 MHz の 1 点でだけ本物と同じで、ほかの周波数では Q1 の入力の変化を描いていない。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/16-simultaneous-match.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -265,9 +277,13 @@ markers:
   - 23M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/16-simultaneous-match.svg)
+</details>
 
 S21・S22 は利得があって `dut:` で描けないので、LTspice で計算した線を図4 に置く。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/16-simultaneous-match.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -311,7 +327,7 @@ notes:
   - mark 21M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/16-simultaneous-match.svg)
+</details>
 
 - **S11 と S22 が同じ 21 MHz で同時に谷**になり、S21 はそこで 22.4 dB (= MAG) の山。整合の帯域 (S11 が −10 dB より下) は約 20〜22.5 MHz と狭い。
   Q1 の入力が 900 Ω 近い高い抵抗で、50 Ω からの変換比が大きい (L 形の Q が約 4) ため
@@ -344,6 +360,8 @@ notes:
 整合を付けたアンプの S11・S21・S22 を `.ac` で読んだ。K・Γ<sub>MS</sub>・Γ<sub>ML</sub>・MAG は、その S パラメータから上の式で計算した。
 2SC3355 のモデル (Q3355) は仮定、コイルは損失なし。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | K (R<sub>S</sub> 470 Ω) | 2.71 | S パラメータ (LTspice) から計算 | — |
@@ -353,6 +371,8 @@ notes:
 | S11・S22 (21 MHz、2 本ずつ) | −33.6 dB・−33.4 dB | 同じ (図4) | 合う |
 | 図3 の S11 (21 MHz、等価回路) | −35.08 dB (49.7 − j1.7 Ω) | アンプ全体で −33.58 dB | 合う (等価回路は Q1 の入力を 21 MHz の値に固定したもの) |
 | S12 (整合後、21 MHz) | — | −36.8 dB | 逆方向は整合後も小さい |
+
+</details>
 
 ## 出典
 

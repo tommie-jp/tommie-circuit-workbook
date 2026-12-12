@@ -30,6 +30,10 @@ LED に一瞬だけ約 2 V を掛ける** (昇圧)。外付けは電解コンデ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/14-lm3909-flasher.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM3909 の 1.5 V 点滅 (左) と自動点滅 LED (右)
@@ -69,7 +73,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/14-lm3909-flasher.svg)
+</details>
 
 - 図1 の左がデータシートの「1.5V Flasher」の接続。LED は 6 番 (RL) から 8 番 (SLOW RC) へ、CT は 2 番 (OUT、+) と 8 番 (−) の間、
   **8 番と 1 番 (FAST RC) はつなぐ**。電源は 5 番 (V+) に +1.5 V、4 番 (V−) に GND。箱のピンの名前の数字は DIP の番号 (3・7 番は使わない)
@@ -77,6 +81,10 @@ style:
 - CH1 は 8 番 (LED のカソードと CT の − 側) の電圧
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/14-lm3909-flasher.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -117,7 +125,7 @@ wires:
   - AD1.2- -- i27 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/14-lm3909-flasher.svg)
+</details>
 
 図2 は左に LM3909 の回路、右に自動点滅 LED の回路を置いた。2 つは電源が違う (LM3909 は 1.5 V、自動点滅 LED は −5 V) が、GND は共通。
 
@@ -142,6 +150,10 @@ wires:
 | Time | 200 ms/div (2 秒に LM3909 の点滅が約 2 回) |
 | Trigger | CH1、立ち下がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/14-lm3909-flasher.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 LM3909 (CH1) は約 1 秒ごと、自動点滅 LED (CH2) は約 2 Hz
@@ -153,7 +165,7 @@ cursors: [-100ms, 832.8ms]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/14-lm3909-flasher.svg)
+</details>
 
 図3 は想定の波形で、実測ではない。CH1 は LTspice の値 (周期 0.933 秒、一番低い所 −0.77 V) で、点滅の間の 8 番は 1.0 V から 0.4 V へゆっくり下がるが、
 ここでは 0.6 V の一定で描いた。LED が光るのは CH1 が下へ落ちた細いパルス (幅 約 4 ms) の間だけ。カーソルの間隔 0.933 秒が LM3909 の 1 周期。
@@ -193,6 +205,8 @@ D2 は逆向きの電圧に弱い (逆電圧の最大 0.5 V。データシート
 `sim/14-lm3909.cir` で LM3909 の 1.5V Flasher を 12 秒の過渡解析で走らせた。LM3909 の中は、データシートの内部回路図の抵抗値とつながりのとおりに組み、
 トランジスタとツェナーは汎用のモデルを当てた (仮定。2 つのコレクタの横型 PNP は PNP 2 個で表した)。LED は 3-1 と同じ赤のモデル。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 点滅の周期 (330 µF) | 約 0.9〜1 秒 (データシート 0.77〜1.5 秒) | 0.933 秒 (1.07 Hz) | 合う (データシートの範囲の中) |
@@ -201,6 +215,8 @@ D2 は逆向きの電圧に弱い (逆電圧の最大 0.5 V。データシート
 | 光る時間 (山の半分の幅) | 数 ms (データシート 6 ms) | 4.1 ms | 近い (モデルのトランジスタの強さで短い) |
 | LED の電流の山 | データシート 45 mA (350 µF) | 15.8 mA | 合わない (モデルの Q3 が弱い。電流の山は実測で書き直す) |
 | 平均の電流 | 1 mA 足らず (データシート 0.55 mA 典型・0.75 mA 最大) | 0.88 mA | 近い (データシートの最大より 2 割多い) |
+
+</details>
 
 自動点滅 LED の中の IC は回路が公開されていないのでモデルを作れず、LTspice では確かめていない (対象外。周期と電流はデータシートの範囲だけを書いた)。
 

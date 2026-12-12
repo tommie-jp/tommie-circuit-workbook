@@ -27,6 +27,10 @@ C を並列にした回路で、記号法の答えを先に出し、AD で大き
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/10-symbolic-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 R1 + L1 と C1 の並列 (電流は Rs で読む)
@@ -52,13 +56,17 @@ wires:
   - 1,7 -- 11,7 -- 13,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/10-symbolic-impedance.svg)
+</details>
 
 - 3 列から 11 列までが測る回路 Ż (R1 + L1 の枝と C1 の枝)。CH1 はその両端 (差動) で V
 - Rs (100 Ω (オーム)) は電流 I を測るシャント。CH2 は Rs の上 (GND 基準) で、CH2 ÷ 100 Ω が I。
   I は V と同じ時刻の波として測れるので、位相差がそのまま Ż の角度になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/10-symbolic-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -88,7 +96,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/10-symbolic-impedance.svg)
+</details>
 
 - 5 列が W1 (Ż の電源側)、9 列が R1 と L1 のつなぎ目、14 列が Ż の GND 側 (Rs の上)。
   C1 は下の段の g 行で、溝を渡る線 (e5–f5・e14–f14) で 5 列と 14 列につなぐ
@@ -109,6 +117,10 @@ wires:
 電流 I が V より進んで見えれば (Phase が正)、Ż の角度は負で容量性。電流は 2.1 mA で、
 この本の目安 10 mA (0-1) に収まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/10-symbolic-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 電流 (CH2) は V (CH1) より 13.9° 進む — Ż は容量性
@@ -119,7 +131,7 @@ ch2: {wave: sine 1kHz 0.214V phase 13.9deg, range: 100mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/10-symbolic-impedance.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -176,6 +188,8 @@ AD の CH1 は Ż の両端を差動で挟む (1− が 14 列)。汎用オシ�
 
 `sim/10-symbolic-impedance.cir` で R1 = 100 Ω、L1 = 10 mH、C1 = 1 µF (と 470 nF)、Rs = 100 Ω、1 kHz、振幅 0.5 V の AC 解析を行った (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 / CH2 (C1 = 1 µF) | 0.290 V / 0.214 V | 0.290 V / 0.214 V | 合う |
@@ -184,6 +198,8 @@ AD の CH1 は Ż の両端を差動で挟む (1− が 14 列)。汎用オシ�
 | I1 (R1+L1 の枝) | 2.45 mA、46° 遅れ | 2.45 mA、46.1° 遅れ | 合う |
 | I2 (C1 の枝) | 1.82 mA、76° 進み | 1.82 mA (= ωC V)、76° 進み (CH1 から 90° 進み、I から 76°) | 合う |
 | C1 = 470 nF | Ż = 133 + j28.8 Ω、12° 遅れ | 電流は電圧より 12.2° 遅れ、\|Z\| = 136 Ω | 合う |
+
+</details>
 
 ## 出典
 

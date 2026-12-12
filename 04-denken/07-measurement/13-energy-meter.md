@@ -65,6 +65,10 @@ Wavegen の電流は段 B で最大 9.5 mA (R_P の分を含む。計算値) で
 
 段 A の画面は 7-5 の図3 と同じ (Math の Average 1.47 mW)。段 B の画面:
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/13-energy-meter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 段 B (C1 を短絡) — 電流は電圧と同じ位相で、瞬時電力は負にならず平均 4.55 mW
@@ -76,7 +80,7 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 2mW/div, position: -2div}
 measure: [vmax, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/13-energy-meter.svg)
+</details>
 
 瞬時電力 (Math) は 2 kHz で 0〜9.09 mW を往復し、平均が 4.55 mW。段 A (7-5 の図3) では一瞬だけ負になり
 (C1 が電源へエネルギーを返す)、平均は 1.47 mW に下がる。電力量計が積むのはこの平均 (有効電力) で、皮相電力ではない。
@@ -97,6 +101,10 @@ measure: [vmax, avg]
 | 40 s | B | 4.55 mW | 89.5 mJ |
 | 60 s | B | 4.55 mW | 180.4 mJ (= 50.1 µWh) |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/13-energy-meter.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 電力量は傾き P で積み上がり、負荷を変えた 30 s で傾きが 3.1 倍になる
@@ -109,7 +117,7 @@ notes:
   - mark 60
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/13-energy-meter.svg)
+</details>
 
 分かること:
 
@@ -128,6 +136,8 @@ notes:
 `sim/13-energy-meter.cir` で 7-5 の電源側の結線の過渡解析を行い、10〜20 ms (10 周期) の v_A × i の平均と積分を求めた。
 60 秒ぶんの積算は、その平均に時間を掛けた算術。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | P、段 A | 1.47 mW | 1.469 mW | 合う |
@@ -136,6 +146,8 @@ notes:
 | 10 周期の電力量 (段 B) | 4.55 mW × 10 ms = 45.5 µJ | 45.45 µJ (INTEG) | 合う |
 | 負荷の本当の電力 (段 B) | 4.13 mW | 4.132 mW | 合う |
 | 60 s の電力量 (算術) | 180.4 mJ | 1.469 × 30 + 4.545 × 30 = 180.4 mJ | 合う |
+
+</details>
 
 ## 出典
 

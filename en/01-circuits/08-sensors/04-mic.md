@@ -6,7 +6,7 @@ title: Responding to Sound with a Microphone
 tier: 50
 source: 自作
 board: BB
-ja: 1d695e11c0422c2e9168ba84fee6bd59dbbae5ee
+ja: 2a75d76899d7d668f4bb734f40d2164db4f3c3e7
 ---
 
 # 8-4 Responding to Sound with a Microphone
@@ -19,6 +19,10 @@ In the second half, instead of the microphone, the signal generator of the Analo
 fixed size, and the oscilloscope checks the gain of the amplifier.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/04-mic-1.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -45,7 +49,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/04-mic-1.svg)
+</details>
 
 - An ECM contains a small amplifying element (a FET) and needs a DC current (bias current) to work. MK1 (the
   microphone) takes its bias current from the supply through R1 (2.2 kΩ).
@@ -57,6 +61,10 @@ style:
 - R3 (220 Ω) limits the current of the LED. How far the collector voltage can swing is also set by R3
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/04-mic-1.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -92,7 +100,7 @@ notes:
   - text: Blow on the mic or clap your hands, and the LED wavers
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/04-mic-1.svg)
+</details>
 
 - Connect V+ (+5 V) and GND of the AD3 to the upper rails, and carry them to the lower rails at the right end
   (columns 29 and 30)
@@ -120,6 +128,10 @@ The output of an electret microphone is a few mV to a few tens of mV (RMS) for t
 W1 shows noticeable noise when turned down to a few mV (a guide), so it outputs 1 V and a divider of 10 kΩ (R<sub>S</sub>)
 and 100 Ω (R<sub>D</sub>) lowers it to about 1/100 and feeds it to the node where the microphone was (between R1 and
 C1) (Fig. 3).
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/04-mic-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -156,7 +168,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/04-mic-2.svg)
+</details>
 
 - W1 is a sine wave of 1 kHz, amplitude 1 V (2 Vpp), offset 0 V
 - The divider ratio is 100 Ω ÷ (10 kΩ + 100 Ω) ≈ 1/101. However, the supply side of R1 (2.2 kΩ) is the
@@ -172,6 +184,10 @@ style:
   and only the swing is seen on a fine scale (the scales are in the instrument settings table).
   The DC differs a little between parts, so if the wave drifts from the center, set Offset again to the value you read
   with the multimeter
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/04-mic-2.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -211,7 +227,7 @@ wires:
   - +t30 -- +b30 red
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/04-mic-2.svg)
+</details>
 
 Pull the microphone MK1 out of Fig. 2 and plug R<sub>D</sub> (100 Ω) into its columns 7 and 10. The black wire from column 10
 to the lower − rail is used as it is. The other parts stay as in Fig. 2. Place the Analog Discovery below the breadboard, and plug its wires into the
@@ -227,6 +243,10 @@ lower rails and row j.
 
 Set V+ to 5 V in Supplies of WaveForms, then turn W1 on.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/scope/04-mic.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 5 Input (CH2) and output (CH1), inverted
@@ -237,7 +257,7 @@ ch2: {wave: sine 1kHz 16.8mVpp offset 0.22V, range: 5mV/div, position: -44div}
 measure: [vpp, freq, avg]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/scope/04-mic.svg)
+</details>
 
 CH2 (the node) is a 1 kHz sine wave of about 16.8 mVpp and CH1 (the collector) one of about 0.50 Vpp. The gain (output
 amplitude ÷ input amplitude) is about 30 (the LTspice value at h<sub>FE</sub> = 100 and a collector current of 4.3 mA; see the LTspice section for how it
@@ -309,6 +329,8 @@ If you have the datasheet of the real part, choose R1 again from its value.
 `sim/04-mic.cir` runs a transient analysis with W1 (1 kHz, 2 Vpp) fed in as in Fig. 3. Q1 is a substitute model fitted
 to h<sub>FE</sub> = 100, and the LED is the same assumed model as in 1-1 (not measured).
 
+<details><summary>Results table</summary>
+
 | Item | Number in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Base current of Q1 | about 43 µA | 43.2 µA | agrees |
@@ -316,6 +338,8 @@ to h<sub>FE</sub> = 100, and the LED is the same assumed model as in 1-1 (not me
 | Collector-emitter voltage of Q1 (no sound) | about 2.1 V | 2.10 V | agrees |
 | Input node (CH2) | about 16.8 mVpp | 16.8 mVpp | agrees |
 | Collector (CH1) | about 0.50 Vpp, gain about 30 | 0.50 Vpp (29.7 times), phase 193° | corrected (it first said 0.62 Vpp and 38 times) |
+
+</details>
 
 The first figure of 38 times was g<sub>m</sub> × (R3 + the operating resistance of the LED) = 0.164 S × 233 Ω, without the
 division (about 0.78) by C1, which is 160 Ω at 1 kHz, and the input of Q1 (r<sub>π</sub> (r-pi) about 0.6 kΩ), r<sub>bb′</sub>. The text, Fig. 5

@@ -24,6 +24,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 繋ぐと、通過帯域の形が崩れる。そこで**直列に 270 Ω** を入れ、フィルタから見た相手を
 50 + 270 = 320 Ω (≈ 330 Ω) にする。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/12-ceramic-filter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 10.7 MHz のセラミックフィルタを 270 Ω で 330 Ω 系に
@@ -50,7 +54,7 @@ wires:
   - J2.2 -- 12,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/12-ceramic-filter.svg)
+</details>
 
 | 部品 | 値 | 注意 |
 | --- | --- | --- |
@@ -58,6 +62,10 @@ wires:
 | R1・R2 | 270 Ω (E24) | 330 − 50 = 280 Ω に近い E24 |
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/12-ceramic-filter.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -88,7 +96,7 @@ wires:
   - o9 -- o7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/12-ceramic-filter.svg)
+</details>
 
 - FL1 の真ん中のピン (i8) を l 行の GND へ最短で落とす。GND のピンが長いと、帯域の外の
   減衰が浅くなる (入力と出力が GND の線を通して結合する)
@@ -105,6 +113,10 @@ wires:
 | モデルの仮定 | 等価回路。フィルタを 330 Ω 系の 2 段バターワース (中心 10.7 MHz・幅 280 kHz) とし、損失は入れない |
 
 見えるはずの画面 (R1・R2 も入れた理想のモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/12-ceramic-filter.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -129,7 +141,7 @@ notes:
   - band 10.56M 10.84M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/12-ceramic-filter.svg)
+</details>
 
 ## SAW フィルタ
 
@@ -166,11 +178,15 @@ SAW フィルタ (315 MHz・433.92 MHz などの受信機の前段用) も同じ
 `sim/12-ceramic-filter.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10.56 MHz | S21 / R / X | −19.17 dB / 380.6 Ω / −316.4 Ω | −19.17 dB / 380.6 Ω / −316.4 Ω | 合う |
 | 図3 | 10.7 MHz | S21 / R / X | −16.12 dB / 590.0 Ω / −0.1 Ω | −16.12 dB / 590.0 Ω / −0.0522 Ω | 合う |
 | 図3 | 10.84 MHz | S21 / R / X | −19.11 dB / 381.6 Ω / 312.5 Ω | −19.11 dB / 381.6 Ω / 312.5 Ω | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

@@ -56,6 +56,10 @@ RBW を 10 kHz 程度に狭めて読む。島の浮遊容量とピンのイン�
 
 ## 計器の画面
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/28-fm-transmitter-tinysa.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 搬送波 80MHz と、2 倍・3 倍の高調波 (目安)
@@ -71,7 +75,7 @@ signal:
 markers: [80M, 160M, 240M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/28-fm-transmitter-tinysa.svg)
+</details>
 
 - **図の高さはすべて目安 (見積もり)**。仮定は 3 つ。(1) 搬送波は、アンテナ 20cm と結合 2.2 pF から
   tinySA へ数十cm で拾って **−50 dBm** (アンテナの向き・机や手の反射で ±15 dB は動く)。

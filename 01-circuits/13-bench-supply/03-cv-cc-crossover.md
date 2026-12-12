@@ -30,6 +30,10 @@ R<sub>crossover</sub> = V<sub>set</sub> / I<sub>limit</sub> で計算できる�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/03-cv-cc-crossover-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電源 + 可変抵抗の負荷
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/03-cv-cc-crossover-1.svg)
+</details>
 
 電圧設定 **6.0 V**、電流制限 **15 mA** とする。切り替わり点は
 
@@ -61,6 +65,10 @@ R<sub>crossover</sub> = 6.0 V / 15 mA = **400 Ω (オーム)** (計算値)
 
 半固定抵抗 (ポテンショメータ) の**ワイパーを片方の端に短絡**すると、
 2 端子の可変抵抗 (レオスタット) として使える。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/03-cv-cc-crossover.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - AD.GND -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/03-cv-cc-crossover.svg)
+</details>
 
 - `RL` (半固定抵抗) の 1 番 (10 列) と W (11 列) をジャンパ (e10〜e11) で結ぶと、そこから 2 番 (12 列) までの
   抵抗だけが効くレオスタットになる。つまみを回すと 0 Ω 〜 1 kΩ で変わる
@@ -125,6 +133,10 @@ AD3 は Scope で電源の出力を見る。出力は直流なので、つまみ
 | AD3 の Scope | 1 ch (RS の電圧 = 電流) 25 mV/div、2 ch (出力電圧) 1 V/div、時間軸 1 s/div。0 V は画面の下寄り (下から 0.5 目盛)。DC 結合 |
 | トリガ | 単発 (Single)、1 ch の立ち上がりに合わせて待たせる。つまみは 8 秒ほどかけて回し切る |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/03-cv-cc-crossover.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 負荷を 8 秒で 1 kΩ から 0 Ω へ回す — 電流が頭打ち、電圧が下がる
@@ -138,7 +150,7 @@ notes:
   - text ch2 5s 6V: CC に入る (4.88 s)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/03-cv-cc-crossover.svg)
+</details>
 
 図3 は理想 (計算) の画面で、つまみを 8 秒かけて一定の速さで回したときの形。1 ch は RS の電圧 (電流 × 10 Ω)、2 ch は電源の出力電圧。
 読み方は次のとおり。
@@ -185,6 +197,10 @@ notes:
 オシロで直接測れないので、負荷の下に 10 Ω のシャント抵抗 RS (電流を電圧に変えるための
 小さな抵抗) を入れ、その両端の電圧 (10 Ω × 1 mA = 10 mV) を電流の代わりに見る (図4)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/03-cv-cc-crossover-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図4 シャント抵抗で電流を電圧にして XY 表示
@@ -212,7 +228,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/03-cv-cc-crossover-2.svg)
+</details>
 
 - CH1 (横軸 X) は RS の両端 = 電流。CH2 (縦軸 Y) は電源の出力 = 電圧
 - 2 本のプローブのグランド (ワニ口) は、どちらも電源の − (図の GND) に挟む。

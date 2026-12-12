@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/07-stepper-motor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 4 本のパルスを ULN2003 の基板に入れてステッピングモータを回す
@@ -60,7 +64,7 @@ notes:
   - text 5,1 small: (USB)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/07-stepper-motor.svg)
+</details>
 
 - A1 は AD の Patterns (3.3 V)。DIO0〜DIO3 を ULN2003 の基板の IN1〜IN4 へ
 - U1 は ULN2003 (7 回路のダーリントン、TI) を載せた基板に 28BYJ-48 を挿したもの。モータの 5 本の線は基板のコネクタに挿すので、
@@ -70,6 +74,10 @@ notes:
 - 計器は図に描かない。CH1 を IN1、CH2 を IN2 (どちらも GND 基準) に当てる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/07-stepper-motor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -118,7 +126,7 @@ wires:
   - AD.2- -- -b22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/07-stepper-motor.svg)
+</details>
 
 - ブレッドボードには部品を挿さず、線の中継と電源の分配に使う。10・12・14・16 列が IN1〜IN4 (上のブロックで基板へ、溝を渡って下のブロックで AD へ)
 - 基板の + を赤レール (5 V)、− を青レール。上下の青レールは 29 列でつなぎ、AD の GND も同じ GND にする
@@ -135,6 +143,10 @@ wires:
 
 軸に紙の針を付け、Run の時間だけ回して止まった角度を分度器で読む。Phase の向きで回る向きが逆になるが、角度は変わらない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/07-stepper-motor.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 fs 200 Hz — 各入力は 50 Hz、IN2 (CH2) は IN1 (CH1) より 90° 遅れる
@@ -145,7 +157,7 @@ ch2: {wave: square 50Hz 1.65V offset 1.65V phase -90deg, range: 1V/div, position
 measure: [freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/07-stepper-motor.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -251,6 +263,8 @@ C/C++ のプログラムは、この環境で `PICO_BOARD=pico2` の `.uf2` ま�
 
 パルスの数と回転角の関係で、SPICE で解く回路ではない (回転子の動きが SPICE にない)。算術だけ確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | ステップ角 θs | 0.176° | 360° ÷ (32 × 64) = 0.1758° | 合う |
@@ -261,6 +275,8 @@ C/C++ のプログラムは、この環境で `PICO_BOARD=pico2` の `.uf2` ま�
 | IN2 の遅れ | −90° (5 ms) | 1 ステップ = 1 / 200 s = 5 ms = 50 Hz の周期 20 ms の 1/4 | 合う |
 | 回転数 | 5.86 rpm | 200 ÷ 2048 × 60 = 5.86 | 合う |
 | ギア 1/63.68 での 2048 ステップ | 361.8° | 360° × 64 / 63.68 = 361.8° | 合う |
+
+</details>
 
 ## プログラムでの確かめ
 

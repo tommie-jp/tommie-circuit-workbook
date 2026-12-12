@@ -31,6 +31,10 @@ OP アンプがこの 0.7 V を自分で上乗せし、歪みが消える。帰�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/04-opamp-push-pull-ac.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 を OP アンプとプッシュプルで受ける
@@ -69,7 +73,7 @@ notes:
   - text 10.3,9 left: -5 V
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/04-opamp-push-pull-ac.svg)
+</details>
 
 - W1 は AD の波形発生器。50 Hz、振幅 2 V (商用の周波数に合わせた)
 - U1 は LM358 (2 回路入りの 1 回路だけ使う)。±5 V (AD の Supplies の V+ と V−) で動かす
@@ -93,6 +97,10 @@ notes:
 (左から B・C・E になる)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/04-opamp-push-pull-ac.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -133,7 +141,7 @@ notes:
   - text small: 白い線 (a12–a17) が B の帰還。A は白い線を外して d11–d12 をつなぐ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/04-opamp-push-pull-ac.svg)
+</details>
 
 - 上の + レールが +5 V、上の − レールが GND、下の − レールが −5 V (紫の線)。下の + レールは使わない
 - W1 は 6 列に挿し、U1 の 13 列 (5 番、IN2+) へ黄色の線で渡す。CH1 も 6 列
@@ -152,6 +160,10 @@ notes:
 A の配線 (帰還が OP アンプの出力から) の画面。トランジスタのベースとエミッタの間は 0.7 V 一定のモデルで描いた
 (実際は電流で 0.6〜0.75 V ほど変わる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/04-opamp-push-pull-ac-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 A の配線 — 0 V の前後で出力が止まる
@@ -162,9 +174,13 @@ ch2: {wave: "= max(ch1 - 0.7V, 0V) + min(ch1 + 0.7V, 0V)", range: 1V/div}
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/04-opamp-push-pull-ac-1.svg)
+</details>
 
 B の配線 (帰還がプッシュプルの出力から) の画面。出力は入力と重なる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/04-opamp-push-pull-ac-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -176,7 +192,7 @@ ch2: {wave: sine 50Hz 2V, range: 1V/div}
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/04-opamp-push-pull-ac-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -221,6 +237,8 @@ measure: [vmax, vmin, freq]
 `sim/04-opamp-push-pull-ac.cir` で、50 Hz・振幅 2 V、±5 V、RL = 47 Ω を過渡解析した。OP アンプは利得 10<sup>5</sup>、GBW 1 MHz、
 出力 ±3.5 V で飽和のモデル (LM358 の目安の仮定)、Q1 は 2SC1815 の代用、Q2 は 2SA1015 の代用 (仮定)。**実測ではない。**
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (A / B) | LTspice (A / B) | 判定 |
 | --- | --- | --- | --- |
 | CH2 の Max | 1.30 V / 2.00 V | 1.24 V / 2.00 V | A は Vbe の違い (下の注)。B は合う |
@@ -228,6 +246,8 @@ measure: [vmax, vmin, freq]
 | RL の電流の山 | 27.7 mA / 42.6 mA | 26.5 mA / 42.6 mA | 同上 |
 | RL の平均電力 (B) | 42.6 mW | 42.4 mW | 合う |
 | A の 0 V に止まる幅 | 1 周期の 23 % | (算術) sin θ = 0.7 / 2 → θ = 20.5°、4 × 20.5° ÷ 360° = 23 % | 合う |
+
+</details>
 
 注: 本文は Vbe = 0.7 V としている。モデルの 2SC1815 は 25 mA 付近で Vbe が 0.75 V ほどなので、A の山が 0.05 V ほど低く出る。
 B (帰還の中にプッシュプルを入れる) は Vbe の違いを OP アンプが打ち消して入力と同じになる。

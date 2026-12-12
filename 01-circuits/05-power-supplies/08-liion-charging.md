@@ -30,6 +30,10 @@ Li-ion 電池はスマートフォンや携帯機器の電池で、ほかの電�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/08-liion-charging.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 TP4056 (保護回路つき) での Li-ion 充電
@@ -57,7 +61,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/08-liion-charging.svg)
+</details>
 
 - B1 は保護回路つき (protected) の 18650 セル (直径 18 mm・長さ 65 mm の円筒形の Li-ion 電池) を想定する。
   モジュール側の保護 (DW01A + FS8205A) と、電池自体の保護回路の二重の安全にする
@@ -77,6 +81,10 @@ style:
   多くの 18650 は 0.5 C〜1 C までで、2000 mAh なら 1〜2 A まで
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/08-liion-charging.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -115,7 +123,7 @@ notes:
   - text below: 上の赤レール = OUT+ (電池の電圧、約 3.0〜4.2 V)。USB の 5 V と電池はブレッドボードに入れない
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/08-liion-charging.svg)
+</details>
 
 - **充電電流 (約 1 A) はブレッドボードの 1 穴 200 mA・ブレッドボード全体 500 mA の範囲を超える。そこで USB・モジュール・電池をブレッドボードの外でつなぎ、ブレッドボードには OUT 側の負荷だけを載せる。** ブレッドボードを通る電流は Dled の約 5 mA だけ
 - 図2 で USB の 5 V は、M1 の基板に付いている USB ソケット (図1 の J1 に当たる。IN+/IN− がここにつながる) へ USB ケーブルで入れる。電池 (PK) は B+/B- に太めの線で直接つなぐ。B+/B- と OUT+/OUT- をブレッドボードの上で近づけない

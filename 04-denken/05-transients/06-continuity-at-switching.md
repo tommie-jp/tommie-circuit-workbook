@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/06-continuity-at-switching.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 C と L を切り替えて R と直列にする
@@ -52,7 +56,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/06-continuity-at-switching.svg)
+</details>
 
 - S1 を上 (1 側) に倒すと C1 (10 nF)、下 (2 側) に倒すと L1 (10 mH) が R1 (1 kΩ (キロオーム)) と直列に入る。
   時定数はどちらも 10 µs (マイクロ秒、CR = 10 nF × 1 kΩ、L / R = 10 mH ÷ 1 kΩ)
@@ -61,6 +65,10 @@ style:
 - R1 の電圧 (CH2) は電流 i × 1 kΩ。C か L の電圧は入力との差 (CH1 − CH2) で、AD の Math で出す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/06-continuity-at-switching.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - a25 -- -t25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/06-continuity-at-switching.svg)
+</details>
 
 - SW1 (スライドスイッチ) の真ん中 (9 列) に W1 と CH1 (1+)。1 側 (10 列) から C1 (12〜14 列、上の段)、
   2 側 (8 列) から溝を渡って L1 (12〜17 列、下の段) へ
@@ -110,6 +118,10 @@ wires:
 
 2 枚は同じ設定で、変えたのは S1 だけ。赤の Math が C か L の電圧。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/06-continuity-at-switching-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C を入れたとき — 電流 (CH2) は跳び、C の電圧 (Math) は 0 から滑らかに上がる
@@ -122,7 +134,11 @@ cursors: [-5us, 1us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/06-continuity-at-switching-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/06-continuity-at-switching-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -136,7 +152,7 @@ cursors: [-5us, 1us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/06-continuity-at-switching-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -184,12 +200,16 @@ Time base を 1 µs/div まで縮めても、跳ばない側は 0 V から線を
 
 `sim/06-continuity-at-switching.cir` で 0 → 2 V の段を R1 = 1 kΩ に C = 10 nF と L = 10 mH を別々に直列にして走らせた (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | C: R1 の電圧 +1 µs / 10 µs | 1.81 / 0.74 V | 1.810 / 0.736 V | 合う |
 | C: C の電圧 +1 µs / 10 µs | 0.19 / 1.26 V | 0.190 / 1.264 V | 合う |
 | L: R1 の電圧 +1 µs / 10 µs | 0.19 / 1.26 V | 0.190 / 1.264 V | 合う |
 | L: L の電圧 +1 µs / 10 µs | 1.81 / 0.74 V | 1.810 / 0.736 V | 合う |
+
+</details>
 
 ## 出典
 

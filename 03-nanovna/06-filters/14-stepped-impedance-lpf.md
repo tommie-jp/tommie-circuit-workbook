@@ -45,6 +45,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 もとの LC。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/14-stepped-impedance-lpf-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 もとの LC (5 次バターワース、1 GHz)
@@ -69,9 +73,13 @@ wires:
   - J2.2 -- 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/14-stepped-impedance-lpf-1.svg)
+</details>
 
 基板に彫る物は、Z0 の違う線路 7 本をつないだだけ。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/14-stepped-impedance-lpf-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -95,7 +103,7 @@ wires:
   - J2.2 -- 18,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/14-stepped-impedance-lpf-2.svg)
+</details>
 
 - 線路の名前は図3 の銅の名前と同じ。図1 の C1 は図2 の C1 の区間になる
 
@@ -103,6 +111,10 @@ wires:
 
 1 GHz は perfboard の目安 (300 MHz) を超え、Z0 の決まった線路が要るので、銅張り基板に彫る。
 両面の FR4 (1.6 mm、比誘電率 4.4) で、裏は全面の銅 (GND)。長さが 91 mm あるので、7×10 cm の基板から 91 mm × 30 mm を切り出す。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/14-stepped-impedance-lpf.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -129,7 +141,7 @@ notes:
   - dim 77,33 83,33
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/14-stepped-impedance-lpf.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -156,6 +168,10 @@ notes:
 
 モデルは図2 と同じ損失の無い線路 7 本 (段差の容量は入れていない)。**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/14-stepped-impedance-lpf-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -179,9 +195,13 @@ markers:
   - 1.5G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/14-stepped-impedance-lpf-1.svg)
+</details>
 
 同じモデルを、LiteVNA64 の範囲で 4 GHz まで見る (H4 では見えない所)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/14-stepped-impedance-lpf-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -204,7 +224,7 @@ markers:
   - 3.34G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/14-stepped-impedance-lpf-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -235,6 +255,8 @@ markers:
 `sim/14-stepped-impedance-lpf.cir` で、図の `dut:` のモデル (損失の無い T 素子 7 本) と図1 の LC を LTspice の AC 解析にかけた
 (50 Ω の電源と 50 Ω の終端)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図4 | 500 MHz | S21 / S11 | −0.02 dB / −22.49 dB | −0.02 dB / −22.49 dB | 合う |
@@ -244,6 +266,8 @@ markers:
 | 図5 | 2.32 GHz | S21 | −21.83 dB | −21.83 dB | 合う |
 | 図5 | 3.34 GHz | S21 | −0.01 dB | −0.01 dB | 合う |
 | 図1 (LC) | 1 GHz / 1.5 GHz | S21 | −3 dB / −17.7 dB | −3.04 dB / −17.74 dB | 合う |
+
+</details>
 
 区間の幅と Z0 は、図3 のラベル (copper フェンスの計算) と Hammerstad の式で合った。電気長は 360° × 長さ / (v<sub>f</sub> × c / 1 GHz) の算術。
 

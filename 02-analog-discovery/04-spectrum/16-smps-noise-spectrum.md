@@ -19,6 +19,10 @@ Scope で見ると「5 V に乗った小さなギザギザ」だが、Spectrum �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/16-smps-noise-spectrum.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 降圧モジュール (LM2596) の出力を直流を切って CH1 へ
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/16-smps-noise-spectrum.svg)
+</details>
 
 - 12 V の AC アダプタを M1 の IN+・IN− へ。M1 は出力をトリマで 5 V に合わせておく (5-6 と同じ)。Rload 100 Ω (オーム) で 50 mA を流す (0.25 W なので 1/2 W の抵抗)
 - 5 V の直流を Cb (1 µF。µ はマイクロ) で切って CH1 へ入れる。CH1 の入力 1 MΩ との高域通過の折れ点は 1 / (2π (π はパイ) × 1 µF × 1 MΩ) = 0.16 Hz で、
@@ -59,6 +63,10 @@ style:
 - AD3 の Supplies は 12 V を出せないので、電源は AC アダプタ。AD3 は Scope だけに使う
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/16-smps-noise-spectrum.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -97,7 +105,7 @@ wires:
   - SC.1- -- -b20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/16-smps-noise-spectrum.svg)
+</details>
 
 5-6 の図2 から LED を外し、上の + レール (出力の 5 V) の 18 列から Cb を溝をまたいで下半分の 18 列へ挿した。CH1 の 1+ (橙) は下の 18 列、1− は下の − レール。
 12 V は M1 へ直接つなぎ、ブレッドボードのレールには入れない (+ レールは 5 V だけ)。
@@ -111,6 +119,10 @@ wires:
 
 Cb は電源を入れた直後に 5 V で充電されるので、CH1 には一瞬 5 V が入る (±25 V までなので壊れない)。数秒で 0 V のまわりに落ち着いてから読む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/16-smps-noise-spectrum.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力のリプル — 150 kHz の三角波 Vpp 20 mV と仮定した目安 (スパイクは描いていない)
@@ -121,7 +133,11 @@ cursors: [0, 6.667us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/16-smps-noise-spectrum.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/16-smps-noise-spectrum.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -138,7 +154,7 @@ signal:
 markers: [150kHz, 300kHz, 450kHz, 1.5MHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/16-smps-noise-spectrum.svg)
+</details>
 
 図3・図4 のリプルとスパイクの大きさは**仮定** (リプル: 三角波 Vpp 20 mV、スパイク: 高さ 30 mV・幅は周期の 2% = 133 ns、平均は 0) で、
 実物はモジュール・負荷・配線で変わる。周波数の並び (150 kHz の整数倍) は仮定ではなく IC が決める。
@@ -179,6 +195,8 @@ markers: [150kHz, 300kHz, 450kHz, 1.5MHz]
 降圧モジュールの中身 (LM2596 のスイッチ) は SPICE に起こしていない。`sim/16-smps-dc-block.cir` で、直流を切る Cb と CH1 の入力 (1 MΩ ∥ 24 pF) の
 高域通過だけを .ac で解いた。くしの高さは仮定の波形のフーリエ級数を算術で計算し、`check` の読みと突き合わせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice・算術 | 判定 |
 | --- | --- | --- | --- |
 | Cb と 1 MΩ の折れ点 | 0.16 Hz | 0.159 Hz (LTspice) | 合う |
@@ -186,6 +204,8 @@ markers: [150kHz, 300kHz, 450kHz, 1.5MHz]
 | 三角波の 1 次 | 8.11 mV (−31.82 dBm) | 8 × 10 mV ÷ π² = 8.106 mV | 合う |
 | 三角波の 3 次 | 0.90 mV (−50.91 dBm) | 8.106 ÷ 9 = 0.901 mV | 合う |
 | スパイクの 1 次 | 1.20 mV | 2 × 30 mV × 0.02 × 0.9993 = 1.199 mV | 合う |
+
+</details>
 
 ## 出典
 

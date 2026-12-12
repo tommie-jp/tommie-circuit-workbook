@@ -24,6 +24,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/07-am-modulation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555の電源に音声を混ぜてAM変調する
@@ -74,7 +78,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/07-am-modulation.svg)
+</details>
 
 - **搬送波**: R1 (1 kΩ (キロオーム))・R2 (10 kΩ)・C1 (100 pF) の 555 非安定。
   f = 1.44/((R1+2R2)C) = 1.44/((1k+20k)×100p) **≈ 686 kHz**。日本の
@@ -108,6 +112,10 @@ ANT の振れは 0.87 倍 (+1.84 / −1.99 V)。どれも本文と合う。
 PIN 8 の直流 (約 4.4〜4.5 V) とラジオでの受信は対象外。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/07-am-modulation-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -149,7 +157,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/07-am-modulation-1.svg)
+</details>
 
 - 上の赤レール = +5 V (AD3 の Supplies の V+)、青レール = GND。30 列で上下の − レールを渡している
 - U555 は 20〜23 列で溝をまたぐ (1 番は左下の f20)。16 列が 555 の電源のネット (PIN 8 から a 行の線、PIN 4 から g 行の線)。Rmod で +5 V から、
@@ -194,6 +202,10 @@ AD3 の Scope を BNC アダプタから 10:1 プローブで当て (WaveForms �
   足されて、搬送波の周波数が 1 割ほど下がる
 
 ### AD3 の Scope のつなぎ方
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/07-am-modulation-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -248,7 +260,7 @@ notes:
   - circle -b17
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/07-am-modulation-2.svg)
+</details>
 
 - 赤い丸はプローブと GND のクリップ (下の − レール) の所
 - ループ線を j28 へ移し、空いた j27 に CH2 を当てる (線どうしを触れさせない)
@@ -272,6 +284,10 @@ notes:
 図も計算で描いた。まず V1 の振幅を 0 V にして、搬送波と ANT を見る
 (W1 の線は外さない。外すと R1 の約 4.4 mA の脈動が Rmod に落ち、PIN 8 が 1 V ほど揺れる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/07-am-modulation-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 無変調の搬送波 — PIN 3 (CH1) と ANT (CH2)
@@ -282,7 +298,7 @@ ch2: {wave: ch1 | gain 0.87 | offset -1.99V, range: 1V/div, position: -1.5div}
 measure: [vpp, vmax, vmin, freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/07-am-modulation-1.svg)
+</details>
 
 - PIN 3 (CH1) は 0〜4.4 V の方形波。H は PIN 8 の電圧
 - ANT (CH2) は Cant で直流が切れ、**0 V を中心に振れる**。平均が 0 V に
@@ -292,6 +308,10 @@ measure: [vpp, vmax, vmin, freq, duty]
 次に V1 を 1 kHz・0.5 V にして、変調された PIN 3 を見る。200 µs/div では搬送波は 1 本ずつ見えず、
 **H の頂が作る包絡線**が 1 kHz で揺れる帯に見える (scope の図では描けないので、下の表の値で確かめる)。
 包絡線の山と谷を 0.5 µs/div に広げて見比べる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/07-am-modulation-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -303,7 +323,7 @@ ch2: {wave: square 686kHz 2.025V offset 2.025V duty 52%, range: 1V/div, position
 measure: [vmax, freq, period]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/07-am-modulation-2.svg)
+</details>
 
 - 図の CH1 は Reference に残した山、CH2 は後から取り込んだ谷
 - **高さ (4.75 V と 4.05 V) だけが違い、周期は同じ 1.458 µs**。周波数は動かず、振幅だけが動く。これが AM

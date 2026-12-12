@@ -47,6 +47,10 @@ FPGA の回路は整数しか扱わない。1.5 や −2.25 のような小数�
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/05-fixed-point.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -74,7 +78,7 @@ S --> SAT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/05-fixed-point.svg)
+</details>
 
 ## Verilog
 
@@ -172,6 +176,10 @@ PASS
 
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/05-fixed-point.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 4.0 × 2.5 = 10 は入らず P = 7F に張り付き SAT = 1
@@ -210,7 +218,7 @@ buses:
 cursors: [35us, 45us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/05-fixed-point.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

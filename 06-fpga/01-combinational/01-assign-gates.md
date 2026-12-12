@@ -31,6 +31,10 @@ PC の中だけで動かす (`device: SIM`)。Verilator は 5.042 で確かめ�
 下の図 1 は、これから書く回路の論理図だ。入力は a と b の 2 本、出力は 3 本。
 ゲート G1 (NOT) は a だけを使い、G2 (AND) と G3 (OR) は a と b の両方を使う。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/01-assign-gates.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AND・OR・NOT の論理図
@@ -61,7 +65,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/01-assign-gates.svg)
+</details>
 
 - 線の途中の黒丸は、そこで線が枝分かれして同じ信号がつながっていることを表す。
   a の縦線から G1・G2・G3 の入力へ枝が出ている
@@ -141,6 +145,10 @@ verilator -Wall --cc --exe --build gates.v tb_gates.cpp
 この図は実機で測った波形ではなく、上の実行結果から作った計算の図だ。
 Verilator の中には時間が無いので、入力を変えた 1 回を 1 ms と見なして横に並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/01-assign-gates.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 入力を 00・01・10・11 の順に変えたときの出力 (Verilator の実行結果から作った計算の図)
@@ -154,7 +162,7 @@ signals:
   y_not: pattern 1100 bit 1ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/01-assign-gates.svg)
+</details>
 
 ## 見るべき値
 

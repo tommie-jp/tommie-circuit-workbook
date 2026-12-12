@@ -24,6 +24,10 @@ Wavegen は 12 MHz までなので、30 MHz は水晶発振器 (方形波) で�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/28-30mhz-sine-bnc.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 30 MHz の水晶発振器の方形波を 3 次の低域で正弦にし、50 Ω で CH1 へ
@@ -62,7 +66,7 @@ notes:
   - text 21,7.8 center: BNC の 50 Ω 終端 (CH1 の入口)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/28-30mhz-sine-bnc.svg)
+</details>
 
 - U1 は 5 V で動く 30 MHz の水晶発振器 (8 ピン DIP の大きさの金属の箱)。この図は代表的なピンの並び (1 番 OE (出力の許可) か NC、4 番 GND、5 番 OUT、8 番 VCC) で描いた。
   **型番によって並びが違うので、手持ちのデータシートで確かめる** (OE は VCC へつなげば出力が出る)
@@ -73,6 +77,10 @@ notes:
   Scope の入力は 1 MΩ なので、終端が無いと低域の負荷が 50 Ω にならず、同軸の先で反射する
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/perfboard/28-30mhz-sine-bnc.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -128,7 +136,7 @@ notes:
   - parts
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/perfboard/28-30mhz-sine-bnc.svg)
+</details>
 
 5×7 cm の基板を横に使う (A〜X 列 × 1〜18 行、A1 が左下)。
 
@@ -150,6 +158,10 @@ notes:
 
 見えるはずの画面 (理想の正弦、計算値) が図3。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/28-30mhz-sine-bnc.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH1 に見えるはずの 30 MHz (約 0.30 Vpp、周期 33.3 ns)
@@ -160,7 +172,7 @@ cursors: [0, 33.33ns]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/28-30mhz-sine-bnc.svg)
+</details>
 
 ## 部品
 
@@ -201,6 +213,8 @@ measure: [vpp, freq]
 `sim/28-30mhz-lpf-ac.cir` (同じ回路の .ac) で、50 cm の同軸 (理想の 50 Ω 線路) と 50 Ω の終端、CH1 の 1 MΩ ∥ 24 pF までを解いた。
 Scope 自身の帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 低域の通る帯の利得 (1 MHz、R1・R2 と終端を含む) | 0.106 × 1/2 = 0.053 | 0.0532 | 合う |
@@ -209,6 +223,8 @@ Scope 自身の帯域は入れていない。
 | 90 MHz・150 MHz の落ち (1 MHz に対して) | 3 次の Butterworth で −21 dB・−34 dB | −19.7 dB・−39.4 dB | 近い (同軸と 24 pF のぶん) |
 | 終端での Vpp | 0.30 Vpp | 0.287 Vpp | 合う (発振器の出力抵抗 20 Ω のぶん少し低い) |
 | 歪み (2〜5 次の高調波の和) | 3 次で 4 % ほど | 3.7 % (−28.7 dB) | 合う |
+
+</details>
 
 折り返しの周波数 (35 MHz・25 MHz) は |n × 30 MHz − 125 MHz| の算術。
 

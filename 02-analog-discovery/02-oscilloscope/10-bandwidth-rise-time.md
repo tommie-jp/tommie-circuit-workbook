@@ -21,6 +21,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/10-bandwidth-rise-time.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック配線 (0-3 と同じ)
@@ -33,12 +37,16 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/10-bandwidth-rise-time.svg)
+</details>
 
 W1（100 kHz、0〜3.3 V の方形波）を CH1 に直結。周期 10 µs (マイクロ秒) に対して立ち上がりは
 ずっと短いので、他のエッジと混ざらずに 1 つの立ち上がりだけを拡大して見られる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/10-bandwidth-rise-time.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -57,7 +65,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/10-bandwidth-rise-time.svg)
+</details>
 
 W1 と 1+ は同じ 5 列に挿す。GND と 1− は上の − レールにまとめる。部品は無く、電源も使わない。
 付属ワイヤ (ヘッダ直結) でつなぐので、測るのは 9 MHz の側 (「見るべき値」の表の付属ワイヤの行)。
@@ -73,6 +81,10 @@ W1 と 1+ は同じ 5 列に挿す。GND と 1− は上の − レールにま�
 付属ワイヤの経路を 1 次の低域 (t<sub>r</sub> = 2.2 τ (タウ) = 55 ns、τ = 25 ns) とみなして描いた、
 見えるはずの立ち上がりが図3。カーソルは 10 % (0.33 V) と 90 % (2.97 V) の所。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/10-bandwidth-rise-time.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 カーソルで 10 %→90 % を読むと約 55 ns
@@ -83,7 +95,7 @@ cursors: [-14.7ns, 40.3ns]
 measure: [rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/10-bandwidth-rise-time.svg)
+</details>
 
 ## 見るべき値
 
@@ -113,10 +125,14 @@ tr = 0.35 / BW の式を厳密に扱うときの土台になる。
 
 `sim/10-bandwidth-rise-time.cir` で、0〜3.3 V・100 kHz の方形波を 1 次ローパス (τ = 25 ns) と、9 MHz の 1 次ローパスを 2 段 (発生器 + Scope) 重ねた経路に通し、10→90 % を読んだ。モデルは仮定で、**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | τ = 25 ns の 1 次の立ち上がり | 55 ns (= 2.2 τ) | 54.9 ns | 合う |
 | 9 MHz × 2 段の立ち上がり | 約 55 ns (二乗和の平方根) | 59.4 ns | 二乗和の平方根の目安より 8 % 長い (同じ極 2 つの厳密な値は 3.36 τ = 59 ns) |
+
+</details>
 
 付属ワイヤの合成 (約 55 ns) は二乗和の平方根の目安で、同じ 9 MHz の極が 2 つ重なる厳密な値は約 59 ns。図3 は τ = 25 ns の 1 次 (55 ns) で描いてあり、本文の「実測はこれより長め・短めどちらもあり得る目安」の範囲に入る。サンプル数 (55 ns で 5.5 点など) は算術 (55 ÷ 10 ns、55 ÷ 8 ns) のとおり。
 

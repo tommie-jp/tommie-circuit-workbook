@@ -116,6 +116,10 @@ Tang Nano 20K にも同じ 40 ピンの受け口があり、ピンの番号は�
 
 色と `de` は `tick` のクロックで出し直す。`lcd_clk` は同じクロックで 0 に下がり、次のクロックで 1 に上がる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/05-rgb-lcd-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 色と de は lcd_clk の立ち上がりの 37 ns 前に変わり、74 ns 後まで動かない
@@ -129,7 +133,7 @@ cursors: [0ns, 37.04ns]
 trigger: lcd_de rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/05-rgb-lcd-1.svg)
+</details>
 
 - 液晶が `lcd_clk` の立ち上がりで色を取り込むなら、取り込む前に 37 ns (セットアップ)、後に 74 ns (ホールド) の余裕がある
 - **液晶が立ち上がりと立ち下がりのどちらで取り込むか、1 と 0 の長さが 2 : 1 でよいかは未確認** (データシートを確かめていない)。
@@ -183,6 +187,10 @@ hsync: 1 の数 14850 画素 (立ち上がり 297 回、1 回 50 画素)、vsync
 - 段の数は、帯の 30 段 (緑は 60 段) に枠の白の 1 段を足した数。0〜29 と 31、0〜59 と 63
 - **130,560 画素の全部が、Python で作った絵と合った**
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/05-rgb-lcd-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 見える行の 1 本。de が 1 の 480 画素のあと、50 画素だけ hsync が 1
@@ -196,7 +204,7 @@ cursors: [0s, 62.222us]
 trigger: lcd_de rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/05-rgb-lcd-2.svg)
+</details>
 
 カーソルの ΔX (Δ はデルタ) は 1 行の 62.22 µs (マイクロ秒)、1/ΔX は 16.07 kHz (横の周波数)。時刻は画素の数を 9 MHz で割った計算値で、画素の数はシミュレーションで数えた。
 
@@ -232,6 +240,10 @@ gowin_pack -d GW1N-9C -o top_lcd.fs pnr.json
 
 図4 は、書き込んだあとの Tang Nano 9K を単 3 電池 3 本 (4.5 V) で動かす配線。液晶のフラットケーブルはボードの受け口に挿す (図には描かない)。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/05-rgb-lcd.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図4 Tang Nano 9K を単 3 電池 3 本で動かす
@@ -255,7 +267,7 @@ wires:
   - -t32 -- a32 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/05-rgb-lcd.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` (31 番ピン、27 列) へ赤の線を下ろす。

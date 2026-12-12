@@ -19,6 +19,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/17-schmitt-xy.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 非反転のシュミットトリガ (LM358、電源は正負 5 V)
@@ -42,7 +46,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/17-schmitt-xy.svg)
+</details>
 
 - W1 (三角波、振幅 1.5 V、100 Hz) → R1 (10 kΩ (キロオーム)) → + 入力。出力から + 入力へ R2 (47 kΩ) で正帰還を掛ける。− 入力は GND
 - 非反転入力 (+ 入力) の電圧は、入力 V<sub>in</sub> と出力 V<sub>out</sub> を R1 と R2 で分けた値
@@ -55,6 +59,10 @@ style:
 - 電源は AD3 の Supplies の ±5 V (V+・V−)。図1 ではオペアンプの電源のピンを描いていない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/17-schmitt-xy.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -84,7 +92,7 @@ wires:
   - AD.1+ -- a23 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/17-schmitt-xy.svg)
+</details>
 
 - 上の赤レールが +5 V (V+)、上の青レールが GND、**下の青レールが −5 V (V−)**。V− の青い線は基板の左端を下ろす
 - LM358 は 2 回路目 (ピン 5・6・7) を使う。電源のピン 8 (V+) と同じ上の列に並ぶので、
@@ -104,6 +112,10 @@ wires:
 | Trigger | CH2、Rising、0 V (出力が Low から High に跳ぶ所) |
 | 表示 | 先に時間の画面 (図3) で 2 つのしきい値をカーソルで読み、次に **XY** (X = CH1、Y = CH2) に切り替える (図4) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/17-schmitt-xy-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 時間の画面 — 上りは +1.06 V、下りは −0.74 V で切り替わる
@@ -115,10 +127,14 @@ cursors: [0, 4.475ms]
 measure: [vmax, vmin, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/17-schmitt-xy-1.svg)
+</details>
 
 図3 は理想の形 (出力は瞬時に跳ぶとした)。X1 (トリガ点) は出力が High に跳ぶ瞬間で、そのときの CH1 が上りのしきい値 +1.06 V。
 X2 は出力が Low に戻る瞬間で、CH1 は下りのしきい値 −0.74 V。CH2 の読みはカーソルが跳びの上に乗るので途中の値になる。CH1 の読みを見る。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/17-schmitt-xy-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -129,7 +145,7 @@ ch2: {wave: pulse 100Hz 4.24V offset -0.74V duty 44.75% | delay 4.266ms, range: 
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/17-schmitt-xy-2.svg)
+</details>
 
 図4 は図3 と同じ 2 本を XY にしたもの。点は入力が上がるあいだ下の辺 (−4.98 V) を右へ進み、+1.06 V で上の辺 (+3.5 V) へ跳ぶ。
 下がるあいだは上の辺を左へ戻り、−0.74 V で下の辺へ落ちる。**右の縦の辺と左の縦の辺の間 (1.80 V) がヒステリシス幅。**
@@ -180,6 +196,8 @@ Low の間、出力は R2 を通して 60〜90 µA を吸い込む。データ�
 出力の振れ (+3.5 V / −4.98 V) とスルーレート 0.3 V/µs を LM358 に合わせた**仮定**のモデル (実測ではない)。
 しきい値は、出力が 0 V を横切る瞬間の入力の電圧で読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 上りのしきい値 | +1.06 V | +1.071 V | 合う (跳びの途中の 0 V で読むので、入力が 0.011 V 先へ進んだ分だけ大きい) |
@@ -187,6 +205,8 @@ Low の間、出力は R2 を通して 60〜90 µA を吸い込む。データ�
 | 出力の High / Low | +3.5 V / −4.98 V | +3.50 V / −4.98 V | 合う (モデルにそう与えた値) |
 | 出力が High の時間 | 4.48 ms | 4.47 ms (18.756 − 14.285 ms) | 合う |
 | 出力の跳び (−3 V → +2.5 V) | 約 28 µs で 8.5 V (スルーレート) | 18.3 µs で 5.5 V | 合う (0.30 V/µs) |
+
+</details>
 
 ## 出典
 

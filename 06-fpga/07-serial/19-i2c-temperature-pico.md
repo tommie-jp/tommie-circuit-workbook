@@ -40,6 +40,10 @@ SCL は **52 µs (マイクロ秒、19.23 kHz)** (7-5)。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/19-i2c-temperature-pico.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP4 を SDA、GP5 を SCL につなぎ、LM75 を 3.3 V で読む
@@ -90,7 +94,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/19-i2c-temperature-pico.svg)
+</details>
 
 - 同じ名前の端子どうしがつながる (6-2 と同じ描き方)。SDA と SCL は Pico 2 の GP4・GP5 から LM75 へ、R1・R2 (10 kΩ) で +3.3 V へ
 - R2 の縦の線は SDA の線を横切るが、点が無いので交わらない
@@ -113,6 +117,10 @@ style:
 データシートの 10 µF のバルクコンデンサは、Pico 2 の基板に載っているので省く。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/19-i2c-temperature-pico.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -149,7 +157,7 @@ wires:
   - AD.GND -- -b14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/19-i2c-temperature-pico.svg)
+</details>
 
 - Pico 2 は USB を左に向けて `@ h5` に挿す (0-4 と同じ)。下の列 (h 行) の 6 番 GP4 が 10 列、7 番 GP5 が 11 列、20 番 GP15 が 24 列。上の列 (c 行) の 36 番 3V3 が 9 列、38 番 GND が 7 列
 - LM75 の変換基板は溝をまたいで `@ e30` に挿す。上の列に 8 番 VDD (30 列)・7 番 A0 (31 列)・6 番 A1 (32 列)・5 番 A2 (33 列)、下の列に 1 番 SDA (30 列)・2 番 SCL (31 列)・3 番 OS (32 列)・4 番 GND (33 列)
@@ -175,6 +183,10 @@ wires:
 
 7-5 のシミュレーション (`EDGE` と `TXD` の行) の変わり目の時刻を写した。最初の読み出しの START (SDA の立ち下がり) を 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/19-i2c-temperature-pico-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 LM75 の温度を読む 1 回の通信。START から STOP まで 2.46 ms
@@ -189,13 +201,17 @@ cursors: [455us, 507us]
 trigger: SDA falling at 0us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/19-i2c-temperature-pico-1.svg)
+</details>
 
 - SCL は START の前に 1 クロックだけ 0 になる (START の枠の頭で SCL を 0 に下げてから SDA を決めるため。START として正しい)
 - SDA が SCL の 1 の間に 1 → 0 になる 0 s が START。続く 8 クロックで 0x90 = 1001 0000 を送る。9 クロック目 (442〜494 µs の SCL = 1 の間) に SDA が 0 になっているのが LM75 の ACK
 - 次の 8 クロックでポインタ 0x00、その ACK、949 µs の SDA の 0 → 1 のあと 988 µs の 1 → 0 が再 START、続いて 0x91 = 1001 0001 と ACK
 - そのあとの 16 クロックで 2 バイトが返る。最後の STOP は 2457 µs の SDA の 0 → 1 (SCL は 1 のまま)
 - X1 (455 µs) と X2 (507 µs) は連続する SCL の立ち上がりで、ΔX (Δ はデルタ) = 52 µs、1/ΔX = 19.23 kHz が SCL の周波数。X1 の SDA = 0 は、アドレスの ACK
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/19-i2c-temperature-pico-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -212,7 +228,7 @@ cursors: [2496us, 4602us]
 trigger: TXD falling at 2496us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/19-i2c-temperature-pico-2.svg)
+</details>
 
 - STOP (2.457 ms) の 39 µs 後、2.496 ms から "1" "9" " " "8" "0" CR LF の 7 字が出る。1 字は 2.106 ms (10 ビット 2.08 ms + 字のすき間 26 µs、7-1 と同じ)
 - 1 行を出し終えるのは約 17.2 ms。次の読み出しは 0.5 s 後

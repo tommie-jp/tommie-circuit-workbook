@@ -44,6 +44,10 @@ FPGA のピンは 3.3 V で、5 V を入れると壊れる (0-3)。けれども 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/20-level-shift.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3.3 V を 2SC1815 で 5 V にし、5 V を分圧して FPGA へ戻す
@@ -82,7 +86,7 @@ wires:
   - U1.GND |- 18.5,10.25 -- 18.5,10.8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/20-level-shift.svg)
+</details>
 
 - この題では、5 V の側の「相手の回路」は置かず、AD3 の 1+ で 5 V の側を見る。74HC などをつなぐなら、Q<sub>1</sub> のコレクタ (AD3 の 1+ の所) から入れる
 - 分圧した 3.0 V 前後の信号を IO56 で受け、FPGA の中で 2 段の FF に通す (9-2)。受けた値は IO38 (`echo`) に出し直すが、この図では IO38 につながない (Logic で見るなら DIO0 に)
@@ -147,6 +151,8 @@ sq の立ち上がりから echo の立ち上がりまで: 58 クロック
 `sim/20-level-shift.cir` を LTspice で回した (.tran 200 µs)。FPGA の出力は 3.3 V を 25 Ω で出すとし、5 V の側と分圧の側に、AD3 のプローブ・ブレッドボード・ピンの容量をまとめて 30 pF ずつ置いた (仮定)。
 2SC1815 は、東芝の資料の値ではなく、hFE 200 と蓄積の時間の目安 (`TR` = 400 ns) を置いた**汎用の NPN のモデル**である。
 
+<details><summary>結果の表</summary>
+
 | 量 | LTspice の値 | 手で計算した値 |
 | --- | --- | --- |
 | 5 V の側の H・L | 4.81 V・0.054 V | 5 × 25 ÷ 26 = 4.81 V |
@@ -156,6 +162,8 @@ sq の立ち上がりから echo の立ち上がりまで: 58 クロック
 | 分圧の側の立ち上がり (10〜90 %) | 454 ns | 2.2 × (10 kΩ ∥ 15 kΩ = 6 kΩ) × 30 pF = 396 ns (分圧の上の 1 kΩ も効く) |
 | FPGA が 1 → 0 にしてから 5 V の側が 2.5 V を越えるまで | 2.07 µs | — (トランジスタの蓄積の時間。モデル次第) |
 | FPGA が 0 → 1 にしてから 5 V の側が 2.5 V を切るまで | 62 ns | — |
+
+</details>
 
 - **電圧の高さ** (4.81 V・2.88 V) は抵抗の比で決まり、モデルに依らない
 - **遅れの 2.07 µs は仮のモデルの値で、実物では違う。** 飽和したトランジスタは、ベースの電流を切っても蓄えた電荷が抜けるまで入ったままになる。10 kHz (半周期 50 µs) なら気にならないが、
@@ -180,6 +188,10 @@ sq の立ち上がりから echo の立ち上がりまで: 58 クロック
 電源は FPGA のピンが 3.3 V、5 V の側は Tang Nano 9K の 5V ピン (USB の 5 V)。5 V はこの題の題材で、FPGA のピンには入れない。電池で動かすと 5V ピンは約 4.2 V になる (図2 の説明)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/20-level-shift-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -228,7 +240,7 @@ notes:
   - text: 給電は USB-C (電池のときは D1 から + のレールへ)。5V ピン (31 番) と + のレールは同じ線。FPGA のピンには + のレールをつながない
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/20-level-shift-1.svg)
+</details>
 
 - Tang Nano 9K を左に寄せ (`@ b2`)、右の空いた列に組む。IO57 (22 番ピン、23 列) から j の行で 28 列へ渡し、R<sub>B</sub> でベース (32 列) へ
 - 2SC1815 は下の段 (h32〜h34。左から B・C・E)。コレクタとエミッタは溝をまたぐ短い線で上の段へ上げ、R<sub>C</sub>・R<sub>1</sub>・R<sub>2</sub> と電源のレールは上の段にまとめた
@@ -245,6 +257,10 @@ notes:
 
 20K は 10 列から挿し (8-3 の図3)、回路は 9K の図から右へ 4 列ずらして 32〜43 列に置く。電池と D<sub>1</sub> は左の 1〜5 列。
 20K の `5V` (40 番ピン) は 10 列にあり、電池の + と同じ上の + のレールへつなぐ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/20-level-shift-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -291,7 +307,7 @@ wires:
   - AD.2- -- -t41 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/20-level-shift-2.svg)
+</details>
 
 | 信号 | 9K | 20K |
 | --- | --- | --- |
@@ -329,6 +345,10 @@ IO_LOC "echo" 73;
 
 ## Scope に見えるはずの画面
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/scope/20-level-shift.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 5 V の側 (CH1) と、分圧して FPGA に入る側 (CH2)
@@ -339,7 +359,7 @@ ch2: {wave: ch1 | gain 0.6, range: 1V/div, position: -3div}
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/scope/20-level-shift.svg)
+</details>
 
 - 図は LTspice の H と L の値 (4.81 V・0.05 V、2.88 V・0.03 V) を方形波にして描いた。20 µs/div では立ち上がりの数百 ns と遅れの 2 µs は線の太さほどで、形は見えない
 - CH2 の H 2.88 V は、FPGA の H の下限 2.0 V より 0.88 V 高く、上限 3.6 V より 0.72 V 低い。**両方に余裕があるかを、この 2 つの差で読む**

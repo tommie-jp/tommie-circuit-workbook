@@ -20,6 +20,10 @@ board: BB
 
 DUT の位置 (2+/2− の手前) だけを 3 通りに変える。回路そのものは 6-1 と同じ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/07-open-short-compensation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 DUT の位置を Open・Short・実測の 3 通りに
@@ -44,7 +48,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/07-open-short-compensation.svg)
+</details>
 
 - **Open**: R<sub>DUT</sub> の場所に**何も挿さない** (c9・c12 を空けたまま)
 - **Short**: R<sub>DUT</sub> の場所を**ジャンパ線 1 本**に差し替える (c9−c12 間を導線に)
@@ -54,6 +58,10 @@ wires:
 
 6-1 と同じ配線。R<sub>DUT</sub> の場所だけ、何も挿さない・ジャンパ 1 本・
 10 kΩ の抵抗、の 3 通りに差し替える。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/07-open-short-compensation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/07-open-short-compensation.svg)
+</details>
 
 R<sub>DUT</sub> (10〜14 列) を空ける・ジャンパにする・10 kΩ にする、の 3 通り。
 Open のとき、14 列 (2− 側) は浮かず、**GND と 2− にはそのままつながっている** ので、Open は「R<sub>DUT</sub> の 2 端子間だけが開いている」
@@ -100,6 +108,10 @@ Z<sub>meas</sub> = 9.88 kΩ ∠−8.9° を使うと、電流は 1 V / \|10 kΩ 
 CH1 は 50.5 µA × 10 kΩ = 0.505 V、CH2 は 50.5 µA × 9.88 kΩ = 0.498 V。
 CH2 が CH1 より約 9° 遅れるぶんが、Open で測った寄生容量の効き。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/07-open-short-compensation.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 補償前は CH2 が CH1 より 8.9° 遅れる
@@ -110,7 +122,7 @@ ch2: {wave: sine 1MHz 0.498V phase -8.9deg, range: 200mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/07-open-short-compensation.svg)
+</details>
 
 ## 見るべき値
 
@@ -126,6 +138,10 @@ measure: [vpp, phase]
 | **補償後** | Z<sub>DUT</sub> = (Z<sub>meas</sub> − Z<sub>short</sub>) × Z<sub>open</sub> / (Z<sub>open</sub> − (Z<sub>meas</sub> − Z<sub>short</sub>)) | **10.00 kΩ、位相 0.0°** (元の 10 kΩ に戻る) |
 
 同じ計算を周波数に対して並べると、補償の効きが周波数とともに大きくなるのが分かる (図4)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/07-open-short-compensation.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -143,7 +159,7 @@ notes:
   - mark 1M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/07-open-short-compensation.svg)
+</details>
 
 分かること:
 
@@ -162,6 +178,8 @@ notes:
 
 `sim/07-open-short-compensation.cir` で、Rref 10 kΩ に L<sub>stray</sub> 43 nH を直列、R<sub>DUT</sub> 10 kΩ に C<sub>stray</sub> 2.5 pF を並列にして 1 MHz で解いた (寄生は本文の仮定で、**実測ではない**)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 補償前の \|Z<sub>meas</sub>\| | 9.88 kΩ | 9.88 kΩ | 合う |
@@ -170,6 +188,8 @@ notes:
 | CH2 | 0.498 V | 0.498 V | 合う |
 | Z<sub>open</sub> = 1 / (2πfC) | −j63.7 kΩ | (式) 63.66 kΩ | 合う |
 | Z<sub>short</sub> = 2πfL | +j0.27 Ω | (式) 0.270 Ω | 合う |
+
+</details>
 
 ## 出典
 

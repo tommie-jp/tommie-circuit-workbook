@@ -22,6 +22,10 @@ GPIO の入力は、何もつながないと電位が決まらず、0 と 1 の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/02-button-pullup.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 プルアップ抵抗とボタン
@@ -37,7 +41,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/02-button-pullup.svg)
+</details>
 
 - R1 (10 kΩ) が GP16 を 3V3 (Pico 2 が出す 3.3 V) へ引き上げる。ボタンを離している間、
   GP16 は 3.3 V (H)
@@ -47,6 +51,10 @@ style:
   つなぐと GPIO の定格 (3.3 V) を超えて壊れる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/02-button-pullup.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -76,7 +84,7 @@ wires:
   - -t40 -- -b40 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/02-button-pullup.svg)
+</details>
 
 - Pico 2 の `3V3` (ピン 36、9 列の上) を上の + レールへ、`GND` (ピン 38、7 列の上) を
   上の − レールへ (USB を挿しただけではレールに出ないので、この 2 本は必ず配線する)
@@ -106,6 +114,10 @@ wires:
 | Measurements | Maximum・Minimum |
 | カーソル | X1 を離している間 (−100 ms、押す前)、X2 を押している間 (300 ms) に置く |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/02-button-pullup.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ボタンを押した間だけ GP16 が 0V に落ちる (約 0.5 秒押した場合)
@@ -116,7 +128,7 @@ cursors: [-100ms, 300ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/02-button-pullup.svg)
+</details>
 
 - 図3 の GP16 は、押す前は 3.3 V (R1 が引き上げている)。押した瞬間 (t = 0) に 0 V へ落ち、
   離した瞬間 (約 500 ms) に 3.3 V へ戻る
@@ -214,11 +226,15 @@ C/C++ は `PICO_BOARD=pico2` の `.uf2` までビルドが通ることを確か�
 
 `sim/02-button-pullup.cir` で図1 を解いた。ボタンは 0.1 Ω の接点、GPIO 入力は電流ゼロの理想で表した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 離している間の GP16 | 約 3.3 V (H) | 3.30 V | 合う |
 | 押している間の GP16 | 0 V (L) | 0.03 mV | 合う |
 | 押している間の R1 の電流 | 約 0.33 mA | 0.330 mA | 合う |
+
+</details>
 
 ## プログラムでの確かめ
 

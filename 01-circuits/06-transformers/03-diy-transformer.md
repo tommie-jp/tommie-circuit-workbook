@@ -19,6 +19,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/03-diy-transformer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 自作トランスで巻数比を確かめる
@@ -37,7 +41,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/03-diy-transformer.svg)
+</details>
 
 - 1 次 (A1-A2) に 15 回、2 次 (B1-B2) に 45 回巻く。フェライトコアは
   鉄心と違って高い周波数でよく働くので、商用電源の周波数ではなく、ファンクションジェネレータ
@@ -55,6 +59,10 @@ style:
   1 次の電圧も信号源の設定値ではなく A1-A2 で測り、比は測った 2 つの値で出す。下がりすぎるなら周波数を上げる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/03-diy-transformer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -83,7 +91,7 @@ notes:
   - text below: 1 次は 5・8 列、2 次は 13・16 列。間に配線は無い
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/03-diy-transformer.svg)
+</details>
 
 - T1 の 4 本のピンは、手巻きの線の端 (エナメルの被覆を削って、ブレッドボードに挿せる線にした端) そのもの。1 次の A1・A2 を 5・8 列、2 次の B1・B2 を 13・16 列に挿す (6-1 と同じ)
 - 駆動は AD3 の Wavegen W1 (5 kHz・振幅 2 V の正弦波)。W1 (黄) は 1 次の A1 の列 (5 列)、AD3 の GND (黒) は 1 次の A2 の列 (8 列) につなぐ。AD3 の Wavegen は 30 mA まで出せ、出力は約 0 Ω。
@@ -104,6 +112,10 @@ W1 は 5 kHz・振幅 2 V の正弦波 (オフセット 0 V)。Scope は CH1 を
 | Time | 50 µs/div (マイクロ秒、5 kHz が 2.5 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/03-diy-transformer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 次 (CH1) 2 V と 2 次 (CH2) 6 V — 理想の巻数比 3 倍
@@ -115,7 +127,7 @@ cursors: [50us, 150us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/03-diy-transformer.svg)
+</details>
 
 図3 は結合係数 k = 1 の**理想**の波形で、CH1 が 4 Vpp (4 目盛)、CH2 が 12 Vpp (6 目盛)。同じ向きに動き、2 次の高さが 1 次の 3 倍になる。
 カーソルを山 (X1、50 µs) と谷 (X2、150 µs) に置くと、1 次が ±2 V、2 次が ±6 V と読める。自作では 2 次が 5.0〜5.8 V ほどに小さく出る (下の「見るべき値」の目安)。

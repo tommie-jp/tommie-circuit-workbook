@@ -28,6 +28,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/11-magnetic-circuit.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 すき間のホール IC (左) と鉄心のコイルの電流 (右)
@@ -69,7 +73,7 @@ notes:
   - text 20.5,6 left small: 100 回 (鉄心に巻く)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/11-magnetic-circuit.svg)
+</details>
 
 - AD3 の Supplies の V+ (5 V) が A1324 の電源。C1 (0.1 µF) は電源のピンのすぐそばに置く
 - AD3 の Scope の CH1 (1+) が A1324 の出力、1− は GND。B = 0 で 2.5 V
@@ -142,6 +146,10 @@ V+ は安定化電源の 5 V (電流制限 30 mA)、CH1 は GND 基準で 2.5 V 
 
 B をすき間の合計 2g に対して描くと、反比例の曲線に乗る (図2。線は B = µ0 NI / (2g + l / µr))。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/graph/11-magnetic-circuit.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 すき間を広げると磁束密度は反比例して下がる
@@ -155,7 +163,7 @@ notes:
   - mark 12
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/graph/11-magnetic-circuit.svg)
+</details>
 
 分かること:
 
@@ -176,6 +184,8 @@ notes:
 `sim/11-magnetic-circuit.cir` で磁気回路を電気回路に置き換えた (起磁力 23.87 A を電圧源、磁気抵抗を抵抗、磁束を電流)。
 鉄心の µr = 1000 と寸法は仮定。縁効果は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | g = 2 mm の B | 7.37 mT | 7.374 mT | 合う |
@@ -183,6 +193,8 @@ notes:
 | g = 6 mm の B | 2.49 mT | 2.486 mT | 合う |
 | g = 2 mm で鉄心に掛かる起磁力の割合 | 1.7 % (すき間が 98.3 %) | 1.66 % | 合う |
 | ΔV (50 mV/mT) | +369・+186・+124 mV | 7.374・3.718・2.486 mT × 50 mV/mT = 369・186・124 mV (算術) | 合う |
+
+</details>
 
 ## 出典
 

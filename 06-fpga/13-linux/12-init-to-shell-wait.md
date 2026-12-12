@@ -41,6 +41,10 @@ mmRISC-2 に付いてくるカーネルの設定 (`LitexSystem/software/boot/lin
 高分解能タイマーが無いカーネルでは、「5 µs 寝る」と頼んでも、起こしてもらえるのは次の刻みである。
 寝る長さは頼んだ長さではなく、次の刻みまでの残り (0〜10 ms) になる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/12-init-to-shell-wait.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -68,7 +72,7 @@ TMR --> SCH : 刻みで起こす
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/12-init-to-shell-wait.svg)
+</details>
 
 - SD カードの割り込みは PLIC を通る外部割り込み (トラップの原因 9)。刻みは CPU の中のタイマー (Sstc の `stimecmp`) で、原因 5。Logic Analyzer の ring では、この 2 つをトラップの原因で見分けられる (13-9)
 - モデルのクロックは 50 MHz。10 ms は 50 万クロックで、PC の模擬では約 1.3 秒かかる
@@ -182,6 +186,10 @@ SD カードが 1 組 (読みと、その後のコマンド) を済ませてか�
 | すぐ次の組が始まる | 34 | 0.897 ms |
 | (最後の組) | 1 | — |
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/12-init-to-shell-wait.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 SD カードの読み 5 回と、次の刻みまでの待ち (dd の行を打ってからの時刻)
@@ -198,7 +206,7 @@ cursors: [45.59ms, 53.4327ms]
 trigger: IRQ_TIMER rising at 53.4327ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/12-init-to-shell-wait.svg)
+</details>
 
 - `SD_RD` は読みのコマンドを出してからデータ済みまで。`SD_STOP` はデータの無いコマンド、`IRQ_SD` は S モードの外部割り込み、`IRQ_TIMER` はタイマー割り込み (刻み)。
   下の 3 本は本当は数 µs の出来事で、見えるように 0.15 ms の幅で描いてある

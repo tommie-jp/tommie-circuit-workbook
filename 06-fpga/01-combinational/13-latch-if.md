@@ -34,6 +34,10 @@ device: SIM
 図 1 は 1 ビットぶん。上がラッチになる書き方 (`latch_bad`)、下が `else` で 0 を入れた書き方 (`latch_fix`) の合成の結果だ。
 `latch_fix` は `q = en ? d : 0` と同じで、AND が 1 つになる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/13-latch-if.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 else の無い if はラッチ (上)、else で 0 を入れると AND (下)
@@ -61,7 +65,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/13-latch-if.svg)
+</details>
 
 - U1 は `en` が 1 の間 `d` を通し、0 の間は覚えた値を出し続ける。`d` が変わっても、`en` が 0 なら `q_bad` は変わらない
 - A1 は `en` が 0 なら `d` によらず 0 を出す。覚える物が無いので、出力は今の入力だけで決まる
@@ -181,6 +185,10 @@ lint は `latch_bad` と `latch_two` で `LATCH` を 1 件ずつ出し、終了�
 組まない題なので、計器は使わない。実行結果をロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、1 段を 1 ms とした。カーソル X1・X2 は 2.5 ms と 3.5 ms に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/13-latch-if.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 en が 0 の間 q_bad は 5 のまま、q_fix は 0 (実行結果から作った図)
@@ -208,7 +216,7 @@ buses:
 cursors: [2.5ms, 3.5ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/13-latch-if.svg)
+</details>
 
 ## 見るべき値 (実行結果)
 

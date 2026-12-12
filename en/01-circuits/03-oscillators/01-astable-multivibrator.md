@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: d6e436753a3e3c3dfe5824f91fca5da88e91e6fa
+ja: d4407f27b01466de0d56f8ab30f420dfd56a69e8
 ---
 
 # 3-1 Astable Multivibrator, LEDs Blinking Alternately
@@ -19,6 +19,10 @@ so it is called "astable". Two LEDs blink alternately. This is the opening exerc
 the transistor switch (2-1) with the charging and discharging of a capacitor (1-3) gives an oscillator circuit.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/01-astable-multivibrator.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -55,7 +59,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/01-astable-multivibrator.svg)
+</details>
 
 - Fig. 1 is drawn left-right symmetric: Q1 on the left and Q2 on the right. The top line is +5 V, and above each collector
   a load resistor and an LED are lined up. **R1 and D1 are the load of Q1, and R2 and D2 are the load of Q2.** Each lights only while its transistor is on
@@ -70,6 +74,10 @@ style:
   when it reaches about 0.7 V, Q2 turns on. Now C2 pushes down the base of Q1. This repeats
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/01-astable-multivibrator.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -118,7 +126,7 @@ wires:
   - SC.2- -- -b11 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/01-astable-multivibrator.svg)
+</details>
 
 Fig. 2 has the same layout as the schematic: the Q1 group (R1, D1, C1, R4) on the left and the Q2 group (R3, C2, D2, R2) on the right,
 as a mirror image. The upper half of the breadboard (rows a to e) corresponds to the upper half of the schematic (resistors, LEDs, capacitors), and the lower half (rows f to j)
@@ -157,6 +165,10 @@ Connect the collector of Q1 to CH1 and the collector of Q2 to CH2, and view the 
 | Time | 250 ms/div (about 2 periods fit in 2.5 s) |
 | Trigger | CH1, rising edge, 1.8 V |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/01-astable-multivibrator.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Collector of Q1 (CH1) and Q2 (CH2), opposite phase
@@ -168,7 +180,7 @@ cursors: [-250ms, 770ms]
 measure: [vmax, vmin, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/01-astable-multivibrator.svg)
+</details>
 
 Fig. 3 is an expected waveform drawn with SPICE values (period about 1.02 s, collector on the off side about 3.5 V, on the on side about 0.1 V), not a measurement.
 While CH1 is high (Q1 off), CH2 is low (Q2 on), and they swap every half period (about 0.5 s). The cursor spacing of 1.02 s is one period (both placed on the low side).
@@ -224,6 +236,8 @@ Making `R3` and `R4` larger (smaller) makes the blinking slower (faster). With `
 `sim/01-astable-multivibrator.cir` runs a transient analysis of Fig. 1 and reads the period, on-time, collector voltages and LED current.
 Q1 and Q2 are the same 2SC1815 model as `09-rf/sim/agc.cir` (IS, VAF, IKF, RB and so on; BF is swept from 120 to 400), and the LED is an assumed red model that gives 2 V (near 8 mA). **These are not measured values**.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | On-time (per side, hFE 250) | about 0.56 s (formula), 0.69 s (0.693RC) | 0.51 s | Match (the formula's 0.56 s is 10 % high; the difference is in the estimate of −2.7 V for how far the base is pulled down) |
@@ -232,6 +246,8 @@ Q1 and Q2 are the same 2SC1815 model as `09-rf/sim/agc.cir` (IS, VAF, IKF, RB an
 | Collector voltage on the off side | about 3.5 V | 3.47 V | Match |
 | Collector voltage on the on side | about 0.2 V | 0.09 V | The text's estimate of the saturation voltage is 0.1 V higher (the model's RC is small; the LED current follows the formula) |
 | LED current while lit | about 8.5 mA | 8.7 mA | Match (the model's LED V<sub>F</sub> is a little below 2.0 V) |
+
+</details>
 
 ## Sources
 

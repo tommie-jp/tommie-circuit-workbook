@@ -21,6 +21,10 @@ device: SIM
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/05-clock-enable.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -45,7 +49,7 @@ CNT --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/05-clock-enable.svg)
+</details>
 
 ## Verilog
 
@@ -125,6 +129,10 @@ clocks=40 tick_count=10 q=10
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/05-clock-enable.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 TICK が 1 の次の立ち上がりでだけ Q が増える
@@ -142,7 +150,7 @@ buses:
 cursors: [100us, 300us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/05-clock-enable.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

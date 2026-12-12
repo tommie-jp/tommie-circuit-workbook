@@ -35,6 +35,10 @@ device: SIM
 
 図 1 は、テストベンチが VCD を作り、ビューアで開くまでの流れだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/06-waveform-viewer.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -57,7 +61,7 @@ VCD --> VIEW : 開く
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/06-waveform-viewer.svg)
+</details>
 
 ## Verilog
 
@@ -171,6 +175,10 @@ GTKWave を毎回手で操作する代わりに、信号の並びを `.gtkw` (GT
 実機で測った波形ではなく、計算の図だ。図 2 の GTKWave の画面と同じ並びになる。
 カーソル X1 は最初に `q` が 1 になったビット (250〜275 ns) の真ん中、X2 は `q` が 10 になったビット (1150〜1175 ns) の真ん中に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/06-waveform-viewer.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 VCD から読み出した counter4 (25 ns ごとの値の計算の図)
@@ -188,7 +196,7 @@ buses:
 cursors: [262.5ns,1162.5ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/06-waveform-viewer.svg)
+</details>
 
 ## 見るべき値
 

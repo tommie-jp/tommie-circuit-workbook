@@ -16,6 +16,10 @@ NanoVNA の値の再現性は、**コネクタの締め方**で大きく変わ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/02-sma-care.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 にケーブルをつなぐ
@@ -35,7 +39,7 @@ notes:
   - text 8,2 blue center: ケーブルの SMA (オス)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/02-sma-care.svg)
+</details>
 
 - SMA は**ねじ込み式**。まずオスとメスを軽く合わせ、ガタが無いことを確かめて
   から**手でねじを回す** (工具は使わない)
@@ -64,6 +68,10 @@ notes:
 **理想の 0 dB・反射なし**に近い値になる。締め方の良し悪しはこの理想値からの
 ずれで見る。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/02-sma-care.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -80,7 +88,7 @@ notes:
   - text 20M -40dB: 理想は平ら (S21 は 0 dB、S11 は −∞ で枠の下)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/02-sma-care.svg)
+</details>
 
 - 理想値は S21 = 0 dB、S11 は検出限界以下 (実用上 0)。**きちんと締めた
   実測はこの理想値にかなり近づく**

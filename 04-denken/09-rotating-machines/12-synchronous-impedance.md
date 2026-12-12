@@ -32,6 +32,10 @@ E と周波数が一定のまま、負荷だけを R・L・C・短絡と替え�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/12-synchronous-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 同期発電機の 1 相分 (起電力 E と同期リアクタンス Xs)
@@ -55,7 +59,7 @@ notes:
   - text 12.5,8 small: RL を R・L・C・短絡に替える
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/12-synchronous-impedance.svg)
+</details>
 
 - E は AD3 の W1 (正弦波、10 kHz、振幅 2 V)。CH1 は W1 の出口で E そのものを読む
 - L1 (10 mH) が同期リアクタンス Xs。巻線の抵抗 (20 Ω ほど) が電機子抵抗 Ra の役をする
@@ -74,6 +78,10 @@ notes:
 | — | 計器 | Analog Discovery 3 の Wavegen (W1) と Scope (2 ch)。テスター (L1・L2 の巻線の抵抗) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/12-synchronous-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ wires:
   - AD.2- -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/12-synchronous-impedance.svg)
+</details>
 
 - L1 (5〜10 列) の左が E、右が端子 V。RL (10〜14 列) の先は 14 列から上の青レールへ
 - W1 は a5、CH1 (1+) は 5 列から d 行の黄の線で 3 列へ出して a3。CH2 (2+) は a10。1−・2−・GND は上の青レール
@@ -112,6 +120,10 @@ wires:
 | Scope | CH1 = E、CH2 = V。どちらも 1 V/div (Rsc のときの CH2 は 10 mV/div)、Time base 20 µs/div |
 | Measure | CH1・CH2 の Maximum (振幅)、CH1 に対する CH2 の Phase |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/12-synchronous-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R 1 kΩ — V (CH2) は E (CH1) より小さく、31.6° 遅れる
@@ -122,7 +134,7 @@ ch2: {wave: sine 10kHz 1.669V phase -31.6deg, range: 1V/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/12-synchronous-impedance.svg)
+</details>
 
 図は RL = 1 kΩ の画面。I は V と同じ向き (抵抗負荷) なので、V が E から 31.6° 遅れるのは、電流が Xs で遅らされたため。
 
@@ -151,6 +163,10 @@ Zs の 2 通りの出し方:
 
 - 短絡試験: Zs = E / Is = 2 V ÷ 3.18 mA = 629 Ω (Rsc の 10 Ω を含む。|20 + 10 + j628| = 629 Ω)
 - 抵抗負荷: Xs = √(E² − (V + I Ra)²) ÷ I = √(4 − 1.703²) ÷ 1.67 mA = 628 Ω
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/graph/12-synchronous-impedance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -203,7 +219,7 @@ notes:
   - mark 4.62
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/graph/12-synchronous-impedance.svg)
+</details>
 
 - 図4 は Ra を無視した理想の外部特性で、印は L2 の負荷 (1.27 mA、1.20 V) と C1 の負荷 (4.62 mA、4.90 V)。R の負荷の 1.67 V は、Ra の分だけ線 (1.70 V) より少し低い
 - **遅れ力率の負荷 (モータや変圧器) が多いと発電機の電圧は下がり、進み力率 (長い送電線の充電電流、進相コンデンサ) では上がる。**
@@ -215,6 +231,8 @@ notes:
 `sim/12-synchronous-impedance.cir` で、10 kHz の 1 点の AC 解析をした。L1 は 10 mH・巻線の抵抗 20 Ω、L2 は 15 mH・30 Ω (どちらも仮定)。
 負荷を 5 通りに替えて別々に回した。位相は `.meas` の符号を当てにせず、手で式から出した (−31.6°)。
 
+<details><summary>結果の表</summary>
+
 | 負荷 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 開放 | V | 2.00 V | 2.000 V | 合う |
@@ -223,6 +241,8 @@ notes:
 | C1 15 nF | V / I | 4.90 V / 4.62 mA | 4.899 V / 4.617 mA | 合う |
 | Rsc 10 Ω | V / I | 31.8 mV / 3.18 mA | 31.79 mV / 3.179 mA | 合う |
 | R 1 kΩ | V の位相 (E に対して) | −31.6° | 算術: −atan(628 / 1020) = −31.6° | 合う |
+
+</details>
 
 図4 の線は Ra を無視した式 (力率 1 は √(E² − (Xs I)²)、遅れ・進みは E ∓ Xs I) で、LTspice の L2・C1 の点はこの線の上に乗る (1.20 V・4.90 V)。
 

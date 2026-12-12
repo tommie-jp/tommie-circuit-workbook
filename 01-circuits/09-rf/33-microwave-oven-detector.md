@@ -30,6 +30,10 @@ board: [CB, PF]
 
 電子レンジから LED までの信号の流れ。枠が 2 枚の基板で、下の数字はその所の信号の周波数と大きさの目安。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/plantuml/33-microwave-oven-detector.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -67,7 +71,7 @@ BAT --> AMP : 電源 3 V
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/plantuml/33-microwave-oven-detector.svg)
+</details>
 
 - 2.45 GHz が通るのはアンテナと検波までで、その先は 50 / 60 Hz と直流だけ。基板を 2 枚に分ける境目もここ
 - 点線は基板の外から来るもの: 電子レンジの電波 (空間を伝わる) と、電子レンジの代わりに入れる試験の信号 (AD3)
@@ -77,6 +81,10 @@ BAT --> AMP : 電源 3 V
 電子レンジ・検波器・電池・AD3 の置き方と、低周波部の配線を 1 枚にした図。低周波部 (340 Hz 以下) はブレッドボードに組める。
 検波器 (2.45 GHz) はブレッドボードに挿せないので、図4 の小片に組んで、IN・RTN の 2 本をより合わせてブレッドボードへ渡す
 (理由は「実体配線図」)。半田付けで仕上げるなら図5 のユニバーサル基板にする。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/33-microwave-oven-detector.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -159,7 +167,7 @@ wires:
   - a37 -- +t37 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/33-microwave-oven-detector.svg)
+</details>
 
 - 上の 2 本のレールが電池の +3 V (赤) と GND (青)。下の青いレールは 1 列目の黒い線で上の GND とつなぐ (下の赤いレールは使わない)
 - U1 (MCP6002) は 30〜33 列。下の f 行が PIN 1〜4 (増幅)、上の e 行が PIN 8〜5 (判定)。下が増幅、上が判定・LED・VREF の分圧
@@ -169,6 +177,10 @@ wires:
 - 机の上の試験では AD3 の W1・CH1・CH2 をつなぎ、電子レンジで試すときは AD3 の線を全部外す (USB からハムが回り込む)
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/33-microwave-oven-detector-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -222,7 +234,7 @@ notes:
   - text 10.2,3.5 blue: "IN"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/33-microwave-oven-detector-1.svg)
+</details>
 
 - **アンテナ**: 腕 A・腕 B はスズメッキ線 28mm ずつのダイポール。2.45 GHz の波長 λ (ラムダ) は 122mm で、全長 58mm は半波長より少し短い
   (線の端の容量のぶん、0.95 倍ほどに縮めるのが普通)
@@ -236,6 +248,10 @@ notes:
   50 Hz の利得は LTspice で 835 倍
 - **試験の入口**: 帰りの線 RTN は Rt2 (100 Ω) で GND へ落とす。TEST に入れた電圧は Rt1・Rt2 で 1/1001 になり、検波器と直列に入る。
   W1 を外せば Rt2 は 100 Ω の線と同じ
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/33-microwave-oven-detector-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -278,7 +294,7 @@ notes:
   - text 7.4,7.4 blue: "10 kΩ"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/33-microwave-oven-detector-2.svg)
+</details>
 
 - **ピークホールド**: D2 と C5 (1 µF) で増幅の出力の山を覚える。放電は R7 と Rs + Rh の並列 0.83 MΩ で、時定数 τ (タウ) は **0.83 秒**
 - **判定**: U1B はコンパレータ。HOLD が VR1 の電圧を超えると PIN 7 が H になり LED が点く。信号が無いときの HOLD は
@@ -295,6 +311,10 @@ notes:
 ダイポールの隙間を短絡し、数 mm のリードもアンテナの長さ (28mm) に対して無視できない。低周波部は 340 Hz 以下なのでユニバーサル基板で足りる。
 
 ### 検波器の小片 (銅張り基板)
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/33-microwave-oven-detector.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -338,7 +358,7 @@ wires:
   - NEXT.RTN -- 18.4,17 black
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/33-microwave-oven-detector.svg)
+</details>
 
 - 片面の銅張り基板を 30×22mm に切り、カッターで溝を切って島を 5 つ残す。**裏に銅のある両面基板は使わない** (裏の銅がアンテナを殺す)
 - D1 (1SS154、SC-59) は印字 `BA` を上にして、**ピンが 2 本の側を左**に置く。左上のピン 1 は NC (島 NC。どこにもつながない)、左下のピン 2 がアノード (島 B)、
@@ -350,6 +370,10 @@ wires:
 ### 低周波部 (ユニバーサル基板)
 
 **範囲の確認**: 電圧 3 V、電流は LED の 3.4 mA、信号は 340 Hz 以下。5×7cm (18×24 穴、1.6mm の FR-4) 1 枚に収まる。図は部品面から見た図。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/perfboard/33-microwave-oven-detector.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -489,7 +513,7 @@ wires:
   - m10 -- m14 brown
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/perfboard/33-microwave-oven-detector.svg)
+</details>
 
 - 上の a 行の黒い筋が GND。+3 V の赤い筋は b 行を 7 列まで進み、d 行へ下りて 10 列で U1 の PIN 8 (k10) へ下る。GND は右端の 18 列を下り、w 行で U1 の PIN 4 (n7) へ回る
 - C7 (0.1 µF) は 8 列に立て、上のリードを GND の筋 (a8)、下のリードを +3 V の筋 (d8) に付ける
@@ -517,6 +541,10 @@ wires:
 
 ## 計器の画面
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/33-microwave-oven-detector.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図6 試験の方形波 W1 (CH1) と増幅の出力 (CH2)
@@ -527,7 +555,7 @@ ch2: {wave: ch1 | gain 0.944 | hp 5.5ms | rc 0.6ms | offset 1.38V, range: 500mV/
 measure: [vmax, vmin, vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/33-microwave-oven-detector.svg)
+</details>
 
 CH2 は 1.38 V (VREF) を中心に、方形波の跳びのたびに約 ±0.6 V 振れて、数 ms で戻る。平らな部分が傾くのは低域 (約 30 Hz) を切っているため、
 角が丸いのは 339 Hz の高域のため。図は 1 次の高域 (τ = 5.5 ms) と低域 (τ = 0.6 ms) で LTspice の波形に合わせた近似。
@@ -560,6 +588,8 @@ LTspice の値 (実機では測っていない)。
 2.45 GHz の検波そのものは対象外で、TEST から 50 Hz の方形波を入れた。1SS154 はデータシートの I<sub>F</sub>–V<sub>F</sub> の曲線から作った仮定
 (I<sub>S</sub> = 2 nA・n = 1・R<sub>S</sub> = 10 Ω)、MCP6002 は GBW 1 MHz の 1 次のモデルで、どちらも実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の計算値 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | D1 のバイアス電流 | 2.4 µA | 2.44 µA (D1 の電圧 0.184 V) | 合う |
@@ -570,6 +600,8 @@ LTspice の値 (実機では測っていない)。
 | 増幅の出力、W1 = ±0.5 V | — | 最大 1.979 V・最小 0.777 V | 図6 は 1.99 V・0.772 V (近似) |
 | LED が点く境目 | — | W1 = ±0.1 V で消灯・±0.2 V で点灯 (VR1 = 1.2 V) | 表に書いた |
 | LED の電流 | 3.4 mA | 3.45 mA (LED のモデルは仮定) | 合う |
+
+</details>
 
 計算だけの値: ヒステリシス 62 mV、HOLD の時定数 0.83 秒、λ = 122mm。電波の強さから検波の電圧までと、点く距離は対象外。
 

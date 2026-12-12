@@ -19,6 +19,10 @@ W1 で 10 kHz・0〜3.3 V・デューティ 25% の PWM を作り (マイコン�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/15-pwm-lowpass.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 の PWM を 2 段の RC (各 159 Hz) で均す
@@ -41,13 +45,17 @@ wires:
   - 9,1 -- 11,1 -- 11,2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/15-pwm-lowpass.svg)
+</details>
 
 - 1 段めは R1 1 kΩ・C1 (Ω はオーム) 1 µF (µ はマイクロ)、2 段めは R2 10 kΩ・C2 100 nF。どちらも折れ点は 1 / (2π (π はパイ) × 1 ms) = 159 Hz
 - 2 段めを 10 倍の抵抗にして、1 段めへの負荷を軽くした。2 段まとめた −3 dB は 94 Hz (LTspice)
 - CH2 の入力抵抗 1 MΩ は R1 + R2 = 11 kΩ と分圧になり、直流を 1.1% 下げる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/15-pwm-lowpass.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -74,7 +82,7 @@ wires:
   - AD.2- -- -t16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/15-pwm-lowpass.svg)
+</details>
 
 R1 (3〜8 列)・C1 (8 列から上の − レール) が 1 段め、R2 (8〜14 列) が 2 段め。C2 は 14 列を白の線で下半分へ渡し、下の − レールへ挿した。
 W1 (黄) と CH1 (1+、橙) は 3 列、CH2 (2+、青) は 14 列。部品は向きの無いフィルムかセラミック。
@@ -87,6 +95,10 @@ W1 (黄) と CH1 (1+、橙) は 3 列、CH2 (2+、青) は 14 列。部品は向
 | Scope | CH1・CH2: DC、1 V/div。Time 50 µs/div。Trigger: CH1 の立ち上がり 1.65 V |
 | Spectrum | Source: Channel 1、次に Channel 2。Start 0 Hz、Stop 50 kHz、FFT 点数 8192、Window: Flat-top。単位: dBm |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/15-pwm-lowpass.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH1 は 0〜3.3 V・デューティ 25% の PWM、CH2 はその平均 0.816 V
@@ -97,9 +109,13 @@ ch2: {wave: "= 0.8157V - 0.376mV * cos(2 * pi * 10kHz * t)", range: 1V/div, posi
 measure: [freq, duty, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/15-pwm-lowpass.svg)
+</details>
 
 CH2 のリプル (Vpp 0.78 mV) は 1 V/div では線の太さに隠れる。時間で読めないほど小さい残りを、Spectrum の dB で読む。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/15-pwm-lowpass-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -115,7 +131,11 @@ signal: pulse 10kHz 3.3Vpp offset 1.65V duty 25%
 markers: [0, 10kHz, 20kHz, 30kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/15-pwm-lowpass-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/15-pwm-lowpass-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -135,7 +155,7 @@ signal:
 markers: [0, 10kHz, 20kHz, 30kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/15-pwm-lowpass-2.svg)
+</details>
 
 図4 と図5 は同じ尺度 (REF 20 dBm・15 dB/div) で並べた。図5 の線の高さは下の表の計算値 (LTspice の利得から)。
 実機ではこの下に AD3 の雑音のフロアがあり、30 kHz (−87 dBm) は埋もれることがある。
@@ -177,6 +197,8 @@ markers: [0, 10kHz, 20kHz, 30kHz]
 `sim/15-pwm-lowpass.cir` (過渡解析、40〜60 ms) と `sim/15-pwm-lowpass-ac.cir` (.ac) で図1 を解いた。PWM は PULSE の電源 (0〜3.3 V、周期 100 µs、High 25 µs)、
 CH2 の入力は 1 MΩ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の直流 | 0.816 V | 0.8157 V | 合う |
@@ -185,6 +207,8 @@ CH2 の入力は 1 MΩ。
 | 利得 20 kHz | 6.33 × 10⁻⁵ | 6.333 × 10⁻⁵ | 合う |
 | 利得 30 kHz | 2.82 × 10⁻⁵ | 2.815 × 10⁻⁵ | 合う |
 | −3 dB | 94 Hz | 94.4 Hz | 合う |
+
+</details>
 
 手計算: 2 段の RC の伝達は 1 / (1 + jω (ω はオメガ、R1C1 + R2C2 + R1C2) − ω²R1C1R2C2)。10 kHz では ω²R1C1R2C2 = 3948、
 jω × 2.1 ms = 132 なので |分母| = 3949、利得は 2.53 × 10⁻⁴。

@@ -37,6 +37,10 @@ VNA の出力を下げられる機種なら、下げて測る。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/13-diode-detector-s11.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ショットキーダイオードの検波器 (入力に 51 Ω の終端)
@@ -57,7 +61,7 @@ wires:
   - J1.2 -- 2,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/13-diode-detector-s11.svg)
+</details>
 
 - R1 (51 Ω) が入力の終端。**これを外すと検波器は 50 Ω の系から見てほぼ開放**になる (下の図4)
 - D1 のアノードが入力、カソードが出力。正の半周期で C1 が充電され、OUT に正の直流が出る
@@ -65,6 +69,10 @@ wires:
 - OUT の直流はテスターで読む (この題では S11 だけを見る)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/13-diode-detector-s11.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -103,7 +111,7 @@ notes:
   - text n4 red large bold center: GND
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/13-diode-detector-s11.svg)
+</details>
 
 - **R1 は SMA の中心ピンのすぐ隣 (c 列) に、リードを短く**。ここから SMA までの線が長いと、その線が 51 Ω の手前の線路になり、上の周波数で S11 が崩れる
 - D1 のカソード (帯のある側) は h10。ダイオードのリードも短く切る (リード 1 cm でおよそ 6〜8 nH の目安)
@@ -132,6 +140,10 @@ notes:
 | 表示 | S11 の Log Mag と Smith |
 | 順番 | R1 を付けて測り (図3)、R1 を外して測る (図4) |
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/13-diode-detector-s11-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -150,7 +162,11 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/13-diode-detector-s11-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/13-diode-detector-s11-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -169,7 +185,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/13-diode-detector-s11-2.svg)
+</details>
 
 - 図3 の Smith の点は中心のすぐ近くから、周波数とともに下 (容量性) へ動く。図4 は右端 (開放) から外周に沿って下へ回る
 - 図4 の S11 が 0 dB に届かず 300 MHz で −0.3 dB なのは、ダイオードの直列抵抗 (25 Ω の仮定) で電力が少し吸われるため
@@ -193,12 +209,16 @@ markers:
 `sim/13-diode-detector-s11.cir` で図1 を `.ac` にかけた (信号源 2 V・50 Ω で入射波を 1 にし、S11 = V(in) − 1)。R1 は 51 Ω と、
 外したのと同じ 1 GΩ の 2 通り。1N5711 のモデル (I<sub>S</sub> 0.2 nA・直列抵抗 25 Ω・C<sub>JO</sub> 2 pF) とリードの 6 nH は仮定。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 図の読み値 (check) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | S11、R1 あり、1 MHz | −40.08 dB (図3) | −40.08 dB | 合う |
 | S11、R1 あり、100 MHz | −29.63 dB (図3) | −29.64 dB | 合う |
 | S11、R1 あり、300 MHz | −20.26 dB、48.2 − j9.4 Ω (図3) | −20.28 dB、48.3 − j9.4 Ω | 合う |
 | S11、R1 なし、300 MHz | −0.32 dB、25.0 − j253.9 Ω (図4) | −0.32 dB、25.0 − j254 Ω | 合う |
+
+</details>
 
 ## 出典
 

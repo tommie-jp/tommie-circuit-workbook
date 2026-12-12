@@ -287,6 +287,10 @@ yosys で合成した FF と LUT の数は 6-20 に分けた。
 
 6-4 と同じ入力 (24 クロックぶん) で、3 つの符号の状態レジスタを並べた。1 クロックを 1 ms と置いた仮の目盛。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/05-state-encoding.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 同じ入力でも、状態レジスタのビットは 2 進・ワンホット・グレイで違う動きをする
@@ -312,7 +316,7 @@ cursors: [4.5ms, 5.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/05-state-encoding.svg)
+</details>
 
 - X1 (4.5 ms) は S3、X2 (5.5 ms) は S4。2 進は `011` から `100` で 3 ビットが切り替わる。グレイは `010` から `110` で 1 ビット、ワンホットは `H3` が下がり `H4` が立つ 2 ビット
 - 24 クロックのうち状態が変わったのは 20 回。この窓で切り替わったビットの数は、2 進 32、ワンホット 40、グレイ 25

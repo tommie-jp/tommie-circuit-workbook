@@ -33,6 +33,10 @@ XOR に戻す段 (タップ) をうまく選ぶと、W ビットの LFSR は 0 �
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/13-lfsr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 4 ビットの LFSR (x4 + x3 + 1)。Q3 と Q2 の XOR を D0 に戻す
@@ -89,7 +93,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/13-lfsr.svg)
+</details>
 
 図1 はリセットを省いて描いた。Verilog では `rst` が 1 のとき種 (`SEED`) を入れる。
 
@@ -191,6 +195,10 @@ period x^8+x^4+1 = 12
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/13-lfsr.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 4 ビットの LFSR。15 クロックで 1 から 1 に戻る
@@ -207,7 +215,7 @@ buses:
 cursors: [10us, 160us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/13-lfsr.svg)
+</details>
 
 Q0 が 5 µs (マイクロ秒) で 1 になるのは、リセット中の最初の立ち上がりで種の 1 が入るためである。
 

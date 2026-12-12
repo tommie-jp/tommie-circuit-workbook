@@ -49,6 +49,10 @@ R1 280 Ω・R2 330 Ω と書いてある。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/12-ceramic-filter-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 10.7 MHz のセラミックフィルタ (前後に 270 Ω)
@@ -71,7 +75,11 @@ wires:
   - J2.2 -- 13,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/12-ceramic-filter-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/12-ceramic-filter-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -95,7 +103,7 @@ wires:
   - J2.2 -- 13,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/12-ceramic-filter-2.svg)
+</details>
 
 - ピンの並びは ① 入力・② GND・③ 出力。別の品に替えるときは**データシートの図で
   確かめてから**挿す
@@ -106,6 +114,10 @@ wires:
 
 部品面から見た図。2 枚は抵抗とフィルタが違うだけで同じ並び。
 **U1 は 3 ピンの部品の姿 (TO-92 の形) で代わりに描いた**。実物は平たい箱。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/12-ceramic-filter-1.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -134,7 +146,11 @@ wires:
   - o9 -- o7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/12-ceramic-filter-1.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/12-ceramic-filter-2.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -163,7 +179,7 @@ wires:
   - o9 -- o7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/12-ceramic-filter-2.svg)
+</details>
 
 - U1 の真ん中のピン (GND) は、真下 (l 行) の GND の筋へ最短で落とす
 
@@ -179,6 +195,10 @@ wires:
 図のモデルは、規格の帯域幅に合わせて作った 4 段の LC バンドパスの**等価回路**
 (形の目安。実物の中身ではない)。損失は規格の中央の 4 dB になるよう直列共振に抵抗を
 入れた。10.7 MHz 用の**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/12-ceramic-filter-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -207,9 +227,13 @@ notes:
   - band 10.56M 10.8425M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/12-ceramic-filter-1.svg)
+</details>
 
 455 kHz 用。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/12-ceramic-filter-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -238,7 +262,7 @@ notes:
   - band 446.9k 463.3k
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/12-ceramic-filter-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -275,6 +299,8 @@ notes:
 `sim/12-ceramic-filter.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図5 | 10.56 MHz | S21 | −23.12 dB | −23.14 dB | 合う |
@@ -285,6 +311,8 @@ notes:
 | 図6 | 455 kHz | S21 | −33.83 dB | −33.86 dB | 合う |
 | 図6 | 463.3 kHz | S21 | −39.85 dB | −39.88 dB | 合う |
 | 図6 | 480 kHz | S21 | −69.65 dB | −69.65 dB | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。
 

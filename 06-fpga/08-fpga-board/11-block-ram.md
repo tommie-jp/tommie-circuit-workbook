@@ -45,6 +45,10 @@ ram block $__GOWIN_SP_ {
 
 RAM は番地を入れると 1 語が出る箱で、書くときは `we` を 1 にして `din` を入れる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/11-block-ram.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -68,7 +72,7 @@ M --> Q
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/11-block-ram.svg)
+</details>
 
 ## Verilog
 

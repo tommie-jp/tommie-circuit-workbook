@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/14-neutral-shift.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相電源と不平衡な Y 負荷 (中性線なし)
@@ -71,7 +75,7 @@ notes:
   - text 20.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/14-neutral-shift.svg)
+</details>
 
 - 左は 4-1 の三相電源。3 つの相電圧の和は 0 なので、電源の中性点は GND
 - Ra・Rc (1 kΩ) と Rb (2 kΩ) が不平衡な Y 負荷。N は**どこにもつながない** (4-6 の RN を外した形)
@@ -90,6 +94,10 @@ notes:
 線電流は最大 1.2 mA (Rb = 470 Ω のとき a・c 相) で、Wavegen と TL071 の出力に十分小さい。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/14-neutral-shift.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -138,7 +146,7 @@ notes:
   - text small: 35・42・49 列が a・b・c 相。39・46・53 列を束ねた緑の線が N (GND につながない)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/14-neutral-shift.svg)
+</details>
 
 - 三相電源の部分 (13〜25 列) は 4-6 と同じ。負荷も 4-6 と同じ並びで、RN と N から GND への線が無い
 - 1 回目: 1+ を 35 列 (a 相)、2+ を 39 列 (N)。1− と 2− は GND のレール
@@ -156,6 +164,10 @@ notes:
 | Scope (2 回目) | CH1 = Ra の両端 (差動)、CH2 = Rb の両端 (差動)。どちらも 500 mV/div |
 | Measure | CH1・CH2 の Amplitude、CH1 に対する CH2 の Phase |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/14-neutral-shift-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 (Rb = 2 kΩ) — N (CH2) は 0.200 V、a 相より 60° 進む
@@ -166,7 +178,11 @@ ch2: {wave: sine 1kHz 0.2V phase 60deg, range: 100mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/14-neutral-shift-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/14-neutral-shift-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -178,7 +194,7 @@ ch2: {wave: sine 1kHz 1.2V phase -109.1deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/14-neutral-shift-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -218,6 +234,8 @@ measure: [vmax, phase]
 電源は 4-1 と同じく理想オペアンプの反転加算で 3 相目を作った。位相は `.meas` の符号が当てにならないので、
 符号はミルマンの式の算術 (Python) で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Rb = 2 kΩ の N | 0.200 V、+60° | 0.2000 V、60.0° | 合う |
@@ -227,6 +245,8 @@ measure: [vmax, phase]
 | Rb = 470 Ω の Ra / Rb | 1.161 / 0.727 V | 1.1610 / 0.7268 V | 合う |
 | 図4 の位相差 | −109.1° | 算術 −120° − (−10.9°) | 合う (算術) |
 | 電力 | 1.200 / 0.857 / 1.910 mW | 算術 Σ V² / (2R) | 合う (算術) |
+
+</details>
 
 ## 出典
 

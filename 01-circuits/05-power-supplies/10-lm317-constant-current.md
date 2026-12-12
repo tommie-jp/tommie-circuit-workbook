@@ -25,6 +25,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/10-lm317-constant-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM317 の定電流 (12.5 mA)
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/10-lm317-constant-current.svg)
+</details>
 
 - V1 (10 V) は AD3 の Supplies の V+ (+5 V) と V− (−5 V) の間。5-3 と同じく、回路の基準 (図の GND) を V− に取る。
   5 V だけでは負荷に掛けられる電圧が 5 − 3 − 1.25 = 0.75 V しか残らないので、10 V にした
@@ -63,6 +67,10 @@ style:
 - LM317 は OUT から流れ出る電流が 10 mA (データシートの最大値) を下回ると出力を保てない (最小負荷電流)。12.5 mA はそれより多いので、R1 の電流だけで足りる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/10-lm317-constant-current.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -95,7 +103,7 @@ wires:
   - AD.2- -- -b27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/10-lm317-constant-current.svg)
+</details>
 
 - LM317 (TO-220) は印字面を手前、ピンを下にして左から ADJ・OUT・IN (図の 10・11・12 列)。上のブロックの e 行に挿し、
   3 本とも短い線で下のブロックの f 行へ渡す (TO-220 の胴が上のブロックの a〜d 行を覆うため)
@@ -117,6 +125,10 @@ USB 給電の Supplies の目安 (2 レールで 1 W) の内側。
 3. Scope は DC 結合、時間軸 1 s/div。CH1 は 250 mV/div、CH2 は 1 V/div、どちらも 0 V を下から 2 目盛 (−3 div) に置く
 4. トリガは単発 (Single)、CH2 の立ち上がり 10 mV。待たせてから、RL を 8 秒ほどかけて 1 kΩ まで一定の速さで回す
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/10-lm317-constant-current.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 負荷を 8 秒で 0 Ω から 1 kΩ へ回す — 電流は 460 Ω まで 12.5 mA
@@ -130,7 +142,7 @@ notes:
   - text ch2 3.68s 5.75V: 入出力差が 3 V を割る (460 Ω)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/10-lm317-constant-current.svg)
+</details>
 
 図3 は理想 (計算) の画面で、LM317 を「入出力差 3 V で頭打ち」とした保守側のモデル (下の LTspice と同じ) で描いた。読み方は次のとおり。
 
@@ -175,6 +187,8 @@ LM317 の損失は、RL = 0 Ω のとき最大で (10 V − 1.25 V) × 12.5 mA �
 `sim/10-lm317-constant-current.cir` で、図1 を RL だけ変えて 6 つ並べ、`.op` で電流と電圧を読んだ。LM317 は挙動のモデル (仮定):
 OUT = ADJ + 1.25 V で、OUT は IN − 3 V を超えない (データシートが 1.25 V を保証する入出力差の下限で頭打ち)。ADJ から 50 µA が出る。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流 (RL 0・100・250 Ω) | 12.5 mA | 12.55 mA (ADJ の 50 µA を含む) | 合う |
@@ -184,6 +198,8 @@ OUT = ADJ + 1.25 V で、OUT は IN − 3 V を超えない (データシート�
 | RL 750 Ω | 8.2 mA・6.18 V | 8.24 mA・6.18 V | 合う |
 | RL 1 kΩ | 6.4 mA・6.37 V | 6.37 mA・6.37 V | 合う |
 | LM317 の損失 (RL 0 Ω) | 約 109 mW | 109 mW | 合う |
+
+</details>
 
 モデルは数式どおりに動くだけなので、この表は本文の算術を確かめたもの。実物の頭打ちの形 (入出力差が 2〜3 V の間の丸い角) は確かめていない。
 

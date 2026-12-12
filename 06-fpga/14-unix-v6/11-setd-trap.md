@@ -55,6 +55,10 @@ start:
 `pc` は、トラップの時に CPU が積んだ戻り先で、問題の命令の次を指す。`fuiword(pc-2)` は、ユーザーの空間からその 1 語前、つまり問題の命令を読む。
 それが SETD で、プロセスが不正命令のシグナル SIGINS を捕まえていなければ、`goto out` でシグナルを送る所を飛ばす。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/11-setd-trap.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -79,7 +83,7 @@ SIG --> UN : rtt
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/11-setd-trap.svg)
+</details>
 
 ## 手順
 
@@ -136,6 +140,10 @@ node <教科書>/06-fpga/14-unix-v6/sim/11-setd-trap.mjs soft-fpga
 `ls /usr/sys` を走らせると、0 番地のフェッチで発火する。命令語 170011 がバスに出たクロックを T = 0 として、入口の 25 クロックを図にする。
 図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛である。ring の記録は 1 クロックに 1 サンプルなので、図の変わり目はどれもクロックの境にある (標本化の検査は付けていない)。`SETD` は、図のために T = 0 のクロックに置いた行で、トリガーが発火するのはこの立ち上がりである (画面では `VA` と `Data` の行で読む)。カーソルの名札と重なるので、図にトリガーの印は出していない。`User` は `Mode` がユーザーの間 1 になる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/11-setd-trap.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 SETD のフェッチから 20 クロックでカーネルの最初の命令 — ベクタを 2 語読み、PS と PC を積む
@@ -151,7 +159,7 @@ signals:
 cursors: [0.5us, 20.5us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/11-setd-trap.svg)
+</details>
 
 | T [クロック] | 番地 | モード | 起きたこと |
 | --- | --- | --- | --- |

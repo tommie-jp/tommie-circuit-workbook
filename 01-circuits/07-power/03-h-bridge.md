@@ -19,6 +19,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/03-h-bridge.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 つの切り替えスイッチで H ブリッジを作る
@@ -42,7 +46,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/03-h-bridge.svg)
+</details>
 
 - M1 は 7-2 と同じ RF-300CA-11440 (2 V で停動 0.17 A、巻線の抵抗 約 11.8 Ω (オーム))。軸を止めたときの電流を抑えるため、
   7-2 の R3 と同じ 15 Ω の抵抗 R1 (1 W) を直列に入れる。5 V ÷ (11.8 + 15) ≈ 0.19 A で、
@@ -62,6 +66,10 @@ style:
   実用上問題にならない。トランジスタなどの半導体のスイッチで組むときは、ダイオードが必須になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/03-h-bridge.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +112,7 @@ notes:
   - text: SW1・SW2 とも 1 (左のピン) が +5V、2 (右のピン) が GND、c (真ん中) がモータと R1 の組へ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/03-h-bridge.svg)
+</details>
 
 - SW1・SW2 は、どちらも上のブロックに挿し、上のレールの +5 V と GND を使う。
   1 のピン (5・12 列) を + レールへ、2 のピン (7・14 列) を − レールへつなぐ
@@ -135,6 +143,10 @@ notes:
 テスターより向く。WaveForms の Scope は Single (1 回だけ取り込む)、時間軸 1 s/div、縦軸 2 V/div、トリガは CH1 の立ち下がり 2.5 V にして待ち、
 正転から切り替える。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/03-h-bridge.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 M1 と R1 の組の電圧 — 正転 (+5 V)、ブレーキ (0 V)、逆転 (−5 V)
@@ -145,7 +157,7 @@ cursors: [-2s, 3s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/03-h-bridge.svg)
+</details>
 
 図3 は理想の形で、切り替えの時刻は手で操作する例 (t = 0 でブレーキ、2 s 後に逆転)。実物は切り替えの瞬間に接点が跳ねて、短い乱れが出る。
 カーソルの位置の読み値は、−2 s (正転) で +5.00 V、3 s (逆転) で −5.00 V。下の表の SW1・SW2 の組と対応する (正転は SW1 = 1・SW2 = 2、

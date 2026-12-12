@@ -18,6 +18,10 @@ Wavegen の周波数を書き換え、Scope の振幅を読み、表にして出
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/01-script-sweep.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパスを Script で掃引する
@@ -42,12 +46,16 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/01-script-sweep.svg)
+</details>
 
 R = 1 kΩ (キロオーム)、C = 100 nF で、理論の折れ点 f<sub>c</sub> = 1/(2πRC (π はパイ)) ≒ 1.59 kHz。
 1+ が入力 (W1)、2+ が出力 (R と C の中点)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/breadboard/01-script-sweep.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -71,7 +79,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/breadboard/01-script-sweep.svg)
+</details>
 
 R1 と C1 は 10 列で中点を共有する。1+ は入力 (5 列)、2+ は R1 と C1 の中点 (10 列)、1−・2− と C1 の下端は GND のレールへ。
 
@@ -112,6 +120,10 @@ print("-- done --");
   もう少し長くしないと測定中に波形が安定しない
 - `Scope1.channel[0]` が CH1、`[1]` が CH2 (0 始まり)
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/01-script-sweep.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Script が 3 kHz を出しているときの画面 — CH2 は CH1 の 0.47 倍で約 62° 遅れる
@@ -122,7 +134,7 @@ ch2: {wave: ch1 | rc 100us, range: 500mV/div}
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/01-script-sweep.svg)
+</details>
 
 図3 は表の 3,000 Hz の行 (理論ゲイン −6.58 dB) をオシロで見た画面 (計算値)。
 Script の `measure("Amplitude")` は CH1 を 1.000 V、CH2 を 0.469 V と読み、`Gain[dB]` は 20 log₁₀(0.469 / 1.000) ≈ −6.58 になる。
@@ -148,6 +160,10 @@ Script が出す表の `Gain[dB]` 列がこの理論値に近ければ、配線�
 
 Script が出す 8 行を方眼に打つと、この線の上に乗るはずである。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/01-script-sweep.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 Script の Gain[dB] が乗るはずの理論の線 (計算)
@@ -161,7 +177,7 @@ notes:
   - mark 10k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/01-script-sweep.svg)
+</details>
 
 分かること:
 
@@ -171,6 +187,8 @@ notes:
 ## LTspice での確かめ
 
 `sim/01-script-sweep.cir` で図1 (R1 1 kΩ・C1 100 nF、理想の素子) を Script が測る 8 点で交流解析した。
+
+<details><summary>結果の表</summary>
 
 | f [Hz] | 本文の理論ゲイン [dB] | LTspice | 判定 |
 | --- | --- | --- | --- |
@@ -182,6 +200,8 @@ notes:
 | 30,000 | −25.52 | −25.518 | 合う |
 | 100,000 | −35.96 | −35.965 | 合う |
 | 300,000 | −45.51 | −45.506 | 合う |
+
+</details>
 
 ## 出典
 

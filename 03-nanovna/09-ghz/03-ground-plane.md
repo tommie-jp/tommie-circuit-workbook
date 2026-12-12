@@ -36,6 +36,10 @@ S11 は小さく (−36 dB 前後)、S21 は 0 dB (損失は見ない)。
 perfboard のスルーの**等価回路**。3-6 で見積もった 5 nH を、中心の線 (L1) と
 GND の戻り (L2) に半分ずつ分けて描いた。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/03-ground-plane.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 perfboard のスルーの等価回路
@@ -54,7 +58,7 @@ wires:
   - 7,5 -| J2.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/03-ground-plane.svg)
+</details>
 
 - CH1 の外皮 (J2 の GND) は、L2 を通ってしか CH0 の外皮 (J1 の GND) へ戻れない。
   **戻り道のインダクタンスも、信号の線のインダクタンスと同じく効く** (S21 で見えるのは L1 + L2)
@@ -64,6 +68,10 @@ wires:
 
 perfboard の側は、3-6 の図2 の基板の SMA を寄せて中心導体の間を 3 穴 (7.6 mm) にしたスルーを使うので、ここでは描かない。3-6 の図2 そのもの (幅いっぱいの 23 穴、約 52 nH) は使わない。
 銅張りの側は、5×7 cm の両面基板から 40 mm × 20 mm を切り出して組む。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/copper/03-ground-plane.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -79,7 +87,7 @@ parts:
   J2: sma right 10 CH1
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/copper/03-ground-plane.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -107,6 +115,10 @@ parts:
 
 **perfboard のスルー** (5 nH の等価回路) の見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/03-ground-plane-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -123,9 +135,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/03-ground-plane-1.svg)
+</details>
 
 **銅張りのマイクロストリップ** (50.8 Ω・40 mm) の見えるはずの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/03-ground-plane-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -143,7 +159,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/03-ground-plane-2.svg)
+</details>
 
 - 図3 は、S21 が周波数とともに下がり、S11 が上がって 3 GHz 近くで**ほぼ交わる**
   (通る量と跳ね返る量が同じくらい)。S21 の落ち方は 3 GHz でも 2.8 dB で、10 dB/目盛の
@@ -171,6 +187,8 @@ markers:
 
 `sim/03-ground-plane.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (perfboard、5 nH) | 500 MHz | S21 / S11 | −0.11 dB / −16.2 dB | −0.11 dB / −16.18 dB | 合う |
@@ -181,6 +199,8 @@ markers:
 | 図4 | 3 GHz | 同 | 0.00 dB / −36.1 dB | 0.00 dB / −36.07 dB | 合う |
 | 図4 | 2.06 GHz (半波長) | S11 | 谷 | −91.7 dB (谷) | 合う |
 | 長い銅張り基板 (27 nH を直列) | 590 MHz | S21 | −3 dB | −3.01 dB | 合う |
+
+</details>
 
 L = 5 nH で 2π f L = 100 Ω になる周波数 3.2 GHz も合う (算術)。
 

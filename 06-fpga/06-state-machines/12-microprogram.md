@@ -84,6 +84,10 @@ endmodule
 ほとんどの矢印は「次へ」で、分かれるのは IDLE (`start` を待つ) と TEST (`zero` を見る) の 2 か所だけである。
 そこで、状態の番号をそのまま ROM の番地 (`upc`) にし、1 語 (マイクロ命令) に「出す制御信号」と「次の番地の決め方」を書く。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/12-microprogram.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -111,7 +115,7 @@ GO --> SEL : start
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/12-microprogram.svg)
+</details>
 
 | 番地 | 名前 | `ld` `add` `done` | 分かれ方 | 飛び先 | 意味 |
 | --- | --- | --- | --- | --- | --- |
@@ -204,6 +208,10 @@ PASS
 
 `mul_uctl` と `mul_dp` で 5 × 3 を掛けた (`sim/12-microprogram-wave-tb.v`)。1 クロックを 1 ms と置いた仮の目盛。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/12-microprogram.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 upc は 0 → 1 → 2 → 3 → 2 → … と進み、zero で 4 へ飛ぶ。積は 15
@@ -225,7 +233,7 @@ cursors: [2.5ms, 10.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/12-microprogram.svg)
+</details>
 
 - 1 ms の `START` を受けて、`upc` が 0 から 1 (LOAD) に進む。X1 (2.5 ms) は LOAD で `LD` が 1
 - 3 ms からは 2 (TEST) と 3 (ADD) を 3 回行き来し、`ADD` のたびに積が 5 ずつ増える

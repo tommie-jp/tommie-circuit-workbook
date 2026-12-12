@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/02-load-transient.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ブリッジ整流・平滑と、切り替えできる追加負荷
@@ -59,7 +63,7 @@ wires:
   - AD.2- -| 20,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/02-load-transient.svg)
+</details>
 
 - Radd (470 Ω、**定格 1 W** — Q1 が on の間ほぼ V<sub>DC</sub> (11.3 V) が乗り、
   P ≒ V²/R ≒ 0.27 W になるため、1/4 W 品では足りない) と Q1 (2N7000) が直列で
@@ -72,6 +76,10 @@ wires:
 - 1+ が出力電圧 (Rload の両端)、2+ が Q1 のゲート (スイッチのタイミング確認用)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/02-load-transient.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -122,7 +130,7 @@ wires:
   - AD.2- -- -t27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/02-load-transient.svg)
+</details>
 
 - Q1 (2N7000) は TO-92、**平らな面を見て左から S・G・D** (回路の教科書の
   2-5 と同じ実物の並び) を g24・g25・g26 に挿し、3 本とも溝越しの短い線で
@@ -151,6 +159,10 @@ Q1 off (τ (タウ) = 1 kΩ × 470 µF (マイクロファラド)) と Q1 on (τ
 仮の置き場で、ゲートを見る CH2 とは別)。
 縦は直流の 11 V を差し引いて (Scope の Offset を −11 V にして) 拡大してある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/02-load-transient.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Q1 on (CH3) ではリップルが約 3 倍になり、谷も下がる (モデル)
@@ -161,7 +173,7 @@ ch3: {wave: sine 60Hz 12.73V | abs | offset -1.4V | peak 150.4ms | offset -11V, 
 measure: [vpp, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/02-load-transient.svg)
+</details>
 
 モデルのリップルは Q1 off で 188 mVpp、on で 553 mVpp と、下の表の
 201・628 mV より 1 割ほど小さく、谷の差 (Vmin の差) も 365 mV と、下の ΔV (Δ はデルタ) の 427 mV より

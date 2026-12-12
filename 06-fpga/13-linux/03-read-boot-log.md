@@ -119,6 +119,10 @@ python3 03-boot-milestones.py boot.log > 03-boot-milestones.csv                 
 
 `@@PC` の行の `retired` と、`@@IRQ` の行の SD カードの割り込みの数を、クロック数を横軸にして並べる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/graph/03-read-boot-log.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 起動の進み — 終えた命令の数と SD カードの割り込みの数 (1000 万クロックごと)
@@ -134,7 +138,7 @@ notes:
   - mark 290
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/graph/03-read-boot-log.svg)
+</details>
 
 図の点は、13-2 の起動 1 回の記録の値 (モデルが数えた物で、実機で測った値ではない)。
 

@@ -25,6 +25,10 @@ MOSFET Q1 のゲートを動かす。Rs を流れる電流は Q1 のドレイン
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/11-electronic-load.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 OP アンプと MOSFET の電子負荷 (I は Vset / Rs)
@@ -61,7 +65,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/11-electronic-load.svg)
+</details>
 
 - U1 は LM358 の 2 回路のうちの 1 つ (図では B 側。電源の 8 番 V+ と 4 番 GND は描いていない)。電源は AD3 の V+ (5 V、1 mA ほど)。
   LM358 は入力が GND の電圧まで扱え、5 V の単電源で V<sub>set</sub> 0〜1 V を受けられる。出力は 5 V − 1.5 V = 3.5 V まで上がる
@@ -73,6 +77,10 @@ style:
 - B1 は DUT (試す電源)。ここでは 5 V の USB アダプタか、単 3 電池 3 本 (4.5 V) を例にする。DUT の − は GND (AD3 の GND と共通)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/11-electronic-load.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -116,7 +124,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/11-electronic-load.svg)
+</details>
 
 - U1 (LM358) は 5〜8 列。上の段の B 側を使う (e6 が出力 OUT2、e7 が − 入力 IN2−、e8 が + 入力 IN2+、e5 が V+)。
   使わない A 側は、出力 (f5) と − 入力 (f6) を白の線でつなぎ (ボルテージフォロア)、+ 入力 (f7) を GND へ。浮かせると A 側が振れて電流を食う。4 番 (f8) が GND
@@ -135,6 +143,10 @@ wires:
 W1 は Simple の Square、Frequency 500 Hz、Amplitude 0.4 V、Offset 0.6 V (0.2 V と 1.0 V の間)、Symmetry 50 %。
 Scope は 1+ を V<sub>set</sub>、2+ を Rs の上にして、2 ch とも 200 mV/div、500 µs/div (マイクロ秒)。2+ の電圧を 10 Ω で割ったものが電流。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/11-electronic-load.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 設定 (CH1) と Rs の電圧 (CH2) — 20 mA と 100 mA を交互に引く
@@ -146,7 +158,7 @@ cursors: [500us, 1.5ms]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/11-electronic-load.svg)
+</details>
 
 図3 は理想の形。CH2 は CH1 と重なり、0.2 V (20 mA) と 1.0 V (100 mA) を行き来する。切り替わりにかかる時間は 2〜3 µs (LTspice) で、
 LM358 の出力の速さ (スルーレート 0.3 V/µs) で決まる。500 µs/div では縦の線に見える。時間軸を 2 µs/div にすると、CH2 の縁が斜めに見える。
@@ -187,6 +199,8 @@ Q1 の 0.4 W は、TO-220 を放熱器なしで使うと接合部と周りの間
 `sim/11-electronic-load.cir` で図1 を回した。LM358 は 4-11 と同じ汎用モデル (GBW 1 MHz、スルーレート 0.3 V/µs、出力は V+ − 1.5 V まで)、
 IRLZ44N は VDMOS のモデル (V<sub>GS(th)</sub> 1.5 V、C<sub>iss</sub> 約 1.7 nF) で、どちらも仮定。DUT は 5 V と内部抵抗 0.5 Ω (仮定)。C1 は 1 nF・10 nF・100 nF を比べた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流 (V<sub>set</sub> 0.2 V / 1.0 V) | 20 mA / 100 mA | 20.0 mA / 100.0 mA | 合う |
@@ -195,6 +209,8 @@ IRLZ44N は VDMOS のモデル (V<sub>GS(th)</sub> 1.5 V、C<sub>iss</sub> 約 1
 | Q1 の熱 (100 mA) | 約 0.4 W | 0.395 W | 合う |
 | 切り替わりの時間 (10〜90 %) | 2〜3 µs | 2.3〜2.4 µs | 合う |
 | 行き過ぎ (C1 1 nF / 10 nF / 100 nF) | 10 nF で無い | 0.6 % / 0 % / 0 % | 合う (どれも発振しない。10 nF を選んだ) |
+
+</details>
 
 ## 出典
 

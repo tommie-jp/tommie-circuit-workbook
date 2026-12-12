@@ -17,6 +17,10 @@ R1 の両端の電圧を **Scope** で読んで I = V / R1 で電流に直す。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/20-quiescent-current-ls-hc.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GND の側にシャント R1 を入れ、電源電流を電圧で読む
@@ -59,7 +63,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/20-quiescent-current-ls-hc.svg)
+</details>
 
 - **シャントは GND の側 (7 番と GND の間) に入れる。** AD3 の Scope の 1+ を 7 番、1− を GND につなげば、
   1+ の電圧がほぼ 0 V の所で読める。電源の側 (14 番) に入れると、両方の入力が 5 V 近くに浮き、
@@ -72,6 +76,10 @@ style:
 - 静止電流を見る題なので、パスコンは付けない (付けても直流の読みは変わらない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/20-quiescent-current-ls-hc.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -106,7 +114,7 @@ wires:
   - AD.1- -- -b23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/20-quiescent-current-ls-hc.svg)
+</details>
 
 U1 は e10 (1 番が f10)。入力は上の列の 13・12・10・9 番 (a11〜a12、b12〜b14、a14〜a15) と
 下の列の 1・2・4・5 番 (j10〜j11、i11〜i13、j13〜j14) を黄の線でまとめ、IC の左の 8 列で溝を渡して 1 つの節点にする。
@@ -125,6 +133,10 @@ V+ は下の +b から 2 列で上の +t へ渡す。74LS00 と 74HC00 は U1 �
 AD3 の Scope の確度は 0.5 V/div 以下の範囲で ±10 mV ± 0.5 % なので、**HC の数 mV より 0 点のずれの方が大きいことがある。**
 IC を抜いたときの読みを 0 として差を取る。分解能は 0.336 mV (同じ範囲) で、R1 = 10 kΩ なら 34 nA に当たる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/20-quiescent-current-ls-hc.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 74LS00・状態 H (出力 L) — R1 47 Ω に 112.8 mV = 2.4 mA
@@ -134,7 +146,7 @@ ch1: {wave: dc 112.8mV, range: 20mV/div, position: -3div}
 measure: [avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/20-quiescent-current-ls-hc.svg)
+</details>
 
 時間で変わらない直流なので、線は平らな 1 本になる。状態 L (出力 H) では 37.6 mV (0.8 mA) に下がる。
 HC に替えて R1 = 10 kΩ にすると、0 点を引いた読みは 1 mV 未満 (0.1 µA 未満) になる (目安)。
@@ -168,12 +180,16 @@ LS は出力の状態で電流が変わり、HC は変わらない。**動かな
 `02-analog-discovery/07-logic/sim/20-quiescent-current.cir`。IC を電源電流 I<sub>CC</sub> の電流源で置き換え
 (仮定: データシートの値がそのまま流れる)、R1 と Scope の入力 1 MΩ を並べて `.op` で解いた。
 
+<details><summary>結果の表</summary>
+
 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- |
 | LS・2.4 mA・47 Ω で 112.8 mV | 112.79 mV | 合う |
 | LS・0.8 mA・47 Ω で 37.6 mV | 37.60 mV | 合う |
 | LS・4.4 mA・47 Ω で 206.8 mV、IC に 4.79 V | 206.79 mV、5 − 0.207 = 4.793 V | 合う |
 | HC・2 µA・10 kΩ で 19.8 mV (1 MΩ に 1 % 取られる) | 19.80 mV (R1 に 1.980 µA) | 合う |
+
+</details>
 
 ## 出典
 

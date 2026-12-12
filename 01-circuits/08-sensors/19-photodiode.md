@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/19-photodiode.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 フォトダイオード BPW34 の短絡電流を MCP6002 で電圧に変える
@@ -68,7 +72,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/19-photodiode.svg)
+</details>
 
 - **PD1 (BPW34)** はアノードを GND、カソードを U1A の − 入力につなぐ。光が当たると、外の回路ではカソードから電流が流れ込む向き
   (電池として見るとアノードが + になる向き) に光電流 I が流れる
@@ -83,6 +87,10 @@ style:
 - U1 の 2 回路目 (U1B) は使わない。+ 入力を GND、− 入力を出力につないでおく (浮かせない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/19-photodiode.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -128,7 +136,7 @@ wires:
   - SC.1- -- -b11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/19-photodiode.svg)
+</details>
 
 - 5 V は AD3 の Supplies の V+ から上の + レールへ。上下の − レールを左端でつなぐ
 - **MCP6002** は溝をまたいで、切り欠きを左に。1 番 (VOUTA) が左下の `f12`、8 番 (VDD) が左上の `e12`。2 番 (VINA−) は下の列 13、3 番 (VINA+) は列 14 で − レールへ、
@@ -150,6 +158,10 @@ Scope は CH1 を出力 (列 12)、CH2 を W1 (列 20) にして、横 200 µs/d
 
 見えるはずの画面 (D2 の光で光電流が 20 µA になると**仮定**した計算値で、実測ではない。光電流は D2 と PD1 の距離と向きで大きく変わる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/19-photodiode.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 (CH2) で LED を点滅させ、光電流 × Rf の方形波 (CH1) が出る
@@ -161,7 +173,7 @@ measure: [vmax, vmin, freq]
 cursors: [100us, 600us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/19-photodiode.svg)
+</details>
 
 - CH1 は CH2 と同じ 1 kHz の方形波で、高さは 0.94 V (= 20 µA × 47 kΩ)。読んだ高さを 47 kΩ で割ると光電流が出る
 - 手を離して部屋の明かりを入れると、CH1 全体が持ち上がる (500 lx で 35 µA なら 1.65 V ほど、仮定)。LED 照明や蛍光灯の部屋では、
@@ -200,6 +212,8 @@ cursors: [100us, 600us]
 (1 mW/cm² で短絡電流 47 µA・開放電圧 350 mV) に合うよう決めた (仮定)。MCP6002 は GBW 1 MHz・スルーレート 0.6 V/µs・出力 5 mV〜4.975 V のモデル
 (データシートの典型値から作った仮定)。光電流 20 µA と 70 µA、増幅器ありと 47 kΩ だけを `.step` で振った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力 (光電流 20 µA) | 0.94 V | 0.940 V | 合う |
@@ -208,6 +222,8 @@ cursors: [100us, 600us]
 | 出力の立ち上がり (10〜90 %) | 数 µs (計算 2.3 µs) | 1.6〜3.9 µs | 合う (光電流が大きいほどスルーレートで遅い) |
 | 47 kΩ だけで受けたとき (20 µA) | 約 −0.32 V | −0.317 V | 合う |
 | 47 kΩ だけで受けたとき (70 µA) | 約 −0.36 V | −0.358 V | 合う (比例すれば −3.3 V。対数で頭打ち) |
+
+</details>
 
 D2 の光で何 µA 出るかは計算していない (距離・向き・LED の明るさで 1 桁以上変わる)。測った出力の高さを 47 kΩ で割って、本文の 20 µA を置き換える。
 

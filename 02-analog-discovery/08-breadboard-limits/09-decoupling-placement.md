@@ -23,6 +23,10 @@ W1 から 100 Ω (オーム) を通して小さな交流の電流を入れ、VCC
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/09-decoupling-placement.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 VCC の点に電流を入れ、近い C2 と遠い C1 で電圧を比べる
@@ -49,7 +53,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/09-decoupling-placement.svg)
+</details>
 
 - W1 は AD3 の Wavegen、CH1・CH2 は Scope の 2 つの入力 (CH1 は 1+/1−、CH2 は 2+/2−)
 - C2 の上の節点が IC の VCC の点 (電源ピンの列)、下が IC の GND の点。CH2 はこの 2 点を挟む
@@ -60,6 +64,10 @@ style:
 - コンデンサ自身のリードと接点のインダクタンス (ESL) 約 5 nH と抵抗分 (ESR) 50 mΩ は図に描かず、計算に入れる (仮定)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/09-decoupling-placement.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - AD.GND -- c22 black [h10]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/09-decoupling-placement.svg)
+</details>
 
 - 20 列が VCC の点、22 列が GND の点。実際の回路なら、ここに IC の電源ピン (74HC04 なら PIN 14) と GND のピン (PIN 7) が来る。
   この題では IC は挿さない
@@ -114,6 +122,10 @@ W1 の電流は 1 V / 100 Ω = 10 mA が上限 (低い周波数でコンデン�
 読んだ比 H = V<sub>CH2</sub> / V<sub>CH1</sub> から、VCC の点のインピーダンスは |Z| ≒ 100 Ω × |H / (1 − H)|。
 H が小さいうちは |Z| ≒ 100 Ω × |H| で、−40 dB が 1 Ω、−60 dB が 0.1 Ω にあたる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/09-decoupling-placement.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 遠い C1 の 5 MHz — VCC の点に 29.8 mV、CH1 より 87° 進む
@@ -124,7 +136,7 @@ ch2: {wave: sine 5MHz 29.8mV phase 87.3deg, range: 10mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/09-decoupling-placement.svg)
+</details>
 
 CH2 は CH1 の 1/30 ほどしか振れないので、V/div を別にした。近い C2 なら同じ 5 MHz で 1.69 mV (図3 の 1/18) しか出ない。
 
@@ -159,6 +171,10 @@ CH2 は CH1 の 1/30 ほどしか振れないので、V/div を別にした。�
 - 1 MHz だけを見ると遠い C1 のほうが低い (0.93 Ω)。自己共振の近くで L が C を打ち消すためで、
   「遠いほうが常に悪い」のではなく、**効く周波数の範囲が狭くなる**
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/09-decoupling-placement.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 遠い C1 は 1.55 MHz で底を打ち、10 MHz では近い C2 の約 40 倍
@@ -173,7 +189,7 @@ notes:
   - mark 10M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/09-decoupling-placement.svg)
+</details>
 
 IC が実際に電流を切り替えると、この差がそのまま電源の揺れになる。74HC の出力が
 20 mA を 5 ns で切り替えるとすると (目安)、電流の傾きは 4 × 10⁶ A/s で、
@@ -189,6 +205,8 @@ IC が実際に電流を切り替えると、この差がそのまま電源の�
 `sim/09-decoupling-placement.cir` で、W1 → R<sub>inj</sub> 100 Ω → VCC の点に、近い C2 (100 nF・ESR 50 mΩ・ESL 5 nH) か
 遠い C1 (同じ物 + L<sub>path</sub> 100 nH) の片方をつないで交流解析した (寄生は本文の仮定)。
 
+<details><summary>結果の表</summary>
+
 | 条件 | 本文の数字 (H) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 近い、100 kHz / 1 MHz | 0.157 / 0.0156 | 0.1571 / 0.01560 | 合う |
@@ -196,6 +214,8 @@ IC が実際に電流を切り替えると、この差がそのまま電源の�
 | 遠い、1 MHz | 0.00933 | 0.009328 | 合う |
 | 遠い、5 MHz | 0.0298、+87.3° | 0.02978、+87.27° | 合う |
 | 遠い、10 MHz | 0.0642 | 0.06422 | 合う |
+
+</details>
 
 0.42 V と 20 mV の沈みは L × di/dt の算術で、LTspice では解いていない。
 

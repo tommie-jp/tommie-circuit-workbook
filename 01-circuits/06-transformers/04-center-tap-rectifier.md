@@ -17,6 +17,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/04-center-tap-rectifier.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 センタータップ 2 本ダイオードの全波整流
@@ -38,7 +42,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/04-center-tap-rectifier.svg)
+</details>
 
 - V1・V2 は、センタータップ付きの巻線の上半分と下半分。それぞれ実効値 6 V (振幅 6 × √2 ≈ 8.5 V) の
   交流で、2 つの間の点 (図1 の 2 列の d の行) がセンタータップ。ここが出力の − 側になる
@@ -83,6 +87,10 @@ AC アダプタの中身は 1 次 100 V の小形トランスで、コンセン�
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/04-center-tap-rectifier.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 AC アダプタ 2 台でセンタータップを作り、全波整流を組む
@@ -123,7 +131,7 @@ notes:
   - text below: 青レール = センタータップ。帯 (カソード) は 12 列側
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/04-center-tap-rectifier.svg)
+</details>
 
 - この題は商用電源 (AC 100 V) につなぐ AC アダプタを使うが、ブレッドボードに入るのは**アダプタの 6 V の出力側だけ**で、ブレッドボードの電圧の範囲 (実効値 12 V 以下、ピーク 20 V 以下) に収まる。
   AD3 の Wavegen は振幅 5 V までで、ピーク 8.5 V の交流は出せないので、**電源は AC アダプタ、AD3 は Scope だけ**に使う
@@ -150,6 +158,10 @@ CH1 のジャンパは DC、CH2 のジャンパは AC にする (AC 結合。約
 | Time | 5 ms/div (50 Hz が 2.5 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/04-center-tap-rectifier.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 V1 の端 (CH1) と出力のリップル (CH2、AC 結合) — 50 Hz 地域
@@ -160,7 +172,7 @@ ch2: {wave: "ch1 | abs | offset -0.8V | clip 0V | peak 220ms | offset -7.55V", r
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/04-center-tap-rectifier.svg)
+</details>
 
 図3 の CH1 は ±8.5 V (17 Vpp、3.4 目盛)、CH2 は直流の約 7.5 V を AC 結合で除いた、100 Hz のリップル。CH2 の Vpp がリップルの大きさで、図の読みは約 0.31 V。
 下の「見るべき値」の概算 0.35 Vpp (I<sub>dc</sub> / (f × C)) より少し小さいのは、図が放電の時間を半周期より短く見ているため。直流の約 7.5 V はテスターか、CH2 のジャンパを DC に戻して読む。

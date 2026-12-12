@@ -34,6 +34,10 @@ device: SIM
 
 図 1 は段の並び。各段の中身は、1-4 の図の 2 入力のマルチプレクサが 8 本並んだものだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/14-barrel-shifter.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -56,7 +60,7 @@ S3 --> Q
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/14-barrel-shifter.svg)
+</details>
 
 - 左シフトでは、各段で空いた下の桁に 0 が入る (段 1 で 1 本、段 2 で 2 本、段 3 で 4 本)。その 7 本は「`sh` が 0 なら元のビット、1 なら 0」なので、
   マルチプレクサではなく AND と NOT 1 つにまで縮む (下の合成の表)
@@ -138,6 +142,10 @@ lint は警告なしで通った。実行結果は次のとおり (16 進)。
 組まない題なので、計器は使わない。左回転の実行結果を、ロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、`sh` を 1 つ進める 1 回を 1 ms とした。カーソル X1 は `sh` = 3 の真ん中 (3.5 ms)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/14-barrel-shifter.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 din = 0xB5 を sh だけ左に回す (実行結果から作った図)
@@ -162,7 +170,7 @@ buses:
 cursors: [3.5ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/14-barrel-shifter.svg)
+</details>
 
 - 各レーンは、1 ms ごとに 1 つ下のレーンの模様を受け継ぐ (r1 の 1〜8 ms は r0 の 0〜7 ms と同じ)。ビットが 1 つずつ上の桁へ回っている
 - r7 から押し出されたビットは、次の 1 ms で r0 に現れる。これが回転だ

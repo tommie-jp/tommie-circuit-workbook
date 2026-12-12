@@ -25,6 +25,10 @@ era: 古
 
 分流器で 10 mA レンジの電流計を作り、5 V・510 Ω の回路に割り込ませて電流を測る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/04-shunt-multiplier-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 分流器で作った電流計
@@ -42,7 +46,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/04-shunt-multiplier-1.svg)
+</details>
 
 10 mA レンジに必要な分流器の値は **R<sub>s</sub> = I<sub>g</sub>R<sub>g</sub> / (I<sub>max</sub> − I<sub>g</sub>)
 = (1 mA × 100 Ω) / 9 mA ≈ 11.1 Ω**。抵抗は決まった値の並び (**E 系列**) で売られている。
@@ -67,6 +71,10 @@ E24 系列は 1 桁を 24 段に分けた並び (1.0・1.1・1.2・1.3・1.5 …
 次に、倍率器で 5 V レンジの電圧計を作り、0-1 と同じ 5 V・10 kΩ+10 kΩ の分圧回路の
 R2 の両端を測る (図2)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/04-shunt-multiplier-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 倍率器で作った電圧計 (0-1 と同じ分圧回路に当てる)
@@ -87,7 +95,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/04-shunt-multiplier-2.svg)
+</details>
 
 5 V レンジに必要な倍率器の値は **R<sub>v</sub> = V<sub>max</sub>/I<sub>g</sub> − R<sub>g</sub>
 = 5 V/1 mA − 100 Ω = 4900 Ω**。近い 4.7 kΩ (E12 系列にもある値) にすると、実際の
@@ -119,6 +127,10 @@ style:
 
 図3 は図1 の電流計。`R1` の下端 (列 10) に `RS` の上端と `GA` の + を、`RS` の下端 (列 14) に `GA` の − を同じ列で集めて、並列にする。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/04-shunt-multiplier-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図3 分流器 RS と検流計 GA を並列にして、R1 に直列に入れる
@@ -145,10 +157,14 @@ wires:
   - GA.- -- d14 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/04-shunt-multiplier-1.svg)
+</details>
 
 図4 は図2 の電圧計。0-1 と同じ分圧回路 (`R1`・`R2`) の `R2` の両端 (列 10 と列 15) に、
 `GA` と倍率器 `RV` の直列を渡す。`GA` の + を列 10、`GA` の − を列 12 に当て、`RV` を列 12 から列 15 へ挿す。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/04-shunt-multiplier-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -177,7 +193,7 @@ wires:
   - GA.- -- d12 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/04-shunt-multiplier-2.svg)
+</details>
 
 ## 部品
 
@@ -209,6 +225,8 @@ wires:
 
 `sim/04-shunt-multiplier.cir` で図1・図2 を解いた。検流計は R<sub>g</sub> = 100 Ω の抵抗で表した (理想の針)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 図1 の電流 (R1 を通る) | 約 9.62 mA | 9.62 mA | 合う |
@@ -216,6 +234,8 @@ wires:
 | 図1 の RS の電流 | ≈ 8.7 mA | 8.66 mA | 合う |
 | 図2 の電圧計の読み (RV = 4.7 kΩ) | 約 1.2 V | 1.22 V | 合う |
 | 図2 で RV を 100 kΩ にしたとき | 約 2.4 V | 2.38 V | 合う |
+
+</details>
 
 ## 出典
 

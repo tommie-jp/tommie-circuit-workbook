@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/03-first-order-step.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC で作る一次遅れ系
@@ -50,7 +54,7 @@ notes:
   - text 13,1 blue: 出力 y
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/03-first-order-step.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。0 V と 5 V を行き来する方形波で、立ち上がりの 1 回ずつがステップ入力
 - R1 (20 kΩ (キロオーム)) と R2 (20 kΩ) の分圧で K = 0.5、C1 (100 nF) から見た抵抗は R1 と R2 の並列の 10 kΩ で
@@ -60,6 +64,10 @@ notes:
 - CH1 (M1) が入力 u、CH2 (M2) が出力 y (C1 の両端)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/03-first-order-step.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - a22 -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/03-first-order-step.svg)
+</details>
 
 - 5〜10 列が R1、14〜18 列が C1、14〜22 列が R2。14 列が出力の節点で、10 列から緑の線で渡してある
 - C1 の 18 列と R2 の 22 列は、黒い線で上の青いレール (GND) へ落とす
@@ -106,6 +114,10 @@ wires:
 R2 を抜いた図4 は T が 2 倍になるので、Time base を 2 ms/div にして、立ち上がりから 9 T を画面に入れる
 (1 ms/div のままだと 4.5 T で画面が切れ、定常値に届く前で終わる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/03-first-order-step-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R2 あり — 定常値は入力の半分 (K = 0.5)、1 ms で 63 %
@@ -117,7 +129,11 @@ cursors: [0, 1ms]
 measure: [vmax, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/03-first-order-step-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/03-first-order-step-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -130,7 +146,7 @@ cursors: [0, 2ms]
 measure: [vmax, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/03-first-order-step-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -174,12 +190,16 @@ FG の 50 Ω は R1 (20 kΩ) に直列に足されるだけで、K は 0.4994、
 
 `sim/03-first-order-step.cir` で、R1 = 20 kΩ、C1 = 100 nF、R2 = 20 kΩ (あり) と R2 を抜いた場合の 0 → 5 V のステップ応答を過渡解析した (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (R2 あり / 抜く) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 定常値 | 2.50 V / 5.00 V | 2.500 V / 5.000 V | 合う |
 | T 経ったとき (1 ms / 2 ms) | 1.58 V / 3.16 V | 1.580 V / 3.159 V | 合う |
 | 3 T 経ったとき (3 ms / 6 ms) | 2.38 V / 4.75 V | 2.375 V / 4.751 V | 合う |
 | Rise Time (10〜90 %) | 2.20 ms / 4.39 ms | 2.198 ms / 4.396 ms | 合う |
+
+</details>
 
 ## 出典
 

@@ -17,6 +17,10 @@ CdS セル (硫化カドミウムを使った光センサー) は、当たる光
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/01-cds.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CdS が暗いとトランジスタが ON になる
@@ -39,7 +43,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/01-cds.svg)
+</details>
 
 - R1 (固定 10 kΩ (キロオーム)、上) と CDS1 (CdS、下) で分圧し (1-2 で見た)、その中点を Q1 の
   ベースに直結する。CdS が暗くて抵抗が大きくなるほど、中点の電圧は +5 V に
@@ -51,6 +55,10 @@ style:
   はっきりした ON/OFF にはならない。感度は R1 で変えられる。R1 を大きくすると、もっと暗くならないと点かなくなる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/01-cds.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -82,7 +90,7 @@ notes:
   - text: 7 列 (R1 と CDS1 の間) が分圧の中点。緑の線で Q1 のベースへ渡す
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/01-cds.svg)
+</details>
 
 - AD3 の V+ (+5 V) と GND を上のレールに入れ、右端 (29・30 列) で下のレールへ渡す
 - 分圧 (R1・CDS1) は上のブロックに置く。R1 (3→7 列) の 3 列を + レールへ、CDS1 (7→12 列) の 12 列を − レールへつなぐ。
@@ -134,12 +142,16 @@ Q1 が ON になると、中点は V<sub>BE</sub> (約 0.7 V) あたりに抑え
 
 `sim/01-cds.cir` で、CdS の抵抗を 650 Ω / 2 kΩ / 10 kΩ / 500 kΩ に振って図1 を直流で解いた。Q1 は 2SC1815 の代用モデル、LED は 1-1 と同じ仮定のモデル (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | CdS の抵抗 | 本文の中点 (Q1 を付けない値) | LTspice の中点 (Q1 あり) | LED の電流 (LTspice) | 判定 |
 | --- | --- | --- | --- | --- |
 | 650 Ω | 約 0.3 V | 0.31 V | 0 (消灯) | 合う |
 | 2 kΩ | 約 0.8 V | 0.71 V (Q1 が V<sub>BE</sub> で押さえる) | 8.5 mA | 合う (ON。切り替えは下の注) |
 | 10 kΩ | 約 2.5 V | 0.72 V | 8.7 mA | 合う |
 | 500 kΩ | 約 4.9 V | 0.72 V | 8.7 mA | 合う |
+
+</details>
 
 中点の「Q1 を付けない値」は 5 V × R / (10 kΩ + R) の算術で、Q1 を付けると 0.7 V あたりで頭打ちになる。LED が点き始めるのは CdS が 1.4 kΩ (0.4 mA)・1.6 kΩ (3.3 mA)・1.8 kΩ (8.3 mA) のあたりで、本文の 1.5 kΩ (約 0.65 V) と合う。
 

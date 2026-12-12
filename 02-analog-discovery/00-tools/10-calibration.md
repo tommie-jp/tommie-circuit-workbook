@@ -21,6 +21,10 @@ WaveForms の **Calibration (校正)** で自分で校正し直せる。基準�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/10-calibration.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 の直流を DMM と CH1 で同時に読む
@@ -34,7 +38,7 @@ wires:
   - 1,4 -- 3,4 -- 5,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/10-calibration.svg)
+</details>
 
 - W1 (Wavegen の DC) を、DMM と CH1 (1+、1− は GND) に同時に当てる。DMM の − は AD3 の GND
 - DMM は直流電圧のレンジ。入力抵抗は 10 MΩ (メガオーム) 級なので、W1 の電流はほぼ流れない
@@ -67,6 +71,10 @@ wires:
 - **DMM の値 − W1 の設定** が左の列を超えたら Wavegen の校正、**CH1 − DMM** が右の列を超えたら Scope の校正が要る
 - 許容の内側なら校正しない。工場の値を、手元の DMM の誤差で上書きすることになる
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/10-calibration.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 仕様の許容差 — 2 V で Wavegen は ±35 mV、Scope は ±20 mV
@@ -80,7 +88,7 @@ notes:
   - mark 2
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/10-calibration.svg)
+</details>
 
 Wavegen の許容は 1.25 V を超えると 15 mV 跳ねる (仕様の表が 1.25 V で分かれている)。2 V で測ると、Wavegen の 35 mV は
 Scope の 20 mV よりゆるい。

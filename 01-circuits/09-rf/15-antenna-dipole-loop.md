@@ -54,6 +54,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/15-antenna-dipole-loop-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 VNA からバラン経由でダイポールへ
@@ -79,7 +83,7 @@ notes:
   - text 9,4 left small: 1:1電流バラン
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/15-antenna-dipole-loop-1.svg)
+</details>
 
 - J1 は LiteVNA64 の PORT1 (S11 を測る口。NanoVNA-H4 なら CH0)。T1 は給電線の同軸 (50 Ω、1 m)。
   **測る前に、同軸の先 (バランの手前) で OPEN・SHORT・LOAD の校正をする**と、同軸の長さが
@@ -90,6 +94,10 @@ notes:
   **一直線に張り**、金属や壁から 1 m ほど離す (近いと f<sub>0</sub> も R も変わる)
 
 共振の近くのダイポールのモデル (図6 の `dut:`)。給電点から見た 1 端子なので、最後を地へ落とす。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/15-antenna-dipole-loop-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -109,10 +117,14 @@ notes:
   - text 2,2 center: PORT1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/15-antenna-dipole-loop-2.svg)
+</details>
 
 小さなループの共振のモデル。結合ループ (T1 の一次側) を通して、大ループ (T1 の二次側、
 L ≈ 0.25 µH) と同調コンデンサ CT が閉じた共振回路を作る。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/15-antenna-dipole-loop-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -135,7 +147,7 @@ notes:
   - text 9,4 center small: 二次側が大ループ (0.25 µH)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/15-antenna-dipole-loop-3.svg)
+</details>
 
 - J1 は VNA の PORT1。T1 は結合ループ (直径 2 cm) と大ループ (直径 10 cm) の**磁界の結合**を表す。
   二次側の大ループのコイル (0.25 µH) と CT (4.7 pF) で 145 MHz 近くに共振する
@@ -155,6 +167,10 @@ notes:
 **範囲の確認**: 周波数 145 MHz は銅張り基板の範囲 (10 MHz 超〜1 GHz) の内側。電圧は VNA の
 −10 dBm 前後 (0.1 mW 程度) で、100 mW 以下・電流はミリアンペア以下。島と線の幅は最小 3.06 mm
 (3 mm 以上)、島どうしの溝は最小 1 mm (0.3 mm 以上)。商用電源は使わない。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/15-antenna-dipole-loop-1.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -176,7 +192,7 @@ notes:
   - dim 26,28 26,36
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/15-antenna-dipole-loop-1.svg)
+</details>
 
 - 上が表 (部品面)、下が裏から見た図。**裏は全面が銅で GND**。表の銅は図の島と線路だけを残して
   剥がす (または別の銅板の小片を貼って島にする)。J1 は端面の SMA コネクタ (メス、`sma/female-edge`)
@@ -196,6 +212,10 @@ notes:
   (ε<sub>r</sub> = 4.4、h = 1.6 mm、A = 36 mm²) で **約 0.9 pF** (縁の広がりを含めて 1 pF 前後)。
   ANT1 の島の分が給電点に並列に入るので、f<sub>0</sub> や SWR が計算とすこしずれる。
   f<sub>0</sub> を追い込むときは、素子を長めに付けて、銅張り基板はそのままで素子だけを切り詰める
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/15-antenna-dipole-loop-2.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -221,7 +241,7 @@ notes:
   - text 57,28: LP2 ループ 10cm
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/15-antenna-dipole-loop-2.svg)
+</details>
 
 - 上が表、下が裏から見た図 (裏は全面 GND)。J1 は図4 と同じ端面の SMA コネクタ。
   芯線は 50 Ω の線路 L1 (24 mm) を通って CPL1 へ、外皮は CPL2 (via で裏の GND) へ行く。
@@ -251,6 +271,10 @@ S11 と SWR を周波数ごとに測るので VNA を使う。
 
 ## 計器の画面
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/vna/15-antenna-dipole-loop.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: litevna64
@@ -272,7 +296,7 @@ notes:
   - band 144M 146M: 144 MHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/vna/15-antenna-dipole-loop.svg)
+</details>
 
 - 図6 の SWR の谷が f<sub>0</sub>。谷の底は 1 まで下がらず **1.46** (73 Ω と 50 Ω の違い)
 - Smith チャート (反射係数を円の中の点で表し、点の位置からインピーダンスが読める図) では、軌跡が実軸 (横の線) を **73 Ω の所**で横切る。下の半分 (f<sub>0</sub> より低い周波数) は
@@ -310,12 +334,16 @@ notes:
 デッキは `sim/15-antenna-dipole-loop.cir` (AC 解析。ダイポールを直列 RLC のモデル R = 73 Ω・L = 801 nH・C = 1.504 pF で置き、50 Ω の信号源から見る)。
 モデルは本文の計算値 (Q = 10) そのもので、実物のダイポールを測った値ではない。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 145 MHz の SWR・リターンロス | 1.46・14.6 dB | 1.46・14.6 dB | 合う |
 | 140 MHz の SWR / X | 2.46 / −51 Ω | 2.46 / −51.3 Ω | 合う |
 | 150 MHz の SWR / X | 2.40 / +50 Ω | 2.40 / +49.5 Ω | 合う |
 | SWR ≤ 2 の幅 | 141.5〜148.6 MHz | 141.5 MHz で 1.99、148.6 MHz で 1.99 | 合う |
+
+</details>
 
 算術で確かめた値 (Python): L = Q R / (2π f<sub>0</sub>) = 801 nH、C = 1.504 pF。半波長 1.034 m、0.95 倍で 0.982 m。2 % 長いと f<sub>0</sub> = 145 / 1.02 = 142.2 MHz。
 直径 10 cm のループは R<sub>r</sub> = 31171 (A / λ²)² = 0.105 Ω、表皮抵抗 (2 mm の銅線) 0.157 Ω、効率 40 %、X = 228 Ω、同調 4.82 pF。

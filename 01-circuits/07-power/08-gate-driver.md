@@ -26,6 +26,10 @@ TC4427 の入力は 2.4 V 以上を H と読む (データシートの V<sub>IH<
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/08-gate-driver.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 TC4427 の B 側で IRF520 のゲートを 12 V で振る (CH1 は入力、CH2 はゲート)
@@ -69,7 +73,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/08-gate-driver.svg)
+</details>
 
 - U1 (TC4427) は B 側の 1 回路だけを使う。入力 IN B は 4 番、出力 OUT B は 5 番、電源 V<sub>DD</sub> は 6 番、GND は 3 番。
   使わない A 側の入力 IN A (2 番) は GND につなぎ、出力 OUT A (7 番) は開けておく。1・8 番は NC (どこにもつながらない)。
@@ -83,6 +87,10 @@ style:
 - 負荷は RL (220 Ω、2 W 品)。Q1 が ON のとき 12 V ÷ 220 Ω ≈ 54.5 mA が流れる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/08-gate-driver.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -134,7 +142,7 @@ wires:
   - ADW.GND -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/08-gate-driver.svg)
+</details>
 
 - U1 は 10〜13 列に挿す。下の段が 1〜4 番 (f10 が 1 番の NC、f11 が IN A、f12 が GND、f13 が IN B)、
   上の段が右から 5〜8 番 (e13 が OUT B、e12 が V<sub>DD</sub>、e11 が OUT A、e10 が NC)
@@ -155,6 +163,10 @@ wires:
 W1 は Simple の Square、Frequency 10 kHz、Amplitude 1.65 V、Offset 1.65 V (0〜3.3 V)、Symmetry 50 %。
 Scope は 1+ を IN B (W1)、2+ を Q1 のゲートにして、2 ch とも 2 V/div、20 µs/div。AD3 の Scope の入力は ±25 V まで読めるので、12 V をそのまま入れてよい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/08-gate-driver.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 3.3 V (CH1) がゲートで 11.9 V (CH2) になる
@@ -166,7 +178,7 @@ cursors: [25us, 75us]
 measure: [vmax, vmin, freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/08-gate-driver.svg)
+</details>
 
 図3 は理想の形。カーソルの 25 µs は入力が H の真ん中、75 µs は L の真ん中。H の間、CH1 は 3.3 V、CH2 (ゲート) は約 11.9 V になる。
 ゲートが 12 V に届かないのは、Rg (100 Ω) と RGS (10 kΩ) で分圧されるから (12 V × 10 kΩ ÷ 10.107 kΩ ≈ 11.87 V)。
@@ -211,6 +223,8 @@ Rg を 100 Ω から 1 kΩ に替えると、縁がおよそ 3〜10 倍に延び
 `sim/08-gate-driver.cir` で図1 を回した。TC4427 は振る舞いのモデル (しきい値 1.6 V、出力抵抗 7 Ω)、IRF520 は VDMOS のモデル
 (V<sub>GS(th)</sub> 3.0 V、容量はデータシートの C<sub>iss</sub> 360 pF・C<sub>rss</sub> 34 pF に寄せた) で、どちらも仮定で実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ON のゲート電圧 (Rg 100 Ω) | 約 11.9 V | 11.87 V | 合う |
@@ -220,6 +234,8 @@ Rg を 100 Ω から 1 kΩ に替えると、縁がおよそ 3〜10 倍に延び
 | ドレインの立ち下がり (Rg 100 Ω / 1 kΩ) | 約 13 ns / 約 120 ns | 13 ns / 123 ns | 本文の値は LTspice の読み |
 | ドレインの立ち上がり (Rg 100 Ω / 1 kΩ) | 約 90 ns / 約 310 ns | 94 ns / 313 ns | 本文の値は LTspice の読み |
 | 直結 (3.3 V) で V<sub>GS(th)</sub> 2 / 3 / 4 V | 4 V の品は ON しない | ドレイン 0.02 V / 0.09 V / 12.0 V | 合う |
+
+</details>
 
 縁の時間は、モデルの容量の置き方で 2 倍ほど動く (目安)。100 Ω と 1 kΩ の比 (3〜10 倍) は、ゲートの電流が Rg で決まることから来るので、モデルに寄らない。
 

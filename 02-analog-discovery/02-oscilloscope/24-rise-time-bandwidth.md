@@ -20,6 +20,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/24-rise-time-bandwidth.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 等価回路 (W1 から CH1 までを 1 次の低域で表す)
@@ -35,7 +39,7 @@ wires:
   - 5,2 -- 7,2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/24-rise-time-bandwidth.svg)
+</details>
 
 W1 は 100 kHz、0〜3.3 V の方形波 (図の 1.65 V は振幅で、オフセットも 1.65 V)。周期 10 µs (マイクロ秒) に対して立ち上がりは数十 ns なので、
 1 つの立ち上がりだけを拡大して読める。Wavegen の出力・同軸ケーブル・Scope の入力をまとめて、
@@ -59,6 +63,10 @@ W1 は 100 kHz、0〜3.3 V の方形波 (図の 1.65 V は振幅で、オフセ�
 
 実際の経路は 1 次とは限らない。帯域を 10 MHz にそろえた 3 つの低域のステップ応答を並べたのが図3。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/graph/24-rise-time-bandwidth.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 帯域 10 MHz の 3 つの低域 — 形は違っても 10→90 % はどれも 34〜35 ns
@@ -79,7 +87,7 @@ notes:
   - mark 42.23
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/graph/24-rise-time-bandwidth.svg)
+</details>
 
 | 低域の形 | 10 % の時刻 | 90 % の時刻 | t<sub>r</sub> | t<sub>r</sub> × BW | 行き過ぎ |
 | --- | --- | --- | --- | --- | --- |
@@ -103,6 +111,10 @@ notes:
 
 2-10 の値 (Wavegen 12 MHz、Scope 30 MHz 以上) から見込んだ立ち上がり (約 31 ns) を、1 次の低域 τ = 14.3 ns で描いたのが図2。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/24-rise-time-bandwidth.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 BNC でつないだ W1→CH1 の立ち上がり (10→90 % で約 31 ns)
@@ -113,7 +125,7 @@ cursors: [-8.4ns, 23.0ns]
 measure: [rise, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/24-rise-time-bandwidth.svg)
+</details>
 
 カーソルは 10 % の高さ (0.33 V) と 90 % の高さ (2.97 V) の点。125 MS/s でも 1 標本は 8 ns で、31 ns の立ち上がりには点が 4 つほどしか乗らない。
 WaveForms は標本の間を補って線を引くので、カーソルは線の上に置けるが、読み値は 1〜2 ns ほどぶれると見ておく (目安)。
@@ -155,12 +167,16 @@ DUT を挟んで読んだ t<sub>r,読み</sub> から、計器だけの t<sub>r,
 `sim/24-rise-bw-tran.cir` (ステップ応答の 10→90 %) と `sim/24-rise-bw-ac.cir` (−3 dB の周波数) で、
 帯域 10 MHz にそろえた 3 つの低域と、AD3 の経路の等価 (1 次、τ = 14.3 ns) を解いた。素子は理想で、AD3 の経路は 1 次と仮定した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 次の t<sub>r</sub> と帯域 | 34.97 ns、10 MHz (積 0.350) | 34.98 ns、10.00 MHz | 合う |
 | 同じ極 2 つの t<sub>r</sub> | 34.39 ns (積 0.344) | 34.39 ns (帯域 10.00 MHz) | 合う |
 | 2 次 Butterworth の t<sub>r</sub> と行き過ぎ | 34.19 ns (積 0.342)、4.3 % | 34.19 ns、4.32 % (帯域 10.00 MHz) | 合う |
 | AD3 の経路の等価 (τ = 14.3 ns) | t<sub>r</sub> 31.4 ns、BW 11.1〜11.3 MHz | 31.42 ns、11.13 MHz | 合う (0.35 / 31.42 ns = 11.14 MHz) |
+
+</details>
 
 図2 の読み値の Rise (31.19 ns) が 31.4 ns より少し短いのは、図が標本の点から読むため。表 2 の数 (222 ns・46.8 ns など) は二乗和の平方根の算術。
 

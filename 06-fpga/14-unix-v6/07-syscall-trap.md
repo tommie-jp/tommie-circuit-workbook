@@ -39,6 +39,10 @@ device: SIM
 CPU は `trap` 命令を実行すると、番地 034 と 036 の 2 語 (**ベクタ**) を読む。034 の語が新しい PC、036 の語が新しい PS (プロセッサの状態語) になる。
 PS の上の 2 ビットが今のモードで、00 がカーネル、11 がユーザー。その下の 2 ビットは 1 つ前のモードを覚える。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/07-syscall-trap.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -64,7 +68,7 @@ RTT --> USER : モードがユーザーに戻る
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/07-syscall-trap.svg)
+</details>
 
 - ベクタの中身は、カーネルを組むときに作る表 (`l.s`) が決める。036 の `000346` は優先度 7 (割り込みを全部止める) で、下の 5 ビットの 6 が「システムコール」の印になる
 - スタックポインタはモードごとに 1 本ずつある。モードが変わると SP の指す先も変わるので、古い PS と PC はカーネルのスタックに積まれる。カーネルのスタックの場所は 14-8 で扱う
@@ -128,6 +132,10 @@ line "echo hi"  console "\r\nhi\r\n# "
 `echo` が `h` を書く `write` (T = 614 943) の入口を図にする。
 図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛で、時間は実物の何かを表していない。横軸の数はトラップに入ったクロックから数えたクロック数として読む。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/07-syscall-trap.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 trap 命令の入口 — 17 クロックでカーネルの命令を読み始める
@@ -145,7 +153,7 @@ signals:
 cursors: [0.75us, 17.75us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/07-syscall-trap.svg)
+</details>
 
 | T [クロック] | CPU の状態 (14-4) | 起きたこと |
 | --- | --- | --- |

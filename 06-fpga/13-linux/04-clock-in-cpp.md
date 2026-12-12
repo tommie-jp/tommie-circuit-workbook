@@ -48,6 +48,10 @@ device: SIM
 
 ## 構成
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/04-clock-in-cpp.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -79,7 +83,7 @@ PER --> STOP : 送った字の末尾
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/04-clock-in-cpp.svg)
+</details>
 
 - 緑が、どのコアでも同じ物。黄色が、コアごとに書く物 (`cores/<コア>/`)
 - `main.cpp` はモデルのポートだけを触る。Verilator が付ける階層の名前 (`rootp->tb_mmrisc2__DOT__u_mem__DOT__mem` のような名前、4-15) は `load.cpp` にだけ書く
@@ -113,6 +117,10 @@ void tick(VerilatedContext& ctx, Vtop& top) {
 5. 止める条件の後、`tick()` を 20 000 回 (UART に残った行を出し切る)
 6. `final()` を呼ぶ。試験台の `final` が、クロック数・退役した命令の数・トラップの数を出す
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/04-clock-in-cpp-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 リセットの 20 クロック — rst_n を上げた次の立ち上がりから cycle_count が数え始める
@@ -127,7 +135,7 @@ buses:
 cursors: [0ns, 200ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/04-clock-in-cpp-1.svg)
+</details>
 
 - `clk` の立ち上がりは 0、10、20 ns … にある。`tick()` を 20 回呼び終えると時刻は 200 ns で、X1 から X2 までがリセットの 20 クロック
 - `rst_n` は、20 回めの `tick()` から戻った後、次の `tick()` が `clk` を上げる前に 1 にする (モデルの時刻ではどちらも 200 ns。図では立ち上がりと重ならないよう 195 ns に描いた)。
@@ -148,6 +156,10 @@ cursors: [0ns, 200ns]
 | 4 | root を mount できない | `VFS: Unable to mount` |
 | 5 | 上限に達した | `cycle_count` が `max_cycles` 以上 |
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/04-clock-in-cpp-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 止める条件はレジスタを 1 段通る — 字が出た次の立ち上がりで stop_code が 1 になる
@@ -161,7 +173,7 @@ signals:
 cursors: [30ns, 40ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/04-clock-in-cpp-2.svg)
+</details>
 
 - `uart_tx_valid` は「次の立ち上がりで 1 字が出る」の合図。図では、プロンプトの最後の空白が 30 ns の立ち上がり (X1) で出る
 - `tail_match` は説明のために描いた線で、ポートには無い。`tx_tail` の末尾 3 字がプロンプトと一致している間の 1

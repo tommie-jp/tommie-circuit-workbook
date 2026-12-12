@@ -132,6 +132,10 @@ openFPGALoader -b tangnano9k --external-flash --verify top.fs
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図1 8-3 の配線に、3V3 から DIO1 への線を足す
@@ -164,7 +168,7 @@ wires:
   - a24 -- AD.DIO1 yellow [v-200, h210, v530]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-1.svg)
+</details>
 
 - 置き方は 8-3 と同じ (`@ b1`)。IO38 (1 番ピン) は `j1` から DIO0 へ、`3V3` (25 番ピン) は上の列の 24 列 (`a24`) から DIO1 へ
 - `a24` は GND (23 列) と電池の線 (26 列から) に挟まれている。黄の線はほかの線と交えないよう、`a24` から真上へ出て電池の箱の上を回り、34 列と 35 列の間を下りる
@@ -178,6 +182,10 @@ wires:
 
 置き方と電池の配線は 8-3 の図3 と同じで、DIO1 の線を右へ回すため full のブレッドボードにした。
 点滅は 8-4 の 20K の形 (`sim/04-blink-flow-20k.v` と `.cst`) で、`blink_out` はヘッダの 1 番 (IO73) に出る。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -211,7 +219,7 @@ wires:
   - a25 -- AD.DIO1 yellow [v-18, h130, v355]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-2.svg)
+</details>
 
 | 線 | 9K | 20K |
 | --- | --- | --- |

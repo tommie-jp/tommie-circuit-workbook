@@ -42,6 +42,10 @@ board: PF
 受信の基板 (2-2 の図2b) の検波出力を、検出の 1 枚め (2-3 の図4b、入力増幅・基準電圧・しきい値) の入力へつなぐ。
 5 V の電源は受信の基板の「電源 5 V」の箱から入れ、入力増幅の基板へは受信の基板から 5 V と GND を渡す。
 
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/10-assembly-1.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
+
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
 title: 図1 受信と入力増幅の基板をつなぐ
@@ -211,12 +215,16 @@ links:
   - 受信.GND 入力増幅.GND
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/10-assembly-1.svg)
+</details>
 
 ### 図2: 比較器 → ユニット 1
 
 検出の 3 枚め (2-3 の図6b、整流と平滑・比較器) の T440 と T880 を、状態遷移のユニット 1 (2-9 の図1b、同期とエッジ検出) へつなぐ。
 5 V と GND は、どちらの基板も元の題と同じく共通の電源から入れる (比較器の基板は縁の `j18` と `k1`、ユニット 1 の基板は「電源 5 V」の箱)。この図では線を描いていない。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/10-assembly-2.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -498,7 +506,7 @@ links:
   - 比較器.T_880 ユニット1.T_880 green
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/10-assembly-2.svg)
+</details>
 
 ### 図の基板と元の題の違い
 

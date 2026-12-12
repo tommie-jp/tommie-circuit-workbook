@@ -20,6 +20,10 @@ source: 自作
 
 クリッパ (振幅を ±0.7 V あたりで削る)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/09-diode-clipper-clamper-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイオードクリッパ (W1 で入れ、CH2 と CH1 で比べる)
@@ -46,9 +50,13 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/09-diode-clipper-clamper-1.svg)
+</details>
 
 クランパ (波形全体を上へずらす)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/09-diode-clipper-clamper-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -76,12 +84,16 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/09-diode-clipper-clamper-2.svg)
+</details>
 
 ## 実体配線図
 
 Analog Discovery (AD) の W1 から ±5 V・1 kHz の方形波を入れ、CH2 (2+) で入力を、
 CH1 (1+) で出力を見る (図3・図4)。1−・2−・GND は上の − レールへ。直流の電源は要らない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/09-diode-clipper-clamper-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +120,11 @@ wires:
   - AD.1+ -- a13 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/09-diode-clipper-clamper-1.svg)
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/09-diode-clipper-clamper-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -135,7 +151,7 @@ wires:
   - AD.1+ -- a14 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/09-diode-clipper-clamper-2.svg)
+</details>
 
 ## 動作
 
@@ -193,6 +209,10 @@ W1 (か信号発生器) で ±5 V、1 kHz の方形波を入れ、オシロス�
 
 CH1 (出力) と CH2 (入力) を同じ 2 V/div で重ねる (DC 結合)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/09-diode-clipper-clamper-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 クリッパの出力 (CH1) と入力 (CH2) — 出力は ±0.7 V で頭打ち
@@ -203,7 +223,11 @@ ch2: {wave: square 1kHz 5V, range: 2V/div}
 measure: [vmax, vmin, vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/09-diode-clipper-clamper-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/09-diode-clipper-clamper-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -215,11 +239,13 @@ ch2: {wave: square 1kHz 5V, range: 2V/div, position: -1div}
 measure: [vmax, vmin, vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/09-diode-clipper-clamper-2.svg)
+</details>
 
 ## LTspice での確かめ
 
 `sim/09-diode-clipper-clamper.cir` で、±5 V・1 kHz の方形波を図1・図2 に入れて定常状態の最大・最小を読んだ。ダイオードは 1N4148 の代用モデル (`09-rf/sim/agc.cir` の D4148。実測ではない)。
+
+<details><summary>結果の表</summary>
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
@@ -227,6 +253,8 @@ measure: [vmax, vmin, vpp, freq]
 | クランパの出力の最小 | 約 −0.5 V | −0.50 V | 合う |
 | クランパの出力の最大 | 約 +9.5 V | +9.57 V | 合う |
 | クランパの振幅 | 約 10 V | 10.07 V | 合う |
+
+</details>
 
 クランパの下限は、1-1 の LED のように「0.7 V 残る」と見ると −0.7 V になるが、D3 に流れる電流は 100 kΩ の負荷を補う数十 µA しかなく、V<sub>F</sub> が低い (約 0.5 V)。
 本文と図6 は最初 0.7 V の見積りで書いてあったのを、この結果に合わせて −0.5 V・+9.5 V (持ち上げ 4.5 V) に直した。

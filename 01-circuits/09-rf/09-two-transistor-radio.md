@@ -26,6 +26,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/09-two-transistor-radio.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 石ラジオ (W1 で AM を入れ、CH2 で RF 入力・CH1 で音声出力を見る)
@@ -84,7 +88,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/09-two-transistor-radio.svg)
+</details>
 
 `+5V` は Analog Discovery の電源出力 V+ (WaveForms の Supplies で 5 V)。放送を聞くときは
 W1・C<sub>T</sub>・CH1・CH2 を外し、単 3 電池 3 本 (4.5 V) でもよい。
@@ -140,6 +144,10 @@ V<sub>C2</sub> = 1.86 V、I<sub>C2</sub> = 0.67 mA。上の計算値 (hFE = 200)
   470 kΩ/101 ≈ 4.7 kΩ になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/09-two-transistor-radio.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -213,7 +221,7 @@ wires:
   - -t61 -- -b61 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/09-two-transistor-radio.svg)
+</details>
 
 フルサイズ (63 列) のブレッドボードに、左から同調 → 高周波増幅 → 検波 → 低周波増幅の順に並べる。
 Analog Discovery は 1 台だが、線が交わらないよう図では箱を 2 つに分けた。上の箱が電源と W1、下の箱がオシロの CH2・CH1。
@@ -257,6 +265,10 @@ VC1 を回して CH1 の振幅が最大になる所が 1 MHz の同調点。外�
 
 ## 計器の画面
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/09-two-transistor-radio-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 RF 入力 (CH2、1MHz を 1kHz・30% で AM) と音声出力 (CH1)
@@ -267,12 +279,16 @@ ch2: {wave: = 5mV * (1 + 0.3 * sin(2 * pi * 1kHz * t)) * sin(2 * pi * 1MHz * t),
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/09-two-transistor-radio-1.svg)
+</details>
 
 - CH2 は 1 MHz の搬送波が塗りつぶしの帯に見え、その**包絡線が 1 kHz でふくらむ**。
   Vpp は包絡線の山で 13 mVpp (= 10 mVpp × 1.3)、谷で 7 mVpp
 - CH1 は包絡線を取り出して増幅した 1 kHz の波、約 **0.9 Vpp** (LTspice の 1 kHz 成分 0.89 Vpp。2 次の歪みが 1 割ほど乗り、図は正弦波で描いた)。Q2 で反転するので、
   **包絡線の山で CH1 が谷**になる (位相 180°)。検波で 1 MHz は消えている
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/09-two-transistor-radio-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -283,7 +299,7 @@ ch2: {wave: sine 1MHz 10mVpp, range: 2mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/09-two-transistor-radio-2.svg)
+</details>
 
 W1 の変調を切って (無変調の搬送波) 横軸を 0.5 µs/div にすると、帯の中身が 1 MHz の正弦波だと分かる。
 AD3 のアナログ入力は、BNC アダプタ付きで帯域 30 MHz 以上 (−3 dB)、6 MHz まで −0.1 dB に収まるので、1 MHz は形のまま見える。2×15 ピンのヘッダに直接つないでも 9 MHz (−3 dB)、2.9 MHz (−0.5 dB) あり、1 MHz は読める。
@@ -296,6 +312,10 @@ W1 の代わりに LiteVNA64 を使うと、バーアンテナの 1 次 (約 530
 03-nanovna/03-fixtures/01-series-fixture.md (3-1) の直列治具が使える。
 
 見えるはずの画面 (理想のモデル。コイルの損失を並列の 333 kΩ (Q = 100) とした目安で、実測ではない)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/vna/09-two-transistor-radio.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -310,7 +330,7 @@ markers:
   - 0.998M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/vna/09-two-transistor-radio.svg)
+</details>
 
 - 谷の位置は f<sub>0</sub> = 1 / (2π√(530 µH × 48 pF)) ≈ 0.998 MHz で、図の読み値は 0.998 MHz で約 −70 dB。VC1 を回すと動く
 - 実物は図ほど深くならない。コイルの Q、バーアンテナの置き方、治具の漏れで浅くなり、手や金属を近づけても動く
@@ -344,6 +364,8 @@ markers:
 1N60 の代用 (IS = 250 nA・N = 1.3・RS = 20 Ω・CJO = 1 pF。順方向 0.25 V で 0.4 mA になるよう置いた目安)。
 目安から作った仮定で、実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の計算値 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V<sub>C1</sub>、I<sub>C1</sub>、I<sub>D1</sub> | 2.2 V、1.45 mA、0.42 mA | 2.04 V、1.59 mA、0.38 mA | ほぼ合う (hFE 250 の仮定の差) |
@@ -354,6 +376,8 @@ markers:
 | CH1 の音声 | 2.3 Vpp (旧、3 mVpp で) | 0.89 Vpp (10 mVpp で)、50 mVpp (3 mVpp で) | 直した (W1 の目安を 10 mVpp に) |
 | 同調の範囲 (L = 530 µH) | 531 kHz〜1602 kHz | 170 pF で 530.2 kHz、18.6 pF で 1602 kHz | 合う (19 pF は 1586 kHz なので 18.6 pF に直した) |
 | 図5 の谷 | 0.998 MHz、約 −70 dB | 1/(2π√(LC)) = 0.998 MHz、2Z<sub>0</sub>/(R<sub>p</sub> + 2Z<sub>0</sub>) = −70.5 dB | 合う (式による確認) |
+
+</details>
 
 放送の受信そのものとバーアンテナの感度は、電波とアンテナで決まるのでシミュレーションの対象外。
 

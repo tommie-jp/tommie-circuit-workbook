@@ -50,6 +50,10 @@ NanoVNA のポートは SMA のメス。ところが測りたい物には、Wi-F
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/07-connector-types.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 と CH1 の間に変換アダプタ 2 個 (SMA-BNC-SMA)
@@ -78,7 +82,7 @@ notes:
   - text 11.6,2 blue left: CH1 へ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/07-connector-types.svg)
+</details>
 
 T1・T2 はアダプタの中の 50 Ω の線 (片側 25 mm、PTFE で VF 0.7)、L1 は BNC の継ぎ目に残る
 インダクタンス。どちらも**仮定の値**で、アダプタごとに違う。
@@ -98,6 +102,10 @@ T1・T2 はアダプタの中の 50 Ω の線 (片側 25 mm、PTFE で VF 0.7)�
 | 表示 | S11 の Log Mag と S21 の Log Mag (図3 は S21 の代わりに S11 の SWR) |
 
 50 Ω の BNC を挟んだときの**見えるはずの画面** (仮定のモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/07-connector-types-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -120,13 +128,17 @@ notes:
   - text 700M -60dB: 周波数が 10 倍で反射は +20 dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/07-connector-types-1.svg)
+</details>
 
 - S21 はほぼ 0 dB のまま (1.5 GHz で −0.01 dB)。**通過だけ見ていると、アダプタの影響に気づかない**
 - S11 は 100 MHz の −50 dB から 1.5 GHz の −26.5 dB まで上がる。これがアダプタを挟んだときの
   「読める反射の下限」になる (1-7 の Load と同じ考え方)
 
 75 Ω の線 (75 Ω の BNC の中身など) が 3 cm 混ざったとき。設定は図2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/07-connector-types-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -144,7 +156,7 @@ markers:
   - 1.5G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/07-connector-types-2.svg)
+</details>
 
 - 3 cm でも 1 GHz で S11 −10.2 dB (SWR 1.9)。この反射は Z0 が違うことから来るので、
   **ポート延長でも消えない**
@@ -152,6 +164,10 @@ markers:
 
 SMA の Thru のつもりで、片方に RP-SMA のアダプタが混ざっていたとき (中心がつながらず、
 0.1 pF ほどの容量だけでつながると**仮定**)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/07-connector-types-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -174,7 +190,7 @@ expect:
     why: 開放で S11 が 0 dB に張り付くのを見せる図
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/07-connector-types-3.svg)
+</details>
 
 - S21 は 100 MHz で −44 dB、1.5 GHz で −20.6 dB。**容量でつながるので、周波数を上げると
   少し通る**。S21 が右上がりで、S11 が 0 dB に張り付いていたら、まず中心のつながりを疑う
@@ -199,6 +215,8 @@ S11 が大きく波打つ (図3。長いほど低い周波数から)。中心が
 
 `sim/07-connector-types.cir` で、図2〜図4 の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、伝送線路は損失なしの T 素子、コイルの直列抵抗は 1 µΩ (マイクロオーム))。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (BNC 往復) | 100 MHz / 500 MHz / 1 GHz / 1.5 GHz | S11 | −50.06 / −36.08 / −30.06 / −26.54 dB | −50.06 / −36.08 / −30.06 / −26.54 dB | 合う |
@@ -206,6 +224,8 @@ S11 が大きく波打つ (図3。長いほど低い周波数から)。中心が
 | 図3 (75 Ω 3 cm) | 同 | S11 | −28.55 / −14.99 / −10.18 / −8.49 dB | −28.55 / −14.99 / −10.18 / −8.49 dB | 合う |
 | 同 | 同 | S21 | −0.01 / −0.14 / −0.44 / −0.66 dB | −0.006 / −0.140 / −0.438 / −0.664 dB | 合う |
 | 図4 (0.1 pF) | 同 | S21 | −44.04 / −30.06 / −24.05 / −20.55 dB | −44.04 / −30.06 / −24.05 / −20.55 dB | 合う |
+
+</details>
 
 ## 出典
 

@@ -30,6 +30,10 @@ device: H4
 GP を給電点の等価回路 (直列 R-L-C) で表す。R1 だけがラジアルの角度で変わり、
 L1・C1 は 145 MHz で共振する値 (エレメントの長さで決まる) のまま。基板は使わない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/10-ground-plane.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP の給電点 (直列 RLC の等価回路)
@@ -46,7 +50,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/10-ground-plane.svg)
+</details>
 
 - R1 は水平のラジアルで 36 Ω、45° 下向きで 50 Ω (下の表)。**等価回路**の値
 - L1 = 250 nH は 7-2 のダイポール (500 nH) の半分。GP はダイポールの片側を地面の鏡で
@@ -80,6 +84,10 @@ wires:
 
 ラジアルを水平に張ったときの**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/10-ground-plane-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -99,9 +107,13 @@ markers:
   - 150M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/10-ground-plane-1.svg)
+</details>
 
 ラジアルを 45° 下へ垂らしたときの**見えるはずの画面** (設定は図2 と同じ。R1 だけ 50 Ω)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/10-ground-plane-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -122,7 +134,7 @@ markers:
   - 150M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/10-ground-plane-2.svg)
+</details>
 
 - 図2 の Smith は共振点で中心より左 (r = 0.72)、図3 は**ちょうど中心**に来る
 - SWR の谷は図2 で 1.39、図3 で 1.00。谷の幅 (SWR 2 以下) は図3 のほうが広い
@@ -149,6 +161,8 @@ markers:
 `sim/10-ground-plane.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 140 MHz | SWR | 1.64 | 1.64 | 合う |
@@ -157,6 +171,8 @@ markers:
 | 図3 | 140 MHz | SWR | 1.37 | 1.37 | 合う |
 | 図3 | 145 MHz | SWR | 1.00 | 1.00 | 合う |
 | 図3 | 150 MHz | SWR | 1.36 | 1.36 | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

@@ -36,6 +36,10 @@ S11 では読めない。そこで 3-2 の**並列治具** (シャント) で S2
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/22-elec-oscon-ceramic.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 並列治具からコンデンサを GND へ (1 つずつ付け替える)
@@ -54,7 +58,7 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/22-elec-oscon-ceramic.svg)
+</details>
 
 - C1 は電解・OS-CON・セラミックを 1 つずつ付け替える。極性のある電解と OS-CON は + を上 (信号の線の側) にする
 - 直流の電圧は掛けない (NanoVNA の出力だけ)。セラミックの容量は直流の電圧で下がるが、この測定では見えない
@@ -62,6 +66,10 @@ wires:
 ## 実体配線図
 
 3-2 の並列治具の R1 の代わりに C1 を挿す (4-8 と同じ置き方)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/22-elec-oscon-ceramic.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - o9 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/22-elec-oscon-ceramic.svg)
+</details>
 
 - C1 は胴を基板に付け、リードを最短で切る。OS-CON はアルミ電解と同じ形の部品として描いた (図の部品の種類に OS-CON が無いため)
 - **GND の戻りを短く**: C1 の − のリード (h7) から J1・J2 の外皮までの黒の線の長さが、そのまま ESL に足される。
@@ -121,6 +129,10 @@ wires:
 
 OS-CON の見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/22-elec-oscon-ceramic.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -139,9 +151,13 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/22-elec-oscon-ceramic.svg)
+</details>
 
 3 つの \|Z\| を対数の軸で重ねる (モデルから計算した値。NanoVNA の画面ではない)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/graph/22-elec-oscon-ceramic.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -158,7 +174,7 @@ notes:
   - mark 10M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/graph/22-elec-oscon-ceramic.svg)
+</details>
 
 ## 見るべき値
 
@@ -186,6 +202,8 @@ notes:
 `sim/22-elec-oscon-ceramic.cir` で、3 つのモデルをシャントにして LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。
 LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (OS-CON) | 100 kHz | S21 | −59.00 dB | −59.00 dB | 合う |
@@ -195,6 +213,8 @@ LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想
 | 表 (電解) | 1 MHz | S21 | −30.15 dB | −30.15 dB | 合う |
 | 表 (セラミック) | 1 MHz | S21 | −72.70 dB | −72.69 dB | 合う |
 | 表 (セラミック) | 10 MHz | S21 | −42.53 dB | −42.53 dB | 合う |
+
+</details>
 
 7 点すべて合う。図4 の \|Z\| は同じ式なので、表の \|Z\| と図の読み値を突き合わせた (算術)。
 

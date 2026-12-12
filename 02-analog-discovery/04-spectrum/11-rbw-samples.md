@@ -18,6 +18,10 @@ RBW = 窓の ENBW (ビン単位) × ビンの幅、ビンの幅 = サンプル�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/11-rbw-samples.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -30,7 +34,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/11-rbw-samples.svg)
+</details>
 
 実体配線図は載せない。基板を使わず、W1 と 1+ を付属のワイヤで直につなぐだけで (GND と 1− は GND へ)、つなぎ方は 0-3 の図2 と同じ。
 
@@ -45,6 +49,10 @@ wires:
 AM 波は搬送波 10 kHz (+10.00 dBm) の両側 ±100 Hz に側波帯 (振幅 0.25 V、−2.04 dBm) が 1 本ずつ立つ (4-7)。
 図のサンプル周波数は f<sub>s</sub> = Stop × 2.56 = 26.88 kHz として描いた (目安)。
 4-1 のとおり AD3 の f<sub>s</sub> はシステムクロックを整数で割った値に丸まるので、ビンの幅は画面の表示を読む。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/11-rbw-samples-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -62,7 +70,11 @@ signal:
 markers: [10kHz, 9.9kHz, 10.05kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/11-rbw-samples-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/11-rbw-samples-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -80,7 +92,11 @@ signal:
 markers: [10kHz, 9.9kHz, 10.05kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/11-rbw-samples-2.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/11-rbw-samples-3.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -98,10 +114,14 @@ signal:
 markers: [10kHz, 9.9kHz, 10.05kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/11-rbw-samples-3.svg)
+</details>
 
 マーカーは搬送波 (M1)、下側側波帯 (M2)、搬送波と上側側波帯の真ん中の 10.05 kHz (M3、谷の深さ) に置いた。
 図2 では M3 が搬送波とほとんど同じ高さで、谷が無い。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/11-rbw-samples.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -113,7 +133,7 @@ cursors: [0, 10ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/11-rbw-samples.svg)
+</details>
 
 カーソルの間隔 10 ms がエンベロープの 1 周期 (100 Hz)。図2〜4 の側波帯の間隔 100 Hz と同じ数である。
 
@@ -151,6 +171,8 @@ measure: [vmax]
 計器の設定の算術と数値 FFT (Python の numpy・scipy) で確かめた。LTspice の対象ではない。
 f<sub>s</sub> = 26.88 kHz で AM 波 (10 kHz、100 Hz、50%) を N 点取り、窓を掛けて 16 倍に 0 を詰めて読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 数値 FFT | 判定 |
 | --- | --- | --- | --- |
 | ENBW (Flat-top / Hann) | 3.77 / 1.50 ビン | 3.77 / 1.50 ビン | 合う |
@@ -159,6 +181,8 @@ f<sub>s</sub> = 26.88 kHz で AM 波 (10 kHz、100 Hz、50%) を N 点取り、�
 | 2048 点 Flat-top の 10.05 kHz | 約 −19 dBm | −19.00 dBm | 合う |
 | 8192 点 Flat-top の側波帯 | −2.04 dBm | −2.04 dBm | 合う |
 | 8192 点の T | 305 ms | 304.8 ms | 合う |
+
+</details>
 
 ## 出典
 

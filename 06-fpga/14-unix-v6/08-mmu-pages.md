@@ -51,6 +51,10 @@ PDP-11 の番地は 16 ビットで、プログラムが指せるのは 64 KB �
 
 PDR は、ビット 14〜8 が長さ (クリック数 − 1)、ビット 6 が「書かれた」の印、ビット 3 が伸びる向き (1 で下向き)、ビット 2〜1 が許し (00 = 使えない、01 = 読むだけ、11 = 読み書き)。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/08-mmu-pages.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -86,7 +90,7 @@ U7 --> PS : PAR 1411
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/08-mmu-pages.svg)
+</details>
 
 ## 手順
 

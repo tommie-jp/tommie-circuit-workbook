@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/09-bnc-adapter-vs-header.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 の方形波を 74HC14 に通して速いエッジを作る
@@ -38,7 +42,7 @@ notes:
   - text 1,6 small left: "使わない入力 PIN 1・3・5 は GND、PIN 9・11 は +5V"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/09-bnc-adapter-vs-header.svg)
+</details>
 
 - W1 は 0〜5 V の方形波 (振幅 2.5 V・オフセット 2.5 V)、100 kHz。W1 のエッジの立ち上がり (付属ワイヤで約 39 ns) は、
   74HC14 のしきい値を通り過ぎる時刻を決めるだけで、出力のエッジの速さは 74HC14 が決める
@@ -46,6 +50,10 @@ notes:
 - 電源は V+ の 5 V。C1 (0.1 µF (マイクロファラド)) は IC のすぐそばのデカップリング
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/09-bnc-adapter-vs-header.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - j16 -- -b16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/09-bnc-adapter-vs-header.svg)
+</details>
 
 - 74HC14 の 1 番は左下 (f10)。上の段の右から PIN 14 (VCC, e10)・13 (6A, e11)・12 (6Y, e12)
 - 使わない入力は、上の段の 4A (e15)・5A (e13) を +5 V のレールへ、下の段の 1A (f10)・2A (f12)・3A (f14) を下の GND のレールへ
@@ -94,6 +102,10 @@ wires:
 | Scope (CH1) | Range 2 V/div 程度、トリガは CH1 の立ち上がり 2.5 V、20 ns/div。Measurements に Rise Time。BNC アダプタのときはプローブの倍率を 10× に合わせ、補正を済ませておく (2-9) |
 | Device Options | system frequency を最大の 125 MHz にする (標本の間隔が 8 ns になる) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/09-bnc-adapter-vs-header.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 同じ 6Y のエッジ — ヘッダ直結は約 40 ns、BNC アダプタは約 14 ns で立ち上がる
@@ -104,7 +116,7 @@ ch2: {wave: square 100kHz 2.5V offset 2.5V | rc 6.5ns, range: 1V/div, position: 
 measure: [rise, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/09-bnc-adapter-vs-header.svg)
+</details>
 
 図3 の ch1 はヘッダ直結 (付属ワイヤ)、ch2 は BNC アダプタ + 10:1 プローブで同じ点を測ったときの見込み。
 2 回に分けて測った波を、同じ尺度で重ねて描いてある。どちらも 1 次の RC (τ (タウ) = t<sub>r</sub> ÷ 2.2) で近似した理想の形
@@ -143,10 +155,14 @@ measure: [rise, vpp]
 `sim/09-bnc-adapter-vs-header.cir` で、74HC14 の出力を 10〜90 % が 8 ns の台形の段 (仮定) とし、
 オシロの段をそれぞれ f<sub>−3dB</sub> = 9 MHz と 30 MHz の 1 次ローパス (仮定) に通して 10〜90 % の時間を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ヘッダ直結 (9 MHz) の t<sub>r</sub> | 39.7 ns | 39.65 ns (入力の段は 8.00 ns) | 合う |
 | BNC アダプタ (30 MHz) の t<sub>r</sub> | 14.2 ns | 14.36 ns | 合う (0.2 ns 長い) |
+
+</details>
 
 二乗和の平方根は、段の応答がガウス形のときの式で、1 次ローパスと台形の組では少しずれるが、ずれは 0.2 ns 以下だった。図3 の τ (18 ns・6.5 ns) は、この 2 つの値に合わせて選んだ。
 

@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/06-power-triangle-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 遅れ力率の負荷 (R1 + L1)
@@ -47,13 +51,17 @@ wires:
   - 1,7 -- 6,7 -- 8,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/06-power-triangle-1.svg)
+</details>
 
 - V1 は AD の波形発生器 W1。Rs (10 Ω (オーム)) は線電流 I を測るシャント。
   CH2 は Rs の両端 (差動)、CH1 は受電端 (R1 + L1) の電圧
 - R1 + L1 が遅れ力率の負荷。3-7 ではこの負荷にコンデンサを並列に足す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/06-power-triangle.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -78,7 +86,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/06-power-triangle.svg)
+</details>
 
 ## 計器の設定
 
@@ -94,6 +102,10 @@ wires:
 
 電流 (CH2) は数十 mV なので、CH1 と違う V/div にしてある。赤の線は Math の瞬時電力 p (単位 W)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/06-power-triangle.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 線電流 (CH2、20 mV/div) は 53° 遅れ、瞬時電力 (Math) の平均が P
@@ -105,7 +117,7 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 500uW/div, position: -2div}
 measure: [vmax, rms, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/06-power-triangle.svg)
+</details>
 
 MATH の Avg (815 µW (マイクロワット)) が有効電力 P。p は電源の 2 倍の周波数で振れ、谷のあたりで負になる —
 コイルが蓄えた分を電源へ返す時間で、これが無効電力 Q の往復にあたる。
@@ -117,6 +129,10 @@ AD の CH2 は Rs の両端を差動で挟む (2− が 10 列)。汎用オシ�
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。Rs の電圧は最大 59 mV と小さく、
 CH1 − CH2 の引き算では 8 bit の分解能に埋もれるので、0-3 と同じく **Rs を GND 側 (戻りの線) へ移す**
 (図4)。Rs は戻りの線に入っても、線路の抵抗の役はそのまま。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/06-power-triangle-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -138,7 +154,7 @@ wires:
   - 1,9 -- 3,9 -- 7,9 -- 9,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/06-power-triangle-2.svg)
+</details>
 
 - W1 は FG の OUT (High-Z)。CH1 の先端は FG の出力 (負荷の上)、CH2 の先端は Rs の上、
   グランドクリップは 2 本とも GND
@@ -186,12 +202,16 @@ R1 に足して計算し直すとよい。
 
 `sim/06-power-triangle.cir` で R1 = 47 Ω、L1 = 10 mH (巻線抵抗は 0)、Rs = 10 Ω、1 kHz、振幅 0.5 V の AC 解析を行った。W1 の振幅は本文に書かれていないので、線電流 5.9 mA から 0.5 V と逆算した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 線電流の最大値 | 5.9 mA | 5.89 mA | 合う |
 | 受電端の電圧の最大値 | 0.462 V | 0.462 V | 合う |
 | 力率 (受電端) | 0.60 遅れ | cos(5.4° + 47.8°) = 0.60 (遅れ) | 合う |
 | P / Q / S (算術) | 0.82 / 1.09 / 1.36 mW | 0.5 I² R = 0.82、0.5 I² X_L = 1.09、S = 1.36 mW | 合う |
+
+</details>
 
 ## 出典
 

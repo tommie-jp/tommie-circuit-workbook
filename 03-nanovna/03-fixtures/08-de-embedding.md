@@ -36,6 +36,10 @@ A と B は単独では測れない (片側がユニバーサル基板の上で�
 治具に 10 Ω を挿したときの等価回路。C は SMA の根元の容量、L は SMA から部品までの
 線のインダクタンス (値は見積もり)。L3 は部品のピン (i6〜i9 の 3 穴ぶん)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/08-de-embedding.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 治具ごと測った 10 Ω の等価回路
@@ -67,7 +71,7 @@ notes:
   - text 13,1 blue center: 治具 B
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/08-de-embedding.svg)
+</details>
 
 - 青い枠 A・B が引きたい治具。真ん中の R1 だけが部品
 - 小さい抵抗ほど治具の L が効く (10 Ω に対して、300 MHz の 52 nH は +j98 Ω)。
@@ -87,6 +91,10 @@ notes:
 ユニバーサル基板は切らない。部品のピンが通る i6〜i9 の 3 穴も線にする。こうすると、引いた後に
 残るのは「部品」と「同じ長さの線」の差になり、ピンの L3 は線のぶんで消える。
 
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/08-de-embedding.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
+
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
 board:
@@ -104,7 +112,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/08-de-embedding.svg)
+</details>
 
 - 線の太さ・GND の回し方も 3-1 とそろえる。**2x-Thru と治具が違う作りだと、
   違ったぶんが部品の値に残る**
@@ -121,6 +129,10 @@ wires:
 | 保存 | 2x-Thru と、10 Ω を挿した治具を、同じ掃引で `.s2p` に保存する (2-4・2-5) |
 
 **1. 2x-Thru** — 見えるはずの画面。線のインダクタンスで Smith の点が中心から上へずれる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/08-de-embedding-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -139,9 +151,13 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/08-de-embedding-1.svg)
+</details>
 
 **2. 3-1 の治具に 10 Ω** — 治具ごと測った値。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/08-de-embedding-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -163,9 +179,13 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/08-de-embedding-2.svg)
+</details>
 
 **3. De-embedding の後** — 治具を引くと、部品だけ (50 Ω + 10 Ω = 60 Ω の 1 点) が残る。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/08-de-embedding-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -181,7 +201,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/08-de-embedding-3.svg)
+</details>
 
 ## 計算 (scikit-rf)
 
@@ -253,6 +273,8 @@ ABCD 行列で計算すると、300 MHz で引いた後の直列のインピー�
 
 CH1 は 50 Ω で終端した。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (2x-Thru) | 100 MHz | R + jX | 51.9 Ω + j30.1 Ω | 51.91 Ω + j30.13 Ω | 合う |
@@ -262,6 +284,8 @@ CH1 は 50 Ω で終端した。
 | 図4 | 300 MHz | S21 | −3.04 dB | −3.04 dB | 合う |
 | 図5 (引いた後) | 100 MHz・300 MHz | R + jX | 60.0 Ω + j0.0 Ω | 60.00 Ω + j0.00 Ω | 合う |
 | 図5 | 同 | S21 | −0.83 dB | −0.83 dB | 合う |
+
+</details>
 
 引く計算は算術で確かめた。A = C 1 pF + L 26.05 nH、B = L 26.05 nH + C 1 pF を外すと、直列の L は (11.3 + 6.8 + 34.0) − 52.1 = 0 nH になり、10 Ω だけが残る。
 2x-Thru を 20 穴 (43.9 nH) にした場合の残り 52.1 − 43.9 = 8.2 nH は、300 MHz で 2π × 300 MHz × 8.2 nH = +j15.5 Ω で、本文の「+j15.5 Ω」と合う。

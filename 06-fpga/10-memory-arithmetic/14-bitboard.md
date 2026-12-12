@@ -44,6 +44,10 @@ device: SIM
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/14-bitboard.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -76,7 +80,7 @@ L --> N
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/14-bitboard.svg)
+</details>
 
 ## Verilog
 
@@ -188,6 +192,10 @@ PASS: 4 面と乱数の 10000 面で参照と同じ
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 64 ビットの盤は画面に収まらないので、3 つの数 (7 ビット) だけを出した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/14-bitboard.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 盤を替えるたびに石の数と合法手の数が同じ時刻に変わる (クロックは無い)
@@ -222,7 +230,7 @@ buses:
 cursors: [5us, 35us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/14-bitboard.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

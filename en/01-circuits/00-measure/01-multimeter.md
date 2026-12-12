@@ -6,7 +6,7 @@ title: Measuring Voltage, Current and Resistance with a Multimeter — Using a V
 tier: 50
 source: 自作
 board: BB
-ja: faddfecf4c0feb82389f47ccad09cf46bdad507d
+ja: 7a215ff85acfa80ca23c291de7151b714dc89fa4
 ---
 
 # 0-1 Measuring Voltage, Current and Resistance with a Multimeter — Using a Voltage Divider
@@ -20,6 +20,10 @@ You try each of the three in turn on a **voltage divider** (a circuit that split
 made of two resistors in series.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/circuit/01-multimeter.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -40,7 +44,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/circuit/01-multimeter.svg)
+</details>
 
 In Fig. 1, the ammeter (`A1`) is inserted between the power supply and `R1` so that it is in series, and the voltmeter (`V2`)
 is connected in parallel across `R2`. R1 = R2 = 10 kΩ and the supply is 5 V.
@@ -51,6 +55,10 @@ Find the current with Ohm's law (I = V / R).
 - Voltage across R2: 5 V × 10k/(10k+10k) = **2.5 V**
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/breadboard/01-multimeter.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -79,7 +87,7 @@ wires:
   - MULT.COM -- d15 gray
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/breadboard/01-multimeter.svg)
+</details>
 
 The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD below). Set V+ to 5 V in WaveForms and turn the output on.
 It is the box at the top of Fig. 2: connect V+ to the top + rail and GND to the top − rail.
@@ -132,10 +140,14 @@ There is no oscilloscope figure. This exercise looks only at DC voltage, current
 
 `sim/01-multimeter.cir` solves the voltage divider in Fig. 1 (the ammeter is 0 Ω and the voltmeter is ideal).
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Circuit current | 0.25 mA | 0.250 mA | Match |
 | Voltage across R2 | 2.5 V | 2.50 V | Match |
+
+</details>
 
 The effect of the internal resistance of a real multimeter is covered in 0-4.
 

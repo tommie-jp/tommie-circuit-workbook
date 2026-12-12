@@ -25,6 +25,10 @@ RTL は vm80a (8080 の互換チップの写真から起こした Verilog) を�
 
 CP/M の CCP がプロンプト `A>` の `A` を出すときの道筋。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/12-8080-cpm-io-bus.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -46,7 +50,7 @@ BIOS -> B : RET
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/12-8080-cpm-io-bus.svg)
+</details>
 
 - BIOS の入口は `F200` から 3 バイトずつ並ぶ飛び先の表。5 番目 (`F20C`) が CONOUT
 - CONOUT は 3 命令だけ。soft-fpga の `sw/cpm/bios/bios.asm` は z80asm で書いてあるので綴りは Z80 だが、使っているのは 8080 にもある命令
@@ -233,6 +237,10 @@ cmake -S . -B build && cmake --build build --target probe8080
 PC で取った 22 サンプル (11 T ステート) を `logic` のフェンスで描く。1 T を 1 ms と置いた仮の目盛で、`CLK` は soft-fpga の `clk` (1 T に 2 周期)。
 `T` は soft-fpga の `t_state` のレーンと同じ、マシンサイクルの中の T ステートの番号。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/12-8080-cpm-io-bus.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 OUT 01h は 4 + 3 + 3 T で、最後の I/O のサイクルで WR_N が 1 T 下がる
@@ -253,7 +261,7 @@ cursors: [1.5ms, 9.25ms]
 trigger: IO_REQ rising at 9ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/12-8080-cpm-io-bus.svg)
+</details>
 
 | 時刻 (ms) | マシンサイクル | status | addr | 何が起きるか |
 | --- | --- | --- | --- | --- |

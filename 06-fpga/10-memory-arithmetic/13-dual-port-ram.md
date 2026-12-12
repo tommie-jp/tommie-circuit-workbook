@@ -36,6 +36,10 @@ FIFO (10-3) や、クロックの違う 2 つの回路の間の受け渡し (9-8
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/13-dual-port-ram.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -57,7 +61,7 @@ M --> Q
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/13-dual-port-ram.svg)
+</details>
 
 ## Verilog
 
@@ -127,6 +131,10 @@ PASS
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 番地は上の 2 ビット (3〜2) が常に 0 なので下の 2 ビットだけを出した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/13-dual-port-ram.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 25 us は 1 番地に書きながら 0 番地の 11 を読み 35 us は同じ 2 番地で書く前の 00
@@ -163,7 +171,7 @@ buses:
 cursors: [30us, 40us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/13-dual-port-ram.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

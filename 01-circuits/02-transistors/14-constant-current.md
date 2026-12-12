@@ -23,6 +23,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/14-constant-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 定電流源。A は Tr + ツェナー、B は Tr 2 石 (負荷の上を W1 で振る)
@@ -71,7 +75,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/14-constant-current.svg)
+</details>
 
 図1 の電源は AD3 の Supplies の ±5 V (V+ が +5 V、V− が VEE = −5 V)。両電源にしたのは、5 V の単電源ではツェナー (5.1 V) とトランジスタの電圧が収まらないため。
 W1 は 2 つの負荷 `RL1`・`RL2` (680 Ω (オーム)) の上を同時に振る。CH1 で W1、CH2 で `RL1` の両端 (差動) を見る。B を見るときは CH2 を `RL2` へつなぎ替える。
@@ -88,6 +92,10 @@ W1 は 2 つの負荷 `RL1`・`RL2` (680 Ω (オーム)) の上を同時に振�
 A は温度に強いが動ける幅が狭く、B は動ける幅が広いが温度に弱い。B の `RS` を流れる電流は、Q3 を指で温めると減るのが分かる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/14-constant-current.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -135,7 +143,7 @@ wires:
   - g18 -- g16 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/14-constant-current.svg)
+</details>
 
 図2 は full のブレッドボード。部品は下のブロックに並べ、**レールの使い方が 3 つある**ので注意する。
 
@@ -154,6 +162,10 @@ wires:
 W1 を Triangle、100 Hz、Amplitude 2.5 V、Offset 2.5 V (0〜5 V)。CH1 と CH2 は 1 V/div・Offset −4 V、時間軸 1 ms/div、
 CH1 の立ち下がり 2.5 V でトリガして画面の左端に寄せる。CH2 は差動 (2+ が W1、2− が負荷の下) で、`RL` の両端の電圧 = 電流 × 680 Ω を見る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/14-constant-current-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 A (Tr + ツェナー) — W1 が 1.5 V を下回ると負荷の電流が減る
@@ -165,10 +177,14 @@ cursors: [0.98ms, 2.5ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/14-constant-current-1.svg)
+</details>
 
 図3 の X1 は W1 が 1.52 V の所で、CH2 (A の負荷) がここから下がり始める。X2 (W1 = 0 V) では 0.88 V (1.3 mA) まで落ちる。
 2− を `j23` に挿し替えると図4 になり、CH2 (B の負荷) は 2.07 V (3.05 mA) の一直線のまま変わらない。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/14-constant-current-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -181,7 +197,7 @@ cursors: [0.98ms, 2.5ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/14-constant-current-2.svg)
+</details>
 
 図3・図4 の CH2 の値は LTspice の .dc の読み (下の節) を折れ線にしたもの。A が下がり始める所は、Q1 が飽和に入る所である。
 
@@ -220,6 +236,8 @@ W1 が 2 つの負荷へ出す電流は合わせて約 6.4 mA で、AD3 の Wave
 `sim/14-constant-current.cir` で W1 を −5〜+5 V に振る .dc を回し、負荷・`RE`・`RS` の電圧と、負荷の電流が 1 % 落ちる W1 を読んだ。
 トランジスタは 2-3 と同じ 2SC1815 の代用モデル、ツェナーは 1N5231B に似せたモデル (5 mA で 4.9 V になるよう置いた仮定)。どちらも実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ツェナーの電圧 / 電流 | 約 4.9 V / 約 5 mA | 4.91 V / 5.09 mA | 合う (モデルをそう置いた) |
@@ -230,6 +248,8 @@ W1 が 2 つの負荷へ出す電流は合わせて約 6.4 mA で、AD3 の Wave
 | A の電流が 1 % 落ちる W1 | 約 1.6 V | 1.56 V | 合う |
 | B の電流が 1 % 落ちる W1 | 約 −2 V | −2.19 V | 合う |
 | W1 = 0 V の A の負荷の電圧 | 約 0.88 V | 0.877 V | 本文の値は LTspice の読み |
+
+</details>
 
 A のエミッタは −0.76 V、B のエミッタは −4.39 V で、B のほうがエミッタが VEE に近い分だけ、コンプライアンスが 3.7 V 広い。
 温度係数の行は見積りで、LTspice では回していない (対象外)。

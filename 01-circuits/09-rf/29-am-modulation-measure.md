@@ -45,6 +45,10 @@ board: BB
 
 9-7 の図2 の基板に、スペアナの入力を絞る Rsa と Csa を足す。オシロだけで見るときは足さなくてよい。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/29-am-modulation-measure.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図1 スペアナをつなぐ (10 kΩ と 0.01 µF を通す)
@@ -105,7 +109,7 @@ notes:
   - circle -b12
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/29-am-modulation-measure.svg)
+</details>
 
 - 9-7 の図2 から足したのは Rsa (i14〜i19)・Csa (f10〜f14)・紫の線 (j19〜j22) と、スペアナの 2 本。赤い丸は線をつなぐ穴
   (PIN 3 の取り出し口 j22、入力の h10、GND の − レール)。Rsa (10 kΩ) と Csa (0.01 µF) で PIN 3 の方形波を小さくし、直流を切ってから入力へ渡す。
@@ -147,6 +151,10 @@ notes:
 
 V1 を 1 kHz・0.5 V にして、音声が PIN 8 に届くまでを見る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/29-am-modulation-measure.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 音声の通り道 — 発生器の端子 (CH1) と PIN 8 (CH2、AC結合)
@@ -157,7 +165,7 @@ ch2: {wave: sine 1kHz 0.35V phase 36deg, range: 200mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/29-am-modulation-measure.svg)
+</details>
 
 - 発生器の端子 (CH1) は 0.5 V ではなく **約 0.43 V** (0.86 Vpp)。負荷 (約 270 Ω) に
   電流を流すぶん、発生器の中の 50 Ω で落ちる
@@ -175,6 +183,10 @@ measure: [vpp, freq, phase]
 レベルは 10 kΩ + 0.01 µF で取り出したときの入力 (50 Ω) での値。
 入力に届くのは、PIN 3 の方形波 (±2.2 V) の約 1/200 (50 Ω ÷ 10 kΩ)、peak 約 10.9 mV の方形波。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/29-am-modulation-measure-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 無変調の高調波 (100 kHz〜4 MHz)
@@ -187,12 +199,16 @@ signal: square 686kHz 10.9mV duty 52%
 markers: [686k, 1372k, 2058k, 3430k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/29-am-modulation-measure-1.svg)
+</details>
 
 - マーカーは 1 = 基本波 (686 kHz)、2 = 2 次、3 = 3 次、4 = 5 次 (3430 kHz)。4 次 (2744 kHz) には置いていない
 - 方形波なので奇数次 (3 次・5 次) が大きく、1/n で並ぶ。デューティが 50 % から少し
   ずれているぶん、偶数次 (2 次 1372 kHz、4 次 2744 kHz) も小さく出る
 - 2 次 (1372 kHz) は AM 放送帯の中。ラジオでも弱く受かる
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/29-am-modulation-measure-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -211,7 +227,7 @@ signal:
 markers: [peak, 685k, 687k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/29-am-modulation-measure-2.svg)
+</details>
 
 - 搬送波の両側 ±1 kHz (音声の周波数) に側波が立つ。側波の大きさは搬送波の m/2 = 0.04 倍 (−28 dB)
 - 図2 で見た音声が、周波数の軸ではこの 2 本の側波になる。音声の周波数を変えると側波の間隔が、
@@ -230,6 +246,8 @@ markers: [peak, 685k, 687k]
 `sim/07-am-modulation.cir` (交流解析) で、音声の通り道 (V1 の出力 50 Ω → Cmod 1 µF → PIN 8、Rmod 220 Ω で VCC に吊る。VCC は交流では GND) を走らせた。
 555 自身の消費は、直流の約 2.4 mA を 4.5 V で割った 1.9 kΩ の抵抗に置いた (仮定。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 発生器の端子 (1 kHz、V1 = 0.5 V) | 約 0.43 V | 0.433 V | 合う |
@@ -237,6 +255,8 @@ markers: [peak, 685k, 687k]
 | PIN 8 の位相 (端子に対して) | 36° 進む | V1 に対して 30.5° 進み、端子 (V1 から 50 Ω で落ちた後) に対しては tan⁻¹(159/220) = 36° | 合う |
 | −3 dB の周波数 | 約 590 Hz | 603 Hz (格子が 2 % 刻み) | 合う |
 | 300 Hz・100 Hz の分圧 | 0.37 倍・0.14 倍 (1 kHz は 0.70 倍) | 0.37 倍・0.14 倍 (0.5 V に対する比) | 合う |
+
+</details>
 
 スペアナの値は python のフーリエ級数で確かめた: H = 4.4 V、デューティ 52 % の方形波を 10 kΩ + 0.01 µF 越しに 50 Ω で受けると、基本波 −27.1 dBm、
 2 次 −24.0 dB、3 次 −9.7 dB、5 次 −14.4 dB (基本波に対して)。側波は m/2 = 0.04 倍 (−28 dB)。すべて本文の数字と合う。判定: 合う (本文は直さない)。

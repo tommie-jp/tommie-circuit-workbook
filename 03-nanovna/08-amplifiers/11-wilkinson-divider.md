@@ -34,6 +34,10 @@ FR4 (厚さ 1.6 mm、比誘電率 4.4) で 50 Ω は幅 **3.06 mm**、70.7 Ω �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/11-wilkinson-divider.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ウィルキンソン分配器 (2.4 GHz、腕は 70.7 Ω の 4 分の 1 波長)
@@ -58,7 +62,7 @@ wires:
   - J3.2 -- 13,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/11-wilkinson-divider.svg)
+</details>
 
 - T1・T2 はマイクロストリップの腕 (図の線路の記号。値は Z<sub>0</sub>)。腕の GND は裏のベタ
 - RW (100 Ω) は**腕の先どうしを最短で**つなぐ。ここに線が足されると打ち消しの位相がずれ、アイソレーションが崩れる
@@ -66,6 +70,10 @@ wires:
 ## 実体配線図
 
 FR4 (厚さ 1.6 mm、比誘電率 4.4 と仮定) の両面銅張り基板。裏は全面 GND。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/copper/11-wilkinson-divider.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -102,7 +110,7 @@ sheets:
       J5: sma right 8 CH1
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/copper/11-wilkinson-divider.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -144,6 +152,10 @@ sheets:
 P1 から入れた画面は、2 本の腕を 1 本の線にまとめた形で描ける。P2 と P3 が同じ電圧なので RW には電流が流れず、
 **腕 2 本 = 35.4 Ω (70.7 Ω の半分) の λ/4 の線 1 本**、P3 の終端は CH1 の手前の 50 Ω の並列になる。λ/4 は空気中の 31.2 mm で書いた。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/11-wilkinson-divider.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -164,7 +176,7 @@ expect:
     why: S21 が帯域でほぼ平らなことを、S11 の谷と同じ尺度で並べて見せる図
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/11-wilkinson-divider.svg)
+</details>
 
 - **S21 は 2.4 GHz で −3.01 dB**、2.0・2.8 GHz でも −3.05 dB で、ほとんど平ら。電力を等しく分ける働きは帯域が広い
 - **S11 は 2.4 GHz で深い谷**になり、2.0・2.8 GHz では −21 dB。整合の帯域が分配器の使える帯域を決める
@@ -191,6 +203,8 @@ expect:
 `sim/11-wilkinson-divider.cir` で図1 を `.ac` にかけた (損失の無い伝送線路 T、信号源 2 V・50 Ω、使わない端子は 50 Ω で終端)。
 腕を設計の値 (70.7 Ω・90°) と、幅 1.6 mm の 71.0 Ω で長さが 2° 長い場合 (92°) の 2 通りで回した。損失・角・RW の寄生分は入れていない。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | S21・S31 (2.4 GHz) | −3.01 dB (式) | −3.010 dB・−3.010 dB | 合う |
@@ -199,6 +213,8 @@ expect:
 | S12 (P2 → P1、2.4 GHz) | −3.01 dB (式) | −3.010 dB | 合う |
 | S11 (2.0 GHz・2.8 GHz) | 図3 の −20.81 dB・−20.80 dB | −20.81 dB・−20.81 dB | 合う |
 | S11・S32 (2.4 GHz、71.0 Ω・92°) | — | −37.7 dB・−38.1 dB | 見るべき値のとおり |
+
+</details>
 
 ## 出典
 

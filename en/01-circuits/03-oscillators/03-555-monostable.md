@@ -6,7 +6,7 @@ title: 555 monostable — a timer
 tier: 50
 source: 自作
 board: BB
-ja: 0e710488b7c766ddc8b581a76f8b320467d496f7
+ja: c7012bc2c140830ba85c080aa0c26192d08ea569
 ---
 
 # 3-3 555 monostable — a timer
@@ -16,6 +16,10 @@ go to the other state (High) for a fixed time. Press the button once, and the LE
 off by itself. This is the basic form of "press it and it runs for a fixed time", as in a stairwell light or a bedtime timer.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/03-555-monostable.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -56,7 +60,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/03-555-monostable.svg)
+</details>
 
 - In Fig. 1, **pin 2 (TRIG) is normally pulled up to Vcc through R2** (a pull-up). Pressing SW1 pulls it down to GND.
   That is the trigger, and pin 3 (OUT) goes High
@@ -65,6 +69,10 @@ style:
 - Pin 4 (RESET) is tied to Vcc. Pin 5 (CONT) is bypassed to GND with Cc (0.01 µF) to suppress noise
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/03-555-monostable.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -112,7 +120,7 @@ wires:
   - SC.2- -- -b15 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/03-555-monostable.svg)
+</details>
 
 - In Fig. 2, **the right pin of R1 (column 11) is pin 7, and pin 6 (column 12) is joined to it by a single wire, `a11--a12`**
   (both are the same node of R1 and C1)
@@ -141,6 +149,10 @@ Connect CH2 to pin 2 (TRIG, the press signal) and CH1 to pin 3 (OUT, the pulse),
 | Time | 250 ms/div. Move the trigger position close to the left edge (1 division) so that the end of the pulse fits |
 | Trigger | CH2, falling, 2.5 V. Set Mode to Normal or Single, then press SW1 |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/03-555-monostable.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Press SW1 (CH2 Low) and OUT (CH1) goes High for 1.1 s
@@ -152,7 +164,7 @@ cursors: [10ms, 1.11s]
 measure: [vmax, vmin]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/03-555-monostable.svg)
+</details>
 
 Fig. 3 is an expected waveform from calculated values (the High level of OUT is 3.5 V, and the switch is assumed to be held for 150 ms). It is not a measurement. The moment pin 2 on CH2 falls Low, OUT on CH1 rises.
 Even when the switch is released after 150 ms and pin 2 returns to 5 V, OUT does not change and returns to Low after about 1.1 s (1.1 × 100 kΩ × 10 µF).
@@ -193,11 +205,15 @@ leakage current of C1 are negligible compared with the current through R1). The 
 `sim/03-555-monostable.cir` runs Fig. 1 as a transient analysis. SW1 is pressed for 50 ms at 1 s and again at 1.5 s.
 The NE555 is a behavioral model (the same as `sim/02-555-astable.cir` in 3-2: comparators and an SR latch, High output of V<sub>CC</sub> − 1.5 V). It is an **assumption and not a measurement**.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Pulse width | about 1.1 s | 1.09 s (rises at 1.0005 s, falls at 2.091 s) | Match |
 | Voltage at pin 3 during the pulse | about 3.5 V | 3.5 V (assumed) | As set in the model |
 | Pressing again during the pulse (1.5 s) | not extended | goes off at 2.091 s (not extended) | Match |
+
+</details>
 
 ## Sources
 

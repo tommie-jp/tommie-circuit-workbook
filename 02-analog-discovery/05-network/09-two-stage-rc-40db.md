@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/09-two-stage-rc-40db.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 段の RC ローパス
@@ -36,7 +40,7 @@ wires:
   - 11,1 -- 13,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/09-two-stage-rc-40db.svg)
+</details>
 
 - 1 段目: R1 = 1 kΩ (キロオーム)、C1 = 100 nF → f<sub>c1</sub> = 1/(2πR1C1 (π はパイ)) ≈ 1.59 kHz
 - 2 段目: R2 = 10 kΩ、C2 = 10 nF → f<sub>c2</sub> = 1/(2πR2C2) ≈ 1.59 kHz
@@ -46,6 +50,10 @@ wires:
   負荷込みで計算した)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/09-two-stage-rc-40db.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -72,7 +80,7 @@ wires:
   - a18 -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/09-two-stage-rc-40db.svg)
+</details>
 
 - R1 (5〜10 列) の出口が 10 列 (ノード A)。**C1 (10〜13 列) はノード A から
   GND へ落ちる枝**、R2 (10〜15 列) は同じ 10 列からそのまま 2 段目へ続く
@@ -92,6 +100,10 @@ H = 1 / ((1 − x²) + j2.1x) (x = f / f<sub>c</sub>、負荷込み。図4 の�
 大きさ 1/2.1 = 0.476 (−6.44 dB)、位相 −90° になる。CH2 (C2 の電圧) は CH1 の 0.476 倍で、
 山が 1/4 周期 (629 µs (マイクロ秒) ÷ 4 ≈ 157 µs) 遅れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/09-two-stage-rc-40db.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1.59 kHz の 1 点 — CH2 は 0.476 倍で 157 µs (90°) 遅れる
@@ -103,7 +115,7 @@ cursors: [157us, 314us]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/09-two-stage-rc-40db.svg)
+</details>
 
 ## 見るべき値
 
@@ -117,6 +129,10 @@ measure: [vpp]
 | 159 kHz (100×f<sub>c</sub>) | −80.00 dB | −178.8° |
 
 図4 は 2 段 (負荷込み) と、5-1 の 1 段を同じ枠に重ねたもの。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/09-two-stage-rc-40db.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -137,7 +153,7 @@ notes:
   - mark 159k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/09-two-stage-rc-40db.svg)
+</details>
 
 分かること:
 
@@ -156,12 +172,16 @@ notes:
 
 `sim/09-two-stage-rc-40db.cir` で図1 (R1 1 kΩ・C1 100 nF → R2 10 kΩ・C2 10 nF、理想の素子。2 段目が 1 段目を負荷する分を含む) を交流解析した。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 159 Hz (0.1 f<sub>c</sub>) | −0.10 dB、−12.0° | −0.104 dB、−11.98° | 合う |
 | 1.59 kHz (f<sub>c</sub>) | −6.44 dB、−90.0° | −6.444 dB、−90.00° | 合う |
 | 15.9 kHz (10 f<sub>c</sub>) | −40.10 dB、−168.0° | −40.103 dB、−168.02° | 合う |
 | 159 kHz (100 f<sub>c</sub>) | −80.00 dB、−178.8° | −80.000 dB、−178.80° | 合う |
+
+</details>
 
 ## 出典
 

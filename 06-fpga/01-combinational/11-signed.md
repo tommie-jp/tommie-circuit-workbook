@@ -39,6 +39,10 @@ device: SIM
 符号付きの数を広げる (4 ビットを 8 ビットにする) ときは、上に**符号ビットを複製して**足す。0 を足すと、負の数の値が変わってしまう。
 図 1 は `1011` (符号付きで −5、符号なしで 11) を 8 ビットに広げる 2 通りを並べたものだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/11-signed.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -61,7 +65,7 @@ S --> SR
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/11-signed.svg)
+</details>
 
 - 0 を足した 8 ビットは 11 のままだ。符号ビットを足した 8 ビットは、符号付きで読むと −5 のままになる
 - 符号付きの数を広げるのは `{{4{a[3]}}, a}`。`{4{a[3]}}` は `a[3]` を 4 回並べる書き方で、1-3 の連結の応用だ
@@ -189,6 +193,10 @@ c c 0 0
 実機で測った波形ではなく、実行結果から作った計算の図で、a を 0 から F まで変えた 1 回を 1 ms と見なして並べた。
 バス `a` は符号付き (`sint`) で、`neg` も符号付きで読んだ。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/11-signed.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 a を 0 から F まで変えたときの a と neg (符号付きで読む。計算の図)
@@ -208,7 +216,7 @@ buses:
   neg: n3 n2 n1 n0 sint
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/11-signed.svg)
+</details>
 
 ## 見るべき値
 

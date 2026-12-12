@@ -21,6 +21,10 @@ Vce だけを掃引する「手動の 1 本」を、Ib を替えて何度か繰�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/06-tracer-ic-vce.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Vce を掃引し、Ib を数段階に固定して測る (アダプタ無しのやり方)
@@ -48,7 +52,7 @@ wires:
   - AD.GND -| 21,6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/06-tracer-ic-vce.svg)
+</details>
 
 - Rb (220 kΩ (キロオーム)) がベース電流を決める。Vcc = 5 V、Vbe ≒ 0.7 V とすると
   Ib = (5 − 0.7) / 220 k ≒ 19.5 µA (マイクロアンペア)。**別の値に差し替えて Ib を数段階に振る**
@@ -59,6 +63,10 @@ wires:
   Wavegen の DC 電流の上限 (AD3 は 30 mA) に収まる。W1 の 0〜5 V は AD3 の出力範囲 ±5 V の内側
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/06-tracer-ic-vce.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - -t17 -- -b17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/06-tracer-ic-vce.svg)
+</details>
 
 - Q1 の実際のピンの並びは平らな面を見て E・C・B。図のとおり左から B・C・E
   (h10〜h12) に挿すには平らな面を奥 (a〜e 側) に向ける (9-1 と同じ 2SC1815)。
@@ -112,6 +120,10 @@ wires:
 Y は Rs の両端で、Ic × 100 Ω = 3.91 mA × 100 Ω = 0.391 V の高さで頭打ち。立ち上がりは 0.2 V 付近 (飽和領域) で膝になる。
 図の曲線は、図4 と同じ膝の丸みのモデル (Ic = 3.91 mA × (1 − e<sup>−Vce/0.0667 V</sup>)) を Y = 100 Ω × Ic にして描いた計算値。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/06-tracer-ic-vce.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Rb = 220 kΩ の Ic–Vce 曲線 (X = Vce、Y = Rs の電圧)
@@ -121,7 +133,7 @@ ch2: {wave: = 0.391V * (1 - exp(-ch1 / 66.7mV)), range: 100mV/div, position: -2d
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/06-tracer-ic-vce.svg)
+</details>
 
 Rb を 470 kΩ・100 kΩ に差し替えると、頭打ちの高さが Y = 0.183 V・0.860 V になる (上の Ic × 100 Ω)。
 
@@ -146,6 +158,10 @@ Vce が十分大きい領域では Ic ≒ hFE × Ib で頭打ちになるとみ�
 3 本を 1 枚に重ねた形を計算で描く。膝の丸みは Vce が 0.2 V で平らな値の 95 % に
 届くように置いたモデルで、平らな所の高さが上の表の hFE × Ib。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/06-tracer-ic-vce.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 平らな所が 1.83・3.91・8.60 mA に並ぶ (hFE 200 のモデル)
@@ -160,7 +176,7 @@ notes:
   - mark 2.5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/06-tracer-ic-vce.svg)
+</details>
 
 分かること:
 
@@ -174,6 +190,8 @@ notes:
 Q1 は `09-rf/sim/agc.cir` と同じ 2SC1815 のモデル (BF だけ 200 にして本文の hFE 200 にそろえた)。**仮定で、実測の値ではない**。
 Tracer 計器の設定と専用アダプタの要否は、この題では確かめていない (本文の注記のとおり。LTspice の対象外)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I<sub>b</sub> (470・220・100 kΩ) | 9.15・19.55・43.0 µA | 9.2・19.6・43.0 µA | 合う |
@@ -181,6 +199,8 @@ Tracer 計器の設定と専用アダプタの要否は、この題では確か�
 | V<sub>ce</sub> の最大 (220 kΩ) | 約 4.6 V (5 V − 0.39 V) | 4.60 V | 合う |
 | V<sub>ce</sub> = 0.2 V での I<sub>c</sub> (平らな所に対して) | 95 % (モデルの置き方) | 83 % (220 kΩ)、73 % (100 kΩ)、87 % (470 kΩ) | 膝はもっとなだらか。平らになるのは V<sub>ce</sub> が 0.5〜1 V から |
 | V<sub>ce</sub> 1 V から 2.5 V での I<sub>c</sub> の増え | ほぼ平ら (アーリー効果で右上がり) | 220 kΩ で 3.84 → 3.90 mA (+1.5 %) | 合う |
+
+</details>
 
 図3・図4 の膝は本文のモデル (V<sub>ce</sub> = 0.2 V で 95 %) で描いてあり、実物 (と LTspice のモデル) の膝はこれより右へ寄る。
 

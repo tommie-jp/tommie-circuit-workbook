@@ -58,6 +58,10 @@ PLL の出力は CLKOUT = 27 MHz × (`FBDIV_SEL` + 1) ÷ (`IDIV_SEL` + 1) で決
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/circuit/01-link-pulse.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Tang Nano 9K の 2 本のピンと抵抗 2 本でリンクパルスを送る
@@ -106,7 +110,7 @@ notes:
   - text 4.5,11.25 small left: 差動の振幅は 3.3 V の 100 / 194 で 1.70 V (内部抵抗 0 の計算)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/circuit/01-link-pulse.svg)
+</details>
 
 | 部品 | 値 | 備考 |
 | --- | --- | --- |
@@ -126,6 +130,10 @@ notes:
   相手は 5-1 で使った「使わなくなったルータ」にし、家の LAN にはつながない (トランスを足すのは番外 5-6)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/perfboard/01-link-pulse.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -170,7 +178,7 @@ notes:
 unused: [J1.P3, J1.P4, J1.P5, J1.P6, J1.P7, J1.P8]
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/perfboard/01-link-pulse.svg)
+</details>
 
 - **5-2 の基板は使い回せない。** Tang Nano 9K はピンの 2 列の間が 9 ピッチで、Pico 2 (7 ピッチ) を挿していた場所には挿さらない。
   同じ大きさの基板 (**7×9 cm を横に置いた 9×7 cm**、厚さ 1.6 mm の FR-4) を新しく起こす。
@@ -353,6 +361,10 @@ openFPGALoader -b tangnano9k top.fs
 
 ### Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/01-link-pulse-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 リンクパルス — tx_p だけが 100 ns の間 H
@@ -366,10 +378,14 @@ cursors: [350ns, 450ns]
 trigger: tx_p rising at 300ns
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/01-link-pulse-1.svg)
+</details>
 
 X1 (350 ns) はパルスの中、X2 (450 ns) はパルスが終わった後に置いた。ΔX (Δ はデルタ) = 100 ns がパルスの幅と同じ長さ。
 125 MS/s では 100 ns が 12 か 13 標本で、幅は 8 ns 刻みで読める。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/01-link-pulse-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -384,11 +400,15 @@ cursors: [256ms, 1.28s]
 trigger: beat rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/01-link-pulse-2.svg)
+</details>
 
 カーソルは H の真ん中 (立ち上がりから 256 ms 後) に、1 周期あけて置いた。ΔX が周期 (1.024 s) で、64 で割ると 16.0 ms。
 
 ### Scope に見えるはずの画面
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/scope/01-link-pulse.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -400,7 +420,7 @@ cursors: [0, 100ns]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/scope/01-link-pulse.svg)
+</details>
 
 理想の方形で描いた。実物は角が丸く、振幅は 1.45〜1.70 V の間に来る見積り (回路図の節)。
 相手のパルストランスを通った後の形 (負に振れてから戻る。5-1) は、ルータの側でしか見えない。

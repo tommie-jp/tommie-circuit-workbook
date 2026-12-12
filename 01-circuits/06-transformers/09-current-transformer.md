@@ -23,6 +23,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/09-current-transformer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電流トランスで 1 次の電流を測る (1 次 5 回、2 次 100 回、RB 100 Ω)
@@ -56,13 +60,17 @@ style:
   pitch: 1.6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/09-current-transformer.svg)
+</details>
 
 - 図1 の左が測られる側の回路: W1 (20 kHz、振幅 2 V) → R1 (220 Ω、負荷の代わり) → RS (10 Ω、比べるための分流器) → T1 の 1 次 → GND。電流の山は約 8.7 mA で、W1 の範囲 (10 mA ほど) に収まる
 - T1 は 1 次 5 回 (コアに線を 5 回くぐらせる)・2 次 100 回。2 次に R<sub>B</sub> (100 Ω)
 - CH1 は RS の両端を差動で (1 mV が 0.1 mA)、CH2 は R<sub>B</sub> の両端
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/09-current-transformer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - AD.2- -- -t21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/09-current-transformer.svg)
+</details>
 
 図2 は R1・RS を左に、T1 を真ん中、R<sub>B</sub> を右に置いた。T1 のピン 4 本は、1 次の線の両端 (`b11` A1・`b14` A2) と 2 次の両端 (`b20` B1・`b23` B2)。
 
@@ -111,6 +119,10 @@ wires:
 | Time | 20 µs/div (µ はマイクロ。200 µs に 4 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/09-current-transformer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 分流器 (CH1) と電流トランス (CH2) — 20 kHz では比 0.48 で、13° 進む
@@ -122,7 +134,7 @@ cursors: [12.5us, 62.5us]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/09-current-transformer.svg)
+</details>
 
 図3 は LTspice の値で描いた想定の波形で、実測ではない。CH1 は 8.7 mA の山 × 10 Ω で 174 mVpp、CH2 は 83 mVpp。2 つの比は理想 (N1 / N2 × R<sub>B</sub> / RS = 0.05 × 100 / 10 = 0.5) の 96 %。
 CH2 が少し早く山になる (13° 進む) のは、2 次の L2 に流れる分 (磁化電流) が R<sub>B</sub> の電流から引かれるため。同じ尺度で重ねたので、高さの比がそのまま読める。
@@ -164,12 +176,16 @@ R<sub>B</sub> を 10 Ω にすると、f<sub>c</sub> は 10 分の 1 (0.46 kHz) 
 `sim/09-current-transformer.cir` で W1 の周波数を 1・5・20・100 kHz に振って過渡解析を走らせ、RS と R<sub>B</sub> の両端の振れと、0 を横切る時刻の差を読んだ。
 L は A<sub>L</sub> の目安、結合係数 0.98・巻線の抵抗は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RS の両端 (20 kHz) | 約 174 mVpp | 173.7 mVpp | 合う |
 | R<sub>B</sub> の両端 (20 kHz) | 約 83 mVpp | 83.0 mVpp | 合う |
 | 比 (1 / 5 / 20 / 100 kHz) | 0.106 / 0.368 / 0.487 / 0.500 (計算) | 0.104 / 0.361 / 0.478 / 0.489 | 合う (結合係数 0.98 の分だけ 2 % 低い) |
 | 進み (1 / 5 / 20 / 100 kHz) | 78 / 43 / 13 / 3° (計算) | 77.7 / 42.6 / 13.0 / 2.6° | 合う |
+
+</details>
 
 ## 出典
 

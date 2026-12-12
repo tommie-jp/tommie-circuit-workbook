@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/06-zener-regulator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ツェナーダイオードの定電圧回路
@@ -48,7 +52,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/06-zener-regulator.svg)
+</details>
 
 - W1 は AD の Wavegen の三角波。Amplitude 3 V、Offset 2 V なので、−1 V から 5 V まで
   10 Hz でゆっくり動く
@@ -58,6 +62,10 @@ style:
 - S1 を閉じると負荷 R_L (1 kΩ) がつながる。開けて 1 回、閉じて 1 回測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/06-zener-regulator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - a26 -- -t26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/06-zener-regulator.svg)
+</details>
 
 - R1 は 6〜11 列、D1 は 13〜16 列。D1 の**帯 (カソード) を 13 列** (出力の側) に向ける。
   16 列 (アノード) は黒い線で GND のレールへ
@@ -112,6 +120,10 @@ wires:
 時間軸の画面 (S1 を開けた無負荷) は図3 になる。入力 (CH1) の三角波が 4 V・5 V を通る所にカーソルを当てると、
 出力 (CH2) は 3.21 V・3.33 V と読める (表の値。V_Z0 = 3.1 V、r_Z = 30 Ω の仮定)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/06-zener-regulator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH1) が 4 → 5 V のとき、出力 (CH2) は 3.21 → 3.33 V
@@ -123,7 +135,7 @@ cursors: [16.667ms, 25ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/06-zener-regulator.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -161,6 +173,10 @@ measure: [vmax, vmin]
 - R_L をつなぐと出力は 5 V のとき 3.33 V → 3.24 V に下がる。定電圧になるのは入力が
   3.1 V × 1220 ÷ 1000 = 3.78 V を越えてから (それより下では R1 と R_L の分圧)
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/06-zener-regulator.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 入出力の関係 (計算) — 3.1 V を越えると出力が頭打ちになる
@@ -175,7 +191,7 @@ notes:
   - mark 5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/06-zener-regulator.svg)
+</details>
 
 R_L をつないだ線の 0.8197 は分圧の比 1000 ÷ 1220、210.3 は R1 ∥ R_L (180.3 Ω) に r_Z を足した値。
 
@@ -192,6 +208,8 @@ R_L をつないだ線の 0.8197 は分圧の比 1000 ÷ 1220、210.3 は R1 ∥
 
 `sim/06-zener-regulator.cir` (R_L = 1 kΩ) と `sim/06b-zener-regulator-noload.cir` (無負荷) で、本文の仮定 (V_Z0 = 3.1 V、r_Z = 30 Ω、順方向 0.65 V・10 Ω) を区分線形の部品で組んで直流を走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | −1 V 無負荷 / 負荷 | −0.67 V / −0.66 V | −0.665 V / −0.659 V | 合う |
@@ -200,6 +218,8 @@ R_L をつないだ線の 0.8197 は分圧の比 1000 ÷ 1220、210.3 は R1 ∥
 | 5 V 無負荷 / 負荷 | 3.33 V / 3.24 V | 3.328 V / 3.242 V | 合う |
 | R1 の電流 4 V / 5 V (無負荷) | 3.6 / 7.6 mA | 3.60 / 7.60 mA | 合う |
 | 5 V、負荷の電流 / ツェナーの電流 | 3.24 / 4.75 mA | 3.24 / 4.75 mA | 合う |
+
+</details>
 
 ## 出典
 

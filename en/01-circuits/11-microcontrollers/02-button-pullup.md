@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 8e4829fd03e33e59f91fe5e3dd40dc60f79d906d
+ja: 08f68c5fa39f4b766ef2e121254ef53e8d6ba26f
 ---
 
 # 11-2 Button Input and a Pull-Up
@@ -21,6 +21,10 @@ while the button is not pressed. The Pico 2 also has built-in pull-ups (32 to 86
 here an external resistor is used so that you can follow by eye how the resistor sets the potential.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/circuit/02-button-pullup.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -37,7 +41,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/circuit/02-button-pullup.svg)
+</details>
 
 - R1 (10 kΩ) pulls GP16 up to 3V3 (the 3.3 V that the Pico 2 supplies). While the button is released,
   GP16 is at 3.3 V (H)
@@ -47,6 +51,10 @@ style:
   the rating of the GPIO (3.3 V) and damages it
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/breadboard/02-button-pullup.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -76,7 +84,7 @@ wires:
   - -t40 -- -b40 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/breadboard/02-button-pullup.svg)
+</details>
 
 - Connect `3V3` of the Pico 2 (pin 36, upper side of column 9) to the top + rail and `GND` (pin 38, upper side of column 7) to the
   top − rail (just plugging in USB does not bring power out to the rails, so always wire these two)
@@ -106,6 +114,10 @@ and fit the time from press to release (about 0.5 s) on one screen.
 | Measurements | Maximum, Minimum |
 | Cursors | Place X1 while released (−100 ms, before the press) and X2 while pressed (300 ms) |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/scope/02-button-pullup.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 GP16 is 0V only while pressed (about 0.5 s)
@@ -116,7 +128,7 @@ cursors: [-100ms, 300ms]
 measure: [vmax, vmin]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/11-microcontrollers/scope/02-button-pullup.svg)
+</details>
 
 - GP16 in Fig. 3 is at 3.3 V before the press (R1 pulls it up). It drops to 0 V at the moment of the press (t = 0)
   and returns to 3.3 V at the moment of release (about 500 ms)
@@ -215,11 +227,15 @@ It has not yet been tested on hardware. The MicroPython program has not been run
 
 `sim/02-button-pullup.cir` solves Fig. 1. The button is represented as a 0.1 Ω contact and the GPIO input as an ideal with zero current.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | GP16 while released | about 3.3 V (H) | 3.30 V | Agrees |
 | GP16 while pressed | 0 V (L) | 0.03 mV | Agrees |
 | Current in R1 while pressed | about 0.33 mA | 0.330 mA | Agrees |
+
+</details>
 
 ## Verification with the program
 

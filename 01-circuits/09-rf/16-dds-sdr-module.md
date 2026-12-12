@@ -78,6 +78,10 @@ f<sub>out</sub> が MCLK の半分 (12.5 MHz) に近づくほど、像が目的�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/16-dds-sdr-module.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2でAD9833を7MHzに設定しtinySAで見る
@@ -117,7 +121,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/16-dds-sdr-module.svg)
+</details>
 
 - **U2 (AD9833 モジュール)** は 2.3〜5.5 V で動く。ここでは Pico 2 の **3V3 OUT (PIN 36)** から
   3.3 V を取る。Pico 2 の GPIO も 3.3 V (固定) なので、信号の電圧がそのまま合う。
@@ -142,6 +146,10 @@ style:
   そのときは 10〜20 dB の SMA 減衰器を先に挟む)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/16-dds-sdr-module.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -179,7 +187,7 @@ wires:
   - U3.GND -- -b20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/16-dds-sdr-module.svg)
+</details>
 
 - ブレッドボードは **half (30 列)**。Pico 2 と数本の線だけなので、収まる最小のブレッドボードにした
 - U1 (Pico 2) は h2 に挿す。上の列 (c 行) が PIN 40〜21、下の列 (h 行) が PIN 1〜20
@@ -338,6 +346,10 @@ C/C++ のプログラムは、この環境で `PICO_BOARD=pico2` の `.uf2` ま�
 `set_freq()` を 1 秒ごとに 7.000 MHz → 7.001 MHz と書き換えると、線が 1 kHz ずつ
 右へ動く (幅 20 kHz の掃引で見える)。これが「周波数を数値で書く」DDS の効き目だ。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/16-dds-sdr-module.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 7MHzの正弦と、MCLK 25MHzの周りの像
@@ -354,7 +366,7 @@ signal:
 markers: [7M, 18M, 32M, 43M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/16-dds-sdr-module.svg)
+</details>
 
 - 図3 の値は理想 (計算)。低い周波数の出力 −14.4 dBm (50 Ω に入れたとき) に、上の表の sinc の大きさ (dB) を足した
 - 実物はこのほかに、位相を 12 bit に切り詰めて正弦の表を引くことによる小さなスプリアスや、
@@ -397,12 +409,16 @@ markers: [7M, 18M, 32M, 43M]
 この題は **SPICE の対象外**: 7 MHz の線は AD9833 の内部で作られ、決まる値は DDS の式 (位相アキュムレータと sinc) と、源の 200 Ω と tinySA の 50 Ω の分圧だけで、回路を組んで走らせる部分が無い。
 そこで回路で決まる数字だけを算術 (Python) で確かめた。デッキは無い。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | 算術の値 | 判定 |
 | --- | --- | --- | --- |
 | FREQREG (7 MHz) と実際の周波数 | 75161928、7,000,000.03 Hz | 75161927.68 → 75161928、7,000,000.0298 Hz | 合う |
 | 分解能 | 0.093 Hz | 0.0931 Hz | 合う |
 | sinc: 7・18・32・43 MHz | −1.2・−9.4・−14.4・−16.9 dB | −1.15・−9.35・−14.35・−16.92 dB | 合う |
 | 50 Ω への出力 (0.3 V<sub>p</sub>、200 Ω の出力抵抗) | 0.060 V<sub>p</sub>、−14.4 dBm、7 MHz は −15.6 dBm | 0.060 V、−14.44 dBm、−15.64 dBm | 合う |
+
+</details>
 
 アナログ部 (AD9833 の出力段、モジュールの水晶の誤差、tinySA のフロア) は、実物とデータシートに依る値で、SPICE のモデルが無い。
 

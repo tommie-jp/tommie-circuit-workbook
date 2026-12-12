@@ -24,6 +24,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/15-thermocouple.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 K 形熱電対 (TC) の電圧を LM358 の非反転増幅で 101 倍にする
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/15-thermocouple.svg)
+</details>
 
 `TC` が熱電対 (+ がクロメル、− がアルメル。− を GND に)。`U1` は LM358 の 1 回路目で、電源は AD3 の V+ (+5 V) と V− (−5 V) (図には描いていない。8 番と 4 番)。
 
@@ -65,6 +69,10 @@ style:
   そこで、最初に測温接点を室温 (冷接点と同じ温度) にしたときの出力を「0」と読み、以後の読みから差し引く
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/15-thermocouple.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - AD1.1+ -- j10 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/15-thermocouple.svg)
+</details>
 
 LM358 (U1) は列 10〜13。下の列の左から 1 番 (OUT1)・2 番 (IN1−)・3 番 (IN1+)・4 番 (V−)、上の列の右から 5〜8 番。
 
@@ -125,6 +133,10 @@ LM358 (U1) は列 10〜13。下の列の左から 1 番 (OUT1)・2 番 (IN1−)�
 | 時間 | 2 s/div (画面 20 s)。Mode を Scan (Screen) にして、波形を左から右へ書き続ける |
 | 読み方 | 最初に測温接点を室温にして平均を読み、その値 (オフセット) を以後の読みから引く |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/15-thermocouple.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 測温接点を 80 °C の湯に入れる — 出力はオフセット 0.2 V から 0.23 V 上がる (目安)
@@ -135,7 +147,7 @@ cursors: [-4s, 10s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/15-thermocouple.svg)
+</details>
 
 図3 は、LM358 のオフセットが 0.2 V (典型) の個体で、t = 0 に測温接点を湯に入れたとき。X1 が室温の読み (0.202 V)、X2 が湯の読みで、
 差の **0.229 V** が 80 − 25 = 55 °C の差 (2.267 mV の 101 倍)。上がり方の速さ (時定数 1.5 s) は線の太さや接点の大きさで決まる目安。
@@ -171,12 +183,16 @@ measure: [vmax, vmin]
 `sim/15-thermocouple.cir` で、熱電対を熱起電力の電圧源 (冷接点 25 °C で 0 V・−1.000 mV・2.267 mV・3.096 mV) とし、オフセット 0 と 2 mV の 2 通りで .op を解いた。
 オペアンプは 4-2 と同じ汎用モデル (LM358 相当の仮定。実測ではない)、オフセットは入力に直列の電圧源で足した。熱起電力の値は ITS-90 の K 形の式で計算した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice (オフセット 0 / 2 mV) | 判定 |
 | --- | --- | --- | --- |
 | 室温 (0 mV) | 0 V / 0.2 V | 0 V / 0.202 V | 合う |
 | 80 °C (2.267 mV) | 0.229 V | 0.229 V / 0.431 V | 合う (差は 0.229 V) |
 | 0 °C (−1.000 mV) | −0.101 V | −0.101 V / 0.101 V | 合う |
 | 100 °C (3.096 mV) | (参考) 0.313 V | 0.312 V / 0.514 V | 合う |
+
+</details>
 
 利得は 100.9 倍 (モデルの開ループ利得 10<sup>5</sup> の分だけ 101 より小さい)。オフセットが 2 mV だと、0 °C でも出力が正のままになる。
 差し引かずに読むと、氷水を「室温より熱い」と読み違える。

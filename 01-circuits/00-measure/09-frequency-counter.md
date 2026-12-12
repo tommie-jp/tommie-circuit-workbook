@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/09-frequency-counter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CMOS の周波数カウンタ。水晶の 2 Hz から 1 s のゲートを作り、その間のパルスを数える
@@ -97,7 +101,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/09-frequency-counter.svg)
+</details>
 
 - **水晶の発振 (`U1` 74HC4060 の中のインバータ、`X1`・`RF`・`RS`・`C1`・`C2`)**: `RF` (10 MΩ (メガオーム)) でインバータを増幅の状態にし、水晶 `X1` と `C1`・`C2` (22 pF) で 32.768 kHz だけを返して発振させる (ピアス形)。
   `RS` (220 kΩ) は水晶に加わる電力を絞る。部品の値は 32.768 kHz の水晶の発振によく使われる目安
@@ -114,6 +118,10 @@ style:
 2 けたなので 99 Hz まで (100 Hz では 00 に戻る)。けたを増やすなら 74HC390 をもう 1 個つなぐ。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/09-frequency-counter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -197,7 +205,7 @@ wires:
   - AD.DIO7 -- a53 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/09-frequency-counter.svg)
+</details>
 
 左から `U1` 74HC4060 (列 5〜12)・`U2` 74HC393 (列 18〜24)・`U3` 74HC08 (列 30〜36)・`U4` 74HC390 (列 46〜53)。どれも切り欠きを左に、1 番が左下。
 
@@ -226,6 +234,10 @@ wires:
 | Scope | CH1 が IN、CH2 が G。DC、2 V/div。時間 200 ms/div、トリガ CH2 の立ち上がり |
 | Logic | DIO0〜3 をバス「1 けた目」(10 進)、DIO4〜7 を「2 けた目」、DIO8 を G。標本化 5 kHz、時間 400 ms/div |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/09-frequency-counter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ゲート G (CH2) が H の 1 s の間だけ IN (CH1、6 Hz) を数える
@@ -237,10 +249,14 @@ cursors: [0, 1s]
 measure: [freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/09-frequency-counter.svg)
+</details>
 
 図3 の X1 から X2 までの 1 s (ΔX (Δ はデルタ)) がゲートの時間。その間に CH1 の立ち下がりが 6 回あり、6 が数えられる。ゲートの長さは水晶で決まるので、
 32.768 kHz の誤差 (普通の水晶で ±20 ppm ほど、目安) がそのまま読みの誤差になる。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/logic/09-frequency-counter.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -260,7 +276,7 @@ cursors: [1200ms, 2200ms]
 trigger: G rising at 600ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/logic/09-frequency-counter.svg)
+</details>
 
 図4 は IN を 6 Hz にしたとき (QA〜QD は 74HC390 の 1QA〜1QD)。G が立ち上がる 0.6 s で数が 0 に戻り、IN の立ち下がりごとに 1・2・… と進んで、1.58 s に 6 になる。
 G が L の 1.6〜2.6 s は 6 のまま (X2)。2 けた目 (DIO4〜7) は 0 のままなので図から省いた。数えている間 (X1 では 3) は読まない。
@@ -301,6 +317,8 @@ G が L の 1.6〜2.6 s は 6 のまま (X2)。2 けた目 (DIO4〜7) は 0 の�
 
 数える部分は論理回路なので、真理値と数の算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 確かめ | 判定 |
 | --- | --- | --- | --- |
 | QN の周波数 | 2 Hz | 32768 Hz / 2<sup>14</sup> = 2.000 Hz | 合う |
@@ -316,6 +334,8 @@ G が L の 1.6〜2.6 s は 6 のまま (X2)。2 けた目 (DIO4〜7) は 0 の�
 | RST が 3.5 V (74HC の H の下限) を超えている時間 | 3 µs ほど | 2.9 µs | 合う。74HC390 の CLR に要る幅 (4.5 V で 15 ns 以下、データシート) の 100 倍以上 |
 | G の立ち下がりでの RST の下の振れ | −0.3 V | −0.29 V | 合う (入力の保護ダイオードが働く −0.5 V より浅い) |
 | RST の山の高さ | 5 V 前後 | 5.4 V (2 回目の立ち上がり) | 近い (VCC を少し超える分は、入力の保護ダイオードが数 µs だけ受ける程度) |
+
+</details>
 
 ## 出典
 

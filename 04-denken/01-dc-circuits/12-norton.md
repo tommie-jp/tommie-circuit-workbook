@@ -33,6 +33,10 @@ I<sub>N</sub> = V<sub>th</sub> / R<sub>th</sub> で行き来できる (**電源�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/12-norton-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 (A) 1-5 の回路。端子 X-GND に負荷 RL をつなぐ
@@ -53,7 +57,11 @@ notes:
   - text 5.5,1.5: X
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/12-norton-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/12-norton-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -90,7 +98,7 @@ notes:
   - text 13.5,5: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/12-norton-2.svg)
+</details>
 
 - 図1 は 1-5 の図1 と同じ回路。E1 は AD3 の Supplies の V+ (5 V)。端子は X と GND
 - 図2 の点線の枠が電流源。Ra・Rb で 5 V を分けた V<sub>set</sub> = 5 V × 1.1 kΩ / 5.0 kΩ = 1.10 V を U1 の + 入力に置く。
@@ -116,6 +124,10 @@ notes:
 2SC1815 は平らな面を手前にして左から E・C・B。図3 は平らな面を向こうにして挿す (左から B・C・E)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/12-norton.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -163,7 +175,7 @@ notes:
   - text small: Q1 = 2SC1815 (平らな面を向こうに挿す。左から B・C・E)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/12-norton.svg)
+</details>
 
 - 上の + レールが 5 V、上の − レールが GND。下の + レールは 55 列で上の + レールにつなぎ、U1 の V+ (f33) に配る
 - (A): R1 は 3〜8 列、8 列が端子 X。R2 (8〜13 列) と RLA (8〜16 列) が X から GND へ。CH1 は X と GND
@@ -218,6 +230,8 @@ USB 給電の Supplies の目安 (2 レールで 1 W) とブレッドボード�
 `sim/12-norton.cir` で、図1 (A) と図2 (B) に同じ RL (開放 = 1 GΩ・2.2 kΩ・1 kΩ・470 Ω・短絡 = 1 mΩ) をつないで直流で解いた。
 OP アンプは利得 10<sup>5</sup>・出力 0〜3.5 V の理想に近いモデル、Q1 は 0-4 と同じ 2SC1815 の代用モデル (仮定、電流増幅率 250)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A の開放電圧 / 短絡電流 | 3.333 V / 3.333 mA | 3.3333 V / 3.3333 mA | 合う |
@@ -226,6 +240,8 @@ OP アンプは利得 10<sup>5</sup>・出力 0〜3.5 V の理想に近いモデ
 | RL 1 kΩ (A / B) | 1.667 V / 1.660 V | 1.6667 V / 1.6600 V | 合う |
 | RL 470 Ω (A / B) | 1.066 V / 1.061 V | 1.0658 V / 1.0615 V | 合う |
 | 開放のときの Q1 の V<sub>CE</sub> | 0.58 V | 0.580 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -41,6 +41,10 @@ Icarus Verilog で動かす。同じものを Verilator でも動かして、2 �
 
 ## 流れの図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/06-icarus-testbench.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -66,7 +70,7 @@ RUN --> VCD
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/06-icarus-testbench.svg)
+</details>
 
 ## Verilog
 
@@ -213,6 +217,10 @@ PASS: 不一致 0 件
 Verilator に VCD を書き出させ、その変化の時刻から作った図で、実機で測った波形ではない。
 カーソルは、比べを行う立ち下がり (40 ns と 60 ns) に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/06-icarus-testbench.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 リセットを外してからの q と expected。立ち下がりの 40 ns と 60 ns で比べる
@@ -235,7 +243,7 @@ buses:
 cursors: [40ns, 60ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/06-icarus-testbench.svg)
+</details>
 
 ## 見るべき値
 

@@ -29,6 +29,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/27-crystal-temperature.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具に水晶、その脇に温める抵抗 (電気はつながない)
@@ -51,7 +55,7 @@ notes:
   - text 7.1,5 left: ヒーター (X1 に密着)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/27-crystal-temperature.svg)
+</details>
 
 - X1 は 4-6 と同じ直列治具。R1 は X1 と**電気的にはつながず**、熱だけでつなぐ
 - R1 には USB の 5 V を掛け、5² / 22 = 1.14 W で温める (2 W の抵抗なので定格の 57%)
@@ -59,6 +63,10 @@ notes:
 ## 実体配線図
 
 4-6 のユニバーサル基板に、ヒーターの R1 を足す。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/27-crystal-temperature.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - k15 -- k12 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/27-crystal-temperature.svg)
+</details>
 
 - **R1 の胴を X1 の缶の上に寝かせ、耐熱のテープで巻いて密着させる**。図では R1 を 12 行目に描いたが、
   ピンを曲げて胴を缶に載せる
@@ -124,6 +132,10 @@ wires:
 
 **25 °C** — 見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/27-crystal-temperature-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -139,9 +151,13 @@ markers:
   - 10.002033M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/27-crystal-temperature-1.svg)
+</details>
 
 **55 °C** — 同じ掃引とマーカー。Lm だけを 21.100203 mH に替えたモデル。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/27-crystal-temperature-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -158,9 +174,13 @@ markers:
   - 10.002033M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/27-crystal-temperature-2.svg)
+</details>
 
 **周波数と温度の関係** (モデルの式)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/graph/27-crystal-temperature.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -175,7 +195,7 @@ notes:
   - mark 55
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/graph/27-crystal-temperature.svg)
+</details>
 
 ## 見るべき値
 
@@ -210,6 +230,8 @@ notes:
 `sim/27-crystal-temperature.cir` で、図3 と図4 の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、
 S21 = 2·V(out) / Vs)。図5 の曲線は式の算術で確かめた (LTspice には温度のモデルを入れていない)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10.001985 MHz | S21 / 位相 | −1.97 dB / 5.87° | −1.97 dB / 5.87° | 合う |
@@ -218,6 +240,8 @@ S21 = 2·V(out) / Vs)。図5 の曲線は式の算術で確かめた (LTspice �
 | 図4 | 10.002033 MHz | S21 / 位相 | −1.99 dB / −5.76° | −1.99 dB / 5.76° | 合う (大きさ) |
 | 図5 | 55 °C | Δf / f | −4.80 ppm | (算術) −0.25 × 30 + 10⁻⁴ × 30³ = −4.80 ppm | 合う |
 | 図5 | 0 °C | Δf / f | +4.69 ppm | (算術) −0.25 × (−25) + 10⁻⁴ × (−25)³ = +4.69 ppm | 合う |
+
+</details>
 
 6 点すべて合う。LTspice の .meas が返す位相は符号の無い値だったので、図4 の 10.002033 MHz の位相は大きさで比べた
 (符号は、fs より上で直列の枝がコイルになるので − 。図の読み値のとおり)。

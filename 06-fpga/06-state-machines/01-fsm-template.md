@@ -31,6 +31,10 @@ device: SIM
 
 4-4 と同じ信号機。矢印に ①〜⑤ の番号を付けた。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/01-fsm-template.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -45,7 +49,7 @@ WALK --> GREEN : ⑤ done\n(btn_req を 0 に戻す)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/01-fsm-template.svg)
+</details>
 
 - `done` は「今の状態の時間が尽きた」(`timer` が 0)。どの状態も、時間が尽きたら次へ移る
 - `btn_req` は歩行者ボタンを押したことの記憶。GREEN のうちに押すと 1 になり、YELLOW の終わりで行き先を決める
@@ -273,6 +277,10 @@ PASS
 | `next` | 0 | 0 | 0 | 1 | 1 | 3 | 3 | 0 | 0 | 1 | 1 | 2 | 2 | 0 | 0 |
 | `state` | 0 | 0 | 0 | 0 | 1 | 1 | 3 | 3 | 0 | 0 | 1 | 1 | 2 | 2 | 0 |
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/01-fsm-template.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 done が 1 のクロックで next が変わり、次の立ち上がりで state が追う
@@ -295,7 +303,7 @@ cursors: [6.5ms, 7.5ms]
 trigger: btn rising at 2ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/01-fsm-template.svg)
+</details>
 
 - 状態の数は 0 = GREEN、1 = YELLOW、2 = RED、3 = WALK
 - X1 (6.5 ms) は YELLOW の最後のクロック。`done` が 1 で、`btn_req` が 1 なので `next` はもう 3 (WALK)。`state` はまだ 1

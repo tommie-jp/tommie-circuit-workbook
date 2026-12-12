@@ -28,6 +28,10 @@ Analog Discovery (AD) の波形発生器を電源にし、2 ch のオシロス�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/07-power-factor-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 遅れ力率の負荷とコンデンサ
@@ -51,7 +55,7 @@ wires:
   - 1,7 -- 6,7 -- 8,7 -- 10,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/07-power-factor-1.svg)
+</details>
 
 - V1 は AD の波形発生器 W1。1 kHz、振幅 0.5 V
 - Rs (10 Ω (オーム)) は線電流 I を測るシャント。同時に**線路の抵抗**の役もする。
@@ -60,6 +64,10 @@ wires:
 - 試験の図なら Rs の所に電流計、受電端に電力計を描く。ここでは AD の 2 ch で両方を測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/07-power-factor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -90,7 +98,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/07-power-factor.svg)
+</details>
 
 - 10 列が受電端。Rs・R1・CH1 (1+)・CH2 (2−) と、下の段へ渡る緑の線が集まる
 - CH2 の 2+ と 2− を Rs の両端 (5 列と 10 列) に挿す。**2− を GND につながない**
@@ -113,6 +121,10 @@ wires:
 C なしと C = 1.5 µF (マイクロファラド) の 2 つの画面。電流 (CH2) は数十 mV なので、CH1 と違う V/div にしてある。
 赤の線は Math の瞬時電力 p で、その Avg が有効電力 P。Math も CH1・CH2 と同じく計算で描いた理想の線である。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/07-power-factor-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C なし — 線電流 (CH2) は 5.9 mA で 53° 遅れる。P は Math の Avg
@@ -124,7 +136,11 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 500uW/div, position: -2div}
 measure: [vmax, rms, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/07-power-factor-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/07-power-factor-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -137,7 +153,7 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 500uW/div, position: -2div}
 measure: [vmax, rms, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/07-power-factor-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -147,6 +163,10 @@ AD の CH2 は Rs の両端を差動で挟む (2− が 10 列)。汎用オシ�
 受電端 (0.46 V) との差を 8 bit で引くと分解能に埋もれる。そこで 3-6 と同じく **Rs を GND 側
 (戻りの線) へ移す** (図5)。負荷の枝もコンデンサの枝も Rs を通って戻るので、Rs は線電流を測り、
 線路の抵抗の役もそのまま。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/07-power-factor-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -170,7 +190,7 @@ wires:
   - 1,9 -- 3,9 -- 10,9 -- 12,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/07-power-factor-2.svg)
+</details>
 
 - W1 は FG の OUT (High-Z)。CH1 の先端は FG の出力 (受電端の上)、CH2 の先端は Rs の上、
   グランドクリップは 2 本とも GND
@@ -212,6 +232,8 @@ wires:
 
 `sim/07-power-factor.cir` で 3-6 の負荷に C を並列にして 1 kHz、振幅 0.5 V の AC 解析を行った (「C なし」は 1 nF で代用。理想の計器、巻線抵抗は 0)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 線電流 C なし / 1.5 µF / 2.2 µF | 5.9 / 3.6 / 3.9 mA | 5.89 / 3.56 / 3.92 mA | 合う |
@@ -219,6 +241,8 @@ wires:
 | 力率 2.2 µF | 0.90 進み | cos 25.4° = 0.90 進み | 合う |
 | Rs の損失 (0.5 I² × 10 Ω) | 0.17 / 0.064 / 0.077 mW | 0.17 / 0.063 / 0.077 mW | 合う |
 | 受電端の電圧 | 0.462 / 0.465 / 0.464 V | 0.462 / 0.465 / 0.464 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -18,6 +18,10 @@ AD3 の **Scope** で 1 つの端に掛けて、1 周期後 (100 µs 後) の端
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/24-jitter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ソフトの方形波 (GP16) と PWM の方形波 (GP18) を Scope で比べる
@@ -45,12 +49,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/24-jitter.svg)
+</details>
 
 - 部品は無い。CH1 (1+) を GP16、CH2 (2+) を GP18、1−・2−・GND を Pico 2 の GND へ
 - 測るのは 1 周期の長さの揺れ (周期ジッタ)。トリガを掛けた端から 1 周期後の端を見るので、トリガの端の揺れも 1 周期後の端の揺れに入る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/24-jitter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -75,7 +83,7 @@ wires:
   - AD.2- -- -t29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/24-jitter.svg)
+</details>
 
 Pico 2 は h5。上の列の 24 列が GP16 (21 番)、21 列が GP18 (24 番)、7 列が GND (38 番)。1+ は a24、2+ は a21、GND は a7 から −t へ。
 
@@ -86,6 +94,10 @@ Pico 2 は h5。上の列の 24 列が GP16 (21 番)、21 列が GP18 (24 番)�
 | Scope (全体) | CH1・CH2 とも 1 V/div、Time 20 µs/div、Trigger は CH1 の立ち上がり 1.65 V。カーソルを 100 µs と 103 µs に置く |
 | Scope (端の拡大) | Time 1 µs/div、横の位置 (Position) を 100 µs にして 1 周期後の端を画面の真ん中へ。残像 (Persistence) の表示で数秒重ねる (目安。表示の名前は WaveForms の版で違う) |
 | CH2 で同じこと | Trigger を CH2 の立ち上がりに替えて同じ拡大を見る |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/24-jitter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -100,7 +112,7 @@ notes:
   - band 100us 103us
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/24-jitter.svg)
+</details>
 
 図は理想の 1 回ぶんで、帯 (100〜103 µs) が重ね書きで CH1 の端の散る幅。CH2 の位相 (−90°) は図のために置いた値で、
 実物では 2 つの方形波の位相は電源を入れた時の順で決まる。

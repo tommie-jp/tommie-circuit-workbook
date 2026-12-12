@@ -28,6 +28,10 @@ AD3 の Scope の XY 表示で輪を描く。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/12-hysteresis-bh-curve.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 B-H 曲線を描く回路
@@ -66,7 +70,7 @@ notes:
   - text 6.6,7.2 left small: FT-50-43 (100 回・100 回)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/12-hysteresis-bh-curve.svg)
+</details>
 
 - U1 は 0-4 の OP アンプとプッシュプルのバッファ。入力に AD3 の W1 (Sine、500 Hz、振幅 2.5 V) を入れ、電源は AD3 の
   Supplies (±5 V)。一次の電流は最大 49 mA で、W1 の 10 mA を超えるのでバッファを通す
@@ -76,6 +80,10 @@ notes:
 - CH1・CH2 とも GND 基準。U1 の GND は AD3 の GND と同じ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/12-hysteresis-bh-curve.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -109,7 +117,7 @@ wires:
   - BUF.GND -- -t19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/12-hysteresis-bh-curve.svg)
+</details>
 
 - T1 の 4 本のリードは、一次 (A1 が 17 列、A2 が 16 列) と二次 (B1 が 10 列、B2 が 11 列) を分けて挿す。
   巻き始めの向きをそろえないと縦が逆さになる (逆なら二次の 2 本を入れ替える)
@@ -151,6 +159,10 @@ wires:
 振幅 2.5 V のときの画面 (図3)。輪の先が横に寝るのが飽和、縦軸を切る所が残留磁気、横軸を切る所が保磁力。
 図は電流を正弦とした形の目安で、実際は飽和の所で電流がとがる分だけ、輪の先が横に伸びる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/12-hysteresis-bh-curve.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 XY 表示の B-H 曲線 (横 CH1 = H、縦 CH2 = B)
@@ -160,7 +172,7 @@ ch2: {wave: "= 41.5mV * (1 - 2 / (exp(9.1 * sin(2 * pi * 500Hz * t - 0.1677)) + 
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/12-hysteresis-bh-curve.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -205,6 +217,8 @@ xy: ch1 ch2
 Chan モデル (43 材の表の値を当てた仮定)。Chan モデルは結合 (K) を書けないので、二次の電圧は一次の電圧を
 N₂ / N₁ = 1 倍した電圧源で作った (巻線の抵抗・漏れ磁束は無視)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 の最大 (電流) | 2.30 V (49.0 mA) | 2.304 V (49.0 mA) | 合う |
@@ -214,6 +228,8 @@ N₂ / N₁ = 1 倍した電圧源で作った (巻線の抵抗・漏れ磁束�
 | 鉄心の B_m・B_r・H_c | 0.317 T・0.215 T・28.3 A/m | 0.3171 T・0.2148 T・28.34 A/m | 合う |
 | 鉄心で消える電力 | 6.3 mW | 6.26 mW | 合う |
 | 図3 の形 | 正弦の電流と tanh の輪で描いた目安 | 実際の電流はとがる | 目安 |
+
+</details>
 
 ## 出典
 

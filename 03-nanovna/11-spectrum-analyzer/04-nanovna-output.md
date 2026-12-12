@@ -22,6 +22,10 @@ CH0 の出力を 0-3 と同じ 20 dB パッド (43 Ω (オーム)・11 Ω・43 �
 一緒に減衰するので、tinySA 側の入力インピーダンスの乱れが CH0 に戻る影響も
 減らせる**。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/04-nanovna-output.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 の出力を 20 dB パッドで tinySA へ
@@ -50,12 +54,16 @@ wires:
   - X2.GND -| 10,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/04-nanovna-output.svg)
+</details>
 
 ## 実体配線図
 
 パッドは 10 MHz 以上を測るので、ブレッドボードではなく perfboard に端面 SMA で組む (0-3 の図2 と同じ基板、3-5)。
 J1 に NanoVNA の CH0 のケーブルを、J2 に tinySA の RF のケーブルを付ける。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/perfboard/04-nanovna-output.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - o7 -- h7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/perfboard/04-nanovna-output.svg)
+</details>
 
 CH0 の出力は 0 dBm 以下 (1 mW、約 6.3 mA 相当) なので、ユニバーサル基板に流れる電流は数 mA 以下で、1 穴 200 mA の範囲に収まる。
 抵抗は 0.25 W 品でよい。
@@ -135,10 +143,14 @@ NanoVNA の CH0 は、内部のローパスフィルタや、機種によって�
 
 `sim/04-nanovna-output.cir` で図1 の 20 dB パッド (43・11・43 Ω) を、CH0 を 50 Ω の電源として解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | パッドの減衰 | 約 20 dB (0-3 の −19.76 dB) | −19.76 dB | 合う |
 | パッドの入口 | 約 52.8 Ω | 52.8 Ω | 合う |
+
+</details>
 
 方形波の高調波の表は算術で確かめた: 奇数次は 1/n なので 3 次は 20 log₁₀(1/3) = −9.5 dB、5 次は −14.0 dB、偶数次は D = 50 % では 0 で、本文と合う。
 CH0 の実際の出力 (内部のフィルタや高調波方式) は計器の性質で、SPICE の対象外。

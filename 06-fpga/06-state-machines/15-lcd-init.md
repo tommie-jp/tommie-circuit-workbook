@@ -141,6 +141,10 @@ Verilator の lint は警告なしで通る (`verilator --lint-only -Wall lcd_in
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/15-lcd-init.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP16-GP21 で LCD に 4 ビットで送り、GP2-GP7 に写しを出す
@@ -232,7 +236,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/15-lcd-init.svg)
+</details>
 
 - 線で結ぶ代わりに、同じ名前の端子どうしがつながっている
 - LCD は 16 ピンのモジュールで、使うのは VSS・VDD・V0・RS・RW・E・D4〜D7 の 10 本。D0〜D3 とバックライト (A・K) はつながない
@@ -256,6 +260,10 @@ HD44780U は 2.7〜5.5 V で動くが、液晶の駆動に 5 V が要るモジ�
 LCD の部品は tommie-fence に無いので、基板の外の機器 (`type: device`) で描いた。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/15-lcd-init.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -300,7 +308,7 @@ wires:
   - AD.DIO5 -- j14 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/15-lcd-init.svg)
+</details>
 
 - Pico 2 は USB を左に向けて `@ h5` に挿す (6-2 と同じ)。上の列 (c 行) の 21・22 番 (GP16・GP17) は 24・23 列、24〜27 番 (GP18〜GP21) は 21〜18 列、36 番 3V3 は 9 列、38 番 GND は 7 列
 - 3V3 を上の + レール (赤) へ、GND を上の − レール (黒) へ配る。LCD の VDD は + レール、VSS と RW は − レール
@@ -448,6 +456,10 @@ timing violations 0, smallest margin 2900.0 us
 
 `sim/15-lcd-init-wave-tb.v` で、リセットを解いてから 160 ms を書き出し、40〜160 ms を写した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/15-lcd-init.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 50 ms 待ってから 3・3・3・2 を送り、命令 5 つと字 5 つを 4 ビットずつ送る
@@ -468,7 +480,7 @@ cursors: [53ms, 61ms]
 trigger: E rising at 52ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/15-lcd-init.svg)
+</details>
 
 - 52 ms までは電源の後の待ちで、何も送らない
 - X1 (53 ms) は 1 回目の `3` の E の立ち下がり、X2 (61 ms) は 2 回目。ΔX = 8 ms が「4.1 ms 以上」の待ち (待ち 5 ms と SETUP・PULSE の 2 クロック、E の 1 ms)

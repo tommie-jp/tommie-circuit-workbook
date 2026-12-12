@@ -31,6 +31,10 @@ Verilator では、テストベンチを C++ で書く。この題では、ク�
 
 図 1 は、`counter4` の状態遷移図だ。リセットが掛かっていると 0 に戻り、掛かっていなければクロックの立ち上がりごとに 1 ずつ進む。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/01-testbench.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -51,7 +55,7 @@ S15 : q = 15
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/01-testbench.svg)
+</details>
 
 どの状態からでも、立ち上がりのときに `rst_n` が 0 なら S0 に戻る (図には描かなかった)。
 
@@ -146,6 +150,10 @@ clk rst_n q
 実機で測った波形ではなく、上の実行結果から作った計算の図だ。反転 1 回を 0.5 ms と見なしたので、クロックは 1 ms 周期 (1 kHz) に見える。
 カーソル X1 は 3 回目の立ち上がりの直後、X2 は 8 回目の立ち上がりの直後で、ビットの真ん中に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/01-testbench.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 リセットを外してから 8 クロック (1 刻みを 0.5 ms と見なした計算の図)
@@ -163,7 +171,7 @@ buses:
 cursors: [2.75ms,7.75ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/01-testbench.svg)
+</details>
 
 ## 見るべき値
 

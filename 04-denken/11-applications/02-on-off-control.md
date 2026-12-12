@@ -28,6 +28,10 @@ NTC サーミスタで温度を電圧に変え、比較器で決めた温度と�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/02-on-off-control.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 サーミスタ + 比較器 + ヒータ
@@ -54,7 +58,7 @@ wires:
   - 1,10 -- 3,10 -- 5,10 -- 11,10
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/02-on-off-control.svg)
+</details>
 
 - V1 (5 V) が電源。Rfix + NTC1 が温度センサーの分圧。VR1 (10 kΩ) の摺動子で
   しきい値 Vref を決める
@@ -64,6 +68,10 @@ wires:
   抵抗を足す (この図では省略。本文の見るべき値で効果だけ計算する)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/02-on-off-control.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - +t29 -- +b29 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/02-on-off-control.svg)
+</details>
 
 - AD3 の V+ (5 V) と GND を上の赤・青レールへ入れる。U1 の V+ (8 番) だけが下のブロックに
   出るので、右端 (29 列) の赤い線で下の赤レールにも 5 V を渡してある
@@ -153,6 +161,8 @@ Vsense の傾きは約 −53 mV/°C なので、温度に直すと約 ±0.15 °C
 `sim/02b-on-off-hysteresis.cir` で、30 °C で Rf = 1 MΩ を出力 3.5 V (Hi) と 0.1 V (Lo) につないだときの + 入力を解いた。
 比較器の出力の電圧は LM358 の目安で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 25 °C の R(NTC) / Vsense | 10.0 kΩ / 2.50 V | 10.00 kΩ / 2.500 V | 合う |
@@ -161,6 +171,8 @@ Vsense の傾きは約 −53 mV/°C なので、温度に直すと約 ±0.15 °C
 | 30 °C の傾き | 約 −53 mV/°C | (2.335 − 2.123) V ÷ 4 °C = −53 mV/°C | 合う |
 | 正帰還による + 入力の動き | 約 15 mV | 2.2185 V → 2.2336 V = 15.1 mV | 合う |
 | ヒステリシスの帯 | 約 ±0.15 °C | 15.1 mV ÷ 53 mV/°C = 0.28 °C (±0.14 °C) | 合う |
+
+</details>
 
 ## 出典
 

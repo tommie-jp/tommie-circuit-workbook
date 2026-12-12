@@ -18,6 +18,10 @@ ADC (アナログ→デジタル変換。電圧を数値に変える回路) を�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/03-adc-cds.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CdS分圧をADC0(GP26)で読む
@@ -35,7 +39,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/03-adc-cds.svg)
+</details>
 
 - CdS を 3V3 側 (Pico 2 自身が出す 3.3 V)、固定抵抗 R1 (10 kΩ (キロオーム)) を GND 側に置いた分圧
   (1-2)。2 つの間の点 (以下 V<sub>node</sub>) を GP26 で読む。明るい (CdS の抵抗が下がる)
@@ -63,6 +67,10 @@ C/C++ の `adc_read()` はその値をそのまま返す。MicroPython の `read
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/03-adc-cds.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 ブレッドボードに組む (Pico 2 は USB から給電、AD3 は Scope だけ)
@@ -89,7 +97,7 @@ wires:
   - SC.1- -- -t42 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/03-adc-cds.svg)
+</details>
 
 - 電源は Pico 2 の USB。`3V3` (ピン 36、9 列の上) を上の + レールへ、`GND` (ピン 38、7 列の上) を上の − レールへ出す
   (11-2 と同じ。USB を挿しただけではレールに出ない)
@@ -127,6 +135,10 @@ wires:
 | Measurements | Maximum・Minimum |
 | カーソル | X1 を覆う前 (−200 ms)、X2 を覆っている間 (600 ms) に置く |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/03-adc-cds.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CdS を覆うと分圧の点が約 1.65V から約 0.16V へ落ち、離すと戻る
@@ -137,7 +149,7 @@ cursors: [-200ms, 600ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/03-adc-cds.svg)
+</details>
 
 - 図3 の X1 (覆う前) は約 1.65 V、X2 (覆っている間) は約 0.16 V。上の計算値の表の「室内」と「真っ暗」の行と同じ値で、
   プログラムが出す電圧 (V = 値 × 3.3 V / 4096) とも一致する
@@ -225,12 +237,16 @@ CdS の抵抗は個体差が大きく、上の表の値は目安。実際の値�
 `sim/03-adc-cds.cir` で図1 の分圧を、CdS を 1 kΩ・10 kΩ・200 kΩ にして解いた (CdS の抵抗は目安で、実測ではない)。
 ADC は 12 bit・基準 3.3 V の理想として、値 = V × 4096 / 3.3 で計算した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 明るい (1 kΩ) の V<sub>node</sub> と `adc_read()` | 約 3.0 V・約 3700 | 3.00 V・3724 | 合う |
 | 室内 (10 kΩ) | 1.65 V・約 2048 | 1.650 V・2048 | 合う |
 | 真っ暗 (200 kΩ) | 約 0.16 V・約 200 | 0.157 V・195 | 合う |
 | Scope (1 MΩ) をつないだ室内の V<sub>node</sub> | ずれは 1 % ほど | 1.642 V (0.5 % 下がる) | 合う |
+
+</details>
 
 `read_u16()` の値は V ÷ 3.3 V × 65535 で、3.00 V → 59578、1.65 V → 32768、0.157 V → 3121 となり、表の約 59600・約 32768・約 3100 と合う。ADC の量子化は SPICE の対象外。
 

@@ -50,6 +50,10 @@ P1 から入って P2 へ行く波は V = 50 I なので V<sub>3</sub> = V / 10�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/10-directional-coupler.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 トランス 2 つの方向性結合器 (結合 20 dB、FT37-43)
@@ -87,7 +91,7 @@ notes:
   - text 10,11.6 small center: 左 20 回・右 1 回
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/10-directional-coupler.svg)
+</details>
 
 - **T1**: FT37-43 に 2 次の 20 回 (0.3 mm のポリウレタン線を 10 回巻き、中点を引き出してもう 10 回) を巻き、穴に**主線の線を 1 本通す** (これが 1 回)。
   図の T1 の左のコイルが主線の 1 回、右が 10 + 10 回で、中点 (CT) が T2 へ行く
@@ -96,6 +100,10 @@ notes:
 - 図は線を 2 か所で跨ぐ (黒丸の無い所はつながっていない)
 
 ## 実体配線図
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/copper/10-directional-coupler.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -132,7 +140,7 @@ wires:
   - P4N -- S4
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/copper/10-directional-coupler.svg)
+</details>
 
 - 片面の銅張り基板 (60 mm × 40 mm) の表をそのまま GND にし、島 (4 mm 角の基板の小片) を貼る。端面 SMA 4 つは縁の島 (S1〜S4) に中心ピンを載せる
 - **トロイダルの図は描けないので、巻線を 1 本ずつコイルで描いた**。T1A (主線の 1 回) と T1B・T1C (10 回ずつ) は同じ FT37-43 の 1 つの芯、
@@ -170,6 +178,10 @@ wires:
 主線 (図3) は受け身の画面なので、等価回路で描ける。T1 の 2 次の 100 Ω (P3 と P4 の直列) が 1/20² になって主線に**直列 0.25 Ω**、
 T2 の 1 回に見える 25 Ω (P3 と P4 の並列) が 20² 倍になって**並列 10 kΩ**、そこに T2 の 20 回のインダクタンス (**140 µH (マイクロヘンリー)**) が並列に入る。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/10-directional-coupler.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -191,12 +203,16 @@ expect:
     why: 主線の損失はほぼ平らで、1 MHz より下の小さな傾きを見せる図ではない
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/10-directional-coupler.svg)
+</details>
 
 - S21 は 0.04〜0.06 dB しか落ちない。**結合度 20 dB の結合器は、通る電力の 1 % しか取らない**
 - 1 MHz より下で S11 が上がる (Smith の点が中心から上へ離れる) のは T2 の 140 µH が主線を GND へ逃がすため。下の端は T2 の巻数で決まる
 
 結合とアイソレーションは 4 端子の量なので `dut:` では描けない。LTspice で計算した線を図4 に置く。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/10-directional-coupler.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -241,7 +257,7 @@ notes:
   - mark 30M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/10-directional-coupler.svg)
+</details>
 
 - **結合度は 1〜7 MHz で −20.1〜−20.4 dB**。30 MHz で −23 dB に下がるのは、T1 の主線 1 回の漏れが電流の読みを減らすため
 - **アイソレーションは 2 MHz の −43 dB が底**で、上でも下でも上がる。下は T2 の 20 回のインダクタンスが足りず電圧の読みが減るため、
@@ -269,6 +285,8 @@ LTspice の計算値 (結合係数 0.99 の仮定)。方向性 = アイソレー
 信号源 2 V・50 Ω で入射波を 1 にし、測らない端子は 50 Ω で終端した。FT37-43 の AL 値 (350 nH/回²) と結合係数 (0.99、0.999) は仮定で、
 コアの損失 (43 材は 10 MHz より上で損失が大きい) は入れていない。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 結合度 S31 (1 MHz、k 0.99) | −20 dB (式) | −20.13 dB | 合う |
@@ -278,6 +296,8 @@ LTspice の計算値 (結合係数 0.99 の仮定)。方向性 = アイソレー
 | 方向性 (7 MHz、k 0.99) | — | 15.7 dB | 図4 のとおり |
 | 図3 の S21 (1 MHz、等価回路) | −0.05 dB | −0.046 dB | 合う |
 | 図3 の S11 (1 MHz、等価回路) | 49.8 + j2.8 Ω (−31.0 dB) | −30.8 dB | 合う |
+
+</details>
 
 ## 出典
 

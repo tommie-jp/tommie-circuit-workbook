@@ -25,6 +25,10 @@ AD のオシロスコープ 1 つで、この 3 つを実測して比を確か�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/01-sine-wave-values.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 正弦波を負荷抵抗で受ける
@@ -43,11 +47,15 @@ wires:
   - 3,7 -- 1,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/01-sine-wave-values.svg)
+</details>
 
 - V1 は AD の波形発生器 (W1)。R1 はただの負荷、M1 (CH1) が読み取り点
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/01-sine-wave-values.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -68,7 +76,7 @@ wires:
   - c10 -- -t10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/01-sine-wave-values.svg)
+</details>
 
 ## 計器の設定
 
@@ -85,6 +93,10 @@ wires:
 
 波形を丸ごと表示した画面。正の半周期は X1 (0) から 0.5 ms まで、X2 はその真ん中の山に置いてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/01-sine-wave-values-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 最大値 1 V・実効値 0.707 V、1 周期の平均は 0
@@ -95,10 +107,14 @@ cursors: [0, 250us]
 measure: [vmax, rms, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/01-sine-wave-values-1.svg)
+</details>
 
 半周期だけを映した画面。50 µs/div にし、トリガの位置を左端に寄せてある (t = 0 の立ち上がりが左端、
 右端が 0.5 ms)。X2 は山 (0.25 ms) に置いてある。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/01-sine-wave-values-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -110,7 +126,7 @@ cursors: [0, 250us]
 measure: [vmax, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/01-sine-wave-values-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -152,10 +168,14 @@ W1 → FG の OUT (High-Z)、芯を 5 列、外皮を GND のレール。1+ → 
 
 SPICE の対象外 (正弦波の定義値の題。係数を算術で確かめた)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 実効値 / 振幅 | 0.707 | 1/√2 = 0.7071 | 合う |
 | 半周期の平均 / 振幅 | 0.637 | 2/π = 0.6366 | 合う |
+
+</details>
 
 ## 出典
 

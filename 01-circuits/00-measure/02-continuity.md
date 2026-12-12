@@ -19,6 +19,10 @@ LED 2 個の回路を組み、テスターの導通チェックでつながり�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/02-continuity.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 つの LED を並列に点ける
@@ -37,7 +41,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/02-continuity.svg)
+</details>
 
 図1 の `R1` と `R2` は電源の同じ + 端子から出ている (回路図では線でつながっていれば
 同じネット)。LED のピンは、電流が入る側を**アノード** (A)、出る側を**カソード** (K) と呼ぶ
@@ -45,6 +49,10 @@ style:
 同じ GND のネットに集まる。LED と抵抗の関係は 1-1 で詳しく扱う。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/02-continuity.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -69,7 +77,7 @@ wires:
   - b3 -- -t3 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/02-continuity.svg)
+</details>
 
 - 電源は Analog Discovery 3 (AD) の Supplies の V+ (WaveForms で 5 V にする)。V+ を上の + レール、
   GND を上の − レールへつなぐ。LED 2 個で約 18 mA 流れ、AD の電源 (USB 給電の目安は 2 レールで 1 W、5 V で 200 mA) に収まる。
@@ -122,10 +130,14 @@ wires:
 `sim/02-continuity.cir` で図1 の LED 2 並列を解いた。LED は 1-1 と同じ仮定のモデル (赤の V<sub>F</sub> 約 2.0 V @ 9 mA)。
 緑は V<sub>F</sub> を約 0.1 V 高くした仮定で、実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | D1 (赤) の電流 | 約 9.1 mA (V<sub>F</sub> 2.0 V) | 9.08 mA (V<sub>F</sub> = 2.00 V) | 合う |
 | D2 (緑) の電流 | 約 8.8 mA (V<sub>F</sub> 2.1 V) | 8.84 mA (V<sub>F</sub> = 2.08 V) | 合う |
+
+</details>
 
 導通チェックの表 (どの穴がつながるか) は回路の数値ではなく配線の話なので、SPICE の対象外。
 

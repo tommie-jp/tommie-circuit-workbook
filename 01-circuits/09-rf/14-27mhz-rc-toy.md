@@ -29,6 +29,10 @@ W1 の方形波で断続させて、tinySA で搬送波 (図3) を見る。受�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/14-27mhz-rc-toy.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 送信機 (水晶で決める 27.145MHz の発振回路、W1 で断続)
@@ -72,7 +76,7 @@ notes:
   - text 7,11 blue: "水晶 (直列共振で Bを接地)"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/14-27mhz-rc-toy.svg)
+</details>
 
 `+5V` は Analog Discovery の V+ (Supplies で 5 V)。W1 は 50 Hz・0〜5 V の方形波で、
 **Rb1 の上端 (バイアスの電源) を入れたり切ったりする**。W1 が 0 V の間は Q1 に
@@ -133,6 +137,10 @@ Manhattan 方式で組む。島は回路図の節点ごとに 1 つで、GND の
 送信機 (図2) は発振だけの 1 枚で、基板の外の機器 (AD とアンテナの線) を箱で描き、ピンから島へ線を引いてある。
 送信機は AD の V+ と GND (Supplies の 5 V) から給電する。受信機の基板は 9-31。
 
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/14-27mhz-rc-toy.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
+
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
 board:
@@ -192,7 +200,7 @@ wires:
   - WIRE.ANT -- ANT green
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/14-27mhz-rc-toy.svg)
+</details>
 
 - 銅張り基板は 5×7cm を横に置いた 70×50mm。銅張り基板の外の箱は Analog Discovery (AD、上) とアンテナの線 (右)。
   箱のピンから島へ引いた線は、銅を作らない配線 (半田付けする線) で、線が指す島とピンの対応が
@@ -240,6 +248,10 @@ W1 を DC 5 V (Offset 5 V・Amplitude 0 V) にして送信機を発振させた�
 
 ## 計器の画面
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/14-27mhz-rc-toy.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 送信機の搬送波 (Cant の出口を 50Ω で受ける)
@@ -254,7 +266,7 @@ signal: sine 27.145MHz -9.7dBm
 markers: [peak]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/14-27mhz-rc-toy.svg)
+</details>
 
 コレクタの振幅は、LTspice の発振のシミュレーションで約 10 Vpp (5 V<sub>p</sub>。L1 から給電するので電源の 2 倍まで振れる)。
 Cant (2.67 kΩ) と 50 Ω の分圧のほか、コレクタの波形の歪みがあり、50 Ω の両端は LTspice で 0.104 V<sub>p</sub>。
@@ -280,6 +292,8 @@ L1 は Q = 50 (直列 3.4 Ω)。
 発振が続くか見た (呼び水なしでは、シミュレーションの雑音が無く起動しない)。
 受信機の同調のデッキ (`sim/14-27mhz-rc-toy-rx.cir`) の結果は 9-31。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の計算値 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Q1 のエミッタ電流 (W1 = 5 V、発振の前) | 0.88 mA | 0.90 mA (V<sub>E</sub> 0.90 V) | 合う |
@@ -288,6 +302,8 @@ L1 は Q = 50 (直列 3.4 Ω)。
 | コレクタの振幅 | 2 V<sub>p</sub> (目安) | 約 10 Vpp (5 V<sub>p</sub>) | 直した (8 dB 大きい) |
 | 50 Ω の振幅・電力 (tinySA) | 37.5 mV<sub>p</sub>・−18.5 dBm | 0.104 V<sub>p</sub>・−9.7 dBm (C<sub>T</sub> = 10 pF) | 直した (−10 dBm 前後に) |
 | 計算だけで確かめた値 | 次の行 | 式による | 合う |
+
+</details>
 
 計算だけの値 (式を Python で解いた): 分圧の開放電圧 1.5625 V・テブナン抵抗 6.875 kΩ・I<sub>E</sub> 0.882 mA、C1 と C2 の直列 18.03 pF、
 タンクの共振 33.19〜22.97 MHz、C<sub>T</sub> 16.35 pF、Cant のリアクタンス 2.665 kΩ、C2 のリアクタンス 58.6 Ω、ピン 7 nH で 1.19 Ω。

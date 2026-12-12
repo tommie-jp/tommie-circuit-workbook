@@ -29,6 +29,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/08-maximum-power-transfer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 内部抵抗 r の電源と負荷 RL
@@ -48,7 +52,7 @@ notes:
   - text 3,9 blue: 電源 (テブナンの等価回路)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/08-maximum-power-transfer.svg)
+</details>
 
 - 点線の枠が電源。E = 5 V (USB の 5 V か単 3 電池 3 本)、r = 220 Ω (本物の抵抗)
 - RL は 47・100・150・220・330・470・1000 Ω の 7 段を挿し替える
@@ -66,6 +70,10 @@ notes:
 ほど) は 220 Ω に比べて小さく、結果にほぼ効かない。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/08-maximum-power-transfer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ notes:
   - text: "テスター (DC V) を 12 列と 18 列 (RL の両端) に当てる"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/08-maximum-power-transfer.svg)
+</details>
 
 - 上の + レールが 5 V、上の − レールが GND
 - 12 列が端子 (1-5 の端子 X と同じ役)。RL は 12 列と 18 列の間
@@ -119,6 +127,10 @@ notes:
 電力と効率を RL の対数の横軸に描くと図3 になる。電力は RL = r = 220 Ω で山になり、山の左右はほぼ
 対称 (47 Ω と 1 kΩ は r の約 1/4.7 倍と 4.5 倍で、電力はどちらも 16〜17 mW)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/graph/08-maximum-power-transfer.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 負荷の電力は RL = 220 Ω で最大、そのとき効率は 50 %
@@ -135,7 +147,7 @@ notes:
   - mark 1000
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/graph/08-maximum-power-transfer.svg)
+</details>
 
 分かること:
 
@@ -151,6 +163,8 @@ notes:
 
 `sim/08-maximum-power-transfer.cir` で E = 5 V、r = 220 Ω に RL を 7 段つないだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 47 Ω | 0.88 V、16.5 mW、17.6 % | 0.880 V、16.5 mW、17.6 % | 合う |
@@ -160,6 +174,8 @@ notes:
 | 330 Ω | 3.00 V、27.3 mW、60.0 % | 3.000 V、27.3 mW、60.0 % | 合う |
 | 470 Ω | 3.41 V、24.7 mW、68.1 % | 3.406 V、24.7 mW、68.1 % | 合う |
 | 1 kΩ | 4.10 V、16.8 mW、82.0 % | 4.098 V、16.8 mW、82.0 % | 合う |
+
+</details>
 
 ## 出典
 

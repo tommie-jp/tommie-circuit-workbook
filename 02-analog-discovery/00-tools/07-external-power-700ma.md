@@ -22,6 +22,10 @@ AD3 は計器を動かしていないときでも USB から最大 700 mA (約 3
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/07-external-power-700ma.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 V+ にシャント 0.1 Ω と負荷 4.7 Ω を直列につなぐ
@@ -40,7 +44,7 @@ wires:
   - 1,4 -- 5,4 -- 7,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/07-external-power-700ma.svg)
+</details>
 
 - V1 は AD3 の V+ (Supplies の Positive Supply)。図の 3.3 V は最後の段の値
 - R1 (0.1 Ω) は電流を読むためのシャント。CH2 を差動 (2+ を V+ 側、2− を負荷側) にして、
@@ -98,6 +102,10 @@ AD3 の Supplies が読み返すのは**ホスト (USB か外部電源) から�
 1 系統が出せる電流の上限は、800 mA と 2.4 W ÷ V+ の小さいほう。2.4 W ÷ 800 mA = 3.0 V より上では電力の上限が先に当たり、
 5 V では 480 mA になる。700 mA を出せるのは V+ が 2.4 W ÷ 0.7 A = 3.43 V 以下のとき。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/07-external-power-700ma.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 1 系統の電流の上限 (外部電源) — 3 V までは 800 mA、5 V では 480 mA
@@ -114,7 +122,7 @@ notes:
   - level 700mA
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/07-external-power-700ma.svg)
+</details>
 
 負荷の線 (V+ ÷ 4.8 Ω) は 3.3 V で 688 mA、上限の線の下にある。2 本が交わる 3.39 V (= √(2.4 W × 4.8 Ω)) より上では、
 この負荷は上限を超える。

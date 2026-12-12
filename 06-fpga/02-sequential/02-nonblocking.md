@@ -25,6 +25,10 @@ D-FF を 2 段並べる (D → Q1 → Q2) 回路を、両方の書き方で作�
 
 `<=` で書くと、図1 のとおり D-FF が 2 つ直列になる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/02-nonblocking-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ノンブロッキング代入の 2 段。Q1 は D を、Q2 は 1 つ前の Q1 を取り込む
@@ -55,10 +59,14 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/02-nonblocking-1.svg)
+</details>
 
 `=` で書くと、`q1 = d;` の直後に `q2 = q1;` が走るので、`q2` には `q1` の古い値でなく、いま入れたばかりの `d` が入る。
 `q1` はただの配線になり、フリップフロップは `q2` の 1 つだけになる (図2)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/02-nonblocking-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -83,7 +91,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/02-nonblocking-2.svg)
+</details>
 
 ## Verilog
 
@@ -191,6 +199,10 @@ verilator --lint-only -Wall shift_bl.v
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/02-nonblocking.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 ノンブロッキングは 1 段遅れ、ブロッキングは遅れない
@@ -206,7 +218,7 @@ signals:
 cursors: [20us, 30us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/02-nonblocking.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

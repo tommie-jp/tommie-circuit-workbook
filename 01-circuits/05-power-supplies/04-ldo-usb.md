@@ -19,6 +19,10 @@ USB 給電の基板でいちばんよく見る電源回路だ。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/04-ldo-usb.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 USB 5V から 3.3V の LDO (CH1 は出力の電圧)
@@ -44,7 +48,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/04-ldo-usb.svg)
+</details>
 
 - J1 は USB Type-C。電源として使うのは VBUS (+5 V)・GND だけ。
   CC1・CC2 は、つながれた機器が電源を受ける側かを相手 (PC や充電器) に知らせるピンで、
@@ -67,6 +71,10 @@ style:
 - Rled・Dled は 3.3 V が出ているかを示す表示の LED
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/04-ldo-usb.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -106,7 +114,7 @@ wires:
   - SC.1- -- -b11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/04-ldo-usb.svg)
+</details>
 
 - 入力の 5 V は AD3 の Supplies の V+ (WaveForms で 5 V にする) から、上の + レールの左端 (`+t1`) へ入れる。29 列で下の + レールへ渡し、IN の 8 列 (`j8`) へ引く。
   入力の電流は約 14 mA (見るべき値の表) で、USB 給電の Supplies で足りる (AD3 の Reference Manual: USB 給電では本体と合わせて 5.5 W まで)。GND は上の − レール (`-t2`) へ。
@@ -123,6 +131,10 @@ wires:
 
 USB の 5 V の電源として使い続けるなら、接触が不安定なブレッドボードではなく、ユニバーサル基板に半田付けして残す。
 電圧は 5 V、電流は約 14 mA、周波数は直流なので、ユニバーサル基板の範囲 (定常 12 V・500 mA 以下) に収まる。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/perfboard/04-ldo-usb.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -179,7 +191,7 @@ style:
     sides: left bottom
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/perfboard/04-ldo-usb.svg)
+</details>
 
 - ユニバーサル基板は 5×7 cm のパッド付き基板 (左右の縁に細長い銅箔のパッドがある両面スルーホール) を横に使う (24 列 × 18 行、1.6 mm の FR-4)。
   番地は基板の刷りどおりで、英字が列 (左から A〜X)、数字が行 (下から 1〜18)。縁のパッドは図の 0 列と Y 列で、この題では使わない。

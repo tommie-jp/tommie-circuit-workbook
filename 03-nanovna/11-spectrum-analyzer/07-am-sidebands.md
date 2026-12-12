@@ -84,6 +84,10 @@ PIN 8 の振れが 15 % ほど大きく出る、9-29)。オシロは 9-29 の図
 
 m = 0.3 のときの**見えるはずの画面** (計算値)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/07-am-sidebands-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 m = 0.3 の側波は搬送波の 16.5 dB 下 (686 kHz ± 1 kHz)
@@ -102,11 +106,15 @@ signal:
 markers: [686k, 685k, 687k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/07-am-sidebands-1.svg)
+</details>
 
 - マーカー 1 が搬送波、2・3 が下と上の側波。2 本は同じ高さ (振幅だけを振った AM の印。
   高さが違えば周波数も振れている = FM が混ざっている)
 - 9-29 の図4 (m = 0.08、側波 −55.1 dBm) と比べて、側波だけが 11.5 dB 上がり、搬送波は変わらない
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/07-am-sidebands-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -126,7 +134,7 @@ signal:
 markers: [2058k, 2057k, 2059k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/07-am-sidebands-2.svg)
+</details>
 
 - 側波の間隔は 3 倍にならず ±1 kHz のまま (音声の周波数で決まる)。dBc も同じ
 - 側波の間隔が 3 倍になる FM (Analog Discovery の教科書の 4-8) との見分けにも使える
@@ -158,6 +166,8 @@ markers: [2058k, 2057k, 2059k]
 Rsa・Csa 越しに 50 Ω で受け、`.four` (基本 1 kHz、2060 次まで) で 685〜687 次と 2057〜2059 次を読んだ。
 555 の出力の High を PIN 8 の電圧と置いたのは仮定 (TLC555 の CMOS の出力)。m は 0.08 と 0.3 の 2 通り。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 搬送波 686 kHz | −27.1 dBm | −27.13 dBm (両方の m で同じ) | 合う |
@@ -166,6 +176,8 @@ Rsa・Csa 越しに 50 Ω で受け、`.four` (基本 1 kHz、2060 次まで) �
 | 3 倍の高調波 2058 kHz | −36.8 dBm | −36.81 dBm | 合う |
 | その側波 (m = 0.08 / 0.3) | −64.8 / −53.3 dBm | −64.77 / −53.29 dBm | 合う |
 | ±2 kHz の線 (684・688 kHz) | 立たない | −168 dBm 以下 (数値の誤差の水準) | 合う |
+
+</details>
 
 発生器の振幅と m の関係 (0.702 倍、1.88 V で m = 0.30)、ノイズフロア (−103.8 dBm) は算術で合う。
 tinySA の AGC が AM で乱れること (公式の説明) は計器の性質で、SPICE の対象外。

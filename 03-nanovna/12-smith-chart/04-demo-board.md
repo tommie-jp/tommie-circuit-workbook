@@ -20,6 +20,10 @@ device: LV64
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/04-demo-board.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 デモボードの回路 (JP をどれか 1 つだけ閉じる)
@@ -73,13 +77,17 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/04-demo-board.svg)
+</details>
 
 - J1 の中心導体が**共通の線 (バス)**。JP1〜JP8 は 2 ピンのジャンパで、**同時に閉じるのは 1 つだけ** (2 つ閉じると、負荷が並列になる)
 - JP1 は Open (閉じても何も付かない)。JP2 は Short (閉じると地へ直結)。それ以外は、JP を閉じると**その負荷が J1 の先に付く**
 - 閉じていない JP の先の負荷は**切り離され**、バスには JP のピン 1 本 (数 pF 未満) だけが付く。3 MHz では見えないほど小さい
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/perfboard/04-demo-board.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -141,7 +149,7 @@ wires:
   - o2 -- u2 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/perfboard/04-demo-board.svg)
+</details>
 
 - **SMA は端面コネクタ** (3-1 と同じ): 凹の腕をユニバーサル基板の縁の銅箔 (0 列) に半田付けし、中心導体を A10 に通す。左の縁の GND (09 と 011) は黒い線で上の GND (018) と下の GND (02) へ
 - **バス**は 10 行の白い線で、**JP のピン 1 本ずつを通る** (JP1〜JP4 は C・H・M・R 列、JP5〜JP8 は E・J・O・T 列)。上の 4 組 (JP1〜JP4) は 11 行から上、下の 4 組 (JP5〜JP8) は 9 行から下
@@ -159,6 +167,10 @@ perfboard の治具を作る前に、**ブレッドボードで同じ 8 つの�
 > **周波数の範囲。** ブレッドボードは、列どうしの浮遊容量 (約 2.5 pF、[02-analog-discovery/08-breadboard-limits/02-row-capacitance.md](../../02-analog-discovery/08-breadboard-limits/02-row-capacitance.md)) と線のインダクタンス (5 cm のジャンパで約 43 nH、[02-analog-discovery/08-breadboard-limits/03-jumper-inductance.md](../../02-analog-discovery/08-breadboard-limits/03-jumper-inductance.md)) が付く。
 > 3 MHz までなら、どちらも負荷に比べて見えないほど小さい (下の「なぜ 3 MHz までにするか」)。
 > 校正はブレッドボードの上で取る (「掃引の設定」)。基準面がオレンジの線の先へ移り、線の長さは測る物に入らない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/04-demo-board.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -183,7 +195,7 @@ wires:
   - -t5 -- a5 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/04-demo-board.svg)
+</details>
 
 - 列ごとに負荷が 1 つ: **JP1 Open は 2 列目 (何も付けない)、JP2 Short は 5 列目 (黒い線で GND へ)、JP3 51 Ω は 8 列目、JP4 24 Ω は 11 列目、JP5 100 Ω は 14 列目、JP6 8.2 µH は 17 列目、JP7 3.3 nF は 20 列目、JP8 51 Ω + 8.2 µH は 23 列目から 26 列目**
 - **選ぶのはオレンジの線 1 本だけ**。VNA の RF からの線を、測りたい列 (e の行) へ挿し替える。図は JP3 (8 列目) を選んだ状態で、上の青い線のレールが GND (黒の線で VNA の GND へ)。同時に 2 つの列へ挿さない (負荷が並列になる)
@@ -212,6 +224,10 @@ wires:
 
 以下は、**理想のモデルから計算した画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 sweep: 100k-3M 101
@@ -223,7 +239,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -236,7 +256,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-2.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -251,7 +275,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-3.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-4.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -266,7 +294,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-4.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-5.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -281,7 +313,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-5.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-6.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -296,7 +332,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-6.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-7.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -311,7 +351,11 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-7.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-8.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -327,13 +371,17 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-8.svg)
+</details>
 
 ## なぜ 3 MHz までにするか
 
 ブレッドボードで負荷を測ると、**浮遊容量 2.5 pF と 5 cm の線のインダクタンス 43 nH が付いて、点が少し回る**。
 下は、この 2 つを**負荷に足したモデル**で計算した Smith チャート。**3 MHz を超えるとどうなるか**を見るため、この 3 枚だけ掃引を 30 MHz まで広げた (マーカーは 3 MHz と 30 MHz)。
 **3 MHz では図の理想の位置に近く、30 MHz では回り込みが見える**。この題の掃引を 3 MHz までにしたのはこのため。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-9.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -349,7 +397,11 @@ markers:
   - 30M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-9.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-10.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -365,7 +417,11 @@ markers:
   - 30M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-10.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-11.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -383,7 +439,7 @@ markers:
   - 30M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/04-demo-board-11.svg)
+</details>
 
 - **モデルは仮定**: 2.5 pF と 43 nH は、「ブレッドボードで組む」に挙げた 2 題の値を負荷の両側に足しただけ。実際の寄生は、挿す列・線の長さ・部品のリード線で変わる。**値の目安を見る図で、測った値ではない**
 - Open は右端の少し下 (容量性の側)、Short は左端の少し上 (誘導性の側) へ回る。**30 MHz で回りが大きい** (Open の 2.5 pF は −j2.1 kΩ、Short の 43 nH は +j8.1 Ω)
@@ -415,6 +471,8 @@ markers:
 `sim/04-demo-board.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図5 | 1 MHz | Z | 51.0 Ω + j0.0 Ω | 51.0 Ω + j0.0 Ω | 合う |
@@ -429,6 +487,8 @@ markers:
 | 図12 | 30 MHz | Z | 0.0 Ω + j8.1 Ω | 0.0 Ω + j8.1 Ω | 合う |
 | 図13 | 3 MHz | Z | 51.0 Ω + j0.7 Ω | 51.0 Ω + j0.7 Ω | 合う |
 | 図13 | 30 MHz | Z | 51.0 Ω + j6.9 Ω | 51.0 Ω + j6.9 Ω | 合う |
+
+</details>
 
 ## 出典
 

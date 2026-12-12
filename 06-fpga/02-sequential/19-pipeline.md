@@ -30,6 +30,10 @@ device: SIM
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/19-pipeline.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -68,7 +72,7 @@ package "sum4_pipe (レジスタ 3 段)" {
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/19-pipeline.svg)
+</details>
 
 ## Verilog
 
@@ -172,6 +176,10 @@ yosys -p "read_verilog pipeline.v; hierarchy -top sum4_comb; synth_gowin -top su
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/19-pipeline.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 OUT_C は 25 us から、OUT_P は 1 クロック遅れて 35 us から
@@ -185,7 +193,7 @@ signals:
 cursors: [30us, 40us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/19-pipeline.svg)
+</details>
 
 OUT_C と OUT_P は 2 つの回路の `out_valid` である。76 µs から IN_VALID が 1 なのは、1000 組の入力の始まりである。
 

@@ -6,7 +6,7 @@ title: Differential Amplifier
 tier: 50
 source: 自作
 board: BB
-ja: 9986cc4cf7a86f8285c51a0a577bf5146d409445
+ja: 3a50912146a99dd1451dc3d414300ccbbf1f32ce
 ---
 
 # 2-6 Differential Amplifier
@@ -17,6 +17,10 @@ is called a differential pair. Set one base to a reference voltage and make the 
 the oscilloscope which collector the current flows through. The input stage of an op amp (Chapter 4) is this differential pair.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/06-differential-amp.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -55,7 +59,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/06-differential-amp.svg)
+</details>
 
 `VCC` (+5 V) in Fig. 1 is the supply output V+ of the Analog Discovery (AD) (set it to 5 V in the Supplies tool of WaveForms).
 CH1 reads the collector voltage of `Q1` and CH2 that of `Q2`, both against GND.
@@ -77,6 +81,10 @@ two emitter currents nearly constant.
   (see "Viewing on the oscilloscope" below; confirmed with LTspice). The job of this circuit is that **a small voltage difference moves the current split a lot**
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/06-differential-amp.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -121,7 +129,7 @@ wires:
   - c33 -- g31 blue
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/06-differential-amp.svg)
+</details>
 
 In Fig. 2, the divider of `R1`/`R2` (column 6) is the base of `Q1` (the reference) and the knob of `VR1` (column 33) is the base of `Q2`.
 `Q1` and `Q2` go into row h of the block below the gap and are connected to the parts in the upper block with 6 wires (orange, yellow, green, green, yellow, blue).
@@ -141,6 +149,10 @@ In the Scope tool of WaveForms, set CH1 and CH2 to 100 mV/div with DC coupling (
 raise it by about 0.1 V. If you trigger on the rising edge of CH1, the moments before and after the change fit in one screen
 (DC does not move with time, so capture the moment of the change and compare the heights before and after. Fig. 3).
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/06-differential-amp.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 VR1 raised 0.1 V, CH1 up a little, CH2 down
@@ -151,7 +163,7 @@ ch2: {wave: = 2.1V - 0.3V * step(t), range: 100mV/div, position: -21div}
 cursors: [-2ms, 2ms]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/06-differential-amp.svg)
+</details>
 
 - Balanced (cursor X1, before raising): collector voltage = 5 − 220 Ω × 4.1 mA − 2.0 (LED) ≈ **2.1 V**, and the two traces overlap
 - After raising VR1 (cursor X2): the `Q2` side, which collects the current, drops to **about 1.8 V**. The collector of `Q2` cannot go below
@@ -192,6 +204,8 @@ cursors: [-2ms, 2ms]
 The LTspice numbers in the text were recalculated with `sim/06-differential-amp.cir` (Q1 and Q2 are substitute models with IS = 1e-14 and BF = 150, and the LED is assumed to be 2.0 V at 4 mA; not a measurement).
 VR1 is placed as a 10 kΩ potentiometer, and the open-circuit voltage 5 V × x was swept with the knob position x.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Current in each LED when balanced (both bases at the same voltage, x ≈ 0.484, base 2.36 V) | about 4.1 mA | 3.5 to 4.0 mA | Close (the base current drops 0.14 V across the divider, so the base is lower than the 2.5 V in the text) |
@@ -201,6 +215,8 @@ VR1 is placed as a 10 kΩ potentiometer, and the open-circuit voltage 5 V × x w
 | D1 and D2 with the difference of the two bases at −0.1 V (an ideal voltage source) | about 6 mA and almost out | 6.2 mA and 0.19 mA | Match |
 | CH1 and CH2 in the same case | about 1.5 V and about 3.3 V | 1.6 V and 3.1 V | Match |
 | Tail current | about 8.2 mA | 6.5 to 7.1 mA | Close (V<sub>E</sub> is 1.6 to 1.7 V. The model's V<sub>BE</sub> is 0.65 V and the base also drops to 2.36 V) |
+
+</details>
 
 **A note on the lowering direction**: VR1 is a voltage source with an output impedance of about 2.5 kΩ, and the base current flows into it.
 Even if you lower the open-circuit voltage of VR1 by 0.1 V from the balance point (x = 0.46), the difference between the two bases is only about −0.07 V, and with D1 at 5.3 mA and D2 at 1.9 mA

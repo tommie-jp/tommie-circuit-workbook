@@ -19,6 +19,10 @@ LM393 の出力はオープンコレクタなので、2 つの出力を直結す
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/18-window-comparator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ウィンドウコンパレータ (U1B は VH より下、U1A は VL より上で手を離す)
@@ -55,7 +59,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/18-window-comparator.svg)
+</details>
 
 - U1A・U1B は 1 個の LM393 の 2 回路 (記号は OP アンプと同じ三角)。電源は 5 V の単電源 (4-17 と同じ)
 - **しきい値は左の 3 本の抵抗で作る**。5 V − R1 (20 kΩ (キロオーム)) − R2 (10 kΩ) − R3 (10 kΩ) − GND の分圧で、
@@ -67,6 +71,10 @@ style:
 - W1 の上限を 3.0 V にしたのは、LM393 の入力が正しく働く範囲 (5 V − 1.5 V = 3.5 V まで) に収めるため
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/18-window-comparator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -112,7 +120,7 @@ notes:
   - text below: 上の赤レール = +5V、青レール = GND (上下とも)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/18-window-comparator.svg)
+</details>
 
 - 5 V の単電源。AD3 の V+ は上の赤レール、GND は上の青レールへ。下の青レールは 1 列の黒で GND をもらう。電流は LED の 3 mA と数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - LM393 は 14 列〜17 列。**下ブロック側の回路 (PIN 1〜3) が U1A、上ブロック側 (PIN 5〜7) が U1B**。PIN 8 (14 列) は `a14 → +t14` で +5 V、PIN 4 (17 列) は `j17 → -b17` で GND
@@ -136,6 +144,10 @@ W1 は 100 Hz・0.5 V〜3.0 V の三角波。CH1 で W1、CH2 で出力を見る
 | Time | 1 ms/div (100 Hz が 1 周期) |
 | Trigger | CH1、立ち上がり、1.25 V。トリガの点を左から 1.5 目盛に置く |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/18-window-comparator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 (CH1) が 1.25 V〜2.5 V の間だけ、出力 (CH2) が High
@@ -147,7 +159,7 @@ cursors: [1.25ms, 3.5ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/18-window-comparator.svg)
+</details>
 
 図3 は 1 周期 (10 ms) を描いた。t = 0 (トリガ) は CH1 が 1.25 V を上へ横切る所で、CH2 はここで 0.1 V から 5 V へ上がり、2.5 ms 後に CH1 が 2.5 V を超えると落ちる。
 下りでも 2.5 V から 1.25 V までの 2.5 ms だけ High になる。カーソル X1 (1.25 ms) は窓の中 (CH1 1.88 V、CH2 5 V)、X2 (3.5 ms) は三角波の山 (CH1 3.0 V、CH2 0.1 V)。
@@ -189,6 +201,8 @@ LED がちらつくのは 4-8 と同じ理由で、ヒステリシスを足す�
 `sim/18-window-comparator.cir` で図1 を過渡解析で走らせた。LM393 は 4-17 と同じ振る舞いのモデル (応答時間 約 1.3 µs (マイクロ秒)、
 出力は 27 Ω で GND へ落とすオープンコレクタ。**仮定**で、実測ではない)、D1 は赤 LED の代用モデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V<sub>H</sub>・V<sub>L</sub> | 2.50 V・1.25 V | 2.500 V・1.250 V | 合う |
@@ -197,6 +211,8 @@ LED がちらつくのは 4-8 と同じ理由で、ヒステリシスを足す�
 | 切り替わりの時刻 (三角波の底から) | 1.5・4.0・6.0・8.5 ms | 1.50・4.00・6.00・8.50 ms | 合う |
 | 出力の Low | 約 0.1 V | 0.093 V | 合う |
 | LED の電流 (窓の外) | 約 3.0 mA | 2.96 mA | 合う |
+
+</details>
 
 ## 出典
 

@@ -50,6 +50,10 @@ h_e = 2π N μ_rod A / λ
   バーの 1,000 倍 (+60 dB) だが、同調回路に直結すると Q が潰れるので 10 pF の結合コンデンサで入れる。
   VC1 (276 pF) との分圧で 1 / 29 (−29 dB) になり、それでも磁界系より 30 dB 強い
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/12-antenna-compare.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 実効高 (594 kHz) — 空芯ループは 1 辺 30 cm で 8 cm のフェライトバーの 8 倍
@@ -70,7 +74,7 @@ notes:
   - text 16 1400mm: ワイヤ 5 m の目安
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/12-antenna-compare.svg)
+</details>
 
 - 横軸は棒の長さ、またはループの 1 辺で、どちらも対数。ループの線は L を 260 µH に保つように巻数を変えて描いた式で、
   巻数を連続に扱うので 30 cm の読み値は 15.5 mm (14 回に丸めると 15.7 mm)。バーの点は 8 cm を継いだ 4 点で、同じく L を保つ巻数。
@@ -81,6 +85,10 @@ notes:
 
 同調回路は 2-2 の図1 の左端 (VC1・L1a・L1b・タップ) で、変えるのは L1 の中身と、ワイヤを使うときの C<sub>c</sub> だけ。
 出力のタップは 2-2 の C1 (0.01 µF) へ入る。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/12-antenna-compare-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -109,7 +117,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/12-antenna-compare-1.svg)
+</details>
 
 | 付け替え | L1 | C<sub>c</sub> | アース |
 | --- | --- | --- | --- |
@@ -124,6 +132,10 @@ AD3 は USB で PC につながるので PC の筐体も GND になるが、そ�
 
 アンテナを放送で比べると、時間帯で電波の強さが変わって差が読めない。**AD3 の W1 で小さな送信ループを駆動し、
 1 m 離して同じ磁界を作る**と、屋内で何度でも同じ条件で比べられる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/12-antenna-compare-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -143,7 +155,7 @@ notes:
   - text 8.6,2 small left: 1 回、直径 20 cm (0.68 µH)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/12-antenna-compare-2.svg)
+</details>
 
 - W1 は 594 kHz・振幅 2 V の正弦波。220 Ω (オーム) で電流を 9.1 mA (ピーク) に決める。ループ (0.68 µH、594 kHz で 2.5 Ω) は
   220 Ω に比べて無視できるので、電流は抵抗だけで決まる
@@ -156,6 +168,10 @@ notes:
 
 受信機は 2-2 の図2 をそのまま使い、フェライトバーの 3 本の線 (TOP・TAP・GND) をループの 3 本に差し替えるだけなので、
 受信機の実体配線図は描かない (2-2 の図2 を見る)。描くのは送信ループの側で、ブレッドボード 1 枚に 220 Ω を載せる。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/12-antenna-compare.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -180,7 +196,7 @@ wires:
   - LT.2 -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/12-antenna-compare.svg)
+</details>
 
 - 半分の大きさのブレッドボードに 220 Ω を 1 本載せるだけ。GND は上の − レールに集める (AD3 の GND を 6 列、ループの 2 を 12 列へ)。黄は W1、白はループへ、黒は GND
 - 送信ループは 1 mm くらいの銅線を直径 20 cm の輪にし (周 63 cm)、両端をブレッドボードへ。輪は段ボールか塩ビ管で形を保つ
@@ -205,6 +221,10 @@ W1 は 594 kHz・2 V を出せる。放送との比較では tinySA は使わな
 
 見えるはずの画面 (推測) を scope フェンスで描いた。**振幅は見積り (同調回路の Q を 50、タップ 1 / 6、Q1 の利得 60 と仮定) で、実測ではない。**
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/12-antenna-compare.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 Q1 のコレクタ (送信ループ 1 m。ch1 がフェライトバー、ch2 が 30 cm ループ、推測)
@@ -215,7 +235,7 @@ ch2: sine 594kHz 132mV
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/12-antenna-compare.svg)
+</details>
 
 - バーの起電力は e = 2πf N μ<sub>rod</sub> A B = 33 µV、ループは 2πf N A B = 265 µV で、比は 8.1 倍 (+18.1 dB)。
   同調回路で 50 倍、タップで 1 / 6、Q1 で 60 倍すると、コレクタで 16 mV と 132 mV (振幅)
@@ -270,6 +290,8 @@ measure: [vpp, freq]
 `sim/12-antenna-compare.cir` で、同調回路 (L = 260 µH、C = 276 pF、コイルの損失 9.7 Ω、次段の負荷 97 kΩ) に起電力を直列に入れた
 AC 解析と、本文の数の算術 (`.meas PARAM`) を回した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 同調回路の共振 | 594 kHz (C = 276 pF) | 594.09 kHz、C = 276.1 pF | 合う |
@@ -284,6 +306,8 @@ AC 解析と、本文の数の算術 (`.meas PARAM`) を回した。実測では
 | 起電力: バー・ループ | 33 µV・265 µV | 32.9 µV・264.6 µV | 合う |
 | Q1 のコレクタ (Q 50・タップ 1 / 6・利得 60) | 16 mV・132 mV | 16.4 mV・132.3 mV | 合う |
 | 継ぎ目の隙間 (16 cm): 0.1 mm・0.5 mm | μ<sub>rod</sub> 83 → 79・66 | 78.5・65.6 | 合う |
+
+</details>
 
 ## 出典
 

@@ -53,6 +53,10 @@ bool save_state(const std::string& path, VerilatedContext& ctx, Vtop& top) {
 - 合わせて 336 MB になる。小さくする話は 13-7
 - PC の側の物は入らない。標準入力にまだ残っている字や、端末の設定は、保存した時点では空か、読み戻した側で作り直す
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/06-save-restore.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -80,7 +84,7 @@ SAME --> EQ
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/06-save-restore.svg)
+</details>
 
 ## 保存と読み戻しの決まり
 

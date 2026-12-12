@@ -18,6 +18,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/07-lead-inductance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具に 1 cm の裸銅線
@@ -36,11 +40,15 @@ notes:
   - text 5,2.7 center: "1 cm の裸銅線"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/07-lead-inductance.svg)
+</details>
 
 部品を置かず、ただの配線でつなぐ。
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/07-lead-inductance.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -61,7 +69,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/07-lead-inductance.svg)
+</details>
 
 i6〜i9 (3 穴ぶん、2.54 mm 間隔で約 0.76 cm) を裸銅線でまたぐ。3-1 の R1 の
 ピンの長さとほぼ同じで、**「部品を挿すと本当は何が増えるか」**を、部品そのものを
@@ -84,6 +92,10 @@ i6〜i9 (3 穴ぶん、2.54 mm 間隔で約 0.76 cm) を裸銅線でまたぐ。
 
 見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/07-lead-inductance.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -103,7 +115,7 @@ notes:
   - text 100M 60Ω: ただの導線でも 1 GHz で 44 Ω
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/07-lead-inductance.svg)
+</details>
 
 ## 見るべき値
 
@@ -132,12 +144,16 @@ notes:
 `sim/07-lead-inductance.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10 MHz | X | 0.4 Ω | 0.44 Ω | 合う |
 | 図3 | 100 MHz | X | 4.4 Ω | 4.4 Ω | 合う |
 | 図3 | 500 MHz | X | 22.0 Ω | 22.0 Ω | 合う |
 | 図3 | 1 GHz | X | 44.0 Ω | 44.0 Ω | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

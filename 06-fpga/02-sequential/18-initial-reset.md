@@ -26,6 +26,10 @@ Icarus Verilog (4 値) は `x` (わからない) にし、Verilator (2 値) は�
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/18-initial-reset.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -54,7 +58,7 @@ OR --> R : rst
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/18-initial-reset.svg)
+</details>
 
 ## Verilog
 
@@ -157,6 +161,10 @@ t=1000 none=1010 init=0101 rst=0001 (start)
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/18-initial-reset.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 INIT は 5 から数え、RST は 125 us の外のリセットで 5 に戻る
@@ -180,7 +188,7 @@ buses:
 cursors: [2us, 130us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/18-initial-reset.svg)
+</details>
 
 Verilator の既定の設定で書き出した波形である。`ctr_none` は描いていない (シミュレータの設定で値が変わるため。上の出力を見る)。
 

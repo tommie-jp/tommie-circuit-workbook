@@ -76,6 +76,10 @@ LO の網は f<sub>c</sub> = 1/(2π · 680 Ω · 470 pF) = 497.9 kHz で、LO �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/04-ssb-phasing.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 位相法の SSB 変調器 (W1 が LO、W2 が音声)
@@ -166,7 +170,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/04-ssb-phasing.svg)
+</details>
 
 - **LO (W1)** は振幅 0.25 V (0.5 Vpp)。LO の網の 2 本の出口は約 0.35 Vpp ずつで、
   SA612 の外部 LO の要求 (200 mVpp 以上) を満たす (14-2 と同じ)。C3・C4 (10 nF) で直流を切って PIN 6 へ入れる
@@ -183,6 +187,10 @@ style:
   交差は 1 か所 (U2 へ行く LO と音声の線) で、黒丸は無くつながっていない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/04-ssb-phasing.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -238,7 +246,7 @@ wires:
   - -t62 -- -b62 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/04-ssb-phasing.svg)
+</details>
 
 - 回路は 498 kHz までで、ブレッドボードの 3 MHz 以下に収まる。LO の網の 470 pF は小さいので、リードを短く切って挿す
 - **電源**: AD3 の V+ (赤) を上の + レールへ、GND (黒) を上の − レールへ。上下の − レールは 62 列で渡す。
@@ -298,6 +306,10 @@ Analog Discovery 3 だけを使う。LO と音声を W1・W2 で作り、498 kHz
 8.5 mV × 7.08 = 60.3 mV<sub>p</sub>。和の点は 2 つの平均なので、上側波は **60.3 mV<sub>p</sub> = −14.4 dBm** のまま残る (rms で表す)。
 大きさは実物で変わるが、**上側波と下側波の比 (抑圧) は網と利得のそろい方で決まる** (上の表)。図3 は ±5 % の部品の中央値 33 dB で描いた。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/04-ssb-phasing-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 SSB (U1 + U2) — 上側波 498.995 kHz だけが立ち、下側波は 33 dB 下
@@ -314,7 +326,11 @@ signal:
 markers: [498.995k, 497.005k, 498k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/04-ssb-phasing-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/04-ssb-phasing-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -332,13 +348,17 @@ signal:
 markers: [498.995k, 497.005k, 498k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/04-ssb-phasing-2.svg)
+</details>
 
 - マーカーは FFT の分解能 39.5 Hz の刻みに吸い付くので、読み値の周波数は 499.003 kHz のように少しずれる
 - 図3 のマーカー 1 が上側波 (498 kHz + 995 Hz = 498.995 kHz)、2 が下側波 (497.005 kHz)、3 が搬送波の漏れ (498 kHz)
 - 図4 は U1 だけなので、上側波と下側波が同じ高さで立つ。9-7 の AM から搬送波を抜いた形で、**両側波帯 (DSB)** と呼ぶ。
   図3 と比べると、**U2 を足しただけで下側波が 33 dB 下がり、上側波は同じ高さのまま**なのが分かる
 - 搬送波 (マーカー 3) は、U1 だけで 4 mV (目安)。2 つを足すと、2 つの漏れは LO の網で 90° ずれているので 0.707 倍の 2.83 mV になる
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/04-ssb-phasing-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -349,7 +369,11 @@ ch1: {wave: = 60.3mV * sin(2 * pi * 498.995kHz * t) + 1.35mV * sin(2 * pi * 497.
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/04-ssb-phasing-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/04-ssb-phasing-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -361,7 +385,7 @@ cursors: [-251.3us, 251.3us]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/04-ssb-phasing-2.svg)
+</details>
 
 - 図5 は 498.995 kHz の 1 本の正弦なので、2 ms の画面では一様な帯に見える。幅は約 2 × 60 mV。
   下側波と搬送波の残り (−33 dB・−27 dB) が、帯の縁をわずかに揺らす
@@ -393,6 +417,8 @@ measure: [vpp]
 **SA612 は掛け算のモデルで、実測ではない仮定**: PIN 5 の各側波の peak を 7.08 × (PIN 1 の音声 peak) (9-12 の変換利得 17 dB の目安)、入力・出力とも 1.5 kΩ、PIN 6 の入力は 10 kΩ と置いた。
 搬送波の漏れはモデルに入れていない (理想の掛け算)。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 各 SA612 の PIN 1 の音声 (995 Hz) | 8.5 mV<sub>p</sub> (0.428 倍) | 8.51 mV・8.51 mV | 合う |
@@ -403,6 +429,8 @@ measure: [vpp]
 | 下側波の抑圧 2000 Hz | 9.5 dB | 9.5 dB | 合う |
 | 2000 Hz の網の出口 (低域側 : 高域側) | 0.342 : 0.688 (÷ 20 mV) | 6.84 mV : 13.75 mV (÷ 20 mV = 0.342 : 0.687) | 合う |
 | 上側波 (995 Hz) | 60.3 mV<sub>p</sub> (−14.4 dBm、目安) | 58.0 mV<sub>p</sub> (−14.7 dBm) | 目安の範囲 (下記) |
+
+</details>
 
 - 上側波の差 (60.3 → 58.0 mV、4 %) は、LTspice が LO の網の出口に PIN 6 の 10 kΩ の負荷 (0.707 → 0.683 倍) を含むため。PIN 6 の入力抵抗は実物で確かめていないので、図の数字は目安のまま直していない
 - 500 Hz の網の出口 (0.466 : 0.234) は、本文の表では 1 µF の結合の分 (500 Hz で 0.978 倍) を含めていない。LTspice は結合込みで 9.12 mV : 4.59 mV (÷ 20 mV = 0.456 : 0.229)。抑圧の 9.6 dB は結合込みでも同じ

@@ -24,6 +24,10 @@ device: PICO
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/04-dip-and-or-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AND・OR・NOT の論理図 (1-1 の図1 と同じ)
@@ -54,7 +58,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/04-dip-and-or-1.svg)
+</details>
 
 ポートと Pico 2 のピンの対応は次のとおり。5-3 の表1 と同じピンを使う。
 
@@ -166,6 +170,10 @@ GP17=0 GP16=0 (a=1 b=1) -> GP14(AND)=1 GP15(OR)=1 GP25(NOT)=0
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/04-dip-and-or-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 DIP スイッチ 2 本と LED 2 個を Pico 2 につなぐ (5-3 と同じ)
@@ -194,12 +202,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/04-dip-and-or-2.svg)
+</details>
 
 - 5-3 の図2 と同じ回路。D1 が AND、D2 が OR を示す
 - LED の電流は 1 個あたり (3.3 − 2.0) / 330 ≈ 3.9 mA (計算値。赤 LED の V<sub>F</sub> を 2.0 V と置いた)。330 Ω (オーム) は E24 の値
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/04-dip-and-or.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -247,7 +259,7 @@ wires:
   - LOG.GND -- -b44 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/04-dip-and-or.svg)
+</details>
 
 - 配線は 5-3 の図3 と同じ。線の道筋と穴は 5-3 の説明を見る
 - DIP スイッチ SW1 の 1 番 (e40・f40 の間) が a、2 番 (e41・f41 の間) が b
@@ -270,6 +282,10 @@ wires:
 ピンの電圧は a・b の値と逆になる (L が 1)。Patterns の 2 本が H・H → H・L → L・H → L・L と進むと、
 a・b は 00 → 01 → 10 → 11 と進む。5 ms ごとに 1 通りずつ、20 ms で 4 通りを 1 周する。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/04-dip-and-or.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 a・b が 4 通りを回り、AND は 11 のときだけ、OR は 00 のとき以外で H
@@ -285,7 +301,7 @@ cursors: [7.5ms, 17.5ms]
 trigger: GP17 falling at 10ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/04-dip-and-or.svg)
+</details>
 
 - GP17・GP16 は入力のピン (L が 1)、GP14・GP15 は出力のピン (H が 1)
 - 入力から出力までの遅れは 0 と置いて描いた (5-3 と同じ。遅れの測り方は 5-3 の表)

@@ -55,6 +55,10 @@ h = 1.6 mm・εr = 4.4・w = 3.06 mm を入れると、εeff = 3.33、Z0 = 50.2 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/12-microstrip-fixture.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 50 Ω のマイクロストリップのスルー
@@ -71,7 +75,7 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/12-microstrip-fixture.svg)
+</details>
 
 - TL1 は銅張り基板の線と裏の GND の面でできた伝送線路。部品は無い
 - 部品を測る治具にするときは、線の真ん中を 1 mm 切ってチップ部品を跨がせる (直列、3-1 と同じ)
@@ -87,6 +91,10 @@ wires:
 
 ## 銅張り基板の寸法図
 
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/copper/12-microstrip-fixture.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
+
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
 board:
@@ -101,7 +109,7 @@ parts:
   J2: sma right 10 CH1
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/copper/12-microstrip-fixture.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -127,6 +135,10 @@ parts:
 
 **幅 3.06 mm (50.0 Ω)** の見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/12-microstrip-fixture-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -143,9 +155,13 @@ markers:
   - 1.5G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/12-microstrip-fixture-1.svg)
+</details>
 
 **幅を 2.0 mm に切った (63.5 Ω)** ときの見えるはずの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/12-microstrip-fixture-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -163,7 +179,7 @@ markers:
   - 1.5G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/12-microstrip-fixture-2.svg)
+</details>
 
 - Z0 が 50 Ω から外れた線は、長さが λ/4 の奇数倍になる周波数で S11 が山になり、半波長の
   倍数で谷 (0 に近い) になる。図4 の山は 836 MHz、谷は 1.67 GHz (掃引の外)
@@ -195,12 +211,16 @@ Z0 = 63.5 Ω。**山が −30 dB より下なら、幅は εr のばらつきの
 
 `sim/12-microstrip-fixture.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。線は損失の無い T 素子)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (50.02 Ω) | 821 MHz | S11 / S21 | −68.0 dB / 0.00 dB | −67.96 dB / 0.00 dB | 合う |
 | 図4 (63.5 Ω) | 836 MHz | S11 / S21 | −12.6 dB / −0.25 dB | −12.59 dB / −0.25 dB | 合う |
 | 図4 | 836 MHz | Z | 80.6 Ω + j0 Ω | 80.65 Ω − j0.08 Ω | 合う |
 | 図4 | 1.67 GHz (半波長) | S11 | 谷 | −83.0 dB (50.0 Ω) | 合う |
+
+</details>
 
 幅と Z0 の表は算術で確かめた (Hammerstad-Jensen の式を Python で計算し、copper フェンスの線の字 `3.06mm 50.0Ω` と一致)。
 Γ = 0.235 から 50 × √(1.235 / 0.765) = 63.5 Ω、εeff = (299.8 / (4 × 50 × 0.821))² = 3.33 も合う。

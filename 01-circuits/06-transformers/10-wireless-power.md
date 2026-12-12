@@ -24,6 +24,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/10-wireless-power.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 共振コイルのワイヤレス給電 (左が送り、右が受け。間は空気だけ)
@@ -77,13 +81,17 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/10-wireless-power.svg)
+</details>
 
 - 図1 の左が送り、右が受け。2 つの間に線は無く、L1 と L2 の間の磁束だけでつながる (図の上では GND の記号が共通だが、受けの GND は Scope で測るためにつないだだけ)
 - 送り: W1 → RB1 (1 kΩ。Ω はオーム) → Q1・Q2 のベース。エミッタから RS (22 Ω、電流の上限) → C1 → L1 → GND。CH1 は L1 の上 (C1 と L1 の間)
 - 受け: L2 → C2 → D1 → CF・R2 (47 Ω)・LED。D3 は逆向きの半周期に C2 の電荷を戻す通り道 (倍電圧の整流)。CH2 は CF の上 (LED と R2 に掛かる直流)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/10-wireless-power.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -133,7 +141,7 @@ wires:
   - AD1.2- -- -b27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/10-wireless-power.svg)
+</details>
 
 図2 は下のブロックに送り、右上に受けを置いた。**L1 と L2 は空芯のコイルで、ブレッドボードの外**にあり、図の L1・L2 はその線の端を挿す所を示す。
 
@@ -159,6 +167,10 @@ wires:
 | Time | 1 µs/div (10 µs に約 4 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/10-wireless-power.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 L1 の上 (CH1) は約 22 Vpp の正弦波、受けの直流 (CH2) は約 2.0 V (k = 0.2)
@@ -170,7 +182,7 @@ cursors: [619ns, 3.094us]
 measure: [vpp, freq, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/10-wireless-power.svg)
+</details>
 
 図3 は LTspice の値 (結合係数 k = 0.2) で描いた想定の波形で、実測ではない。CH1 は方形波で駆動しているのに正弦波になる (共振が基本波だけを通す)。
 カーソルの間隔 2.475 µs が 1 周期。CH2 の 2.0 V は LED (約 1.8 V) と R2 に掛かる電圧で、LED に約 2 mA 流れる。
@@ -220,6 +232,8 @@ k と距離の関係はコイルの大きさで決まり、直径 40 mm のコ�
 `sim/10-wireless-power.cir` で結合係数 k を 0.05・0.1・0.2・0.3 に振って (距離の代わり) 2 ms の過渡解析を走らせ、終わりの 0.5 ms で読んだ。
 コイルの L と交流の抵抗 (1 Ω)、トランジスタのモデル (3-1 の 2SC1815 とその PNP 版)、LED のモデルはどれも仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | LED の電流 (k = 0.2 / 0.3) | 約 2.2 / 6.2 mA | 2.21 / 6.25 mA | 本文の値は LTspice の読み |
@@ -228,6 +242,8 @@ k と距離の関係はコイルの大きさで決まり、直径 40 mm のコ�
 | 送りの電流の山 (k = 0.05) | 約 70 mA | 71 mA | 合う |
 | 電源の電流 (k = 0.2) | 約 23 mA | 21.5 mA | 近い (k = 0.05 で 23.0 mA) |
 | LED の電力 (k = 0.2) | 約 4 mW | 4.2 mW | 合う |
+
+</details>
 
 距離と k の関係はモデルに入れていない (k を直接振った)。直径 40 mm での距離と k の目安は確かめていない。
 

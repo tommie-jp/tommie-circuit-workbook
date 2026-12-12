@@ -30,6 +30,10 @@ W2 を止めると単相になり、磁針は回らずに振れるだけにな�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/11-rotating-field.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 V 結線の電源 (W1・W2・GND) と Y 結線の 3 つのコイル
@@ -71,7 +75,7 @@ notes:
   - text 11.3,5: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/11-rotating-field.svg)
+</details>
 
 - La・Lb・Lc が 3 つのコイル (下の「コイルと磁針の置き方」)。N はどこにもつながない
 - Ra・Rb・Rc (220 Ω (オーム)) は電流を決める抵抗と、電流を測るシャントを兼ねる。コイルの巻線抵抗 (約 26 Ω) より大きいので、電流はほぼ抵抗で決まる
@@ -118,6 +122,10 @@ notes:
 4. W2 の Phase を +60° にする (相順が逆)。磁針は逆に回る
 5. W2 を止める (単相)。磁針は回らず、a のコイルの軸に沿って振れるだけになる
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/11-rotating-field.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 0.5 Hz — b のコイルの電流 (CH2) は a (CH1) より 120° 遅れる
@@ -128,9 +136,13 @@ ch2: {wave: sine 0.5Hz 2.169V phase -120deg, range: 1V/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/11-rotating-field.svg)
+</details>
 
 CH1・CH2 の振幅 2.17 V ÷ 220 Ω = 9.86 mA が、a・b のコイルの電流の振幅。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/graph/11-rotating-field.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -145,7 +157,7 @@ notes:
   - mark 0.25
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/graph/11-rotating-field.svg)
+</details>
 
 B_x は a のコイルの軸の向き、B_y はそれに直角の向き。2 つは 90° ずれた正弦波で、大きさ (√(B_x² + B_y²)) は 42.2 µT のまま変わらない。
 
@@ -187,6 +199,8 @@ B_x は a のコイルの軸の向き、B_y はそれに直角の向き。2 つ�
 `sim/11-rotating-field.cir` で 0.5 Hz の AC 解析を行った。コイルは巻線抵抗 26 Ω と L = 5 mH (仮定。0.5 Hz では 0.016 Ω で効かない) のモデル。
 磁界は SPICE の対象外なので、コイルの軸の上の式と 3 つの和を算術 (Python) で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice / 算術 | 判定 |
 | --- | --- | --- | --- |
 | コイルの電流 (a・b・c) | 9.86 mA | 9.857 / 9.857 / 9.857 mA | 合う |
@@ -195,6 +209,8 @@ B_x は a のコイルの軸の向き、B_y はそれに直角の向き。2 つ�
 | B_m | 28.1 µT | 算術 4π (π はパイ) ×10⁻⁷ × 500 × 9.857 mA × 0.015² / (2 × 0.0291³) = 28.1 µT | 合う (算術) |
 | 合成の大きさ | 42.2 µT で一定 | 算術 1.5 × 28.1 = 42.2 µT。図3 の式も同じ | 合う (算術) |
 | 回り切る振幅 | 約 3.0 V | 4.2 V × 30 / 42.2 = 2.99 V | 合う (算術) |
+
+</details>
 
 ## 出典
 

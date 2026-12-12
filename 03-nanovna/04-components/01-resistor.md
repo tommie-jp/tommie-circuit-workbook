@@ -26,6 +26,10 @@ ESL ≈ 15 nH、炭素皮膜は ESL ≈ 6 nH と見積もる (実測ではなく
 
 3-1 の直列治具をそのまま使う。R1 の位置に測る抵抗を挿す。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/01-resistor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具に抵抗を挿す
@@ -42,9 +46,13 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/01-resistor.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/01-resistor.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -65,7 +73,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/01-resistor.svg)
+</details>
 
 R1 を金属皮膜 100 Ω と炭素皮膜 100 Ω で挿し替えて、2 回測る。
 
@@ -86,6 +94,10 @@ Z = R + jωL (ω はオメガ) が S11 から直接読める。
 
 金属皮膜 (ESL 15 nH) — 見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/01-resistor-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -105,9 +117,13 @@ notes:
   - text 50M 140Ω: 1 GHz で |Z| = 137.4 Ω (公称から +37%)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/01-resistor-1.svg)
+</details>
 
 炭素皮膜 (ESL 6 nH) — 見えるはずの画面。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/01-resistor-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -128,7 +144,7 @@ notes:
   - text 50M 140Ω: 1 GHz で |Z| = 106.9 Ω (公称から +7%)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/01-resistor-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -155,6 +171,8 @@ notes:
 `sim/01-resistor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 300 MHz | R / X | 100.0 Ω / 28.3 Ω | 100.0 Ω / 28.3 Ω | 合う |
@@ -163,6 +181,8 @@ notes:
 | 図4 | 300 MHz | R / X | 100.0 Ω / 11.3 Ω | 100.0 Ω / 11.3 Ω | 合う |
 | 図4 | 1 GHz | R / X | 100.0 Ω / 37.7 Ω | 100.0 Ω / 37.7 Ω | 合う |
 | 図4 | 1.4 GHz | R / X | 100.0 Ω / 52.8 Ω | 100.0 Ω / 52.8 Ω | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

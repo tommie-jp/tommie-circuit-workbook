@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 era: 今
 board: BB
-ja: e68a0aaa31c95cb6b48e480f17f4cf3a32738e40
+ja: 0d26f43f5c6a87bf8a49752c27a00f6331f0ec7e
 ---
 
 # 2-5 MOSFET Switch (2N7000, Logic Level)
@@ -23,6 +23,10 @@ microcontroller, however, some units turn on only weakly (because the maximum th
 In this exercise you switch the gate between 0 V and 5 V with a switch to light an LED, and compare with the BJT switch of 2-1.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/05-mosfet-switch.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -53,7 +57,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/05-mosfet-switch.svg)
+</details>
 
 The +5 V in Fig. 1 is the supply output V+ of the Analog Discovery (set it to 5 V in Supplies in WaveForms).
 The only current drawn is the LED's roughly 9 mA, so V+ is enough. CH2 measures the gate voltage and CH1 the drain voltage, both from GND.
@@ -71,6 +75,10 @@ When `SW` is closed, 5 V is applied to the gate, the MOSFET turns on and the LED
   there is almost no voltage drop in the steady state
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/05-mosfet-switch.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -104,7 +112,7 @@ wires:
   - a15 -- -t15 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/05-mosfet-switch.svg)
+</details>
 
 As in Fig. 2, the 5 V goes from V+ (red) of the Analog Discovery to `+t1` of the top + rail, and GND (black) to `-t2`.
 
@@ -130,6 +138,10 @@ However, the AD3 takes a sample every 8 ns (125 MS/s at most), and its bandwidth
 on a real screen the rising edge is slowed to about 40 ns and only a few points land on it. The times in Fig. 3 are a rough guide; what you check here is
 the order (the gate rises, then the drain falls) and the voltages before and after.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/05-mosfet-switch.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 SW pressed, gate (CH2) rises, drain (CH1) falls
@@ -140,7 +152,7 @@ ch2: {wave: "= 5V * step(t + 10ns) * (1 - exp(-(t + 10ns) / 15ns))", range: 1V/d
 measure: [vmax, vmin]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/05-mosfet-switch.svg)
+</details>
 
 - CH2 rises from 0 V to about 5 V (the voltage drop across RG is almost 0)
 - CH1 is about 3.5 V before the press. Through the off MOSFET and the input resistance of CH1 (1 MΩ), only about a µA
@@ -177,6 +189,8 @@ The 2N7000 is a substitute model using SPICE's standard level 1 (an assumption t
 The LED is an assumed model whose V<sub>F</sub> is about 1.5 V (1 µA) and about 2.0 V (8.5 mA), and CH1 is placed as a 1 MΩ load.
 The gate rise time (a few tens of ns) is a value based on an assumed input capacitance and was not run here (not applicable).
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | LED current with SW pressed (V<sub>GS</sub> = 5 V, threshold 2.1 V) | about 9.1 mA | 9.0 mA | Match |
@@ -185,6 +199,8 @@ The gate rise time (a few tens of ns) is a value based on an assumed input capac
 | LED current with 5 V applied to a unit with the maximum threshold of 3 V | Turns on reliably | 8.9 mA (D-S 0.045 V) | Match |
 | LED current with 3.3 V applied to a unit with a threshold of 3 V | Turns on only weakly | 4.4 mA (D-S 1.6 V) | Match (the LED lights at only about half brightness) |
 | LED current with 3.3 V applied to a unit with a threshold of 2.1 V | — | 8.8 mA (D-S 0.08 V) | A typical unit lights even at 3.3 V |
+
+</details>
 
 ## Sources
 

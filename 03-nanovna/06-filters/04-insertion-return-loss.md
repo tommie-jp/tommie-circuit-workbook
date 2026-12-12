@@ -30,6 +30,10 @@ Q = 60 のコイル (330 nH・560 nH) の ESR は、周波数ごとに **ESR = 2
 200 pF は 6-1 と同じく 100 pF を 2 個並列にする。
 コイルに Q = 60 の損失があるとみなす (回路図では理想の記号のまま、値だけ同じ)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/04-insertion-return-loss.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 7 次 LC ローパス (コイルに Q 60 を仮定)
@@ -58,11 +62,15 @@ wires:
   - J2.2 -- 18,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/04-insertion-return-loss.svg)
+</details>
 
 ## 実体配線図
 
 6-1 と同じ治具 (端面 SMA 2 つの perfboard)。C2・C3 (200 pF) は 100 pF 2 個の並列 (C2a・C2b、C3a・C3b)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/04-insertion-return-loss.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -112,7 +120,7 @@ wires:
   - f33 -- h33 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/04-insertion-return-loss.svg)
+</details>
 
 ## 掃引の設定
 
@@ -126,6 +134,10 @@ wires:
 | 表示 | S21 の Log Mag、S11 の Log Mag |
 
 コイルに ESR (Q = 60) を入れた**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/04-insertion-return-loss.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -150,7 +162,7 @@ markers:
   - 25M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/04-insertion-return-loss.svg)
+</details>
 
 - ESR は 10 MHz での値 (2π × 10 MHz × L / 60) を代表値として一定に置いた
   簡略化。実際は周波数に比例して増える (見るべき値の表は周波数ごとに計算し直した値)
@@ -182,6 +194,8 @@ markers:
 `sim/04-insertion-return-loss.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 / S11 | −0.11 dB / −37.91 dB | −0.11 dB / −37.91 dB | 合う |
@@ -201,6 +215,8 @@ markers:
 | 20 MHz | −0.34 dB | −0.34 dB | −19.0 dB | −19.0 dB | 合う |
 | 25 MHz | −1.23 dB | −1.23 dB | −8.2 dB | −8.2 dB | 合う |
 | 30 MHz | −5.32 dB | −5.32 dB | −2.3 dB | −2.3 dB | 合う |
+
+</details>
 
 ## 出典
 

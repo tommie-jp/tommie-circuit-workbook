@@ -19,6 +19,10 @@ NTC サーミスタは、温度が上がるほど抵抗が下がる素子。CdS 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/02-thermistor-alarm.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 サーミスタが温まるとブザーが鳴る
@@ -45,7 +49,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/02-thermistor-alarm.svg)
+</details>
 
 - TH1 (NTC、上) と R1 (固定 2.2 kΩ (キロオーム)、下) の分圧の中点が、Q1 のベースにつながる。
   温度が上がると TH1 の抵抗が下がり、中点の電圧が上がる
@@ -58,6 +62,10 @@ style:
   数 °C の間に、ブザーは鳴り始めから ON まで切り替わる (下の「見るべき値」)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/02-thermistor-alarm.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ notes:
   - text: TH1 を温める (指でつまむ・ドライヤーの温風を当てる) とブザーが鳴りだす
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/02-thermistor-alarm.svg)
+</details>
 
 - AD3 の V+ (+5 V) と GND は上のレールに入れる。ブザーだけは下のブロックに置くので、40・41 列で下のレールへ渡す。
   フルサイズのブレッドボードには、電源レールが中央 (31 列と 32 列の間) で左右に切れている品があるので、
@@ -158,6 +166,8 @@ USB 給電の AD3 の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) �
 
 `sim/02-thermistor-alarm.cir` で、TH1 の抵抗を B 定数の式に入れて温度を振り、図1 を直流で解いた。Q1・Q2 は 2SC1815 の代用モデル (hFE 250)、ブザーは 100 Ω の抵抗とみなした仮定 (実物のブザーの電流ではない)。
 
+<details><summary>結果の表</summary>
+
 | 温度 | TH1 (本文) | TH1 (LTspice) | 中点 (本文、Q を付けない値) | 中点 (LTspice、Q1 あり) | ブザーの電流 (LTspice) | 判定 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 25 °C | 10.0 kΩ | 10.0 kΩ | 0.90 V | 0.90 V | 0.15 µA (マイクロアンペア) | 合う |
@@ -165,6 +175,8 @@ USB 給電の AD3 の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) �
 | 38 °C | 5.7 kΩ | 5.7 kΩ | 1.38 V | 1.38 V | 40 mA | 合う (ON) |
 | 40 °C | 5.3 kΩ | 5.3 kΩ | 1.47 V | 1.46 V | 46 mA | 合う |
 | 50 °C | 3.6 kΩ | 3.6 kΩ | 1.90 V | 1.84 V (Q1 のベースが分圧を引く) | 47 mA | 合う |
+
+</details>
 
 ダーリントンは、本文の「中点 1.4 V」より低い約 1.2 V から電流が流れ始め (30 °C で 0.8 mA、33 °C で 2 mA、35 °C で 9.5 mA)、38 °C で十分 ON になる。hFE を 100 にしても 1 °C ほどしか動かない。
 

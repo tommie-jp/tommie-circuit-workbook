@@ -23,6 +23,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/16-icl7660-negative.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ICL7660 で +5 V から -5 V を作る
@@ -49,7 +53,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/16-icl7660-negative.svg)
+</details>
 
 - ICL7660 (DIP-8) のピンは 1 NC・2 CAP+・3 GND・4 CAP−・5 VOUT・6 LV・7 OSC・8 V+ (データシートの図)
 - C1 (10 µF (マイクロファラド)) はポンプのコンデンサで、+ を CAP+ (2 番)、− を CAP− (4 番) に。C2 (10 µF) は出力のコンデンサで、**+ を GND、− を VOUT** に入れる (出力が負なので向きが逆)
@@ -57,6 +61,10 @@ style:
 - RL (1 kΩ) が負荷。CH1 が出力 VOUT
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/16-icl7660-negative.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - AD.1- -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/16-icl7660-negative.svg)
+</details>
 
 - ICL7660 は切り欠きを左にして 10〜13 列に挿す。下の f 行が 1〜4 番、上の e 行が 8〜5 番 (左から)
 - V+ (8 番、10 列の上) を上の赤いレールへ。GND (3 番、12 列の下) を下の青いレールへ。上下の青いレールは 30 列でつなぐ
@@ -107,6 +115,10 @@ wires:
 Measurements に CH1 の Average と Peak2Peak を出す。さざ波 (リップル) は 50 mV ほどなので、CH1 を 20 mV/div に拡大し、オフセットを +4.75 V
 (画面の中央が −4.75 V) にすると形が見える。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/16-icl7660-negative.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CAP+ (CH2) は 5 kHz で 0 V と 5 V を行き来し、出力 (CH1) は -4.75 V
@@ -117,7 +129,7 @@ ch2: {wave: square 5kHz 4.93Vpp offset 2.47V, range: 1V/div, position: -3div}
 measure: [avg, vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/16-icl7660-negative.svg)
+</details>
 
 図3 は理想 (計算) の画面。CH2 の CAP+ は 5 kHz (周期 200 µs) で 0 V と約 4.9 V の方形波で、これがポンプの拍。CH1 は −4.75 V で、
 同じ 5 kHz で 50 mVpp のさざ波が乗る (さざ波の形は三角で近似した)。
@@ -152,6 +164,8 @@ measure: [avg, vpp, freq]
 `sim/16-icl7660-negative.cir` で図1 を 60 ms 動かし、最後の 10 ms で平均とさざ波を読んだ。ICL7660 は挙動のモデル (仮定): 5 kHz で相 A・B のスイッチを入れ替え、
 スイッチ 1 個のオン抵抗 5.75 Ω (データシートの近似の式でスイッチ 4 個の合計 R<sub>SW</sub> の典型 23 Ω を 4 等分)。C1・C2 の ESR は 0.5 Ω の仮定。IC 自身の電流は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | VOUT (RL 1 kΩ・470 Ω) | −4.75 V・−4.50 V | −4.749 V・−4.495 V | 合う |
@@ -160,6 +174,8 @@ measure: [avg, vpp, freq]
 | さざ波 (1 kΩ・470 Ω) | 約 50 mVpp・100 mVpp | 50.0 mV・100.5 mV | 合う |
 | CAP+ の振れ | 約 4.9 V | 4.93 V | 合う |
 | 入力の電流 (1 kΩ) | 出力とほぼ同じ | 4.757 mA | 合う (IC 自身の 0.17 mA はモデルに無い) |
+
+</details>
 
 ## 出典
 

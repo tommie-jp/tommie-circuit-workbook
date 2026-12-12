@@ -6,7 +6,7 @@ title: Infrared LED and Phototransistor — Detecting Interrupted Light
 tier: 50
 source: 自作
 board: BB
-ja: a780d1f9517f575b5b3751673a8d8ce4c9fcb930
+ja: d0b1725f0ef8ff0d938069b7aefed9ede155ac1d
 ---
 
 # 8-5 Infrared LED and Phototransistor — Detecting Interrupted Light
@@ -17,6 +17,10 @@ The circuit detects this and turns on an indicator LED.
 Interrupted-light detection is common in the field, for example to sense the passage of a sheet of copier paper or the opening and closing of a door.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/05-photointerrupter.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -47,7 +51,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/05-photointerrupter.svg)
+</details>
 
 - D1 (IR LED) stays lit at the current set by R1 (220 Ω). Infrared light is invisible to the human eye
   (seen through a smartphone camera, it may look purplish).
@@ -62,6 +66,10 @@ style:
   Q2 is OFF, the current path of D2 is cut, and D2 is dark.
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/05-photointerrupter.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -99,7 +107,7 @@ notes:
   - text: Aim D1 (IR LED) at Q1, pass paper between them
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/05-photointerrupter.svg)
+</details>
 
 - Connect V+ (+5 V) and GND of the AD3 to the top rails, and carry them over to the bottom − rail at the right end (column 30).
 - Insert D1 (IR LED, columns 6→9) and Q1 (phototransistor, columns 16→19) in the upper block,
@@ -152,6 +160,8 @@ In that case, shade Q1 with your hand or a box and try again.
 
 `sim/05-photointerrupter.cir` solves Fig. 1 at DC, representing the presence or absence of light by the base current of Q1 (20 µA / 0). The phototransistor and the IR LED are assumed models (V<sub>F</sub> 1.2 V @ 17 mA, h<sub>FE</sub> 100; not measured).
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Current of D1 (IR LED) | About 17.3 mA | 17.3 mA | Agrees |
@@ -160,6 +170,8 @@ In that case, shade Q1 with your hand or a box and try again.
 | Base current of Q2 (light blocked) | About 215 µA | 214 µA | Agrees |
 | Current of D2 (light blocked) | About 8.5 mA | 8.6 mA | Agrees |
 | Current of D2 (light passing) | 0 (dark) | 0 | Agrees |
+
+</details>
 
 ## Sources
 

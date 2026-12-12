@@ -21,6 +21,10 @@ WaveForms の Scope には、**電圧の分布を数えるヒストグラム**�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/27-histogram-statistics.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 の Noise を RC の低域 (時定数 100 µs) に通す
@@ -39,13 +43,17 @@ wires:
   - 8,2 -- 9.5,2 -- 11,2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/27-histogram-statistics.svg)
+</details>
 
 - W1 は Noise (雑音)、振幅 1 V、オフセット 0 V。新しい乱数に替わる速さ (Noise の周波数の欄) を 100 kHz にする (目安)
 - R1 (10 kΩ (キロオーム)) と C1 (10 nF) の低域。時定数 τ (タウ) = 100 µs (マイクロ秒)、−3 dB は 1.59 kHz
 - CH1 は W1 (入力)、CH2 は C1 の両端 (出力)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/27-histogram-statistics.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -70,7 +78,7 @@ wires:
   - AD.2- -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/27-histogram-statistics.svg)
+</details>
 
 W1 は 8 列 (a8)。8 列から白い線で 6 列へ渡し、a6 に CH1 (1+)。R1 は c8〜c14、C1 は e14〜e18 で 18 列を − レールへ。CH2 (2+) は 14 列 (a14)。
 GND・1−・2− は上の − レール。電源 (Supplies) は使わない。
@@ -89,6 +97,10 @@ GND・1−・2− は上の − レール。電源 (Supplies) は使わない。
 見えるはずの画面が図3。雑音は scope の図の波の書き方では描けないので、W1 の Noise を「±1 V の一様分布の乱数を 100 kHz ごとに替える」と仮定し、
 RC を通した波形を計算して `27-noise-rc.csv` に置いた (実測ではない)。破線は平均 (0 V) の位置。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/27-histogram-statistics.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH1 (W1 の Noise) と CH2 (RC の後) — 計算した波形
@@ -100,9 +112,13 @@ data: 27-noise-rc.csv 計算
 measure: [rms, avg, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/27-histogram-statistics.svg)
+</details>
 
 図3 の 1 回 (10 ms) の CH2 の RMS は 132 mV。次の取り込みでは別の数になる (下の表)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/graph/27-histogram-statistics.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -124,7 +140,7 @@ notes:
   - mark 0.258
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/graph/27-histogram-statistics.svg)
+</details>
 
 図4 は、CH1・CH2 のヒストグラムが十分な数の点で近づくはずの形 (50 mV の幅ごとに点の何 % が入るか)。CH1 は −1〜+1 V に平らに 2.5 % ずつ、
 CH2 は 0 V を中心に σ = 0.129 V の正規分布 (釣り鐘)。
@@ -161,6 +177,8 @@ Measurements の統計の平均を読めば、それが小さくなる。ヒス�
 `sim/27-noise-rc.cir` で、W1 の Noise を ±1 V の一様な乱数を 100 kHz ごとに替える源 (`rand()`。仮定) にして RC に通し、
 200 ms ぶんの RMS と、10 ms ずつ 5 回の RMS を読んだ。取り込みごとの揺れ (99 回の統計) と図3 の波形は、同じ仮定で Python で計算した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 の RMS | 0.577 V | 0.568 V | 合う (1.6 % 低い。200 ms の乱数の数のばらつきの内) |
@@ -168,6 +186,8 @@ Measurements の統計の平均を読めば、それが小さくなる。ヒス�
 | CH2 の平均 (200 ms) | 0 V | −4.0 mV | 合う (200 ms の平均の揺れの目安 ±4 mV) |
 | CH2 の最大・最小 | ±0.43 V ほど (±3.3σ) | +0.425 V・−0.435 V | 合う |
 | CH2 の 10 ms ごとの RMS (5 回) | 108〜143 mV ほど | 118〜133 mV | 合う |
+
+</details>
 
 Python の計算 (1 s、10 ms の取り込み 99 回) では、CH2 の RMS が平均 127 mV・標準偏差 7.8 mV、±σ に 67.6 %・±2σ に 95.7 %、Average の標準偏差 18.8 mV。表の値はこの数による。
 

@@ -17,6 +17,10 @@ RC ローパスに通して Scope で眺めると、周波数が上がるにつ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/02-sweep.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパス (Sweep で追う)
@@ -33,13 +37,17 @@ wires:
   - 7,1 -- 9,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/02-sweep.svg)
+</details>
 
 - R1 (1 kΩ (キロオーム)) と C1 (100 nF) で **f<sub>c</sub> = 1 / (2πRC (π はパイ)) ≈ 1.59 kHz**
 - CH1 が入力 (W1 そのもの)、CH2 が C1 の両端 (出力)。掃引の間、CH2 の振幅が
   f<sub>c</sub> を境に小さくなっていく
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/02-sweep.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -64,7 +72,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/02-sweep.svg)
+</details>
 
 - 6 列が入力 (W1 と CH1)、10 列と 15 列を緑のジャンパでつなぎ R1 と C1 を直列にする、
   20 列が C1 の GND 側。CH2 (2+) は 15 列 (C1 の上側 = 出力) に挿す
@@ -77,6 +85,10 @@ wires:
 | Wavegen | W1: Sine、Amplitude 1 V、Offset 0 V。Sweep: Start 100 Hz、Stop 20 kHz、Time 1 s、Type **Log**、Repeat: Run を 1 回 |
 | Scope | Time/div 100 ms/div (10 div で 1 s、掃引 1 回ぶんが画面に収まる)。CH1・CH2 とも Range 500 mV/div。Trigger: Wavegen の Sync 出力 (掃引の開始に同期) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/02-sweep.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 掃引の中ほど (1.59 kHz) を切り出すと CH2 は CH1 の 0.71 倍で 45° 遅れる
@@ -88,7 +100,7 @@ cursors: [157us, 236us]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/02-sweep.svg)
+</details>
 
 図3 は掃引の途中の 1 点 (f<sub>c</sub> = 1.59 kHz、掃引の約 0.52 s) を、
 RC の定常応答として切り出した画面。掃引中の画面は周波数が毎周期変わる 1 s ぶんの帯になるので、
@@ -108,6 +120,10 @@ RC の定常応答として切り出した画面。掃引中の画面は周波�
 
 横軸を掃引の時刻にして CH2 の Vpp を描くと、Scope の画面で見える包絡線 (外形) になる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/graph/02-sweep.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 CH2 の Vpp は掃引の中ほど (0.52 s) で 1.41 V に下がる
@@ -121,7 +137,7 @@ notes:
   - mark 1
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/graph/02-sweep.svg)
+</details>
 
 分かること:
 
@@ -139,12 +155,16 @@ notes:
 
 `sim/02-sweep.cir` で、f(t) = 100 Hz × 200<sup>t</sup> のチャープ (1 s) を R1 1 kΩ・C1 100 nF に流し、掃引中の出力のピークを読んだ (理想の素子、過渡解析)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 掃引の頭 (100 Hz) の CH2 | 振幅 1.00 V (Vpp 2.00 V) | 0.998 V | 合う |
 | 掃引の中ほど (0.52 s、約 1.59 kHz) の CH2 | 0.71 倍 (Vpp 1.41 V) | 0.72 倍 (Vpp 1.45 V) | 合う (周波数が動きながらの値で、定常より 2 % 高い) |
 | 掃引の末尾 (20 kHz) の CH2 | Vpp 0.16 V (−22.0 dB) | 振幅 0.081 V (Vpp 0.16 V) | 合う |
 | f<sub>c</sub> の時刻 | 0.52 s | ln(1591.5 / 100) / ln 200 = 0.522 s | 合う |
+
+</details>
 
 定常の利得 (−0.02・−3.01・−22.0 dB) は 5-1 と同じ回路の値で、`05-network/sim/01-rc-lowpass-bode.cir` (−0.017・−3.010 dB) と合う。
 

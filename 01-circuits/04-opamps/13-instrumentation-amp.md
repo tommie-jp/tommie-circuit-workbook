@@ -21,6 +21,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/13-instrumentation-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 計装アンプ (前段 U1・U2 と Rg、差動段 U3) でブリッジの差を読む
@@ -79,7 +83,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/13-instrumentation-amp.svg)
+</details>
 
 - 左下の VP・VN は ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - **左のブリッジ**: W1 (1 kHz・振幅 2 V) で励振する。右の腕 (R7・R8、10 kΩ と 10 kΩ) の中点 A は W1 のちょうど半分、
@@ -93,6 +97,10 @@ style:
 - 利得を変えるときは **Rg の 1 本だけを替える** (1 kΩ で 21 倍、10 kΩ で 3 倍)。差動段の 4 本はそろえたまま触らない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/13-instrumentation-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -143,7 +151,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/13-instrumentation-amp.svg)
+</details>
 
 - **LM324 は 180° 回して挿す** (切り欠きが右、1 番ピンが右上)。+5 V の PIN 4 が上ブロックの 15 列、−5 V の PIN 11 が下ブロックの 15 列に来て、
   `a15 → +t15` と `j15 → -b15` の短い線で電源がとれる。**下ブロックの 2 回路 (PIN 8〜10・12〜14) が前段、上ブロックの 1 回路 (PIN 1〜3) が差動段**。
@@ -173,6 +181,10 @@ CH1 で W1 (ブリッジの励振)、CH2 で出力を見る。出力が励振と
 | Time | 200 µs/div (マイクロ秒、1 kHz が 2 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/13-instrumentation-amp.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ブリッジの励振 (CH1、振幅 2 V) と計装アンプの出力 (CH2、振幅 0.48 V)
@@ -184,7 +196,7 @@ cursors: [250us, 750us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/13-instrumentation-amp.svg)
+</details>
 
 図3 の CH1 は 4 Vpp (4 目盛)、CH2 は 0.96 Vpp (約 4.8 目盛)。カーソル X1 (250 µs) と X2 (750 µs) を山と谷に置くと、CH2 は +0.48 V と −0.48 V。
 CH1 と同じ向きに振れる。A・B の同相の成分 (約 1 V の振幅) は、出力にはほとんど残らない。
@@ -229,6 +241,8 @@ Rg を小さくして利得を上げるほど、信号に比べた漏れの割�
 釣り合わせたブリッジで同相だけを入れたもの) も入れ、差動段の抵抗を 1 % ずらす場合と並べた。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz。LM324 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A・B の振幅 | 1.00 V・1.05 V | 1.000 V・1.047 V | 合う |
@@ -237,6 +251,8 @@ Rg を小さくして利得を上げるほど、信号に比べた漏れの割�
 | 4-7 の差動増幅をつないだ出力 | 約 0.30 V | 0.303 V | 合う |
 | 同相だけ (抵抗のずれ 0) | 0 V | 0 V | 合う |
 | 同相だけ (R14 を 1 % ずらす) | 約 10 mVpp | 9.9 mVpp | 合う |
+
+</details>
 
 ## 出典
 

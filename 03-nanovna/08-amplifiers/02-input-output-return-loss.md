@@ -47,6 +47,10 @@ C<sub>π</sub> / (g<sub>m</sub> C<sub>µ</sub>) = 330 pF / (0.165 S × 2 pF) ≈
 ベースの見かけのインピーダンス、出力側は J2 (裏返して CH0 に挿す) から見た
 Rc の見かけのインピーダンスを測る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/02-input-output-return-loss.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 8-1 と同じ回路 (S11 は J1、S22 は裏返して J2 で測る)
@@ -81,7 +85,7 @@ wires:
   - J2.2 -- 12,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/02-input-output-return-loss.svg)
+</details>
 
 - 8-1 との違いは出力にアッテネータを挟まず、**測らない側の口を校正キットの
   Load (50 Ω) で終える**こと。ここでは反射だけを見るので CH1 は使わない。
@@ -96,6 +100,10 @@ wires:
 ## 実体配線図
 
 8-1 と同じ考え方の perfboard (アッテネータは付けない。直流カットの C2 は残す)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/02-input-output-return-loss.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -142,7 +150,7 @@ wires:
   - s5 -- n5 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/02-input-output-return-loss.svg)
+</details>
 
 - C2 (出力結合コンデンサ) は 8-1 と同じ所に残す。測る周波数では C2 の
   リアクタンスは小さく、J2 からはほぼコレクタ (Rc) がそのまま見える。
@@ -161,6 +169,10 @@ wires:
 
 **入力側** (J1 = CH0、J2 は Load) の**見えるはずの画面**。上の等価回路を並べたモデル
 (バイアス抵抗 2.64 kΩ、r<sub>bb′</sub>、r<sub>π</sub>、346 pF)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/02-input-output-return-loss-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -182,11 +194,15 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/02-input-output-return-loss-1.svg)
+</details>
 
 **出力側** (基板を裏返して J2 を CH0 に挿し、J1 は Load) の**見えるはずの画面**。
 Rc 270 Ω、帰還の 1 kΩ、C<sub>µ</sub> 2 pF の並列 (**30 MHz より上で合う等価回路**)。
 掃引とマーカーは図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/02-input-output-return-loss-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -208,7 +224,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/02-input-output-return-loss-2.svg)
+</details>
 
 - 入力側は 1 MHz で −1.2 dB (大きく反射) だが、10 MHz で −8 dB、100 MHz で −27 dB と
   下がっていく。Smith では容量性の下半分を右から中心へ寄る弧になる。
@@ -245,6 +261,8 @@ markers:
 `sim/02-input-output-return-loss.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 30 MHz | S11 | −16.65 dB | −16.65 dB | 合う |
@@ -265,6 +283,8 @@ markers:
 | 30 MHz | −16.65 dB | −16.54 dB | 49.3 − j14.8 Ω | 49.4 − j14.9 Ω | −4.16 dB | −4.18 dB | 211 − j17 Ω | 209 − j24 Ω |
 | 100 MHz | −26.82 dB | −26.72 dB | 49.1 − j4.4 Ω | 49.1 − j4.5 Ω | −4.15 dB | −4.19 dB | 198 − j53 Ω | 196 − j54 Ω |
 | 300 MHz | −35.09 dB | −35.04 dB | 49.1 − j1.5 Ω | 49.1 − j1.5 Ω | −4.01 dB | −4.05 dB | 129 − j104 Ω | 129 − j102 Ω |
+
+</details>
 
 S11 は 0.1 dB 以内で合う。入力の S11 の 30・100・300 MHz と出力の Z は図 3・図 4 の簡略の等価回路 (C<sub>µ</sub> のミラー効果を 1 つの容量にまとめたもの) の値で、完全なモデルと 0.1 dB・数 Ω のずれ (30 MHz の出力の X は図 4 の −17 Ω に対して完全なモデルは −24 Ω) が残る。形と大きさの順 (入力は上で 50 Ω に近づく、出力は 200 Ω 前後で容量性) は変わらない。
 

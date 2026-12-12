@@ -37,6 +37,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/01-safety-promise.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AD の波形発生器と抵抗負荷
@@ -53,7 +57,7 @@ wires:
   - 1,5 -- 1,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/01-safety-promise.svg)
+</details>
 
 - V1 は AD の波形発生器 (W1)。振幅を決めて出力する
 - A1 はテスターの電流レンジ (交流)。R1 に流れる電流を直に読む
@@ -61,6 +65,10 @@ wires:
   実際に使うときはもっと大きい値にして余裕を持たせる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/01-safety-promise.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -83,7 +91,7 @@ notes:
   - text: "テスターの電流レンジ (A1) を 5 列と 10 列の間に挿す。R1 と直列になる"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/01-safety-promise.svg)
+</details>
 
 - W1 の出力は 5 列へ。テスターのリードを 5 列と 10 列に当てると、電流は W1 → テスター → R1 → GND の順に流れる
 - Scope の 1+ は 5 列 (W1 の出力)、1− は GND のレール。波形の振幅が設定どおりか見る
@@ -100,6 +108,10 @@ notes:
 | テスター | 交流電流レンジ (mA)。R1 と直列に入れる |
 | Scope | CH1 (1+ / 1−) = W1 の電圧。DC 結合、500 mV/div、200 µs/div (マイクロ秒)。Measure で Amplitude を読む |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/01-safety-promise.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 の波形 (CH1) — 振幅 1 V のとき R1 = 100 Ω に 10 mA
@@ -109,7 +121,7 @@ ch1: {wave: sine 1kHz 1V, range: 500mV/div}
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/01-safety-promise.svg)
+</details>
 
 ## 見るべき値
 
@@ -156,12 +168,16 @@ measure: [vmax, freq]
 
 オームの法則の算術だけの題 (抵抗の下限の計算) で、SPICE を使う回路の挙動が無い。算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | R_min (1 / 3 / 5 V) | 33 / 100 / 167 Ω | V ÷ 30 mA = 33.3 / 100 / 166.7 | 合う |
 | 100 Ω での電流 | 10 / 30 / 50 mA | 1 / 3 / 5 V ÷ 100 Ω | 合う |
 | 余裕を見た抵抗 (3 V) | 150 Ω 以上 | 3 V ÷ 150 Ω = 20 mA (上限の 2/3) | 合う |
 | 10 mA 以内 | AD3 の 1/3 | 30 mA ÷ 3 = 10 mA | 合う |
+
+</details>
 
 ## 出典
 

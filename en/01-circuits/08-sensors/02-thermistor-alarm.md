@@ -6,7 +6,7 @@ title: A temperature alarm with a thermistor
 tier: 50
 source: 自作
 board: BB
-ja: ac8d4a3615dfa4d40ed3508c1df08f2a562743b5
+ja: 2563e2c7256eab90cb9d145ed0ac1a24d767c478
 ---
 
 # 8-2 A temperature alarm with a thermistor
@@ -18,6 +18,10 @@ gradual. So the circuit uses two transistor stages (a Darlington connection, see
 the buzzer sounds clearly once the set temperature is exceeded.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/02-thermistor-alarm.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -45,7 +49,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/02-thermistor-alarm.svg)
+</details>
 
 - The midpoint of the divider of TH1 (NTC, top) and R1 (fixed, 2.2 kΩ, bottom) connects to the base of Q1.
   When the temperature rises, the resistance of TH1 falls and the midpoint voltage rises
@@ -59,6 +63,10 @@ style:
   to ON (see "Values to check" below)
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/02-thermistor-alarm.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -99,7 +107,7 @@ notes:
   - text: Warm TH1 with fingers or a hair dryer and the buzzer sounds
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/02-thermistor-alarm.svg)
+</details>
 
 - Connect V+ (+5 V) and GND of the AD3 to the upper rails. Only the buzzer sits in the lower block, so the rails are
   carried to the lower rails at columns 40 and 41.
@@ -172,6 +180,8 @@ To raise the temperature at which it sounds, make R1 smaller; to lower it, make 
 solves Fig. 1 in DC. Q1 and Q2 are substitute models for the 2SC1815 (h<sub>FE</sub> 250), and the buzzer is assumed to
 be a 100 Ω resistor (this is not the current of a real buzzer).
 
+<details><summary>Results table</summary>
+
 | Temperature | TH1 (text) | TH1 (LTspice) | Midpoint (text, value without Q) | Midpoint (LTspice, with Q1) | Buzzer current (LTspice) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | 25 °C | 10.0 kΩ | 10.0 kΩ | 0.90 V | 0.90 V | 0.15 µA | agrees |
@@ -179,6 +189,8 @@ be a 100 Ω resistor (this is not the current of a real buzzer).
 | 38 °C | 5.7 kΩ | 5.7 kΩ | 1.38 V | 1.38 V | 40 mA | agrees (ON) |
 | 40 °C | 5.3 kΩ | 5.3 kΩ | 1.47 V | 1.46 V | 46 mA | agrees |
 | 50 °C | 3.6 kΩ | 3.6 kΩ | 1.90 V | 1.84 V (the base of Q1 loads the divider) | 47 mA | agrees |
+
+</details>
 
 The Darlington starts to conduct from about 1.2 V, lower than the "midpoint 1.4 V" in the text (0.8 mA at 30 °C, 2 mA
 at 33 °C, 9.5 mA at 35 °C), and is fully ON at 38 °C. Changing h<sub>FE</sub> to 100 moves this by only about 1 °C.

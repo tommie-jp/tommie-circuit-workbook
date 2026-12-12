@@ -35,6 +35,10 @@ LC フィルタの周波数は **1/√(LC)** で決まる。全部の L と C �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/11-component-tolerance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 5 次チェビシェフ 0.5 dB ローパス (6-5 と同じ)
@@ -59,13 +63,17 @@ wires:
   - J2.2 -- 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/11-component-tolerance.svg)
+</details>
 
 ## 実体配線図
 
 6-5 と同じユニバーサル基板。部品面から見た図。部品を挿し替えて比べるので、
 **半田付けは C と L のピンを長めに残し、挿し替えやすくしておく** (高い周波数ではないので
 ピンの数 mm の違いは効かない)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/11-component-tolerance.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - f25 -- h25 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/11-component-tolerance.svg)
+</details>
 
 ## 掃引の設定
 
@@ -114,6 +122,10 @@ wires:
 
 3 枚とも掃引とマーカー (10・24.8・28・35 MHz) をそろえ、変えるのは
 部品の値だけ。24.8 MHz は図5 の通過帯域がいちばん落ちる所。まず設計値 (6-5 の図4 に S11 を足したもの)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/11-component-tolerance-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -136,9 +148,13 @@ markers:
   - 35M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/11-component-tolerance-1.svg)
+</details>
 
 全部が大きいほうの端 (C は +5 %、L は +10 %) にずれたとき。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/11-component-tolerance-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -161,10 +177,14 @@ markers:
   - 35M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/11-component-tolerance-2.svg)
+</details>
 
 ばらばらの向きにずれたとき。32 通りの端の組み合わせのうち、通過帯域が
 いちばん崩れる組 (C1・C3 +5 %、L1 +10 %、C2 −5 %、L2 −10 %)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/11-component-tolerance-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -187,7 +207,7 @@ markers:
   - 35M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/11-component-tolerance-3.svg)
+</details>
 
 ## 見るべき値
 
@@ -236,6 +256,8 @@ markers:
 `sim/11-component-tolerance.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10 MHz | S21 / S11 | −0.47 dB / −9.85 dB | −0.47 dB / −9.85 dB | 合う |
@@ -250,6 +272,8 @@ markers:
 | 図5 | 24.8 MHz | S21 / S11 | −1.11 dB / −6.48 dB | −1.11 dB / −6.48 dB | 合う |
 | 図5 | 28 MHz | S21 / S11 | −0.57 dB / −9.10 dB | −0.57 dB / −9.10 dB | 合う |
 | 図5 | 35 MHz | S21 / S11 | −9.82 dB / −0.48 dB | −9.82 dB / −0.48 dB | 合う |
+
+</details>
 
 12 点すべて図の読み値と合う。
 

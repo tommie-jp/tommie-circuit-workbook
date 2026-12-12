@@ -19,6 +19,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/06-rail-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GND レールに電流を流し、区間の電位差を見る
@@ -43,7 +47,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/06-rail-impedance.svg)
+</details>
 
 - R1 (150 Ω (オーム)) が電流を決める基準抵抗 (6-1〜6-3・8-3 と同じ考え方)
 - Z<sub>rail</sub> は**部品ではない**。GND レールの、電流の折り返し点までの区間
@@ -54,6 +58,10 @@ wires:
   **本来どちらも「GND」であるはずの 2 点間**の電位差を測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/06-rail-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -76,7 +84,7 @@ wires:
   - AD.GND -- -t24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/06-rail-impedance.svg)
+</details>
 
 - R1 の先 (10 列) を黒いジャンパ (`a10 -- -t10`) で上の − レール (−t、青い線) に
   落とす。ここが電流がレールへ流れ込む点。1− は R1 の先 (b10) に挿し、CH1 で
@@ -118,6 +126,10 @@ I ≈ 1 V / 150 Ω ≈ 6.7 mA と余裕を持たせてある。
 
 10 MHz のときの画面。CH2 は CH1 の 1/100 しか振れないので、V/div を別にした。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/06-rail-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 10 MHz でレール区間 (CH2) に 19 mVpp が出て、電流 (CH1) より 90° 進む
@@ -128,7 +140,7 @@ ch2: {wave: sine 10MHz 9.64mV phase 90deg, range: 5mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/06-rail-impedance.svg)
+</details>
 
 CH1 の 1 V<sub>p</sub> を 150 Ω で割ると電流 6.67 mA、CH2 の Vpp の半分 9.6 mV がレールの電位差。
 

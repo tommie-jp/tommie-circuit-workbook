@@ -40,6 +40,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 6 回巻きのループ (11-14 の図 3) を、浮遊容量 20 pF (仮定)・巻き線の抵抗 2 Ω (オーム、目安) のモデルで計算すると、
 NanoVNA の画面は図 1 のようになる (計算値)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/vna/15-loop-self-resonance-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -56,7 +60,7 @@ markers:
   - 5.03M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/vna/15-loop-self-resonance-1.svg)
+</details>
 
 | 読み (図 1、計算値) | 値 | 求まるもの |
 | --- | --- | --- |
@@ -93,6 +97,10 @@ L は f<sub>SRF</sub> より十分低い所で読む。1 MHz で読むと X は 
 スミスチャートや X が表示しにくいときは、S11 の位相 (PHASE) で読む。表示を `S11` の `PHASE` にすると、
 自己共振の周波数で位相が 0° を横切る (図 2、計算値)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/vna/15-loop-self-resonance-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -108,7 +116,7 @@ markers:
   - 5.03M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/vna/15-loop-self-resonance-2.svg)
+</details>
 
 | 読み (図 2、計算値) | 値 | 意味 |
 | --- | --- | --- |
@@ -130,6 +138,10 @@ markers:
 ## S21 で直列に挟む
 
 2 ポートで測るなら、ループを CH0 と CH1 の間に直列に入れる (図 3)。3-1 の直列治具と同じつなぎ方である。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/15-loop-self-resonance-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -162,7 +174,7 @@ notes:
   - text 6.5,5.5: C1 は浮遊容量 (仮定)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/15-loop-self-resonance-1.svg)
+</details>
 
 - L1 と C1 はループそのもの (C1 は巻き線の浮遊容量で、部品として付けるわけではない。20 pF は仮定)
 - 校正は、CH0 と CH1 のケーブルの先で SOLT (Open・Short・Load と Through) を行う。
@@ -170,6 +182,10 @@ notes:
 
 自己共振では L と浮遊容量の並列共振で Z がとても大きくなり、CH0 から CH1 へほとんど通らない。
 50 Ω の 2 ポートに直列の Z を入れた通過は |S21| = 2 · 50 / |100 + Z| で、図 4 のように深い谷になる (計算値)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/vna/15-loop-self-resonance-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -185,7 +201,7 @@ markers:
   - 5.03M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/vna/15-loop-self-resonance-3.svg)
+</details>
 
 | 読み (図 4、計算値) | 値 | 式で確かめる |
 | --- | --- | --- |
@@ -204,6 +220,10 @@ markers:
 ループに線をつながずに測ることもできる。CH0 と CH1 の先に 1 回巻きの小さなループ
 (直径 3〜4 cm) を 1 つずつ付け、測るループの近くに置く (図 5)。ディップメーターがコイルを
 近づけて共振を探すのと同じ考えである。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/15-loop-self-resonance-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -243,7 +263,7 @@ notes:
   - text 11.5,5.5: 磁気結合
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/15-loop-self-resonance-2.svg)
+</details>
 
 - L1 と L3 が小さなループ、L2 と C1 が測るループ (C1 は浮遊容量、仮定)。L1 と L2、L2 と L3 は
   磁界で結合する。回路図には相互インダクタンスを描けないので、注記で示した
@@ -280,6 +300,10 @@ L1 と L3 は同じ物を 2 つ作る。L の値はきっちり合わせなく�
 vna フェンスのモデルは結合したコイルを書けないので、図 7 は 0.1 pF の小さな結合で置き換えた**目安のモデル**である。
 山の高さは結合の強さで決まり、実物では置き方で数十 dB 変わる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/vna/15-loop-self-resonance-4.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -295,7 +319,7 @@ markers:
   - 5.008M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/vna/15-loop-self-resonance-4.svg)
+</details>
 
 | 読み (図 7、目安のモデルの計算値) | 値 | 意味 |
 | --- | --- | --- |
@@ -360,6 +384,8 @@ markers:
 ループの自己共振と S21 の図は `sim/15-loop-self-resonance.cir` (`dut:` のモデルを LTspice の AC 解析にかけたもの。共振が鋭い (Q ≈ 8000) ので、読む周波数の点だけを `.ac list` で解いた) で確かめた。
 ループの L 50 µH・浮遊容量 20 pF・巻き線の抵抗 2 Ω は本文の目安の値で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 図1 の 500 kHz の X | +j158.6 Ω | +j158.64 Ω | 合う |
@@ -371,6 +397,8 @@ markers:
 | 線の容量 2 pF を足す (22 pF) | S21 の谷が約 4.80 MHz | 4.800 MHz (−80.4 dB) | 合う |
 | 図7 (結合 0.1 pF) の山 | 5.008 MHz、−58.25 dB | 5.008 MHz、−58.25 dB | 合う |
 | 結合 0.5 pF の山 | 約 −31 dB、4.91 MHz | 4.910 MHz、−32.2 dB (5 kHz 刻み。刻みを 1 kHz にした算術では 4.912 MHz、−31.2 dB) | 合う |
+
+</details>
 
 ## 出典
 

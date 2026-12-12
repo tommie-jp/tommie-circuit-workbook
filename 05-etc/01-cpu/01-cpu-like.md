@@ -27,6 +27,10 @@ LED に出る番地が、プログラム `F F F F F B3` の
 
 ## 全体の構成
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/01-cpu-like.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -48,7 +52,7 @@ ROM --> PC : ENT・CLR・LDn・P0〜P2\n(語の上位 = 命令、下位 = operan
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/01-cpu-like.svg)
+</details>
 
 1. クロックの立ち上がりで U1 が番地 (A0..A3) を進める
 2. U2 が番地に対応する行を L にする (アドレス 5 なら Y5)
@@ -132,6 +136,10 @@ ROM の列 (Op0 = ENT、Op1 = /CLR、Op2 = /LD) を U1 のピンへつなぐだ�
 **同じ名前の端子 (CLR・P0・P1・P2・ENT・LDn・A0〜A3) は、図をまたいで同じ線**になる。
 `n` は負論理 (L で有効) を表し、LDn は /LD のことだ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/01-cpu-like-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 プログラムカウンタ 74HC163 とクロック
@@ -178,7 +186,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/01-cpu-like-1.svg)
+</details>
 
 - U1 (74HC163) は**働きでピンを並べた記号**で描いた。ピンの番号は名前の隣に添えてある
   (`03 A` は PIN 3 が A)。実物の DIP-16 のピンの順とは違うので、組むときは PIN の番号で探す。
@@ -190,6 +198,10 @@ style:
 - W1 は AD3 の波形発生器の出力で、クロック (CLK、PIN 2) をつなぐ
 - CLR・P0〜P2・ENT・LDn は ROM から来る命令の線で、図2 で作る。QA〜QD (= A0〜A3) は図2 (ROM の入力) と図3 (LED) へ行く。
   以下、番地の線は A0〜A3、カウンタの出力のピンは QA〜QD と書く
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/01-cpu-like-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -262,7 +274,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/01-cpu-like-2.svg)
+</details>
 
 - U2 (74HC154) も働きでピンを並べた記号で描いた。左が入力の A0〜A3 (PIN 23〜20)、
   右が出力の Y0〜Y15 (PIN 1〜11 が Y0〜Y10、PIN 13〜17 が Y11〜Y15)、下が GND (PIN 12) と
@@ -277,6 +289,10 @@ style:
 - **S1 (押しボタン) は CLR の列を GND へ落とす**。CLR は同期クリアなので、S1 を押したまま
   **次のクロックの立ち上がり (最長 1 秒) を待つ**と、番地が 0 になる
 - Y0〜Y4、Y6〜Y15 は何もつながずに開けておく (出力のピン)。E1・E2 のような入力のピンは必ず固定する
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/01-cpu-like-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -308,7 +324,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/01-cpu-like-3.svg)
+</details>
 
 - A0〜A3 (U1 の PIN 14〜11) に、820 Ω と赤の LED を 1 つずつつなぐ。**74HC の出力の保証は 4 mA まで**
   (データシートの ±4 mA)。(5 − 1.9 V) ÷ 820 Ω ≒ **3.8 mA** で、この範囲に収まる
@@ -324,6 +340,10 @@ full 1 枚の穴の数には入るが、A0〜A3 の 4 本、LED への 4 本、A
 重なって線が追えない。ブレッドボードの順位は half → full → full + half だが、half には収まらず、full 1 枚では図が読めないので、
 **half + full** にした。
 図4 は、この 2 枚を 1 つの図に縦に並べて見せる (上が基板 1、下が基板 2)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/01-cpu-like.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -442,7 +462,7 @@ sheets:
       - c31 -- c33 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/01-cpu-like.svg)
+</details>
 
 - 電源 (AD3 の V+ 5 V) は左上の AD3 から基板 1 の上の + レール (1 列) へ、GND は上の − レール (2 列) へ入れる。
   基板 1 の + レールと − レールを右の端 (28〜29 列) から基板 2 へ渡す。**赤は +5 V の線だけ、黒は GND の線だけ**に使った。
@@ -520,6 +540,10 @@ AD3 の探り・基板 2 への線」の複数の穴になり、同じ列 (5 穴
 番地が変わる。カーソルは変わり目を避けて **X1 = 5.25 s、X2 = 6.25 s** に置いた (どちらも CLK は H で、番地は変わり目の途中でない)。
 A3 は 0 のままだ。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/logic/01-cpu-like.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 アドレスは 1 s ごとに 0 1 2 3 4 5 3 4 5 3 と進む
@@ -535,12 +559,16 @@ cursors: [5.25s, 6.25s]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/logic/01-cpu-like.svg)
+</details>
 
 アナログの電圧として見たいときは、AD3 の Scope を使う。1+ を CLK の線 (W1 と同じ列)、2+ を U1 の 9 番ピン (/LD) に当て、
 1− と 2− は基板 1 の − レール (GND) に挿す。DIO4・DIO5 の線を挿し替えればよい。Logic と同時には使えない。
 図6 は t = 0 を左端 (CLK の立ち上がり) に置いた 10 s の画面で、**番地 5 の 1 秒間 (5〜6 s、2 周目は 8〜9 s) だけ /LD が L (0 V) に落ちる**。
 そのとき次の立ち上がりで PC が 3 を読み込む。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/scope/01-cpu-like.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -553,7 +581,7 @@ cursors: [5.25s, 6.25s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/scope/01-cpu-like.svg)
+</details>
 
 ## 見るべき値
 
@@ -637,6 +665,8 @@ measure: [vmax, vmin]
 
 カウンタ (74HC163)・ROM (74HC154 + ダイオード) の論理は SPICE の対象外で、本文の真理値表とデータシートの値による。アナログの値だけを `sim/01-cpu-like.cir` で確かめた (LED は V<sub>F</sub> 1.9 V の仮定のモデル、74HC の出力は 5 V とみなした。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | LED 1 つの電流 (820 Ω) | 約 3.8 mA | 3.78 mA (V<sub>F</sub> 1.90 V) | 合う |
@@ -645,6 +675,8 @@ measure: [vmax, vmin]
 | 列の電流 (L のとき) | 約 0.43 mA | 0.435 mA | 合う |
 | 列が 0.65 V から H (3.15 V) に戻る時間 (10 kΩ × 30 pF) | 約 0.3 µs (τ (タウ)) | 0.26 µs | 合う (本文は τ をそのまま足した保守的な値で、上限 約 2 MHz の見積りは変わらない) |
 | 合計の電流 | 最大でも約 20 mA | LED 4 つ 15.1 mA + 列 6 本 2.6 mA + 静止電流 ≒ 18 mA | 合う |
+
+</details>
 
 ## 出典
 

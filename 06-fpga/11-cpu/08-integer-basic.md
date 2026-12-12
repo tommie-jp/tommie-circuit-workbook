@@ -30,6 +30,10 @@ Steve Wozniak が 1976 年に Apple-1 のために書いた 4 KB の BASIC で�
 
 ## BASIC と wozmon の行き来
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/08-integer-basic.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -50,7 +54,7 @@ B --> W : CALL -151\n($FF69 へ飛ぶ)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/08-integer-basic.svg)
+</details>
 
 - `CALL -151` は、16 ビットの番地 $FF69 を符号付きの整数で書いた物 (65 536 − 151 = 65 385 = $FF69)。wozmon の中の、1 行を読み直す所へ飛ぶ
 - BASIC から wozmon に戻ってメモリを見たあと、`E2B3R` で戻ればプログラムは残っている。`E000R` だと消える
@@ -340,6 +344,10 @@ PASS
 
 `PRINT 2+3` の答え `5` を画面に出すところを、11-7 と同じ形で描く。1 クロックを 1 ms と置いた仮の目盛。アドレスは下位 8 ビットで、`PIA` のレーンは上位が $D0 のクロック (ほかは $E3 か $00)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/08-integer-basic.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 BASIC は桁の数を 1 つ進めてから、$D0F2 を読んで空きを確かめ、$B5 を書く
@@ -359,7 +367,7 @@ cursors: [3.5ms, 13.5ms]
 trigger: WE rising at 13ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/08-integer-basic.svg)
+</details>
 
 | 時刻 (ms) | addr | data | 何をしているか |
 | --- | --- | --- | --- |

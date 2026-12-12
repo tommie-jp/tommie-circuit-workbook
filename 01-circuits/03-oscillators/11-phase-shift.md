@@ -25,6 +25,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/11-phase-shift.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 移相発振回路 (RC 3 段で 180° 遅らせ、Q1 で反転して戻す)
@@ -75,13 +79,17 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/11-phase-shift.svg)
+</details>
 
 - 図1 の左がエミッタ接地の増幅 (2-3 と同じ形で、RE を CE でバイパス)。右へ伸びる C1・R3、C2・R4、C3 が梯子の 3 段
 - C3 から先の線は下を回ってベースへ戻る。この輪が帰還で、梯子を右へ進むほど位相が遅れ、ベースへ戻る所で 180° になる
 - CH1 はコレクタ、CH2 はベース (輪の戻り)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/11-phase-shift.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -121,7 +129,7 @@ wires:
   - AD.2- -- -t5 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/11-phase-shift.svg)
+</details>
 
 図2 は、Q1 と RE・CE・R2 を下のブロックに、RC・R1 と梯子を上のブロックに置いた。
 
@@ -144,6 +152,10 @@ wires:
 | Time | 200 µs/div (マイクロ秒、2 ms に約 2.2 周期) |
 | Trigger | CH1、立ち上がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/11-phase-shift.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 コレクタ (CH1) とベース (CH2) — 逆の向きで約 1.1 kHz、振幅は約 55 倍違う
@@ -155,7 +167,7 @@ cursors: [226us, 1129us]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/11-phase-shift.svg)
+</details>
 
 図3 は LTspice の値で描いた想定の波形で、実測ではない。基本波だけを正弦波で描いた。実際のコレクタは下の側 (0.6 V 付近) で少しつぶれ、
 LTspice では高調波歪みが約 6 % ある。ベースは振幅が小さく、波形には歪みの成分がもっと目立つ (高調波を梯子が弱めきれない)。
@@ -195,6 +207,8 @@ C1〜C3 を 22 nF に替えると周波数は約半分 (0.5 kHz) になる。R3 
 `sim/11-phase-shift.cir` で図1 を 0.2 秒の過渡解析で走らせ、終わりの 10 ms で周波数と振幅を読んだ。
 Q1 は 3-1 と同じ 2SC1815 のモデルで、BF を 120・250・400 に振った (仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 発振の周波数 (hFE 250) | 約 1.1 kHz (式 1.07 kHz) | 1.107 kHz | 合う (式より 3 % 高い。3 段目の R が 4.7 kΩ でなく約 4.4 kΩ のため) |
@@ -205,6 +219,8 @@ Q1 は 3-1 と同じ 2SC1815 のモデルで、BF を 120・250・400 に振っ�
 | 梯子の 1 段目・2 段目 | 約 1.1 Vpp・約 0.24 Vpp | 1.09 Vpp・0.242 Vpp | 合う |
 | コレクタの高調波歪み | 約 6 % | 6.4 % | 本文の値は LTspice の読み |
 | 電源の電流 | 約 0.6 mA | 0.63 mA | 合う |
+
+</details>
 
 ## 出典
 

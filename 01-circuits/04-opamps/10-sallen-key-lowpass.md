@@ -18,6 +18,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/10-sallen-key-lowpass.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 サレンキー ローパス (利得 1 倍)
@@ -49,7 +53,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/10-sallen-key-lowpass.svg)
+</details>
 
 - 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - 図1 で、**R1・R2 が直列 (c3→c5→c7)、C2 が後段の R2 の先で GND へ**、
@@ -65,6 +69,10 @@ style:
   遮断周波数は **f<sub>c</sub> = 1/(2πR√(C1C2) (π はパイ)) ≈ 1.13 kHz**
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/10-sallen-key-lowpass.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +116,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/10-sallen-key-lowpass.svg)
+</details>
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 に当たる。電源のレールの分け方は 4-2 と同じ
   (下の青レールは −5 V で、GND ではない)。電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
@@ -134,6 +142,10 @@ W1 は遮断周波数 f<sub>c</sub> ≈ 1.13 kHz のときの正弦波 (振幅 0
 | Time | 200 µs/div (マイクロ秒、1.13 kHz が 2 周期ほど) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/10-sallen-key-lowpass.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 遮断周波数 1.13 kHz — 出力 (CH2) は入力 (CH1) の 0.707 倍で、位相が 90° 遅れる
@@ -145,7 +157,7 @@ cursors: [221us, 442us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/10-sallen-key-lowpass.svg)
+</details>
 
 図3 は CH1 が 0.2 Vpp (4 目盛)、CH2 が 0.141 Vpp (約 2.8 目盛)。f<sub>c</sub> で振幅が 1/√2 になり、バターワース (Q ≈ 0.71) の 2 次ローパスは位相が 90° 遅れる
 (1 周期 885 µs の 1/4 で約 221 µs)。カーソルを入力の山 (X1、221 µs) と出力の山 (X2、442 µs) に置くと、CH1 の 100 mV と CH2 の 70.7 mV (入力の 0.707 倍) が読め、山のずれ 221 µs が位相の 90° に当たる。
@@ -183,6 +195,8 @@ W1 の周波数を変えながらオシロで振幅を読む。表の値は計�
 `sim/10-sallen-key-lowpass.cir` で図1 の周波数応答 (AC 解析、10 Hz〜100 kHz) を読んだ。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz。LM358 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 遮断周波数 f<sub>c</sub> (−3 dB) | 約 1.13 kHz | 1.125 kHz | 合う |
@@ -190,6 +204,8 @@ W1 の周波数を変えながらオシロで振幅を読む。表の値は計�
 | 11.3 kHz の減衰 | 約 −40 dB | −40.1 dB | 合う |
 | 113 Hz の利得 | ほぼ 1 倍 | 0.000 dB | 合う |
 | 通過域の山 | 山を作らない (バターワース) | 最大 0 dB (山なし) | 合う |
+
+</details>
 
 ## 出典
 

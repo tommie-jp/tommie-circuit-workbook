@@ -32,6 +32,10 @@ W2 を c-b 間に置き、b 線を GND にする。4-1 では 3 相目を OP ア
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/10-open-delta.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 V 結線の電源 (W1・W2) と Y 負荷 (N は浮かせる)
@@ -64,7 +68,7 @@ notes:
   - text 13.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/10-open-delta.svg)
+</details>
 
 - V1 (W1) が a-b 間の巻線、V2 (W2) が c-b 間の巻線。2 つの下の端 (b) は共通で GND。b 線の電流は GND を通って戻る
 - Ra・Rb・Rc (1 kΩ (キロオーム)) が平衡な Y 負荷。N はどこにもつながない
@@ -80,6 +84,10 @@ notes:
 OP アンプも Supplies も使わない。線電流は振幅 0.577 mA で、Wavegen の上限 (この本は 10 mA で組む、0-1) に十分小さい。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/10-open-delta.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -111,7 +119,7 @@ notes:
   - text small: 12 列が a 線 (6・9 列へ延ばす)、19 列が b 線 (GND)、26 列が c 線。16・23・30 列を束ねた緑の線が N
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/10-open-delta.svg)
+</details>
 
 - Ra (12〜16 列)・Rb (19〜23 列)・Rc (26〜30 列) の右の端を d 行と c 行の緑の線で束ねて N にする。N は GND につながない
 - a 線 (12 列) は黄の線で 9 列と 6 列へ延ばし、1+ (a9) と 2+ (a6) を挿す。2− は N (a16)
@@ -128,6 +136,10 @@ notes:
 | Scope (2・3 回目) | 巻線の電力: CH1 = 巻線の電圧 (500 mV/div)、CH2 = R の両端 (差動、500 mV/div)。Average を 16 回 |
 | Math (2・3 回目) | M1 = C1 × C2 / 1000 (単位 W、100 µW/div (マイクロワット))。Measure で Average |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/10-open-delta-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 — W2 (CH2) は W1 (CH1) より 60° 進み、差 (Math) は 120° 進む
@@ -139,7 +151,11 @@ math: {expr: ch2 - ch1, unit: V, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/10-open-delta-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/10-open-delta-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -152,7 +168,7 @@ math: {expr: ch1 * ch2 / 1000, unit: W, range: 100uW/div, position: -2div}
 measure: [vmax, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/10-open-delta-2.svg)
+</details>
 
 3 回目 (2 つ目の巻線、W2 と c 線の電流) は、CH1 を W2 にしてトリガを取る。図4 の CH2 の位相が −30° から **+30° (進み)** に
 替わるだけで、Math の Average は同じ P_2 = 0.250 mW になる。
@@ -205,6 +221,8 @@ W2 の Phase を +60° にする (符号の約束は機種で違う。1 回目�
 `sim/10-open-delta.cir` で 1 kHz の AC 解析を行った。W1 = 1 V∠0°、W2 = 1 V∠60° の理想の電圧源と 1 kΩ の Y 負荷で、
 電力は `.meas` で 0.5 Re(V I*) を出した。位相は `.meas` が符号を落とすので、フェーザの算術で符号を確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | v_ca の振幅・位相 | 1.000 V、+120° | 1.0000 V、120.0° | 合う |
@@ -214,6 +232,8 @@ W2 の Phase を +60° にする (符号の約束は機種で違う。1 回目�
 | c 線の電流の位相 (W2 に対して) | +30° | V̇_cn = 90.0°、W2 = 60° で +30° | 合う |
 | P_1 / P_2 | 0.250 / 0.250 mW | 0.2500 / 0.2500 mW | 合う |
 | Δ との比 | 0.577 | 算術 0.500 / 0.866 = 0.577 | 合う (算術) |
+
+</details>
 
 ## 出典
 

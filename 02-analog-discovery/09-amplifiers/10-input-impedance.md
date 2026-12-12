@@ -22,6 +22,10 @@ Network を使えば V<sub>2</sub> / V<sub>1</sub> が周波数ごとに出て�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/10-input-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 9-1 のエミッタ接地の手前に Rs を入れ、両端の電圧を測る
@@ -59,13 +63,17 @@ wires:
   - 13,9 -- 17,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/10-input-impedance.svg)
+</details>
 
 - 9-1 の回路 (R1 39 kΩ・R2 12 kΩ・Rc 1 kΩ・Re 220 Ω・Cin 1 µF) の手前に Rs (7.5 kΩ) を入れた (µ はマイクロ)
 - CH1 (1+) は W1 の側 (V<sub>1</sub>)、CH2 (2+) は Rs と Cin の間 (V<sub>2</sub>)。1−・2− は GND
 - 測る Z<sub>in</sub> は Cin を含む (Cin の手前で測る)。Cin の 1 µF は 1 kHz で 159 Ω で、中域ではほとんど効かない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/10-input-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/10-input-impedance.svg)
+</details>
 
 - 9-1 の配置の Cin の左 (16 列) に Rs (d10〜d16) を足し、W1 (黄) と 1+ (橙) を 10 列へ、2+ (紫) を 16 列へ挿す。
   9-1 でコレクタに当てていた 2+ は外す
@@ -116,6 +124,10 @@ wires:
 | Scope | CH1・CH2 とも 50 mV/div、200 µs/div。Measurements に Vpp と Phase |
 | Network (周波数特性) | 掃引 10 Hz〜1 MHz、点数 101、振幅 100 mV、Reference = CH1、DUT = CH2 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/10-input-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 kHz で V2 (CH2) は V1 (CH1) のほぼ半分。Zin は Rs とほぼ等しい (計算)
@@ -126,7 +138,7 @@ ch2: {wave: sine 1kHz 50.3mV phase -0.6deg, range: 50mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/10-input-impedance.svg)
+</details>
 
 図3 は Z<sub>in</sub> = 7.60 kΩ − j159 Ω と置いた計算値。V<sub>2</sub> / V<sub>1</sub> = 0.503、位相は 0.6° 遅れ。
 Vpp の比から Z<sub>in</sub> = 7.5 kΩ × 0.503 / (1 − 0.503) = 7.6 kΩ。2 本を同じ 50 mV/div にしたのは、高さの比がそのまま V<sub>2</sub> / V<sub>1</sub> になるようにするため。
@@ -157,6 +169,10 @@ Vpp の比から Z<sub>in</sub> = 7.5 kΩ × 0.503 / (1 − 0.503) = 7.6 kΩ。2
 
 Network の結果 (V<sub>2</sub> / V<sub>1</sub> の複素数) を上の式で Z<sub>in</sub> に直して描くと、次の形になる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/10-input-impedance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 |Zin| は中域で 7.6 kΩ。低域は Cin、高域は容量で変わる (計算と LTspice)
@@ -180,7 +196,7 @@ notes:
   - mark 1k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/10-input-impedance.svg)
+</details>
 
 - 100 Hz〜100 kHz で 7.5〜7.8 kΩ の平らな所。ここが「入力インピーダンス」として表に書く値
 - 100 Hz より下は Cin のリアクタンスで上がる。300 kHz より上は CH2 の 24 pF とトランジスタの容量 (ベース・コレクタ間の
@@ -193,6 +209,8 @@ notes:
 `sim/10-input-impedance.cir` で図1 を交流で解いた。節点 V<sub>2</sub> に CH2 の入力 (1 MΩ ∥ 24 pF) を付け、Z<sub>in</sub> = Rs × V<sub>2</sub> / (V<sub>1</sub> − V<sub>2</sub>) を読んだ。
 Q1 は 9-1 と同じ 2SC1815 のモデル (BF を 120・200・400 に替えた)。**仮定で、実測の値ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 kHz の V<sub>2</sub> / V<sub>1</sub> | 0.503 | 0.503 | 合う |
@@ -201,6 +219,8 @@ Q1 は 9-1 と同じ 2SC1815 のモデル (BF を 120・200・400 に替えた)�
 | 20 Hz の \|Z<sub>in</sub>\| | 11.0 kΩ | 10.95 kΩ | 合う |
 | 10 Hz の \|Z<sub>in</sub>\| | 17.6 kΩ | 17.5 kΩ | 合う |
 | 100 kHz・1 MHz の \|Z<sub>in</sub>\| | 平らな所から下がり始める | 7.45・3.49 kΩ | 計算 (Cin だけ) には入っていない容量の効果 |
+
+</details>
 
 ## 出典
 

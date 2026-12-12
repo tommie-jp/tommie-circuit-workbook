@@ -28,6 +28,10 @@ C++ の足し算と突き合わせる。そのあと、全数で試せる大き�
 
 図 1 は、検査の流れだ。1-7 の `adder4_cmp` に、全部の入力を順に入れる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/04-exhaustive.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -51,7 +55,7 @@ stop
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/04-exhaustive.svg)
+</details>
 
 ## Verilog
 
@@ -193,6 +197,10 @@ verilator -Wall --cc --exe --build --top-module adder4_cmp -Mdir obj_pick adder4
 ./obj_pick/Vadder4_cmp
 ```
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/04-exhaustive.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 桁上げが 4 桁を貫く例を含む 6 通り (Verilator の実行結果から作った計算の図)
@@ -219,7 +227,7 @@ buses:
   sum: sum3 sum2 sum1 sum0 hex
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/04-exhaustive.svg)
+</details>
 
 ## 見るべき値
 

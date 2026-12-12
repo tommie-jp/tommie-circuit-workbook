@@ -30,6 +30,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/13-open-phase.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相電源と Y 負荷 (N は浮かせる)、c 線にスイッチ S1
@@ -77,7 +81,7 @@ notes:
   - text 20.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/13-open-phase.svg)
+</details>
 
 - 左は 4-1 の三相電源。Ra・Rb・Rc (1 kΩ) が Y 負荷で、右の端を束ねた N はどこにもつながない
 - S1 が c 線。開くと欠相になる (ブレッドボードではスライドスイッチ。線を 1 本抜いてもよい)
@@ -96,6 +100,10 @@ notes:
 線電流は最大 1 mA で、Wavegen と TL071 の出力に十分小さい。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/13-open-phase.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -145,7 +153,7 @@ notes:
   - text small: 35・42・49 列が a・b・c 相。c 線は 46 列 (下の段) から S1 を通って 49 列へ。39・46・53 列を束ねた緑の線が N
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/13-open-phase.svg)
+</details>
 
 - 三相電源の部分 (13〜25 列) は 4-6 と同じ。3 相目は h 行の青い線で下の段の 46 列へ運び、S1 (i46–i49) を通って 49 列へ渡す
 - Ra・Rb・Rc の右の端を d 行と c 行の緑の線で束ねて N にする。N は GND のレールにつながない
@@ -163,6 +171,10 @@ notes:
 
 S1 を閉じたまま 1 回、開いて 1 回測る。次に CH2 を Rc の両端 (2+ を 49 列、2− を 53 列) と、S1 の両端 (2+ を h46、2− を h49) に移して測る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/13-open-phase-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S1 を閉じたとき — Ra (CH1)・Rb (CH2) とも 1 V、120° ずれ
@@ -173,7 +185,11 @@ ch2: {wave: sine 1kHz 1V phase -120deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/13-open-phase-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/13-open-phase-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -185,7 +201,7 @@ ch2: {wave: sine 1kHz 0.866V phase 180deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/13-open-phase-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -232,6 +248,8 @@ measure: [vmax, phase]
 `sim/13-open-phase.cir` で 1 kHz の AC 解析を行った。S1 を閉じた組と、1 GΩ (ギガオーム) で開いた組を 1 つのデッキに並べた。
 電源は 4-1 と同じく理想オペアンプの反転加算で 3 相目を作った。位相は `.meas` が符号を落とすので算術で符号を確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 平衡の Ra の電圧 | 1.000 V | 1.000 V | 合う |
@@ -241,6 +259,8 @@ measure: [vmax, phase]
 | S1 の両端 | 1.500 V | 1.5000 V | 合う |
 | 電力 平衡 / 欠相 | 1.50 / 0.75 mW | 1.500 / 0.750 mW | 合う |
 | Δ の電力 | 4.50 / 2.25 mW | 算術 3 × 1.732² / 2 kΩ = 4.50、1.732²/2k + 1.732²/4k = 2.25 | 合う (算術) |
+
+</details>
 
 ## 出典
 

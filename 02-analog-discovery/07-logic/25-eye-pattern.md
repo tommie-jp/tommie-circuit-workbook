@@ -18,6 +18,10 @@ R1 = 1 kΩ (キロオーム) と C1 の RC を「帯域の狭い伝送路」の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/25-eye-pattern.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 UART0 の TX (GP16) を RC の伝送路に通して受け側を見る
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/25-eye-pattern.svg)
+</details>
 
 - 伝送路の時定数 τ (タウ) = R1 × (C1 + 24 pF)。24 pF は Scope の入力容量 (AD3 の仕様)。220 pF で 0.244 µs (マイクロ秒)、1 nF で 1.024 µs
 - 1 ビット T = 1 µs。最悪の 1 (0 が続いた後の 1 つだけの 1) は 1 ビットの終わりで 3.3 V × (1 − e<sup>−T/τ</sup>) まで、
@@ -60,6 +64,10 @@ style:
 - GPIO の出力抵抗 (数十 Ω、目安) は R1 に比べて小さいので無視した
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/25-eye-pattern.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - AD.2- -- -t35 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/25-eye-pattern.svg)
+</details>
 
 配置は 7-22 と同じで、R1 (b24〜b29) を 1 kΩ、C1 (c29〜c31) を 220 pF にする。1+ は a24 (送り側)、2+ は a29 (受け側)。
 1 nF のときは C1 だけを同じ穴で差し替える。
@@ -103,6 +111,10 @@ wires:
 1 回分の波形を順に見ると、1 つだけの 1 と、続いた 1 の後の 1 つだけの 0 の所で、CH2 がどこまで届くかが分かる。
 重ね書きのアイは、この 2 つ (と、さらに長く続いた並び) の外形が重なった物になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/25-eye-pattern-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C1 = 1 nF (τ 1.02 µs) — 1 つだけの 1 は 2.06 V までしか上がらない
@@ -114,7 +126,11 @@ cursors: [999ns, 6.999us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/25-eye-pattern-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/25-eye-pattern-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -127,7 +143,7 @@ cursors: [999ns, 6.999us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/25-eye-pattern-2.svg)
+</details>
 
 ## Pico 2 のプログラム
 
@@ -232,10 +248,14 @@ MicroPython の `write` は送る前に返るので、休みの長さは C 版�
 `02-analog-discovery/07-logic/sim/25-eye-rc-channel.cir`。図3 と同じ並び (1 ビット 1 µs) の 0 / 3.3 V の PWL → R1 → C1 (+ 24 pF)。
 GPIO の出力抵抗は無視した (仮定)。
 
+<details><summary>結果の表</summary>
+
 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- |
 | 1 nF: X1 2.06 V・X2 1.18 V | 2.056 V・1.183 V | 合う |
 | 220 pF: X1 3.24 V・X2 0.055 V | 3.245 V・0.055 V | 合う |
+
+</details>
 
 アイの高さ 3.19 V・0.81 V は算術 (3.3 × (1 − 2 e<sup>−T/τ</sup>)、0 と 1 が限りなく続いた後の最悪)。
 

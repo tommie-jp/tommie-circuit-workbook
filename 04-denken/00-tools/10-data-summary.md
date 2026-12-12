@@ -60,6 +60,10 @@ board: —
 
 ## グラフ
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/graph/10-data-summary.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 例の読み (○) と当てはめた直線 (実線)。縦軸は 1.40 V から (例の値、実測ではない)
@@ -73,7 +77,7 @@ notes:
   - mark 657.5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/graph/10-data-summary.svg)
+</details>
 
 グラフの書き方:
 
@@ -113,6 +117,8 @@ notes:
 
 回路を解く題ではないので LTspice は使わない。表とグラフの数は、Python で最小二乗法の式をそのまま計算して確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 計算 | 判定 |
 | --- | --- | --- | --- |
 | 切片 a (E) | 1.5802 V | 1.58023 V | 合う |
@@ -120,6 +126,8 @@ notes:
 | 残差 (5 点) | −0.2・+0.1・−0.9・+1.7・−0.6 mV | −0.23・+0.09・−0.93・+1.69・−0.62 mV | 合う |
 | 2 点の r | 0.203 Ω | 0.2029 Ω | 合う |
 | P = 1.566 V × 71.0 mA | 0.111 W | 0.111186 W | 合う (3 桁に丸めた) |
+
+</details>
 
 ## 出典
 

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: 15cf05947f17e4c9f32d438601b1ab777a8ea5ba
+ja: d98e4b36e16f9c3ca031e288b232c22dd3b32bdd
 ---
 
 # 9-27 Transistor and Board of the FM Transmitter — Why the 2SC3355 and a Copper-Clad Board, and an Estimate of Why the Oscillation Frequency Drops
@@ -86,6 +86,8 @@ Estimates. The frequency of the carrier is read with the tinySA of 9-28.
 Q1 is a substitute model for the 2SC3355 (the same IS, BF, VAF, IKF and RB as the 2SC1815 in `sim/agc.cir`, with TF = 23 ps to match an f<sub>T</sub> of 7 GHz,
 CJE = 1 pF and CJC = 0.6 pF; an assumption made from typical values, not measured). The comparison of the operating point is in "Verification with LTspice" of 9-4.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Oscillation frequency (ideal: no stray capacitance, no capacitance of Q1, no Cant) | ≈ 80.6 MHz | 80.4 MHz | Agrees |
@@ -93,6 +95,8 @@ CJE = 1 pF and CJC = 0.6 pF; an assumption made from typical values, not measure
 | Further connect Cant (2.2 pF) to a 50 Ω load | Not counted in the text | 74.1 MHz (about 5 MHz lower) | Added note (below) |
 | Add 1.4 pF of island stray capacitance to COL | Several MHz lower | 71.3 MHz (2.7 MHz lower with Cant) | Agrees |
 | Island 1.4 pF + 14 nH of pins of C1 and C2 | 73 to 75 MHz range | 74.3 MHz without Cant, 70.1 MHz with Cant | Agrees (the value without Cant is the same as the 73–75 MHz estimate in the text) |
+
+</details>
 
 The "73–80 MHz" in the text does not count the effect of Cant. Cant (2.2 pF) acts directly as a capacitance in parallel with COL, to the extent that the antenna wire beyond it looks like a load near GND
 (the 50 Ω row above is the estimate on the side where it matters most). A 20 cm antenna wire has a capacitance of a few pF to GND, so the real drop is smaller than the 50 Ω row.

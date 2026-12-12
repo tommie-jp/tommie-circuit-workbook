@@ -67,6 +67,10 @@ H4 の中のマイコン (STM32) は、**DFU** (Device Firmware Update) とい�
 検査片は SMA オスの先に 100 Ω (1/4 W の金属皮膜、E24) を 1 本、中心導体と
 外皮の間に付けたもの。ピンは短く切る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/05-battery-firmware.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 に 100 Ω の検査片をつなぐ
@@ -85,9 +89,13 @@ notes:
   - text 5.5,3.5 blue: 検査片 (SMA の先)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/05-battery-firmware.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/perfboard/05-battery-firmware.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -108,7 +116,7 @@ wires:
   - b9 -- GND black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/perfboard/05-battery-firmware.svg)
+</details>
 
 J1 のねじ (SMA) に NanoVNA の CH0 のケーブルをつなぐ。R1 (100 Ω、E24 にある 1 本) は中心導体から GND へ立てて付ける。
 ユニバーサル基板に流れる電流は、NanoVNA の出力が 0 dBm 以下なので数 mA 以下で、ユニバーサル基板の範囲 (1 穴 200 mA) に収まる。
@@ -123,6 +131,10 @@ J1 のねじ (SMA) に NanoVNA の CH0 のケーブルをつなぐ。R1 (100 Ω�
 | 点数 | 101 |
 | 校正 | 更新の後に CH0 で SOLT し直す (1-1) |
 | 表示 | S11 の Log Mag、S11 の Smith チャート |
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/05-battery-firmware.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -141,7 +153,7 @@ notes:
   - text 15M -25dB: 全域で −9.54 dB のまま平ら
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/05-battery-firmware.svg)
+</details>
 
 - 100 Ω の反射係数は Γ (ガンマ) = (100 − 50) / (100 + 50) = 1/3。20 log₁₀(1/3) = **−9.54 dB**、
   SWR = (1 + 1/3) / (1 − 1/3) = **2.00**
@@ -166,11 +178,15 @@ notes:
 
 `sim/05-battery-firmware.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (100 Ω の検査片) | 10 MHz | S11 / SWR | −9.54 dB / 2.00 | −9.54 dB / 2.00 | 合う |
 | 同 | 10 MHz | R + jX | 100.0 Ω + j0.0 Ω | 100.00 Ω + j0.00 Ω | 合う |
 | 同 | 1 MHz・30 MHz | S11 | 平ら | −9.54 dB (どちらも) | 合う |
+
+</details>
 
 電池は 1 W ÷ 3.7 V ≈ 0.27 A、1950 mAh ÷ 270 mA ≈ 7.2 時間で、本文の「約 7 時間」と合う (算術)。DFU の手順は SPICE の対象外。
 

@@ -49,6 +49,10 @@ FPGA の道具は、回路の中のすべてのフリップフロップ (FF) の
 
 図1は、8 桁のカウンタで nextpnr が報告した一番遅い経路。数は下の報告から写した。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/03-fmax-report.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -72,7 +76,7 @@ S --> D
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/03-fmax-report.svg)
+</details>
 
 ## Verilog
 

@@ -65,6 +65,10 @@ notes:
 
 測る前の今は CSV が無いので、`data:` を除いて描くと図1 になる。`text` の字は本文の表の数を写し、表が変われば図も直す。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/08-annotate-measured.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 注釈を足した 11-1 の図 — 測ったら data の 1 行で ○ が重なる
@@ -78,10 +82,14 @@ notes:
   - text 60k -14dB: 3 kHz で −6.58 dB (表の値)
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/08-annotate-measured.svg)
+</details>
 
 scope・spectrum も同じ流れで、WaveForms の Scope の書き出し (Export の CSV) と Spectrum の 2 列の CSV は、そのまま `data:` で読める
 (フェンスの文法の「測った値」の節)。scope では、本文の数を `cursors:` と `measure:` で出し、`notes:` の `text` は**時刻 電圧**の番地で書く。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/08-annotate-measured.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -95,7 +103,7 @@ notes:
   - text ch2 141us 0.469V: CH2 0.469 V (−6.58 dB)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/08-annotate-measured.svg)
+</details>
 
 測ったら `data: 11-1-3k.csv` の 1 行を足す。計算で作った CSV を重ねるときは、ファイル名の後ろに `計算` と書き (`data: x.csv 計算`)、
 凡例が「実測」にならないようにする。NanoVNA の教科書の 10-8 は、同じ手順を Touchstone (`.s2p`) と vna フェンスで行う。

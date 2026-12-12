@@ -28,6 +28,10 @@ R を変えても、R の電圧 V_R と C の電圧 V_C はいつも直角で、
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/22-vector-locus.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 R と C の直列 (R1 は 0・470 Ω・1 kΩ・2.2 kΩ・4.7 kΩ を差し替える)
@@ -47,7 +51,7 @@ wires:
   - 1,7 -- 3,7 -- 8,7 -- 11,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/22-vector-locus.svg)
+</details>
 
 - W1 は 1.59 kHz・振幅 1 V。C1 (100 nF) のリアクタンスは X_C = 1 kΩ (キロオーム) で、電流の半円の直径は V / X_C = 1 mA
 - CH1 は電源の電圧 (位相の基準)、CH2 は C1 の電圧 V_C。どちらも GND 基準
@@ -63,6 +67,10 @@ wires:
 電流は R = 0 のとき最大で 1 mA (計算値)。この本の目安 10 mA (0-1) に収まる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/22-vector-locus.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -88,7 +96,7 @@ notes:
   - text: R1 は c5–c10 で差し替える。R = 0 は R1 を抜いて線でつなぐ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/22-vector-locus.svg)
+</details>
 
 - 5 列が W1 (CH1)、10 列が R1 と C1 のつなぎ目 (CH2)、15 列が GND 側
 
@@ -105,6 +113,10 @@ notes:
 
 R1 = 1 kΩ の画面。V_C は 0.707 V で 45° 遅れ、電流は 0.707 mA で 45° 進む (実部 0.5 mA、虚部 0.5 mA)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/22-vector-locus.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R1 = 1 kΩ — V_C (CH2) は 0.707 V、45° 遅れる
@@ -115,7 +127,7 @@ ch2: {wave: sine 1.5915kHz 0.707V phase -45deg, range: 500mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/22-vector-locus.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -139,6 +151,10 @@ CH1・CH2 とも GND 基準なので、汎用のオシロでも先端を当て�
 | 2.2 kΩ | 0.414 V | −65.6° | 0.414 mA | 24.4° | 0.377 mA | 0.171 mA |
 | 4.7 kΩ | 0.208 V | −78.0° | 0.208 mA | 12.0° | 0.204 mA | 0.043 mA |
 | ∞ (外す) | 0 | — | 0 | — | 0 | 0 |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/22-vector-locus.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -215,7 +231,7 @@ lines:
     - 0 0: R = ∞
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/22-vector-locus.svg)
+</details>
 
 図4 は縦と横の目盛の幅が違うので、半円が横に伸びて見える。点は表の R の値。
 
@@ -233,6 +249,8 @@ lines:
 `sim/22-vector-locus.cir` で X_C = 1 kΩ (100 nF、1.5915 kHz) に R1 = 0 (1 mΩ)・470 Ω・1 kΩ・2.2 kΩ・4.7 kΩ の 5 つの回路を並べて AC 解析し、
 電流の実部と虚部、V_C の大きさを読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R = 0: I の実部 / 虚部 / V_C | 0 / 1.000 mA / 1.000 V | 0.000 / 1.000 mA / 1.000 V | 合う |
@@ -240,6 +258,8 @@ lines:
 | R = 1 kΩ | 0.500 / 0.500 mA / 0.707 V | 0.500 / 0.500 mA / 0.707 V | 合う |
 | R = 2.2 kΩ | 0.377 / 0.171 mA / 0.414 V | 0.377 / 0.171 mA / 0.414 V | 合う |
 | R = 4.7 kΩ | 0.204 / 0.043 mA / 0.208 V | 0.204 / 0.043 mA / 0.208 V | 合う |
+
+</details>
 
 5 つの点はどれも中心 (0, 0.5 mA) から 0.500 mA の距離にあり (算術)、同じ円の上に並ぶ。
 

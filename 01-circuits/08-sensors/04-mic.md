@@ -19,6 +19,10 @@ reviewed: 2026-12-06
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/04-mic-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 マイクの音で LED が揺れる
@@ -44,7 +48,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/04-mic-1.svg)
+</details>
 
 - ECM は中に小さな増幅素子 (FET) を持ち、動かすのに直流の電流 (バイアス電流) が要る。
   MK1 (マイク) は R1 (2.2 kΩ (キロオーム)) を通して電源からバイアス電流をもらう。
@@ -56,6 +60,10 @@ style:
 - R3 (220 Ω) は、LED の電流を制限する抵抗。コレクタの電圧がどれだけ振れるかも、R3 で決まる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/04-mic-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ notes:
   - text: マイクに息を吹きかけたり手を叩いたりすると LED の明るさが揺れる
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/04-mic-1.svg)
+</details>
 
 - AD3 の V+ (+5 V) と GND は上のレールに入れ、右端 (29・30 列) で下のレールへ渡す
 - 上のブロックに R1 (3→7 列)・C1 (7→12 列)・R2 (12→16 列) を置く。7 列がマイクの節点、12 列が Q1 のベースの節点
@@ -113,6 +121,10 @@ notes:
 W1 は数 mV まで絞ると雑音が目立つ (目安) ので、1 V で出し、
 10 kΩ (R<sub>S</sub>) と 100 Ω (R<sub>D</sub>) の分圧で 1/100 ほどに下げて、
 マイクが付いていた節点 (R1 と C1 の間) に入れる (図3)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/04-mic-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -149,7 +161,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/04-mic-2.svg)
+</details>
 
 - W1 は 1 kHz、振幅 1 V (2 Vpp)、オフセット 0 V の正弦波
 - 分圧の比は 100 Ω ÷ (10 kΩ + 100 Ω) ≈ 1/101。ただし R1 (2.2 kΩ) の電源側は
@@ -162,6 +174,10 @@ style:
   CH1 は直流 2.1 V に振れが乗る。AD3 の入力は DC 結合だけなので、直流は WaveForms の **Offset** で打ち消す。
   Offset を CH1 は −2.1 V、CH2 は −0.22 V にすると、直流が画面の中央に来て、振れだけを細かい目盛で見られる (目盛は計器の設定の表)。
   直流は個体で少し違うので、波が中央からずれたら、テスターで読んだ値に Offset を合わせ直す
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/04-mic-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -201,7 +217,7 @@ wires:
   - +t30 -- +b30 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/04-mic-2.svg)
+</details>
 
 図2 からマイク MK1 を抜き、その 7・10 列に R<sub>D</sub> (100 Ω) を挿す。10 列から下の − レールへの黒線はそのまま使う。
 ほかの部品は図2 のまま。Analog Discovery はブレッドボードの下に置き、線は下のレールと j 行に挿す。
@@ -213,6 +229,10 @@ wires:
 
 WaveForms の Supplies で V+ を 5 V にしてから W1 を出す。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/04-mic.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 入力 (CH2) と出力 (CH1) — 1 kHz、入力は数 mV、出力は約 30 倍で反転
@@ -223,7 +243,7 @@ ch2: {wave: sine 1kHz 16.8mVpp offset 0.22V, range: 5mV/div, position: -44div}
 measure: [vpp, freq, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/04-mic.svg)
+</details>
 
 CH2 (節点) は約 16.8 mVpp、CH1 (コレクタ) は約 0.50 Vpp の 1 kHz の正弦波で、
 利得 (出力の振幅 ÷ 入力の振幅) は約 30 倍 (hFE = 100・コレクタ電流 4.3 mA での LTspice の値。求め方は LTspice の節)。ほぼ反転していて、
@@ -287,6 +307,8 @@ hFE が大きいと Q1 の入力抵抗 (hFE × 26 mV / 4.3 mA) も上がるの�
 
 `sim/04-mic.cir` で、W1 (1 kHz・2 Vpp) を図3 のとおり入れて過渡解析した。Q1 は hFE = 100 に合わせた代用モデル、LED は 1-1 と同じ仮定のモデル (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Q1 のベース電流 | 約 43 µA | 43.2 µA | 合う |
@@ -294,6 +316,8 @@ hFE が大きいと Q1 の入力抵抗 (hFE × 26 mV / 4.3 mA) も上がるの�
 | Q1 の C-E 間電圧 (無音時) | 約 2.1 V | 2.10 V | 合う |
 | 入力の節点 (CH2) | 約 16.8 mVpp | 16.8 mVpp | 合う |
 | コレクタ (CH1) | 約 0.50 Vpp、利得 約 30 倍 | 0.50 Vpp (29.7 倍)、位相 193° | 直した (最初は 0.62 Vpp・38 倍と書いてあった) |
+
+</details>
 
 最初の 38 倍は g<sub>m</sub> × (R3 + LED の動作抵抗) = 0.164 S × 233 Ω の値で、1 kHz で 160 Ω ある C1 と Q1 の入力 (r<sub>π</sub> (アール・パイ) 約 0.6 kΩ)・r<sub>bb′</sub> による分圧 (約 0.78) を掛けていなかった。本文・図5・表をこの値に直した。
 

@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/19-relay-bounce.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 リレーの接点 (NO1) を 1 kΩ で GND へ引き、接点の電圧を CH1 で見る
@@ -50,7 +54,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/19-relay-bounce.svg)
+</details>
 
 - 駆動の側は 7-1 と同じ。IN (AD3 の W1、0 V / 5 V) が H になると Q1 (2SC1815) が飽和し、コイル (K1 の A1-A2) に約 94 mA が流れる。D1 はフライバックダイオード
 - 接点の側は COM1 を 5 V、NO1 を R2 (1 kΩ (キロオーム)) で GND へ引く。接点が開いていれば NO1 は 0 V、閉じれば 5 V。CH1 は NO1 を見る
@@ -58,6 +62,10 @@ style:
 - 接点に流れるのは 5 V / 1 kΩ = 5 mA。G5V-2 の接点の定格 (DC 30 V で 2 A) よりずっと小さい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/19-relay-bounce.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -97,7 +105,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/19-relay-bounce.svg)
+</details>
 
 - 7-1 の図2 から LED と 330 Ω を外し、NO1 (17 列) と 21 列の間に R2 (1 kΩ) を入れ、21 列を下の − レール (GND) へ落とした
 - 1+ (緑) は NO1 の 17 列 (`j17`)、2+ (青) は Q1 のコレクタの 5 列 (`j5`)。W1 (橙) は IN の 1 列。1−・2−・GND は下の − レールへ
@@ -115,6 +123,10 @@ wires:
 | Trigger (図4) | Normal、CH1、Rising、2.5 V (接点が最初に閉じた瞬間) |
 | 取り込み | **Single**。1 回ずつ取り込んで、はねの回数と長さが毎回違うことを見る |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/19-relay-bounce-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 コレクタ (CH2) が落ちてから 3.5 ms 後に接点 (CH1) が閉じる
@@ -126,10 +138,14 @@ cursors: [0, 3.5ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/19-relay-bounce-1.svg)
+</details>
 
 図3 は想定図。X1 (コレクタが落ちた瞬間) から X2 (接点が最初に閉じた瞬間) までが**動作時間**で、ここでは 3.5 ms と置いた。
 閉じた直後に CH1 が何度か 0 V へ戻るのが、はね。1 ms/div では細い縦の線の束にしか見えないので、図4 で拡大する。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/19-relay-bounce-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -142,7 +158,7 @@ cursors: [0, 300us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/19-relay-bounce-2.svg)
+</details>
 
 図4 も想定図で、はねの回数と間隔は 1 回ごとに変わる。最初に閉じた X1 から、最後に閉じてそのまま落ち着く X2 までが**はねの時間** (バウンス時間) で、ここでは 0.3 ms。
 CH1 が 5 V と 0 V のあいだを途中の値なしに行き来するのは、R2 が接点の開いた瞬間に NO1 を 0 V へ引くから。
@@ -188,6 +204,8 @@ CH1 が 5 V と 0 V のあいだを途中の値なしに行き来するのは、
 
 接点のはねは機械の動きなので SPICE では描けない。`sim/19-relay-bounce.cir` で駆動の側 (7-1 と同じモデル。コイルのインダクタンスは 100 mH と**仮定**、実測ではない) だけを確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | コイルの電流 | 約 94 mA | 94.1 mA | 合う |
@@ -196,6 +214,8 @@ CH1 が 5 V と 0 V のあいだを途中の値なしに行き来するのは、
 | コイルを切った瞬間のコレクタの山 | 5.8 V | 5.84 V | 合う |
 | コイルの電流が 75 mA (定格の 75 %) に届くまで | — (動作時間 3〜4 ms の一部) | 3.03 ms | 目安。L を 100 mH と置いた値で、接点が動く時間は含まない |
 | 切ってからコイルの電流が 10 mA に減るまで (D1 あり) | 復帰が遅れる | 2.95 ms | 目安。D1 の無いデータシートの測り方より復帰が遅れる向きと合う |
+
+</details>
 
 ## 出典
 

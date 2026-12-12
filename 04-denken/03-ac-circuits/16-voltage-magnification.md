@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/16-voltage-magnification.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RLC 直列 (L と C の電圧を別々に測る)
@@ -48,7 +52,7 @@ wires:
   - 1,7 -- 9,7 -- 12,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/16-voltage-magnification.svg)
+</details>
 
 - 3-5 と同じ L1 (100 mH)・C1 (100 nF) で、f0 = 1.59 kHz、共振のリアクタンス X = 1 kΩ (キロオーム)。
   R1 を 150 Ω (オーム) から 100 Ω に下げ、Q を 10 にした
@@ -68,6 +72,10 @@ wires:
 r があれば電流はそれより小さい。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/16-voltage-magnification.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -93,7 +101,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/16-voltage-magnification.svg)
+</details>
 
 - 3 列が W1、7 列が R1 と L1 のつなぎ目 (1+)、14 列が L1 の右 (1−)、15 列が C1 の上 (2+)、20 列が GND 側
 - 14 列と 15 列は e 行の短い緑の線でつなぐ (L1 と C1 のつなぎ目)。1− と 2+ を隣の列に分け、線が交わらないようにした
@@ -111,6 +119,10 @@ wires:
 
 周波数を 1.59 kHz の前後で少しずつ動かし、CH2 の振幅が一番大きくなる所を f0 とする。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/16-voltage-magnification.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 共振 (1.59 kHz) — V_L と V_C は電源 1 V の 10 倍で、逆位相
@@ -121,7 +133,7 @@ ch2: {wave: sine 1.5915kHz 10V phase 180deg, range: 5V/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/16-voltage-magnification.svg)
+</details>
 
 r = 0 の理想の画面。r = 235 Ω のコイルでは、CH1 が 3.07 V、CH2 が 2.99 V まで下がり、位相差は 167° になる (計算値)。
 
@@ -172,6 +184,8 @@ r = 0 の理想の画面。r = 235 Ω のコイルでは、CH1 が 3.07 V、CH2 
 `sim/16-voltage-magnification.cir` で R1 = 100 Ω、L1 = 100 mH、C1 = 100 nF、W1 = 1 V の AC 解析を、巻線抵抗 r = 0 と 235 Ω (データシートの上限と仮定) の 2 つの回路で行った。
 位相は `.meas` の符号が当てにならないので、V_L と V_C の位相差 (180° と 167°) は算術で出した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | f0 の電流・V_L・V_C (r = 0) | 10.0 mA・10.0 V・10.0 V | 9.999 mA・9.999 V・9.999 V | 合う |
@@ -180,6 +194,8 @@ r = 0 の理想の画面。r = 235 Ω のコイルでは、CH1 が 3.07 V、CH2 
 | 1.0 / 1.4 / 1.8 / 2.5 kHz の V_L (r = 0) | 0.65 / 3.19 / 4.25 / 1.67 V | 0.649 / 3.188 / 4.248 / 1.672 V | 合う |
 | 1.0 / 1.4 / 1.8 / 2.5 kHz の V_C (r = 235 Ω) | 1.56 / 2.69 / 2.13 / 0.64 V | 1.561 / 2.692 / 2.125 / 0.641 V | 合う |
 | V_C の最大 (r = 0 / 235 Ω) | 10.01 V / 3.03 V | 10.012 V / 3.028 V | 合う |
+
+</details>
 
 ## 出典
 

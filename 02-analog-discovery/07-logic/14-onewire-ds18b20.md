@@ -26,6 +26,10 @@ DS18B20 が 1 個だけなら、Read ROM (0x33) の後は 64 回の読みのス�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/14-onewire-ds18b20.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 DS18B20 の DQ を 4.7 kΩ で引き上げ、DIO0 (OD) で叩く
@@ -62,7 +66,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/14-onewire-ds18b20.svg)
+</details>
 
 - DS18B20 は VDD を 3.3 V につなぐ使い方 (外部電源)。DQ を R1 (4.7 kΩ) で 3.3 V に引き上げる。データシートの電源の範囲は 3.0〜5.5 V
 - DIO0 を DQ に直接つなぐ。Pattern の Output を OD にすると、DIO0 は L か Z (離す) だけを出し、H を押し付けない。
@@ -70,6 +74,10 @@ style:
 - 同じ DQ を Scope の 1+ でも見る。Logic は DIO0 そのものを読む (Pattern が出している線を、同じ DIO で読める)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/14-onewire-ds18b20.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -94,7 +102,7 @@ wires:
   - AD.V+ -- +b20 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/14-onewire-ds18b20.svg)
+</details>
 
 - DS18B20 (U1) は平らな面を手前に f10〜f12 に挿す。左から 1 番 GND・2 番 DQ・3 番 VDD (データシートの TO-92 の図)。
   逆に挿すと電源が逆になり、熱くなる。挿す前に印字の面を確かめる
@@ -154,6 +162,10 @@ print(name, len(samples), 'samples,', len(samples) * STEP_US, 'us')
 `python onewire_csv.py rom` で `onewire_rom.csv` ができる (1,148 標本、5.74 ms)。この PC で 3 つとも作り、`rom` の頭がリセット 96 標本・
 離す 96 標本・0x33 の 8 スロットの順に並ぶことを確かめた。**AD3 の実機には流していない**。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/14-onewire-ds18b20.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 リセット (480 µs の L) の後に DS18B20 が在席パルスを返す
@@ -167,10 +179,14 @@ notes:
   - band 510us 630us
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/14-onewire-ds18b20.svg)
+</details>
 
 図3 は計算で作った理想の画面で、実測ではない。DS18B20 が待つ時間と在席パルスの長さは個体で変わり (データシートの範囲 15〜60 µs と 60〜240 µs)、
 図では 30 µs と 120 µs と置いた。X1 (495 µs) は離して H に戻った所、X2 (570 µs) は DS18B20 が引いている所。**主は何もしていないのに L になる**のが在席の印。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/14-onewire-ds18b20.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -185,7 +201,7 @@ cursors: [15us, 210us]
 trigger: DQ falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/14-onewire-ds18b20.svg)
+</details>
 
 図4 は Read ROM の後の最初の 8 スロットの理想の画面 (実測ではない)。どのスロットも主が 5 µs だけ L にし、1 を返すスロットはすぐ H に戻り、
 0 を返すスロットは DS18B20 が 30 µs ほど L を続ける (図では 30 µs と置いた)。スロットの頭から 15 µs の値を下位から並べると 0・0・0・1・0・1・0・0 = **0x28**。
@@ -220,12 +236,16 @@ VDD を電源につないでいるので、2 回の間に線を H のまま放�
 `sim/14-onewire-ds18b20.cir` で、読みのスロット (5 µs の L) から離したあと、DQ が 4.7 kΩ で DS18B20 の V<sub>IH</sub> 2.2 V に戻るまでの時間を読んだ。
 線の容量は 50 pF (仮定) と、長い線を足した 500 pF。DIO0 は理想のスイッチ (オン 50 Ω、仮定)。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 2.2 V に戻るまで (50 pF) | 0.26 µs (計算 1.1 · R · C) | 0.256 µs | 合う。15 µs の読みの点よりずっと早い |
 | 2.2 V に戻るまで (500 pF) | 2.6 µs | 2.56 µs | 合う。まだ 15 µs の内 |
 | L の電圧 (DIO0 が引く) | 0.1 V より下 | 35 mV | 合う |
 | プルアップの電流 | 0.70 mA | 0.70 mA | 合う |
+
+</details>
 
 並びは算術と上の Python で確かめた。Read ROM の 1,148 標本 = 192 (リセット) + 8 × 13 (0x33) + 64 × 13 (読み) + 20。家族コード 0x28 を下位から並べると 0・0・0・1・0・1・0・0 で、図4 と合う。
 

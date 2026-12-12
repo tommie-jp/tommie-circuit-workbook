@@ -17,6 +17,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/05-summing-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 加算アンプ
@@ -49,7 +53,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/05-summing-amp.svg)
+</details>
 
 - 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - V1 (1 kHz、振幅 0.2 V) と V2 (3 kHz、振幅 0.1 V) が **同じ − 入力の 1 点 (仮想接地) に
@@ -60,6 +64,10 @@ style:
 - 非反転入力は GND 直結 (4-3 の反転増幅と同じ)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/05-summing-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -102,7 +110,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/05-summing-amp.svg)
+</details>
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1、W2 が V2 に当たる。
   電源のレールの分け方は 4-1 と同じ (下の青レールは −5 V で、GND ではない)
@@ -128,6 +136,10 @@ Scope は CH1 を出力 (10 列)、CH2 を V1 (4 列) にして、トリガは C
 | Time | 200 µs/div (マイクロ秒、1 kHz が 2 周期) |
 | Trigger | CH2、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/05-summing-amp.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力 (CH1) は V1 (CH2) と V2 の和を裏返した波
@@ -138,7 +150,7 @@ ch2: {wave: sine 1kHz 0.2V, range: 100mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/05-summing-amp.svg)
+</details>
 
 図3 の CH1 は 1 kHz の周期でくり返す波で、CH2 (V1) が上がるとき下がる。2 つの正弦波の和は、
 山の高さが 0.215 V (計算値) で、0.2 + 0.1 = 0.3 V にはならない。1 kHz と 3 kHz の山が同時には重ならないため。
@@ -174,10 +186,14 @@ R1・R2 を別の値にすると「V1 を大きく、V2 を小さく」のよう
 `sim/05-summing-amp.cir` で図1 を過渡解析で走らせた (V1 = 1 kHz・0.2 V、V2 = 3 kHz・0.1 V、位相はそろえた)。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz、SR 0.3 V/µs。LM358 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 両方入れたときの出力のピーク | 約 0.215 V (図3 の位相) | ±0.215 V | 合う |
 | 片方だけのとき | 0.2 V / 0.1 V (反転) | (算術: 10 kΩ ÷ 10 kΩ = 1 倍) | 本文のとおり |
+
+</details>
 
 ## 出典
 

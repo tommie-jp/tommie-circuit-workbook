@@ -6,7 +6,7 @@ title: Crystal oscillation — CMOS inverter plus crystal
 tier: 50
 source: 自作
 board: BB
-ja: 1796c7302fd01d0d96b52eb86b412ce643a7df02
+ja: 76b8679b8701a2f915031a77f0df4672fdcd7852
 ---
 
 # 3-5 Crystal oscillation — CMOS inverter plus crystal
@@ -21,6 +21,10 @@ and its frequency is orders of magnitude more accurate than the RC oscillators (
 buffers the signal before it goes out.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/05-crystal-oscillator.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -57,7 +61,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/05-crystal-oscillator.svg)
+</details>
 
 - U1A, U1B and U1C in Fig. 1 are inverters inside the same 74HC04 (one U1). U1A (input pin 1, output pin 2) oscillates, U1B (input pin 3, output pin 4) is the buffer,
   and U1C (input pin 5, output pin 6) stands for the remaining 4 unused inverters drawn together (the inputs on pins 9, 11 and 13 and the outputs on pins 8, 10 and 12 are treated the same way)
@@ -71,6 +75,10 @@ style:
   so one stage is inserted before the signal goes out
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/05-crystal-oscillator.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -111,7 +119,7 @@ wires:
   - a13 -- -t13 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/05-crystal-oscillator.svg)
+</details>
 
 - **U1 in Fig. 2 is a 14-pin 74HC04. Only two gates are used: pins 1 and 2 (the oscillator, U1A of Fig. 1) and pins 3 and 4
   (the buffer, U1B of Fig. 1).** Pin 7 is GND and pin 14 is VCC
@@ -154,6 +162,10 @@ Use the AD3 Scope as the oscilloscope. 4 MHz is below 10 MHz, and the shape of t
 | Time | 50 ns/div (2 periods in 500 ns). Set Sample Rate to the maximum |
 | Trigger | CH1, rising edge, 2.5 V |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/05-crystal-oscillator.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 U1B output (pin 4), 4 MHz square wave, 250 ns
@@ -164,7 +176,7 @@ cursors: [-62.5ns, 187.5ns]
 measure: [vpp, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/05-crystal-oscillator.svg)
+</details>
 
 Fig. 3 is an expected waveform from calculation, not a measurement. A 5 V square wave is overlaid with the 9 MHz bandwidth of the AD3 as a first-order lag (time constant 17.7 ns = 1 ÷ (2π (π is pi) × 9 MHz)).
 The 250 ns gap between the cursors is one period, which corresponds to 4 MHz. The rounded edges come almost entirely from the bandwidth of the instrument, not from the delay of the 74HC04 itself.
@@ -178,6 +190,10 @@ The frequency of the oscillator comes between these two (at the point set by the
 03-nanovna/04-components/06-crystal.md (4-6).
 
 The expected screen (an ideal model; a rough guide assuming typical values for a 4 MHz HC-49/U: C<sub>m</sub> = 31.66 fF, L<sub>m</sub> = 50 mH, R<sub>m</sub> = 50 Ω, C<sub>0</sub> = 5 pF. It is not a measurement).
+
+![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/vna/05-crystal-oscillator.svg)
+
+<details><summary>Figure source (vna fence)</summary>
 
 ```vna
 # NanoVNA screen (tommie-fence vna fence)
@@ -193,7 +209,7 @@ markers:
   - 4.0127M
 ```
 
-![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/vna/05-crystal-oscillator.svg)
+</details>
 
 f<sub>p</sub> = f<sub>s</sub>·√(1 + C<sub>m</sub>/C<sub>0</sub>) ≈ 4.0127 MHz, which is about 13 kHz above f<sub>s</sub>.
 The readings in the figure are −4.0 dB at f<sub>s</sub> (4.000 MHz) (it is not 0 dB because R<sub>m</sub> = 50 Ω is in series between two 50 Ω terminations) and

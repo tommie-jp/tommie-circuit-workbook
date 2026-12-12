@@ -80,6 +80,10 @@ MAX HOLD にして VC1 を端から端まで回すと、山の動いた範囲が
 - 側波は 1 次が搬送波の 12 dB 下、2 次が 20 dB 下、3 次が 26 dB 下 (仮定。実物はクエンチの波形で変わる。
   さらに外側は幅の広い裾になって、フロアが持ち上がって見える)。左右は同じ高さとした
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/30-superregen-fm-tinysa-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 搬送波とクエンチの側波 (30.3kHz おき)
@@ -101,7 +105,7 @@ signal:
 markers: [peak, 84.9697MHz, 85.0303MHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/30-superregen-fm-tinysa-1.svg)
+</details>
 
 - マーカー 1 が発振 (搬送波)。2・3 がその両側の 1 次の側波で、間隔は f<sub>q</sub> = 1/(Rq×Cq) の
   **30.3 kHz** (計算値)。Rq や Cq を替えると、この間隔が動く
@@ -112,6 +116,10 @@ VC1 を端から端まで回したときの、発振の動く範囲は次のと�
 山の動いた跡が最大値の線として残っていく。実機では回した分だけ線が伸びていくが、
 図は 74〜102 MHz を回し終えた後の姿で、保持したトレースの線とその下の薄い塗りの帯として描いた。
 RBW 100 kHz では側波が搬送波に含まれて、山が約 0.6 dB 高く出る (−54.4 dBm)。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/30-superregen-fm-tinysa-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -125,7 +133,7 @@ hold: sine 74MHz..102MHz -54.4dBm
 markers: [74M, 102M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/30-superregen-fm-tinysa-2.svg)
+</details>
 
 - マーカー 1・2 は帯の両端 (74 MHz と 102 MHz) で、どちらも保持したトレースの値。
   74 MHz は VC1 が最大 (24.5 pF)、102 MHz が最小 (4.5 pF) のときで、上の銅張り基板の見積もり

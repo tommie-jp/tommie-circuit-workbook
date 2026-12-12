@@ -30,6 +30,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/11-millman.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 つの電源と負荷を節点 P に並列につなぐ
@@ -53,7 +57,7 @@ notes:
   - text 5.5,1.5: P
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/11-millman.svg)
+</details>
 
 - 上の横線が節点 P、下の横線が GND。どの枝も P と GND の間に並ぶ
 - E1 は AD3 の Supplies の V+ (+5 V)、E3 は V− (−5 V。記号の + が GND 側を向く)、E2 は単 3 電池 2 本 (3 V)
@@ -73,6 +77,10 @@ notes:
 どの抵抗も 25 mW 以下で、1/4 W の定格に十分な余裕がある (R3 で 23 mW)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/11-millman.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -109,7 +117,7 @@ wires:
   - a25 -- -t25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/11-millman.svg)
+</details>
 
 - 上の + レールが +5 V (E1)、上の − レールが GND、下の − レールが −5 V (E3、紫の線)。下の + レールは使わない
 - 15 列が節点 P。上のブロックに R1・R2・R4 と CH1、緑の線で下のブロックへ渡して R3
@@ -171,6 +179,8 @@ V<sub>P</sub> = 5.5 mA / 3.0 mS = 1.833 V。R4 を抜くと分母から 0.5 mS �
 
 `sim/11-millman.cir` で図1 を直流で解いた。電源と計器は理想。R4 は 2 kΩ と 1 GΩ (抜いた状態) の 2 通り。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V<sub>P</sub> (R4 あり / 抜く) | 1.833 V / 2.200 V | 1.8333 V / 2.2000 V | 合う |
@@ -178,6 +188,8 @@ V<sub>P</sub> = 5.5 mA / 3.0 mS = 1.833 V。R4 を抜くと分母から 0.5 mS �
 | I2 | 1.167 mA / 0.800 mA | 1.1667 mA / 0.8000 mA | 合う |
 | I3 | 3.417 mA / 3.600 mA | 3.4167 mA / 3.6000 mA | 合う |
 | I4 | 0.917 mA / 0 | 0.9167 mA / 2.2 nA (1 GΩ の分) | 合う |
+
+</details>
 
 ## 出典
 

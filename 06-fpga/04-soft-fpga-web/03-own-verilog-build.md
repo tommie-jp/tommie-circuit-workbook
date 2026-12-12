@@ -23,6 +23,10 @@ device: WEB
 
 分周器の中身は、`phase` という 0 から `DIV - 1` まで数える数と、合図 `tick`、それに `led` と `ticks`。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/03-own-verilog-build.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -37,7 +41,7 @@ TICK --> COUNT : 次のクロック
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/03-own-verilog-build.svg)
+</details>
 
 `DIV = 4` のとき、`tick` は 4 クロックに 1 回だけ 1 になり、`led` は 4 クロックごとに反転する。
 
@@ -129,6 +133,10 @@ endmodule
 
 1 クロックを 1 ms と置いて、最初の 20 クロックを `logic` のフェンスで描く。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/03-own-verilog-build.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 4 クロックごとに led が反転し、tick は led が変わる 1 クロック前に立つ
@@ -146,7 +154,7 @@ cursors: [4.5ms, 12.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/03-own-verilog-build.svg)
+</details>
 
 - `LED` (`b0`) は、3 ms で 1 になり、7 ms で 0 に戻る。周期は 8 クロック
 - `TICK` (`b1`) は、LED が変わる 1 クロック前から 1 クロックだけ 1 になる。3 ms の立ち上がり直前の 2〜3 ms が最初の合図

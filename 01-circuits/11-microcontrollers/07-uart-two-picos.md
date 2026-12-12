@@ -17,6 +17,10 @@ UART は、送る線 (TX) と受ける線 (RX) の 2 本で字をやり取りす
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/07-uart-two-picos.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 を 2 台、UART0 でたすき掛けにつなぐ
@@ -41,7 +45,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/07-uart-two-picos.svg)
+</details>
 
 - A の GP0 (UART0 の TX) を R1 を通して B の GP1 (UART0 の RX) へ、B の GP0 を R2 を通して A の GP1 へ。**TX は相手の RX へ**つなぐ
   (TX どうしをつなぐと、出力どうしがぶつかって何も届かない)
@@ -53,6 +57,10 @@ style:
   入力に保護ダイオードを持つほかのマイコンにつなぐときは、R1・R2 がそのダイオードの電流も絞る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/07-uart-two-picos.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -88,7 +96,7 @@ wires:
   - -t62 -- -b62 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/07-uart-two-picos.svg)
+</details>
 
 - A (左) は h5 に USB を左へ向けて、B (右) は h40 に 180 度回して (`r180`) USB を右へ向けて挿す。USB ケーブルがどちらも基板の外へ出て、もう 1 台の上を通らない
 - 2 台とも USB で PC から給電する (ケーブルは図の左右の端)
@@ -121,6 +129,10 @@ wires:
 | トリガ | CH1 の立ち下がり、1.65 V、Normal。トリガの点を左から半目盛に置く (スタートビットの始まり) |
 | カーソル | X1 を 156 µs (データの 1 ビット目の真ん中)、X2 を 365 µs (3 ビット目の真ん中) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/07-uart-two-picos.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 「3」(0x33) の 1 字 — A の TX (CH1) と B の RX (CH2)
@@ -132,7 +144,7 @@ cursors: [156us, 365us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/07-uart-two-picos.svg)
+</details>
 
 - 休みは H (3.3 V)。t = 0 で L に落ちるのがスタートビット。そのあと 104.2 µs ごとに 1 ビットずつ、**下位ビットから** 1・1・0・0・1・1・0・0 が並ぶ。
   逆に読むと 0011 0011 = 0x33 (字の「3」)。937.5 µs からがストップビット (H) で、続けて改行 (0x0A) が来る
@@ -219,11 +231,15 @@ while True:
 `sim/07-uart-two-picos.cir` で、A の TX → R1 → B の RX を解いた。GPIO は 3.3 V の源と 40 Ω の内部抵抗 (仮定)、RX の入力は 20 pF (仮定)、
 TX どうしのぶつかりは、H を出す側と L を出す側をどちらも 40 Ω の内部抵抗で置いた。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RX の立ち上がり (10 %→90 %) | 50 ns ほど | 46 ns | 合う |
 | TX どうしがぶつかったときの電流 (R1 あり) | 約 3 mA | 3.06 mA | 合う |
 | 同 (直結) | 40 mA 近く | 41.2 mA | 合う (GPIO の出力の設定 4 mA をはるかに超える。R1 を入れる理由) |
+
+</details>
 
 1 ビットの幅と 1 字の長さは算術で確かめた (1/9600 = 104.17 µs、10 ビットで 1.042 ms)。「3」= 0x33 = 0011 0011 を下位ビットから並べると 1100 1100 で、図3 と同じ。
 

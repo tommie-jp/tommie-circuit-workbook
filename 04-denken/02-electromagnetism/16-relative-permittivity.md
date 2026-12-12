@@ -26,6 +26,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/16-relative-permittivity.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 極板のコンデンサに流れる電流を Rref で読む
@@ -52,7 +56,7 @@ notes:
   - text 7.5,3.2 center small: 極板 2 枚 (15 cm 角、間隔 2 mm)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/16-relative-permittivity.svg)
+</details>
 
 - AD3 の W1 (Sine、100 kHz、振幅 2 V) を一方の極板に。CH1 (1+) も同じ極板
 - もう一方の極板と GND の間に R_ref = 1 kΩ。CH2 (2+) が R_ref の電圧で、電流 = CH2 / 1 kΩ
@@ -95,6 +99,10 @@ notes:
 
 アクリル板の画面 (図2)。電流 (CH2) は電圧より 78.5° 進む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/16-relative-permittivity.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 アクリル板 — 電流 (CH2) は電圧 (CH1) より 78.5° 進む
@@ -105,7 +113,7 @@ ch2: {wave: sine 100kHz 367.6mV phase 78.5deg, range: 200mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/16-relative-permittivity.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -145,6 +153,8 @@ AD3 の CH2 の入力 24 pF を入れた。縁の容量は入れていない)。
 `sim/16-relative-permittivity.cir` で 100 kHz の AC 解析を行った。C_x は式の値 (紙 εr = 2.0、アクリル εr = 3.0 は仮定)、
 AD3 の CH2 の入力は 1 MΩ ∥ 24 pF。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 空気 (99.6 pF) | 124.7 mV、85.6° | 124.66 mV、85.56° | 合う |
@@ -152,6 +162,8 @@ AD3 の CH2 の入力は 1 MΩ ∥ 24 pF。
 | アクリル板 (299 pF) | 367.6 mV、78.5° | 367.64 mV、78.55° | 合う |
 | 読みから出す C (振幅の式、算術) | 99.5・199・298 pF | 99.5・199.0・298.5 pF | 合う |
 | 空気の層 0.1 mm の見かけの εr (算術) | 2.61 | 2 / (0.667 + 0.1) = 2.609 | 合う |
+
+</details>
 
 ## 出典
 

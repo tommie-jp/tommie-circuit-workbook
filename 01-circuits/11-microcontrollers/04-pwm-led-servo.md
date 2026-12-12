@@ -23,6 +23,10 @@ era: 今
 LED の調光は 11-1 と同じ回路 (図1) で、プログラムが単純な ON/OFF から
 PWM に変わるだけ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/04-pwm-led-servo-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP15でLEDをPWM調光
@@ -37,9 +41,13 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/04-pwm-led-servo-1.svg)
+</details>
 
 サーボ (図2) は別の 5 V 電源で動かし、信号線だけを Pico 2 の GPIO (GP14) につなぐ。GND は Pico 2 と共通にする。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/04-pwm-led-servo-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -64,7 +72,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/04-pwm-led-servo-2.svg)
+</details>
 
 - LED: 11-1 と同じ 330 Ω (オーム) + 赤色 LED。GP15 を単純な H/L ではなく、
   短い周期 (例えば 1 kHz = 1 秒に 1000 回) でデューティ比を変えて出すと、
@@ -84,6 +92,10 @@ style:
   2.0 V) を 1 段はさむ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/04-pwm-led-servo.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -124,7 +136,7 @@ wires:
   - PS.- -- -b4 black [h-17, v-72]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/04-pwm-led-servo.svg)
+</details>
 
 - LED の部分は 11-1 と同じ回路 (AD3 の線を下から挿せるように、R1 は i 行、LED は h 行に置く)。R1 は GP15 (ピン 20、24 列) から 28 列へ、LED のアノードが 28 列 (h28)、カソードが 30 列で、j30 から − レールへ。
   Pico 2 の GND (ピン 18、22 列) も j22 から − レールへ渡す
@@ -161,6 +173,10 @@ wires:
 | LED のとき (図4) | 時間レンジ 500 µs/div (マイクロ秒、1 画面 5 ms、5 周期)、トリガ CH1 の立ち上がり 1.65 V。カーソル X1 を H の中 (100 µs)、X2 を L の中 (600 µs) に置く。Duty の読みが 25% |
 | Measurements | Frequency・Duty・Maximum |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/04-pwm-led-servo.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 GP15 の LED 用 PWM — 1kHz、デューティ比 25%
@@ -171,7 +187,7 @@ cursors: [100us, 600us]
 measure: [freq, duty, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/04-pwm-led-servo.svg)
+</details>
 
 - 図4 の読み値は Frequency 1 kHz、Duty 25.0% (H の幅 250 µs ÷ 周期 1 ms)、Maximum 3.30 V。X1 は H の中で 3.3 V、X2 は L の中で 0 V。「見るべき値」の表で 25% のとき LED の平均電流は約 1.0 mA。
   H の高さは 3.3 V (GP15 の出力)。デューティ比を 50% にすると H の幅は 500 µs になる
@@ -268,11 +284,15 @@ C/C++ は `PICO_BOARD=pico2` の `.uf2` までビルドが通ることを確か�
 `sim/04-pwm-led-servo.cir` で、図1 の LED を GP15 の 1 kHz の PWM (3.3 V、理想の源) で動かして平均の電流を読んだ。
 LED は 1-1 と同じ仮定のモデル。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 25 % のときの平均電流 | 約 1.0 mA | 1.02 mA | 合う |
 | 50 % | 約 2.0 mA | 2.03 mA | 合う |
 | 100 % | 約 3.9 mA | 4.06 mA | 合う (11-1 と同じ差) |
+
+</details>
 
 PWM の値は算術で確かめた。分周比 150 で 150 MHz → 1 MHz (1 カウント 1 µs)、`WRAP` 999 で 1 kHz。
 16 段階の最後は 15 × 62.5 = 937.5 → 937 (約 94 %)。

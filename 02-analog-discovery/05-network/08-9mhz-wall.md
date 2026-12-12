@@ -21,6 +21,10 @@ AD3 の入力帯域 (9 MHz) そのものを測る題なので、3 MHz を超え�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/08-9mhz-wall.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スルー (基準) の結線
@@ -34,12 +38,16 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/08-9mhz-wall.svg)
+</details>
 
 5-5 と同じ結線 (W1 を CH1・CH2 の両方に直結) だが、掃引を
 10 MHz まで伸ばす。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/08-9mhz-wall.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -60,7 +68,7 @@ wires:
   - AD.2- -- -t10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/08-9mhz-wall.svg)
+</details>
 
 W1・1+・2+ を同じ 5 列に挿し、GND・1−・2− は上の − レールにまとめる。部品は無く、電源も使わない。
 10 MHz までの信号なのでブレッドボードの範囲 (10 MHz まで) に収まる。
@@ -80,6 +88,10 @@ W1・1+・2+ を同じ 5 列に挿し、GND・1−・2− は上の − レー�
 壁を通った側は 1/√2 倍の 1.41 Vpp になり、山が 1/8 周期 (111 ns ÷ 8 ≈ 13.9 ns) 遅れる。
 これが「−3 dB・−45°」の時間波形での姿である。図は 1 次ローパスと仮定した計算の画面で、実機の帯域の形とは少し違う。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/08-9mhz-wall.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 9 MHz の 1 点 — 壁を通った線は 0.71 倍で 13.9 ns (45°) 遅れる
@@ -91,7 +103,7 @@ cursors: [27.8ns, 41.7ns]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/08-9mhz-wall.svg)
+</details>
 
 ## 見るべき値
 
@@ -106,6 +118,10 @@ measure: [vpp, freq]
 | 5 MHz | −1.17 dB | −29.1° |
 | **9 MHz (f<sub>BW</sub>)** | **−3.01 dB** | **−45.0°** |
 | 10 MHz | −3.49 dB | −48.0° |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/08-9mhz-wall.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -125,7 +141,7 @@ notes:
   - mark 9M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/08-9mhz-wall.svg)
+</details>
 
 分かること:
 
@@ -150,6 +166,10 @@ SMA の治具で DUT を CH0 と CH1 の間に挿し、校正してから掃引�
 AD では 9 MHz の壁が先に効いて、この −3 dB 点 (28.4 MHz) は読めない。VNA なら −3 dB 点と阻止域まで見える。
 見えるはずの画面 (理想のモデルで、実測ではない)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/vna/08-9mhz-wall.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: litevna64
@@ -171,7 +191,7 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/vna/08-9mhz-wall.svg)
+</details>
 
 図の読み値は、9 MHz で 0.00 dB (壁のない値)、28.4 MHz で −3.0 dB、100 MHz で −74 dB。
 
@@ -181,12 +201,16 @@ markers:
 
 補足の 7 次ローパス (28.4 MHz) は `sim/08-9mhz-wall.cir` で 50 Ω (オーム) の系の S21 (= 2 V(out) / V(src)) を読んだ (理想の L・C)。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 9 MHz | 0.00 dB | −0.00 dB (S21) | 合う |
 | 28.4 MHz | −3.0 dB | −2.99 dB | 合う |
 | 100 MHz | −74 dB | −74.4 dB | 合う |
 | −3 dB 点 | 28.4 MHz | 28.42 MHz | 合う |
+
+</details>
 
 ## 出典
 

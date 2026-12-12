@@ -18,6 +18,10 @@ Analog Discovery 3 自体・付属ワイヤ・両方の計器が正しく動く�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/03-loopback.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック配線
@@ -30,12 +34,16 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/03-loopback.svg)
+</details>
 
 W1 (Wavegen の出力) と M1 (オシロの CH1) を直接つなぎ、GND も共通に
 する。他には何もつながない。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/03-loopback.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -54,7 +62,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/03-loopback.svg)
+</details>
 
 W1 と 1+ は同じ 5 列に挿すだけで、列の内側でつながる。GND と 1− は上の − レールにまとめる。部品は無い。
 
@@ -64,6 +72,10 @@ W1 と 1+ は同じ 5 列に挿すだけで、列の内側でつながる。GND 
 | --- | --- |
 | Wavegen (W1) | 正弦波、1 kHz、振幅 1 V (2 Vpp)、オフセット 0 V |
 | Scope (CH1) | DC、Range 500 mV/div (±2 V)、Auto トリガ |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/03-loopback.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -75,7 +87,7 @@ cursors: [0, 1ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/03-loopback.svg)
+</details>
 
 ## 見るべき値
 

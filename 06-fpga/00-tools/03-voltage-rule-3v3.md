@@ -42,6 +42,10 @@ Tang Nano 9K のピンの電圧は、Sipeed の wiki のピン配置図で確か
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/03-voltage-rule-3v3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3V3 から抵抗と LED を通して GND へ
@@ -58,7 +62,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/03-voltage-rule-3v3.svg)
+</details>
 
 - 3V3 (36 番) から R1 (330 Ω (オーム)) と LED を通って GND に戻る。信号のピンは使わない
 - 電流は I = (3.3 V − V<sub>F</sub>) / R1。赤 LED の V<sub>F</sub> を 2.0 V と置くと (3.3 − 2.0) / 330 ≈ 3.9 mA (計算値)
@@ -66,6 +70,10 @@ style:
 - GND には、Pico 2 の GND (38 番) をつなぐ。戻り道が無いと LED は点かない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/03-voltage-rule-3v3.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - d36 -- -t36 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/03-voltage-rule-3v3.svg)
+</details>
 
 - `pico2 @ h5` は USB を左に向けた向き。3V3 (36 番) は 9 列の上、GND (38 番) は 7 列の上にある
 - 3V3 は赤い線で上の + レールへ、GND は黒い線で上の − レールへ出す
@@ -109,6 +117,10 @@ wires:
 電源は Pico 2 の USB から取る。AD3 の電源ツール (Supplies) は使わない。
 AD3 の DIO は 3.3 V の信号で、Pico 2 の GPIO と電圧がそろう (AD3 の入力の許容は Digilent の仕様書で確かめる)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/03-voltage-rule-3v3.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 3V3 の線は H のまま動かない
@@ -119,7 +131,7 @@ signals:
   DIO0: dio0 high
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/03-voltage-rule-3v3.svg)
+</details>
 
 ## 見るべき値
 

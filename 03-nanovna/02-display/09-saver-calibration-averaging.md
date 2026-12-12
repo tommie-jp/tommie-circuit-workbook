@@ -70,6 +70,10 @@ Saver の窓には「よく使う値は 3/0、5/2、9/4、25/6」と書いてあ
 DUT は 0-3 の 20 dB パッド (43 Ω・11 Ω・43 Ω、E24) を 2 段つないだ 40 dB の
 アッテネータ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/09-saver-calibration-averaging.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 20 dB パッドを 2 段 (約 40 dB)
@@ -96,9 +100,13 @@ wires:
   - J2.2 -- 13,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/09-saver-calibration-averaging.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/perfboard/09-saver-calibration-averaging.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -137,7 +145,7 @@ wires:
   - ad15 -- t15 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/perfboard/09-saver-calibration-averaging.svg)
+</details>
 
 J1 に CH0、J2 に CH1 のケーブルをつなぐ。43・11・43 Ω の T 型パッドを 2 段つなぎ、2 本の 11 Ω の下を GND の線でつなぐ。
 抵抗は 0.25 W 品。NanoVNA の出力は 0 dBm 以下 (1 mW 以下) で、ユニバーサル基板に流れる電流は数 mA 以下に収まる。
@@ -153,6 +161,10 @@ J1 に CH0、J2 に CH1 のケーブルをつなぐ。43・11・43 Ω の T 型�
 | 校正 | 本体はスロット 0。Saver で同じ範囲・点数を Calibration assistant で |
 | 平均化 | Averaged sweep、9 / 4 |
 | 表示 | S21 の Log Mag、S11 の Log Mag |
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/09-saver-calibration-averaging.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -175,7 +187,7 @@ notes:
   - text 110M -60dB: 実測は S21 の線の上下に雑音で揺れる
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/09-saver-calibration-averaging.svg)
+</details>
 
 - 理想は S21 = −39.50 dB で平ら。実測では、この線を中心に雑音で細かく揺れる。
   平均化 (9 / 4) の前と後で、100 MHz の読みが何回の掃引でどれだけ動くかを比べる
@@ -196,11 +208,15 @@ notes:
 
 `sim/09-saver-calibration-averaging.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (40 dB パッド) | 100 MHz | S21 | −39.50 dB (平ら) | −39.50 dB (1・100・300 MHz とも) | 合う |
 | 同 | 100 MHz | S11 | −31.10 dB | −31.10 dB (入口 52.87 Ω) | 合う |
 | 1 段だけ | 100 MHz | S21 / S11 | −19.76 dB / −31.19 dB | −19.76 dB / −31.19 dB | 合う |
+
+</details>
 
 平均化の揺れの表 (1 / √(N − D)) は算術で確かめた: 1/√3 = 0.58 (−4.8 dB)、1/√5 = 0.45 (−7.0 dB)、1/√19 = 0.23 (−12.8 dB)。雑音の大きさは計器の性質で SPICE の対象外。
 

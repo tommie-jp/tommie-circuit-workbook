@@ -17,6 +17,10 @@ C1 を短絡すると L と R だけの回路 (RL、共振しない) に、開�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/03-rl-lc-resonance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RL と LC の共振
@@ -38,7 +42,7 @@ wires:
   - 10,1 -- 12,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/03-rl-lc-resonance.svg)
+</details>
 
 - S1 は C1 と**並列** (バイパス)。**S1 を閉じると C1 が短絡され**、L1 (10 mH) と
   R1 (100 Ω (オーム)) だけの RL 回路になる。**S1 を開くと** C1 (100 nF) が直列に効いて
@@ -46,6 +50,10 @@ wires:
 - CH2 は R1 の両端 (= 電流 I に比例) を読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/03-rl-lc-resonance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -71,7 +79,7 @@ wires:
   - a19 -- -t19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/03-rl-lc-resonance.svg)
+</details>
 
 S1 は C1 (10〜15 列) と**同じ 2 列**の別の行 (b 行) に挿すだけで並列になる
 (同じ列は内部でつながっているため)。
@@ -83,6 +91,10 @@ S1 は C1 (10〜15 列) と**同じ 2 列**の別の行 (b 行) に挿すだけ�
 | Wavegen | W1: Amplitude 0.5 V |
 | Network | S1 を閉じて (RL): Start 100 Hz、Stop 100 kHz、Log、Steps 101。S1 を開いて (LC): Start 1 kHz、Stop 20 kHz、Log、Steps 101 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/03-rl-lc-resonance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 共振点 5.03 kHz では CH2 (R の両端) が CH1 と同じ振幅・同じ位相になる
@@ -93,7 +105,7 @@ ch2: {wave: sine 5.03kHz 0.5V, range: 200mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/03-rl-lc-resonance.svg)
+</details>
 
 図3 は S1 を開いて W1 を 5.03 kHz にしたときの画面 (計算値)。L と C のリアクタンスが打ち消し合って
 回路のインピーダンスが R<sub>1</sub> だけになり、CH2 は CH1 に重なる (利得 0 dB・位相 0°)。
@@ -123,6 +135,10 @@ measure: [vpp, freq]
 図4 は S1 を閉じた RL と開いた LC を同じ 100 Hz〜100 kHz に並べたもの、
 図5 は LC の山を計器の設定と同じ 1〜20 kHz で拡げたもの。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/03-rl-lc-resonance-1.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 S1 を開くと 5.03 kHz に 0 dB の山が現れる — RL は 1.59 kHz から落ちるだけ
@@ -143,7 +159,11 @@ notes:
   - mark 10k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/03-rl-lc-resonance-1.svg)
+</details>
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/03-rl-lc-resonance-2.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -163,7 +183,7 @@ notes:
   - mark 5.89k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/03-rl-lc-resonance-2.svg)
+</details>
 
 分かること:
 
@@ -179,6 +199,8 @@ notes:
 
 `sim/03-rl-lc-resonance.cir` で図1 (L1 10 mH・C1 100 nF・R1 100 Ω、理想の素子。S1 は 1 µΩ (マイクロオーム) と 1 GΩ の抵抗で置き換え) を交流解析した。CH2 は R1 の両端。
 
+<details><summary>結果の表</summary>
+
 | 条件 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | RL (S1 閉) | 100 Hz | −0.02 dB、−3.6° | −0.017 dB、−3.6° | 合う |
@@ -188,6 +210,8 @@ notes:
 | LC | 5.03 kHz (f₀) | 0.00 dB、0.0° | −0.002 dB、0.0° | 合う |
 | LC | 5.89 kHz | −3.01 dB、−45.0° | −3.009 dB、−45.0° | 合う |
 | LC のピーク | 5.03 kHz | 0 dB | 0 dB、5.04 kHz (格子の刻み) | 合う |
+
+</details>
 
 ## 出典
 

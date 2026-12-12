@@ -23,6 +23,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/05-electromagnetic-force.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 導線に流す電流を作る回路
@@ -39,7 +43,7 @@ wires:
   - 1,1 -- 1,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/05-electromagnetic-force.svg)
+</details>
 
 - 2-4 と同じ回路 (電池 3 V、押しボタン S1、電流制限抵抗 R1 = 10 Ω (オーム) 1 W 以上)。
   電源を 5 V でなく 3 V にする理由も 2-4 と同じ (R1 の発熱を小さくするため。2-4 の部品の表)。
@@ -86,10 +90,14 @@ wires:
 
 SPICE の対象外 (力の題)。F = B I L を算術で確かめた (I = 0.273 A、L = 1 cm)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 0.1 T | 0.27 mN | 0.273 mN | 合う |
 | 0.2 T | 0.55 mN | 0.545 mN | 合う |
+
+</details>
 
 ## 出典
 

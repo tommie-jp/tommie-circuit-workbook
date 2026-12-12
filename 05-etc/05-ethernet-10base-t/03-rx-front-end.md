@@ -37,6 +37,10 @@ Pico 2 の GP22 にもつなぐ (読むのは 5-4)。5-2 の送信を同じ Pico
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/circuit/03-rx-front-end.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 受信回路の終端とバイアスと 74HC14 (送信の R1・R2 は 5-2 と同じ)
@@ -86,7 +90,7 @@ notes:
   - text 8,12.5 small left: AD3 Scope は 1+ を RX+、1- を RX-、2+ を RXD、2- を GND に
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/circuit/03-rx-front-end.svg)
+</details>
 
 | 部品 | 値 | 備考 |
 | --- | --- | --- |
@@ -117,6 +121,10 @@ notes:
   電源の外に出る (入力の保護ダイオードに流れる)。パルストランスで切る方法は 5-6
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/perfboard/03-rx-front-end.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -199,7 +207,7 @@ notes:
 unused: [J1.P4, J1.P5, J1.P7, J1.P8, U1.6, U1.8, U1.10, U1.12]
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/perfboard/03-rx-front-end.svg)
+</details>
 
 - 基板は 5-2 と同じ **9×7 cm** (31 列 × 26 行、英字が列・数字は下から)。Pico 2 (C〜V 列の 2〜9 行)・RJ45・R1・R2 と送信の線は 5-2 と同じ
 - **RJ45 (秋月 105404) のキットは、ユニバーサル基板の内側 (A〜H 列、16〜25 行) に収める。** ヘッダは H 列の 24〜17 行
@@ -238,6 +246,10 @@ Scope の ch2 で 74HC14 の出力も見て、差動波形との遅れを読む�
 
 ### ロジアナで見る RXD
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/03-rx-front-end.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 RXD — リンクパルスは 100 ns の H、プリアンブルは 5 MHz
@@ -250,13 +262,17 @@ cursors: [150ns, 250ns]
 trigger: RXD rising at 100ns
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/03-rx-front-end.svg)
+</details>
 
 図3 の左はリンクパルス (100〜200 ns の H)、右はプリアンブルの始まり (550 ns から 100 ns 周期)。実物では
 両者は 16 ms 離れているので 1 画面には入らない。説明のために並べた (トリガを掛け直して 2 回撮る)。
 X1・X2 はパルスの中と後で、ΔX (Δ はデルタ) = 100 ns が幅。
 
 ### オシロで見る差動と 74HC14 の出力
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/03-rx-front-end.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -269,7 +285,7 @@ cursors: [0, 40ns]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/03-rx-front-end.svg)
+</details>
 
 ch2 の立ち上がりは ch1 のゼロ交差から 74HC14 2 段ぶん (40 ns = 200 ns の周期の 72°) 遅れる。
 X1 (0 ns) が ch1 のゼロ交差、X2 (40 ns) が ch2 の立ち上がり。ch1 と ch2 は同じ 1 V/div で、ch2 は 0 V を下から 1 目盛に置いた。
@@ -294,10 +310,14 @@ RXD が全く動かないときは、対が逆 (ルータの Auto-MDIX) の可�
 `sim/03-rx-front-end.cir` で、図1 の終端 (51 Ω × 2) とバイアスを LTspice で解いた。相手の信号は浮いた差動電圧源 (±2.5 V の 5 MHz の
 方形波。規格は 100 Ω の負荷での値なので内部抵抗 0) とし、74HC14 は入力容量 5 pF だけを置いた (しきい値の判定は本文の数で行う)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 中点の直流 | 1.65 V | 1.650 V | 合う |
 | RX+ の最大・最小 | 2.9 V / 0.4 V | 2.900 V / 0.400 V | 合う (V<sub>T+</sub> 1.9 V を 1.0 V 超え、V<sub>T−</sub> 1.2 V を 0.8 V 下回る) |
+
+</details>
 
 ## 出典
 

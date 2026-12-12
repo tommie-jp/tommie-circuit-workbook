@@ -25,6 +25,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/07-inductor-saturation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 インダクタの飽和を見る (L1 は FT37-43 に 80 回、RS で電流を読む)
@@ -69,7 +73,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/07-inductor-saturation.svg)
+</details>
 
 - 図1 の L1 は FT37-43 に 80 回巻いた手巻きのコイル (値 2.4 mH は小さい電流での目安)。R1 は電流の上限を決める抵抗
 - M1 (2N7000) が W1 のパルス (0/5 V) の間だけ導通して、L1 に約 5 V を掛ける。RS (1 Ω) の両端の電圧が電流 (1 mV が 1 mA) で、CH2 で読む
@@ -78,6 +82,10 @@ style:
 - CH1 は W1 (ゲートを駆動するパルス)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/07-inductor-saturation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -120,7 +128,7 @@ wires:
   - AD1.2- -- -b26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/07-inductor-saturation.svg)
+</details>
 
 図2 は上のブロックに CB・L1・R1・DF、下のブロックに M1 と RS・RG・RGS を置いた。
 
@@ -145,6 +153,10 @@ wires:
 | Time | 10 µs/div、トリガの位置を左から 1 目盛 |
 | Trigger | CH1、立ち上がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/07-inductor-saturation.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 L1 の電流 (CH2) — 40 µs までは直線、そこから飽和して跳ね上がる
@@ -158,7 +170,7 @@ notes:
   - text ch2 45us 169mV: 飽和で傾きが急になる
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/07-inductor-saturation.svg)
+</details>
 
 図3 は LTspice の値 (10〜20 µs ごとの電流) を直線でつないで描いた想定の波形で、実測ではない。カーソル X1 (20 µs) で約 42 mA、X2 (40 µs) で約 114 mA。
 初めの 20 µs の傾きは 2.1 mA/µs で、そのまま直線なら 40 µs で 84 mA のはずが、114 mA まで増えている。40〜50 µs の 10 µs で 111 mA 増え (傾き 11 mA/µs、初めの 5 倍)、
@@ -200,6 +212,8 @@ L だけでなく流す電流の山が飽和の電流より小さいことを確
 コアの飽和は鎖交磁束の式 (N × A × B<sub>s</sub> × tanh(I/I<sub>0</sub>)) で表し、断面積・磁路長は FT37 の寸法、初透磁率 850・B<sub>s</sub> 0.29 T は 43 材の目安から置いた。
 2N7000 は 2-17 と同じ代用のモデル、電源の V+ の内部の抵抗 1 Ω も仮定。どれも実測ではない。実物のコアの曲がり目は、このモデルと 2 倍ほど違ってもおかしくない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 小さい電流の L | 約 2.2 mH (A<sub>L</sub> の目安) | 2.41 mH (モデルの値。10 µs で 20.3 mA から 2.4 mH) | 合う (A<sub>L</sub> の許容差 ±25 % の中) |
@@ -207,6 +221,8 @@ L だけでなく流す電流の山が飽和の電流より小さいことを確
 | 50 µs の電流 | 約 0.23 A | 0.225 A | 合う |
 | 電流の上限 | 約 0.23 A | 0.229 A | 合う |
 | CB の電圧の下がり (幅 60 µs) | 約 12 mV | 11.7 mV | 合う |
+
+</details>
 
 ## 出典
 

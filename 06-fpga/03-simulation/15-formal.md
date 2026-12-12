@@ -36,6 +36,10 @@ device: SIM
 
 図 1 は、Yosys の `sat -tempinduct` の流れだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/15-formal.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -62,7 +66,7 @@ stop
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/15-formal.svg)
+</details>
 
 ## Verilog
 
@@ -154,6 +158,10 @@ SAT temporal induction proof finished - model found for base case: FAIL!
 ロジックアナライザの画面と同じ形の図 2 に描く。1 時刻を 1 クロック = 1 µs と見なした計算の図で、実機で測った波形ではない。
 `rst_n` は時刻 1〜10 が 1 で、11 は 0 だった。カーソル X1 は時刻 11 (10〜11 µs) の真ん中に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/15-formal.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 間違えた dec_counter の反例。q = 0 から 10 クロックで q = 10 (性質 A が破れる)
@@ -173,7 +181,7 @@ buses:
 cursors: [10.5us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/15-formal.svg)
+</details>
 
 ## 見るべき値
 

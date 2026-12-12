@@ -25,6 +25,10 @@ device: WEB
 
 ## 渡し方の違い
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/08-ring-buffer-typedarray.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -49,7 +53,7 @@ JS -> JS : HEAPU32 の上の\nring を 1 度読む
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/08-ring-buffer-typedarray.svg)
+</details>
 
 形 A は 1 クロックに 2 回、境界をまたぐ。形 D は N クロックで 1 回だけまたぐ。比べた 5 つの形は次のとおり。
 

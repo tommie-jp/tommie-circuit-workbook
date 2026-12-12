@@ -30,6 +30,10 @@ VNA の `.s2p` から「AD3 が読むはずの値」を計算できる。これ�
 
 部品は 3 次バターワースを E12 に丸めた値 (C 637 pF → 680 pF、L 3.18 µH (マイクロヘンリー) → 3.3 µH。−3 dB は設計の 5 MHz より低い 4.77 MHz)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/circuit/07-ad-vs-vna.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 次ローパスを AD3 で測るつなぎ (VNA は J1 に CH0・J2 に CH1)
@@ -69,13 +73,17 @@ notes:
   - text 14,7.2 blue center: 3-4 の Load (100 Ω を 2 本並列)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/circuit/07-ad-vs-vna.svg)
+</details>
 
 - AD3 は BNC アダプタの W1・CH1・CH2 から SMA の T 形アダプタ (オス 1・メス 2) を通してつなぐ。J1 の T に W1 と CH1、
   J2 の T に CH2 と 3-4 の Load (RL1 ∥ RL2 = 50 Ω) を挿す。RL1・RL2 は基板の外 (Load の中) にある
 - VNA で測るときは T を外し、J1 に CH0、J2 に CH1 を直に挿す (VNA の CH1 が 50 Ω の終端を兼ねる)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/perfboard/07-ad-vs-vna.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -104,7 +112,7 @@ wires:
   - y7 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/perfboard/07-ad-vs-vna.svg)
+</details>
 
 - 3-1 の直列治具と同じ基板の作り。信号は 10 行、GND は 7 行の線で、両端を縁の穴で 9 行の SMA の凹の腕へ上げる。
   C1・C2 は 10 行と 7 行にまたがって立て、GND の線は C1・C2 のピンの穴で区切る (つなぐのは線の端の穴だけなので)
@@ -125,6 +133,10 @@ wires:
 
 VNA で見えるはずの画面。マーカーは突き合わせの表の周波数。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/07-ad-vs-vna.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -144,7 +156,7 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/07-ad-vs-vna.svg)
+</details>
 
 ## 突き合わせるスクリプト
 
@@ -226,6 +238,10 @@ if __name__ == "__main__":
 | 7 MHz | −10.51 dB | −12.92 dB | −13.15 dB | −0.23 dB |
 | 10 MHz | −19.51 dB | −18.97 dB | −19.24 dB | −0.27 dB |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/graph/07-ad-vs-vna.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 同じローパスでも VNA の S21 と AD3 の読みは 4 dB 違う (5 MHz)
@@ -258,7 +274,7 @@ notes:
   - mark 5M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/graph/07-ad-vs-vna.svg)
+</details>
 
 - **2 本の線の差 (5 MHz で約 4 dB) は計器の誤差ではなく、測る量の違い**。S21/(1+S11) で直すと、差は CH2 の入力容量の分 (0.3 dB 以下) まで縮む
 - 直した後の差が 1 dB を超えるなら、AD3 の補正 (スルー) を取り忘れたか、Load を付け忘れたか、VNA の校正の面が J1・J2 からずれている
@@ -269,6 +285,8 @@ notes:
 `sim/07-ad-vs-vna.cir` で、同じローパスを 3 つの条件で解いた: 50 Ω の信号源と終端 (VNA の S21)、入口を電圧源で決めて出口を 50 Ω (AD3 の H)、
 それに CH2 の 1 MΩ ∥ 24 pF を足したもの。理想のモデルで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文 (S21 / H / 24 pF 込み) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 MHz | −0.00 / −0.01 / +0.01 dB | −0.00 / −0.01 / +0.01 dB | 合う |
@@ -276,6 +294,8 @@ notes:
 | 5 MHz | −3.67 / −7.62 / −7.76 dB | −3.67 / −7.62 / −7.76 dB | 合う |
 | 7 MHz | −10.51 / −12.92 / −13.15 dB | −10.51 / −12.92 / −13.15 dB | 合う |
 | 10 MHz | −19.51 / −18.97 / −19.24 dB | −19.51 / −18.97 / −19.24 dB | 合う |
+
+</details>
 
 H の列は Python で S21/(1+S11) から出した値 (−0.01・−2.01・−7.62・−12.92・−18.97 dB) とも同じ。設計の値は C = 1 / (2π (π はパイ) × 5 MHz × 50 Ω) = 637 pF、
 L = 2 × 50 Ω / (2π × 5 MHz) = 3.18 µH (π (パイ) は円周率。算術)。

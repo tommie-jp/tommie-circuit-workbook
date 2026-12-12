@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/08-ac-bridge-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 容量ブリッジ (ド・ソーティ) で Cx を測る
@@ -53,12 +57,16 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/08-ac-bridge-1.svg)
+</details>
 
 - 左の辺は R1 (半固定抵抗 1 kΩ (キロオーム)) と C_S (標準、100 nF)、右の辺は R2 (1 kΩ) と C_X (測る物、表示 47 nF)
 - CH1 は P と Q の間の電圧 (検出器)。AD の CH1 を差動 (1+ が P、1− が Q) で使う。CH2 は電源 A
 - R1 を回して CH1 の振幅を最小にする。そのときの R1 をテスターで測り (回路から外して)、
   C_X = C_S × R1 ÷ R2 で出す。C_X = 47 nF なら R1 = 470 Ω で平衡する
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/08-ac-bridge-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -86,7 +94,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/08-ac-bridge-2.svg)
+</details>
 
 - 左の辺は L_X (測る物、10 mH、巻線抵抗 r_X) と R3 (半固定 2 kΩ)、右の辺は R2 (1 kΩ) と、
   R4 (半固定 100 kΩ) と C4 (標準、10 nF) の並列
@@ -94,6 +102,10 @@ style:
   1 つだけでは 0 まで下がらない (大きさか位相のどちらかが残る)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/08-ac-bridge-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -125,13 +137,17 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/08-ac-bridge-1.svg)
+</details>
 
 - 5 列が A (W1)。黄色の線で 14 列へ運んで R2 (14〜19 列) と CH2 (2+、14 列)。19 列が Q で CH1 の 1−、
   C_X (19〜22 列) の先を GND のレールへ
 - 5 列から溝を渡って下の段の R1 (半固定、1 番を 5 列、ワイパ w を 6 列)。6 列が P。
   青い線で 9 列へ出して C_S (9〜12 列)。9 列は短い青い線で溝を渡して上の段へ上げ、
   CH1 の 1+ を上の段の 9 列に挿す。R1 の 3 番のピン (7 列) は使わない
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/08-ac-bridge-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -166,7 +182,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/08-ac-bridge-2.svg)
+</details>
 
 - 5 列が A。L_X (5〜10 列) の先の 10 列が P で CH1 の 1+、溝を渡って R3 (1 番を 10 列、w を 11 列)。
   w から黒い線で 14 列へ出して GND のレールへ
@@ -195,6 +211,10 @@ AD 版は CH1 を P と Q の差動で当てる。P も Q も GND ではない�
 そこで**差を見るより 2 本の波が重なるのを見る**: CH1 と CH2 を同じ V/div・同じ位置にし、振幅と位相が
 そろう所を探す。最後は Math を 10 mV/div にして最小を探す (8 bit の目安で ±1 % 程度まで詰められる)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/08-ac-bridge-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図5 汎用オシロでの測り方 (容量ブリッジ)
@@ -220,7 +240,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/08-ac-bridge-3.svg)
+</details>
 
 - FG は Sine、1 kHz、**2 Vpp** (AD の Amplitude 1 V は山の高さ)、出力は High-Z
   ([0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))
@@ -242,6 +262,10 @@ style:
 | 510 Ω | 23.0 mV |
 | 560 Ω | 51.2 mV |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/08-ac-bridge.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図6 容量ブリッジの検出器の振幅 (計算) — R1 = 470 Ω で 0 になる
@@ -253,7 +277,7 @@ notes:
   - mark 470
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/08-ac-bridge.svg)
+</details>
 
 式の 0.2953 は ωC_X (ω はオメガ) R2、0.00062832 は ωC_S (1 Ω あたり)。
 
@@ -279,12 +303,16 @@ notes:
 
 `sim/08-ac-bridge.cir` で 1 kHz、振幅 1 V の容量ブリッジ (R1 を 5 段) とマクスウェルブリッジ (平衡の値) の AC 解析を行った。1 kHz は本文の ωC_S = 0.62832 mS から逆算した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R1 = 390 / 430 / 470 / 510 / 560 Ω | 46.8 / 23.3 / 0 / 23.0 / 51.2 mV | 46.8 / 23.3 / 0 / 23.0 / 51.2 mV | 合う |
 | マクスウェル 平衡時の検出器 | 0 | 0.000 V | 合う |
 | P・Q の電圧 | 0.974 V | 0.974 V | 合う |
 | R3 / R4 (算術) | 1.00 kΩ / 40 kΩ | 10 mH ÷ 10 µs (マイクロ秒) = 1 kΩ、1 kΩ × 1 kΩ ÷ 25 Ω = 40 kΩ | 合う |
+
+</details>
 
 ## 出典
 

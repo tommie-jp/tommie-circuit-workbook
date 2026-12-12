@@ -19,6 +19,10 @@ reviewed: 2026-12-06
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/05-reflex-radio.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 検波した音声をベースへ戻す1石レフレックス
@@ -68,7 +72,7 @@ wires:
   - 22,5 -- 20,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/05-reflex-radio.svg)
+</details>
 
 - **前段は 9-3 と同じ**: L1・VC1 のタンクで選局し、小さな結合コンデンサ C1 (22 pF) で Q1 のベースへ渡す。
   ベースの入力抵抗は約 1.2 kΩ (キロオーム) と低く (r<sub>π</sub> (π はパイ) ≈ 2.9 kΩ と、Rb が利得ぶん小さく見える 180 kΩ / 86 ≈ 2.1 kΩ の並列)、
@@ -98,6 +102,10 @@ wires:
 - Rf (470 kΩ) は帰還の量を絞る。小さすぎると高周波も回り込んで発振しやすく、大きすぎると音声が戻らず効果が薄れる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/05-reflex-radio.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -166,7 +174,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/05-reflex-radio.svg)
+</details>
 
 - AD3 は下に置き、V+ (Supplies の 5 V) を下の赤レール (10 列)、
   GND を下の青レール (12 列) へ入れる。29 列で上下の + レールを、30 列で上下の − レールを渡している
@@ -196,6 +204,10 @@ wires:
 | Scope CH2 (2+ = コレクタ) | Coupling DC、500 mV/div、Offset −3.2 V (直流の 2.2 V を画面の中央より 2 目盛下へ) |
 | Scope 時間軸・トリガ | 200 µs/div、CH1 の立ち上がり |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/05-reflex-radio.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 AM 信号の試験 — イヤホン (CH1) に 1 kHz、コレクタ (CH2) には搬送波と音声が重なる
@@ -207,7 +219,7 @@ measure: [vpp, avg, freq]
 cursors: [250us, 750us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/05-reflex-radio.svg)
+</details>
 
 - 図3 は下の「LTspice での確かめ」の結果をもとにした見込みの画面で、実測ではない
 - CH1 (イヤホン) は 1 kHz、約 0.09 Vpp (LTspice で 89 mVpp)。C5 で直流を切った後なので 0 V を中心に振れる。
@@ -261,6 +273,8 @@ L1 と VC1 だけを回路から外して LiteVNA64 で見る手順と画面は�
 L1 の損失は並列の 158 kΩ (無負荷の Q = 100)、Q1 は 2SC1815 の代用モデル (`sim/agc.cir` と同じ。BF だけ 200)、
 1N60 は IS = 0.2 µA・RS = 25 Ω。どれも目安から作った仮定で、実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | コレクタの直流 | 約 2.3 V | 2.20〜2.26 V (信号の有無で動く) | 合う (1 割以内) |
@@ -271,6 +285,8 @@ L1 の損失は並列の 158 kΩ (無負荷の Q = 100)、Q1 は 2SC1815 の代�
 | Cf を外したときのイヤホンの 1 kHz | 音が小さくなる (約 31 dB) | 帰還あり 89 mVpp、Cf を外すと 2.5 mVpp | 合う |
 | Rf を 100 kΩ に下げる | 音が大きくなる。局によっては発振音 | 0.25 Vpp (約 2.8 倍)。この信号では持続する発振は出なかった | 大きくなる向きは合う。発振は信号と配線次第で、ここでは確かめられない |
 | 高周波の利得 (無変調、ベースの振幅を変えて) | 約 85 倍 (D1 と Rb の負荷を除いた計算値) | ベース 0.5 mV で 45 倍、1.3 mV で 57 倍、3.9 mV で 75 倍、7.1 mV で 81 倍 | 85 倍は上限。D1 と C3 が負荷に並ぶ実効は、弱い信号ほど小さい |
+
+</details>
 
 図3 の振幅は L1 の損失の仮定で動く (L1 の Q が 50 なら、イヤホンの 1 kHz は約 67 mVpp)。
 分圧の 0.86 倍、L2 の 6.3 kΩ、カットオフ 約 7.7 kHz は式の計算。放送の聞こえ方は対象外。

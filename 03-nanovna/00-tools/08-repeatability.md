@@ -39,6 +39,10 @@ A のばらつきは他の 3 つの底になる。B・C・D は A より大き�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/08-repeatability.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 10 dB アッテネータの中身 (T 型の等価回路) と先の Short
@@ -68,7 +72,7 @@ notes:
   - text 10.6,2 blue left: CH1 へ (S21) か Short (S11)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/08-repeatability.svg)
+</details>
 
 図の値は理屈どおりの 25.97 Ω・35.14 Ω を丸めて書いた (市販品の中身の等価回路で、組む物ではない)。
 
@@ -88,6 +92,10 @@ notes:
 | 表示 | S21 の Log Mag、S11 の Log Mag と Smith |
 
 **見えるはずの画面** (理想のモデル)。10 回の読みは、この線の上下に散る。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/08-repeatability-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -109,7 +117,11 @@ notes:
   - text 400M -70dB: S11 は −89 dB で枠の下の縁 (理屈どおりの値なので)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/08-repeatability-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/08-repeatability-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -130,7 +142,7 @@ markers:
   - 900M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/08-repeatability-2.svg)
+</details>
 
 - 図3 の Smith の点は中心のすぐ左 (40.9 Ω) に 1 点。実機では、アッテネータの中の線の長さぶん
   点が周波数とともに小さな円を描き、10 回の読みはその円の上でにじむ
@@ -188,11 +200,15 @@ dB の読みは 20 log<sub>10</sub>(1 ± ε / |Γ|) の範囲で揺れる。ε �
 
 `sim/08-repeatability.cir` で、図2・図3 の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。図3 は最後を短絡)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 100 / 300 / 900 MHz | S21 | −10.00 dB | −9.999 dB (3 点とも) | 合う |
 | 同 | 同 | S11 | −89.15 dB | −89.15 dB | 合う |
 | 図3 (先を短絡) | 同 | S11 / Z | −19.99 dB / 40.9 Ω | −19.99 dB / 40.90 Ω | 合う |
+
+</details>
 
 ばらつきの表 20 log<sub>10</sub>(1 ± ε/|Γ|) は算術 (LTspice の対象外)。
 

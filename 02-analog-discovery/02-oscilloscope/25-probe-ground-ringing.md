@@ -22,6 +22,10 @@ AD3 ではこの鳴りそのものはほとんど見えず、帯域で丸めら�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/25-probe-ground-ringing.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GND リードとプローブの容量を 22 µH と 220 pF に置き換えたモデル
@@ -45,7 +49,7 @@ notes:
   - text 14,5.8 center: プローブの容量の代わり
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/25-probe-ground-ringing.svg)
+</details>
 
 - W1 (50 kHz、0〜2 V の方形波。図の 1 V は振幅で、オフセットも 1 V) がエッジの速い信号源。測りたい「本当の信号」は W1 の出力で、CH1 で直接見る
 - L1 (22 µH) が GND リードの代わり、C1 (220 pF) がプローブの先の容量の代わり。CH2 は C1 の両端、つまり「プローブが見せる電圧」を読む。
@@ -53,6 +57,10 @@ notes:
 - RD は減衰の抵抗。まず RD の代わりに線をつなぎ (0 Ω)、次に 620 Ω を挿す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/25-probe-ground-ringing.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -78,7 +86,7 @@ wires:
   - AD.2- -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/25-probe-ground-ringing.svg)
+</details>
 
 W1 は 5 列 (a5)。5 列から白い線で 3 列へ渡し、3 列の a3 に CH1 (1+) を挿す (W1 と同じ点を見る)。
 RD は d5〜d10、L1 は c10〜c15、C1 は e15〜e18 で、18 列を − レールへ。CH2 (2+) は 15 列 (a15)。
@@ -94,6 +102,10 @@ GND・1−・2− は上の − レール。RD を外して d5〜d10 を線で�
 
 RD = 0 Ω と 620 Ω で見えるはずの画面が図3・図4。2 次の低域 (共振 2.17 MHz、Q = 33 と 0.48) で描いた。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/25-probe-ground-ringing-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 RD = 0 Ω (線) — 2 V の段が 3.9 V まで跳ね、2.17 MHz で鳴り続ける
@@ -105,7 +117,11 @@ cursors: [0.23us, 0.69us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/25-probe-ground-ringing-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/25-probe-ground-ringing-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -117,7 +133,7 @@ ch2: {wave: ch1 | lc 2.17MHz 0.48, range: 1V/div, position: -3div}
 measure: [vmax, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/25-probe-ground-ringing-2.svg)
+</details>
 
 図3 は段の前にも小さな揺れが残っている。1 つ前の立ち下がりで始まった振動が 10 µs では消え切らないためで、
 減衰の時定数 2L/R (R は直列の抵抗の合計 9 Ω) が 4.9 µs ある。
@@ -158,6 +174,8 @@ L1 の 2.2 MHz での損失 (Q を 40 と仮定して 2π × 2.17 MHz × 22 µH 
 `sim/25-ground-lead-ringing.cir` で図1 を解いた (W1 の出力抵抗 1.5 Ω、L1 の損失 7.5 Ω、CH2 の入力 1 MΩ ∥ 24 pF。L1 の Q は仮定)。
 RD を 0・150・620 Ω に振り、0→2 V の 1 回めの段で山と周期を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RD = 0 Ω の山 | 約 3.9 V | 3.89 V | 合う |
@@ -165,6 +183,8 @@ RD を 0・150・620 Ω に振り、0→2 V の 1 回めの段で山と周期を
 | RD = 150 Ω の山 / 周期 | 約 2.84 V / 0.48 µs | 2.84 V / 0.477 µs | 合う |
 | RD = 620 Ω の山 | 2.00 V (行き過ぎなし) | 2.00 V | 合う |
 | RD = 0 Ω の 10 µs 後の残り | ±0.25 V ほど | 2.25 V (2 V から +0.25 V) | 合う |
+
+</details>
 
 図3 の読み値の山 (3.98 V) が 3.89 V より高いのは、図が繰り返しの定常で描かれ、前の立ち下がりの振動の残りが重なるため。
 実物のプローブの共振 (119 MHz・459 MHz) は f<sub>0</sub> = 1/(2π√(LC)) の算術。

@@ -26,6 +26,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/16-digital-meter-accuracy.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 同じ電圧をテスターと AD3 の CH1 で読む
@@ -42,7 +46,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/16-digital-meter-accuracy.svg)
+</details>
 
 - V1 は AD の Supplies の V+。1.5 V と 0.5 V の 2 段にする (0.5 V は V+ の下限)。Supplies の電圧の確かさは問わない
   (同じ電圧を 2 台で読み比べる)
@@ -107,6 +111,10 @@ V+ = 0.500 V のとき:
 | テスター 20 V | 0.50 | ±22.5 mV | ±4.5 % |
 | AD3 CH1 | 0.5000 | ±12.5 mV | ±2.5 % |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/16-digital-meter-accuracy.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 相対誤差の幅は読みが小さいほど大きい — 読みがレンジの上のほうに来るレンジを選ぶ
@@ -121,7 +129,7 @@ notes:
   - mark 1.5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/16-digital-meter-accuracy.svg)
+</details>
 
 分かること:
 
@@ -140,6 +148,8 @@ notes:
 
 SPICE の対象外 (計器の仕様の算術の題)。表とグラフの数を算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | テスター 2 V、1.500 V | ±9.5 mV、±0.63 % | 0.005 × 1.5 + 2 × 0.001 = 9.5 mV、9.5 ÷ 1500 = 0.633 % | 合う |
@@ -147,6 +157,8 @@ SPICE の対象外 (計器の仕様の算術の題)。表とグラフの数を�
 | テスター 200 V、1.5 V | ±0.21 V、±14 % | 0.0075 + 2 × 0.1 = 0.2075 V、13.8 % | 合う |
 | AD3、1.5 V / 0.5 V | ±17.5 / 12.5 mV | 7.5 + 10 = 17.5、2.5 + 10 = 12.5 mV | 合う |
 | テスター 2 V / 20 V、0.500 V | ±4.5 / 22.5 mV | 2.5 + 2 = 4.5、2.5 + 20 = 22.5 mV | 合う |
+
+</details>
 
 ## 出典
 

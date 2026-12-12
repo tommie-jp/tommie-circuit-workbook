@@ -23,6 +23,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/04-magnetic-field-of-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 導線に流す電流を作る回路
@@ -39,7 +43,7 @@ wires:
   - 1,1 -- 1,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/04-magnetic-field-of-current.svg)
+</details>
 
 - B1 は単 3 電池 2 本 (3 V)。S1 は押している間だけ通電する押しボタン
   (電池を長持ちさせ、R1 の発熱も短時間にとどめる)
@@ -95,11 +99,15 @@ wires:
 
 SPICE の対象外 (磁界の幾何の題)。B = µ0 I / 2πr と tan θ = B / B_地磁気 を算術で確かめた (I = 3 V / 11 Ω = 0.273 A)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 3 mm | 0.18 G、tan θ 0.73、36° | 0.182 G、0.73、36.0° | 合う |
 | 5 mm | 0.11 G、0.44、24° | 0.109 G、0.44、23.6° | 合う |
 | 10 mm | 0.055 G、0.22、12° | 0.0545 G、0.22、12.3° | 合う |
+
+</details>
 
 ## 出典
 

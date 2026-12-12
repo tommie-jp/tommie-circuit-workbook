@@ -17,6 +17,10 @@ LM358 増幅回路に当て、**出力振幅を上げていくと THD がどう�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/05-thd-vs-output.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM358 非反転増幅 (9-2・9-3 と同じ、利得 11 倍)
@@ -57,11 +61,15 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/05-thd-vs-output.svg)
+</details>
 
 9-2・9-3 と全く同じ回路。振幅だけを変えて測る。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/05-thd-vs-output.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -103,7 +111,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/05-thd-vs-output.svg)
+</details>
 
 9-2・9-3 と同じ配置。振幅だけを Wavegen 側で変えていく。
 
@@ -118,6 +126,10 @@ wires:
 Spectrum の画面の前に、Scope で出力の形を見ておくとよい。入力 50 mV と 95 mV の
 ときの出力を、上側だけ 3.5 V で硬く切るモデルで重ねた (同じ 500 mV/div)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/05-thd-vs-output.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 95 mV (CH2) では上の頭が 3.5 V で切れ、50 mV (CH1) は切れない (モデル)
@@ -128,7 +140,7 @@ ch2: {wave: sine 1kHz 1.045V offset 2.5V | clip 0V 3.5V, range: 500mV/div, posit
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/05-thd-vs-output.svg)
+</details>
 
 ## 見るべき値
 
@@ -163,6 +175,10 @@ measure: [vmax, vmin]
 次の形になる (90 mV 以下の 0.1 % は仮定を置いた値)。実際の出力段は切れ目が丸いので、立ち上がりはこれより手前から
 なだらかに始まる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/05-thd-vs-output.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 THD は 90.9 mV までほぼ平らで、そこから急に立ち上がる (LTspice のモデル)
@@ -192,7 +208,7 @@ notes:
   - mark 95
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/05-thd-vs-output.svg)
+</details>
 
 分かること:
 
@@ -205,6 +221,8 @@ notes:
 オペアンプは 1 極の簡易モデル (出力は上側 V+ − 1.5 V = 3.5 V で硬く頭打ち。LM358 の代表値を置いた**仮定**で、実測ではない)。
 切れる前の歪みは入っていない (80 mV 以下は 0.01 % 未満。本文の仮定 0.1 % は実物の目安)。
 
+<details><summary>結果の表</summary>
+
 | 入力振幅 | 本文の図4 (計算) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 80 mV 以下 | 0.1 % (仮定) | 0.01 % 未満 | モデルに非線形性が無い (実物は仮定 0.1 % 程度) |
@@ -214,6 +232,8 @@ notes:
 | 120 mV | 8.7 % | 10.4 % | 高い |
 | 140 mV | 13.2 % | 16.4 % | 高い |
 | 200 mV | 21.4 % | 29.2 % | 高い |
+
+</details>
 
 90.9 mV を越えて急に増えるのは同じ。100 mV を越えた所で LTspice が高いのは、切れて下がった平均を Cg 経由の直流の帰還が 2.5 V に戻し、
 波形の中心が上へずれて切れる量が増えるため (本文の計算は中心 2.5 V 固定)。図4 の 110 mV 以上の点は LTspice の値に直してある。

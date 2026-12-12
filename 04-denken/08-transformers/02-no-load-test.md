@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/02-no-load-test-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 無負荷試験の回路 (2 次は開放)
@@ -54,7 +58,7 @@ wires:
   - T1.B2 -| open2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/02-no-load-test-1.svg)
+</details>
 
 - 2 次 (T1.B1 / T1.B2) は**わざと開放のまま**にする。8-1・8-3 と同じ 1 次側の
   配線に、2 次だけ何もつながない形。ERC が T1.B1 / T1.B2 の未接続を言うが、
@@ -64,6 +68,10 @@ wires:
 - M1 (CH1) は 1 次巻線の両端 (V1)、M2 (CH2) は Rs1 の両端 (I0)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/02-no-load-test.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - a18 -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/02-no-load-test.svg)
+</details>
 
 - T1 の 2 次リード (下ブロックの 15 列・18 列) には**何も挿さない**。8-1 の図から
   RL を抜いただけの形
@@ -105,6 +113,10 @@ wires:
 
 CH2 は CH1 の約 1/40 しかないので、CH2 だけ 20 mV/div に上げてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/02-no-load-test.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 励磁電流の分 (CH2、20 mV/div) は V1 (CH1、1 V/div) より 84° 遅れる
@@ -115,7 +127,7 @@ ch2: {wave: sine 1kHz 46.9mV phase -84deg, range: 20mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/02-no-load-test.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -125,6 +137,10 @@ measure: [vmax, freq, phase]
 AD の CH2 は Rs1 の両端を差動で挟んでいる。Rs1 の電圧 (47 mV) は振れ (2 V) の 2 % ほどしかないので、
 2 本の先端で引く方法は使えない。8-1 と同じく **Rs1 を 1 次巻線の GND 側へ移し**、CH2 の 1 本で
 直に読む (図4)。2 次は開放のままで、どこにもクリップを当てない (1 次の GND だけが大地につながる)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/02-no-load-test-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -150,7 +166,7 @@ wires:
   - T1.B2 -| open2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/02-no-load-test-2.svg)
+</details>
 
 - ブレッドボードは 8-1 と同じ組み替え: Rs1 (e3–e7) を抜いて 3 列と 7 列を線でつなぎ、
   18 列から − レールへの黒い線を Rs1 (4.7 kΩ) に替える
@@ -185,11 +201,15 @@ mW 〜 W のオーダーになる。ここでは AD の電流制限に収める�
 
 `sim/02-no-load-test.cir` で 1 kHz の AC 解析。理想変成器 (n = √(10 kΩ / 8 Ω) = 35.36) に、1 次の R1 = 300 Ω・漏れ X = 300 Ω、2 次 R2 = 0.5 Ω (Req = 925 Ω)、励磁 (I0 = 10 µA、84° 遅れ。R_c = 1.92 MΩ、L_m = 32 H を 1 次端子に並列) を付けた等価回路。値は本文の仮定で、実物のトランスの測定値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH2 (Rs1) / I0 | 46.9 mV / 10.0 µA | 46.9 mV / 9.97 µA | 合う |
 | φ0 | 約 84° | 84.0° 遅れ | 合う |
 | P0 (算術 0.5 V I cos φ0) | 約 1.0 µW | 1.05 µW | 合う |
+
+</details>
 
 ## 出典
 

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 6570a728cbd19011c982d7425519163e3ac04e04
+ja: 699f1ea91700b87eee52240f4b845197f7df25b4
 ---
 
 # 9-3 One-Transistor Radio — RF Amplification and Diode Detection
@@ -17,6 +17,10 @@ before detection**. The diode D1 does the detection, and a DC bias current is pa
 With these two changes, even weak waves give a louder sound. In exchange for needing a battery, you can hear stations even with a short antenna.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/03-one-transistor-radio.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -53,7 +57,7 @@ wires:
   - 17,3 -- 19,3
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/03-one-transistor-radio.svg)
+</details>
 
 - **Tank → C1 → base**: The waves selected by the parallel tank of L1 and VC1 are passed to the base of Q1
   through the small coupling capacitor C1 (22 pF).
@@ -84,6 +88,10 @@ wires:
   1.7 mA / 26 mV × 1.5 kΩ ≈ 98 times (20 log 98 ≈ 40 dB)
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/03-one-transistor-radio.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -146,7 +154,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/03-one-transistor-radio.svg)
+</details>
 
 - Put V+ of the AD3 (5 V of Supplies) in the bottom red rail (column 14) and GND in the bottom blue rail (column 18).
   At column 30 the top and bottom + rails are joined, and so are the − rails.
@@ -179,6 +187,10 @@ is within the book's guide for the AD3 Supplies on USB power (1 W for both rails
 | Scope CH2 (2+ = collector) | Coupling DC, 500 mV/div, Offset −3.5 V (puts the 2.5 V level 2 divisions below the center of the screen) |
 | Scope time base and trigger | 200 µs/div, rising edge of CH1 |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/03-one-transistor-radio.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 AM test, collector CH2 amplified, detector CH1
@@ -190,7 +202,7 @@ measure: [vpp, avg, freq]
 cursors: [250us, 750us]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/03-one-transistor-radio.svg)
+</details>
 
 - Fig. 3 is a screen based on the calculation in "Verification with LTspice" below. It is not a measurement.
 - CH2 (collector) shows a DC level of about 2.46 V with the 1 MHz carrier on top. The amplitude swells and shrinks at 1 kHz, with a maximum of about 0.83 V<sub>p</sub>.
@@ -244,6 +256,8 @@ as a transient analysis, and the last 4 ms were read. The tuning width comes fro
 The loss of L1 is 158 kΩ in parallel (unloaded Q = 100), Q1 is a substitute model for the 2SC1815 (the same as in `sim/agc.cir`, with only BF set to 200), and
 the 1N60 has IS = 0.2 µA and RS = 25 Ω. All of these are assumptions made from typical values, not measured values.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice (BF = 200) | Verdict |
 | --- | --- | --- | --- |
 | Collector DC and current | About 2.5 V, about 1.7 mA | 2.46 V, 1.69 mA | Agrees |
@@ -254,6 +268,8 @@ the 1N60 has IS = 0.2 µA and RS = 25 Ω. All of these are assumptions made from
 | Tuning width in the test (RS 100 kΩ) | 985–1019 kHz (Q ≈ 29) | peak 1.002 MHz, 984.9–1019.3 kHz | Agrees |
 | In reception (RS removed, current drive) | width about 18 kHz (Q ≈ 55). Q ≈ 36 with an L1 Q of 50 | 992.8–1011 kHz. 987.8–1016 kHz with Q 50 | Agrees |
 | With C1 changed to 0.01 µF (VC1 100 pF) | Q is about 1 | the peak drops to about 600 kHz and the lower −3 dB point is below 0.5 MHz | Agrees (cannot select a station) |
+
+</details>
 
 The amplitudes in Fig. 3 and the tuning width move with the assumed transistor capacitance and L1 loss, so read them as rough guides
 (with an L1 Q of 50, the collector amplitude in Fig. 3 is about 0.63 V<sub>p</sub>). Reception of real broadcasts is outside the scope.

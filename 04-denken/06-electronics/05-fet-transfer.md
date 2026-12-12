@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/05-fet-transfer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2N7000 の伝達特性を測る
@@ -50,7 +54,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/05-fet-transfer.svg)
+</details>
 
 - ゲートは AD の Wavegen (W1) の三角波。Offset 2 V、Amplitude 2 V なので、0 V から 4 V まで
   10 Hz でゆっくり動く。R_G (1 kΩ (キロオーム)) は発振止めで、ゲートに電流は流れないので電圧は落ちない
@@ -58,6 +62,10 @@ style:
 - ソースは GND なので、ゲートの電圧 (CH1) がそのまま V_GS になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/05-fet-transfer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -85,7 +93,7 @@ wires:
   - AD.2- -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/05-fet-transfer.svg)
+</details>
 
 - Q1 (2N7000) は平らな面を手前にして、左から S (15 列)・G (16 列)・D (17 列)。
   ソース (15 列) は黒い線で GND のレールへ
@@ -109,6 +117,10 @@ wires:
 時間軸の画面は図3 のようになる (上りの 1 本を 5 ms/div で拡大)。ゲート (CH1) の三角波が 2.2 V・2.4 V を通る瞬間にカーソルを当てると、
 ドレイン (CH2) は 4.50 V・0.50 V と読める (表の値。V_th = 2.1 V、K = 50 mA/V² の仮定)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/05-fet-transfer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ゲート 2.2 → 2.4 V でドレインは 4.50 → 0.50 V
@@ -120,7 +132,7 @@ cursors: [2.5ms, 5ms]
 measure: [freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/05-fet-transfer.svg)
+</details>
 
 表の 3 点は、XY の画面でカーソルを当てて読むか、時間軸の画面で CH1 が 2.2 V・2.3 V・2.4 V を
 通る瞬間の Math を読む。三角波の上りと下りで同じ曲線をなぞれば、発熱などの影響は無い。
@@ -156,6 +168,10 @@ measure: [freq]
 | 2.3 V | 3.00 V | 2.0 mA | 20 mS |
 | 2.4 V | 0.50 V | 4.5 mA | 30 mS |
 | 3.0 V | 0.06 V | 4.94 mA (R_D で頭打ち) | — |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/05-fet-transfer.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -231,7 +247,7 @@ notes:
   - band 2.41 3.0: R_D で頭打ち
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/05-fet-transfer.svg)
+</details>
 
 曲線は飽和領域では K (V_GS − V_th)²、2.41 V より右では V_DS が V_GS − V_th を下回る
 (非飽和領域) ので、R_D と V_CC で決まる 5 mA 近くで止まる。
@@ -249,6 +265,8 @@ notes:
 
 `sim/05-fet-transfer.cir` で MOSFET の LEVEL=1 モデル (V_TO = 2.1 V、KP = 0.1 A/V² = 2K。λ (ラムダ) = 0。仮定で実測ではない) を V_CC = 5 V、R_D = 1 kΩ で走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V_GS = 2.0 V | 5.00 V、0 | 5.00 V、0.00 mA | 合う |
@@ -256,6 +274,8 @@ notes:
 | 2.3 V | 3.00 V、2.0 mA | 3.00 V、2.00 mA | 合う |
 | 2.4 V | 0.50 V、4.5 mA | 0.50 V、4.50 mA | 合う |
 | 3.0 V | 0.06 V、4.94 mA | 0.057 V、4.94 mA | 合う |
+
+</details>
 
 ## 出典
 

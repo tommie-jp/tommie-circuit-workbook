@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/10-ground-loop.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 負荷と静かな回路の GND をジャンパ 3 本 (LA・LB・LC) で S へ戻す (等価回路)
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/10-ground-loop.svg)
+</details>
 
 - 下の横線 (GND の記号) が基準の点 S。AD の GND・1−・2− をここに挿す
 - R<sub>L</sub> の下の節点が負荷の GND の点、R<sub>Q</sub> の下の節点が静かな回路の GND の点
@@ -61,6 +65,10 @@ style:
 - 直列 (A) は L<sub>A</sub> を抜き、1 点接地 (B) は L<sub>C</sub> を抜き、ループ (C) は 3 本とも挿す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/10-ground-loop.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - d20 -- d28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/10-ground-loop.svg)
+</details>
 
 - 28 列が基準の点 S、18 列が静かな回路の GND の点、8 列が負荷の GND の点
 - 黒いジャンパ 2 本が S へ戻す線 (18→28 列が L<sub>B</sub>、8→28 列が L<sub>A</sub>)。
@@ -114,6 +122,10 @@ wires:
 
 図3 は直列 (A) の 10 MHz。CH2 は CH1 の 1/115 ほどしか振れないので、V/div を別にした。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/10-ground-loop.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 直列 (A) の 10 MHz — 静かな回路の GND に 8.7 mV、CH1 より 90° 進む
@@ -124,7 +136,7 @@ ch2: {wave: sine 10MHz 8.68mV phase 88deg, range: 5mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/10-ground-loop.svg)
+</details>
 
 ## 部品
 
@@ -153,6 +165,10 @@ measure: [vpp, freq, phase]
 - **GND どうしを「念のため」につなぐと、1 点接地の効果がほとんど消える。** 1 点接地は「戻りの電流の道を分ける」ことで効くので、
   道を 1 本でもつなぎ直すと電流は両方へ流れる
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/10-ground-loop.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 静かな回路の GND の揺れ — 直列 (A) は周波数に比例して増え、ループ (C) は A の 54 %
@@ -166,7 +182,7 @@ notes:
   - mark 5M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/10-ground-loop.svg)
+</details>
 
 1 点接地 (B) は ≒ 0 なので対数の図には描けない (図4 の下の外)。
 
@@ -179,12 +195,16 @@ GND に乗る入口になるので、**GND の線は輪を作らず、木の枝�
 `sim/10-ground-loop.cir` で、W1 → R<sub>L</sub> 100 Ω → 負荷の GND の点から、ジャンパの L (本文の仮定の値、各 10 mΩ を直列) で
 S へ戻す 3 通りを交流解析した。静かな回路は R<sub>Q</sub> 1 kΩ と Scope の入力 1 MΩ。
 
+<details><summary>結果の表</summary>
+
 | 配線 | 本文の数字 (1 MHz / 10 MHz) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 直列 (A) | 0.87 mV / 8.7 mV、+90° | 0.873 mV / 8.66 mV、+87.9° | 合う (位相の 2° は直列の 10 mΩ) |
 | 1 点接地 (B) | ≒ 0 | 2 × 10⁻¹³ V / 2 × 10⁻¹¹ V | 合う |
 | ループ (C) | 0.47 mV / 4.7 mV | 0.473 mV / 4.70 mV、+88.7° | 合う |
 | 負荷の電流 (10 MHz) | 10 mA | 9.995 mA | 合う |
+
+</details>
 
 ## 出典
 

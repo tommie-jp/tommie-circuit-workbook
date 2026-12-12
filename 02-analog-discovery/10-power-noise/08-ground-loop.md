@@ -21,6 +21,10 @@ AD3 の **Scope** で、AD3 の GND から測る (CH1) のと、センサーの 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/08-ground-loop.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 負荷の帰りの電流が、センサーの GND の線 (RG1・RG2) を通る
@@ -54,7 +58,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/08-ground-loop.svg)
+</details>
 
 - A は AD3 の GND (計器と電源の基準)、B はセンサーの GND。A と B の間の RG1・RG2 (1 Ω) が GND の線
 - V<sub>P</sub> は AD3 の V+ (5 V)。R1 (220 Ω) が負荷で、Q1 (2N7000) を W1 (0〜5 V の方形波、1 kHz) で開け閉めする。入ると 22 mA が流れ、Q1 の S から B を通って A へ帰る
@@ -63,6 +67,10 @@ style:
 - 比べる組: (1) RG2 を抜く (GND の線が 1 本)、(2) 図1 のまま (2 本のループ)、(3) Q1 の S の線を B から外して A へ直に戻し、RG1 を抜く (一点接地。Q1 の帰りは RG2 を通らない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/08-ground-loop.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - AD1.2- -- -b25 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/08-ground-loop.svg)
+</details>
 
 - 上の青レールが A (AD3 の GND と 1−)、下の青レールが B。B への線は青、A への線は黒にして取り違えないようにする
 - RG1 (23 列) と RG2 (27 列) は溝をまたいで縦に挿し、上の端を上の青レール、下の端を下の青レールへ
@@ -122,6 +130,10 @@ wires:
 | Wavegen | W1: Square、1 kHz、Offset 2.5 V、Amplitude 2.5 V (0〜5 V) |
 | Scope | CH1・CH2 とも 10 mV/div、Offset −100 mV (目安)、200 µs/div (µs はマイクロ秒)。トリガは CH1 の立ち上がり 115 mV |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/08-ground-loop.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 GND の線が 1 本の組 — CH1 は負荷が入るたびに 22 mV 浮き、CH2 は平ら
@@ -132,7 +144,7 @@ ch2: {wave: dc 104mV, range: 10mV/div, position: -10div}
 measure: [vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/08-ground-loop.svg)
+</details>
 
 図3 は (1) の組の画面 (計算)。CH1 は 104 mV と 126 mV の間を跳ぶ方形波になる。足された 22 mV は RG1 × 22 mA で、
 センサーの出力の 2 割に当たる。CH2 はセンサーと同じ GND から測るので、跳びは 0.5 mV しか残らない。
@@ -171,12 +183,16 @@ measure: [vpp, avg]
 
 `sim/08-ground-loop.cir` で図1 を 5 ms 動かし、3〜5 ms を読んだ。パラメータ `k` で 3 つの組に替えた。2N7000 は 02-transistors の題と同じ仮定のモデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 負荷の電流 | 22 mA | 22.3 mA | 合う |
 | CH1 の跳び (1)・(2)・(3) | 22・11・0 mV | 22.1・11.1・0 mV | 合う |
 | CH1 の低い側 | 104 mV | 104.0 mV | 合う |
 | CH2 の跳び (1) | 0.5 mV | 22.1 mV ÷ 48 = 0.46 mV (V(s) と V(b) の差) | 合う |
+
+</details>
 
 ## 出典
 

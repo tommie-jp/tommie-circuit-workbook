@@ -28,6 +28,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/05-rc-filter-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパス
@@ -43,11 +47,15 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/05-rc-filter-1.svg)
+</details>
 
 図1 のように出力を**コンデンサの両端**から取ると、ローパスになる。コンデンサは
 周波数が高いほど電流を通しやすい (低い周波数ではほとんど通さない)。そのため高い周波数は
 コンデンサで GND へ逃げて弱まり、低い周波数はそのまま出てくる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/05-rc-filter-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -64,7 +72,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/05-rc-filter-2.svg)
+</details>
 
 図2 のようにコンデンサと抵抗の**順番を入れ替え**、出力を**抵抗の両端**から取るとハイパスになる。
 低い周波数はコンデンサに阻まれて弱まり、高い周波数はそのまま出てくる。
@@ -76,6 +84,10 @@ style:
   20 × log<sub>10</sub>A [dB] で、1 倍が 0 dB、0.707 倍が −3 dB、0.1 倍が −20 dB、0.01 倍が −40 dB
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/05-rc-filter-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +111,7 @@ wires:
   - AD.2- -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/05-rc-filter-1.svg)
+</details>
 
 図3 の `R1` の右端 (`c10`) と `C1` の左端 (`d10`) は同じ列 10 でつながる。この列が出力。
 `C1` の右端の列 13 は、上の − レール (GND) へ黒線で落とす。
@@ -140,6 +152,10 @@ W1 から流れる電流は 1 mA 以下 (1 V ÷ 1.5 kΩ ≈ 0.67 mA) で、ブ�
 W1 を **1.06 kHz** (f<sub>c</sub> の計算値 1/(2π×1.5 kΩ×100 nF) = 1061 Hz)、振幅 1 V の正弦波にし、Scope の 1+ (入力) と 2+ (出力) を同じ 500 mV/div、
 時間 200 µs/div で重ねる。ローパスの出力 (図の CH2) は、入力 (CH1) に対して振幅が 1/√2 = **0.707 倍**になり、位相が **45 度遅れる** (1 周期 943 µs の 1/8 = 118 µs)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/05-rc-filter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 ローパスの遮断周波数 (1.06 kHz) — 出力 (CH2) は入力 (CH1) の 0.707 倍
@@ -150,7 +166,7 @@ ch2: {wave: ch1 | rc 150us, range: 500mV/div, position: 0div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/05-rc-filter.svg)
+</details>
 
 読み値は CH1 が Vpp 2.00 V、CH2 が Vpp 1.41 V (どちらも 1.06 kHz)。比は 0.707 で、見るべき値の表の f<sub>c</sub> の行と合う。
 
@@ -171,6 +187,10 @@ Analog Discovery (AD) の **Network** は、W1 の正弦波の周波数を自動
 CH1 (入力) に対する CH2 (出力) の利得と位相を測ってグラフにする。
 操作の詳しい説明は Analog Discovery の教科書の 5-1 (ローパス)・5-2 (ハイパス)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/05-rc-filter-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図5 AD の W1 で掃引し、CH1 (入力) と CH2 (出力) を比べる
@@ -189,7 +209,11 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/05-rc-filter-3.svg)
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/05-rc-filter-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -213,7 +237,7 @@ wires:
   - AD.2- -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/05-rc-filter-2.svg)
+</details>
 
 部品の挿し方は図3 と同じ。W1 (黄) と CH1 の 1+ (橙) を入力の列 5 に、CH2 の 2+ (青) を
 出力の列 10 に挿す。AD の GND と、CH1・CH2 の − 側 (1−・2−) は上の − レールへ落とす。
@@ -241,6 +265,10 @@ wires:
 
 Network に見えるはずのボード線図 (計算値)。上が利得、下が位相で、横軸は同じ周波数 (対数)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/graph/05-rc-filter.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図7 Network のボード線図 — −3 dB の所が −45°
@@ -259,7 +287,7 @@ notes:
   - mark 100k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/graph/05-rc-filter.svg)
+</details>
 
 図7 はグラフのフェンス (graph) で書いた。印 (mark) の 4 つの周波数は上の表の 4 行と同じで、
 図の下の読み値も表と同じ数になる。
@@ -272,10 +300,14 @@ notes:
 
 `sim/05-rc-filter.cir` (図1〜図7 の 1.5 kΩ + 100 nF) を AC 解析した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ローパスの利得 10 kHz・100 kHz | −19.53 dB・−39.49 dB | −19.53 dB・−39.49 dB | 合う |
 | ハイパスの利得 100 Hz・1.06 kHz・10 kHz | −20.55 dB・−3.01 dB・−0.05 dB | −20.55 dB・−3.01 dB・−0.05 dB | 合う |
+
+</details>
 
 ## 出典
 

@@ -39,6 +39,10 @@ device: V2
 スロットは線路に**直列**に入る (線路の地の電流がスロットを回り込むため)。スロットそのものは
 並列共振 (L1 ∥ R1 ∥ C1) で、その先にスタブ T1 が付く。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/19-slot-antenna.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スロットとスタブの等価回路 (スロットは線路に直列)
@@ -67,7 +71,7 @@ notes:
   - text 10,2.6 small: 16.8 mm
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/19-slot-antenna.svg)
+</details>
 
 R1 = 44 Ω (上の式)、L1・C1 は共振 2441.9 MHz・Q = 8.0 にした**等価回路**の値 (目安)。T1 の先は開放。
 共振で T1 (λ<sub>g</sub>/4) は短絡に見え、CH0 には R1 = 44 Ω だけが残る。
@@ -76,6 +80,10 @@ R1 = 44 Ω (上の式)、L1・C1 は共振 2441.9 MHz・Q = 8.0 にした**等�
 
 5×7 cm の両面の FR4 (厚さ 1.6 mm) から 60 mm × 40 mm を切り出す。**表**は給電の線だけを残して剥がし、
 **裏**は全面の銅を残して、スロット (破線の枠。裏から見た図で銅の無い横の帯) だけを切り取る。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/copper/19-slot-antenna.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -96,7 +104,7 @@ notes:
   - text 32,16: 裏の地に切るスロット (幅 2 mm)
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/copper/19-slot-antenna.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -128,6 +136,10 @@ NanoVNA-H4 は 1.5 GHz までなので測れない。
 
 スタブが λ<sub>g</sub>/4 (16.8 mm) のときの**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/19-slot-antenna-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -148,9 +160,13 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/19-slot-antenna-1.svg)
+</details>
 
 スタブを 4 mm 長く (20.8 mm) 作ったときの**見えるはずの画面** (設定は図3 と同じ)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/19-slot-antenna-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -172,7 +188,7 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/19-slot-antenna-2.svg)
+</details>
 
 - 図3 は谷が帯域の真ん中 (2.44 GHz) にあり、Smith チャートの点は中心の少し左 (44 Ω) を通る
 - 図4 はスタブが長い分、開放スタブが共振の周波数で短絡にならず、**誘導性のリアクタンス (+j19.5 Ω) が直列に残る**。
@@ -201,6 +217,8 @@ notes:
 CH0 の電圧から |Γ (ガンマ)| = |2·V − 1| と Z = 50·V / (1 − V) を `.meas` で読んだ。理想のモデルどうしの比べで、実測ではない。
 Babinet の 485 Ω・端寄りの 44 Ω・スロットとスタブの長さは算術 (Python) による。スロットの電磁界は LTspice では計算できない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 2402 MHz | SWR | 1.32 | 1.322 | 合う |
@@ -209,6 +227,8 @@ Babinet の 485 Ω・端寄りの 44 Ω・スロットとスタブの長さは�
 | 図4 | 2402 MHz | SWR | 1.89 | 1.894 | 合う |
 | 図4 | 2440 MHz | SWR / \|X\| | 1.54 / 19.5 Ω | 1.541 / 19.55 Ω | 合う |
 | 図4 | 2480 MHz | SWR | 1.35 | 1.347 | 合う |
+
+</details>
 
 LTspice の `.meas` は虚部の符号を落とした (大きさだけが返る) ので、X は大きさで比べた。符号 (誘導性) はスタブの式
 −jZ<sub>0</sub> cot βl (β はベータ、βl が 90° を超えると正) による。

@@ -20,6 +20,10 @@ LED をたくさん光らせたいときや 7 セグメント表示器 (10-7) �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/06-shift-register.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 74HC595に手動でビットを送り込む
@@ -80,7 +84,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/06-shift-register.svg)
+</details>
 
 - SER (PIN 14) がシリアル入力 (1 本の線で 1 ビットずつ送る入力)。スイッチ SER を
   閉じておくと 1、開けておくと (プルダウン RpdS で) 0 を送り込む
@@ -101,6 +105,10 @@ style:
   確実にするには 10-9 のチャタリング除去を SRCLK と RCLK に足す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/06-shift-register.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -164,7 +172,7 @@ wires:
   - AD.DIO2 -- a56 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/06-shift-register.svg)
+</details>
 
 - ブレッドボードは full。ブレッドボードの 1 穴 200 mA・ブレッドボード全体 500 mA の範囲に、電流は十分収まる (下の部品の節)
 - U1 (74HC595) は 34〜41 列。左下が PIN 1 (QB)、左上が PIN 16 (VCC)。VCC・SRCLR は +5 V へ、GND・OE は GND へ。
@@ -204,6 +212,10 @@ USB 給電の AD3 の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) �
 | トリガ | DIO1 (SRCLK) の立ち上がり、時間 0 |
 | カーソル | X1 = 2.75 ms (2 回目の SRCLK のあと、RCLK の前)、X2 = 7.75 ms (4 回目の RCLK のあと) |
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/06-shift-register.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 SRCLK を 4 回送り、そのたびに RCLK を送ると、QA から順に 1 が増える (計算)
@@ -224,7 +236,7 @@ cursors: [2.75ms, 7.75ms]
 trigger: SRCLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/06-shift-register.svg)
+</details>
 
 - 図3 は計算で作った理想の波形で、実測ではない (出力の遅れは数 10 ns で、この時間軸では見えない)。SRCLK は 0・2・4・6 ms で立ち上がり、
   RCLK はその 1 ms 後の 1・3・5・7 ms で立ち上がる
@@ -254,6 +266,8 @@ QH' (PIN 9、次の IC へ渡す直列出力) にも出ている。ここを次�
 
 `sim/06-shift-register.cir` で、74HC595 を NAND 6 個の D-FF 4 段 (シフトレジスタ) + 4 段 (ストレージ) で表し、SER = 1 のまま SRCLK → RCLK を 4 回、続けて SER = 0 で 1 回入れた。
 
+<details><summary>結果の表</summary>
+
 | 操作 | QA QB QC QD (本文) | QA QB QC QD (LTspice) | 判定 |
 | --- | --- | --- | --- |
 | SRCLK 1 回目 → RCLK | 1 0 0 0 | 1 0 0 0 | 合う |
@@ -261,6 +275,8 @@ QH' (PIN 9、次の IC へ渡す直列出力) にも出ている。ここを次�
 | 3 回目 | 1 1 1 0 | 1 1 1 0 | 合う |
 | 4 回目 | 1 1 1 1 | 1 1 1 1 | 合う |
 | SER = 0 で 5 回目 | 先頭に 0 が入り、古いビットが後ろへずれる | 0 1 1 1 | 合う |
+
+</details>
 
 ## 出典
 

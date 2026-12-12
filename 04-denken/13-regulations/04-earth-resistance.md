@@ -31,6 +31,10 @@ C に近づけると C の抵抗まで入って大きく読む。電極が半球
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/04-earth-resistance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電位降下法。E と C に電流を流し、E と P の電圧を読む (水は等価回路)
@@ -58,7 +62,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/04-earth-resistance.svg)
+</details>
 
 - W1 は AD の波形発生器 (Sine、1 kHz、振幅 1 V、Offset 0 V)。E の電極につなぐ
 - R_EP・R_PC は電極の間の水の抵抗 (等価回路。P の位置で分け方が変わるので可変抵抗の記号にした)。部品ではない
@@ -97,6 +101,10 @@ style:
 | Scope | CH1 = R_S の電圧 (GND 基準)、10 mV/div。CH2 = E − P (差動)、200 mV/div。Time base 200 µs/div。Average を 16 回 |
 | Measure | CH1・CH2 の Maximum (振幅) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/scope/04-earth-resistance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 P を 0.62 D に置く — CH1 (電流) と CH2 (E-P の電圧) は同じ位相
@@ -107,7 +115,7 @@ ch2: {wave: sine 1kHz 0.4967V, range: 200mV/div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/scope/04-earth-resistance.svg)
+</details>
 
 R = CH2 の振幅 ÷ (CH1 の振幅 ÷ 100 Ω) = 0.497 V ÷ 0.352 mA = 1.41 kΩ。水は抵抗なので 2 本は同じ位相。電極の表面には
 電気二重層の容量があり、周波数を下げると CH2 が少しずれて大きくなる (1 kHz なら小さい。目安)。
@@ -135,6 +143,10 @@ R = CH2 の振幅 ÷ (CH1 の振幅 ÷ 100 Ω) = 0.497 V ÷ 0.352 mA = 1.41 kΩ�
 
 電流は振幅 0.352 mA (CH1 35.2 mV) で、P の位置によらない。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/graph/04-earth-resistance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 P を動かしたときの読み — 0.62 D (124 mm) で E の接地抵抗 1.41 kΩ になる
@@ -148,7 +160,7 @@ notes:
   - mark 180
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/graph/04-earth-resistance.svg)
+</details>
 
 分かること:
 
@@ -167,6 +179,8 @@ notes:
 水の中の電位の分布 (半球の電極の式) は SPICE の対象外なので算術で出し、その値を等価回路 (`sim/04-earth-resistance.cir`、
 R_EP = 1411 Ω・R_PC = 1331 Ω・R_S = 100 Ω) に入れて 1 kHz の AC 解析を行った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice / 算術 | 判定 |
 | --- | --- | --- | --- |
 | R_E (算術、棒の電極の式) | 1.41 kΩ | 50 ÷ (2π × 0.01) × (ln(4 × 10 ÷ 2.5) − 1) = 1411 Ω | 合う |
@@ -175,6 +189,8 @@ R_EP = 1411 Ω・R_PC = 1331 Ω・R_S = 100 Ω) に入れて 1 kHz の AC 解析
 | CH2 (x = 124 mm) | 0.497 V | 0.4965 V | 合う |
 | 0.62 D で R = R_E (算術) | 1.41 kΩ | 7.9577 × (177.26 − 8.06 − 5 + 13.16) = 1411 Ω | 合う |
 | x = 20 / 180 mm (算術) | 1.02 / 1.72 kΩ | 1017 / 1724 Ω | 合う |
+
+</details>
 
 ## 出典
 

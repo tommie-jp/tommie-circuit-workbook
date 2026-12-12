@@ -6,7 +6,7 @@ title: Three-terminal regulator (7805)
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: 8b6c8a588ad438672427cd9ae200e3cd1280922f
+ja: d8928d00c21be397979930af17aba4f70a0c914e
 ---
 
 # 5-3 Three-terminal regulator (7805)
@@ -19,6 +19,10 @@ power source for circuits that run on 5 V. In this exercise the power comes from
 from 7 V to 10 V**.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/03-three-terminal-regulator.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -45,7 +49,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/03-three-terminal-regulator.svg)
+</details>
 
 - Cin (0.33 µF) is the input-side capacitor and Cout (0.1 µF) is the output-side capacitor. Both prevent oscillation
   and improve the response to sudden load changes. These are the standard values the datasheet specifies
@@ -59,6 +63,10 @@ style:
   hold the output, seen in 5-2) is about 2 V
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/03-three-terminal-regulator.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -95,7 +103,7 @@ wires:
   - AD.2- -- -b25 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/03-three-terminal-regulator.svg)
+</details>
 
 - Hold the 7805 (TO-220) with the marked face toward you and the pins down. From the left the pins are IN, GND, OUT,
   and the heat sink (the metal tab with a hole) is at the top. The 7805 in the figure is drawn in this orientation,
@@ -112,6 +120,10 @@ wires:
   the input range of Scope (±25 V)
 
 ## Perfboard wiring diagram
+
+![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/perfboard/03-three-terminal-regulator.svg)
+
+<details><summary>Figure source (perf fence)</summary>
 
 ```perf
 # Perfboard wiring diagram (tommie-fence perf fence)
@@ -174,7 +186,7 @@ style:
     sides: left bottom
 ```
 
-![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/perfboard/03-three-terminal-regulator.svg)
+</details>
 
 - If you keep using the supply, solder it onto a perfboard, because breadboard connections are unreliable. The voltage is
   7 to 10 V (12 V or less), the current is about 14 mA (500 mA or less) and the frequency is DC, so it is within the
@@ -233,6 +245,10 @@ input (CH2) and output (CH1) side by side on one screen.
 3. Every 25 seconds, raise V+ by 0.5 V and V− by the same amount (±3.5 V → ±4 V → ±4.5 V → ±5 V). The input steps
    up as 7 V → 8 V → 9 V → 10 V
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/scope/03-three-terminal-regulator.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 4 Input (CH2) rises 7 to 10 V, output (CH1) stays 5 V
@@ -244,7 +260,7 @@ cursors: [12s, 62s]
 measure: [vmax, vmin]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/scope/03-three-terminal-regulator.svg)
+</details>
 
 - The figure shows the shape when the 7805 works ideally (if you overlay a measured CSV with `data:`, it appears as a
   solid line)

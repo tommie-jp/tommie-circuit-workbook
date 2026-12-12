@@ -22,6 +22,10 @@ device: WEB
 
 ## 構成
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/01-td4-architecture.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -60,7 +64,7 @@ C --> DEC
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/01-td4-architecture.svg)
+</details>
 
 黄色はクロックで値を覚える部品 (フリップフロップ)、緑は組み合わせ回路。
 
@@ -309,6 +313,10 @@ PC 用の自己検査 (`cxx/main_linux.cpp`) は 4-3 と同じく FAIL を出す
 
 1 クロックを 1 ms と置き、リセット後の 16 クロックを描く (PC と OUT は `count` の 4 ビットずつ)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/01-td4-architecture.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 PC は 0→1→2→3 を回り、OUT は PC が 3 になる立ち上がりで 1 増える
@@ -327,7 +335,7 @@ style:
   width: 1600
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/01-td4-architecture.svg)
+</details>
 
 - PC は立ち上がりごとに 1 進み、3 の次は `JMP 0000` で 0 に戻る
 - OUT は 2 番地の `OUT B` の立ち上がり (PC が 3 になる所) で変わる

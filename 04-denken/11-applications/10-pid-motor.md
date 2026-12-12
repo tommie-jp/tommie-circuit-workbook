@@ -29,6 +29,10 @@ P だけでは目標に届かずに残る差 (定常偏差) が、I を足すと
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/10-pid-motor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 でモータの速さを PID 制御する
@@ -71,7 +75,7 @@ notes:
   - text 4,12.3 blue: CH1 は GP14 (19 番)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/10-pid-motor.svg)
+</details>
 
 - 右半分は 9-4 と同じドライバ。Q1 (IRLZ44N) を GP15 の PWM (20 kHz、3.3 V) で入り切りし、D1 (1N5819) が巻線の電流を還流させる。電源は単 3 電池 3 本 (4.5 V)
 - R3・R4 (10 kΩ ずつ) でドレインの電圧を半分にして GP26 (ADC0) へ、R5・R6 で電池の電圧を半分にして GP27 (ADC1) へ。
@@ -80,6 +84,10 @@ notes:
 - Pico 2 は USB から給電し、GND を電池の − とつなぐ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/10-pid-motor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -137,7 +145,7 @@ wires:
   - AD.2- -- -b47 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/10-pid-motor.svg)
+</details>
 
 - Pico 2 を h5 に置く。上の列に GP27 (13 列)・GP26 (14 列)・GND (7 列)、下の列に GP14 (23 列)・GP15 (24 列) が出る
 - 1〜3 列が電池の電圧の分圧 (R5 は上の + レール = 4.5 V から 3 列へ、R6 は 3 列から 1 列へ、1 列を GND)。白い線で GP27 へ
@@ -169,6 +177,10 @@ ADC の入力 (約 100 kΩ) が分圧の下の抵抗に並列に入るので、�
 | Trigger | CH1 の立ち上がり 1.65 V、Position を左へ 4 目盛 |
 | カーソル | X1 = 0.5 ms、X2 = 1.5 ms (止めている間の CH2 が V_s − E) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/10-pid-motor.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 3000 rpm に保っているとき — 20 ms ごとに 2 ms 止めて逆起電力を読む (計算値)
@@ -184,7 +196,7 @@ notes:
   - text ch2 1ms 2.49V: 4.5 V − E
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/10-pid-motor.svg)
+</details>
 
 ## Pico 2 のプログラム
 
@@ -351,6 +363,8 @@ while True:
 `sim/10-pid-motor.cir` で、回転数を電圧 (1 V = 1000 rpm) に置き換えたモデルを過渡解析した。モータは時定数 50 ms の一次遅れ (仮定)、
 平均の電圧は 0.9 D V_s、制御は 20 ms ごとではなく連続の PI で近似した。K_I = 0 と 0.004 の 2 通り。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | P だけ: 押さえる前 / 後の回転数 | 約 1610 / 1410 rpm | 1611 / 1409 rpm | 合う |
@@ -358,6 +372,8 @@ while True:
 | PI: 押さえる前 / 後の回転数 | 3000 / 3000 rpm | 3000 / 3000 rpm | 合う |
 | PI: D | 0.51 / 0.58 | 0.507 / 0.581 | 合う |
 | PI: 0.1 s・0.2 s の回転数 | 約 2720・2970 rpm | 2718・2973 rpm | 合う |
+
+</details>
 
 20 ms ごとに測る (標本化する) 制御を同じ値で計算すると、P だけで 1626 rpm、PI の D は 0.498 で、連続の近似と 1〜2 % 違う。
 

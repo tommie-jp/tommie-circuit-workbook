@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/15-rotary-encoder.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 KY-040 の 2 相を整え、74HC74 で回す向きを覚える
@@ -91,7 +95,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/15-rotary-encoder.svg)
+</details>
 
 - **KY-040** は、エンコーダの接点と、CLK・DT を 5 V へ引き上げる 10 kΩ (キロオーム) のプルアップの抵抗を載せた基板 (プルアップは図1 では箱の中にあって描いていない。
   載っているかは買った基板の表面の抵抗で確かめる)。接点が閉じると L (0 V)、開くと H (5 V)。押しボタンの SW は使わない
@@ -107,6 +111,10 @@ style:
 - LED の電流は (5 − 2.0) V ÷ 1 kΩ ≈ 3 mA (74HC74 の出力は 4 mA で 4.5 V 電源でも 3.84 V 以上を保証するので、ほぼ 5 V が出る)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/15-rotary-encoder.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -174,7 +182,7 @@ wires:
   - AD.2- -- -t16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/15-rotary-encoder.svg)
+</details>
 
 - 電源は AD3 の Supplies の V+ (5 V) を上の + レールへ、GND を上の − レールへ。右端 (列 63・62) で下のレールへ渡す
 - **KY-040** はブレッドボードに挿さず、メス-オスのジャンパ線で下からつなぐ。`+` (VCC) を + レール、GND を − レール、CLK (黄) を `j2`、DT (青) を `j8` へ。SW は使わない
@@ -195,6 +203,10 @@ wires:
 
 見えるはずの画面 (時計回りに 1 クリックあたり 40 ms (25 Hz) で一定に回したと**仮定**した理想の形。跳ねは描いていない。実測ではない)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/15-rotary-encoder.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 時計回り — A 相 (CH1) が B 相 (CH2) より 1/4 周期先に L になる
@@ -206,7 +218,7 @@ cursors: [0, 10ms]
 measure: [freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/15-rotary-encoder.svg)
+</details>
 
 - CH1 が L に落ちてから、1/4 周期 (図3 では 10 ms) 遅れて CH2 が L に落ちる。カーソル X1・X2 の差がそのずれ
 - Measurements の Phase は CH1 に対する CH2 の遅れで −90°。反時計回りに回すと CH2 が先に落ち、+90° (進み) に変わる
@@ -249,12 +261,16 @@ measure: [freq, phase]
 時計回り (A 相が 10 ms 先) と反時計回り (B 相が 10 ms 先) の 2 通りを `.step` で回した (跳ねは入れていない)。
 74HC14 は SCHMITT (8-11 と同じしきい値)、74HC74 は LTspice の DFLOP で置いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 接点が閉じてから U1A の出力が H になるまで | 約 0.1 ms | 0.108 ms | 合う |
 | 時計回りのあとの Q・/Q | L・H (緑が点く) | 0 V・5.0 V | 合う |
 | 反時計回りのあとの Q・/Q | H・L (赤が点く) | 5.0 V・0 V | 合う |
 | LED の電流 | 約 3 mA | 3.05 mA | 合う |
+
+</details>
 
 跳ねを含めた動き (RC が跳ねを吸う) は 8-11 の LTspice で確かめた形と同じで、ここでは解いていない。
 KY-040 の中の接点の跳ねの長さは品と回し方で変わる。

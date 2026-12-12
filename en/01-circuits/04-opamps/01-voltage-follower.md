@@ -6,7 +6,7 @@ title: Voltage follower
 tier: 50
 source: 自作
 board: BB
-ja: 8948c59af116fcda966e29f33ce7afff4d177bf9
+ja: b19539f4dd35a001de78bf89e1d0422d03a5d276
 ---
 
 # 4-1 Voltage follower
@@ -27,6 +27,10 @@ comparator (4-4) and summing amplifier (4-5). This exercise is the first of them
 op amps in one package.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/01-voltage-follower.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -56,7 +60,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/01-voltage-follower.svg)
+</details>
 
 - VP and VN in Fig. 1 are two 5 V supplies in series. With the midpoint as GND, the top is +5 V and the bottom is −5 V,
   a dual supply. In this chapter it is made with the Supplies tool of the Analog Discovery 3 (AD3). Set V+ to +5 V and V− to −5 V,
@@ -71,6 +75,10 @@ style:
 - RL (1 kΩ) is a resistor that stands in for "a load that would be too heavy without the follower"
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/01-voltage-follower.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -105,7 +113,7 @@ notes:
   - text below: Top red +5V, top blue GND, bottom blue −5V (V−)
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/01-voltage-follower.svg)
+</details>
 
 - The box at the top left of Fig. 2 is the AD3 Supplies. **Connect V+ (+5 V) to the top red rail, GND to the top blue rail, and
   V− (−5 V) to the bottom blue rail.** The bottom blue rail is not GND, so do not mix them up
@@ -164,12 +172,16 @@ Both are rough guides from typical values. As the frequency rises and A falls, t
 the output tops out at V+ − 1.5 V and V− + 0.1 V). It is an **assumption** modeled on the LM358, not a measurement. The model has no output resistance,
 so LTspice does not check the output impedance in the text (300 Ω ÷ (1 + A)); it is arithmetic only.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | V<sub>in</sub> (divider node, no load) | about −1.80 V | −1.803 V | Match |
 | Output (with RL) | about −1.80 V | −1.803 V | Match |
 | Current through RL | about 1.80 mA | 1.803 mA | Match |
 | (Reference) RL connected directly to the divider node | about −0.05 V | −0.055 V (−1.803 V × 1 kΩ ÷ 33 kΩ) | Match (arithmetic) |
+
+</details>
 
 ## Sources
 

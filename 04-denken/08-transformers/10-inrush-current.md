@@ -35,6 +35,10 @@ Analog Discovery (AD) の波形発生器は、出し始めの位相を決めら�
 
 8-2 (無負荷試験) の回路の Rs1 を 100 Ω にしただけ。2 次は開いたまま。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/10-inrush-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 励磁突入電流を測る回路 (2 次は開放)
@@ -63,7 +67,7 @@ wires:
   - T1.B2 -| open2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/10-inrush-current.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。20 Hz、振幅 2 V を 200 ms だけ出す。出し始めの位相 (Phase) を 0° と 90° に変える
 - Rs1 (100 Ω) は電流 I0 を読むシャント。M2 (CH2) が Rs1 の両端 (差動)、M1 (CH1) が 1 次の電圧
@@ -79,6 +83,10 @@ wires:
 | — | 電源 | 使わない (AD3 の Wavegen だけ) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/10-inrush-current.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +112,7 @@ wires:
   - a18 -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/10-inrush-current.svg)
+</details>
 
 - 配線は 8-2 と同じ。Rs1 (3〜7 列) を 4.7 kΩ から 100 Ω に替える。T1 の 2 次 (下のブロックの 15 列・18 列) には何も挿さない
 - CH1 (1+) は 1 次の上の端 (7 列)、CH2 は Rs1 の両端 (11 列と 15 列。どちらも黄・橙の線の先)
@@ -127,6 +135,10 @@ wires:
 
 図の破線は鉄心が飽和しないとき (L = 32 H のまま) の計算、実線は飽和を入れた LTspice の計算 (下の節)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/10-inrush-current-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 位相 0° で入れる — 最初の山で電流 (CH2) が定常の 6 倍に跳ねる
@@ -138,7 +150,11 @@ data: 10-inrush-0deg.csv 飽和ありの計算
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/10-inrush-current-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/10-inrush-current-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -151,7 +167,7 @@ data: 10-inrush-90deg.csv 飽和ありの計算
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/10-inrush-current-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -193,12 +209,16 @@ LTspice の計算値。鉄心の飽和の形は仮定 (λs = 20 mWb、飽和後 
 電流と 1 次の電圧を `10-inrush-0deg.csv`・`10-inrush-90deg.csv` (0.1 ms 刻みに並べ直した計算の値) に書き出して図3・図4 に重ねた。
 破線の式 (飽和しない L) は算術 (|Z| = 4.04 kΩ、φ = 84.3°、τ = L/R = 80 ms)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 0° の最初の山 / 負の山 | 3.88 mA / −0.64 mA | 3.878 mA / −0.644 mA | 合う |
 | 0° の 2 周期目・4 周期目 | 0.79 / 0.67 mA | 0.792 / 0.670 mA | 合う |
 | 90° の最初の山・4 周期目 | 0.55 / 0.65 mA | 0.551 / 0.647 mA | 合う |
 | 飽和しない最初の山 | 0.86 mA | 0.495 mA × 1.74 = 0.86 mA (算術) | 合う |
+
+</details>
 
 ## 出典
 

@@ -33,6 +33,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/18-lamp-load-line.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電球と直列の抵抗 RX に 5 V を掛ける
@@ -52,7 +56,7 @@ wires:
   - 2,7 -- 6,7 -- 9,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/18-lamp-load-line.svg)
+</details>
 
 - 電源は 5 V の USB の AC アダプタ (USB-C の受け口の基板から取る)
 - RX は V-I 特性を取るために替える抵抗 (22・47・100・220・470 Ω) と、確かめる 68 Ω
@@ -68,6 +72,10 @@ wires:
 | — | 電源 | 5 V の USB の AC アダプタ (0.5 A 以上)。挿した瞬間の突入電流 (22 Ω で 0.15 A) を AD3 に流さないため (電力は USB 給電の Supplies の目安 1 W に収まるが、突入のある負荷は分ける) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/18-lamp-load-line.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -96,7 +104,7 @@ wires:
   - d10 -- f10 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/18-lamp-load-line.svg)
+</details>
 
 - USB-C の基板 (J1) の GND (3 列) を上の − レールへ、VBUS (6 列) を上の + レールへ。上下の − レールは 28 列でつなぐ
 - RX は上のブロックの 10〜16 列。16 列を橙の線で下のブロックへ渡し、電球 LP1 (16〜22 列) から下の − レールへ
@@ -128,6 +136,10 @@ wires:
 | 22 Ω | 4.20 V | 0.80 V | 36.4 mA | 115 Ω |
 | **68 Ω (確かめ)** | **2.95 V** | **2.05 V** | **30.1 mA** | 98 Ω |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/graph/18-lamp-load-line.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 電球の V-I 特性と 68 Ω・220 Ω の負荷線。交点が動作点 (計算値)
@@ -150,7 +162,7 @@ notes:
   - mark 1.090
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/graph/18-lamp-load-line.svg)
+</details>
 
 図3 の電球の点のうち 2.95 V の点は 68 Ω のときの値で、測る前は曲線を目で結んで交点を読む。
 68 Ω の負荷線は 5 V で 0 mA、0 V で 73.5 mA (= 5 V / 68 Ω) を通る。220 Ω の負荷線は 22.7 mA から引き、交点 (1.09 V, 17.8 mA) が表の 220 Ω の行と同じになる。
@@ -169,6 +181,8 @@ notes:
 
 `sim/18-lamp-load-line.cir` で、回路の本 1-16 の電球のモデル (仮定) に RX を直列にし、5 V を入れて 1 秒後の電圧と電流を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 470 Ω | 0.23 V・10.2 mA | 0.227 V・10.15 mA | 合う |
@@ -179,6 +193,8 @@ notes:
 | 68 Ω (動作点) | 2.95 V・30.1 mA | 2.952 V・30.11 mA | 合う |
 | 22 Ω の挿した瞬間の電流 | 0.15 A | 147 mA | 合う |
 | RX なし (5 V 直) | 125 Ω (5 V・40 mA) | 5.000 V・39.99 mA | 合う |
+
+</details>
 
 68 Ω の負荷線と図3 の曲線の交点は、LTspice の 68 Ω の動作点そのもの (負荷線の式 1000 × (5 − 2.952) / 68 = 30.1 mA も同じ点を通る)。
 

@@ -22,6 +22,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 4-9 の治具のバリキャップをダイオードに替え、バイアスの電源を 5 V にしたもの。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/13-junction-capacitance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイオードに逆向きの 4 V をかけて直列治具で測る
@@ -52,7 +56,7 @@ notes:
   - text 5,2.3 center: 10 kΩ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/13-junction-capacitance.svg)
+</details>
 
 - D1 は**カソードが CH0 側 (左)**。R1 がカソードへ +、R2 がアノードへ − をつなぎ、
   逆向きの電圧をかける。VR1 で 4.0 V に合わせる (テスターで D1 の両ピンの間を測る)
@@ -63,6 +67,10 @@ notes:
 ## 実体配線図
 
 4-9 のユニバーサル基板の D1 を替え、電池を USB の 5 V にする。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/13-junction-capacitance.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/13-junction-capacitance.svg)
+</details>
 
 - D1 は帯 (カソード) を i6 (左) に向ける。1N5819 に替えるときも帯を左に
 - **D1 のピンは i6〜i9 の幅に曲げて、短く**。ピンの長さがインダクタンスになり、
@@ -131,6 +139,10 @@ wires:
 
 **1N4007 (15 pF)** のときに見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/13-junction-capacitance-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -148,11 +160,15 @@ markers:
   - 106M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/13-junction-capacitance-1.svg)
+</details>
 
 **1N5819 (110 pF)** のとき。容量が大きいぶん低い周波数から通り、1〜300 MHz の掃引では
 S21 の立ち上がりが左端の 10 MHz までに潰れる。**容量を読む図と、ピンの共振を見る図に分ける**。
 まず 1〜50 MHz で、10 MHz の S21 と X = 100 Ω の 14.5 MHz を読む。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/13-junction-capacitance-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -171,12 +187,16 @@ markers:
   - 14.5M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/13-junction-capacitance-2.svg)
+</details>
 
 次に図3 と同じ 1〜300 MHz で、ピンの 7 nH との直列共振 (181 MHz) を見る。S21 の大きさは
 このあたりでほぼ 0 dB のまま動かないので、**S11 (CH0 に返る反射) の谷と S21 の位相**で見る。
 共振で D1 の Z が 0 に近づくと、CH0 から見えるのは CH1 の 50 Ω だけになり S11 が深く落ちる。
 位相は 0° を横切り、その上では − (コイル) になる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/13-junction-capacitance-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -195,7 +215,7 @@ markers:
   - 181M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/13-junction-capacitance-3.svg)
+</details>
 
 ## 見るべき値
 
@@ -222,6 +242,8 @@ markers:
 `sim/13-junction-capacitance.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10 MHz | S21 / S21 位相 | −20.55 dB / 84.62° | −20.55 dB / 84.6° | 合う |
@@ -230,6 +252,8 @@ markers:
 | 図4 | 14.5 MHz | S21 / S21 位相 | −2.98 dB / 44.82° | −2.98 dB / 44.8° | 合う |
 | 図5 | 10 MHz | S11 / S21 位相 | −1.70 dB / 55.33° | −1.70 dB / 55.3° | 合う |
 | 図5 | 181 MHz | S11 / S21 位相 | −65.93 dB / 0.03° | −65.93 dB / 0.0° | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

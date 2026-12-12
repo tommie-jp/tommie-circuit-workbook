@@ -19,6 +19,10 @@ AD2 の Impedance (10 MHz まで) では端に掛かって見えにくい。Anal
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/10-srf-25mhz.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗と 0.1 µF (CH1 は W1 の出口、CH2 は DUT の両端)
@@ -41,7 +45,7 @@ wires:
   - AD.GND -| 16,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/10-srf-25mhz.svg)
+</details>
 
 - **BNC アダプタを付けた Analog Discovery 3** で測る。BNC の入力は片側が GND の単端なので、6-1〜6-4 の
   「1+/1− で Rref の両端」の代わりに、**CH1 で W1 の出口 (Rref の入口)、CH2 で DUT の両端**を測り、
@@ -51,6 +55,10 @@ wires:
   C = 0.1 µF に ESL 2.2 nH (ナノヘンリー) と ESR 0.03 Ω が直列につながる (ESL と ESR は仮定。下の「見るべき値」)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/perfboard/10-srf-25mhz.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - o10 -- l10 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/perfboard/10-srf-25mhz.svg)
+</details>
 
 - **ユニバーサル基板にする理由。** 掃引が 25 MHz まで伸び、ブレッドボードの列どうしの浮遊容量 (数 pF) と
   長い金属の板バネのインダクタンスが、測りたい ESL (数 nH) と同じ桁になるから。穴の独立したユニバーサル基板なら、
@@ -115,6 +123,10 @@ Wavegen は BNC で 12 MHz (−3 dB) までなので、25 MHz では W1 の振�
 \|Z\| の値は変わらないが、CH2 の電圧が小さくなるぶん読みが揺れる (平均を増やす)。
 Impedance の掃引の途中、1 MHz の 1 点を Scope で見るとこうなる (計算値)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/10-srf-25mhz.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 MHz の CH2 (C の両端) は 15.8 mV で 88° 遅れる — まだコンデンサ
@@ -125,7 +137,7 @@ ch2: {wave: sine 1MHz 15.8mV phase -88deg, range: 5mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/10-srf-25mhz.svg)
+</details>
 
 CH1 (1 V) と CH2 (15.8 mV) は振幅が 60 倍違うので、尺度を 500 mV/div と 5 mV/div に分けた。
 CH2 の CH1 に対する位相 −88° は、C<sub>DUT</sub> の電圧が Rref の電流より約 90° 遅れることを示す
@@ -154,6 +166,10 @@ ESL = 1 / ((2π (パイ) × SRF)² × C)。
 
 SRF = 1 / (2π√(2.2 nH × 0.1 µF)) = **10.7 MHz**。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/10-srf-25mhz.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 0.1 µF は 10.7 MHz (SRF) で |Z| が谷になり、上ではコイル (+90°) になる
@@ -172,7 +188,7 @@ notes:
   - level 0deg
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/10-srf-25mhz.svg)
+</details>
 
 分かること:
 
@@ -188,6 +204,8 @@ notes:
 `sim/10-srf-25mhz.cir` で図1 (W1 の振幅 1 V、Rref 100 Ω、C<sub>DUT</sub> は 0.1 µF に ESL 2.2 nH と ESR 0.03 Ω を直列) を
 100 kHz〜25 MHz で交流解析した。ESL・ESR は本文の仮定で、**実測ではない**。BNC と基板の寄生は入れていない (補償で引く分)。位相は V(CH2) の位相から Rref の電流の位相を引いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | \|Z\| (100 kHz) | 15.9 Ω | 15.91 Ω | 合う |
@@ -195,6 +213,8 @@ notes:
 | CH2 (1 MHz) | 15.8 mV | 15.77 mV | 合う |
 | \|Z\| と位相 (25 MHz) | 0.28 Ω、+83.9° | 0.2835 Ω、+83.9° | 合う |
 | SRF (\|Z\| の谷) | 10.7 MHz、0.03 Ω | 位相が 0° を横切るのは 10.73 MHz、谷は 0.0300 Ω | 合う |
+
+</details>
 
 ## 出典
 

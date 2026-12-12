@@ -16,6 +16,10 @@ Scope の **Math チャネル**は、2 つの入力を演算した波形を新�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/06-math-channel.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電圧と電流をそれぞれ測る
@@ -32,12 +36,16 @@ wires:
   - 1,3 -- 3,3 -- 6,3 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/06-math-channel.svg)
+</details>
 
 W1 (1 kHz、振幅 1 V) → R1 (100 Ω) → Rs (1 Ω) → GND。CH1 は W1 の出力
 そのもの、CH2 は Rs の両端 (= 電流を mV の値で表したもの)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/06-math-channel.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -60,7 +68,7 @@ wires:
   - AD.2- -- c15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/06-math-channel.svg)
+</details>
 
 ## 計器の設定
 
@@ -76,6 +84,10 @@ CH2 は 9.9 mV しか振れないので 5 mV/div に絞る (CH1 とは別の尺�
 Math は瞬時電力 CH1 × CH2 (1 Ω なので V² の数がそのまま W)。
 CH1 と CH2 は尺度を変えたので、画面の上ではぴったり重なる (電流は電圧と同位相)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/06-math-channel.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 瞬時電力 (Math) は 2 倍の周波数で振れ、平均は 4.95 mW で 0 にならない
@@ -87,7 +99,7 @@ math: {expr: ch1 * ch2, unit: W, range: 2mW/div, position: -3div}
 measure: [vmax, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/06-math-channel.svg)
+</details>
 
 ## 見るべき値
 

@@ -17,6 +17,10 @@ Network で**同調曲線** (共振の山) を描く。バリコンを回すと�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/21-bar-antenna-tuning.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 から 470 kΩ で弱く注入し、同調回路 (L と VC) の両端を CH2 で見る
@@ -39,7 +43,7 @@ wires:
   - 9,1 -- 11,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/21-bar-antenna-tuning.svg)
+</details>
 
 - R<sub>inj</sub> (470 kΩ (キロオーム)) は信号源を同調回路から切り離す抵抗。W1 (0 Ω) を直につなぐと同調回路が短絡されて山が出ない。
   ラジオでは、アンテナから入る電波がこの「弱い注入」に当たる
@@ -47,6 +51,10 @@ wires:
 - CH2 の入力 (1 MΩ ∥ 24 pF、AD3 の仕様) も同調回路に並列に入る。24 pF はバリコンに足され、1 MΩ は Q を下げる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/21-bar-antenna-tuning.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -85,7 +93,7 @@ wires:
   - -b1 -- -t1 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/21-bar-antenna-tuning.svg)
+</details>
 
 - R<sub>inj</sub> は 5 列 (W1・CH1) から 12 列 (同調回路の上の端)。12 列に CH2 (2+) を挿し、白の線で溝を渡して下のブロックへ延ばす
 - バーアンテナとポリバリコンは基板に挿せないので、6-8 と同じく**基板の外の機器**として描いた。それぞれの 2 本の線を
@@ -107,6 +115,10 @@ wires:
 バリコン 100 pF のとき、山の頂 (757 kHz) の時間波形が図3 (計算値)。CH2 は CH1 の 0.224 倍で、位相はほぼ 0° (共振で L と C の電流が打ち消し合い、
 同調回路は抵抗に見える)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/21-bar-antenna-tuning.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 VC 100 pF・757 kHz — CH2 は 0.22 倍、位相はほぼ 0°
@@ -117,7 +129,7 @@ ch2: {wave: sine 757kHz 0.224V, range: 100mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/21-bar-antenna-tuning.svg)
+</details>
 
 CH1 は 500 mV/div、CH2 は 100 mV/div。
 
@@ -142,6 +154,10 @@ CH1 は 500 mV/div、CH2 は 100 mV/div。
 | 100 pF | 134 pF | **757 kHz** | 0.224 倍 (−13.0 dB) | 67 | 11.3 kHz |
 | 20 pF (最小) | 54 pF | **1.19 MHz** | 0.296 倍 (−10.6 dB) | 56 | 21.1 kHz |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/21-bar-antenna-tuning.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 バリコンを回すと山は 511 kHz から 1.19 MHz まで動き、高い所ほど幅が広い
@@ -158,7 +174,7 @@ notes:
   - mark 1.19M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/21-bar-antenna-tuning.svg)
+</details>
 
 分かること:
 
@@ -176,11 +192,15 @@ notes:
 `sim/21-bar-antenna-tuning.cir` で図1 を AC 解析した。L 330 µH・Q 100・浮遊容量 10 pF・CH2 1 MΩ ∥ 24 pF (**仮定**。L と Q は 6-8 の目安)。
 バリコンを 260 pF・100 pF・20 pF に振り、山の周波数・高さ・Q<sub>L</sub>・幅を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 260 pF の山 | 511 kHz・−15.4 dB・Q<sub>L</sub> 75・6.8 kHz | 511.1 kHz・−15.44 dB・75.1・6.80 kHz | 合う |
 | 100 pF の山 | 757 kHz・−13.0 dB・Q<sub>L</sub> 67・11.3 kHz | 756.9 kHz・−13.00 dB・67.2・11.26 kHz | 合う |
 | 20 pF の山 | 1.19 MHz・−10.6 dB・Q<sub>L</sub> 56・21.1 kHz | 1.193 MHz・−10.56 dB・56.5・21.12 kHz | 合う |
+
+</details>
 
 ## 出典
 

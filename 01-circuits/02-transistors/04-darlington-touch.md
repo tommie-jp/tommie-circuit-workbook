@@ -20,6 +20,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/04-darlington-touch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダーリントンで作る指タッチスイッチ (CH2 でベース、CH1 でコレクタを見る)
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/04-darlington-touch.svg)
+</details>
 
 図1 の `TP1` と `TP2` が指で触れる 2 枚の金属板 (アルミ箔やねじの頭など)。指で 2 枚にまたがって
 触れると、+5 V から指を通ってベースへ電流が流れる。
@@ -72,6 +76,10 @@ style:
   点く」理由
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/04-darlington-touch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -116,7 +124,7 @@ wires:
   - TP1.A -- +t3 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/04-darlington-touch.svg)
+</details>
 
 図2 のとおり、部品はすべて上のブロックに挿す。5 V は Analog Discovery 3 の電源出力 V+ (赤、右端の `+t29`) から
 上の + レールへ入れる (WaveForms の Supplies で V+ を 5 V にして入れる)。
@@ -137,6 +145,10 @@ wires:
 CH1 を 1 V/div、CH2 を 500 mV/div、時間軸を 20 ms/div にする。トリガは CH2 の立ち上がり
 (0.7 V) で、1 回だけ画面を止める Single にしてから両方の金属板に指で触れる (図3)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/04-darlington-touch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 指で触れた瞬間 — ベース (CH2) が上がり、コレクタ (CH1) が落ちる
@@ -148,7 +160,7 @@ cursors: [-50ms, 50ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/04-darlington-touch.svg)
+</details>
 
 - 触れる前 (X1): CH2 は `RB` で 0 V、CH1 は約 3.5 V。LED にはオシロの入力 (1 MΩ)
   へ流れるわずかな電流しか流れず、光らない (この値は LED とオシロで変わる目安)
@@ -185,6 +197,8 @@ measure: [vmax, vmin]
 Q1・Q2 は 2SC1815 の代用モデル (`09-rf/sim/agc.cir` と同じ IS・BF・VAF・IKF。目安から作った仮定で、実測ではない)、
 LED は V<sub>F</sub> が約 1.5 V (1 µA)・約 2.0 V (8.5 mA) になる仮定のモデル、CH1 は 1 MΩ の負荷として置いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 指 500 kΩ のとき Rf を流れる電流 | 約 7.2 µA | 7.5 µA | 合う |
@@ -193,6 +207,8 @@ LED は V<sub>F</sub> が約 1.5 V (1 µA)・約 2.0 V (8.5 mA) になる仮定�
 | 指 500 kΩ のときの CH2 (Q1 のベース) | 約 1.4 V | 1.23 V | 近い (モデルの V<sub>BE</sub> は 5 mA で 0.68 V、2 段で 1.2 V 強) |
 | 触れない (CH1 に 1 MΩ) の CH1・CH2 | 約 3.5 V・0 V | 3.43 V・0.005 V | 合う |
 | 指 100 kΩ・2 MΩ のときの LED の電流 | 点く (十分に飽和) | 5.0 mA・4.8 mA | 合う |
+
+</details>
 
 CH2 のプローブ (1 MΩ) が R<sub>B</sub> に並ぶので、指 2 MΩ では R<sub>B</sub> ∥ 1 MΩ に電流を取られて LED は約 0.08 mA まで暗くなる
 (プローブなしでは 4.8 mA)。指が乾いているときは CH2 を外して見る。

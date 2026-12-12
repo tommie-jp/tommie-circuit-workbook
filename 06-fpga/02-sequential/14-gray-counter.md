@@ -28,6 +28,10 @@ device: SIM
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/14-gray-counter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 進からグレイへ。G3 は B3 のまま、ほかは隣り合う 2 ビットの XOR
@@ -62,7 +66,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/14-gray-counter.svg)
+</details>
 
 図1 は組み合わせの部分だけを描いた。下の Verilog では、XOR の出力をもう 1 段のレジスタ (`g`) で受ける。
 
@@ -152,6 +156,10 @@ mixed read: bin up to 16 values (from 0111), gray up to 2 values (from 0000)
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/14-gray-counter.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 B (2 進) は 85 us で 4 本が変わり、G (グレイ) はいつも 1 本だけ変わる
@@ -173,7 +181,7 @@ buses:
 cursors: [80us, 90us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/14-gray-counter.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

@@ -26,6 +26,10 @@ C-E 間に約 0.7 V が残ることと、ゲートが 4 V ほどでは点かな�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/18-igbt-switch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 IGBT スイッチ (エミッタは -5 V。W1 でゲートに 0 / 8 V)
@@ -56,7 +60,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/18-igbt-switch.svg)
+</details>
 
 図1 の電源は AD3 の Supplies の ±5 V。IGBT のエミッタを VEE (−5 V) に置き、負荷 (`R1` + 赤 LED) を +5 V からコレクタへつなぐ。
 W1 は GND 基準で −5 V / +5 V の方形波 (1 kHz) で、ゲートから見ると 0 V / 10 V の振れになる。CH1 はゲート (GND 基準)、CH2 は C-E 間 (差動)。
@@ -71,6 +75,10 @@ W1 は GND 基準で −5 V / +5 V の方形波 (1 kHz) で、ゲートから見
   時定数は約 2.7 µs (マイクロ秒) で、1 kHz では跳びと同じに見える
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/18-igbt-switch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -106,7 +114,7 @@ wires:
   - AD1.V+ -- +b20 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/18-igbt-switch.svg)
+</details>
 
 図2 は部品を下のブロックに置き、**下の + レールを +5 V、下の − レールを −5 V** にした。上の − レールは GND (AD3 の GND と CH1 の 1−) だけに使う。
 
@@ -121,6 +129,10 @@ wires:
 計器は AD3 のオシロ (オン・オフの電圧を波形で読むため)。Supplies で V+ を +5 V、V− を −5 V にする。W1 を Square、1 kHz、Amplitude 5 V、Offset 0 V (−5 V / +5 V)。
 CH1 は 2 V/div、CH2 は 2 V/div・Offset −4 V、時間軸 200 µs/div、CH1 の立ち上がり 0 V でトリガ。Measure で CH2 の Minimum (オンの V<sub>CE</sub>) を出す。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/18-igbt-switch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ゲート (CH1) が +3.2 V (G-E 間 8.2 V) でオン、C-E 間 (CH2) は 0.71 V まで下がる
@@ -131,7 +143,7 @@ ch2: {wave: ch1 | invert | gain 0.9354 | offset 3.703V, range: 2V/div, position:
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/18-igbt-switch.svg)
+</details>
 
 図3 の CH1 は −5 V と +3.2 V (V<sub>GE</sub> 0 V と 8.2 V)。CH1 が上の間、CH2 (C-E 間) は 0.71 V まで下がり、LED が点く。
 CH2 の上の 8.38 V は、オフの IGBT に LED を通して 10 V が掛かり、LED に µA しか流れないので 1.6 V ほど残った値 (CH2 の入力 1 MΩ を負荷にした計算値)。
@@ -166,6 +178,8 @@ CH2 は 8.4 V のままで LED は点かない (しきい値の低い個体で�
 LTspice には IGBT の部品が無いので、MOSFET が PNP のベース電流を流す等価回路で置いた (しきい値 5.2 V の仮定。IRGB4062D の資料の 4.0〜6.5 V の中ほど)。
 LED は 2-5 と同じ仮定、CH2 は 1 MΩ の負荷とした。どれも実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | オンの V<sub>CE</sub> (V<sub>GE</sub> 8.2 V) | 約 0.7 V | 0.708 V | 合う (モデルの PNP の V<sub>BE</sub> で決まる) |
@@ -173,6 +187,8 @@ LED は 2-5 と同じ仮定、CH2 は 1 MΩ の負荷とした。どれも実測
 | オフの V<sub>CE</sub> (CH2 の 1 MΩ を負荷に) | 約 8.4 V | 8.38 V | 合う |
 | V<sub>GE</sub> 4.1 V / 5 V | 点かない | どちらも 0.01 mA、V<sub>CE</sub> 8.38 V | 合う (しきい値 5.2 V のモデルで) |
 | V<sub>GE</sub> 5.5 V / 6 V | — | 8.89 mA、V<sub>CE</sub> 0.71 V | 9 mA ではしきい値を越えればすぐ飽和する |
+
+</details>
 
 オンの V<sub>CE</sub> の 0.7 V は等価回路の作りから出た値で、実物の小電流の V<sub>CE(on)</sub> はデータシートの図 (数 A から上) に無い。
 実物で測って書き直す値である。テイル電流は 9 mA では小さく、AD3 では見えないので、ここでは回していない (対象外)。

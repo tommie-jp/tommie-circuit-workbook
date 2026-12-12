@@ -41,6 +41,10 @@ AND も OR も XOR も、LUT の上では表の中身が違うだけで、同じ
 
 3 入力の多数決 (2 つ以上が 1 なら 1) を例にする。ゲートで描くと AND 3 個と OR 2 個になる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/01-lut-ff-routing.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 入力の多数決をゲートで描くと AND 3 個と OR 2 個
@@ -74,7 +78,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/01-lut-ff-routing.svg)
+</details>
 
 ```verilog
 // maj3.v — 3 入力の多数決。ゲートなら AND 3 個と OR 2 個
@@ -163,6 +167,10 @@ yosys -p "read_verilog count2.v; synth_gowin -top count2; stat; write_verilog -n
 lint は警告 0 件。合成した結果は **FF (DFFR) が 2 個、LUT1 が 1 個、LUT2 が 1 個**だった。
 DFFR は、リセットの入力 (`RESET`) を持つ FF である。ネットリストを読むと、つながりは次の図になる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/01-lut-ff-routing.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -189,7 +197,7 @@ CK --> F1
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/01-lut-ff-routing.svg)
+</details>
 
 - q[0] は毎クロック反転するので、次の値は NOT (LUT1 の INIT 0x1)
 - q[1] は q[0] が 1 のときだけ反転するので、次の値は q[1] と q[0] の XOR (LUT2 の INIT 0x6 = 0110)

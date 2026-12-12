@@ -25,6 +25,10 @@ AD で交流を流して L を測る。**L は巻数の 2 乗に比例**し、�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/06-self-inductance-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コイルと基準抵抗を直列に (AD で測る)
@@ -44,7 +48,7 @@ wires:
   - 1,8 -- 4,8 -- 8,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/06-self-inductance-1.svg)
+</details>
 
 - W1 は AD の波形発生器。100 kHz、振幅 1 V。流れる電流は 7 mA 以下 (0-1 の 10 mA に収まる)
 - L<sub>x</sub> が測るコイル。R<sub>ref</sub> = 150 Ω (オーム) が電流を読む基準抵抗 (I = CH2 / 150 Ω)
@@ -53,6 +57,10 @@ wires:
 ## 実体配線図
 
 コイルは両端の被覆をはがし、リードをブレッドボードの穴に直に挿す。R<sub>ref</sub> も同じブレッドボードに載せる。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/06-self-inductance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -76,7 +84,7 @@ wires:
   - a15 -- -t15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/06-self-inductance.svg)
+</details>
 
 - W1 は L<sub>x</sub> の左端 (5 列)。1+ も同じ 5 列に当て、コイルの両端を差動で見る
 - 10 列がコイルと R<sub>ref</sub> の間。1− と 2+ をここに当てる。2− は GND レール
@@ -111,6 +119,10 @@ wires:
 
 100 回のコイルの画面。コイルの電圧は電流 (CH2) より 88.5° 進む (CH2 が 88.5° 遅れる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/06-self-inductance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 100 回のコイル — 電流 (CH2) はコイルの電圧 (CH1) より 88.5° 遅れる
@@ -121,7 +133,7 @@ ch2: {wave: sine 100kHz 920mV phase -88.5deg, range: 500mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/06-self-inductance.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -132,6 +144,10 @@ measure: [vmax, freq, phase]
 **回路はそのままで、2 本の先端をコイルの上と下に当て、コイルの電圧は CH1 − CH2 で引く** (図4)。
 差 (コイルの電圧、振幅 0.37 V) は CH1 の振れ (約 1 V) の 4 割あり、8 bit でも埋もれない。電流は
 CH2 (R<sub>ref</sub>、GND 基準) で、AD と同じに読める。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/06-self-inductance-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -152,7 +168,7 @@ wires:
   - 1,8 -- 3,8 -- 5,8 -- 8,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/06-self-inductance-2.svg)
+</details>
 
 - FG は High-Z、Sine、100 kHz、振幅 1 V (Vpp で入れる機種なら 2 Vpp)。負荷は 163 Ω ほどなので、
   FG の 50 Ω で CH1 の振幅は約 0.78 V に下がる (計算値)。電圧と電流の比 (L) は変わらない
@@ -172,6 +188,10 @@ wires:
 
 巻数と L をグラフにすると、ほぼ L ∝ N² の放物線に乗る (図5。線は 100 回の 95.9 µH を N² 倍したもの。表の 200 回の 389 µH は、2 層目の分だけ線の 384 µH より上)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/graph/06-self-inductance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 L は巻数の 2 乗に比例する
@@ -185,7 +205,7 @@ notes:
   - mark 200
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/graph/06-self-inductance.svg)
+</details>
 
 分かること:
 
@@ -203,12 +223,16 @@ notes:
 
 `sim/06-self-inductance.cir` で 100 kHz の AC 解析を行い、コイルを L と巻線抵抗の直列に置いた。L は本文の計算値、巻線の抵抗 (0.77・1.58・2.98 Ω) は本文の位相差から逆算した仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 50 回 (L 24.2 µH) | 6.60 mA、CH1 0.10 V | 6.60 mA、0.100 V | 合う |
 | 100 回 (95.9 µH) | 6.13 mA (CH2 0.920 V)、0.370 V | 6.13 mA (0.920 V)、0.370 V | 合う |
 | 200 回 (389 µH) | 3.47 mA、0.847 V | 3.47 mA、0.848 V | 合う |
 | L の巻数比例 (L ∝ N²) | 24.2 → 95.9 → 389 µH | 本文の L をそのまま入れた。L 自体の計算 (コイルの幾何) は SPICE の対象外 | 対象外 |
+
+</details>
 
 ## 出典
 

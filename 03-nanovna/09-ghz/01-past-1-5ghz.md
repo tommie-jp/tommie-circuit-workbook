@@ -42,6 +42,10 @@ device: H4
 
 基板は使わず、ケーブル 2 本をバレルアダプタで直結しただけ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/01-past-1-5ghz.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ケーブル 2 本をバレルアダプタで直結
@@ -58,7 +62,7 @@ notes:
   - text 6,1 center: バレルアダプタ (ここで 2 本のケーブルをつなぐ)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/01-past-1-5ghz.svg)
+</details>
 
 - 回路図としては 1 本の線と変わらない (同軸ケーブルは伝送線路なので、この本の
   circuit フェンスには専用の記号は無い。ただの導線として描き、注記で
@@ -82,6 +86,10 @@ notes:
 描けない。ここでは位相だけ正しい**理想 (損失なし) の画面**を示し、
 実際に予想される減衰は上の表の計算値で示す。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/01-past-1-5ghz.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -100,7 +108,7 @@ notes:
   - text 2.85G 0dB: 損失の計算 −0.92 / −1.30 dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/01-past-1-5ghz.svg)
+</details>
 
 - 理想の画面は損失が無いので S21 は 0 dB のまま平ら (フェンスの制約)。
   **実際に NanoVNA-V2 で測ると、上の表のとおり右肩下がりになるはず**
@@ -130,12 +138,16 @@ notes:
 
 図2 は損失なしの線なので、`sim/01-past-1-5ghz.cir` では 50 kHz〜3 GHz で S21 = 0.00 dB・S11 は検出限界以下 (図の「理想は平ら」と合う)。ケーブルの損失の表は、`dut: line` に損失が無いため LTspice でもモデルにしていない。算術で確かめた:
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 (α_ref = 0.75 dB/m @ 1 GHz、1 m) | 算術 0.75 × √(f / 1 GHz) | 判定 |
 | --- | --- | --- | --- |
 | 500 MHz | −0.53 dB | −0.53 dB | 合う |
 | 1.5 GHz | −0.92 dB | −0.92 dB | 合う |
 | 2.0 GHz | −1.06 dB | −1.06 dB | 合う |
 | 3.0 GHz | −1.30 dB | −1.30 dB | 合う |
+
+</details>
 
 ## 出典
 

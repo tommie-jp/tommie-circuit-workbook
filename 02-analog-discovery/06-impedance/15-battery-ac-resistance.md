@@ -17,6 +17,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/15-battery-ac-resistance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗・直流を止めるコンデンサ・電池 (W1 のオフセットを電池の電圧に合わせる)
@@ -43,7 +47,7 @@ wires:
   - AD.GND -| 17,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/15-battery-ac-resistance.svg)
+</details>
 
 - B1 は測る電池。図はリチウムのコイン電池 CR2032 (3 V)。アルカリの単 3 (1.5 V) も同じ回路で測る
 - Rref (基準抵抗) は 150 Ω (オーム)。W1 の振幅 1 V で交流の電流が 6.7 mA 以下になり、Wavegen が流せる目安 (10 mA) に収まる
@@ -68,6 +72,10 @@ Impedance は CH1 と CH2 の交流の成分の比で \|Z\| を出すので、�
 **単 3 は信号がとても小さい。** 内部抵抗 0.12 Ω に 6.7 mA を流しても、両端は 0.8 mV しか振れない。
 AD3 の Scope の 14 bit の 1 目盛の分解能に近いので、平均を 100 回以上にして読む (目安)。CR2032 なら 89 mV あり、楽に読める。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/15-battery-ac-resistance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 CR2032 の 1 kHz — CH2 (電池) は 88.8 mV で CH1 (電流) より 28° 遅れる
@@ -78,7 +86,7 @@ ch2: {wave: sine 1kHz 88.8mV offset 3V phase -28.4deg, range: 50mV/div, position
 measure: [vpp, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/15-battery-ac-resistance.svg)
+</details>
 
 CH2 の Avg 3.00 V は電池の直流。CH2 だけ 50 mV/div に拡大し、直流の分を引いて中央に置いた。
 
@@ -103,6 +111,10 @@ CH2 の Avg 3.00 V は電池の直流。CH2 だけ 50 mV/div に拡大し、直�
 | CR2032 | 10 kHz | 10.1 Ω | −4.5° | 62.9 mV | R<sub>0</sub> だけが残る |
 | 単 3 | 1 kHz | 0.12 Ω | −0.2° | 0.80 mV | 1 kHz では R<sub>0</sub> だけ |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/15-battery-ac-resistance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 CR2032 の |Z| は 30 Ω (10 Hz) から 10 Ω (10 kHz) へ下がる
@@ -117,7 +129,7 @@ notes:
   - mark 10k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/15-battery-ac-resistance.svg)
+</details>
 
 分かること:
 
@@ -133,11 +145,15 @@ notes:
 W1 の振幅 1 V) を 10 Hz〜10 kHz で交流解析した。電池の直流と W1 のオフセットは打ち消し合うので、交流解析には入れていない。
 等価回路の値は本文の仮定で、**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CR2032 の \|Z\| (10 Hz・1 kHz・10 kHz) | 30.0 Ω・14.5 Ω・10.1 Ω | 29.99 Ω・14.47 Ω・10.06 Ω | 合う |
 | CR2032 の CH1・CH2 (1 kHz) | 0.921 V・88.8 mV | 0.9208 V・88.82 mV | 合う |
 | 単 3 の \|Z\| と CH2 (1 kHz) | 0.12 Ω・0.80 mV | 0.1200 Ω・0.799 mV | 合う |
+
+</details>
 
 ## 出典
 

@@ -53,6 +53,10 @@ S21 の目安は 1.89 × (並列抵抗 / re′) / 巻数比 から、7 MHz の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/21-tuned-load-link.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 同調負荷とリンク巻線 (T37-2 に 23 回 + 220 pF、リンクは 2・4・8 回)
@@ -90,7 +94,7 @@ wires:
   - J2.2 -- 13,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/21-tuned-load-link.svg)
+</details>
 
 - 8-22 の図1 と同じ形で、T1 が T37-2 に 23 回 (約 2.12 µH)、Ct が 220 pF。2 次 (B1-B2) を **2 回・4 回・8 回** に巻き替えて 3 回測る
 - 入力の結合 C1 は 10 nF (0.1 µF のリード品は 7 MHz で自己共振に近い。10 nF の X<sub>C</sub> は 7 MHz で 2.3 Ω)。
@@ -99,6 +103,10 @@ wires:
   T37-2 (鉄粉) はこの程度では飽和しない
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/21-tuned-load-link.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -157,7 +165,7 @@ wires:
   - u9 -- u5 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/21-tuned-load-link.svg)
+</details>
 
 - 8-4 と同じ 7×5 cm の基板 (横置き) に端面 SMA を左右に付ける。**+5 V の筋は 16 行 (赤)、GND の筋は 5 行 (黒)**。
   電池 (BAT、5 V) は左上、Cd (10 µF) が電源のデカップリング
@@ -184,6 +192,10 @@ wires:
 
 **先に同調回路だけ** (T1 の 1 次 + Ct。2 次は開放のまま) を CH0 と CH1 の間に直列に入れて谷を見る (8-22 の図4 と同じ測り方)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/21-tuned-load-link.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: litevna64
@@ -199,7 +211,7 @@ markers:
   - 7.395M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/21-tuned-load-link.svg)
+</details>
 
 - 谷の底が f<sub>0</sub> = 7.37 MHz (計算)。深さ −44 dB は R<sub>p</sub> ≈ 15.3 kΩ (Q<sub>u</sub> 150 の仮定) と 100 Ω の比
 - 底から 3 dB 上がる所が ±25 kHz (7.345・7.395 MHz)。**幅 49 kHz = f<sub>0</sub> / Q<sub>u</sub>** → Q<sub>u</sub> ≈ 150。実物の T37-2 は 7 MHz で 150〜200 ほど
@@ -209,6 +221,10 @@ markers:
 ## 見るべき値
 
 計算値 (ハイブリッド π の等価回路、f<sub>T</sub> 80 MHz、h<sub>FE</sub> 200、コイルの Q<sub>u</sub> 150、結合係数 1。パッドは校正に含めた後の S21)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/21-tuned-load-link.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -332,7 +348,7 @@ notes:
   - band 7M 7.2M: 7 MHz 帯
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/21-tuned-load-link.svg)
+</details>
 
 | リンク | 山 | 山の周波数 | 3 dB 幅 | Q<sub>L</sub> | 7.07 MHz の S21 | 10 MHz の S21 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -373,6 +389,8 @@ g<sub>m</sub> 倍されて出力に現れ、**コレクタに約 1.5 kΩ の抵�
 `sim/21-tuned-load-link-tank.cir` で、図3 の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 7.370 MHz | S21 | −43.75 dB | −43.75 dB | 合う |
@@ -390,6 +408,8 @@ g<sub>m</sub> 倍されて出力に現れ、**コレクタに約 1.5 kΩ の抵�
 | 2 回 | 約 23 dB | 24.6 dB (7.15 MHz) | 29.0 dB (6.97 MHz) | 620 kHz | 640 kHz | 540 kHz |
 | 4 回 | 約 27 dB | 27.1 dB (7.13 MHz) | 31.2 dB (6.95 MHz) | 920 kHz | 960 kHz | 830 kHz |
 | 8 回 | 約 27 dB | 25.8 dB (7.03 MHz) | 29.5 dB (6.90 MHz) | 2.1 MHz | 2.2 MHz | 2.0 MHz |
+
+</details>
 
 本文の式 (コレクタに 1.5 kΩ が並列に付く) で幅は 5 % 以内で合う。山の高さは 8 回だけ 1 dB ほど目安より低い (入力の損失を一律 4〜6 dB と置いた粗さ)。
 f<sub>T</sub> 200 MHz では C<sub>π</sub> が小さくベースの電圧が落ちにくいので、山はどれも 4 dB ほど高い。

@@ -25,6 +25,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/09-bldc-3phase.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 相の巻線を ULN2003A で 120° ずつずらして引く (CH1 は U・CH2 は V の出力)
@@ -65,7 +69,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/09-bldc-3phase.svg)
+</details>
 
 - U1 (ULN2003A) は 7-4 と同じダーリントンのシンクドライバ。1〜3 番の入力 (1B〜3B) に AD3 の DIO0〜DIO2 (3.3 V) を入れ、
   16・15・14 番の出力 (1C〜3C) が U・V・W 相の巻線を GND へ引く。入力には 2.7 kΩ (キロオーム) が内蔵されている
@@ -78,6 +82,10 @@ style:
   巻線の抵抗を、中点と U・V・W の間でテスターで測っておく。3 本の線しかない品 (中点が出ていない) はこの回路では回せない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/09-bldc-3phase.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -128,7 +136,7 @@ wires:
   - ADP.GND -- -b11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/09-bldc-3phase.svg)
+</details>
 
 - U1 は 14〜21 列に挿す。下の段の f14〜f16 が入力の 1〜3 番、f21 が 8 番 (GND)。上の段は右から 9 番 (e21、COM)・…・14 番 (e16)・15 番 (e15)・16 番 (e14)
 - R1〜R3 は出力の 14・15・16 列から左の 10・7・4 列へ渡す (b・c・d 行で段をずらして重ならないようにした)。モータの U・V・W の線は 10・7・4 列 (`a10`・`a7`・`a4`) に挿す。
@@ -144,6 +152,10 @@ wires:
 Patterns は DIO0〜DIO2 を Clock にし、3 本とも Frequency 2 Hz・Duty 50 %、Phase を 0°・120°・240° にする。
 Scope は 1+ を U 相、2+ を V 相にして、2 ch とも 1 V/div、50 ms/div。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/09-bldc-3phase.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 U 相 (CH1) の 1/3 周期 (120°) 後に V 相 (CH2) が ON になる
@@ -155,7 +167,7 @@ cursors: [1ms, 167.7ms]
 measure: [vmax, vmin, freq, duty, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/09-bldc-3phase.svg)
+</details>
 
 図3 は理想の形。出力が 0.9 V に下がっている間が、その相の巻線に電流が流れている間 (ON)。OFF の間は巻線を通って 5 V に戻る。
 カーソルの X1 は U 相が ON になった直後 (V 相はまだ OFF の 5 V)、X2 は V 相が ON になった直後 (2 相とも 0.9 V) で、ΔX (Δ はデルタ) = 166.7 ms は周期 500 ms の 1/3 (120°)。
@@ -194,6 +206,8 @@ Patterns を止めて DIO0 だけを H にして測る。
 `sim/09-bldc-3phase.cir` で図1 を回した。巻線は 1 相 2 Ω・1 mH (仮定)、回転による逆起電力は入れていない (止めた状態)。
 ULN2003A の 1 回路は 2.7 kΩ とダーリントン、COM へのダイオードのモデル (仮定) で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 相の電流 | 約 84 mA | 85 mA | 合う |
@@ -203,6 +217,8 @@ ULN2003A の 1 回路は 2.7 kΩ とダーリントン、COM へのダイオー�
 | U と V の ON の時刻の差 | 166.7 ms | 166.7 ms | 合う |
 | R1 の平均の電力 | 0.17 W | 0.17 W | 合う (1 W 品の半分の内側) |
 | 入力 (DIO0) の電流 | — | 0.68 mA | AD3 の DIO で出せる |
+
+</details>
 
 ## 出典
 

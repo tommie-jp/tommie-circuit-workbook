@@ -28,6 +28,10 @@ f = 7 Hz なら N = 120 × 7 / 14 = 60 rpm (1 秒に 1 回転) で、目で数�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/06-synchronous-speed.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 本の方形波を L293D で強めて BLDC を回す
@@ -70,7 +74,7 @@ notes:
   - text 6.5,7.7 small: L293D 10 番から 11 番
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/06-synchronous-speed.svg)
+</details>
 
 - A1 は AD の Patterns (ディジタル出力、3.3 V)。DIO0・DIO1・DIO2 に、周波数 f・デューティ比 50 % の方形波を 120° ずつずらして出す
 - U1A〜U1C は L293D (4 回路入りのハーフブリッジ、TI) の 3 回路。入力が H なら出力を電源 (5 V) へ、L なら GND へつなぐ。
@@ -81,6 +85,10 @@ notes:
 - 各相の電圧は方形波 (0 V と 5 V) で、2 相が 5 V・1 相が 0 V か、その逆のどちらか。1 周期に 6 回切り替わる (6 ステップ)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/06-synchronous-speed.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -137,7 +145,7 @@ wires:
   - AD.2- -- -b9 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/06-synchronous-speed.svg)
+</details>
 
 - L293D は切り欠きを左にして 10〜17 列に挿す。下の列が 1〜8 番 (f10〜f17)、上の列が右から 9〜16 番 (e17〜e10)
 - 電源: 16 番 (e10)・9 番 (e17) を上の赤レール、1 番 (f10)・8 番 (f17) を下の赤レール。
@@ -163,6 +171,10 @@ f を 3.5 Hz・7 Hz・14 Hz と変えて回転数を数える。f を上げて�
 
 f = 7 Hz の画面。図は理想 (0 V と 5 V) で描いた。実物の L293D は出力の段で電圧が下がり、H は約 3.8 V、L は約 1 V になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/06-synchronous-speed.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 f 7 Hz — V (CH2) は U (CH1) より 120° 遅れる
@@ -173,7 +185,7 @@ ch2: {wave: square 7Hz 2.5V offset 2.5V phase -120deg, range: 2V/div, position: 
 measure: [freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/06-synchronous-speed.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -283,6 +295,8 @@ MicroPython の `sleep_us` は待つたびに処理の時間が足されるの�
 同期速度は周波数と極数だけで決まる式で、SPICE で解く回路ではない (回転子の動きが SPICE にない)。算術と、
 L293D の電流・発熱の見積りだけ確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | N (3.5 / 7 / 14 Hz) | 30 / 60 / 120 rpm | 120 × f / 14 = 30 / 60 / 120 | 合う |
@@ -291,6 +305,8 @@ L293D の電流・発熱の見積りだけ確かめた。
 | V の遅れ 120° (7 Hz) | 1 周期の 1/3 | 142.9 ms ÷ 3 = 47.6 ms = 2 ステップ (23.8 ms × 2) | 合う |
 | 巻線の電流 | 0.4 A ほど | 相間 10 Ω を 1 相 5 Ω と読む。6 ステップでは 2 相が並列で 1 相に直列 = 5 + 5/2 = 7.5 Ω。(5 V − 2 V) ÷ 7.5 Ω = 0.40 A | 合う (L293D の降下 2 V は本文の仮定) |
 | L293D の発熱 | 0.8 W、30 °C ほど | 0.40 A × 2 V = 0.8 W、× 36 °C/W = 29 °C | 合う |
+
+</details>
 
 ## プログラムでの確かめ
 

@@ -19,6 +19,10 @@ Network の掃引結果は Bode 線図 (周波数を横軸に利得と位相) �
 
 5-1 と同じ回路 (R1 = 1 kΩ (キロオーム)、C1 = 100 nF)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/07-nyquist-nichols.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパス (5-1 と同じ)
@@ -35,13 +39,17 @@ wires:
   - 7,1 -- 9,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/07-nyquist-nichols.svg)
+</details>
 
 f<sub>c</sub> = 1 / (2πRC (π はパイ)) ≈ 1.59 kHz (5-1 と同じ)。
 
 ## 実体配線図
 
 5-1 と同じ配線。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/07-nyquist-nichols.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -65,7 +73,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/07-nyquist-nichols.svg)
+</details>
 
 ## 計器の設定
 
@@ -81,6 +89,10 @@ Nyquist・Nichols とも、掃引そのものは Bode と同じ (Start/Stop/Step
 Nichols では (−45°, −3.01 dB) の点にあたる。CH2 (C1 の電圧) は CH1 の 1/√2 倍 (Vpp 1.41 V、入力は 2.00 V) で、
 山が 1/8 周期 (629 µs (マイクロ秒) ÷ 8 ≈ 79 µs) 遅れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/07-nyquist-nichols.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1.59 kHz の 1 点 — CH2 は 0.71 倍で 79 µs (45°) 遅れる
@@ -92,7 +104,7 @@ cursors: [157us, 236us]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/07-nyquist-nichols.svg)
+</details>
 
 ## 見るべき値
 
@@ -120,6 +132,10 @@ measure: [vpp]
 図4 は複素平面 (Nyquist)、図5 は位相と利得 (Nichols)。どちらも同じ H(jω) を描いたもので、
 周波数の目盛りは無い (印の読み値で表の点と突き合わせる)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/07-nyquist-nichols-1.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 Nyquist — 軌跡は中心 (0.5, 0)・半径 0.5 の下半円、fc で (0.5, −0.5)
@@ -135,7 +151,11 @@ notes:
   - text 0.1 -0.05倍: 高い周波数
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/07-nyquist-nichols-1.svg)
+</details>
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/07-nyquist-nichols-2.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -150,7 +170,7 @@ notes:
   - mark -45
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/07-nyquist-nichols-2.svg)
+</details>
 
 分かること:
 
@@ -170,6 +190,8 @@ notes:
 
 `sim/07-nyquist-nichols.cir` で RC ローパス (R1 1 kΩ・C1 100 nF、理想の素子) の H(jω) を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 (Re、Im) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 15.9 Hz (0.01 f<sub>c</sub>) | +1.000、−0.010 | +0.9999、−0.0100 | 合う |
@@ -177,6 +199,8 @@ notes:
 | 1.59 kHz (f<sub>c</sub>) | +0.500、−0.500 | +0.5000、−0.5000 | 合う |
 | 3.18 kHz (2 f<sub>c</sub>) | +0.200、−0.400 | +0.2000、−0.4000 | 合う |
 | 15.9 kHz (10 f<sub>c</sub>) | +0.010、−0.099 | +0.0099、−0.0990 | 合う |
+
+</details>
 
 Nichols の組 (位相、利得) も合う: 15.9 Hz で −0.57°・0.000 dB、15.9 kHz で −84.29°・−20.04 dB、159 kHz で −89.43°・−40.00 dB。
 

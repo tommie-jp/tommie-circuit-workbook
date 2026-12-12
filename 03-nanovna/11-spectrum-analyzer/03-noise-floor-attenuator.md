@@ -25,6 +25,10 @@ device: SA
 30 dB の T 型パッドの計算値は `series` 46.9 Ω・`shunt` 3.17 Ω・`series` 46.9 Ω。
 E24 に丸めると 47 Ω・3.3 Ω・47 Ω になる (0-3 の 20 dB パッドと同じ丸め方)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/03-noise-floor-attenuator-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 30 dB パッドで信号をさらに落として tinySA へ
@@ -54,7 +58,7 @@ wires:
   - X2.GND -| 12,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/03-noise-floor-attenuator-1.svg)
+</details>
 
 ## 実体配線図
 
@@ -62,6 +66,10 @@ wires:
 浮遊容量は数 pF で、1 MHz でのリアクタンスは 5 pF でも約 32 kΩ。パッドの 47 Ω・3.3 Ω
 に比べて桁違いに大きく、減衰量はほとんど狂わない (100 MHz では約 320 Ω まで下がり、
 効き始める。高い周波数でパッドを使うなら、SMA を付けた基板で作る 3-5 か、次の節の市販品)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/breadboard/03-noise-floor-attenuator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - SA.GND -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/breadboard/03-noise-floor-attenuator.svg)
+</details>
 
 - R1・P1・P3 は、**同じ列の別の行に挿すとつながる**ことを使い、ジャンパを使わずに
   直列につなぐ (R1 の右リードと P1 の左リードが 10 列、P1 の右リード・P3 の左リード・P2 が 14 列)
@@ -137,6 +145,10 @@ wires:
 写真: Gadi Vishne, [Attenuators.jpg](https://commons.wikimedia.org/wiki/File:Attenuators.jpg)
 (Wikimedia Commons), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)。手を加えずに載せた。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/03-noise-floor-attenuator-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 市販の 30 dB アッテネータ (SMA) を tinySA の入力に付ける
@@ -169,7 +181,7 @@ notes:
   - box 8,1 12,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/03-noise-floor-attenuator-2.svg)
+</details>
 
 破線の枠の中が、市販のアッテネータの筒の中にあたる。
 
@@ -198,12 +210,16 @@ notes:
 
 `sim/03-noise-floor-attenuator.cir` で、30 dB パッドを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 理屈どおりの値 (46.9・3.17・46.9 Ω) の減衰 | 30 dB | −29.98 dB | 合う |
 | E24 (47・3.3・47 Ω) の減衰 | 29.7 dB | −29.67 dB | 合う |
 | E24 のパッドの入口 | — | 50.19 Ω (S11 −54.4 dB) | 追記 (ほぼ 50 Ω) |
 | 届く電力 (11-2 の −16.4 dBm に足す) | 約 −46.4 dBm / 自作 約 −46.1 dBm | −16.4 − 30.0 = −46.4 dBm / −16.4 − 29.7 = −46.1 dBm | 合う |
+
+</details>
 
 T 型パッドの値の式 R = 50 (K − 1) / (K + 1)、R<sub>sh</sub> = 100 K / (K² − 1) (K = 10<sup>30/20</sup> = 31.6) は、46.9 Ω・3.17 Ω と合う。ブレッドボードの浮遊容量 5 pF のリアクタンス (1 MHz で 31.8 kΩ、100 MHz で 318 Ω) も算術で合う。
 RBW 100 kHz → 3 kHz の 10 log₁₀(100/3) = 15.2 dB と、LNA の最大 16 dB は計器の仕様・性質で、SPICE の対象外。

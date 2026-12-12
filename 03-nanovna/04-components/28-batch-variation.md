@@ -31,6 +31,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 4-1 の直列治具に C1 を挿し、CH1 側の SMA には校正キットの Short を挿す (1 端子にして C1 の Z を読む)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/28-batch-variation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具にコンデンサを挿し、先を短絡する
@@ -47,11 +51,15 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/28-batch-variation.svg)
+</details>
 
 ## 実体配線図
 
 4-1 と同じ基板。C1 を f10–i10 に挿す。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/28-batch-variation.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -72,7 +80,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/28-batch-variation.svg)
+</details>
 
 - 挿し替えのたびに半田付けするとピンの長さが変わる。**10 個のピンを先に同じ長さ (胴から 5 mm) に切りそろえ**、
   f10・i10 に丸ピンのソケット (IC ソケットをばらした物) を半田付けして、そこへ挿す
@@ -101,6 +109,10 @@ wires:
 
 100 pF (ESL 5 nH) — 見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/28-batch-variation.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -116,10 +128,14 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/28-batch-variation.svg)
+</details>
 
 読んだ X から容量に直す: C = −1 / (2πf (π はパイ) X)。10 MHz なら C [pF] = 15,915.5 / (−X [Ω])。ESL の 5 nH は X を
 +0.31 Ω ずらし、読む C を 0.2% 大きくするが、10 個とも同じだけずれるので**ばらつきには効かない**。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/graph/28-batch-variation.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -135,7 +151,7 @@ notes:
   - mark 105
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/graph/28-batch-variation.svg)
+</details>
 
 ## 見るべき値
 
@@ -176,12 +192,16 @@ notes:
 (50 Ω の電源で CH0 を駆動し、先を短絡。CH0 から見た Z = 50·V(n0) / (Vs − V(n0)))。図4 の線は式の算術で確かめた。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図・表 | 周波数 | 項目 | 図・表の値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (100 pF) | 10 MHz | R / \|X\| | 0.0 Ω / 158.8 Ω | 0.0 Ω / 158.84 Ω | 合う |
 | 表 (95 pF) | 10 MHz | \|X\| | 167.2 Ω | 167.22 Ω | 合う |
 | 表 (105 pF) | 10 MHz | \|X\| | 151.3 Ω | 151.26 Ω | 合う |
 | 図4 | 95 / 100 / 105 pF | X | −167 / −159 / −151 Ω | (算術) 0.314 − 15,915.5 / C で −167.2 / −158.8 / −151.3 Ω | 合う |
+
+</details>
 
 4 点すべて合う。LTspice の .meas の出力では X の符号を確かめていないので大きさで比べた (符号はコンデンサなので −)。
 

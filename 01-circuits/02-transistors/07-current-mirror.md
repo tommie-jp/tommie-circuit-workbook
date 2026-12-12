@@ -19,6 +19,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/07-current-mirror.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 カレントミラーで LED を定電流点灯する (CH2 で RREF、CH1 で RS の電圧を見る)
@@ -50,7 +54,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/07-current-mirror.svg)
+</details>
 
 図1 の +5 V は Analog Discovery の V+ (WaveForms の Supplies で 5 V にして入れる)。
 流れるのは基準側と出力側を合わせて 15 mA ほどなので V+ で足りる。
@@ -83,6 +87,10 @@ CH2 は `RREF` の両端、CH1 は `RS` の両端の電圧をそのまま測る�
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/07-current-mirror.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 カレントミラーで LED を定電流点灯する
@@ -114,7 +122,7 @@ wires:
   - +t22 -- a22 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/07-current-mirror.svg)
+</details>
 
 図2 のとおり、5 V は Analog Discovery の V+ (赤) から上の + レールの `+t1` へ、GND (黒) は `-t2` へ入れる。
 
@@ -163,6 +171,8 @@ WaveForms の **Voltmeter** (または Scope の Measurements の Average) で C
 Q1・Q2 は 2SC1815 の代用モデル (`09-rf/sim/agc.cir` と同じ IS・BF・IKF。V<sub>AF</sub> = 100 V は仮定で、実測ではない)、
 LED は V<sub>F</sub> が約 1.5 V (1 µA (マイクロアンペア))・約 2.0 V (8.5 mA) になる仮定のモデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RREF の両端 (CH2) | 約 4.3 V (I<sub>ref</sub> 7.68 mA) | 4.30 V | 合う |
@@ -170,6 +180,8 @@ LED は V<sub>F</sub> が約 1.5 V (1 µA (マイクロアンペア))・約 2.0 
 | 同じ、Early 効果あり (V<sub>AF</sub> = 100 V) | 本文では未算入 | 0.363 V (7.7 mA) | I<sub>ref</sub> より 0.6% 多い (Q2 の V<sub>CE</sub> が Q1 より 2 V 高い分) |
 | LED 2 個直列の CH1 | 変わらない (約 0.35 V) | 0.358 V | 合う |
 | Q2 の C-E 間電圧 (LED 1 個・2 個) | 約 2.6 V・約 0.6 V | 2.64 V・0.65 V | 合う (2 個でも飽和しない) |
+
+</details>
 
 ## 出典
 

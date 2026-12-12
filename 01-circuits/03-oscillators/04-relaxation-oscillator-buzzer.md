@@ -20,6 +20,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/04-relaxation-oscillator-buzzer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 弛張発振でブザー (Q1・Q2 を左右に、C1・C2 が中央で交差する。ブザーの枝は右)
@@ -59,7 +63,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/04-relaxation-oscillator-buzzer.svg)
+</details>
 
 - 図1 は 3-1 と同じく左右対称に描いた (左が Q1、右が Q2。X 字の線は C1・C2 で、つながっていない)。R3・R4 を 100 kΩ (キロオーム)→10 kΩ、C1・C2 を 10 µF (マイクロファラド)→100 nF にしただけで、3-1 と
   **回路そのものは同じ**。周期が 1/1000 になり、耳に聞こえる周波数になる
@@ -70,6 +74,10 @@ style:
   (残像。目で追える点滅は 30〜60 Hz 程度まで)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/04-relaxation-oscillator-buzzer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -124,7 +132,7 @@ wires:
   - SC.2- -- -b13 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/04-relaxation-oscillator-buzzer.svg)
+</details>
 
 - 図2 は 3-1 の図2 と同じ並び (左に Q1 の組、右に Q2 の組) で、値だけ R3・R4 を 10 kΩ、
   C1・C2 を 100 nF にした。コレクタ (7・23 列) とベース (8・22 列) は溝をまたぐ短い線で上のブロックへ持ち上げ、
@@ -153,6 +161,10 @@ CH1 に Q1 のコレクタ、CH2 に Q2 のコレクタをつなぐ。3-1 と同
 | Time | 200 µs/div (2 ms で周期が約 2 つ見える) |
 | Trigger | CH1、立ち上がり、1.8 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/04-relaxation-oscillator-buzzer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Q1 (CH1) と Q2 (CH2) のコレクタ — 周期 約 1.06 ms で交互に上下する
@@ -164,7 +176,7 @@ cursors: [-250us, 810us]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/04-relaxation-oscillator-buzzer.svg)
+</details>
 
 図3 は SPICE の値 (周期 約 1.06 ms、オフの側 約 3.3 V、オンの側 約 0.2 V) で描いた想定の波形で、実測ではない。実物の立ち上がりは、
 ブザーの容量と C1・C2 の充電で図より少し丸くなる。カーソルの間隔 1.06 ms が 1 周期で、周波数に直すと約 940 Hz。
@@ -208,6 +220,8 @@ LED の電圧やトランジスタの V<sub>BE</sub>、定数によっては hFE
 `sim/04-relaxation-oscillator-buzzer.cir` で図1 を過渡解析で走らせた。Q1・Q2 は 3-1 と同じ 2SC1815 のモデル (BF は 120・250・400)、
 LED は 2 V (8 mA 付近) のモデル、ブザーは R5 の先の 20 nF とした。**どれも仮定で、実測の値ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 周期 | 約 1.06 ms (約 940 Hz) | 1.045 ms (約 957 Hz) | 合う |
@@ -215,6 +229,8 @@ LED は 2 V (8 mA 付近) のモデル、ブザーは R5 の先の 20 nF とし�
 | コレクタ (Q2) の Low の割合 | 約 50% | 52% | 合う |
 | オフの側のコレクタ電圧 | 約 3.3 V | 3.31 V | 合う |
 | 式の周期 1.386 RC | 1.39 ms (720 Hz) | (式のみ。モデルは LED の分だけ短い) | 本文のとおり |
+
+</details>
 
 ## 出典
 

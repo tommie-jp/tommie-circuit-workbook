@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/07-battery-internal-resistance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電池の等価回路と負荷
@@ -49,7 +53,7 @@ notes:
   - text 3,9 blue: 単 3 電池 (等価回路)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/07-battery-internal-resistance.svg)
+</details>
 
 - 点線の枠が電池 1 本。中を起電力 E と内部抵抗 r の直列と見る。E = 1.58 V、r = 0.2 Ω (オーム) は見るべき値の
   ための仮定で、測って求めるのがこの題
@@ -69,6 +73,10 @@ notes:
 **1 段 10 秒以内**で読み、読んだらすぐ負荷を外す。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/07-battery-internal-resistance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -96,7 +104,7 @@ notes:
   - text: "テスター (DC V) は電池ボックスの端子 (4 列と 18 列) に当てる"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/07-battery-internal-resistance.svg)
+</details>
 
 - 電池の + (赤) は 4 列、− (黒) は 18 列。レールは使わない
 - テスター (DC 10A) を 4 列と 8 列の間に直列に入れる。負荷は 8 列と 18 列の間
@@ -126,6 +134,10 @@ notes:
 電流計の中にも抵抗 (10 A レンジで 0.1 Ω 前後) があるので、実際の電流は表より少し小さい。
 端子の電圧と電流を**組で測る**限り、直線の傾きには効かない。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/graph/07-battery-internal-resistance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 端子の電圧は電流に比例して下がる (縦軸は 1.4 V から)
@@ -139,7 +151,7 @@ notes:
   - mark 658.3
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/graph/07-battery-internal-resistance.svg)
+</details>
 
 図3 の印は 22 Ω・4.7 Ω・2.2 Ω の 3 段 (10 Ω の 155 mA も同じ線の上に乗る)。図の読み値は有効 3 桁に丸めて出る。
 
@@ -159,6 +171,8 @@ notes:
 
 `sim/07-battery-internal-resistance.cir` で E = 1.58 V、r = 0.20 Ω の等価回路に負荷をつないだ。電流計の抵抗は 0 (理想)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 22 Ω | 71.2 mA、1.566 V | 71.2 mA、1.566 V | 合う |
@@ -166,6 +180,8 @@ notes:
 | 4.7 Ω | 322 mA、1.516 V | 322.4 mA、1.516 V | 合う |
 | 2.2 Ω | 658 mA、1.448 V | 658.3 mA、1.448 V | 合う |
 | 2.2 Ω の電力 | 0.95 W | 0.953 W | 合う |
+
+</details>
 
 ## 出典
 

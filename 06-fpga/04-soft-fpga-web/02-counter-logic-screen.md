@@ -36,6 +36,10 @@ device: WEB
 次の図は、リセットの直後から 20 クロックぶんを `logic` のフェンスで描いたもの。ブラウザの画面には時間の単位が無いので、1 クロックを 1 ms と置いた仮の目盛。
 レーンの名前は Q0〜Q7 (soft-fpga の画面では `b0`〜`b7`)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/02-counter-logic-screen.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 count が 8 になる所は Q0・Q1・Q2 が一斉に下がり Q3 が上がる
@@ -50,7 +54,7 @@ cursors: [7.25ms, 15.25ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/02-counter-logic-screen.svg)
+</details>
 
 - バスの欄は、8 本のレーンを 16 進の 1 つの数にまとめたもの。soft-fpga の画面の `count` のレーンと同じ
 - X1 (7.25 ms) では Count = 0x08、2 進で `00001000`。Q3 だけが 1

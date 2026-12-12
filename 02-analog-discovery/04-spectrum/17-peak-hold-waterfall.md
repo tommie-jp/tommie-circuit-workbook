@@ -20,6 +20,10 @@ W1 の Sweep (3-2) で 4 kHz から 7 kHz まで 10 s かけて動く正弦波�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/17-peak-hold-waterfall.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -32,7 +36,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/17-peak-hold-waterfall.svg)
+</details>
 
 実体配線図は載せない。基板を使わず、W1 と 1+ を付属のワイヤで直につなぐだけで (GND と 1− は GND へ)、つなぎ方は 0-3 の図2 と同じ。
 
@@ -51,6 +55,10 @@ Spectrum のトレースの種類 (最大値の保持・平均など) の名前�
 1024 点の取り込み時間は T = 50 ms、その間に周波数は 300 Hz/s × 50 ms = 15 Hz しか動かず、ビンの幅 20 Hz より小さい。
 8192 点 (T = 400 ms、120 Hz 動く) にすると、山が太って低く読める。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/17-peak-hold-waterfall.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図2 最大値の保持 — 10 s の掃引で 4〜7 kHz が +10 dBm の帯として残る (青は今の 1 回)
@@ -65,10 +73,14 @@ hold: sine 4kHz..7kHz/100Hz 1V
 markers: [4kHz, 5.54kHz, 7kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/17-peak-hold-waterfall.svg)
+</details>
 
 図2 は保持を 100 Hz おきの 31 回の取り込みで描いたので、帯の上に 4 dB ほどの凸凹がある (M2 は谷の 5.54 kHz で +6.17 dBm)。
 実機の掃引は取り込みごとに 15 Hz しか進まないので、帯の上はほぼ平らになる。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/graph/17-peak-hold-waterfall.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -85,10 +97,14 @@ notes:
   - mark 5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/graph/17-peak-hold-waterfall.svg)
+</details>
 
 図3 はウォーターフォールの画面ではなく、そこに明るく残る線 (時刻と周波数の組) を x-y のグラフにした物。
 ウォーターフォールの 1 行は 1 回の取り込み (50 ms) なので、10 s の掃引は 200 行の斜めの線になる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/17-peak-hold-waterfall.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -99,7 +115,7 @@ ch1: {wave: sine 5.5kHz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/17-peak-hold-waterfall.svg)
+</details>
 
 Scope の Frequency の読みは掃引につれて 4〜7 kHz を動く。図4 はその 1 瞬 (掃引の始めから 5 s) を描いた。
 

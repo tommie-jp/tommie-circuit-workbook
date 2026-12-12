@@ -22,6 +22,10 @@ CMRR = 20 log<sub>10</sub>(A<sub>dm</sub> / A<sub>cm</sub>) [dB]
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/13-cmrr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 差動増幅 (利得 10 倍)。V2 に W1、V1 に W2 (2.5 V)
@@ -65,7 +69,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/13-cmrr.svg)
+</details>
 
 - R1 = R3 = 10 kΩ (オーム)、R2 = 100 kΩ、R4 = R4a ∥ R4b = 200 kΩ ∥ 200 kΩ = 100 kΩ。利得 A<sub>dm</sub> = R2 / R1 = 10 倍
 - R4 を 2 本に分け、V+ (5 V) と GND の間に入れたのは、単電源で出力の中心を 2.5 V にするため。テブナンの等価回路で見ると
@@ -74,6 +78,10 @@ style:
   どちらも 2.5 V の直流が引かれて揺れだけが残る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/13-cmrr.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -115,7 +123,7 @@ wires:
   - j23 -- j24 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/13-cmrr.svg)
+</details>
 
 - U1 の置き方と 2 回路目の始末は 9-2 と同じ。8=V+ は下の + レール (29 列で上と渡す)
 - 非反転入力 (+) の節点は 11 列: R3 (c5〜c11)・R4a (a11 から上の + レール)・R4b (d11〜g11、下の 11 列は − レールへ) が集まり、
@@ -138,6 +146,10 @@ wires:
 同相の振幅を 0.8 V にしたのは、非反転入力が 2.5 V ± 0.73 V (1.8〜3.2 V) となり、LM358 の同相入力範囲 (V+ − 1.5 V = 3.5 V まで) に収まるため。
 差動の試験の出力は 2.5 V ± 0.5 V で、出力の上限 (3.5 V) の内側。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/13-cmrr.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 同相の試験。0.8 V の同相 (CH1) が出力に 7.3 mV (CH2) 漏れる (R2 が 1 % 低い計算)
@@ -148,7 +160,7 @@ ch2: {wave: sine 1kHz 7.27mV, range: 2mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/13-cmrr.svg)
+</details>
 
 図3 は R2 だけが 1 % 低い (99 kΩ) と置いた同相の試験の計算値。A<sub>cm</sub> = (100 / 110) × (1 + 9.9) − 9.9 = 0.00909 で、
 0.8 V の同相から 7.27 mV が出る。差動の試験では同じ回路の A<sub>dm</sub> が 9.91 倍なので、CMRR = 20 log<sub>10</sub>(9.91 / 0.00909) = 60.7 dB。
@@ -176,6 +188,10 @@ CH1 と CH2 の尺度は 100 倍違う (Vpp で読む)。
 | 4 本とも ±5 % で最悪の向き | 0.166 | 34.8 dB | 炭素皮膜のままでは差動増幅にならない |
 | 4 本とも ±0.1 % で最悪の向き | 0.00363 | 68.8 dB | ここまで揃えてもオペアンプの 80〜90 dB にはまだ届かない |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/13-cmrr.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 CMRR は合わせの悪い抵抗で決まり、高い周波数ではオペアンプで下がる (計算・目安)
@@ -190,7 +206,7 @@ notes:
   - mark 30k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/13-cmrr.svg)
+</details>
 
 - 1 kHz では抵抗の合い方が CMRR を決める。オペアンプだけの線 (90 dB) は、抵抗を完全に揃えたときの上限
 - 30 kHz より上ではオペアンプの CMRR が下がり、合わせた抵抗の効き目も薄れる。差動の利得も GBW で下がる
@@ -203,12 +219,16 @@ notes:
 `sim/13-cmrr.cir` で図1 を交流で解き、R2 を 100 kΩ と 99 kΩ、V<sub>1</sub> を 2.5 V (差動の試験) と W1 (同相の試験) に替えて 4 回走らせた。
 オペアンプは 9-2 と同じ汎用モデルで、**このモデルのオペアンプの CMRR は無限大** (抵抗の分だけを確かめた)。実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 差動の利得 (R2 100 kΩ・99 kΩ) | 10.0・9.91 倍 | 10.00・9.91 倍 | 合う |
 | 同相の利得 (R2 100 kΩ) | 0 (抵抗が揃えば) | 0 | 合う |
 | 同相の利得 (R2 99 kΩ) | 0.00909 | 0.00909 | 合う |
 | CMRR (R2 99 kΩ) | 60.7 dB | 60.7 dB | 合う |
+
+</details>
 
 4 本の最悪の組と ±5 %・±0.1 % の行は、同じ式を Python で計算して確かめた (LTspice は回していない)。
 

@@ -66,6 +66,10 @@ module top (
 endmodule
 ```
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/25-tang-nano-20k-port.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -87,7 +91,7 @@ B --> LED : led を反転 (led_n)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/25-tang-nano-20k-port.svg)
+</details>
 
 制約ファイル `top.cst`。
 
@@ -143,6 +147,10 @@ Info: Max frequency for clock 'u.clk': 303.49 MHz (PASS at 27.00 MHz)
 
 20K のヘッダの列の間は 8 ピッチなので、b 行と h 行に挿す (8-3 の図3)。10 列から挿して、左の 1〜9 列を電池とダイオードに空ける。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/25-tang-nano-20k-port.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図2 Tang Nano 20K を b 行と h 行に挿し、電池でも動かせる
@@ -166,7 +174,7 @@ wires:
   - -t11 -- a11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/25-tang-nano-20k-port.svg)
+</details>
 
 - 電池の配線は 8-3 の図3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
   `5V` は 40 番ピン (10 列)、`GND` は 39 番ピン (11 列) で、9K と場所が違う

@@ -39,6 +39,10 @@ Smith チャートの**中心からの距離は |Γ| (ガンマ)** で、SWR = (
 
 ## 擬似線路の回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/03-swr-circle-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 4 段の擬似線路と 100 Ω
@@ -69,13 +73,17 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/03-swr-circle-1.svg)
+</details>
 
 - 1 段は **直列のコイル L (2.2 µH) と、GND へのコンデンサ C (820 pF)**。両端の C1 と C5 は半分の値 (390 pF、E12) にする (π (パイ) 形の段を 4 つつないだ形で、両端の段の C が隣と共有されない)
 - 部品の値は E12。√(2.2 µH / 820 pF) = 51.8 Ω で、50 Ω の線路の代わりになる
 - 擬似線路は **約 7.5 MHz より上の周波数を通さない** (カットオフ 1 / (π√(LC)))。3 MHz までなら線路として働くが、周波数が上がるほど特性インピーダンスがずれ、SWR が少し動く (下の表)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/03-swr-circle-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -103,7 +111,7 @@ wires:
   - -t29 -- a29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/03-swr-circle-1.svg)
+</details>
 
 - 6 列目が入口。**コイル L1〜L4 が 6 → 11 → 16 → 21 → 26 列目と横に渡り、各列のコンデンサ C1〜C5 が上の − レール (GND) へ**下りる。コイルは 1 つおきに c と d の行に挿す (同じ穴に 2 本挿さないため)
 - 負荷の R1 (100 Ω) は 26 列目から 29 列目へ渡し、29 列目から黒い線で GND へ。**図 8 (先が開放) は R1 を抜くだけ**
@@ -127,6 +135,10 @@ wires:
 ## 100 Ω の手前の線路で円を回る
 
 4 段の擬似線路の先に 100 Ω を付けた負荷。**半波長 (約 2.92 MHz) で 1 周**する。SWR の線は、どの周波数でも 2.0 の近く (1.8〜2.0) にとどまる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/03-swr-circle-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -153,7 +165,7 @@ markers:
   - 2.92M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/03-swr-circle-1.svg)
+</details>
 
 - **λ (ラムダ)/4 の 1.47 MHz では、点は中心の反対側** (100 Ω → 27.9 Ω)。λ/4 の線は z を **1/z** に変える。z = 2 が z ≈ 0.5 へ
   (理想の線路なら 25 Ω。擬似線路はこの周波数で特性インピーダンスが 52.8 Ω に上がるので、52.8² / 100 = 27.9 Ω になる)
@@ -163,6 +175,10 @@ markers:
 ## 線路を 2 倍の長さにする
 
 同じ負荷で擬似線路を 8 段にすると、**同じ円を 2 周**する (半波長が約 1.47 MHz に縮むため)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/03-swr-circle-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -206,7 +222,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/03-swr-circle-2.svg)
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/03-swr-circle-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -243,11 +263,15 @@ wires:
   - -t32 -- -t35 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/03-swr-circle-2.svg)
+</details>
 
 - 8 段は half (30 列) に収まらないので、**full (63 列) のブレッドボード**に組む。並べ方は図 2 と同じで、コイルが 6 → 11 → … → 46 列目と渡り、R1 (100 Ω) は 46 列目から 49 列目へ
 - 段のつなぎ目の C は 820 pF、両端 (6 列目と 46 列目) だけ 390 pF
 - full のブレッドボードは、レールが中央で左右に切れている物がある。この図は上の − レールの 1〜49 列目を使うので、**中央 (32 列目と 35 列目の間) を黒い線でまたいでおく** (切れていない物なら無くてもよい)
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/03-swr-circle-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -283,11 +307,15 @@ markers:
   - 2.89M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/03-swr-circle-2.svg)
+</details>
 
 ## 先が開放の線路
 
 4 段の擬似線路の先を開放する (図 2 の R1 を抜く)。|Γ| = 1 なので、**外周そのものを回る** (SWR ∞)。λ/4 (1.47 MHz) で左端 (短絡と同じ) になる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/03-swr-circle-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -316,7 +344,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/03-swr-circle-3.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/03-swr-circle-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -341,7 +373,7 @@ markers:
   - 2.92M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/03-swr-circle-3.svg)
+</details>
 
 - 先が開放の線路が、λ/4 で**短絡に見える** (Smith の右端が左端に移る) のは、線路の電気的な長さを測る手がかりになる (第 5 章)
 - 先を短絡した場合は逆で、λ/4 で開放 (右端) に見える
@@ -364,6 +396,8 @@ markers:
 `sim/03-swr-circle.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 780 kHz | SWR | 1.91 | 1.91 | 合う |
@@ -373,6 +407,8 @@ markers:
 | 図6 | 1.47 MHz | SWR | 2.00 | 2.00 | 合う |
 | 図6 | 2.18 MHz | SWR | 1.71 | 1.71 | 合う |
 | 図6 | 2.89 MHz | SWR | 2.00 | 2.00 | 合う |
+
+</details>
 
 7 点すべて図の読み値と合う。
 

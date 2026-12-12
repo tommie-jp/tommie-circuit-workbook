@@ -33,6 +33,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/10-pi-and-t-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 パイ型 (C-L-C)
@@ -53,7 +57,11 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/10-pi-and-t-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/10-pi-and-t-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -75,7 +83,7 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/10-pi-and-t-2.svg)
+</details>
 
 - π 型はコイル 1 個・コンデンサ 2 個、T 型はコイル 2 個・コンデンサ 1 個。
   コイルのほうが高く損失も大きいので、**同じ特性なら π 型が選ばれることが多い**
@@ -83,6 +91,10 @@ wires:
 ## 実体配線図
 
 2 枚とも同じ大きさのユニバーサル基板に、端面 SMA 2 つ (6-1 と同じ作り)。部品面から見た図。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/10-pi-and-t-1.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -113,7 +125,11 @@ wires:
   - m9 -- m7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/10-pi-and-t-1.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/10-pi-and-t-2.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -142,7 +158,7 @@ wires:
   - m9 -- m7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/10-pi-and-t-2.svg)
+</details>
 
 - i 行が信号の通り道、l 行が GND の筋。どちらもコンデンサの下のピンを l 行へ落とす
 - コイルは軸物 (カラーコード付き)。560 nH・270 nH とも E12 の値で買える
@@ -158,6 +174,10 @@ wires:
 
 2 枚とも掃引とマーカーを同じにする。マーカーは通過帯域 (10 MHz)・
 カットオフ (30 MHz)・阻止帯域 (60 MHz・100 MHz)。π 型の**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/10-pi-and-t-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -178,9 +198,13 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/10-pi-and-t-1.svg)
+</details>
 
 T 型。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/10-pi-and-t-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -201,7 +225,7 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/10-pi-and-t-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -237,6 +261,8 @@ markers:
 `sim/10-pi-and-t.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図5 | 10 MHz | S21 | −0.02 dB | −0.02 dB | 合う |
@@ -247,6 +273,8 @@ markers:
 | 図6 | 30 MHz | S21 | −3.41 dB | −3.41 dB | 合う |
 | 図6 | 60 MHz | S21 | −18.78 dB | −18.78 dB | 合う |
 | 図6 | 100 MHz | S21 | −32.01 dB | −32.01 dB | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。
 

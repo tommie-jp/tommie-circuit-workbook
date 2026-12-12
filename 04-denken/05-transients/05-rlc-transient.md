@@ -28,6 +28,10 @@ R が小さいと電圧は最終値を**行き過ぎて揺れる** (減衰振動
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/05-rlc-transient.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RLC 直列に方形波を加える
@@ -49,7 +53,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/05-rlc-transient.svg)
+</details>
 
 - L1 = 10 mH、C1 = 100 nF で f₀ = 5.03 kHz、R_c = 2√(L/C) = 632 Ω (オーム)
 - R1 を **100 Ω・620 Ω・2.2 kΩ** と差し替える (ζ = 0.16・0.98・3.5)。620 Ω は R_c に
@@ -60,6 +64,10 @@ style:
   テスターで測り、R1 + r を R として計算し直す (100 Ω のときに一番効く)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/05-rlc-transient.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - a24 -- -t24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/05-rlc-transient.svg)
+</details>
 
 - 5〜10 列が R1、13〜18 列が L1 (軸物のインダクタ)、21〜24 列が C1 (フィルム)。
   緑の線で順につなぎ、C1 の右のピン (24 列) を GND のレールへ
@@ -104,6 +112,10 @@ wires:
 
 3 枚とも同じ設定で、変えたのは R1 だけ。同じ 100 µs の時点 (X2) で出力を比べる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/05-rlc-transient-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R = 100 Ω (ζ = 0.16) — 3.21 V まで行き過ぎ、201 µs 周期で揺れて収まる
@@ -115,7 +127,11 @@ cursors: [0, 100us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/05-rlc-transient-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/05-rlc-transient-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -128,7 +144,11 @@ cursors: [0, 100us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/05-rlc-transient-2.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/05-rlc-transient-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -141,7 +161,7 @@ cursors: [0, 100us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/05-rlc-transient-3.svg)
+</details>
 
 直列 RLC のコンデンサの電圧は 2 次の低域フィルタと同じ式で、Q = √(L/C) / R = 1 / (2ζ)。
 図の CH2 はその式 (f₀ = 5.03 kHz、Q = 3.16・0.51・0.144) で描いた理想の波形である。
@@ -187,6 +207,8 @@ R = 150 Ω、ζ = 0.24 で、最初の山は 3.21 V ではなく 2.93 V にな�
 
 `sim/05-rlc-transient-100.cir`・`-620.cir`・`-2k2.cir` で 0 → 2 V の段を R1 + L1 = 10 mH (巻線抵抗は 0) + C1 = 100 nF に加えて走らせた。CH2 = C1 の電圧。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 100 Ω の最大 | 3.21 V | 3.209 V | 合う |
@@ -196,6 +218,8 @@ R = 150 Ω、ζ = 0.24 で、最初の山は 3.21 V ではなく 2.93 V にな�
 | 2.2 kΩ の 100 µs 後 | 0.72 V | 0.715 V | 合う |
 | 2.2 kΩ の 90 % | 500 µs | 500.9 µs | 合う |
 | 2.2 kΩ の 900 µs | 1.97 V | 1.969 V | 合う |
+
+</details>
 
 ## 出典
 

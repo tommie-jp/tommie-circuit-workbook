@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/23-clock-overshoot-ringing.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 L1 と C1 で配線と受け側の入力をまねる
@@ -54,7 +58,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/23-clock-overshoot-ringing.svg)
+</details>
 
 - 共振周波数 f<sub>0</sub> = 1 / (2π (パイ) √(L × C))。C は C1 220 pF と Scope の入力容量 24 pF (AD3 の仕様) を足した 244 pF で、f<sub>0</sub> = 2.17 MHz
 - 特性インピーダンス Z<sub>0</sub> = √(L / C) = 300 Ω。直列の抵抗の合計 R (GPIO の出力抵抗 + R1) との比で減衰率 ζ (ゼータ) = R / (2 Z<sub>0</sub>) が決まる
@@ -63,6 +67,10 @@ style:
 - CH1 は GP16 (送り側)、CH2 は C1 の上 (受け側)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/23-clock-overshoot-ringing.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - AD.2- -- -t38 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/23-clock-overshoot-ringing.svg)
+</details>
 
 Pico 2 は h5。GP16 (21 番) は上の列の 24 列。R1 (b24〜b28)・L1 (c28〜c32)・C1 (d32〜d34) を上のブロックで右へ並べ、C1 の他端は a34 から −t へ。
 GND (38 番、7 列) も a7 から −t へ。1+ は a24 (GP16)、2+ は a32 (C1 の上)、GND・1−・2− は −t。
@@ -104,6 +112,10 @@ R1 を 0 Ω にするときは b24〜b28 に線を 1 本挿す。
 | Scope | CH1 2 V/div、CH2 1 V/div (6 V まで振れるので 0.5 V/div より上の範囲)、Time 500 ns/div、Trigger は CH1 の立ち上がり 1.65 V。カーソルを最初の山に置き、Measure に Maximum |
 | 標本化 | 125 MS/s (8 ns ごと)。2.17 MHz の 1 周期 461 ns に 58 点 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/23-clock-overshoot-ringing-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R1 = 0 Ω — C1 の電圧 (CH2) は 5.98 V まで跳ね、2.17 MHz で揺れる
@@ -115,7 +127,11 @@ cursors: [0, 231ns]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/23-clock-overshoot-ringing-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/23-clock-overshoot-ringing-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -128,7 +144,7 @@ cursors: [0, 255ns]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/23-clock-overshoot-ringing-2.svg)
+</details>
 
 ## Pico 2 のプログラム
 
@@ -204,11 +220,15 @@ CH2 が 0 V なら C1 の向きと列、揺れの周波数が 2.17 MHz から大
 
 `02-analog-discovery/07-logic/sim/23-clock-ringing.cir`。0〜3.3 V の段 (立ち上がり 2 ns) → 出力抵抗 40 Ω (仮定) → R1 → L1 → C1 244 pF。
 
+<details><summary>結果の表</summary>
+
 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- |
 | 0 Ω: 山 5.98 V、揺れ 2.17 MHz | 5.976 V、2.168 MHz | 合う |
 | 220 Ω: 山 4.03 V、揺れ 1.96 MHz | 4.030 V、1.958 MHz | 合う |
 | 560 Ω: 行き過ぎ 0 % | 最大 3.300 V (3.3 V を超えない) | 合う |
+
+</details>
 
 ## プログラムでの確かめ
 

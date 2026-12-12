@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/03-common-emitter-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 エミッタ接地増幅 (分圧バイアス)
@@ -58,7 +62,7 @@ style:
   pitch: 1.5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/03-common-emitter-amp.svg)
+</details>
 
 - R1 (39 kΩ (キロオーム))・R2 (10 kΩ) が分圧バイアス、R_C (2.2 kΩ) がコレクタ抵抗、
   R_E (470 Ω) がエミッタ抵抗
@@ -66,6 +70,10 @@ style:
 - Q1 は 2SC1815。V_CC は AD の Supplies (+5 V)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/03-common-emitter-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ wires:
   - a28 -- -t28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/03-common-emitter-amp.svg)
+</details>
 
 - 列 22 がベース (分圧の中点)、列 23 がコレクタ、列 24 がエミッタ。
   R1・R2・Cin はベースの列、RC・Cout はコレクタの列、RE はエミッタの列に直に挿し、
@@ -117,6 +125,10 @@ wires:
 
 入力は 50 mV と小さいので、CH1 は 20 mV/div、CH2 は 100 mV/div と V/div を分けてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/03-common-emitter-amp.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力 (CH2) は入力 (CH1) の 4.68 倍で上下が逆 (V/div は別)
@@ -127,7 +139,7 @@ ch2: {wave: ch1 | gain -4.68, range: 100mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/03-common-emitter-amp.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -175,6 +187,8 @@ measure: [vmax, phase]
 
 `sim/03-common-emitter-amp.cir` (直流動作点) と `sim/03b-common-emitter-gain.cir` (利得、入力 50 mV、1 kHz、負荷なし) を 2SC1815 の代用モデル (BF = 250、実測ではない) で走らせた。最初の本文の値は V_BE = 0.6 V・ベース電流無視の見積もりで、LTspice の V_BE は 0.63 V、分圧にベース電流が流れるぶん V_B が下がる。そこで見るべき値の表を LTspice の値に直した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V_B | 1.02 V (分圧のみ) | 0.996 V | 直した (1.00 V) |
@@ -183,6 +197,8 @@ measure: [vmax, phase]
 | V_C | 3.03 V | 3.297 V | 直した (3.30 V) |
 | V_CE | 2.61 V | 2.932 V | 直した (2.93 V) |
 | 出力の振幅 (入力 50 mV) | 約 230 mV (−4.68 倍)、実物は −4.4 倍前後 | 216 mV (−4.33 倍、位相 −180°) | 合う (R_C / (R_E + r_e′) = 2200 / 503 = −4.37 と同じ) |
+
+</details>
 
 ## 出典
 

@@ -21,6 +21,10 @@ Joule thief (ジュールシーフ) はトランジスタ 1 石と手巻きの�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/05-joule-thief.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Joule thief (CH1 は Q1 のコレクタの電圧)
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/05-joule-thief.svg)
+</details>
 
 - T1 は、同じ磁芯に 2 本の線を撚り合わせて巻いた (バイファイラ巻き) トランス。
   A 巻線は巻き始め (A1)、B 巻線は巻き終わり (B2) を電池の + に結ぶ。
@@ -71,6 +75,10 @@ style:
   (hFE の高い個体では超える)。2.2 kΩ ではそれぞれ約 1.0 mA・約 90 mA に収まる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/05-joule-thief.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -106,7 +114,7 @@ wires:
   - AD.1- -- -b20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/05-joule-thief.svg)
+</details>
 
 - T1 は、同じ磁芯にエナメル線 2 本を一緒に (バイファイラで) 10 回ずつ巻いた
   自作トランス。FT37-43 のような、フェライトのドーナツ形の磁芯 (トロイダルコア) が定番。
@@ -143,6 +151,10 @@ wires:
 平均 (SPICE で約 1.49 V。コイルの直流の電圧は 0 なので、電池の 1.5 V に等しい) は方形波の 1.15 V より高い。
 実物の周波数はコアと巻数で変わるので、時間軸 (5 µs/div) は測った周期に合わせて直す。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/05-joule-thief.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Q1 のコレクタ (SPICE をもとにした近似の形)
@@ -152,7 +164,7 @@ ch1: {wave: pulse 199kHz 1.73V offset 1.73V duty 33%, range: 1V/div, position: -
 measure: [vmax, vmin, freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/05-joule-thief.svg)
+</details>
 
 | 設定 | 値 |
 | --- | --- |

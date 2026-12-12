@@ -28,6 +28,10 @@ MOSFET のオンの割合 (デューティ比 D) を上げるほど出力は高�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/04-boost-chopper.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 昇圧チョッパ
@@ -58,7 +62,7 @@ notes:
   - text 6.5,1.5 blue: X
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/04-boost-chopper.svg)
+</details>
 
 - Vin は DC 5 V (AD の Supplies の V+)。Vg は AD の Wavegen (W1) で作る PWM (方形波、200 kHz、0〜5 V)
 - Q1 (2N7000) は**ソースが GND のローサイド**で、昇圧チョッパはこれが元の形 (10-3 のように負荷を置き換える工夫が要らない)。
@@ -70,6 +74,10 @@ notes:
 - 周波数を 10-3 の 100 kHz から 200 kHz に上げたのは、RL = 2.2 kΩ の軽い負荷でもコイルの電流を連続にするため
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/04-boost-chopper.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - j18 -- -b18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/04-boost-chopper.svg)
+</details>
 
 - 5 V は AD の Supplies (V+) を上の赤レールへ。2 列を通して溝を渡り、下の 2 列から L1 (2→7 列) へ
 - Q1 (2N7000) は平らな面を手前にして左から S・G・D (5・6・7 列、10-3 と同じ)。S を青レール、G を W1 へ。
@@ -127,6 +135,10 @@ D を 60 % より上げない。D = 75 % では Vout が約 20 V になり、RL 
 
 D = 50 % の画面。節点 X は Q1 がオンの間 0 V、オフの間 Vout + VF = 10 V で、平均が 5 V (Vin) になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/04-boost-chopper.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 D 50 % — 出力 (CH1) は 9.70 V、節点 X (CH2) の平均は Vin の 5 V
@@ -137,7 +149,7 @@ ch2: {wave: square 200kHz 5V offset 5V phase 180deg, range: 2V/div, position: -4
 measure: [avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/04-boost-chopper.svg)
+</details>
 
 出力のリップル (1.1 mV) は 2 V/div では見えない。AD3 本体のピンの入力は DC 結合だけで、直流を打ち消す Offset も
 0.5 V/div 以下の細かい目盛では ±2.5 V までしか動かせないので、9.70 V の直流は打ち消せない。見たいときは AD3 に BNC アダプタを付け、

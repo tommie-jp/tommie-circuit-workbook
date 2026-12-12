@@ -33,6 +33,10 @@ board: BB
 
 ## 等価回路
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/09-dc-generator-external.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 発電機の等価回路 (E と Ra の直列に RL)
@@ -52,7 +56,7 @@ notes:
   - text 3.6,4.6 small: 発電機 (M2)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/09-dc-generator-external.svg)
+</details>
 
 - 発電機 (9-5 の M2) を、起電力 E と電機子抵抗 Ra の直列で置いた等価回路。E は回転数に比例し、Ra は一定
 - V は 9-5 の CH2 (RL の上、GND 基準)。I = V ÷ RL
@@ -84,6 +88,10 @@ V は DC 結合の Mean、f は AC 結合にして Frequency で読む。信号�
 | 47 Ω | 3.81 V | 81.1 mA | 605 Hz | 6053 rpm | 4.06 V | 3.0 Ω | 4.14 V |
 | 22 Ω | 3.32 V | 151 mA | 564 Hz | 5636 rpm | 3.78 V | 3.0 Ω | 3.93 V |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/graph/09-dc-generator-external.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 外部特性 — 速さをそろえると傾きは Ra (3 Ω) だけになる
@@ -100,7 +108,7 @@ notes:
   - mark 151
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/graph/09-dc-generator-external.svg)
+</details>
 
 - **9-5 の組みのままだと、V は 151 mA で 1.06 V 下がる。** そのうち Ra の電圧降下は 3 Ω × 151 mA = 0.45 V で、
   残りの 0.61 V は回転数が 14 % 下がって E が減った分
@@ -116,6 +124,8 @@ notes:
 発電機の V・I・N を読んだ。回転数一定の外部特性は、同じ deck の中で E を 6537 rpm の値に固定した発電機 (同じ RL) を並べて解いた。
 **モータのモデルは仮定で、実測ではない。** RL = 開放 (1 GΩ)・100・47・22 Ω を別々に回した。
 
+<details><summary>結果の表</summary>
+
 | RL | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 開放 | V / N | 4.38 V / 6537 rpm | 4.380 V / 6537 rpm | 合う |
@@ -123,6 +133,8 @@ notes:
 | 47 Ω | V / I / N | 3.81 V / 81.1 mA / 6053 rpm | 3.812 V / 81.1 mA / 6053 rpm | 合う |
 | 22 Ω | V / I / N | 3.32 V / 151 mA / 5636 rpm | 3.323 V / 151 mA / 5636 rpm | 合う |
 | 100 / 47 / 22 Ω | 回転数一定の V と I (V0 − 3 Ω × I の直線に乗るか) | 4.38 − 3 × 0.0425 = 4.25 V、4.38 − 3 × 0.0876 = 4.12 V、4.38 − 3 × 0.175 = 3.85 V | 4.252 V / 42.5 mA、4.117 V / 87.6 mA、3.854 V / 175 mA | 合う |
+
+</details>
 
 回転数一定の発電機は同じ RL で電流が少し大きくなる (速さが落ちない分) ので、図2 の青の線の別の点に乗る。直線そのものは同じ。
 

@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/15-opamp-sum-integrate-differentiate.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM324 の 3 回路で加算 (U1A)・積分 (U1B)・微分 (U1C)
@@ -90,7 +94,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/15-opamp-sum-integrate-differentiate.svg)
+</details>
 
 - U1 は LM324 (4 回路入り)。1 回路目 (U1A) が加算、2 回路目 (U1B) が積分、3 回路目 (U1C) が微分。4 回路目は使わない
 - 加算: R₁ = R_f = 10 kΩ (キロオーム) で W1 を 1 倍、R₂ = 100 kΩ で +5 V を 1/10 倍 (0.5 V) にして足し、符号を返す。
@@ -102,6 +106,10 @@ style:
 - 入力は AD の Wavegen。W1 (正弦波、加算) と W2 (方形波は積分、三角波は微分)。電源は AD の Supplies の ±5 V
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/15-opamp-sum-integrate-differentiate.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -152,7 +160,7 @@ notes:
   - text small: 1 回目 (加算) は AD.1+ を b24 (W1)、AD.2+ を a16 (加算の出力) へ。3 回目 (微分) は AD.2+ を a18 (微分の出力) へ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/15-opamp-sum-integrate-differentiate.svg)
+</details>
 
 - LM324 は `r180` で置き、上の段 (e10〜e16) が 7〜1 番、下の段 (f10〜f16) が 8〜14 番。
   1 回路目 (14〜16 列、上) が加算、2 回路目 (10〜12 列、上) が積分、3 回路目 (10〜12 列、下) が微分
@@ -174,6 +182,10 @@ notes:
 | Scope | CH1 = その回の入力、CH2 = その回の出力。2 ch とも 500 mV/div。Time base 200 µs/div、Trigger は CH1 の立ち上がり 0 V |
 | Measure | CH2 の Maximum・Minimum・Peak-Peak・Average |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/15-opamp-sum-integrate-differentiate-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 (加算) — 出力は −(W1 + 0.5 V)。山 +0.5 V、谷 −1.5 V
@@ -184,7 +196,11 @@ ch2: {wave: ch1 | offset 0.5V | invert, range: 500mV/div}
 measure: [vmax, vmin, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/15-opamp-sum-integrate-differentiate-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/15-opamp-sum-integrate-differentiate-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -196,7 +212,11 @@ ch2: {wave: ch1 | integrate 470us | invert, range: 500mV/div}
 measure: [vpp, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/15-opamp-sum-integrate-differentiate-2.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/15-opamp-sum-integrate-differentiate-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -208,7 +228,7 @@ ch2: {wave: ch1 | hp 10us | gain -10, range: 500mV/div}
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/15-opamp-sum-integrate-differentiate-3.svg)
+</details>
 
 図5 の CH2 は、R_s を入れた微分回路の伝達関数 −(R_d / R_s) · sτ / (1 + sτ) (τ = R_s C_d = 10 µs) で描いた。
 三角波の傾きが変わる所で、出力は 10 µs かけて向きを変える。
@@ -258,11 +278,15 @@ FG の 50 Ω (オーム) は R₁・R_i (10 kΩ) に 0.5 %、R_s (1 kΩ) に 5 %
 `sim/15-opamp-sum-integrate-differentiate.cir` で、1 次遅れの OP アンプのモデル (直流の増幅度 10⁵、GBW 1 MHz。
 LM324 の代表値と仮定した。実測ではない) を 3 つ使い、加算・積分・微分を同時に走らせて、積分の R_p C_i (47 ms) の助走が消えた 1.0 s 以降を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 加算の山 / 谷 | +0.50 V / −1.50 V | +0.500 V / −1.500 V | 合う |
 | 積分の Peak-Peak / 平均 | 1.06 Vpp / 0 V | 1.063 Vpp / −0.2 mV | 合う |
 | 微分の高さ (上り / 下りの間) | −0.40 V / +0.40 V | −0.400 V / +0.400 V (波形を 0.3 ms と 0.8 ms で読んだ) | 合う |
+
+</details>
 
 ## 出典
 

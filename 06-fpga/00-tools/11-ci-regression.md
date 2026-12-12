@@ -38,6 +38,10 @@ tests/run-tests.sh        lint と試験を順に回すスクリプト
 .github/workflows/verilog.yml   GitHub Actions の設定
 ```
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/11-ci-regression.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -62,7 +66,7 @@ T --> NG
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/11-ci-regression.svg)
+</details>
 
 ## Verilog
 

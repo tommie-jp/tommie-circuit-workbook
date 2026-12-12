@@ -17,6 +17,10 @@ OP アンプの負電源 (4 章の ± 電源) や、基準電圧を少しだけ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/07-charge-pump-negative.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 チャージポンプ (負電圧)
@@ -63,7 +67,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/07-charge-pump-negative.svg)
+</details>
 
 - 555 は 3-2 と同じ非安定接続。PIN 3 (OUT) の方形波 (0〜9 V) が、
   ポンプ用のコンデンサ Cp (1 µF (マイクロファラド)) を押したり引いたりする
@@ -77,6 +81,10 @@ style:
   大きな電流は取り出せない、軽い負荷向けの方式だ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/07-charge-pump-negative.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -125,7 +133,7 @@ notes:
   - text below: 上の赤レール = +9V、青レール = GND。下の赤レール = +9V (PIN 4 用)、青レール = GND
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/07-charge-pump-negative.svg)
+</details>
 
 - 電源は 9 V の電池 (006P) かアダプタ。**AD3 の Supplies は ±5 V までで 9 V は出せない**ので、9 V は別の電源にし、AD3 は Scope だけに使う。9 V はブレッドボードの範囲 (定常 12 V 以下) に収まる。ブレッドボードを通る電流は 555 の約 10 mA と負荷の約 7 mA で、200 mA の範囲に収まる
 - 555 (U1) の PIN 8 (10 列) は `+t10 → a10` で +9 V へ、PIN 1 (10 列) は `j10 → -b10` で GND へ、PIN 4 (RESET、13 列) は `j13 → +b13` で下の赤レール (+9 V、左端の線で上の赤レールから渡す) へ
@@ -150,6 +158,10 @@ AD3 本体のピン (2×15 のヘッダー) の入力は DC 結合だけで、�
 | Time | 20 µs/div (13.8 kHz が約 3 周期) |
 | Trigger | CH1、立ち上がり、4.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/07-charge-pump-negative.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 PIN 3 の方形波 (CH1) と出力のリップル (CH2、AC 結合) — 目安
@@ -160,7 +172,7 @@ ch2: {wave: triangle 13.8kHz 53mVpp, range: 20mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/07-charge-pump-negative.svg)
+</details>
 
 図3 の CH1 は 0〜9 V (9 Vpp、2 V/div で 4.5 目盛)、周波数は約 13.8 kHz。画面下の Measurements も Vpp 9.00 V・13.80 kHz (CH1)、53.0 mV (CH2) と表の値に合う。CH2 は 53 mVpp の揺れで、「見るべき値」の表の計算値 (約 53 mV) を三角波で**目安として**描いた
 (実際の形は Cp が電荷を運ぶ瞬間の跳びを含むのこぎり状になり、大きさは使うダイオードと 555 の出力の High の電圧で変わる)。

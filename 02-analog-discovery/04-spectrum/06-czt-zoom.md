@@ -22,6 +22,10 @@ CZT でビンを細かくしても 2 本には分かれないことを確かめ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/06-czt-zoom.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1・W2 を抵抗で足して CH1 で見る
@@ -37,7 +41,7 @@ wires:
   - 1,3 -- 5,3 -- 9,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/06-czt-zoom.svg)
+</details>
 
 W1・W2 を 1 kΩ (キロオーム) ずつで足し合わせ、CH1 (1 MΩ、ほとんど電流を取らない) で
 読む。合成した電圧はほぼ (W1 + W2) ÷ 2 になるので、CH1 に現れる 2 本は
@@ -50,6 +54,10 @@ Wavegen の半分の **0.25 V** ずつ (図 3・4 はこの値で描いた)。
 話には影響しない。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/06-czt-zoom.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -71,7 +79,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/06-czt-zoom.svg)
+</details>
 
 R1 と R2 の片方の端を 10 列に挿して足し合わせ、その列から CH1 (1+) を取る。W1 は 6 列、W2 は 14 列の R の端へつなぐ。電源 (Supplies) は使わず、W1・W2 の出力だけを使う。
 
@@ -88,6 +96,10 @@ R1 と R2 の片方の端を 10 列に挿して足し合わせ、その列から
 融けることは変わらない。CZT の画面は、この図の道具が CZT を持たないので
 描いていない。CZT でもビンが細かくなるだけで、山は図4 と同じ 1 本のままになる。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/06-czt-zoom-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 通常の FFT では 50 Hz 離れた 2 本が 1 本の山になる
@@ -103,7 +115,11 @@ signal:
 markers: [5MHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/06-czt-zoom-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/06-czt-zoom-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -121,11 +137,15 @@ signal:
 markers: [5MHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/06-czt-zoom-2.svg)
+</details>
 
 時間波形では、5 MHz と 5.00005 MHz の差 50 Hz は見えない。うなりの周期は 1 / 50 Hz = 20 ms で、
 図5 の 2 µs (マイクロ秒) の窓の 1 万倍ある。窓の中では 2 本が同位相で重なり、振幅 0.25 V の 2 本の和 0.5 V (Vpp 1.00 V) の
 5 MHz 正弦波 1 本に見える (図は CH1 に映る和そのものを描いた)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/06-czt-zoom.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -137,7 +157,7 @@ cursors: [0, 200ns]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/06-czt-zoom.svg)
+</details>
 
 ## 見るべき値
 

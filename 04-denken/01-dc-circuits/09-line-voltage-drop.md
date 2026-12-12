@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/09-line-voltage-drop.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 往きと帰りの電線 (等価回路) と負荷
@@ -51,7 +55,7 @@ notes:
   - text 4.5,8.5 left blue: 帰りの線 5 m
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/09-line-voltage-drop.svg)
+</details>
 
 - E1 は USB の 5 V (0.2 A 以上出せるもの)。単 3 電池 3 本 (4.5 V) なら電圧・電流とも 0.9 倍
 - R1・R2 は電線そのものの抵抗 (等価回路)。部品ではない。φ0.2 (φ はファイ) mm の銅線 5 m で 2.74 Ω (計算値)
@@ -70,6 +74,10 @@ notes:
 巻いたままの線はコイルになるが、直流なのでインダクタンスは効かない。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/09-line-voltage-drop.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ notes:
   - text: "2 段目は RL と同じ 20 列・26 列に 47 Ω をもう 1 本 (j 行) 挿す"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/09-line-voltage-drop.svg)
+</details>
 
 - 下の + レールが 5 V、下の − レールが電源の − (送り端の GND)。6 列が送り端の +
 - 往きの線は 6 列から 20 列へ、帰りの線は 26 列から − レール (28 列) へ戻る。RL は 20 列と 26 列の間
@@ -147,6 +155,8 @@ notes:
 
 `sim/09-line-voltage-drop.cir` で往き・帰りの線を抵抗 (2.74 Ω / 0.684 Ω) に置いて走らせた。電源の内部抵抗は 0。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | φ0.2、47 Ω | 95.3 mA、4.48 V、ΔV 0.52 V、損失 50 mW | 95.3 mA、4.478 V、0.522 V、49.7 mW | 合う |
@@ -154,6 +164,8 @@ notes:
 | φ0.4、47 Ω | 103 mA、4.86 V、0.14 V、15 mW | 103.4 mA、4.859 V、0.141 V、14.6 mW | 合う |
 | φ0.4、23.5 Ω | 201 mA、4.73 V、0.28 V、55 mW | 201.1 mA、4.725 V、0.275 V、55.3 mW | 合う |
 | 往きの線だけの降下 | ΔV の半分 | 0.261 V (φ0.2、47 Ω) = ΔV の半分 | 合う |
+
+</details>
 
 ## 出典
 

@@ -44,6 +44,10 @@ SWR が 1 に近いアンテナが、よく電波を出すアンテナとは限�
 アンテナを直列 R-L-C の等価回路で表す。R1 が R<sub>rad</sub>、R2 が R<sub>loss</sub>。**キャップを被せると R1 が 0 になる**。
 基板は使わない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/22-wheeler-cap.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 小さなモノポールの給電点 (等価回路)、放射抵抗と損失抵抗
@@ -61,7 +65,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/22-wheeler-cap.svg)
+</details>
 
 - R1 = 12 Ω・R2 = 3 Ω は**仮定**した値で、作り (コイルの Q・地板の大きさ) で変わる。それを測るのがこの題
 - L1 = 200 nH・C1 = 0.669 pF は等価回路の値 (共振 435 MHz)。L1 の大半は装荷コイル、C1 は短い棒と地板の間の容量
@@ -91,6 +95,10 @@ wires:
 
 覆いなし (自由空間) の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/22-wheeler-cap-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -110,9 +118,13 @@ markers:
   - 440M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/22-wheeler-cap-1.svg)
+</details>
 
 キャップを被せた**見えるはずの画面** (設定は図2 と同じ。R だけ違う)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/22-wheeler-cap-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -133,7 +145,7 @@ markers:
   - 440M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/22-wheeler-cap-2.svg)
+</details>
 
 - 2 枚とも点は 435 MHz で Smith の実軸を横切る (X = 0、共振)。**R はその周波数で読む**
 - 図2 は r = 0.3 の円 (15 Ω)、図3 は r = 0.06 の円 (3 Ω) の上を回る。覆いの中の円は外周に近く、ほぼ全部を反射する
@@ -165,6 +177,8 @@ markers:
 LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。キャップが放射を止めること自体は回路では表せないので、
 「R<sub>rad</sub> を 0 にする」と置き換えて確かめた。η は上の表の算術。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 430 MHz | R / \|X\| / SWR | 15.0 Ω / 12.9 Ω / 3.58 | 15.0 Ω / 12.9 Ω / 3.58 | 合う |
@@ -173,6 +187,8 @@ LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。キャ
 | 図3 | 430 MHz | R / \|X\| / SWR | 3.0 Ω / 12.9 Ω / 17.78 | 3.0 Ω / 12.9 Ω / 17.78 | 合う |
 | 図3 | 435 MHz | R / \|X\| / SWR | 3.0 Ω / 0.3 Ω / 16.67 | 3.0 Ω / 0.26 Ω / 16.67 | 合う |
 | 図3 | 440 MHz | R / \|X\| / SWR | 3.0 Ω / 12.2 Ω / 17.67 | 3.0 Ω / 12.2 Ω / 17.67 | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う (SWR は図に出していないので見るべき値の表と比べた)。
 X は `.meas` の結果の符号があてにならないので大きさで比べた。

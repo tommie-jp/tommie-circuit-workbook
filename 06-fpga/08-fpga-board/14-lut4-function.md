@@ -31,6 +31,10 @@ LUT4 は 16 ビットの表 (`INIT`) を持ち、4 本の入力の値 (0〜15) �
 
 例にする 1 つめは、4 本の入力のうち 1 の数が奇数なら 1 を出す **パリティ** (4 入力の XOR) である。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/14-lut4-function.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 4 入力の XOR をゲートで描くと XOR 3 個
@@ -56,7 +60,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/14-lut4-function.svg)
+</details>
 
 ゲートでは XOR 3 個・2 段になる。FPGA では LUT4 1 個・1 段である。
 

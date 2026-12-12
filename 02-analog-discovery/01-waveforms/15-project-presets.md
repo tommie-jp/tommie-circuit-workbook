@@ -25,6 +25,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/15-project-presets.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック配線 (0-3 と同じ)
@@ -37,7 +41,7 @@ wires:
   - 1,4 -- 3,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/15-project-presets.svg)
+</details>
 
 この題は実体配線図を付けない — 0-3 と同じループバックで、W1 と 1+ の付属ワイヤを直に挿し合わせるだけ (基板を使わない)。
 
@@ -80,6 +84,10 @@ print("preset: " + freq + " Hz, " + amp + " V -> Vpp " + (2 * Scope1.Channel1.me
 
 手順: (1) 時間軸とトリガを決めてプロジェクトに保存 → (2) WaveForms を閉じて開き直し、プロジェクトを開く → (3) プリセットを Run。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/15-project-presets.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 プリセットを流した直後の画面 — Vpp 2.00 V・1.000 kHz (何度流しても同じ)
@@ -89,7 +97,7 @@ ch1: {wave: sine 1kHz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/15-project-presets.svg)
+</details>
 
 ## 見るべき値
 

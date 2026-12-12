@@ -23,6 +23,10 @@ board: BB
 
 ## 全体の構成
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/02-alu-like.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -56,7 +60,7 @@ U3 --> LV : V
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/02-alu-like.svg)
+</details>
 
 1. SUB = 0 のとき、U2 は B をそのまま通し (BX = B)、U1 の CIN は 0。U1 は **A + B** を出す
 2. SUB = 1 のとき、U2 は B の 4 ビットを全部反転し (BX = B の反転)、U1 の CIN は 1。U1 は **A + (B の反転) + 1 = A − B** を出す
@@ -125,6 +129,10 @@ S3 = A3 ⊕ BX3 ⊕ C3 (⊕ は XOR) なので、C3 = A3 ⊕ BX3 ⊕ S3 と逆�
 
 回路図は 3 枚に分ける。図1 が入力と B の反転、図2 が加算器とあふれ、図3 が表示だ。
 **同じ名前の端子 (A0〜A3・BX0〜BX3・SUB・S0〜S3・C4・V) は、図をまたいで同じ線**になる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/02-alu-like-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -206,7 +214,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/02-alu-like-1.svg)
+</details>
 
 - スイッチは DIP スイッチの 1 つ 1 つを別に描いた。`SW1₁` は SW1 の 1 番のスイッチだ。
   各スイッチの片側は +5 V、もう片側の線が入力で、10 kΩ (R1〜R9) で GND へ引く。ON で 1、OFF で 0
@@ -214,6 +222,10 @@ style:
   XOR の出力 BX0〜BX3 が、SUB = 0 なら B と同じ、SUB = 1 なら B の反転になる
 - ゲートの脇の小さな数は 74HC86 のピンの番号だ (U2A は PIN 1・2 → 3、U2D は PIN 12・13 → 11)
 - U2 の VCC (PIN 14) と GND (PIN 7) は図に描いていない。PIN 14 を +5 V、PIN 7 を GND につなぐ (図4)
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/02-alu-like-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -276,7 +288,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/02-alu-like-2.svg)
+</details>
 
 - U1 (74HC283) は**働きでピンを並べた記号**で描いた。箱の中の `05 A0` は PIN 5 が A0 だ。
   実物の DIP-16 のピンの順とは違うので、組むときは PIN の番号で探す
@@ -286,6 +298,10 @@ style:
 - 左の入力は A と BX が 1 本おきに並ぶ。CIN には SUB が入る。右の出力は S0〜S3 と COUT (= C4)
 - U3 (74HC86) の 3 個の XOR は左から右へ、P3 → C3 → V を作る。U3 の 4 個目のゲート (PIN 12・13 → 11) は使わず、
   入力の PIN 12・13 を GND につなぐ (CMOS の入力を開けておかない)。U3 の VCC と GND は U2 と同じ (図4)
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/02-alu-like-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -327,7 +343,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/02-alu-like-3.svg)
+</details>
 
 - S0〜S3・C4・V に、820 Ω と LED を 1 つずつつなぐ。1 が点灯、0 が消灯だ。S0 (LSB) が上、S3 (MSB) が下
 - LED の電流は、赤で (5 − 1.9) ÷ 820 ≒ 3.8 mA (順方向電圧 1.9 V は仮定)。緑・黄は順方向電圧が少し高く、3.5 mA ほどになる。
@@ -338,6 +354,10 @@ style:
 
 **ブレッドボードは full 1 枚。** 左から、A・B の DIP スイッチと集合抵抗、U2 (B の反転)、SUB の DIP スイッチ、U1 (加算器)、U3 (あふれ)、LED 6 つの順に置く。
 ブレッドボードの順位は half → full だが、IC 3 個 (22 列) と DIP スイッチ 3 個 (12 列) と LED 6 つ (18 列) は half (30 列) に収まらない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/02-alu-like.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -460,7 +480,7 @@ wires:
   - AD.DIO5 -- a61 orange [v3, h283]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/02-alu-like.svg)
+</details>
 
 - **電源**: AD3 の V+ (5 V、赤) を上の + レールの 1 列に、GND (黒) を上の − レールの 2 列に入れる。
   上と下のレールは、+ どうし (赤) を右の端 (63 列) で、− どうし (黒) を左の端 (1 列) でつなぐ。
@@ -544,6 +564,10 @@ AD3 の DIO は 3.3 V の LVCMOS で、5 V まで入れてよい (入力 H は 2
 図5 は、上の手順で見えるはずの Logic の画面だ (計算で作った理想の形で、実測ではない)。
 バス S を 10 進 (S) と 2 の補数 (Ssigned) の 2 とおりで並べた。カーソルは **X1 = 1 s (5 + 3)**、**X2 = 3 s (5 − 3)** に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/logic/02-alu-like.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 SUB を倒すと 5+3 が 5-3 になる。S と C4・V の並び (計算)
@@ -564,7 +588,7 @@ buses:
 cursors: [1s, 3s]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/logic/02-alu-like.svg)
+</details>
 
 ## 見るべき値 (目安)
 
@@ -623,11 +647,15 @@ cursors: [1s, 3s]
 
 加減算 (74HC283・74HC86) の論理は SPICE の対象外で、本文の真理値表とデータシートの値による。電流と遅れの算術を `sim/02-alu-like.cir` の .meas で確かめた (V<sub>F</sub> 1.9 V の仮定。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | LED 1 つの電流 (820 Ω) | 約 3.8 mA | 3.78 mA | 合う |
 | 全体の電流 (LED 6 つ + プルダウン 9 本) | 最大でも約 28 mA | 27.2 mA | 合う |
 | SUB → V の遅れ (20 + 49 + 20 ns) | ≒ 0.09 µs | 0.089 µs | 合う |
+
+</details>
 
 ## 出典
 

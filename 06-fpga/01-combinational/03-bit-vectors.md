@@ -29,6 +29,10 @@ device: SIM
 束の連結と切り出しにゲートは要らない。線を並べ替えて、つなぎ替えるだけだ。
 図 1 は 4 本の線の上に、`cat` の 4 ビットと、そこから取り出した `low` (2 本)・`msb` (1 本) の名前を付けたものだ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/03-bit-vectors.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 a と b を連結した cat と、その一部を取り出した low と msb
@@ -57,7 +61,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/03-bit-vectors.svg)
+</details>
 
 - 上から順に a の上位ビット `a1`、下位ビット `a0`、b の上位ビット `b1`、下位ビット `b0` が並ぶ。
   `{a, b}` の順がそのまま `cat3`〜`cat0` の順になる
@@ -129,6 +133,10 @@ verilator -Wall --cc --exe --build bits.v tb_bits.cpp
 下の `a`・`b`・`cat`・`low` は、上の各ビットの線をまとめて 16 進で読んだバス (束) の表示だ。
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/03-bit-vectors.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 a と b を 4 回変えたときの cat と low と msb (Verilator の実行結果から作った計算の図)
@@ -153,7 +161,7 @@ buses:
   low: low1 low0 hex
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/03-bit-vectors.svg)
+</details>
 
 ## 見るべき値
 

@@ -43,6 +43,10 @@ USB の 5 V から SW1 で入れる。D1 (1N4148) はコイルを切ったとき
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/08-switch-isolation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 G5V-2 の 1 回路目で通し、2 回路目で出口を GND へ
@@ -74,7 +78,7 @@ wires:
   - 9,2 -- 11,2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/08-switch-isolation.svg)
+</details>
 
 - 1 回路目: COM1 から a 接点 (NO1) を通って J2 へ。コイルに電流を流すと閉じる
 - 2 回路目: b 接点 (NC2) を出口 (J2 の側) に、COM2 を GND に。コイルに電流が無い
@@ -82,6 +86,10 @@ wires:
 - 使わないピン NC1・NO2 はどこにもつなげない。実体配線図では `unused:` に並べて ERC の「つながっていない」から外した
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/08-switch-isolation.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -128,7 +136,7 @@ wires:
   - r9 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/08-switch-isolation.svg)
+</details>
 
 - K1 のピンは実物の G5V-2 (DIP16 の位置のうち 8 本)。1 番 (A1) が左下
 - 信号の線 (i 行) は短く。J1 → COM1、NO1 → J2 の間は、ほかの線と並べて走らせない
@@ -151,6 +159,10 @@ wires:
 **切ったとき、2 回路目を使わない** (NC2 の線を外した) 見えるはずの画面
 (接点を 1 pF にした**等価回路**)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/08-switch-isolation-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -166,9 +178,13 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/08-switch-isolation-1.svg)
+</details>
 
 **切ったとき、2 回路目で出口を GND へ落とした** 見えるはずの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/08-switch-isolation-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -186,7 +202,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/08-switch-isolation-2.svg)
+</details>
 
 - 図3 は右上がりの直線に近い形 (1 けたで 20 dB)。300 MHz では −15 dB で、切ったつもりでも
   信号の 1/5 が通る
@@ -225,6 +241,8 @@ markers:
 `sim/08-switch-isolation.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10 MHz | S21 | −44.04 dB | −44.04 dB | 合う |
@@ -233,6 +251,8 @@ markers:
 | 図4 | 10 MHz | S21 | −82.05 dB | −82.05 dB | 合う |
 | 図4 | 100 MHz | S21 | −42.09 dB | −42.09 dB | 合う |
 | 図4 | 300 MHz | S21 | −23.32 dB | −23.32 dB | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

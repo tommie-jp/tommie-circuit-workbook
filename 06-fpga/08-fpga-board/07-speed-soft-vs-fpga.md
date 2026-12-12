@@ -47,6 +47,10 @@ device: FPGA
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/07-speed-soft-vs-fpga.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -70,7 +74,7 @@ CNT --> Q4
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/07-speed-soft-vs-fpga.svg)
+</details>
 
 ## Verilog
 
@@ -187,6 +191,10 @@ openFPGALoader -b tangnano9k top_count.fs
 
 接続は 8-3 と同じ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/07-speed-soft-vs-fpga.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 q3 (IO38) を DIO0、q4 (IO37) を DIO1 で読む。接続は 8-3 と同じ
@@ -209,7 +217,7 @@ wires:
   - U1.GND |- 10.5,8.52 -- 10.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/07-speed-soft-vs-fpga.svg)
+</details>
 
 ## 部品
 
@@ -226,6 +234,10 @@ wires:
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/07-speed-soft-vs-fpga-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -259,7 +271,7 @@ wires:
   - AD.DIO1 -- j2 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/07-speed-soft-vs-fpga-1.svg)
+</details>
 
 - 速い方の `q3` は 1.6875 MHz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
 - Pico 2 の Soft-FPGA は、5-5 の題の配線のまま別のブレッドボードで測る。AD3 は付け替える
@@ -268,6 +280,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 置き方と電池の配線は 8-3 の図3 と同じ。`q3` と `q4` は 9K と同じヘッダの 1 番・2 番 (IO73・IO74) に出す。20K の発振器も 27 MHz なので、見るべき値は最高の周波数の見積りのほかは変わらない (計算値)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/07-speed-soft-vs-fpga-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -301,7 +317,7 @@ wires:
   - AD.DIO1 -- i11 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/07-speed-soft-vs-fpga-2.svg)
+</details>
 
 | 信号 | 9K | 20K | 替わる所 |
 | --- | --- | --- | --- |
@@ -335,6 +351,10 @@ IO_LOC "q4" 74;
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/07-speed-soft-vs-fpga.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 q3 は 27 MHz の 16 分の 1 (1.6875 MHz)。q4 はその半分
@@ -349,7 +369,7 @@ cursors: [148.1ns, 740.7ns]
 trigger: q3 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/07-speed-soft-vs-fpga.svg)
+</details>
 
 カーソルは `q3` の H の真ん中に、1 周期あけて置いた。ΔX (Δ はデルタ) が `q3` の 1 周期 (16 クロック) で、1/ΔX を 16 倍するとクロックの周波数になる。
 `q4` は `q3` が下がる所で変わる (Verilator の結果と同じ)。

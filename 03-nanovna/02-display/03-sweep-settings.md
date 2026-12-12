@@ -45,6 +45,10 @@ NanoVNA の掃引範囲は**開始・終了**でも、**中心・スパン**で�
 この教科書のフェンスは開始–終了の書き方だけを取るので、中心・スパンで
 考えた範囲も開始–終了に直してから書く。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/03-sweep-settings.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -62,7 +66,7 @@ notes:
   - text 135M -40dB: 印 2 が中心 144 MHz (スパン 20 MHz の真ん中)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/03-sweep-settings.svg)
+</details>
 
 ## 見るべき値
 

@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/12-protection-devices.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 5 V の線にヒューズ F1・PTC1 (直列) とバリスタ VR1 (並列)。RL 22 Ω で過電流にする
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/12-protection-devices.svg)
+</details>
 
 電源は 5 V の USB の AC アダプタ (0.5 A 以上)。`SW1` を押している間だけ負荷 `RL` に電流が流れ、CH1 で `RL` の電圧 (÷ 22 Ω で電流) を見る。
 
@@ -64,6 +68,10 @@ style:
 - **VR1** (バリスタ電圧 22 V 前後の品): 5 V はバリスタ電圧よりずっと低いので、電流はほとんど流れない (5 V の線を引っ張らない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/12-protection-devices.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - AD.1- -- -b27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/12-protection-devices.svg)
+</details>
 
 1-16 と同じく、USB-C の受け口の基板 `J1` の VBUS (列 6) を上の + レールへ、GND (列 3) を上の − レールへ。`SW1` の上の列 9 を + レールへつなぎ、押すと下のブロックの列 11 に 5 V が来る。
 
@@ -113,6 +121,10 @@ wires:
 | 時間 | 2 s/div (画面 20 s)、トリガの点を左端に |
 | トリガ | CH1 の立ち上がり、1 V、Single。SW1 を押したまま 20 s 待つ |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/12-protection-devices.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 PTC1 が切れるようす — RL の電圧が 3.5 V から 1.3 V へ (切れる時刻 8 s は目安)
@@ -123,7 +135,7 @@ cursors: [1s, 15s]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/12-protection-devices.svg)
+</details>
 
 図3 の X1 (押した直後) は 3.5 V (160 mA)、X2 (切れた後) は 1.3 V (60 mA)。切れるまでの時間は電流と周りの温度で大きく変わる。
 データシートが約束するのは 0.5 A で 5 s 以内で、160 mA ではそれより長い (図の 8 s は形を見せるための目安)。
@@ -163,6 +175,8 @@ SW1 を離して 1 分ほど冷ますと、PTC はもとの 10 Ω 前後に戻�
 サージは `sim/12-protection-surge.cir` で、バリスタを「1 mA で 22 V、電流が電圧の 30 乗に比例する」行動モデル (仮定。品番の値ではない) にして .tran を回した。
 ヒューズと PTC の切れる時間は、熱の作りがデータシートに無いので計算していない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 押した直後の電流・RL の電圧 | 160 mA・3.5 V | 160.2 mA・3.52 V | 合う |
@@ -170,6 +184,8 @@ SW1 を離して 1 分ほど冷ますと、PTC はもとの 10 Ω 前後に戻�
 | 5 V での VR1 の電流 | ほぼ 0 | 5 × 10<sup>−23</sup> A (モデル) | 合う (実物の漏れはこれより大きいが µA 以下が目安) |
 | サージのときの負荷の電圧 (VR1 なし / あり) | 41 V / 28 V | 41.3 V / 28.3 V | 合う |
 | サージのときの VR1 の電流 | 1.9 A | 1.89 A | 合う |
+
+</details>
 
 ## 出典
 

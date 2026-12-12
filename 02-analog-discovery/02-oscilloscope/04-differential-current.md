@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/04-differential-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LED の電流を 1 Ω で測る
@@ -31,12 +35,16 @@ wires:
   - 1,4 -- 5,4 -- 7,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/04-differential-current.svg)
+</details>
 
 V+ (5 V) → R1 (330 Ω) → LED → Rs (1 Ω、電流検出用) → GND。CH1 (`1+` /
 `1-`) を Rs の両端につなぎ、差動で読む。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/04-differential-current.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -59,7 +67,7 @@ wires:
   - AD.GND -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/04-differential-current.svg)
+</details>
 
 Rs (1 Ω) は LED のカソード (14 列) の続きに置く。CH1 (`1+`) は 14 列の
 別の穴 (a14) から取り、Rs の先 (18 列) と `1-` は GND レールへ落とす。
@@ -74,6 +82,10 @@ Rs (1 Ω) は LED のカソード (14 列) の続きに置く。CH1 (`1+`) は 1
 Range を 2 mV/div まで絞ると、9.1 mV の直流が画面の半分ほどの高さに出る。
 直流には縁が無いのでトリガは掛からない (トリガの Mode を Auto にしておけば流れ続ける)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/04-differential-current.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Range を 2 mV/div に絞ると Rs の 9.1 mV (= 9.1 mA) が読める
@@ -83,7 +95,7 @@ ch1: {wave: dc 9.06mV, range: 2mV/div, position: -3div}
 measure: [avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/04-differential-current.svg)
+</details>
 
 ## 見るべき値
 

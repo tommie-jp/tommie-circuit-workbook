@@ -19,6 +19,10 @@ PIR モジュールの出力は 3.3 V なので、ロジック IC 側もツェ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/02-motion-light.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 PIR+CdS(暗さ)をANDでMOSFETへ
@@ -76,7 +80,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/02-motion-light.svg)
+</details>
 
 - 図1 はゲートを論理記号で描いた。U1A は CD40106 の 1 回路目 (PIN 1→2)、U2A は CD4081 の
   1 回路目 (PIN 1・2→3) で、記号のピンの数字が PIN 番号。VL は電源の記号 (+3.3 V) で表し、
@@ -115,6 +119,10 @@ style:
 ## ユニバーサル基板に組む
 
 作品として残すので、ブレッドボードではなくユニバーサル基板 (perfboard) に組む。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/02-motion-light.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -226,7 +234,7 @@ wires:
   - w15 -- w14
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/02-motion-light.svg)
+</details>
 
 - ユニバーサル基板は 5×7cm のユニバーサル基板を横に置いた 24 列 × 18 行 (縁のパッド付き、厚み 1.6mm の
   FR-4)。番地は基板の刷りどおりで、英字が列 (左から A〜X)、数字が行 (下から 1〜18)。DIP14 を縦に
@@ -285,6 +293,8 @@ wires:
 ツェナーは 3.3 V 品の代用 (BV = 3.25 V、20 mA でなく 5 mA で 3.3 V 前後になる仮定)、Q1 は 2N7000 の代用 (02-transistors/sim と同じ。
 V<sub>GS(th)</sub> を 1 / 2.1 / 3 V に振った)、AND の H は VL とした。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | VL | 約 3.3 V | 3.37 V | 合う (モデルの仮定による) |
@@ -292,6 +302,8 @@ V<sub>GS(th)</sub> を 1 / 2.1 / 3 V に振った)、AND の H は VL とした�
 | LED の電流 (V<sub>GS(th)</sub> 2.1 V、ゲート 3.3 V) | 約 9.1 mA | 8.86 mA (D-S 間 0.07 V) | 合う (本文は D-S 間 0 V の算術) |
 | LED の電流 (V<sub>GS(th)</sub> 1 V) | — | 8.96 mA | 合う |
 | LED の電流 (V<sub>GS(th)</sub> 3 V、上限の個体) | 暗い | 6.6 mA (D-S 間 0.83 V) | 合う (約 3 割暗い) |
+
+</details>
 
 暗さを判定する 40106 のしきい値は 3.3 V 電源でのデータが無く、モデルにしていない (対象外)。CdS の分圧は 11-3 と同じ算術
 (室内 10 kΩ で 1.65 V)。

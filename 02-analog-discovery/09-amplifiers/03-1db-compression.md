@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/03-1db-compression.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM358 非反転増幅 (9-2 と同じ、利得 11 倍)
@@ -58,11 +62,15 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/03-1db-compression.svg)
+</details>
 
 9-2 と全く同じ回路 (交流利得 = 1 + Rf/Rg = 11 倍)。振幅だけを変えて何度も測る。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/03-1db-compression.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +112,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/03-1db-compression.svg)
+</details>
 
 9-2 と同じ配置。9-2 のブレッドボードをそのまま使い、振幅だけを Wavegen 側で変えていく。
 
@@ -122,6 +130,10 @@ wires:
 CH1 (入力) は 2.5 V のバイアスに 100 mV が乗る。出力の交流分は 100 mV × 11 = 1.1 V だが、上側は 3.5 V (2.5 V + 1.0 V) で頭打ちになる。
 図は頭打ちを理想の直線で切って描いたもので、**実機は丸まりながら頭打ちになる** (3.5 V は代表値)。下側は 2.5 − 1.1 = 1.4 V まで振れて切れない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/03-1db-compression.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 100 mV は出力の上側が 3.5 V で頭打ち
@@ -132,7 +144,7 @@ ch2: {wave: ch1 | offset -2.5V | gain 11 | offset 2.5V | clip 0V 3.5V, range: 1V
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/03-1db-compression.svg)
+</details>
 
 図3 の CH2 は Vmax 3.50 V、Vmin 1.40 V。CH1 と CH2 は縦の尺度が違う (50 mV/div と 1 V/div) ので、高さを直接比べない。
 
@@ -162,6 +174,10 @@ LM358 は単電源 (Vcc = 5 V、バイアス 2.5 V) で、データシートの�
 先に計算できる 2 本 (図4) (小信号利得のまま伸ばした出力と、上側の限界 1.0 V) を描く。
 実測の点はこの 2 本の交点より手前で、上の線から丸まって離れていく。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/03-1db-compression.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 小信号の直線が上限 1.0 V に当たるのが入力 90.9 mV (計算)
@@ -175,7 +191,7 @@ notes:
   - band 60 90.9: 下がり始めるはずの所
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/03-1db-compression.svg)
+</details>
 
 分かること:
 
@@ -188,6 +204,8 @@ notes:
 オペアンプは 1 極の簡易モデル (GBW 1 MHz、SR 0.3 V/µs (µ はマイクロ)、出力は上側 V+ − 1.5 V = 3.5 V で頭打ち。LM358 の代表値を置いた**仮定**で、実測ではない)。
 このモデルは 3.5 V に届くまで直線で、届くと切れる。**実物の出力段の丸みは入っていない**。
 
+<details><summary>結果の表</summary>
+
 | 入力振幅 | 本文の数字 | LTspice の利得 | 判定 |
 | --- | --- | --- | --- |
 | 10〜80 mV | 20.83 dB | 20.81 dB | 合う |
@@ -196,6 +214,8 @@ notes:
 | 110 mV・120 mV | — | 20.36 dB・20.03 dB | — |
 | 140 mV | — | 19.33 dB | — |
 | 1 dB 圧縮点 (19.8 dB) | 90.9 mV より手前 | 約 125 mV (90.9 mV より奥) | 合わない: 硬く切るモデルでは上限の奥になる |
+
+</details>
 
 本文の「90.9 mV が上限」は合う。一方、**1 dB 圧縮点が上限より手前に出る**のは、実物の出力段が上限の手前から丸まる場合の話で、
 この簡易モデルでは確かめられない (切れ目が硬いので、切れ始めてから 1 dB 下がるまで入力をさらに 4 割ほど上げる必要がある)。

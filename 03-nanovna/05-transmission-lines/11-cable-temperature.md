@@ -34,6 +34,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/11-cable-temperature.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 と CH1 の間に 10 m のケーブル (巻いて温める)
@@ -52,7 +56,7 @@ notes:
   - text 5.5,2.7 center: 10 m・20 °C / 40 °C
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/11-cable-temperature.svg)
+</details>
 
 温め方の例: 10 m を巻いたままポリ袋に入れて口を閉じ、40 °C の湯に沈める。
 **両端のコネクタと、CH0・CH1 から来るケーブルは湯の外**に出しておく (温めたいのは
@@ -75,6 +79,10 @@ TL1 だけ。校正に使ったケーブルが温まると校正が狂う)。湯
 20 °C の測定を NanoVNA-Saver (2-4) で保存しておき、40 °C の測定と並べる。
 見えるはずの画面 (理想のモデル、損失は見ない)。20 °C。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/11-cable-temperature-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -88,9 +96,13 @@ markers:
   - 430M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/11-cable-temperature-1.svg)
+</details>
 
 40 °C (電気長が 0.2 % 延びたと仮定)。掃引とマーカーは図2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/11-cable-temperature-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -105,7 +117,7 @@ markers:
   - 430M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/11-cable-temperature-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -142,10 +154,14 @@ markers:
 `sim/11-cable-temperature.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 430 MHz | S21 位相 | 96.41° | 96.4° | 合う |
 | 図3 | 430 MHz | S21 位相 | 80.97° | 81.0° | 合う |
+
+</details>
 
 2 点すべて図の読み値と合う。
 

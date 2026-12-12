@@ -38,6 +38,10 @@ CPWG の Z₀ と実効比誘電率 ε<sub>eff</sub> (イプシロン) は等角
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/16-coplanar.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0-CH1 間に 40 mm のコプレーナ線路 (2 枚を順に測る)
@@ -56,12 +60,16 @@ notes:
   - text 5.5,2.7 center: 40 mm・38.2 Ω か 51.1 Ω
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/16-coplanar.svg)
+</details>
 
 ## 実体配線図
 
 5×7 cm の両面基板から 40 mm × 20 mm を 2 枚切り出す。表の銅は溝のほかは全部残し、via
 (0.8 mm の穴に線を通して表と裏を半田付け) で表と裏の GND を 6 mm おきに留める。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/copper/16-coplanar.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -114,7 +122,7 @@ sheets:
       J4: sma right 10 CH1
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/copper/16-coplanar.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -143,6 +151,10 @@ sheets:
 
 1 枚め (狭い溝、38.2 Ω・40 mm) の見えるはずの画面 (理想のモデル、損失は見ない)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/16-coplanar-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -162,9 +174,13 @@ expect:
     why: S11 の山を見る図で、S21 の 0.3 dB の落ち込みは読み値の表で読む
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/16-coplanar-1.svg)
+</details>
 
 2 枚め (50 Ω、51.1 Ω・40 mm)。掃引とマーカーは図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/16-coplanar-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -182,7 +198,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/16-coplanar-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -207,6 +223,8 @@ markers:
 
 `sim/16-coplanar.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、損失の無い T 素子)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (38.2 Ω) | 1.09 GHz | S11 / S21 | −11.61 dB / −0.31 dB | −11.61 dB / −0.31 dB | 合う |
@@ -215,6 +233,8 @@ markers:
 | 図4 (51.1 Ω) | 1.09 GHz | S11 | −33.25 dB | −33.25 dB | 合う |
 | 図4 | 2.18 GHz | S11 | −66.06 dB | −66.06 dB | 合う |
 | 図4 | 3 GHz | S11 | −34.04 dB | −34.04 dB | 合う |
+
+</details>
 
 .meas は大きさを線形で出すので、20 log₁₀ で dB に直した。Z₀ の表は等角写像の式を Python (SciPy の楕円積分) で解いた算術で、
 図2 の線路の札 (38.2 Ω・51.1 Ω) と合う。

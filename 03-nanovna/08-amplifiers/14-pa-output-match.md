@@ -42,6 +42,10 @@ A 級で動かすなら、コレクタの電流は V<sub>p</sub> / R<sub>L</sub>
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/14-pa-output-match.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 出力の整合回路 (Q1 の代わりに RD 100 Ω を付けて測る)
@@ -69,7 +73,7 @@ notes:
   - text 3.2,3.6 small left: Q1 のコレクタの所
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/14-pa-output-match.svg)
+</details>
 
 - RD は**測るときだけ**付ける 100 Ω。実際の回路では、ここに 2SC3355 のコレクタ (エミッタは GND、ベースは前段から) が来る
 - L1 はチョーク (コレクタに 5 V を入れる)、C4 はその 5 V の端を高周波で GND に落とす。測るときは 5 V をつながなくてよい
@@ -77,6 +81,10 @@ notes:
 - 信号はふだん左 (コレクタ) から右 (出力) へ流れる。VNA は出力の J1 から逆向きに覗く
 
 ## 実体配線図
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/copper/14-pa-output-match.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -103,7 +111,7 @@ notes:
   - text 6,13: Q1 の C
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/copper/14-pa-output-match.svg)
+</details>
 
 - 片面の銅張り基板 (50 mm × 30 mm) の表を GND にし、島 (4 mm 角) を貼る。COL がコレクタの島で、Q1 (2SC3355、TO-92) のコレクタのピンをここに
   半田付けする。**測るときは Q1 を付けず、RD (100 Ω) を COL の島から表の GND へ、リードを短くして付ける**
@@ -136,6 +144,10 @@ notes:
 | 校正 | SOL を CH0 のケーブルの先で |
 | 表示 | S11 の Log Mag と Smith |
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/14-pa-output-match.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -159,7 +171,7 @@ notes:
   - band 144M 146M: 2 m バンド
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/14-pa-output-match.svg)
+</details>
 
 - **144 MHz で S11 は約 −38 dB**、Smith の点は中心。−20 dB より下は約 128〜157 MHz
 - 100 MHz では −12 dB、Smith では中心の右 (抵抗が大きい側)。周波数を上げると点は中心を通って左上 (誘導性) へ抜ける
@@ -186,12 +198,16 @@ notes:
 `sim/14-pa-output-match.cir` で図1 を出力の J1 から `.ac` にかけた (信号源 2 V・50 Ω で入射波を 1 にし、S11 = V(o) − 1。コイルは損失なし)。
 Q1 の C<sub>ob</sub> を 0 と 1 pF の 2 通りで回した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | S11 (144 MHz) | 図3 の −38.47 dB (48.9 − j0.4 Ω) | −38.90 dB (48.95 − j0.43 Ω) | 合う (差は C4 の 1.1 Ω を図のモデルに入れていないぶん) |
 | S11 (100 MHz・160 MHz) | 図3 の −12.13 dB・−18.23 dB | −12.09 dB・−18.26 dB | 合う |
 | C<sub>ob</sub> 1 pF のときの谷 | 下にずれる | 137.7 MHz で −30.0 dB | 合う |
 | 負荷線の抵抗 | 100 Ω (式) | — | 式だけ (トランジスタはモデルにしていない) |
+
+</details>
 
 ## 出典
 

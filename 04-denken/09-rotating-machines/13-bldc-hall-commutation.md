@@ -29,6 +29,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/13-bldc-hall-commutation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 つのホール素子の出力で L293D の 3 相を切り替える
@@ -92,7 +96,7 @@ notes:
   - text 9.5,9.8 small: L293D 10 番から 11 番
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/13-bldc-hall-commutation.svg)
+</details>
 
 - H1〜H3 は A3144 (ホールスイッチ IC、回路の本の 8-8 と同じ部品)。出力はオープンコレクタで、磁石の S 極が近いと L、離れると R1〜R3 (10 kΩ) で 5 V に引き上げられて H。
   14 極の回転子は N・S が交互に並ぶので、出力はほぼデューティ比 50 % の方形波になる
@@ -112,6 +116,10 @@ notes:
 | — | 計器 | Analog Discovery 3 の Scope (2 ch) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/13-bldc-hall-commutation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -183,7 +191,7 @@ wires:
   - ADB.GND -- -b23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/13-bldc-hall-commutation.svg)
+</details>
 
 - L293D・電源・モータの線は 9-6 の図2 と同じ。9-6 で AD の DIO0〜2 を挿した所 (j11・j16・j18) に、ホール素子の H1・H2・H3 を挿す
 - 引き上げ: R1 は 10 列 (1 番、5 V) と 11 列 (2 番 1A) の間、R2 は 16 列 (7 番 2A) と 17 列 (8 番、5 V) の間 (下のブロック)。
@@ -207,6 +215,10 @@ wires:
    1 つずらすと切り替えの時刻が電気角 120° 動く。型紙を手で少し回すと時刻を細かく動かせる (**進み角**)。一番速く回る角度に留める
 3. 指で軸を軽く押さえる。速さは落ちる (f が下がる) が、止まらずに回り続ける (9-6 では脱調した)
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/13-bldc-hall-commutation.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 600 rpm (f 70 Hz) — U (CH2) は H1 (CH1) と同じ時刻で切り替わる
@@ -217,7 +229,7 @@ ch2: {wave: square 70Hz 2.5V offset 2.5V, range: 2V/div, position: -3.5div}
 measure: [freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/13-bldc-hall-commutation.svg)
+</details>
 
 図は理想 (0 V と 5 V) で描いた。f と回転数は**目安** (モータの起電力定数で決まる。2804 の BLDC で 5 V なら数百 rpm)。
 実物の U は 9-6 と同じく H が約 3.8 V、L が約 1 V になる。U が H1 と同じ時刻で切り替わるのは、L293D が入力をそのまま出すだけで、
@@ -252,6 +264,8 @@ GND 基準の題で、測る所は図1 のまま ([回路の本の 0-3](../../01
 
 ホール素子と回転子の動きは SPICE の対象外。式の算術だけ確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | 電気角 120° の機械角 (14 極) | 17.1° | 120° ÷ (14 / 2) = 17.14° | 合う |
@@ -259,6 +273,8 @@ GND 基準の題で、測る所は図1 のまま ([回路の本の 0-3](../../01
 | 図3 の周期 (5 ms/div) | 3.5 周期ほど | 1 / 70 Hz = 14.3 ms、50 ms ÷ 14.3 ms = 3.5 | 合う |
 | L293D の遅れの位相 | 0.1° 以下 | 遅れを 2 µs (目安) として 360° × 2 µs × 70 Hz = 0.05° | 合う |
 | 引き上げの電流 | 0.5 mA | 5 V ÷ 10 kΩ | 合う |
+
+</details>
 
 ## 出典
 

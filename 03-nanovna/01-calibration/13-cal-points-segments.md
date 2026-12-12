@@ -42,6 +42,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/13-cal-points-segments.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 校正ケーブル (VF 0.66 の 1 m) の先を開放
@@ -63,7 +67,7 @@ notes:
   - text 9,1 blue center: 基準面 (開放)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/13-cal-points-segments.svg)
+</details>
 
 T1 は校正ケーブル。往復の遅れは 2 × 1 m ÷ (0.66 × c) = 10.1 ns。ケーブルの先を開放にすると、
 誤差の項の位相の回り方がそのまま S11 に見える。
@@ -83,6 +87,10 @@ T1 は校正ケーブル。往復の遅れは 2 × 1 m ÷ (0.66 × c) = 10.1 ns�
 
 1 m のケーブルの先の開放を、1〜900 MHz を 101 点で掃引したときと同じ 9 MHz おきの点で見たとき (理想のモデル。55〜145 MHz だけを拡大)。点の間で位相が 32.7° 回る。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/13-cal-points-segments-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -100,9 +108,13 @@ markers:
   - 109M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/13-cal-points-segments-1.svg)
+</details>
 
 同じ物を 1001 点と同じ 0.9 MHz おきで。点の間の位相は 3.3° になり、線はなめらかになる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/13-cal-points-segments-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -121,7 +133,7 @@ markers:
   - 109M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/13-cal-points-segments-2.svg)
+</details>
 
 - 位相は 99 MHz ごとに 1 周する (1 ÷ 10.1 ns)。9 MHz おきでは 1 周を 11 点ほどで描くので、
   極の図 (右) では半径 1 の円が **11 角形** になる。辺の真ん中は円の内側に落ちる — これが補間の縮み。
@@ -168,11 +180,15 @@ markers:
 
 `sim/13-cal-points-segments.cir` で、図2・図3 のモデル (1 m・VF 0.66 の線の先を開放) を LTspice の AC 解析にかけた。理想のモデルで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | S11 の位相 (100 / 104.5 / 109 MHz) | −3.9° / −20.3° / −36.6° | −3.89° / −20.26° / −36.64° | 合う |
 | 101 点の隣り合う校正の点 (99.89 MHz と 108.88 MHz) の位相差 | 32.7° | 32.71° | 合う |
 | その 2 点の値を直線で結んだ真ん中の大きさ | 4.05 % 縮む (−0.36 dB) | 0.9595 (−0.359 dB) | 合う |
+
+</details>
 
 真ん中の大きさは、LTspice の 2 点の複素数の値を平均した算術 (補間の計算そのものは LTspice の対象外)。
 表の 30 cm・3 m・401 点・1010 点の行は Δφ の式と 1 − cos(Δφ ÷ 2) の算術。

@@ -39,6 +39,10 @@ outmask は足し算で選ぶ: **1 = 周波数 (Hz)、2 = S11 (data 0) の実部
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/circuit/06-serial-commands.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 0-3 の 20 dB パッド (43・11・43 Ω) を CH0 と CH1 の間に
@@ -60,7 +64,7 @@ notes:
   - text 7,3.6 blue left: NanoVNA の USB を PC の Python へ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/circuit/06-serial-commands.svg)
+</details>
 
 この題は実体配線図を付けない — 0-3 の perfboard の 20 dB パッド (0-3 の図2) をそのまま使う。
 
@@ -78,6 +82,10 @@ notes:
 
 20 dB パッドで見えるはずの画面。Python が書いた `.s2p` を Saver の Files ... → Load as sweep で開くと同じ線になる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/06-serial-commands.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -94,7 +102,7 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/06-serial-commands.svg)
+</details>
 
 ## Python のスクリプト
 
@@ -207,10 +215,14 @@ S21 −19.76 dB  S11 −31.19 dB」と出て、書いた `.s2p` を scikit-rf 2.
 
 `sim/06-serial-scan.cir` で図1 のパッドを AC 解析にかけた (50 Ω の電源と 50 Ω の終端)。理想のモデルで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 10 MHz | S21 / S11 | −19.76 dB / −31.19 dB | −19.76 dB / −31.19 dB (0.10285 / 0.02758) | 合う |
 | 9.970 MHz | S21 | −19.76 dB | −19.76 dB | 合う |
+
+</details>
 
 0-3 の LTspice の表 (−19.76 dB) とも同じ。
 

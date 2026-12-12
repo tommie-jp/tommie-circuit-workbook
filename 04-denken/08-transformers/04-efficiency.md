@@ -35,6 +35,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/04-efficiency.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 負荷 RL を替えて出力を測る回路
@@ -62,7 +66,7 @@ notes:
   - text 7,5 small: (3.3 から 330 Ω に替える)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/04-efficiency.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。1 kHz、振幅 2 V。8-2 の無負荷試験と同じ電圧にする
   (鉄損は電圧で決まるので、8-2 の Pi がそのまま使える)
@@ -71,6 +75,10 @@ notes:
 - M1 (CH1) は RL の両端 (V2)、M2 (CH2) は 1 次巻線の両端 (V1)。V1 は 2 V のままかを見るだけ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/04-efficiency.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - AD.2- -- -t9 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/04-efficiency.svg)
+</details>
 
 - T1 は 8-1 と同じ挿し方。1 次 (10 kΩ 側) を上のブロックの 15・18 列、2 次 (8 Ω 側) を下のブロックの 15・18 列
 - W1 は 15 列 (1 次の上)、18 列は青レール (GND) へ。CH2 (2+) は 15 列、2− は青レール
@@ -119,6 +127,10 @@ RL を 5 通りに替え、そのたびに V2 を読む。表の計算で使う�
 
 RL = 33 Ω (最大効率の所) の画面。V2 は V1 の 1/36 ほどなので、CH1 だけ 20 mV/div に上げてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/04-efficiency.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 RL 33 Ω — V2 (CH1、20 mV/div) は 55.3 mV、V1 (CH2) は 2 V
@@ -129,7 +141,7 @@ ch2: {wave: sine 1kHz 2V, range: 1V/div}
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/04-efficiency.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -168,6 +180,10 @@ Pi は 8-2 の値 (1.05 µW) を全部の行で同じに使う。
   電験の式「最大効率の負荷率 = √(鉄損 / 全負荷銅損)」と同じ形
 - 無負荷の V2 (56.6 mV) から、負荷をつなぐと V2 が下がる。この下がり方が 8-5 の電圧変動率
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/graph/04-efficiency.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 効率は銅損と鉄損が等しい 1.19 mA で最大 (縦軸の効率は 70 % から)
@@ -200,7 +216,7 @@ notes:
   - mark 1.186
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/graph/04-efficiency.svg)
+</details>
 
 実物の小型トランスで測ると、鉄損がこのモデルと違えば最大の位置も動く。**どこで最大になっても、
 その所で Pc ≒ Pi になっていること**を確かめる。効率を V1 × I1 から直に測る方法 (入力 − 出力) は、
@@ -211,6 +227,8 @@ notes:
 
 `sim/04-efficiency-*.cir` (RL = 3.3・100・330・1G Ω)、`sim/04-efficiency.cir` (33 Ω)、`sim/04b-efficiency-8.cir` (8 Ω) で、電源の内部抵抗 0 の W1 = 2 V に対して 1 kHz の AC 解析。理想変成器 (n = √(10 kΩ / 8 Ω) = 35.36) に、1 次の R1 = 300 Ω・漏れ X = 300 Ω、2 次 R2 = 0.5 Ω (Req = 925 Ω)、励磁 (I0 = 10 µA、84° 遅れ。R_c = 1.92 MΩ、L_m = 32 H を 1 次端子に並列) を付けた等価回路。値は本文の仮定で、実物のトランスの測定値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 無負荷 V2 | 56.6 mV | 56.57 mV | 合う |
@@ -220,6 +238,8 @@ notes:
 | 100 Ω | 56.2 mV / 0.397 mA / 15.8 µW | 56.15 mV / 0.397 mA / 15.8 µW | 合う |
 | 330 Ω | 56.4 mV / 0.121 mA / 4.83 µW | 56.44 mV / 0.121 mA / 4.83 µW | 合う |
 | η (33 Ω、算術 P2 / (P2 + Pc + Pi)) | 95.7 % | 46.4 / (46.4 + 1.04 + 1.05) = 95.7 % | 合う |
+
+</details>
 
 ## 出典
 

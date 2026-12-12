@@ -18,6 +18,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/08-plant-watering-alarm.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 土が乾くと Q1 が離れ、Q2・Q3 のマルチバイブレータが LED を 1 秒ごとに光らせる
@@ -61,7 +65,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/08-plant-watering-alarm.svg)
+</details>
 
 - **電極 (P1・P2)**: 5 V から R1 (10 kΩ (オーム)) と土の抵抗 R<sub>soil</sub> を通して Q1 のベースへ。VR1 (B50K を可変抵抗として使う) がベースを GND へ引く。
   Q1 が入るのは、ベースが約 0.6 V を超えるとき: R<sub>soil</sub> < VR1 × (5 V ÷ 0.6 V − 1) − 10 kΩ。VR1 が中ほど (25 kΩ) なら約 170 kΩ より低いと「湿っている」(計算値)
@@ -75,6 +79,10 @@ style:
 ## ユニバーサル基板に組む
 
 鉢の脇に置いたままにする作品なので、perfboard に組む。電極は 2 ピンのヘッダ J1 から線で鉢へ伸ばす。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/08-plant-watering-alarm.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -154,7 +162,7 @@ notes:
   - text s9 red large bold right: 1+
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/08-plant-watering-alarm.svg)
+</details>
 
 - 部品面から見た図。上の 17 行が 5 V、下の 5 行が GND。左端の a17・a5 に電源をつなぐ
 - 電極のヘッダ J1 (b13・c13): 1 番 (P1) は R1 (b16〜b14) で 5 V へ、2 番 (P2) は C 列を下りて 11 行を右へ Q1 のベース (f11) と、VR1 (c9〜e9) の 1 番へ。VR1 の中央 (ワイパー) と 3 番は GND へ
@@ -179,6 +187,10 @@ notes:
 | Measurements | Frequency・Maximum・Minimum |
 | カーソル | X1 を 60 ms (LED が光っている)、X2 を 500 ms (休んでいる) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/08-plant-watering-alarm.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 乾いた土 — Q3 のコレクタ (CH1) が約 1 秒ごとに 0.12 秒だけ落ち、LED が光る
@@ -189,7 +201,7 @@ cursors: [60ms, 500ms]
 measure: [freq, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/08-plant-watering-alarm.svg)
+</details>
 
 - 周期 0.97 秒 (1.03 Hz)、落ちている時間 0.12 秒。X1 で 0.12 V (Q3 が飽和し、LED に 8.7 mA)、X2 で 3.5 V (LED が消えている)
 - 実物では、休んでいる間のコレクタは C2 の充電で 3.4 V から 3.56 V へゆっくり上がる。図は平らに描いた
@@ -228,6 +240,8 @@ measure: [freq, vmax, vmin]
 `sim/08-plant-watering-alarm.cir` で、土の抵抗を 1 GΩ (乾き)・1 MΩ・300 kΩ・250 kΩ・200 kΩ・150 kΩ・100 kΩ・30 kΩ (湿り) の 8 通りにして 12 秒の過渡解析をし、4〜12 秒で測った。
 VR1 は 25 kΩ (中ほどの仮定)、トランジスタは 2SC1815 の代用、LED は仮定のモデルで表した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 乾き (1 GΩ) の周期・光る時間 | 約 1 秒・0.12 秒 (目安 0.15 秒) | 0.967 秒・0.123 秒 | 合う |
@@ -237,6 +251,8 @@ VR1 は 25 kΩ (中ほどの仮定)、トランジスタは 2SC1815 の代用、
 | 点滅が続く土の抵抗 | 200 kΩ 以上 | 1 GΩ・1 MΩ・300 kΩ・250 kΩ・200 kΩ で点滅 | 合う |
 | 止まる土の抵抗 | 150 kΩ 以下 | 150 kΩ・100 kΩ・30 kΩ で止まる | 合う |
 | 電源の電流の平均 (点滅中・止まり) | 2.3 mA・1.3 mA | 2.29 mA・1.23〜1.30 mA | 合う |
+
+</details>
 
 ## 出典
 

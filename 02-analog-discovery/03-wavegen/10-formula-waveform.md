@@ -45,6 +45,10 @@ Wavegen の Amplitude は −1〜1 に正規化した値に掛かるので、**�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/10-formula-waveform.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -57,11 +61,15 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/10-formula-waveform.svg)
+</details>
 
 V1 の記号は正弦だが、実際は上の CSV を Custom で出す。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/10-formula-waveform.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -80,7 +88,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/10-formula-waveform.svg)
+</details>
 
 W1 と 1+ は同じ 5 列に挿し、GND と 1− は上の − レールにまとめる。部品は無く、電源も使わない。
 
@@ -95,6 +103,10 @@ Custom は CSV の 1 周期を Frequency の速さでくり返す (3-4)。CSV �
 sin x (1 周期ぶん) と sin 3x (3 周期ぶん) が同時に入っているので、出力の
 周波数成分は **1000 Hz (基本波、sin x の分) と 3000 Hz (3 次、sin 3x の分)**
 の 2 本になる。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/spectrum/10-formula-waveform.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -111,10 +123,14 @@ signal:
 markers: [1kHz, 3kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/spectrum/10-formula-waveform.svg)
+</details>
 
 実機の CH1 に映るのは、この 2 つの和の波形 (図4 の中央の線、MATH)。
 和の中身が見えるように、図4 では成分の 1 kHz (上) と 3 kHz (下) も別に並べた。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/10-formula-waveform.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -127,7 +143,7 @@ math: {expr: ch1 + ch2, unit: V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/10-formula-waveform.svg)
+</details>
 
 ## 見るべき値
 

@@ -18,6 +18,10 @@ reviewed: 2026-12-06
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/01-lc-resonance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 R1 の電圧でトランジスタをオンにして LED を点ける
@@ -43,7 +47,7 @@ wires:
   - 1,8 -- 3,8 -- 7,8 -- 9,8 -- 12,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/01-lc-resonance.svg)
+</details>
 
 L1・C1・R1 が直列の 1 つの輪になっている。LED はこの輪の外にあり、別の 5 V から点ける。
 
@@ -73,6 +77,10 @@ L1・C1・R1 が直列の 1 つの輪になっている。LED はこの輪の外
 CH2 で上の端を測るだけで、輪の電流が I = V<sub>R1</sub> / 100 Ω で分かる。CH1 は発生器の出力を見る。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/01-lc-resonance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -107,7 +115,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/01-lc-resonance.svg)
+</details>
 
 - AD3 の W1 (Wavegen) が図1 の V1 で、オシロは Scope の 1 (CH1) と 2 (CH2)
 - 上の半分が共振の輪。列 3 に W1 (b3)・CH1 の 1+ (a3)・L1 の左のピン、
@@ -194,6 +202,10 @@ LED を光らせる 5 V の電流 (約 3〜9 mA) は USB 給電の AD3 の Suppl
 測った I<sub>peak</sub> を片対数の方眼紙 (横軸が周波数の対数、縦軸が電流) に打ち、
 図3 の 2 本 (上の表の値) と比べる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/graph/01-lc-resonance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 共振曲線 — 15.9kHz で山になり、発生器の出力抵抗が小さいほど高い
@@ -237,7 +249,7 @@ notes:
   - mark 32k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/graph/01-lc-resonance.svg)
+</details>
 
 - 頂点が 15.9 kHz からずれたら、L1 と C1 の実際の値がずれている
   (L と C がともに 10% 大きければ f<sub>0</sub> は約 9% 下がる)
@@ -251,6 +263,10 @@ notes:
 
 出力 50 Ω の発生器で見える画面 (AD3 では CH1 6 Vpp・CH2 4.99 Vpp)。CH1 は 2 V/div、CH2 は 1 V/div なので、大きさは Vpp の読み値で比べる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/01-lc-resonance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 共振点 (15.9kHz) — CH2 が最大になり、CH1 と位相が揃う
@@ -261,7 +277,7 @@ ch2: {wave: sine 15.9kHz 3.52Vpp, range: 1V/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/01-lc-resonance.svg)
+</details>
 
 - **共振点では CH1 と CH2 の位相が揃う (図4)。** リアクタンスが打ち消し合い、輪が抵抗だけに見えるため
 - 共振の前後の位相のずれと、発生器の出力抵抗の効き目は 9-32 に分けた

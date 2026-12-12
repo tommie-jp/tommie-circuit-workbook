@@ -67,6 +67,10 @@ TD4 との違いで大きいのは、**フラグを書く命令を決めた**こ
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/11-cpu8-design.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 top to bottom direction
@@ -99,7 +103,7 @@ IR -up-> PC : 飛ぶ先
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/11-cpu8-design.svg)
+</details>
 
 足し算器は 1 つだけ置き、`ADD` `ADDI` `SUB` `SUBI` で使い回す。引き算は「b を反転して 1 を足す」(11-5 と同じ)。
 `LDI` `ADDI` `SUBI` は b に引数そのものを、ほかはメモリの値を選ぶ。
@@ -556,6 +560,10 @@ Verilator と iverilog で同じ出力になった。
 `+vcd` を付けて走らせ、VCD を読んでロジックアナライザの画面と同じ形に描いた (シミュレーションの値)。
 上の桁がいつも 0 の所 (PC と IR の 7〜5、A の 7〜6) は出していない。クロックの 10 µs は試験台で決めた値。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/11-cpu8-design.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 JZ で done へ飛び、55 を OUT に出して HLT で止まる
@@ -592,7 +600,7 @@ buses:
 cursors: [105us, 165us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/11-cpu8-design.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

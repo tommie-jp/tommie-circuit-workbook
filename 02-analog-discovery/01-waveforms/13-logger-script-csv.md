@@ -19,6 +19,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/13-logger-script-csv.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 5 V を VR1 (B10K) で分け、真ん中 (w) を CH1 で読む
@@ -32,12 +36,16 @@ wires:
   - VR1.w -- 6,2.5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/13-logger-script-csv.svg)
+</details>
 
 - VR1 は B カーブ (回した角度に比例する) の 10 kΩ (キロオーム)。両端を +5 V と GND に、真ん中のピン (w) を CH1 へ
 - VR1 に流れる電流は 5 V ÷ 10 kΩ = 0.5 mA
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/13-logger-script-csv.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -59,7 +67,7 @@ wires:
   - AD.1+ -- b11 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/13-logger-script-csv.svg)
+</details>
 
 ## Script
 
@@ -123,6 +131,10 @@ Logger1.stop();
 
 2 回目の時刻を続きにしたいときは、`t0` の代わりに日時 (`new Date().toISOString()`) を 1 列目に書く。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/13-logger-script-csv.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 VR1 (B カーブ) の角度と CH1 — 150° で 2.5 V
@@ -136,7 +148,7 @@ notes:
   - mark 300
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/13-logger-script-csv.svg)
+</details>
 
 ## LTspice での確かめ (対象外)
 

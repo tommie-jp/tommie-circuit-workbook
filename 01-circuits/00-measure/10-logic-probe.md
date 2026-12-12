@@ -25,6 +25,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/10-logic-probe.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 窓コンパレータのロジックプローブ (上) と音で聞く検出器 (下)
@@ -79,7 +83,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/10-logic-probe.svg)
+</details>
 
 入力 (TIP) は、`R4`・`R5` (1 MΩ (メガオーム) ずつ) で 2.5 V に引かれた点 X につながる。`U1A`・`U1B` は LM393 の 2 回路 (記号はオペアンプと同じ三角で描くが、
 出力はトランジスタが GND へ引くだけの**開コレクタ**)。LM393 の電源 (8 番 VCC = 5 V、4 番 GND) は図に描いていない。
@@ -99,6 +103,10 @@ style:
 イヤホンから 1 kHz の音が出る。クリスタルイヤホンは数百 kΩ 以上の高インピーダンスなので、電流はほとんど要らない。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/10-logic-probe.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -149,7 +157,7 @@ wires:
   - AD.2+ -- a29 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/10-logic-probe.svg)
+</details>
 
 LM393 (U1) は列 12〜15 で溝をまたぐ。切り欠きを左にして、下の列の左から 1〜4 番、上の列の右から 5〜8 番。
 
@@ -176,6 +184,10 @@ LM393 (U1) は列 12〜15 で溝をまたぐ。切り欠きを左にして、下
 | 時間 | 500 µs/div (1 kHz の 5 周期) |
 | トリガ | CH1 の立ち上がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/10-logic-probe.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 kHz のパルスが TIP (CH1) に来ると、イヤホン (CH2) に ±3.1 V の微分波形
@@ -186,7 +198,7 @@ ch2: {wave: ch1 | hp 1ms, range: 2V/div}
 measure: [vpp, vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/10-logic-probe.svg)
+</details>
 
 図3 の CH2 は、TIP が 0 → 5 V に跳ぶたびに +3.1 V、5 → 0 V で −3.1 V に跳び、1 ms の時定数で 0 へ戻る。
 イヤホンにはこの山が 1 秒に 1000 回ずつ来て、1 kHz の音になる。山が ±5 V にならないのは、半周期 (0.5 ms) では戻りきらないため
@@ -229,6 +241,8 @@ measure: [vpp, vmax, vmin, freq]
 LM393 は開コレクタの比較器の行動モデル (出力を 25 Ω で GND へ引く、入力電流 0)、LED は 1-1 のモデルで、どちらも仮定。
 イヤホンの道は `sim/10-logic-probe-ear.cir` の .tran (0〜5 V・1 kHz の方形波) で、20〜30 ms の波形の最大・最小を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | しきい値 (上・下) | 2.91 V・1.46 V | 2.913 V・1.456 V | 合う |
@@ -237,6 +251,8 @@ LM393 は開コレクタの比較器の行動モデル (出力を 25 Ω で GND 
 | 開放 | X 2.5 V、どちらも 0 | X 2.499 V、どちらも 0 | 合う |
 | TIP 2.0 V / 3.2 V | 消える / 赤 | 消える / 赤 4.31 mA | 合う |
 | イヤホンの山 (1 kHz) | ±3.1 V | +3.11 V・−3.11 V (6.22 Vpp) | 合う |
+
+</details>
 
 ## 出典
 

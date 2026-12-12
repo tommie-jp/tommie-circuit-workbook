@@ -41,6 +41,10 @@ device: V2
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/15-microstrip-z0-er.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 に 50 mm のマイクロストリップ (先は開放か短絡)
@@ -58,7 +62,7 @@ notes:
   - text 7.2,2 left: 開放 / 短絡 (銅テープ)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/15-microstrip-z0-er.svg)
+</details>
 
 - TL1 は図2 の基板の線。先 (end) は、まず開放で測り、次に銅テープで裏の GND へつないで短絡で測る
 - 開放のとき check は TL1 の先が「どこにもつながっていない」と言う。**開放で測るのが意図**
@@ -66,6 +70,10 @@ notes:
 ## 実体配線図
 
 5×7 cm の両面基板から 50 mm × 30 mm を切り出して組む。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/copper/15-microstrip-z0-er.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -82,7 +90,7 @@ notes:
   - text 25,24: 短絡は右の縁に銅テープを巻いて裏の GND へ
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/copper/15-microstrip-z0-er.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -107,6 +115,10 @@ notes:
 
 先を**開放** (見えるはずの画面、理想のモデル。縁の効果は見ない)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/15-microstrip-z0-er-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -122,9 +134,13 @@ markers:
   - 821M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/15-microstrip-z0-er-1.svg)
+</details>
 
 先を**短絡** (掃引とマーカーは図3 と同じ)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/15-microstrip-z0-er-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -141,7 +157,7 @@ markers:
   - 821M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/15-microstrip-z0-er-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -165,11 +181,15 @@ markers:
 
 `sim/15-microstrip-z0-er.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源、先は 1 GΩ の開放か 1 µΩ (マイクロオーム) の短絡)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (開放) | 400 MHz | X | −52.08 Ω | 52.09 Ω (大きさ) | 合う |
 | 図4 (短絡) | 400 MHz | X | +48.00 Ω | 47.99 Ω | 合う |
 | 図3 | — | X が 0 を横切る周波数 | 821 MHz | 821.45 MHz | 合う |
+
+</details>
 
 .meas の im() は符号を落として返すので、開放の X は大きさで比べた (符号は Zoc = −j Z₀ cot βl から負)。
 √(52.09 × 47.99) = 50.0 Ω も合う。表の Z₀・ε<sub>eff</sub> と縁の伸び 0.6 mm は Hammerstad の式を Python で解いた算術。

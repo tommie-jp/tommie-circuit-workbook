@@ -31,6 +31,10 @@ b は外部導体の内半径)。RG-58 (a = 0.405 mm、b = 1.43 mm、ε<sub>r</s
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/18-cable-bend.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 m + 潰れた 2 cm + 1 m、先は 50 Ω の Load (潰れた所は等価回路)
@@ -54,7 +58,7 @@ notes:
   - text 10,2.7 center: 1 m
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/18-cable-bend.svg)
+</details>
 
 - TL1〜TL3 は 1 本の RG-58 (2 m、速度係数 0.66)。TL2 は潰れた所の**等価回路**
 - R1 は校正キットの Load (50 Ω)。先を終端して、潰れた所の反射だけを見る
@@ -77,6 +81,10 @@ notes:
 (3) 真ん中を 2 cm だけ潰して測る。(1) と (2) はほとんど同じ画面になる。見えるはずの画面 (3)
 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/18-cable-bend.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -97,7 +105,7 @@ markers:
   - 1.5G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/18-cable-bend.svg)
+</details>
 
 ## 見るべき値
 
@@ -127,11 +135,15 @@ markers:
 
 `sim/18-cable-bend.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源、先は 50 Ω で終端、損失の無い T 素子)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 300 MHz | S11 | −27.42 dB | −27.42 dB | 合う |
 | 図2 | 900 MHz | S11 | −18.36 dB | −18.36 dB | 合う |
 | 図2 | 1.5 GHz | S11 | −14.88 dB | −14.88 dB | 合う |
+
+</details>
 
 .meas は \|S11\| を線形で出すので (0.0426・0.121・0.180)、20 log₁₀ で dB に直した。
 

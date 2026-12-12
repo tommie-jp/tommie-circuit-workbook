@@ -23,6 +23,10 @@ UART の 1 フレームは、**スタートビット (0) → データ 8 ビッ�
 
 ## しくみ
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/06-uart-loopback.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -43,7 +47,7 @@ tx --> ring : txd, tx_state
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/06-uart-loopback.svg)
+</details>
 
 - JS は字を `send_byte()` で C++ のキューに積み、ハーネスは毎クロック、送信機が空いていれば (`tx_ready`) キューから 1 字を渡す
 - キューは 64 字ぶんで、満杯の見分けに 1 つ空けるので積めるのは 63 字まで。送信の欄は 32 字までなので、打った字は全部届く (`Hello World` の 11 字が全部出た。公開中の画面を Playwright で確かめた)
@@ -183,6 +187,10 @@ Logic Analyzer のレーンは soft-fpga の `js/sft-uart-la-defs.js` が決め�
 すると 1 ビット = 16 µs で、読み下しの `baud 62500` (1 ÷ 16 µs、計算値) はこの目盛に合わせた数。
 `rxd` は `txd` と同じ線、`clk` は 1 クロックが 2 画素ほどで塗りになるので描かない。ハーネスはクロックごとに 1 標本を記録するので `sample:` は不要。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/06-uart-loopback.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 A (0x41) の 1 フレーム。0 で始まり、下位ビットから 1 0 0 0 0 0 1 0、1 で終わる
@@ -204,7 +212,7 @@ cursors: [26us, 42us]
 trigger: TXD falling at 2us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/06-uart-loopback.svg)
+</details>
 
 - `TXD` は 2 µs (クロック 2) で 0 に落ち、スタートビットが 18 µs まで 16 クロック続く
 - 続く 8 ビットは下位から 1・0・0・0・0・0・1・0 (0x41 の 2 進を右から読んだ並び)。1 になるのは bit 0 (18〜33 µs) と bit 6 (114〜129 µs)

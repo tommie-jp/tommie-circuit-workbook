@@ -31,6 +31,10 @@ W1 = 0.5 V なら E_A = 0.5 V、E_B = 0.55 V。差 0.05 V が 20 Ω に掛かり
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/08-parallel-operation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 台の変圧器の並行運転 (TB だけ 2 次が 33 回)
@@ -77,7 +81,7 @@ notes:
   - text 8.7,4.5 left small: X
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/08-parallel-operation.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。500 kHz、振幅 0.5 V。TA・TB の 1 次 (どちらも 30 回) に並べて掛ける
 - TA は 2 次 30 回、TB は 2 次 33 回 (30 回目にタップ CT を出す)。どちらも 1 次と同じ向きに巻く (極性をそろえる。8-6)
@@ -97,6 +101,10 @@ notes:
 | — | 電源 | 使わない (AD3 の Wavegen だけ。流す電流は最大 5.6 mA) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/08-parallel-operation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -134,7 +142,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/08-parallel-operation.svg)
+</details>
 
 - TA・TB のリングは下のブロックの g 行に挿す。TA は A1 = g2・A2 = g5・B1 = g8・B2 = g11、TB は A1 = g15・A2 = g18・B1 = g22・CT = g24・B2 = g26
 - 1 次の A1 どうし (2 列と 15 列) は上のブロックの d 行の黄の線で結び、W1 は a2。A2・B2 は j 行から下の − レールへ
@@ -153,6 +161,10 @@ wires:
 
 1 回目 (無負荷): 2 本は同じ大きさで向きが逆。これが循環電流で、TB から出て TA へ入る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/08-parallel-operation-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 (無負荷) — I_A (CH1) と I_B (CH2) は同じ大きさで逆相
@@ -163,9 +175,13 @@ ch2: {wave: sine 500kHz 23.9mV phase 180deg, range: 10mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/08-parallel-operation-1.svg)
+</details>
 
 2 回目 (RL = 100 Ω): TB がほぼ全部を持ち、TA は 0.5 mA しか流さない。CH1 だけ 2 mV/div に上げてある。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/08-parallel-operation-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -177,7 +193,7 @@ ch2: {wave: sine 500kHz 48.7mV, range: 20mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/08-parallel-operation-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -220,6 +236,8 @@ LTspice の計算値 (A<sub>L</sub> の目安と結合係数 0.999 の仮定)。
 結合 k = 0.999、巻線抵抗 0.15 Ω。負荷と TB の出力の端を変えて 4 通り回した。どれも仮定で、実物の測定値ではない。
 位相は同じ回路を Python の複素数で解いて確かめた (LTspice の大きさと 1 % で一致)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 回目 I_A / I_B | 2.39 / 2.39 mA、逆相 | 2.388 / 2.388 mA | 合う |
@@ -227,6 +245,8 @@ LTspice の計算値 (A<sub>L</sub> の目安と結合係数 0.999 の仮定)。
 | 3 回目 I_A / I_B / I_L | 2.36 / 2.39 / 4.75 mA | 2.359 / 2.393 / 4.752 mA | 合う |
 | 4 回目 | 0 | 0.25 nA | 合う |
 | W1 の電流 (2 回目) | 5.6 mA | 5.58 mA | 合う |
+
+</details>
 
 ## 出典
 

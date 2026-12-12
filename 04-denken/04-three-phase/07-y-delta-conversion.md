@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/07-y-delta-conversion-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 線のシャントと Y 負荷 (1 kΩ)
@@ -76,7 +80,11 @@ notes:
   - text 23.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/07-y-delta-conversion-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/07-y-delta-conversion-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -110,13 +118,17 @@ notes:
   - text 9,10: b
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/07-y-delta-conversion-2.svg)
+</details>
 
 - 図1 の左は 4-1 の三相電源 (図2 の PA・PB・PC は図1 の 1・2・3 相目の線)。R_La・R_Lb・R_Lc (各 330 Ω) は線のシャントで、送電線の抵抗の役もする
 - 図1 は Y (各 1 kΩ)。N はどこにもつながない。図2 は同じ 3 つの端子 a・b・c に Δ (各 3.0 kΩ) をつなぐ
 - CH1 は R_La の両端 (差動、÷ 330 Ω が線電流)。CH2 は端子 a の電圧 (GND 基準)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/07-y-delta-conversion.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -169,7 +181,7 @@ notes:
   - text small: 38・45・52 列が負荷の端子 a・b・c。41・48・55 列を束ねた緑の線が N (浮かせたまま)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/07-y-delta-conversion.svg)
+</details>
 
 - 三相電源の部分は 4-5 と同じ。35・42・49 列から d 行のシャント (330 Ω) を通って、38・45・52 列が負荷の端子 a・b・c
 - Y: b 行の 1 kΩ の右の端 (41・48・55 列) を a 行と c 行の緑の線で束ねて N にする。N は GND につながない
@@ -189,6 +201,10 @@ notes:
 
 Y と Δ で同じ画面になる。線電流は 0.75 mA で、W1・W2 と TL071 の出力に十分小さい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/07-y-delta-conversion.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 Y でも Δ でも同じ — R_La (CH1) 0.248 V、端子 a (CH2) 0.752 V、同相
@@ -199,7 +215,7 @@ ch2: {wave: sine 1kHz 0.752V, range: 200mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/07-y-delta-conversion.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -239,6 +255,8 @@ R_La の両端 (0.248 V) は 1 相目の振れ (1 V) の 25 % あり 8 bit で�
 
 `sim/07-y-delta-conversion.cir` (Y 各 1 kΩ)、`sim/07b-y-delta-conversion-delta.cir` (Δ 各 3 kΩ)、`sim/07c-y-delta-conversion-delta1k.cir` (Δ 各 1 kΩ) で線に 330 Ω をつけて走らせた。電源は 1 相目 0°、2 相目 −120°、反転加算 (R = 10 kΩ) の理想オペアンプで 3 相目 = −(v1 + v2) とした。TL071 の実物のオフセットや帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Y 各 1 kΩ の CH1 / CH2 | 0.248 / 0.752 V | 0.248 / 0.752 V | 合う |
@@ -246,6 +264,8 @@ R_La の両端 (0.248 V) は 1 相目の振れ (1 V) の 25 % あり 8 bit で�
 | Δ 各 1 kΩ (変換せず) | 0.498 / 0.502 V (線電流 1.51 mA) | 0.497 / 0.503 V (線電流 1.51 mA) | 合う |
 | Δ 3 kΩ の 1 辺 | 1.30 V | 1.302 V | 合う |
 | 位相 (CH2 − CH1) | 0° | 0.00° | 合う |
+
+</details>
 
 ## 出典
 

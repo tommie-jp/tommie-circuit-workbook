@@ -19,6 +19,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/20-mic-pink-noise.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 のピンクノイズでスピーカーを鳴らし、マイクアンプ (4-10) で拾う
@@ -53,13 +57,17 @@ notes:
   - text 8,9.8 blue: 音 (約 2 cm)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/20-mic-pink-noise.svg)
+</details>
 
 - 上はマイクアンプ (4-10 の図1 と同じ)。MK1 の音を Q1 で約 15 倍 (LTspice) にして CH1 へ
 - 下はスピーカー (3-9 の図1 と同じ)。W1 から RS 150 Ω (Ω はオーム) を通して 8 Ω のスピーカーを鳴らし、CH2 は W1 そのものを読む
 - MK1 をスピーカーの正面 2 cm ほどに向ける。間の距離と向きを変えると特性も変わるので、テープで固定して比べる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/20-mic-pink-noise.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - j28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/20-mic-pink-noise.svg)
+</details>
 
 上半分は 4-10 の図2 と同じ穴、下半分に RS (20〜24 列) とスピーカー (24〜28 列) を足した。W1 (黄) と CH2 (2+、橙) は 20 列。
 GND は 30 列で上下の − レールをつなぐ。スピーカーのリードが挿せないときはワニ口クリップで (3-9)。
@@ -138,6 +146,10 @@ print(np.sqrt(np.mean(x**2)))
 Amplitude 4 V の振幅の最大で、RS と スピーカーに流れる電流は 4 V ÷ 158 Ω = 25 mA (W1 の歪みなく出せる 30 mA の内、3-9)。
 雑音の実効値は最大の 0.27 倍の 1.08 V で、実効の電流 6.8 mA、スピーカーの電力は約 0.37 mW (計算値)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/20-mic-pink-noise.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 W1 (CH2) のピンクノイズ — 10 倍の周波数で 10 dB 下がる右下がり (計算)
@@ -152,7 +164,7 @@ data: 20-pink-drive.csv 計算
 markers: [100Hz, 1kHz, 8kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/20-mic-pink-noise.svg)
+</details>
 
 図3 は、上の CSV を W1 で出し、Flat-top の 8192 点で 16 回平均したときの読みを計算した物 (`20-pink-drive.csv`、凡例は「計算」。測った値ではない)。
 5 Hz おきの線は RBW (11.8 Hz) より細かく並ぶので、平らな帯に見える。1 本ずつの高さは ±1 dB ほどばらつく (M1〜M3)。
@@ -184,6 +196,10 @@ markers: [100Hz, 1kHz, 8kHz]
 CH1 − CH2 の形の予想 (1 kHz を 0 dB とした)。マイクアンプは LTspice、スピーカーは仮定 (小型スピーカーの低い共振 f<sub>0</sub> を 300 Hz とし、
 それより下は 2 次で落ちる)。マイクは 20 Hz〜16 kHz で平ら (4-10 の想定) とした。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/graph/20-mic-pink-noise.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 CH1 − CH2 の予想 — 低い側はスピーカーとマイクアンプで落ちる
@@ -199,7 +215,7 @@ notes:
   - level -3dB
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/graph/20-mic-pink-noise.svg)
+</details>
 
 分かること:
 
@@ -216,6 +232,8 @@ notes:
 `sim/20-mic-pink-noise.cir` で、マイクアンプ (図1 の上の回路) の周波数特性を .ac で解いた (MK1 は 4-10 と同じテブナン等価、Q1 は h<sub>FE</sub> = 100 の仮定のモデル)。
 スピーカーと音の伝わり方は SPICE に入れていない (図4 の仮定の線)。ピンクノイズの高さは数値計算 (上の Python と、FFT の読みの計算) で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice・数値計算 | 判定 |
 | --- | --- | --- | --- |
 | マイクアンプの利得 (1 kHz) | 約 15 倍 | 15.14 倍 (LTspice) | 合う |
@@ -223,6 +241,8 @@ notes:
 | 20 Hz での下がり | −9.6 dB (図4) | 5.22 ÷ 15.14 → −9.2 dB (LTspice) | 合う |
 | ピンクノイズの傾き (100 Hz → 1 kHz) | −10 dB | −9.6 dB (数値計算) | 合う |
 | 雑音の実効値 ÷ 最大 | 0.27 | 0.270 (数値計算) | 合う |
+
+</details>
 
 ## 出典
 

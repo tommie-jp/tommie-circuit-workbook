@@ -18,6 +18,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/03-one-transistor-radio.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1石ラジオ
@@ -53,7 +57,7 @@ wires:
   - 17,3 -- 19,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/03-one-transistor-radio.svg)
+</details>
 
 - **タンク → C1 → ベース**: L1・VC1 の並列タンクで選んだ電波を、小さな結合コンデンサ
   C1 (22 pF) で Q1 のベースへ渡す
@@ -83,6 +87,10 @@ wires:
   1.7 mA / 26 mV × 1.5 kΩ ≈ 98 倍 (20 log 98 ≈ 40 dB)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/03-one-transistor-radio.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -145,7 +153,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/03-one-transistor-radio.svg)
+</details>
 
 - AD3 の V+ (Supplies の 5 V) を下の赤レール (14 列)、GND を下の青レール (18 列) へ入れる。
   30 列で上下の + どうし、− どうしを渡している
@@ -178,6 +186,10 @@ Supplies の目安 (200 mA) 内。VC1 は、CH2 (コレクタ) の帯がいち�
 | Scope CH2 (2+ = コレクタ) | Coupling DC、500 mV/div、Offset −3.5 V (2.5 V の高さを画面の中央より 2 目盛下へ) |
 | Scope 時間軸・トリガ | 200 µs/div、CH1 の立ち上がり |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/03-one-transistor-radio.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 AM 信号の試験 — コレクタ (CH2) は増幅され、検波出力 (CH1) は 1 kHz
@@ -189,7 +201,7 @@ measure: [vpp, avg, freq]
 cursors: [250us, 750us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/03-one-transistor-radio.svg)
+</details>
 
 - 図3 は下の「LTspice での確かめ」の計算をもとにした画面で、実測ではない
 - CH2 (コレクタ) は直流 約 2.46 V に 1 MHz の搬送波が乗り、振幅は 1 kHz で太り細りして最大 約 0.83 V<sub>p</sub>。
@@ -243,6 +255,8 @@ cursors: [250us, 750us]
 L1 の損失は並列の 158 kΩ (無負荷の Q = 100)、Q1 は 2SC1815 の代用モデル (`sim/agc.cir` と同じで BF だけ 200)、
 1N60 は IS = 0.2 µA・RS = 25 Ω。どれも目安から作った仮定で、実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice (BF = 200) | 判定 |
 | --- | --- | --- | --- |
 | コレクタの直流・電流 | 約 2.5 V・約 1.7 mA | 2.46 V・1.69 mA | 合う |
@@ -253,6 +267,8 @@ L1 の損失は並列の 158 kΩ (無負荷の Q = 100)、Q1 は 2SC1815 の代�
 | 試験 (RS 100 kΩ) の同調の幅 | 985〜1019 kHz (Q ≈ 29) | 山 1.002 MHz、984.9〜1019.3 kHz | 合う |
 | 受信のとき (RS を外し、電流で駆動) | 幅 約 18 kHz (Q ≈ 55)。L1 の Q が 50 なら Q ≈ 36 | 992.8〜1011 kHz。Q 50 では 987.8〜1016 kHz | 合う |
 | C1 を 0.01 µF にしたとき (VC1 100 pF) | Q は 1 ほど | 山は約 600 kHz へ下がり、−3 dB の下の端は 0.5 MHz より下 | 合う (選局できない) |
+
+</details>
 
 図3 の振幅と同調の幅は、石の容量と L1 の損失の仮定で動くので目安として読む
 (L1 の Q が 50 なら、図3 のコレクタの振幅は約 0.63 V<sub>p</sub>)。放送の受信は対象外。

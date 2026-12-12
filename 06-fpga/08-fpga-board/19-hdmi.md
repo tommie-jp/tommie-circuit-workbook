@@ -168,6 +168,10 @@ vsync の立ち下がりの間隔: 420000 クロック
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/19-hdmi.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 見える行の 1 本ぶん。de が 0 の間に hsync が 96 画素 (3.81 µs) だけ 0 になる
@@ -181,7 +185,7 @@ cursors: [0s, 31.746us]
 trigger: de rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/19-hdmi.svg)
+</details>
 
 見える行の 1 本。`de` の 1 は 640 画素 (25.40 µs)、そのあと前の空き 16 画素 (0.63 µs) をおいて `hsync` が 96 画素 (3.81 µs) だけ 0 になる。
 カーソルの ΔX は 1 行の 31.75 µs、1/ΔX は 31.50 kHz (横の周波数)。時刻は画素の数を 25.2 MHz で割った計算値で、変わり目の画素の数はシミュレーションで数えた物である。
@@ -217,6 +221,10 @@ nextpnr の判定は `--freq 27` に対して PASS と出る。本当に使う�
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/19-hdmi-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図3 Tang Nano 9K を電池でも動かせるように挿し、HDMI でモニタへつなぐ
@@ -243,7 +251,7 @@ wires:
   - -t32 -- a32 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/19-hdmi-1.svg)
+</details>
 
 - 配線は 15-4 の図3 と同じ。HDMI の口は USB-C と反対の端にあり、W<sub>2</sub> は図の右へ伸びる
 - 電池の配線の考えは 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
@@ -253,6 +261,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 20K にも HDMI の受け口があり、USB-C と反対の端に付いている。挿し方は 8-3 の図3 と同じ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/19-hdmi-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -280,7 +292,7 @@ wires:
   - -t11 -- a11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/19-hdmi-2.svg)
+</details>
 
 20K の HDMI の口は FPGA の別のピンにつながっていて、**差動の出力の部品の名前も替わる** (15-8)。9K の HDMI の口のピンは抵抗で差動を真似る `ELVDS_OBUF` で出すが、
 20K の口のピンは本物の差動 (True LVDS) のピンで、`TLVDS_OBUF` でないとビットストリーム作りが止まる。

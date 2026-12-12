@@ -18,6 +18,10 @@ as large and in the opposite direction.
 
 ## Schematic
 
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/03-inverting-amp.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
 ```circuit
 # Schematic (tommie-fence circuit fence)
 title: Fig. 1 Inverting amplifier
@@ -47,7 +51,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/03-inverting-amp.svg)
+</details>
 
 - VP and VN on the left are the ±5 V supply for the op amp. They are made with V+ and V− of the AD3 Supplies, as in 4-1
 - **Tying the + input directly to GND** is the mark of an inverting amplifier. The op amp moves its output until the
@@ -60,6 +64,10 @@ style:
   output = −input × Rf/Rin
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/03-inverting-amp.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -99,7 +107,7 @@ notes:
   - text below: Top red +5V, top blue GND, bottom blue −5V (V−)
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/03-inverting-amp.svg)
+</details>
 
 - In Fig. 2, the AD3 Supplies (V+, V−) correspond to VP and VN in Fig. 1, and W1 corresponds to V1 (the signal generator).
   The rails are split as in 4-1 (the bottom blue rail is −5 V, not GND)
@@ -124,6 +132,10 @@ W1 is the same as in 4-2: 1 kHz, amplitude 0.1 V, offset 0 V. Scope CH1 reads th
 | Time | 200 µs/div |
 | Trigger | CH1, rising edge, 0 V |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/scope/03-inverting-amp.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 CH2 is 10 times CH1, inverted
@@ -134,7 +146,7 @@ ch2: {wave: sine 1kHz 1V phase 180deg, range: 500mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/scope/03-inverting-amp.svg)
+</details>
 
 Both traces in Fig. 3 are at 500 mV/div. CH1 (input) is 0.2 Vpp and CH2 (output) is 2.0 Vpp, ten times as tall.
 When the input rises, the output falls, so peaks and troughs are swapped (phase 180°).
@@ -169,12 +181,16 @@ For a signal source that needs a high impedance, use the non-inverting amplifier
 `sim/03-inverting-amp.cir` runs Fig. 1 as a transient analysis (1 kHz, 0.1 V). The op amp is a simple one-pole model
 (GBW 1 MHz, SR 0.3 V/µs, the output tops out at V+ − 1.5 V and V− + 0.1 V). It is an **assumption** modeled on the LM358, not a measurement.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Output amplitude | 1.0 V | 1.000 V (2.00 Vpp) | Match |
 | Phase | 180° | inverted (the output zero crossing is only 1.7 µs late, a phase lag of 0.6° at 1 kHz) | Match |
 | − input (virtual ground) | held at 0 V | ±1.0 mV | Match |
 | Input impedance | 10 kΩ | (Rin itself; arithmetic) | As in the text |
+
+</details>
 
 ## Sources
 

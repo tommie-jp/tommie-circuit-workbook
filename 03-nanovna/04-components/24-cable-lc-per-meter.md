@@ -32,6 +32,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/24-cable-lc-per-meter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 m のケーブルの先を開放・短絡し、CH0 から Z を測る
@@ -49,7 +53,7 @@ notes:
   - text 4.5,2.7 center: 1 m・vf 0.66
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/24-cable-lc-per-meter.svg)
+</details>
 
 - S1 は「先を開放 (開) か短絡 (閉) にする」ことを表す (5-10 と同じ描き方)。実物にスイッチは入れず、
   先の SMA に何も挿さない (開放) か、校正キットの Short を挿す (短絡)
@@ -81,6 +85,10 @@ notes:
 
 先を開放 — 見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/24-cable-lc-per-meter-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -97,9 +105,13 @@ markers:
   - 20M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/24-cable-lc-per-meter-1.svg)
+</details>
 
 先を短絡 — 掃引とマーカーは図2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/24-cable-lc-per-meter-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -117,7 +129,7 @@ markers:
   - 20M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/24-cable-lc-per-meter-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -151,12 +163,16 @@ markers:
 `sim/24-cable-lc-per-meter.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (損失の無い T 素子で 50 Ω・遅れ 5.054 ns、
 50 Ω の電源で CH0 を駆動。CH0 から見た Z = 50·V(n0) / (Vs − V(n0)))。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 5 MHz | R / \|X\| | 0.0 Ω / 312.3 Ω (Smith の読み値) | 0.0 Ω / 312.26 Ω | 合う |
 | 図2 | 20 MHz | R / \|X\| | 0.0 Ω / 67.8 Ω | 0.0 Ω / 67.85 Ω | 合う |
 | 図3 | 5 MHz | R / \|X\| | 0.0 Ω / 8.0 Ω | 0.0 Ω / 8.006 Ω | 合う |
 | 図3 | 20 MHz | R / \|X\| | 0.0 Ω / 36.8 Ω | 0.0 Ω / 36.85 Ω | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。LTspice の .meas の出力では X の符号を確かめていないので、大きさで比べた
 (符号は開放が −、短絡が + で、図の読み値と式のとおり)。

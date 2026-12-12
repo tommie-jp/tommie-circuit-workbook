@@ -80,6 +80,10 @@ I と Q は差を取るので 2.5 V は消える。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/05-tayloe-detector.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Tayloe 検波器 (74HC74 で 4 相を作り、74HC4052 で 4 つの C に振り分ける)
@@ -169,7 +173,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/05-tayloe-detector.svg)
+</details>
 
 図1 の `+5V` は AD3 の電源出力 V+ (Supplies で 5 V)。74HC74 と 74HC4052 を合わせても流す電流は 1 mA に届かない。
 
@@ -187,6 +191,10 @@ style:
 - C5・C6 は U1・U2 の電源のパスコン。それぞれの IC の VCC と GND のそばに挿す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/05-tayloe-detector.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -248,7 +256,7 @@ style:
   text-size: 8
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/05-tayloe-detector.svg)
+</details>
 
 - U2 (74HC4052) は 13〜20 列、U1 (74HC74) は 22〜28 列で溝をまたぐ (切り欠きを左、PIN 1 は左下)。
   U2 の上の列は左から VCC・A2・A1・AN・A0・A3・S0・S1、下の列は B0・B2・BN・B3・B1・E・VEE・GND
@@ -302,6 +310,10 @@ I と Q は 1 kHz の音なので Scope でそのまま見える。4 相の順�
 
 計算値 (振幅は LTspice の 0.434 V<sub>p</sub>)。I と Q の線には 498 kHz の切り替えの段が数 mV 乗るが、この尺度では見えない (計算値で約 5 mVpp)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/05-tayloe-detector-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W2 = 499 kHz (LO より 1 kHz 上) — Q が I より 250 µs 進む
@@ -313,10 +325,14 @@ cursors: [-250us, 0]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/05-tayloe-detector-1.svg)
+</details>
 
 - 図3 は CH1 = I、CH2 = Q。Q は I より 1/4 周期 (250 µs) 早く 0 V を上に横切る (カーソル X1)。Phase は +90.0° (進み)
 - 振幅はどちらも 0.868 Vpp (0.434 V<sub>p</sub>)。W2 の 0.5 Vpp の 1.74 倍
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/05-tayloe-detector-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -327,12 +343,16 @@ ch2: {wave: sine 1kHz 434mV phase 90deg, range: 200mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/05-tayloe-detector-2.svg)
+</details>
 
 - I を横、Q を縦にすると、振幅が等しく 90° ずれているので**円**になる (2-5 のリサージュ図形と同じ)。
   点は 1 秒に 1000 回、円を回る
 - 499 kHz と 497 kHz では回る向きが逆だが、静止した画面では同じ円に見える。向きは図3 と図5 の時間の画面で確かめる
 - 円がつぶれて楕円になったら、C1〜C4 の容量か、配線の長さが 4 つでそろっていない
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/05-tayloe-detector-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -345,10 +365,14 @@ cursors: [0, 250us]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/05-tayloe-detector-3.svg)
+</details>
 
 - 図5 は図3 の W2 だけを 497 kHz にした。違うのは Q の位置だけで、I より 250 µs 遅れる (カーソル X2)。Phase は −90.0°
 - この符号の違いで、RF が LO の上 (499 kHz) か下 (497 kHz) かが分かる
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/logic/05-tayloe-detector.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -365,7 +389,7 @@ cursors: [125ns, 2133ns]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/logic/05-tayloe-detector.svg)
+</details>
 
 - CLK (1.992 MHz) の立ち上がりごとに、S1 S0 を束ねたバス CH (= つながるチャネルの番号) が **1 → 3 → 2 → 0** と回る。
   A1 → A3 → A2 → A0 の順で、図の左端の立ち上がりから 4 状態で LO の 1 周期だ
@@ -399,6 +423,8 @@ trigger: CLK rising at 0s
 デッキは `sim/05-tayloe-detector.cir` (過渡解析)。**74HC4052 は電圧制御スイッチのモデル (オン抵抗 80 Ω、切り替えの隙間 0.2 ns) で、実測ではない仮定**。
 (S1, S0) の順 00 → 01 → 11 → 10 を、A0 → A1 → A3 → A2 の順に 1/4 周期ずつ開く制御で置き、I = A0 − A3、Q = A1 − A2 を読んだ。W2 は 2.5 V に 0.25 V<sub>p</sub>、R1 1 kΩ、C1〜C4 は 10 nF。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I・Q の振幅 (W2 = 499 kHz) | 0.434 V<sub>p</sub> (1.74 倍) | 0.432 V<sub>p</sub> (1.73 倍)、I と Q は同じ | 合う (0.4 % 差) |
@@ -408,6 +434,8 @@ trigger: CLK rising at 0s
 | W2 = 508 kHz (Δf 10 kHz) | 0.156 V<sub>p</sub> | 0.155 V<sub>p</sub> | 合う |
 | 切り替えの段 (I の 498 kHz 成分) | 約 5 mVpp | 3〜5 mVpp | 合う |
 | 利得 1.80 倍と低域の角 3.7 kHz | 1.80 × 0.965 = 1.74 倍 | 1.73 倍 | 合う |
+
+</details>
 
 - 74HC74 の 4 相 (00 → 10 → 11 → 01) と、(S1, S0) = 00 → 01 → 11 → 10、チャネル 0 → 1 → 3 → 2 は、D フリップフロップの式 (D1 = /Q2、D2 = Q1) から手で追って確かめた。論理の動きは LTspice に入れていない (制御は理想のパルス)
 - 4 つのコンデンサの容量が 1 つでも違うと円が崩れるのは、LTspice では回していない (本文の説明のまま)

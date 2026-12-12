@@ -54,6 +54,10 @@ X は分けられないので、試験の慣例どおり半分ずつ (X1 = X2' =
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/12-equivalent-circuit.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 次に換算した簡易等価回路 (励磁回路を電源の側へ出した L 形)
@@ -79,7 +83,7 @@ notes:
   - text 10.4,3.3 left small: 8 Ω の 1 次換算
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/12-equivalent-circuit.svg)
+</details>
 
 - 励磁回路 (R0・L0) を電源の側へ出した**簡易等価回路 (L 形)**。励磁電流 (10 µA) は負荷電流 (mA) の 1 % に満たないので、
   巻線の電圧降下 (R・X) を通らない場所へ出しても誤差は小さい。電験の計算はふつうこの形で行う
@@ -99,6 +103,10 @@ notes:
 | RL = 8 Ω の銅損・効率 | 15.5 µW・91.0 % | 8-4: 15.5 µW・91.0 % |
 | 効率が最大になる負荷 | 銅損 = 鉄損 から 1 次電流 47.6 µA、RL ≒ 32.9 Ω。効率 95.7 % | 8-4: 33 Ω で 95.7 % |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/graph/12-equivalent-circuit.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 等価回路から出した 2 次電圧と効率 (縦軸は 40 mV・70 % から)
@@ -114,7 +122,7 @@ notes:
   - mark 33
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/graph/12-equivalent-circuit.svg)
+</details>
 
 分かること:
 
@@ -132,6 +140,8 @@ notes:
 L 形の等価回路に、1 次換算の負荷 1250 × RL を RL = 3.3・8・16・33・100 Ω の 5 通りでつないだ。
 定数の計算 (Y0・g0・b0・Z・R・X と最大効率の負荷) は算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RL 8 Ω の V2 | 51.8 mV | 51.77 mV | 合う |
@@ -140,6 +150,8 @@ L 形の等価回路に、1 次換算の負荷 1250 × RL を RL = 3.3・8・16�
 | RL 33 Ω の銅損 (≒ 鉄損) | 1.04 µW | 1.038 µW | 合う |
 | RL 3.3 Ω の V2・出力 | 46.1 mV・323 µW (8-4: 46.1 mV・322 µW) | 46.14 mV・322.6 µW | 合う |
 | 8-1 の V2 | 51.3 mV | 51.30 mV (算術) | 合う |
+
+</details>
 
 ## 出典
 

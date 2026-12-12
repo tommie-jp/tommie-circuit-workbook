@@ -23,6 +23,10 @@ I<sub>Q</sub> を取り続け、その大部分を熱にする。この題では
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/16-class-a-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 A 級のエミッタフォロアで 8 Ω のスピーカーを鳴らす
@@ -56,7 +60,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/16-class-a-amp.svg)
+</details>
 
 図1 の電源は AD3 の V+ (5 V)。CH1 で入力 (W1)、CH2 でスピーカーの両端を見る。
 
@@ -73,6 +77,10 @@ A 級の効率の上限は、負荷を抵抗で直に受ける形で 25 %、定�
 今のオーディオの IC (LM386 など) が B 級や AB 級を使うのはこのため。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/16-class-a-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -106,7 +114,7 @@ wires:
   - AD.2- -- -t29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/16-class-a-amp.svg)
+</details>
 
 図2 は 2-21 と同じ並び方で、入力を左、Q1 を中央、スピーカーを右に置いた。5 V は AD3 の V+ (赤) から上の + レールへ。
 
@@ -121,6 +129,10 @@ wires:
 計器は AD3 のオシロ (スピーカーの電圧の波形のつぶれを見るため)。W1 を 1 kHz の正弦波にし、0.5 Vpp から 0.8 Vpp へ上げる。
 CH1・CH2 とも 200 mV/div、時間軸 200 µs/div (マイクロ秒)、CH1 の立ち上がりでトリガ。Supplies の V+ は 5 V (電流は約 39 mA)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/16-class-a-amp.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 0.8 Vpp — スピーカーの電圧 (CH2) は下が −0.26 V で平らになる
@@ -131,7 +143,7 @@ ch2: {wave: ch1 | gain 0.75 | clip -0.26V 1V, range: 200mV/div}
 measure: [vpp, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/16-class-a-amp.svg)
+</details>
 
 図3 は W1 を 0.8 Vpp にしたとき。CH2 の上は 0.30 V まで出るが、下は −0.26 V で平らになる。W1 を 0.5 Vpp に下げると CH2 は約 0.38 Vpp で、
 上下とも丸い (歪み率 1.7 %)。図の CH2 は、LTspice の利得 0.75 と −0.26 V の頭打ちで描いた形 (下の節)。
@@ -167,6 +179,8 @@ A 級は、音の大きさに関係なく電源の電流が一定である。
 `sim/16-class-a-amp.cir` で W1 の振幅を 0.25・0.4・0.6 V (0.5・0.8・1.2 Vpp) に振って過渡解析し、最後の 10〜20 ms でスピーカーの電圧・電源の電流・
 電力・歪み率 (FFT、5 次まで) を読んだ。Q1 は 2-3 と同じ 2SC1815 の代用モデル、スピーカーは 8 Ω の抵抗とした (どちらも仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ベース / エミッタ | 約 2.86 V / 約 2.1 V | 2.86 V / 2.09 V | 合う |
@@ -177,6 +191,8 @@ A 級は、音の大きさに関係なく電源の電流が一定である。
 | スピーカーの電力 (0.5 / 0.8 Vpp) | 2.2 mW / 5.2 mW | 2.23 mW / 5.18 mW | 合う |
 | Q1 の損失 | 約 0.1 W | 0.105 W | 合う |
 | W1 の電流の山 | 1 mA 以下 | 0.49 mA (0.5 Vpp)・0.76 mA (0.8 Vpp) | 合う |
+
+</details>
 
 電圧の利得が 0.75 倍とエミッタフォロアの目安 (0.9 倍) より低いのは、37 mA でモデルのエミッタの抵抗 (1 Ω) と re (0.7 Ω) に加え、
 電流の振れが I<sub>Q</sub> の半分を越えて大信号になっているため。

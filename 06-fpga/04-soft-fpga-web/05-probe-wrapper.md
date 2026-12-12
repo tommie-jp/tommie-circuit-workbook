@@ -26,6 +26,10 @@ soft-fpga の画面が見せられるのは、C++ のハーネスが読んだ値
 
 ## しくみ
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/05-probe-wrapper.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -47,7 +51,7 @@ h --> js : get_tx_cnt()
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/05-probe-wrapper.svg)
+</details>
 
 - ラッパは `uart_top` を 1 つ置き、元のポートを全部そのまま外へ通す。だからハーネスは、クラスの名前を替えるだけで元の読み方のまま動く
 - 足すのは、`u_core.u_tx.clk_cnt` を読んで出す `o_tx_cnt` の 1 本 (受信機の分の `o_rx_cnt` も同じ書き方)
@@ -156,6 +160,10 @@ Send で字を送ると、波形の下の欄の `tx_cnt` が 15 から 0 へ数�
 リセット直後に `A` (0x41) を送ったとして、最初の 20 クロックの `TXD` と `tx_cnt` を `logic` のフェンスで描く。
 4-3・4-4 と同じく、1 クロックを 1 ms と置いた仮の目盛。`clk_cnt` は 16 ビットだが、値は 0〜15 なので下位 4 ビット (`C3`〜`C0`) だけを描く。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/05-probe-wrapper.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 tx_cnt が 15 から 0 へ 16 クロックで数え下がり、1 ビットの長さを作る
@@ -171,7 +179,7 @@ cursors: [2.25ms, 18.25ms]
 trigger: TXD falling at 2ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/05-probe-wrapper.svg)
+</details>
 
 - `tx_cnt` は 1 ms (クロック 1) で 15 になり、16 ms で 0 まで下がる。17 ms でまた 15 に戻る
 - `TXD` の変わり目 (2・18 ms) は、`tx_cnt` が 15 に戻った次のクロック。送信機の `txd` はレジスタで、状態が変わった 1 クロック後に線が変わるから (4-6)

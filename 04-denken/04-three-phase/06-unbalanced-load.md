@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/06-unbalanced-load.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相電源と Y 負荷、中性線に RN
@@ -72,7 +76,7 @@ notes:
   - text 20.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/06-unbalanced-load.svg)
+</details>
 
 - 左が 4-1 の三相電源。R3・R4・R5 が Y 結線の負荷で、2 相目の R4 を 1 kΩ・2 kΩ・外す、と替える
 - RN (10 Ω) が中性線のシャント。中性点 N と GND の間に入れ、**CH2 ÷ 10 Ω が I_N**。
@@ -80,6 +84,10 @@ notes:
 - CH1 は 1 相目の相電圧 (GND 基準)。位相の基準にする
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/06-unbalanced-load.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -130,7 +138,7 @@ notes:
   - text small: 35・42・49 列が 1・2・3 相目。53 列が N で、RN を通って GND のレールへ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/06-unbalanced-load.svg)
+</details>
 
 - 三相電源の部分は 4-5 と同じ。R3・R4・R5 の右の端 (39・46・53 列) を d 行と a 行の緑の線で束ねて N (53 列) にし、
   RN (c53–c57) と 57 列の黒い線で GND のレールへ
@@ -150,6 +158,10 @@ notes:
 CH2 は数 mV と小さいので、CH1 と V/div を分けてある。電流はどの相も 1 mA ほどで、
 W1・W2 と TL071 の出力に十分小さい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/06-unbalanced-load.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R4 = 2 kΩ — RN (CH2、2 mV/div) に 4.88 mV、1 相目より 60° 進む
@@ -160,7 +172,7 @@ ch2: {wave: sine 1kHz 4.88mV phase 60deg, range: 2mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/06-unbalanced-load.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -239,6 +251,8 @@ AD-B は測るだけ (Wavegen も Supplies も使わない)。
 
 `sim/06-unbalanced-load.cir` (R4 = 2 kΩ)、`sim/06-unbalanced-load-bal.cir` (平衡)、`sim/06-unbalanced-load-open.cir` (R4 を外す) を走らせた。電源は 1 相目 0°、2 相目 −120°、反転加算 (R = 10 kΩ) の理想オペアンプで 3 相目 = −(v1 + v2) とした。TL071 の実物のオフセットや帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RN の電圧 R4 = 2 kΩ | 4.88 mV、+60° | 4.878 mV、+60° | 合う |
@@ -246,6 +260,8 @@ AD-B は測るだけ (Wavegen も Supplies も使わない)。
 | 相電流 R3 / R4 / R5 (2 kΩ) | 0.998 / 0.502 / 0.998 mA | 0.998 / 0.502 / 0.998 mA | 合う |
 | 位相 (R3 / R4 / R5) | −0.2° / −120° / +120.2° | −0.24° / −120.0° / +120.24° | 合う |
 | 平衡の RN の電圧 | 0 V | 0.000 V | 合う |
+
+</details>
 
 ## 出典
 

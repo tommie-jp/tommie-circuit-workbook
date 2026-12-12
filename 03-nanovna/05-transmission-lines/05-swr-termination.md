@@ -17,6 +17,10 @@ CH0 の先につなぐ終端 (負荷) を変えて、SWR (定在波比) がど�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/05-swr-termination.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 の先に 50 Ω の終端 (100 Ω 2 本並列)
@@ -32,7 +36,7 @@ wires:
   - 4,4 -- 6,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/05-swr-termination.svg)
+</details>
 
 図は 50 Ω の終端。50 Ω は E24 に無いので **100 Ω を 2 本並列**にする (R1 ∥ R2)。
 ほかの終端は R1・R2 の所を挿し替えて測る。
@@ -45,6 +49,10 @@ wires:
 | 短絡・開放 | R1・R2 の代わりに直結・開放 |
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/perfboard/05-swr-termination.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -69,7 +77,7 @@ wires:
   - b9 -- GND black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/perfboard/05-swr-termination.svg)
+</details>
 
 R1 と R2 の所を挿し替えて、表のほかの終端を測る。ユニバーサル基板に流れる電流は、NanoVNA の出力が 0 dBm 以下なので
 数 mA 以下で、ユニバーサル基板の範囲に収まる。
@@ -87,6 +95,10 @@ R1 と R2 の所を挿し替えて、表のほかの終端を測る。ユニバ�
 
 見えるはずの画面 (理想のモデル)。50 Ω ぴったり — SWR = 1 で図の下端に張り付く。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/05-swr-termination-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -102,9 +114,13 @@ markers:
   - 155M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/05-swr-termination-1.svg)
+</details>
 
 終端 100 Ω — SWR = 2。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/05-swr-termination-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -121,9 +137,13 @@ markers:
   - 155M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/05-swr-termination-2.svg)
+</details>
 
 終端を短絡 (0 Ω) — SWR は測れる上限までずっと大きい。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/05-swr-termination-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -139,7 +159,7 @@ markers:
   - 155M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/05-swr-termination-3.svg)
+</details>
 
 ## 見るべき値
 
@@ -172,11 +192,15 @@ markers:
 `sim/05-swr-termination.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 155 MHz | SWR | 1.00 | 1.00 | 合う |
 | 図4 | 155 MHz | SWR | 2.00 | 2.00 | 合う |
 | 図5 | 155 MHz | SWR | 100.00 | 100 以上 | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

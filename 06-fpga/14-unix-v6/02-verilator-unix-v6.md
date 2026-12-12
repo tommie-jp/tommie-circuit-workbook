@@ -58,6 +58,10 @@ soft-fpga が使うのは、これに手を入れた版 (サブモジュール�
 
 ## ビルドの道
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/02-verilator-unix-v6.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -88,7 +92,7 @@ BIN <--> DSK : 読み書き
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/02-verilator-unix-v6.svg)
+</details>
 
 - ブラウザ版 (14-1) との違いは、Emscripten の代わりに g++ を使うことと、ページの代わりに `main_linux.cpp` が端末につなぐことだけである。RTL とトップの Verilog は同じファイルを使う
 - コンソールの UART は RTL のままでは回さない。`wasm_uart.v` が DPI (Verilog から C の関数を呼ぶ仕組み) で `dpi_tty_putc` と `dpi_tty_getc` を呼び、字を直接やり取りする。ボーレートの待ち時間が無いので、字の出入りが速い

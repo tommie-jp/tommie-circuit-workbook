@@ -29,6 +29,10 @@ T 形は、2 つの巻線の片方の端どうし (図1 の下) が同じ電位�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/18-mutual-t-equivalent-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 結合した 2 つのコイル (2-7 のコイルを突き合わせる)
@@ -59,13 +63,17 @@ notes:
   - text 6.9,5.8 small: M
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/18-mutual-t-equivalent-1.svg)
+</details>
 
 - L1・L2 は 2-7 の 100 回のコイル (95.9 µH ずつ)。筒を一直線に並べて端を突き合わせる (d = 0、k = 0.125、M = 12.0 µH)。
   「始め」は巻線の始め (試験の図の ●。2-8 で和動の向きにそろえた側)
 - 2 つの巻線の下の端は、どちらも GND につながる (T 形の共通の端)
 - W1 は 100 kHz・振幅 1 V。R1 (150 Ω (オーム)) は電流を読む抵抗で、CH1 が R1 の両端を差動で読む (I1 = CH1 ÷ 150 Ω)。
   CH2 は 2 次側の負荷 R2 (47 Ω) の電圧 V2
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/18-mutual-t-equivalent-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -95,7 +103,7 @@ wires:
   - 1,8 -- 8,8 -- 12,8 -- 14,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/18-mutual-t-equivalent-2.svg)
+</details>
 
 - L3 が L1 − M、L4 が L2 − M、L5 が M。計算の 83.9 µH に近い E12 の 82 µH と、M と同じ 12 µH を使う
 - 3 つのコイルどうしが磁気で結合すると T 形が崩れる。ブレッドボードの上で 2 cm 以上離し、軸の向きをそろえない
@@ -113,6 +121,10 @@ wires:
 W1 の電流は 6.1 mA (計算値) で、この本の目安 10 mA (0-1) に収まる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/18-mutual-t-equivalent-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -153,11 +165,15 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/18-mutual-t-equivalent-1.svg)
+</details>
 
 - 3 列が W1、8 列が R1 の右 (1− と L1 の始め)、14 列が L2 の始めと R2 (2+)。8 列と 14 列は溝の下へ渡し、
   コイルのリードを j 行に挿す
 - 2 つのコイルの終わりは下の − レールへ。上下の − レールは 28 列でつなぐ
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/18-mutual-t-equivalent-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -187,7 +203,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/18-mutual-t-equivalent-2.svg)
+</details>
 
 - 9 列が R1 と L3 のつなぎ目、14 列が T の真ん中 (L3・L4 と、溝の下の L5)、21 列が L4 と R2 のつなぎ目 (2+)
 - L5 は下の半分に置き、19 列から下の − レールへ。L3・L4 と L5 の間はブレッドボードの上でできるだけ離す
@@ -205,6 +221,10 @@ wires:
 
 図3 (R2 = 47 Ω) の画面。図4 でもほぼ同じ画面になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/18-mutual-t-equivalent.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 R2 = 47 Ω — V2 (CH2) は 28.0 mV、I1 の分 (CH1) より 38.9° 進む
@@ -215,7 +235,7 @@ ch2: {wave: sine 100kHz 28.0mV phase 38.9deg, range: 20mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/18-mutual-t-equivalent.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -258,12 +278,16 @@ I1 = CH1 ÷ 150 Ω。
 `sim/18-mutual-t-equivalent.cir` で、2-7 のコイル (L1 = L2 = 95.9 µH、k = 0.125、巻線抵抗 1.55 Ω は仮定) と、
 82 µH・82 µH・12 µH の T 形 (直流抵抗は仮定) を、R2 = 47 Ω と開放 (1 GΩ) の 4 つの回路で 100 kHz の AC 解析をした。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 結合コイル、R2 あり: CH1 / V2 / 位相 | 0.919 V / 28.0 mV / +38.9° | 0.9185 V / 28.01 mV / +38.86° | 合う |
 | T 形、R2 あり: CH1 / V2 / 位相 | 0.921 V / 28.5 mV / +39.4° | 0.9209 V / 28.46 mV / +39.42° | 合う |
 | 結合コイル、開放: CH1 / V2 | 0.920 V / 46.2 mV | 0.9197 V / 46.18 mV | 合う |
 | T 形、開放: CH1 / V2 | 0.922 V / 46.4 mV | 0.9222 V / 46.36 mV | 合う |
+
+</details>
 
 ## 出典
 

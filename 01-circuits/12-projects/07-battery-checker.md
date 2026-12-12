@@ -25,6 +25,10 @@ board: PF
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/07-battery-checker.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 33 Ω をつないだ電池の電圧を LM324 の 4 回路で 1.3・1.2・1.1・1.0 V と比べる
@@ -77,7 +81,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/07-battery-checker.svg)
+</details>
 
 - 分圧: RA (36 kΩ)・RB・RC・RD (1 kΩ ずつ)・RE (10 kΩ) の合計 49 kΩ に 5 V を掛けると 0.102 mA が流れ、しきい値は上から 1.327・1.224・1.122・1.020 V (5-12 と同じ考え方で、段を 1 つ増やした)
 - **電池を − 入力、しきい値を + 入力**に入れる。電池がしきい値より高いと出力が Low に落ち、5 V から R (330 Ω) と LED を通して出力へ電流を吸い込んで LED が点く。
@@ -92,6 +96,10 @@ style:
 ## ユニバーサル基板に組む
 
 作品として手元に置くので perfboard に組む。部品が 20 個ほどになるので、5×7 cm に収まらず、次の 9×7 cm (7×9 cm の基板を横に使う) にした。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/07-battery-checker.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -188,7 +196,7 @@ notes:
   - text q13 red large bold right: 2+
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/07-battery-checker.svg)
+</details>
 
 - 部品面から見た図。上の 23 行が 5 V、下の 4 行が GND。左端の a23・a4 に電源をつなぐ
 - **U1 (LM324) は切り欠きを右にして挿す** (図の向き)。上の段が左から 7 番 (2OUT)・6 番・5 番・4 番 (VCC+、m14)・3 番・2 番・1 番 (1OUT、p14)、
@@ -216,6 +224,10 @@ notes:
 | Measurements | Maximum・Minimum |
 | カーソル | X1 を −200 ms (押す前)、X2 を 400 ms (押した後) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/07-battery-checker.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 押すと電池 (CH1) が 1.18 V に下がり、1.2 V の段 (CH2) が消える
@@ -227,7 +239,7 @@ cursors: [-200ms, 400ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/07-battery-checker.svg)
+</details>
 
 - X1 (押す前) で CH1 = 1.35 V・CH2 = 0.1 V、X2 (押した後) で CH1 = 1.18 V・CH2 = 3.5 V。CH1 の差 0.168 V ÷ 電流 36 mA ≈ 4.7 Ω が内部抵抗
 - 実物では、押した瞬間に S1 の接点がはねて数 ms だけ波が乱れる。電池は押し続けると少しずつ下がっていく (化学反応が追いつかない)。図は理想の段差で描いた
@@ -265,6 +277,8 @@ measure: [vmax, vmin]
 `sim/07-battery-checker.cir` で、電池の起電力を 0.9〜1.6 V に振る直流の掃引をし、S1 を離した状態と押した状態を比べた。電池は内部抵抗 4.7 Ω (仮定)、
 LM324 は 5-12 と同じ汎用モデル (出力 High は電源 − 1.5 V、Low は 0.1 V の仮定)、LED は仮定のモデルで表した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | しきい値 | 1.327・1.224・1.122・1.020 V | 1.327・1.224・1.122・1.020 V | 合う |
@@ -274,6 +288,8 @@ LM324 は 5-12 と同じ汎用モデル (出力 High は電源 − 1.5 V、Low �
 | 点いている LED の電流 (緑・赤) | 8〜9 mA | 8.5 mA・8.8 mA | 合う |
 | 消えている LED の電流 | ほぼ 0 | 0.23 µA (マイクロアンペア) | 合う |
 | 4 つ点いたときの 5 V の電流 | 35 mA ほど | 34.7 mA | 合う |
+
+</details>
 
 新しい電池 (1.55 V・0.2 Ω) で押したときの値 (1.54 V・47 mA・72 mW) は算術で出した: 1.55 V × 33 ÷ 33.2 = 1.541 V、1.541 V ÷ 33 Ω = 46.7 mA、1.541 V × 46.7 mA = 72 mW。
 

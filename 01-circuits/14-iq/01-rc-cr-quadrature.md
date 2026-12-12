@@ -40,6 +40,10 @@ I を cos、Q を sin と見るのと同じ向きだ。14-2 からも同じ名�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/01-rc-cr-quadrature.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC-CR で W1 から I (高域側 +45°) と Q (低域側 -45°) を作る
@@ -66,9 +70,13 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/01-rc-cr-quadrature.svg)
+</details>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/01-rc-cr-quadrature.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -95,7 +103,7 @@ wires:
   - AD.1- -- -t16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/01-rc-cr-quadrature.svg)
+</details>
 
 - 10 列の真ん中に W1 (黄) を挿す。**左へ R1 (b6〜b10) で Q の 6 列、右へ C1 (c10〜c14) で I の 14 列**へ分ける。
   図1 の低域側を左、高域側を右に置いた形だ
@@ -138,6 +146,10 @@ wires:
 
 計算値。498 kHz では I も Q も入力の 0.707 倍 (0.707 Vpp)。I は入力より 45° 進み、Q は 45° 遅れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/01-rc-cr-quadrature-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 498 kHz — Q (CH2) は I (CH1) より 1/4 周期 (0.502 µs) 遅れ、振幅は同じ
@@ -149,13 +161,17 @@ cursors: [0, 502ns]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/01-rc-cr-quadrature-1.svg)
+</details>
 
 - カーソルの X1 は CH1 (I) が 0 V を上へ横切る点 (トリガ)、X2 は CH2 (Q) が 0 V を上へ横切る点。
   差は **0.502 µs (マイクロ秒) = 498 kHz の周期 2.008 µs の 1/4**。角度にすると 0.502 ÷ 2.008 × 360° = 90°
 - Measurements の CH2 の Phase は **−90°** (負は遅れ)。Vpp は CH1・CH2 とも 0.707 V
 
 XY にすると、90° ずれた同じ大きさの 2 本は**円**を描く (2-5 と同じ)。I = cos θ (シータ)、Q = sin θ なら I² + Q² = 一定だからだ。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/01-rc-cr-quadrature-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -166,7 +182,11 @@ ch2: {wave: sine 498kHz 0.707Vpp phase -45deg, range: 200mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/01-rc-cr-quadrature-2.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/01-rc-cr-quadrature-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -177,7 +197,11 @@ ch2: {wave: sine 300kHz 0.856Vpp phase -31.1deg, range: 200mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/01-rc-cr-quadrature-3.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/01-rc-cr-quadrature-4.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -188,7 +212,7 @@ ch2: {wave: sine 800kHz 0.528Vpp phase -58.1deg, range: 200mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/01-rc-cr-quadrature-4.svg)
+</details>
 
 - 図5・図6 の楕円は、**軸が画面の縦と横にそろう** (傾かない)。位相の差がちょうど 90° のとき、楕円は傾かない。
   差が 90° からずれると、楕円は右上か左上へ傾く。傾きがあれば、R か C の値が 2 組でそろっていない
@@ -224,6 +248,8 @@ xy: ch1 ch2
 デッキは `sim/01-rc-cr-quadrature.cir` (AC 解析。W1 は 0.5 V<sub>p</sub> = 1 Vpp、抵抗とコンデンサは理想)。
 本文の計算値と LTspice の値は**すべて合った**ので、本文の数字は直していない。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 498 kHz の I・Q の Vpp と位相の差 | 0.707 V・0.707 V、90° | 0.7071 V・0.7071 V、90.0° | 合う |
@@ -233,6 +259,8 @@ xy: ch1 ch2
 | I と Q に 24 pF ずつ (498 kHz) | I・Q とも 0.689 V、差 90° | 0.689 V・0.689 V、90.0° | 合う |
 | I と Q に 10 kΩ ずつ (498 kHz) | 0.683 倍の系 (14-2 が使う値) | 0.683 V・0.683 V、90.0° | 合う |
 | C1 だけ 5 % 大きい (498 kHz) | 差 88.6°、I 0.724 V・Q 0.707 V | 88.6°、0.724 V・0.707 V | 合う |
+
+</details>
 
 - 300 kHz・800 kHz でも差は 90.0° のまま。C1 だけ 5 % 大きいときは 300 kHz で 88.75°、800 kHz で 88.76° になる (本文は 498 kHz の値だけを書いている)
 - 部品は理想で、実測の値ではない

@@ -23,6 +23,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/01-solar-iv-curve-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 太陽電池と可変負荷
@@ -45,7 +49,7 @@ wires:
   - VR1.w |- 10,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/01-solar-iv-curve-1.svg)
+</details>
 
 - PV1 (太陽電池、屋内の照明かランプで照らす) の + から Rs (10 Ω (オーム)、電流検出用の
   シャント) を通って VR1 (1 kΩ、可変抵抗) へ。VR1 は摺動子を GND 側の端と
@@ -54,6 +58,10 @@ wires:
   I × Rs (最大 0.14 V) だけ低い負荷の電圧になる。CH2 (M2) が Rs の両端 (I = 読み ÷ 10 Ω)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/01-solar-iv-curve.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -85,7 +93,7 @@ wires:
   - a16 -- -t16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/01-solar-iv-curve.svg)
+</details>
 
 - PV1 (太陽電池パネル) をブレッドボードの外の機器として描く。Rs (10 Ω) で電流を検出し、
   VR1 (1 kΩ) の摺動子で負荷を変える。VR1 は 14 列 (端 1) と 15 列 (摺動子) の間を
@@ -116,6 +124,10 @@ CH2 のクリップを Rs のどちらかの端に当てると、太陽電池か
 3 % しかなく、CH1 − CH2 では 8 bit の分解能に埋もれる。そこで **Rs を負荷の GND 側へ移す** (図3)。
 試験の図とはシャントの位置が変わるが、直列なので流れる電流は同じ。電源も信号発生器も使わない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/01-solar-iv-curve-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方
@@ -136,7 +148,7 @@ wires:
   - 1,7 -- 4,7 -- 7,7 -- 10,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/01-solar-iv-curve-2.svg)
+</details>
 
 - ブレッドボードの変え方: Rs を 3〜7 列から抜き、3 列と 7 列を線でつなぐ (7 列 → 14 列の橙の線はそのまま)。
   15・16 列から青レールへの 2 本の黒い線を抜き、15 列と 16 列を短い線でつなぎ、
@@ -168,11 +180,15 @@ Vmp ≒ 0.8 × Voc、Imp ≒ 0.9 × Isc とした (結晶シリコン太陽電�
 `sim/01-solar-iv-curve.cir` で、太陽電池を光電流 15 mA、直列 8 セルの 1 つのダイオード (N = 8、Voc = 4.5 V に合わせて IS = 5.4 pA)、
 直列 2 Ω、並列 5 kΩ の単一ダイオードモデルで置き、RL (+ Rs 10 Ω) を変えて動作点を解いた。**モデルは仮定で、実測ではない。**
 
+<details><summary>結果の表</summary>
+
 | RL | 本文の V / I / P | LTspice の V / I / P | 判定 |
 | --- | --- | --- | --- |
 | 50 Ω | 0.70 V / 14.0 mA / 9.8 mW | 0.89 V / 14.8 mA / 13.2 mW | 目安の範囲 (モデルの電流は Isc 15 mA に近く平ら) |
 | 267 Ω (MPP 付近) | 3.60 V / 13.5 mA / 48.6 mW | 3.79 V / 13.7 mA / 51.9 mW | 目安の範囲 (差 7 %) |
 | 10 kΩ | 4.40 V / 0.44 mA / 1.9 mW | 4.48 V / 0.45 mA / 2.0 mW | 合う |
+
+</details>
 
 - 試した RL の中で最大の電力は 267 Ω の付近 (200 Ω は 43 mW、350 Ω は 47 mW)。MPP の位置 (約 270 Ω) と
   「MPP の電力が短絡寄り・開放寄りより大きい」ことは合う。

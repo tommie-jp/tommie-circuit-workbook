@@ -27,6 +27,10 @@ AD の Math で p を画面に出し、抵抗とコンデンサで形を比べ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/12-instantaneous-power.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 瞬時電力を測る (1 回目 R1、2 回目 C1)
@@ -50,13 +54,17 @@ notes:
   - text 2,5 blue: 2 回目は R1 を C1 (1 µF) に替える
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/12-instantaneous-power.svg)
+</details>
 
 - V1 は AD の波形発生器 W1。R1 (か C1) が電力を測る負荷で、CH1 はその両端 (差動) の電圧 v
 - Rs (10 Ω (オーム)) は電流のシャント。CH2 は Rs の上 (GND 基準) で、CH2 ÷ 10 Ω が i。
   **Math の CH1 × CH2 ÷ 10 が p** (単位 W)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/12-instantaneous-power.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -82,7 +90,7 @@ notes:
   - text: 2 回目は R1 を抜き、C1 (1 µF のフィルムコンデンサ) を同じ c5–c12 に挿す
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/12-instantaneous-power.svg)
+</details>
 
 - 5 列が W1、12 列が負荷と Rs のつなぎ目、17 列が GND 側 (黒い線で GND のレールへ)
 - CH1 は 1+ を 5 列、1− を 12 列に挿して負荷の両端を差動で読む。**1− を GND につながない**
@@ -101,6 +109,10 @@ notes:
 
 R1 と C1 の 2 つの画面。Math (赤) の V/div と基準は 2 枚とも同じにしてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/12-instantaneous-power-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R1 — p (Math) は 2 kHz で 0〜1.46 mW を振れ、平均 0.73 mW
@@ -112,7 +124,11 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 500uW/div, position: 0div}
 measure: [vmax, avg, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/12-instantaneous-power-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/12-instantaneous-power-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -125,7 +141,7 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 500uW/div, position: 0div}
 measure: [vmax, avg, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/12-instantaneous-power-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -174,6 +190,8 @@ AD の CH1 は負荷の両端を差動で挟む (1− が 12 列)。汎用オシ
 
 `sim/12-instantaneous-power.cir` で W1 = 0.5 V (振幅)、1 kHz、Rs = 10 Ω、R1 = 150 Ω と C1 = 1 µF を過渡解析で走らせ、定常の 5〜10 ms を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | v の振幅 R / C | 0.469 / 0.499 V | 0.469 / 0.499 V | 合う |
@@ -182,6 +200,8 @@ AD の CH1 は負荷の両端を差動で挟む (1− が 12 列)。汎用オシ
 | p の平均 (R) | 0.732 mW | 0.730 mW | 合う |
 | p の最大 / 最小 (C) | +0.78 / −0.78 mW | +0.782 / −0.780 mW | 合う |
 | p の平均 (C) | 0 mW | −2.5×10⁻¹⁰ W (0) | 合う |
+
+</details>
 
 ## 出典
 

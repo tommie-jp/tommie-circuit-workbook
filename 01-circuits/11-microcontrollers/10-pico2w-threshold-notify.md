@@ -19,6 +19,10 @@ Pico 2 W は、Pico 2 に Wi-Fi (無線 LAN) の石 (Infineon CYW43439) を載�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/10-pico2w-threshold-notify.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CdS の分圧を Pico 2 W の ADC0 (GP26) で読む (11-3 と同じ回路)
@@ -36,7 +40,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/10-pico2w-threshold-notify.svg)
+</details>
 
 - 回路は 11-3 と同じ。CdS (GL5528) を 3.3 V 側、R1 (10 kΩ (オーム)) を GND 側に置いた分圧を GP26 (ADC0) で読む。暗いほど電圧が下がる
 - 11-3 の表の目安では、室内 (CdS 約 10 kΩ) で約 1.65 V、真っ暗 (約 200 kΩ) で約 0.16 V。しきい値の 0.5 V は CdS が約 56 kΩ、
@@ -44,6 +48,10 @@ style:
 - Pico 2 W では GP23〜GP25・GP29 が無線の石とのやり取りに使われている (Pico 2 W のデータシート)。GP26 はそのまま使える
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/10-pico2w-threshold-notify.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -71,7 +79,7 @@ wires:
   - SC.1- -- -t42 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/10-pico2w-threshold-notify.svg)
+</details>
 
 - 配線は 11-3 の図2 と同じで、Pico 2 を Pico 2 W に挿し替えるだけ。Pico 2 W の電源も USB (PC か USB アダプタ)
 - AD3 は Scope だけ。1+ を分圧の点 (30 列の `a30`)、1− を上の − レールへ
@@ -100,6 +108,10 @@ wires:
 | トリガ | CH1 の立ち下がり、0.5 V (暗くなるしきい値)、Single。トリガの点を左から 2 目盛に置く |
 | カーソル | X1 を 0 (0.5 V を切る所 = トリガの点)、X2 を 1.0 V を越える所 (約 1.17 s) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/10-pico2w-threshold-notify.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 覆うと 0.5 V を切って「dark」、離すと 1.0 V を越えて「bright」を送る
@@ -113,7 +125,7 @@ notes:
   - text 1.17s 1V: bright を送る (1.0 V を越えた)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/10-pico2w-threshold-notify.svg)
+</details>
 
 - 覆う前は約 1.65 V、覆っている間は約 0.16 V (11-3 と同じ)。手の動きと CdS の遅れを、時定数 50 ms のなめらかな変化で描いた (図は理想の形)
 - 下がるときは 0.5 V を切った所 (X1)、上がるときは 1.0 V を越えた所 (X2) で知らせる。0.5〜1.0 V の間では状態を変えないので、ふらついても知らせは 1 回ずつ
@@ -255,12 +267,16 @@ UDP は届いたかを確かめないので、確実に知らせたいときは�
 `sim/10-pico2w-threshold-notify.cir` で、11-3 の分圧の CdS を 10 kΩ・200 kΩ・56 kΩ・23 kΩ の 4 通りにして電圧を読み、しきい値の 0.5 V と 1.0 V になる CdS の抵抗を確かめた。
 CdS は抵抗で表した (11-3 と同じ目安の値)。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 室内 (CdS 10 kΩ) の電圧 | 約 1.65 V | 1.65 V | 合う |
 | 真っ暗 (CdS 200 kΩ) の電圧 | 約 0.16 V | 0.157 V | 合う |
 | CdS 56 kΩ の電圧 | 0.5 V (しきい値) | 0.500 V | 合う |
 | CdS 23 kΩ の電圧 | 1.0 V (しきい値) | 1.000 V | 合う |
+
+</details>
 
 カーソルの時刻は算術で確かめた (図の時定数 50 ms で、0.5 V を切るのは覆ってから 73.9 ms、1.0 V を越えるのは離してから 41.5 ms。X2 = 1.2 s − 73.9 ms + 41.5 ms = 1.168 s)。
 

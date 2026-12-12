@@ -17,6 +17,10 @@ AM ラジオのフェライトバーアンテナは、フェライト棒に巻�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/08-bar-antenna-l-q.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗とバーアンテナのコイル
@@ -41,13 +45,17 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/08-bar-antenna-l-q.svg)
+</details>
 
 - Rref は 220 Ω (オーム)。**100 kHz** で測るので、XL (約 207 Ω) に近い値を選んだ
 - L<sub>ANT</sub> はバーアンテナの巻線 (代表的な値として 330 µH を使う。実物は
   タップ付きのことが多く、ここでは巻線全体の両端を測る)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/08-bar-antenna-l-q.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/08-bar-antenna-l-q.svg)
+</details>
 
 - バーアンテナは基板に載る 2 ピンの部品ではないので、AD と同じ**ブレッドボードの外の
   機器**として下辺 (`at: bottom`) に描いた。2 本の巻線の端 (A・B) をワイヤで
@@ -98,6 +106,10 @@ AM 放送帯 (526.5 kHz〜1606.5 kHz、日本) より下の 100 kHz で測る。
 
 計算値 (下の表) どおりのオシロの画面。CH2 は CH1 より約 90° **進む** (コイルの電圧は電流より進むため。コンデンサの 6-2 とは逆)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/08-bar-antenna-l-q.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH2 (コイルの電圧) は CH1 (電流) より 89.4° 進む
@@ -108,7 +120,7 @@ ch2: {wave: sine 100kHz 0.683V phase 89.4deg, range: 200mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/08-bar-antenna-l-q.svg)
+</details>
 
 図3 の Vpp は CH1 1.45 V・CH2 1.37 V (振幅の 2 倍)。
 
@@ -142,6 +154,8 @@ measure: [vpp, phase]
 
 `sim/08-bar-antenna-l-q.cir` で図1 (Rref 220 Ω、330 µH に Rs = XL / Q = 2.07 Ω を直列、W1 の振幅 1 V) を 100 kHz で解いた。Q = 100 は本文の仮定で、**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | XL (100 kHz) | 207 Ω | (式) 207.3 Ω | 合う |
@@ -149,6 +163,8 @@ measure: [vpp, phase]
 | CH2 (L の両端) | 0.683 V | 0.682 V | 合う |
 | \|Z\| | 約 207 Ω | 207.3 Ω | 合う |
 | 位相 (CH2 − CH1) | +89.4° | +89.4° | 合う |
+
+</details>
 
 ## 出典
 

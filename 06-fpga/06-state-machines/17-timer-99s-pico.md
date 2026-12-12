@@ -176,6 +176,10 @@ add_soft_fpga(timer99_pico main.cpp timer99)
 
 シミュレーションの時刻をそのまま写した。図1 は残りを 10 s 以上にして、ボタンは跳ねずに 0.1 s 押したとした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/17-timer-99s-pico-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 押して 22.5 ms で数え始め、SEC は 1 s ごとに 0.5 s だけ 1
@@ -190,11 +194,15 @@ cursors: [272.5ms, 1272.5ms]
 trigger: SS falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/17-timer-99s-pico-1.svg)
+</details>
 
 - X1 (272.5 ms) と X2 (1.2725 s) は、1 秒目と 2 秒目の `SEC` の 1 の真ん中。ΔX (Δ はデルタ) は 1.000 s、1/ΔX は 1.000 Hz
 - `SEC` はスタートを押してから 22.5 ms で 1 になり、以後 1 s ごとに 0.5 s だけ 1。表示はこの立ち上がりの 1 s 後ごとに 1 減る
 - 実機の 1 s は、5-7 で固定したクロックの正確さで決まる。1 クロックが 1.000 ms からずれれば、1 s も同じ割合でずれる
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/17-timer-99s-pico-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -210,7 +218,7 @@ cursors: [500us, 2.5ms]
 trigger: BZ rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/17-timer-99s-pico-2.svg)
+</details>
 
 - t = 0 は `BZ` の最初の立ち上がり。`RING` に入ったのはその 1 ms 前 (`01` が `00` になったクロック) で、`SEC` は `RUN` の最後の秒の後半なので 0 のまま
 - X1 (0.5 ms) と X2 (2.5 ms) は、続く 2 つの 1 の真ん中。ΔX は 2.000 ms、1/ΔX は 500.0 Hz

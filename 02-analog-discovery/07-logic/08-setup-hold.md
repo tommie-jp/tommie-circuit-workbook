@@ -18,6 +18,10 @@ D フリップフロップは、Clock が立ち上がる**前** (セットアッ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/08-setup-hold.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CD4013B に Pattern で Clock と Data を入れる
@@ -56,7 +60,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/08-setup-hold.svg)
+</details>
 
 - CD4013B (`U1`) は 2 系統の D フリップフロップ入り。使うのは 1 系統目
   (3=CLOCK1・5=D1・1=Q1) だけ。**14=VDD は 3.3 V** (DIO の H レベルと合わせる。
@@ -69,6 +73,10 @@ style:
   Logic (DIO2) で見る。2=Q1バー・12=Q2バー・13=Q2 (すべて出力) は未接続でよい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/08-setup-hold.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - -t21 -- -b21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/08-setup-hold.svg)
+</details>
 
 - `dip14 @ e5` は 1=Q1 (f5) 〜 7=VSS (f11) が下ブロックを左から右へ、8=SET2
   (e11) 〜 14=VDD (e5) が上ブロックを右から左へ戻る
@@ -124,6 +132,10 @@ Pattern と Logic は同じマスタークロックを共有するので、Data 
 
 Data を Clock の立ち上がりの 100 ns 前に切り替えた所を、理想の角で描くと次のようになる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/08-setup-hold.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Data (CH2) が Clock (CH1) より 100 ns 先に変わる
@@ -134,7 +146,7 @@ ch2: {wave: = 3.3V * step(t + 100ns), range: 1V/div, position: -3.5div}
 cursors: [-100ns, 0]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/08-setup-hold.svg)
+</details>
 
 2 本を同じ 1 V/div で上下に分けて並べた。
 

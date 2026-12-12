@@ -20,6 +20,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/10-cr-oscillator-loop.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CR 移相発振回路 (S1 でループを切る)
@@ -56,7 +60,7 @@ wires:
   - 5,6 -- 5,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/10-cr-oscillator-loop.svg)
+</details>
 
 - U1 は反転増幅 (R<sub>in</sub> = 10 kΩ (キロオーム)、R<sub>f</sub> = 300 kΩ、利得 = −R<sub>f</sub>/R<sub>in</sub> = −30 倍)。
   U1.+ は GND
@@ -75,6 +79,10 @@ wires:
   **実際に発振させるときは S1 を閉じ、R<sub>t</sub> は外す**
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/10-cr-oscillator-loop.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -117,7 +125,7 @@ wires:
   - AD.2+ -- j38 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/10-cr-oscillator-loop.svg)
+</details>
 
 - U1 (LM358) は 5-6 と同じ 1 回路目だけを使う配置。1=OUT1 (f5) が R<sub>f</sub> の
   帰還点、2=IN1− (f6) に R<sub>in</sub>・R<sub>f</sub>、3=IN1+ (f7) は GND へ。**使わない側**は
@@ -167,6 +175,10 @@ wires:
 図3 は S1 を開いて測るループ利得 (−30 倍 × 移相回路) と、移相回路単体の利得。
 単体の位相は ±180° で折り返して線が跳ぶので、位相はループ利得だけを描いた。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/10-cr-oscillator-loop.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 649.7 Hz でループ利得が 0 dB (+0.29 dB) を、位相が 0° を同時に跨ぐ
@@ -186,7 +198,7 @@ notes:
   - mark 800
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/10-cr-oscillator-loop.svg)
+</details>
 
 分かること:
 
@@ -206,6 +218,8 @@ notes:
 
 `sim/10-cr-oscillator-loop.cir` で図1 を解いた。オペアンプは利得 10<sup>6</sup> の理想の反転増幅 (R<sub>in</sub> 10 kΩ・R<sub>f</sub> 300 kΩ)、移相回路は C 10 nF・R 10 kΩ の 3 段で最後の R は R<sub>t</sub>。S1 を開いたループ利得 (CH2 / CH1) を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 (ループ利得、位相) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 300 Hz | −15.7 dB、+40.1° | −15.69 dB、+40.06° | 合う |
@@ -214,6 +228,8 @@ notes:
 | 800 Hz | +3.9 dB、−12.2° | +3.87 dB、−12.20° | 合う |
 | 1 kHz | +7.3 dB、−25.3° | +7.33 dB、−25.32° | 合う |
 | 位相が 0° を跨ぐ周波数 | 649.7 Hz | 649.7 Hz (+0.29 dB) | 合う |
+
+</details>
 
 ## 出典
 

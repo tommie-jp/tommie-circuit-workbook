@@ -151,6 +151,10 @@ L ∝ N² は目安なので、実際の最適は ±1 回ほどずれること�
 
 #### (a) 非同調の 2 回巻きを直結
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/14-field-strength-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 (a) 非同調の 2 回巻きを tinySA に直結
@@ -171,7 +175,7 @@ notes:
   - text 1,3: 2 回巻きのループ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/14-field-strength-1.svg)
+</details>
 
 - L1 はループそのもの (1 辺 32 cm の正方形 2 回巻き、約 5.6 µH、目安)。部品として買う物ではない
 - 上の表の N = 2 の行がそのまま使える。1 MHz で上限の読みは −102.3 dBm。
@@ -186,6 +190,10 @@ notes:
 | 1.5 MHz | **+3.1 dB** | +1.6 dB | −0.4 dB | −2.2 dB | −8.1 dB |
 
 #### (b) 非同調の 6 回巻きを JFET のソースフォロワで受ける
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/14-field-strength-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -223,7 +231,7 @@ notes:
   - text 1,2: 6 回巻きのループ (非同調)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/14-field-strength-2.svg)
+</details>
 
 | 部品 | 値 | 役目 |
 | --- | --- | --- |
@@ -244,6 +252,10 @@ notes:
   10 回巻きでは約 3.0 MHz まで下がる。浮遊容量は巻き方で変わるので、作ったら NanoVNA で測る
 
 **組む回路は (b) だけ**。中波帯 (3 MHz 以下) なのでブレッドボードに組める。ループの 2 本の線を、そのまま J1 のゲートと GND に付ける。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/breadboard/14-field-strength.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -281,7 +293,7 @@ wires:
   - SA.GND -- -b21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/breadboard/14-field-strength.svg)
+</details>
 
 - J1 は平らな面を手前にして、左から D・S・G の順に挿す (onsemi の J310 の並び。ゲートは端)。InterFET の品は S・D・G で D と S が逆 (入れ替えても働く)。買った品のデータシートで確かめてから挿す
 - RS (1 kΩ) は S の列から GND のレールへ、RG (1 MΩ) は G の列から GND のレールへ、立てて挿す。C1 は S の列から R1 (51 Ω) へ、R1 の先を tinySA の RF に付ける
@@ -289,6 +301,10 @@ wires:
 - (a) の 2 回巻き、(c) のポリバリコンつきのループ、第 2 部のダイポールは、アンテナそのものを受ける物でブレッドボードに載せる回路が無いので、実体配線図を付けない。計器は tinySA Ultra。AD3 は Wavegen (校正と S21 の測定) にだけ使い、オシロは使わない (周波数領域を見る題)
 
 #### (c) 同調ループをポリバリコンで合わせ、リンクで取り出す
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/14-field-strength-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -321,7 +337,7 @@ notes:
   - text 9,6: 1 回巻きのリンク (L1 に重ねて巻く)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/14-field-strength-3.svg)
+</details>
 
 図 5 を組んだ姿を図 6 に示す。L1 は 32 cm 角の十字の枠に 11 回巻き、リンク L2 はその内側に 1 回巻く。
 同調の箱 (C2・S1・C3) は L1 の両端に、SMA と同軸は L2 の両端につなぐ。
@@ -369,6 +385,10 @@ notes:
 
 送信機とアンテナを 3 m 離して置き、受けのダイポールから同軸で tinySA へつなぐ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/14-field-strength-4.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図7 3 m 離して受け、同軸で tinySA へ
@@ -399,7 +419,7 @@ notes:
   - text 10,2 small: 同軸 (損失 L)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/14-field-strength-4.svg)
+</details>
 
 - X1 (TX) は測られる送信機。7 章の NanoVNA + アンテナでも、回路の冊の FM 送信機でもよい
 - ANT2 は受けの半波長ダイポール。7-2 と同じ作り方で、測る周波数に合わせて長さを決める
@@ -447,6 +467,10 @@ AF は「この実験で使う式」のダイポールの式による**計算値
 
 上限に近い読みの例 (100 MHz で −65.0 dBm) の、**見えるはずの画面**。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/14-field-strength.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図8 100 MHz で −65.0 dBm — 上限の読み −62.1 dBm まで 2.9 dB
@@ -461,7 +485,7 @@ signal: sine 100MHz -65dBm
 markers: [100M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/14-field-strength.svg)
+</details>
 
 ### 例: 1 mW をダイポールから出したら
 
@@ -546,12 +570,16 @@ NanoVNA の出力より大きい 1 mW (0 dBm) を、半波長ダイポール (G 
 ループの読みの表は `sim/14-field-strength-loop.cir` で確かめた。ループの自己共振と S21 の図の確かめは 11-15 に分けた。
 ループの L = 1.4 µH × N² は本文の目安の値で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ループの読み (上限ちょうど) 0.6 MHz、N = 1 / 2 / 6 / 10 | −111.1 / −105.7 / −107.3 / −111.5 dBm | −111.1 / −105.7 / −107.3 / −111.5 dBm | 合う |
 | 同 1.0 MHz | −106.7 / −102.3 / −107.2 / −111.5 dBm | −106.7 / −102.3 / −107.2 / −111.5 dBm | 合う |
 | 同 1.5 MHz | −103.3 / −100.3 / −107.1 / −111.5 dBm | −103.4 / −100.3 / −107.1 / −111.5 dBm | 合う (1 回巻きの 0.1 dB は丸め) |
 | AF_E と V<sub>oc</sub> (0.6 MHz、N = 1) | 58.0 dB/m・−111.0 dBm 相当 | 58.0 dB/m・−111.0 dBm (算術) | 合う |
+
+</details>
 
 次の数字は SPICE の対象外か、算術で確かめた。
 

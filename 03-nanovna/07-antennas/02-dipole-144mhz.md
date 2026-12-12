@@ -30,6 +30,10 @@ device: H4
 ダイポールを給電点の等価回路 (直列 R-L-C) として表す。基板は使わず、
 同軸を直接アンテナ給電点へ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/02-dipole-144mhz.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイポールの給電点 (直列 RLC の等価回路)
@@ -46,7 +50,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/02-dipole-144mhz.svg)
+</details>
 
 - R1 = 70 Ω が放射抵抗、L1・C1 でエレメントの長さのずれ (自分の共振周波数) を表す
 - ここでは自分の共振が 140 MHz になるように L1・C1 を選んだ (**長すぎる状態**)
@@ -71,6 +75,10 @@ wires:
 
 切り詰める前 (自分の共振 140 MHz、長すぎる状態) の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/02-dipole-144mhz.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -89,7 +97,7 @@ markers:
   - 144M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/02-dipole-144mhz.svg)
+</details>
 
 - 自分の共振 (140 MHz) では Smith が実軸上 (r = 1.4、純抵抗 70 Ω)。144 MHz では
   実軸から上 (+jX) にずれる — **誘導性は「長すぎる」の合図**
@@ -118,10 +126,14 @@ markers:
 `sim/02-dipole-144mhz.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 140 MHz | SWR | 1.40 | 1.40 | 合う |
 | 図2 | 144 MHz | SWR | 1.69 | 1.69 | 合う |
+
+</details>
 
 2 点すべて図の読み値と合う。
 

@@ -21,6 +21,10 @@ perfboard に組み直す**。perfboard は穴が 1 つ 1 つ独立していて�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/07-perfboard-comparison.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパス (基板に依らない共通の回路)
@@ -45,12 +49,16 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/07-perfboard-comparison.svg)
+</details>
 
 R = 10 kΩ、C = 10 pF は 8-4 とまったく同じ値。1+ が入力 (W1)、2+ が出力
 (R と C の中点)。この回路自体は基板に依らない。
 
 ## 実体配線図 (breadboard)
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/07-perfboard-comparison.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -75,12 +83,16 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/07-perfboard-comparison.svg)
+</details>
 
 8-4 と全く同じ配置 (R1 が 5〜10 列、C1 が 15〜20 列)。R1 と C1 の中点を渡す
 配線 (10 列→15 列) が、そのまま隣の列との寄生容量を持ち込む。
 
 ## 実体配線図 (perfboard)
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/perfboard/07-perfboard-comparison.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -118,7 +130,7 @@ wires:
   - b11 -- f11 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/perfboard/07-perfboard-comparison.svg)
+</details>
 
 - AD のピンはユニバーサル基板の真上 (3〜8 列) に並べ、それぞれ a 行へまっすぐ降ろす。
   並びは信号 (W1・1+・2+) を左、GND (GND・1−・2−) を右にまとめ、線が交わらないようにした (実物の並びとは違う。ピンの名前で探す)
@@ -148,6 +160,10 @@ CH1 (W1 の入力) の振幅を 1 V とすると CH2 の振幅は 0.421 V。
 breadboard 相当 (36.5 pF) では 0.40 V・−66.4° で、波形は図4 とほとんど見分けがつかない
 (0.45 dB の差は表のとおり)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/07-perfboard-comparison.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 perfboard の 1 MHz は CH2 が 0.42 V で CH1 より 65.1° 遅れる
@@ -158,7 +174,7 @@ ch2: {wave: sine 1MHz 0.421V phase -65.1deg, range: 500mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/07-perfboard-comparison.svg)
+</details>
 
 ## 見るべき値
 
@@ -177,6 +193,10 @@ perfboard 側は**列間容量の代わりに隣接パッド間の容量**が乗
 2 枚のユニバーサル基板の差は 1 MHz で約 0.45 dB、10 MHz で約 0.5 dB。どちらも理論値 (10 pF のみ) との
 差 (6〜11 dB) に比べるとずっと小さい。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/07-perfboard-comparison.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 入力容量 24 pF が共通の土台で、ユニバーサル基板の差 (36.5 pF と 34.3 pF) はその上の小さい差
@@ -192,7 +212,7 @@ notes:
   - level -3dB
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/07-perfboard-comparison.svg)
+</details>
 
 **perfboard は breadboard よりユニバーサル基板の寄生が小さい。** ユニバーサル基板の寄生の見積もりは
 2.5 pF から 0.3 pF (仮定) へ、約 1/8 に減る。ただし**この回路では計器の入力容量
@@ -206,12 +226,16 @@ perfboard の線どうしの容量を 50 Ω の系で測り、ブレッドボー
 
 `sim/04-rc-lowpass-deviation.cir` (8-4 と同じ回路で容量を振る。34.3 pF = perfboard 相当、36.5 pF = breadboard 相当) で解いた (容量は本文の仮定)。
 
+<details><summary>結果の表</summary>
+
 | 容量 | 本文の数字 (1 MHz、10 MHz) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 36.5 pF (breadboard 相当) | −7.97 dB、−66.4° / −27.22 dB、−87.5° | −7.965 dB、−66.4° / −27.218 dB、−87.5° | 合う |
 | 34.3 pF (perfboard 相当) | −7.52 dB、−65.1° / −26.68 dB、−87.3° | −7.516 dB、−65.1° / −26.679 dB、−87.3° | 合う |
 | 折れ点 (34.3 pF) | 464 kHz | 464.0 kHz | 合う |
 | 2 枚の差 | 1 MHz で 0.45 dB、10 MHz で 0.5 dB | 0.45 dB、0.54 dB | 合う |
+
+</details>
 
 ## 出典
 

@@ -65,6 +65,10 @@ S21 (通過) の遅れは片道ぶん (τ) だけ。
 
 先を開放した 10 cm のケーブルで**見えるはずの画面** (理想のモデルから計算した破線)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/10-port-extension-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -85,9 +89,13 @@ notes:
   - text 530M -120deg: 印 3 (500 MHz) は短絡と同じ所
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/10-port-extension-1.svg)
+</details>
 
 同じケーブルの群遅延 (図2) は周波数によらず一定になる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/10-port-extension-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -108,7 +116,7 @@ notes:
   - text 100M 1.4ns: 往復の遅延 2τ = 1.01 ns — E-DELAY に入れる値
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/10-port-extension-2.svg)
+</details>
 
 - Smith の点は外周に張り付いたまま時計回りに回り、250 MHz で 1/4 周 (下の端の −j50 Ω (オーム))、
   500 MHz で半周 (左端。短絡と同じ所)、1 GHz でほぼ 1 周する。開放は右端の 1 点に
@@ -159,6 +167,8 @@ VF 0.66 の同軸 10 cm、先を開放 (往復の遅延 2τ = 1.01 ns)。
 
 `sim/10-port-extension.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 100 MHz | S11 の位相 / Z | −36° / 0 − j152 Ω | −36.4° / −j152.1 Ω | 合う |
@@ -166,6 +176,8 @@ VF 0.66 の同軸 10 cm、先を開放 (往復の遅延 2τ = 1.01 ns)。
 | 500 MHz | 同 | 178° / 0 + j0.8 Ω | 178.1° / +j0.85 Ω | 合う |
 | 1 GHz | 同 | −4° / 0 − j1.5 kΩ | −3.9° / −j1.47 kΩ | 合う |
 | 100 MHz と 200 MHz の位相差から読む群遅延 | 往復の 2τ | 1.01 ns | (72.8° − 36.4°) ÷ (360° × 100 MHz) = 1.011 ns | 合う |
+
+</details>
 
 VF = 2L / (c × 2τ) の式も、0.1 m ÷ (0.66 × c) × 2 = 1.011 ns と合う (算術)。
 

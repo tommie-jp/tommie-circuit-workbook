@@ -22,6 +22,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/01-ohms-law.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電圧・電流・抵抗を同時に測る
@@ -42,7 +46,7 @@ wires:
   - 7,1 -- 7,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/01-ohms-law.svg)
+</details>
 
 - B1 は 5 V の電源 (USB の 5 V か AD の Supplies。単 3 電池 3 本の 4.5 V でも可)。
   先に書いた番地が + 側で、A1 (電流計) に直接つながる
@@ -50,6 +54,10 @@ wires:
 - V1 (テスターの電圧レンジ) は R1 と**並列**。R1 の両端の電圧だけを読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/01-ohms-law.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -80,7 +88,7 @@ notes:
   - text: "R1 の両端 (5 列・10 列) にテスター (電圧レンジ) を当てる"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/01-ohms-law.svg)
+</details>
 
 - AM (テスターの電流レンジ) を電源と R1 の間に直列に入れる。3 列 (電源側) と
   5 列 (R1 側) が離れているのは、テスターを挟むため
@@ -122,10 +130,14 @@ notes:
 
 `sim/01-ohms-law.cir` で図1 を直流で走らせた。電流計・電圧計は理想 (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流 (A1) | 5.0 mA | 5.00 mA | 合う |
 | 電圧 (V1) | 5.0 V | 5.00 V | 合う |
+
+</details>
 
 ## 出典
 

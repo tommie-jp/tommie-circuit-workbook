@@ -6,7 +6,7 @@ title: LC Tuning — Seeing Resonance with an LED
 tier: 50
 source: 自作
 board: BB
-ja: e4956440c21f483cfef34ac43c9dc6a32efba529
+ja: 49c78dcc15bba5df107e9d520ab003ae7491bdf5
 ---
 
 # 9-1 LC Tuning — Seeing Resonance with an LED
@@ -17,6 +17,10 @@ signal generator and watch the LED light only near the resonance point. This is 
 You also read the current in the loop with the scope and draw a **graph of current against frequency (the resonance curve)**.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/01-lc-resonance.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -43,7 +47,7 @@ wires:
   - 1,8 -- 3,8 -- 7,8 -- 9,8 -- 12,8
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/01-lc-resonance.svg)
+</details>
 
 L1, C1 and R1 form one series loop. The LED is outside this loop and is lit from a separate 5 V.
 
@@ -74,6 +78,10 @@ L1, C1 and R1 form one series loop. The LED is outside this loop and is lit from
 measuring the upper end with CH2 is enough to find the loop current as I = V<sub>R1</sub> / 100 Ω. CH1 watches the generator output.
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/01-lc-resonance.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -108,7 +116,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/01-lc-resonance.svg)
+</details>
 
 - W1 (Wavegen) of the AD3 is V1 in Fig. 1, and the oscilloscope uses 1 (CH1) and 2 (CH2) of Scope.
 - The upper half is the resonant loop. Column 3 collects W1 (b3), 1+ of CH1 (a3) and the left pin of L1, and
@@ -195,6 +203,10 @@ In many generators the 50 Ω at the output adds in series with the loop, so the 
 Plot the measured I<sub>peak</sub> on semi-log paper (logarithmic frequency on the horizontal axis, current on the vertical axis)
 and compare with the 2 curves of Fig. 3 (the values in the table above).
 
+![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/graph/01-lc-resonance.svg)
+
+<details><summary>Figure source (graph fence)</summary>
+
 ```graph
 # Graph (tommie-fence graph fence)
 title: Fig. 3 Resonance curve, peak at 15.9kHz
@@ -238,7 +250,7 @@ notes:
   - mark 32k
 ```
 
-![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/graph/01-lc-resonance.svg)
+</details>
 
 - If the peak is off from 15.9 kHz, the actual values of L1 and C1 are off
   (if L and C are both 10 % larger, f<sub>0</sub> is about 9 % lower).
@@ -252,6 +264,10 @@ notes:
 
 The screen seen with a generator of 50 Ω output (with the AD3, CH1 is 6 Vpp and CH2 is 4.99 Vpp). CH1 is at 2 V/div and CH2 at 1 V/div, so compare the sizes by the Vpp readings.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/01-lc-resonance.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 4 Resonance (15.9kHz), CH2 peaks, in phase with CH1
@@ -262,7 +278,7 @@ ch2: {wave: sine 15.9kHz 3.52Vpp, range: 1V/div}
 measure: [vpp, freq, phase]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/01-lc-resonance.svg)
+</details>
 
 - **At the resonance point CH1 and CH2 are in phase (Fig. 4).** The reactances cancel, and the loop looks like a resistor alone.
 - How the phase shifts on either side of resonance, and the effect of the output resistance of the generator, are split out into 9-32.

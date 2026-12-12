@@ -30,6 +30,10 @@ E12 系列に丸めると **L = 120 nH**、**C = 68 pF**。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/04-l-network-matching.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 L 型整合 (シャント C・直列 L) とダミー負荷
@@ -51,12 +55,16 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/04-l-network-matching.svg)
+</details>
 
 - C1 (入口のシャント) と L1 (直列) が整合回路。R1・R2 (51 Ω 2 本並列で 25.5 Ω) と C2 が
   ダミー負荷 (50 MHz で 25.5 − j14.5 Ω)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/04-l-network-matching.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - b7 -- c7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/04-l-network-matching.svg)
+</details>
 
 - R1 (i 行) と R2 (k 行) を 11 列と 13 列の線で並列にする
 - C1 の下側 (k3) と C2 の下側 (k15) を l 行の GND バスでつなぐ。J1 の外皮も
@@ -105,6 +113,10 @@ wires:
 | 表示 | S11 の Log Mag、SWR |
 
 E12 丸め後の**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/04-l-network-matching.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -127,7 +139,7 @@ notes:
   - text 50M 2.18: 整合なしなら 2.18 (負荷単体)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/04-l-network-matching.svg)
+</details>
 
 - 丸めた値でも 50 MHz で **S11 約 −25 dB、SWR 約 1.12**。最良点は 50.5 MHz で、
   SWR は 50 MHz とほとんど変わらない。整合していない負荷単体 (25.5 − j14.5 Ω) の
@@ -153,10 +165,14 @@ notes:
 `sim/04-l-network-matching.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 50 MHz | S11 / SWR | −25.01 dB / 1.12 | −25.01 dB / 1.12 | 合う |
 | 図3 | 60 MHz | S11 / SWR | −12.22 dB / 1.65 | −12.22 dB / 1.65 | 合う |
+
+</details>
 
 2 点すべて図の読み値と合う。
 

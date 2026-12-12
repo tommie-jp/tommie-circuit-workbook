@@ -25,6 +25,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/02-parallel-plate-capacitor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 アルミ箔のコンデンサをテスターで測る
@@ -42,7 +46,7 @@ wires:
   - 5,5 -| M1.-
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/02-parallel-plate-capacitor.svg)
+</details>
 
 - C1 がアルミ箔 2 枚 (+ 誘電体)。DMM はテスターの静電容量レンジ
   (クリップリードで箔に直接挟む)
@@ -93,6 +97,8 @@ wires:
 
 SPICE の対象外 (平行板の式 C = ε0 εr A / d の計算だけの題)。式を算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 基準 (紙 εr 3.5、0.09 m²、0.1 mm) | 27.9 nF | 27.9 nF | 合う |
@@ -100,6 +106,8 @@ SPICE の対象外 (平行板の式 C = ε0 εr A / d の計算だけの題)。�
 | 空気 1 mm | 797 pF | 797 pF | 合う |
 | 面積を半分 | 14.0 nF | 13.9 nF (13.95 の丸め) | 合う |
 | 空気 2 mm | 398 pF | 398 pF | 合う |
+
+</details>
 
 ## 出典
 

@@ -36,6 +36,10 @@ g3 = 0.5 を使う。LPF と HPF の入口の素子が**どちらも直列**に�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/09-diplexer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイプレクサ (上が LPF の枝、下が HPF の枝)
@@ -67,7 +71,7 @@ wires:
   - J3.2 -- 12,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/09-diplexer.svg)
+</details>
 
 - 図は LPF の出口を CH1 につなぎ、HPF の出口を校正キットの Load (50 Ω) で
   終端した測り方。HPF の側を測るときは、CH1 と Load を入れ替える
@@ -76,6 +80,10 @@ wires:
 ## 実体配線図
 
 部品面から見た図。3 つの SMA は端面に付ける (J1 は左、J2・J3 は右)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/09-diplexer.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -120,7 +128,7 @@ wires:
   - s7 -- y7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/09-diplexer.svg)
+</details>
 
 - 入力の J1 はユニバーサル基板の高さの真ん中 (i 行)、出力の J2 (g 行)・J3 (k 行) は i 行を挟んで上下に分けた。
   GND は d 行 (LPF の上) と n 行 (HPF の下) の 2 本の筋。2 本は左の J1 の凹の
@@ -143,6 +151,10 @@ vna フェンスのモデルは部品を 1 列に縦続する形しか書けず�
 見えるはずの画面**にし、2 つを組んだときの値は見るべき値の表に計算で書く。
 2 枚とも掃引とマーカー (30・50・100 MHz) を同じにする。LPF の枝だけ。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/09-diplexer-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -161,9 +173,13 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/09-diplexer-1.svg)
+</details>
 
 HPF の枝だけ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/09-diplexer-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -183,7 +199,7 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/09-diplexer-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -220,6 +236,8 @@ markers:
 `sim/09-diplexer.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 30 MHz | S21 / S11 | −0.20 dB / −13.44 dB | −0.20 dB / −13.44 dB | 合う |
@@ -240,6 +258,8 @@ markers:
 | 50 MHz | −2.59 dB | −2.59 dB | −3.52 dB | −3.52 dB | −23.1 dB | −23.1 dB | 合う |
 | 100 MHz | −17.05 dB | −17.05 dB | −0.09 dB | −0.09 dB | −32.1 dB | −32.1 dB | 合う |
 | 150 MHz | −27.73 dB | −27.73 dB | −0.01 dB | −0.01 dB | −37.0 dB | −37.0 dB | 合う |
+
+</details>
 
 ## 出典
 

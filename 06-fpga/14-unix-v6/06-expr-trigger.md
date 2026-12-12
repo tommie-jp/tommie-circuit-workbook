@@ -31,6 +31,10 @@ device: WEB
 
 ## 式がどこで調べられるか
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/06-expr-trigger.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -56,7 +60,7 @@ HW --> SIM : Post の数だけ\n取ってから止める
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/06-expr-trigger.svg)
+</details>
 
 - 14-5 で使った `PC Match` と `PC + Data` は、ハーネスが 1 クロックごとに調べる。合ったクロックから `Post` の数だけサンプルを取って、ちょうどそこで止まる
 - 式は Worker が調べる。モデルを 4,095 クロック回してから、その間に ring へ入ったサンプルを古い順に式へ渡す。成り立ったサンプルがあっても、モデルはその回の終わりまで進んでいる
@@ -194,6 +198,10 @@ ring は既定で 4 クロックに 1 サンプルしか取らない (`4tick/smp
 
 コンソールへの書き込みを例にする。`WR` は 2 クロック続く。図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛で、標本を取るクロック (T が 4 の倍数) を `Smpl` の行に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/06-expr-trigger.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 2 クロックの WR — 標本のクロックに重なれば見え、間に落ちれば見えない
@@ -209,7 +217,7 @@ cursors: [5us, 7us]
 trigger: WR_a rising at 0us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/06-expr-trigger.svg)
+</details>
 
 | 行 | 字 | `WR` が 1 のクロック | 4 で割った余り | 4 クロックに 1 つの標本で |
 | --- | --- | --- | --- | --- |

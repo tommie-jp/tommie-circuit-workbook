@@ -20,6 +20,10 @@ CD4511 は、2 進数 4 桁で表した 0〜9 (BCD: 10 進の 1 桁を 2 進数 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/07-seven-segment.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CD4511でBCDを7セグメントに変換する
@@ -91,7 +95,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/07-seven-segment.svg)
+</details>
 
 - SWA〜SWD が BCD の A (LSB、1 の位)〜D (MSB、8 の位)。開けると 0、閉じると 1
   (プルダウン抵抗が、開いたときの入力を 0 V に決める)
@@ -129,6 +133,10 @@ style:
 7 セグメントの 7 本の線は、ピンの並びの向きが U1 と逆なので、そのままでは交差が避けられない。
 電流は約 50 mA (5 V で約 0.25 W) で、USB 給電の AD3 の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) には収まる。
 ただしこの題の計器はテスターだけで、AD3 の計器を使わない。そこで電源は別の 5 V (USB アダプタ) にし、AD3 は図に入れない。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/perfboard/07-seven-segment.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -237,7 +245,7 @@ wires:
   - y9 -- z9 white
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/perfboard/07-seven-segment.svg)
+</details>
 
 - ユニバーサル基板は 7×9 cm (1.6mm の FR-4) を横に置く。5×7 cm は、外周の 1 穴と電源の筋を残すと、入力の 4 組と出力の 7 本を線が重ならない間隔で置けない。
   番地は基板の刷りどおりで、英字が列 (左から A〜AE、縁の銅箔は左が 0、右が AF)、数字が行 (下から 1〜26)。
@@ -304,10 +312,14 @@ LE を GND から外して +5 V につなぎ替えてから BCD を変えると�
 
 CD4511 のデコード (BCD → 7 セグメント) は SPICE の対象外で、データシートの真理値表のとおり。出力段だけを `sim/07-seven-segment.cir` に置いた (出力抵抗 100 Ω の仮定、LED は仮定のモデル。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 点いているセグメントの抵抗 (330 Ω) の両端 | 約 2.2 V | 2.31 V | 合う (出力抵抗の仮定で 1 割ほど動く) |
 | セグメントの電流 | 約 6.7 mA | 7.0 mA | 合う |
+
+</details>
 
 ## 出典
 

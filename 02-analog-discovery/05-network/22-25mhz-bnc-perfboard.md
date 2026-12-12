@@ -18,6 +18,10 @@ board: PF
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/22-25mhz-bnc-perfboard.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 50 Ω 系の 3 次 LPF を BNC と同軸 30 cm で AD3 につなぐ
@@ -51,7 +55,7 @@ notes:
   - text 14.5,1.5 small center: J2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/22-25mhz-bnc-perfboard.svg)
+</details>
 
 - C1・L1・C2 は 50 Ω (オーム) 系の 3 次のバターワース (計算の値 212 pF・1.06 µH (マイクロヘンリー) を E12 の 220 pF・1.0 µH に丸めた)。−3 dB は 15.4 MHz
 - R1 (51 Ω) が信号源の抵抗。W1 は BNC アダプタのジャンパで **0 Ω** にし、基板の入口で 50 Ω の信号源を作る。
@@ -59,6 +63,10 @@ notes:
 - T1・T2 は 50 Ω の同軸 (BNC–SMA) **30 cm**。R<sub>t</sub> は CH2 の手前に挟む BNC の 50 Ω のスルー終端器。J1・J2 は基板の端面の SMA
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/perfboard/22-25mhz-bnc-perfboard.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -90,7 +98,7 @@ notes:
   - text p13 red bold: CH2 へ (50 Ω 終端)
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/perfboard/22-25mhz-bnc-perfboard.svg)
+</details>
 
 - 5×7 cm のユニバーサル基板を横に使い、10 行目を信号の通り道、9 行目を GND の筋にした。J1 (左) と J2 (右) は端面の SMA で、
   外側の金物を縁のパッド (0 列と Y 列) で 9 行目の GND の筋に半田付けする
@@ -110,6 +118,10 @@ notes:
 15 MHz の時間波形が図3 (計算値)。CH2 は CH1 の 0.37 倍 (−8.6 dB) で、LPF と同軸 2 本の分 149° 遅れる。
 125 MS/s で 15 MHz は 1 周期 8.3 点なので、時間波形でも形は読める。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/22-25mhz-bnc-perfboard.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 15 MHz — CH2 は 0.37 倍で 149° 遅れる (LPF の肩と同軸 2 本の遅れ)
@@ -120,7 +132,7 @@ ch2: {wave: sine 15MHz 0.185V phase -149deg, range: 200mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/22-25mhz-bnc-perfboard.svg)
+</details>
 
 ## 部品
 
@@ -148,6 +160,10 @@ measure: [vpp, phase]
 | 10 MHz | −6.26 dB | −6.33 dB | −6.08 dB |
 | −3 dB の点 (−9.02 dB) | 15.4 MHz | 15.5 MHz | 18.9 MHz |
 | 25 MHz | −19.4 dB | −18.9 dB | **−14.7 dB** |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/22-25mhz-bnc-perfboard.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -206,7 +222,7 @@ notes:
   - mark 25M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/22-25mhz-bnc-perfboard.svg)
+</details>
 
 分かること:
 
@@ -226,6 +242,8 @@ notes:
 `sim/22-25mhz-bnc-perfboard.cir` で図1 を AC 解析した。L・C は理想、同軸は損失なし (**仮定**)。同軸の遅れを 1.52 ns (30 cm)・
 5.05 ns (1 m)・1 fs (無し) に振り、同じ LPF を理想の 50 Ω の系に入れた S21 も同じデッキで解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 理想の S21 (15 MHz・25 MHz) | −2.66 dB・−13.3 dB | 0.7364 (−2.66 dB)・0.2154 (−13.33 dB) | 合う |
@@ -234,6 +252,8 @@ notes:
 | 30 cm の 25 MHz | −18.9 dB | 0.1137 (−18.88 dB) | 合う |
 | 1 m の 25 MHz | −14.7 dB | 0.1840 (−14.70 dB) | 合う |
 | −9.02 dB の点 (30 cm・1 m) | 15.5 MHz・18.9 MHz | 15.45 MHz・18.93 MHz | 合う |
+
+</details>
 
 ## 出典
 

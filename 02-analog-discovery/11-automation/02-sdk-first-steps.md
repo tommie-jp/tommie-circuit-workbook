@@ -23,6 +23,10 @@ Script Editor の `Scope1.channel[0].measure("Amplitude")` のような**便利�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/02-sdk-first-steps.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパスを Python (SDK) から駆動・測定する
@@ -47,11 +51,15 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/02-sdk-first-steps.svg)
+</details>
 
 11-1 と全く同じ RC ローパス。1+ が入力 (W1)、2+ が出力 (R と C の中点)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/breadboard/02-sdk-first-steps.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -75,7 +83,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/breadboard/02-sdk-first-steps.svg)
+</details>
 
 R1 と C1 は 10 列で中点を共有する。1+ は入力 (5 列)、2+ は R1 と C1 の中点 (10 列)、1−・2− と C1 の下端は GND のレールへ。
 電源は使わず、W1 と Scope の信号だけをブレッドボードに渡す (電流は 1 V / 1 kΩ = 1 mA 以下で、ブレッドボードの範囲に収まる)。
@@ -162,6 +170,10 @@ dwf.FDwfDeviceClose(hdwf)
 
 同じ 2 本を WaveForms の Scope の画面で 2 周期見るとこうなる。振幅は (最大値 − 最小値) / 2 なので、Vmax と Vmin を読む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/02-sdk-first-steps.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 kHz で Vout (CH2) の山は約 0.85 V で、入力 (CH1) の 1 V より低い
@@ -172,7 +184,7 @@ ch2: {wave: ch1 | rc 100us, range: 500mV/div}
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/02-sdk-first-steps.svg)
+</details>
 
 AD3 の 1 チャンネルあたりのバッファは最大 32768 点 (Scope を 1 チャンネルだけ使うと 65536 点)
 なので、8192 点は収まる。この節のコードは AD3 で**実行して確かめていない** (実機は未確認)。

@@ -19,6 +19,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/02-series-parallel.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列 1 本と並列 2 本
@@ -36,7 +40,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/02-series-parallel.svg)
+</details>
 
 図1 の R2 と R3 (2 kΩ (キロオーム) ずつ) は並列で 1 kΩ になり、R1 (1 kΩ) と直列で合計 2 kΩ。
 5 V は R1 と並列部分 (1 kΩ どうし) で半分ずつに分かれる。
@@ -48,6 +52,10 @@ style:
 - R2, R3 それぞれの電流: 2.5 V / 2k = **1.25 mA** ずつ (合計で 2.5 mA)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/02-series-parallel.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -70,7 +78,7 @@ wires:
   - a15 -- -t15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/02-series-parallel.svg)
+</details>
 
 5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ を使う (WaveForms で V+ を 5 V にして出力を入れる)。図2 の上の箱がそれで、V+ を上の + レール、GND を上の − レールへつなぐ。電流は全部で約 2.5 mA で、ブレッドボードの範囲と AD3 の電源 (USB 給電の目安は 2 レールで 1 W、5 V で 200 mA) に収まる。
 
@@ -104,12 +112,16 @@ wires:
 
 `sim/02-series-parallel.cir` で図1 を直流で解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R1 の両端 | 2.5 V | 2.500 V | 合う |
 | 並列部分の両端 | 2.5 V | 2.500 V | 合う |
 | R2・R3 それぞれの電流 | 1.25 mA | 1.250 mA | 合う |
 | 電源からの全電流 | 2.5 mA | 2.500 mA | 合う |
+
+</details>
 
 ## 出典
 

@@ -30,6 +30,10 @@ SOLT (1-1) で使う 3 つの標準器は、Smith チャートの上でそれぞ
 
 **Open** — 何もつながず、先が開放。理想は Γ (ガンマ) = 1∠0° で、Smith の**右端**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/02-cal-standards-smith-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -42,9 +46,13 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/02-cal-standards-smith-1.svg)
+</details>
 
 **Short** — 中心導体を GND に直結。理想は Γ = 1∠180° で、Smith の**左端**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/02-cal-standards-smith-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -58,9 +66,13 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/02-cal-standards-smith-2.svg)
+</details>
 
 **Load** — 50 Ω (オーム) の抵抗で終端。理想は Γ = 0 で、Smith の**真ん中**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/02-cal-standards-smith-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -76,7 +88,7 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/02-cal-standards-smith-3.svg)
+</details>
 
 - Open と Short は**周波数によらず同じ点**に留まるのが理想。実物の標準器には
   わずかな容量 (Open) やインダクタンス (Short) があり、周波数を上げると

@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/03-ammeter-voltmeter-position-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電流計が先 (P に電圧計)
@@ -45,7 +49,7 @@ style:
   pitch: 1.3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/03-ammeter-voltmeter-position-1.svg)
+</details>
 
 - R_x (1 kΩ (キロオーム)) が測定物、R_a (51 Ω) が電流計の内部抵抗のモデル、R_v (10 kΩ) が
   電圧計の内部抵抗のモデル。実物の電流計の内部抵抗は 1 Ω に満たないが、
@@ -56,6 +60,10 @@ style:
 - 電流計 (I の矢) は常に R_a の両端の差動で読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/03-ammeter-voltmeter-position.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -85,7 +93,7 @@ wires:
   - AD.2- -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/03-ammeter-voltmeter-position.svg)
+</details>
 
 - SW1 はスライドスイッチで代用 (1 側が P = 電流計が先、2 側が Q = 電圧計が先)。
   実験では 1 と 2 の間で挿し替えてもよい
@@ -112,6 +120,10 @@ CH2 (約 1.6 V) の 5 % ほどしかないので、2 本の先端で引くと 8 
 この本の [0-3 のシャント](../00-tools/03-shunt-2ch.md)と同じ考え方で、回路図は試験の図
 (電流計が上) から変わる。直列の順を入れ替えただけなので、電流と R_測定 は変わらない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/03-ammeter-voltmeter-position-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方 (電流計が先)
@@ -136,7 +148,7 @@ style:
   pitch: 1.3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/03-ammeter-voltmeter-position-2.svg)
+</details>
 
 - 図3 の P は R_x の上、Q は R_x と R_a の間。図3 は電流計が先で、R_v は P と GND の間
   (電流計を通らない)。**電圧計を先にするには、R_v の下の端を GND から Q へ挿し替える**
@@ -183,11 +195,15 @@ CH1 の Mean (オフセット) を引いてから電流に直す。
 
 `sim/03-ammeter-voltmeter-position.cir` で P (電流計が先) と Q (電圧計が先) を直流で走らせた (R_a = 51 Ω、R_v = 10 kΩ)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | P CH1 / CH2 | 1.533 mA / 1.611 V | 1.533 mA / 1.611 V | 合う |
 | Q CH1 / CH2 | 1.689 mA / 1.536 V | 1.689 mA / 1.536 V | 合う |
 | R_測定 P / Q | 1051 / 909 Ω | 1051 / 909 Ω | 合う |
+
+</details>
 
 ## 出典
 

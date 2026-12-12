@@ -21,6 +21,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/09-jfet-current-source.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 JFET のセルフバイアスで定電流を作る
@@ -42,7 +46,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/09-jfet-current-source.svg)
+</details>
 
 図1 の `J1` のゲートは `G1` で直接 GND に落としてある。ソースが `RS` を通して
 GND から浮くと、ゲート-ソース間には **V<sub>GS</sub> = −I<sub>D</sub> × RS** の
@@ -80,6 +84,10 @@ V<sub>GS(off)</sub> を測り、絶対値がおよそ 1.5 V 以下の個体を�
 RS の両端の電圧は AD3 の Scope の 1+ / 1− を電圧計として当てて読む (÷470 Ω で I<sub>D</sub>。テスターの DCV でもよい)。
 直流の電流・電圧だけを見るので、オシロの波形の図は付けない。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/09-jfet-current-source.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 JFET の定電流を組む (Scope 1+ / 1− を RS の両端へ)
@@ -108,7 +116,7 @@ wires:
   - SC.1- -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/09-jfet-current-source.svg)
+</details>
 
 - J1 を e10 (S)・e11 (G)・e12 (D) に挿す。2SK30A (TO-92) は、平らな面を手前に、ピンを下に向けて、左から S (ソース)・G (ゲート)・D (ドレイン) の順。出典は東芝の 2SK30ATM のデータシート (1997-04-10 版) のピンの図で、1 番 SOURCE、2 番 GATE、3 番 DRAIN。同じ並びで別のメーカーの品が出ることもあるので、買った品のデータシートも見る
 - D1 (LED) のアノードを b7、カソードを b12 (ドレインの列) に挿す。+5 V は赤の線 `+t7 → a7`
@@ -173,6 +181,8 @@ wires:
 J1 は SPICE の JFET の代用モデル (I<sub>DSS</sub> = 1.5 mA、V<sub>GS(off)</sub> = −1.5 V、チャネル長変調 λ (ラムダ) = 0.01 は仮定で、実測ではない)。
 LED は V<sub>F</sub> が約 1.5 V (1 µA (マイクロアンペア))・約 2.0 V (8.5 mA) になる仮定のモデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 5 V での I<sub>D</sub> (RS = 470 Ω) | 約 0.82 mA | 0.84 mA | 合う |
@@ -183,6 +193,8 @@ LED は V<sub>F</sub> が約 1.5 V (1 µA (マイクロアンペア))・約 2.0 
 | 12 V での電流 (5 V 比) | 数 % 多い | 0.87 mA (+4%) | 合う |
 | RS = 220 Ω の電流 | 約 1.1 mA | 1.08 mA | 合う |
 | 選別しない個体 (I<sub>DSS</sub> = 3 mA、V<sub>GS(off)</sub> = −2.5 V) の 5 V での電流・下限 | 約 1.5 mA・4.5 V 前後 | 1.55 mA・4.5 V あたりから下がる (4 V で 1.49 mA、3 V で 1.03 mA) | 合う |
+
+</details>
 
 ## 出典
 

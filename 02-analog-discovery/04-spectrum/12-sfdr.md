@@ -18,6 +18,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/12-sfdr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -30,7 +34,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/12-sfdr.svg)
+</details>
 
 実体配線図は載せない。基板を使わず、W1 と 1+ を付属のワイヤで直につなぐだけで (GND と 1− は GND へ)、つなぎ方は 0-3 の図2 と同じ。
 
@@ -44,6 +48,10 @@ wires:
 
 図2・図3 のスプリアス (2〜5 次の高調波の高さ) と、フロアの −100 dBm は**説明のために置いた例** (仮定) で、実機の値ではない。
 4-4 の THD の目安 (0.1〜1%) の中に入るように選んだ。実測では Marker で読み、表の「実測」の列を埋める。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/12-sfdr-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -65,7 +73,11 @@ signal:
 markers: [1kHz, 3kHz, 2kHz, 5kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/12-sfdr-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/12-sfdr-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -87,9 +99,13 @@ signal:
 markers: [1kHz, 2kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/12-sfdr-2.svg)
+</details>
 
 図3 は図2 と同じ信号で、Stop だけを替えた。3 kHz 以上の線は画面に入らない。実機では Stop を下げるとサンプル周波数も下がり、高い次数が折り返して別の周波数に出ることもある (2-16)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/12-sfdr.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -100,7 +116,7 @@ ch1: {wave: sine 1kHz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/12-sfdr.svg)
+</details>
 
 3 次の 1 mV は振幅 1 V の 0.1% で、500 mV/div の画面では 1 画素にも満たない。
 

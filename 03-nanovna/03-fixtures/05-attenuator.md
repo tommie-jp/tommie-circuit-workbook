@@ -29,6 +29,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/05-attenuator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 10 dB T 型アッテネータ
@@ -51,9 +55,13 @@ notes:
   - text 10,1 center: CH1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/05-attenuator.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/05-attenuator.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -84,7 +92,7 @@ wires:
   - o7 -- h7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/05-attenuator.svg)
+</details>
 
 - R1・R3 (27 Ω) は i 行を通る本線に、R2 (36 Ω) はそこから GND へ落ちる
   分岐に載る
@@ -103,6 +111,10 @@ wires:
 | 表示 | S21 の Log Mag、S11 の Log Mag |
 
 27 Ω・36 Ω・27 Ω で組んだときに**見えるはずの画面** (理想のモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/05-attenuator.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -123,7 +135,7 @@ notes:
   - text 20M -55dB: S21 は −10.07 dB、S11 は E24 の丸めで −36.43 dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/05-attenuator.svg)
+</details>
 
 ## 見るべき値
 
@@ -142,11 +154,15 @@ notes:
 
 `sim/05-attenuator.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (27・36・27 Ω) | 10 MHz・300 MHz | S21 | −10.07 dB | −10.07 dB (全域で平ら) | 合う |
 | 同 | 同 | S11 | −36.43 dB | −36.43 dB (入口 51.5 Ω) | 合う |
 | 理屈どおり (26.0・35.1・26.0 Ω) | 10 MHz | S21 / S11 | 約 −10.0 dB / −79.33 dB | −10.01 dB / −79.33 dB | 合う |
+
+</details>
 
 理屈の値 50 × (√10 − 1) / (√10 + 1) = 25.97 Ω、100√10 / 9 = 35.14 Ω も合う (算術)。
 

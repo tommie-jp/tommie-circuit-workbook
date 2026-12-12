@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/14-distorted-rms.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 つの正弦波を抵抗で足し合わせる
@@ -46,7 +50,7 @@ wires:
   - 1,7 -- 5,7 -- 7,7 -- 11,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/14-distorted-rms.svg)
+</details>
 
 - W1 は 1 kHz・振幅 3 V、W2 は 3 kHz・振幅 1.5 V (AD の波形発生器の 2 ch)。2 つの源は R1・R2 を通して
   R3 の上の節点で足し合わされる。R1・R2・R3 が同じ 1 kΩ (キロオーム) なので、節点の電圧は (W1 + W2) / 3
@@ -62,6 +66,10 @@ wires:
 W1 から流れる電流は最大 2.5 mA (計算値) で、この本の目安 10 mA (0-1) に収まる。R3 の電力は 0.625 mW。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/14-distorted-rms.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - -t25 -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/14-distorted-rms.svg)
+</details>
 
 - 3 列が W1、13 列 (上) が W2、8 列が足し合わせの節点 (CH1)。節点は青い線で溝の下へ渡し、R3 (8〜13 列の下) から
   下の − レールへ落とす。上下の − レールは 25 列でつなぐ
@@ -108,6 +116,10 @@ wires:
 1 回目 (φ = 0°) の画面。山は 1.08 V で、正弦波だけのとき (1 V) とあまり変わらない。
 Math の平均は図の読みで 628 µW と出る (画面の点の粗さによる差で、計算値は 0.625 mW)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/14-distorted-rms-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 φ = 0° — 平らな肩の波。実効値 0.791 V、R3 の電力 0.625 mW
@@ -118,9 +130,13 @@ math: {expr: ch1 * ch1 / 1000, unit: W, range: 500uW/div, position: -3div}
 measure: [vmax, rms, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/14-distorted-rms-1.svg)
+</details>
 
 2 回目 (φ = 180°) の画面。山は 1.5 V に尖るが、実効値と電力は 1 回目と同じ。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/14-distorted-rms-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -132,7 +148,7 @@ math: {expr: ch1 * ch1 / 1000, unit: W, range: 500uW/div, position: -3div}
 measure: [vmax, rms, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/14-distorted-rms-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -176,6 +192,8 @@ CH1 は GND 基準なので、汎用のオシロでも先端を 8 列、グラ�
 
 `sim/14-distorted-rms.cir` で W1 (3 V、1 kHz) と W2 (1.5 V、3 kHz) を 1 kΩ の 3 本で足し合わせ、W2 の位相 0° と 180° の 2 つの回路を並べて過渡解析した (5〜10 ms の 5 周期で `.meas`)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 実効値 (0° / 180°) | 0.791 V / 0.791 V | 0.7905 V / 0.7906 V | 合う |
@@ -183,6 +201,8 @@ CH1 は GND 基準なので、汎用のオシロでも先端を 8 列、グラ�
 | R3 の電力 (0° / 180°) | 0.625 mW / 0.625 mW | 0.6250 mW / 0.6250 mW | 合う |
 | 整流の平均 (× 1.11 の前、0° / 180°) | 0.743 V / 0.572 V | 0.7427 V / 0.5721 V | 合う |
 | W1 の電流の最大 | 2.5 mA | 2.500 mA | 合う |
+
+</details>
 
 ## 出典
 

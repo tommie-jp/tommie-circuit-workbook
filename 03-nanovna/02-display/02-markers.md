@@ -31,6 +31,10 @@ NanoVNA は画面に**マーカーを最大 4 つ**置ける。周波数を指�
 DUT は shunt C 68 pF – series L 180 nH – shunt C 68 pF の 3 次 LC
 ローパス (6-1 で作るものと同じ考え方)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/02-markers.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -54,7 +58,7 @@ notes:
   - text 72M -40dB: 印 2 (69 MHz) が −3 dB の遮断
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/02-markers.svg)
+</details>
 
 - **マーカー 1 (30 MHz)** — 通過域。S21 はほぼ 0 dB
 - **マーカー 2 (69 MHz)** — **遮断周波数**。S21 が −3 dB まで落ちる点
@@ -80,12 +84,16 @@ notes:
 
 `sim/02-markers.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | マーカー | 周波数 | 本文の S21 / S11 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 1 | 30 MHz | −0.11 dB / −15.91 dB | −0.11 dB / −15.91 dB | 合う |
 | 2 | 69 MHz | −3.02 dB / −3.00 dB | −3.02 dB / −3.00 dB | 合う |
 | 3 | 90 MHz | −9.62 dB / −0.50 dB | −9.62 dB / −0.50 dB | 合う |
 | 4 | 150 MHz | −24.05 dB / −0.02 dB | −24.05 dB / −0.02 dB | 合う |
+
+</details>
 
 69 MHz で |S21|² + |S11|² = 0.499 + 0.501 = 1 も合う。
 

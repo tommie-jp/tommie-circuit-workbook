@@ -27,6 +27,10 @@ Analog Discovery 3 (AD3) のオシロで、クランプ後の振動とホール�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/12-piezo-knock.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 圧電素子のノックをクランプして延ばし、LM393 で LED を点ける
@@ -76,7 +80,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/12-piezo-knock.svg)
+</details>
 
 - **PZ1 と R1**: 圧電素子は電荷を出す部品で、電気の上では「起電力と直列の容量 (直径 27 mm の素子で 20 nF ほど)」とみなせる
   (等価回路)。R1 (1 MΩ (メガオーム)) は、たまった電荷を逃がして、ふだんの電圧を 0 V に戻す
@@ -92,6 +96,10 @@ style:
   この回路では + 入力の 0.45 V が範囲の中にあるので、H が 3.5 V まで上がっても出力は正しい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/12-piezo-knock.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -147,7 +155,7 @@ wires:
   - SC.1- -- -b27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/12-piezo-knock.svg)
+</details>
 
 - 5 V は AD3 の Supplies の V+ から上の + レールへ、GND は上の − レールへ。上下の − レールを左端でつなぐ
 - **入力 (列 3)**: 圧電素子の 2 本の線を `b3` (信号) と `b6` (GND、黒の線で − レールへ) に挿す。素子は両面テープで机に貼る。
@@ -171,6 +179,10 @@ wires:
 
 見えるはずの画面 (叩いた振動を「20 V・4 kHz・1 ms で減衰」と**仮定**し、LTspice で解いた形を式で写した目安で、実測ではない)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/12-piezo-knock.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 クランプ後の振動 (CH2) とホールドの電圧 (CH1)
@@ -184,7 +196,7 @@ notes:
   - text 3ms 3.8V: H は 0.1 s かけて下がる
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/12-piezo-knock.svg)
+</details>
 
 - CH2 (Q) は 4 kHz で上下に振れ、下は −0.6 V で切れる。上の山は、C1 がまだ低いうちは C1 の充電に食われて低く、
   C1 が満ちるにつれて 4 V 近くまで上がる (D3 を通して C1 に流れ込む分だけ、Q の山が押さえられる)
@@ -227,6 +239,8 @@ notes:
 起電力は 20 V・4 kHz・減衰の時定数 1 ms の振動と**仮定**した (指で叩いた目安で、実測ではない)。LM393 は
 開放コレクタの出力を電圧制御スイッチで置き、1N4148 は LTspice 標準のモデルを使った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Q の下の端 | 約 −0.6 V | −0.61 V | 合う |
@@ -237,6 +251,8 @@ notes:
 | D4 の電流 | 約 3 mA | 3.6 mA | 近い (LED のモデルの V<sub>F</sub> が 2.0 V より低い) |
 | 圧電素子の端子 (R2 の左) の山 | 十数 V | 15.9 V | 合う (この点に IC をつながない理由) |
 | D1 に流れる電流の山 | 1 mA 程度以下 | 1 µA | 合う (この強さでは上のクランプはほとんど働かない。強く叩くと働く) |
+
+</details>
 
 起電力の大きさと振動の周波数は仮定で、素子の大きさ・貼り方・叩き方で大きく変わる。H の山は叩く強さで変わるが、
 0.45 V を超えれば LED が点き、時間は H の山の対数でしか延びない (山が 2 倍で +0.07 s)。

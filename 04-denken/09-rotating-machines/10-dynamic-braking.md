@@ -32,6 +32,10 @@ J ≒ 2 × 10⁻⁷ kg·m² (**仮定**)。電池 4.5 V で回っているとき
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/10-dynamic-braking.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 S1 を倒すと、回っているモータの端子が電池から RB へ移る
@@ -52,7 +56,7 @@ wires:
   - 1,8 -- 3,8 -- 7,8 -- 9,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/10-dynamic-braking.svg)
+</details>
 
 - B1 は単 3 電池 3 本 (4.5 V)。9-1・9-16 と同じ電源で回す
 - S1 は 1 回路 2 接点のスライドスイッチ。上 (電池) でモータを回し、下 (RB) へ倒すとブレーキになる。
@@ -71,6 +75,10 @@ wires:
 | — | 計器 | Analog Discovery 3 の Scope (CH1) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/10-dynamic-braking.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +116,7 @@ wires:
   - AD.1- -- -b9 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/10-dynamic-braking.svg)
+</details>
 
 - S1 の 3 本のピンを 5・6・7 列に挿す。真ん中 (6 列) が共通で、モータの + (橙)。5 列は赤レール (電池)、7 列は RB へ
 - RB (7〜11 列) の先は 11 列から上の青レールへ。モータの − も上の青レール
@@ -125,6 +133,10 @@ wires:
 
 手順: S1 を電池の側にして 2 秒ほど回し、速さを落ち着かせる。Single で待たせて S1 を RB の側へ倒す。RB を替えて繰り返す。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/10-dynamic-braking-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 開放 — 摩擦だけで止まり、1.44 s かかる
@@ -135,7 +147,11 @@ cursors: [1ms, 100ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/10-dynamic-braking-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/10-dynamic-braking-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -147,7 +163,7 @@ cursors: [1ms, 100ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/10-dynamic-braking-2.svg)
+</details>
 
 図はモデルの理想の形で、2 枚とも同じ尺度。Vmax 4.50 V は回っている間 (電池の電圧)、Vmin 0 V は止まった後。
 開放 (図3) の CH1 は E そのもので、摩擦のトルクが一定なので直線で下がる。RB をつなぐ (図4) と、切り替えた瞬間に
@@ -185,12 +201,16 @@ GND 基準の題で、測る所は図1 のまま ([回路の本の 0-3](../../01
 E0 = 4.455 V から RB につないだ所を t = 0 とした。摩擦は回っている間だけ流れる 15 mA。**モータの値は仮定で、実測ではない。**
 RB = 開放 (1 GΩ)・47・22・10 Ω を別々に回した。止まった時刻は E が 0.02 V を切った時刻。
 
+<details><summary>結果の表</summary>
+
 | RB | 1 ms 後の V (式 / LTspice) | 100 ms 後の V (本文 / LTspice) | 止まるまで (本文 / LTspice) | 判定 |
 | --- | --- | --- | --- | --- |
 | 開放 | 4.45 V / 4.443 V | 4.15 V / 4.147 V | 1.44 s / 1.444 s | 合う |
 | 47 Ω | 4.17 V / 4.169 V | 2.54 V / 2.544 V | 0.47 s / 0.467 s | 合う |
 | 22 Ω | 3.89 V / 3.892 V | 1.54 V / 1.545 V | 0.31 s / 0.306 s | 合う |
 | 10 Ω | 3.37 V / 3.376 V | 0.59 V / 0.591 V | 0.19 s / 0.195 s | 合う |
+
+</details>
 
 直後の V (表の左) は巻線のインダクタンスを無視した t = 0 の値で、1 ms の間に E が下がる分だけ LTspice の 1 ms 後の値が小さい。
 図3・図4 は LTspice と同じ式 (開放は直線、RB は指数に摩擦の分を足した形) で描いた。

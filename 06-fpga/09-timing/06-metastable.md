@@ -47,6 +47,10 @@ MTBF = e^(t/τ) ÷ (W × f_clk × f_data)
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/06-metastable.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 段目 (FF1) の出力を FFa と FFb が同時に受け、XOR で食い違いを見る
@@ -98,7 +102,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/06-metastable.svg)
+</details>
 
 FFa の出力 `q` は 9-2 の 2 段目と同じ役で、中の回路はこれを使う。FFb と XOR と FFe は見張りだけの部品である。
 FFa は上下を返して描いた (CLK のピンが上)。CLK の線は左で IN の線と交わるが、つながっていない (点が無い)。
@@ -188,6 +192,10 @@ MTBF の目安 (W = 100 ps・τ = 50 ps・f_clk = 27 MHz・f_data = 2e6 回/s)
 VCD を読んで描いた (シミュレーションの値)。Q1 が X でいる時間は最長 0.54 ns で、この目盛 (56 ns/div) では線にならない。
 図の Q1 の変わり目は、X を出て決まった時刻である。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/06-metastable-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 463 ns の立ち上がりで Q1 は迷って古い値 1 に決まり、次で 0 を取った
@@ -202,7 +210,7 @@ signals:
 cursors: [490ns, 527ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/06-metastable-1.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 
@@ -237,6 +245,10 @@ MTBF の目安 (モデルの仮の値 W = 100 ps・τ = 50 ps による)。
 回路図は 9-2 の図3 のまま (IO36 ← DIO2、IO37 → DIO1、IO38 → DIO0)。実体配線図も 9-2 の図4 と同じで、書き込むビットストリームを替えるだけである。
 電池の配線を描き込んだ形を図3 に再掲する。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図3 配線は 9-2 のまま。IO38 → DIO0 (err_out)、IO37 → DIO1、IO36 ← DIO2
@@ -270,7 +282,7 @@ wires:
   - AD.DIO2 -- j3 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-1.svg)
+</details>
 
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
   **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
@@ -279,6 +291,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 9-2 の図5 と同じ配線 (`@ b10`、DIO0〜DIO2 を下の列の 1〜3 番ピン) で組める。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -313,7 +329,7 @@ wires:
   - AD.DIO2 -- i12 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン |
 | --- | --- | --- |
@@ -362,6 +378,10 @@ IO_LOC "led_n" 15;
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/06-metastable-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 3 秒の窓で err_out は一度も 1 にならない (MTBF の目安は 10^310 秒)
@@ -373,7 +393,7 @@ signals:
 cursors: [500ms, 2.5s]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/06-metastable-2.svg)
+</details>
 
 ## 見るべき値
 

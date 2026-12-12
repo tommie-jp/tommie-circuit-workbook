@@ -21,6 +21,10 @@ I<sub>b</sub> が数 µA の所では、これが 2 割近い誤差になる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/07-hfe.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Rb と Rc の電圧から Ib と Ic を測る
@@ -53,13 +57,17 @@ wires:
   - AD.GND -| 4,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/07-hfe.svg)
+</details>
 
 - W1 → Rb (100 kΩ) → ベース。CH1 (1+・1−) は Rb の両端に差動で当て、V<sub>Rb</sub> = I<sub>b</sub> × 100 kΩ を読む
 - V+ (5 V) → Rc (220 Ω) → コレクタ。CH2 (2+・2−) は Rc の両端で、V<sub>Rc</sub> = I<sub>c</sub> × 220 Ω
 - エミッタは GND。hFE = (V<sub>Rc</sub> / 220 Ω) / (V<sub>Rb</sub> / 100 kΩ) = 454.5 × V<sub>Rc</sub> / V<sub>Rb</sub>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/07-hfe.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/07-hfe.svg)
+</details>
 
 - Q1 の実際のピンの並びは平らな面を見て E・C・B。図のとおり左から B・C・E (g20〜g22) に挿すには平らな面を奥 (a〜e 側) に向ける (9-1 と同じ)
 - Rb (c14〜c20) と Rc (d21〜d26) は上ブロックに置き、ベース (20 列)・コレクタ (21 列) を溝越しの短い線で Q1 へ渡す
@@ -108,6 +116,10 @@ wires:
 W1 を 1 V から始めるのは、V<sub>Rb</sub> が 0 V に近いと Math の割り算が暴れるため (0 で割る)。
 10 Hz はトランジスタの温度がほぼ変わらない速さで、ベースの電流 3〜43 µA を 1 画面で掃く。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/07-hfe.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH2 は CH1 にほぼ比例する。Math (見かけの hFE) は Ib の小さい所で下がる (計算)
@@ -119,7 +131,7 @@ math: {expr: ch2 / ch1 * 454.5, unit: 1, range: 10/div, position: -18div}
 measure: [vmax, vmin, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/07-hfe.svg)
+</details>
 
 図3 は、V<sub>BE</sub> を 0.65 V で一定、真の hFE を 200 と置いた計算値。CH1 は 0.35〜4.35 V の三角波、
 CH2 は 0.13〜1.89 V。Math は真の 200 ではなく 163〜197 に出る。差は、ベースから 1− の 1 MΩ へ逃げる
@@ -158,6 +170,8 @@ CH2 は 0.13〜1.89 V。Math は真の 200 ではなく 163〜197 に出る。�
 `sim/07-hfe.cir` で図1 を直流で解いた (W1 を 1〜5 V に掃引、ベースに 1− の 1 MΩ を付けた)。
 Q1 は 9-6 と同じ 2SC1815 のモデル (BF 200、VAF 100 V、IKF 0.15 A)。**仮定で、実測の値ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V<sub>Rb</sub> (W1 = 1・3 V 付近・5 V) | 0.35・2.35・4.35 V | 0.374 V (1 V)・1.34 V (2 V)・4.30 V (5 V) | 合う (モデルの V<sub>BE</sub> は 0.63〜0.70 V) |
@@ -166,6 +180,8 @@ Q1 は 9-6 と同じ 2SC1815 のモデル (BF 200、VAF 100 V、IKF 0.15 A)。**
 | 見かけの hFE (W1 = 5 V) | 197 | 191 | 合う |
 | 真の hFE (I<sub>c</sub>/I<sub>b</sub>、1 V・2 V・5 V) | 200 | 207・204・194 | 合う (低い所はアーリー効果で上、8 mA では IKF で下がる) |
 | W1 = 5 V の V<sub>ce</sub> | 3.1 V (5 V − 1.89 V) | 3.19 V | 合う。飽和していない |
+
+</details>
 
 ## 出典
 

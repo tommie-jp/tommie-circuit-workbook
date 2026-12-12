@@ -28,6 +28,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/10-wind-hydro-generator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 風車で回す発電機 G と負荷 RL (差し替える)
@@ -45,7 +49,7 @@ notes:
   - text 1,5.2: "風車 (プロペラ) で回す"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/10-wind-hydro-generator.svg)
+</details>
 
 - G はプロペラを付けた小型 DC モータ (発電機として使う)。RL を 100 Ω〜2.2 Ω の間で差し替える
 - CH1 が RL の電圧 V。電流は V ÷ RL、電力は V² ÷ RL で出す。V に乗るブラシのリップルの周波数が回転数を表す
@@ -86,6 +90,10 @@ notes:
 | Scope | CH1 = RL の電圧。Time base 2 ms/div。リップルを見るときは Offset で平均を打ち消し 10 mV/div |
 | Measure | CH1 の Average (平均の電圧 V) と Frequency (リップルの周波数) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/10-wind-hydro-generator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 強い風・RL = 22 Ω — 平均 0.839 V、リップル 142 Hz (振幅は目安)
@@ -95,7 +103,7 @@ ch1: {wave: sine 142.3Hz 0.02V offset 0.839V, range: 10mV/div, position: -84div}
 measure: [avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/10-wind-hydro-generator.svg)
+</details>
 
 図は 9-2 と同じく、Offset で平均 (0.839 V) を画面の中央に寄せ、リップルを拡大したもの。リップルの振幅
 (図では 0.04 Vpp) はモータの作りで違う仮の値。回転数は 142.3 Hz ÷ 6 × 60 = 1423 rpm。
@@ -125,6 +133,10 @@ GND 基準の題で、測る所は図1 のまま。CH1 の先端を RL の + 側
 
 回転数・電圧・電流は強い風のとき。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/graph/10-wind-hydro-generator.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 出力は RL が 20 Ω ほどで最大。弱い風 (0.8 倍) では約半分
@@ -137,7 +149,7 @@ notes:
   - mark 22
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/graph/10-wind-hydro-generator.svg)
+</details>
 
 分かること:
 
@@ -155,6 +167,8 @@ notes:
 `sim/10-wind-hydro-generator.cir` で、風車のトルク (回転数で直線に下がる、仮定) を電流源、角速度を
 電圧に置き換え、発電機 (K・Ra) と RL をつないだ動作点を解いた。風車の特性は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 開放の電圧・回転数 | 1.61 V、2400 rpm | 1.608 V、251.2 rad/s (2399 rpm) | 合う |
@@ -164,6 +178,8 @@ notes:
 | RL = 4.7 Ω の V・I | 0.304 V、64.7 mA | 0.304 V、64.7 mA | 合う |
 | 弱い風・22 Ω の V (出力) | 16.9 mW | 0.609 V (0.609² ÷ 22 = 16.9 mW) | 合う |
 | 風の電力・水力の式 | 127 mW・82 mW | (算術) ½ × 1.2 × π (π はパイ) × 0.05² × 3³ = 127 mW、9.8 × 1.67 × 10⁻⁵ × 0.5 = 82 mW | 合う |
+
+</details>
 
 ## 出典
 

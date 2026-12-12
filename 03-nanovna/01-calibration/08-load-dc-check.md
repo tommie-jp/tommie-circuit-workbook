@@ -18,6 +18,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/08-load-dc-check.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Load の中心導体と外皮の間をテスターで測る
@@ -34,7 +38,7 @@ notes:
   - text 3,1 blue center: Load の中 (J1 と R1)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/08-load-dc-check.svg)
+</details>
 
 - R1 は Load の中の抵抗 (理想の 50 Ω)。テスター (M1) は赤のリードを中心導体の
   ピンに、黒のリードを外皮 (ねじの部分) に当てる
@@ -68,6 +72,10 @@ notes:
 
 テスターで **51.0 Ω** と読めた Load を、NanoVNA で見たときの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/08-load-dc-check.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -85,7 +93,7 @@ notes:
   - text 15M -25dB: 1 Ω のずれで −40 dB の反射
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/08-load-dc-check.svg)
+</details>
 
 - 反射係数は Γ (ガンマ) = (51 − 50) / (51 + 50) = 0.0099。20 log₁₀ 0.0099 = **−40.09 dB**
 - Smith の読み値は 51.0 Ω + j0.0 Ω。**DC で読んだ値と、低い周波数の NanoVNA の
@@ -119,6 +127,8 @@ notes:
 
 `sim/08-load-dc-check.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | DC の R | 本文の S11 | LTspice (10 MHz) | SWR | 判定 |
 | --- | --- | --- | --- | --- |
 | 45 Ω | −25.58 dB | −25.58 dB | 1.11 | 合う |
@@ -129,6 +139,8 @@ notes:
 | 51 Ω (図2) | −40.09 dB | −40.09 dB (51.00 Ω + j0.00 Ω) | 1.02 | 合う |
 | 52 Ω | −34.15 dB | −34.15 dB | 1.04 | 合う |
 | 55 Ω | −26.44 dB | −26.44 dB | 1.10 | 合う |
+
+</details>
 
 ## 出典
 

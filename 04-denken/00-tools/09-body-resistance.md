@@ -32,6 +32,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/09-body-resistance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 V の電源・電極 A・指 (RB)・電極 B・RS の直列
@@ -53,7 +57,7 @@ notes:
   - text 7,2.5: 指
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/09-body-resistance.svg)
+</details>
 
 - E1 は AD3 の Supplies の V+ を 3 V にしたもの
 - 点線の枠が人体 (親指と人差し指の間) で、抵抗 R<sub>B</sub> と見る。上の端が電極 A、下の端が電極 B
@@ -70,6 +74,10 @@ notes:
 | — | 水・食塩水 | コップの水道水と、水 100 mL に食塩 1 g ほどを溶かした水。指を浸してから拭かずに触る |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/09-body-resistance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - EL.B -- j12 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/09-body-resistance.svg)
+</details>
 
 - 5 列が E1 (3 V)。上のブロックに V+、赤の短い線で下のブロックへ渡して電極 A の線
 - 12 列が電極 B。電極 B の線は下のブロックの 12 列、橙の短い線で上へ渡して RS (12〜18 列) と CH1
@@ -146,6 +154,8 @@ R<sub>B</sub> の列は、Scope の入力の分を無視して E/I − R<sub>S</
 
 `sim/09-body-resistance.cir` で、3 V・R<sub>B</sub>・RS 10 kΩ・Scope の入力 1 MΩ (RS に並列) を直流で解いた。R<sub>B</sub> は本文の仮定の 4 通り。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 乾いた指 (1 MΩ) の CH1 / 電流 | 29.4 mV / 2.94 µA | 29.41 mV / 2.971 µA (RB の電流) | 合う (本文の電流は CH1 ÷ 10 kΩ で、1 % 小さい) |
@@ -153,6 +163,8 @@ R<sub>B</sub> の列は、Scope の入力の分を無視して E/I − R<sub>S</
 | 食塩水 (20 kΩ) の CH1 | 993 mV | 993.4 mV | 合う |
 | 電極が触れた (0 Ω) の電流 | 300 µA | 303 µA (Scope の入力の分を含む) | 合う |
 | CH1 から出した R<sub>B</sub> | 1.01 MΩ・101 kΩ・20.2 kΩ | 1.010 MΩ・101.0 kΩ・20.20 kΩ | 合う |
+
+</details>
 
 人体の抵抗の値そのものは仮定で、LTspice は測り方の計算 (分圧と Scope の入力の影響) だけを確かめた。
 

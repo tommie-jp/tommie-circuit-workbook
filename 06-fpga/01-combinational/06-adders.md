@@ -30,6 +30,10 @@ XOR と AND だけで作る半加算器、それを 2 つ重ねて下の桁か�
 
 図 1 は半加算器だ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/06-adders-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 半加算器 (和は XOR、桁上げは AND)
@@ -56,9 +60,13 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/06-adders-1.svg)
+</details>
 
 図 2 は全加算器だ。X1・A1 が 1 つ目の半加算器 (`u_ha1`)、X2・A2 が 2 つ目 (`u_ha2`) に当たり、桁上げ 2 つを O1 (OR) で合わせる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/06-adders-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -102,7 +110,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/06-adders-2.svg)
+</details>
 
 - 1 つ目の半加算器の和 (X1 の出力) が、2 つ目の半加算器の a に入る。この線は X2 と A2 の両方に枝分かれしている
 - cin の縦線と、1 つ目の桁上げ (A1 の出力) の横線は交わるが、黒丸が無いのでつながっていない
@@ -188,6 +196,10 @@ a・b・cin を 000 から 111 まで順に与えた結果は次のとおりだ�
 組まない題なので、計器は使わない。実行結果をロジックアナライザの画面と同じ形の図 3 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/06-adders.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 a b cin を 000 から 111 まで順に変えたときの sum と cout (Verilator の実行結果から作った計算の図)
@@ -201,7 +213,7 @@ signals:
   cout: pattern 00010111 bit 1ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/06-adders.svg)
+</details>
 
 ## 見るべき値
 

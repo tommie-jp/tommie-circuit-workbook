@@ -29,6 +29,10 @@ RC の回路 (遅れ) と CR の回路 (進み) の出力を入力と組にし�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/19-lissajous-phase.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC (遅れ) と CR (進み) を同じ入力につなぐ
@@ -55,7 +59,7 @@ notes:
   - text 14,3.8 small: 2 回目 (進み)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/19-lissajous-phase.svg)
+</details>
 
 - W1 は 1 V の正弦波。CH1 は入力そのもの。CH2 は 1 回目に C1 の電圧 (RC の出力)、2 回目に R2 の電圧 (CR の出力) へ当て替える
 - R1 = R2 = 1 kΩ (キロオーム)、C1 = C2 = 100 nF で、どちらも fc = 1 / (2πCR) = 1.59 kHz
@@ -70,6 +74,10 @@ notes:
 W1 から 2 つの枝へ流れる電流は、合わせても最大 1.4 mA (計算値) で、この本の目安 10 mA (0-1) に収まる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/19-lissajous-phase.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +112,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/19-lissajous-phase.svg)
+</details>
 
 - 5 列が入力 (W1 と 1+)。上の半分が RC (R1 → 10 列 → C1 → 15 列 → GND)、溝を渡った下の半分が CR (C2 → 10 列 → R2 → 15 列 → GND)
 - 1 回目は 2+ を上の 10 列 (C1 の上)、2 回目は 2+ を抜いて下の 10 列 (R2 の上) に挿す。図ではブレッドボードの下に分けた箱で 2 回目を示した
@@ -122,6 +130,10 @@ wires:
 
 1.59 kHz で、1 回目 (RC) の XY の画面。2 回目 (CR) も同じ楕円になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/19-lissajous-phase-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1.59 kHz の XY — 縦の切片 0.50 V ÷ 縦の最大 0.707 V = sin 45°
@@ -131,9 +143,13 @@ ch2: {wave: sine 1.5915kHz 0.707V phase -45deg, range: 500mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/19-lissajous-phase-1.svg)
+</details>
 
 500 Hz の 1 回目 (RC)。θ が小さいので楕円は細く、右上がりの線に近い。2 回目 (CR) は縦の最大が 0.300 V に縮み、縦に太い楕円になる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/19-lissajous-phase-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -144,9 +160,13 @@ ch2: {wave: sine 500Hz 0.954V phase -17.4deg, range: 500mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/19-lissajous-phase-2.svg)
+</details>
 
 進みか遅れかは、時間軸に戻して見分ける。1.59 kHz の 1 回目は、CH2 が CH1 より 78.5 µs (1 周期 628 µs の 1/8) 後に 0 V を上へ横切る (遅れ)。2 回目は 78.5 µs 前に横切る (進み)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/19-lissajous-phase-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -159,7 +179,7 @@ cursors: [0, 78.5us]
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/19-lissajous-phase-3.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -201,6 +221,8 @@ CH1・CH2 とも GND 基準なので、汎用のオシロでも先端を当て�
 `sim/19-lissajous-phase.cir` で RC と CR の 2 つの枝に 1 V を入れ、500 Hz・1.59 kHz・5 kHz の AC 解析をした。
 y0 は出力の虚部の大きさで読んだ。位相は `.meas` の符号が当てにならないので、大きさだけを比べ、符号は式から決めた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 500 Hz の B (RC / CR) | 0.954 / 0.300 V | 0.954 / 0.300 V | 合う |
@@ -208,6 +230,8 @@ y0 は出力の虚部の大きさで読んだ。位相は `.meas` の符号が�
 | 1.59 kHz の B・θ (両方) | 0.707 V・45.0° | 0.7071 V・45.00° | 合う |
 | 5 kHz の B (RC / CR) | 0.303 / 0.953 V | 0.303 / 0.953 V | 合う |
 | y0 (500 Hz / 1.59 kHz / 5 kHz) | 0.286 / 0.500 / 0.289 V | 0.2859 / 0.5000 / 0.2890 V (RC・CR とも) | 合う |
+
+</details>
 
 ## 出典
 

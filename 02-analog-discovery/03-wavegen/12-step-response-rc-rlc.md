@@ -17,6 +17,10 @@ RC (1 次) では時定数 τ (タウ) を、RLC (2 次) では行き過ぎ (オ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/12-step-response-rc-rlc.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 同じ W1 で RC と RLC を駆動する
@@ -43,13 +47,17 @@ wires:
   - 9,6 -- 11,6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/12-step-response-rc-rlc.svg)
+</details>
 
 - 上が RC (R1 1 kΩ (キロオーム)・C1 100 nF、τ = 100 µs (マイクロ秒))、下が RLC (R2 100 Ω・L1 10 mH・C2 100 nF)。W1 の同じ出力を両方へ配る
 - CH2 は 1 本しかないので、RC の出力 (CH2a) と RLC の出力 (CH2b) を差し替えて読む。CH1 は W1 そのもの
 - V1 の記号は方形波だが、実際は Custom の 1 周期 (下の「計器の設定」) を出す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/12-step-response-rc-rlc.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -79,7 +87,7 @@ wires:
   - AD.2- -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/12-step-response-rc-rlc.svg)
+</details>
 
 - W1 (黄) は 5 列。R1 (5→9 列)・C1 (9→12 列) が RC で、C1 の 12 列を − レールへ落とす。RC の出力は 9 列
 - 5 列から黄の線で下のブロックへ渡し、R2 (5→8 列)・L1 (8→12 列)・C2 (12→15 列) が RLC。C2 の 15 列を下の − レールへ
@@ -111,6 +119,10 @@ CSV に書いて読み込み (3-4)、Amplitude 1 V・Offset 0 V で 0 V〜1 V �
 段を入れると、RC は 1 τ で 63 % まで上がり、RLC は 1.53 V まで行き過ぎてから揺れながら 1 V に落ち着く (図3)。
 CH2a と CH2b は 2 回に分けて測った波形を 1 枚に重ねた (図3 では CH2 と CH3)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/12-step-response-rc-rlc-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 段に RC (CH2) は 100 µs で 63 %、RLC (CH3) は 1.53 V まで行き過ぎる
@@ -123,10 +135,14 @@ cursors: [100us, 304us]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/12-step-response-rc-rlc-1.svg)
+</details>
 
 段を 203 µs の傾きにすると、RLC の行き過ぎは 8 % ほどに減る (図4)。203 µs は RLC が揺れる 1 周期で、
 傾きの間に起きる揺れどうしが打ち消し合う。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/12-step-response-rc-rlc-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -138,7 +154,7 @@ ch2: {wave: ch1 | lc 5.033kHz 2.53, range: 200mV/div, position: -4div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/12-step-response-rc-rlc-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -165,6 +181,8 @@ measure: [vmax]
 `sim/12-step-response-rc-rlc.cir` で、図1 の 2 つの回路に 0 → 1 V の段 (立ち上がり 1 ns) と 203 µs の傾きを入れた (過渡解析)。
 W1 は理想の電圧源、巻線の抵抗 25 Ω は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RC: 100 µs の値 | 632 mV | 632.1 mV | 合う |
@@ -174,6 +192,8 @@ W1 は理想の電圧源、巻線の抵抗 25 Ω は仮定で、実測ではな�
 | RLC: 2 つめの山 | 1.15 V | 1.150 V | 合う |
 | RLC: 傾き 203 µs のときの山 | 1.08 V | 1.078 V | 合う |
 | W1 の電流の最大 (段) | 約 3 mA | 3.05 mA | 合う |
+
+</details>
 
 ## 出典
 

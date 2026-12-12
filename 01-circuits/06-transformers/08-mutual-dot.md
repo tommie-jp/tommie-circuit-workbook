@@ -23,6 +23,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/08-mutual-dot.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 つの巻線の極性を見る (A1・B1 が巻き始め、B は開放)
@@ -54,7 +58,7 @@ style:
   pitch: 1.6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/08-mutual-dot.svg)
+</details>
 
 - 図1 の T1 は FT37-43 に A と B の 2 つの巻線を 20 回ずつ、**同じ向きに**巻いたもの。巻き始めを A1・B1 とする (図の「巻き始め」の印がドットの位置)。
   回路図の記号には点が描けないので、字で示した
@@ -62,6 +66,10 @@ style:
 - CH1 は A の両端 (A1 側が +)、CH2 は B の両端 (B1 側が +)。B には何もつながない (開放)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/08-mutual-dot.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - AD.2- -- -t19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/08-mutual-dot.svg)
+</details>
 
 図2 は T1 の 4 本のピン (手巻きの線の端) を `b10` (A1)・`b13` (A2)・`b18` (B1)・`b21` (B2) に挿した。
 
@@ -108,6 +116,10 @@ wires:
 | Time | 20 µs/div (µ はマイクロ。200 µs に 4 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/08-mutual-dot.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 A (CH1) と B (CH2) — 巻き始めをそろえると同じ向き、B の振幅は 0.95 倍
@@ -119,7 +131,7 @@ cursors: [12.5us, 62.5us]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/08-mutual-dot.svg)
+</details>
 
 図3 は LTspice の値で描いた想定の波形で、実測ではない。CH1 と CH2 は同じ尺度で、重ならないよう 0 V の位置だけを上下にずらした。2 つは同じ時刻に山になる (位相 0°)。CH2 の 2+ と 2− を入れ替える (B2 側を + にする) と、
 CH2 は上下が逆になり、位相が 180° になる。B の振幅が A の 0.95 倍なのは、20 回ずつなので巻数比は 1 で、結合係数 k (0.95 と仮定) の分だけ小さいから。
@@ -154,6 +166,8 @@ k は手巻きのしかたで変わり、2 つの巻線を重ねて (同じ所�
 `sim/08-mutual-dot.cir` で、B 開放・和動・差動の 3 つの接続を同じデッキに並べて過渡解析を走らせ、両端の電圧と向きを読んだ。
 L は A<sub>L</sub> の目安から、結合係数 0.95・巻線の抵抗 0.2 Ω は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A の両端 | 約 159 mVpp (計算 159 mVpp) | 159.3 mVpp | 合う |
@@ -162,6 +176,8 @@ L は A<sub>L</sub> の目安から、結合係数 0.95・巻線の抵抗 0.2 Ω
 | 和動の両端 | 約 595 mVpp (計算 594.5 mVpp) | 594.5 mVpp | 合う |
 | 差動の両端 | 約 16 mVpp (計算 16.4 mVpp) | 16.4 mVpp | 合う |
 | W1 の電流の山 (和動 / 差動) | 5 mA 以下 | 4.3 / 4.5 mA (8.7 / 9.1 mApp) | 合う |
+
+</details>
 
 ## 出典
 

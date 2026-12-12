@@ -19,6 +19,10 @@ LED の V<sub>F</sub> にも電源にも依らなくなる。電圧を電流に�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/15-led-current-driver.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 V-I 変換 (Rs の電圧を入力に合わせて I は Vin / Rs)
@@ -48,7 +52,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/15-led-current-driver.svg)
+</details>
 
 - U1 の電源は 5 V の単電源 (V+ = 5 V、V− = GND)。LM358 は入力も出力も GND の近くまで使える (4-11)
 - **U1 の − 入力を Q1 のエミッタ (VE) から取る**のが要点。U1 は − 入力を + 入力 (W1) に合わせようとして出力を動かし、
@@ -61,6 +65,10 @@ style:
   LM358 の出力の上限 (約 3.5 V) の内にいる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/15-led-current-driver.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ notes:
   - text below: 上下とも 赤レール = +5V、青レール = GND (単電源)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/15-led-current-driver.svg)
+</details>
 
 - 5 V の単電源。AD3 の V+ は上の赤レール、GND は上の青レールへ入れ、下のレールには 1 列の赤と 4 列の黒で渡す (4-11 と同じ)。
   電流は LED の最大 10 mA と LM358 の約 1 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
@@ -123,6 +131,10 @@ W1 は 100 Hz・0 V〜1 V の三角波。CH1 でエミッタ (Rs の電圧 = 電
 | Time | 2 ms/div (100 Hz が 2 周期) |
 | Trigger | CH1、立ち上がり、0.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/15-led-current-driver.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Rs の電圧 (CH1) は W1 の三角波のまま、コレクタ (CH2) はほぼ一定
@@ -134,7 +146,7 @@ cursors: [-2.5ms, 2.5ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/15-led-current-driver.svg)
+</details>
 
 図3 の CH1 は 0 V から 1 V (5 目盛) の三角波で、W1 と同じ形。Rs が 100 Ω なので、1 目盛 (200 mV) が 2 mA に当たる。
 カーソル X1 (−2.5 ms) は谷 (0 mA)、X2 (2.5 ms) は山 (10 mA)。CH2 (コレクタ) は 5 V から LED の V<sub>F</sub> を引いた電圧で、
@@ -175,6 +187,8 @@ W1 を三角波にしてオシロで、W1 を直流 (オフセットだけ) に�
 `sim/15-led-current-driver.cir` で図1 を過渡解析で走らせた。LED が 1 本の場合と 2 本直列の場合を並べた。Q1 は 2-3 と同じ 2SC1815 の代用モデル、
 D1 は赤 LED の代用モデル (どちらも**仮定**で、実測ではない)。オペアンプは 1 極の簡易モデル (出力は V+ − 1.5 V で頭打ち。LM358 相当の**仮定**)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流の山 (LED 1 本、W1 = 1 V) | 10 mA | 9.99 mA | 合う |
@@ -183,6 +197,8 @@ D1 は赤 LED の代用モデル (どちらも**仮定**で、実測ではない
 | LED の V<sub>F</sub> (10 mA) | 約 2.0 V | 2.01 V | 合う |
 | コレクタの電圧 (LED 1 本) | 約 3.0 V〜3.1 V | 2.99 V (10 mA)〜3.40 V (電流ほぼ 0) | 合う (電流がほぼ 0 の瞬間だけ V<sub>F</sub> が下がって上がる) |
 | 赤 LED 2 本で頭打ちの電流 | 約 9.2 mA | 9.18 mA (U1 の出力 3.5 V) | 合う |
+
+</details>
 
 ## 出典
 

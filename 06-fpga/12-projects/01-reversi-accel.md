@@ -72,6 +72,10 @@ CPU に「計算だけ」を任されて速く返す回路を、**アクセラ�
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/01-reversi-accel.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -111,7 +115,7 @@ BEST --> OB
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/01-reversi-accel.svg)
+</details>
 
 - 緑の箱が組み合わせ回路、黄の箱がレジスタ。`legal` と `flip` はクロックを待たずに出る
 - `start` を 1 にしたクロックで、`legal` を `left` に写す。以後 1 クロックごとに、`left` の一番下の 1 (番号の一番小さい合法手) を `cand` として調べ、`left` から消す
@@ -415,6 +419,10 @@ PASS
 `own = 0x1602_197B_771F_1704`、`opp = 0x40FC_E084_88E0_E8F9`。1 クロックを 10 µs (マイクロ秒) と置いた仮の目盛で、
 `01-reversi-accel-wave-tb.v` を iverilog 12 と Verilator で回した値から描いた。実機で測った波形ではない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/01-reversi-accel.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 合法手 5 つを 1 クロックずつ調べ、6 クロックめに done。角の h8 (63) が残る
@@ -443,7 +451,7 @@ buses:
 cursors: [30us, 90us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/01-reversi-accel.svg)
+</details>
 
 | 立ち上がり | 起きたこと | `cand` (調べる手) | `best` (その時点の最善) |
 | --- | --- | --- | --- |

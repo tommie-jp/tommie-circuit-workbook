@@ -24,6 +24,10 @@ device: SIM
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/17-divided-clock.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -59,7 +63,7 @@ package "div_good (クロックは 1 本)" {
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/17-divided-clock.svg)
+</details>
 
 ## Verilog
 
@@ -148,6 +152,10 @@ t=86000 cnt=8  bad: clk_div=0 cap=7  good: tick=0 cap=7  delay(div 1ns)=6 delay(
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/17-divided-clock.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 15 us の立ち上がりの直後を 1 ns 刻みで見る。DIV_E は CNT0 より先、DIV_L は後に届く
@@ -165,7 +173,7 @@ signals:
 cursors: [15.001us, 15.003us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/17-divided-clock.svg)
+</details>
 
 CNT0 は `cnt` の最下位、DIV_E と DIV_L は遅れを 1 ns と 3 ns にした `clk_div`、CAP_E0 と CAP_L0 はそれぞれが取り込んだ `cap` の最下位である。
 

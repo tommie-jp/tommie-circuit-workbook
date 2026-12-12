@@ -33,6 +33,10 @@ Soft-FPGA は違う。Pico 2 の CPU が回路の 1 クロック分を `eval()` 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/05-clock-measure.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -96,7 +100,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/05-clock-measure.svg)
+</details>
 
 - Pico 2 の右側のピン (GP2〜GP13) に LED と DIP スイッチ、左側のピン (GP16〜GP21) に AD3 をつなぐ
 - LED は GP2 が上の桁 (bit3)、GP5 が下の桁 (bit0)。Soft-FPGA-TD4 の `main.cpp` と同じ割り当て
@@ -120,6 +124,10 @@ style:
 LED の電流は、赤の LED の順方向電圧を 2 V とすると (3.3 − 2) ÷ 330 ≒ 4 mA (計算値)。4 個で 16 mA で、ブレッドボードの範囲に収まる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/05-clock-measure.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -169,7 +177,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/05-clock-measure.svg)
+</details>
 
 - `pico2 @ g15` は USB を左に向け、下の列 (g 行) に 1〜20 番ピンを挿す。1 番 (GP0) が 15 列、20 番 (GP15) が 34 列
 - 上の列 (b 行) は 40 番 (15 列) から 21 番 (34 列) へ並ぶ。AD3 の線は a 行から取る (GP21 が 28 列、GP16 が 34 列)
@@ -315,6 +323,10 @@ AD3 の DIO は 3.3 V の信号で、Pico 2 の GPIO とそろう (0-4)。
 
 **図3 の時間の目盛は仮** (1 クロックを 10 µs、H と L を同じ幅として描いた)。見るのは、**CLK の 1 周期をカーソルで挟む読み方**。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/05-clock-measure.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 CLK の 1 周期を読む (1 クロックを仮に 10 µs として描いた。実測ではない)
@@ -328,7 +340,7 @@ cursors: [2.5us, 12.5us]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/05-clock-measure.svg)
+</details>
 
 - 実機では H と L の幅は同じにならないはず。L のほうにはループの残りが入るため (見込み。測っていない)
 

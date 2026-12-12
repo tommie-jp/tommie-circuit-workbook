@@ -25,6 +25,10 @@ NanoVNA の出力 (0 dBm 以下) だけを通す。
 
 GHz での等価回路。C1・C2 が SMA の根元の容量、TL1 が 12 mm の 50 Ω の線。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/13-ghz-fixture.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GHz の治具の等価回路 (根元の容量 + 短い線)
@@ -45,7 +49,7 @@ wires:
   - J2.2 -- 13,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/13-ghz-fixture.svg)
+</details>
 
 - C1・C2 は部品ではなく、SMA の中心ピンと線の継ぎ目の容量 (等価回路)。0.3 pF は見積もりで、
   実物は SMA の型と半田の盛り方で変わる。3 GHz で 177 Ω の並列になる
@@ -61,6 +65,10 @@ wires:
 
 ## 銅張り基板の寸法図
 
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/copper/13-ghz-fixture.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
+
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
 board:
@@ -75,7 +83,7 @@ parts:
   J2: sma right 8 CH1
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/copper/13-ghz-fixture.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -106,6 +114,10 @@ parts:
 
 **12 mm の線** (図2) の見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/13-ghz-fixture-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -124,9 +136,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/13-ghz-fixture-1.svg)
+</details>
 
 **同じ根元で、線を 3-12 の 50 mm にした**ときの見えるはずの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/13-ghz-fixture-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -146,7 +162,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/13-ghz-fixture-2.svg)
+</details>
 
 - 図4 の S11 は 0.80 GHz と 2.41 GHz に谷があり、約 1.6 GHz ごとに波打つ (2 つの根元の間を往復する
   時間 50 mm × 2 ÷ (0.548 c) = 0.61 ns の逆数)。根元の容量の反射は周波数とともに大きくなるので、
@@ -175,6 +191,8 @@ markers:
 
 `sim/13-ghz-fixture.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。線は損失の無い T 素子、コイルの直列抵抗は 1 µΩ (マイクロオーム))。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (12 mm) | 1 GHz / 1.7 GHz / 3 GHz | S11 | −21.7 / −19.6 / −36.3 dB | −21.70 / −19.64 / −36.32 dB | 合う |
@@ -182,6 +200,8 @@ markers:
 | 図4 | 3 GHz | S21 | −0.29 dB | −0.289 dB | 合う |
 | 補償つき | 1 GHz / 1.7 GHz / 3 GHz | S11 | −46.6 / −33.7 / −22.0 dB | −46.62 / −33.66 / −22.00 dB | 合う |
 | 根元 1 つ | 3 GHz | S11 | −17.1 dB | −17.08 dB | 合う |
+
+</details>
 
 補償の長さは算術で確かめた。L = 0.3 pF × 50² = 0.75 nH。幅 1.0 mm の線は Hammerstad-Jensen の式で
 Z0 87.5 Ω・εeff 3.08 で、L = Z0 × l × √εeff / c から l = 1.46 mm。

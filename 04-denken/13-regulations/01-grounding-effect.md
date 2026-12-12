@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/01-grounding-effect-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 漏電のモデル (S1 で接地の有無を切り替える)
@@ -50,7 +54,7 @@ wires:
   - 5,7 -- 7,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/01-grounding-effect-1.svg)
+</details>
 
 - Rleak (1 kΩ (キロオーム)) が絶縁不良を模した「漏れ」の抵抗。Rbody (1 kΩ) が人体の抵抗
   (電気設備の安全計算でよく使う目安値)。Rground (100 Ω) が接地極の抵抗
@@ -59,6 +63,10 @@ wires:
 - CH1 (M1) が人体に掛かる電圧 (Rbody の両端)、CH2 (M2) が Rleak の両端
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/breadboard/01-grounding-effect.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - a24 -- -t24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/breadboard/01-grounding-effect.svg)
+</details>
 
 - Rleak (3〜7 列)、Rbody (15〜19 列) が直列。7 列 (人体側の節点) は橙の線で
   15 列へ、3 列 (V+) は赤の線で 11 列へ延ばし、AD のピンの並びどおりに左から挿す
@@ -125,6 +133,10 @@ AD の Supplies (V+) は安定化電源の 5 V に替え、電流制限は 10 mA
 そこで CH2 は Rleak の両端でなく、**電源の + (11 列) に先端を当て、Rleak の電圧を CH2 − CH1 で引く**
 (図3)。Rleak の電圧 (2.50 V / 4.58 V) は 5 V の半分以上あり、8 bit でも埋もれない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/01-grounding-effect-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方
@@ -146,7 +158,7 @@ wires:
   - 1,7 -- 4,7 -- 7,7 -- 9,7 -- 11,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/01-grounding-effect-2.svg)
+</details>
 
 - CH1 の先端は 7 列、CH2 の先端は 11 列 (電源の +)、グランドクリップは 2 本とも青レール。
   ブレッドボードの部品は図2 のまま動かさない
@@ -173,12 +185,16 @@ wires:
 
 `sim/01-grounding-effect.cir` で、5 V、Rleak = 1 kΩ、Rbody = 1 kΩ、Rground = 100 Ω (S1 閉) / なし (S1 開) の動作点を解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 接地なしの Vbody / 電流 | 2.50 V / 2.50 mA | 2.500 V / 2.50 mA | 合う |
 | 接地ありの Vbody / 電流 | 0.417 V / 0.417 mA | 0.4167 V / 0.417 mA | 合う |
 | 並列合成 Rpar | 約 90.9 Ω | (算術) 1k × 100 / 1.1k = 90.9 Ω | 合う |
 | 接地極に流れる電流 (接地あり) | — | 4.58 mA − 0.42 mA = 4.17 mA | 漏れた電流の 9 割が接地へ |
+
+</details>
 
 ## 出典
 

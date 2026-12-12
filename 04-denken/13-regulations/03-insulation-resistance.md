@@ -34,6 +34,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/03-insulation-resistance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 絶縁抵抗の測定のモデル (L・E・G の 3 端子)
@@ -61,7 +65,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/03-insulation-resistance.svg)
+</details>
 
 - W1 は AD の波形発生器。表を取るときは DC 5 V、図3 の充電を見るときは 0→5 V の方形波 (10 Hz)
 - L が電線の側、E が大地の側。R_V (1 MΩ) が絶縁物の中を通る抵抗、C1 (100 nF) が電線と大地の間の静電容量
@@ -70,6 +74,10 @@ style:
 - R_S (10 kΩ) の電圧を CH1 で読む。1 µA が 9.90 mV。CH2 は W1 (L) を見る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/breadboard/03-insulation-resistance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -100,7 +108,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/breadboard/03-insulation-resistance.svg)
+</details>
 
 - 4 列が L。W1 を a4 に挿し、R_V (4〜10 列)、C1 (4〜10 列) を E の 10 列へ。CH2 (2+) は 2 列から黄色の線で 4 列へ渡す
 - 10 列から緑の線で 14 列へ出し、R_S (14〜20 列) を GND のレールへ。14 列が CH1 (1+)
@@ -128,6 +136,10 @@ wires:
 
 CH1 は先に W1 を 0 V にして Average を読み、以後の読みから引く (AD3 のオシロのずれは ±10 mV で、読みの 49 mV に比べて大きい)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/scope/03-insulation-resistance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 電圧を掛けた直後は C1 の充電電流が流れる — 1 ms では読みが大きすぎ、10 ms で落ち着く
@@ -139,7 +151,7 @@ cursors: [1ms, 10ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/scope/03-insulation-resistance.svg)
+</details>
 
 電圧を掛けた瞬間、C1 は電荷を持たないので、E は L と同じだけ跳び上がる (CH1 が 5 V)。C1 が充電されるにつれて
 τ ≈ 0.97 ms で下がり、10 ms (約 10 τ) で 48.7 mV に落ち着く。1 ms で読むと 1.82 V で、絶縁抵抗を 27 kΩ と読んでしまう。
@@ -180,6 +192,8 @@ CH1・CH2 とも GND 基準なので、汎用のオシロなら先端を E (14 �
 `sim/03-insulation-resistance.cir` で、W1 を 0→5 V の方形波 (10 Hz) にした過渡解析を、保護なしと保護ありの 2 つの回路で行った。
 CH1 の入力は 1 MΩ の抵抗。表の値は 49 ms 後 (立ち上がりから) の値。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 保護なしの CH1 | 73.2 mV | 73.17 mV | 合う |
@@ -188,6 +202,8 @@ CH1 の入力は 1 MΩ の抵抗。表の値は 49 ms 後 (立ち上がりから
 | 1 ms 後 / 10 ms 後 | 1.82 V / 48.7 mV | 1.818 V / 48.72 mV | 合う |
 | R_読み (算術) | 677 kΩ / 1.02 MΩ | 5 ÷ (73.17 mV ÷ 9.901 kΩ) = 677 k、5 ÷ (48.54 ÷ 9.901) = 1.020 M | 合う |
 | τ (算術) | 0.97 ms | 100 nF × (10 k ∥ 1 M ∥ 1 M ∥ 1 M) = 0.971 ms | 合う |
+
+</details>
 
 ## 出典
 

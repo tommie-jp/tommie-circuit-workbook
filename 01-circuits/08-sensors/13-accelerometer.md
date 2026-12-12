@@ -24,6 +24,10 @@ Analog Discovery 3 (AD3) のオシロで、基板を回したときの X 軸と 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/13-accelerometer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ADXL335 の基板の X 出力を、3Vo を割ったしきい値と LM393 で比べる
@@ -65,7 +69,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/13-accelerometer.svg)
+</details>
 
 - **ADXL335 の基板 (M1)**: Vin に 5 V を入れると、基板の上のレギュレータが 3.3 V を作り、3Vo のピンにも出す。X・Y・Z の出力は
   **電源に比例 (レシオメトリック)** で、0 g のとき 3.3 V の半分の約 1.65 V。Adafruit の説明では、測れる範囲は少なくとも ±3 g
@@ -79,6 +83,10 @@ style:
 - Z の出力 (CH2 の端子) は、傾きを見るためにオシロの CH2 につなぐだけ。Y は使わない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/13-accelerometer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -133,7 +141,7 @@ wires:
   - SC.2- -- -b21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/13-accelerometer.svg)
+</details>
 
 - 5 V は AD3 の Supplies の V+ から上の + レールへ。右端の列 30 で下の + レールへ渡し、上下の − レールを左端でつなぐ
 - **ADXL335 の基板**はブレッドボードに挿さず、ピンヘッダにメス-オスのジャンパ線をつなぐ (傾けたり回したりするため。線は 20 cm ほど)。
@@ -155,6 +163,10 @@ wires:
 
 見えるはずの画面 (感度 0.33 V/g・0 g で 1.65 V と**仮定**し、一定の速さで回したときの計算値で、実測ではない)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/13-accelerometer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Y 軸の周りに回すと、X (CH1) と Z (CH2) が 90° ずれて ±1 g 振れる
@@ -166,7 +178,7 @@ measure: [vmax, vmin, freq, phase]
 cursors: [500ms, 1500ms]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/13-accelerometer.svg)
+</details>
 
 - X と Z は、どちらも 1.32〜1.98 V の間を振れ、互いに 1/4 回転 (90°) ずれる。X が最大のとき Z は 1.65 V (0 g)
 - **感度の測り方**: カーソルを X の山 (X1) と谷 (X2) に置き、差 (= 2 g ぶん) を 2 で割ると、1 g あたりの電圧。図3 では 0.66 V ÷ 2 = 0.33 V/g
@@ -207,12 +219,16 @@ cursors: [500ms, 1500ms]
 `sim/13-accelerometer.cir` で傾き警報の側を解いた。ADXL335 の基板の X 出力は「1.65 V + 0.33 V × sin(傾き)」の電圧源で置き (仮定)、
 傾きを 0° から 90° まで時間でゆっくり増やした。LM393 は開放コレクタの出力を電圧制御スイッチで置いた。加速度センサーの中 (MEMS) は SPICE の対象外。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | しきい値 | 約 1.81 V | 1.806 V | 合う |
 | D1 が点く傾き | 約 28° | 28.2° | 合う |
 | D1 の電流 | 約 3 mA | 3.25 mA | 合う |
 | 分圧が 3Vo から引く電流 | 0.16 mA | 0.164 mA | 合う (基板のレギュレータに負担にならない) |
+
+</details>
 
 ## 出典
 

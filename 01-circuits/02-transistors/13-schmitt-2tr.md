@@ -26,6 +26,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/13-schmitt-2tr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 エミッタ結合のシュミットトリガ (RE を Q1・Q2 で共有)
@@ -67,7 +71,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/13-schmitt-2tr.svg)
+</details>
 
 図1 の電源は AD3 の V+ (5 V)。W1 は `RB` (10 kΩ (キロオーム)) を通して Q1 のベースへ入れる。`RB` は、入力が高く Q1 が飽和したときのベース電流を抑える。
 CH1 で W1、CH2 で出力 (Q2 のコレクタ) を見る。
@@ -85,6 +89,10 @@ CH1 で W1、CH2 で出力 (Q2 のコレクタ) を見る。
 ロジックにつなぐなら、もう 1 石のスイッチ (2-1) で受けるか、74HC14 を使う。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/13-schmitt-2tr.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -126,7 +134,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/13-schmitt-2tr.svg)
+</details>
 
 図2 は、上のブロックに抵抗、下のブロックに 2 つのトランジスタを置いた。5 V は AD3 の V+ (赤) から上の + レールへ。
 **下のレールは列 29・30 の線で上のレールとつなぐ**。
@@ -144,6 +152,10 @@ wires:
 CH1・CH2 とも 1 V/div・Offset −3 V、時間軸 1 ms/div、CH1 の立ち上がり 2.5 V でトリガし、トリガ点を画面の左端に寄せる。
 カーソル X1・X2 を CH2 の段の直後に置き、CH1 の値を読む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/13-schmitt-2tr.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH1) が 3.0 V を越えると上がり、1.8 V を下回ると下がる
@@ -155,7 +167,7 @@ cursors: [0.5ms, 5.7ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/13-schmitt-2tr.svg)
+</details>
 
 図3 の X1 は CH2 が上がった直後で、CH1 は 3.00 V。X2 は CH2 が下がった直後で、CH1 は 1.80 V。上りと下りで 1.2 V 違う所で切り替わる。
 CH2 は 3.83 V と 5.00 V の 2 値で、その間の値を取らない。WaveForms の XY 表示 (横 CH1・縦 CH2) にすると、ヒステリシスが四角い輪になって見える。
@@ -189,6 +201,8 @@ CH2 は 3.83 V と 5.00 V の 2 値で、その間の値を取らない。WaveFo
 `sim/13-schmitt-2tr.cir` で、0〜5 V・100 Hz の三角波を入れて過渡解析し、出力が高と低の中点を横切る瞬間の入力の電圧を読んだ。
 Q1・Q2 は 2-3 と同じ 2SC1815 の代用モデル (仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 上のしきい値 V<sub>T+</sub> | 約 3.1 V (見積り) | 2.99 V | 近い (Q1 が流し始めた所で正帰還が始まる) |
@@ -196,6 +210,8 @@ Q1・Q2 は 2-3 と同じ 2SC1815 の代用モデル (仮定で、実測では�
 | 出力の Low / High | 約 3.83 V / 5.0 V | 3.83 V / 5.00 V | 合う |
 | 入力が低いときのエミッタ | 約 2.49 V | 2.47 V | 合う |
 | 入力 5 V で `RB` を流れる電流 | 小さい | 0.26 mA | 合う (W1 の 10 mA の内) |
+
+</details>
 
 図3 のカーソルとしきい値の見出しは LTspice の値 (3.0 V・1.8 V) に合わせた。
 

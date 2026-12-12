@@ -20,6 +20,10 @@ device: H4
 
 CH0 に 5 m のケーブルをつなぎ、先端は開放のまま。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/01-cable-length.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 先を開放した 5 m のケーブル
@@ -35,7 +39,7 @@ notes:
   - text 8.2,2: 開放
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/01-cable-length.svg)
+</details>
 
 先端 (b8) は何にもつながず、意図して開放のままにする。
 
@@ -54,6 +58,10 @@ notes:
 
 見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/01-cable-length.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -69,7 +77,7 @@ notes:
   - text 450M 0dB: 全反射で 0 dB (開放も短絡も同じ)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/01-cable-length.svg)
+</details>
 
 ## 見るべき値
 

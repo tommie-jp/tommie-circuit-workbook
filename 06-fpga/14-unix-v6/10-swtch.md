@@ -68,6 +68,10 @@ u 領域は、プロセスごとのカーネルのスタックと `user` 構造�
 子がそこから動き出すと、とうに済んだ書き込みを待ってしまう。
 そこで、3 で変わらない `u.u_ssav` にも同じ値を取っておき、子に `SSWAP` の印を付ける。子が初めて動く時、`swtch` は印を見て SP と R5 を `u.u_ssav` の値に替える。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/10-swtch.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -99,7 +103,7 @@ SSAV -right-> F5 : aretu が読む
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/10-swtch.svg)
+</details>
 
 - 黄色の 4 つは、親がディスクを待つために積んだフレームである。子は `sleep` も `swap` も呼んでいないのに、メモリごと写ったので持っている
 - 図の番地は、下の「読めること」で測った値

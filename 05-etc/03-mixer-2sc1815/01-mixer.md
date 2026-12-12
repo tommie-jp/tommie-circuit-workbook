@@ -44,6 +44,10 @@ LO を大きくすると、トランジスタが LO に合わせて流れたり�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/circuit/01-mixer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図01 2SC1815 の 1 石ミキサー (+5 V・50 Ω 入出力・IF 455 kHz)
@@ -109,7 +113,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/circuit/01-mixer.svg)
+</details>
 
 左から RF と LO を入れ、中央の Q1 で混ぜ、右のセラミックフィルタ (FL1) で 455 kHz を選んで IF OUT へ出す。
 RF は C1 でベースへ、LO は C2 でエミッタへ入る。ベースは RB1・RB2 の分圧で約 1.0 V、エミッタは RE の電圧降下で約 0.37 V に置く。
@@ -155,6 +159,10 @@ RF は C1 でベースへ、LO は C2 でエミッタへ入る。ベースは RB
 基板は `full` (63 列)。AD3 を下に置いて、電源・W1 (RF)・W2 (LO)・1+ (IF OUT)・2+ (LO の入口) をつなぐ。
 Q1 は上半分 (a〜e 行) の c12〜c14 に挿し、**B・E の 2 本は短い線 (青・紫) で下半分へ渡し、C は茶の線で a 行を 27 列まで運んでから下半分へ渡す** (E の紫の線と交わらないように、上を回す)。
 下半分は 5 穴 × 1 列に 1 つずつ使えるので、ベース (10 列)・エミッタ (15 列)・コレクタ (27 列) の 3 つの節に部品をまとめられる。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/breadboard/01-mixer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -215,7 +223,7 @@ style:
   text-size: 10
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/breadboard/01-mixer.svg)
+</details>
 
 - 電源: AD3 の V+ (Supplies で 5 V) を赤で +b2 へ、GND を黒で -b4 へ。ベース分圧 (RB1) は 8 列、コレクタの L1・C3 は 29・31 列、デカップリング (C6・C7) は 55 列の +b に赤で落とす
 - GND は下の青いレール (-b) に、6・12・18・24・36・38・39・48・58 列から黒で落とす
@@ -307,6 +315,10 @@ LO のポートの電圧はベース・エミッタ間にそのままかかる�
 計算値。IF OUT は 3-3 の解析 (RF −30 dBm・LO 0 dBm で IF OUT が **−20.7 dBm = 29 mV<sub>p</sub>**) による。
 LO と RF の漏れは、コレクタの値 (3-3) にフィルタの阻止域の深さの**仮定** (30 dB) と L2 での減衰を掛けた**目安**で、実物では変わる (下の表)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/spectrum/01-mixer.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図03 IF OUT のスペクトル (RF 1.000 MHz −30 dBm、LO 1.455 MHz 0 dBm)
@@ -323,12 +335,16 @@ signal:
 markers: [455k, 1.455M, 1M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/spectrum/01-mixer.svg)
+</details>
 
 - 455 kHz の山が一番高く、−20.7 dBm で立つ。RF −30 dBm から見て **+9.3 dB の変換利得**
 - 山のほかに見えるのは LO (1.455 MHz) と RF (1.000 MHz) の漏れ。**どちらも IF より十分低い**が、
   高さはセラミックフィルタの阻止域で決まる (下の表)。図の値は仮定の目安
 - 影像側 (1.910 MHz) と和 (2.455 MHz) の成分は、フィルタと L2 で落ちて見えない
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/scope/01-mixer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -340,7 +356,7 @@ cursors: [0, 2.2us]
 measure: [freq, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/scope/01-mixer.svg)
+</details>
 
 - RF を 32 mV (−20 dBm) にしたときの波形。IF OUT は 91 mV<sub>p</sub> (0.18 Vpp) の 455 kHz の正弦波
 - 1 周期は 2.2 µs。1 µs/div なら 10 目盛で 4.5 周期が見える。RF と LO の周波数の差で決まるので、

@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/07-persistence.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 方形波を作って測る (2-1 と同じ)
@@ -29,11 +33,15 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/07-persistence.svg)
+</details>
 
 2-1 と同じ、方形波 → 負荷抵抗 → CH1 の回路。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/07-persistence.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -53,7 +61,7 @@ wires:
   - AD.1- -- a10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/07-persistence.svg)
+</details>
 
 ## 計器の設定
 
@@ -62,6 +70,10 @@ wires:
 | Wavegen (W1) | 方形波、2 kHz、振幅 1.65 V、オフセット 1.65 V |
 | Scope (CH1) | DC、Edge トリガ、Rising、Level 1.65 V |
 | 表示 | **Persistence を On**、時間を「無限 (Infinite)」か数秒に設定 |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/07-persistence.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -72,7 +84,7 @@ ch1: {wave: square 2kHz 1.65V offset 1.65V, range: 1V/div, position: -2div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/07-persistence.svg)
+</details>
 
 図3 は Persistence を切った通常表示で、1 周期 500 µs (マイクロ秒) の方形波が 1 本できれいに見える。
 Persistence を入れると、縁のジッタとノイズが帯のにじみとして重なる。にじみは

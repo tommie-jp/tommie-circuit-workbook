@@ -21,6 +21,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/19-photocoupler.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 フォトカプラ PC817 で絶縁 (2 次側は電池 4.5 V で別に)
@@ -50,7 +54,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/19-photocoupler.svg)
+</details>
 
 図1 の左が 1 次側 (W1 と AD3 の GND)、右が 2 次側 (電池 `BT1` と `RL`)。2 つの側は `U1` の中の光でしかつながっていない。
 CH1 は W1 (GND 基準)、CH2 は 2 次側の出力 (`U1` の C-E 間、差動) を見る。
@@ -65,6 +69,10 @@ CH1 は W1 (GND 基準)、CH2 は 2 次側の出力 (`U1` の C-E 間、差動) 
   `RL` が大きく、飽和させて使うこの回路では、切れて出力が上がるのに **約 80 µs** かかる (LTspice のモデルでの値)。1 kHz なら十分で、数十 kHz を越えると波形がつぶれる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/19-photocoupler.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ wires:
   - g3 -- g5 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/19-photocoupler.svg)
+</details>
 
 図2 は `U1` を溝にまたがせ、**1 次側を下のブロック、2 次側を上のブロック**に分けた。上下のレールは**つながない** (これが絶縁)。
 
@@ -113,6 +121,10 @@ wires:
 計器は AD3 のオシロ (1 次の入力と 2 次の出力を同じ時間軸で比べるため)。W1 を Square、1 kHz、Amplitude 2.5 V、Offset 2.5 V (0/5 V) にする。
 CH1・CH2 とも 1 V/div・Offset −3 V、時間軸 20 µs/div、CH1 の立ち下がり 2.5 V でトリガして画面の左に寄せる。Measure で CH2 の Rise Time を出す。Supplies は使わない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/19-photocoupler.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH1) が切れると 2 次側の出力 (CH2) は約 80 µs かけて上がる
@@ -123,7 +135,7 @@ ch2: {wave: "= 0.12V + 4.37V * step(t) * (1 - exp(-t / 36us))", range: 1V/div, p
 measure: [vmax, vmin, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/19-photocoupler.svg)
+</details>
 
 図3 は W1 が 5 V から 0 V に落ちた瞬間。CH2 は 0.12 V から 4.5 V へ、指数のような形で約 80 µs (10〜90 %) かけて上がる。
 逆の向き (W1 が上がって出力が下がる) は約 6 µs で速い。時間軸を 200 µs/div にすると、CH2 は CH1 を反転した方形波に見える。
@@ -154,6 +166,8 @@ measure: [vmax, vmin, rise]
 LTspice に PC817 の部品は無いので、LED・電流で動く電流源 (受光の電流 = 0.2 % × I<sub>F</sub>)・光トランジスタ (hFE 500、CTR 約 100 %) でモデルを作った (仮定)。
 光トランジスタの容量は、`RL` 100 Ω の応答が資料 (立ち上がり 4 µs・立ち下がり 3 µs) と同じ桁になるよう置いた。どれも実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | LED の電流 | 約 5.6 mA | 5.6 mA | 合う |
@@ -162,6 +176,8 @@ LTspice に PC817 の部品は無いので、LED・電流で動く電流源 (受
 | 出力の立ち下がり 90〜10 % (`RL` 4.7 kΩ) | 約 6 µs | 5.5 µs | 本文の値は LTspice の読み |
 | 入力から出力の 50 % まで (切る / 入る) | — | 29 µs / 3.5 µs | 切るほうが 8 倍遅い |
 | `RL` 100 Ω の立ち下がり / 立ち上がり | 資料 3 µs / 4 µs | 2.7 µs / 0.5 µs | 立ち下がりは合う。立ち上がりはモデルが速い (目安) |
+
+</details>
 
 `RL` 100 Ω では光トランジスタが飽和せず、出力は 4.5 V から 3.9 V までしか振れない (0.6 V)。速さと振れの大きさは `RL` で引き換えになる。
 実物の応答は CTR のランクと温度で大きく動くので、80 µs は目安で、測って書き直す値である。

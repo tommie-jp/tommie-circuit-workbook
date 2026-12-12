@@ -26,6 +26,10 @@ PC の中で読み戻すだけならこのままでよいが、ブラウザで�
 
 保存ファイルに入るのは、モデルの全部の変数である (13-6)。主記憶と SD カードの像も Verilog の配列なので、そのまま入る。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/07-shrink-state.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -54,7 +58,7 @@ W -right-> V : 336 MB に\n戻した列
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/07-shrink-state.svg)
+</details>
 
 - 主記憶は 256 MiB (64 ビット × 32 M 語)、SD カードの像は 64 MiB の配列。この 2 つで 320 MiB、ファイルの 99.86 % を占める
 - 並びは、中身の分かっているバイト列を探して確かめた。OpenSBI (`fw_jump.bin`) の頭がファイルの 340,561 バイト目にあり、
@@ -100,6 +104,10 @@ xz -6        6155192 bytes ( 5.87 MiB, 1/54.6)  compress   7.8 s  decompress 0.8
 
 保存ファイルの 95.70 % が 0 のバイトである。0 でないのは 14,439,287 バイト (13.8 MiB) しか無い。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/graph/07-shrink-state.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 保存ファイルの 4 MiB ごとの、0 でないバイトの量
@@ -129,7 +137,7 @@ notes:
   - text 286 2MiB: SD (256.5 MiB〜)
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/graph/07-shrink-state.svg)
+</details>
 
 - 横軸の 1 点は 4 MiB のかたまりの始まり。全部が 0 でなければ縦は 4 になる。一番詰まっている 4〜8 MiB でも 3.81 で、そこにカーネルの本体 (15,464,960 バイトの `Image`、2.3 MiB 目から) がある
 - 主記憶は、頭の 36 MiB と、最後の 4 MiB (252〜256 MiB) だけが使われている。間の 216 MiB は 1 バイトも書かれていない。

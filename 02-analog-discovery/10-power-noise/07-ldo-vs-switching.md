@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/07-ldo-vs-switching.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 降圧モジュールを 7.5 V にして、後ろに 7805 を置く (C の組)
@@ -60,13 +64,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/07-ldo-vs-switching.svg)
+</details>
 
 - M1 は 10-6 のモジュールで、トリマで出力を 7.5 V に合わせ直す (7805 の入力と出力の差 2.5 V。ドロップアウトの 2 V に余裕を持たせる)
 - C1・C2 は 7805 の入力と出力のコンデンサ (10-3 と同じ値)。R1 (100 Ω (オーム)、1/2 W) が 50 mA の負荷
 - CH1 は 7805 の出力 (5 V)、CH2 はモジュールの出力 (7.5 V)。どちらも BNC アダプタの AC 結合で揺れだけを見る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/07-ldo-vs-switching.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -112,7 +120,7 @@ wires:
   - SC.2- -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/07-ldo-vs-switching.svg)
+</details>
 
 - 上の赤レールがモジュールの 7.5 V。11 列で上のブロックに下ろし、溝を渡って下のブロックの 11 列から 7805 の IN (15 列) へ (橙)
 - 7805 は f15〜f17 (IN・GND・OUT)。OUT の 17 列から下の赤レール (5 V) へ。GND の 16 列は下の青レール、上と下の青レールは 30 列でつなぐ
@@ -126,6 +134,10 @@ wires:
 | Spectrum | CH1 (C の組は CH2 も)、0〜1.2 MHz、窓 Hann、平均 8 回 (目安)、単位 dBm |
 | 入力の電流 | テスターの mA レンジを、アダプタの + とモジュール (A の組は 7805) の間に入れる |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/07-ldo-vs-switching.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C の組 — 7.5 V の揺れ (CH2) 32 mVpp が 5 V (CH1) では 0.7 mVpp
@@ -136,10 +148,14 @@ ch2: {wave: pulse 150kHz 16.2mV duty 17% offset 10.7mV | rc 200ns, range: 10mV/d
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/07-ldo-vs-switching.svg)
+</details>
 
 図3 は LTspice のモデルの山の高さを、10-6 と同じ丸めたパルスで描いた画面 (計算)。CH1 は CH2 の約 47 分の 1 (−33 dB) で、
 1 目盛が 50 分の 1 の尺度で見て同じくらいの形になる。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/spectrum/07-ldo-vs-switching.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -161,7 +177,7 @@ signal:
 markers: [150k, 300k, 450k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/spectrum/07-ldo-vs-switching.svg)
+</details>
 
 ## 部品
 
@@ -197,6 +213,8 @@ markers: [150k, 300k, 450k]
 `sim/07-ldo-vs-switching.cir` で C の組を 60 ms 動かし、最後の 0.1 ms を読んだ。降圧は 10-6 と同じ仮定のモデルでデューティ 27 %、7805 は 10-3 と同じ仮定のモデル。
 B の組は `sim/06-switching-noise.cir`、A の組は算術 (入力の電流 = 50 mA + 5 mA)。FFT は LTspice の波形を 15 周期ぶん取り出して計算した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | モジュールの出力 (C) | 7.5 V・32 mVpp | 7.50 V・32.4 mVpp | 合う |
@@ -204,6 +222,8 @@ B の組は `sim/06-switching-noise.cir`、A の組は算術 (入力の電流 = 
 | 5 V の 150・300 kHz の線 (C) | −74・−72 dBm | −73.8・−71.6 dBm | 合う (図4 は LTspice の値) |
 | 入力の電流 (C) | 約 40 mA | 35.2 mA + LM2596 の 5 mA (モデルに入れていない分を足した) | 合う |
 | 入力の電流 (B) | 約 27 mA | 21.7 mA + 5 mA | 合う |
+
+</details>
 
 ## 出典
 

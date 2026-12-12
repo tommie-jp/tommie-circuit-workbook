@@ -37,6 +37,10 @@ Linux の動く CPU でも骨組みは同じだが、間に挟まる物が増え
 
 ## 打った字が通る道
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/09-key-to-interrupt.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -62,7 +66,7 @@ ASH --> UART : エコー (TX)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/09-key-to-interrupt.svg)
+</details>
 
 - UART の受信の口は 13-5 で足した物。字はモデルの `uart_rx_valid` と `uart_rx_data` から受信 FIFO に入る
 - `mip` は「待っている割り込み」のレジスタで、SEIP (ビット 9) が S 外部割り込み。`mie` で許された割り込みが待っていると **Pending** が 1 になる
@@ -134,6 +138,10 @@ until the next wake: {"traps":{"S-ext":4,"ecall-U":3},"sret":7,"sretToU":3,"dtlb
 トラップまでを図にする。図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛である (モデルのクロックは 50 MHz で、本当の 1 クロックは 20 ns)。
 `wfi` は、`wfi` の命令が退役したクロックに 1 クロックのパルスを置いた、図のための行 (画面では `Retire` と `Insn` の行で読む)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/09-key-to-interrupt.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 字が入ってから 134 クロックでトラップ — wfi から起き、SIE が上がるのを待つ
@@ -151,7 +159,7 @@ cursors: [0us, 134us]
 trigger: RX rising at 0us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/09-key-to-interrupt.svg)
+</details>
 
 | T [クロック] | 起きたこと |
 | --- | --- |

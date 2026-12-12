@@ -27,6 +27,10 @@ AD3 の V+ で 15 mA ほどを 30 分流し、流した電荷を CH1 で積算�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/06-electrolysis.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 重曹水の電気分解
@@ -50,7 +54,7 @@ wires:
   - 1,7 -- 3,7 -- 6,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/06-electrolysis.svg)
+</details>
 
 - V1 は AD3 の Supplies の V+ (5 V)。15 mA × 5 V = 75 mW で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - E1 は電解槽 (重曹水と 2 本の電極)。+ が陽極、− が陰極。電解槽はモデルにすると「分解電圧 + 液の抵抗」に近い。
@@ -97,6 +101,10 @@ wires:
 
 計算値。I = 15.0 mA (R1 の電圧 1.50 V) が 30 分続いたとして、25 °C・1 気圧 (V_m = 24.47 L/mol)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/graph/06-electrolysis.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 15 mA で流したときの気体の体積 (25 °C・1 気圧、ファラデーの法則)
@@ -110,7 +118,7 @@ notes:
   - mark 30
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/graph/06-electrolysis.svg)
+</details>
 
 | 時間 | 電荷 Q | 水素 (陰極) | 酸素 (陽極) |
 | --- | --- | --- | --- |
@@ -135,12 +143,16 @@ notes:
 `sim/06-electrolysis.cir` で、電解槽を「分解電圧 2.0 V + 液の抵抗 100 Ω」のモデル (仮定) にして 30 分を過渡解析し、
 R1 の電流を積分した。体積はその電荷から算術で出した。気体の発生そのものは SPICE の対象外。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流 / R1 の電圧 | 15.0 mA / 1.50 V | 15.00 mA / 1.500 V | 合う |
 | 30 分の電荷 | 27.0 C | 27.00 C | 合う |
 | 水素 (30 分) | 3.42 mL | 27.00 C ÷ (2 × 96 485) × 24 470 mL = 3.424 mL | 合う |
 | 酸素 (30 分) | 1.71 mL | 1.712 mL | 合う |
+
+</details>
 
 ## 出典
 

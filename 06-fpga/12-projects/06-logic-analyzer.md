@@ -65,6 +65,10 @@ PC から送るのは 1 回に 8 バイトだけなので、読み違えても�
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/06-logic-analyzer.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -102,13 +106,17 @@ RX --> DIV : div
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/06-logic-analyzer.svg)
+</details>
 
 - `arm` で書き始め、まず `pre` 個を貯める (PRE)。次に輪を回しながらトリガを待つ (WAIT)。トリガのサンプルを書いた番地を覚え、そこから 4095 − `pre` 個を書いて止まる (POST → DONE)
 - 止まったとき、輪の中には「トリガの前 `pre` 個 + トリガ + 後ろ 4095 − `pre` 個」がちょうど 4096 個並ぶ。送るのは「トリガの番地 − `pre`」から 4096 個
 - 書く速さは `div` で決まり、トリガもその速さで見る。2 段で受けるので、どのチャネルも 2 クロック (74 ns) 遅れる。遅れは 8 本とも同じなので、チャネルどうしの時刻はずれない
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/06-logic-analyzer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -139,7 +147,7 @@ notes:
   - text 8,10.3 small: U1 の USB-C で PC へ (UART 115200 bps)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/06-logic-analyzer.svg)
+</details>
 
 - AD3 の DIO0〜DIO7 が、FPGA の 8 本の入力 (`ch[0]`〜`ch[7]`) にじかにつながる。AD3 の Patterns がここへパターンを出し、同じ線を AD3 の Logic も読む
 - DIO8 は FPGA の 21 番 (`IO56`) で、自作の物が PC へ送る UART (`txd`) の写しを読む。`txd` の本物 (17 番ピン) はボードの上で USB シリアルにつながっていて、ヘッダには出ていない
@@ -161,6 +169,10 @@ notes:
 ブレッドボードの + レールには、電池で動かすときの電池の電圧 (約 4.2 V) だけが来る。IO のピンへはつながない。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/06-logic-analyzer-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -201,7 +213,7 @@ wires:
   - AD.GND -- -b26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/06-logic-analyzer-1.svg)
+</details>
 
 - Tang Nano 9K は溝をまたいで b 行と i 行に挿す (`@ b1`、12-4 と同じ)。1〜24 番が下の列で、j 行の 1 穴から線を取る。13〜21 番が j13〜j21
 - AD3 の線は j13〜j21 に挿す。DIO0〜DIO3 は緑、DIO4〜DIO7 は紫、`txd` の写しの DIO8 は黄。黒は GND だけ。赤は電池からボードの `5V` までの + だけ
@@ -214,6 +226,10 @@ wires:
 
 20K は b 行と h 行に挿し、10 列から挿して左の 1〜9 列を電池とダイオードに空ける (8-3 の図3 と同じ)。
 AD3 の 9 本は、ヘッダの 1〜5 番と 8〜11 番のピンに替えた。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/06-logic-analyzer-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -254,7 +270,7 @@ wires:
   - AD.GND -- -b26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/06-logic-analyzer-2.svg)
+</details>
 
 | 信号 | 9K のヘッダ (FPGA のピン) | 20K のヘッダ (FPGA のピン) |
 | --- | --- | --- |
@@ -1126,6 +1142,10 @@ AD3 の Logic の 10 MS/s は、見る一番速い変化 (DIO0 の 1 µs) の 10
 
 ### Patterns のカウンタを AD3 の Logic で
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/06-logic-analyzer-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 AD3 の Patterns が出す 1 MHz の 8 ビットのカウンタ。D7 の立ち上がりで 0x80
@@ -1148,13 +1168,17 @@ cursors: [-0.5us, 0.5us]
 trigger: D7 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/06-logic-analyzer-1.svg)
+</details>
 
 カーソル X1 (−0.5 µs) でバスが 0x7F、X2 (0.5 µs) で 0x80。トリガ (D7 の立ち上がり) の所でカウンタが 0x80 になる。
 自作の物で同じパターンを `pattern:10000000` のトリガ・プリトリガ 1024 で読むと、VCD の 1024 µs (1024 番め) が 0x80 で、その前後も 1 ずつ増える (試験 1 と同じ)。
 GTKWave で `ch7`〜`ch0` をまとめて 16 進で出すと、図5 と同じ並びになるはずである。
 
 ### 自作の物が PC へ送るバイト
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/06-logic-analyzer-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -1170,7 +1194,7 @@ cursors: [21.667us, 30.333us]
 trigger: TXD falling at 17.333us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/06-logic-analyzer-2.svg)
+</details>
 
 - 頭の `D` (0x44) の後ろに、サンプルの 0 番め (0x80 − 1024 の下 8 ビット = 0x80) と 1 番め (0x81) が続く
 - 1 ビットは 8.667 µs (27 MHz の 234 クロック、115 385 bps)。カーソルはスタートビットとビット 0 の真ん中に置いた。ΔX (Δ はデルタ) は 1 ビットの長さ

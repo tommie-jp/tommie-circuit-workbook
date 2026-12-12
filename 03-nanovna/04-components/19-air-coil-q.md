@@ -34,6 +34,10 @@ device: H4
 
 治具の等価回路 (12 pF のとき)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/19-air-coil-q.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 空芯コイルとチップのコンデンサを直列にシャントへ (等価回路)
@@ -56,7 +60,7 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/19-air-coil-q.svg)
+</details>
 
 - L1 は手巻きの空芯コイル。C1 は 12 pF・3.3 pF・1.5 pF を付け替える
 - 図に描かない分: C1 の ESL とパッド・via のインダクタンス (合わせて約 1 nH。4-17 の目安) と、
@@ -66,6 +70,10 @@ wires:
 
 4-17 と同じく 5×7 cm の両面の銅張り基板から 40 mm × 20 mm を切り出す。線路の下に 2 つの島を残し、
 コイル → 島 P1 → コンデンサ → 島 P2 → via → 裏の GND とつなぐ。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/copper/19-air-coil-q.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -90,7 +98,7 @@ notes:
   - text 23,13: LC は空芯 3 回巻き
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/copper/19-air-coil-q.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -132,6 +140,10 @@ notes:
 
 12 pF のときの見えるはずの画面 (理想のモデル。R = 0.380 Ω)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/19-air-coil-q-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -145,9 +157,13 @@ markers:
   - 284.9M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/19-air-coil-q-1.svg)
+</details>
 
 1.5 pF に付け替えたときの画面 (R = 0.571 Ω)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/19-air-coil-q-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -162,7 +178,7 @@ markers:
   - 805.9M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/19-air-coil-q-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -190,11 +206,15 @@ markers:
 `sim/19-air-coil-q.cir` で、3 つの共振の枝を LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。
 LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (12 pF) | 284.9 MHz | S21 | −36.49 dB | −36.49 dB | 合う |
 | 図なし (3.3 pF) | 543.4 MHz | S21 | −34.38 dB | −34.36 dB | 合う |
 | 図4 (1.5 pF) | 805.9 MHz | S21 | −33.02 dB | −33.01 dB | 合う |
+
+</details>
 
 3 点すべて合う。コイルの L (Wheeler の式)・表皮の深さ・R の見積り・谷から R を逆算する式は算術で確かめた (LTspice では見ていない)。
 

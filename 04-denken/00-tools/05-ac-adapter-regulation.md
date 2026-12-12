@@ -30,6 +30,10 @@ AC 出力の AC アダプタは、中に小さな変圧器が入っていて、�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/05-ac-adapter-regulation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AC アダプタの等価回路と負荷
@@ -51,7 +55,7 @@ notes:
   - text 3,9 blue: AC アダプタ (等価回路)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/05-ac-adapter-regulation.svg)
+</details>
 
 - 点線の枠がアダプタ。中を起電力 E0 と内部抵抗 r の直列と見る。r = 4.8 Ω (オーム) は見るべき値のための仮定で、
   測って求めるのがこの題
@@ -73,6 +77,10 @@ notes:
 6 列と 16 列の線につなぐ。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/05-ac-adapter-regulation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -102,7 +110,7 @@ notes:
   - text: "テスター (AC V) を 6 列と 16 列に当てる。無負荷の電圧は R を全部外して読む"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/05-ac-adapter-regulation.svg)
+</details>
 
 - アダプタの一方の線 (黄) は 3 列、もう一方の線 (白) は 16 列。交流なので + と − は無く、
   赤と黒の線は使わない
@@ -136,6 +144,10 @@ notes:
 測った 4 点を横軸に電流、縦軸に電圧でグラフにすると、1 本の直線に乗る (図3)。縦軸との交点が E0、
 傾きが −r。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/graph/05-ac-adapter-regulation.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 端子の電圧は電流に比例して下がる (縦軸は 12 V から)
@@ -149,7 +161,7 @@ notes:
   - mark 262.8
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/graph/05-ac-adapter-regulation.svg)
+</details>
 
 分かること:
 
@@ -165,6 +177,8 @@ notes:
 
 `sim/05-ac-adapter-regulation.cir` で、E0 = 14.4 V (実効値)、r = 4.8 Ω (仮定) に負荷 220 / 100 / 50 Ω と定格の 0.5 A の点 (24 Ω) をつないだ AC 解析を行った。
 
+<details><summary>結果の表</summary>
+
 | 負荷 | 本文の I / V | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 220 Ω | 64.1 mA / 14.09 V | 64.1 mA / 14.09 V | 合う |
@@ -172,6 +186,8 @@ notes:
 | 50 Ω | 263 mA / 13.14 V | 262.8 mA / 13.14 V | 合う |
 | 24 Ω (定格 0.5 A) | 500 mA / 12.00 V | 500 mA / 12.00 V | 合う |
 | 電圧変動率 (無負荷と 50 Ω) | 9.6 % | (14.40 − 13.14) / 13.14 = 9.6 % | 合う |
+
+</details>
 
 ## 出典
 

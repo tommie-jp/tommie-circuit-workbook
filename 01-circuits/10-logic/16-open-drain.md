@@ -29,6 +29,10 @@ H にするのは外の 1 本の抵抗 (プルアップ) である。こうす�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/16-open-drain.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2N7000 2 個のオープンドレインを 1 本の線にまとめる
@@ -62,7 +66,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/16-open-drain.svg)
+</details>
 
 - Q1・Q2 のドレインが 1 本の線 LINE で、Rp が 5 V へ引き上げる。ソースは GND。ゲートには AD3 の W1・W2 (0 V か 5 V) を入れる
 - W1・W2 がともに 0 V なら Q1・Q2 は切れ、LINE は Rp で 5 V。どちらかが 5 V ならそのトランジスタがオンし、LINE は数 mV になる
@@ -73,6 +77,10 @@ style:
 - ゲートが浮くとオン・オフが決まらないので、W1・W2 を抜くときはゲートを 100 kΩ で GND に落とす (図では省いた)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/16-open-drain.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - AD.2- -- -t15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/16-open-drain.svg)
+</details>
 
 - 電源は AD3 の Supplies の V+ (5 V) を上の赤レールへ、GND を上の青レールへ
 - 2N7000 は平らな面を手前にして左から S・G・D (資料が食い違うので、実物はテスタで確かめる。breadboard フェンスの表の注意書き)。
@@ -132,6 +140,10 @@ Scope では W2 を 0 V にして、Q1 が手を離したあと LINE が Rp と 
 | カーソル | X1 = 51.1 µs、X2 = 73.0 µs (LINE の 10 % と 90 %) |
 | Logic | DIO0 (W1)・DIO1 (W2)・DIO2 (LINE)。標本化 1 MHz、250 µs/div |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/16-open-drain.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Q1 が手を離すと LINE は Rp 10 kΩ と C1 1 nF で戻る (立ち上がり 22 µs、計算)
@@ -143,12 +155,16 @@ cursors: [51.1us, 73us]
 measure: [rise, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/16-open-drain.svg)
+</details>
 
 - 図3 は計算で作った理想の波形。0〜50 µs は W1 が 5 V で Q1 がオンし、LINE は 0 V。50 µs で W1 が 0 V になると、
   LINE は τ = 10 kΩ × 1 nF = 10 µs で 5 V へ向かい、10 % から 90 % まで 22 µs かかる (カーソル X1・X2)
 - 100 µs で Q1 がまたオンすると、LINE は 12 ns ほどで落ちる (LTspice の値。この時間軸では縦の線)
 - Rp を 1 kΩ にすると τ = 1 µs、立ち上がりは 2.2 µs に縮む。代わりに、LINE が L の間に Rp を流れる電流は 0.5 mA から 5 mA に増える
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/16-open-drain.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -164,7 +180,7 @@ cursors: [250us, 1.75ms]
 trigger: W2 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/16-open-drain.svg)
+</details>
 
 - 図4 の 1 kHz では LINE の立ち上がりの 22 µs は見えない (1 目盛 250 µs)。Logic の標本化の 1 µs で H と読まれるのは、LINE が AD3 の DIO の H のしきい値 (3.3 V 系の入力) を越えた時刻
 
@@ -204,6 +220,8 @@ Rp が 1 kΩ のとき、LINE が L の間の電力は 5 V × 5 mA = 25 mW で�
 `sim/16-open-drain.cir` で、2N7000 を他の題と同じ LEVEL 1 の近似 (しきい値 2.1 V、仮定) にし、W1 = 10 kHz、W2 = 0 V で Rp を .step で 10 kΩ と 1 kΩ にした。
 真理値は同じ回路を 4 組並べて入力を直流で入れた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 真理値 (W1, W2) = (0,0) / (0,1) / (1,0) / (1,1) | H / L / L / L | 5.00 V / 1.7 mV / 1.7 mV / 0.9 mV | 合う |
@@ -212,6 +230,8 @@ Rp が 1 kΩ のとき、LINE が L の間の電力は 5 V × 5 mA = 25 mW で�
 | 立ち下がり | 12 ns ほど | 12.4 ns・12.7 ns | 合う |
 | L の間の Rp の電流 (10 kΩ / 1 kΩ) | 0.5 mA / 5 mA | 0.500 mA / 4.98 mA | 合う |
 | L の電圧 (10 kΩ / 1 kΩ) | 2 mV / 17 mV ほど | 1.7 mV / 17.2 mV | 合う (モデルのオン抵抗 3.4 Ω による。実物は品で違う) |
+
+</details>
 
 ## 出典
 

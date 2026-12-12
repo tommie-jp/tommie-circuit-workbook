@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/09-ceramic-dc-bias.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗と X7R のセラミック (W1 のオフセットが直流のバイアス)
@@ -42,7 +46,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/09-ceramic-dc-bias.svg)
+</details>
 
 - C<sub>DUT</sub> は 10 µF・25 V の X7R (リード付きの積層セラミック)
 - Rref (基準抵抗) は 22 Ω (オーム)。1 kHz の X<sub>C</sub> (15.9〜26 Ω) と同じ桁にして、CH1 と CH2 が同じくらい振れるようにした
@@ -50,6 +54,10 @@ wires:
   オフセットはそのまま C<sub>DUT</sub> の両端にかかる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/09-ceramic-dc-bias.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/09-ceramic-dc-bias.svg)
+</details>
 
 - 配線は 6-2 と同じで、10 列が Rref と C<sub>DUT</sub> の中点。セラミックは極性が無いので向きは自由
 - 電解と違い、オフセットを 0 V から上げても逆電圧の心配は無い
@@ -93,6 +101,10 @@ wires:
 位相はどのバイアスでも −90° のままで、変わるのは振幅の比だけ。
 オフセット + 振幅は 4.2 V で、W1 の出せる ±5 V に収まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/09-ceramic-dc-bias.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 バイアス 4 V では CH2 (C) が CH1 (電流) より大きい — 6.1 µF に減った
@@ -103,7 +115,7 @@ ch2: {wave: sine 1kHz 0.153V offset 4V phase -90deg, range: 50mV/div, position: 
 measure: [vpp, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/09-ceramic-dc-bias.svg)
+</details>
 
 図3 は 4 V の 1 点 (計算値)。0 V なら CH1 0.162 V・CH2 0.117 V で、大小が入れ替わる。
 
@@ -128,6 +140,10 @@ measure: [vpp, avg, phase]
 | 3 V | 7.35 µF | 21.6 Ω | 0.143 V | 0.140 V | 0.984 |
 | 4 V | 6.10 µF | 26.1 Ω | 0.129 V | 0.153 V | 1.186 |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/09-ceramic-dc-bias.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 X7R の容量はバイアスとともに下がる (4 V で 6.1 µF、仮定の曲線)
@@ -141,7 +157,7 @@ notes:
   - mark 4
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/09-ceramic-dc-bias.svg)
+</details>
 
 分かること:
 
@@ -157,11 +173,15 @@ notes:
 SPICE の C は電圧で変わらないので、**バイアスごとに容量を振って** (`.step`) 解いた。容量の減り方は本文の仮定で、**実測ではない**。ESR は 6-6 と同じ 0.02 Ω を仮定した。
 位相は V(CH2) の位相から Rref の電流の位相を引いて出した。
 
+<details><summary>結果の表</summary>
+
 | バイアス | 本文の数字 (CH1・CH2・位相) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 0 V (10.0 µF) | 0.162 V・0.117 V・比 0.723・−90° | 0.162 V・0.117 V・比 0.723・−89.93° | 合う |
 | 2 V (8.62 µF) | 0.153 V・0.129 V・比 0.839 | 0.153 V・0.128 V・比 0.839 | 合う |
 | 4 V (6.10 µF) | 0.129 V・0.153 V・比 1.186・−90° | 0.129 V・0.153 V・比 1.186・−89.96° | 合う |
+
+</details>
 
 ## 出典
 

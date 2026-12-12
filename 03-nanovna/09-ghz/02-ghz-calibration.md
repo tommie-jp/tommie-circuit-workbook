@@ -37,6 +37,10 @@ Load のモデル (**仮定**): 50 Ω に 0.3 nH が直列。|S11| ≈ 2π f L /
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/02-ghz-calibration.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ケーブルの先に付属の Open をつなぐ (ここが基準面)
@@ -57,7 +61,7 @@ notes:
   - text 8,2 blue center: 基準面 (標準器をつなぐ所)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/02-ghz-calibration.svg)
+</details>
 
 - 基準面は、SMA の外導体どうしが突き当たる面。標準器の「理想の位置」はここにある
 - CH1 は使わない (反射だけを見る)。S21 の校正の Thru も GHz では同じ問題を持つ
@@ -85,6 +89,10 @@ notes:
 付属の Open の**本当の姿** (仮定のモデル) の見えるはずの画面。校正はこれを 0° だと
 思い込む。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/02-ghz-calibration-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -103,7 +111,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/02-ghz-calibration-1.svg)
+</details>
 
 - 100 MHz では −1.6° で、理想 (0°) との差はほぼ無い。**数百 MHz までなら付属の
   キットを理想とみなしてよい**のはこのため
@@ -112,6 +120,10 @@ markers:
   位相が進んで読める**
 
 付属の Load の見えるはずの画面。設定は図2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/02-ghz-calibration-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -130,7 +142,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/02-ghz-calibration-2.svg)
+</details>
 
 - Load を 50 Ω ちょうどと思い込むので、**この反射の大きさより小さい S11 は読めない**。
   3 GHz で −25 dB の Load で校正したら、アンテナやフィルタの S11 の −30 dB は信じられない
@@ -155,6 +167,8 @@ markers:
 
 `sim/02-ghz-calibration.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (Open: 4 mm・VF 0.7 + 50 fF) | 100 MHz | S11 の位相 | −1.55° | −1.6° | 合う |
@@ -163,6 +177,8 @@ markers:
 | 図3 (Load: 50 Ω + 0.3 nH) | 100 MHz | S11 | −54.5 dB | −54.49 dB | 合う |
 | 同 | 1 GHz | 同 | −34.5 dB | −34.50 dB | 合う |
 | 同 | 3 GHz | 同 | −25.0 dB | −24.97 dB | 合う |
+
+</details>
 
 奥行きの片道の遅れ 4 mm ÷ (0.7 × c) = 19 ps も合う (算術)。
 

@@ -18,6 +18,10 @@ Network の Bode 線図はふつう利得と位相を重ねて表示する。**1
 
 5-1 と同じ RC ローパスだが、値を変えて別の f<sub>c</sub> にする。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/04-phase-and-3db.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパス (R1 2.2 kΩ、C1 47 nF)
@@ -34,11 +38,15 @@ wires:
   - 7,1 -- 9,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/04-phase-and-3db.svg)
+</details>
 
 f<sub>c</sub> = 1 / (2π (π はパイ) × 2.2 kΩ (キロオーム) × 47 nF) ≈ **1.539 kHz**。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/04-phase-and-3db.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -62,7 +70,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/04-phase-and-3db.svg)
+</details>
 
 ## 計器の設定
 
@@ -70,6 +78,10 @@ wires:
 | --- | --- |
 | Wavegen | W1: Amplitude 1 V |
 | Network | Start 100 Hz、Stop 20 kHz、Log、Steps 101、表示: 利得 (dB) と位相 (deg) を重ねる。カーソルを 3 本 (0.1×f<sub>c</sub>、f<sub>c</sub>、10×f<sub>c</sub>) 立てる |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/04-phase-and-3db.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -82,7 +94,7 @@ cursors: [162us, 243us]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/04-phase-and-3db.svg)
+</details>
 
 図3 は −3 dB 点の 1 点をオシロの時間波形で見た画面 (計算値)。CH2 の Vpp は 1.41 V (入力 2.00 V の 0.71 倍 = −3.01 dB)。
 カーソルの間 81 µs (マイクロ秒) は 1 周期 650 µs の 1/8 = 45° の遅れで、利得の −3 dB と位相の −45° が同じ周波数で起きている。
@@ -96,6 +108,10 @@ measure: [vpp]
 | 0.1 × f<sub>c</sub> | 153.9 Hz | −0.04 dB (ほぼ 0) | −5.7° |
 | **1 × f<sub>c</sub> (−3 dB 点)** | **1539.2 Hz** | **−3.01 dB** | **−45.0°** |
 | 10 × f<sub>c</sub> | 15.39 kHz | −20.04 dB | −84.3° |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/04-phase-and-3db.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -115,7 +131,7 @@ notes:
   - mark 15.39k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/04-phase-and-3db.svg)
+</details>
 
 分かること:
 
@@ -133,12 +149,16 @@ notes:
 
 `sim/04-phase-and-3db.cir` で図1 (R1 2.2 kΩ・C1 47 nF、理想の素子) を交流解析した。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 0.1 × f<sub>c</sub> (153.9 Hz) | −0.04 dB、−5.7° | −0.043 dB、−5.71° | 合う |
 | f<sub>c</sub> (1539.2 Hz) | −3.01 dB、−45.0° | −3.010 dB、−45.00° | 合う |
 | 10 × f<sub>c</sub> (15.39 kHz) | −20.04 dB、−84.3° | −20.043 dB、−84.29° | 合う |
 | −3 dB 点 | 1539 Hz | 1539.2 Hz | 合う |
+
+</details>
 
 ## 出典
 

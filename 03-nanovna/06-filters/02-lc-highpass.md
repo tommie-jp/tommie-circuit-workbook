@@ -28,6 +28,10 @@ L1 = L3 = 820 nH、C2 = 150 pF になる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/02-lc-highpass.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 次 LC ハイパス (L-C-L)
@@ -48,12 +52,16 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/02-lc-highpass.svg)
+</details>
 
 - shunt (地へ落とす) の 2 つがコイル、直列の 1 つがコンデンサ。ローパス (6-1) と
   ちょうど逆
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/02-lc-highpass.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -84,7 +92,7 @@ wires:
   - q9 -- q7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/02-lc-highpass.svg)
+</details>
 
 ## 掃引の設定
 
@@ -96,6 +104,10 @@ wires:
 | 点数 | 201 |
 | 校正 | SOLT |
 | 表示 | S21 の Log Mag、S11 の Log Mag |
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/02-lc-highpass.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -118,7 +130,7 @@ notes:
   - text 48M -45dB: 帯は通過帯域 (−3 dB から上)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/02-lc-highpass.svg)
+</details>
 
 - 丸めた値での実際のカットオフ (−3 dB) は**約 10.3 MHz** (設計は 10 MHz。C2 を 159 pF から 150 pF へ小さく丸めたぶん上がる)
 - 1 MHz では −60 dB とよく落ちる。中波帯や短波の低い方を切り、それより上を通す
@@ -144,11 +156,15 @@ notes:
 `sim/02-lc-highpass.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 / S11 | −60.00 dB / 0.00 dB | −60.00 dB / 0.00 dB | 合う |
 | 図3 | 10.3 MHz | S21 / S11 | −3.02 dB / −3.00 dB | −3.02 dB / −3.00 dB | 合う |
 | 図3 | 30 MHz | S21 / S11 | −0.02 dB / −23.47 dB | −0.02 dB / −23.47 dB | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

@@ -26,6 +26,10 @@ I = P / (V cos θ) に増え、線路の損失 I²r は **1 / cos²θ 倍**に�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/03-power-factor-line-loss-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 線路 Rs と、力率を変えられる負荷
@@ -48,7 +52,7 @@ wires:
   - 1,7 -- 6,7 -- 8,7 -- 10,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/03-power-factor-line-loss-1.svg)
+</details>
 
 - W1 は AD の波形発生器。1 kHz。Rs (10 Ω (オーム)) が**線路の抵抗**で、同時に線電流 I を測るシャント。
   CH2 は Rs の両端 (差動入力) で、読みの 1/10 が I (1 mV = 0.1 mA)
@@ -59,6 +63,10 @@ wires:
   同じ式に従う (コイルは巻線抵抗が有効電力を使い、P が変わってしまう)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/03-power-factor-line-loss.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/03-power-factor-line-loss.svg)
+</details>
 
 - 10 列が受電端。Rs・RL・CH1 (1+)・CH2 (2−) と、下の段へ渡る緑の線が集まる
 - CH2 の 2+ と 2− を Rs の両端 (5 列と 10 列) に挿す。**2− を GND につながない** (受電端が GND に落ちる)
@@ -109,6 +117,10 @@ W1 の差は 0.4 % しかない。線路の電圧降下 (I r) は受電端の電
 
 **電流の上限**: 線電流は最大で 6.9 mA。この本の目安 10 mA (0-1) に収まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/03-power-factor-line-loss-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S1 を開く (力率 1) — 線電流 (CH2) 5.0 mA、P は Math の Avg で 1.25 mW
@@ -120,7 +132,11 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 1mW/div, position: -2div}
 measure: [vmax, rms, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/03-power-factor-line-loss-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/03-power-factor-line-loss-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -133,7 +149,7 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 1mW/div, position: -2div}
 measure: [vmax, rms, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/03-power-factor-line-loss-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -143,6 +159,10 @@ AD の CH2 は Rs の両端を差動で挟む (2− が 10 列)。汎用オシ�
 受電端 (0.5 V) との差を 8 bit で引くと分解能に埋もれる。そこで 3-7 と同じく **Rs を戻りの線
 (GND 側) へ移す** (図5)。線路の抵抗は行きと帰りのどちらにあっても直列なので、電流と損失は変わらない。
 試験の図とは位置が変わる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/03-power-factor-line-loss-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -165,7 +185,7 @@ wires:
   - 1,9 -- 3,9 -- 10,9 -- 12,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/03-power-factor-line-loss-2.svg)
+</details>
 
 - W1 は FG の OUT (Sine、1 kHz、High-Z)。CH1 の先端は FG の出力 (受電端の上)、CH2 の先端は Rs の上、
   グランドクリップは 2 本とも GND
@@ -210,6 +230,8 @@ wires:
 `sim/03-power-factor-line-loss.cir` で、Rs = 10 Ω、RL = 100 Ω、C1 = 1.5 µF の AC 解析を 1 V 電源で行い、
 受電端が 0.5 V になる倍率 (S1 開 0.55、閉 0.552) に直して読んだ (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (S1 開 / 閉) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 線電流の最大値 | 5.00 mA / 6.87 mA | 5.00 mA / 6.86 mA | 合う |
@@ -217,6 +239,8 @@ wires:
 | 送電端の振幅 | 0.550 V / 0.552 V | 0.550 V / 0.552 V | 合う |
 | 力率 | 1.00 / 0.73 | 1.00 / 0.73 (θ = 43.3°) | 合う |
 | 線路の損失 | 0.125 mW / 0.236 mW | (算術) 0.125 mW / 0.235 mW | 合う |
+
+</details>
 
 ## 出典
 

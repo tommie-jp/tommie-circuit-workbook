@@ -24,6 +24,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 部品を GND へ落とす 1 端子の治具。SMA から部品までの線 (T1) が、ポート延長で
 除く電気長になる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/07-port-extension-fixture.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 端子の治具 (SMA から部品までの線が電気長)
@@ -41,7 +45,7 @@ notes:
   - text 4,1 center: "治具の線 3 cm"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/07-port-extension-fixture.svg)
+</details>
 
 - R1 が測る部品 (DUT)。ここでは値の分かっている 100 Ω (オーム) で手順を確かめる
 - T1 は部品ではなく、**SMA の中の長さと、中心導体から R1 までの線**をまとめて
@@ -49,6 +53,10 @@ notes:
   見積もり、合わせて 3 cm とする
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/07-port-extension-fixture.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -69,7 +77,7 @@ wires:
   - GND -- i7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/07-port-extension-fixture.svg)
+</details>
 
 - i1〜i9 の線 (8 穴ぶん、約 2 cm) がユニバーサル基板の上の電気長。R1 のピンを抜いた状態が
   「治具の開放」、R1 の代わりに太い線で i9 と l9 を結んだ状態が「治具の短絡」になる
@@ -86,6 +94,10 @@ wires:
 | モデルの仮定 | 治具の線を 50 Ω・3 cm・VF 0.7 の線路と見なす (往復の遅延 0.286 ns) |
 
 **1. 部品を外した治具 (開放)** — ポート延長を入れる前に見えるはずの画面。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/07-port-extension-fixture-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -105,9 +117,13 @@ notes:
   - text 20M 0.4ns: 往復 0.286 ns を E-DELAY に
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/07-port-extension-fixture-1.svg)
+</details>
 
 **2. 100 Ω を挿した治具** — ポート延長を入れないまま読むと、治具の線のぶん値がずれる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/07-port-extension-fixture-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -128,9 +144,13 @@ notes:
   - text 20M 0.4ns: 開放と同じ 0.286 ns
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/07-port-extension-fixture-2.svg)
+</details>
 
 **3. ポート延長を入れた後** — 治具の線が無いのと同じ、100 Ω の 1 点に戻る。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/07-port-extension-fixture-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -150,7 +170,7 @@ notes:
   - text 20M 0.1ns: 治具の遅延が消えて 0
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/07-port-extension-fixture-3.svg)
+</details>
 
 ## ポート延長を入れる手順
 
@@ -190,6 +210,8 @@ notes:
 
 `sim/07-port-extension-fixture.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (開放) | 100 MHz | 位相 / Z | −10.3° / 0.0 Ω − j555.2 Ω | −10.3° / −j555.2 Ω | 合う |
@@ -197,6 +219,8 @@ notes:
 | 図4 (100 Ω を治具ごと) | 100 MHz | Z | 97.6 Ω − j13.1 Ω | 97.64 Ω − j13.09 Ω | 合う |
 | 図4 | 300 MHz | Z | 82.5 Ω − j31.7 Ω | 82.47 Ω − j31.74 Ω | 合う |
 | 図5 (ポート延長の後) | 100 MHz・300 MHz | Z | 100.0 Ω + j0.0 Ω | 100.00 Ω + j0.00 Ω | 合う |
+
+</details>
 
 往復の遅延 2 × 3 cm ÷ (0.7 × c) = 0.286 ns も合う (算術)。
 

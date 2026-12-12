@@ -20,6 +20,10 @@ Network の CH2 を HP・BP・LP の 3 か所へ順に挿し替えて 3 回掃�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/16-state-variable-filter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 状態変数フィルタ (加算 1 個と積分 2 個。HP・BP・LP を同時に出す)
@@ -70,7 +74,7 @@ wires:
   - 23,5 -- 25,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/16-state-variable-filter.svg)
+</details>
 
 - U1 は加算。HP = −(V<sub>in</sub> + LP) + 3 × (R<sub>4</sub>/(R<sub>3</sub> + R<sub>4</sub>)) × BP (R<sub>1</sub> = R<sub>2</sub> = R<sub>5</sub> = 10 kΩ (キロオーム) のとき)
 - U2・U3 は反転の積分 (R = 10 kΩ、C = 10 nF)。BP = −HP/(sRC)、LP = −BP/(sRC)。**f<sub>0</sub> = 1/(2πRC (π はパイ)) = 1.59 kHz**
@@ -79,6 +83,10 @@ wires:
 - BP の分圧は U1 の + 入力へ入る。− 入力へ入れると符号が逆になり、制動が負になって発振する
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/16-state-variable-filter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -126,7 +134,7 @@ wires:
   - AD.V- -- c20 purple
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/16-state-variable-filter.svg)
+</details>
 
 - LM358 を 2 個、どちらも**向きを反転 (`r180`) して**挿す。こうすると下のブロックの 1 回路が「+ 入力・− 入力・出力・V+」の順に
   左から並び、信号が左から右へ流れる。UA の下 (8〜11 列) が U1 (加算)、UB の下 (20〜23 列) が U2 (1 段目の積分)、
@@ -151,6 +159,10 @@ wires:
 f<sub>0</sub> での時間波形が図3 (計算値、Q = 5.33)。BP は入力と同じ位相で 5.33 倍になる。同じ周波数で LP は 90° 進み、HP は 90° 遅れる
 (どちらも 5.33 倍)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/16-state-variable-filter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 f0 1.59 kHz・Q 5.33 — BP (CH2) は入力と同相で 5.33 倍
@@ -161,7 +173,7 @@ ch2: {wave: sine 1.5915kHz 0.533V, range: 200mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/16-state-variable-filter.svg)
+</details>
 
 CH1 は 50 mV/div、CH2 は 200 mV/div。
 
@@ -192,6 +204,10 @@ CH1 は 50 mV/div、CH2 は 200 mV/div。
 
 BP の −3 dB 幅は f<sub>0</sub>/Q = 298 Hz (Q = 5.33) と 1.59 kHz (Q = 1.00)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/16-state-variable-filter.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 Q 5.33 の HP・BP・LP は f0 で同じ高さ (14.5 dB)。Q 1 の BP は山が低く広い
@@ -206,7 +222,7 @@ notes:
   - mark 1.5915k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/16-state-variable-filter.svg)
+</details>
 
 分かること:
 
@@ -225,6 +241,8 @@ notes:
 `sim/16-state-variable-filter.cir` で図1 を AC 解析し、R<sub>3</sub> を 15 kΩ と 2 kΩ に振った。
 オペアンプは 1 次のモデル (DC 利得 100 dB、GBW 1 MHz。LM358 の代表値からの仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | LP の低い周波数の利得 (100 Hz) | 1 倍 | 1.004 倍 (Q 5.33)・1.002 倍 (Q 1.00) | 合う |
@@ -232,6 +250,8 @@ notes:
 | f<sub>0</sub> での BP・LP・HP (Q 5.33) | 各 5.33 倍 | 5.564・5.555・5.572 倍 | 合う (GBW で Q が 4 % 持ち上がる) |
 | BP の山 (Q 5.33) | 5.33 倍 | 5.566 倍 | 合う (同上) |
 | f<sub>0</sub> での BP (Q 1.00) | 1.00 倍 | 1.008 倍 | 合う |
+
+</details>
 
 ## 出典
 

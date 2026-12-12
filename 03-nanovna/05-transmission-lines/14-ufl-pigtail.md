@@ -31,6 +31,10 @@ S11 の落ち込みは片道の損失の **2 倍**になる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/14-ufl-pigtail.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 に 10 cm の U.FL ピグテール (U.FL の側は開放)
@@ -48,7 +52,7 @@ notes:
   - text 7.2,2 left: U.FL プラグ (開放)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/14-ufl-pigtail.svg)
+</details>
 
 - J1 はピグテールの SMA の側 (SMA ジャックのことが多い。CH0 が SMA ジャックなら J-P の変換を 1 つ挟み、
   その先で校正する)
@@ -71,6 +75,10 @@ notes:
 `line` の理想のモデルは損失を持たないので、見えるはずの画面 (理想) は **0 dB の上端に乗ったまま**。
 丸は上の式で計算した往復の損失 (片道の 2 倍) で、実測はこのあたり (実物は 1.5〜2 倍下) に沈む。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/14-ufl-pigtail.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -91,7 +99,7 @@ notes:
   - mark 2.4G -0.47dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/14-ufl-pigtail.svg)
+</details>
 
 ## 見るべき値
 
@@ -129,12 +137,16 @@ notes:
    R = 2 Z₀ (α<sub>c</sub> + α<sub>d</sub>) で決めた (LTRA は G を持てないので、誘電体の損失も R に寄せた)。
    R は周波数で変わるので、周波数ごとに 1 本ずつ置いた
 
+<details><summary>結果の表</summary>
+
 | 図・モデル | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (損失なし) | 2.4 GHz | S11 | 0.00 dB | 0.00 dB | 合う |
 | LTRA (10 cm) | 900 MHz | S11 | −0.29 dB (−2A) | −0.32 dB | 波打ちのぶんずれる (本文で説明) |
 | LTRA (10 cm) | 1.5 GHz | S11 | −0.37 dB | −0.36 dB | 合う |
 | LTRA (10 cm) | 2.4 GHz | S11 | −0.47 dB | −0.44 dB | 波打ちのぶんずれる (本文で説明) |
+
+</details>
 
 .meas は \|S11\| を線形で出すので (0.963・0.960・0.950)、20 log₁₀ で dB に直した。同じ線路を Python で
 ABCD 行列を使って解いても −0.32 / −0.36 / −0.44 dB で、LTspice と合う。−2A の式は入口の反射を

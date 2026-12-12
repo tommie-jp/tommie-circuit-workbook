@@ -24,6 +24,10 @@ k × (V<sub>OUT</sub> + I × R<sub>SC</sub>) − V<sub>OUT</sub> = V<sub>BE</sub
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/17-foldback-current-limit.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 フォールドバックの電流制限つきの 5 V 電源 (入力 12 V)
@@ -68,7 +72,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/17-foldback-current-limit.svg)
+</details>
 
 - 入力は 12 V (電源装置)。LM358 の出力は電源より約 1.5 V 低い所までしか上がらず、Q1 のベースは出力 + R<sub>SC</sub> の電圧 + 0.7 V (最大 9.6 V ほど) まで要るので、5 V や 9 V では足りない
 - DZ (5.1 V) と RZ (680 Ω (オーム)、約 10 mA) が基準。U1B (LM358 の 2 番目の回路) は − に出力をつないだフォロアで、出力を基準と同じ電圧に保つ。
@@ -78,6 +82,10 @@ style:
 - RL (1 kΩ の半固定抵抗をレオスタット接続) が負荷。CH1 が出力、CH2 が R<sub>SC</sub> の両端 (120 Ω で 1 mA = 0.12 V)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/17-foldback-current-limit.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -136,7 +144,7 @@ wires:
   - AD1.2+ -- j12 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/17-foldback-current-limit.svg)
+</details>
 
 - LM358 は 5〜8 列。使うのは上の e 行の 2 番目の回路 (5 番 IN2+ = 8 列、6 番 IN2− = 7 列、7 番 OUT2 = 6 列、8 番 V+ = 5 列)。
   使わない 1 番目の回路は、下の f 行で OUT1 と IN1− (5・6 列)、IN1+ と V− (7・8 列) を白の短い線でつなぎ、V− (8 列) を GND へ
@@ -156,6 +164,10 @@ wires:
 AD3 は Scope だけを使う。CH1・CH2 とも 1 V/div、0 V を下から 1 目盛 (−4 div)、時間軸 1 s/div、トリガは単発で CH2 の立ち上がり 0.592 V。
 RL を 1 kΩ にしてから待たせ、8 秒ほどかけて 0 Ω まで一定の速さで回す。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/17-foldback-current-limit.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 負荷を 8 秒で 1 kΩ から 0 Ω へ回す — 電流は 31 mA で折れ返り、短絡で 11 mA
@@ -169,7 +181,7 @@ notes:
   - text ch2 6.73s 3.73V: 31 mA で折れ返る
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/17-foldback-current-limit.svg)
+</details>
 
 図3 は理想 (計算) の画面で、下の LTspice の結果を式で近似して描いた。読み方は次のとおり。
 
@@ -214,6 +226,8 @@ notes:
 `sim/17-foldback-limit.cir` で、図1 の負荷を 8 秒で 1 kΩ から 0 Ω へ動かした (負荷は抵抗の値が時間で変わる挙動の電流源)。Q1・Q2 は 5-2 と同じ 2SC1815 の仮定のモデル、
 DZ も 5-2 と同じ仮定のモデル、LM358 は 04-opamps の題と同じ汎用のモデル (出力 High は電源 − 1.5 V の仮定)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力 (軽い負荷) | 4.93 V | 4.929 V | 合う |
@@ -224,6 +238,8 @@ DZ も 5-2 と同じ仮定のモデル、LM358 は 04-opamps の題と同じ汎�
 | Q1 の損失の最大 | 約 0.15 W | 147 mW | 合う |
 | R<sub>SC</sub> の損失の最大 | 0.12 W | 116 mW | 合う |
 | RL 100 Ω のときの出力・電流 | 約 1.9 V | 1.88 V・18.7 mA | 合う |
+
+</details>
 
 ## 出典
 

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 6f79c854fc424834857ed42c5eb6ac37a3dadb61
+ja: 2be302bf3a7777d9b90385207f497e9918a8f257
 ---
 
 # 9-2 Germanium Radio
@@ -22,6 +22,10 @@ There is no amplifying transistor (a "1-transistor radio" has one transistor), s
 **a long antenna and a real earth ground** are essential.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/02-crystal-radio.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -44,7 +48,7 @@ wires:
   - 10,1 -- 16,1
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/circuit/02-crystal-radio.svg)
+</details>
 
 - L1 and VC1 form a parallel tuned circuit. VC1 is a polyvaricon (a variable capacitor with a thin polyethylene film between the plates;
   turning the shaft changes the capacitance). A tuned circuit with L and C in parallel is also called a **tank** (tank circuit).
@@ -81,6 +85,10 @@ This covers most of the medium-wave broadcast band (531–1602 kHz). The lower e
 adds to the capacitance, so the actual range shifts a little lower.
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/02-crystal-radio.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -134,7 +142,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/breadboard/02-crystal-radio.svg)
+</details>
 
 - **The antenna wire is 5–10 m** of insulated wire, strung outdoors or by a window. The longer it is, the more stations you can receive. How it compares with a ferrite bar and an air-core loop is in 2-12 of 05-etc ([2-12](../../../05-etc/02-radio-clock/12-antenna-compare.md), Japanese only).
 - Connect the top −t rail (blue) to a **real earth ground**. Run a wire to a water pipe or a ground rod
@@ -166,6 +174,10 @@ The signal has a 1 MHz carrier, which is within the range of Scope (10 MHz or le
 | Scope CH2 (2+ = tuned circuit) | Coupling DC, 1 V/div, Offset +2.5 V |
 | Scope time base and trigger | 200 µs/div, rising edge of CH1 |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/02-crystal-radio.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 AM test, CH2 swells and shrinks, CH1 is 1kHz
@@ -177,7 +189,7 @@ measure: [vpp, avg, freq]
 cursors: [250us, 750us]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/02-crystal-radio.svg)
+</details>
 
 - Fig. 3 is a screen based on an LTspice calculation (a rough guide, with the 1N60 assumed to have IS = 0.2 µA and RS = 25 Ω). It is not a measurement.
 - CH1 averages about 1.0 V, and the 1 kHz swing is about 0.39 Vpp (0.80–1.19 V). This is less than half the swing of the envelope (the outline of the CH2 band, about 0.47–1.40 V), about 0.93 V.
@@ -197,6 +209,10 @@ The position of the dip is the tuning frequency, and it moves when you turn VC1.
 
 The screen you should see (an ideal model: VC1 = 100 pF, with the loss of L1 taken as 158 kΩ in parallel (Q = 100). A rough guide, not a measurement).
 
+![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/vna/02-crystal-radio.svg)
+
+<details><summary>Figure source (vna fence)</summary>
+
 ```vna
 # NanoVNA screen (tommie-fence vna fence)
 device: litevna64
@@ -210,7 +226,7 @@ markers:
   - 1.007M
 ```
 
-![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/vna/02-crystal-radio.svg)
+</details>
 
 - The position of the dip is f<sub>0</sub> = 1 / (2π√(250 µH × 100 pF)) ≈ 1.007 MHz. The figure reads about −64 dB at 1.007 MHz.
 - The narrower the dip, the smaller the loss of L1 (the higher the Q). A real circuit does not get as deep as −64 dB; the Q of the coil and leakage in the fixture make it shallower.

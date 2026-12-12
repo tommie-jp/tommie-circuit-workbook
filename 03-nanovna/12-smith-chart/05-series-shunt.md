@@ -50,6 +50,10 @@ device: LV64
 
 24 Ω (z = 0.48) の負荷に、**直列**のコイル (3.9 µH (マイクロヘンリー)) とコンデンサ (10 nF) を足す。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/05-series-shunt-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 の回路 (24 Ω に直列のコイル L1 3.9 µH)
@@ -69,7 +73,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/05-series-shunt-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/05-series-shunt-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -88,7 +96,11 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/05-series-shunt-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/05-series-shunt-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -109,7 +121,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/05-series-shunt-2.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/05-series-shunt-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -128,11 +144,15 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/05-series-shunt-2.svg)
+</details>
 
 ## 並列の部品
 
 同じ 24 Ω の負荷の**入口に並列**にコンデンサとコイルを足す (ケーブルの側から見て、負荷と並列)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/05-series-shunt-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -155,7 +175,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/05-series-shunt-3.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/05-series-shunt-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -174,7 +198,11 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/05-series-shunt-3.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/05-series-shunt-4.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -197,7 +225,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/05-series-shunt-4.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/05-series-shunt-4.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -216,12 +248,16 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/05-series-shunt-4.svg)
+</details>
 
 - 図 3 の 1 MHz の点 (19.2 − j9.6 Ω) は、中心の左下に来る。**並列の C で、Z の実部は 24 Ω から下がり、虚部は容量性になる** (Z = 1 / (1/24 + jωC))
 - 並列のコイルは逆に、上に動き、実部が下がる。**どちらも g = 2.08 の円**の上。直列の動き (図 1・図 2) は r = 0.48 の円
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/05-series-shunt.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -248,7 +284,7 @@ wires:
   - d24 -- d28 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/05-series-shunt.svg)
+</details>
 
 - 列ごとに回路が 1 つ: **図 1 (直列の 3.9 µH) は 3 列目、図 2 (直列の 10 nF) は 9 列目、図 3 (並列の 3.3 nF) は 17 列目、図 4 (並列の 3.9 µH) は 24 列目**が入口。選ぶのはオレンジの線 1 本で、測る回路の入口の列の e の行へ挿し替える
 - **直列** (図 1・図 2) は、入口の列からコイルかコンデンサが横に渡り、渡った先の列の 24 Ω が上の − レール (GND) へ下りる
@@ -275,6 +311,8 @@ wires:
 `sim/05-series-shunt.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図1 | 500 kHz | Z | 24.0 Ω + j12.3 Ω | 24.0 Ω + j12.3 Ω | 合う |
@@ -293,6 +331,8 @@ wires:
 | 図4 | 1 MHz | Z | 12.2 Ω + j12.0 Ω | 12.2 Ω + j12.0 Ω | 合う |
 | 図4 | 2 MHz | Z | 19.4 Ω + j9.5 Ω | 19.4 Ω + j9.5 Ω | 合う |
 | 図4 | 3 MHz | Z | 21.7 Ω + j7.1 Ω | 21.7 Ω + j7.1 Ω | 合う |
+
+</details>
 
 16 点すべて図の読み値と合う。
 

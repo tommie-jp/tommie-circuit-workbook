@@ -6,7 +6,7 @@ title: Darlington Pair, Lit by a Finger Touch
 tier: 50
 source: 自作
 board: BB
-ja: fa9eeef78954cfe9174b7f74303d1b5b28bb9744
+ja: 7b6b740e6f8e97ead74745db7dc3a1a2393035da
 ---
 
 # 2-4 Darlington Pair, Lit by a Finger Touch
@@ -19,6 +19,10 @@ In this exercise you build a switch that lights an LED when a finger touches two
 and collector voltages at the moment of touch on the oscilloscope.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/04-darlington-touch.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/04-darlington-touch.svg)
+</details>
 
 `TP1` and `TP2` in Fig. 1 are the two metal plates touched by the finger (aluminum foil or screw heads). When a finger
 touches both plates, current flows from +5 V through the finger to the base.
@@ -72,6 +76,10 @@ When nothing touches them, `RB` (1 MΩ) pulls the base of Q1 toward GND and keep
   "a light touch is enough to turn it on"
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/04-darlington-touch.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -116,7 +124,7 @@ wires:
   - TP1.A -- +t3 red
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/04-darlington-touch.svg)
+</details>
 
 As in Fig. 2, all the parts go in the upper block. The 5 V goes from the supply output V+ of the Analog Discovery 3 (red, `+t29` at the right end) to
 the top + rail (set V+ to 5 V in Supplies in WaveForms).
@@ -137,6 +145,10 @@ The only current drawn is the LED's about 4.7 mA, so V+ is enough. Only the top 
 Set CH1 to 1 V/div, CH2 to 500 mV/div and the time base to 20 ms/div. Trigger on the rising edge of CH2
 (0.7 V) in Single, which freezes the screen once, and then touch both plates with a finger (Fig. 3).
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/04-darlington-touch.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Touch, base (CH2) rises, collector (CH1) drops
@@ -148,7 +160,7 @@ cursors: [-50ms, 50ms]
 measure: [vmax, vmin]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/04-darlington-touch.svg)
+</details>
 
 - Before the touch (X1): CH2 is 0 V because of `RB`, and CH1 is about 3.5 V. Only the tiny current that flows into the
   oscilloscope input (1 MΩ) passes through the LED, so it does not light (this value is a rough guide that varies with the LED and the oscilloscope)
@@ -185,6 +197,8 @@ measure: [vmax, vmin]
 Q1 and Q2 are substitute models for the 2SC1815 (the same IS, BF, VAF and IKF as `09-rf/sim/agc.cir`; an assumption made from rough guides, not a measurement),
 the LED is an assumed model whose V<sub>F</sub> is about 1.5 V (1 µA) and about 2.0 V (8.5 mA), and CH1 is placed as a 1 MΩ load.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Current through Rf with a 500 kΩ finger | about 7.2 µA | 7.5 µA | Match |
@@ -193,6 +207,8 @@ the LED is an assumed model whose V<sub>F</sub> is about 1.5 V (1 µA) and about
 | CH2 (base of Q1) with a 500 kΩ finger | about 1.4 V | 1.23 V | Close (the model's V<sub>BE</sub> is 0.68 V at 5 mA, a little over 1.2 V for two stages) |
 | CH1 and CH2 with no touch (1 MΩ on CH1) | about 3.5 V and 0 V | 3.43 V and 0.005 V | Match |
 | LED current with a 100 kΩ and a 2 MΩ finger | On (fully saturated) | 5.0 mA and 4.8 mA | Match |
+
+</details>
 
 The CH2 probe (1 MΩ) is in parallel with R<sub>B</sub>, so with a 2 MΩ finger the current is taken by R<sub>B</sub> ∥ 1 MΩ and the LED dims to about 0.08 mA
 (4.8 mA without the probe). When the finger is dry, disconnect CH2 to watch.

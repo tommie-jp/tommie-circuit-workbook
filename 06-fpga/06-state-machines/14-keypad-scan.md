@@ -118,6 +118,10 @@ Verilator の lint は警告なしで通る (`verilator --lint-only -Wall keypad
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/14-keypad-scan.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP16-GP26 で走査し、GP2-GP9 に写しを、GP10-GP13 に番号を出す
@@ -224,7 +228,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/14-keypad-scan.svg)
+</details>
 
 - 線で結ぶ代わりに、同じ名前の端子どうしがつながっている
 - キーパッド (KP) は基板の外の部品として描いた。8 本の線が出たフィルムのキーパッドを、ジャンパ線でブレッドボードにつなぐ
@@ -248,6 +252,10 @@ style:
 キーパッドの部品は tommie-fence に無いので、基板の外の機器 (`type: device`) で描いた。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/14-keypad-scan.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -290,7 +298,7 @@ wires:
   - AD.DIO11 -- j21 purple
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/14-keypad-scan.svg)
+</details>
 
 - Pico 2 は USB を左に向けて `@ h5` に挿す (6-2 と同じ)。上の列 (c 行) の 21・22・24・25 番 (GP16〜GP19) は 24・23・21・20 列、26・27・29・31 番 (GP20・GP21・GP22・GP26) は 19・18・16・14 列
 - キーパッドの 8 本 (行は青、列は黄) は上の列の a 行に挿す
@@ -435,6 +443,10 @@ PASS
 
 `sim/14-keypad-scan-wave-tb.v` で、キー 5 (R1・C1) を 10〜50 ms に跳ねなしで押した。0 ms はリセットを解いた所。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/14-keypad-scan.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 R1 を L にしたときだけ C1 が L (写し)。5 回続いた 32 ms に番号 5
@@ -460,7 +472,7 @@ cursors: [13.5ms, 32.5ms]
 trigger: C1 falling at 13ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/14-keypad-scan.svg)
+</details>
 
 - R0〜R3 は 1 ms ずつ順に L になる。4 ms で一回り
 - キーを押した後、R1 が L の間 (13・17・21・… ms) だけ C1 が L になる。X1 (13.5 ms) が最初

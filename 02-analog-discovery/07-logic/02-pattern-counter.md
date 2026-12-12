@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/02-pattern-counter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pattern でクロックを作り 4017 を動かす
@@ -50,7 +54,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/02-pattern-counter.svg)
+</details>
 
 - 16=VDD、8=GND、**13=CE・15=MR は GND に固定**して常時カウントさせる
 - 14=CLK に Pattern の DIO0、3=Q0・2=Q1・4=Q2 を Logic の DIO1〜DIO3 で観測
@@ -60,6 +64,10 @@ style:
   そろえれば CD4017 の VIH は下がり (目安 70% VDD ≈ 2.3 V)、確実に H と読める
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/02-pattern-counter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - -t23 -- -b23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/02-pattern-counter.svg)
+</details>
 
 16=VDD (e12) の列を +t で電源へ。13=CE・15=MR (上ブロック) を -t で GND に固定、
 8=GND (下ブロック) は -b へ。AD はブレッドボードの下に置き、V+・GND を下のレールへ入れて、
@@ -111,6 +119,10 @@ DIO1〜DIO3 は入力 (Logic)** に設定を分ける。
 
 AD の Scope にクロック (CH1) と Q0 (CH2) を入れると、Logic で見る波形を電圧で確かめられる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/02-pattern-counter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Q0 (CH2) はクロック (CH1) 10 周期に 1 回、1 周期ぶんだけ H
@@ -122,7 +134,7 @@ cursors: [0, 100ms]
 measure: [period, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/02-pattern-counter.svg)
+</details>
 
 2 本を同じ 1 V/div で上下に分けて並べた (重ねると H と L が見分けにくいため)。
 

@@ -41,6 +41,10 @@ Verilator 5 の `--binary --timing` で、Verilog のテストベンチをその
 
 図 1 は、テスト対象の `counter4` (3-1 と同じ) と、テストベンチの見張りの位置だ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/05-display.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -64,7 +68,7 @@ LOG --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/05-display.svg)
+</details>
 
 ## Verilog
 
@@ -183,6 +187,10 @@ write は改行しない: q=3
 カーソル X1 (13 ns) は 15 ns の立ち上がりの手前で、`$display` が読んだ値 (`q` = 0) と同じ。
 X2 (17 ns) は立ち上がりのあとで、`$strobe` が読んだ値 (`q` = 1) と同じ。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/05-display.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 15 ns の立ち上がり。$display は q=0、$strobe は q=1 を読む
@@ -200,7 +208,7 @@ buses:
 cursors: [13ns, 17ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/05-display.svg)
+</details>
 
 ## 見るべき値
 

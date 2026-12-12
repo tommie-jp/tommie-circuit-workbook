@@ -31,6 +31,10 @@ NanoVNA は同じ測定値 (S パラメータ) を**何通りもの見せ方**�
 DUT は R 35 Ω (オーム)・L 220 nH・C 6.2 pF の直列共振回路 (先を短絡してアンテナの
 給電点に見立てる)。共振はおよそ 136 MHz。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/01-trace-formats-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -50,9 +54,13 @@ notes:
   - text 140M -30dB: 共振 136 MHz の谷 (−15.06 dB)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/01-trace-formats-1.svg)
+</details>
 
 同じ DUT を、残りの 2 つの形式 (Smith・SWR) で見る。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/01-trace-formats-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -73,7 +81,7 @@ notes:
   - text 124M 6: 共振でも 1.43 (R が 35 Ω)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/01-trace-formats-2.svg)
+</details>
 
 - **Log Mag** — 反射の大きさを dB で見る。共振点で谷になる (S11 が小さい
   ほど反射が少ない)
@@ -102,12 +110,16 @@ R が小さいので、SWR は 1 まで下がらない。同じ 1 つの測定�
 
 `sim/01-trace-formats.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図1・図2 | 136 MHz | S11 Log Mag | −15.06 dB | −15.06 dB | 合う |
 | 同 | 136 MHz | S11 位相 | −176.60° | −176.6° | 合う |
 | 同 | 136 MHz | R + jX | 35.0 Ω − j0.8 Ω | 35.01 Ω − j0.76 Ω | 合う |
 | 同 | 136 MHz | SWR | 1.43 | 1.43 | 合う |
+
+</details>
 
 共振 1 / (2π√(220 nH × 6.2 pF)) (π はパイ) = 136.3 MHz も合う。
 

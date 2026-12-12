@@ -37,6 +37,10 @@ f<sub>c</sub> = 8.6 MHz なら C1 = C5 = 424 pF、L = 1.27 µH (マイクロヘ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/17-qrp-harmonic-lpf.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 7 MHz の高調波フィルタ (5 次チェビシェフ、パイ型)
@@ -61,11 +65,15 @@ wires:
   - J2.2 -- 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/17-qrp-harmonic-lpf.svg)
+</details>
 
 ## 実体配線図
 
 7 MHz は perfboard の範囲 (300 MHz くらいまで) に十分収まる。5×7 cm を横に使い、10 行が信号の通り道、7 行が GND の筋。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/17-qrp-harmonic-lpf.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - w9 -- w7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/17-qrp-harmonic-lpf.svg)
+</details>
 
 ## 部品
 
@@ -136,6 +144,10 @@ wires:
 
 コイルの Q 150 (直列 0.43 Ω) を入れたモデルの**見えるはずの画面**。塗った帯は 7.0〜7.2 MHz (7 MHz 帯)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/17-qrp-harmonic-lpf.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -159,7 +171,7 @@ notes:
   - band 7M 7.2M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/17-qrp-harmonic-lpf.svg)
+</details>
 
 ## 見るべき値
 
@@ -189,12 +201,16 @@ notes:
 `sim/17-qrp-harmonic-lpf.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定し、Q の分は 0.43 Ω で入れた)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 7.1 MHz | S21 / S11 | −0.16 dB / −31.56 dB | −0.16 dB / −31.56 dB | 合う |
 | 8.6 MHz | S21 / S11 | −3.01 dB / −3.38 dB | −3.01 dB / −3.38 dB | 合う |
 | 14.2 MHz | S21 | −31.09 dB | −31.09 dB | 合う |
 | 21.3 MHz | S21 | −50.72 dB | −50.72 dB | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。L = 4.0 nH × 19² = 1.444 µH、0.43 Ω = 2π × 7.1 MHz × 1.444 µH / 150 は算術。
 

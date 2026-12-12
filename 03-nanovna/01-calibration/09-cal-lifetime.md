@@ -43,6 +43,10 @@ NanoVNA の中の回路もケーブルも、**温度が変わるとわずかに�
 
 判定では、校正に使った Load をもう一度 CH0 につなぐ (Thru は 1-3 と同じつなぎ方)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/09-cal-lifetime.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 校正に使った Load を測り直す
@@ -61,7 +65,7 @@ notes:
   - text 5.5,3.5 blue: Load
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/09-cal-lifetime.svg)
+</details>
 
 ## 掃引の設定
 
@@ -81,6 +85,10 @@ notes:
 50 Ω (オーム) から少し外れた抵抗 (53 Ω) のモデルで示したもの (ずれの見え方の例で、実際の
 ずれは周波数によって大きさが変わる)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/09-cal-lifetime.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -98,7 +106,7 @@ notes:
   - text 120M -20dB: −30 dB を超えたら校正し直す
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/09-cal-lifetime.svg)
+</details>
 
 - 読み値は −30.71 dB、Smith では 53.0 Ω + j0.0 Ω。SWR にすると 1.06
 - 校正の直後の読み (−40 dB より下) と並べて記録しておくと、どれだけ動いたかが分かる
@@ -139,10 +147,14 @@ notes:
 
 `sim/09-cal-lifetime.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (53 Ω) | 100 MHz | S11 | −30.71 dB | −30.71 dB | 合う |
 | 同 | 100 MHz | SWR / Smith | 1.06 / 53.0 Ω + j0.0 Ω | 1.06 / 53.00 Ω + j0.00 Ω | 合う |
+
+</details>
 
 温度と時間で動く量そのもの (判定の表の ±0.1 dB・±1°) は計器の仕様で、SPICE の対象外。
 

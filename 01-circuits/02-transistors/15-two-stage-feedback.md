@@ -24,6 +24,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/15-two-stage-feedback.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 段増幅と負帰還 (出力から RF で Q1 のエミッタへ戻す)
@@ -87,7 +91,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/15-two-stage-feedback.svg)
+</details>
 
 図1 の電源は AD3 の V+ (5 V)。CH1 で入力 (W1)、CH2 で出力 (Q2 のコレクタ) を見る。
 
@@ -101,6 +105,10 @@ style:
 - **帰還あり**: ループ利得 Aβ ≈ 1000 × 0.043 ≈ 44。全体の利得は 23 / (1 + 1/44) ≈ **22.5 倍** (計算値)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/15-two-stage-feedback.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -152,7 +160,7 @@ wires:
   - AD.2- -- -t45 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/15-two-stage-feedback.svg)
+</details>
 
 図2 は full のブレッドボード。上のブロックに 2 つの増幅段を並べ、帰還の `CF`・`RF` と 2 段目のエミッタの `RE2`・`CE2` を下のブロックに置いた。
 5 V は AD3 の V+ (赤) から上の + レールへ。**下の − レールは列 62 の黒い線で上の − レールとつなぐ**。
@@ -171,6 +179,10 @@ wires:
 計器は AD3 のオシロ (入力と出力の大きさと向きを波形で比べるため)。W1 を 1 kHz・44 mVpp の正弦波にする。CH1 は 20 mV/div、CH2 は 200 mV/div で、
 CH2 の Offset を −2.8 V にして直流を消す。時間軸 200 µs/div、CH1 の立ち上がりでトリガする。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/15-two-stage-feedback.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 帰還あり — 入力 44 mVpp (CH1) が約 22 倍の 0.97 Vpp (CH2) で同じ向きに出る
@@ -181,7 +193,7 @@ ch2: {wave: ch1 | gain 22, range: 200mV/div, position: -1.5div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/15-two-stage-feedback.svg)
+</details>
 
 図3 の CH2 は約 0.97 Vpp で、CH1 の約 22 倍。山と谷が CH1 とそろい、位相は 0°。
 
@@ -228,6 +240,8 @@ AD3 の Network Analyzer で 10 Hz〜1 MHz を掃引すると、帰還ありの�
 `sim/15-two-stage-feedback-tran.cir` で出力が約 1 Vpp になる入力を入れ、動作点と歪み率 (最後の 10 周期の FFT、5 次まで) を読んだ。
 Q1・Q2 は 2-3 と同じ 2SC1815 の代用モデルで、hFE などは仮定 (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Q1 のベース / エミッタ / コレクタ | 約 1.15 V / 0.5 V / 2.6 V | 1.15 V / 0.53 V / 2.56 V | 合う |
@@ -238,6 +252,8 @@ Q1・Q2 は 2-3 と同じ 2SC1815 の代用モデルで、hFE などは仮定 (�
 | 帰還なしの −3 dB (高い側、hFE 250) | 約 200 kHz | 212 kHz | 本文の値は LTspice の読み |
 | 出力 0.97 Vpp の歪み率 (帰還あり) | 約 0.35 % | 0.35 % | 本文の値は LTspice の読み |
 | 出力 1.01 Vpp の歪み率 (帰還なし) | 約 3.7 % | 3.73 % | 本文の値は LTspice の読み |
+
+</details>
 
 帰還ありの 10.7 MHz は、トランジスタのモデルとオシロの容量だけで計算した値で、ブレッドボードの浮遊容量と AD3 の帯域では見えない (目安)。
 利得 × 帯域は帰還あり 22 × 10.7 MHz ≈ 240 MHz、なし 1016 × 212 kHz ≈ 220 MHz でほぼ同じで、帰還は利得を帯域に替えている。

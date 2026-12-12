@@ -23,6 +23,10 @@ RC の電圧を抵抗 1 本でゲートへ入れる。代わりに、ゲート�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/13-triac-phase.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 12 V の AC をトライアックで位相制御する (VR で点ける時刻を遅らせる)
@@ -56,7 +60,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/13-triac-phase.svg)
+</details>
 
 - V1 は 12 V の AC アダプタの出力 (実効値 12 V、ピーク 12 × √2 ≈ 17 V)。トランスで商用電源から絶縁されているので、片側 (図の下の線) を
   AD3 の GND と共通にしてよい。周波数は商用電源と同じで、東日本は 50 Hz (周期 20 ms)、西日本は 60 Hz (16.7 ms)
@@ -70,6 +74,10 @@ style:
 - 負の半周期では、C1 の電圧もゲートの電流も負になり、同じしくみで点く (トライアックは両向きのゲート電流で点く)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/13-triac-phase.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +116,7 @@ wires:
   - AD.GND -- -t24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/13-triac-phase.svg)
+</details>
 
 - AC アダプタの片側 (AC1、橙) を 2 列へ、もう片側 (AC2) を上の − レールへ。− レールがこの回路の共通 (MT1 の側) で、AD3 の GND もここ。上下の − レールは 29 列でつなぐ
 - RL (2→6 列) の 6 列が MT2 の点。TR1 を 6・7・8 列に挿す (6 列 T2 = MT2、7 列 G、8 列 T1 = MT1)。8 列は − レールへ。
@@ -124,6 +132,10 @@ wires:
 Scope は 1+ を AC1、2+ を MT2 にして、2 ch とも 10 V/div、5 ms/div。重ならないよう CH1 を 2 目盛上、CH2 を 2 目盛下に置く。トリガは CH1 の立ち上がり 0 V。
 Math に CH1 − CH2 (負荷 RL の電圧) を CH1 と同じ位置に重ねて出し、Measurements で Math の RMS を読む。図3 は 50 Hz で、VR を 6 kΩ にしたときの形。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/13-triac-phase.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 MT2 の電圧 (CH2) は α = 73° で 0 V に落ちる (50 Hz・VR 6 kΩ)
@@ -136,7 +148,7 @@ cursors: [0, 4.07ms]
 measure: [vpp, rms, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/13-triac-phase.svg)
+</details>
 
 図3 は理想の形で、点いている間の MT2 の電圧 (約 0.8 V) は 0 V として描いた。各半周期の始め (0 から 4.07 ms) は TR1 が OFF で、MT2 は AC と同じ形に動く (RL にはほとんど電流が流れない)。
 4.07 ms (α = 4.07 ÷ 10 × 180° ≈ 73°) で点くと、MT2 は 0 V 近くに落ち、残りの電圧が RL に掛かる (Math)。負の半周期 (10 ms から) も同じ遅れで点く。
@@ -182,6 +194,8 @@ measure: [vpp, rms, freq]
 `sim/13-triac-phase.cir` で図1 を回した。トライアックは、2 組のサイリスタ (PNP と NPN の組) を逆向きに並べ、負のゲート電流をもう一方の組へ送るモデルで、
 点ける電流 約 1.3 mA・保持電流は資料の最大値の内側に寄せた仮定。実測ではない。VR (0〜10 kΩ) と周波数 (50・60 Hz) を振った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | α (50 Hz、VR 0 / 2 k / 4 k / 6 k / 8 kΩ) | 表の値 | 26.6° / 43.8° / 58.3° / 73.3° / 92.6° | 本文の値は LTspice の読み |
@@ -191,6 +205,8 @@ measure: [vpp, rms, freq]
 | ON の間の MT2 の電圧 | 約 0.8 V | 0.79 V | 合う |
 | ゲートの電流のピーク | I<sub>GT</sub> に届く所で点く | 1.23 mA | 合う (モデルの I<sub>GT</sub> の近く) |
 | 図3 の Math の RMS (理想) | 9.9 V | (理想の式の値) | LTspice の 9.6 V と 0.3 V の差は TR1 の降下 |
+
+</details>
 
 ## 出典
 

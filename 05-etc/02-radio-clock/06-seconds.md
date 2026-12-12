@@ -30,6 +30,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/06-seconds.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 秒のカウンタ (ユニット 2)
@@ -173,7 +177,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/06-seconds.svg)
+</details>
 
 - U33A は秒の一の位が 9 (SU3 かつ SU0)。U33B は、9 で TICK が来たとき (ENST) で、十の位を 1 つ進める。同時に、U42A が一の位に 0 を読み込ませる (LDSU が L)。
 - U33C は十の位が 5。U33D は、5 で ENST が来たとき (ENMU) で、分の一の位を 1 つ進める。U42B が十の位に 0 を読み込ませる。
@@ -185,6 +189,10 @@ style:
 ブレッドボードの周波数は 8 Hz のクロックだけで、目安の 3 MHz 以下に収まる。電流はロジックの静止電流だけで、数 mA 以下 (見積り)。
 IC 4 個は互いに線でつながり、1 枚に描くと線が重なって追えなくなるので、**カウンタの基板 (図2) とゲートの基板 (図3) の 2 枚の half** に分けた。
 基板と基板のあいだの線は、箱の端子の名前で渡す (同じ名前どうしをつなぐ)。各 IC の電源のそばには 0.1 µF (マイクロファラド) を挿す (図には描いていない)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/06-seconds-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -277,13 +285,17 @@ wires:
   - GB.ENST -- i23 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/06-seconds-1.svg)
+</details>
 
 - **74HC163 の向き**: 2 個とも切り欠きが左。U21 (一の位) が 3〜10 列、U22 (十の位) が 17〜24 列。
   上の組に VCC・RCO・QA〜QD・ENT・LOAD (16 番から 9 番)、下の組に CLR・CLK・A〜D・ENP・GND (1 番から 8 番) が来る
 - **電源**: CLR と VCC を + レールへ、A〜D と GND を − レールへ。上と下のレールは右端 (28・29 列) でつなぐ
 - **入力**: CLK (白) は 2 個とも 2-5 の基板から。TICK (緑) は U21 の ENP (下) と ENT (上) の両方へ、ENST (橙) は U22 の ENP と ENT の両方へ入れる。LOAD (紫) はゲートの基板から
 - **出力**: QA〜QD を AD3 の DIO1〜DIO7 へ (黄 = 秒の一の位、青 = 十の位)。ゲートの基板へ送る SU0・SU3・ST0・ST2 は、同じ列に AD3 の線と 2 本挿さないよう、`d5`〜`d12` などで空いた列へ渡してから出す
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/06-seconds-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -354,7 +366,7 @@ wires:
   - NB.DIO8 -- j19 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/06-seconds-2.svg)
+</details>
 
 - **IC の向き**: U33 (74HC08) が 3〜9 列、U42 (74HC02) が 14〜20 列。どちらも切り欠きが左
 - **桁上がり**: SU9 (U33 の 1Y) を `h5`〜`h6` で 2A へ。ENST (U33 の 2Y、8 列の下) は、`g8`〜`g11` と溝をまたぐ `e11`〜`f11`、`c11`〜`c4` で 4B (上) へ、`h8`〜`h16` で U42 の 1B へ。
@@ -385,6 +397,10 @@ wires:
 
 次の図は、**設計から計算で出した見えるはずの画面**で、実測ではない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/logic/06-seconds.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 秒が 59 から 00 になり、ENMU で分へ桁上げを出す (計算)
@@ -404,7 +420,7 @@ cursors: [2.9375s, 3.46875s]
 trigger: ENMU rising
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/logic/06-seconds.svg)
+</details>
 
 ## 見るべき値
 

@@ -33,6 +33,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/09-zero-phase-ct.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 零相変流器 (ZCT) のモデル。往き・帰り・二次が同じリング
@@ -68,7 +72,7 @@ notes:
   - text 12,10.2 blue: 大地へ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/09-zero-phase-ct.svg)
+</details>
 
 - W1 は AD の波形発生器。10 kHz、振幅 5 V。Rload (1 kΩ (キロオーム)) が負荷で、負荷の電流は 5 mA
 - Lgo と Lret は往きと帰りの線がリングを 10 回ずつ通った分 (それぞれ 35 µH (マイクロヘンリー) の目安)、
@@ -116,6 +120,10 @@ notes:
 | Scope | CH1 = 二次の電圧 (10 mV/div)、CH2 = Rg の電圧 (50 mV/div)。Time base 20 µs/div、トリガは CH2。Average を 16 回 |
 | Measure | CH1・CH2 の Maximum (振幅)、CH1 に対する CH2 の Phase (−90° なら、CH1 が 90° 進んでいる) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/09-zero-phase-ct.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 S1 を閉じる (地絡) — 二次に 22.9 mV が出て、漏れの電流より 90° 進む
@@ -126,7 +134,7 @@ ch2: {wave: sine 10kHz 104.2mV, range: 50mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/09-zero-phase-ct.svg)
+</details>
 
 S1 を開くと CH1 はほぼ 0 になる (下の表)。位相の 90° は、二次の電圧が磁束の変化 (電流の微分) で起きるため。
 二次の巻き向きを逆にすると −90° になる。
@@ -169,6 +177,8 @@ ZCT が往きと帰りの和を磁気で取るので、計器の側で引き算�
 `sim/09-zero-phase-ct.cir` で、往き・帰り (35 µH ずつ) と二次 (3.5 mH) を結合係数 0.999 (仮定) で結び、
 振幅 5 V・10 kHz の AC 解析を 3 つの状態について行った。A_L と結合係数は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 地絡なしの二次の電圧 | 0 | 1.4 × 10⁻¹⁷ V (0) | 合う |
@@ -177,6 +187,8 @@ ZCT が往きと帰りの和を磁気で取るので、計器の側で引き算�
 | 二次と Rg の位相の差 | 90° | 89.9° | 合う |
 | 往きの電流 (地絡) | 6.04 mA | 6.04 mA | 合う |
 | 往きの線だけ通したときの二次の電圧 | 110 mV | 109.8 mV | 合う |
+
+</details>
 
 ## 出典
 

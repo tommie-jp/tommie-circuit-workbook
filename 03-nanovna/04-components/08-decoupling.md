@@ -19,6 +19,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/08-decoupling.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 並列治具に 2 つのコンデンサ
@@ -37,7 +41,7 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/08-decoupling.svg)
+</details>
 
 CH0-CH1 の線は途切れず、C1 (10 µF) と C2 (0.1 µF) がそれぞれ GND へ落ちる。
 S21 (通り抜け) から、GND へ落ちている部品の合成インピーダンスが分かる
@@ -45,6 +49,10 @@ S21 (通り抜け) から、GND へ落ちている部品の合成インピーダ
 小さいインピーダンスまで測れる)。
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/08-decoupling.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - o9 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/08-decoupling.svg)
+</details>
 
 i 行が CH0-CH1 の素通し線、l 行が GND のバス。C1・C2 とも i 行から l 行へ
 垂直に落とす。電解コンデンサ C1 は極性がある (i6 側が +)。
@@ -91,6 +99,10 @@ i 行が CH0-CH1 の素通し線、l 行が GND のバス。C1・C2 とも i 行
 
 見えるはずの画面 (理想のモデル)。低い ESR のコンデンサ 2 つを並列にすると、
 それぞれの SRF の間に**反共振**の山ができる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/08-decoupling-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -110,9 +122,13 @@ notes:
   - band 100k 20M: 図4 で広げる
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/08-decoupling-1.svg)
+</details>
 
 2 つの SRF と反共振の山がある 100 kHz〜20 MHz を広げる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/08-decoupling-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -132,7 +148,7 @@ notes:
   - text 1M -15dB: 反共振 (8 MHz) の |Z| は 10 µF の SRF の 75 倍
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/08-decoupling-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -162,11 +178,15 @@ notes:
 `sim/08-decoupling.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 919 kHz | S21 | −67.96 dB | −67.96 dB | 合う |
 | 図3 | 8 MHz | S21 | −30.76 dB | −30.76 dB | 合う |
 | 図3 | 15.9 MHz | S21 | −61.98 dB | −61.98 dB | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

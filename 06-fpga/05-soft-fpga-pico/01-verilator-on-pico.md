@@ -45,6 +45,10 @@ Pico 2 の主ループがこれを繰り返す。だから**クロックの周�
 
 ## 図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/plantuml/01-verilator-on-pico.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -74,7 +78,7 @@ U --> P : BOOTSEL で\nコピー
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/plantuml/01-verilator-on-pico.svg)
+</details>
 
 - `blink.v` から C++ (`v_blink/`) までは第 4 章と同じ。Pico SDK から右が Pico 2 のための所
 - Verilator は PC の Docker で走る。Pico 2 の中で動くのは、Verilator が出した C++ とランタイムだけ

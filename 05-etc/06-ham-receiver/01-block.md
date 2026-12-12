@@ -26,6 +26,10 @@ board: —
 **電波を出すか**と**免許が要るか**に置いた。①②は聞くだけ、③はアンテナをつながずダミーロード (50 Ω (オーム) の抵抗) に送るだけ、
 ④で初めてアンテナから電波を出す。終点は受信機と送信機を 1 枚にしたトランシーバ (8-4) で、その先はこの本では扱わない。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/plantuml/01-block-1.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -76,7 +80,7 @@ TRX ..> SSB
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/plantuml/01-block-1.svg)
+</details>
 
 箱の頭の数字 (1〜9) が本筋の作る順。白い箱は脇道で、組まなくても先へ進める。
 送信の決まり (免許・保証認定・スプリアス) は [7-1](../07-ham-transmitter/01-rules.md) で扱う (第 7 章は 7-1 と 7-9 だけ書いた。ほかと第 8 章はまだ書いていない)。
@@ -107,6 +111,10 @@ TRX ..> SSB
 
 5 番から先の点は、まだ書いていない題の計画から付けた見込み。題を書いたら付け直す。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/graph/01-block.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 作る順と難しさ — 測る道具を作る題 (5・8) で一度下がる
@@ -126,7 +134,7 @@ lines:
     - 9 6: トランシーバ
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/graph/01-block.svg)
+</details>
 
 - **いちばん大きい段差は 2 → 3** (中波から 7 MHz へ)。基板と計器が一度に替わる。3 を単独の題にして、同調回路だけを LiteVNA64 で合わせる練習に充ててある
 - **4 (最初の 1 台) は 3 と同じ点**。3 で同調を済ませてあるので、足すのは IC と局発だけになる
@@ -195,6 +203,10 @@ lines:
 **ダイレクトコンバージョン (6-5)**: 信号の 700 Hz 脇に局発を置き、混ぜた差 (700 Hz) をそのまま音声増幅する。
 ブロックは 4 つで、IC は 2 個 (局発を除く)。弱点は、局発の上 700 Hz と下 700 Hz の信号が同じ音になること (逆サイド)。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/plantuml/01-block-2.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -219,10 +231,14 @@ LO --> MIX
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/plantuml/01-block-2.svg)
+</details>
 
 **スーパーヘテロダイン (6-10)**: いったん中間周波 (4.9152 MHz の水晶で作るフィルタの中心、4.9155 MHz) に変え、帯域 460 Hz ほどの水晶ラダーフィルタ (6-9) に通してから、
 もう一度混ぜて音にする。フィルタが逆サイドを落とすので、1 つの信号は 1 か所でしか聞こえない。IC は 3 個 (局発を除く)。
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/plantuml/01-block-3.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
 
 ```plantuml
 @startuml
@@ -252,7 +268,7 @@ BFO --> MIX2
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/plantuml/01-block-3.svg)
+</details>
 
 **再生式 (6-8)** は別の系統で、1 石の検波回路に正帰還を掛けて感度と選択度を稼ぐ。部品はいちばん少ないが、調整に慣れが要る。
 
@@ -306,6 +322,8 @@ BFO --> MIX2
 
 ブロック図と道順の題で、計算する回路が無い。この題は SPICE の対象外。本文の数 (波長・1/4 波長・局発の周波数) は算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | 算術の値 | 判定 |
 | --- | --- | --- | --- |
 | 7.1 MHz の波長と 1/4 波長 | 42 m・約 10.6 m | 299.79 ÷ 7.1 = 42.22 m・10.56 m | 合う |
@@ -313,6 +331,8 @@ BFO --> MIX2
 | スーパーヘテロダインの第 1 局発 (7.0300 MHz、フィルタの中心 4.915514 MHz。6-9) | 2.1145 MHz | 7.0300 − 4.915514 = 2.114486 MHz | 合う |
 | BFO (フィルタの中心の 700 Hz 上) | 4.9162 MHz | 4.915514 + 0.0007 = 4.916214 MHz | 合う |
 | 浮遊容量 5 pF で動く周波数 (同調容量 123 pF、7.1 MHz) | 約 2 %・約 140 kHz | 7.1 × (1 − √(123 ÷ 128)) = 0.140 MHz (1.97 %) | 合う |
+
+</details>
 
 ## 出典
 

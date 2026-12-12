@@ -44,6 +44,10 @@ TD4 はもともと 74HC シリーズの IC で組む CPU で、本体は **IC 1
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/04-td4-vs-74hc.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 top to bottom direction
@@ -75,7 +79,7 @@ CF -up-> DEC : 桁上げ無し
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/04-td4-vs-74hc.svg)
+</details>
 
 解読から 74HC161 の LOAD への線は省いた。
 
@@ -423,6 +427,10 @@ PASS
 遅れを入れたモデルで `MOV B,9` `MOV A,2` `ADD A,1` `MOV A,B` を周期 300 ns で走らせ (`sim/04-td4-74-wave-tb.v`)、
 3 つめの立ち上がり (`ADD A,1` の終わり) の 50 ns 前から 400 ns を描いた (シミュレーションの値)。SUM は 74HC283 の和、SEL は 74HC153 の出力。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/04-td4-vs-74hc.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 PC が変わってから 188 ns で和が 9 に落ち着き、次の立ち上がりで A に入る
@@ -463,7 +471,7 @@ buses:
 cursors: [50ns, 238ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/04-td4-vs-74hc.svg)
+</details>
 
 - 50 ns の立ち上がりから、A と PC が 3 に (91 ns。74HC161 の 41 ns)、OP が `0x01` から `0x10` (`MOV A,B`) に (146 ns。PC から 55 ns)、
   `s0` が 1 に (166 ns)、SEL が B (9) に (196 ns)、和が 9 に (238 ns) 変わる

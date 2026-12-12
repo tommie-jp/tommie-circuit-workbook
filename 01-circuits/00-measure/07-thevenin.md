@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/07-thevenin.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 元の回路 (左) とテブナン等価 (右)。同じ負荷 RL で CH1 と CH2 が同じになる
@@ -58,7 +62,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/07-thevenin.svg)
+</details>
 
 左が元の回路で、電源は Analog Discovery 3 (AD3) の Supplies の V+ (5 V)。端子は `R3` の右の端と GND。
 右がテブナン等価で、電圧源は AD3 の Wavegen の W1 を直流 (DC) 3.0 V にして使い、`R4` と `R5` の直列で R<sub>th</sub> を作る。
@@ -74,6 +78,10 @@ style:
 2.32 kΩ は E24 に無いので、等価回路の R<sub>th</sub> は 2.2 kΩ と 120 Ω の直列で作る (部品表)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/07-thevenin.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -111,7 +119,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/07-thevenin.svg)
+</details>
 
 上のブロック (a〜e 行) が図1 の左、下のブロック (f〜j 行) が右。
 
@@ -167,6 +175,10 @@ AD3 の Scope の入力は約 1 MΩ で、2.32 kΩ の回路には 0.2 % しか�
 この直線が縦軸と交わる所が V<sub>th</sub>、横軸と交わる所が I<sub>sc</sub>、傾きの大きさが R<sub>th</sub> になる。
 電流は電圧 ÷ R<sub>L</sub> で求める (2.2 kΩ なら 1.46 V / 2.2 kΩ = 0.66 mA)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/graph/07-thevenin.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 端子の電圧と電流は直線に乗る — 切片が Vth と Isc、傾きが Rth
@@ -185,11 +197,13 @@ notes:
   - text 0.98 0.10V: 短絡 (Isc) →
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/graph/07-thevenin.svg)
+</details>
 
 ## LTspice での確かめ
 
 `sim/07-thevenin.cir` で、図1 の元の回路と等価回路に同じ負荷 (開放 1 GΩ・10 kΩ・2.2 kΩ・1 kΩ・短絡 1 mΩ) を `.step` でつなぎ、`.op` で端子の電圧と電流を読んだ。
+
+<details><summary>結果の表</summary>
 
 | 項目 | 本文の数字 | LTspice (元 / 等価) | 判定 |
 | --- | --- | --- | --- |
@@ -198,6 +212,8 @@ notes:
 | R<sub>L</sub> = 2.2 kΩ | 1.46 V | 1.460 V / 1.460 V | 合う |
 | R<sub>L</sub> = 1 kΩ | 0.90 V | 0.904 V / 0.904 V | 合う |
 | 短絡電流 | 1.29 mA | 1.293 mA / 1.293 mA | 合う |
+
+</details>
 
 元と等価は、どの負荷でも 4 桁まで同じ値になった (抵抗が理想の値なので、テブナンの定理のとおり完全に一致する)。
 

@@ -18,6 +18,10 @@ WaveForms の **Impedance** (インピーダンスアナライザ) は、専用�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/01-resistor-z-phase.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗と DUT を直列にして電流と電圧を読む
@@ -42,7 +46,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/01-resistor-z-phase.svg)
+</details>
 
 - **1+/1− が Rref の両端**。読んだ電圧 V1 を Rref で割ると、直列に流れている電流
   I = V1 / Rref が分かる
@@ -50,6 +54,10 @@ wires:
 - 位相は 2ch の波形が 1ch に対してどれだけずれているかで読む。**抵抗は理想上 0°**
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/01-resistor-z-phase.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/01-resistor-z-phase.svg)
+</details>
 
 - 5 列が W1 の節点、10 列が Rref と R<sub>DUT</sub> の中点 (同じ列なので行が違ってもつながる)、
   14 列が GND
@@ -94,6 +102,10 @@ Rref は **DUT と同じ桁の値**を選ぶ (ここは両方 1 kΩ)。桁が離
 
 2 本は同じ振幅・同じ位相なので、ぴったり重なって 1 本に見える。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/01-resistor-z-phase.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH1 (Rref) と CH2 (DUT) が同じ振幅・同じ位相で重なる
@@ -104,7 +116,7 @@ ch2: {wave: sine 1kHz 0.5V, range: 200mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/01-resistor-z-phase.svg)
+</details>
 
 Vpp の半分が表の振幅 (0.500 V)。Phase は 0° と読める。
 

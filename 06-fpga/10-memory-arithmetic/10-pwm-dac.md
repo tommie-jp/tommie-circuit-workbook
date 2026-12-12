@@ -139,6 +139,10 @@ fo 999.93 Hz amp 1.3792 Vp = 12.79 dBm, mean 1.6437 V
 
 テストベンチがクロックの番号で出した変わり目を、1 クロック = 1/27 µs で時刻に直して描いた (8 ビット。測った値ではない)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/10-pwm-dac.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 最初の 1 周期は 0 で 2 周期目から幅が 190 238 255 刻みと広がる
@@ -151,7 +155,7 @@ signals:
 cursors: [85.37us, 148.704us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/10-pwm-dac.svg)
+</details>
 
 - X1 = 85.37 µs (2 周期目の頭) から X2 = 148.70 µs (幅の終わり) まで ΔX = 63.33 µs で、190 刻み (× 333 ns)。
   1 周期目の終わり (255 刻み目) の位相で引いた表の 21 番地の値 190 が、そのまま幅になった
@@ -160,6 +164,10 @@ cursors: [85.37us, 148.704us]
 ## Spectrum に見えるはずの画面
 
 8 ビットの PWM の FFT から、大きい順に 5 本を選んで描いた (計算値)。直流 (1.64 V) と細かな線は描いていない。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/spectrum/10-pwm-dac.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -178,7 +186,7 @@ signal:
 markers: [1kHz, 2kHz, 3kHz, 11.72kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/spectrum/10-pwm-dac.svg)
+</details>
 
 ## 見るべき値
 

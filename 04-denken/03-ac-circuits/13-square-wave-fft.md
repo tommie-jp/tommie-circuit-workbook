@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/13-square-wave-fft.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 方形波と RC の回路
@@ -46,13 +50,17 @@ wires:
   - 1,7 -- 3,7 -- 8,7 -- 11,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/13-square-wave-fft.svg)
+</details>
 
 - V1 は AD の波形発生器 W1 (方形波 1 kHz、±1 V)。CH1 は方形波そのもの
 - R1 (1 kΩ (キロオーム)) と C1 (100 nF) は低域通過の RC 回路 (fc = 1.59 kHz、τ (タウ) = 100 µs (マイクロ秒))。CH2 は C1 の電圧。
   どちらも GND 基準
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/13-square-wave-fft.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -76,7 +84,7 @@ wires:
   - a15 -- -t15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/13-square-wave-fft.svg)
+</details>
 
 - 5 列が W1、10 列が R1 と C1 のつなぎ目 (CH2)、15 列が GND 側
 - 1+ は W1 と同じ 5 列、2+ は 10 列。1− と 2− は GND のレール
@@ -96,6 +104,10 @@ W1 の電流は方形波の角の瞬間に最大で 2.0 mA (2 V ÷ 1 kΩ) で、
 
 τ = 100 µs は半周期 (500 µs) より十分短いので、CH2 は角の丸い方形波になり、山は 0.99 V まで届く。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/13-square-wave-fft-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 方形波 (CH1) と RC を通した波 (CH2)
@@ -106,10 +118,14 @@ ch2: {wave: ch1 | rc 100us, range: 500mV/div}
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/13-square-wave-fft-1.svg)
+</details>
 
 次の図は計算だけで描いた画面。方形波 (CH1) に、基本波・3 次・5 次の 3 つを足した波 (CH2) を
 重ねた。3 つだけでも方形波の形に近づき、角のそばで 1.19 V まで行き過ぎる (ギブズの現象)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/13-square-wave-fft-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -121,7 +137,7 @@ ch2: {wave: = 1.273V * (sin(2 * pi * 1kHz * t) + sin(2 * pi * 3kHz * t) / 3 + si
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/13-square-wave-fft-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -154,6 +170,10 @@ measure: [vmax, freq]
 
 CH1 の n 次 ÷ 基本波は 1/3・1/5・1/7・1/9。CH2 はそれよりずっと速く小さくなる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/13-square-wave-fft.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 奇数次の山の高さ — 方形波は 1/n、RC の後は速く落ちる (両対数)
@@ -170,7 +190,7 @@ notes:
   - mark 9k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/13-square-wave-fft.svg)
+</details>
 
 図5 の線は奇数次の山の頂をつないだもの (包絡)。山があるのは 1・3・5・7・9 kHz の縦の破線の所だけで、
 その間 (偶数次) には何も立たない。
@@ -189,12 +209,16 @@ notes:
 
 `sim/13-square-wave-fft.cir` で ±1 V、1 kHz の方形波 (立ち上がり 1 ns) を R1 = 1 kΩ、C1 = 100 nF に通して、`.four` でフーリエ成分を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 1・3・5・7・9 次 | 1.273 / 0.424 / 0.255 / 0.182 / 0.141 V | 1.273 / 0.424 / 0.255 / 0.182 / 0.142 V | 合う |
 | CH2 1・3・5・7・9 次 | 1.078 / 0.199 / 0.077 / 0.040 / 0.025 V | 1.078 / 0.199 / 0.077 / 0.040 / 0.025 V | 合う |
 | 偶数次 | 0 | < 5×10⁻⁶ V (0) | 合う |
 | 1〜9 次の実効値 | 0.980 V | 0.979 V | 合う |
+
+</details>
 
 ## 出典
 

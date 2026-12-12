@@ -21,6 +21,10 @@ device: AD3
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/22-lockin.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 kHz の 1 mV (W1 を 1/1000 に分けた) に 10 mV の妨害 (W2) を重ねる
@@ -41,7 +45,7 @@ wires:
   - 1,6 -- 3,6 -- 6,6 -- 8,6 -- 12,6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/22-lockin.svg)
+</details>
 
 - W1 (1 kHz、振幅 1 V) を R1 (100 kΩ (キロオーム)) と R3 (100 Ω (オーム)) で約 1/1000 に分けて、約 1 mV の「測りたい信号」にする
 - W2 (3.7 kHz、振幅 1 V) を R2 (10 kΩ) から同じ点へ入れる。R3 で約 1/100 になり、約 10 mV の妨害になる
@@ -49,6 +53,10 @@ wires:
 - CH1 は W1 そのもの。ロックインの参照に使う (Reference を Source にすると、CH1 から周波数と位相を拾う)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/22-lockin.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -75,7 +83,7 @@ wires:
   - AD.2- -- -t24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/22-lockin.svg)
+</details>
 
 - R1 (100 kΩ) は W1 の 5 列から混ぜる点の 10 列へ、R2 (10 kΩ) は W2 の 17 列から 10 列へ、R3 (100 Ω) は 10 列から 13 列へ渡し、13 列を上の − レール (GND) へ落とす
 - 2+ (青) は 10 列。1+ (橙) は 3 列に挿し、黄の線で W1 の 5 列とつなぐ
@@ -95,6 +103,10 @@ wires:
 LockIn の Output の Amplitude (R) は、入力のうち参照と同じ周波数の成分の**実効値**を出す (ヘルプ)。ほかに Real (X、同相)・Imag (Y、90° ずれ)・
 Phase (Θ (シータ)) を選べる。フィルタが落ち着くまで (2 次で 16 Hz なら約 40 ms) は値が動くので、取り込みの時間を 200 ms (20 ms/div) にして右半分を読む (目安)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/22-lockin.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH2 は妨害 (3.7 kHz) ばかり、ロックイン (赤) は 0.699 mV を出す
@@ -106,7 +118,7 @@ math: {expr: 0.699mV + 0 * ch1, range: 200uV/div, position: -3div}
 measure: [vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/22-lockin.svg)
+</details>
 
 図3 は理想の形。CH2 は 3.7 kHz の妨害がほとんどで、1 kHz の 1 mV は形の小さなゆがみにしか見えない (CH2 の Vpp 21.8 mV)。
 赤い線 (フェンスでは Math の位置) がロックインの出力で、落ち着いたあとの理想の値 0.699 mV (= 0.989 mV / √2) を一定の線で描いた。
@@ -150,12 +162,16 @@ measure: [vpp, avg]
 `sim/22-lockin.cir` で、図1 の回路に、ロックインの計算を振る舞いの電源で真似たもの (√2 sin と √2 cos を掛け、RC 2 段 (各 τ (タウ、時定数) 10 ms、約 16 Hz) で均し、R = √(X² + Y²)) をつないで過渡解析した。
 参照は W1 と同相の理想の正弦、Scope の入力は 1 MΩ と**仮定**した。WaveForms の LockIn のフィルタの形 (Butterworth) とは同じではない (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH2 の Vpp | 21.8 mV | 21.76 mV | 合う |
 | ロックインの R (0.8〜1 s の平均) | 0.699 mV | 0.6993 mV | 合う |
 | 同相の X | R と同じ (参照が同相) | 0.6993 mV | 合う |
 | R に残る妨害のうねり | 十分小さい | 0.64 µVpp (R の 0.1 %) | 合う |
+
+</details>
 
 落ち着くまでの時間 (2 段で 90 % に届くまで、3.89 τ = 39 ms) は算術で確かめた。
 

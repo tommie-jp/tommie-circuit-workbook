@@ -27,6 +27,10 @@ Pattern の **ROM Logic** は、この表を AD3 の中に持つ機能。ヘル�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/16-rom-state-machine.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 押しボタンを DIO8 に、信号機の 3 色の LED を DIO2-DIO4 に
@@ -67,7 +71,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/16-rom-state-machine.svg)
+</details>
 
 - ボタン SW1 は V+ (3.3 V) と DIO8 の間。R1 (10 kΩ (オーム)) は押していないとき DIO8 を L にするプルダウン。押すと 3.3 V ÷ 10 kΩ = 0.33 mA
 - DIO2・DIO3・DIO4 に 1 kΩ と LED (緑・黄・赤)。DIO の H は 3.3 V なので、LED の電流は (3.3 V − 2.0 V) ÷ 1 kΩ ≈ 1.3 mA (V<sub>F</sub> 2.0 V の目安)。
@@ -75,6 +79,10 @@ style:
 - 状態の 2 ビット Q1・Q0 は DIO1・DIO0 に出す。基板にはつながず、Logic で見るだけ。ROM Logic の状態は AD3 の中で折り返されるので、線をつながなくても動く (ヘルプの internal loopback)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/16-rom-state-machine.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -109,7 +117,7 @@ wires:
   - j29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/16-rom-state-machine.svg)
+</details>
 
 - SW1 (タクトスイッチ) は e5 で溝をまたぐ。上の 5 列 (e5・e7 の組) を + レールへ、下の 5 列に DIO8 (黄)、下の 7 列から R1 (h7〜h10) を − レールへ
 - LED は 15〜29 列に赤・黄・緑。1 kΩ (i 行) から LED のアノード (h 行の左)、カソード (右) の列を j 行の黒い線で − レールへ
@@ -140,6 +148,10 @@ ROM Logic の表 (上から順に評価し、後の行が前の行を上書き�
 LED が状態より 1 歩遅れる (ムーア型の出力を表に入れるときの決め)。
 入力に選べる DIO は、ヘルプによれば Pattern の Custom のバッファの大きさで決まる (2 を底とする対数の本数。1k 標本なら DIO0〜DIO9)。DIO8 はこの内にある。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/16-rom-state-machine.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 ボタンを押すと、次の更新から 緑 → 黄 → 赤 → 赤 → 緑 と 1 s ずつ進む
@@ -160,7 +172,7 @@ cursors: [3.5s, 5.5s]
 trigger: BTN rising at 2.3s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/16-rom-state-machine.svg)
+</details>
 
 図3 は表から計算した理想の画面で、実測ではない。ボタンを 2.3 s から 3.4 s まで押したとする。表は 1 s ごと (1・2・3 … s) に引かれ、
 3 s の更新で BTN = 1 を読んで 00 → 01 (黄)。そのあとはボタンに関係なく 01 → 10 → 11 → 00 と 1 s ずつ進み、6 s で緑に戻る。

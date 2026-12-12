@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/10-pwm-duty.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pattern で作った PWM を LED と Logic で見る
@@ -35,7 +39,7 @@ wires:
   - AD.GND -| 7,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/10-pwm-duty.svg)
+</details>
 
 - R1 (1 kΩ (キロオーム)) は LED の電流制限。DIO0 が H (3.3 V) のとき、赤 LED の順方向電圧を
   2.0 V とすると電流は (3.3 − 2.0) / 1 kΩ = **1.3 mA** — LED の上限 (20 mA) にも
@@ -45,6 +49,10 @@ wires:
   長く、目には明るく見える** (人の目は数十 Hz 以上の点滅を積分して見る)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/10-pwm-duty.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -64,7 +72,7 @@ wires:
   - j9 -- -b9 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/10-pwm-duty.svg)
+</details>
 
 R1 (f5〜f7) と D1 (g7〜g9) は列 7 で同じ下ブロックの列につながっているので、
 R1 の f7 側と D1 のアノード (g7) は追加の配線なしでそのまま同じ節点になる。
@@ -78,6 +86,10 @@ DIO0 は R1 のもう一方の端 (f5 と同じ列の j5) から、GND は D1 �
 | Pattern | DIO0 = Clock、1 kHz、**Duty = 25%** |
 | Logic | DIO0 を Enable。Rate は 1 kHz より十分速く (1 MS/s 程度)。カーソルで H の時間と 1 周期の時間を読む |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/10-pwm-duty-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Duty 25% — H 250 µs・周期 1000 µs
@@ -88,9 +100,13 @@ cursors: [0, 250us]
 measure: [period, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/10-pwm-duty-1.svg)
+</details>
 
 Duty を 75% にすると、周期はそのままで H だけが 3 倍に延びる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/10-pwm-duty-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -102,7 +118,7 @@ cursors: [0, 750us]
 measure: [period, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/10-pwm-duty-2.svg)
+</details>
 
 ## 見るべき値
 

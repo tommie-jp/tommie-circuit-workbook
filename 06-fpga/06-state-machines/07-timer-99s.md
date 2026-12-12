@@ -45,6 +45,10 @@ device: SIM
 
 ## 状態遷移図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/07-timer-99s.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -61,7 +65,7 @@ RING --> SET : SS か、鳴って 30 s
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/07-timer-99s.svg)
+</details>
 
 - 状態は `state` の 2 ビット。残りの秒 (`tens` と `ones`) と 1 秒の中の何クロック目か (`ms`) は状態に付いたデータで、6-1 の `timer` と同じ役
 - `RUN` に入ったクロックで `ms` を 0 から数え始め、999 の次のクロックで 1 s 減らすので、押してちょうど 1 s 後に最初の 1 s が減る

@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/02-voltmeter-multiplier-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 倍率器
@@ -38,7 +42,7 @@ style:
   standard: jis
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/02-voltmeter-multiplier-1.svg)
+</details>
 
 - Rg (1 kΩ (キロオーム)、I_g = 1 mA でフルスケール) が電圧計の中身 (検流計) のモデル。
   Rg の両端の電圧が、そのまま検流計の振れに対応する
@@ -46,6 +50,10 @@ style:
 - V1 (5 V) は試しに測る電圧。全体 (Rg + Rm) にこの電圧がかかる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/02-voltmeter-multiplier.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -70,7 +78,7 @@ wires:
   - a16 -- -t16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/02-voltmeter-multiplier.svg)
+</details>
 
 - Rg (1 kΩ) が電圧計の中身、Rm (9.1 kΩ、表記は `9k1`) が倍率器
 - CH1 は Rg の両端の差動 (検流計が読む電圧)。CH2 は V1 の電圧そのもの
@@ -96,6 +104,10 @@ AD の CH1 は Rg の両端を差動で挟んでいる。汎用オシロでは R
 Rg を GND 側に置く** (図3)。試験の図 (検流計が電源側) とは上下が逆になるが、直列なので
 電流 I も倍率も変わらない。CH1 の 1 本で Rg の電圧を直に読める。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/02-voltmeter-multiplier-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方
@@ -114,7 +126,7 @@ style:
   standard: jis
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/02-voltmeter-multiplier-2.svg)
+</details>
 
 - ブレッドボードは 5〜10 列に Rm (9k1)、10〜16 列に Rg (1k) を挿し替える。
   10 列が Rm と Rg のつなぎ目になる
@@ -146,10 +158,14 @@ style:
 
 `sim/02-voltmeter-multiplier.cir` で 5 V、R_m = 9.1 kΩ、R_g = 1 kΩ を直流で走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 (R_g の両端) / I | 0.495 V / 0.495 mA | 0.4950 V / 0.4950 mA | 合う |
 | CH1 / CH2 | 0.099 | 0.0990 | 合う |
+
+</details>
 
 ## 出典
 

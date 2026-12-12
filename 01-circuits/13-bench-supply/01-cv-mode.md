@@ -41,6 +41,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/01-cv-mode.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CV で LED を点ける (CH1・CH2 は Scope の当て所)
@@ -68,7 +72,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/01-cv-mode.svg)
+</details>
 
 図1 の U1 が安定化電源。`GND` (シャーシ接地。電源の筐体とコンセントのアースにつながる
 端子) のピンはここでは使わない。回路の GND は電源の `-` 端子そのもの。
@@ -80,6 +84,10 @@ style:
   動く。前面の表示は CV が点いたまま
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/01-cv-mode.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -110,7 +118,7 @@ wires:
   - AD.GND -- -t21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/01-cv-mode.svg)
+</details>
 
 - 電源の `+` を上の赤いレールへ、`-` を上の青いレールへ。抵抗と LED は
   1-1 と同じ列 (10 列) でつながる
@@ -143,6 +151,10 @@ WaveForms の Scope で、1 ch (LED の電圧) と 2 ch (出力電圧) をどち
 トリガは単発 (Single) で 2 ch の立ち上がり 1 V に合わせ、待たせてから電源の出力をオンにする。
 1−・2− は電源の − (GND) につなぐ。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/01-cv-mode.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力オンで 2 ch が 5.0 V、1 ch (LED) が約 2.0 V に落ち着く
@@ -156,7 +168,7 @@ notes:
   - text ch2 4ms 5V: 出力は設定どおり 5.0 V (CV のまま)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/01-cv-mode.svg)
+</details>
 
 図3 は理想 (計算) の画面で、立ち上がりは時定数 0.3 ms の目安の形に描いた。実際の立ち上がりは電源によって違う。
 見るのは立ち上がりの速さではなく、落ち着いた値 (2 ch が 5.0 V、1 ch が約 2.0 V) と、2 ch が設定の 5.0 V のまま下がらないこと。

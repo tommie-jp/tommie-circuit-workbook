@@ -58,6 +58,10 @@ print(allPass ? "== 合格 (PASS) ==" : "== 不合格 (FAIL) ==");
 
 この節の Script は AD3 で**実行して確かめていない** (実機は未確認)。窓の数は下の LTspice の値から決めた。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/06-script-pass-fail.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 合否の窓 — 公差の端の 2 本の外に 0.1 dB の余裕。C の取り違えは 1 kHz で外れる
@@ -73,7 +77,7 @@ notes:
   - mark 10k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/06-script-pass-fail.svg)
+</details>
 
 ## 部品
 
@@ -101,6 +105,8 @@ notes:
 
 `sim/06-pass-fail.cir` で RC ローパスを 5 つの組み合わせで交流解析し、1 kHz と 10 kHz の利得を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 組み合わせ | 本文 (1 kHz・10 kHz) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 公称 | −1.45・−16.07 dB | −1.445・−16.072 dB | 合う |
@@ -108,6 +114,8 @@ notes:
 | R +5 %・C +10 % | −1.84・−17.30 dB | −1.837・−17.297 dB | 合う |
 | C 10 nF | −0.02・−1.45 dB | −0.017・−1.445 dB | 合う |
 | R 10 kΩ | −16.07・−35.96 dB | −16.072・−35.965 dB | 合う |
+
+</details>
 
 ## 出典
 

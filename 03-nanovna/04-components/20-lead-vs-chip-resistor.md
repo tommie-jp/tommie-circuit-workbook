@@ -35,6 +35,10 @@ L と Cp はメーカーの値ではなく、リードの長さ (1 mm あたり�
 
 2 つの治具の等価回路。どちらも CH0 だけにつなぐ 1 端子の測定で、1 つずつ測る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/20-lead-vs-chip-resistor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 リード品 (左) とチップ品 (右) の終端 (等価回路)
@@ -68,7 +72,7 @@ wires:
   - J2.2 -- 9,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/20-lead-vs-chip-resistor.svg)
+</details>
 
 - L1・C1 (L2・C2) は寄生分で、部品としては無い。R1 (R2) の 1 本がこの 3 つに見える
 - 治具の線路 (17 mm・20 mm) は図に描かない。ポート延長 (1-10・3-7) で基準面を抵抗の根元まで動かして測る
@@ -77,6 +81,10 @@ wires:
 
 5×7 cm の両面の銅張り基板から 30 mm × 20 mm を 2 枚切り出す。どちらも左の縁の SMA から 50 Ω の線を引き、
 先に抵抗を付けて裏の GND へ落とす。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/copper/20-lead-vs-chip-resistor.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -109,7 +117,7 @@ sheets:
       - text 4,16: P2 は via 2 本で裏の GND へ
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/copper/20-lead-vs-chip-resistor.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -148,6 +156,10 @@ AD3 とオシロは使わない (S パラメータを見る題)。
 
 リード品の見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/20-lead-vs-chip-resistor-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -166,9 +178,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/20-lead-vs-chip-resistor-1.svg)
+</details>
 
 チップ品の見えるはずの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/20-lead-vs-chip-resistor-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -188,7 +204,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/20-lead-vs-chip-resistor-2.svg)
+</details>
 
 - Smith チャートでは、どちらも 100 MHz で中心 (50 Ω) の近くにいて、周波数とともに上半分 (誘導性) へ回る。
   リード品は 3 GHz で右の端 (大きい R) の近くまで出ていく。これは L と Cp の並列共振へ向かう形
@@ -222,12 +238,16 @@ markers:
 `sim/20-lead-vs-chip-resistor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけ、CH0 から見た Z を求めた
 (50 Ω の電源、1 端子の `dut:` は最後を短絡。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (リード品) | 1 GHz | Z | 58.5 + j34.5 Ω | 58.47 + j34.53 Ω | 合う |
 | 図3 (リード品) | 3 GHz | Z | 239.3 + j122.3 Ω | 239.33 + j122.28 Ω | 合う |
 | 図4 (チップ品) | 1 GHz | Z | 51.2 + j4.8 Ω | 51.17 + j4.84 Ω | 合う |
 | 図4 (チップ品) | 3 GHz | Z | 52.5 + j14.7 Ω | 52.55 + j14.67 Ω | 合う |
+
+</details>
 
 4 点すべて合う。リターンロスと SWR は、この Z から上の式で算術で求めた。
 

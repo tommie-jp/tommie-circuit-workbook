@@ -35,6 +35,10 @@ device: SIM
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/12-ring-johnson-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 リングカウンタ。Q3 を D0 に戻す。リセットで 0001 を置く
@@ -86,7 +90,11 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/12-ring-johnson-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/12-ring-johnson-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -141,7 +149,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/12-ring-johnson-2.svg)
+</details>
 
 図1 と図2 の違いは、上を戻る線の NOT (G1) だけである。どちらもリセットと、試験で値を入れる `load` を省いて描いた。
 
@@ -287,6 +295,10 @@ t=96000 ring=0010 fix=0010 john=0001 s=00000010
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/12-ring-johnson.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 リング R は 4 クロック、ジョンソン J は 8 クロックで 1 周する
@@ -309,7 +321,7 @@ buses:
 cursors: [40us, 80us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/12-ring-johnson.svg)
+</details>
 
 R0 が 5 µs で 1 になるのは、リセット中の最初の立ち上がりで 0001 が入るためである (Verilator はリセット前の値を 0 にする。2-18)。
 

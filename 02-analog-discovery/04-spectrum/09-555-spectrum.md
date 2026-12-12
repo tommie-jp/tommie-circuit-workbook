@@ -17,6 +17,10 @@ NE555 の標準的な非安定接続は**デューティ比が必ず 50% を超�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/09-555-spectrum.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 の非安定発振
@@ -58,12 +62,16 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/09-555-spectrum.svg)
+</details>
 
 2-8 と同じ 555 回路 (Ra 1 kΩ (キロオーム)・Rb 10 kΩ・Ct 68 nF)。4017 の分周は使わず、
 CH1 (`1+`) で OUT (3 番) をそのまま Spectrum に送る。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/09-555-spectrum.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - AD.1- -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/09-555-spectrum.svg)
+</details>
 
 2-8 の配線から 4017 (U2) を外しただけ。Ra・Rb・Ct が発振の CR 網、Ccv は 5 番
 (CV) の定番バイパス。
@@ -114,6 +122,10 @@ wires:
 出力を 0〜5 V・デューティ 52.4% の理想の方形波として描くと次のようになる。
 0 Hz の線は直流分 (平均 2.62 V) である。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/09-555-spectrum.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 デューティが 50% からずれているので偶数次が −2 dBm ほどで残る
@@ -127,10 +139,14 @@ signal: pulse 1008Hz 2.5V offset 2.5V duty 52.4%
 markers: [1008Hz, 2016Hz, 3024Hz, 4032Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/09-555-spectrum.svg)
+</details>
 
 同じ出力を時間軸で見ると図4 になる。周期は 1 / 1008 Hz ≈ 992 µs (マイクロ秒)、High の時間は 992 µs × 0.524 ≈ 520 µs、
 Low は 472 µs。High のほうがわずかに長く、これが偶数次の源になる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/09-555-spectrum.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -142,7 +158,7 @@ cursors: [10us, 530us]
 measure: [freq, avg, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/09-555-spectrum.svg)
+</details>
 
 ## 見るべき値
 
@@ -180,6 +196,8 @@ measure: [freq, avg, vpp]
 
 NE555 は IC なので、出力を 0〜5 V・デューティ 11 / 21 = 52.4 % の理想の方形波として算術で確かめた。n 次の振幅は (2 A / n π) |sin(n π D)| (Python で再計算)。
 
+<details><summary>結果の表</summary>
+
 | n | 振幅 | dBm | 本文 |
 | --- | --- | --- | --- |
 | 1 | 3.174 V | +20.03 | 合う |
@@ -189,6 +207,8 @@ NE555 は IC なので、出力を 0〜5 V・デューティ 11 / 21 = 52.4 % �
 | 5 | 0.593 V | +5.46 | 合う |
 | 6 | 0.230 V | −2.76 | 合う |
 | 7 | 0.394 V | +1.91 | 合う |
+
+</details>
 
 周波数は f = 1.44 / (21 kΩ × 68 nF) = 1008 Hz (厳密な 1.4427 では 1010 Hz)。DC 平均 5 × 0.524 = 2.62 V。
 

@@ -51,6 +51,10 @@ c = 3.0 × 10⁸ m/s、VF は速度係数 (5-2)。2 で割るのは往復だか�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/07-tdr-settings.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 の先に 3 m の同軸 (先は開放)
@@ -71,7 +75,7 @@ notes:
   - text 7.5,1.5 blue: 先は開放
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/07-tdr-settings.svg)
+</details>
 
 - T1 は 50 Ω (オーム) の同軸 3 m (RG-58 などポリエチレンの誘電体のもの、VF 0.66)。先に何もつながないので、
   check は「T1.2 はどこにもつながっていない」と言う。**先を開放にするのが意図**
@@ -92,6 +96,10 @@ notes:
 | 校正 | それぞれの範囲で SOLT (1-4) | 同左 |
 | 表示 | S11 の TDR、VF 0.66 | 同左 |
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/07-tdr-settings-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -104,9 +112,13 @@ traces:
   - S11 tdr vf 0.66
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/07-tdr-settings-1.svg)
+</details>
 
 範囲を 300 MHz まで、点数を 101 に減らす。ケーブルは同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/07-tdr-settings-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -120,7 +132,7 @@ traces:
   - S11 tdr vf 0.66
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/07-tdr-settings-2.svg)
+</details>
 
 - どちらも山は **3 m** の所 (往復 30.3 ns) に立つ。位置は設定によらない
 - 図 3 は範囲が 1/3 なので、**山の幅が約 3 倍**。近い 2 つの反射 (コネクタとその

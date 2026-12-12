@@ -18,6 +18,10 @@ f<sub>s</sub> と、共振の鋭さ Q<sub>ms</sub>・Q<sub>es</sub> を読む。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/13-speaker-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 アダプタにスピーカーを挟む (アダプタは Analog Discovery 3 に挿したまま)
@@ -35,7 +39,7 @@ wires:
   - 7,4 -- 9,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/13-speaker-impedance.svg)
+</details>
 
 - アダプタは AD3 の 2×15 コネクタに挿す。W1・1±・2±・GND の 6 本はアダプタの中で結線済み (6-5 の図1)
 - SP1 は直径 57 mm・8 Ω・0.5 W ほどの小型スピーカー (箱に入れない、裸のもの)
@@ -59,6 +63,10 @@ AD2 でも同じ設定で測れる。
 f<sub>s</sub> (300 Hz) の 1 点を Scope で見ると、CH1 (アダプタの中の基準抵抗 10 Ω の両端) と CH2 (スピーカーの両端) は
 同じ位相になる。共振の山の頂では、スピーカーはただの 31 Ω の抵抗に見えるからだ。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/13-speaker-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 f_s (300 Hz) ではスピーカーは 31 Ω の抵抗 — CH2 は CH1 と同じ位相で 3.1 倍
@@ -69,7 +77,7 @@ ch2: {wave: sine 300Hz 75.7mV phase 0.5deg, range: 50mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/13-speaker-impedance.svg)
+</details>
 
 CH1 は 10 mV/div、CH2 は 50 mV/div と尺度を分けてある。1 kHz では CH2 が 42.7 mV に下がり (\|Z\| = 7.4 Ω)、
 CH1 は 57.5 mV に増える。
@@ -102,6 +110,10 @@ C<sub>mes</sub> = 88.4 µF (マイクロファラド) の並列。f<sub>s</sub> 
 - Q<sub>es</sub> = Q<sub>ms</sub> / (r − 1) = **1.2** (電気の制動)、Q<sub>ts</sub> = 1 / (1/Q<sub>ms</sub> + 1/Q<sub>es</sub>) = 0.92
 - R<sub>e</sub> はテスターの直流の抵抗で測り、Z<sub>max</sub> は山の頂で読む
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/13-speaker-impedance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 300 Hz (f_s) で 31 Ω の山、1〜2 kHz で 7.4 Ω 前後の谷、高い所はコイルで上がる
@@ -119,7 +131,7 @@ notes:
   - level 15Ω
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/13-speaker-impedance.svg)
+</details>
 
 分かること:
 
@@ -135,12 +147,16 @@ notes:
 L<sub>ces</sub> 3.18 mH・C<sub>mes</sub> 88.4 µF の並列、W1 の振幅 0.1 V) を 20 Hz〜20 kHz で交流解析した。
 等価回路の値は本文の仮定で、**実測ではない**。アダプタの中の基準抵抗は 10 Ω の 1 本で置き換えた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Z<sub>max</sub> と f<sub>s</sub> | 31.2 Ω、300 Hz | 31.20 Ω (300 Hz で 31.20 Ω、位相 +0.5° 前後) | 合う |
 | CH1・CH2 (300 Hz) | 24.3 mV・75.7 mV | 24.27 mV・75.73 mV | 合う |
 | \|Z\| (1 kHz・10 kHz) | 7.4 Ω・11.7 Ω | 7.43 Ω・11.72 Ω | 合う |
 | f<sub>1</sub>・f<sub>2</sub> (15.0 Ω を横切る所) | 231 Hz・386 Hz | 231.1 Hz・385.8 Hz | 合う |
+
+</details>
 
 ## 出典
 

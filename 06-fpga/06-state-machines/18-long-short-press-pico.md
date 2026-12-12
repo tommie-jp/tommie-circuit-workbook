@@ -23,6 +23,10 @@ device: PICO
 
 回路は 6-2・6-3 と同じ。LED の役だけを替えた。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/18-long-short-press-pico.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP0 で押しボタンを読み、短押し・長押し・繰り返しを GP15・GP14・GP16 の LED で見せる
@@ -75,7 +79,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/18-long-short-press-pico.svg)
+</details>
 
 - 線で結ぶ代わりに、同じ名前の端子どうしがつながっている
 - `SHT` は D1 (短押し)、`LNG` は D2 (長押し)、`RPT` は D3 (繰り返し)、`BTN` は押しボタン
@@ -104,6 +108,10 @@ LED の抵抗は 3.3 V で決めた。LED の順電圧を 2.0 V、流したい�
 LED は 1 個ずつ 100 ms しか点かず、3 個が同時に点くことは無いので、GPIO 1 本あたりも合計も 4 mA ほどに収まる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/18-long-short-press-pico.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -140,7 +148,7 @@ wires:
   - AD.GND -- -b50 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/18-long-short-press-pico.svg)
+</details>
 
 - 6-2 の図3と同じ配線。D1 (30 列) が GP15、D2 (36 列) が GP14、D3 (42 列) が GP16、ボタン (3 列) が GP0
 - GND は Pico 2 の 38 番 (7 列) から上の − レールへ。上と下の − レールは右端 (63 列) でつなぐ。
@@ -254,6 +262,10 @@ verilator --cc --no-timing --no-trace -Wall --prefix Vpress_top --top-module pre
 6-6 のシミュレーションの 1 と 2 (短押し 300 ms と長押し 2.5 s) の時刻を写した。ボタンの跳ねはこの時間軸では見えないので描いていない
 (押した・離した時刻だけを描いた)。LED の時刻はシミュレーションの値。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/18-long-short-press-pico.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 短押しは離した所で D1、長押しは 1 s で D2、その後は 0.2 s ごとに D3
@@ -270,7 +282,7 @@ cursors: [2075.5ms, 2275.5ms]
 trigger: BTN falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/18-long-short-press-pico.svg)
+</details>
 
 - 短押し (0〜300 ms): 離した 300 ms の 22.5 ms 後に SHT が 100 ms 点く。押している間は何も出ない
 - 長押し (800 ms〜): 押してから 1025.5 ms 後 (1825.5 ms) に LNG が 100 ms 点く。その 200 ms 後から RPT が 0.2 s ごとに 7 回点く。離した 3300 ms の後と、離した所には何も出ない

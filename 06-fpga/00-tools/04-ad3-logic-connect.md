@@ -28,6 +28,10 @@ Logic は DIO のピンの高低 (H・L) を時間順に記録して、波形と
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/04-ad3-logic-connect.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 の GP14・GP15 を AD3 の DIO0・DIO1 で読む
@@ -45,13 +49,17 @@ wires:
   - AD.DIO1 -| MCU.GP15
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/04-ad3-logic-connect.svg)
+</details>
 
 - Pico 2 が出す側、AD3 が読む側。AD3 からは何も出さない
 - GP14 が値の下位ビット (bit0)、GP15 が上位ビット (bit1)
 - GND の線が無いと、AD3 は Pico 2 の電圧を測る基準を持てない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/04-ad3-logic-connect.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - AD.DIO1 -- j24 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/04-ad3-logic-connect.svg)
+</details>
 
 - `pico2 @ h5` は USB を左に向けた向き。下の行 (h) の左端が 1 番ピン (GP0)
 - GP14 (19 番) は 23 列、GP15 (20 番) は 24 列、GND (18 番) は 22 列にある。同じ列の下側の空いた穴 (j 行) から線を取る
@@ -147,6 +155,10 @@ while True:
 
 1 ms ごとに値が 0 → 1 → 2 → 3 → 0 と進む。bit0 は 1 ms ごとに反転、bit1 は 2 ms ごとに反転する。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/04-ad3-logic-connect.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 0 → 1 → 2 → 3 と数える。bit0 の周期は 2 ms
@@ -163,7 +175,7 @@ cursors: [1.5ms, 3.5ms]
 trigger: DIO0 rising at 1ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/04-ad3-logic-connect.svg)
+</details>
 
 カーソルは 1 ビットの真ん中に置いた (変わり目の上に置くと、新旧どちらの値か曖昧になる)。2 本の間隔は 2 ms で、bit0 の 1 周期に当たる。
 

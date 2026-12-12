@@ -20,6 +20,10 @@ Network で Q を読む手順は 1 つにまとまる。**位相が −90° に�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/15-sallen-key-q.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 サレンキー LPF (等しい R と C。利得 K は Rf と Rg で決める)
@@ -48,7 +52,7 @@ wires:
   - 10,6 |- U1.-
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/15-sallen-key-q.svg)
+</details>
 
 - R<sub>1</sub> = R<sub>2</sub> = 10 kΩ (キロオーム)、C<sub>1</sub> = C<sub>2</sub> = 10 nF。f<sub>0</sub> = 1/(2πRC (π はパイ)) = **1.59 kHz** で、K を変えても f<sub>0</sub> は動かない
 - 利得 K = 1 + R<sub>f</sub>/R<sub>g</sub>。R<sub>g</sub> = 10 kΩ のまま、R<sub>f</sub> を 0 Ω (ジャンパ)・5.6 kΩ・10 kΩ・15 kΩ と差し替える (図は 10 kΩ)
@@ -56,6 +60,10 @@ wires:
   **K = 3 (R<sub>f</sub> = 20 kΩ) で Q は無限大になり、発振する。** R<sub>f</sub> に 20 kΩ 以上は挿さない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/15-sallen-key-q.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - AD.2- -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/15-sallen-key-q.svg)
+</details>
 
 - U1 (LM358) は 15〜18 列。1 番 OUT1 (15 列)・2 番 IN1− (16 列)・3 番 IN1+ (17 列)・4 番 V− (18 列)。
   使わない 2 回路目は 5-6 と同じくフォロアにして (6 番と 7 番を短絡、5 番を GND)、入力を固定する
@@ -115,6 +123,10 @@ W1 を 0.2 V にしたのは、K = 2.5 の山 (5.19 倍) でも出力が 1.04 V<
 
 K = 2.5 のとき f<sub>0</sub> の時間波形が図3 (計算値)。出力は入力の 5 倍 (K · Q = 2.5 × 2) で、ちょうど 90° 遅れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/15-sallen-key-q.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 K 2.5・1.59 kHz — 出力 (CH2) は入力の 5 倍で 90° 遅れる
@@ -125,7 +137,7 @@ ch2: {wave: sine 1.5915kHz 1V phase -90deg, range: 500mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/15-sallen-key-q.svg)
+</details>
 
 CH1 は 100 mV/div、CH2 は 500 mV/div と尺度を 5 倍変えてある。波の高さは同じに見えるが、CH2 は CH1 の 5 倍。
 
@@ -152,6 +164,10 @@ CH1 は 100 mV/div、CH2 は 500 mV/div と尺度を 5 倍変えてある。波�
 | 10 kΩ | 2 (6.02 dB) | 1.00 | 2.00 倍 (6.02 dB) | 1.13 kHz で 2.31 倍 (7.27 dB) |
 | 15 kΩ | 2.5 (7.96 dB) | 2.00 | 5.00 倍 (14.0 dB) | 1.49 kHz で 5.16 倍 (14.3 dB) |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/15-sallen-key-q.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 K を 1 から 2.5 へ上げると Q が 0.5 から 2 へ上がり、f0 の手前に山が立つ
@@ -166,7 +182,7 @@ notes:
   - mark 1.5915k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/15-sallen-key-q.svg)
+</details>
 
 分かること:
 
@@ -182,6 +198,8 @@ notes:
 `sim/15-sallen-key-q.cir` で図1 を AC 解析し、R<sub>f</sub> を 0.001 Ω・5.6 kΩ・10 kΩ・15 kΩ に振った。
 オペアンプは 5-6 と同じ 1 次のモデル (DC 利得 100 dB、GBW 1 MHz。LM358 の代表値からの仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 低い周波数の利得 (10 Hz) | 1・1.56・2・2.5 | 1.000・1.560・2.000・2.500 | 合う |
@@ -189,6 +207,8 @@ notes:
 | f<sub>0</sub> での利得 ÷ K (= Q) | 0.50・0.69・1.00・2.00 | 0.500・0.694・1.000・1.999 | 合う |
 | K = 2 の山 | 2.31 倍 | 2.314 倍 | 合う |
 | K = 2.5 の山と周波数 | 5.16 倍・1.49 kHz | 5.187 倍・1.48 kHz | 合う |
+
+</details>
 
 ## 出典
 

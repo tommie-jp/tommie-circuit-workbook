@@ -19,6 +19,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/19-coax-1m.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 から同軸 1 m を通して CH2 へ。先は開放 (CH2 だけ) か 50 Ω の終端
@@ -39,7 +43,7 @@ wires:
   - 9,1 -- 11,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/19-coax-1m.svg)
+</details>
 
 - W1・CH1・CH2 は AD3 の **BNC アダプタ**の BNC から取る。W1 の出力に BNC の T 型の分岐をつなぎ、片側を CH1 へ、
   もう片側に 1 m の同軸 (50 Ω (オーム)、RG-58 など) をつないで、先を CH2 へ入れる
@@ -60,6 +64,10 @@ BNC アダプタを付けると Scope の帯域は 30 MHz 以上になる (付�
 
 50 Ω で終端したときの 10 MHz の時間波形が図3 (計算値)。CH2 は振幅がほぼ同じで、5.2 ns 遅れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/19-coax-1m.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 終端 50 Ω・10 MHz — CH2 は 1 m ぶん 18.6° (5.2 ns) 遅れる
@@ -71,7 +79,7 @@ cursors: [0ns, 5.17ns]
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/19-coax-1m.svg)
+</details>
 
 ## 部品
 
@@ -93,6 +101,10 @@ CH2 の入力は 1 MΩ ∥ 24 pF (AD3 の仕様)。
 | 1 MHz | +0.01 dB、0° | 0.00 dB、−1.8° (遅れ 5.05 ns) |
 | 10 MHz | **+0.66 dB**、0° | +0.20 dB、**−18.6°** (遅れ 5.17 ns) |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/19-coax-1m.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 開放の先は持ち上がり (位相 0°)、終端すると平らで位相が遅れる
@@ -110,7 +122,7 @@ notes:
   - mark 10M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/19-coax-1m.svg)
+</details>
 
 分かること:
 
@@ -127,12 +139,16 @@ notes:
 `sim/19-coax-1m.cir` で図1 を AC 解析した。線路は損失なしの 50 Ω・遅れ 5.05 ns、CH2 は 1 MΩ ∥ 24 pF (**仮定**。RG-58 の損失は
 10 MHz・1 m で 0.02 dB ほどなので入れていない)。終端を 1 GΩ (開放) と 50 Ω に振った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 開放・1 MHz | +0.01 dB | 1.0007 倍 (+0.006 dB) | 合う |
 | 開放・10 MHz | +0.66 dB | 1.0793 倍 (+0.66 dB)、位相 0.00° | 合う |
 | 終端・1 MHz の位相 | −1.8° (5.05 ns) | 1.82° の遅れ | 合う |
 | 終端・10 MHz | +0.20 dB、−18.6° | 1.0228 倍 (+0.20 dB)、18.61° の遅れ | 合う |
+
+</details>
 
 ## 出典
 

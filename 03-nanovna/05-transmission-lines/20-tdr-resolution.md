@@ -32,6 +32,10 @@ VF は速度係数 (0.66)、c は光の速さ、Δf は点の間隔。2 つの�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/20-tdr-resolution.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 m (50 Ω) + 7 cm (75 Ω)、先は 50 Ω の Load
@@ -52,7 +56,7 @@ notes:
   - text 8,2.7 center: 7 cm
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/20-tdr-resolution.svg)
+</details>
 
 - TL1 は 5-1 と同じ 1 m のケーブル (RG-58 相当、速度係数 0.66)
 - TL2 は 75 Ω の同軸 (3C-2V など、速度係数 0.67 前後) を 7 cm に切り、両端に SMA を付けた物。
@@ -74,6 +78,10 @@ notes:
 
 H4 の範囲 (見えるはずの画面、理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/20-tdr-resolution-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -93,9 +101,13 @@ markers:
   - 1.5G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/20-tdr-resolution-1.svg)
+</details>
 
 V2 の範囲。ケーブルとマーカーは図2 と同じで、範囲だけを 3 GHz に広げた。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/20-tdr-resolution-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -116,7 +128,7 @@ markers:
   - 1.5G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/20-tdr-resolution-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -144,11 +156,15 @@ markers:
 
 `sim/20-tdr-resolution.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源、先は 50 Ω の Load、損失の無い T 素子)。理想のモデルどうしの比べで、実測ではない。図2 と図3 は同じ `dut:` なので、1 つの回路で両方を確かめた。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2・図3 | 500 MHz | S11 | −9.12 dB | −9.12 dB | 合う |
 | 図2・図3 | 1 GHz | S11 | −10.05 dB | −10.05 dB | 合う |
 | 図2・図3 | 1.5 GHz | S11 | −21.99 dB | −21.99 dB | 合う |
+
+</details>
 
 .meas は \|S11\| を線形で出すので (0.350・0.314・0.0795)、20 log₁₀ で dB に直した。
 

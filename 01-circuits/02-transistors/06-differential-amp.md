@@ -18,6 +18,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/06-differential-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 差動対で電流を振り分ける (2 つのコレクタを CH1・CH2 で見る)
@@ -55,7 +59,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/06-differential-amp.svg)
+</details>
 
 図1 の `VCC` (+5 V) は Analog Discovery (AD) の電源出力 V+ (WaveForms の Supplies で 5 V にして入れる)。
 CH1 は `Q1` のコレクタ、CH2 は `Q2` のコレクタの電圧を GND 基準で見る。
@@ -77,6 +81,10 @@ CH1 は `Q1` のコレクタ、CH2 は `Q2` のコレクタの電圧を GND 基�
   (下の「オシロで見る」。LTspice で確かめた) — **わずかな電位差で電流の配分が大きく動く**のがこの回路の仕事
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/06-differential-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -121,7 +129,7 @@ wires:
   - c33 -- g31 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/06-differential-amp.svg)
+</details>
 
 図2 では、`R1`・`R2` の分圧 (列 6) が `Q1` のベース (基準)、`VR1` のつまみ (列 33) が `Q2` のベース。
 `Q1`・`Q2` は溝の下のブロックの h 行に挿し、上のブロックの部品と 6 本の線 (橙・黄・緑・緑・黄・青) でつなぐ。
@@ -141,6 +149,10 @@ WaveForms の Scope で CH1・CH2 を 100 mV/div・DC 結合 (中央を 2.1 V。
 0.1 V ほど上げる。CH1 の立ち上がりでトリガを掛けると、上げた瞬間の前後が 1 画面に入る
 (直流は時間で動かないので、動かした瞬間を捉えて前後の高さを比べる。図3)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/06-differential-amp.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 VR1 を 0.1 V 上げた瞬間 — CH1 は少し上がり、CH2 は少し下がる
@@ -151,7 +163,7 @@ ch2: {wave: = 2.1V - 0.3V * step(t), range: 100mV/div, position: -21div}
 cursors: [-2ms, 2ms]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/06-differential-amp.svg)
+</details>
 
 - 釣り合い (カーソル X1、上げる前): コレクタ電圧 = 5 − 220 Ω × 4.1 mA − 2.0 (LED) ≈ **2.1 V** で、2 本が重なる
 - VR1 を上げた後 (カーソル X2): 電流を集める `Q2` 側は **約 1.8 V** へ下がる。`Q2` のコレクタはエミッタ (約 1.7 V) より下へは
@@ -192,6 +204,8 @@ cursors: [-2ms, 2ms]
 本文の LTspice の数字を `sim/06-differential-amp.cir` で再計算した (Q1・Q2 は IS = 1e-14・BF = 150 の代用モデル、LED は 4 mA で 2.0 V の仮定。実測ではない)。
 VR1 は 10 kΩ のポテンショメータとして置き、つまみの位置 x で開放電圧 5 V × x を振った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 釣り合い (両ベースが同電圧、x ≈ 0.484 でベース 2.36 V) の各 LED の電流 | 約 4.1 mA | 3.5〜4.0 mA | 近い (ベース電流が分圧で 0.14 V 落とすので、本文の 2.5 V より低い) |
@@ -201,6 +215,8 @@ VR1 は 10 kΩ のポテンショメータとして置き、つまみの位置 x
 | 2 つのベースの差を −0.1 V にした (理想の電圧源) ときの D1・D2 | 約 6 mA・ほぼ消える | 6.2 mA・0.19 mA | 合う |
 | 同じときの CH1・CH2 | 約 1.5 V・約 3.3 V | 1.6 V・3.1 V | 合う |
 | テール電流 | 約 8.2 mA | 6.5〜7.1 mA | 近い (V<sub>E</sub> が 1.6〜1.7 V。モデルの V<sub>BE</sub> は 0.65 V で、ベースも 2.36 V まで下がる) |
+
+</details>
 
 **下げる向きの注意**: VR1 は出力インピーダンスが約 2.5 kΩ の電圧源で、ベース電流が流れ込む。
 VR1 の開放電圧を釣り合いの点から 0.1 V (x = 0.46) 下げても、2 つのベースの差は約 −0.07 V にしかならず、D1 5.3 mA・D2 1.9 mA で

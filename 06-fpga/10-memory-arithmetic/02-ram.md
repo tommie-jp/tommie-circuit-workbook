@@ -32,6 +32,10 @@ device: SIM
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/02-ram.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -55,7 +59,7 @@ RAM --> RD
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/02-ram.svg)
+</details>
 
 ## Verilog
 
@@ -157,6 +161,10 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_ram ram1
 
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/02-ram.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 55 us に 5A を書いても RDATA は書く前の A5。5A は 65 us
@@ -192,7 +200,7 @@ buses:
 cursors: [60us, 70us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/02-ram.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

@@ -20,6 +20,10 @@ OP アンプの利得が順方向電圧を打ち消し、数十 mV の信号で�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/12-precision-rectifier.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 精密整流 (U1・D1・D2) とピークホールド (U2・D3・C1)
@@ -70,7 +74,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/12-precision-rectifier.svg)
+</details>
 
 - 左の VP・VN は ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - **U1 は 4-3 の反転増幅 (R1 = R2 = 10 kΩ (キロオーム)) の帰還に、ダイオードを 2 本入れた形。** 入力が負の間は U1 の出力が正に振れ、
@@ -86,6 +90,10 @@ style:
   R3 が無いと、一度貯めた山の値がいつまでも残る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/12-precision-rectifier.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -132,7 +140,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/12-precision-rectifier.svg)
+</details>
 
 - AD3 の Supplies の V+ は上の赤レール、GND は上の青レール、V− は下の青レールへ入れる (4-10 と同じ分け方。下の赤レールは使わない)。
   電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
@@ -159,6 +167,10 @@ W1 は 1 kHz・振幅 0.5 V の正弦波。CH1 に RECT、CH2 に HOLD をつな
 | Time | 500 µs/div (1 kHz が 5 周期) |
 | Trigger | CH1、立ち上がり、0.25 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/12-precision-rectifier.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 精密整流 (CH1) は 0〜0.5 V の半波、ホールド (CH2) は約 0.5 V
@@ -170,7 +182,7 @@ cursors: [-833us, 167us]
 measure: [vmax, vmin, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/12-precision-rectifier.svg)
+</details>
 
 図3 の CH1 は 0 V から 0.5 V (5 目盛) まで立つ半波で、入力が負の半周期だけが正に折り返って出る。入力の正の半周期は 0 V に張り付く。
 CH2 (HOLD) は半波の山の高さに張り付いた直流で、山と山の間に C1 が R3 で放電する分だけ、わずかに下がる (1 周期で約 5.5 mV。画面では見えない)。
@@ -212,6 +224,8 @@ HOLD の放電は R3 と Scope の入力 1 MΩ の並列 (90.9 kΩ) で、τ = 1
 `sim/12-precision-rectifier.cir` で図1 を過渡解析で 1 秒走らせ、最後の 0.1 秒を読んだ。比べの「ダイオード 1 本の半波」も同じファイルで解いた。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz・スルーレート 0.3 V/µs・出力は V+ − 1.5 V と V− + 0.1 V で頭打ち。LM358 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RECT の山 | 0.50 V | 0.500 V | 合う |
@@ -221,6 +235,8 @@ HOLD の放電は R3 と Scope の入力 1 MΩ の並列 (90.9 kΩ) で、τ = 1
 | HOLD の平均 | 約 0.49 V | 0.494 V | 合う |
 | HOLD の揺れ | 1 周期 約 5.5 mV の下がり | 0.478〜0.513 V (35 mVpp) | 近い (下の注) |
 | ダイオード 1 本の半波の山 | 約 0.12 V | 0.117 V | 合う |
+
+</details>
 
 HOLD の揺れが計算の 5.5 mV より大きいのは、U2 の出力が RECT の谷の間に −4.9 V まで飽和し、次の山で HOLD まで戻るのに
 スルーレートで約 18 µs かかるため。追いついた所で行き過ぎて C1 を 13 mV ほど余分に充電し、

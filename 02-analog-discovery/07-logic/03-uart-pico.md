@@ -17,6 +17,10 @@ UART0 (GP0) から送る文字を受けて解読する。Pico 2 には 1 秒ご�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/03-uart-pico.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 の UART0 を AD3 で受ける
@@ -35,7 +39,7 @@ wires:
   - 3,2.25 -- MCU.GND3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/03-uart-pico.svg)
+</details>
 
 - Pico 2 の **GP0 (UART0 TX)** を AD の DIO0 (Protocol の RX) につなぐだけ。
   受けるだけなので AD からは何も送らない
@@ -43,6 +47,10 @@ wires:
   共通になる**が、ノイズを避けるため直接線でも渡す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/03-uart-pico.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -63,7 +71,7 @@ wires:
   - AD.GND -- j7 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/03-uart-pico.svg)
+</details>
 
 - `pico2 @ h5` は USB を左に向けた向き。**下の行 (h) の左端がピン 1 = GP0**
   (h5)、3 番目が GND (h7)
@@ -150,6 +158,10 @@ C/C++ のプログラムは、この環境で `PICO_BOARD=pico2` の `.uf2` ま�
 `'U'` (0x55) の 1 フレームを DIO0 の電圧で描くと次のようになる。LSB から送るので、
 スタートビット (L) の後は 1・0・1・0… と交互に並び、ストップビット (H) で終わる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/03-uart-pico.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 'U' の 1 フレームは 86.8 µs、1 ビットは 8.68 µs
@@ -161,7 +173,7 @@ notes:
   - band 0 86.8us: 1 フレーム (10 ビット)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/03-uart-pico.svg)
+</details>
 
 ## 見るべき値
 

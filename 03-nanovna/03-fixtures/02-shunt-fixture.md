@@ -17,6 +17,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/02-shunt-fixture.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 並列 (シャント) 治具
@@ -36,12 +40,16 @@ notes:
   - text 8,1 center: CH1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/02-shunt-fixture.svg)
+</details>
 
 - CH0–CH1 は**直結**のまま。R1 (DUT) がその途中から GND へ枝分かれする
 - ここでは治具が正しく作れたかを確かめるため、100 Ω (オーム) を仮に入れてある
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/02-shunt-fixture.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -67,7 +75,7 @@ wires:
   - o7 -- h7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/02-shunt-fixture.svg)
+</details>
 
 - 10 行を J1 (CH0) から J2 (CH1) まで一直線に通す。R1 は h10 から下 (h7) へ枝分かれし、
   7 行の GND のまとめ (b7〜o7) へつながる
@@ -87,6 +95,10 @@ wires:
 
 100 Ω を GND へ分岐させたときに**見えるはずの画面** (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/02-shunt-fixture.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -104,7 +116,7 @@ notes:
   - text 20M -40dB: S21 は −1.94 dB、S11 は −13.98 dB (直列の 3-1 と逆の出方)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/02-shunt-fixture.svg)
+</details>
 
 ## 見るべき値
 
@@ -125,10 +137,14 @@ S11 = −50 / (2Z + 50)。
 
 `sim/02-shunt-fixture.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (シャント 100 Ω) | 10 MHz・300 MHz | S21 | −1.94 dB (平ら) | −1.94 dB | 合う |
 | 同 | 同 | S11 | −13.98 dB | −13.98 dB (入口 33.3 Ω) | 合う |
+
+</details>
 
 ## 出典
 

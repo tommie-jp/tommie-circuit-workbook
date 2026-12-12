@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/21-rc-phase-shifter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC と CR の 2 つの枝で 90° ずれた 2 つの出力を作る
@@ -51,7 +55,7 @@ notes:
   - text 13.3,3.8 small: B (進み)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/21-rc-phase-shifter.svg)
+</details>
 
 - W1 は振幅 1 V。R1 = R2 = 3.3 kΩ (キロオーム)、C1 = C2 = 1 µF (マイクロファラド) で、fc = 48.2 Hz。商用の 50 Hz の近くで
   大きさがそろう値にした (3-20 の RC と同じ組)
@@ -68,6 +72,10 @@ notes:
 W1 から流れる電流は 100 Hz で最大 0.55 mA (計算値) で、この本の目安 10 mA (0-1) に十分収まる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/21-rc-phase-shifter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/21-rc-phase-shifter.svg)
+</details>
 
 - 5 列が入力 (W1)。上の半分が A の枝 (R1 → 10 列 → C1 → 15 列 → GND)、溝を渡った下の半分が B の枝
   (C2 → 10 列 → R2 → 15 列 → GND)。並びは 3-19 の図2 と同じで、R と C を 3.3 kΩ と 1 µF に替え、CH2 を下の 10 列に固定した
@@ -120,6 +128,10 @@ wires:
 
 50 Hz の画面。B (CH2) は A (CH1) より 90° 進み、大きさはほぼ同じ。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/21-rc-phase-shifter-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 50 Hz — B (CH2) は A (CH1) より 90° 進む
@@ -130,9 +142,13 @@ ch2: {wave: sine 50Hz 0.720V phase 90deg, range: 200mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/21-rc-phase-shifter-1.svg)
+</details>
 
 大きさのそろう 48.2 Hz で XY 表示にすると、円になる。90° ずれた同じ大きさの 2 つは、回る 1 本の矢 (回転磁界) と同じ。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/21-rc-phase-shifter-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -143,7 +159,7 @@ ch2: {wave: sine 48.23Hz 0.707V phase 90deg, range: 200mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/21-rc-phase-shifter-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -167,6 +183,10 @@ CH1・CH2 とも GND 基準なので、汎用のオシロでも先端を当て�
 | 50 Hz | 0.694 V | −46.0° | 0.720 V | +44.0° | 90.0° |
 | 100 Hz | 0.434 V | −64.3° | 0.901 V | +25.7° | 90.0° |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/21-rc-phase-shifter.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 A と B の大きさは周波数で入れ替わるが、位相差は 90° のまま
@@ -183,7 +203,7 @@ notes:
   - mark 100
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/21-rc-phase-shifter.svg)
+</details>
 
 分かること:
 
@@ -198,6 +218,8 @@ notes:
 
 `sim/21-rc-phase-shifter.cir` で A (R1・C1) と B (C2・R2) に 1 V を入れ、30・48.2・50・100 Hz の AC 解析をした。位相差は V(B) / V(A) の角で読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 30 Hz: A / B / 位相差 | 0.849 / 0.528 V / 90.0° | 0.8491 / 0.5282 V / 90.00° | 合う |
@@ -205,6 +227,8 @@ notes:
 | 50 Hz: A / B / 位相差 | 0.694 / 0.720 V / 90.0° | 0.6942 / 0.7197 V / 90.00° | 合う |
 | 100 Hz: A / B / 位相差 | 0.434 / 0.901 V / 90.0° | 0.4344 / 0.9007 V / 90.00° | 合う |
 | W1 の電流 (100 Hz) | 0.55 mA | 0.546 mA | 合う |
+
+</details>
 
 ## 出典
 

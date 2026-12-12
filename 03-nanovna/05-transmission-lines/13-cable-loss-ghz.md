@@ -32,6 +32,10 @@ RG-174 は誘電体の外径 1.52 mm (b = 0.76 mm) と仮定し、50 Ω にな�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/13-cable-loss-ghz.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0-CH1 間に 1 m のケーブル (RG-58 か RG-174)
@@ -50,7 +54,7 @@ notes:
   - text 5.5,2.7 center: 1 m・両端 SMA
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/13-cable-loss-ghz.svg)
+</details>
 
 - TL1 は両端に SMA プラグを付けたケーブル。**BNC のケーブルに変換アダプタを足して測らない**
   (変換 1 個で 2.4 GHz の反射と損失が増え、ケーブルの損失と分けられない。5-9・5-19)
@@ -71,6 +75,10 @@ notes:
 `line` の理想のモデルは損失を持たないので、見えるはずの画面 (理想) は **0 dB の上端に乗ったまま**。
 丸の印は上の式で計算した RG-58 の損失で、実測はこの丸のあたり (実物は 1.5〜2 倍下) に沈む。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/13-cable-loss-ghz.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -90,7 +98,7 @@ notes:
   - mark 2.4G -0.62dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/13-cable-loss-ghz.svg)
+</details>
 
 ## 見るべき値
 
@@ -127,6 +135,8 @@ notes:
    R = 2 Z₀ (α<sub>c</sub> + α<sub>d</sub>) で決めた。LTRA は G を持てないので誘電体の損失も R に寄せた
    (損失が小さいときは同じ減衰になる)。R は周波数で変わるので、周波数ごとに 1 本ずつ置いた
 
+<details><summary>結果の表</summary>
+
 | 図・モデル | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (損失なし) | 900 MHz | S21 | 0.00 dB | 0.00 dB | 合う |
@@ -134,6 +144,8 @@ notes:
 | LTRA (RG-58) | 900 MHz | S21 | −0.36 dB | −0.36 dB | 合う |
 | LTRA (RG-58) | 1.5 GHz | S21 | −0.48 dB | −0.48 dB | 合う |
 | LTRA (RG-58) | 2.4 GHz | S21 | −0.62 dB | −0.62 dB | 合う |
+
+</details>
 
 .meas は \|S21\| を線形で出すので (0.959・0.946・0.931)、20 log₁₀ で dB に直した。式の α を線路の R に置き換えても、同じ減衰が出ることを確かめた。
 

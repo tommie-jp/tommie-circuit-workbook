@@ -17,6 +17,10 @@ LED の電流は ULN2003A が 5 V から吸い込む。クロックは 3-8 の 4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/09-led-illumination-4017.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 40106 の発振で 4017 を進め、ULN2003A が 7 個の LED を順に点ける
@@ -110,7 +114,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/09-led-illumination-4017.svg)
+</details>
 
 - **クロック (U1A)**: 40106 (シュミットインバータ) の 1 回路に R<sub>F</sub> (100 kΩ) と C<sub>F</sub> (2.2 µF (マイクロファラド)) を付けた 3-8 の発振。
   周期は 0.81 × R<sub>F</sub> × C<sub>F</sub> = 0.81 × 100 kΩ × 2.2 µF ≈ 0.18 秒 (5.6 Hz)。係数 0.81 は TI の典型のしきい値 (2.9 V・1.9 V) から出した値で、品によって 2 割ほど動く (目安)
@@ -124,6 +128,10 @@ style:
 ## ユニバーサル基板に組む
 
 飾りに付けて使う作品なので、perfboard に組む。部品が多いので、発振の基板 (5×7 cm) と本体の基板 (9×7 cm) に分けた。LED は飾りの側に置き、8 ピンのヘッダ J1 から線でつなぐ。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/09-led-illumination-4017.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -263,7 +271,7 @@ links:
   - 発振.CLK 本体.CLK
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/09-led-illumination-4017.svg)
+</details>
 
 - **発振の基板 (1 枚め)**: 上の 17 行が 5 V、下の 5 行が GND。40106 (U1) は切り欠きを左にして f12〜l12・f9〜l9。使う回路は A (1 番、f9) → G (2 番、g9) の 1 つで、
   R<sub>F</sub> (e7〜g7) が G から A へ、C<sub>F</sub> (d9〜d6、+ が上) が A から GND へ。使わない入力 (B・C は GND、D・E・F は 5 V) は浮かせない (CMOS の入力は浮かせると電流が増え、誤動作する)
@@ -292,6 +300,10 @@ links:
 | Measurements | Frequency・Maximum・Minimum |
 | カーソル | X1 を 40 ms (Q0 が High)、X2 を 500 ms (Q0 が Low) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/09-led-illumination-4017.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 クロック (CH1) 7 回に 1 回、4017 の Q0 (CH2) が 1 周期ぶん High になる
@@ -303,7 +315,7 @@ cursors: [40ms, 500ms]
 measure: [freq, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/09-led-illumination-4017.svg)
+</details>
 
 - CH1 は 0〜5 V、5.6 Hz の方形波 (High 0.086 秒・Low 0.093 秒)。CH2 は 0.80 Hz (1.25 秒ごと) に 0.18 秒だけ 4.5 V
 - CH2 の High が 5 V に届かないのは、ULN2003A の入力に 1.2 mA ほど流すぶん 4017 の出力の電圧が下がるため (LTspice の値 4.54 V で描いた)
@@ -338,6 +350,8 @@ measure: [freq, vmax, vmin]
 `sim/09-led-illumination-4017.cir` で、40106 の発振 (LTspice の SCHMITT、しきい値は典型値の 2.9 V・1.9 V)、4017 (10-19 と同じ D-FF 5 段と解読、Q7 を RESET へ)、
 ULN2003A の 7 回路 (データシートの等価回路を汎用の NPN で組んだ仮定のモデル) と LED を 4 秒の過渡解析で解いた。4017 の出力は 5 V の源と出力抵抗 400 Ω (データシートの 4.6 V で 1 mA から決めた仮定)。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | クロックの周期 | 0.81 × 100 kΩ × 2.2 µF ≈ 0.18 秒 | 0.179 秒 | 合う |
@@ -347,6 +361,8 @@ ULN2003A の 7 回路 (データシートの等価回路を汎用の NPN で組�
 | LED の電流・ULN2003A の出力の電圧 | 約 15 mA・約 0.73 V | 15.2 mA・0.734 V | 合う |
 | 4017 の High (ULN2003A の入力) | 約 4.5 V | 4.54 V | 合う |
 | 電源の電流の平均 | 15 mA ほど | 14.9 mA | 合う |
+
+</details>
 
 ## 出典
 

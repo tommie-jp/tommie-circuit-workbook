@@ -18,6 +18,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/04-inductor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具にコイルを挿す
@@ -34,9 +38,13 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/04-inductor.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/04-inductor.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -57,7 +65,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/04-inductor.svg)
+</details>
 
 小型の軸型コイル (10 µH) は巻線抵抗 (ESR) ≈ 1.2 Ω (オーム)、巻線間の容量 (Cp) ≈ 2 pF と
 見積もる。
@@ -76,6 +84,10 @@ wires:
 見えるはずの画面 (理想のモデル)。まず SRF のまわりだけを見る。このモデルの共振はとても鋭く
 (幅は数十 kHz)、100 kHz〜40 MHz で掃引すると R の山が 1 本の針になって形が見えない。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/04-inductor-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -92,9 +104,13 @@ notes:
   - text 35.79M 1000000Ω: SRF 35.6 MHz で X が + から − へ
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/04-inductor-1.svg)
+</details>
 
 SRF より下 (100 kHz〜25 MHz) を掃引し直すと、表の 3 点が読める。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/04-inductor-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -115,7 +131,7 @@ notes:
   - text 1M 3000Ω: Q = X / R は約 52 / 480 / 716
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/04-inductor-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -150,11 +166,15 @@ SRF ≈ 1 / (2π√(10 µH × 2 pF)) ≈ 35.6 MHz。このモデルは損失が�
 `sim/04-inductor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図4 | 1 MHz | X | 62.9 Ω | 62.9 Ω | 合う |
 | 図4 | 10 MHz | X | 682.2 Ω | 682.2 Ω | 合う |
 | 図4 | 20 MHz | X | 1.84 kΩ | 1.84 k Ω | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

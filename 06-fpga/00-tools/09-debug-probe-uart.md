@@ -47,6 +47,10 @@ device: PICO
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/09-debug-probe-uart.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Debug Probe の U を UART0 (GP0・GP1) に。AD3 の DIO0 は GP0 を読む
@@ -79,13 +83,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/09-debug-probe-uart.svg)
+</details>
 
 - Pico 2 の UART0 は GP0 (TX)・GP1 (RX)。Probe の U の 3 本と、AD3 の DIO0 (GP0 を読む) と GND をつなぐ
 - AD3 は GP0 を読むだけで、何も出さない
 - SWD の 3 本 (図 3) は、回路図の記号の Pico 2 にパッドが無いので描いていない。つながりは図 3 で見る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/09-debug-probe-uart-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -114,13 +122,17 @@ wires:
   - AD.GND -- i17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/09-debug-probe-uart-1.svg)
+</details>
 
 - `pico2 @ h15` は USB を左に向けた向き。下の行の 15 列が 1 番ピン (GP0)、16 列が 2 番 (GP1)、17 列が 3 番 (GND)
 - Probe の U の線は j 行に、AD3 の線は i 行に挿す。同じ列の i 行と j 行は基板の中でつながっている
 - Probe の線は付属のケーブルの色 (橙が TX、黒が GND、黄が RX)。AD3 の DIO0 は白、GND は黒。赤は使わない (電源を配らない)
 - Probe は下の帯で 180 度回した姿 (U が右) になる。Probe の口の並び (TX・GND・RX) と Pico 2 のピンの並び (GP0・GP1・GND) が合わないので、Probe の黒と橙が 1 か所で交わる。実物でもケーブルはここでねじれる
 - AD3 の GND の黒は、Probe の黄と橙の上を越える。線どうしはつながっていない
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/09-debug-probe-uart-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -142,7 +154,7 @@ wires:
   - PROBE.SD -- MCU.SWDIO
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/09-debug-probe-uart-2.svg)
+</details>
 
 - SWD のパッドは穴に挿さらない。パッドに 3 ピンのピンヘッダを半田付けしておき、Probe の付属のケーブルのうち、先が 0.1 インチのソケットの物を挿す
 - パッドは USB と反対の端に、上から SWDIO・GND・SWCLK の順に並ぶ。Probe の口は左から SC・GND・SD なので、橙 (SC) と黄 (SD) が 1 か所で交わる
@@ -241,6 +253,10 @@ while True:
 1 行 `tick 0` の 8 字が GP0 に出る所を、DIO0 の立ち下がり (最初の字のスタートビット) でトリガして見る。
 8 字が隙間なく続くと仮定して描いた計算の図で、測った波形ではない (UART の送り出しの FIFO は 32 字ぶんあり、8 字はまとめて入る、という見積り)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/09-debug-probe-uart.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 GP0 (TX) に出る 1 行 "tick 0" と CR・LF (115200 bps、8N1)
@@ -255,7 +271,7 @@ cursors: [17.362us, 104.172us]
 trigger: TX falling at 17.362us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/logic/09-debug-probe-uart.svg)
+</details>
 
 - X1 は `t` のスタートビットの始まり (17.36 µs)、X2 は次の `i` の始まり (104.17 µs)。ΔX = 86.81 µs が 1 字 (10 ビット) の長さ
 - 最後の 2 字 `0x0D` (CR)・`0x0A` (LF) が、SDK が `\n` から作った行の終わり

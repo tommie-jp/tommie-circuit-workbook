@@ -33,6 +33,10 @@ device: PICO
 
 ## 状態遷移図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/02-uart-rx.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -48,12 +52,16 @@ STOP --> IDLE : 16 刻み後に 1 なら valid\n0 なら frame_err
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/02-uart-rx.svg)
+</details>
 
 - 状態は 4 つ。`phase` は刻みを数えるデータで、6-1 の `timer` と同じ役 (状態が変わるクロックで 0 に戻す)
 - 読んだビットはシフトレジスタ `shreg` の左から入れて右へ送る。下位ビットから来るので、8 ビット読むと bit0 が右端にそろう
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/02-uart-rx.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -119,7 +127,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/02-uart-rx.svg)
+</details>
 
 - 同じ名前の端子どうしがつながっている (6-2 と同じ描き方)
 - AD3 は DIO0 から字を送る (Protocol の UART)。Pico 2 の GP14 が受ける線 (RXD)
@@ -128,6 +136,10 @@ style:
 - 部品は Pico 2 と AD3 だけ。ピンは 3.3 V (0-3)。AD3 の DIO の出力も 3.3 V なので、そのまま GP14 に入れてよい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/02-uart-rx.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -155,7 +167,7 @@ wires:
   - AD.DIO0 -- j23 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/02-uart-rx.svg)
+</details>
 
 - `pico2 @ h5` は 0-4 と同じ向き。下の列 (h 行) の 4 番 GP2 が 8 列、12 番 GP9 が 16 列、14 番 GP10 が 18 列、15 番 GP11 が 19 列、19 番 GP14 が 23 列、8 番 GND が 12 列
 - AD3 の線は全部、ピンと同じ列の j 行に挿す
@@ -475,6 +487,10 @@ Protocol で送りながら Logic で同じ DIO を見る使い方は、02-analo
 シミュレーションの時刻を写した。スタートビットの立ち下がりを 0 s とした。
 Pico 2 のクロックと送る時刻の重なりは毎回違うので、`SMP` の位置は 1 刻み (13 µs) の幅で前後する。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/02-uart-rx.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 'A' を受ける。SMP は 208 µs ごと、最後に DATA が 0x41
@@ -502,7 +518,7 @@ cursors: [143us, 351us]
 trigger: RXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/02-uart-rx.svg)
+</details>
 
 - `A` = 0x41。下位から 1・0・0・0・0・0・1・0 と来る
 - `SMP` は 10 本。スタート・bit0〜bit7・ストップの真ん中で読んだ印 (ピンには 26 µs 遅れて出る)

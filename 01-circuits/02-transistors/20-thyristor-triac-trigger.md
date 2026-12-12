@@ -27,6 +27,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/20-thyristor-triac-trigger.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 サイリスタ (左) とトライアック (右) の点弧。電源は 12 V の交流アダプタ
@@ -63,7 +67,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/20-thyristor-triac-trigger.svg)
+</details>
 
 図1 の左がサイリスタ、右がトライアック。交流は 12 V の AC アダプタ (片方の端子 AC2 を GND にする)。ゲートの電源は AD3 の Supplies で、
 サイリスタは `SW1` で +5 V から、トライアックは `SW2` で −5 V (VEE) から点ける。CH1 で交流、CH2 でサイリスタのアノード (トライアックを見るときは MT2) を見る。
@@ -79,6 +83,10 @@ style:
 - **損失**: 導通の電圧は約 0.9〜1 V (目安)。24 mA の山で 20 mW ほどで、どちらも熱くならない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/20-thyristor-triac-trigger.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -127,7 +135,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/20-thyristor-triac-trigger.svg)
+</details>
 
 図2 は、上のブロックにサイリスタ、下のブロックにトライアックを置いた。上の + レールは +5 V、− レールは上下とも GND (列 30 でつなぐ)。
 −5 V はレールに出さず、AD3 の V− (紫) を `SW2` の端 (`j17`) へ直につなぐ。
@@ -145,6 +153,10 @@ wires:
 計器は AD3 のオシロ (交流の波形と素子の電圧を並べて見るため)。CH1・CH2 とも 5 V/div、時間軸 5 ms/div、CH1 の立ち上がり 0 V でトリガ。
 Supplies で V+ を +5 V、V− を −5 V にする。CH1 の 1− と CH2 の 2− は GND。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/20-thyristor-triac-trigger-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 SW1 を押し続ける — サイリスタ (CH2) は正の半周期だけ 0.9 V に落ちる
@@ -155,12 +167,16 @@ ch2: {wave: ch1 | clip -20V 0.92V, range: 5V/div, position: 0div}
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/20-thyristor-triac-trigger-1.svg)
+</details>
 
 図3 は `SW1` を押し続けたとき。CH2 (アノード) は正の半周期で約 0.9 V に張り付き (導通)、負の半周期は CH1 と同じ −17 V まで下がる (逆向きを止める)。
 `SW1` を離すと、その半周期の終わり (電流が 0 に近づく所) で切れ、次の正の半周期から CH2 は CH1 と同じ波になる。
 
 2+ を MT2 (`g10`) に挿し替え、`SW2` を押し続けると図4 になる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/20-thyristor-triac-trigger-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -172,7 +188,7 @@ ch2: {wave: ch1 | clip -1V 1V, range: 5V/div, position: 0div}
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/20-thyristor-triac-trigger-2.svg)
+</details>
 
 図4 の CH2 (MT2) は両方の半周期で ±1 V ほどに張り付き、負荷に交流の全部が掛かる。電流が 0 をまたぐ所だけ、点き直すまでの短い間 CH1 に沿う
 (資料の最悪値の 15 mA の点弧保持電流 I<sub>L</sub> の個体では、点き直すのが半周期の 2 割ほど (約 40°) 遅れる)。図は導通の電圧を 1 V と置いた目安の形。
@@ -209,6 +225,8 @@ CH2 は 0.9 V のまま戻らない (主電流は約 6 mA で、2N5064 の I<sub
 mode 3 は直流 5 V で 21〜22 ms だけ押す。サイリスタは電験三種の教科書の 10-5 と同じ NPN + PNP の 2 トランジスタモデル (2N5064 の代用、仮定)、
 交流アダプタは理想の 12 V (振幅 17 V) とした。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | `RG1` を流れる電流 (押している間) | 約 4.3 mA | 4.32 mA | 合う |
@@ -218,6 +236,8 @@ mode 3 は直流 5 V で 21〜22 ms だけ押す。サイリスタは電験三�
 | 押し続けたときの負荷の電圧の平均 | 約 5 V (Vm / π = 5.4 V から導通の電圧の分を引く) | 4.96 V | 合う |
 | 21〜22 ms だけ押したとき (交流) | その半周期だけ導通し、次は消える | 21.5 ms で 10 mA、25 ms で 23.6 mA、29.7 ms で切れ、45 ms は 0 mA | 合う |
 | 21〜22 ms だけ押したとき (直流 5 V) | 離しても点いたまま | 45 ms でも 6.06 mA、導通の電圧 0.88 V | 合う |
+
+</details>
 
 トライアックは LTspice に部品が無く、4 つの象限の違いを持つモデルも用意していないので、回していない (対象外)。
 トライアックの数は資料の値からの算術で、主電流の山 (17 − 1) V / 680 Ω ≈ 23.5 mA と、ゲートの電流 (5 − 0.8) V / 1 kΩ ≈ 4.2 mA (目安) を、I<sub>H</sub>・I<sub>GT</sub> と比べた。

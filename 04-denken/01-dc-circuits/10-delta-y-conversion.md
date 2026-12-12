@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/10-delta-y-conversion.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 デルタ結線 (左) とスター結線 (右)
@@ -60,7 +64,7 @@ notes:
   - text 18,9 left: C
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/10-delta-y-conversion.svg)
+</details>
 
 - 左が Δ: Rab = 1.1 kΩ (キロオーム、A-B)、Rbc = 4.3 kΩ (B-C)、Rca = 4.7 kΩ (C-A)。3 本の和は 10.1 kΩ
 - 右が Y: 変換の式で Ra = 1.1 × 4.7 / 10.1 = 512 Ω、Rb = 1.1 × 4.3 / 10.1 = 468 Ω、
@@ -79,6 +83,10 @@ notes:
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/10-delta-y-conversion.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 Δ (3〜13 列) と Y (18〜29 列)
@@ -95,7 +103,7 @@ notes:
   - text: "Y の端子: A = 18 列、B = 26 列、C = 29 列 (22 列が Y の中心)"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/10-delta-y-conversion.svg)
+</details>
 
 - Δ は 3 列 (A)・8 列 (B)・13 列 (C) の 3 列で 3 本がつながる。Rca は 3 列から 13 列まで長く渡す
 - Y は 22 列が中心の点。Ra・Rb・Rc の片方のピンがすべて 22 列に入る
@@ -137,11 +145,15 @@ notes:
 
 `sim/10-delta-y-conversion.cir` で Δ と Y を別々に組み、A に 5 V、B を 0 V、C を開放にして、電流と C の電圧を読んだ。他の端子の組の抵抗は算術で確かめた (4.3k // 5.8k = 2.47 kΩ、4.7k // 5.4k = 2.51 kΩ、3.3k // 6.6k = 2.2 kΩ)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R_AB | 980 Ω | Δ 980.2 Ω、Y 980.0 Ω | 合う |
 | 電源の電流 | 5.10 mA | 5.101 / 5.102 mA | 合う |
 | C の電圧 | Δ 2.39 V、Y 2.40 V | Δ 2.389 V、Y 2.398 V | 合う |
+
+</details>
 
 ## 出典
 

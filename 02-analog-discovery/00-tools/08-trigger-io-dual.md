@@ -23,6 +23,10 @@ T1・T2 を結ばないときとの違いも確かめる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/08-trigger-io-dual.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 台の T1・T2・GND を結び、W1 を両方の CH1 に入れる
@@ -54,7 +58,7 @@ wires:
   - 6,3.75 -- 6,4.25
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/08-trigger-io-dual.svg)
+</details>
 
 - A が 1 台目、B が 2 台目。A の W1 (1 kHz の正弦波) を、1 台目の 1+ と 2 台目の 1+ の両方に入れる
 - T1 は T1 に、T2 は T2 に結ぶ。**GND も必ず結ぶ** (クロストークを減らすため。T1 は GND の線と撚り合わせ、線は短く)
@@ -73,6 +77,10 @@ wires:
 
 Dual Mode の操作の名前は Digilent の記事 (出典) による。WaveForms の版で画面の名前は変わることがある (目安)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/08-trigger-io-dual.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 T1・T2 で結ぶと 2 台の CH1 が重なる — 位相差 0°、どちらも Vpp 2.00 V
@@ -83,7 +91,7 @@ ch2: {wave: sine 1kHz 1V, range: 500mV/div, position: 0.5div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/08-trigger-io-dual.svg)
+</details>
 
 図2 の ch2 は 2 台目の CH1。重なって見えないよう、基準の位置だけ 0.5 目盛上げてある (尺度は同じ 500 mV/div)。
 

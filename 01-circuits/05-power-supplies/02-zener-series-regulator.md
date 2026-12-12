@@ -22,6 +22,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/02-zener-series-regulator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ツェナー + Tr のシリーズレギュレータ (CH1 は出力の電圧)
@@ -47,7 +51,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/02-zener-series-regulator.svg)
+</details>
 
 - Rz は DZ に電流を流す抵抗で、DZ (5.1 V 品) が基準になる。Q1 のベースは
   DZ の両端の電圧に固定される。この回路の DZ の電流は約 5.8 mA で、そのときのツェナー電圧は
@@ -60,6 +64,10 @@ style:
   Q1 が発熱するのがこの方式の弱点で、3 端子レギュレータも同じ弱点を持つ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/02-zener-series-regulator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -94,7 +102,7 @@ wires:
   - AD.1- -- -b20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/02-zener-series-regulator.svg)
+</details>
 
 - ツェナー (DZ) は帯のある側 (カソード) を 9 列、アノードを 13 列に挿す。
   アノードは a13 から − レールへ、カソードは Rz とベースへつなぐ

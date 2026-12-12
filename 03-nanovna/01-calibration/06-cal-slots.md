@@ -45,6 +45,10 @@ NanoVNA は校正した補正係数を**複数のスロット**に保存でき�
 スロットを呼び出した直後に Thru を測り直すと、保存したときと同じ
 理想値に戻るはずである。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/06-cal-slots.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -62,7 +66,7 @@ notes:
   - text 131M -40dB: 理想は平ら (S21 は 0 dB、S11 は −∞ で枠の下)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/06-cal-slots.svg)
+</details>
 
 ## 見るべき値
 

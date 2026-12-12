@@ -55,6 +55,10 @@ PC の Verilator で同じ `TD4.v` を回し、リセット後の立ち上がり
 
 図1・図2 は 5-5 と同じで、USB ケーブルが給電とシリアルを兼ねる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/14-usb-serial.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -118,12 +122,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/14-usb-serial.svg)
+</details>
 
 - SW1 が表示の頻度、SW2〜SW4 が TD4 の IN (プログラム A は IN を読まない)
 - AD3 は GP16 (CLK)・GP17 (AUX)・GP18〜GP21 (OUT の写し) を読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/14-usb-serial.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -173,7 +181,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/14-usb-serial.svg)
+</details>
 
 - PC につなぐのは Pico 2 の USB コネクタ (図の左端)
 - DIP スイッチは下の列の左から 4・3・2・1。**右端が SW1**
@@ -277,6 +285,10 @@ USB なしの `build/serial514.uf2` は 95 232 バイト、text 51 432 バイト
 
 図3 は TD4 の OUT (DIO5〜DIO2 を 16 進のバスにした)。上の 12 行の `out=` と同じ並びになる。**時間の目盛は仮** (1 クロックを 1 ms と置いた)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/14-usb-serial.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 シリアルの out= と同じ並びが、OUT のバスに出る (1 クロックを 1 ms と置いた仮の目盛)
@@ -296,7 +308,7 @@ cursors: [250us, 10.25ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/14-usb-serial.svg)
+</details>
 
 - `8` が 2 クロック続くのは `OUT 1000` が 2 つ並ぶため、`1` が 2 クロック続くのは `JMP 0000` で OUT が変わらないため (5-8)
 - シリアルの行は、Logic に出していない `pc` と `op` も読める

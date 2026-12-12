@@ -31,6 +31,10 @@ QRP の送信機で、1 石では足りない出力を**トランジスタを 2 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/26-parallel-final-ballast.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2N3866 を 2 石並列にした A 級の増幅段 (各エミッタにバラスト 22 Ω)
@@ -79,7 +83,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/26-parallel-final-ballast.svg)
+</details>
 
 - `R1`・`R2` の分圧がベースを約 1.14 V に置き、各石のエミッタは約 0.44 V、**エミッタ電流は 1 石あたり約 20 mA** (0.44 V / 22 Ω)。
   2 石で 40 mA の A 級
@@ -91,6 +95,10 @@ style:
 - 頭打ち: コレクタ電流 40 mA が 0 まで振れる範囲は 40 mA × 51 Ω ≈ 2 V<sub>p</sub> (4 Vpp、+16 dBm) まで。入力 1 Vpp が目安
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/perfboard/26-parallel-final-ballast.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -173,7 +181,7 @@ wires:
   - y13 -- y14 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/perfboard/26-parallel-final-ballast.svg)
+</details>
 
 - **TO-39 の 3 本のピンは、E と C が向かい合い (0.2 インチ)、B がその間から直角に出る**。穴の格子にそのまま合うので、
   Q1 は `h7` (E)・`g6` (B)・`f7` (C) の L の字に挿す (型番を書くと E・B・C の順に穴を当てる)。出っ張り (タブ) の隣が E。
@@ -202,6 +210,10 @@ wires:
 | 時間軸 | 100 ns/div (3.5 周期) |
 | トリガ | CH2 の立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/26-parallel-final-ballast.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH2) と出力 (CH1) — 3.5 MHz、出力は約 4.2 倍で逆位相
@@ -212,7 +224,7 @@ ch2: {wave: sine 3.5MHz 0.5Vpp, range: 100mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/26-parallel-final-ballast.svg)
+</details>
 
 - CH1 は約 2.1 Vpp (計算値 2.10 Vpp) で、CH2 (0.5 Vpp) の約 4.2 倍。逆位相
 - AD3 のオシロの帯域は 9 MHz なので、3.5 MHz では振幅が数 % 低く読める。入力と出力の比 (利得) はその影響を受けない
@@ -256,6 +268,8 @@ measure: [vpp, freq, phase]
 Q2 だけ温度を 27 °C と 45 °C にして、バラストあり (`cfg=1`: 22 Ω × 2) とバラストなし (`cfg=2`: エミッタを結んで 11 Ω 1 本) を比べた。
 2N3866 のモデルは hFE 80・f<sub>T</sub> 約 500 MHz・C<sub>ob</sub> 3.5 pF の目安から作った仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ベース電圧 | 約 1.14 V | 1.140 V | 合う |
@@ -269,6 +283,8 @@ Q2 だけ温度を 27 °C と 45 °C にして、バラストあり (`cfg=1`: 22
 | --- | --- | --- |
 | バラスト 22 Ω × 2 (この題) | 20.10 mA・20.10 mA | 20.01 mA・21.26 mA (+6 %) |
 | バラストなし (共通の 11 Ω 1 本) | 20.10 mA・20.10 mA | 12.97 mA・28.41 mA (2.2 倍) |
+
+</details>
 
 18 °C で V<sub>BE</sub> が約 36 mV ずれると、指数の曲線だけなら exp(36 / 26) ≈ 4 倍に片寄るはずで、LTspice の 2.2 倍はベースの 10 Ω と
 モデルの内部抵抗が少し帰還として効いたぶん。バラストありの +6 % は、36 mV を 2 本の 22 Ω と re で割った値

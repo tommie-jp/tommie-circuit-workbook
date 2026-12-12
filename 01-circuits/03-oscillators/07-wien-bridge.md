@@ -25,6 +25,10 @@ LC も水晶も使わずに作れるのがウィーンブリッジ発振回路�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/07-wien-bridge.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ウィーンブリッジ発振回路 (ダイオードで振幅を安定化)
@@ -67,7 +71,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/07-wien-bridge.svg)
+</details>
 
 - 図1 左上の **+5 V と −5 V は、AD3 の Supplies の V+ と V−**。U1 の PIN 8 が +5 V、PIN 4 が −5 V
   (回路図の OP アンプには電源のピンを描かないので、記号に注記を添えた)。
@@ -97,6 +101,10 @@ style:
   ±1.6 V ほどの振幅ならこの範囲に収まる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/07-wien-bridge.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -139,7 +147,7 @@ notes:
   - text below: 上の赤 = +5V、上の青 = GND、−5V は PIN 4 へ直接
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/07-wien-bridge.svg)
+</details>
 
 - 図2 の上の箱が AD3。**V+ (+5 V) は赤い線で上の赤レール (左端の列) へ、GND は黒い線で上の青レールへ**入れる。
   赤レールは左端の列で下の赤レールとつなぎ、U1 の PIN 8 (V+) は下の赤レールから挿す。
@@ -176,6 +184,10 @@ Scope:
 
 1+ を出力 (CH1)、2+ を + 入力 (CH2) につなぐ。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/07-wien-bridge.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力 (CH1) と + 入力 (CH2) — 振幅は 1/3 で同相、1 周期が約 1.01 ms
@@ -187,7 +199,7 @@ cursors: [0, 1.0136ms]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/07-wien-bridge.svg)
+</details>
 
 図3 は、下の SPICE の波形 (基本波と 3 次の高調波) から作った画面。カーソルの 1 周期の間隔 (ΔX (Δ はデルタ)) は約 1.01 ms で、1/ΔX が約 987 Hz。
 CH2 (+ 入力) は CH1 (出力) の 1/3 の高さで、山と谷の時刻がほぼ同じ (同相)。頭がわずかに平らに見えるのが、ダイオードによる歪み。
@@ -199,6 +211,10 @@ Spectrum を OUT に当て、周波数を 0〜5 kHz、窓を Flat top (振幅を
 基本波 (約 987 Hz) の山と、その 3 倍 (約 2.96 kHz) の山の高さの差が、歪みの大きさになる。
 
 見えるはずの画面 (図3 と同じ SPICE の値 — 基本波 1.628 V・3 次 65.2 mV (ピーク) — から描いた計算値で、実測ではない)。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/spectrum/07-wien-bridge.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -215,7 +231,7 @@ signal:
 markers: [986.55Hz, 2959.65Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/spectrum/07-wien-bridge.svg)
+</details>
 
 - 山の高さは 50 Ω の電力の dBm で出る。基本波は約 +14.2 dBm、3 次は約 −13.7 dBm で、差は約 27.9 dB。65.2 mV ÷ 1.628 V ≈ 4.0 % (THD の目安) と合う
 - 偶数次 (2・4 倍) がほとんど出ないのは、D1 と D2 が正負で対称に働くため。偶数次が目立つなら、2 つのダイオードの特性がそろっていない
@@ -255,6 +271,8 @@ OUT と GND の間を AD3 の Scope (0-3) で見て、周期と振幅 (山から
 LM358 は 1 極の簡易モデル (GBW 1 MHz・SR 0.3 V/µs、出力は V+ − 1.5 V と V− + 0.1 V で頭打ち)、1N4148 は標準的なモデルで、**仮定であり実測ではない**。
 部品の誤差は入れていない。「見るべき値」の表の SPICE の数字はこの確かめと同じ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の周波数 | 約 987 Hz (計算値 995 Hz) | 986.5 Hz | 合う |
@@ -263,6 +281,8 @@ LM358 は 1 極の簡易モデル (GBW 1 MHz・SR 0.3 V/µs、出力は V+ − 1
 | + 入力の振幅 | 約 1.1 Vpp (1/3) | 1.088 Vpp (0.342 倍) | 合う |
 | R4 の両端の最大 | 約 0.39 V | 0.394 V | 合う |
 | 歪み率 (THD、2〜9 次) | 約 4 % | 3.9 % (3 次が 3.7 %) | 合う |
+
+</details>
 
 ## 出典
 

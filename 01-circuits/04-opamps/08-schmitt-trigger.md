@@ -18,6 +18,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/08-schmitt-trigger.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 シュミットトリガ (CdS + ヒステリシス)
@@ -58,7 +62,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/08-schmitt-trigger.svg)
+</details>
 
 - 左の VP・VN は ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1・4-4 と同じ)
 - − 入力 (CdS・RFIX の分圧) は 4-4 と同じ。VR1 のワイパーはしきい値の基準電圧を
@@ -72,6 +76,10 @@ style:
   しきい値ぴったりで揺れてもちらつかなくなる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/08-schmitt-trigger.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -122,7 +130,7 @@ notes:
   - text below: 上は 赤 +5V・青 GND、下は 赤 +5V・青 −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/08-schmitt-trigger.svg)
+</details>
 
 - 図2 は 4-4 のブレッドボードに Rref と Rh を足した形。左上の AD3 Supplies は図1 の VP・VN (±5 V 電源) に当たる。V+ は上の赤レール、
   GND は上の青レール、V− はブレッドボードの左端を下ろして下の青レールへ入れる (下の赤レールは 1 列目の赤い線で +5 V をもらう)。
@@ -148,6 +156,10 @@ notes:
 | Time | 100 ms/div。Mode は Single か Screen にして、手で CdS を覆い、1 秒かけて開く |
 | Trigger | CH1、立ち下がり、+1 V (覆い始めた直後) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/08-schmitt-trigger.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 − 入力 (CH1) を下げて上げる — 出力 (CH2) はしきい値が 2 つ
@@ -159,7 +171,7 @@ cursors: [141ms, 532ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/08-schmitt-trigger.svg)
+</details>
 
 図3 は − 入力が直線で下がって上がると仮定した想定図で、実際の CdS はなだらかに変わる。CH1 は +1 V (左端のトリガ点) から 0.3 秒で −2 V へ下がり、同じ傾きで戻る。
 下がるとき、CH1 が −0.41 V (カーソル X1、0.141 秒) を切った所で CH2 が −4.5 V から +3.5 V に跳ぶ。上がるとき、CH2 が戻るのは +0.32 V (X2、0.532 秒) を越えた所。
@@ -210,12 +222,16 @@ Rh を大きくするほど 4-4 の無帰還の比較器に近づく。
 オペアンプは 1 極の簡易モデル。出力 High は 3.5 V、Low は 17 mA を吸い込むので −4.5 V と**仮定した** (LM358 相当の仮定で、実測ではない)。
 VR1 のワイパーの出力抵抗は、0 Ω (表の計算) と 2.5 kΩ (中点の実際) の 2 通りを走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | + 入力のしきい値 (出力 High) | 約 +0.32 V | +0.318 V (ワイパー 2.5 kΩ では +0.389 V) | 合う (後者は本文の +0.39 V と同じ) |
 | + 入力のしきい値 (出力 Low) | 約 −0.41 V | −0.409 V (同 −0.500 V) | 合う (後者は本文の −0.50 V と同じ) |
 | 暗くなって点灯する CdS | 約 11.8 kΩ 以上 | 11.82 kΩ (同 12.2 kΩ) | 合う |
 | 明るくなって消灯する CdS | 約 8.8 kΩ 以下 | 8.78 kΩ (同 8.6 kΩ) | 合う |
+
+</details>
 
 ## 出典
 

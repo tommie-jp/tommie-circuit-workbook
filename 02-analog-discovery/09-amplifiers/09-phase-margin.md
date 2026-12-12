@@ -24,6 +24,10 @@ V<sub>e</sub> がそのまま読める。回路は閉じたまま (直流の動�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/09-phase-margin.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 帰還点 fb に Cp を足す。CH1 は誤差 Ve、CH2 は帰還 Vfb
@@ -70,13 +74,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/09-phase-margin.svg)
+</details>
 
 - R1・R2・Cin・Rf・Rg・Cg は 9-2 と同じ (交流の利得 1 + Rf / Rg = 11 倍、直流は 1 倍)
 - Cp (2.2 nF) は fb から GND へ。fb から見た抵抗 Rf ∥ Rg = 909 Ω (オーム) と組んで、β に 1 / (2π (パイ) × 909 Ω × 2.2 nF) = 79.6 kHz の極を作る
 - CH1 は 1+ を + 入力、1− を fb (− 入力) に当てた差動で、V<sub>e</sub> を読む。CH2 は 2+ を fb、2− を GND に当てて V<sub>fb</sub> を読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/09-phase-margin.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -119,7 +127,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/09-phase-margin.svg)
+</details>
 
 - 9-2 の配置から、計器の線を 3 本替えて Cp を 1 本足した。1+ (橙) は 3=IN1+ の 13 列、1− (白) は 2=IN1− の 14 列、
   2+ (紫) は fb の上ブロックの 20 列 (`c14 -- c20` で 2=IN1− とつながる)
@@ -140,6 +148,10 @@ Network が描く Gain が |T|、Phase が T の位相。**Gain が 0 dB を切�
 
 閉じたループの段の応答も見ておく。位相余裕が小さいほど行き過ぎが大きい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/09-phase-margin.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 段の応答 (Cp 2.2 nF)。帰還は 19 % 行き過ぎてから落ち着く (計算)
@@ -151,7 +163,7 @@ cursors: [0, 6.65us]
 measure: [vpp, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/09-phase-margin.svg)
+</details>
 
 図3 は Cp 2.2 nF の計算値。T の 2 つの極から閉じたループは 2 次の低域 (f<sub>0</sub> = √(90.9 kHz × 79.6 kHz) = 85.1 kHz、
 Q = √(90.9 / 79.6) = 1.07) になり、段の 10 mV に対して 1.9 mV (19 %) 行き過ぎる。山はカーソル X2 の 6.65 µs (マイクロ秒)。
@@ -180,6 +192,10 @@ CH2 は AC 結合で fb の交流分だけを見たもので、利得 11 倍の�
 | 2.2 nF | 79.6 kHz | 68.8 kHz | −130.8° | 49.2° | 19 % |
 | 10 nF | 17.5 kHz | 38.0 kHz | −155.3° | 24.7° | 49 % |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/09-phase-margin.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 ループ利得 T (CH2/CH1)。0 dB を切る所の位相と −180° の差が位相余裕 (計算)
@@ -201,7 +217,7 @@ notes:
   - mark 90.9k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/09-phase-margin.svg)
+</details>
 
 - Cp を大きくするほど f<sub>c</sub> が下がり、そこでの位相が −180° に近づく。位相余裕 45° が設計の目安としてよく使われ、
   2.2 nF はそのすぐ上、10 nF は大きく下回る
@@ -215,6 +231,8 @@ notes:
 オペアンプは 9-2 と同じ 1 極の汎用モデル (GBW 1 MHz、SR 0.3 V/µs)。**仮定で、実測の値ではない**。
 T は V(fb) / (V(+ 入力) − V(fb)) を複素数で読み、位相余裕は f<sub>c</sub> での T の実部と虚部の角度から求めた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | f<sub>c</sub> (なし・2.2 nF・10 nF) | 90.9・68.8・38.0 kHz | 90.9・68.8・38.0 kHz | 合う |
@@ -222,6 +240,8 @@ T は V(fb) / (V(+ 入力) − V(fb)) を複素数で読み、位相余裕は f<
 | 20 kHz の \|T\| (2.2 nF) | 4.4 倍 (12.9 dB) | 4.41 倍 | 合う |
 | 閉じたループの山 (2.2 nF・10 nF) | 1.20 倍・2.3 倍 | 1.21・2.33 倍 | 合う |
 | 段の行き過ぎ (なし・2.2 nF・10 nF) | 0・19・49 % | 0.5・19.5・50.0 % | 合う |
+
+</details>
 
 段を 40 mV にすると、10 nF の行き過ぎは 43 % に減った (誤差の電圧が大きく、モデルのスルーレートで頭打ちになるため)。
 図3 の段を 10 mV にしたのはこのため。

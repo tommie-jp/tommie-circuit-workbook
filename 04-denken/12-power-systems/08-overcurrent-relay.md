@@ -30,6 +30,10 @@ V0 は事故の前 (常時の電流) の Vs、Vf は事故の後の Vs。Vf が 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/08-overcurrent-relay.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 過電流継電器 (比較器 U1・リレー K1・自己保持)
@@ -90,7 +94,7 @@ wires:
   - 8.5,1.5 |- Q1.B
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/08-overcurrent-relay.svg)
+</details>
 
 - 電源は 5 V の USB AC アダプタ (0.5 A 以上)。リレーのコイル (100 mA) の逆起電力から AD3 を守るため、AD の Supplies は使わない
 - 負荷: RL1 (470 Ω) が常時の負荷で 10.4 mA。S1 を閉じると RL2 が並列に入る (事故)。RL2 は 330 Ω と
@@ -105,6 +109,10 @@ wires:
 - D1 (1N4148) はコイルの逆起電力を逃がす (回路の本の 7-1 と同じ)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/08-overcurrent-relay.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -161,7 +169,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/08-overcurrent-relay.svg)
+</details>
 
 - 上の赤・青のレールと下の赤・青のレールは、右端 (29・30 列) でつなぐ。どちらも +5 V と GND
 - U1 (LM393、切り欠きを左) は 8〜11 列。下の段が 1 番 OUT (8 列)・2 番 IN− (9 列)・3 番 IN+ (10 列)・4 番 GND (11 列)、
@@ -208,6 +216,10 @@ wires:
 遮断したら S1 を開き、**5 秒ほど待ってから** RST を押す (Cf が常時の 0.104 V に戻るのを待つ。戻る前に
 S1 を閉じると、動作時間が短く出る)。RL2 を差し替えて同じことをする。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/08-overcurrent-relay.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 RL2 = 150 Ω — T が 0.2 V に届く 0.385 s 後に遮断する
@@ -218,7 +230,7 @@ ch2: {wave: "= 0.104V*(1 - step(t)) + step(t)*(1 - step(t - 385ms))*(0.404V - 0.
 cursors: [1ms, 386ms]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/08-overcurrent-relay.svg)
+</details>
 
 CH1 (M) は事故で 0.104 V から 0.404 V に跳び、0.385 s 後にリレーが負荷を切って 0 V になる。CH2 (T) は τ = 1 s で
 0.404 V へ向かって上がり、0.200 V (整定) を越えた所で遮断が起きる。遮断の後は Cf の電荷が Rf と Rs を通って抜け、
@@ -259,6 +271,8 @@ CH1 も CH2 も GND 基準なので、汎用オシロでも図1 のまま測れ�
 行い、T が 0.2 V を越える時刻を読んだ。比較器とリレーは置いていない (接点は閉じたまま。動いた後の自己保持は
 回路の動きで、算術でも SPICE でも数は出ない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 常時の V0 | 0.104 V | 0.104 V | 合う |
@@ -267,6 +281,8 @@ CH1 も CH2 も GND 基準なので、汎用オシロでも図1 のまま測れ�
 | 動作時間 (150 Ω) | 0.385 s | 0.386 s | 合う |
 | 1 kΩ で T の最大 | 0.2 V に届かない | 0.152 V | 合う |
 | Q1 のベース電流 | 4.3 mA | (算術) (5 − 0.7) V ÷ 1 kΩ = 4.3 mA。コイル 100 mA に対して 23 倍の余裕 | 合う |
+
+</details>
 
 ## 出典
 

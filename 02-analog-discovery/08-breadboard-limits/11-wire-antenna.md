@@ -21,6 +21,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/11-wire-antenna.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ワイヤのアンテナの等価回路 (誘起電圧 e とワイヤの容量 Cant)
@@ -40,7 +44,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/11-wire-antenna.svg)
+</details>
 
 - e と C<sub>ant</sub> は部品ではなく、ワイヤを電波の中に置いたときの等価回路。e は放送波の電界がワイヤに起こす電圧
   (電界 × 実効高。短いワイヤの実効高は長さのおよそ半分)、C<sub>ant</sub> はワイヤと周り (GND・机・床) の間の容量
@@ -48,6 +52,10 @@ style:
 - CH1 (Scope の 1+) の入力は 1 MΩ ∥ 24 pF で、R<sub>T</sub> が無いときはこれが節点の負荷になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/11-wire-antenna.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - a6 -- -t6 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/11-wire-antenna.svg)
+</details>
 
 - 10 列が入力の節点。緑のワイヤの先はどこにもつながず、机の上に伸ばしておく
 - R<sub>T</sub> (6→10 列) と、6 列から GND のレールへ下ろす黒いジャンパは、終端するときだけ挿す
@@ -92,6 +100,10 @@ wires:
 線の周波数は地域で違う。東京なら NHK 第 1 の 594 kHz と第 2 の 693 kHz、ほかの地域は近くの局の周波数の線を探す
 (中波の局は 9 kHz おきの周波数に置かれる)。図3 は 594 kHz の局 1 つだけが来ているとした長いワイヤ (1 m) の画面。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/spectrum/11-wire-antenna.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 1 m のワイヤで 594 kHz の放送波が −43.6 dBm (1.47 mV 実効値) に立つ
@@ -105,10 +117,14 @@ signal: sine 594kHz 2.08mV
 markers: [594kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/spectrum/11-wire-antenna.svg)
+</details>
 
 Scope で同じ節点を見ると、図4 のように 2 mV ほどの正弦波が見える。実際には放送の音声で振幅が揺れ (AM)、
 ほかの局の波も重なるので、時間波形よりスペクトルのほうが読みやすい。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/11-wire-antenna.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -119,7 +135,7 @@ ch1: {wave: sine 594kHz 2.08mV, range: 1mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/11-wire-antenna.svg)
+</details>
 
 AD3 の Scope は 14 ビットなので、±2.5 V の Range では 1 段がおよそ 0.3 mV (5 V ÷ 16384、目安)。
 2 mV の波は 14 段ほどの階段に見える。Spectrum は多くの点の平均で読むので、これより小さい線 (10 cm のワイヤの −78 dBm) も読める。
@@ -159,11 +175,15 @@ GND の線と撚り合わせる (撚り線) か、同軸ケーブル (BNC アダ
 `sim/11-wire-antenna.cir` で、誘起電圧 e → C<sub>ant</sub> → 節点 (1 MΩ ∥ 24 pF、R<sub>T</sub> の有無) を 594 kHz で交流解析した
 (電界・実効高・容量は本文の仮定)。
 
+<details><summary>結果の表</summary>
+
 | 条件 | 本文の数字 (節点の実効値) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 10 cm、終端なし | 29.4 µV | 29.41 µV、+0.6° | 合う |
 | 1 m、終端なし | 1.47 mV | 1.4705 mV、+0.5° | 合う |
 | 1 m、R<sub>T</sub> 1 kΩ | 0.185 mV | 0.18494 mV、+82.8° | 合う |
+
+</details>
 
 dBm は 10 log₁₀ (V<sub>rms</sub>² / 50 Ω / 1 mW) の算術で、LTspice の電圧から出した。
 

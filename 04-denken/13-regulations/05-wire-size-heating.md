@@ -31,6 +31,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/05-wire-size-heating.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 細い電線 (等価回路) の電圧降下と発熱を 4 端子で測る
@@ -55,13 +59,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/05-wire-size-heating.svg)
+</details>
 
 - V1 は USB の 5 V (0.2 A 以上出せるもの。1-9 と同じ)。0.76 W なので USB 給電の Supplies の目安 (2 レールで 1 W) にも収まるが、1-9 と同じ組み方にした
 - R_W は電線そのものの抵抗 (等価回路)。部品ではない。R_L (22 Ω、1 W) が負荷
 - CH1 は電線の両端 (差動、4 端子)。CH2 は負荷の電圧 (GND 基準)。電流は I = CH2 ÷ 22 Ω、電線の抵抗は R_W = CH1 ÷ I
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/breadboard/05-wire-size-heating.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -102,7 +110,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/breadboard/05-wire-size-heating.svg)
+</details>
 
 - 上の + レールが 5 V。4 列から赤い線で溝を渡り、下の段の j4 から電線 (コイル) を通って j12 へ。R_L (12〜18 列) を下の GND のレールへ
 - CH1 の 1+ は上の段の 4 列から緑の線で 7 列へ出して挿す。1− と CH2 の 2+ は、12 列から溝を渡った上の段 (12 列・15 列)。
@@ -155,6 +163,10 @@ wires:
 | 22 Ω | 伸ばす | 152 → 151 mA | 1.66 → 1.67 V | 253 mW | 11.02 Ω | 1.6 °C |
 | 22 Ω | コイル | 152 → 148 mA | 1.66 → 1.75 V | 258 mW | 11.84 Ω | 20.7 °C |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/graph/05-wire-size-heating.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 電流と温度上昇 — 巻いたコイルは伸ばした線の 12 倍以上温まる
@@ -169,7 +181,7 @@ notes:
   - level 40K
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/graph/05-wire-size-heating.svg)
+</details>
 
 分かること:
 
@@ -190,6 +202,8 @@ notes:
 直流の動作点を求めた。温度上昇そのもの (熱抵抗の釣り合い) は SPICE の対象外なので、ΔT = R_th I² R_W と R_W(T) を
 くり返し解いた算術で出した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice / 算術 | 判定 |
 | --- | --- | --- | --- |
 | R_W (20 °C、算術) | 10.95 Ω | 1.72 × 10⁻⁸ × 5 ÷ (π (パイ) × 0.05² × 10⁻⁶) = 10.950 Ω | 合う |
@@ -198,6 +212,8 @@ notes:
 | 47 Ω・直後 / コイル | 86.3 / 85.9 mA、0.945 / 0.965 V | 86.28 / 85.86 mA、0.9448 / 0.9646 V | 合う |
 | コイルの ΔT (算術) | 20.7 °C | 80 K/W × 0.2585 W = 20.7 K、11.84 ÷ 10.95 − 1 = 8.1 % = 20.7 K × 0.393 % | 合う |
 | 許容電流 (算術、ΔT 40 K) | 0.20 / 0.70 A | √(40 ÷ (80 × 12.67)) = 0.199 A、√(40 ÷ (6.37 × 12.67)) = 0.704 A | 合う |
+
+</details>
 
 ## 出典
 

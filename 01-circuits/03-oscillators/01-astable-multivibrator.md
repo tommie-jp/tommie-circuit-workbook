@@ -21,6 +21,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/01-astable-multivibrator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 非安定マルチバイブレータ (Q1・Q2 を左右に、C1・C2 が中央で交差する)
@@ -56,7 +60,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/01-astable-multivibrator.svg)
+</details>
 
 - 図1 は左右対称に描いてある。左が Q1、右が Q2。上の線が +5 V で、各コレクタの上に
   負荷の抵抗と LED が並ぶ。**R1・D1 が Q1 の負荷、R2・D2 が Q2 の負荷。** どちらもトランジスタがオンのときだけ点く
@@ -71,6 +75,10 @@ style:
   約 0.7 V に届くと Q2 がオンになる。今度は C2 が Q1 のベースを押し下げる。これを繰り返す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/01-astable-multivibrator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -119,7 +127,7 @@ wires:
   - SC.2- -- -b11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/01-astable-multivibrator.svg)
+</details>
 
 図2 は回路図と同じ並びで、左に Q1 の組 (R1・D1・C1・R4)、右に Q2 の組 (R3・C2・D2・R2)
 を鏡に映した形で置く。ブレッドボードの上半分 (a〜e 行) が回路図の上半分 (抵抗・LED・コンデンサ)、下半分 (f〜j 行) が
@@ -158,6 +166,10 @@ CH1 に Q1 のコレクタ、CH2 に Q2 のコレクタをつなぎ、2 つの�
 | Time | 250 ms/div (2.5 秒で周期が約 2 つ見える) |
 | Trigger | CH1、立ち上がり、1.8 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/01-astable-multivibrator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Q1 のコレクタ (CH1) と Q2 のコレクタ (CH2) — 逆の位相で交互に上下する
@@ -169,7 +181,7 @@ cursors: [-250ms, 770ms]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/01-astable-multivibrator.svg)
+</details>
 
 図3 は SPICE の値 (周期 約 1.02 秒、オフの側のコレクタ 約 3.5 V、オンの側 約 0.1 V) で描いた想定の波形で、実測ではない。
 CH1 が高い間 (Q1 がオフ) は CH2 が低く (Q2 がオン)、半周期 (約 0.5 秒) ごとに入れ替わる。カーソルの間隔 1.02 秒が 1 周期 (2 本とも低い側に置いた)。
@@ -225,6 +237,8 @@ LED の点灯時間と周期はストップウォッチで 10 回分を測って
 `sim/01-astable-multivibrator.cir` で図1 を過渡解析で走らせ、周期・点灯時間・コレクタ電圧・LED 電流を読んだ。
 Q1・Q2 は `09-rf/sim/agc.cir` と同じ 2SC1815 のモデル (IS・VAF・IKF・RB など。BF は 120〜400 に振る)、LED は 2 V (8 mA 付近) になる赤のモデルを仮定した。**実測の値ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 点灯時間 (片側、hFE 250) | 約 0.56 秒 (式)、0.69 秒 (0.693RC) | 0.51 秒 | 合う (式の 0.56 秒は 1 割高い。ベースの引き下げ先 −2.7 V の見積もりの差) |
@@ -233,6 +247,8 @@ Q1・Q2 は `09-rf/sim/agc.cir` と同じ 2SC1815 のモデル (IS・VAF・IKF�
 | オフの側のコレクタ電圧 | 約 3.5 V | 3.47 V | 合う |
 | オンの側のコレクタ電圧 | 約 0.2 V | 0.09 V | 本文の飽和電圧の見積もりのほうが 0.1 V 高い (モデルの RC が小さい。LED の電流は式のとおり) |
 | 点灯中の LED の電流 | 約 8.5 mA | 8.7 mA | 合う (モデルの LED の V<sub>F</sub> が 2.0 V より少し低い) |
+
+</details>
 
 ## 出典
 

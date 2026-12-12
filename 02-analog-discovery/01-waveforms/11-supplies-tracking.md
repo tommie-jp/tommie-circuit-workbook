@@ -20,6 +20,10 @@ Supplies には **Tracking** があり、入れると V− が V+ と同じ大�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/11-supplies-tracking.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 V+ と V- の間に 1 kΩ を 2 本。真ん中を CH2 で読む
@@ -37,12 +41,16 @@ wires:
   - 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/11-supplies-tracking.svg)
+</details>
 
 - VP は AD3 の V+ (図は +5 V の段)、VN は V− (−5 V)。Tracking を入れると VN は VP に付いてくる
 - CH1 で V+ を、CH2 で R1 と R2 の真ん中を読む。R1 = R2 なら真ん中は (V+ + V−) ÷ 2
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/11-supplies-tracking.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -67,7 +75,7 @@ wires:
   - AD.V- -- a16 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/11-supplies-tracking.svg)
+</details>
 
 - −5 V は赤いレールに出さない (1-1 と同じ)。V− の青い線を 16 列に直に挿す
 - CH1 の 1+ は + レール (V+) に、CH2 の 2+ は真ん中の 12 列に。1− と 2− は GND のレールへ
@@ -107,6 +115,10 @@ AD2 の Supplies にこの機能が無い版では、V+ と V− を同じ大き
 - **抵抗の差**: R1 と R2 が ±1 % ずれると、真ん中は最大で (V+ − V−) × 2 % ÷ 4 = ±50 mV (±5 V のとき) 動く。
   CH2 が数十 mV ずれたら、R1 と R2 を入れ替えて測り直す。符号が逆になれば抵抗の差、変わらなければ電源の差
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/11-supplies-tracking.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 真ん中の電圧 — Tracking ありは 0 V のまま、V− 固定では −2.0 V から 0 V へ
@@ -121,7 +133,7 @@ notes:
   - mark 5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/11-supplies-tracking.svg)
+</details>
 
 ## LTspice での確かめ (対象外)
 

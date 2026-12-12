@@ -39,6 +39,10 @@ C で書いた Hello を GCC で機械語にし、既製の CPU の [PicoRV32](h
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/13-riscv-hello-picorv32.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -73,7 +77,7 @@ H --> TB : halt
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/13-riscv-hello-picorv32.svg)
+</details>
 
 ## C を機械語にする
 
@@ -399,6 +403,10 @@ lint の 43 件は全部 `picorv32.v` の中の警告 (ブロッキング代入 
 クロックは、リセットを解いた後の立ち上がりを 1 から数える。n クロックめの時刻は n × 37.037 ns (27 MHz)。
 1 字めの `H` を UART に書く所を、1.2 µs (マイクロ秒) から 1 µs ぶん描いた。番地は下の 8 ビットだけ出した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/13-riscv-hello-picorv32-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 SW が 0xFFFFFFF8 に H を書き、2 クロック後に TXD のスタートビットが始まる
@@ -425,13 +433,17 @@ buses:
 cursors: [1481.481ns, 1555.556ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/13-riscv-hello-picorv32-1.svg)
+</details>
 
 - 取り出し (INSTR = 1) は 0x24 (`sw`)・0x28 (`bne`) と進む。どれも VALID の次のクロックに READY が返る
 - X1 (40 クロックめ) で `sw` が番地 0xF8 (0xFFFF_FFF8 の下 8 ビット) に書き始める。WR = 1、INSTR = 0。41 クロックめに READY、X2 (42 クロックめ) で TXD が下がる。ΔX (Δ はデルタ) = 74.1 ns = 2 クロック
 - その後の 0x2C の取り出しは**先読み**である。`bne` が飛ぶと決まると捨てて、0x1C (`lbu`) を取り出し直す。番地 0x34 の読み (INSTR = 0) が文字列の 1 語めで、2 字めの `e` を取り出す
 
 2 字めから先は、前の字を送り終えるまで待つ。100 µs ぶんを描いた。`WAIT` は「UART への書きが来ていて、送信が空かない」間 1 にした印で、VCD の 4 本の信号の AND で作った。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/13-riscv-hello-picorv32-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -446,7 +458,7 @@ decode:
 cursors: [1.556us, 88.296us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/13-riscv-hello-picorv32-2.svg)
+</details>
 
 - X1 は `H` (0x48)、X2 は `e` (0x65) のスタートビット。ΔX = 86.74 µs = 2342 クロックが 1 字の間隔。字そのものは 10 ビット × 234 = 2340 クロックで、ready を返して次の字を始めるまでに 2 クロック足される
 - `WAIT` が 1 の 2.407〜88.222 µs (65〜2382 クロックめ) は、CPU が valid を出したまま止まっている。プログラムは 1 命令も進まない。切れ目の 0.93 µs (25 クロック) で次の字を取り出し、また待つ

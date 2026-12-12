@@ -6,7 +6,7 @@ title: Summing amplifier (mixer)
 tier: 50
 source: 自作
 board: BB
-ja: 1e9859dcb24e99238c9c5adb0d3f37b726b469ab
+ja: 3e9535ee31b4ae41b979e6977a76652b4c7f8a99
 ---
 
 # 4-5 Summing amplifier (mixer)
@@ -16,6 +16,10 @@ and inverts the sum**. This is the basic form of an audio mixer, and the fifth b
 1 kHz and 3 kHz sine waves and check that the output is the inverted sum of the two.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/05-summing-amp.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -49,7 +53,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/05-summing-amp.svg)
+</details>
 
 - VP and VN on the left are the ±5 V supply for the op amp. They are made with V+ and V− of the AD3 Supplies, as in 4-1
 - V1 (1 kHz, amplitude 0.2 V) and V2 (3 kHz, amplitude 0.1 V) **join through R1 and R2 at one point, the same − input
@@ -60,6 +64,10 @@ style:
 - The non-inverting input is tied directly to GND, as in the inverting amplifier of 4-3
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/05-summing-amp.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -102,7 +110,7 @@ notes:
   - text below: Top red +5V, top blue GND, bottom blue −5V (V−)
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/05-summing-amp.svg)
+</details>
 
 - In Fig. 2, the AD3 Supplies (V+, V−) correspond to VP and VN in Fig. 1, W1 to V1 and W2 to V2.
   The rails are split as in 4-1 (the bottom blue rail is −5 V, not GND)
@@ -128,6 +136,10 @@ Put Scope CH1 on the output (column 10) and CH2 on V1 (column 4), and trigger on
 | Time | 200 µs/div (two periods of 1 kHz) |
 | Trigger | CH2, rising edge, 0 V |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/scope/05-summing-amp.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 CH1 is the inverted sum of V1 (CH2) and V2
@@ -138,7 +150,7 @@ ch2: {wave: sine 1kHz 0.2V, range: 100mV/div}
 measure: [vpp, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/scope/05-summing-amp.svg)
+</details>
 
 CH1 in Fig. 3 repeats at the period of 1 kHz, and falls while CH2 (V1) rises. The sum of the two sine waves
 peaks at 0.215 V (calculated value), not 0.2 + 0.1 = 0.3 V, because the peaks of the 1 kHz and 3 kHz waves do not coincide.
@@ -174,10 +186,14 @@ With R1 and R2 at other values you can set the volume balance of a mixer, for ex
 `sim/05-summing-amp.cir` runs Fig. 1 as a transient analysis (V1 = 1 kHz, 0.2 V; V2 = 3 kHz, 0.1 V; phases aligned).
 The op amp is a simple one-pole model (GBW 1 MHz, SR 0.3 V/µs). It is an **assumption** modeled on the LM358, not a measurement.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Output peak with both | about 0.215 V (at the phase of Fig. 3) | ±0.215 V | Match |
 | With one source only | 0.2 V / 0.1 V (inverted) | (arithmetic: 10 kΩ ÷ 10 kΩ = 1) | As in the text |
+
+</details>
 
 ## Sources
 

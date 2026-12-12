@@ -27,6 +27,10 @@ device: SIM
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/08-updown-load.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -58,7 +62,7 @@ R --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/08-updown-load.svg)
+</details>
 
 ## Verilog
 
@@ -168,6 +172,10 @@ load=0 d= 0 up=0 down=0 -> count=15
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/08-updown-load.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 LOAD が UP と DOWN に勝ち、UP が DOWN に勝つ。15 の次は 0、0 の次は 15
@@ -193,7 +201,7 @@ buses:
 cursors: [60us, 110us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/08-updown-load.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

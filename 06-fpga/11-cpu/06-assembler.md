@@ -38,6 +38,10 @@ label:  命令 引数, 引数      ; 注釈
 
 ## 2 回読む
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/06-assembler.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -62,7 +66,7 @@ HEX --> ROM
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/06-assembler.svg)
+</details>
 
 ジャンプ先のラベルは、後ろに書いてあることが多い (`JZ done` のとき、`done:` はまだ読んでいない)。
 そこで 1 回目は語を作らず、各行が何語になるかだけを足して、ラベルの番地を決める。2 回目で命令表を引いて語を作る。
@@ -699,6 +703,10 @@ PASS (全部)
 `timer.s` を `+vcd` を付けて走らせ、VCD を読んでロジックアナライザの画面と同じ形に描いた (シミュレーションの値)。
 クロックの 10 µs (マイクロ秒) は試験台で決めた値。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/06-assembler.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 timer.s は 3 クロックで OUT を 1 増やし、15 の次の桁上げで止まる
@@ -721,7 +729,7 @@ buses:
 cursors: [45us, 465us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/06-assembler.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

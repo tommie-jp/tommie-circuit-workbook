@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/16-diode-temperature.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 同じ電流を流した 2 本のダイオード。D2 だけを温める・冷やす
@@ -49,7 +53,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/16-diode-temperature.svg)
+</details>
 
 - R1・R2 (4.3 kΩ (キロオーム)) は AD の Supplies の +5 V から、それぞれ (5 V − 0.59 V) / 4.3 kΩ = 1.03 mA を流す (計算値)。
   順電圧が数十 mV 動いても電流の変化は 1 % 以下なので、電流は一定とみなせる
@@ -58,6 +62,10 @@ style:
 - CH1 は D1 の順電圧そのもの、CH2 は AD の差動入力で D2 と D1 のアノードの差を読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/16-diode-temperature.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - AD.2+ -- a12 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/16-diode-temperature.svg)
+</details>
 
 - 2〜5 列が R1、9〜12 列が R2。どちらも左の端を赤い線で + のレール (+5 V) へ
 - 5 列・12 列は緑の線で溝を渡り、下の段の j 行から D1・D2 を下の − のレール (GND) へ。カソード (帯) をレールの側に向ける
@@ -108,6 +116,10 @@ wires:
 
 オシロの図は載せない。見るのは時間で変わらない直流の電圧 (温度ごとの順電圧) で、温度に対する変わり方を図3 のグラフにした。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/16-diode-temperature.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 1N4148 (1.03 mA) の順電圧と温度 (計算) — 傾き −1.98 mV/°C
@@ -122,7 +134,7 @@ notes:
   - mark 45
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/16-diode-temperature.svg)
+</details>
 
 25 °C の 0.590 V は代用のモデルの値で、1N4148 の個体と電流で 0.55〜0.65 V ほどばらつく。傾きのほうは個体によらず
 ほぼ同じになる。D2 − D1 の差を読むのは、このばらつきを打ち消すため。
@@ -165,12 +177,16 @@ notes:
 `sim/16-diode-temperature.cir` で、+5 V から 4.3 kΩ を通して 1N4148 の代用モデル (10-2 と同じ IS・N。温度の係数は
 SPICE の既定の EG = 1.11 eV・XTI = 3。実測ではない) に電流を流し、温度を 0 / 25 / 45 °C に替えて動作点を出した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 25 °C の V_F / 電流 | 0.590 V / 1.03 mA | 0.5899 V / 1.026 mA | 合う |
 | 0 °C の V_F | 0.639 V | 0.6393 V | 合う |
 | 45 °C の V_F | 0.550 V | 0.5501 V | 合う |
 | 傾き (0〜25 °C / 25〜45 °C) | −1.98 mV/°C | −1.97 / −1.99 mV/°C | 合う |
+
+</details>
 
 33 °C の行は、25〜45 °C の傾きから出した計算値で、LTspice では走らせていない。
 

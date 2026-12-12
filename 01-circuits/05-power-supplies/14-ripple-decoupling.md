@@ -25,6 +25,10 @@ IC の電源のピンの近くには、たいてい 0.1 µF (マイクロファ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/14-ripple-decoupling.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電源の線 (RW) の先で負荷を開け閉めし、VL の沈みを見る
@@ -54,7 +58,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/14-ripple-decoupling.svg)
+</details>
 
 - VS は AD3 の Supplies の V+ (5 V)。RW (2.2 Ω) は細く長い電源の線の代わり (実物の線は 0.1〜0.5 Ω ほどの目安。差が見やすいよう大きくした)
 - RD (220 Ω) が負荷、Q1 (2N7000) がそれを W1 の方形波 (0〜5 V、10 kHz) で開け閉めする。入ると約 22 mA が流れる。RG (100 kΩ) はゲートを 0 V に落とす抵抗
@@ -62,6 +66,10 @@ style:
 - CH2 は RW の両端 (VS − VL)。VS が一定なので、これが VL の沈みそのもの。CH1 は W1 (ゲート)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/14-ripple-decoupling.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -100,7 +108,7 @@ wires:
   - AD1.1- -- -b18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/14-ripple-decoupling.svg)
+</details>
 
 - AD3 の V+ (赤) は 4 列 (`a4`)。RW (`c4`–`c8`) を通って 8 列から上の赤いレールへ。**上の赤いレールが VL**
 - CB (+ を赤いレール) と CD は、上の赤と青のレールの間に挿す (12・15 列)。比べるときは片方ずつ抜き差しする
@@ -117,6 +125,10 @@ wires:
 Scope は CH1 を 2 V/div、CH2 を 10 mV/div (100 µF を挿したら 2 mV/div)、時間軸 20 µs/div、トリガは CH1 の立ち上がり 2.5 V。
 CH2 は RW の両端の差なので、5 V のオフセットを引かずに mV の沈みを細かく読める。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/14-ripple-decoupling-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 0.1 µF だけのとき — 負荷が入るたびに VL が 49 mV 沈む
@@ -127,9 +139,13 @@ ch2: {wave: ch1 | gain 0.0098, range: 10mV/div, position: -2div}
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/14-ripple-decoupling-1.svg)
+</details>
 
 図3 は CD (0.1 µF) だけを挿したときの理想 (計算) の画面。CH2 は CH1 と同じ形の方形波で、負荷が入る間だけ 49 mV 沈む。0.1 µF では形がほとんど変わらない。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/14-ripple-decoupling-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -141,7 +157,7 @@ ch2: {wave: ch1 | gain 0.0098 | rc 220us, range: 2mV/div, position: -12div}
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/14-ripple-decoupling-2.svg)
+</details>
 
 図4 は CB (100 µF、ESR 0 とした理想) を挿したときの画面。CH2 は三角の山になり、高さは 5.5 mV。負荷が入っている間は CB が電流を出して少しずつ下がり、
 切れている間に RW から充電し直す。平均の沈み (約 25 mV) は変わらない (平均の電流 11 mA × 2.2 Ω)。コンデンサが減らすのは揺れで、平均の電圧降下は減らせない。
@@ -181,6 +197,8 @@ CH2 の山から谷まで (Vpp) で読む。表の値は LTspice の読み。
 `sim/14-ripple-decoupling.cir` で図1 を 20 ms 動かし、最後の 1 ms の VL の Vpp を読んだ。`.step` でコンデンサを 5 通りに替えた。
 2N7000 は 02-transistors の題と同じ仮定のモデル。コンデンサの ESL とブレッドボードのインダクタンスは入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 負荷の電流 (入っている間) | 約 22 mA | 22.2 mA | 合う |
@@ -189,6 +207,8 @@ CH2 の山から谷まで (Vpp) で読む。表の値は LTspice の読み。
 | 沈み (100 µF、ESR 0) | 5.5 mV | 5.56 mV | 合う (図4 の読み 5.54 mV) |
 | 沈み (100 µF、ESR 0.3 Ω + 0.1 µF) | 10 mV | 10.1 mV | 本文の値は LTspice の読み (ESR 0.3 Ω は仮定) |
 | VL の平均 | 5 V − 約 25 mV | 4.976 V | 合う |
+
+</details>
 
 図4 の山の高さは、方形波の電流を時定数 220 µs で均した式 (49 mV × tanh(100 µs ÷ (4 × 220 µs)) ≈ 5.5 mV) と同じ。
 

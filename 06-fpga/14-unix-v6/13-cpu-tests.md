@@ -27,6 +27,10 @@ device: SIM
 
 ## 試験の 5 つの層
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/13-cpu-tests.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -52,7 +56,7 @@ SIMH -left-> L3 : 出る字を比べる
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/13-cpu-tests.svg)
+</details>
 
 - 黄色の 2 つが、今日の版ではプログラムを走らせていなかった層である
 - 4 と 5 は UNIX を丸ごと動かす。CPU に誤りがあれば、どこかでカーネルかコマンドが転ぶ。ただし転んだ所から誤りの場所までは遠い

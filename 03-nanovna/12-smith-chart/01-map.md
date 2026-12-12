@@ -55,6 +55,10 @@ Smith はそれを「何 Ω (オーム) の抵抗と、何 Ω のコイルかコ
 
 **25 Ω** (Γ = −1/3、z = 0.5)。実軸の左半分、中心と左端の間の 1/3 あたり。周波数を変えても動かない (純抵抗)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/01-map-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 の回路 (25 Ω、12 Ω と 13 Ω の直列)
@@ -71,7 +75,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/01-map-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/01-map-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -86,9 +94,13 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/01-map-1.svg)
+</details>
 
 **100 Ω** (Γ = +1/3、z = 2)。実軸の右半分。25 Ω と対称に、中心から同じ距離。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/01-map-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -105,7 +117,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/01-map-2.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/01-map-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -120,9 +136,13 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/01-map-2.svg)
+</details>
 
 **8.2 µH (マイクロヘンリー) のコイル** (1 MHz で Z = +j51.5 Ω、z = +j1.03)。上半分の外周の近く。**周波数を上げると外周を時計回りに右へ**回る。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/01-map-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -139,7 +159,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/01-map-3.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/01-map-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -154,9 +178,13 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/01-map-3.svg)
+</details>
 
 **3.3 nF のコンデンサ** (1 MHz で Z = −j48.2 Ω、z = −j0.96)。下半分の外周の近く。**周波数を上げると外周を時計回りに左へ**回る。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/01-map-4.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -173,7 +201,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/01-map-4.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/01-map-4.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -188,13 +220,17 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/01-map-4.svg)
+</details>
 
 - 8.2 µH と 3.3 nF は、どちらも 1 MHz でリアクタンスの大きさがほぼ 50 Ω (z がほぼ ±j1)。**z = ±j1 の弧は、外周の上と下、実軸から約 90° の所**を通る。
   この 2 つは 12-4 のデモボードの負荷になる。E12 の値で 50 Ω ちょうどにはならない (8.2 µH は +j51.5 Ω、3.3 nF は −j48.2 Ω)
 - 4 つの点を並べると、実軸の右が抵抗の大きいほう、上がコイル、下がコンデンサの 3 つの向きが 1 枚で覚えられる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/01-map-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -216,7 +252,7 @@ wires:
   - VNA.RF -- e3 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/01-map-1.svg)
+</details>
 
 - 列ごとに負荷が 1 つ: **25 Ω (図 1) は 3 列目** (R1 12 Ω で 7 列目へ渡り、R2 13 Ω で上の − レールへ)、**100 Ω (図 2) は 12 列目、8.2 µH (図 3) は 17 列目、3.3 nF (図 4) は 22 列目**
 - **選ぶのはオレンジの線 1 本だけ**。VNA の RF からの線を、測る負荷の列の e の行へ挿し替える。上の − レール (青の線) が GND で、黒い線で VNA の GND へつなぐ。同時に 2 つの列へ挿さない (負荷が並列になる)
@@ -232,6 +268,10 @@ wires:
 **校正の Open / Short / Load をブレッドボードの列で取る**と、校正の基準面
 ([03-nanovna/01-calibration/05-reference-plane.md](../01-calibration/05-reference-plane.md)) がオレンジの線の先へ移り、
 線とブレッドボードの寄生は校正で差し引かれる。**測る物は、列に挿した負荷だけ**になる。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/01-map-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -256,7 +296,7 @@ notes:
   - text f12 large bold center: Load
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/01-map-2.svg)
+</details>
 
 1. VNA の範囲を、測るときと同じ 100 kHz〜3 MHz に合わせてから校正 (1-1) を始める
 2. **Open**: オレンジの線を 3 列目 (何も挿していない列) の e の行に挿して取る
@@ -301,12 +341,16 @@ notes:
 `sim/01-map.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図1 | 1 MHz | Z | 25.0 Ω + j0.0 Ω | 25.0 Ω + j0.0 Ω | 合う |
 | 図2 | 1 MHz | Z | 100.0 Ω + j0.0 Ω | 100.0 Ω + j0.0 Ω | 合う |
 | 図3 | 1 MHz | Z | 0.0 Ω + j51.5 Ω | 0.0 Ω + j51.5 Ω | 合う |
 | 図4 | 1 MHz | Z | 0.0 Ω − j48.2 Ω | 0.0 Ω − j48.2 Ω | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

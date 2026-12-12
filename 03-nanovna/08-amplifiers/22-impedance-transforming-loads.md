@@ -46,6 +46,10 @@ device: LV64
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/22-impedance-transforming-loads-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 同調負荷 (FT37-61 に 14 回 + 680 pF、リンク 3 回で 50 Ω へ)
@@ -83,13 +87,17 @@ wires:
   - J2.2 -- 13,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/22-impedance-transforming-loads-1.svg)
+</details>
 
 - T1 の 1 次 (A1-A2、14 回、約 10.8 µH) と Ct (680 pF) が同調回路。1 次の片端が +5 V、もう片端がコレクタ。
   **+5 V の線は交流では GND** (電源のコンデンサで落ちている) なので、同調回路はコレクタと GND の間に入るのと同じ
 - 2 次 (B1-B2、リンク 3 回) が 50 Ω の CH1 へ (巻数比 14:3)。
   **リンクの巻数を減らすほどコレクタから見た抵抗が上がり、利得が上がって帯域が狭くなる** (8-21)
 - 結合コンデンサ C2 は要らない (トランスが直流を切る)
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/22-impedance-transforming-loads-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -127,7 +135,7 @@ wires:
   - J2.2 -- 13,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/22-impedance-transforming-loads-2.svg)
+</details>
 
 - 図1 から Ct を外し、T1 を **FT37-43 (透磁率の高いフェライト) に 12 回:6 回** に替えた。1 次は約 60 µH で、
   1.9 MHz の X<sub>L</sub> ≈ 720 Ω。反射した 200 Ω より十分大きいので、変換比はほぼ巻数比の 2 乗 (4:1) になる
@@ -135,6 +143,10 @@ wires:
   **帯域を広く取りつつ利得を上げる、無線の自作の定番** (BITX の双方向アンプ、QRP の送信機のドライバ段など)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/breadboard/22-impedance-transforming-loads.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -176,7 +188,7 @@ wires:
   - d8 -- d15 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/breadboard/22-impedance-transforming-loads.svg)
+</details>
 
 - 共通の段は 8-20 の図2 と同じで、負荷が **T1 (FT37-61 のトロイダル) と Ct (680 pF)** に替わる
 - **T1 の巻き方**: FT37-61 (灰色のフェライト、外径 9.5 mm) に 0.32 mm のポリウレタン線 (UEW) を 14 回。
@@ -201,6 +213,10 @@ wires:
 **負荷を挿す前に、同調回路 (T1 の 1 次 + Ct) だけを測る**。CH0 と CH1 の間に**直列**に入れると、f<sub>0</sub> で並列共振の Z が最大になって深い谷ができる。
 谷の底から 3 dB 上がる幅が f<sub>0</sub> / Q<sub>u</sub> で、コイルの Q<sub>u</sub> も読める。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/22-impedance-transforming-loads.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: litevna64
@@ -216,7 +232,7 @@ markers:
   - 1.866M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/22-impedance-transforming-loads.svg)
+</details>
 
 - 谷の底は f<sub>0</sub> = 1.857 MHz (計算)。深さ −42 dB は R<sub>p</sub> ≈ 12.9 kΩ (Q<sub>u</sub> 100 の仮定) と 100 Ω (両側の 50 Ω) の比
 - 底から 3 dB 上がる所が ±9 kHz (1.848・1.866 MHz)。**幅 18.6 kHz = f<sub>0</sub> / Q<sub>u</sub>** → Q<sub>u</sub> ≈ 100。実物の 61 材は 1.9 MHz で 100〜150 ほど
@@ -225,6 +241,10 @@ markers:
 ## 見るべき値
 
 計算値 (8-20 と同じモデル。パッドは校正に含めた後の S21)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/22-impedance-transforming-loads.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -340,7 +360,7 @@ notes:
   - band 1.8M 1.9M: 1.9 MHz 帯
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/22-impedance-transforming-loads.svg)
+</details>
 
 | 負荷 | 1 MHz | 1.857 MHz | 5 MHz | 10 MHz | 30 MHz | 山・3 dB 幅 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -359,6 +379,8 @@ notes:
 `sim/22-impedance-transforming-loads-tank.cir` で、図4 の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図4 | 1.857 MHz | S21 | −42.28 dB | −42.28 dB | 合う |
@@ -371,6 +393,8 @@ notes:
 | --- | --- | --- | --- |
 | C LC 同調 | 36.2 dB (山) | 34.5 dB (山、1.82 MHz) | 1.7 dB 低い。ミラー効果で入力が重くなる分 (本文) |
 | D 広帯域トランス | 29.8 dB | 28.4 dB | 合う (1.4 dB 低い。r<sub>o</sub> と f<sub>T</sub> の分) |
+
+</details>
 
 f<sub>T</sub> を 200 MHz (C<sub>π</sub> 129 pF) にしても 1.857 MHz の値は 1 dB 以内しか変わらない (D で +0.5 dB 以内、C で +0.8 dB。5 MHz より上の落ち方は大きく変わる)。
 

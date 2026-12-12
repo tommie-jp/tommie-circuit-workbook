@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: a83bf5802e844087d137059c7ef05e978c42efe6
+ja: 6539a10b4eed2c0d7c9e30727b779fa967a37399
 ---
 
 # 8-3 Touch switch (human body)
@@ -18,6 +18,10 @@ Darlington connection, seen in 2-4) raise the gain to the square of h<sub>FE</su
 a switch. It is a classic circuit from the days when semiconductors were expensive and precious.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/03-touch-switch.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -48,7 +52,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/circuit/03-touch-switch.svg)
+</details>
 
 - When a finger is placed between TPA (the terminal on the supply side) and TPB (the terminal on the base side of Q1),
   a small current flows in through the resistance of the skin (several hundred kΩ). R1 (1 MΩ) is a pull-down that
@@ -62,6 +66,10 @@ style:
   (calculated value; see "Values to check" below), a touch lights the LED fully, up to the current set by R4
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/03-touch-switch.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -100,7 +108,7 @@ notes:
   - text: Touch columns 11 (base side) and 13 (+5V side)
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/08-sensors/breadboard/03-touch-switch.svg)
+</details>
 
 - Connect V+ (+5 V) and GND of the AD3 to the upper rails, and carry them to the lower rails at the right end
   (columns 29 and 30)
@@ -165,6 +173,8 @@ voltage range, it falls to about 0.2 V when you touch the terminals.
 `sim/03-touch-switch.cir` solves Fig. 1 in DC while sweeping the finger resistance over 470 kΩ, 1.6 MΩ and 3 MΩ.
 Q1 and Q2 are substitute models fitted to h<sub>FE</sub> = 100 (not measured).
 
+<details><summary>Results table</summary>
+
 | Item | Number in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Current through a 470 kΩ finger (into the base node of Q1) | about 7.7 µA | 7.76 µA | agrees |
@@ -174,6 +184,8 @@ Q1 and Q2 are substitute models fitted to h<sub>FE</sub> = 100 (not measured).
 | Collector voltage of Q2 | about 0.2 V | 0.13 V | agrees |
 | With a 1.6 MΩ finger | the limit for full brightness | LED 8.4 mA (lit) | agrees |
 | With a 3 MΩ finger | — | LED 0.73 mA (faint) | beyond the limit |
+
+</details>
 
 ## Sources
 

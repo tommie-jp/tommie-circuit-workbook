@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/02-rlc-phase-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 DUT の電圧と電流を同時に見る (図は R のとき)
@@ -45,7 +49,7 @@ wires:
   - 1,7 -- 6,7 -- 8,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/02-rlc-phase-1.svg)
+</details>
 
 - CH1 が DUT (R1 の位置) の両端の電圧、CH2 が Rs (シャント、10 Ω (オーム)) の両端
   = 電流に比例した電圧。**CH1 と CH2 の位相差が DUT の位相差そのもの**
@@ -54,6 +58,10 @@ wires:
   差し替えて 3 回測る。図は抵抗を入れた状態
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/02-rlc-phase.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -79,7 +87,7 @@ notes:
   - text: "DUT (10〜15 列)。R (1kΩ)・L (100mH)・C (100nF) を順に挿し替える"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/02-rlc-phase.svg)
+</details>
 
 ## 計器の設定
 
@@ -89,6 +97,10 @@ notes:
 | Scope | CH1・CH2 とも DC 結合。Measure で CH1 に対する CH2 の Phase を読む |
 
 L と C の 2 つの画面。電流 (CH2) は mV の桁なので、CH1 と違う V/div で大きく見せている。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/02-rlc-phase-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -100,7 +112,11 @@ ch2: {wave: sine 1kHz 15.9mV phase -90deg, range: 5mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/02-rlc-phase-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/02-rlc-phase-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -112,7 +128,7 @@ ch2: {wave: sine 1kHz 6.28mV phase 90deg, range: 2mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/02-rlc-phase-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -120,6 +136,10 @@ AD の CH2 は Rs の両端を差動で挟むが、汎用オシロのグラン�
 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscilloscope.md)、
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。Rs の電圧は 6〜16 mV と小さく、
 CH1 − CH2 の引き算では 8 bit の分解能に埋もれるので、0-3 の図3 と同じく **Rs を GND 側へ移す** (図5)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/02-rlc-phase-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -140,7 +160,7 @@ wires:
   - 1,7 -- 3,7 -- 7,7 -- 9,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/02-rlc-phase-2.svg)
+</details>
 
 - W1 は FG の OUT (High-Z)。1 kHz、振幅 1 V は Vpp で入れる機種なら 2 Vpp。
   CH1 の先端は FG の出力 (DUT の上)、CH2 の先端は Rs の上、グランドクリップは 2 本とも GND
@@ -175,11 +195,15 @@ wires:
 
 `sim/02-rlc-phase.cir` で 1 kHz、振幅 1 V、Rs = 10 Ω の AC 解析を行った (理想の計器)。位相は電源に対する Rs の電圧 (= 電流) の角。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R の電流 / CH1 | 0.99 mA / 0.99 V | 0.990 mA / 0.990 V (位相 0°) | 合う |
 | L の電流 / CH1 | 1.59 mA / 1.00 V | 1.591 mA / 1.000 V (−89°) | 合う |
 | C の電流 / CH1 | 0.63 mA / 1.00 V | 0.628 mA / 1.000 V (+90°) | 合う |
+
+</details>
 
 ## 出典
 

@@ -23,6 +23,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/03-electromagnetic-induction.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コイルに磁石を出し入れする
@@ -36,12 +40,16 @@ wires:
   - 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/03-electromagnetic-induction.svg)
+</details>
 
 - L1 が実験用のコイル (巻線)。M1 は AD の Scope の CH1 (電圧を読むだけで、
   電流はほとんど流さない。コイルには抵抗負荷を追加しなくてよい)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/03-electromagnetic-induction.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -65,7 +73,7 @@ wires:
   - AD.1- -- f8 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/03-electromagnetic-induction.svg)
+</details>
 
 - ブレッドボードに挿す部品は無い。コイルの 2 本の端を 5 列と 8 列にそれぞれつなぎ、AD の 1+ と 1− も同じ列 (f 行) に挿す
   (コイルの端を AD の 1+ と 1− に直接つないでもよい)
@@ -88,6 +96,10 @@ wires:
 
 AD の Scope の CH1 (1+・1−) でコイルの両端の電圧を読む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/03-electromagnetic-induction.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 磁石を近づけると正の山、遠ざけると逆符号の山 (波形は目安)
@@ -100,7 +112,7 @@ notes:
   - text 380ms -0.3V: 遠ざける
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/03-electromagnetic-induction.svg)
+</details>
 
 図の山の高さ 0.3 V は「見るべき値」の見当 (300 回巻き・0.1 秒ほど) による。実際の波形は磁石の動かし方で変わる。
 
@@ -143,9 +155,13 @@ notes:
 
 SPICE の対象外 (磁石の運動は回路の素子にならず、波形の形を見る題)。大きさの目安を算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | e = N ΔΦ / Δt (300 回、1×10⁻⁴ Wb、0.1 s) | 0.3 V | 0.30 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -80,6 +80,10 @@ I2C は、**2 本の線 (SDA と SCL) に何台もつなぐ**通信。SPI (7-4) 
 
 ## 通信の順
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/05-i2c-master-temperature.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -100,7 +104,7 @@ M --> S : NACK と STOP
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/05-i2c-master-temperature.svg)
+</details>
 
 - 先にポインタを 0 にしてから読む。電源投入直後は 0 なので書きを省いてもよいが、設定を変えた後でも読めるように毎回書く
 - 再 START (STOP を挟まない START) で、書きから読みへ変える

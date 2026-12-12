@@ -6,7 +6,7 @@ title: Back EMF of a coil — an LED lights the moment you switch off, the flyba
 tier: 50
 source: 自作
 board: BB
-ja: f41fd0e59d7914a4fb2ebbc5f5c8c0d32e3a952f
+ja: 24408e646c53415e030b35c5b81e3fe20ba5ccc2
 ---
 
 # 6-2 Back EMF of a coil — an LED lights the moment you switch off, the flyback diode
@@ -18,6 +18,10 @@ switch them on and off with a transistor you have to protect it from this voltag
 let the back EMF escape is the **flyback diode** used in the relay drive of 7-1.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/circuit/02-back-emf.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -37,7 +41,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/circuit/02-back-emf.svg)
+</details>
 
 - D1 goes in parallel with L1, with the anode toward GND and the cathode toward the top of L1. It points opposite to the
   direction in which current normally flows
@@ -50,6 +54,10 @@ style:
   voltage) is usually only about 5 V, so a higher supply may destroy it
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/breadboard/02-back-emf.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -79,7 +87,7 @@ notes:
   - text: D1 sits across L1, in columns 15 and 20 (row d)
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/breadboard/02-back-emf.svg)
+</details>
 
 - The 5 V comes from V+ of Supplies on the Analog Discovery (set to 5 V in WaveForms) to the upper + rail, and GND goes to
   the − rail. The circuit current is about 24 mA, within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V).
@@ -107,6 +115,10 @@ The instrument is Scope of the Analog Discovery 3 (1+ = top of L1, 1− = GND). 
 you cannot see the voltage without a waveform. Set the trigger to the falling edge of CH1 (0 V), set WaveForms to Single
 (capture only once), wait, and open S1. Set the time base to 500 µs/div and the vertical scale to 1 V/div.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/scope/02-back-emf.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 L1 top voltage as S1 opens (approximation)
@@ -117,7 +129,7 @@ cursors: [-500us, 500us]
 measure: [vmax, vmin]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/scope/02-back-emf.svg)
+</details>
 
 Fig. 3 is an approximation that uses the calculated values under "Values to check" below. It is not a measurement. Before
 S1 opens, the top of L1 shows the voltage across the winding resistance (24.4 mA × 25 Ω ≈ 0.61 V). The instant S1 opens,

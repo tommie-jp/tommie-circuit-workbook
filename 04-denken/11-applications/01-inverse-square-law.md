@@ -23,6 +23,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/01-inverse-square-law.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LED とフォトダイオード
@@ -43,7 +47,7 @@ wires:
   - 9,1 -- 11,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/01-inverse-square-law.svg)
+</details>
 
 - 左側 (B1・R1・D1) が発光側。電池で赤色 LED (V_F ≈ 2.0 V) を一定の電流
   (4.5 V で約 10 mA) で光らせる
@@ -52,6 +56,10 @@ wires:
 - D1 と D2 を一直線上に向かい合わせ、間の距離 d を変えて測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/01-inverse-square-law.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - AD.1- -- j24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/01-inverse-square-law.svg)
+</details>
 
 - 左 (BAT・R1・D1) が発光側。電池 4.5 V を R1 (240 Ω) で電流を決めて LED を光らせる
 - 右 (SUP・D2・R2) が受光側。AD の Supplies 5 V で D2 (フォトダイオード) を
@@ -136,12 +144,16 @@ SUP (AD の Supplies 5 V) は安定化電源の 5 V に替え、電流制限は 
 
 距離による光の強さの変化 (逆二乗則) は SPICE にない。回路の部分は算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | LED の電流 | 約 10 mA | (4.5 V − 2.0 V) ÷ 240 Ω = 10.4 mA | 合う |
 | 10 cm の読み | 0.50 V (1/4) | 2.00 × (5/10)² = 0.50 | 合う |
 | 20 cm の読み | 0.125 V (1/16) | 2.00 × (5/20)² = 0.125 | 合う |
 | 5 cm の光電流 | — | 2.00 V ÷ 100 kΩ = 20 µA | D2 の逆電圧は 5 − 2 = 3 V が残り、バイアスは足りる |
+
+</details>
 
 ## 出典
 

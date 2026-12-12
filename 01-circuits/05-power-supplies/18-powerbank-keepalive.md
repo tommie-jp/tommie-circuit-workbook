@@ -20,6 +20,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/18-powerbank-keepalive.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 で RL (50 Ω) に約 11 秒ごとに約 0.9 秒だけ電流を流す
@@ -77,7 +81,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/18-powerbank-keepalive.svg)
+</details>
 
 - J1 はモバイルバッテリーをつなぐ USB Type-C。Rled (1 kΩ (キロオーム)) と Dled は「電流の少ない回路」の代わりで、約 3 mA しか流さない。
   バッテリーの出力が止まると Dled が消えるので、止まったことが目で分かる
@@ -89,6 +93,10 @@ style:
 - R1 (270 Ω) は Q1 のベース電流を約 9 mA に決める。2SC1815 のデータシートが飽和電圧を示す条件 (I<sub>C</sub> 100 mA・I<sub>B</sub> 10 mA) に合わせた
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/18-powerbank-keepalive.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -134,7 +142,7 @@ wires:
   - SC.2+ -- h26 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/18-powerbank-keepalive.svg)
+</details>
 
 - J1 は USB-C の電源取り出しモジュール。C-C ケーブルでつなぐなら、CC に 5.1 kΩ のプルダウンが載ったものを選ぶ (5-4)。
   電源はモバイルバッテリーそのものが題材なので、AD3 の Supplies は使わない
@@ -154,6 +162,10 @@ wires:
 | Time | 2 s/div |
 | Trigger | CH1、立ち上がり、1.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/18-powerbank-keepalive.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 PIN 3 のパルス (CH1、1 V/div) と RL の両端の電圧 (CH2、2 V/div)
@@ -165,7 +177,7 @@ cursors: [0, 889ms]
 measure: [vmax, period, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/18-powerbank-keepalive.svg)
+</details>
 
 図3 は計算値で描いた。CH2 の高さ 4.8 V を 50 Ω で割った 96 mA がパルスの電流。
 電源を入れて最初の 1 発は、C1 が 0 V から充電されるので長い。2 発め以降で読む。

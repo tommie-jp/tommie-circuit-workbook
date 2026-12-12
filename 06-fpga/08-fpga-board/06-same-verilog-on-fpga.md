@@ -155,6 +155,10 @@ DIP1=1 DIP2=1  out=1100 (AND OR NOT 0)  led_n=0011
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/06-same-verilog-on-fpga.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 DIP スイッチで FPGA のピンを GND に落とす。AD3 は出力 4 本と TD4 のクロックを読む
@@ -205,7 +209,7 @@ wires:
   - SW1.B4 -| 6.5,10
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/06-same-verilog-on-fpga.svg)
+</details>
 
 - 線で結ぶ代わりに、**同じ名前の端子 (白丸と名前) どうしがつながっている**。U1 の 17 番ピン (IO51) の `DIP1` は、SW1 の A1 の `DIP1` とつながる
 - DIP スイッチの k 番は `Ak` と `Bk` の間の接点。B の側をまとめて GND に落とす。プルアップの抵抗は FPGA の中 (`PULL_MODE=UP`) なので、図に抵抗は無い
@@ -228,6 +232,10 @@ wires:
 ブレッドボードの + レールには電池の電圧 (約 4.2 V、計算値) だけが来て、ボードの `5V` のピンへ入る。DIP スイッチは FPGA のピンを GND に落とすだけで、+ レールにはつながない。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/06-same-verilog-on-fpga-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -273,7 +281,7 @@ wires:
   - AD.GND -- -b10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/06-same-verilog-on-fpga-1.svg)
+</details>
 
 - Tang Nano 9K の置き方は 8-3 と同じ (`@ b1`)。DIP スイッチは溝をまたいで 28〜31 列に挿す。1〜4 番 (A の側) が下の列
 - 下の列 (A) に FPGA の 17〜20 番ピンから黄と橙の線を交互に引く。上の列 (B) は a 行から上の − レールへ落とす
@@ -290,6 +298,10 @@ wires:
 置き方と電池の配線は 8-3 の図3 と同じ (`@ b10`、電池は左の 1〜9 列)。AD3 は 9K と同じヘッダの 1〜5 番 (`i10`〜`i14`) につなぐ。
 DIP スイッチは 9K と同じ 17〜20 列の穴から取るが、20K ではそこがヘッダの 8〜11 番 (IO27・IO28・IO25・IO26) になる。
 20K のボードは 30 列の近くまで覆うので、DIP スイッチは 32〜35 列に移した。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/06-same-verilog-on-fpga-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -335,7 +347,7 @@ wires:
   - AD.GND -- -b16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/06-same-verilog-on-fpga-2.svg)
+</details>
 
 | 信号 | 9K | 20K | 替わる所 |
 | --- | --- | --- | --- |

@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/01-ammeter-shunt-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 分流器
@@ -43,7 +47,7 @@ style:
   standard: jis
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/01-ammeter-shunt-1.svg)
+</details>
 
 - Rg (100 Ω) が検流計の内部抵抗のモデル。実物の検流計の記号 (G1) は電流の道筋を
   示すためだけに置き、抵抗の値は Rg が持つ
@@ -52,6 +56,10 @@ style:
 - Rt (1 kΩ) は回路の外側の抵抗 (負荷) の代わり。値そのものは分流の比に関係しない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/01-ammeter-shunt.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -81,7 +89,7 @@ wires:
   - e19 -- f19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/01-ammeter-shunt.svg)
+</details>
 
 - Rt (1 kΩ) の先で、Rg (100 Ω、検流計のモデル) と Rs (50 Ω、分流器) が並列になる。
   Rs は 100 Ω の 2 本 (Rs1・Rs2) を下のブロックに挿し、15 列 (緑) と 19 列 (黒、GND) の線で
@@ -106,6 +114,10 @@ AD の CH2 は Rt の両端を差動で挟んでいる。汎用オシロのグ�
 (並列部分) に当てると、並列部分が GND に落ちる。Rt の電圧は 4.84 V と電源の 9 割を超えるので、
 **回路はそのまま**、2 本の先端を Rt の両端に当てて CH2 − CH1 で引く (図3)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/01-ammeter-shunt-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方
@@ -128,7 +140,7 @@ style:
   standard: jis
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/01-ammeter-shunt-2.svg)
+</details>
 
 | AD | 汎用の計器 |
 | --- | --- |
@@ -163,12 +175,16 @@ CH2 は Rt の電圧ではなく電源の電圧 (5.00 V、計算値) を読む�
 
 `sim/01-ammeter-shunt.cir` で 5 V、Rt = 1 kΩ、Rg = 100 Ω、Rs = 50 Ω を直流で走らせた (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 / I_g | 0.161 V / 1.61 mA | 0.1613 V / 1.613 mA | 合う |
 | CH2 / I_total | 4.84 V / 4.84 mA | 4.839 V / 4.839 mA | 合う |
 | I_s | 3.23 mA | 3.226 mA | 合う |
 | n = I_total / I_g | 3.00 | 3.00 | 合う |
+
+</details>
 
 ## 出典
 

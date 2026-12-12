@@ -6,7 +6,7 @@ title: Emitter Follower
 tier: 50
 source: 自作
 board: BB
-ja: 67b25efa937f34cb9ecbe0d0643f47d3c37774a7
+ja: f5fa75b8c648c9a5109afa87000d97c7cb5056fe
 ---
 
 # 2-2 Emitter Follower
@@ -20,6 +20,10 @@ Calling the quantity that acts like a resistance to AC impedance (unit Ω), the 
 between a high-impedance signal source and a low-impedance load.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/02-emitter-follower.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -56,7 +60,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/02-emitter-follower.svg)
+</details>
 
 The `+5V` in Fig. 1 is the supply output V+ of the Analog Discovery. `R1` (22 kΩ) and `R2` (10 kΩ) divide the voltage to bias the base, and `RE` (1 kΩ) sets the emitter potential.
 `CIN` and `COUT` are coupling capacitors that block DC and pass only the signal.
@@ -73,6 +77,10 @@ The `+5V` in Fig. 1 is the supply output V+ of the Analog Discovery. `R1` (22 k�
   Av ≈ 500 / 531.3 ≈ **0.94 times** (not inverted)
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -105,7 +113,7 @@ wires:
   - +t12 -- a12 red
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
+</details>
 
 All the parts are plugged into the upper half. `Q1` faces the same way as in 2-1 (flat face toward the back), with its pins spread one column apart. For the 5 V, set V+ to 5 V in the WaveForms Supplies
 and bring it to the left end of the top + rail (`+t1`) with a red wire. This circuit draws only about 1 mA, so V+ is enough.
@@ -123,6 +131,10 @@ and bring it to the left end of the top + rail (`+t1`) with a red wire. This cir
 
 Set W1 to a 1 kHz, 0.5 Vpp sine wave (Amplitude 250 mV in WaveForms), and overlay CH2 (input) and CH1 (output) at the same 100 mV/div.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/02-emitter-follower.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Input (CH2) and output (CH1), in phase
@@ -133,7 +145,7 @@ ch2: {wave: sine 1kHz 0.5Vpp, range: 100mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/02-emitter-follower.svg)
+</details>
 
 CH1 in Fig. 3 is about 0.94 times CH2 (0.47 Vpp), and the peaks and troughs of the two traces almost coincide. The cutoff frequency of the coupling capacitor (10 µF) and 1 kΩ
 is about 16 Hz, so at 1 kHz the phase shift is only about 1°, which cannot be seen on the screen. If you raise the input to 1 Vpp, only the bottom of the output is flattened. When the output goes down, the current in Q1 falls; once it reaches 0, only `RE` and `RL` remain, and the output cannot go below −Ie × (RE ∥ RL) ≈ −0.83 mA × 500 Ω ≈ −0.42 V (calculated).
@@ -152,6 +164,10 @@ expressed in dB (seen in 1-5; 0 dB is 1 times). S11 is the fraction that is refl
   0.83 mA cuts off the lower half of the wave). **Attach a 20 dB SMA attenuator to CH0 and
   calibrate with THRU with it attached** (the calibration removes the attenuator's share)
 - The power comes from V+ (5 V) of the AD, as before, into columns 1 and 2 at the left end
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-2.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -190,10 +206,14 @@ wires:
   - +t12 -- a12 red
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/02-emitter-follower-2.svg)
+</details>
 
 Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π (pi))
 (it is not a VNA screen).
+
+![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/graph/02-emitter-follower.svg)
+
+<details><summary>Figure source (graph fence)</summary>
 
 ```graph
 # Graph (tommie-fence graph fence)
@@ -256,7 +276,7 @@ notes:
   - mark 50M
 ```
 
-![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/graph/02-emitter-follower.svg)
+</details>
 
 - The 0 dB dashed line is the through connection, with CH0 and CH1 joined directly. S21 sits above it, at
   **about +1.5 dB at low frequencies (|S21| ≈ 1.19)**. The voltage gain is below 1 times, yet S21 exceeds 1, because
@@ -279,6 +299,10 @@ the bias R1 ∥ R2 (6.9 kΩ), C<sub>ob</sub> (3 pF), rbb′ plus the emitter-sid
 and finally the transistor input (rπ ∥ Cπ). The emitter moves together with the signal, so rπ (4.7 kΩ) looks
 1 + gm × 47.6 Ω ≈ 2.5 times larger, 11.8 kΩ, and Cπ (127 pF) looks 1/2.5 as large, 50 pF
 (gm = Ie / 26 mV ≈ 31.9 mA/V, Cπ = gm / (2π × fT)).
+
+![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/vna/02-emitter-follower.svg)
+
+<details><summary>Figure source (vna fence)</summary>
 
 ```vna
 # NanoVNA screen (tommie-fence vna fence)
@@ -303,7 +327,7 @@ markers:
   - 50M
 ```
 
-![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/vna/02-emitter-follower.svg)
+</details>
 
 - At low frequencies S11 (Fig. 6) is near the right edge of the Smith chart. The Smith chart turns S11 into a map of impedance:
   the right edge is open, the center is 50 Ω and the left edge is a short. As the frequency rises, the transistor's capacitance
@@ -340,6 +364,8 @@ Measure the DC voltages (base, emitter, collector) with the multimeter's DC volt
 with a capacitance and TF added to put f<sub>T</sub> around 40 MHz (C<sub>π</sub> ≈ 125 pF). It was made from rough guides, so it is an assumption, not a measurement). S21 uses the VNA arrangement
 with the source and load at 50 Ω and R<sub>L</sub> removed; the clip leads and stray capacitance are not included.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Base voltage | about 1.52 V | 1.54 V | Match |
@@ -351,6 +377,8 @@ with the source and load at 50 Ω and R<sub>L</sub> removed; the clip leads and 
 | S21 (20 MHz) | about −0.2 dB | +0.1 dB | Match |
 | S21 (50 MHz) | about −2.3 dB | −2.3 dB | Match |
 | S21 (100 MHz) | about −2.6 dB | −3.5 dB | The trend matches (Fig. 5 is calculated with the 80 nH lead and 5 pF stray capacitance, and differs by 1 dB) |
+
+</details>
 
 The emitter voltage is 0.07 V higher because of the difference in the model's V<sub>BE</sub>, which is within 10 %. On a real 2SC1815 too, V<sub>BE</sub> moves between 0.6 and 0.7 V depending on the unit and the temperature,
 so read it as "about 0.8 to 0.9 V".

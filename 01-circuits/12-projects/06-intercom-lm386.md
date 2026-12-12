@@ -17,6 +17,10 @@ board: PF
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/06-intercom-lm386.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 S1 (2 回路の切り替え) で、話す側のスピーカーをマイクにして LM386 で相手のスピーカーを鳴らす
@@ -75,7 +79,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/06-intercom-lm386.svg)
+</details>
 
 - S1 は 2 回路 2 接点のトグルスイッチ (ON-ON) で、S1A と S1B は同じレバーで一緒に動く。親機のケースに付け、ふだんは「1 聞く」、押して (倒して) いる間だけ「2 話す」にする
 - **1 聞く**: S1A が子機の SP2 を LM386 の + 入力へ、S1B が出力を親機の SP1 へつなぐ。子機の声が親機で鳴る
@@ -89,6 +93,10 @@ style:
 ## ユニバーサル基板に組む
 
 親機のケースに入れる作品なので、perfboard に組む。スピーカー 2 つと S1 は基板の外に置き、ピンヘッダ (SP1・SP2・J1) に線でつなぐ。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/06-intercom-lm386.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -170,7 +178,7 @@ notes:
   - text k4 red large bold center: 2+
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/06-intercom-lm386.svg)
+</details>
 
 - 部品面から見た図。上の 17 行が 5 V、下の 5 行が GND。左端の a17・a5 に電源をつなぐ
 - U1 (LM386) は切り欠きを左にして h12〜k12・h9〜k9 に挿す。上の段が左から 8 番 (GAIN)・7 番 (BYPASS)・6 番 (VS、j12)・5 番 (VOUT、k12)、下の段が 1 番 (GAIN)・2 番 (−INPUT)・3 番 (+INPUT、j9)・4 番 (GND、k9)
@@ -199,6 +207,10 @@ SP1 の上の電圧は W1 × 8 Ω ÷ (10 kΩ + 8 Ω) で 1/1250 になり、振�
 | Measurements | Peak2Peak・Frequency |
 | カーソル | X1 を 250 µs (山)、X2 を 750 µs (谷) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/06-intercom-lm386.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S1 を「話す」にして W1 を SP1 に入れると SP2 に 0.62 Vpp が出る
@@ -210,7 +222,7 @@ cursors: [250us, 750us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/06-intercom-lm386.svg)
+</details>
 
 - CH1 は 4 Vpp、CH2 は 0.62 Vpp。X1 で CH1 = 2.00 V・CH2 = 0.31 V、X2 で −2.00 V・−0.31 V。LM386 は + 入力から入れると反転しないので、2 本は同じ向きに振れる
 - SP2 には (0.31 V)² ÷ 2 ÷ 8 Ω ≈ 6 mW が入り、子機から 1 kHz の音が小さく聞こえる
@@ -252,6 +264,8 @@ measure: [vpp, freq]
 LM386 は SPICE のモデルがデータシートに無いので、データシートの値 (入力抵抗 50 kΩ、利得 200、静止電流 4 mA) で作った振る舞いのモデルで表した (仮定)。
 スピーカーは 8 Ω の抵抗。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | SP1 の上 (LM386 の入力) | 3.2 mVpp (振幅 1.6 mV) | 3.20 mVpp | 合う |
@@ -260,6 +274,8 @@ LM386 は SPICE のモデルがデータシートに無いので、データシ�
 | SP2 に入る電力 | 約 6 mW | 6.0 mW | 合う |
 | 90 Hz の SP2 (1 kHz との比) | 約 0.71 倍 | 0.445 Vpp (0.72 倍) | 合う |
 | 電源の電流 (1 kHz) | 約 16 mA | 16.3 mA | 合う (出力の電流の半波を電源が出す近似) |
+
+</details>
 
 S1 の切り替え (「聞く」で SP2 → 入力・出力 → SP1) は、図1 のネットリストで確かめた: S1A の 1 と S1B の 2 が SP2、S1A の 2 と S1B の 1 が SP1 につながる。
 

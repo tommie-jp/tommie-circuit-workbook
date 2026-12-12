@@ -22,6 +22,10 @@ Analog Discovery 3 (AD3) は付属の**ワイヤ**（フライングリード）
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/05-bnc-probe-bandwidth.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック配線 (0-3 と同じ)
@@ -34,7 +38,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/05-bnc-probe-bandwidth.svg)
+</details>
 
 0-3 と同じ配線。振幅 1 V（Vpp 2 V）を保ったまま、周波数だけを変える。
 
@@ -66,6 +70,10 @@ wires:
 それでも Vpp は 1 MHz を越えたあたりから目に見えて落ち始め、9 MHz では
 ほぼ半分になる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/05-bnc-probe-bandwidth.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図2 付属ワイヤのループバックの Vpp — 9 MHz で約 1.0 V (2 段で −6 dB) まで落ちる
@@ -84,7 +92,7 @@ notes:
   - level 1.0V
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/05-bnc-probe-bandwidth.svg)
+</details>
 
 1 段の −3 dB が 9 MHz（電圧で約 3 割減）なので、ループバックでは 9 MHz で約半分になる。
 これは付属ワイヤの側の帯域の制限で、Analog Discovery 3 自体の故障ではない（原因の
@@ -111,12 +119,16 @@ BNC アダプタ有りの値で、ヘッダ直の 9 MHz は「アダプタを付
 `sim/05-bnc-probe-bandwidth.cir` で、発生器と Scope をそれぞれ f<sub>−3dB</sub> = 9 MHz の 1 次ローパスと見立て、バッファを挟んで 2 段重ねた。
 このモデルは仮定で、**実測ではない** (仕様の 3 点 −0.1・−0.5・−3 dB は 1 次ローパスの形には完全には乗らない)。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文 (仕様から計算、2 段) | LTspice (1 段 / 2 段) | 判定 |
 | --- | --- | --- | --- |
 | 0.8 MHz | −0.2 dB、約 1.95 V | −0.03 dB / −0.07 dB | 仕様の −0.1 dB は 1 次の形より大きめ。本文は仕様の数字どおりに置いた (安全側) |
 | 2.9 MHz | −1.0 dB、約 1.78 V | −0.43 dB / −0.86 dB | 同上。1 次なら仕様 (−0.5 dB) より 0.1 dB 手前 |
 | 9 MHz | −6 dB、約 1.00 V | −3.01 dB / −6.02 dB | 合う |
 | 2 段の −3 dB 点 | 本文に無し | 5.8 MHz (= 9 MHz × 0.64) | 参考。ループバックでは 9 MHz より低い所で −3 dB になる |
+
+</details>
 
 本文の「9 MHz で −6 dB (約半分)」は 1 次のモデルでも合う。0.8・2.9 MHz の行は仕様の 3 点をそのまま使った値で、1 次のモデルより 0.1〜0.2 dB 大きく減る。実測で確かめる前の目安という本文の注記のとおり。
 

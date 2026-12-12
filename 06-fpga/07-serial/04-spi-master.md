@@ -51,6 +51,10 @@ Pico 2 に載せて 74HC595 の LED と AD3 で見るのは 7-18。
 
 ## 状態遷移図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/04-spi-master.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -65,7 +69,7 @@ END --> IDLE : CS を 1、done を 1 クロック
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/04-spi-master.svg)
+</details>
 
 - MOSI は **SCK が 0 の間に**変える。スレーブは SCK が 1 に上がった瞬間に読むので、読む前に HALF クロックぶんの時間 (26 µs) 安定している
 - MISO は **SCK を 1 に上げる直前**の値を読む。74HC595 の QH' は SRCLK の立ち上がりの後に変わる (データシートの tpd は標準 13 ns。5 V のときの値) ので、

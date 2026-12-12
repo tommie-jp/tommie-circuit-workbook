@@ -30,6 +30,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/16-three-phase-pf.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相電源、線路の抵抗 Rs、遅れ力率の Y 負荷とデルタのコンデンサ
@@ -91,7 +95,7 @@ notes:
   - text 30.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/16-three-phase-pf.svg)
+</details>
 
 - 左は 4-1 の三相電源 (W1・W2 の振幅 0.5 V)。Rsa・Rsb・Rsc (10 Ω) が線路の抵抗で、Rsa は a 線の電流を測るシャントも兼ねる
 - Ra・La、Rb・Lb、Rc・Lc が遅れ力率の Y 負荷。N は GND (平衡なので中性線に電流は流れない、4-4)
@@ -114,6 +118,10 @@ notes:
 コイルの巻線抵抗 (数 Ω〜数十 Ω) はテスターで測り、Ra などに足して計算し直す (3-7 と同じ)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/16-three-phase-pf.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -174,7 +182,7 @@ notes:
   - text small: 33・41・49 列が受電端の a・b・c。L の上の端は GND のレール (= N)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/16-three-phase-pf.svg)
+</details>
 
 - 三相電源の部分 (13〜25 列) は 4-6 と同じ。g・j・h 行の線で a・b・c 線を 30・38・46 列の下の段へ運び、e→f の線で上の段へ上げる
 - 各線: Rs (d 行) で 3 列右の受電端 (33・41・49 列) へ。R (c 行) で 3 列右へ、L を a 行から GND のレール (−t) へ立てる
@@ -192,6 +200,10 @@ notes:
 | Scope | CH1 = a 線の送電端 (200 mV/div)、CH2 = Rsa の両端 (差動、20 mV/div)。Trigger は CH1 の立ち上がり 0 V。Average を 16 回 |
 | Measure | CH1・CH2 の Amplitude、CH1 に対する CH2 の Phase |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/16-three-phase-pf-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C なし — a 線の電流 (CH2) は 4.99 mA で 38.9° 遅れる
@@ -202,7 +214,11 @@ ch2: {wave: sine 1kHz 49.9mV phase -38.9deg, range: 20mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/16-three-phase-pf-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/16-three-phase-pf-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -214,7 +230,7 @@ ch2: {wave: sine 1kHz 36.7mV phase 0.1deg, range: 20mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/16-three-phase-pf-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -254,6 +270,8 @@ Math の CH1 − CH2 で引く。差は 37〜50 mV で、0.5 V から 8 bit で�
 電源は 4-1 と同じく理想オペアンプの反転加算で 3 相目を作った (振幅 0.5 V)。コイルは巻線抵抗 0 (`Rser=0`)。
 位相は `.meas` の符号が当てにならないので、節点の式の算術 (Python) で符号を確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | C なしの Rsa の電圧・位相 | 49.9 mV、−38.9° | 49.92 mV、(−)38.85° | 合う |
@@ -263,6 +281,8 @@ Math の CH1 − CH2 で引く。差は 37〜50 mV で、0.5 V から 8 bit で�
 | 負荷の電力 (C なし / Δ) | 2.54 / 2.55 mW | 2.542 / 2.554 mW | 合う |
 | 線路の損失 (C なし / Δ) | 0.374 / 0.203 mW | 0.3738 / 0.2026 mW | 合う |
 | C_Δ の計算値 | 389 nF | 算術 10 mH / 8572 Ω² / 3 = 389 nF | 合う (算術) |
+
+</details>
 
 ## 出典
 

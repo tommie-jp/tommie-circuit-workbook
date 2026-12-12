@@ -18,6 +18,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/06-spi-shift-register.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 SPI0 で 74HC595 に 1 バイト送り、7 セグを点ける
@@ -81,7 +85,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/06-spi-shift-register.svg)
+</details>
 
 - Pico 2 の GP3 (SPI0 の TX = MOSI) を 74HC595 の SER (14 番)、GP6 (SPI0 の SCK) を SRCLK (11 番) につなぐ。SRCLK の立ち上がりで、
   SER の値が 1 段目に入り、それまでの中身が 1 段ずつ奥へずれる。8 回で 1 バイトが QA〜QH に並ぶ
@@ -95,6 +99,10 @@ style:
   QH と小数点 (dp) は使わない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/06-spi-shift-register.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -142,7 +150,7 @@ wires:
   - SC.1- -- -b17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/06-spi-shift-register.svg)
+</details>
 
 - Pico 2 の `3V3` (9 列の上) を上の + レールへ、`GND` (7 列の上) を上の − レールへ。上下のレールは右端 (62・63 列) でつなぐ
 - 74HC595 (U1) は**切り欠きを右にして** e30 に挿す (`r180`)。上の列が左から 8 番 (GND)・QH・QG・QF・QE・QD・QC・QB、
@@ -181,6 +189,10 @@ wires:
 | トリガ | CH1 の立ち上がり、1.65 V、Single。トリガの点を左から 1 目盛に置く |
 | カーソル | X1 を 1.25 µs、X2 を 5.25 µs (2 ビット目と 6 ビット目の SCK が H の間) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/06-spi-shift-register.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 数字の 3 (0x7A) を送る 1 バイト — SCK (CH1) と MOSI (CH2)
@@ -192,7 +204,7 @@ cursors: [1.25us, 5.25us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/06-spi-shift-register.svg)
+</details>
 
 - SCK は 0 µs・1 µs・…・7 µs に 8 回立ち上がる (1 MHz)。MOSI は SCK の立ち下がりで次のビットに変わり、立ち上がりの時刻には落ち着いている (SPI のモード 0)
 - 立ち上がりで読まれる値は上位ビットから 0・1・1・1・1・0・1・0。最初のビットが 8 回ずれて QH に、最後のビットが QA に入る
@@ -285,11 +297,15 @@ while True:
 `sim/06-spi-shift-register.cir` で、出力 1 本 → 470 Ω → セグメント 1 本を解いた。74HC595 の出力は 3.3 V の源と 50 Ω の内部抵抗 (仮定)、
 LED は 1-1 と同じ仮定のモデル。7 本点けたときは電源の線に 5 Ω (仮定) を入れた。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 セグメントの電流 | 約 2.6 mA | 2.62 mA (Vf 1.94 V) | 合う |
 | 7 本点けたときの 1 本の電流 | 約 2.5 mA | 2.46 mA | 合う |
 | 7 本の合計 | 約 17 mA | 17.3 mA | 合う |
+
+</details>
 
 SPI の並びは算術で確かめた。0x7A = 0111 1010 を上位ビットから送ると、8 回ずれたあと QA = 0 (e)、QB = 1 (g)、QC = 0 (f)、QD = 1 (a)、QE = 1 (b)、QF = 1 (c)、QG = 1 (d) で、
 a・b・c・d・g が点く (数字の 3)。表の 10 個は全部この対応から計算した。

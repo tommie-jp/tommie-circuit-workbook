@@ -30,6 +30,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/09-potentiometer-method.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電位差計。摺動抵抗の電圧と電池の電圧を比べる
@@ -59,7 +63,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/09-potentiometer-method.svg)
+</details>
 
 - V1 は AD の Supplies の V+ (5 V)。R_A (10 kΩ) と R_P (半固定抵抗 10 kΩ) に約 0.25 mA の**作業電流**を流す。
   R_P が摺動抵抗 (すべり線) にあたり、両端の電圧は約 2.5 V。ワイパー W の電圧を CH2 で読む
@@ -69,6 +73,10 @@ style:
 - 電池は GND から浮かせて使う。電池の − を GND につながない (つなぐと CH1 が短絡され、平衡が分からない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/09-potentiometer-method.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -107,7 +115,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/09-potentiometer-method.svg)
+</details>
 
 - 5 列から R_A (5〜10 列)、10 列から黄色の線で溝を渡って R_P の 1 番 (h10)。R_P の 3 番 (h12) を下の GND のレールへ。
   上と下の GND のレールは 29 列でつなぐ
@@ -163,6 +171,10 @@ CH1・CH2 とも GND 基準なので、汎用のオシロなら先端を N と W
 | **電位差計、平衡** | **1.550 V** | **0 V** | **0** | **1.550 V** |
 | 電位差計、平衡から +50 mV | 1.600 V | +45.5 mV | +0.045 µA | — |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/09-potentiometer-method.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 CH1 の読みが 0 になる W の電圧が起電力 — r によらず 1.55 V
@@ -177,7 +189,7 @@ notes:
   - mark 1.6
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/09-potentiometer-method.svg)
+</details>
 
 平衡したとき R_P の割合 k は約 0.62 (下の端から 6.2 kΩ)。
 
@@ -196,6 +208,8 @@ notes:
 `sim/09-potentiometer-method.cir` で、R_P の割合 k を 3 通り (0.6024・0.6227・0.6429) にした回路と、直に読む回路の
 直流の動作点を求めた。オシロの入力は 1 MΩ の抵抗。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 直に読む | 1.409 V | 1.4091 V | 合う |
@@ -203,6 +217,8 @@ notes:
 | 平衡 W = 1.550 V の CH1 | 0 V | 0.09 mV (k を 4 桁に丸めた分) | 合う |
 | W = 1.600 V の CH1 | +45.5 mV | +45.5 mV | 合う |
 | r = 0 の傾き (算術) | 1000 mV/V | 1 MΩ ÷ (1 MΩ + 0) = 1 | 合う |
+
+</details>
 
 ## 出典
 

@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/19-nand-truth-table.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 NAND 4 つで XOR を組み、全部の節点を Logic で見る
@@ -79,7 +83,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/19-nand-truth-table.svg)
+</details>
 
 - XOR = NAND 4 つの定番の組み方。N1 = (A·B)′、N2 = (A·N1)′、N3 = (B·N1)′、Y = (N2·N3)′ (′ は否定)
 - **B は Pattern の DIO1 と DIO6 の 2 本から同じ波を出す。** U1C の入力 (10 番) はブレッドボードの上のブロックにあり、
@@ -88,6 +92,10 @@ style:
   Logic の入力の H のしきい値 V<sub>IH</sub> は 2.0 V で、無負荷の HC の出力 (ほぼ 3.3 V) は余裕で H と読める
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/19-nand-truth-table.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -133,7 +141,7 @@ wires:
   - AD.2- -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/19-nand-truth-table.svg)
+</details>
 
 U1 は e10 (1 番が f10)。下の列が 1〜7 番 (1A 1B 1Y 2A 2B 2Y GND)、上の列が右から 8〜14 番 (3Y 3A 3B 4Y 4A 4B VCC)。
 
@@ -161,6 +169,10 @@ V+ は下の +b から 2 列で上の +t へ渡し、14 番 (a10) へ。7 番 (j
 A は 0.5 ms ごと、B は 1 ms ごとに変わるので、2 ms で 4 つの組 (B A) = 11・10・01・00 が一巡する。
 Logic は Pattern が出している DIO0・DIO1 もそのまま読める (同じ DIO を出力と入力の両方に使う)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/19-nand-truth-table.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 4 つの組を 0.5 ms ずつ出し、カーソル 4 本で真理値表を読む
@@ -180,10 +192,14 @@ cursors: [250us, 750us, 1250us, 1750us]
 trigger: B rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/19-nand-truth-table.svg)
+</details>
 
 図3 のカーソルの縦の並びが、そのまま真理値表の 1 行になる。電圧の振れは Scope でも確かめる
 (CH1 = A、CH2 = Y。図2 の 1+ と 2+)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/19-nand-truth-table.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -196,7 +212,7 @@ cursors: [250us, 750us]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/19-nand-truth-table.svg)
+</details>
 
 Y は「A と B が違うときだけ 1」なので、組 10 と 01 の 1 ms だけ H になり、周期 2 ms (500 Hz) の方形波に見える。
 **トリガは Y (CH2) で掛ける。** A (1 kHz) の立ち上がりは 2 ms の間に 2 回あり、片方は Y の立ち下がりの前、もう片方は Y の H の途中なので、A で掛けると Y の画面が 2 通りに入れ替わって止まらない。

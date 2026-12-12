@@ -79,6 +79,10 @@ PWM の 1 周期が CLK の 1 周期。割り込みの中で、立ち上がり�
 
 図1・図2 は 5-5 と同じ。DIP スイッチは起動時に周波数と回路を選ぶ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/11-clock-pwm.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -142,12 +146,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/11-clock-pwm.svg)
+</details>
 
 - AD3 は GP16 (CLK)・GP17 (BUSY)・GP18〜GP21 (LED と同じ値) を読む
 - DIP スイッチは起動時に 1 度だけ読む。替えたら USB をつなぎ直す (または RUN を一瞬 GND につなぐ)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/11-clock-pwm.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -197,7 +205,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/11-clock-pwm.svg)
+</details>
 
 - AD3 は DIO0 (CLK、白)・DIO1 (BUSY、橙)・DIO2 (緑、LED の最下位の写し) を読む
 - DIP スイッチは下の列の左から 4・3・2・1。**右端が SW1**
@@ -325,6 +333,10 @@ target_link_libraries(clock511 hardware_pwm)   # PWM のハードウェアを使
 
 図3 は 100 Hz (SW2・SW3 ON) の CLK (設計値、150 MHz ÷ (24 × 62 500))。**BUSY の幅と LED の遅れは測っていないので描いていない。**
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/11-clock-pwm.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 PWM の 100 Hz の CLK は周期 10 ms
@@ -338,7 +350,7 @@ cursors: [2.5ms, 12.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/11-clock-pwm.svg)
+</details>
 
 - カーソルは H の真ん中で、間隔 10 ms が CLK の 1 周期
 - 実機で BUSY (DIO1) を足すと、CLK の立ち上がりから遅れて H になる。この遅れが割り込みに入るまでの時間

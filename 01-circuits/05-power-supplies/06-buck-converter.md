@@ -20,6 +20,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/06-buck-converter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 降圧 DC-DC モジュール
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/06-buck-converter.svg)
+</details>
 
 - M1 は市販の降圧 DC-DC モジュール基板 (MC34063 と周辺のコイル・
   ダイオード・コンデンサを基板 1 枚にまとめたもの)。外に出ている端子は
@@ -67,6 +71,10 @@ style:
 - 図1 では、モジュールのピンがすべて箱の左に並ぶ描き方のため、出力 (OUT+) も左から出て右の負荷へ回っている
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/06-buck-converter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -109,7 +117,7 @@ notes:
   - text below: 上の赤レール = +5V (OUT+)、青レール = GND。12 V は赤レールに入れない
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/06-buck-converter.svg)
+</details>
 
 - 図2 の M1 は市販のモジュール (ブレッドボードの外)。12 V の AC アダプタ (ADP) の 12 V を M1 の IN+ へ直接つなぎ、アダプタの GND と M1 の IN- は青レール (GND) へ入れる。**12 V はブレッドボードのレールに入れず、赤レールは出力の 5 V だけにする** (取り違えると 5 V の回路に 12 V がかかる)。IN- は GND の青レールへもつなぐ
 - AD3 の Supplies は 12 V を出せない (±5 V まで)。**12 V のこの題は AC アダプタを電源にし、AD3 は出力のリップルを見る Scope だけに使う。** 12 V はブレッドボードの範囲 (定常 12 V 以下) の上限
@@ -133,6 +141,10 @@ notes:
 | Time | 10 µs/div (マイクロ秒、数周期が見える) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/06-buck-converter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力のリップル (AC 結合) — 50 kHz・約 50 mVpp と仮定した目安
@@ -143,7 +155,7 @@ cursors: [-5us, 5us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/06-buck-converter.svg)
+</details>
 
 図3 は MC34063 系のモジュールを想定した**目安の図**で、リップルの大きさと周波数はモジュールの種類と負荷で変わる (この図は 50 kHz・50 mVpp と仮定した)。
 カーソルは谷 (X1、−5 µs で −25 mV) と山 (X2、+5 µs で +25 mV) に置いてあり、差の 50 mV がリップルの大きさ (Pk-Pk)、X1 と X2 の間の 10 µs が半周期 (50 kHz の周期 20 µs の半分) に当たる。

@@ -17,6 +17,10 @@ AD3 の Protocol の SPI (マスタ) から 1 バイトを送る**。回路は 1
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/11-shift-register-7seg.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AD3 の Protocol (SPI) で 74HC595 に 1 バイト送り、7 セグを点ける
@@ -85,7 +89,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/11-shift-register-7seg.svg)
+</details>
 
 - DIO0 = SER (14 番、データ)、DIO1 = SRCLK (11 番、シフトクロック)、DIO2 = RCLK (12 番、ラッチ)。Protocol の SPI の
   DQ0 (MOSI)・Clock・Select に当たる。Select は送る間だけ L になり、最後に H へ戻る。この**立ち上がりで 8 ビットが出力に写る**
@@ -96,6 +100,10 @@ style:
   ブレッドボードで配線が短くなる順)。抵抗は 470 Ω (オーム) を 1 本ずつ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/11-shift-register-7seg.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -136,7 +144,7 @@ wires:
   - j46 -- -b46 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/11-shift-register-7seg.svg)
+</details>
 
 - 部品の置き方は回路の教科書の 11-6 の図2 と同じ。74HC595 (U1) は**切り欠きを右にして** e30 に挿す (`r180`)。
   下の列は左から 9 番 (QH')・SRCLR・SRCLK・RCLK・OE・SER・QA・16 番 (VCC)
@@ -157,6 +165,10 @@ Protocol は Pattern と Logic の資源を借りて動くので、使ってい�
 **Debug with Logic Analyzer** を入れると Logic で線を見られる (その間、Protocol は受信せず送るだけ。この題は送るだけなので困らない)。
 見る物はレベルが 0 か 1 かと順序だけなので、オシロではなくロジックの画面にした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/11-shift-register-7seg.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 数字の 3 (0x7A) を送る — CS の立ち上がりが 74HC595 のラッチになる
@@ -172,7 +184,7 @@ cursors: [1.75us, 5.75us]
 trigger: CS falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/11-shift-register-7seg.svg)
+</details>
 
 図3 は計算で作った理想の画面で、実測ではない。SCLK は 0.5 µs (マイクロ秒)・1.5 µs・…・7.5 µs に 8 回立ち上がり (1 MHz)、
 MOSI はその立ち上がりの前に次のビットへ変わっている (モード 0)。立ち上がりで読まれる値は上位から 0・1・1・1・1・0・1・0 (= 0x7A)。
@@ -215,6 +227,8 @@ USB 給電の Supplies の目安 (2 レールで 1 W) に収まる。74HC595 の
 `sim/11-shift-register-7seg.cir` で、3.3 V の 74HC595 の出力 1 本 → 470 Ω → セグメントを、5 本 (数字の 3) と 7 本 (8) で解いた。
 74HC595 の出力は 3.3 V の源と 50 Ω の内部抵抗、電源の線は 5 Ω、LED は回路の教科書の 11-6 と同じ仮定のモデル。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 セグメントの電流 (数字の 3) | 約 2.5 mA | 2.51 mA | 合う |
@@ -222,6 +236,8 @@ USB 給電の Supplies の目安 (2 レールで 1 W) に収まる。74HC595 の
 | 1 セグメントの電流 (数字の 8) | 約 2.5 mA | 2.46 mA (Vf 1.93 V) | 合う |
 | 合計 (数字の 8、7 本) | 約 17 mA | 17.3 mA | 合う |
 | Supplies の電力 (数字の 8) | 約 57 mW | 57 mW | 合う (目安の 1 W の内) |
+
+</details>
 
 SPI の並びは算術で確かめた。0x7A = 0111 1010 を上位から送ると、8 回ずれたあと QA = 0 (e)、QB = 1 (g)、QC = 0 (f)、QD = 1 (a)、
 QE = 1 (b)、QF = 1 (c)、QG = 1 (d) で、a・b・c・d・g が点く (数字の 3)。1 MHz の 8 ビットは 8 µs で、図3 の SCLK の変わり目 16 (立ち上がり 8) と合う。

@@ -23,6 +23,10 @@ I2C の仕様は立ち上がり時間 t<sub>r</sub> を V<sub>DD</sub> の 30 % 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/13-i2c-pullup-rise.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 SCL・SDA のプルアップ Rp と 220 pF (バスの容量の代わり)
@@ -84,7 +88,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/13-i2c-pullup-rise.svg)
+</details>
 
 - 7-4 と同じ LM75 (アドレス 0x48) を、電源 3.3 V で使う (DIO の H と同じ電圧)。R<sub>p</sub> は SCL・SDA に 1 本ずつ
 - C1・C2 (220 pF) は、長い配線や多くの素子がつながったバスの容量の代わり。ブレッドボードと LM75 と AD3 の入力の容量を
@@ -92,6 +96,10 @@ style:
 - 1+ を SCL、2+ を SDA に。Protocol の DIO と同じ点を Scope でも見る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/13-i2c-pullup-rise.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -130,7 +138,7 @@ wires:
   - -t25 -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/13-i2c-pullup-rise.svg)
+</details>
 
 - LM75 は SO-8 しか無いので、変換基板 (`dip8/sop`) に載せて e10 に挿す (7-4 と同じ。1 番 SDA が f10、2 番 SCL が f11、4 番 GND が f13、8 番 VS が e10)
 - SDA は g 行の黄の線で 6 列へ延ばし、R2 (i6〜i3) で + レール、C2 (j6) で − レールへ。SCL は g 行の白い線で 15 列へ延ばし、R1 と C1 を同じ形で
@@ -152,6 +160,10 @@ wires:
 Protocol は Pattern と Logic の資源を使うが、Scope は別の資源なので同時に動く。R<sub>p</sub> を替えた波形を同じ画面に残すには、
 Scope の Add Channel で **Reference** を足し、いまの CH1 を保存してから抵抗を挿し替える。図3 の CH2 はこの Reference の代わりに描いた。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/13-i2c-pullup-rise.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 SCL の立ち上がり — Rp 4.7 kΩ (CH1) と 1 kΩ (CH2 は保存した Reference)
@@ -163,11 +175,15 @@ cursors: [0, 996ns]
 measure: [rise, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/13-i2c-pullup-rise.svg)
+</details>
 
 図3 は計算で作った理想の画面で、実測ではない (C<sub>b</sub> 250 pF と仮定)。X1 は 30 % (0.99 V)、X2 は 70 % (2.31 V) を切る点で、
 ΔX (Δ はデルタ) = 996 ns が R<sub>p</sub> 4.7 kΩ の t<sub>r</sub>。標準モードの上限 1000 ns の**ちょうど縁**にある。1 kΩ の線 (CH2) は 212 ns。
 Rise は 10〜90 % の読み値 (2.58 µs と 549 ns)。Measurements の High・Low を変えないと、この値が出る。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/graph/13-i2c-pullup-rise.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -185,7 +201,7 @@ notes:
   - level 300ns
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/graph/13-i2c-pullup-rise.svg)
+</details>
 
 図4 は t<sub>r</sub> = 0.847 · R<sub>p</sub> · 250 pF の計算の線。縦の破線が挿し替える 4 つの値、横の破線が仕様の上限。
 測った 4 点を重ねると、傾きが 1 (R<sub>p</sub> に比例) の線に乗るかで、C<sub>b</sub> を逆算できる (C<sub>b</sub> = t<sub>r</sub> ÷ (0.847 · R<sub>p</sub>))。
@@ -223,6 +239,8 @@ R<sub>p</sub> を大きくすると、Scope で読む SCL の周期が 10 µs �
 `sim/13-i2c-pullup-rise.cir` で、R<sub>p</sub> と C<sub>b</sub> 250 pF の充電を、オープンドレインを理想のスイッチ (オン 20 Ω、仮定) にして解き、
 R<sub>p</sub> を 1k・2.2k・4.7k・10k に振って 0.99 V から 2.31 V までの時間を読んだ。C<sub>b</sub> の 30 pF は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | t<sub>r</sub> (1 kΩ) | 約 210 ns (図4 212 ns) | 212 ns | 合う |
@@ -230,6 +248,8 @@ R<sub>p</sub> を 1k・2.2k・4.7k・10k に振って 0.99 V から 2.31 V ま�
 | t<sub>r</sub> (4.7 kΩ) | 約 1.0 µs (図3 996 ns) | 996 ns | 合う |
 | t<sub>r</sub> (10 kΩ) | 約 2.1 µs (図4 2120 ns) | 2123 ns | 合う |
 | 10〜90 % (1 kΩ・10 kΩ) | 549 ns・— (図3 の Rise) | 550 ns・5.50 µs | 合う (4.7 kΩ は 2.2 · τ = 2.58 µs) |
+
+</details>
 
 ## 出典
 

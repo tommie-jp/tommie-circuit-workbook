@@ -31,6 +31,10 @@ tinySA で搬送波と高調波を見る手順は 9-28、マイクの代わり�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/04-fm-transmitter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コルピッツ発振 + マイク直接FM
@@ -74,7 +78,7 @@ wires:
   - 8,3 -- 8,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/04-fm-transmitter.svg)
+</details>
 
 - **タンク**: L1 (260 nH の手巻きコイル) と C1・C2 (コルピッツの
   分圧) で並列共振回路を作る。コルピッツ発振回路は、コイル 1 つとコンデンサ 2 つの
@@ -114,6 +118,10 @@ I<sub>C</sub> は約 2.0 mA まで増える。電流が多くても発振は保�
 **銅張り基板に組む**: 80 MHz で発振するので、裏を切れ目の無い GND の面にした銅張り基板に、部品を短いピンで
 島から島へ渡す Manhattan 方式で組む (理由は 9-27)。
 島は回路図の節点ごとに 1 つで、GND の節点は島にせず、via (穴をあけて表の島と裏の銅を半田でつないだ所) で裏の GND の面へ直に落とす。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/04-fm-transmitter.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -182,7 +190,7 @@ wires:
   - WIRE.A -- ANT
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/04-fm-transmitter.svg)
+</details>
 
 - 銅張り基板は 5×7cm (標準の先頭) を横に置いた 70×50mm。FR-4・1.6mm・両面 1oz。
   表の銅は図の島だけを残して剥がし (または銅板の小片を貼って島にする)、**裏の銅は全面を GND に**
@@ -257,10 +265,14 @@ wires:
 Q1 は 2SC3355 の代用モデル (`sim/agc.cir` の 2SC1815 と同じ IS・BF・VAF・IKF・RB で、f<sub>T</sub> を 7 GHz に合わせて TF = 23 ps、
 CJE = 1 pF、CJC = 0.6 pF とした。目安から作った仮定で、実測の値ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 動作点 (発振させない DC) | I<sub>C</sub> ≈ 0.75 mA、V<sub>CE</sub> ≈ 4.6 V | 0.69 mA、4.67 V (V<sub>BE</sub> = 0.63 V) | 合う (本文は V<sub>BE</sub> = 0.6 V の仮定。0.63 V なら 1 割ほど少ない) |
 | 発振周波数 (理想: 浮遊容量・Q1 の容量・Cant なし) | ≈ 80.6 MHz | 80.4 MHz | 合う |
+
+</details>
 
 Q1 の容量・Cant・島の浮遊容量・ピンのインダクタンスを入れたときの発振周波数 (70〜75 MHz まで下がる) と、発振中の電流は、9-27 の「LTspice での確かめ」。
 tinySA の高さ・高調波の dBm は見積もりで、走らせていない (対象外、9-28)。変調の深さ (β (ベータ) ≈ 1.6) の見積もりは 9-18。

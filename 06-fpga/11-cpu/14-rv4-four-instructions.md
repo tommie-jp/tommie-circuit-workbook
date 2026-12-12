@@ -51,6 +51,10 @@ RV32I の命令はどれも 32 ビットで、下の 7 ビット (opcode) と 14
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/14-rv4-four-instructions.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -89,7 +93,7 @@ PC --> MEM : mem_addr
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/14-rv4-four-instructions.svg)
+</details>
 
 ## 状態
 
@@ -317,6 +321,10 @@ PASS (全部)
 
 Hello の初めの 1 µs (マイクロ秒、27 クロック) を描いた。クロックの数え方と時刻は 11-13 と同じ (n クロックめが n × 37.037 ns)。PC は下の 5 ビットだけ出した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/14-rv4-four-instructions.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 命令は 3 か 5 クロック。sw の 2 クロック後に TXD が下がる
@@ -342,7 +350,7 @@ buses:
 cursors: [518.519ns, 592.593ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/14-rv4-four-instructions.svg)
+</details>
 
 - 命令は `addi` (3 クロック)・`lbu` (5)・`beq` (3)・`sw` (5) と進む。STATE は 0 (取り出し) を 2 クロック、1 (実行) を 1 クロック。PC = 0x04 の `lbu` と 0x0C の `sw` では 2 (メモリ) が 2 クロック足される
 - X1 (14 クロックめ) で `sw` が UART に書き始める (WR = 1)。15 クロックめに READY、X2 (16 クロックめ) で TXD が下がる。ΔX (Δ はデルタ) = 74.1 ns = 2 クロックは、11-13 の図2 と同じ。枠が同じだから同じになる

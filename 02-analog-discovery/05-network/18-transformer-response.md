@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/18-transformer-response.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 トランスの通過特性 (Rs と RL は 100 Ω か 1 kΩ)
@@ -47,13 +51,17 @@ style:
   pitch: 1.6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/18-transformer-response.svg)
+</details>
 
 - T1 は 1:1 (20 回 : 20 回)。A1・B1 が巻き始めで、CH2 は CH1 と同じ向き (位相 0°) に出る
 - R<sub>s</sub> は信号源の抵抗の代わり、R<sub>L</sub> は負荷。図は 100 Ω。**両方を 1 kΩ に替えて 2 回目を掃引する**
 - 帯域の中の利得は R<sub>L</sub>/(R<sub>s</sub> + R<sub>L</sub>) = 1/2 (−6.02 dB)。1:1 のトランスは抵抗の分圧をそのまま通す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/18-transformer-response.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -79,7 +87,7 @@ wires:
   - AD.2- -- -t19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/18-transformer-response.svg)
+</details>
 
 - T1 は回路の教科書の 6-8 と同じ巻き方: FT37-43 に、0.4 mm 程度のエナメル線で 1 次を 20 回、その上に 2 次を 20 回 (巻き方向をそろえる)。
   1 次は 10 列 (A1、巻き始め) と 13 列 (A2)、2 次は 18 列 (B1、巻き始め) と 21 列 (B2)
@@ -100,6 +108,10 @@ wires:
 R<sub>s</sub> = R<sub>L</sub> = 100 Ω で、帯域の下の端 (56.6 kHz) の時間波形が図3 (計算値)。CH2 は帯域の中の値 (0.494 V) の
 1/√2 の 0.350 V になり、45° **進む** (ハイパスの −3 dB 点と同じ)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/18-transformer-response.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 100 Ω・56.6 kHz — CH2 は 0.35 倍で 45° 進む (帯域の下の端)
@@ -110,7 +122,7 @@ ch2: {wave: sine 56.6kHz 0.350V phase 45deg, range: 500mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/18-transformer-response.svg)
+</details>
 
 ## 部品
 
@@ -136,6 +148,10 @@ measure: [vpp, phase]
 | 1 kΩ | −6.11 dB | 566 kHz | 115 MHz (掃引の外) | −41.2 dB | −7.29 dB | −6.11 dB |
 
 帯域の中が −6.02 dB より 0.1 dB 低いのは、巻線の抵抗 (各 0.1 Ω と仮定) と、1:1 からわずかにずれる結合の分。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/18-transformer-response.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -176,7 +192,7 @@ notes:
   - mark 566k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/18-transformer-response.svg)
+</details>
 
 分かること:
 
@@ -192,6 +208,8 @@ notes:
 `sim/18-transformer-response.cir` で図1 を AC 解析した。巻線は 140 µH × 2、結合係数 0.99、巻線抵抗 0.1 Ω (**仮定**。
 コアの損失・巻線の容量は入れていない)。R<sub>s</sub> = R<sub>L</sub> を 100 Ω と 1 kΩ に振った。上の端は同じ式を python で解いた値。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 帯域の中 (100 Ω・1 kΩ) | −6.12 dB・−6.11 dB | 0.4945 倍 (−6.12 dB)・0.4950 倍 (−6.11 dB) | 合う |
@@ -199,6 +217,8 @@ notes:
 | 10 kHz (100 Ω・1 kΩ) | −21.4 dB・−41.2 dB | 0.0856 倍 (−21.35 dB)・0.00871 倍 (−41.20 dB) | 合う |
 | 1 MHz (1 kΩ) | −7.29 dB | 0.4319 倍 (−7.29 dB) | 合う |
 | 10 MHz (100 Ω) | −8.56 dB | 0.3733 倍 (−8.56 dB) | 合う |
+
+</details>
 
 ## 出典
 

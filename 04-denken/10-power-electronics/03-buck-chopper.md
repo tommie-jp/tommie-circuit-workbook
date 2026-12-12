@@ -24,6 +24,10 @@ MOSFET を高い周波数でオン・オフし、コイルとコンデンサで�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/03-buck-chopper-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 降圧チョッパ
@@ -53,7 +57,7 @@ notes:
   - text 9,5 blue: X
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/03-buck-chopper-1.svg)
+</details>
 
 - Vin は DC 5 V (AD の Supplies か電池)。Vg は AD の Wavegen で作る PWM
   (方形波、100 kHz、デューティ比 50 %、0〜5 V の振幅)
@@ -70,6 +74,10 @@ notes:
   間の電圧 (出力) を差動で読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/03-buck-chopper.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - e17 -- f17 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/03-buck-chopper.svg)
+</details>
 
 - 電源は AD の Supplies (V+ = 5 V) を上の赤レールへ入れる (電池でもよい)。
   赤レールがそのまま節点 P になる
@@ -132,6 +140,10 @@ CH1 に当たる)。下の CH3 は、CH1 の Offset を −2.35 V にして出�
 図の CH3 は、打ち消したあとの揺れだけを描いた)。振れ幅が 5.3 V あるぶん、リップルは 1.56 mV の 5.3/5 倍の 1.66 mV。
 実機なら 5 µs/div で 5 周期を見るが、図は LC の過渡が消えるまで回す都合で 20 µs/div (20 周期) にした。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/03-buck-chopper.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力 2.35 V に乗るリップルは 1.66 mVpp
@@ -143,7 +155,7 @@ ch3: {wave: ch2 | offset -2.35V, range: 400uV/div, position: -1.6div}
 measure: [avg, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/03-buck-chopper.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -154,6 +166,10 @@ AD の CH1 は出力を P (赤レール) と X (17 列) の間で差動に読む
 Cout と RL が電源の 5 V にじかに掛かって、チョッパとして働かなくなる。Vout (約 2.35 V) は
 P (5 V) の半分近くあり 8 bit でも埋もれないので、**回路はそのままで、2 本の先端を P と X に当て、
 CH1 − CH2 で引く** (図4)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/03-buck-chopper-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -185,7 +201,7 @@ notes:
   - text 9,5 blue: X
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/03-buck-chopper-2.svg)
+</details>
 
 - Vin は安定化電源の 5 V。+ を赤レール (2 列)、− を青レールへ。電流制限は 100 mA
   (ふだんは平均 12 mA ほど、D = 75 % でも 30 mA 足らず。Q1 がオンのまま止まっても 50 mA ほど)

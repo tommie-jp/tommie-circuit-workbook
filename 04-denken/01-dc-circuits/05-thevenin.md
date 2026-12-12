@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/05-thevenin-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 テブナンを求める回路 (R_L をつないだ状態)
@@ -47,7 +51,11 @@ wires:
   - 5,5 -- 9,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/05-thevenin-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/05-thevenin-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -67,7 +75,7 @@ wires:
   - 3,5 -- 5,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/05-thevenin-2.svg)
+</details>
 
 - 図1: R1・R2 で分圧した後の端子 (V1 の所) に、スイッチ S1 と負荷 R_L をつなぐ
 - 図2: 電源を短絡 (SH1) に置き換え、同じ端子をオームメータ (M1) で測る。
@@ -77,6 +85,10 @@ wires:
   消費電力は 1/4 W 抵抗の定格に十分な余裕がある (見るべき値で計算する)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/05-thevenin.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -113,7 +125,7 @@ notes:
   - text: "端子 X (V_th・V_load はここと GND レールの間)"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/05-thevenin.svg)
+</details>
 
 - AD の Scope の 1+ / 1− を端子 X (10 列) と GND レールに挿してある。テスターの電圧レンジの代わりに V_th・V_load を読める。
 - R1 の右リード (10 列) が端子 X。R2 は緑の線で下段へ渡す
@@ -162,12 +174,16 @@ notes:
 
 `sim/05-thevenin.cir` と `sim/05b-thevenin-rth.cir` で図1・図2 を走らせた。計器は理想。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V_th (開放) | 3.33 V | 3.333 V | 合う |
 | R_th (電源短絡、1 mA を流して測る) | 1.0 kΩ | 1000 Ω | 合う |
 | V_load (R_L = 1 kΩ) | 1.67 V | 1.667 V | 合う |
 | I_load | 1.67 mA | 1.667 mA | 合う |
+
+</details>
 
 ## 出典
 

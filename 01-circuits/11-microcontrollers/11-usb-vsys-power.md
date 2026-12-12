@@ -20,6 +20,10 @@ D1 と 1N5819 の 2 本で **電圧の高いほうが VSYS を受け持ち**、�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/11-usb-vsys-power.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 外の 5 V を 1N5819 を通して VSYS へ (USB の VBUS は基板の中の D1 を通る)
@@ -36,7 +40,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/11-usb-vsys-power.svg)
+</details>
 
 - D<sub>EXT</sub> (1N5819) は、外の 5 V から VSYS へだけ電流を通す。USB を挿していても、USB の VBUS へ外の 5 V が逆流しない (D1 も同じ働き)。
   **外の電源を VBUS や 3V3 に直につながない**。VBUS に入れると PC の USB の口へ逆流し、3V3 に入れると基板の電源とぶつかる
@@ -45,6 +49,10 @@ style:
 - 3V3 から外の回路へ取り出す電流は 300 mA までにする (同データシート)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/11-usb-vsys-power.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -69,7 +77,7 @@ wires:
   - AD.2- -- -t19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/11-usb-vsys-power.svg)
+</details>
 
 - Pico 2 の `VSYS` (6 列の上) から橙の線を 27 列へ運び、D<sub>EXT</sub> (27〜31 列、c 行) のカソード (帯の側) を 27 列に、アノードを 31 列に挿す。
   AD3 の V+ (赤) は 31 列 (`a31`) へ、AD3 の GND は上の − レールへ。Pico 2 の `GND` (7 列の上) も上の − レールへ
@@ -100,6 +108,10 @@ wires:
 | Measurements | Maximum |
 | カーソル | X1 を 0.5 ms (3V3 が上がり始めるころ)、X2 を 5 ms (落ち着いたあと) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/11-usb-vsys-power.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 V+ を入れたときの VSYS (CH1) と 3V3 (CH2) — 立ち上がりの速さは目安
@@ -111,7 +123,7 @@ cursors: [0.5ms, 5ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/11-usb-vsys-power.svg)
+</details>
 
 - VSYS (CH1) は 5 V − 1N5819 の順方向の電圧 ≈ 4.76 V まで上がる (下の LTspice)。3V3 (CH2) は VSYS がスイッチング電源の動く 1.8 V ほどを越えてから 3.3 V へ上がる
 - X1 (0.5 ms) で VSYS ≈ 2.5 V・3V3 は 0 V、X2 (5 ms) で VSYS ≈ 4.7 V・3V3 ≈ 3.3 V。**立ち上がりの形と時間は目安** (AD3 の Supplies の上がり方と、RT6150 の起動の時間はデータシートから決めていない)。実機で測って直す
@@ -178,6 +190,8 @@ while True:
 `sim/11-usb-vsys-power.cir` で、D1 と D<sub>EXT</sub> の OR を解いた。どちらのダイオードも 1N5819 のモデル (D1 の品番は仮定)、
 Pico 2 の消費は VSYS から 25 mA の定電流 (仮定) で表した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 外の 5 V だけの VSYS | 約 4.76 V | 4.762 V | 合う |
@@ -185,6 +199,8 @@ Pico 2 の消費は VSYS から 25 mA の定電流 (仮定) で表した。実�
 | GPIO29 (VSYS ÷ 3) | 約 1.59 V | 1.587 V | 合う |
 | 両方 (VBUS 5.1 V・外 5.0 V) の VSYS | 約 4.86 V | 4.864 V | 合う |
 | 同、USB の側の電流・外の側の電流 | ほとんど USB から | 23.6 mA・1.4 mA | 合う |
+
+</details>
 
 ## プログラムでの確かめ
 

@@ -18,6 +18,10 @@ AD3 の **Scope** で、出力の電圧 (DC の正確さ)、残るさざ波 (リ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/22-pwm-rc-dac.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP16 の PWM を RC で濾して直流にする
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/22-pwm-rc-dac.svg)
+</details>
 
 - 出力の平均 = 3.3 V × level / 1024。R1・C1 の −3 dB は 1 / (2π (パイ) × 10 kΩ × 100 nF) = 159 Hz で、146.5 kHz の PWM を約 1/920 に弱める
 - **Scope の入力 1 MΩ も負荷になる。** R1 と分圧して出力は 1 MΩ / (1 MΩ + 10 kΩ) = 0.990 倍、時定数も (10 kΩ ∥ 1 MΩ) × 100 nF = 0.99 ms になる。
@@ -59,6 +63,10 @@ style:
 - CH1 は GP16 の PWM そのもの、CH2 が濾した出力
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/22-pwm-rc-dac.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - AD.2- -- -t35 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/22-pwm-rc-dac.svg)
+</details>
 
 Pico 2 は h5。GP16 (21 番) は上の列の 24 列 (c24)。R1 を b24〜b29 に挿して右へ出し、29 列に C1 (c29〜c31) を置く。
 C1 の他端は a31 から −t へ、Pico 2 の GND (38 番、7 列) も a7 から −t へ。1+ は a24 (PWM)、2+ は a29 (出力)、GND・1−・2− は −t。
@@ -98,6 +106,10 @@ C1 の他端は a31 から −t へ、Pico 2 の GND (38 番、7 列) も a7 か
 | Scope (階段) | CH1・CH2 とも 500 mV/div、Time 10 ms/div、Trigger は CH2 の立ち下がり 1.2 V (768 → 0 の所)。カーソルを各段の終わりに置く |
 | Scope (リップル) | CH1 1 V/div、CH2 2 mV/div で Offset −1.634 V、Time 2 µs/div (µs はマイクロ秒)、Trigger は CH1 の立ち上がり。プログラムの段を 512 に止めて見る |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/22-pwm-rc-dac-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 0→256→512→768 を 20 ms ずつ — 出力 (CH2) は τ 0.99 ms で階段を上る
@@ -108,7 +120,11 @@ cursors: [15ms, 35ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/22-pwm-rc-dac-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/22-pwm-rc-dac-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -120,7 +136,7 @@ ch2: {wave: triangle 146.48kHz 5.63mVpp, range: 2mV/div, position: -2.5div}
 measure: [freq, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/22-pwm-rc-dac-2.svg)
+</details>
 
 PWM が H の間は C1 が充電されて上がり、L の間は放電されて下がるので、リップルはほぼ三角波になる。
 
@@ -205,11 +221,15 @@ H の電圧が負荷で下がる分 (目安で数 mV) と、電源の 3.3 V の�
 `02-analog-discovery/07-logic/sim/22-pwm-rc-dac.cir`。0 / 3.3 V の方形波 (周期 1024 / 150 MHz) → R1 → C1 と Scope の 1 MΩ。
 GPIO の出力抵抗は無視した (仮定)。15〜20 ms の区間で平均と p-p を測った。
 
+<details><summary>結果の表</summary>
+
 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- |
 | D 25 %・50 %・75 % で 0.817・1.634・2.450 V | 0.8168・1.6337・2.4505 V | 合う |
 | リップル 5.63 mVpp (D 50 %) | 5.63 mVpp | 合う |
 | リップル 4.22 mVpp (D 25 %・75 %) | 4.22・4.22 mVpp | 合う |
+
+</details>
 
 τ 0.99 ms は算術 ((10 kΩ ∥ 1 MΩ) × 100 nF)。
 

@@ -36,6 +36,10 @@ GHz では部品そのものの ESL と同じくらい、**部品を GND へ落�
 
 治具の等価回路。L は部品の ESL と、パッドと via のインダクタンスをまとめた値。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/17-chip-srf-ghz.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 マイクロストリップにチップのコンデンサをシャントに載せる (等価回路)
@@ -59,7 +63,7 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/17-chip-srf-ghz.svg)
+</details>
 
 - T1・T2 は 50 Ω の線路で、S21 の大きさは変えない (損失は見ない)。位相だけが回る
 - L1 は 1608 で 0.9 nH、2012 で 1.1 nH と置く (下の表。目安)
@@ -67,6 +71,10 @@ wires:
 ## 実体配線図
 
 5×7 cm の両面の銅張り基板から 40 mm × 20 mm を切り出す。9-3 の図2 のスルーと同じ線路の中央に、パッドを 1 つ足す。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/copper/17-chip-srf-ghz.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -89,7 +97,7 @@ notes:
   - text 23,15: P1 は via 2 本で裏の GND へ
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/copper/17-chip-srf-ghz.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -131,6 +139,10 @@ AD3 とオシロは使わない (S パラメータを見る題)。H4 は 1.5 GHz
 
 1608 の 10 pF の見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/17-chip-srf-ghz-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -147,9 +159,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/17-chip-srf-ghz-1.svg)
+</details>
 
 2012 の 10 pF (L 1.1 nH) に付け替えたときの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/17-chip-srf-ghz-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -167,7 +183,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/17-chip-srf-ghz-2.svg)
+</details>
 
 - 谷より下では容量性で、周波数が上がるほど Z が小さくなり S21 が下がる。谷より上では誘導性で、
   Z が大きくなり S21 が 0 dB へ戻る
@@ -200,6 +216,8 @@ S11 は図3 で 500 MHz −3.73 dB・1.678 GHz −0.07 dB・3 GHz −0.91 dB、�
 `sim/17-chip-srf-ghz.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。
 LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 500 MHz | S21 | −2.44 dB | −2.44 dB | 合う |
@@ -209,6 +227,8 @@ LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想
 | 図4 | 1.517 GHz | S21 | −42.0 dB | −42.01 dB | 合う |
 | 図4 | 3 GHz | S21 | −5.64 dB | −5.64 dB | 合う |
 | via 1 本 | 1.345 GHz | S21 | −42.0 dB | −42.01 dB | 合う |
+
+</details>
 
 7 点すべて合う。via のインダクタンスの近似式 (1.0 nH) は算術で確かめた (LTspice では見ていない)。
 

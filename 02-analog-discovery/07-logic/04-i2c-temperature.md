@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/04-i2c-temperature.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM75 を I2C で読む
@@ -54,7 +58,7 @@ wires:
   - U1.A0 -| 5,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/04-i2c-temperature.svg)
+</details>
 
 - R1・R2 は SDA・SCL の **プルアップ (4.7 kΩ (キロオーム))**。I2C はオープンドレインなので
   プルアップが無いと H が出ない
@@ -62,6 +66,10 @@ wires:
   電源に上げたりすると別のアドレスになる (基板の実装で決まっている品もある)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/04-i2c-temperature.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - -t13 -- -b13 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/04-i2c-temperature.svg)
+</details>
 
 **LM75 の実物は SO-8 (または MSOP-8) しか売っていない**ので、ブレッドボードには
 SOP を DIP 化する変換基板 (`dip8/sop`) に載せて挿す (置き方・PIN 番号 は DIP と同じ)。
@@ -111,6 +119,10 @@ j5・j6 へ、V+・GND を下のレールへ入れる。
 | Supplies | V+ = 5 V、Master Enable を入れる |
 | Protocol | I2C、SDA = DIO0、SCL = DIO1、Rate = 100 kHz。Read、Address = 0x48、レジスタ 0 を 2 バイト。プルアップは 5 V だが、AD3 の DIO 入力は 5 V まで耐える (5 V tolerant) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/04-i2c-temperature.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 アドレス 0x91 を送ると、9 クロック目で LM75 が ACK (SDA = L) を返す
@@ -124,7 +136,7 @@ notes:
   - band 85us 95us: ACK
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/04-i2c-temperature.svg)
+</details>
 
 図3 は SCL (CH1、DIO1) と SDA (CH2、DIO0) の計算値の波形で、Rate = 100 kHz (1 クロック 10 µs (マイクロ秒))。
 SCL が L の間に SDA が変わり、SCL が H の間は動かない。SDA が SCL の H のうちに H→L になる最初の変化がスタート条件。

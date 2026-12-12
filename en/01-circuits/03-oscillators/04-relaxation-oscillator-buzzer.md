@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: e50b47bd7b69767db50837af9415616f22bf4f2f
+ja: 24126ccfa2d1e066a81e6cc3334aa5196702bf92
 ---
 
 # 3-4 Relaxation oscillation — a buzzer with two transistors
@@ -18,6 +18,10 @@ an oscillation that repeats the following cycle: a capacitor charges (or dischar
 the circuit switches in an instant. The astable multivibrator is one example. The output is not a sine wave but close to a square wave or a sawtooth wave.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/04-relaxation-oscillator-buzzer.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -58,7 +62,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/circuit/04-relaxation-oscillator-buzzer.svg)
+</details>
 
 - As in 3-1, Fig. 1 is drawn symmetrically (Q1 on the left, Q2 on the right; the X-shaped lines are C1 and C2, which do not connect). Only R3 and R4 changed (100 kΩ → 10 kΩ) and C1 and C2 changed (10 µF → 100 nF), so
   **the circuit itself is the same as in 3-1**. The period becomes 1/1000, which is a frequency the ear can hear
@@ -68,6 +72,10 @@ style:
   (persistence of vision; the eye can follow a blink only up to about 30–60 Hz)
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/04-relaxation-oscillator-buzzer.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -122,7 +130,7 @@ wires:
   - SC.2- -- -b13 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/breadboard/04-relaxation-oscillator-buzzer.svg)
+</details>
 
 - Fig. 2 has the same layout as Fig. 2 of 3-1 (the Q1 group on the left, the Q2 group on the right). Only the values differ: R3 and R4 are 10 kΩ and
   C1 and C2 are 100 nF. The collectors (columns 7 and 23) and the bases (columns 8 and 22) are lifted to the upper block by short wires across the gap,
@@ -151,6 +159,10 @@ Connect the collector of Q1 to CH1 and the collector of Q2 to CH2. As in 3-1, th
 | Time | 200 µs/div (about two periods in 2 ms) |
 | Trigger | CH1, rising edge, 1.8 V |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/04-relaxation-oscillator-buzzer.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Collectors of Q1 (CH1) and Q2 (CH2), period 1.06 ms
@@ -162,7 +174,7 @@ cursors: [-250us, 810us]
 measure: [vmax, vmin, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/03-oscillators/scope/04-relaxation-oscillator-buzzer.svg)
+</details>
 
 Fig. 3 is an expected waveform drawn from SPICE values (period about 1.06 ms, off side about 3.3 V, on side about 0.2 V). It is not a measurement. On the real circuit, the edges
 are a little rounder than in the figure because of the capacitance of the buzzer and the charging of C1 and C2. The 1.06 ms gap between the cursors is one period, which is about 940 Hz.
@@ -206,6 +218,8 @@ If the spread matters, the 555 is more practical. That is the contrast between t
 `sim/04-relaxation-oscillator-buzzer.cir` runs Fig. 1 as a transient analysis. Q1 and Q2 are the same 2SC1815 model as in 3-1 (BF of 120, 250 and 400),
 the LED is a 2 V model (near 8 mA), and the buzzer is 20 nF beyond R5. **All of these are assumptions and not measured values.**
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Period | about 1.06 ms (about 940 Hz) | 1.045 ms (about 957 Hz) | Match |
@@ -213,6 +227,8 @@ the LED is a 2 V model (near 8 mA), and the buzzer is 20 nF beyond R5. **All of 
 | Fraction of the time the collector (Q2) is Low | about 50 % | 52 % | Match |
 | Collector voltage on the off side | about 3.3 V | 3.31 V | Match |
 | Period by the formula 1.386 RC | 1.39 ms (720 Hz) | (formula only; the model is shorter because of the LED) | As in the text |
+
+</details>
 
 ## Sources
 

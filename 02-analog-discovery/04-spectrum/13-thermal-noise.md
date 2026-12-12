@@ -21,6 +21,10 @@ Spectrum で**抵抗を替えるとフロアが √R で上がる**ことを確�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/13-thermal-noise.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 TL072 の 2 段 (各 101 倍) で R の雑音を 10201 倍にする
@@ -54,7 +58,7 @@ notes:
   - text 7,8: U1 は TL072 (2 回路入り)。電源は +5 V と -5 V
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/13-thermal-noise.svg)
+</details>
 
 - 1 段め (U1B) の + 入力と GND の間に、測る抵抗 RD を挿す。RD を 0 Ω (線)・10 kΩ・100 kΩ・1 MΩ と挿し替える
 - 利得は 1 + Rf/Rg = 1 + 100 kΩ / 1 kΩ = 101 倍。Rg に直列の Cg (47 µF。µ はマイクロ) が直流の利得を 1 倍にするので、
@@ -62,6 +66,10 @@ notes:
 - 2 段めは 1 段めの出力をそのまま受ける。TL072 の利得帯域幅 5.25 MHz を 101 倍で割ると、各段の帯域は 52 kHz
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/13-thermal-noise.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -103,7 +111,7 @@ wires:
   - SC.1- -- -b12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/13-thermal-noise.svg)
+</details>
 
 - 電源は AD3 の Supplies。V+ (+5 V) は上の + レールから 8 番 (VCC+) へ、V− (−5 V) は下の + レールから 4 番 (VCC−) へ (青)。GND は上下の − レールを 1 列でつなぐ
 - 上半分が 1 段め (2 回路め、5〜7 番)。RD は 17 列 (2IN+) から 25 列へ寝かせ、25 列から − レールへ。Rf1 は 16 列 (2IN−) と 21 列、緑の線で 21 列を 15 列 (2OUT) へ戻す
@@ -121,6 +129,10 @@ wires:
 RD が 1 MΩ だと、商用電源の 50 Hz / 60 Hz (地域による) とその高調波を拾いやすい。基板を金属の缶や
 アルミ箔で覆い (GND につなぐ)、線を短くする。線が立っても、フロアを読む周波数 (1〜10 kHz) から外して読めばよい。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/13-thermal-noise.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 RD 100 kΩ — 5 kHz のフロアは −46.6 dBm (1 ビン、RBW 4.69 Hz)
@@ -134,12 +146,16 @@ floor: -46.6dBm
 markers: [5kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/13-thermal-noise.svg)
+</details>
 
 図3 はフロアを平らな線で描いた (5 kHz の計算値)。実測では 3 kHz より下でオペアンプの 1/f ノイズが足され、左ほど持ち上がる (図5)。
 
 **校正**: 利得 10201 倍は、RD の代わりに W1 を 10 kΩ と 10 Ω の分圧で入れて確かめる (W1 → 10 kΩ → 2IN+、2IN+ → 10 Ω → GND)。
 W1 を Sine 1 kHz・Amplitude 0.1 V にすると、2IN+ には 0.1 V × 10 / 10010 = 99.9 µV が入り、CH1 には振幅 1.02 V が出る。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/13-thermal-noise.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -150,7 +166,7 @@ ch1: {wave: sine 1kHz 1.019V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/13-thermal-noise.svg)
+</details>
 
 図4 は雑音を描いていない。実際は 10 Ω の分圧のときの出力の雑音 (実効値 50 mV ほど) が波形に重なるので、Scope の Average (4-5) で消して読む。
 
@@ -182,6 +198,10 @@ e<sub>n</sub>² = (18.4 nV)² + (1015 nV)² × (1 Hz / f) で結んだ (1/f の�
 dBm から密度へは e = √(P × 50 Ω ÷ RBW) ÷ 利得。−46.60 dBm は P = 10^(−4.66) mW = 21.9 nW で、
 √(21.9 nW × 50 Ω ÷ 4.69 Hz) = 483 µV/√Hz。5 kHz での利得は各段の帯域 52 kHz のぶん 10201 より 0.9% 小さい 10107 倍なので、÷ 10107 = 47.8 nV/√Hz。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/graph/13-thermal-noise.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 入力換算の雑音密度 — 抵抗の熱雑音は平らで、3 kHz より下はオペアンプの 1/f ノイズが持ち上げる
@@ -196,7 +216,7 @@ notes:
   - mark 1k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/graph/13-thermal-noise.svg)
+</details>
 
 分かること:
 
@@ -214,12 +234,16 @@ notes:
 入力の電圧雑音の**白色の部分 18.4 nV/√Hz** と電流雑音 80 fA/√Hz、浮遊容量 5 pF を足した (TL072 のモデルそのものではない。1/f は入れていない)。
 比べる相手は、同じ白色の仮定で計算した出力の雑音密度 (1 kHz)。
 
+<details><summary>結果の表</summary>
+
 | RD | 本文の計算 (白色だけ、出力) | LTspice (出力、1 kHz) | 判定 |
 | --- | --- | --- | --- |
 | 1 Ω | 192 µV/√Hz | 191.9 µV/√Hz | 合う |
 | 10 kΩ | 233 µV/√Hz | 232.5 µV/√Hz | 合う |
 | 100 kΩ | 465 µV/√Hz | 464.2 µV/√Hz | 合う |
 | 1 MΩ | 1557 µV/√Hz | 1555.6 µV/√Hz | 合う |
+
+</details>
 
 1/f の部分 (37 nV/√Hz → 1 kHz の合計) は、データシートの 2 点から算術で足した。出力の実効値 (1 Hz〜1 MHz) は RD 1 MΩ で約 250 mV で、
 ±2.5 V のレンジに収まる (計算値)。

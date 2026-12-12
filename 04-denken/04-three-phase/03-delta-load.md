@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/03-delta-load-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相電源にデルタ結線の負荷
@@ -68,7 +72,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/03-delta-load-1.svg)
+</details>
 
 - RLA・RLB・RLC (各 20 Ω (オーム)) は**線電流を測るためのシャント**。値は小さく、
   電源の電圧をほとんど下げない
@@ -77,6 +81,10 @@ style:
   1 kΩ で割ると相電流になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/03-delta-load.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -128,7 +136,7 @@ notes:
   - text small: 列 38 が a 点、44 が b 点、56 が c 点 (どれも a〜e 行の同じ列は同じネット)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/03-delta-load.svg)
+</details>
 
 - 35・41・53 列は AD.W1・AD.W2・U1.6 (3 相目) を下の段の g・j・h 行で右へ運び、
   溝を渡る短い線 (e35・e41・e53) で上の段へ戻したもの。
@@ -156,6 +164,10 @@ notes:
 RLA の両端は数十 mV しかないので、CH1 は 20 mV/div、CH2 は 500 mV/div と
 V/div を分けてある。高さではなく位相を見る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/03-delta-load.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 相電流 (CH2) は線電流 (CH1) より 30° 進む (V/div は別)
@@ -166,7 +178,7 @@ ch2: {wave: sine 1kHz 1.63V phase 30deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/03-delta-load.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -182,6 +194,10 @@ a 点の電圧の 6 % しかない。2 本の先端で引くと、ch どうし�
 線電流 I_a は b・c の線を通って電源へ戻り、I_a だけが流れる GND 側の線が無いからだ。
 200 Ω なら RLA の両端は a 点の電圧の 6 割になる。線電流と相電流の比 √3 と
 位相の 30° は、シャントの値によらない (見るべき値の下の説明)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/03-delta-load-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -225,7 +241,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/03-delta-load-2.svg)
+</details>
 
 - U1 は図1 の OP アンプの出力 (3 相目)。FG₁・FG₂ は FG の CH1・CH2
 - ブレッドボードでは d35–d38・d41–d44・d53–d56 の 20 Ω を 200 Ω に挿し替えるだけ。
@@ -300,12 +316,16 @@ AD-B は測るだけ (Wavegen も Supplies も使わない)。
 
 `sim/03-delta-load.cir` で線に 20 Ω のシャント、Δ の各辺 1 kΩ を走らせた。電源は 1 相目 0°、2 相目 −120°、反転加算 (R = 10 kΩ) の理想オペアンプで 3 相目 = −(v1 + v2) とした。TL071 の実物のオフセットや帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R_AB の両端 (振幅) | 1.63 V | 1.634 V | 合う |
 | R_LA の両端 (振幅) | 56.6 mV | 56.6 mV | 合う |
 | 線電流 ÷ 相電流 | 1.73 | 1.732 (2.83 mA ÷ 1.634 mA) | 合う |
 | 線電流の位相 (相電流基準) | −30° | −30.0° (R_AB の電圧が +30°、R_LA の電圧が 0°) | 合う |
+
+</details>
 
 ## 出典
 

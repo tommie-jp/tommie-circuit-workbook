@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/05-series-resonance-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RLC 直列
@@ -46,12 +50,16 @@ wires:
   - 1,7 -- 7,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/05-series-resonance-1.svg)
+</details>
 
 - CH1 が R1 の両端 (÷ R で電流になる)、CH2 が L1 + C1 をまとめた両端
   (共振ではここが 0 に近づく)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/05-series-resonance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -76,7 +84,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/05-series-resonance.svg)
+</details>
 
 ## 計器の設定
 
@@ -84,6 +92,10 @@ wires:
 | --- | --- |
 | Wavegen | W1: Sine、Amplitude 1 V。周波数を 500 Hz〜2 kHz の間で振る |
 | Scope | CH1・CH2 とも DC 結合。Measure で CH1 の Amplitude (÷ R1 で電流) を読む |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/05-series-resonance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -95,7 +107,7 @@ ch2: {wave: dc 0V, range: 500mV/div}
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/05-series-resonance.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -104,6 +116,10 @@ AD の CH1 は R1 の両端を差動で挟む (1− が 10 列)。汎用オシ�
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。共振から外れると V_R は 50 mV ほど
 (500 Hz) まで下がり、CH1 − CH2 で引くと 8 bit の分解能に埋もれる。そこで **R1 を GND 側へ移し**
 (図4)、電流を 1 本の先端で直に読む。直列なので並べる順を変えても電流は変わらない。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/05-series-resonance-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -125,7 +141,7 @@ wires:
   - 1,7 -- 3,7 -- 9,7 -- 12,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/05-series-resonance-2.svg)
+</details>
 
 - W1 は FG の OUT (High-Z)。振幅 1 V は Vpp で入れる機種なら 2 Vpp。CH1 の先端は R1 の上
   (CH1 ÷ 150 Ω (オーム) が電流で、表と同じ読み方)、CH2 の先端は FG の出力、グランドクリップは 2 本とも GND。
@@ -170,6 +186,8 @@ V_L = V_C = I × X_L = 6.67 mA × 1000 Ω = 6.67 V (電源電圧の 1 V より�
 
 `sim/05-series-resonance.cir` で R = 150 Ω、L = 100 mH、C = 100 nF、振幅 1 V の AC 解析を行った (理想のコイル)。電流 = V_R ÷ 150 Ω。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 500 Hz | 0.35 mA | 0.348 mA | 合う |
@@ -177,6 +195,8 @@ V_L = V_C = I × X_L = 6.67 mA × 1000 Ω = 6.67 V (電源電圧の 1 V より�
 | 1.3 kHz | 2.30 mA | 2.303 mA | 合う |
 | 1.59 kHz | 6.67 mA、V_L+C ≈ 0 | 6.666 mA、V_L+C = 0.013 V (V_L = 6.66 V) | 合う |
 | 2.0 kHz | 2.06 mA | 2.063 mA | 合う |
+
+</details>
 
 ## 出典
 

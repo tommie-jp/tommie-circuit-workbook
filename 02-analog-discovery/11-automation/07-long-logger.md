@@ -19,6 +19,10 @@ WaveForms にも Data Logger という計器があり、短い記録ならそち
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/07-long-logger.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 V+ から NTC と R1 の分圧。CH1 と CH2 の比で温度を出す
@@ -39,13 +43,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/07-long-logger.svg)
+</details>
 
 - V<sub>P</sub> は AD3 の V+ (5 V)。RT1 は NTC サーミスタ (25 °C で 10 kΩ (オーム)、B 定数 3435 K と仮定。買った品の資料の値に直す)、R1 は 10 kΩ
 - 25 °C で分圧の点 (CH1) は 2.5 V、流れる電流は 0.25 mA
 - 温度の式: R<sub>T</sub> = R1 × (V<sub>CH2</sub> / V<sub>CH1</sub> − 1)、T = 1 / (1/T<sub>0</sub> + ln(R<sub>T</sub>/R<sub>0</sub>) / B) (T<sub>0</sub> = 298.15 K、R<sub>0</sub> = 10 kΩ、温度は K)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/breadboard/07-long-logger.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -70,7 +78,7 @@ wires:
   - a18 -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/breadboard/07-long-logger.svg)
+</details>
 
 - V+ (赤) は上の赤レール、10 列から RT1 (10〜14 列) へ。R1 (14〜18 列) の 18 列は上の青レールへ
 - 1+ は分圧の点の 14 列、2+ は赤レール (V+)、1−・2− と GND は青レール
@@ -184,6 +192,10 @@ if __name__ == "__main__":
 - `fp.flush()` で 1 行ずつ書き切る。CSV の見出しは 11-4 の書き方で読めるように `日時,CH1 (V),CH2 (V),温度 (°C)`
 - `FDwfAnalogIOChannelNodeSet` のチャネルと節の番号 (0 が V+、節 0 が入り切り・節 1 が電圧) は、公式の Python サンプルの AD2 の書き方に沿った。AD3 では確かめていない (目安)
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/07-long-logger.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 CH1 の電圧と温度 — 25 °C で 2.50 V、1 °C あたり約 47 mV
@@ -197,7 +209,7 @@ notes:
   - mark 30
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/07-long-logger.svg)
+</details>
 
 この節のコードは AD3 で**実行して確かめていない** (実機は未確認)。温度の式は、下の表の 5 点の電圧を渡して PC で動かし、
 0・15・25・30・40 °C に戻ることを確かめた。
@@ -233,6 +245,8 @@ notes:
 
 `sim/07-logger-ntc.cir` で、NTC を B 定数の式の抵抗にして温度を 0・15・25・30・40 °C に替え、動作点の CH1 を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 温度 | 本文の CH1 | LTspice | 温度の式で戻した値 | 判定 |
 | --- | --- | --- | --- | --- |
 | 0 °C | 1.292 V | 1.2918 V | 0.00 °C | 合う |
@@ -240,6 +254,8 @@ notes:
 | 25 °C | 2.500 V | 2.5000 V (0.250 mA) | 25.00 °C | 合う |
 | 30 °C | 2.737 V | 2.7368 V | 30.00 °C | 合う |
 | 40 °C | 3.173 V | 3.1728 V | 40.00 °C | 合う |
+
+</details>
 
 ## 出典
 

@@ -47,6 +47,10 @@ HALF = CLK_HZ / (2 x BLINK_HZ)
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/07-blink-1hz.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -73,7 +77,7 @@ CMP --> LED : 一致なら反転
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/07-blink-1hz.svg)
+</details>
 
 ## Verilog
 
@@ -212,6 +216,10 @@ LED は 13 500 000 クロックごとに反転した。27 MHz なら 0.5 秒ご�
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/07-blink-1hz.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 8 回数えるたびに LED が反転する (CLK_HZ = 16)
@@ -227,7 +235,7 @@ signals:
 cursors: [531.25ms, 1531.25ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/07-blink-1hz.svg)
+</details>
 
 ## 見るべき値
 

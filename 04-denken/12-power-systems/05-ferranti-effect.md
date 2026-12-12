@@ -29,6 +29,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/05-ferranti-effect.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 パイ形の線路 (Cs・Rline・Lline・Cr) と、S1 で入れる負荷
@@ -55,7 +59,7 @@ notes:
   - text 14,8 blue: 受電端
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/05-ferranti-effect.svg)
+</details>
 
 - W1 は AD の波形発生器。1 kHz、振幅 1 V。Rline (10 Ω) と Lline (10 mH、1 kHz で 62.8 Ω) が線路の直列の分、
   Cs と Cr (470 nF ずつ、1 kHz で 339 Ω) が線路の対地の静電容量を両端に半分ずつ置いたもの
@@ -65,6 +69,10 @@ notes:
   試験の計算もこの形で行う
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/05-ferranti-effect.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -95,7 +103,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/05-ferranti-effect.svg)
+</details>
 
 - 3 列が送電端。W1 (黄)・CH1 の 1+ (橙)・Rline の入口が集まり、溝をまたぐ黄の短い線で下のブロックへ降りて
   Cs (j3 と下の青いレールの間) に届く
@@ -124,6 +132,10 @@ wires:
 | Scope | CH1 = 送電端の電圧、CH2 = 受電端の電圧。どちらも 500 mV/div (同じ尺度で高さを比べる)。Average を 16 回 |
 | Measure | CH1・CH2 の Maximum (振幅)、CH1 に対する CH2 の Phase |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/05-ferranti-effect-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S1 を開く (無負荷) — 受電端 (CH2) が送電端より 23 % 高い
@@ -134,7 +146,11 @@ ch2: {wave: sine 1kHz 1.227V phase -2.1deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/05-ferranti-effect-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/05-ferranti-effect-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -146,7 +162,7 @@ ch2: {wave: sine 1kHz 0.888V phase -35.7deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/05-ferranti-effect-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -172,6 +188,10 @@ CH1 も CH2 も GND 基準なので、汎用オシロでも図1 のまま測れ�
 (ωL × I = 0.228 V) は I よりさらに 90° 進むので、**Vr と逆向き**になる。線路の電圧降下が負になり、
 Vs = Vr − 0.228 V、つまり Vr = 1 + 0.228 ≒ 1.23 V。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/graph/05-ferranti-effect.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 無負荷の Vr は周波数 (線路の長さ) の 2 乗でふくらむ
@@ -184,7 +204,7 @@ notes:
   - mark 1k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/graph/05-ferranti-effect.svg)
+</details>
 
 周波数を 500 Hz に下げると上がり方は 4.9 %、1 kHz で 22.7 % と、2 倍で約 4.6 倍になる。ω²LC が効くので、
 周波数を 2 倍にするのは、L と C がどちらも 2 倍の線路 (長さ 2 倍) と同じ。W1 の周波数を 500 Hz と 1 kHz に
@@ -206,6 +226,8 @@ notes:
 無負荷を行った (理想の計器、巻線抵抗は 0)。位相の符号は .meas が逆に出たので、
 波形と手計算で遅れと確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 無負荷の Vr (1 kHz) | 1.227 V、−2.1° | 1.227 V、2.1° 遅れ | 合う |
@@ -213,6 +235,8 @@ notes:
 | 線路の電流 (無負荷 / 100 Ω) | 3.62 mA / 9.26 mA | 3.62 mA / 9.26 mA | 合う |
 | W1 の電流 (無負荷 / 100 Ω) | 6.58 mA / 8.74 mA | 6.58 mA / 8.74 mA | 合う |
 | 無負荷の Vr (500 Hz) | 1.049 V | 1.049 V | 合う |
+
+</details>
 
 ## 出典
 

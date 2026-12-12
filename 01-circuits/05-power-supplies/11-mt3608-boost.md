@@ -26,6 +26,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/11-mt3608-boost.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 MT3608 の昇圧モジュールで 3 V から 9 V
@@ -53,7 +57,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/11-mt3608-boost.svg)
+</details>
 
 - V1 は AD3 の Supplies の V+ (3〜5 V)。RS (1 Ω) は入力の電流を電圧に変えるシャント抵抗で、CH2 がその両端 (1 mA で 1 mV)
 - U1 は MT3608 の昇圧モジュール。基板の上で VIN− と VOUT− は同じ GND なので、図では GND のピン 1 本にまとめた。
@@ -62,6 +66,10 @@ style:
 - 出力は 0.6 V × (1 + R1 ÷ R2) で決まる (R1・R2 はモジュールの中の帰還の分圧)。9.0 V なら R1 ÷ R2 = 14
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/11-mt3608-boost.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ wires:
   - +t26 -- +b26 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/11-mt3608-boost.svg)
+</details>
 
 - モジュールはピンヘッダを付けずに基板の外に置き、線で配線する。ブレッドボードを通るのは直流だけで、1.2 MHz のスイッチの電流はモジュールの中で閉じる
 - AD3 の V+ (赤) は下のブロックの 4 列 (`j4`) へ。RS (`h4`–`h9`) を通って 9 列から上のブロックへ (`f9`–`e9`)、そこからモジュールの VIN+ (橙) へ
@@ -119,6 +127,10 @@ wires:
 3. CH1 は 500 mV/div・オフセット 9 V (出力の 9 V が画面の真ん中)、CH2 は 5 mV/div
 4. 25 秒ごとに V+ を 1 V ずつ上げる (3 V → 4 V → 5 V)
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/11-mt3608-boost.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力を 3 → 4 → 5 V に上げると、出力 9 V のまま入力の電流が減る
@@ -134,7 +146,7 @@ notes:
   - text ch2 30s 17.0mV: 5 V
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/11-mt3608-boost.svg)
+</details>
 
 図3 は理想 (計算) の画面で、CH2 の値は下の LTspice のモデルの読み (効率 93〜96 %)。読み方は次のとおり。
 
@@ -178,6 +190,8 @@ notes:
 誤差増幅の出力を比べてスイッチを入れる固定周波数の PWM で、FB 0.6 V・最大デューティ 90 %・スイッチのオン抵抗 80 mΩ (データシートの代表値)。
 コイル 22 µH (DCR 0.1 Ω)・ダイオード (1N5819 のモデルで代用)・出力 22 µF はモジュールの部品の仮定。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力 (入力 3・4・5 V) | 9.0 V | 9.005・9.007・9.010 V | 合う |
@@ -186,6 +200,8 @@ notes:
 | 効率 (3・4・5 V) | 93〜96 % | 93.6・93.0・95.7 % | 本文の値は LTspice の読み |
 | デューティ (3・4・5 V) | 52・43・33 % | 51.8・42.7・32.7 % | 合う (電流不連続) |
 | コイルの電流の山 (3 V) | 67 mA | 66.9 mA | 合う |
+
+</details>
 
 モデルはスイッチの切り替わりの損失・IC 自身の電流 (データシートの 1.6 mA)・コイルの鉄の損失を入れていないので、効率は実物より高い。
 実物の MT3608 は負荷が軽いとパルスを間引く (データシートに PFM の静止電流の欄がある) ことがあり、その振る舞いもモデルには無い。

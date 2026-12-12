@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/09-logger-lm35.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM35 の出力を電圧計で読む
@@ -37,13 +41,17 @@ wires:
   - 7,3 -- 7,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/09-logger-lm35.svg)
+</details>
 
 `+Vs` を V+（5 V）、`GND` を GND につなぎ、`Vout` を CH1 で読む。LM35 は出力に
 負荷をほとんど流さない（オシロの 1 MΩ (メガオーム) に対して LM35 の出力インピーダンスは
 十分低い）ので、分圧のような負荷計算は要らない。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/09-logger-lm35.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -63,7 +71,7 @@ wires:
   - AD.1- -- b7 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/09-logger-lm35.svg)
+</details>
 
 LM35 は TO-92（`ic3` の既定の姿）で、5〜7 列の `e` 行（上半分のブロック）にピンを
 置く。`+Vs`（5 列）を V+ へ、`GND`（7 列）を GND へ、`Vout`（6 列）を CH1 の
@@ -91,6 +99,10 @@ LM35 は TO-92（`ic3` の既定の姿）で、5〜7 列の `e` 行（上半分�
 | Data Logger の 600 点（10 分間） | ほぼ横ばい。室温がわずかに動けば 1 °C あたり 10 mV だけ緩やかに上下する | 1-3 の固定抵抗（完全に横ばい）と違い、**LM35 は本当に環境（温度）を映す**。エアコンの吹き出しや直射日光に近づけると、その分だけ数分かけて値が動くのが見える |
 | グラフの横軸 | 0〜600 s | 1-3 より 1 桁長い時間で、ゆっくりした変化を追える |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/09-logger-lm35.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 LM35 の出力は 10 mV/°C — 25 °C で 250 mV、体温 36 °C で 360 mV
@@ -103,7 +115,7 @@ notes:
   - mark 36
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/09-logger-lm35.svg)
+</details>
 
 指で LM35 の胴体を軽く挟むと体温（約 36 °C）に近づき、Vout は 0.36 V 付近まで
 数十秒かけて上がる。放すとまた室温へ戻っていく様子も記録できる。

@@ -16,6 +16,10 @@ Wavegen の Function には **Custom** (くり返す) と **Play** (1 回だけ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/04-custom-waveform.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -28,7 +32,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/04-custom-waveform.svg)
+</details>
 
 V1 の記号は正弦だが、実際は下の CSV の波形が出る。
 
@@ -49,6 +53,10 @@ V1 の記号は正弦だが、実際は下の CSV の波形が出る。
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/04-custom-waveform.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 ブレッドボードと Analog Discovery 3 (W1 を 1+ に直結)
@@ -66,7 +74,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/04-custom-waveform.svg)
+</details>
 
 W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1− は上の − レールにまとめる。部品は無い。
 
@@ -81,6 +89,10 @@ W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1�
 Frequency 1 kHz なので 1 周期 = 1000 µs。8 点を均等に敷くので、
 **1 段の幅は 1000 µs ÷ 8 = 125 µs**。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/04-custom-waveform.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Custom は 8 段の階段を 125 µs ずつくり返す
@@ -91,7 +103,7 @@ cursors: [562.5us, 687.5us]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/04-custom-waveform.svg)
+</details>
 
 X1 は段 0 (−1.000 V)、X2 は段 1 (−0.714 V) の中ほどで、ΔX (Δ はデルタ) が 1 段の幅 125 µs。
 

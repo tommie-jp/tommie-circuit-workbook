@@ -22,6 +22,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/10-cockcroft-walton.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 段のコッククロフト・ウォルトン回路。上の列が交流、下の列が直流の梯子
@@ -61,7 +65,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/10-cockcroft-walton.svg)
+</details>
 
 上の列 (`C1`・`C3`) は W1 の交流に揺さぶられる側、下の列 (`C2`・`C4`) は直流が積み上がる側。4 本のダイオードがジグザグに橋を渡す。
 
@@ -77,6 +81,10 @@ style:
 (LTspice で立ち上がりの山が 9.5 mA。470 Ω では 11 mA になった)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/10-cockcroft-walton.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -113,7 +121,7 @@ wires:
   - AD.1- -- -t27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/10-cockcroft-walton.svg)
+</details>
 
 - **上のブロック** (左から右へ梯子を写した順): W1 (列 3) → `RS` → 列 6 → `C1` → **列 9 = A**。`D1` はアノードを − レールに、カソード (帯) を A に縦に挿す。
   `D2` で A から **列 13 = B** へ、`C2` は B から − レールへ縦に。`D3` で B から **列 17 = C** へ、`D4` で C から **列 21 = D** (出力) へ
@@ -138,6 +146,10 @@ D の 9〜11 V は、ブレッドボードの範囲 (定常 12 V 以下) に収�
 コンデンサを空にしてから (W1 を止め、D と B をそれぞれ 100 Ω ほどで GND に一瞬つないで放電する) W1 を動かすと、
 出力が段々に上がっていくようすが撮れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/10-cockcroft-walton.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 を入れると出力 D (CH1) は約 18 ms で 9 割の 8.1 V に上がる (目安)
@@ -148,7 +160,7 @@ cursors: [0, 18ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/10-cockcroft-walton.svg)
+</details>
 
 図3 の曲線は、LTspice の立ち上がり (5 ms で 4.1 V、20 ms で 8.0 V) に、9 割になる時刻 (18.2 ms) が合うよう時定数 7.9 ms の指数を当てはめた目安。実物の立ち上がりは
 1 周期 (1 ms) ごとに小さな段がついた階段になる (W1 が +3 V の間に `C2`・`C4` へ、−3 V の間に `C1`・`C3` へ電荷が送られる)。
@@ -184,6 +196,8 @@ measure: [vmax]
 `sim/10-cockcroft-walton.cir` で、図1 に ±3 V・1 kHz の方形波を入れて 400 ms まで回し、最後の 20 ms の平均と揺れを読んだ。
 ダイオードは 1N4148 の代用モデル (1-9 と同じ D4148。実測ではない)。負荷は 100 kΩ と 1 GΩ (負荷なし) の 2 通り。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | B (RL 100 kΩ) | 約 4.5 V | 4.53 V | 合う |
@@ -192,6 +206,8 @@ measure: [vmax]
 | D・揺れ (負荷なし) | 約 10.9 V・0.01 Vpp | 10.93 V・0.011 Vpp | 合う |
 | D が 9 割 (8.1 V) になるまで | 約 18 ms | 18.2 ms (5 ms で 4.1 V、20 ms で 8.0 V) | 合う |
 | W1 の電流の山 (立ち上がり / 定常) | 10 mA 以下 | 9.5 mA / +0.80 mA・−0.71 mA | 合う |
+
+</details>
 
 本文の 9.0 V・4.5 V・0.18 Vpp は、この結果から書いた値。
 

@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/07-transistor-switch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 トランジスタのスイッチ
@@ -50,13 +54,17 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/07-transistor-switch.svg)
+</details>
 
 - R_B (47 kΩ (キロオーム)) がベース電流を決め、R_C (1 kΩ) が飽和のときのコレクタ電流を決める
 - V_CC は AD の Supplies (+5 V)。入力は AD の Wavegen (W1) で、0 V と 5 V を行き来させる
 - 出力はコレクタの電圧 (CH2)。入力が 5 V のとき 0.1 V 近く、0 V のとき 5 V になる (入力と逆)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/07-transistor-switch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -83,7 +91,7 @@ wires:
   - +t24 -- a24 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/07-transistor-switch.svg)
+</details>
 
 - Q1 (2SC1815) は**平らな面を奥に向けて**挿すと、左から B (15 列)・C (16 列)・E (17 列)。
   ピンの並びをデータシートで確かめてから挿す
@@ -102,6 +110,10 @@ wires:
 | Measure | CH2 の Maximum・Minimum |
 | XY (2 回目) | X = CH1、Y = CH2。入出力の線が出る |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/07-transistor-switch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 5 V で飽和 (0.1 V)、0 V で遮断 (5 V) — 出力は入力の裏返し
@@ -112,7 +124,7 @@ ch2: {wave: ch1 | invert | gain 0.98 | offset 5V, range: 1V/div, position: -3div
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/07-transistor-switch.svg)
+</details>
 
 図3 の CH2 は、V_CE(sat) を 0.1 V とした理想の形 (5 V − 0.98 × 入力)。実物では、入力が
 0 V に落ちてから出力が上がるまでに数 µs の遅れ (蓄積時間) がある。Time base を 2 µs/div に
@@ -149,6 +161,10 @@ measure: [vmax, vmin]
   入力 5 V では 92.6 µA 流すので、**4.7 倍の余裕**で飽和している
 - h_FE が 100 の個体でも 92.6 µA × 100 = 9.3 mA > 4.9 mA で飽和する。余裕を持たせる理由
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/07-transistor-switch.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 入出力の関係 (計算) — 0.65 V まで遮断、1.57 V から飽和
@@ -163,7 +179,7 @@ notes:
   - mark 1.5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/07-transistor-switch.svg)
+</details>
 
 式の 5.319 は h_FE R_C / R_B = 250 × 1 kΩ ÷ 47 kΩ (能動領域の傾き)。
 
@@ -180,12 +196,16 @@ notes:
 
 `sim/07-transistor-switch.cir` で 2SC1815 の代用モデル (BF = 250。実測ではない) を R_B = 47 kΩ、R_C = 1 kΩ で走らせた。本文は V_BE = 0.65 V 固定・V_CE(sat) = 0.1 V の仮定で、モデルの V_BE は電流とともに 0.65〜0.7 V まで上がる。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 入力 0.5 V | 5.00 V | 4.995 V | 合う |
 | 1.0 V | 3.14 V、I_B 7.4 µA | 3.142 V、7.3 µA | 合う |
 | 1.5 V | 0.48 V、I_B 18.1 µA | 0.756 V、17.4 µA | ずれる (V_BE が 0.65 V より高く I_B が 4 % 減り、I_C が 6 % 減ったため。能動領域の端なので小さな差が効く) |
 | 5 V | 0.10 V、I_B 92.6 µA | 0.140 V、91.8 µA | 近い (V_CE(sat) は 0.1〜0.14 V) |
+
+</details>
 
 ## 出典
 

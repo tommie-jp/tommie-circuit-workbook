@@ -38,6 +38,10 @@ device: WEB
 
 ## ページの作り
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/01-browser-linux-shell.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -62,7 +66,7 @@ UI --> W : 打った字
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/01-browser-linux-shell.svg)
+</details>
 
 - **起動は見せない**。PC で Linux を起こすと、シェルまで約 3.3 億クロック、約 14 分かかる (13-2)。ブラウザで毎回これを待つのは無理なので、
   PC で 1 度だけ起動し、最初のプロンプトが出た瞬間のモデルの状態 (レジスタ・キャッシュ・主記憶・SD カードのモデルの中身) を全部ファイルに書く。

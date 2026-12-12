@@ -17,6 +17,10 @@ AD3 の Tracer（9-6）はこれを自動でやってくれる専用の計器だ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/13-diode-xy-curve.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイオードの順方向特性を掃引する
@@ -34,7 +38,7 @@ wires:
   - 1,5 -- 4,5 -- 6,5 -- 9,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/13-diode-xy-curve.svg)
+</details>
 
 W1（三角波、1.5 V の振幅・1.5 V のオフセットで 0〜3 V を往復）→ R1（330 Ω (オーム)、電流
 制限）→ D1（1N4148）→ Rs（22 Ω、電流検出）→ GND。CH1 は R1 の**先**（D1 と Rs を
@@ -42,6 +46,10 @@ W1（三角波、1.5 V の振幅・1.5 V のオフセットで 0〜3 V を往復
 V<sub>D</sub> は Math で CH1 − CH2 として取り出す。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/13-diode-xy-curve.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -66,7 +74,7 @@ wires:
   - AD.GND -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/13-diode-xy-curve.svg)
+</details>
 
 CH1（`1+` / `1-`）は R1 の**先**（12 列＝D1 のアノード側）と GND の間で、D1 と
 Rs を合わせた電圧を読む。ピークでは Rs に約 0.14 V かかるので、CH1 のままでは
@@ -84,6 +92,10 @@ CH2（`2+` / `2-`）は Rs の両端（14 列と GND）だけで、電流を mV 
 | Math | `CH1 − CH2`（ダイオードの両端の電圧 V<sub>D</sub>） |
 | 表示 | XY モード。X = Math（V<sub>D</sub>）、Y = CH2（電流 × 22 Ω） |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/13-diode-xy-curve.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 0.6 V あたりから立ち上がり、0.7 V で CH2 が約 143 mV (6.5 mA)
@@ -93,7 +105,7 @@ ch2: {wave: = 0.204uV * (exp(ch1 / 52mV) - 1), range: 20mV/div, position: -3.5di
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/13-diode-xy-curve.svg)
+</details>
 
 図3 は、X (V<sub>D</sub>) が 0〜0.7 V を往復するとして、Y = 22 Ω × I<sub>S</sub>(e<sup>V<sub>D</sub>/nV<sub>T</sub></sup> − 1)
 (n V<sub>T</sub> = 52 mV、0.7 V で 6.5 mA になるよう I<sub>S</sub> を選んだ理想) を描いたもの。
@@ -120,11 +132,15 @@ I<sub>peak</sub> ≈ (3 V − 0.7 V) / (330 Ω + 22 Ω) ≈ **6.5 mA（計算値
 
 `sim/13-diode-xy-curve.cir` で、0〜3 V の直流を R1 330 Ω・1N4148・Rs 22 Ω に掃引した (ダイオードは `09-rf/sim/agc.cir` の D4148 のモデルで、仮定。**実測ではない**)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ピーク (3 V) の電流 | 約 6.5 mA ((3 − 0.7) / 352) | 6.61 mA | 合う |
 | そのときのダイオードの電圧 | 約 0.7 V | 0.674 V | モデルは 0.67 V。V<sub>D</sub> を 0.7 V と置いた本文より 1 割ほど電流が多い |
 | CH2 (Rs の両端) | 約 143 mV (22 Ω × 6.5 mA) | 145 mV | 合う |
+
+</details>
 
 図3 の理想 (n V<sub>T</sub> = 52 mV、0.7 V で 6.5 mA) は「ひざ」の形を見せるためのもの。1N4148 のモデルでは同じ電流がもう少し低い電圧 (約 0.67 V) で流れる。
 

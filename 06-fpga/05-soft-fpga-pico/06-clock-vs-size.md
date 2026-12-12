@@ -33,6 +33,10 @@ device: PICO
 
 図1・図2 は 5-5 と同じ。DIP スイッチの SW1〜SW3 で回路を選ぶ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/06-clock-vs-size.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -96,9 +100,13 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/06-clock-vs-size.svg)
+</details>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/06-clock-vs-size.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -148,7 +156,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/06-clock-vs-size.svg)
+</details>
 
 - 配線は 5-5 と同じ。DIP スイッチは下の列の左から 4・3・2・1 なので、**右端が SW1**
 - AD3 は DIO1 (AUX) を主に読む。DIO0 (CLK) も挿したままでよい
@@ -299,6 +307,10 @@ AUX は 1000 クロックで反転するので、ΔX ÷ 2000 が 1 クロック�
 **図3 の目盛は仮** (1 クロックを 10 µs (マイクロ秒) と置き、AUX の周期を 20 ms として描いた)。測っていない数を描かないため、5 つの回路を並べた図は載せない。
 同じ画面を回路ごとに撮り、ΔX を下の表に書く。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/06-clock-vs-size.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 AUX は 1000 クロックで反転する。周期 ÷ 2000 が 1 クロック (仮の目盛)
@@ -312,7 +324,7 @@ cursors: [5ms, 25ms]
 trigger: AUX rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/06-clock-vs-size.svg)
+</details>
 
 ## 見るべき値
 

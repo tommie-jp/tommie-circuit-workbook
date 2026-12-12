@@ -45,6 +45,10 @@ NanoVNA-Saver・NanoVNA-App、本体の SD カード保存のどれも同じ系�
 置いて `data:` に書き足すと、実測が実線で重なって出る (3-1 を参照)。
 この題ではまだ実測が無いので、理想値だけを示す。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/05-touchstone.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -62,7 +66,7 @@ notes:
   - text 20M -20dB: S21 も S11 も −6.02 dB で重なる
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/05-touchstone.svg)
+</details>
 
 ## 見るべき値
 
@@ -79,10 +83,14 @@ notes:
 
 `sim/05-touchstone.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図1 (直列 100 Ω) | 10 MHz・300 MHz | S21 / S11 | −6.02 dB / −6.02 dB | −6.02 dB / −6.02 dB | 合う |
 | 同 | 同 | Smith | r = 3 (150 Ω) | 150.0 Ω + j0.0 Ω | 合う |
+
+</details>
 
 ## 出典
 

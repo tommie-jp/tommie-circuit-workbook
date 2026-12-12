@@ -28,6 +28,10 @@ a 接点はふだん開いていて押す (コイルに電流が流れる) と�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/12-self-holding.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 リレーの自己保持回路 (PB1 で入り、PB2 で切れる)
@@ -70,7 +74,7 @@ notes:
   - text 6.7,9 blue: CH2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/12-self-holding.svg)
+</details>
 
 - 左の縦の列が操作の回路。+5 V → PB2 (b 接点) → PB1 (a 接点) → R1 → Q1 のベース。K1 の接点 COM2–NO2 が PB1 と並列に入り、
   これが自己保持の接点
@@ -81,6 +85,10 @@ notes:
 - CH1 は保持の線 (PB1・NO2・R1 の節点)、CH2 は LED のアノード。どちらも GND 基準
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/12-self-holding.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -127,7 +135,7 @@ wires:
   - AD.2- -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/12-self-holding.svg)
+</details>
 
 - K1 (G5V-2) は f15 に置く。下の列が 1 番 A1 (15 列)・4 番 COM1 (18 列)・6 番 NC1 (20 列)・8 番 NO1 (22 列)、上の列が 16 番 A2 (15 列)・13 番 COM2 (18 列)・11 番 NC2・9 番 NO2 (22 列)
 - PB2 (2〜4 列) は下の側を + レールへ、上の側から白い線で PB1 (6〜8 列) の上の側と COM2 (18 列) へ。ここまでが X1 (PB2 を通った線)
@@ -162,6 +170,10 @@ wires:
 
 PB1 を 0.3 s ほど押して離し、6 s 後に PB2 を押す。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/12-self-holding.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 PB1 を押して離しても入ったまま、PB2 で切れる (計算値)
@@ -177,7 +189,7 @@ notes:
   - text 3s 5V: 保持 (PB1 は離している)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/12-self-holding.svg)
+</details>
 
 1 s/div ではリレーの動作の遅れ (数 ms) は見えない。見たいときは Time base を 2 ms/div にし、PB1 を押した瞬間で Trigger する。
 CH1 が 5 V に上がってから CH2 が上がるまでが、コイルの電流が育って接点が閉じるまでの時間。
@@ -208,6 +220,8 @@ CH1 が 5 V に上がってから CH2 が上がるまでが、コイルの電流
 `sim/12-self-holding.cir` で過渡解析した。リレーは「コイル 50 Ω + 0.2 H、コイル電流 75 mA で接点が閉じ 30 mA で開く」とした仮定のモデル、
 押しボタンは時刻で開閉するスイッチ、2SC1815 はほかの題と同じ仮定のモデル (Q1815)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 保持中 (3 s) の保持の線 / LED | 5.0 V / 2.0 V | 5.000 V / 2.004 V | 合う |
@@ -215,6 +229,8 @@ CH1 が 5 V に上がってから CH2 が上がるまでが、コイルの電流
 | LED の電流 | 9 mA | 9.08 mA | 合う |
 | PB2 の後 (7 s) の保持の線 / LED | 0 V / 0 V | 1.1 mV / 50 mV (CH2 の 1 MΩ と LED の漏れ) | 合う |
 | PB1 から LED まで / PB2 から消えるまで | 数 ms | 6.9 ms / 3.8 ms (モデルの値) | 合う |
+
+</details>
 
 ## 出典
 

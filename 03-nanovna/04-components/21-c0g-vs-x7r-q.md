@@ -39,6 +39,10 @@ DF は 1 kHz で決められた仕様の上限を 5 MHz に当てはめた目安
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/21-c0g-vs-x7r-q.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 並列治具からコイルとコンデンサの直列を GND へ
@@ -58,7 +62,7 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/21-c0g-vs-x7r-q.svg)
+</details>
 
 - C1 は C0G と X7R を付け替える。L1 は付けたままにする (差で読むため)
 - 図に描かない分: L1 の R と C1 の ESR。画面のモデルでは ESR の欄にまとめて書く
@@ -66,6 +70,10 @@ wires:
 ## 実体配線図
 
 3-2 の並列治具の、R1 の代わりに L1 と C1 を直列に入れる。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/21-c0g-vs-x7r-q.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -93,7 +101,7 @@ wires:
   - o9 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/21-c0g-vs-x7r-q.svg)
+</details>
 
 - 10 行を J1 (CH0) から J2 (CH1) まで一直線に通し、h10 から L1 を下ろす。L1 と C1 の間は黄の線 1 本
 - C1 は差し替えるので、リードは 5 mm ほど残して半田付けし、外しやすくする。2 つのリードの長さはそろえる
@@ -126,6 +134,10 @@ wires:
 
 C0G のときの見えるはずの画面 (理想のモデル。R = 0.664 Ω)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/21-c0g-vs-x7r-q-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -139,9 +151,13 @@ markers:
   - 5.033M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/21-c0g-vs-x7r-q-1.svg)
+</details>
 
 X7R に付け替えたときの画面 (R = 1.423 Ω)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/21-c0g-vs-x7r-q-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -156,7 +172,7 @@ markers:
   - 5.033M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/21-c0g-vs-x7r-q-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -184,10 +200,14 @@ markers:
 `sim/21-c0g-vs-x7r-q.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。
 LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (C0G) | 5.033 MHz | S21 | −31.74 dB | −31.74 dB | 合う |
 | 図4 (X7R) | 5.033 MHz | S21 | −25.38 dB | −25.38 dB | 合う |
+
+</details>
 
 2 点とも合う。f0・ESR = DF × 31.6 Ω・谷から R を逆算する式は算術で確かめた。
 

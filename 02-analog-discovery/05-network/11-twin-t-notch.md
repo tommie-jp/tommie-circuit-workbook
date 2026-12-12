@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/11-twin-t-notch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ツイン T ノッチ
@@ -41,7 +45,7 @@ wires:
   - 13,1 -- 15,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/11-twin-t-notch.svg)
+</details>
 
 - **上の T (R・R と 2C)**: R1・R2 (各 10 kΩ (キロオーム)) が入力から出力へ直列に並び、中点
   (a9) から 2C (C3 = 20 nF) が GND へ落ちる
@@ -58,6 +62,10 @@ wires:
   ちょうど 2 倍・半分の比がそろう (E 系列の 22 nF・4.7 kΩ で代えると f₀ と谷の深さがずれる)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/11-twin-t-notch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - -t1 -- -b1 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/11-twin-t-notch.svg)
+</details>
 
 - **上の枝 (上のブロック)**: R1 (5〜12 列、行 c) → ノード A (12 列) → R2 (12〜20 列、行 b)。
   ノード A から C3 (2C = 20 nF) が上の − レール (AD.GND) へ。C3 は 10 nF の 2 本の並列で、
@@ -117,6 +125,10 @@ H(0.9 f₀) の大きさは 0.0527 (−25.6 dB)、位相は −87.0° なので�
 約 1/19 の 0.0527 V まで減り、山がほぼ 1/4 周期遅れる。f₀ ちょうどでは CH2 は理想の上では 0 V の
 一直線になる (実機は部品の誤差で数十 mV ほど残る)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/11-twin-t-notch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 谷の手前 (1.432 kHz) — CH2 は CH1 の 1/19 まで減る
@@ -127,7 +139,7 @@ ch2: {wave: = 0.0527V * sin(2 * pi * 1.432kHz * t - 1.5184), range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/11-twin-t-notch.svg)
+</details>
 
 ## 見るべき値
 
@@ -141,6 +153,10 @@ H(jω (ω はオメガ)) = (1 − (ωRC)²) / (1 − (ωRC)² + 4jωRC)。
 | **1.59 kHz (f₀)** | **理想は −∞ (深い谷)** | 谷の直前後で ±90° 付近から反転 |
 | 1.75 kHz (1.1×f₀) | −26.4 dB | +87.3° |
 | 15.9 kHz (10×f₀) | −0.66 dB | +22.0° |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/11-twin-t-notch.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -159,7 +175,7 @@ notes:
   - mark 15.9k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/11-twin-t-notch.svg)
+</details>
 
 分かること:
 
@@ -178,6 +194,8 @@ notes:
 
 `sim/11-twin-t-notch.cir` で図1 (R 10 kΩ ×2・2C 20 nF、C 10 nF ×2・R/2 5 kΩ、理想の素子) を解いた。本文の計算は無負荷なので、無負荷 (表の値) と、CH2 の入力 1 MΩ ∥ 24 pF を付けた場合の両方を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 | LTspice (無負荷) | LTspice (1 MΩ ∥ 24 pF) | 判定 |
 | --- | --- | --- | --- | --- |
 | 159 Hz (0.1 f₀) | −0.66 dB、−22.0° | −0.657 dB、−22.0° | −0.81 dB、−21.7° | 合う (入力の負荷で 0.15 dB 下がる) |
@@ -185,6 +203,8 @@ notes:
 | 1.75 kHz (1.1 f₀) | −26.4 dB、+87.3° | −26.44 dB、+87.3° | −26.49 dB、+87.5° | 合う |
 | 15.9 kHz (10 f₀) | −0.66 dB、+22.0° | −0.657 dB、+22.0° | −0.70 dB、+22.0° | 合う |
 | 谷の深さ | 理想は −∞ | 約 −84 dB (格子 400 点/decade の刻みで f₀ に当たらない値) | 約 −84 dB | 合う (実機は部品の誤差で −30〜−40 dB) |
+
+</details>
 
 ## 出典
 

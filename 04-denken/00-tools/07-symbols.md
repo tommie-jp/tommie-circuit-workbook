@@ -27,6 +27,10 @@ tommie-fence の circuit フェンスに `style:` の `standard: jis` を書い�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/07-symbols.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電験の図によく出る記号 (JIS C 0617 の形)。青が名前、黒が parts に書く種類
@@ -108,7 +112,7 @@ notes:
   - text 14,16.6 small center: ecap
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/07-symbols.svg)
+</details>
 
 - 青い字が記号の名前、黒い字が `parts:` に書く種類。どれも `ID: 種類 番地 番地` の 1 行で置ける (変圧器・トランジスタは `ID: 種類 番地` の 1 つ、接地は 1 端子)
 - 図の中の R<sub>1</sub>・E<sub>1</sub> は ID。値を書くと記号の脇に出る (`R1: resistor 1,1 3,1 1k` で 1 kΩ (キロオーム))

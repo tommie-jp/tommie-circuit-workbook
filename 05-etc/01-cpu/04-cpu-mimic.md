@@ -36,6 +36,10 @@ CPU の最小の形だ。引き算 (1-2 の SUB) と、ACC の値で飛ぶ条件
 - **基板 2**: メモリ (74HC154 とダイオード)。1-1 の図2・図4 (基板 2) を、新しいプログラムと ADDn の列に組み直す (図2・図6)
 - **基板 3**: ACC (74HC273)・加算器 (74HC283)・74HC157 と ACC の LED。新しく組む (図3・図4・図7)
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/04-cpu-mimic.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -65,7 +69,7 @@ ACC --> MUX : ACC0〜ACC3 (今の値)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/04-cpu-mimic.svg)
+</details>
 
 1. クロックの立ち上がりで、PC が番地を進め (または飛び)、同時に ACC が D の値を取り込む
 2. メモリが番地の語を出す。語の上位 4 ビットが命令、下位 4 ビットが operand だ
@@ -123,6 +127,10 @@ ACC --> MUX : ACC0〜ACC3 (今の値)
 
 PC とクロックの回路図は **1-1 の図1**、番地の LED は **1-1 の図3** のままだ。この題の回路図は 3 枚で、図2 がメモリ、図3 が ACC と加算器、図4 が ACC の表示だ。
 **同じ名前の端子 (A0〜A3・ENT・CLR・LDn・P0〜P2・ADDn・ACC0〜ACC3・CLK) は、図をまたいで同じ線**になる。1-1 の図1 の同じ名前の端子ともつながる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/04-cpu-mimic-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -204,7 +212,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/04-cpu-mimic-1.svg)
+</details>
 
 - U2 (74HC154) は 1-1 の図2 と同じ。番地 0〜2 で、Y0〜Y2 (PIN 1・2・3) の 1 本だけが L になる
 - 横の 3 本が行 (Y0・Y1・Y2)、縦の 7 本が列 (P2・ADDn・P0・LDn・P1・ENT・CLR)。**列はどれも 10 kΩ (キロオーム) で +5 V へ引き**、
@@ -212,6 +220,10 @@ style:
 - ダイオードの向きは 1-1 と同じで、カソード (線の入った側) が行、アノードが列だ
 - 新しい列は ADDn (R11) だけ。R5〜R10 は 1-1 の図2 と同じ抵抗で、列の名前も同じ
 - ENT と CLR の列には、このプログラムではダイオードが無い。S1 は 1-1 と同じく PC を 0 にするスイッチだ
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/04-cpu-mimic-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -304,13 +316,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/04-cpu-mimic-2.svg)
+</details>
 
 - U3 (74HC283) の A に ACC、B に operand (P0〜P2、B3 は GND) が入り、S0〜S3 に和が出る。CIN は GND
 - U4 (74HC157) は A に和、B に今の ACC が入る。**ADDn = 0 なら A (和)、1 なら B (今の ACC)** を選ぶ
 - U5 (74HC273) は 1-3 の図2 と同じつなぎ方で、Q が ACC0〜ACC3 になる。CLK は基板 1 の W1 と同じ線
 - S2 を押すと、U5 の CLR が L になり、クロックを待たずに ACC が 0 になる。R12 (10 kΩ) は CLR を +5 V に引く
 - U3 の和の 4 本 (S0〜S3) は 0.5 マスおき、U4 の A は 1 マスおきに並ぶので、線を段にして渡した
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/04-cpu-mimic-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -342,7 +358,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/04-cpu-mimic-3.svg)
+</details>
 
 - ACC0〜ACC3 に、820 Ω と赤の LED を 1 つずつつなぐ。1 が点灯。電流は (5 − 1.9) ÷ 820 ≒ 3.8 mA (順方向電圧 1.9 V は仮定)
 
@@ -352,6 +368,10 @@ style:
 基板 3 の IC 3 個 (26 列) と LED 4 つ (12 列) が基板 2 の空きに収まらないので、full をもう 1 枚足した。
 
 **基板 1** は [1-1 の図4](01-cpu-like.md) のまま組む。足すのは、W1 の列の空いた穴 `c9` から基板 3 の CLK への線 1 本だけだ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/04-cpu-mimic-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -426,7 +446,7 @@ wires:
   - DN.P1 -- j38 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/04-cpu-mimic-1.svg)
+</details>
 
 - 電源は 1-1 と同じく基板 1 から入れ (上の箱から上のレールの 61・60 列へ)、基板 3 へ渡す (下のレールの `+b40`・`-b15` から下の箱へ)。**赤は +5 V の線だけ、黒は GND の線だけ**に使った
 - U2 (74HC154、幅 0.3 インチ) は 1-1 の図4 の基板 2 と同じ 3〜14 列。Y0・Y1・Y2 は PIN 1・2・3 (3・4・5 列の下)
@@ -441,6 +461,10 @@ wires:
   列を溝をまたぐ短い線 (`e16 -- f16`・`e22 -- f22`・`e28 -- f28`・`e38 -- f38`) で下の組へ下ろし、`j16`・`j22`・`j28`・`j38` から下へ出す。2 つの箱の線が交わらない
 - 列の 10 kΩ のうち R10・R7・R9・R5・R6 は、上から下りる線が名札に掛からないよう、名札を抵抗の左に縦書きで置いた
 - 線の色: 白 = P0、緑 = P1、黄 = P2、紫 = LDn・ENT、茶 = CLR、桃 = ADDn、青 = 番地、橙 = 行
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/04-cpu-mimic-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -540,7 +564,7 @@ wires:
   - AD.DIO5 -- j52 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/04-cpu-mimic-2.svg)
+</details>
 
 - 電源は上の箱 (基板 2 から) の +5 V・GND を上のレールの 5・6 列に入れ、右の端 (63 列) で上下のレールをつなぐ
 - **IC の向き**: 3 個とも切り欠きが左。U3 (74HC283) は 3〜10 列、U4 (74HC157) は 14〜21 列、U5 (74HC273) は 26〜35 列
@@ -626,6 +650,10 @@ IC の静止電流は数 µA (マイクロアンペア) で、**3 枚の合計�
 番地 (PC) は 0 → 1 → 2 → 1 → 2 … と回り、ACC は**番地 1 の ADD 2 を実行した次の立ち上がりで**増える。
 カーソルは **X1 = 12.5 s** と **X2 = 14.5 s** (15 + 2 = 17 が 4 ビットに入らず 1 に戻った所) に置いた。どちらも CLK は L だ。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/logic/04-cpu-mimic.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図8 PC は 0 1 2 1 2 と回り、ACC は 2 クロックごとに 2 ずつ増える (計算)
@@ -643,7 +671,7 @@ cursors: [12.5s, 14.5s]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/logic/04-cpu-mimic.svg)
+</details>
 
 ## 見るべき値 (目安)
 
@@ -757,11 +785,15 @@ for clock in range(16):
 
 CPU もどきの論理 (カウンタ・ROM・加算器・レジスタ) は SPICE の対象外で、本文の動作表とデータシートの値による。電流と遅れの算術を `sim/04-cpu-mimic.cir` の .meas で確かめた (V<sub>F</sub> 1.9 V の仮定。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | LED 1 つの電流 (820 Ω) | 約 3.8 mA | 3.78 mA | 合う |
 | 3 枚の合計の電流 | 最大でも約 37 mA | 36.4 mA | 合う |
 | クロックから ACC の D が決まるまで (41 + 35 + 300 + 53 + 25 + 20 ns) | 約 0.47 µs | 0.474 µs | 合う |
+
+</details>
 
 ## 出典
 

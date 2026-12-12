@@ -37,6 +37,10 @@ f_c = 30 MHz、R = 50 Ω (オーム) での計算値と、E12 系列に丸めた
 
 **作るのはチェビシェフ**。バターワースは比べるための参考 (計算だけ)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/05-design-vs-measured-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 5 次チェビシェフ 0.5 dB ローパス (作る方)
@@ -61,7 +65,11 @@ wires:
   - J2.2 -- 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/05-design-vs-measured-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/05-design-vs-measured-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -87,12 +95,16 @@ wires:
   - J2.2 -- 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/05-design-vs-measured-2.svg)
+</details>
 
 - 回路の形 (5 次 π 型) は同じ。**値の比だけが違う**。チェビシェフは両端の C が
   大きく真ん中の C との差が小さい (だから通過帯域で反射が波打つ)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/05-design-vs-measured.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -128,7 +140,7 @@ wires:
   - f25 -- h25 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/05-design-vs-measured.svg)
+</details>
 
 ## 掃引の設定
 
@@ -142,6 +154,10 @@ wires:
 | 表示 | S21 の Log Mag |
 
 チェビシェフ (作る方) の**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/05-design-vs-measured-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -165,9 +181,13 @@ notes:
   - band 1M 30M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/05-design-vs-measured-1.svg)
+</details>
 
 バターワース (参考) の**計算だけの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/05-design-vs-measured-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -191,7 +211,7 @@ notes:
   - band 1M 30M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/05-design-vs-measured-2.svg)
+</details>
 
 - チェビシェフは通過帯域 (1〜28 MHz あたり) に**0.5 dB 弱の波打ち**が見える
   (マーカー 1 と 2 で −0.47 dB と −0.01 dB。丸めのせいでリップルの谷が少しずれる)
@@ -223,6 +243,8 @@ notes:
 `sim/05-design-vs-measured.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図4 | 10 MHz | S21 | −0.47 dB | −0.47 dB | 合う |
@@ -233,6 +255,8 @@ notes:
 | 図5 | 28 MHz | S21 | −1.29 dB | −1.29 dB | 合う |
 | 図5 | 30 MHz | S21 | −2.20 dB | −2.20 dB | 合う |
 | 図5 | 35 MHz | S21 | −6.01 dB | −6.01 dB | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。
 

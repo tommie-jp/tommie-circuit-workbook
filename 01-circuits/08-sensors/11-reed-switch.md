@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/11-reed-switch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 リードスイッチの跳ねを RC と 74HC14 で消す
@@ -58,7 +62,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/11-reed-switch.svg)
+</details>
 
 - **S1 が開いている** (磁石が無い) とき、接点の電圧 (CH1) は R1 で 5 V に引き上げられる。C1 も R1 + R2 を通して 5 V。
   74HC14 の入力が H なので出力 (CH2) は L で、D1 は消えている
@@ -75,6 +79,10 @@ style:
 - C2 (0.1 µF) は U1 の電源のデカップリング (3-8 と同じ)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/11-reed-switch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -122,7 +130,7 @@ wires:
   - SC.2- -- -b14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/11-reed-switch.svg)
+</details>
 
 - 5 V は AD3 の Supplies の V+ (WaveForms で 5 V にして出力を入れる) から上の + レールへ。GND は上の − レールへつなぎ、
   上下の − レールを左端の列 1 でつなぐ。下の + レールは使わない
@@ -147,6 +155,10 @@ wires:
 
 見えるはずの画面 (跳ねは閉じた直後に 3 回開き、230 µs で落ち着くと**仮定**した計算値で、実測ではない)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/11-reed-switch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 接点 (CH1) は 3 回跳ね、74HC14 の出力 (CH2) は 1 回だけ切り替わる
@@ -162,7 +174,7 @@ notes:
   - text ch2 1.17ms 2.4V: 約 1.17 ms で H
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/11-reed-switch.svg)
+</details>
 
 - CH1 は、閉じた直後に 0 V と 5 V の間を何回か行き来する。回数と長さは、磁石の強さと近づける速さで変わる
 - CH2 は、跳ねが終わってから約 1.2 ms 遅れて 1 回だけ H になる。カーソル X1 (閉じた瞬間) と X2 (出力が H) の差が遅れ
@@ -199,6 +211,8 @@ notes:
 開きを 3 回入れて跳ねを**仮定**した (図3 と同じ並び)。74HC14 は LTspice の SCHMITT (V<sub>T+</sub> 2.77 V・V<sub>T−</sub> 1.73 V、
 出力の H は 4.8 V) で置いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 閉じてから出力が H になるまで | 約 1.17 ms | 1.17 ms | 合う |
@@ -206,6 +220,8 @@ notes:
 | 出力の切り替わり (閉じたとき) | 1 回 | 1 回 (立ち上がりは 1 つ) | 合う |
 | 開いてから出力が L になるまで | 約 1.6 ms | 1.60 ms | 合う |
 | D1 の電流 | 約 2.8 mA | 2.86 mA | 合う |
+
+</details>
 
 跳ねの形 (回数と長さ) は仮定で、実物ではリードの長さと磁石の動かし方で変わる。跳ねが 1 ms 近く続く品では、
 C1 を 0.47 µF に増やして τ を 4.7 ms にする。

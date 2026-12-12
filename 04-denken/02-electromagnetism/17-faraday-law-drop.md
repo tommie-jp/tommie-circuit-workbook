@@ -26,6 +26,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/17-faraday-law-drop.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 管に巻いたコイルを AD3 の CH1 へ
@@ -46,7 +50,7 @@ notes:
   - text 2,4 right small: 200 回
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/17-faraday-law-drop.svg)
+</details>
 
 - L1 は管の外に巻いたコイル (200 回)。管の口から、落とす高さ h だけ下に置く
 - AD3 の Scope の CH1 (1+・1−) でコイルの両端を差動で読む。電源も信号発生器も使わない
@@ -84,6 +88,10 @@ notes:
 
 20 cm から落としたときの画面 (図2)。山の高さは ±3.19 V、山と谷の間は 4.29 ms。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/17-faraday-law-drop.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 20 cm から落とした磁石がコイルを抜ける — 近づくと正、離れると負
@@ -94,7 +102,7 @@ cursors: [3.957ms, 8.250ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/17-faraday-law-drop.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -121,6 +129,10 @@ measure: [vmax, vmin]
 
 山の高さを速さに対して描くと、原点を通る直線になる (図3)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/graph/17-faraday-law-drop.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 起電力の山の高さは落ちてきた速さに比例する
@@ -136,7 +148,7 @@ notes:
   - mark 3.96
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/graph/17-faraday-law-drop.svg)
+</details>
 
 分かること:
 
@@ -152,6 +164,8 @@ notes:
 
 SPICE の対象外 (落ちる磁石の運動と磁束の題)。式の値を算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | Φ0 = µ0 p / (2R) | 79.8 µWb | 4π (π はパイ) × 10⁻⁷ × 1.08 / 0.017 = 79.83 µWb | 合う |
@@ -160,6 +174,8 @@ SPICE の対象外 (落ちる磁石の運動と磁束の題)。式の値を算�
 | 山の高さ (5・80 cm) | 1.60 V・6.39 V | 1.597 V・6.386 V | 合う |
 | 山と谷の間 R / v (20 cm) | 4.29 ms | 4.293 ms | 合う |
 | 山 1 つの面積 (波形の式を数値で積分) | 16.0 mV·s | 15.97 mV·s (N Φ0 = 15.97 mV·s) | 合う |
+
+</details>
 
 ## 出典
 

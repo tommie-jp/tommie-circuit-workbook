@@ -19,6 +19,10 @@ FFT の読み方そのものは同じでも、平均化 (4-5) が使えないな
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/10-mic-spectrum.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 マイクアンプの出力を交流結合で CH1 へ
@@ -43,7 +47,7 @@ wires:
   - Q1.E |- 5,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/10-mic-spectrum.svg)
+</details>
 
 - MK1・R1・C1・R2・Q1 は回路の教科書 8-4 と同じマイクバイアス+1 石増幅
   (エミッタ接地)。RC (470 Ω (オーム)) が Q1 のコレクタ負荷 (8-4 の LED の代わり)
@@ -76,6 +80,10 @@ Q1 の電圧利得は g<sub>m</sub> × RC = (4.3 mA ÷ 26 mV) × 470 Ω ≈ 78 �
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/10-mic-spectrum.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図2 ブレッドボードでマイクアンプを組み AD で読む
@@ -104,7 +112,7 @@ wires:
   - AD.1- -- -t23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/10-mic-spectrum.svg)
+</details>
 
 8-4 の回路から LED を外し、コレクタ負荷 (RC) の先を C2 経由で AD の `1+` へ。
 ブレッドボードの上では 1 枚の上半分 (`a`〜`e` 行) に収めた: R2 と RC は + レールから直に
@@ -120,6 +128,10 @@ RC (16 列) は緑のジャンパでつなぐ。
 | Spectrum | Source: Channel 1。Start 0 Hz、Stop 5 kHz (声の基本周波数と主な倍音が入る範囲)。Window: Hann (声のような変化する信号には Flat-top より Hann、4-3) |
 
 ## スペクトルの例
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/10-mic-spectrum.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -141,7 +153,7 @@ signal:
 markers: [150Hz, 300Hz, 450Hz, 600Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/10-mic-spectrum.svg)
+</details>
 
 - 基本周波数 150 Hz (男性の声のおおよその高さ) の声を、倍音の高さを
   適当に決めて足し合わせた**理想の例**。実際の声では山の高さの並びが人と
@@ -181,6 +193,8 @@ markers: [150Hz, 300Hz, 450Hz, 600Hz]
 
 `sim/10-mic-spectrum-op.cir` (直流) と `sim/10-mic-spectrum.cir` (交流) で図1 を解いた。Q1 は `09-rf/sim/agc.cir` の 2SC1815 のモデルを BF = 100 にしたもの (本文の h<sub>FE</sub> = 100 の仮定に合わせた)。ECM は「R1 を負荷にして 0.13 mV、出力インピーダンス 2.2 kΩ」のテブナン等価で入れた。モデルは仮定で、**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Q1 のベース電流 | 約 43 µA | 43.2 µA | 合う |
@@ -189,6 +203,8 @@ markers: [150Hz, 300Hz, 450Hz, 600Hz]
 | 音声 0.13 mV に対する CH1 | 約 2 mV<sub>p</sub> | 1.97 mV (1 kHz) | 合う |
 | 結合の折れ点 | 約 57 Hz | 57 Hz で −3 dB (1.42 mV) | 合う |
 | 図3 の山 (2 mV) | 約 −44 dBm | −43.98 dBm (50 Ω、2 mV<sub>p</sub>) | 合う |
+
+</details>
 
 ## 出典
 

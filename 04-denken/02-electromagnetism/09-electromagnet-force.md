@@ -26,6 +26,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/09-electromagnet-force.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電磁石に流す電流を作る回路
@@ -47,7 +51,7 @@ notes:
   - text 12,6 left small: 100 回の口出し (T)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/09-electromagnet-force.svg)
+</details>
 
 - B1 は単 3 電池 2 本 (3 V)。S1 を閉じている間だけ流す
 - R1 は電流を決める抵抗。22 Ω (オーム)・10 Ω・4.7 Ω の 3 段に替える (5 W のセメント抵抗)
@@ -123,12 +127,16 @@ AD は使わない — 電池から 0.1〜0.53 A を流すので、USB 給電の
 
 SPICE の対象外 (磁気回路と力の題)。電流と起磁力を算術で確かめた。表の電流は電池 (0.3 Ω)・テスター (0.2 Ω) に加えて巻線の抵抗 (100 回で約 0.4 Ω、200 回で約 0.85 Ω) を入れた値と読むと合う (巻線の抵抗は本文に書かれていない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 200 回・10 Ω | 0.264 A、NI 52.8 A | 3 V / (10 + 0.5 + 0.85) Ω = 0.264 A | 合う |
 | 100 回・4.7 Ω の NI | 53.3 A | 3 V / (4.7 + 0.5 + 0.43) = 0.533 A、53.3 A (巻線 0.43 Ω は表から逆算) | 合う |
 | 力の比 (200 回・4.7 Ω) | 3.5 | (99.0 / 52.8)² = 3.5 | 合う |
 | 力の目安 (すき間 1 mm、50 mm²、20 mT) | 8 mN | 7.96 mN | 合う |
+
+</details>
 
 ## 出典
 

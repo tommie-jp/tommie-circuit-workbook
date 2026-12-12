@@ -18,6 +18,10 @@ Scope の Custom の Math で `Math.log` (自然対数) を掛ければ、曲線
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/20-rc-log-line.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパスの放電を見る (2-3 と同じ RC、W1 は 0 V と 2 V)
@@ -34,12 +38,16 @@ wires:
   - 1,3 -- 3,3 -- 5,3 -- 7,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/20-rc-log-line.svg)
+</details>
 
 W1 (50 Hz、0〜2 V の方形波) を R1 (10 kΩ (キロオーム))・C1 (100 nF) に通す。τ = 10 kΩ × 100 nF = 1.00 ms。
 半周期 10 ms は 10 τ で、立ち下がりの直前に C1 は 2 V の 99.995 % まで充電しきっている。CH1 は W1、CH2 は C1 の両端。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/20-rc-log-line.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -63,7 +71,7 @@ wires:
   - AD.2- -- c15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/20-rc-log-line.svg)
+</details>
 
 2-3 の基板をそのまま使う (1+ と W1 の線が交わらないよう、W1 の 7 列から黄の線で 5 列へ渡して 1+ を挿した)。変えるのは W1 の振幅 (0〜2 V) と周波数 (50 Hz) と、Scope の Math だけ。
 振幅を 2 V に下げるのは、CH2 を 500 mV/div (14 bit の 1 段が 0.336 mV の細かい帯。2-14) に収めて、小さく減った電圧まで刻めるようにするため。
@@ -81,6 +89,10 @@ wires:
 WaveForms の Custom の Math は Script と同じ書き方 (JavaScript) で、`C1` `C2` が CH1・CH2 の電圧、`Math.log` が自然対数 (WaveForms 付属のヘルプによる)。
 立ち下がりの前 (C2 ≈ 2 V) では 0 になり、放電が始まると下がっていく。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/20-rc-log-line.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 放電の CH2 は曲線、Math の ln(CH2 / 2 V) は傾き −1 / τ の直線
@@ -93,7 +105,7 @@ cursors: [500us, 3.5ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/20-rc-log-line.svg)
+</details>
 
 図3 は理想の形。scope フェンスの式には対数が無いので、Math の線は ln(CH2 / 2 V) を計算で書き直した −t / τ (t ≥ 0) で描いた (理想では同じ線)。
 X1 (0.5 ms) と X2 (3.5 ms) で、CH2 は 1.21 V → 60.4 mV と 20 分の 1 に減るが、Math は −0.50 → −3.50 と等しい刻みで下がる。
@@ -138,6 +150,8 @@ C2 が 0 以下になる点 (ノイズで負に振れた所) は対数が取れ�
 `sim/20-rc-log-line.cir` で 50 Hz・0〜2 V の方形波を R1 10 kΩ・C1 100 nF に通した (理想の素子、過渡解析)。
 2 周期目の立ち下がり (t = 30 ms) から読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 立ち下がり直前の C1 | 2 V の 99.995 % | 1.99991 V | 合う |
@@ -145,6 +159,8 @@ C2 が 0 以下になる点 (ノイズで負に振れた所) は対数が取れ�
 | 3.5 ms の CH2 / ln | 60.4 mV / −3.50 | 60.41 mV / −3.500 | 合う |
 | 2 点の傾きから出した τ | 1.00 ms | 1.0009 ms | 合う |
 | 5 τ・7 τ の CH2 | 13.5 mV・1.8 mV | 13.50 mV・1.835 mV | 合う |
+
+</details>
 
 ## 出典
 

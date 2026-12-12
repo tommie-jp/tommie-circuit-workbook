@@ -17,6 +17,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/05-reference-plane.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 30 cm のケーブルの先の Open
@@ -37,7 +41,7 @@ notes:
   - text 9,2 blue center: Open (先端)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/05-reference-plane.svg)
+</details>
 
 ## 掃引の設定
 
@@ -54,6 +58,10 @@ notes:
 **基準面を NanoVNA のコネクタに置いた場合** (ケーブルを足す前に校正)、
 Open は理想どおり位相 0°。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/05-reference-plane-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -69,9 +77,13 @@ notes:
   - text 55M 60deg: 基準面がコネクタなら 0° のまま
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/05-reference-plane-1.svg)
+</details>
 
 **同じ Open を、30 cm のケーブルの先に置いた場合** (基準面を動かさずに測ると)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/05-reference-plane-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -90,7 +102,7 @@ notes:
   - text 55M -20deg: ケーブルのぶん回り、周波数が高いほど大きく回る
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/05-reference-plane-2.svg)
+</details>
 
 - 図2 は位相 0°、Smith の右端ちょうど
 - 図3 は 100 MHz で位相が **−109.17°** も回り、Smith 上では右端から
@@ -114,12 +126,16 @@ notes:
 
 `sim/05-reference-plane.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (Open) | 100 MHz | S11 の位相 | 0.00° | 0.0° | 合う |
 | 図3 (30 cm・VF 0.66 の先の Open) | 100 MHz | S11 の位相 | −109.17° | −109.2° | 合う |
 | 同 | 100 MHz | Z | 0.0 Ω − j35.6 Ω | 0.0 Ω − j35.56 Ω | 合う |
 | 同 | 50 MHz / 150 MHz | S11 の位相 | 約 −55° / 約 −164° | −54.6° / −163.7° | 合う |
+
+</details>
 
 ## 出典
 

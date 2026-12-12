@@ -20,6 +20,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/10-small-transformer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1:1 トランスを CH0 と CH1 の間に
@@ -40,7 +44,7 @@ wires:
   - J2.2 -- 9,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/10-small-transformer.svg)
+</details>
 
 - CH0 の信号は 1 次巻線 (A1–A2) に、2 次巻線 (B1–B2) から CH1 へ出る。どちらの巻線も
   片側を GND に落とす
@@ -52,6 +56,10 @@ wires:
 | T1 の巻線 | ポリウレタン線 0.4 mm を 2 本撚り合わせ、**8 回** (2 本いっしょに巻く) | 手巻き。巻き始めの 2 本が A1・B1 |
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/10-small-transformer.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -80,7 +88,7 @@ wires:
   - o9 -- o7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/10-small-transformer.svg)
+</details>
 
 - i6・k6 が 1 次 (A1・A2)、i11・k11 が 2 次 (B1・B2)。巻き始め (A1・B1) を上の i 行に、
   巻き終わり (A2・B2) を l 行の GND に
@@ -99,6 +107,10 @@ wires:
 
 **1. 低い側** — 励磁インダクタンスが GND へ逃がす分で落ちる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/10-small-transformer-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -116,9 +128,13 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/10-small-transformer-1.svg)
+</details>
 
 **2. 高い側** — 漏れインダクタンスが直列に入って落ちる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/10-small-transformer-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -137,7 +153,7 @@ markers:
   - 159M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/10-small-transformer-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -165,12 +181,16 @@ markers:
 `sim/10-small-transformer.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 178 kHz | S21 / S11 | −3.01 dB / −3.01 dB | −3.01 dB / −3.01 dB | 合う |
 | 図3 | 1 MHz | S21 / S11 | −0.14 dB / −14.85 dB | −0.14 dB / −14.85 dB | 合う |
 | 図4 | 10 MHz | S21 / S11 | −0.03 dB / −21.89 dB | −0.03 dB / −21.89 dB | 合う |
 | 図4 | 159 MHz | S21 / S11 | −3.02 dB / −3.00 dB | −3.02 dB / −3.00 dB | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

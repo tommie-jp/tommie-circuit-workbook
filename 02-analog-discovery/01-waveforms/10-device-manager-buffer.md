@@ -19,6 +19,10 @@ Generator が使う記録メモリの配分を、あらかじめ決められた*
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/10-device-manager-buffer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック配線 (0-3 と同じ)
@@ -31,12 +35,16 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/10-device-manager-buffer.svg)
+</details>
 
 配線は 0-3 のループバックのまま。ここで変えるのは配線ではなく、Device Manager
 の設定。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/10-device-manager-buffer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -55,7 +63,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/10-device-manager-buffer.svg)
+</details>
 
 W1 と 1+ を同じ 5 列に挿し、GND と 1− は上の − レールにまとめる。部品は無く、電源も使わない。
 
@@ -70,6 +78,10 @@ W1 と 1+ を同じ 5 列に挿し、GND と 1− は上の − レールにま�
 どの構成でも、波形そのものは同じに見える。構成が変えるのは記録点数 (Buffer の上限) だけで、図3 は
 どの構成でも読める 1 kHz・振幅 1 V の正弦波である。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/10-device-manager-buffer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 構成を切り替えても CH1 の波形は同じ — Vpp 2.00 V・1.000 kHz
@@ -80,7 +92,7 @@ cursors: [0, 1ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/10-device-manager-buffer.svg)
+</details>
 
 ## 見るべき値（AD3）
 

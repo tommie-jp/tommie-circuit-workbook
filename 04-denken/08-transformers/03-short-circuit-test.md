@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/03-short-circuit-test-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 短絡試験の回路 (2 次を短絡)
@@ -54,7 +58,7 @@ wires:
   - 6.5,3.5 -- 6.5,4.5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/03-short-circuit-test-1.svg)
+</details>
 
 - T1.B1 と T1.B2 を線でつないで 2 次を短絡する
 - Rs1 (100 Ω) は 1 次電流 I1 を読むシャント。短絡時のインピーダンス (約 970 Ω) に
@@ -62,6 +66,10 @@ wires:
 - M1 (CH1) は 1 次巻線の両端 (V1 = インピーダンス電圧)、M2 (CH2) は Rs1 の両端 (I1)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/03-short-circuit-test.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -88,7 +96,7 @@ wires:
   - i15 -- i18 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/03-short-circuit-test.svg)
+</details>
 
 - T1 の 2 次リード (下ブロックの 15 列・18 列) と同じ列の空いた穴 (i15・i18) を
   緑の線 1 本でつなぎ、2 次を短絡する (ピンの穴そのものには線を挿せないため)
@@ -109,6 +117,10 @@ wires:
 CH2 は CH1 の約 1/10 なので、CH2 だけ 100 mV/div に上げてある。Wavegen の 3.2 V のうち Rs1 に
 取られた残りが CH1 に出る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/03-short-circuit-test.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 I1 の分 (CH2、100 mV/div) は Vsc (CH1、1 V/div) より 18° 遅れる
@@ -119,7 +131,7 @@ ch2: {wave: sine 1kHz 300mV phase -18deg, range: 100mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/03-short-circuit-test.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -130,6 +142,10 @@ AD の CH2 は Rs1 の両端を差動で挟んでいる。Rs1 の電圧 (300 mV)
 満たないので、2 本の先端で引くと分解能に埋もれやすい。8-1 と同じく **Rs1 を 1 次巻線の GND 側へ
 移し**、CH2 の 1 本で直に読む (図4)。短絡した 2 次にはクリップを当てない
 (当てても 1 点だけなら害は無いが、測る物が無い)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/03-short-circuit-test-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -151,7 +167,7 @@ wires:
   - T1.B1 -- T1.B2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/03-short-circuit-test-2.svg)
+</details>
 
 - ブレッドボードは 8-1 と同じ組み替え: Rs1 (e3–e7) を抜いて 3 列と 7 列を線でつなぎ、
   18 列から − レールへの黒い線を Rs1 (100 Ω) に替える。2 次の短絡 (i15–i18) はそのまま
@@ -197,6 +213,8 @@ CH2 の位相で読む。
 
 `sim/03-short-circuit-test.cir` (2 次を 1 mΩ で短絡) で 1 kHz の AC 解析。理想変成器 (n = √(10 kΩ / 8 Ω) = 35.36) に、1 次の R1 = 300 Ω・漏れ X = 300 Ω、2 次 R2 = 0.5 Ω (Req = 925 Ω)、励磁 (I0 = 10 µA、84° 遅れ。R_c = 1.92 MΩ、L_m = 32 H を 1 次端子に並列) を付けた等価回路。値は本文の仮定で、実物のトランスの測定値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH2 (Rs1) / I1 | 300 mV / 3.00 mA | 300 mV / 3.00 mA | 合う |
@@ -204,6 +222,8 @@ CH2 の位相で読む。
 | Zeq | 約 972 Ω | 972 Ω | 合う |
 | 位相差 | 約 18° | 18.2° | 合う |
 | Pcu (算術 I1,rms² × 925 Ω) | 約 4.2 mW | 4.2 mW | 合う |
+
+</details>
 
 ## 出典
 

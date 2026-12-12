@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 6d5788c8ef09ffef8e16c6bf6fa27adef9997562
+ja: c76a3caa8765b75b78d09b32fbf471aaa933a18d
 ---
 
 # 5-5 Boost converter — Joule thief
@@ -20,6 +20,10 @@ It is famous as a circuit that wrings a little more energy out of a "used-up bat
 switching power supply: store energy in a coil and release it at a high voltage.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/05-joule-thief.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -51,7 +55,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/05-joule-thief.svg)
+</details>
 
 - T1 is a transformer with two wires twisted together and wound on the same magnetic core (bifilar winding).
   Tie the start of winding A (A1) and the end of winding B (B2) to the battery +.
@@ -70,6 +74,10 @@ style:
   rating of the 2SC1815 (a unit with high hFE exceeds it). With 2.2 kΩ they stay at about 1.0 mA and about 90 mA
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/05-joule-thief.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -105,7 +113,7 @@ wires:
   - AD.1- -- -b20 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/05-joule-thief.svg)
+</details>
 
 - T1 is a homemade transformer: two enameled wires wound together (bifilar) 10 turns each on the same core. A ferrite
   toroidal core (donut-shaped) such as the FT37-43 is the standard. Strip the coating from the wire ends with sandpaper
@@ -150,6 +158,10 @@ sags toward the LED voltage, so the average (about 1.49 V in SPICE; the DC volta
 the battery's 1.5 V) is higher than the 1.15 V of the square wave. The real frequency changes with the core and the number
 of turns, so adjust the time base (5 µs/div) to the measured period.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/scope/05-joule-thief.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Q1 collector (approximation based on SPICE)
@@ -159,7 +171,7 @@ ch1: {wave: pulse 199kHz 1.73V offset 1.73V duty 33%, range: 1V/div, position: -
 measure: [vmax, vmin, freq, duty]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/scope/05-joule-thief.svg)
+</details>
 
 | Setting | Value |
 | --- | --- |

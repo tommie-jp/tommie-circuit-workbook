@@ -144,6 +144,10 @@ USB を付けるには TinyUSB 入りの Pico SDK でビルドする (5-14 の�
 
 図1・図2 は**時間の目盛も L の伸びも仮** (1 クロックを 10 µs (マイクロ秒)、字を出すクロックの L を 15 µs と置いた)。見るのは形の違いで、数は測って書く。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/19-dual-core-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 SW1 OFF (1 コア)。字を出すクロックだけ L が伸びる (目盛と伸びは仮。実測ではない)
@@ -158,7 +162,11 @@ cursors: [22.5us, 42.5us]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/19-dual-core-1.svg)
+</details>
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/19-dual-core-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -174,7 +182,7 @@ cursors: [22.5us, 32.5us]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/19-dual-core-2.svg)
+</details>
 
 - 図1 は 1 つのコアの形。AUX が反転したクロックだけ、L が `printf` の分だけ長い。カーソルの ΔX は普通のクロックより長い
 - 図2 は 2 つのコアの形。字はコア 0 が出すので、AUX の反転の前後でも CLK の周期は変わらない

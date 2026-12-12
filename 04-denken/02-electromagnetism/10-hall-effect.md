@@ -30,6 +30,10 @@ B を測る計器になる。ここでは、ホール素子に増幅器を組み
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/10-hall-effect.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ホール IC (左) とコイルの電流 (右)
@@ -64,7 +68,7 @@ notes:
   - text 19.5,5.5 left small: 200 回 (U1 は筒の中)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/10-hall-effect.svg)
+</details>
 
 - VCC は AD の Supplies (V+ = 5 V)。A1324 の電流は 6.9 mA ほど。C1 (0.1 µF) は電源のピンのすぐそばに置く
 - CH1 は U1 の出力 (GND 基準)。B = 0 で 2.5 V
@@ -83,6 +87,10 @@ notes:
 | B1 | 電池 | 3 V (単 3 を 2 本) — 0.2 A 余りを流すので R1 の発熱を抑えるため 5 V にしない (2-4 と同じ理由)。U1 の 5 V は AD の Supplies |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/10-hall-effect.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -141,7 +149,7 @@ notes:
   - text: "U1 は 3 本の線で延ばしてコイルの筒の中へ。C1 は U1 のピンの近くに付けてもよい"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/10-hall-effect.svg)
+</details>
 
 - 上の + レールが AD の 5 V、上の − レールが GND。C1 はレールの間 (16 列と 19 列)
 - U1 の出力は 8 列。CH1 (1+) も 8 列
@@ -185,6 +193,10 @@ notes:
 
 出力の変化はコイルの電流に比例する (図3)。1 mA あたり 0.323 mV。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/graph/10-hall-effect.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 ホール IC の出力の変化はコイルの電流に比例する
@@ -197,7 +209,7 @@ notes:
   - mark 220
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/graph/10-hall-effect.svg)
+</details>
 
 分かること:
 
@@ -214,12 +226,16 @@ notes:
 
 SPICE の対象外 (ホール IC の内部と磁界の題)。B と出力の変化を算術で確かめた (N = 200、l = 33 mm、D = 20.7 mm、I = 3 V / 13.7 Ω)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | コイルの電流 | 0.22 A | 0.219 A | 合う |
 | B (有限長の式 µ0 N I / √(l² + D²)) | 1.42 mT | 1.42 mT | 合う |
 | B (無限長の式) | 1.68 mT | 1.68 mT | 合う |
 | ΔV (50 mV/mT) | +71.0 mV | +71 mV | 合う |
+
+</details>
 
 ## 出典
 

@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/03-rl-series-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RL 直列
@@ -46,11 +50,15 @@ wires:
   - 1,7 -- 5,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/03-rl-series-1.svg)
+</details>
 
 - CH1 が R1 の両端 (電流と同位相)、CH2 が L1 の両端 (電流より 90° 進む)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/03-rl-series.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -74,7 +82,7 @@ wires:
   - a15 -- -t15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/03-rl-series.svg)
+</details>
 
 ## 計器の設定
 
@@ -82,6 +90,10 @@ wires:
 | --- | --- |
 | Wavegen | W1: Sine、1 kHz、Amplitude 0.7 V |
 | Scope | CH1・CH2 とも DC 結合。Measure で CH1・CH2 の Amplitude (振幅) と、CH1 に対する CH2 の Phase を読む |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/03-rl-series.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -93,7 +105,7 @@ ch2: {wave: sine 1kHz 0.480V phase 90deg, range: 200mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/03-rl-series.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -102,6 +114,10 @@ AD の CH1 は R1 の両端を差動で挟む (1− が 10 列)。汎用オシ�
 [0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))。V_R (0.51 V) は振れ (0.7 V) の 7 割あり
 8 bit でも埋もれないので、**回路はそのままで 2 本の先端を当て、V_R を CH1 − CH2 で引く** (図4)。
 2 ch はこれで使い切る。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/03-rl-series-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -122,7 +138,7 @@ wires:
   - 1,7 -- 3,7 -- 6,7 -- 9,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/03-rl-series-2.svg)
+</details>
 
 - W1 は FG の OUT (High-Z)。CH1 の先端は FG の出力 (5 列)、CH2 の先端は R1 と L1 の間 (10 列)、
   グランドクリップは 2 本とも GND のレール。ブレッドボードの部品は図2 のまま動かさない
@@ -163,6 +179,8 @@ wires:
 
 `sim/03-rl-series.cir` で 1 kHz、振幅 0.7 V の AC 解析を行った (理想の計器。コイルの巻線抵抗は 0)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 (V_R) | 0.51 V | 0.509 V | 合う |
@@ -170,6 +188,8 @@ wires:
 | CH2 の CH1 に対する位相 | +90° | +90.0° | 合う |
 | 電源電圧と電流の角 θ | 43° | 43.3° (V_R の位相が −43.3°) | 合う |
 | 電流 | 5.1 mA | 5.09 mA | 合う |
+
+</details>
 
 ## 出典
 

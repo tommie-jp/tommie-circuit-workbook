@@ -24,6 +24,10 @@ AD の波形発生器 (Wavegen) で方形波を作り、抵抗とコンデンサ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/01-rc-charging.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC 直列の充電回路
@@ -42,7 +46,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/01-rc-charging.svg)
+</details>
 
 - R1 (10 kΩ (キロオーム)) と C1 (100 nF) で τ = CR = 1.0 ms
 - 入力は AD の Wavegen (W1) の方形波。0 V と 2 V を行き来する
@@ -50,6 +54,10 @@ style:
 - 出力 (Vc、C1 の両端) を見ると、方形波の**角が取れた**波形になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/01-rc-charging.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -74,7 +82,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/01-rc-charging.svg)
+</details>
 
 - 5〜10 列が R1、15〜20 列が C1。10 列と 15 列をつなぐ緑の線の所が出力の節点
 - CH1 (1+) は入力 (Wavegen の直後)、CH2 (2+) は出力 (C1 の両端) に挿す
@@ -85,6 +93,10 @@ wires:
 | --- | --- |
 | Wavegen | W1: Square、100 Hz、Amplitude 1 V、Offset 1 V (0 V〜2 V の方形波) |
 | Scope | CH1 = 入力、CH2 = 出力。Time base は 1 ms/div 前後、Trigger は CH1 の立ち上がり |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/01-rc-charging.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -97,7 +109,7 @@ cursors: [0, 1ms]
 measure: [vmax, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/01-rc-charging.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -138,12 +150,16 @@ FG の 50 Ω は R1 に直列に足される。τ = 100 nF × 10.05 kΩ = 1.005 
 
 `sim/01-rc-charging.cir` で 0 → 2 V の段を R1 = 10 kΩ、C1 = 100 nF に加えて過渡解析を行った (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 τ | 1.26 V | 1.264 V | 合う |
 | 2 τ | 1.73 V | 1.729 V | 合う |
 | 3 τ | 1.90 V | 1.900 V | 合う |
 | 5 τ | 1.99 V | 1.987 V | 合う |
+
+</details>
 
 ## 出典
 

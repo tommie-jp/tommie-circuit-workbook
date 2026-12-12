@@ -21,6 +21,10 @@ Rectangular・Hann・Flat-top の 3 つが振幅の読み値をどれだけ悪�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/03-windows.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -33,9 +37,13 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/03-windows.svg)
+</details>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/03-windows.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -54,7 +62,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/03-windows.svg)
+</details>
 
 W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1− は上の − レールにまとめる。部品は無い。
 
@@ -75,6 +83,10 @@ W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1�
 分解能は 6.25 Hz (1000 Hz はちょうど 160 番目のビン) になるので、信号を
 半ビンずらした 1003.125 Hz にして、窓だけを替えて同じ尺度で並べた。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/03-windows-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 Rectangular — 半ビンずれで山が +6.09 dBm まで下がる
@@ -88,7 +100,11 @@ signal: sine 1003.125Hz 1V
 markers: [peak]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/03-windows-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/03-windows-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -103,7 +119,11 @@ signal: sine 1003.125Hz 1V
 markers: [peak]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/03-windows-2.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/03-windows-3.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -118,7 +138,11 @@ signal: sine 1003.125Hz 1V
 markers: [peak]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/03-windows-3.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/03-windows.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -129,7 +153,7 @@ ch1: {wave: sine 1003.125Hz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/03-windows.svg)
+</details>
 
 図6 は図3〜5 と同じ信号を時間波形で見た画面。半ビンずれは時間波形には現れず、FFT にかけたときだけ窓ごとの読み値の差になる。
 
@@ -161,11 +185,15 @@ measure: [vpp, freq]
 
 窓の読みを数値 FFT (Python、numpy / scipy、8192 点、信号 1003.125 Hz = 半ビンずれ) で確かめた。LTspice の対象ではない。
 
+<details><summary>結果の表</summary>
+
 | 窓 | 本文の損失 | 数値 FFT の読み (理論 +10.00 dBm) | ENBW (ビン) | 判定 |
 | --- | --- | --- | --- | --- |
 | Rectangular | 3.91 dB (表の 3.92 dB は無限長の値) | +6.09 dBm | 1.0 | 合う。表を +6.08 → +6.09 dBm に直した |
 | Hann | 1.42 dB | +8.58 dBm | 1.5 | 合う |
 | Flat-top | 0.01 dB | +9.99 dBm | 3.77 | 合う。表を +9.98 → +9.99 dBm に直した (図5 の値と同じ) |
+
+</details>
 
 ビンの真ん中に乗せた場合 (1000 Hz) は、3 つとも +10.00 dBm になる。
 

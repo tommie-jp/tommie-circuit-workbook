@@ -25,6 +25,10 @@ f<sub>0</sub> の電流は 17.6 mA から 4.5 mA に落ち、共振曲線も左�
 9-1 の計器の設定のまま、出力 50 Ω (オーム) の発生器で見る。CH1 は発生器の出力、CH2 は R1 の電圧 (輪の電流 × 100 Ω)。
 12 kHz では CH2 を 200 mV/div に下げる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/32-lc-resonance-phase.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図1 共振より下 (12kHz) — CH2 は 1.01Vpp に下がり、CH1 より進む
@@ -35,7 +39,7 @@ ch2: {wave: sine 12kHz 1.01Vpp phase 78deg, range: 200mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/32-lc-resonance-phase.svg)
+</details>
 
 ## 見るべき値
 

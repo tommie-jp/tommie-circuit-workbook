@@ -41,6 +41,10 @@ device: WEB
 
 ## 2 つのプロセスと 72 回のシステムコール
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/10-ls-user-mode.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -64,7 +68,7 @@ C ..> K : ecall
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/10-ls-user-mode.svg)
+</details>
 
 - T は、最初の字 `l` が UART に入ったクロックからの数。Node のスクリプトは `ls /` と改行の 5 字をまとめて送る
 - `satp` はページ表の根を指すレジスタで、プロセスごとに違う。Logic Analyzer の `satp` の行が替わった所が、動くプロセスの替わった所である
@@ -168,6 +172,10 @@ satp 0008211c: first U retire T=1664524 pc 102d76, 66958 U insns
 `getpid` は自分のプロセスの番号を聞くだけで、待つ物が無い。図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛である (モデルのクロックは 50 MHz で、本当の 1 クロックは 20 ns)。
 `U` は `Priv` が U の間 1、`S` は S の間 1 にした、図のための行 (画面では `Priv` の 1 行に `U` `S` の字で出る)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/10-ls-user-mode.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 getpid の 1 往復 — ecall のトラップから sret まで 765 クロック
@@ -181,7 +189,7 @@ signals:
 cursors: [0us, 765us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/10-ls-user-mode.svg)
+</details>
 
 | t [クロック] | 起きたこと |
 | --- | --- |

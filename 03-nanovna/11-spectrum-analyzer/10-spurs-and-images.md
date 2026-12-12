@@ -23,6 +23,10 @@ device: SA
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/10-spurs-and-images.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 の 1 MHz を 220 Ω で落として -4.7 dBm を tinySA へ
@@ -48,7 +52,7 @@ wires:
   - X2.GND -| 8,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/10-spurs-and-images.svg)
+</details>
 
 - W1 を 1 MHz・振幅 1 V の正弦波にする。tinySA に届くのは 1 V × 50/(220 + 50) = 0.185 V<sub>p</sub>、
   **約 −4.7 dBm** (計算値)。W1 の電流は約 3.7 mA
@@ -78,6 +82,10 @@ wires:
 内部の歪みを、仕様の IIP3 (3 次の入力インターセプト点) +15 dBm から見積もった**見えるはずの画面**
 (下の「見るべき値」のモデル。W1 自身の高調波は描いていない)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/10-spurs-and-images-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図2 減衰 0 dB — 3 MHz に中で作られた山 (−53.5 dBm)
@@ -93,7 +101,11 @@ signal:
 markers: [1M, 3M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/10-spurs-and-images-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/10-spurs-and-images-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -110,7 +122,7 @@ signal:
 markers: [1M, 3M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/10-spurs-and-images-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -151,11 +163,15 @@ IIP3 から出した**目安**)。
 増幅とみなし、W1 の 1 MHz・1 V を 220 Ω 越しに入れて、減衰 0・10・20 dB の 3 通りで `.four` を読んだ。
 読みは減衰を補正した値。モデルは仮定 (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 減衰 | 本文の数字 (1 MHz / 3 MHz) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 0 dB | −4.7 / −53.5 dBm | −4.74 / −53.48 dBm | 合う |
 | 10 dB | −4.7 / −73.5 dBm | −4.66 / −73.48 dBm | 合う |
 | 20 dB | −4.7 / −93.5 dBm | −4.65 / −93.48 dBm | 合う |
+
+</details>
 
 3 MHz が 10 dB ごとに 20.00 dB 下がり、1 MHz は 0.09 dB しか動かない (減衰 0 dB でわずかに圧縮される分)。
 3 次の高調波の式 a<sub>3</sub>A³/4 (A = 0.1852 V) = 0.670 mV<sub>p</sub> も算術で合う。ノイズフロアは算術。

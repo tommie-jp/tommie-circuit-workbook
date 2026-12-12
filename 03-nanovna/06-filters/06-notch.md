@@ -27,6 +27,10 @@ L = 47 nH、C = 56 pF なら f₀ = 1 / (2π√(47n × 56p)) ≈ **98.1 MHz**
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/06-notch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列共振をシャントに入れたノッチ
@@ -44,11 +48,15 @@ wires:
   - J2.2 -- 6,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/06-notch.svg)
+</details>
 
 - J1 と J2 の間は直結 (スルー)。L1・C1 の直列共振枝が b4 から地へ落ちているだけ
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/06-notch.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -75,7 +83,7 @@ wires:
   - h3 -- n3 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/06-notch.svg)
+</details>
 
 - L1・C1 は i (信号) 行から下へ 2 段ずつ (k・l・n 行) 伸ばし、p 行の GND バスへ落とす
 
@@ -91,6 +99,10 @@ wires:
 | 表示 | S21 の Log Mag |
 
 コイルの Q = 50 (ESR 0.58 Ω) を入れた**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/06-notch.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -110,7 +122,7 @@ notes:
   - band 88M 108M: FM 放送帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/06-notch.svg)
+</details>
 
 - ノッチの底は約 **−32.9 dB** (98.1 MHz)。FM 放送帯 (88〜108 MHz) の端でも
   −12〜−13 dB 落ちる。1 段だけなので裾は広い
@@ -137,12 +149,16 @@ notes:
 `sim/06-notch.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 88 MHz | S21 | −12.38 dB | −12.38 dB | 合う |
 | 図3 | 98.1 MHz | S21 | −32.89 dB | −32.89 dB | 合う |
 | 図3 | 108 MHz | S21 | −13.38 dB | −13.38 dB | 合う |
 | 図3 | 144 MHz | S21 | −3.54 dB | −3.54 dB | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

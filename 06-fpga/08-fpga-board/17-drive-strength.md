@@ -128,6 +128,10 @@ lint は警告 0 件。1 周期は 540 クロック (20 µs、50 kHz) で、2 �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/17-drive-strength.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 IO38 (4 mA) と IO57 (24 mA) に 4.7 nF を付け、AD3 の 1+ と 2+ で見る
@@ -157,7 +161,7 @@ wires:
   - U1.GND |- 14.5,8.75 -- 14.5,9.3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/17-drive-strength.svg)
+</details>
 
 - C<sub>1</sub>・C<sub>2</sub> は同じ 4.7 nF。ピンの違いは制約ファイルの `DRIVE` だけ
 - AD3 の 1− と 2− は GND へ。プローブの GND は短く
@@ -177,6 +181,10 @@ wires:
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/17-drive-strength-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -217,7 +225,7 @@ wires:
   - AD.2- -- -b50 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/17-drive-strength-1.svg)
+</details>
 
 - full のブレッドボードの真ん中 (`@ b20`) に Tang Nano 9K を挿し、両側に空いた列を作る。IO38 (1 番ピン) は 20 列、IO57 (22 番ピン) は 41 列の j の穴から、それぞれ左の 16 列 (h の穴)・右の 47 列 (f の穴) へ短い線を渡す
 - コンデンサは C<sub>1</sub> を i の行、C<sub>2</sub> を g の行に寝かせ、もう片方のピンの列 (14 列・49 列) を j の穴から下の GND のレールへつなぐ。AD3 の 1+・2+ は 16 列・47 列の j の穴に挿す
@@ -227,6 +235,10 @@ wires:
 - USB-C のケーブルの絵が左の c〜g 行にかぶるので、C<sub>1</sub> は i 行に寝かせ、IO38 の線は `j20` から `h16` へ渡す (右の C<sub>2</sub> は g 行のまま)
 
 ### Tang Nano 20K で組むとき
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/17-drive-strength-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -267,7 +279,7 @@ wires:
   - AD.2- -- -b46 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/17-drive-strength-2.svg)
+</details>
 
 - 20K も full の 20 列 (`@ b20`) に挿す。`5V` (40 番) は 20 列、`GND` (39 番) は 21 列で、電池は左の a・b 行に置く (D<sub>1</sub> は `b11`→`b15`。USB-C のケーブルの絵を避けて b 行)
 - 4 mA の側は 9K と同じヘッダの 1 番 (IO73、20 列)。24 mA の側は右の端に近い 14 番 (IO31、33 列)。
@@ -306,6 +318,10 @@ IO_LOC "sq_24ma" 31;
 
 ## Scope に見えるはずの画面
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/scope/17-drive-strength.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 同じ方形波でも、4 mA のピンは 4.7 nF をゆっくり充電する (目安のモデル)
@@ -316,7 +332,7 @@ ch2: {wave: square 50kHz 1.65V offset 1.65V | rc 78ns, range: 500mV/div, positio
 measure: [rise, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/scope/17-drive-strength.svg)
+</details>
 
 - 図は、データシートから作った抵抗の上限 (100 Ω と 16.7 Ω) と 4.7 nF の RC の充電で描いた**目安**である
 - 立ち上がり (10〜90 %) は CH1 (4 mA) が 1.032 µs、CH2 (24 mA) が 171.4 ns。上の表の 2.2 τ と合う

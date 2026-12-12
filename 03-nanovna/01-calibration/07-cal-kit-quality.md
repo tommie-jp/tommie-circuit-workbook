@@ -46,6 +46,10 @@ L の値は**比べるための例**で、実物の値ではない。実物は�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/07-cal-kit-quality.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Load の等価回路 (50 Ω と直列の L)
@@ -66,7 +70,7 @@ notes:
   - text 7.5,3.5 blue: 等価回路 (自作の例)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/07-cal-kit-quality.svg)
+</details>
 
 ## 掃引の設定
 
@@ -82,6 +86,10 @@ notes:
 | 表示 | S11 の Log Mag、S11 の X (リアクタンス) |
 
 付属の Load の例 (0.5 nH)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/07-cal-kit-quality-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -104,9 +112,13 @@ notes:
   - text 600M -60dB: 周波数が 10 倍で反射は +20 dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/07-cal-kit-quality-1.svg)
+</details>
 
 自作の Load の例 (2 nH)。設定は図 2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/07-cal-kit-quality-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -129,7 +141,7 @@ notes:
   - text 600M -60dB: 同じ周波数で図 2 より 12 dB 高い
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/07-cal-kit-quality-2.svg)
+</details>
 
 - L が 4 倍なら反射は 4 倍 (+12 dB)。**図 2 と図 3 は同じ形で、12 dB ずれているだけ**
 - X は ωL で周波数に比例する (誘導性、+jX)。1.5 GHz で付属は +4.7 Ω、自作は +18.8 Ω
@@ -175,6 +187,8 @@ S11 Log Mag (計算値)。
 
 `sim/07-cal-kit-quality.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | キット (直列の L) | 本文の S11 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 100 MHz | 市販 0.2 nH / 付属 0.5 nH / 自作 2 nH | −58.02 / −50.06 / −38.02 dB | −58.02 / −50.06 / −38.02 dB | 合う |
@@ -183,6 +197,8 @@ S11 Log Mag (計算値)。
 | 1.5 GHz (図2・図3) | 同 | −34.50 / −26.54 / −14.65 dB | −34.50 / −26.54 / −14.65 dB | 合う |
 | 1.5 GHz | 付属 / 自作の X | +4.7 Ω / +18.8 Ω | +4.71 Ω / +18.85 Ω | 合う |
 | 300 MHz | 自作 | 約 −28 dB より良い | −28.48 dB | 合う |
+
+</details>
 
 L が 4 倍で反射も 4 倍 (+12 dB) も合う (−26.54 dB と −14.65 dB の差 11.9 dB)。
 

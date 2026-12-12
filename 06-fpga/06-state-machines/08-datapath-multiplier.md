@@ -43,6 +43,10 @@ device: SIM
 
 ## 状態遷移図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/08-datapath-multiplier-1.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -64,10 +68,14 @@ DONE --> IDLE
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/08-datapath-multiplier-1.svg)
+</details>
 
 - 状態は 5 つ。遷移の条件に使う入力は `start` と `zero` の 2 本だけ。`a` や `b` の値は制御器に入らない
 - TEST と ADD を別の状態にしたので、6-4 のムーア型と同じく出力は状態だけで決まる。そのぶん 1 回の足し算に 2 クロックかかる
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/08-datapath-multiplier-2.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
 
 ```plantuml
 @startuml
@@ -87,7 +95,7 @@ DP --> CTL : 状態信号 zero
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/08-datapath-multiplier-2.svg)
+</details>
 
 ## Verilog
 
@@ -437,6 +445,10 @@ PASS
 
 (`st` は 0 IDLE・1 LOAD・2 TEST・3 ADD・4 DONE。)
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/08-datapath-multiplier.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 5 x 3 を回す。ld で取り込み、add を 3 回かけて積が 15 になり、zero で done
@@ -466,7 +478,7 @@ cursors: [2ms, 10ms]
 trigger: START rising at 1ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/08-datapath-multiplier.svg)
+</details>
 
 - X1 (2 ms) は LOAD の周期、X2 (10 ms) は DONE の周期。ΔX (Δ はデルタ) = 8 ms = 8 クロックで、`2 * b + 2` (b = 3)
 - `LD` が立った周期 (2 ms) の次の周期 (3 ms) に `CNT` が 3 になる。`ADD` が立つたびに、次の周期で `CNT` が 1 減り `ACC` が 5 増える (0 → 5 → 10 → 15)

@@ -19,6 +19,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/06-wire-vs-coax-square-wave.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 方形波を負荷抵抗に流す
@@ -32,7 +36,7 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/06-wire-vs-coax-square-wave.svg)
+</details>
 
 W1（5 MHz、振幅 1 V、オフセット 0 V の方形波）に負荷 R1（1 kΩ (キロオーム)）をつなぎ、CH1 で
 その両端を読む。Wavegen の出力インピーダンスはほぼ 0 Ω（AD3 の仕様。
@@ -40,6 +44,10 @@ BNC アダプタの出力ジャンパも 0 Ω 側のまま使う。50 Ω 側に�
 約 5 % 下がる (1k ÷ 1.05k ≈ 0.95)）なので、R1 は負荷を定義するためだけの抵抗（1-2 と同じ役目）。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/06-wire-vs-coax-square-wave.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -59,7 +67,7 @@ wires:
   - AD.1- -- a10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/06-wire-vs-coax-square-wave.svg)
+</details>
 
 図では付属ワイヤ（`yellow` / `black` の細いリード線）でつないである。BNC アダプタで
 測るときは、この同じ 5 列・10 列の点に同軸プローブのグラバーを挟むだけで、
@@ -79,6 +87,10 @@ wires:
 同軸は √(29.2² + 11.7²) ≈ 31 ns（τ ≈ 14.3 ns）。5 MHz の半周期は 100 ns で、ワイヤの時定数（25 ns）では振幅が 1.93 V
 までしか立ち切らないため、図 3 の読みは約 51 ns と 55 ns より少し短くなる。実機の角はこれより複雑に崩れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/06-wire-vs-coax-square-wave-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 付属ワイヤ — 角が丸く、立ち上がり (10→90 %) が約 51 ns
@@ -88,7 +100,11 @@ ch1: {wave: square 5MHz 1V | rc 25ns, range: 500mV/div}
 measure: [vpp, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/06-wire-vs-coax-square-wave-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/06-wire-vs-coax-square-wave-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -99,7 +115,7 @@ ch1: {wave: square 5MHz 1V | rc 14.3ns, range: 500mV/div}
 measure: [vpp, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/06-wire-vs-coax-square-wave-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -123,11 +139,15 @@ measure: [vpp, rise]
 `sim/06-wire-vs-coax-square-wave.cir` で、±1 V・5 MHz の方形波を 1 次ローパスに通し、定常に入ってからの立ち上がり (10→90 %) を読んだ。
 第 3 の行は、9 MHz の 1 次ローパスを発生器と Scope の 2 段 (付属ワイヤ) で重ねたモデル (仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 経路 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 付属ワイヤ (τ = 25 ns の 1 次) | 約 51 ns (振幅は 1.93 V まで) | 51.2 ns、振幅 ±0.964 V (= 1.93 Vpp) | 合う |
 | 同軸 (τ = 14.3 ns の 1 次) | 約 31 ns | 31.3 ns、振幅 ±0.998 V | 合う |
 | 9 MHz × 2 段 (付属ワイヤの合成) | 約 55 ns (二乗和の平方根 55 ns) | 55.2 ns、振幅 ±0.954 V | 合う |
+
+</details>
 
 半周期 100 ns では付属ワイヤの経路が上まで立ち切らず (最後は 0.964 V)、10→90 % を振れ幅に対して測るので、τ の 2.2 倍 (55 ns) より少し短い 51 ns になる、という本文の説明のとおり。
 

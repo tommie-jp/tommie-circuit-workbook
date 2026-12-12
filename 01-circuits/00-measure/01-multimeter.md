@@ -19,6 +19,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/01-multimeter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 分圧回路とテスターの当て方
@@ -38,7 +42,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/01-multimeter.svg)
+</details>
 
 図1 の電流計 (`A1`) は電源と `R1` の間に割り込ませて直列に、電圧計 (`V2`) は
 `R2` の両端に並列に当ててある。抵抗は R1 = R2 = 10 kΩ (キロオーム)、電源は 5 V。
@@ -49,6 +53,10 @@ style:
 - R2 の両端の電圧: 5 V × 10k/(10k+10k) = **2.5 V**
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/01-multimeter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - MULT.COM -- d15 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/01-multimeter.svg)
+</details>
 
 5 V の電源は Analog Discovery 3 (以下 AD) の Supplies の V+ を使う (WaveForms で V+ を 5 V にして出力を入れる)。
 図2 の上の箱がそれで、V+ を上の + レール、GND を上の − レールにつなぐ。
@@ -129,10 +137,14 @@ wires:
 
 `sim/01-multimeter.cir` で図1 の分圧回路を解いた (電流計は 0 Ω、電圧計は理想)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 回路の電流 | 0.25 mA | 0.250 mA | 合う |
 | R2 の両端の電圧 | 2.5 V | 2.50 V | 合う |
+
+</details>
 
 実機のテスターの内部抵抗の影響は 0-4 で扱う。
 

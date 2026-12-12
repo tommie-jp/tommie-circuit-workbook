@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/03-jumper-inductance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗とジャンパ線 (先を GND へ)
@@ -42,7 +46,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/03-jumper-inductance.svg)
+</details>
 
 - L<sub>jumper</sub> は**部品ではなく、ジャンパ線 (約 5 cm) の自己インダクタンスの
   モデル**。実際にはただの銅線 1 本
@@ -51,6 +55,10 @@ wires:
 - Rref (2.7 Ω (オーム)) は 10 MHz での XL (約 2.7 Ω) に合わせた、E12 系列で最も近い値
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/03-jumper-inductance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -75,7 +83,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/03-jumper-inductance.svg)
+</details>
 
 図のインダクタ記号は**測る対象のジャンパ線そのもの**を指す (実物のインダクタは
 使わない)。配線の考え方は 6-3 と同じ。
@@ -92,6 +100,10 @@ wires:
 Wavegen の DC 電流の上限 (AD3 は 30 mA) の範囲内。10 MHz は AD3 の 2×15 ヘッダ直の帯域
 (9 MHz @ −3 dB) を超えるので、BNC アダプタ (Scope 30+ MHz、Wavegen 12 MHz @ −3 dB) を付ける。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/03-jumper-inductance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ジャンパの電圧 (CH2) が電流 (CH1) より 90° 進み、振幅は Rref と同じ
@@ -102,7 +114,7 @@ ch2: {wave: sine 10MHz 21.2mV phase 90deg, range: 10mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/03-jumper-inductance.svg)
+</details>
 
 ## 見るべき値
 

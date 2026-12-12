@@ -58,6 +58,10 @@ Quality Factor・Group Delay、S21 の Gain・Phase・Group Delay などから�
 
 6-3 と同じ DUT。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/12-nanovna-app.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 共振器バンドパス (6-3 と同じ)
@@ -83,7 +87,7 @@ wires:
   - J2.2 -- 21,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/12-nanovna-app.svg)
+</details>
 
 この題は実体配線図を付けない — 6-3 のユニバーサル基板をそのまま使い、PC ソフトの使い方だけを足す題 (図は 6-3 の図2)。
 
@@ -101,6 +105,10 @@ wires:
 | 表示 | S21 Gain、S11 Return Loss |
 
 **見えるはずの画面**。マーカーは 6-3 の図4 と同じ 4 点で、塗った所が S21 の −3 dB の帯域。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/12-nanovna-app.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -129,7 +137,7 @@ expect:
     why: S11 の深い谷は狭い。6-3 の図4 と同じ範囲で S21 を見せるのが主
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/12-nanovna-app.svg)
+</details>
 
 - 801 点なら隣の点の間は 10 MHz ÷ 800 = 12.5 kHz。それでも S11 の谷 (21.91 MHz) は鋭く、
   点を結んだ線は −40 dB くらいまでしか下りない。読み値の −45.4 dB はモデルをマーカーの周波数で
@@ -170,12 +178,16 @@ expect:
 `sim/12-nanovna-app.cir` で、図2 の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と
 50 Ω の終端。コイルの既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 20.04 MHz | S21 / S11 | −3.00 dB / −3.02 dB | −3.00 dB / −3.02 dB | 合う |
 | 21.22 MHz | S21 / S11 | −0.89 dB / −7.33 dB | −0.89 dB / −7.33 dB | 合う |
 | 21.91 MHz | S21 / S11 | 0.00 dB / −45.4 dB | 0.00 dB / −45.40 dB | 合う |
 | 22.3 MHz | S21 / S11 | −2.95 dB / −3.07 dB | −2.95 dB / −3.07 dB | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。点の間隔 12.5 kHz は (26 − 16) MHz ÷ 800、一番近い点 (21.9125 MHz) の S11 −40.3 dB は同じモデルを Python で計算した値 (算術)。
 

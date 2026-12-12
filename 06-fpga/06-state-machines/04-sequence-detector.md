@@ -46,6 +46,10 @@ device: WEB
 
 ムーア型。出力 `detect` は状態に付ける。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/04-sequence-detector-1.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -71,9 +75,13 @@ S4 --> S2 : 0
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/04-sequence-detector-1.svg)
+</details>
 
 ミーリー型。出力は遷移の矢印に付ける (入力 / 出力の順)。
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/04-sequence-detector-2.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
 
 ```plantuml
 @startuml
@@ -93,7 +101,7 @@ S3 --> S1 : 1 / 1
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/04-sequence-detector-2.svg)
+</details>
 
 - 検出した直後の行き先が S0 でない所が要点である。`1011` の最後の `1` は、次の `1011` の頭にも使える。
   S0 に戻すと、`1011011` の 2 つ目を見落とす
@@ -317,6 +325,10 @@ OK: 100 cycles, last count=219
 
 `tb_counter.v` で `counter` を 24 クロック回し、クロックごとの値を書き出した。1 クロックを 1 ms と置いた仮の目盛で描く。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/04-sequence-detector.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 ミーリーは 4 ビット目が来たクロックで 1、ムーアは 1 クロック遅れて 1 (重なった 2 回目も見つける)
@@ -336,7 +348,7 @@ cursors: [4.5ms, 5.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/04-sequence-detector.svg)
+</details>
 
 - X1 (4.5 ms) は 4 ビット目 (`1011` の最後の `1`) を入れたクロック。`MEALY` が 1 で、ムーアの状態は S3 (3)。`MOORE` はまだ 0
 - X2 (5.5 ms) は 1 クロック後。ムーアが S4 (4) に入って `MOORE` が 1 になった。ΔX (Δ はデルタ) = 1 ms (= 1 クロック)

@@ -22,6 +22,10 @@ CD4011 (2 入力 NAND が 4 回路入り) の 2 つのゲートだけを使う�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/02-rs-latch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 NANDたすき掛けのRSラッチ
@@ -65,7 +69,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/02-rs-latch.svg)
+</details>
 
 - U1A (CD4011 のゲート1、PIN 1・2→3) が Q を出す NAND、U1B (ゲート2、
   PIN 5・6→4) が Q̄ を出す NAND。互いの出力を相手の入力に戻す (PIN 4→PIN 2、
@@ -86,6 +90,10 @@ style:
   74HC00 (74HC 系の NAND) に替える
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/02-rs-latch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -139,7 +147,7 @@ wires:
   - a26 -- -t26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/02-rs-latch.svg)
+</details>
 
 - 電源は Analog Discovery 3 (AD3、0-3 で使った USB 計測器) の Supplies で、V+ を 5 V にする。
   左上の AD3 の V+ を上の赤レール (+t1) へ赤、GND を上の青レール (-t2) へ黒で入れる。
@@ -187,12 +195,16 @@ wires:
 
 `sim/02-rs-latch.cir` で、NAND 2 個のたすき掛け (B 電源の理想の NAND + 100 ns の遅れ) に、S・R を順に入れた。
 
+<details><summary>結果の表</summary>
+
 | 操作 | Q (本文) | Q (LTspice) | Qバー (本文) | Qバー (LTspice) | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | SWS を押す | 1 | 5 V | 0 | 0 V | 合う |
 | 両方離す (直後) | 保持 | 5 V | 保持 | 0 V | 合う |
 | SWR を押す | 0 | 0 V | 1 | 5 V | 合う |
 | 両方押す | 1 (禁止入力) | 5 V | 1 (禁止入力) | 5 V | 合う |
+
+</details>
 
 両方を同時に離したあとは、理想の NAND では落ち着き先が決まらず計算が収束しない。本文の「不定」と同じ。
 

@@ -16,6 +16,10 @@ Analog Discovery 3 (AD3) の電源から +5 V と −5 V を出し、それぞ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/01-supplies.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 つの電源に負荷と電圧計
@@ -33,12 +37,16 @@ wires:
   - 1,3 -- 3,3 -- 5,3 -- 6,3 -- 7,3 -- 9,3 -- 11,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/01-supplies.svg)
+</details>
 
 - V1 が V+ (GND に対して +5 V)、V2 が V− (**GND に対して −5 V**。+ 側を GND に向けて描いてある)
 - 電圧計は**上の番地が + 側**。CH2 は −5 V を読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/01-supplies.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -66,7 +74,7 @@ wires:
   - AD.2- -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/01-supplies.svg)
+</details>
 
 - −5 V は**赤いレールに出さない**。レールの色 (+) と中身 (−) が食い違い、
   挿し間違えの元になる。V− のワイヤを 15 列に直に挿す
@@ -98,6 +106,10 @@ wires:
 USB 給電の目安 (2 系統あわせて 1 W) の半分。目安に届くのは、2 系統に 0.5 W ずつ回すとして 50 Ω (= 5 V × 5 V ÷ 0.5 W) より
 重い負荷のときで、この題の範囲では目安を気にしなくてよい。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/01-supplies.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 1 系統の電力 — 1 kΩ で 25 mW、100 Ω で 250 mW
@@ -110,7 +122,7 @@ notes:
   - mark 1k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/01-supplies.svg)
+</details>
 
 電力の上限の話は 0-2 で扱う。
 

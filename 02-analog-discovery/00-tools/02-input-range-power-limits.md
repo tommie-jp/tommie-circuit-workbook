@@ -31,6 +31,10 @@ LED の電流は、昔からの標準的な方法である**直列抵抗**で決
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/02-input-range-power-limits.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 抵抗を直列に入れて LED を V+ につなぐ
@@ -43,13 +47,17 @@ wires:
   - 5,1 -- 1,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/02-input-range-power-limits.svg)
+</details>
 
 V+ (Supplies、5 V) → R1 (330 Ω (オーム)) → LED → GND。抵抗を入れずに LED を V+ に
 直結すると、LED の順方向抵抗はごく小さいので大電流が流れ、LED か AD3 自体を
 壊す恐れがある。**これは実機では試さない**。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/02-input-range-power-limits.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -69,7 +77,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/02-input-range-power-limits.svg)
+</details>
 
 V+ は 5 列に入れ、R1 (330 Ω)・LED の順に 10 列でつなぐ。LED はピンの長い方 (アノード) を 10 列に、短い方 (カソード) を 14 列に挿し、14 列から GND のレールへ戻す。
 
@@ -95,6 +103,10 @@ LED の V<sub>F</sub> ≈ 2.0 V と仮定。電流 = (V+ − V<sub>F</sub>) ÷ 3
 直列抵抗を変えたときの電流と、V+ が使う電力を計算で描くと次のようになる
 (V+ = 5 V、V<sub>F</sub> = 2.0 V)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/02-input-range-power-limits.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 330 Ω なら 9.1 mA・45.5 mW — 抵抗を小さくするほど電流が増える
@@ -110,7 +122,7 @@ notes:
   - level 20mA
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/02-input-range-power-limits.svg)
+</details>
 
 分かること:
 

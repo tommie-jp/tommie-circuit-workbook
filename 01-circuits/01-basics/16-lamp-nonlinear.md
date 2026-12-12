@@ -23,6 +23,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/16-lamp-nonlinear.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電球の V-I 特性と突入電流を測る。RX を替えて点を取り、SW1 で突入を撮る
@@ -47,7 +51,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/16-lamp-nonlinear.svg)
+</details>
 
 電源は 5 V の USB の AC アダプタ。`SW1` (押しボタン) を押している間だけ電球に電流が流れる。`RS` (10 Ω) は電流を読む検出抵抗で、
 CH1 が `RS` の電圧 (電流 × 10 Ω)、CH2 が電球の両端の電圧 (差動で測る)。`RX` は V–I 特性の点を取るために替える抵抗で、突入電流を撮るときは線 (0 Ω) にする。
@@ -59,6 +63,10 @@ CH1 が `RS` の電圧 (電流 × 10 Ω)、CH2 が電球の両端の電圧 (差�
 数は「定格 5 V・40 mA、冷えたとき 12 Ω」の電球を仮定したモデルの計算値 (下の LTspice)。手持ちの電球を先にテスターで測り、比べ方の目安にする。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/16-lamp-nonlinear.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -88,7 +96,7 @@ wires:
   - AD.1- -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/16-lamp-nonlinear.svg)
+</details>
 
 - **電源**: USB-C の受け口の基板 (`J1`) に 5 V の AC アダプタ (0.5 A 以上) をつなぐ。GND (列 3) を − レールへ、VBUS (列 6) を + レールへ。D+・D− (列 4・5) は使わない
 - **押しボタン** `SW1` は溝をまたいで列 9〜11。上のブロックの側 (列 9・11 の上) と下のブロックの側 (列 9・11 の下) が、押したときだけつながる。
@@ -111,6 +119,10 @@ wires:
 | 時間 | 10 ms/div、トリガの点を画面の左から 1 目盛 |
 | トリガ | CH1 の立ち上がり、0.2 V、Single |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/16-lamp-nonlinear.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 SW1 を押した瞬間 — 電流 (CH1) は 0.23 A から 38 mA へ、電球の電圧 (CH2) は 2.7 V から 4.6 V へ (計算値)
@@ -122,7 +134,7 @@ cursors: [10ms, 50ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/16-lamp-nonlinear.svg)
+</details>
 
 図3 の CH1 は、押した瞬間に 2.27 V (= 227 mA × 10 Ω、Vmax) まで跳び、10 ms で 0.89 V (89 mA、X1)、50 ms で 0.42 V (42 mA、X2) まで下がる。
 CH2 は逆に、冷えた電球の 2.7 V から、温まるにつれて 4.6 V へ上がる。曲線は LTspice のモデルの結果に 2 つの指数を当てはめた形で、時間の目安は電球の大きさで変わる。
@@ -157,6 +169,10 @@ CH2 は逆に、冷えた電球の 2.7 V から、温まるにつれて 4.6 V �
 電圧を 21 倍 (0.22 → 4.62 V) にしても、電流は 3.8 倍 (10 → 38 mA) にしかならない。電球は「電流をあまり変えない抵抗」として、
 発振回路の振幅を整える部品 (4 章のウィーンブリッジ発振回路の振幅の安定化) に古くから使われてきた。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/graph/16-lamp-nonlinear.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 電球の V-I 特性 (計算値) — 抵抗のように直線にならず、上で寝る
@@ -187,7 +203,7 @@ notes:
   - mark 1.025
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/graph/16-lamp-nonlinear.svg)
+</details>
 
 図4 の上の枠は電流で、同じ 4.62 V で同じ電流になる 120 Ω の抵抗の直線と比べてある。下の枠は電球の抵抗で、電圧とともに 12 Ω から 120 Ω まで増える。
 
@@ -195,6 +211,8 @@ notes:
 
 `sim/16-lamp.cir` で、電球を「抵抗 = 12 Ω × (T / 300 K)<sup>1.2</sup>、放射で逃げる電力 ∝ T<sup>4</sup> − 300<sup>4</sup>、熱の時定数 約 20 ms」のモデルで表し
 (仮定。5 V・40 mA 前後になるように係数を決めた。実測ではない)、t = 1 ms に 5 V を入れる .tran を `RX` 6 通りで回した。
+
+<details><summary>結果の表</summary>
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
@@ -204,6 +222,8 @@ notes:
 | RX 470 Ω の電圧・電流 | 0.22 V・10.0 mA | 0.218 V・9.96 mA | 合う |
 | 図4 の点 (RX 22〜220 Ω) | 表の値 | 表の値は LTspice の 1 s 後の値そのもの | 合う |
 | RX 220 Ω の突入電流 | (参考) | 20.7 mA → 17.3 mA (冷えた抵抗は 220 Ω に比べ小さく、突入はほとんど無い) | — |
+
+</details>
 
 図3 の曲線は、RX 0 の電流の 11 点に 2 つの指数 (3.0 ms と 15.3 ms) を当てはめたもので、どの点でも 1 mA 以内で LTspice と合う。
 

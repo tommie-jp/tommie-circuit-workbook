@@ -55,6 +55,10 @@ NHK ラジオ第 1 放送 (東京は 594 kHz) の**時報**を、中波ラジオ
 一定の大きさで鳴り、そのあと約 2 秒かけて減衰する。T440 は 440 Hz の音があるあいだ H になる信号で、
 ブロック図の T440 と同じものだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/01-block-1.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -89,9 +93,13 @@ highlight 30 to 40 #FFE0B2
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/01-block-1.svg)
+</details>
 
 ## ブロック図 (概要)
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/01-block-2.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
 
 ```plantuml
 @startuml
@@ -115,7 +123,7 @@ PULSE --> CLK : 正時リセット\n(正時 ±30 秒以内のみ)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/01-block-2.svg)
+</details>
 
 ## 4 つの部分
 

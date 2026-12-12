@@ -28,6 +28,10 @@ I2C の規格 (UM10204) は、立ち上がり t<sub>r</sub> を V<sub>DD</sub> �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/18-i2c-pullup.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 I2C の SCL の線の電気 (2N7000 が引き Rp が戻す。Cb はバスの容量)
@@ -53,7 +57,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/18-i2c-pullup.svg)
+</details>
 
 - Q1 (2N7000) が SCL を L に引く IC の出力の代わり。ゲートに W1 (100 kHz、0〜5 V) を入れ、5 V の間だけ SCL を引く
 - Rp が SCL を 5 V へ引き上げる。Cb (330 pF または 100 pF) はバスの容量の代わりで、実物のバスなら配線 (1 m で数十 pF が目安) と、
@@ -63,6 +67,10 @@ style:
 - SDA も同じ形の線で、同じ式に従う (この題では SCL の 1 本だけを組む)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/18-i2c-pullup.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - AD.2- -- -t13 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/18-i2c-pullup.svg)
+</details>
 
 - 電源は AD3 の Supplies の V+ (5 V) を上の赤レールへ、GND を上の青レールへ
 - Q1 (2N7000) は 5〜7 列で、平らな面を手前にして S・G・D (資料が食い違うので、実物はテスタで確かめる)。S (5 列) を青レールへ
@@ -115,6 +123,10 @@ wires:
 | カーソル | X1 = 5.55 µs (SCL が 1.5 V)、X2 = 6.87 µs (SCL が 3.5 V) — Rp 4.7 kΩ・Cb 330 pF のとき |
 | Measurements | Frequency (W1 の 100 kHz を確かめる) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/18-i2c-pullup.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Rp 4.7 kΩ・Cb 330 pF の SCL の立ち上がり (30 → 70 % に 1.3 µs、計算)
@@ -129,7 +141,7 @@ notes:
   - text ch2 6.868us 3.5V: 70 %
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/18-i2c-pullup.svg)
+</details>
 
 - 図3 は計算で作った理想の波形 (τ (タウ) = 4.7 kΩ × 330 pF = 1.55 µs)。0〜5 µs は Q1 が SCL を 0 V に引く。5 µs で手を離すと、
   SCL は τ で 5 V へ向かい、30 % から 70 % まで 1.31 µs (LTspice では Q1 の容量の分で 1.33 µs)
@@ -170,12 +182,16 @@ Rp が 2.2 kΩ のとき、L の間の電力は 5 V × 2.3 mA = 11 mW で、1/4 
 
 `sim/18-i2c-pullup.cir` で、2N7000 を他の題と同じ LEVEL 1 の近似 (ドレインの容量 10 pF を含む。仮定) にし、(R<sub>p</sub>, C<sub>b</sub>) の 6 通りを同じ回路 6 組で並べて解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | t<sub>r</sub> (2.2 kΩ・100 pF / 4.7 kΩ・100 pF / 10 kΩ・100 pF) | 186 / 398 / 847 ns | 195 / 418 / 889 ns | 合う (5 % 長い。Q1 の容量の分) |
 | t<sub>r</sub> (2.2 kΩ・330 pF / 4.7 kΩ・330 pF / 10 kΩ・330 pF) | 615 / 1314 / 2796 ns | 624 / 1334 / 2837 ns | 合う |
 | L の間の電流 (2.2 kΩ / 10 kΩ) | 2.3 mA / 0.5 mA | 2.27 mA / 0.500 mA | 合う |
 | L の電圧 (2.2 kΩ / 10 kΩ) | 数 mV | 7.8 mV / 1.7 mV | 合う |
+
+</details>
 
 ## 出典
 

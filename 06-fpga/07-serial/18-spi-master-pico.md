@@ -21,6 +21,10 @@ SPI の決まり、74HC595 を SPI のスレーブにするつなぎ方、Verilo
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/18-spi-master-pico.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP2 から GP5 を 74HC595 につなぎ、AD3 の DIO0 から DIO3 で読む
@@ -88,7 +92,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/18-spi-master-pico.svg)
+</details>
 
 - 同じ名前の端子 (白丸と名前) どうしがつながっている (6-2 と同じ描き方)。MISO は 74HC595 の QH' から Pico 2 の GP2 へ戻る線
 - 74HC595 の SRCLR (10 番) は +3.3 V に固定してクリアしない。OE (13 番) は GND に固定して出力を常に出す (10-6 と同じ)
@@ -114,6 +118,10 @@ style:
   QH' の出力は VCC = 3.3 V 近くまで上がり、Pico 2 の入力 (VIH 最小 2 V) に入れてよい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/18-spi-master-pico.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -159,7 +167,7 @@ wires:
   - AD.GND -- -b39 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/18-spi-master-pico.svg)
+</details>
 
 - Pico 2 は USB を左に向けて `@ h5` に挿す (0-4 と同じ)。下の列 (h 行) の 4 番 GP2 が 8 列、5 番 GP3 が 9 列、6 番 GP4 が 10 列、7 番 GP5 が 11 列。上の列 (c 行) の 36 番 3V3 が 9 列、38 番 GND が 7 列
 - 74HC595 は溝をまたぎ、切り欠きを右にして `@ e30 r180` に挿す。下の列 (f 行) に 9 番 QH' (30 列)・10 番 SRCLR (31 列)・11 番 SRCLK (32 列)・12 番 RCLK (33 列)・13 番 OE (34 列)・14 番 SER (35 列)・15 番 QA (36 列)・16 番 VCC (37 列)、
@@ -199,6 +207,10 @@ wires:
 
 7-4 のシミュレーション (`edge` の行) の変わり目の時刻をそのまま写した (2 回目の送り。CS の立ち下がりを 0 s とした)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/18-spi-master-pico.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 2 回目の送り。MOSI は 0xA5、MISO は 1 つ前の 0x5A
@@ -215,7 +227,7 @@ cursors: [25us, 389us]
 trigger: CS falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/18-spi-master-pico.svg)
+</details>
 
 - 0 s で CS が 0 に下がり、MOSI は 0xA5 の最上位ビット 1 を出す。SCK は 26 µs 後に最初の立ち上がり
 - 0xA5 = 1010 0101 は上位ビットから送るので、SCK の立ち上がりごとの MOSI は 1・0・1・0・0・1・0・1

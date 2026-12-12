@@ -17,6 +17,10 @@ smallest possible circuit: calculate the resistor, build the circuit, and check 
 
 ## Schematic
 
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/01-led.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
 ```circuit
 # Schematic (tommie-fence circuit fence)
 title: Fig. 1 An LED and its current-setting resistor
@@ -29,7 +33,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/01-led.svg)
+</details>
 
 While an LED is lit, a nearly constant voltage stays across it. This is the **forward voltage** V<sub>F</sub>, about
 2.0 V for a red LED. The rest of the supply voltage (V − V<sub>F</sub>) falls across the resistor, so choose the resistor by **R = (V − V<sub>F</sub>) / I**.
@@ -38,6 +42,10 @@ While an LED is lit, a nearly constant voltage stays across it. This is the **fo
 - Here we use 330 Ω, an easy-to-buy value (E12 series; see 0-4). The current is (5 − 2.0) / 330 ≈ **9.1 mA**
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/01-led.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -59,7 +67,7 @@ wires:
   - a11 -- -t11 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/01-led.svg)
+</details>
 
 The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on. It is the box at the top of Fig. 2. Connect V+ to the top + rail and GND to the top − rail. The total current is about 9 mA, within the limits of the breadboard and of the AD3 supply (the book's guide on USB power is 1 W for both rails, 200 mA at 5 V).
 
@@ -94,12 +102,16 @@ voltage across the resistor by 330 Ω to get the current.
 
 `sim/01-led.cir` solves Fig. 1. The LED uses the same assumed model as 02-transistors (V<sub>F</sub> about 2.0 V at 9 mA; not measured).
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Across the resistor (330 Ω) | about 3.0 V | 3.00 V | agrees |
 | Across the LED | about 2.0 V | 2.00 V | agrees |
 | Current (330 Ω) | about 9.1 mA | 9.08 mA | agrees |
 | Across the resistor and current with 1 kΩ | about 3.0 V, about 3 mA | 3.06 V, 3.06 mA (V<sub>F</sub> falls to 1.94 V) | agrees |
+
+</details>
 
 ## Sources
 

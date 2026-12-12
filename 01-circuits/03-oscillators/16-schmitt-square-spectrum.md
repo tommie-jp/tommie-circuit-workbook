@@ -31,6 +31,10 @@ TI CD40106B (5 V・25 °C) の I<sub>OH</sub> は、出力 4.6 V で典型 1 mA 
 
 見えるはずの画面 (3-8 の図3 と同じ約 1.231 kHz・デューティ 47.94 % の方形波の計算値で、実測ではない)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/spectrum/16-schmitt-square-spectrum.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 方形波のスペクトル — 3 倍・5 倍の山が並び、偶数倍は小さい
@@ -44,7 +48,7 @@ signal: pulse 1231Hz 2.5V offset 2.5V duty 47.94%
 markers: [1231Hz, 2462Hz, 3693Hz, 6155Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/spectrum/16-schmitt-square-spectrum.svg)
+</details>
 
 ## 見るべき値
 
@@ -61,9 +65,13 @@ markers: [1231Hz, 2462Hz, 3693Hz, 6155Hz]
 
 この題は LTspice の対象外 (回路は 3-8 のまま)。LED の電流は 40106 の出力電流 I<sub>OH</sub> の 2 点を結んだ直線を**仮定として置いた値**で決まるので、算術で式を確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | LED の電流 | 約 1.8 mA | I = 1 + (4.6 − 2.0 − I) × 1.048 より 1.82 mA | 合う |
+
+</details>
 
 ## 出典
 

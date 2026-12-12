@@ -34,6 +34,10 @@ Verilator のカバレッジで AND と OR の行を一度も通っていない�
 
 図 1 は、カバレッジを取る流れだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/10-coverage.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -59,7 +63,7 @@ ANN --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/10-coverage.svg)
+</details>
 
 ## Verilog
 
@@ -198,6 +202,10 @@ Total coverage (11/12) 91.00%
 ロジックアナライザの画面と同じ形の図 2 に描く。`trace.txt` から作った計算の図で、実機で測った波形ではない。
 入力を変えた 1 回を 1 ms と見なして並べた (`ng` はテストベンチの判定)。カーソル X1 と X2 は op = 3 (OR) の 2 回の真ん中に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/10-coverage.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 OR を XOR と書いた alu4。op=3 のときだけ ng (2 種類の試験では通らない所)
@@ -228,7 +236,7 @@ buses:
 cursors: [3.5ms, 7.5ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/10-coverage.svg)
+</details>
 
 ## 見るべき値
 

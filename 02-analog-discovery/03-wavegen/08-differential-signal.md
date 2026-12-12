@@ -16,6 +16,10 @@ Wavegen の W1・W2 は独立にも、**同期して逆位相**にもできる�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/08-differential-signal.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1・W2 を差動と片側で読む
@@ -31,7 +35,7 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/08-differential-signal.svg)
+</details>
 
 - V1 (W1)・V2 (W2) は同じ GND を共有する 2 つの単独出力。CH2 (M2) は W1 を
   GND 基準で読む (ふつうの片側読み)
@@ -39,6 +43,10 @@ wires:
   反転 (逆位相) なら、CH1 = W1 − W2 = W1 − (−W1) = 2×W1 になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/08-differential-signal.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -60,7 +68,7 @@ wires:
   - AD.2- -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/08-differential-signal.svg)
+</details>
 
 W1 (7 列)・W2 (15 列) をそれぞれ引き出し、`1+`/`1-` をこの 2 本に差動でつなぐ。
 `2+` は W1 と同じ 7 列 (別の穴) から取り、片側読みの比較用にする。
@@ -72,6 +80,10 @@ W1 (7 列)・W2 (15 列) をそれぞれ引き出し、`1+`/`1-` をこの 2 本
 | Wavegen | W1: Sine、1 kHz、Amplitude 1 V、Offset 0 V、Phase 0°。W2: Sine、1 kHz、Amplitude 1 V、Offset 0 V、**W1 に同期させ Phase 180°** |
 | Scope | CH1 (差動): DC 結合、Range 1 V/div。CH2 (片側): DC 結合、Range 1 V/div (CH1 とそろえて 2 倍の差を見る) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/08-differential-signal.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 差動の CH1 は片側の CH2 の 2 倍 (同じ 1 V/div)
@@ -82,7 +94,7 @@ ch2: {wave: sine 1kHz 1V, range: 1V/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/08-differential-signal.svg)
+</details>
 
 ## 見るべき値
 

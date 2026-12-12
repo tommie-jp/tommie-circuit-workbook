@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/01-rectifiers-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 半波整流と全波整流ブリッジを並べて比べる
@@ -53,7 +57,7 @@ wires:
   - 18,7 -- 20,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/01-rectifiers-1.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。50 Hz、振幅 5 V
 - 左側 (D1 + RL1) が半波整流、右側 (D2〜D5 のブリッジ + RL2) が全波整流。
@@ -61,6 +65,10 @@ wires:
 - CH1 は半波整流の出力 (RL1 の両端)、CH2 は全波整流の出力 (RL2 の両端) を同時に読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/01-rectifiers-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -82,7 +90,11 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/01-rectifiers-1.svg)
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/01-rectifiers-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +120,7 @@ wires:
   - e18 -- f18 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/01-rectifiers-2.svg)
+</details>
 
 - 半波整流 (図2) は D1 と RL1 だけ。CH1 (1+/1−) は RL1 の両端 (9 列と青レール)
 - 全波整流 (図3) は D2〜D5 の 4 本でブリッジを組む。4 列が AC の一方 (W1)、
@@ -127,6 +139,10 @@ wires:
 
 ダイオードは順電圧 0.6 V 一定のモデルで描いた (半波は 1 個分、全波は 2 個分を引いて 0 V で切る)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/01-rectifiers.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 半波 (CH1) は 1 周期に山 1 つ、全波 (CH2) は 2 つ
@@ -137,7 +153,7 @@ ch2: {wave: sine 50Hz 5V | abs | offset -1.2V | clip 0V, range: 1V/div, position
 measure: [avg, vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/01-rectifiers.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -154,6 +170,10 @@ CH1 の先端を 9 列、グランドクリップを青レールに当てる。
 そこで**回路はそのままで、2 本の先端をブリッジの + と − に当て、CH1 − CH2 で引く** (図5)。
 差 (出力、山で約 3.8 V) は各点の振れ (約 5 V) の 7 割あり、8 bit でも埋もれない。
 2 ch はこれで使い切るので、半波と全波は別々に測る (4 ch のオシロなら同時に測れる)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/01-rectifiers-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -181,7 +201,7 @@ wires:
   - 11,11 -- 13,11 -- 16,11
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/01-rectifiers-2.svg)
+</details>
 
 - ブリッジの右の角 (FG の GND) と FG の − は、どちらも大地につながった同じ GND
   (図では 2 つの接地の記号)。ブリッジの − は GND ではなく、CH2 の先端だけを当てる
@@ -212,12 +232,16 @@ wires:
 `sim/01-rectifiers.cir` で、振幅 5 V・50 Hz、RL = 1.5 kΩ の半波と全波を過渡解析した (電源は理想)。
 ダイオードは順電圧 0.6 V ほどのモデル (D6) と、1N4148 の一般的な値 (D4148) の 2 通り。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice (D6) | LTspice (D4148) | 判定 |
 | --- | --- | --- | --- | --- |
 | CH1 平均値 (半波) | 1.30 V | 1.306 V | 1.302 V | 合う |
 | CH2 平均値 (全波) | 2.08 V | 2.092 V | 2.081 V | 合う |
 | CH2 / CH1 | 約 1.60 | 1.60 | 1.60 | 合う |
 | 理想の式 Vm/π、2Vm/π | 1.59 V、3.18 V | (算術) 1.592 V、3.183 V | — | 合う |
+
+</details>
 
 ## 出典
 

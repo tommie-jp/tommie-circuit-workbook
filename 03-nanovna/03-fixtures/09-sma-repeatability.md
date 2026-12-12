@@ -38,6 +38,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 1 つ目の測る物は 3-4 の自作 Load。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/09-sma-repeatability.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 自作 Load (100 Ω を 2 本並列) を CH0 に
@@ -54,13 +58,17 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/09-sma-repeatability.svg)
+</details>
 
 2 つ目の測る物は 3-6 のスルー治具 (図は 3-6 の図 2。5×7 cm のユニバーサル基板の幅いっぱい)。
 
 ## 実体配線図
 
 3-4 の Load のユニバーサル基板をそのまま使う。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/09-sma-repeatability.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -84,7 +92,7 @@ wires:
   - c7 -- e7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/09-sma-repeatability.svg)
+</details>
 
 ## 掃引の設定
 
@@ -97,6 +105,10 @@ wires:
 
 **1. 自作 Load** — 見えるはずの画面。R1・R2 のピンとパターンで 2 nH が残るモデル
 (1-7 の自作の Load の例と同じ値)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/09-sma-repeatability-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -116,9 +128,13 @@ notes:
   - text 20M -15dB: 付け外しの揺れはこの線の上下に出る
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/09-sma-repeatability-1.svg)
+</details>
 
 **2. スルー治具** — 3-6 のスルーと同じ 52 nH のモデル (23 穴の線を 8-3 の経験式で見積もった値)。曲げの揺れは S21 の位相に出る。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/09-sma-repeatability-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -137,7 +153,7 @@ notes:
   - text 20M -45deg: 曲げの揺れはこの線の上下に出る
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/09-sma-repeatability-2.svg)
+</details>
 
 ## 手順
 
@@ -179,12 +195,16 @@ notes:
 
 `sim/09-sma-repeatability.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (Load、50 Ω + 2 nH) | 100 MHz | S11 | −38.0 dB | −38.02 dB | 合う |
 | 図3 | 300 MHz | S11 | −28.5 dB | −28.48 dB | 合う |
 | 図4 (スルー、52.1 nH) | 300 MHz | S21 の位相 | −44.5° | −44.5° | 合う |
 | 図4 | 300 MHz | S11 | −3.1 dB | −3.09 dB | 合う |
+
+</details>
 
 付け外しの揺れの幅は計器の性質で、SPICE の対象外。
 

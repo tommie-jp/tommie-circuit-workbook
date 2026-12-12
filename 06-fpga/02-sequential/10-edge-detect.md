@@ -24,6 +24,10 @@ device: SIM
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/10-edge-detect.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -51,7 +55,7 @@ FALL --> OF
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/10-edge-detect.svg)
+</details>
 
 ## Verilog
 
@@ -153,6 +157,10 @@ rise pulses=3 fall pulses=3
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/10-edge-detect.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 IN が 1 の間ずっと立っていても、RISE は変わった直後の 1 回だけ。FALL も 1 回だけ
@@ -166,7 +174,7 @@ signals:
 cursors: [40us, 100us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/10-edge-detect.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

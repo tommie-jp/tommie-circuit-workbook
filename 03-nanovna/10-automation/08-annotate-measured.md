@@ -48,6 +48,10 @@ device: H4
 
 測る前の図。注釈の字には理想の数を書いておき、測ったら実測の数に書き換える。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/08-annotate-measured.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -72,7 +76,7 @@ notes:
   - text 1.5M -64dB: 10 MHz で −19.51 dB (理想)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/08-annotate-measured.svg)
+</details>
 
 測ったら、図1 のフェンスに次の 1 行を足し、注釈を実測の数に替える (`dut:` は残す。理想が破線で残り、実測と比べられる)。
 

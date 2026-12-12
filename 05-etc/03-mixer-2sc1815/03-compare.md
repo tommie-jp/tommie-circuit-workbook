@@ -108,6 +108,10 @@ board: —
 
 ## 図
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/graph/03-compare-1.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 LO の電力と変換利得 (RF −30 dBm、RF 1.000 MHz)
@@ -138,9 +142,13 @@ lines:
     - 10 2.2
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/graph/03-compare-1.svg)
+</details>
 
 1 石は LO −5 dBm で利得がほぼ頭打ち。差動対は −5 dBm から上でほぼ一定 (+0.1〜+0.5 dB)。3SK291 は 4-2 の値で、LO が大きいほど増え続ける。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/graph/03-compare-2.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -175,9 +183,13 @@ lines:
     - 1.6M 1.4
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/graph/03-compare-2.svg)
+</details>
 
 差動対と 3SK291 は中波の全域で平ら。1 石は 0.53 MHz の側で約 2 dB 低い (原因は未確認。LO が 0.985 MHz と低い側)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/graph/03-compare-3.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -215,7 +227,7 @@ lines:
     - 0 -0.2
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/graph/03-compare-3.svg)
+</details>
 
 小信号では利得が一定。大きくなると 1 石と差動対がほぼ同時に落ち (−10 dBm で約 2 dB と 1.7 dB)、3SK291 は 0 dBm まで保つ (代用モデルは平方則で楽観的)。
 
@@ -250,6 +262,10 @@ RF −30 dBm、RF 1.000 MHz。単位は dB (負荷に出る IF の電力 ÷ RF �
 
 - 3SK291 と差動対は、信号源を 0 Ω にしても 50 Ω にしても利得が ±0.1 dB しか変わらない (LO の入口が高インピーダンス)。**1 石は LO の源が 0 Ω か 50 Ω かで 8 dB 変わる**: エミッタの入力が約 30 Ω と低く、0 Ω の源は電圧を保ったまま振れるが、50 Ω の源は電圧が下がる
 - 元の 3-2 (3.3 kΩ ずつ、差の電圧の比で +12.1 dB) は、片側を同じ出力回路につなぐと −20.7 dB だった。出力をカレントミラーで 1 本にまとめて +5 dB、Q3 のエミッタの 470 Ω を 47 Ω + 430 Ω (バイパス) に分けて +16 dB 上がり、今の +0.3 dB になった (3-2 の「取り出し方を比べて選んだ」)
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/graph/03-compare-4.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -295,7 +311,7 @@ lines:
     - 16 0.5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/03-mixer-2sc1815/graph/03-compare-4.svg)
+</details>
 
 1 石は LO の源が 0 Ω のときだけ大きく、50 Ω では LO によらず +1.1〜+1.2 dB で、3SK291 の +7 dBm (+1.2 dB) と同じ。
 3SK291 は LO +7 dBm で曲がり、+16 dBm でも +2.7 dB。差動対は −5 dBm から上で +0.1〜+0.5 dB とほぼ一定。

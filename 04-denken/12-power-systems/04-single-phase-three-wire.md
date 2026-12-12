@@ -29,6 +29,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/04-single-phase-three-wire-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 単相 3 線式のモデル (S1 が中性線)
@@ -53,7 +57,7 @@ notes:
   - text 5,4 blue: 中性線
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/04-single-phase-three-wire-1.svg)
+</details>
 
 - V1 と V2 が変圧器の二次巻線の両半分。AD の Supplies の V+ (+5 V) と V− (−5 V)。2 つの中点
   (AD の GND) が中性線の出どころで、ここを接地する (試験の図の B 種接地にあたる)
@@ -62,6 +66,10 @@ notes:
 - CH1 (M1) が Ra に掛かる電圧 Va、CH2 (M2) が Rb に掛かる電圧 Vb。どちらも差動で挟む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/04-single-phase-three-wire.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - a18 -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/04-single-phase-three-wire.svg)
+</details>
 
 - 上の赤いレールが +5 V (V+)、上の青いレールが中性線の元の GND。−5 V (V−) は青い線で 21 列へ直に入れる
 - Ra (8〜13 列) が +5 V と負荷の中点 (13 列) の間、Rb (13〜21 列) が中点と −5 V の間
@@ -120,6 +128,10 @@ wires:
 中性線の元 (上の青いレール) にし、グランドクリップはそこだけに当てる。**中点の電位 Vn を CH1 の先端で
 GND 基準に測り**、Va と Vb は計算で出す (図3)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/04-single-phase-three-wire-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方
@@ -142,7 +154,7 @@ wires:
   - 1,9 -- 10,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/04-single-phase-three-wire-2.svg)
+</details>
 
 - CH1 の先端を 13 列 (中点)、グランドクリップを上の青いレール (COM)。ブレッドボードの部品は図2 のまま
 - Va = 5 V − Vn、Vb = Vn + 5 V (電源の ±5 V は CH2 で一度ずつ確かめておく。先端を 8 列と 21 列、
@@ -179,11 +191,15 @@ wires:
 `sim/04-single-phase-three-wire.cir` で、+5 V / −5 V、Ra = 1 kΩ、Rb = 470 Ω の動作点を、
 中性線あり、切れた、Rb = 1 kΩ で切れた、の 3 通りで解いた。
 
+<details><summary>結果の表</summary>
+
 | 状態 | 本文の数字 (Va / Vb / Vn) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 中性線あり | 5.00 V / 5.00 V / 0 V、I_N = 5.64 mA | 5.000 V / 5.000 V / 0 V、Ia 5.00 mA、Ib 10.64 mA (差 5.64 mA) | 合う |
 | 中性線が切れた | 6.80 V / 3.20 V / −1.80 V、6.80 mA | 6.803 V / 3.197 V / −1.803 V、6.80 mA | 合う |
 | Rb も 1 kΩ で切れた | 5.00 V / 5.00 V / 0 V | 5.000 V / 5.000 V / 0 V | 合う |
+
+</details>
 
 ## 出典
 

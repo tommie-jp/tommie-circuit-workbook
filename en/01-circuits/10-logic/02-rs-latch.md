@@ -6,7 +6,7 @@ title: RS Latch (NAND)
 tier: 50
 source: 自作
 board: BB
-ja: 3f8d4fd9700e9fefd9ed14daf68d11a5a84c3283
+ja: 66c872508006dc1fc7d978148afc7752003cd7fe
 ---
 
 # 10-2 RS Latch (NAND)
@@ -21,6 +21,10 @@ active low (they act when 0): each is 0 only while its button is pressed, and re
 (RS and RR, 10 kΩ resistors that pull the input up to +5 V). The outputs are Q and Q̄ (Q-bar, the opposite value of Q).
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/circuit/02-rs-latch.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -65,7 +69,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/circuit/02-rs-latch.svg)
+</details>
 
 - U1A (gate 1 of the CD4011, PIN 1 and 2 → 3) is the NAND that produces Q, and U1B (gate 2,
   PIN 5 and 6 → 4) is the NAND that produces Q̄. Feeding each output back to the other's input (PIN 4 → PIN 2,
@@ -86,6 +90,10 @@ style:
   the 74HC00 (the NAND of the 74HC series).
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/breadboard/02-rs-latch.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -139,7 +147,7 @@ wires:
   - a26 -- -t26 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/breadboard/02-rs-latch.svg)
+</details>
 
 - The power comes from Supplies of the Analog Discovery 3 (AD3, the USB instrument used in 0-3), with V+ set to 5 V.
   V+ of the AD3 at the upper left goes to the top red rail (+t1) with a red wire, and GND goes to the top blue rail (-t2) with a black wire.
@@ -187,12 +195,16 @@ gates and the timing of the release, and may change each time you try (undefined
 
 In `sim/02-rs-latch.cir`, S and R were applied in turn to two cross-coupled NANDs (ideal NANDs of B sources + a delay of 100 ns).
 
+<details><summary>Results table</summary>
+
 | Operation | Q (text) | Q (LTspice) | Q-bar (text) | Q-bar (LTspice) | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | Press SWS | 1 | 5 V | 0 | 0 V | Agrees |
 | Release both (just after) | Held | 5 V | Held | 0 V | Agrees |
 | Press SWR | 0 | 0 V | 1 | 5 V | Agrees |
 | Press both | 1 (forbidden input) | 5 V | 1 (forbidden input) | 5 V | Agrees |
+
+</details>
 
 After releasing both at the same time, ideal NANDs do not decide where it settles and the calculation does not converge. This is the same as the "undefined" in the text.
 

@@ -18,6 +18,10 @@ ADC は電圧を決まった間隔で拾う (標本化)。標本化の周波数 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/26-adc-sampling-alias.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP26 で 10 kS/s に標本を取り、GP16 の PWM と RC で戻して見る
@@ -59,7 +63,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/26-adc-sampling-alias.svg)
+</details>
 
 - **エイリアスを見るため、ADC の前にローパス (アンチエイリアスのフィルタ) をわざと置かない。** R1 (1 kΩ (キロオーム)) は W1 の設定を誤ったときの保護だけ。
   実際の計測では、ADC の前に f<sub>s</sub> / 2 より下で切るフィルタを置いて、折り返す成分を先に消す
@@ -68,6 +72,10 @@ style:
 - ADC の 12 ビットの値を 2 ビット右へずらして 10 ビットの PWM のレベルにするので、入力の電圧がそのまま出力の電圧になる (ADC_VREF と GPIO の H が同じ 3.3 V と仮定)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/26-adc-sampling-alias.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - AE.2- -- -t33 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/26-adc-sampling-alias.svg)
+</details>
 
 AD3 は線の都合で 2 つの箱に分けて描いた (どちらも同じ AD3)。GP26 (14 列) は a14〜a26 (黄) で右へ出し、26 列で溝を渡って (e26〜f26)、
 下のブロックの R1 (g26〜g30) へ。W1 は j30、1+ は j26。GP16 (24 列) は R2 (b24〜b29) から C2 (c29〜c31) へ、2+ は a29。
@@ -119,6 +127,10 @@ AD3 は線の都合で 2 つの箱に分けて描いた (どちらも同じ AD3)
 | Scope | CH1・CH2 とも 1 V/div、Time 500 µs/div (µs はマイクロ秒)、Trigger は CH2 の立ち上がり 1.634 V。Measure に Frequency と Peak to Peak |
 | 掃引 | W1 の周波数を 0.5 kHz から 25 kHz まで変え、CH2 の周波数を読む (図4 の点) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/26-adc-sampling-alias.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 の 9.5 kHz (CH1) を 10 kS/s で取ると、戻した波 (CH2) は 500 Hz になる
@@ -130,9 +142,13 @@ cursors: [0, 2ms]
 measure: [freq, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/26-adc-sampling-alias.svg)
+</details>
 
 CH1 の 9.5 kHz は 500 µs/div では詰まった帯に見えるが、CH2 はゆっくりした 500 Hz になる。図3 の CH1 に出ている縞の模様は、図を描く点の間隔が 9.5 kHz に対して粗いために起きた折り返しで、この題の現象そのもの (実物の画面は AD3 が速く標本を取るので、ほぼ塗りつぶした帯になる)。CH2 には PWM の 146.5 kHz のさざ波 (57 mVpp) が重なる。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/graph/26-adc-sampling-alias.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -153,7 +169,7 @@ notes:
   - mark 20.5k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/graph/26-adc-sampling-alias.svg)
+</details>
 
 ## Pico 2 のプログラム
 
@@ -248,12 +264,16 @@ CH2 が平らなら PWM と R2・C2 の列、CH1 が無ければ W1 の Enable �
 `02-analog-discovery/07-logic/sim/26-adc-alias-rc.cir`。入力側 (R1 と Scope の 24 pF、ADC の入力 100 kΩ は最悪の仮定) と、
 戻す側の RC (Scope の 1 MΩ を含む) を `.ac` で解いた。標本化そのものと階段の sinc は算術。
 
+<details><summary>結果の表</summary>
+
 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- |
 | 戻す側の RC の 500 Hz で 0.945 倍 | −0.488 dB = 0.945 倍 | 合う |
 | 像の 9.5 kHz・10.5 kHz で 0.165・0.150 倍 (× sinc 0.0524・0.0474 で 9 mV・7 mV) | −15.64 dB・−16.49 dB = 0.165・0.150 倍 | 合う |
 | PWM の 146.5 kHz で約 1/92 | −39.28 dB = 0.0109 倍 | 合う |
 | 入力側の 9.5 kHz で ADC に届く割合 | −0.086 dB = 0.990 倍 (100 kΩ の最悪)。振幅は 0.93〜0.94 V<sub>p</sub> | 合う |
+
+</details>
 
 ## プログラムでの確かめ
 

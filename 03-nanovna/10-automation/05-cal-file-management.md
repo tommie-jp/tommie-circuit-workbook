@@ -112,6 +112,10 @@ if __name__ == "__main__":
 
 検証用の 100 Ω は、3-4 の自作の Load の 100 Ω 2 本を 1 本にした物。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/circuit/05-cal-file-management.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 検証用の 100 Ω (SMA 1 つと抵抗 1 本)
@@ -126,7 +130,7 @@ notes:
   - text 1,1.2 blue left: 30 cm のケーブルの先に挿す
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/circuit/05-cal-file-management.svg)
+</details>
 
 この題は実体配線図を付けない — 検証用の 100 Ω は 3-4 の Load の perfboard (3-4 の図4) と同じ作りで、抵抗を 1 本にするだけ。
 
@@ -142,6 +146,10 @@ notes:
 | 表示 | S11 の SWR と Smith |
 
 正しい組の校正で 100 Ω を測ると、どの周波数でも SWR 2.00、Smith の実軸の r = 2 の 1 点に止まる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/05-cal-file-management-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -159,9 +167,13 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/05-cal-file-management-1.svg)
+</details>
 
 1 m のケーブルに挿したのに 30 cm の校正を読むと、校正の面と 100 Ω の間に 70 cm のケーブルが残る。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/05-cal-file-management-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -180,7 +192,7 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/05-cal-file-management-2.svg)
+</details>
 
 - 図3 でも **SWR は 2.00 のまま**。損失の無いケーブルは反射の大きさを変えず、位相だけを回すからで、SWR や LOGMAG の検証では
   取り違えに気づかない。**検証は Smith (か R と X) で見る**
@@ -214,11 +226,15 @@ markers:
 `sim/05-cal-file-management.cir` で、100 Ω を 1 端子で解いたもの (図2) と、70 cm (vf 0.66、片道 3.537 ns の理想の T 素子) の先に 100 Ω を付けたもの (図3) を、
 10 MHz と 100 MHz で解き、入口の Z を読んだ。理想のモデルで、実測ではない。読み値の虚部は符号が落ちて返るので、大きさで比べた (符号は Γ の回る向きで、10 MHz は容量性の −、100 MHz は誘導性の +)。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 図2 | 10・100 MHz | 100.0 Ω + j0.0 Ω (SWR 2.00) | 100.0 Ω + j0.0 Ω | 合う |
 | 図3 | 10 MHz | 87.3 Ω − j28.2 Ω | 87.27 Ω、虚部の大きさ 28.15 Ω | 合う |
 | 図3 | 100 MHz | 34.5 Ω + j25.0 Ω | 34.54 Ω、虚部の大きさ 24.99 Ω | 合う |
+
+</details>
 
 遅れは 0.30 m ÷ (0.66 × 299 792 458 m/s) = 1.516 ns、1 m で 5.054 ns、70 cm で 3.538 ns。回る角は −2 × 360° × 10 MHz × 3.538 ns = −25.5° (算術)。
 

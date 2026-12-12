@@ -18,6 +18,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/03-cable-loss.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0-CH1 間に 1 m のケーブル
@@ -36,7 +40,7 @@ notes:
   - text 5,2.7 center: 1 m の同軸ケーブル
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/03-cable-loss.svg)
+</details>
 
 ## 掃引の設定
 
@@ -53,6 +57,10 @@ notes:
 
 `line` の理想モデルは損失を持たないので、見えるはずの画面 (理想) は
 **0 dB のまま**。実測はこの下に沈む。沈んだぶんがケーブルの損失そのもの。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/03-cable-loss.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -71,7 +79,7 @@ notes:
   - text 160M 0dB: 損失の計算 −0.06 / −0.14 / −0.25 dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/03-cable-loss.svg)
+</details>
 
 ## 見るべき値
 
@@ -109,11 +117,15 @@ a ≈ 0.405 mm、誘電体外径から求めた外部導体内半径 b ≈ 1.43 
 `sim/03-cable-loss.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 30 MHz | S21 | 0.00 dB | 0.00 dB | 合う |
 | 図2 | 144 MHz | S21 | 0.00 dB | 0.00 dB | 合う |
 | 図2 | 430 MHz | S21 | 0.00 dB | 0.00 dB | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

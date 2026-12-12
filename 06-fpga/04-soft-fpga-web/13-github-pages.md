@@ -22,6 +22,10 @@ soft-fpga の公開ページ (`https://tommie-jp.github.io/soft-fpga/`) も、�
 
 ## 道のり
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/13-github-pages.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -40,7 +44,7 @@ GH --> PAGES : push すると\nGitHub が配る
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/13-github-pages.svg)
+</details>
 
 ## 何をどこに置くか
 

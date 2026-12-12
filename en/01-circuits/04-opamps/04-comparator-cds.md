@@ -6,7 +6,7 @@ title: Comparator — a CdS cell sets the threshold
 tier: 50
 source: 自作
 board: BB
-ja: 1e20d1cb49163ee8f6312ad2436ad21040e7b845
+ja: 8fdc6e7e8e6dc60d61adca9859e3b7a813c6d112
 ---
 
 # 4-4 Comparator — a CdS cell sets the threshold
@@ -17,6 +17,10 @@ or the − input) is higher. This is the fourth basic op amp circuit. In this ex
 resistance changes with light) measures brightness, and an LED lights when it gets dark.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/04-comparator-cds.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/04-comparator-cds.svg)
+</details>
 
 - VP and VN on the left are the ±5 V supply. They are made with V+ and V− of the AD3 Supplies, as in 4-1. In Fig. 1 they also power CDS1, RFIX and VR1
 - **The divider point of CDS1 and RFIX is the − input.** In the light CDS1 has a low resistance (about 1 kΩ) and in the
@@ -73,6 +77,10 @@ style:
   below the rough 5 V reverse breakdown voltage
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/04-comparator-cds.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -122,7 +130,7 @@ notes:
   - text below: Top red +5V, blue GND; bottom red +5V, blue −5V (V−)
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/04-comparator-cds.svg)
+</details>
 
 - The AD3 Supplies at the upper left of Fig. 2 correspond to VP and VN (the ±5 V supply) in Fig. 1. V+ goes to the top red rail and GND to the top blue rail.
   V− is brought down along the left edge of the breadboard into the bottom blue rail. The bottom red rail gets +5 V from the top red rail through the red wire at column 1
@@ -151,6 +159,10 @@ The voltage changes greatly only once, far more slowly than 10 MHz (the observat
 | Time | 100 ms/div. Set Mode to Single or Screen, not Repeated, and cover the CdS by hand |
 | Trigger | CH1, falling edge, 0 V (the moment the − input falls below the 0 V of the + input) |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/scope/04-comparator-cds.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 CdS covered, CH1 falls past 0 V, CH2 goes High
@@ -164,7 +176,7 @@ notes:
   - text ch2 0 3.5V: Output goes to +3.5 V (LED on)
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/scope/04-comparator-cds.svg)
+</details>
 
 The waveforms in Fig. 3 are an illustration: the calculated values in the table drawn as steps. A real CdS cell changes more gradually, over several tens of ms. CH1 moves from +4.1 V (light) to
 −4.5 V (dark), and where it crosses 0 V, CH2 jumps from −4.5 V to +3.5 V. CH2 flips every time CH1 crosses 0 V,
@@ -207,6 +219,8 @@ Measure CDS1 with the multimeter in the light and in the dark before adjusting V
 The op amp is a simple one-pole model. The output High is V+ − 1.5 V = 3.5 V, and Low is V− + 0.5 V = −4.5 V because the op amp sinks 17 mA; both are **assumptions**
 (assumed voltage drops of the LM358 when sinking, not measurements). The LED is a model with 2 V (near 8 mA) and DP is the standard 1N4148 model.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | − input in the light (1 kΩ) | about +4.1 V | +4.09 V | Match |
@@ -215,6 +229,8 @@ The op amp is a simple one-pole model. The output High is V+ − 1.5 V = 3.5 V, 
 | Output in the dark and LED current | +3.5 V, about 6.8 mA | +3.5 V (assumed), 6.83 mA | Match |
 | Threshold (CDS1 = 10 kΩ) | − input = 0 V | 0 V, output 0 V (the switching point) | Match |
 | Current through R1 in the light (via DP) | about 17 mA | 17.2 mA | Match |
+
+</details>
 
 ## Sources
 

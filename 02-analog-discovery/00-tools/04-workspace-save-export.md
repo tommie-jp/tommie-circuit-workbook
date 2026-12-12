@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/04-workspace-save-export.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック配線 (0-3 と同じ)
@@ -28,12 +32,16 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/04-workspace-save-export.svg)
+</details>
 
 0-3 と同じ配線。ここでは正弦波の代わりに**三角波**にして、CSV に
 書き出したときに値の変化が読み取りやすくしてある。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/04-workspace-save-export.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -52,7 +60,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/04-workspace-save-export.svg)
+</details>
 
 配線は 0-3 と同じ。W1 と 1+ を 5 列に挿し、GND と 1− を上の − レールにまとめる。
 
@@ -69,6 +77,10 @@ Sample Rate を固定 (Base Frequency ではなく数値を直接指定) して�
 記録の 1 ms は、100 µs/div (マイクロ秒) の画面のちょうど横 10 目盛にあたる。t = 0 (トリガ) を
 左端に寄せると、CSV の 1 行目から最後の行までが画面の端から端に並ぶ。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/04-workspace-save-export.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 記録の 1 ms (1000 点) が三角波のちょうど 1 周期
@@ -79,7 +91,7 @@ cursors: [0, 1ms]
 measure: [vpp, period]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/scope/04-workspace-save-export.svg)
+</details>
 
 ## 手順
 

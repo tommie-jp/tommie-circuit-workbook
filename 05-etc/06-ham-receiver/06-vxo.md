@@ -67,6 +67,10 @@ L1 を変えたときの発振周波数 (算術と LTspice。下の「LTspice �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/06-vxo-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 局発を水晶の VXO にした 7 MHz のダイレクトコンバージョン受信機
@@ -161,7 +165,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/06-vxo-1.svg)
+</details>
 
 - **VXO (青い枠)**: SA612 の 6 ピン (OSC_B、発振用トランジスタのベース) と 7 ピン (OSC_E、エミッタ) の間に C<sub>A</sub>、7 ピンと GND の間に C<sub>B</sub> を付けると
   コルピッツ発振回路になる。3-10 のコルピッツではコイルが入る所に、**水晶 X1・L1・VC1 の直列**を入れた。
@@ -195,6 +199,10 @@ style:
 基板は 7×9 cm を横置き (31 列 × 26 行、1.6 mm の FR-4、左右の縁にパッド)。5×7 cm では SA612・LM386・トロイダル 2 個・水晶が
 配線の跨ぎを増やさずに並ばなかったので、標準の次の大きさにした。7 MHz はユニバーサル基板の範囲 (10 MHz 以下・短い配線) の内。
 番地は基板の刷りどおりで、英字が列 (左から A〜AE)、数字が行 (下から 1〜26)。下は半田面 (左右が逆)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/06-vxo.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -331,7 +339,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/06-vxo.svg)
+</details>
 
 - **電源**: USB-C (J3) の VBUS (e5) から E 列を 16 行まで上り、16 行を右へ U1 の 8 ピン (r16) へ (赤)。
   U2 へは 6 行を右端まで行き、AE 列を上って 17 行から 6 ピン (aa16) へ入る
@@ -355,6 +363,10 @@ style:
 
 Analog Discovery 3 (AD3) の Wavegen は 7 MHz 台の正弦を出せるので、これを弱い電波の代わりにする。
 ユニバーサル基板の図 (図2) では AD3 を箱で描かず、挟む穴を黄色の丸で示した。つなぎ方は次の図。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/06-vxo-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -391,7 +403,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/06-vxo-2.svg)
+</details>
 
 - RX の箱は図1 の受信機 (J1 がアンテナ端子、J2 がヘッドホンの出力)
 - R2 (5.1 kΩ) と R3 (51 Ω) は基板の外で、SMA のケーブルの先に空中配線する。W1 の振幅が約 1/100 (−40 dB) になり、出力抵抗は約 50 Ω
@@ -413,6 +425,10 @@ style:
 
 AD3 の周波数の誤差はそのまま読みに乗る (10 ppm で 70 Hz)。CW を聞くだけなら差し支えない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/06-vxo.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 J2 の出力 — W1 が局発の 700 Hz 上にあるときの音
@@ -423,7 +439,7 @@ cursors: [0, 1.4286ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/06-vxo.svg)
+</details>
 
 振幅 0.26 V<sub>p</sub> は見積り: アンテナ端子を 50 Ω で受けた電圧 49.5 µV<sub>p</sub> × 同調回路の 4.9 倍 (6-3) × SA612 の変換利得 17 dB (代表値) × 音声段の 43.55 dB (6-4)。
 SA612 の利得は品と電源で数 dB 動く。
@@ -441,6 +457,10 @@ SA612 の利得は品と電源で数 dB 動く。
 | W1 が局発の 700 Hz 上・振幅 10 mV のときの J2 | 700 Hz、0.52 Vpp (見積り) |
 | L1 を 2 回ほどいたとき (27 回、約 40 µH) | 下の端が約 2 kHz 上がり (7.0219 MHz)、幅は約 4.6 kHz に縮む |
 | 手をコイルに近づける | 音の高さが変わる。数十 Hz なら正常、数百 Hz 動くなら L1 が大きすぎる |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/graph/06-vxo.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -478,7 +498,7 @@ notes:
   - level -2.811kHz
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/graph/06-vxo.svg)
+</details>
 
 - 3 本とも右へ行くほど寝る。VC1 の大きい側は、直列の 50 pF (C<sub>A</sub>・C<sub>B</sub>) が効いて容量がほとんど変わらないため
 - 縦軸は刻印の 7.030 MHz からのずれ。赤い横の破線は水晶の直列共振 f<sub>s</sub> (−2.81 kHz)。47 µH の線は −4.5 kHz (7.0255 MHz) から −10.0 kHz (7.0200 MHz) まで
@@ -511,6 +531,8 @@ notes:
 
 デッキは `sim/06-vxo-ac.cir` (発振周波数)・`sim/06-vxo-tran.cir` (発振の立ち上がり)、算術は `sim/06-vxo.py`。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice / 算術の値 | 判定 |
 | --- | --- | --- | --- |
 | f<sub>s</sub>・L<sub>m</sub>・Q | 7,027,189 Hz・25.65 mH・5.7 万 | 7,027,189.1 Hz・25.6476 mH・56,621 (算術) | 合う |
@@ -520,6 +542,8 @@ notes:
 | L1 を 27 回 (40.1 µH) にしたとき | 下の端 7.0219 MHz、幅 4.6 kHz | 7,021,942 Hz、4,649 Hz (算術) | 合う (算術だけ) |
 | C<sub>m</sub> 10 fF・25 fF のときの幅 | 2.8 kHz・6.9 kHz | 2,758 Hz・6,867 Hz (算術) | 合う (算術だけ) |
 | 発振が始まるか (L1 の Q を 80、直列 26 Ω と見積り) | 始まる | 損失は 35〜42 Ω (AC 解析の電流の山から)、負性抵抗は −238 Ω (エミッタ電流 0.12 mA の見積り)。過渡解析は VC1 = 10・100・260 pF とも 2 ms で立ち上がる | 合う (モデル) |
+
+</details>
 
 - AC 解析は、水晶・L1・VC1・C<sub>A</sub>・C<sub>B</sub> を 1 周の直列回路にして、電流が最大になる周波数を読んだ (発振周波数は、この周のリアクタンスの和が 0 になる所)
 - 過渡解析の SA612 は**一般的な小信号 NPN で代用**した。内部の定数は公開のモデルが無く、バイアス (ベース約 3.7 V、エミッタに 25 kΩ) も見積り。

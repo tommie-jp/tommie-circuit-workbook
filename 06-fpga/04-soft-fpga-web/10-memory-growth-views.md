@@ -19,6 +19,10 @@ soft-fpga のビルドは、どの例も `-s ALLOW_MEMORY_GROWTH=1` を付けて
 
 ## 何が起きるか
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/10-memory-growth-views.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -38,7 +42,7 @@ JS -> JS : ringNew = new Uint32Array(\n  Module.HEAPU32.buffer, ptr, 1024)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/10-memory-growth-views.svg)
+</details>
 
 - Wasm のメモリは 1 つの `ArrayBuffer` として JS に見える。`memory.grow()` で伸ばすと、`ArrayBuffer` が新しいものに替わり、古いものは**切り離される** (detach)。切り離された `ArrayBuffer` の長さは 0 になる
 - 古い `ArrayBuffer` の上に作った TypedArray のビューも、長さ 0 になる。添字で読むと `undefined` が返る。例外は投げない

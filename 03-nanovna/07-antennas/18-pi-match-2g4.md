@@ -47,6 +47,10 @@ device: V2
 アンテナは、基準面 (C1 の位置) から 2 mm 先の L2 の右で見た Z を、直列 RLC の**等価回路**で表す
 (アンテナまでの 17.5 mm の線路も含めた値)。C1 と L2 の間の 2 mm を線路 T1 で描いた。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/18-pi-match-2g4.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 パイ形の足場 (C1・L2・C3) とチップアンテナ (等価回路)
@@ -73,7 +77,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/18-pi-match-2g4.svg)
+</details>
 
 | 状態 | C1 | L2 | C3 |
 | --- | --- | --- | --- |
@@ -89,6 +93,10 @@ R1・L3・C4 は**等価回路**の値 (目安): 2440 MHz で 15 − j10.0 Ω (�
 
 5×7 cm の両面の FR4 (厚さ 1.6 mm) から 50 mm × 30 mm を切り出し、表を剥がして線と島を残す。
 右の 12 mm (チップアンテナの下と先) は**裏の地も剥がす** (破線の枠)。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/copper/18-pi-match-2g4.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -117,7 +125,7 @@ notes:
   - text 39,4: 裏の地を剥がす
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/copper/18-pi-match-2g4.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -148,6 +156,10 @@ notes:
 
 **整合なし** (L2 = 0 Ω) の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/18-pi-match-2g4-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -170,9 +182,13 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/18-pi-match-2g4-1.svg)
+</details>
 
 **式どおりの値** (C1 = 2.0 pF、L2 = 2.2 nH) を載せたときの**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/18-pi-match-2g4-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -198,9 +214,13 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/18-pi-match-2g4-2.svg)
+</details>
 
 **測って詰めた値** (C1 = 1.8 pF、L2 = 1.5 nH) の**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/18-pi-match-2g4-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -226,7 +246,7 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/18-pi-match-2g4-3.svg)
+</details>
 
 - 図3 は帯域の中で SWR 3.4〜3.5 とほぼ平ら。Smith チャートの点は左寄り (R が低い) で、実軸の近く
 - 図4 は谷が帯域の左の外 (2275 MHz) に出て、2.44 GHz で SWR 2.13。2 mm の線路と L2 が同じ向き (誘導性) に回すので、
@@ -255,6 +275,8 @@ notes:
 Td = 0.002 / (0.55 × 299792458) = 12.13 ps。コイルの直列抵抗は 1 µΩ (マイクロオーム) に固定)。CH0 の電圧から |Γ (ガンマ)| = |2·V − 1| と
 R = Re(50·V / (1 − V)) を `.meas` で読んだ。理想のモデルどうしの比べで、実測ではない。式の値 (2.15 nH・1.99 pF・10.7°) は算術による。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 2402 MHz | SWR | 3.53 | 3.529 | 合う |
@@ -266,6 +288,8 @@ R = Re(50·V / (1 − V)) を `.meas` で読んだ。理想のモデルどうし
 | 図5 | 2402 MHz | SWR | 1.24 | 1.244 | 合う |
 | 図5 | 2440 MHz | SWR / R | 1.07 / 46.8 Ω | 1.074 / 46.78 Ω | 合う |
 | 図5 | 2480 MHz | SWR | 1.09 | 1.093 | 合う |
+
+</details>
 
 ## 出典
 

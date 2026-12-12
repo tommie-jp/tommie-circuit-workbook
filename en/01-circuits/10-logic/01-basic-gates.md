@@ -6,7 +6,7 @@ title: Basic Gates — AND / OR / NOT with Switches and LEDs
 tier: 50
 source: 自作
 board: BB
-ja: d279d500ea4fece141bfc42406e236cc5bfba222
+ja: eb2cbb1c79b4edf16415cbe31573a1f22b7c20af
 ---
 
 # 10-1 Basic Gates — AND / OR / NOT with Switches and LEDs
@@ -26,6 +26,10 @@ and compare the outputs. The other switch, C, goes into the NOT.
 If the LED is lit the output is 1, and if it is dark the output is 0.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/circuit/01-basic-gates.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -84,7 +88,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/circuit/01-basic-gates.svg)
+</details>
 
 - U1 (CD4081, AND) and U2 (CD4071, OR) take the same A and B as inputs. Each contains four gates, and
   only gate 1 (PIN 1 and 2 → 3) is used.
@@ -123,6 +127,10 @@ Even around 2 mA the LED visibly lights. If it is dim, use a high-brightness LED
 the 74HC series, which has stronger outputs (74HC08 for AND, 74HC32 for OR, 74HC04 for NOT).
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/breadboard/01-basic-gates.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -198,7 +206,7 @@ wires:
   - j56 -- -b56 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/breadboard/01-basic-gates.svg)
+</details>
 
 - The power comes from Supplies of the Analog Discovery 3 (AD3, the USB instrument used in 0-3). In Supplies of WaveForms, set
   V+ to 5 V (three AA batteries or the 5 V of USB also work). Top red rail = +5 V, blue rail = GND.
@@ -256,12 +264,16 @@ GND on the DC voltage range. It is about 3.3–4 V (1) when the LED is lit, and 
 
 In `sim/01-basic-gates.cir`, the gates are ideal logic of B sources (threshold 2.5 V), and the output stage is a 5 V source with R<sub>on</sub> = 400 Ω / 800 Ω (an estimate from the output-current data of the CD4000 series datasheet; not measured), driving 1 kΩ + LED.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | AND (A, B = 00 / 01 / 10 / 11) | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 5 V | Agrees |
 | OR (A, B = 00 / 01 / 10 / 11) | 0 / 1 / 1 / 1 | 0 / 5 / 5 / 5 V | Agrees |
 | Output voltage while the LED is lit (1) | About 3.3–4 V | 3.6 V (R<sub>on</sub> 800 Ω) to 4.1 V (400 Ω), current 1.7–2.2 mA | Agrees |
 | Output while dark (0) | Almost 0 V | 0 V | Agrees |
+
+</details>
 
 ## Sources
 

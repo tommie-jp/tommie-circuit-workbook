@@ -29,6 +29,10 @@ RTL のシミュレーションでは、クロックごとにアドレスバス�
 
 この題で走らせる 4 命令がたどる道を描く。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/11-6502-microsequencer-bus.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -51,7 +55,7 @@ JMP1 --> DECODE
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/11-6502-microsequencer-bus.svg)
+</details>
 
 - 1 本の矢印が 1 クロック。DECODE から DECODE に戻るまでの矢印の数が、その命令のクロック数
 - `LDA #nn` は DECODE → FETCH → DECODE で 2 クロック。`STA zp` と `LDA zp` は ZP0 を挟んで 3 クロック。`JMP abs` も 3 クロック
@@ -163,6 +167,10 @@ PC で取った 13 クロックを `logic` のフェンスで描く。
 ブラウザの画面には時間の単位が無いので、1 クロックを 1 ms と置いた仮の目盛。
 アドレスは下位 8 ビットだけをバスにまとめた (上位は、$0010 を出すクロックだけ 00、ほかは 03)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/11-6502-microsequencer-bus.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 11 クロックで 4 命令が 1 周し、sync は opcode が届くクロックで立つ
@@ -181,7 +189,7 @@ cursors: [4.5ms, 8.5ms]
 trigger: SYNC rising at 1ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/11-6502-microsequencer-bus.svg)
+</details>
 
 各クロックの状態は、図の外に表で添える。
 

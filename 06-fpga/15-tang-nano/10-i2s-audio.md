@@ -238,6 +238,10 @@ Sipeed のピンの図では、基板の表の「SPEAKER CONNECTOR」の所、�
 
 図1 は、ボードをブレッドボードに挿してスピーカーを鳴らし、出力を Analog Discovery 3 で差で見る配線。P と N の線は、どちらも GND ではないので赤と黒を使わない。書き込みは USB-C のケーブルで行い、書き込んだあとは単 3 電池 3 本 (4.5 V) でも動かせる (左上)。
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/10-i2s-audio.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図1 Tang Nano 20K にスピーカーをつなぐ
@@ -271,7 +275,7 @@ wires:
   - AD.1- -- e32 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/10-i2s-audio.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` (40 番ピン、10 列) へ赤の線を下ろす。
@@ -346,6 +350,10 @@ openFPGALoader -b tangnano20k top.fs
 シミュレーションの 1 フレーム (値 1582 = 0x062E を左右に送るフレーム) の変わり目を写した。LRCLK の立ち下がりを 0 s とした。
 **これは測る画面ではない。** 54〜56 番ピンはヘッダにも出ている (順に 33・30・34 番。Sipeed のピンの図) が、実機で測っていないので、AD3 をつなぐ図にしていない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/10-i2s-audio.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 I2S の 1 フレーム。0x062E の最上位ビットは LRCLK が変わった 1 BCLK 後から
@@ -361,7 +369,7 @@ cursors: [0us, 21333.3ns]
 trigger: LRCLK falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/10-i2s-audio.svg)
+</details>
 
 - 0x062E = 0000 0110 0010 1110。左は 0.667 µs (マイクロ秒) (スロット 1) から、右は 11.333 µs (スロット 17) から、同じ 16 ビットが並ぶ
 - 0〜0.667 µs (スロット 0) の 1 は、前のフレームの右の最下位ビット (前の値 1447 = 0x05A7 の末尾の 1)。これが「1 ビット遅れ」

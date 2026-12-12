@@ -48,6 +48,10 @@ device: SIM
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/06-divider.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -75,7 +79,7 @@ R --> SUB
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/06-divider.svg)
+</details>
 
 ## Verilog
 
@@ -189,6 +193,10 @@ PASS: 200 / 7 と 200 / 0
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 A = 200 (C8)・B = 7 は 16 µs (マイクロ秒) から置いたまま変えないので、レーンを省いた。R は上の 5 ビット (7〜3) が常に 0 なので下の 3 ビットだけを出した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/06-divider.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 8 回で Q は C8 (200) から 1C (28) に入れ替わり R = 4 が残る
@@ -216,7 +224,7 @@ buses:
 cursors: [70us, 110us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/06-divider.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

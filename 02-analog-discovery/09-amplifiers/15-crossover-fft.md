@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/15-crossover-fft.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 B 級プッシュプル (回路の教科書の 2-10 と同じ。CH2 が入力、CH1 が出力)
@@ -54,13 +58,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/15-crossover-fft.svg)
+</details>
 
 - V+ (+5 V) と V− (−5 V) は AD3 の Supplies。Q1 (NPN) が正の半周期、Q2 (PNP) が負の半周期を受け持つ
 - W1 は両方のベースに直に入る。CH2 (2+) が入力、CH1 (1+) が出力 (RL 100 Ω (オーム) の上端)。1−・2− は GND
 - 図の向き (CH2 が入力) は 2-10 の配線に合わせた
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/15-crossover-fft.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -93,7 +101,7 @@ wires:
   - j11 -- -b11 purple
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/15-crossover-fft.svg)
+</details>
 
 2-10 と同じ配置で、組み直しは要らない。Q1・Q2 の向きと線の色は 2-10 の説明のとおり。
 
@@ -109,6 +117,10 @@ wires:
 2-10 の 100 Hz を 1 kHz に上げたのは、Spectrum の 0〜10 kHz の画面に 9 次まで並べるため。
 出力は最大 2.25 V<sub>p</sub> で RL に 23 mA、Supplies の各レールの平均は 7 mA (35 mW) と小さい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/15-crossover-fft.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH2) が ±0.75 V の内にある間、出力 (CH1) は 0 V に張り付く (計算)
@@ -119,10 +131,14 @@ ch2: {wave: sine 1kHz 3V, range: 1V/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/15-crossover-fft.svg)
+</details>
 
 図3 は 0.75 V の不感帯 (V<sub>BE</sub> の分) を角で切った計算値。実物と LTspice では V<sub>BE</sub> がなだらかに立ち上がるので、
 平らな所の端は少し丸い。出力の山は 3 V − 0.75 V = 2.25 V。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/spectrum/15-crossover-fft.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -143,7 +159,7 @@ signal:
 markers: [1kHz, 3kHz, 5kHz, 7kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/spectrum/15-crossover-fft.svg)
+</details>
 
 ## 部品
 
@@ -179,6 +195,8 @@ LTspice の出力の波 (入力 3 V、1 kHz、10 周期) を FFT にした値と
 `sim/15-crossover-fft.cir` で図1 を過渡解析で解き、入力 3 V と 1 V で出力を FFT にした (9 次まで)。Q1・Q2 は 2-10 と同じ代用のモデル
 (BF 250)。**仮定で、実測の値ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の Vpp (入力 3 V) | 4.50 V (角のモデル) | 4.51 V | 合う |
@@ -186,6 +204,8 @@ LTspice の出力の波 (入力 3 V、1 kHz、10 周期) を FFT にした値と
 | THD (入力 3 V) | 16.2 % (角のモデル) | 13.7 % | 同じ理由で LTspice が低い |
 | THD (入力 1 V) | 55 % (角のモデル) | 47 % | 小さい入力ほど大きいのは同じ |
 | 偶数次 | 0 | −60 dB 以下 | 合う |
+
+</details>
 
 ## 出典
 

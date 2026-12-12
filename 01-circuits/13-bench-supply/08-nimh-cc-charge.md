@@ -25,6 +25,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/08-nimh-cc-charge.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 NiMH 電池 1 本を電源装置の定電流 80 mA で充電する
@@ -51,13 +55,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/08-nimh-cc-charge.svg)
+</details>
 
 - PSU は電源装置 (電圧の上限 1.65 V、電流制限 80 mA)。B1 は単 4 の NiMH 電池 (公称 1.2 V、800 mAh の例) を電池ホルダーに入れたもの
 - RS (1 Ω (オーム)) は電流を見るシャント。CH2 が RS の両端 (80 mA で 80 mV)、CH1 が電池の両端
 - 電池の + を電源装置の + に、− を − (RS を通して) に。逆につなぐと電池を放電させる向きに電流が流れるので、つなぐ前にテスターで向きを確かめる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/08-nimh-cc-charge.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - AD.GND -- -b20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/08-nimh-cc-charge.svg)
+</details>
 
 - 電源装置の + (赤) と電池ホルダーの + (赤) を 5 列に挿す。電池ホルダーの − (青) は 10 列、そこから下のブロックへ渡して RS (`g10`–`g15`)、15 列から下の青いレールへ
 - 電源装置の − (黒) は下の青いレールへ。RS が電源装置の − と電池の − の間に入る
@@ -115,6 +123,10 @@ wires:
 3. 出力を入れる (t = 0)。電源装置の表示が CC・80 mA であることを確かめる
 4. タイマーを 16 時間に合わせ、時間が来たら出力を切る (電源装置は自分では止まらない)。1 時間おきに電池の電圧と温度 (手で触って温かくない) を見る
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/08-nimh-cc-charge.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力を入れると電流 80 mA (CH2)、電池の電圧 (CH1) は 1.25 V から 1.26 V へ
@@ -126,7 +138,7 @@ cursors: [5s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/08-nimh-cc-charge.svg)
+</details>
 
 図3 は理想 (計算) の画面で、電池を 1.25 V の起電力 + 内部抵抗 0.1 Ω のモデル (仮定) で描いた。CH2 は 80 mV (= 80 mA) で平ら。
 CH1 は 1.25 V から内部抵抗の分 (80 mA × 0.1 Ω = 8 mV) だけ上がって 1.26 V。電源装置の出力は、これに RS の 80 mV を足した 1.34 V で、1.65 V の上限より低いので CC のまま。
@@ -161,12 +173,16 @@ CH1 は 1.25 V から内部抵抗の分 (80 mA × 0.1 Ω = 8 mV) だけ上がっ
 `sim/08-nimh-cc-charge.cir` で、図1 の電源装置を t = 1 s で入れたときの電流と電圧を、電池の起電力 1.25 V・1.45 V・1.60 V の 3 通りで解いた。
 電池は起電力 + 内部抵抗 0.1 Ω の仮定のモデル (充電の化学は入れていない)、電源装置は CV/CC のモデル (5-15 と同じ)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流 (起電力 1.25 V・1.45 V) | 80 mA | 80.0 mA・80.0 mA | 合う (どちらも CC) |
 | 電池の端子の電圧 (起電力 1.25 V) | 約 1.26 V | 1.258 V | 合う |
 | 電源装置の出力 (起電力 1.25 V・1.45 V) | 約 1.34 V・1.54 V | 1.338 V・1.538 V | 合う |
 | 起電力 1.60 V のときの電流 | 45 mA (CV に入る) | 45.5 mA、出力 1.650 V | 合う |
+
+</details>
 
 16 時間の充電の電圧の変わり方は、電池のモデルに化学が入っていないので確かめていない。表の「1.4 V 台」は目安で、実測で書き換える。
 

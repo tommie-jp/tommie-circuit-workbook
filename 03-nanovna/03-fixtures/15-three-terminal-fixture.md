@@ -24,6 +24,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/15-three-terminal-fixture.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 端子部品の治具 (共通のピンの線 Lg)
@@ -48,7 +52,7 @@ notes:
   - text 5.2,3.4 blue left: Lg
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/15-three-terminal-fixture.svg)
+</details>
 
 - U1 が測る 3 端子の部品。SAW なら IN・GND・OUT、トランジスタ (エミッタ接地) なら B・E・C
 - 青い字の Lg は、共通のピンから GND の線までの線のインダクタンス (図には線だけを描いた)。図2 の作りで 2 nH、
@@ -67,6 +71,10 @@ notes:
 | GND の線 | すずめっき線 0.6 mm | 11 行を 0 列から Y 列まで通し、両方の SMA の外皮をつなぐ |
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/15-three-terminal-fixture.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - l11 -- y11 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/15-three-terminal-fixture.svg)
+</details>
 
 - **共通のピン (l10) は真上の l11 で GND の線に落とす**。ピンは基板から 3 mm で切る。
   ここが Lg のほとんどで、2.54 mm の線とピン 3 mm で約 1.6 nH (8-3 の経験式、目安)
@@ -116,6 +124,10 @@ wires:
 
 **共通のピンの線が長い (Lg 10 nH)** ときの見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/15-three-terminal-fixture-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -132,9 +144,13 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/15-three-terminal-fixture-1.svg)
+</details>
 
 **図2 の作り (Lg 2 nH)** の見えるはずの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/15-three-terminal-fixture-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -152,7 +168,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/15-three-terminal-fixture-2.svg)
+</details>
 
 - 漏れは**周波数の 3 乗**で増える (1 けたで 60 dB)。2 つの 2 pF のリアクタンスが周波数に反比例し、
   Lg のリアクタンスが比例するため
@@ -183,10 +199,14 @@ markers:
 
 `sim/15-three-terminal-fixture.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (Lg 10 nH) | 30 MHz / 100 MHz / 300 MHz | S21 | −91.4 / −60.0 / −30.5 dB | −91.43 / −59.97 / −30.47 dB | 合う |
 | 図4 (Lg 2 nH) | 30 MHz / 100 MHz / 300 MHz | S21 | −105.4 / −74.1 / −45.5 dB | −105.42 / −74.05 / −45.48 dB | 合う |
+
+</details>
 
 近似式は算術で確かめた: (2π × 100 MHz)³ × 10 nH × (2 pF)² × 100 Ω = 0.00099 (−60.1 dB)。
 Lg の見積り: 0.2 × 2.54 × {ln(2 × 2.54 / 0.64) − 0.75} = 0.67 nH と 0.2 × 3 × {ln(6 / 0.64) − 0.75} = 0.89 nH の和で 1.6 nH。

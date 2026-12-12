@@ -21,6 +21,10 @@ reviewed: 2026-12-06
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/02-emitter-follower.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 エミッタフォロア (W1 で入れ、CH2 と CH1 で比べる)
@@ -56,7 +60,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/02-emitter-follower.svg)
+</details>
 
 図1 の `+5V` は Analog Discovery の電源出力 V+。`R1` (22 kΩ) と `R2` (10 kΩ) でベースを分圧し、`RE` (1 kΩ) がエミッタの電位を決める。
 `CIN` / `COUT` は直流を切って信号だけ通す結合コンデンサ。
@@ -73,6 +77,10 @@ style:
   Av ≈ 500 / 531.3 ≈ **0.94 倍** (反転しない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - +t12 -- a12 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/02-emitter-follower-1.svg)
+</details>
 
 部品はすべて上半分に挿す。`Q1` は 2-1 と同じ向き (平らな面を奥) で、ピンを 1 列おきに広げて挿す。5 V は WaveForms の Supplies で V+ を 5 V にし、
 上の + レールの左端 (`+t1`) へ赤線で入れる。この回路が流すのは 1 mA ほどなので V+ で足りる。
@@ -123,6 +131,10 @@ wires:
 
 W1 を 1 kHz・0.5 Vpp (WaveForms の Amplitude は 250 mV) の正弦波にし、CH2 (入力) と CH1 (出力) を同じ 100 mV/div で重ねる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/02-emitter-follower.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH2) と出力 (CH1) — 振幅はほぼ同じ、位相も揃う
@@ -133,7 +145,7 @@ ch2: {wave: sine 1kHz 0.5Vpp, range: 100mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/02-emitter-follower.svg)
+</details>
 
 図3 の CH1 は CH2 の約 0.94 倍 (0.47 Vpp) で、2 本の山と谷がほぼ重なる。結合コンデンサ (10 µF) と 1 kΩ の
 遮断周波数は約 16 Hz なので、1 kHz では位相のずれは 1° ほどで画面では見えない。入力を 1 Vpp まで上げると、出力の下側だけがつぶれる。出力が下がる向きでは Q1 の電流が減り、0 になると `RE` と `RL` だけが残って、出力は −Ie × (RE ∥ RL) ≈ −0.83 mA × 500 Ω ≈ −0.42 V より下がれない (計算値)。
@@ -152,6 +164,10 @@ dB (1-5 で見た) で表す (0 dB が 1 倍)。S11 は入力で跳ね返って�
   0.83 mA では下の半分が切れる)。**CH0 に 20 dB の SMA アッテネータを付け、
   付けたまま THRU で校正する** (アッテネータの分は校正で消える)
 - 電源は今までどおり AD の V+ (5 V) を左端の列 1・2 へ
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/02-emitter-follower-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -190,10 +206,14 @@ wires:
   - +t12 -- a12 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/02-emitter-follower-2.svg)
+</details>
 
 図5 は、トランジスタを小信号のモデル (ハイブリッド π (パイ)) に置き換えて**計算した** S21 のグラフ
 (VNA の画面ではない)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/graph/02-emitter-follower.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -256,7 +276,7 @@ notes:
   - mark 50M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/graph/02-emitter-follower.svg)
+</details>
 
 - 0 dB の破線は CH0 と CH1 を直につないだスルー。S21 はそれより上にいて、
   **低い周波数で約 +1.5 dB (|S21| ≈ 1.19)**。電圧利得は 1 倍未満なのに S21 が 1 を超えるのは、
@@ -279,6 +299,10 @@ VNA の画面 (図6) にそのまま描ける。CH0 から順に、クリップ�
 最後にトランジスタの入力 (rπ ∥ Cπ) を置く。エミッタが信号といっしょに動くので、rπ (4.7 kΩ) は
 1 + gm × 47.6 Ω ≈ 2.5 倍の 11.8 kΩ に大きく、Cπ (127 pF) は 1/2.5 の 50 pF に小さく見える
 (gm = Ie / 26 mV ≈ 31.9 mA/V、Cπ = gm / (2π × fT))。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/vna/02-emitter-follower.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -303,7 +327,7 @@ markers:
   - 50M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/vna/02-emitter-follower.svg)
+</details>
 
 - S11 (図6) は低い周波数で Smith の右端の近く。Smith チャートは S11 をインピーダンスの地図にした図で、
   右端が開放、中心が 50 Ω、左端が短絡。周波数が上がるとトランジスタの容量で
@@ -340,6 +364,8 @@ markers:
 f<sub>T</sub> を 40 MHz 前後 (C<sub>π</sub> ≈ 125 pF) にする容量と TF を足した。目安から作った仮定で、実測ではない)。S21 は信号源と負荷を 50 Ω にして
 R<sub>L</sub> を外した VNA の配置で、クリップのリード線と浮遊容量は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ベース電圧 | 約 1.52 V | 1.54 V | 合う |
@@ -351,6 +377,8 @@ R<sub>L</sub> を外した VNA の配置で、クリップのリード線と浮�
 | S21 (20 MHz) | 約 −0.2 dB | +0.1 dB | 合う |
 | S21 (50 MHz) | 約 −2.3 dB | −2.3 dB | 合う |
 | S21 (100 MHz) | 約 −2.6 dB | −3.5 dB | 傾向は合う (図5 はリード線 80 nH と浮遊容量 5 pF を含む計算で、1 dB 違う) |
+
+</details>
 
 エミッタ電圧が 0.07 V 高いのはモデルの V<sub>BE</sub> の差で、1 割以内。実物の 2SC1815 でも V<sub>BE</sub> は 0.6〜0.7 V の間で個体と温度によって動くので、
 「約 0.8〜0.9 V」と読めばよい。

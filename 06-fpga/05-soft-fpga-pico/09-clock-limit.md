@@ -66,6 +66,10 @@ SW1〜SW4 の値と半周期、クロックの周波数 (1 ÷ 周期 = 1 ÷ (2 �
 
 図1・図2 は 5-5 と同じ。DIP スイッチは、この題では半周期の選択に使う。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/09-clock-limit.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -129,12 +133,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/09-clock-limit.svg)
+</details>
 
 - LED は GP2〜GP5 (`many` の出力の上位 4 ビット)、DIP スイッチは GP10〜GP13、AD3 は GP16 (CLK)・GP17 (BUSY)・GP18〜GP21 (LED と同じ値)
 - 間に合わない合図 (LED の全点灯) は、AD3 の DIO2〜DIO5 でも H に出る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/09-clock-limit.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -184,7 +192,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/09-clock-limit.svg)
+</details>
 
 - AD3 は DIO0 (CLK)・DIO1 (BUSY) を主に読む
 - DIP スイッチは下の列の左から 4・3・2・1。**右端が SW1** (上の桁)
@@ -302,6 +310,10 @@ add_soft_fpga(clock59 clock59.cpp many)
 
 図3 は半周期 100 µs で動く CLK (設計値)。**BUSY の幅は測っていないので描いていない。**
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/09-clock-limit-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 半周期 100 µs (SW1 だけ ON) の CLK は 5 kHz (周期 200 µs)
@@ -315,9 +327,13 @@ cursors: [50us, 250us]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/09-clock-limit-1.svg)
+</details>
 
 図4 は、上限を越えたときに見えるはずの形。止まる時刻は仮 (遅れがたまる回数で決まる)。CLK は止まった値のままで、図では L で止めた。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/09-clock-limit-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -335,7 +351,7 @@ signals:
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/09-clock-limit-2.svg)
+</details>
 
 図3 のカーソルは H の真ん中で、間隔 200 µs が CLK の 1 周期。
 

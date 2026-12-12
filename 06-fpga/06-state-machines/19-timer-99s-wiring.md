@@ -24,6 +24,10 @@ Pico 2 のプログラムと AD3 の Logic での測り方は [6-17](17-timer-99
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/19-timer-99s-wiring.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 14 本の GPIO から 680 Ω を通して 2 個の 7 セグを直結し、GP15 でブザーを鳴らす
@@ -145,7 +149,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/19-timer-99s-wiring.svg)
+</details>
 
 - 線で結ぶ代わりに、**同じ名前の端子 (白丸と名前) どうしがつながっている**。U1 の GP4 から出た `TA` は、R1 の左の `TA` とつながる
 - `T` で始まる 7 本は 10 の位 (DS1) の a〜g、`O` で始まる 7 本は 1 の位 (DS2) の a〜g。どちらも a〜g の順に上から並べた
@@ -204,6 +208,10 @@ GPIO の電流の合計がそのまま効く。RP2040 のデータシートは�
 暗ければ 470 Ω に下げられるが、合計は目安の 50 mA に近づく。1 本の電流は、GPIO の既定の駆動の強さ (4 mA) の内側。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/19-timer-99s-wiring.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -283,7 +291,7 @@ wires:
   - AD.GND -- -b40 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/19-timer-99s-wiring.svg)
+</details>
 
 - 並びは左から DS1 (10 の位)・SW2・SW1・抵抗 7 本 (DS1 用)・Pico 2・抵抗 7 本 (DS2 用)・BZ1・DS2 (1 の位)。Pico 2 を真ん中に置き、10 の位を左、1 の位を右に分けた
 - Pico 2 は USB を左に向けて `@ h26` に挿す。下の列 (h 行) の 1 番 GP0 が 26 列、20 番 GP15 が 45 列。上の列 (c 行) の 21 番 GP16 が 45 列、38 番 GND が 28 列。ボードの外側の a・b 行と i・j 行から線を取る

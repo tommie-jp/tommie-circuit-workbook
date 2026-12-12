@@ -37,6 +37,10 @@ IC は 2 個、同調の調整は 1 か所で、この章の最初の 1 台に�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/05-direct-conversion-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 受信部 (同調回路・SA612・LM386)
@@ -143,7 +147,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/05-direct-conversion-1.svg)
+</details>
 
 - **入力**: アンテナは J1 から。VR1 (1 kΩ、Ω はオーム) は高周波の音量調整で、摺動子から T1 のリンク (4 回) へ入れる。
   音声段の利得は固定なので、強い局で音が割れるときはここで絞る。T1・C1・TC1 は 6-3 の同調回路そのもの
@@ -155,6 +159,10 @@ style:
 - **電源**: 5 V。SA612 へは R1 (100 Ω) と C5 (10 µF、µ はマイクロ)・C4 で分けて入れる。
   LM386 の出力電流で電源が揺れ、それが SA612 に戻ると「ポコポコ」と低い音で発振する (モーターボーティング)。R1 と C5 で 160 Hz より上の揺れを止める
 - **R4 (5.1 kΩ) と TEST** は試験の入口。「計器の設定」で使う。聞くときは何もつながない
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/05-direct-conversion-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -200,7 +208,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/05-direct-conversion-2.svg)
+</details>
 
 - Si5351A モジュールは 3 本の出力を持つクロック発生器で、Pico 2 から I2C (2 本の線で IC を設定する通信) で周波数を書く。使うのは CLK0 だけ
 - **I2C0** の SDA が GP4 (PIN 6)、SCL が GP5 (PIN 7)。モジュールは 3.3 V で動かす (Pico 2 の 3V3、PIN 36)。プルアップ抵抗はモジュールに載っている
@@ -225,6 +233,10 @@ f<sub>VCO</sub> = 25 MHz × (a + b ÷ c)　　f<sub>out</sub> = f<sub>VCO</sub> 
 
 受信部は 7 MHz を扱うので、ユニバーサル基板に短い配線で組む (ユニバーサル基板の範囲は 10 MHz 以下。ブレッドボードは 3 MHz 以下)。
 基板は **5×7 cm を横置き** (24 列 × 18 行、1.6 mm の FR-4、左右の縁に銅箔)。番地は基板の刷りどおりで、英字が列 (左から A〜X)、数字が行 (下から 1〜18)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/05-direct-conversion.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -357,7 +369,7 @@ notes:
   - text r5 red large bold center: 1+
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/05-direct-conversion.svg)
+</details>
 
 - **左の縁に入口が 2 つ**: 上の J2 が局発、下の J1 がアンテナ (どちらも端面実装の SMA)。信号は左から右へ流れ、右下の J3 (3.5 mm ジャック) から音が出る
 - **電源は左下の USB-C (J4)**。赤い線が 5 V で、7 行を右へ走って LM386 (U2) の 6 番へ、E 列を上って R1 から SA612 (U1) の 8 番へ行く。
@@ -371,6 +383,10 @@ notes:
 - U1 の上 (L〜P 列の 14〜16 行) は空けてある。[6-6](06-vxo.md) で水晶の VXO の部品を足す場所
 
 局発の側は、ブレッドボードを通るのが I2C (100 kHz) と 3.3 V とボタンだけなので、half のブレッドボードでよい。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/breadboard/05-direct-conversion.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -415,7 +431,7 @@ notes:
   - text c27 small: DOWN
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/breadboard/05-direct-conversion.svg)
+</details>
 
 - U3 (Pico 2) は h2 に挿す。3V3 (PIN 36、6 列) を上の + レールへ、GND (4 列・9 列) を − レールへ。右端で上下のレールを渡す
 - M1 (Si5351A モジュール) はブレッドボードの外に置き、SDA → j7 (GP4)、SCL → j8 (GP5)、VIN → + レール、GND → − レール。
@@ -599,6 +615,10 @@ while True:
 | トリガ | CH1 の立ち上がり、0 V | — |
 | Measurements | Peak-to-Peak、Frequency | 「見るべき値」の量 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/05-direct-conversion.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 W1 が 7.0107 MHz・10 mV のときの音声出力 (CH1)。700 Hz・0.50 Vpp (計算)
@@ -609,7 +629,7 @@ cursors: [0, 1.4286ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/05-direct-conversion.svg)
+</details>
 
 - TC1 を回して振幅が最大になる所に合わせる (6-3 で VNA を使って合わせてあれば、ほぼそのまま)
 - W1 を 7.0093 MHz (局発の 700 Hz 下) にしても同じ 700 Hz が出る。7.0100 MHz に重ねると音が消える (ゼロビート)
@@ -700,6 +720,8 @@ measure: [vpp, freq]
 この題は **SPICE の対象外**: SA612 と Si5351A のモデルが無い。同調回路は 6-3、音声段は 6-4 で LTspice にかけてあるので、
 ここでは残りの数を算術 (Python) と、理想の乗算器 (方形波の局発 × 正弦の信号) で確かめた。`sim/05-direct-conversion.py`。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | 算術の値 | 判定 |
 | --- | --- | --- | --- |
 | 7.0100 MHz の a・b と出る周波数 | a = 33、b = 648,000、7010000.0 Hz | 同じ (P1 = 3794、P2 = 944000) | 合う |
@@ -711,6 +733,8 @@ measure: [vpp, freq]
 | 局発の 700 Hz 上と下 | 同じ 700 Hz、同じ大きさ | 0.6366 と 0.6366 (理想の値 2/π、π はパイ) | 合う |
 | 3 倍の高調波の感度 | −9.5 dB | −9.5 dB | 合う |
 | 局発から 5 kHz 離れた信号 | 700 Hz には出ない | −100 dB 以下 | 合う |
+
+</details>
 
 確かめていない物: SA612 の実際の変換利得と雑音、局発の漏れ、Pico 2 の雑音、強い放送局による直接検波。どれも実物で聞いて決まる。
 

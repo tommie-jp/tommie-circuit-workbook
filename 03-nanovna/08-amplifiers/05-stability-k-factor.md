@@ -42,6 +42,10 @@ K を下げる主な原因は 2 つ。**S22 がほぼ 1** (コレクタの Z が
 8-4 の図1 と同じ治具に、出力の直流カット (C2) の先から GND へ RST (270 Ω) を足す。
 C2 の先には直流が無いので、RST に直流は流れない (動作点は 8-4 と同じ)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/05-stability-k-factor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 8-4 の治具の出力に RST (270 Ω) を足す
@@ -76,12 +80,16 @@ wires:
   - J2.2 -- 15,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/05-stability-k-factor.svg)
+</details>
 
 ## 実体配線図
 
 8-4 の図2 に RST を 1 ピンすだけ。**RST を外せば 8-4 のユニバーサル基板に戻る**ので、
 同じユニバーサル基板で「無し」と「有り」を続けて測れる。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/05-stability-k-factor.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -134,7 +142,7 @@ wires:
   - u9 -- u6 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/05-stability-k-factor.svg)
+</details>
 
 - RST は C2 の出口 (i19) から GND の線 (m 行) へ最短で。長いと高い周波数で
   RST にインダクタンスが直列に付き、効きが落ちる
@@ -169,6 +177,10 @@ def k_factor(s11, s21, s12, s22):
 動くので、ここでは **3 MHz の値に合わせた等価回路** (3.3 kΩ ∥ 25 pF) で描き、
 3 MHz のマーカーだけを読む。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/05-stability-k-factor-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -185,7 +197,11 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/05-stability-k-factor-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/05-stability-k-factor-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -204,7 +220,7 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/05-stability-k-factor-2.svg)
+</details>
 
 - 図3 の点は Smith の**外周のすぐ内側** (|Γ (ガンマ)| ≈ 0.97、SWR 66)。出力に来た波をほとんど
   そのまま返す。**これが K を 1 より下げる**。SWR や Log Mag の枠では上端に
@@ -237,6 +253,8 @@ markers:
 `sim/05-stability-k-factor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 3 MHz | \|Z\| | 1.78 kΩ | 1.78 k Ω | 合う |
@@ -255,6 +273,8 @@ markers:
 | 30 MHz | 6.47 | 6.47 | 29.4 | 29.42 | −0.88 → −4.18 dB | 8.0 → 6.5 dB | 合う |
 
 |Δ| (無し 0.90・0.79・0.68・0.41・0.15、有り 0.62・0.54・0.47・0.28・0.10) も合った。図3・図4 の `dut:` の 3 MHz の読み値 (|Z| 1.8 kΩ・248 Ω) は上の自動の突き合わせ表にある。
+
+</details>
 
 ## 出典
 

@@ -35,6 +35,10 @@ tinySA は**信号発生器にもなる**。`MODE` → `Signal Generator` に切
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/09-generator-accuracy.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 tinySA の出力を 50 Ω で終わらせて AD3 の 1+ で読む
@@ -62,7 +66,7 @@ wires:
   - X2.1- -| 9,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/09-generator-accuracy.svg)
+</details>
 
 - RT は BNC の**貫通型 50 Ω 終端** (市販品)。tinySA の SMA から SMA-BNC 変換と同軸 (BNC) で来て、
   終端を AD3 の BNC アダプタの 1+ に直に挿す。AD3 の入力 (1 MΩ) は 50 Ω に並んでもほとんど効かない
@@ -82,6 +86,10 @@ wires:
 
 −19 dBm を出したとき、50 Ω の終端の両端に**見えるはずの波形**。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/scope/09-generator-accuracy.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 −19 dBm は 50 Ω で 70.96 mVpp (1 MHz)
@@ -91,10 +99,14 @@ ch1: {wave: sine 1MHz -19dBm, range: 20mV/div}
 measure: [vpp, rms, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/scope/09-generator-accuracy.svg)
+</details>
 
 同じ信号を AD3 の Spectrum で見た画面。高調波は仕様の上限 (最大の出力で −35 dBc) の所に描いた
 (**上限の目安**。実物はこれより低ければよい)。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/09-generator-accuracy.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -112,7 +124,7 @@ signal:
 markers: [1M, 2M, 3M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/09-generator-accuracy.svg)
+</details>
 
 ## 見るべき値
 
@@ -153,10 +165,14 @@ FM 放送帯なら `MOD` → `FM` (偏移 75 kHz・1 kHz)。ループからの�
 `sim/09-generator-level.cir` で、出力抵抗 50 Ω の源 (−19 dBm を 50 Ω に出す開放電圧 70.96 mV<sub>p</sub>) を
 50 Ω の終端と AD3 の入力 (1 MΩ・30 pF。容量は仮定) で受け、1 MHz の電圧を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 終端の両端 (−19 dBm) | 35.48 mV<sub>p</sub> | −29.0005 dBV = 35.48 mV<sub>p</sub> | 合う |
 | AD3 の入力の影響 (30 pF の有無) | ほとんど効かない | 差 0.0001 dB | 合う |
+
+</details>
 
 −29・−39 dBm の電圧、±2 dB の範囲、終端を外したときの 2 倍 (+6.02 dB) は算術。
 発生器のレベルの確かさ・高調波は計器の性質 (仕様の値) で、SPICE の対象外。

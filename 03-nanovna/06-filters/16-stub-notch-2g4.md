@@ -37,6 +37,10 @@ Z が小さく、残したい信号まで少し削る。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/16-stub-notch-2g4.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 50 Ω の線の途中に開放スタブ (2.45 GHz で 1/4 波長)
@@ -58,7 +62,7 @@ notes:
   - text 7,5.3 center: 開放
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/16-stub-notch-2g4.svg)
+</details>
 
 - 図1 の T1 は主線を 2 つに分けて描いた (図2 の T1 の左右の半分)。S1 は図2 の S1 (100 Ω の版は S2)
 - S1 の先は意図して開放のままにしてある (check が「どこにもつながっていない」と言うのはこのため)
@@ -68,6 +72,10 @@ notes:
 2.4 GHz は perfboard の目安 (300 MHz) を超え、スタブそのものが Z0 と長さの決まった線路なので、銅張り基板に彫る。
 FR4 は 1 GHz を超えると損失が増えるが、ノッチの周波数は長さで決まり、損失は深さを浅くするだけなので FR4 で作る。
 両面の FR4 (1.6 mm、比誘電率 4.4) で、裏は全面の銅 (GND)。5×7 cm から 40 mm × 30 mm を 2 枚切り出す。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/16-stub-notch-2g4.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -97,7 +105,7 @@ sheets:
       - dim 10,6.89 10,22.47
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/16-stub-notch-2g4.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -125,6 +133,10 @@ sheets:
 モデルは損失の無い線路 (主線の左右 12 mm ずつと、開放スタブ)。スタブの長さは開放端の延びを足した電気的な長さ。
 50 Ω のスタブの**見えるはずの画面**。塗った帯は 2.4 GHz 帯 (2.4〜2.4835 GHz)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/16-stub-notch-2g4-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -145,9 +157,13 @@ notes:
   - band 2.4G 2.4835G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/16-stub-notch-2g4-1.svg)
+</details>
 
 100 Ω のスタブ。掃引もマーカーも図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/16-stub-notch-2g4-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -172,7 +188,7 @@ expect:
     why: 図3 と同じ掃引で幅を比べる図
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/16-stub-notch-2g4-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -202,6 +218,8 @@ expect:
 `sim/16-stub-notch-2g4.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。線路は損失の無い T 素子、スタブの先の開放は 1 TΩ)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1.575 GHz | S21 | −2.13 dB | −2.13 dB | 合う |
@@ -212,6 +230,8 @@ expect:
 | 図4 | 2.400 GHz | S21 | −17.95 dB | −17.95 dB | 合う |
 | 図4 | 2.450 GHz | S21 | −71.72 dB | −71.72 dB | 合う |
 | 図4 | 2.4835 GHz | S21 | −21.35 dB | −21.35 dB | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。スタブの幅と Z0 は図2 のラベル (copper フェンスの計算) と合い、電気長は 87°・88° (図2 のラベル。開放端の延びを足して 90°) と合う。
 

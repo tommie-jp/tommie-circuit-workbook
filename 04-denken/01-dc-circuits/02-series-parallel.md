@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/02-series-parallel-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列つなぎ (分圧)
@@ -48,10 +52,14 @@ wires:
   - 7,1 -- 7,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/02-series-parallel-1.svg)
+</details>
 
 - B1 は 5 V の電源 (USB の 5 V か AD の Supplies。単 3 電池 3 本の 4.5 V でも可)
 - B1 の電流は R1 → R2 と 1 本道を通る。V1 が R1 の両端、V2 が R2 の両端
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/02-series-parallel-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -73,11 +81,15 @@ wires:
   - 5,5 -- 9,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/02-series-parallel-2.svg)
+</details>
 
 - A0 が電源から出る全電流。A1・A2 がそれぞれの抵抗の枝を流れる電流
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/02-series-parallel-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -103,9 +115,13 @@ notes:
   - text: "共通の電流を読むにはここ (10-12 列の橙の線) を外してテスターの電流レンジを挟む"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/02-series-parallel-1.svg)
+</details>
 
 - AD の Scope の 1+ / 1− を R1 の両端 (5 列・10 列) に挿してある。テスターの電圧レンジの代わりに R1 の電圧を読める
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/02-series-parallel-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -148,7 +164,7 @@ wires:
   - a28 -- -t28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/02-series-parallel-2.svg)
+</details>
 
 - AD の Supplies V+ = 5 V を電源に使う。電流は直列で 1.67 mA、並列で 7.5 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる。基板を流れる電流もブレッドボードの範囲 (1 穴 200 mA) に収まる
 - 図4 は 12 列が節点 (電源と AM0 の先。d 行の橙の線で 21 列へ延ばす)。
@@ -193,11 +209,15 @@ wires:
 
 `sim/02-series-parallel.cir` で図1・図2 を直流で走らせた。計器は理想。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 直列 電流 | 1.67 mA | 1.667 mA | 合う |
 | V1 / V2 | 1.67 V / 3.33 V | 1.667 V / 3.333 V | 合う |
 | 並列 A1 / A2 / A0 | 5.0 / 2.5 / 7.5 mA | 5.00 / 2.50 / 7.50 mA | 合う |
+
+</details>
 
 ## 出典
 

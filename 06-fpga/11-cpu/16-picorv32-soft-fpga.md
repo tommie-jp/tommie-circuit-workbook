@@ -174,6 +174,10 @@ int main() {
 
 **どちらの図も時間の目盛は仮** (1 クロックを 14 µs (マイクロ秒) と置いて描いた。実測ではない)。クロックの数は、シミュレーションと picoemu で数えた値である。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/16-picorv32-soft-fpga-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 出力ピンは 30 038 クロックで 1 周期 (1 クロックを仮に 14 µs として描いた。実測ではない)
@@ -187,11 +191,15 @@ cursors: [0ms, 420.532ms]
 trigger: PIN0 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/16-picorv32-soft-fpga-1.svg)
+</details>
 
 - カーソルは続く 2 つの立ち上がりに置く。ΔX が出力ピンの 1 周期で、その間に RISC-V は 3004 × 2 = 6008 命令を実行する
 - **1 秒の命令の数 = 6008 ÷ ΔX (秒)**。図の仮の値なら 6008 ÷ 0.4205 = 約 1.4 万命令/s になる (仮の目盛での計算で、測った値ではない)
 - ΔX ÷ 30 038 が 1 クロックの平均。CLK で読んだ 1 クロックと合うかを見る
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/16-picorv32-soft-fpga-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -208,7 +216,7 @@ cursors: [0us, 2268us]
 trigger: TXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/16-picorv32-soft-fpga-2.svg)
+</details>
 
 - 1 ビットは 16 クロック、1 字は 10 ビット × 16 = 160 クロック。次の字のスタートビットまでは 162 クロック (枠が ready を返して送り始めるまでの 2 クロック。11-13 と同じ)
 - 図の `H` (0x48) と `e` (0x65) の間隔 ΔX = 2.268 ms は 162 × 14 µs。ボーレートの 4464 bps は 1 ÷ (16 × 14 µs)。**どちらも仮の値**で、実機では測った CLK の周波数から決める

@@ -33,6 +33,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/06-dip-switch-memory.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 DIP スイッチのメモリ (アドレス 5 の語だけを書き換えられる)
@@ -115,7 +119,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/06-dip-switch-memory.svg)
+</details>
 
 - 74HC154 の Y5 (PIN 6、アドレス 5 のとき L になる行) から、6 つのスイッチを通して 6 本の列につなぐ。
   列は 1-1 の図2 と同じ 10 kΩ (キロオーム) のプルアップで H に引いてある。**スイッチを ON (閉) にした列だけが、アドレス 5 のとき L (0)** になる。
@@ -141,6 +145,10 @@ style:
 ダイオード版と同じだ。4 連 DIP スイッチ (DIP-8) は、n 番のスイッチが PIN n と PIN 9−n をつなぐ。
 この 2 本のピンは溝をはさんで**同じ列**に来るので、スイッチ 1 個が「溝の上の 5 穴の組」と「溝の下の 5 穴の組」を
 つなぐ。上の組を**列の線** (プルアップと UP からの線)、下の組を **Y5** にした。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/06-dip-switch-memory.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -252,7 +260,7 @@ sheets:
       - j31 -- -b31 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/06-dip-switch-memory.svg)
+</details>
 
 - U2 (74HC154) は 1-1 の図4 の基板 2 と同じ 3〜14 列 (幅 0.3 インチの品)。Y5 は PIN 6 (8 列の下) で、橙の線 (`i8` → `i21`) でスイッチの下の組へ渡す
 - SW1 は 21〜24 列、SW2 は 25〜28 列 (切り欠きが左)。n 番のスイッチが n 番目の列の上下をつなぐ。

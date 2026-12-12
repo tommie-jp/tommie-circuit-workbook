@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/08-emitter-follower.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 エミッタフォロアの入出力インピーダンスを測る
@@ -60,7 +64,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/08-emitter-follower.svg)
+</details>
 
 - R1・R2 (各 47 kΩ (キロオーム)) がベースのバイアス、R_E (1 kΩ) がエミッタの抵抗。V_CC は AD の Supplies (+5 V)
 - **1 回目 (入力インピーダンス)**: S2 を開いて R_S (22 kΩ) を信号の道に入れ、S1 も開く (負荷なし)。
@@ -71,6 +75,10 @@ style:
   Z_in (21.5 kΩ) と R_L (100 Ω) に比べて小さい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/08-emitter-follower.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -110,7 +118,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/08-emitter-follower.svg)
+</details>
 
 - Q1 (2SC1815) は平らな面を奥に向けて、左から B (14 列)・C (15 列)・E (16 列)。
   コレクタは赤い線で + のレールへ。R_E は 17 列から GND のレールへ (16 列と緑の線でつなぐ)
@@ -132,6 +140,10 @@ wires:
 入力を 0.1 V に抑えるのは、2 回目に R_L = 100 Ω をつないだとき、負の半周期でエミッタの電流
 (直流 1.69 mA) が 0 まで減って波形が欠けないようにするため (R_E ∥ R_L = 91 Ω に山で 0.94 mA 流す)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/08-emitter-follower-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 — R_S (22 kΩ) の後ろ (CH2) は W1 (CH1) の 0.494 倍
@@ -142,7 +154,11 @@ ch2: {wave: ch1 | gain 0.494, range: 30mV/div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/08-emitter-follower-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/08-emitter-follower-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -154,7 +170,7 @@ ch2: {wave: ch1 | gain 0.856, range: 30mV/div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/08-emitter-follower-2.svg)
+</details>
 
 図4 は R_L をつないだとき。S1 を開くと CH2 の山は 98.5 mV (0.985 倍) に上がる。
 
@@ -204,12 +220,16 @@ measure: [vmax]
 
 `sim/08-emitter-follower.cir` (直流)・`08b-…-zin.cir`・`08c-…-zout-open.cir`・`08d-…-zout-load.cir` で 2SC1815 の代用モデル (BF = 250。実測ではない) を 1 kHz で走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V_B / V_E | 2.34 V / 1.69 V | 2.344 V / 1.692 V | 合う |
 | 1 回目 CH1 / CH2 | 100 / 49.4 mV | 100 / 49.4 mV (Z_in = 21.5 kΩ) | 合う |
 | 出力 S1 開 | 98.5 mV | 98.3 mV | 合う |
 | 出力 S1 閉 (100 Ω) | 85.6 mV (Z_out 15.1 Ω) | 84.5 mV (Z_out = 16.3 Ω) | 合う (差 1 mV。Z_out は 16 Ω 前後) |
+
+</details>
 
 ## 出典
 

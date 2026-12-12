@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/19-am-radio-if-455k.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 455 kHz の AM (W1) と隣の局 (W2) をセラミックフィルタに通す
@@ -47,7 +51,7 @@ wires:
   - 10,4 -- 12,4 -- 12,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/19-am-radio-if-455k.svg)
+</details>
 
 - W1・W2 を 3 kΩ ずつで足すと、フィルタから見た信号源の抵抗は 3 kΩ ∥ 3 kΩ = 1.5 kΩ (Ω はオーム) になる。出口の R3 も 1.5 kΩ で、
   455 kHz のセラミックフィルタの規格の終端 (入出力 1.5 kΩ) に合わせた
@@ -55,6 +59,10 @@ wires:
 - AD3 の Wavegen の 455 kHz・464 kHz は 3 MHz 以下で、ブレッドボードの範囲に入る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/19-am-radio-if-455k.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -82,7 +90,7 @@ wires:
   - j18 -- -b18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/19-am-radio-if-455k.svg)
+</details>
 
 - U1 (SFU455B) は 12〜14 列に `IN` `GND` `OUT` の順で挿す。ピンの並びは型番の資料で確かめてから挿す
 - W1 (黄) は 5 列から R1 で 12 列 (IN) へ、W2 (緑) は 20 列から R2 で 12 列へ。CH1 (1+、橙) は 12 列
@@ -99,6 +107,10 @@ wires:
 フィルタの規格は CFULA455KE4A-B0 の値 (中心 455 ± 1.5 kHz、6 dB 幅 ±7.5 kHz 以上、40 dB 幅 ±15 kHz 以下、挿入損失 6.0 dB 以下) で計算した。
 **SFU455B の帯域と入出力のインピーダンスは資料で確かめられなかったので、同じ程度と仮定する** (実機で CH1 と CH2 の比を測って確かめる)。
 464 kHz (中心から 9 kHz) の減衰は、規格の 2 点 (7.5 kHz で 6 dB・15 kHz で 40 dB) の間を dB で直線に結んで **12.8 dB** と見積もった (目安)。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/19-am-radio-if-455k-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -117,7 +129,11 @@ signal:
 markers: [455kHz, 454kHz, 456kHz, 464kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/19-am-radio-if-455k-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/19-am-radio-if-455k-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -136,9 +152,13 @@ signal:
 markers: [455kHz, 454kHz, 456kHz, 464kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/19-am-radio-if-455k-2.svg)
+</details>
 
 図3 の 464 kHz の高さは、通過帯域の外でもフィルタの入力が 1.5 kΩ と仮定した目安 (外れると高さが変わる)。図4 は挿入損失を規格の上限 6 dB とした。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/19-am-radio-if-455k.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -150,7 +170,7 @@ ch2: {wave: "= 0.125V * (1 + 0.5 * cos(2 * pi * 1kHz * t)) * cos(2 * pi * 455kHz
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/19-am-radio-if-455k.svg)
+</details>
 
 CH2 は CH1 の半分の目盛 (100 mV/div) で描いた。CH1 のエンベロープは隣の局とのうなり (9 kHz) で大きく揺れ、AM の 1 kHz が読めない。CH2 では 1 kHz のエンベロープ (3-3 の AM) がほぼそのまま見え、
 9 kHz の小さな揺れが残る。
@@ -189,12 +209,16 @@ CH2 は CH1 の半分の目盛 (100 mV/div) で描いた。CH1 のエンベロ�
 `sim/19-if-455k-terminations.cir` で、W1・W2 を 3 kΩ ずつで足し、フィルタの入力を通過帯域の 1.5 kΩ に置き換えた回路を .ac で解いた。
 セラミックフィルタそのものの SPICE のモデルは無いので、フィルタの減衰は規格の値からの算術 (目安) で、LTspice では確かめていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice・算術 | 判定 |
 | --- | --- | --- | --- |
 | CH1 の搬送波 (W1 1 V) | 0.25 V | 0.2498 V (LTspice、CH1 の 1 MΩ を含む) | 合う |
 | フィルタから見た信号源の抵抗 | 1.5 kΩ | 3 kΩ ∥ 3 kΩ = 1.5 kΩ (算術) | 合う |
 | 側波帯 (深さ 50%) | 搬送波の 1/4 | 0.5 ÷ 2 = 0.25 (算術、4-7) | 合う |
 | 464 kHz の減衰 | 12.8 dB (目安) | 6 + (40 − 6) × (9 − 7.5) ÷ (15 − 7.5) = 12.8 dB (算術) | 合う (規格の間を直線で結んだ見積もり) |
+
+</details>
 
 ## 出典
 

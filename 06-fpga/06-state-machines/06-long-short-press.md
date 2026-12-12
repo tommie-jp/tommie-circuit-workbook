@@ -38,6 +38,10 @@ device: SIM
 
 ## 状態遷移図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/06-long-short-press.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -56,7 +60,7 @@ HOLD --> IDLE : 離した (何も出さない)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/06-long-short-press.svg)
+</details>
 
 | 状態 | 意味 | `timer` | 出口 |
 | --- | --- | --- | --- |

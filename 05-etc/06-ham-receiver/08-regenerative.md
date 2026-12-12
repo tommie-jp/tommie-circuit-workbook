@@ -55,6 +55,10 @@ board: PF
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/08-regenerative-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 再生式受信機 (2SC1815 の再生検波とLM386)
@@ -148,7 +152,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/08-regenerative-1.svg)
+</details>
 
 - **同調回路**: L1 は T37-2 に φ0.3 (φ はファイ) mm の UEW を 32 回 (4.1 µH、6-3 の 2 次側と同じ。リンクは巻かない)。
   C2 (62 pF) と、C3 (22 pF) を直列にしたポリバリコン VC1 (260 pF) が並列に入る。C3 を直列にするのは、VC1 の変化 (約 5〜260 pF) を
@@ -171,6 +175,10 @@ style:
   DIP の 3 ピンが GND の 4 ピンの隣で、基板の上で線を交差させずに済むから (出力の位相は反転するが、耳には同じ)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/08-regenerative.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -300,7 +308,7 @@ notes:
   - text z5 red large bold center: 1-
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/08-regenerative.svg)
+</details>
 
 - 基板は 7×9 cm (31 列 × 26 行、縁のパッド付き)。5×7 cm では、同調回路の周りに余白を取ると LM386 までが 1 枚に載らなかった。
   7 MHz はユニバーサル基板の範囲 (10 MHz 以下・短い配線) の内。ブレッドボードは穴の間の容量 (数 pF) が C1 や C3 と同じ桁なので使わない
@@ -319,6 +327,10 @@ notes:
 - 電源は左上の USB-C から 5 V (変換基板を左の縁に横向きに挿す。A23 が V、A20 が GND。無音のとき 5 mA 前後。LM386 の静止電流が大半)
 
 ## 計器の設定
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/08-regenerative-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -362,7 +374,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/08-regenerative-2.svg)
+</details>
 
 AD3 の W1 は 7 MHz 台の正弦を出せる。そのままでは大きすぎるので、R8 (5.1 kΩ) と R9 (51 Ω) で約 1/100 (−40.1 dB) に落として
 J1 に入れる。減衰器は SMA のプラグに直接半田付けし、J1 のすぐ手前に置く (長い線で引くと、線がアンテナになって減衰が効かない)。
@@ -378,6 +390,10 @@ J1 に入れる。減衰器は SMA のプラグに直接半田付けし、J1 の
 **同調回路に AD3 のプローブを当てない。** 入力容量 (20 pF 前後) が C3 と同じ桁で、同調が大きくずれ、再生も掛からなくなる。
 見るのは音声の出力だけにする。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/08-regenerative-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 AM の検波 (W1 7.15MHz 100mV・1kHz 30%)。ヘッドホン端子は約0.36Vpp (計算)
@@ -388,7 +404,11 @@ cursors: [0, 1ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/08-regenerative-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/08-regenerative-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -400,12 +420,16 @@ cursors: [0, 1.4286ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/scope/08-regenerative-2.svg)
+</details>
 
 図4・図5 はシミュレーションで得た検波出力 (AM で 1.8 mVpp、CW で約 1 mVpp) を LM386 の 200 倍で掛けた値。
 実機は再生の位置で数倍動く (境目に近いほど大きい)。カーソルの間は 1 周期。
 
 **アンテナ端子へ漏れる発振。** J1 に tinySA Ultra をつなぎ (アンテナは外す)、再生を回して発振の線が立つ所を見る。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/spectrum/08-regenerative.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -422,7 +446,7 @@ signal:
 markers: [peak]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/spectrum/08-regenerative.svg)
+</details>
 
 | tinySA の項目 | 設定 | 理由 |
 | --- | --- | --- |
@@ -513,6 +537,8 @@ markers: [peak]
 (h<sub>FE</sub> 250・f<sub>T</sub> 約 80 MHz。実測の値ではない)。L1 は無負荷 Q 150 (直列 1.22 Ω) と置き、アンテナは 50 Ω、
 C3 と VC1 の枝は合計 18 pF (約 7.15 MHz) にした。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice の値 | 判定 |
 | --- | --- | --- | --- |
 | 再生なしの Q・帯域 (`.ac`、摺動子 0.3 V) | 135、53 kHz | 135、52.9 kHz (7.1558 MHz) | 合う |
@@ -524,6 +550,8 @@ C3 と VC1 の枝は合計 18 pF (約 7.15 MHz) にした。
 | AM の検波出力 (1 mV<sub>p</sub>・30 %、1.00 V) | 1.8 mVpp → 0.36 Vpp | LM386 の入力で 1.79 mVpp | 合う |
 | CW のビート (100 µV<sub>p</sub>、1.10 V) | 約 1 mVpp → 約 0.2 Vpp | 700 Hz 付近に 0.7〜1.2 mVpp (4 ms の窓。粗い) | 見積り |
 | J1 への漏れ | −52.7 / −45.4 / −40.3 / −36.0 dBm | 50 Ω の両端で 1.46 / 3.40 / 6.12 / 10.0 mVpp | 合う |
+
+</details>
 
 - 過渡解析は刻み 2 ns で回したので、発振の周波数が `.ac` の値より約 5 kHz 低く出る (数値積分の誤差)。周波数は `.ac` の値を正とした
 - エミッタの R2 を高周波チョークと 1 µF でバイパスした版は、同調回路に 27 Vpp の間欠発振が出たので捨てた (デッキは残していない)

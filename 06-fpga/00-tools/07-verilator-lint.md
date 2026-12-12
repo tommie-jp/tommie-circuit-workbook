@@ -31,6 +31,10 @@ Verilog は、書き間違いがあってもシミュレーションや合成が
   説明の末尾の URL (`verilator.org/warn/名前`) に、その警告の解説がある
 - 警告は直すのが基本だ。意図して残すときだけ、理由をコメントで書いて、その場所だけ黙らせる
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/07-verilator-lint.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -52,7 +56,7 @@ L --> OK : 警告なし
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/07-verilator-lint.svg)
+</details>
 
 ## Verilog
 

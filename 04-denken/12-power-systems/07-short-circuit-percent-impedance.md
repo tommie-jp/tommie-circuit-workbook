@@ -30,6 +30,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/07-short-circuit-percent-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 変圧器 (ZT と Rs) と線路 (Rline) の先の負荷、短絡は F1 と F2
@@ -59,7 +63,7 @@ notes:
   - text 14.5,4.5 blue: 負荷
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/07-short-circuit-percent-impedance.svg)
+</details>
 
 - W1 は AD の波形発生器。1 kHz、振幅 0.5 V (定格電圧 Vn のモデル)
 - 変圧器のインピーダンスは Z_T (68 Ω) と、戻りの線に入れた電流検出用の Rs (10 Ω) を合わせた 78 Ω
@@ -72,6 +76,10 @@ notes:
   (コイルの巻線抵抗の不確かさが入らない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/07-short-circuit-percent-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -102,7 +110,7 @@ wires:
   - e18 -- f18 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/07-short-circuit-percent-impedance.svg)
+</details>
 
 - 3 列が W1 (CH1 の 1+ も)。Z_T (3〜8 列) → Rline (8〜12 列) → Rn (12〜18 列) → Rs (18〜22 列) → 上の青い
   レール (GND) と進む。18 列が負荷の戻り (CH2 の 2+)
@@ -129,6 +137,10 @@ wires:
 | Scope | CH1 = W1 の電圧 (200 mV/div)、CH2 = Rs の電圧 (I × 10 Ω)。CH2 は通常 2 mV/div、短絡で 20 mV/div。Average を 16 回 |
 | Measure | CH1・CH2 の Maximum (振幅) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/07-short-circuit-percent-impedance-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 通常 (負荷だけ) — 電流は 0.495 mA (CH2 4.95 mV、2 mV/div)
@@ -139,7 +151,11 @@ ch2: {wave: sine 1kHz 4.95mV, range: 2mV/div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/07-short-circuit-percent-impedance-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/07-short-circuit-percent-impedance-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -151,7 +167,7 @@ ch2: {wave: sine 1kHz 50mV, range: 20mV/div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/07-short-circuit-percent-impedance-2.svg)
+</details>
 
 2 枚は CH2 の V/div が 10 倍違う。波形の高さがほぼ同じに見えることが、電流がほぼ 10 倍になったことを表す。
 
@@ -200,12 +216,16 @@ W1 は FG の OUT (Sine、1 kHz、High-Z) に読み替える。**FG の出力の
 `sim/07-short-circuit-percent-impedance.cir` で、振幅 0.5 V・1 kHz の AC 解析を通常・F1・F2 と、
 F1 で振幅 50 mV (短絡試験) について行った (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 通常の電流 | 0.495 mA | 0.495 mA | 合う |
 | F1 の短絡電流 | 5.00 mA | 5.00 mA | 合う |
 | F2 の短絡電流 | 6.41 mA | 6.41 mA | 合う |
 | 短絡試験 (50 mV) の電流 | 0.500 mA | 0.500 mA | 合う |
+
+</details>
 
 ## 出典
 

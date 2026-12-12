@@ -20,6 +20,10 @@ UM66T の電源は 1.3〜3.3 V (データシートの動作電圧)。5 V をそ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/05-door-chime-melody.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 押している間だけ UM66T に 3.0 V を入れ、2SC1815 でスピーカーを鳴らす
@@ -51,7 +55,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/05-door-chime-melody.svg)
+</details>
 
 - SW1 を押すと、R1 (1 kΩ (オーム)) と D<sub>Z</sub> (3.0 V のツェナー) が UM66T の VDD (2 番) を 3.0 V にする。UM66T は最大 50 µA (マイクロアンペア) しか引かないので、
   R1 の 2 mA ほどのほとんどは D<sub>Z</sub> を流れる
@@ -64,6 +68,10 @@ style:
 ## ユニバーサル基板に組む
 
 作品として仕上げるので、perfboard に組む。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/05-door-chime-melody.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -122,7 +130,7 @@ notes:
   - text x9 red large bold center: 2+
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/05-door-chime-melody.svg)
+</details>
 
 - 部品面から見た図。上の 17 行が 5 V、下の 5 行が GND。左端の a17・a5 に AD3 の Supplies をつなぐ
 - SW1 (b13) は上の 2 本を 5 V へ、下の d11 から R1 (e11〜h11) へ。h11 から 11 行を右へ運び、D<sub>Z</sub> (j6〜j10、帯が上 = カソードが上)・C1 (l11〜l7、+ が上) を経て
@@ -163,6 +171,10 @@ notes:
 | Measurements | Frequency・Maximum・Minimum |
 | カーソル | X1 を 0.5 ms (出力が H)、X2 を 1.7 ms (出力が L) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/05-door-chime-melody.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ラ (440 Hz) が鳴っている瞬間 — UM66T の出力 (CH1) と Q1 のコレクタ (CH2)
@@ -174,7 +186,7 @@ cursors: [0.5ms, 1.7ms]
 measure: [freq, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/05-door-chime-melody.svg)
+</details>
 
 - CH1 は 0〜3.0 V の方形波 (VDD = D<sub>Z</sub> の 3.0 V まで振れる)。CH2 は逆向きで、出力が H の間は 0.4 V ほど (Q1 が飽和)、L の間は 5 V
 - X1 は CH1 = 3.0 V・CH2 ≈ 0.4 V、X2 は CH1 = 0 V・CH2 = 5 V。図は理想の形で、実物のコレクタにはスピーカーのコイルによる跳ね (立ち上がりの山) が乗る
@@ -194,6 +206,8 @@ measure: [freq, vmax, vmin]
 `sim/05-door-chime-melody.cir` で、SW1 を押した状態を解いた。UM66T は VDD から 50 µA を引く電流源と、440 Hz で VDD と GND を行き来する出力 (内部抵抗 300 Ω の仮定) で表し、
 D<sub>Z</sub> は 3.0 V のツェナー (仮定のモデル)、Q1 は 2SC1815 の代用、スピーカーは 8 Ω の抵抗で表した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | UM66T の VDD | 約 3.0 V | 3.03 V | 合う |
@@ -201,6 +215,8 @@ D<sub>Z</sub> は 3.0 V のツェナー (仮定のモデル)、Q1 は 2SC1815 �
 | Q1 が開いた間の電流・コレクタの電圧 | 約 43 mA・約 0.4 V | 42.6 mA・0.40 V | 合う |
 | R3 の平均の電力 | 0.09 W | 0.091 W | 合う (1/2 W の半分以下) |
 | 5 V から引く平均の電流 | 23 mA ほど | 23.3 mA | 合う |
+
+</details>
 
 ## 出典
 

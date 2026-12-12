@@ -27,6 +27,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/14-electrostatic-shielding.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 極板と網の等価回路 (S1 を閉じると網が GND)
@@ -61,7 +65,7 @@ notes:
   - text 12,5.6 center small: 極板 2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/14-electrostatic-shielding.svg)
+</details>
 
 - 等価回路。C<sub>1m</sub>・C<sub>m2</sub> は極板と網の間、C<sub>l</sub> は網の目と縁を回る残りの結合、C<sub>mg</sub> は網と大地の間、
   C<sub>2g</sub> は極板 2 と大地の間 (AD3 の入力 24 pF を含む)。網を抜いたときは、C<sub>1m</sub> と C<sub>m2</sub> の代わりに
@@ -102,6 +106,10 @@ notes:
 
 網なしの画面 (図2)。誘導電圧は W1 とほぼ同じ位相 (2.6° 進む) で、振幅は 0.64 V。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/14-electrostatic-shielding.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 網なし — 極板 2 (CH2) に 0.64 V が誘導される
@@ -112,7 +120,7 @@ ch2: {wave: sine 100kHz 643mV phase 2.6deg, range: 200mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/14-electrostatic-shielding.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -151,6 +159,8 @@ measure: [vmax, phase]
 `sim/14-electrostatic-shield.cir` で図1 の等価回路を 100 kHz の AC 解析にかけた (3 つの状態を 1 つの回路に並べた)。
 C<sub>mg</sub>・C<sub>l</sub>・C2g の値は仮定。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 網なし (C12 = 4.43 pF) | 643 mV、2.6° 進み | 642.6 mV、2.65° | 合う |
@@ -158,6 +168,8 @@ C<sub>mg</sub>・C<sub>l</sub>・C2g の値は仮定。
 | 接地した金網 | 12.8 mV | 12.83 mV | 合う |
 | W1 の電流 (接地した網) | 0.03 mA 以下 | 0.028 mA | 合う |
 | 網なしの分圧 5 V × 4.43 / (4.43 + 30) | 643 mV | 643.3 mV (算術) | 合う |
+
+</details>
 
 ## 出典
 

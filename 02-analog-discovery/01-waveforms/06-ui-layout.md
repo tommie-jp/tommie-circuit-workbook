@@ -15,6 +15,10 @@ WaveForms の画面そのものに慣れる題。0-3 のループバックを画
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/06-ui-layout.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック配線 (0-3 と同じ)
@@ -27,9 +31,13 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/06-ui-layout.svg)
+</details>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/06-ui-layout.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -48,7 +56,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/06-ui-layout.svg)
+</details>
 
 配線は 0-3 と同じ。W1 と 1+ を 5 列に挿し、GND と 1− を上の − レールにまとめる。
 
@@ -59,6 +67,10 @@ wires:
 | Wavegen (W1) | 正弦波、1 kHz、振幅 1 V |
 | Scope (CH1) | DC、Auto トリガ |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/06-ui-layout.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Run 中の画面 — 1 kHz・Vpp 2.00 V の正弦波 (Stop を押すとこの波形で止まる)
@@ -68,7 +80,7 @@ ch1: {wave: sine 1kHz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/06-ui-layout.svg)
+</details>
 
 図3 は 0-3 と同じ波形を、Run 中に Stop で止めたところ。止めた画面の波形は残り、値はそのまま読める。
 

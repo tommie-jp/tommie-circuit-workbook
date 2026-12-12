@@ -47,6 +47,10 @@ BLE の**アドバタイズ (相手探し) のチャネル**は 2402・2426・24
 ホイップを給電点の等価回路 (直列 R-L-C) で表す。基板は使わず、V2 の CH0 に直にねじ込む。
 2 つのアンテナで、R1・L1・C1 の値が違う。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/13-wifi-ble-whip.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2.4 GHz ホイップの給電点 (直列 RLC の等価回路)
@@ -63,7 +67,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/13-wifi-ble-whip.svg)
+</details>
 
 | アンテナ | R1 | L1 | C1 | 共振 f<sub>0</sub> | Q |
 | --- | --- | --- | --- | --- | --- |
@@ -97,6 +101,10 @@ wires:
 
 1/4 波長の棒の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/13-wifi-ble-whip-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -118,9 +126,13 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/13-wifi-ble-whip-1.svg)
+</details>
 
 ばねの短いアンテナの**見えるはずの画面** (設定は図2 と同じ)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/13-wifi-ble-whip-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -143,7 +155,7 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/13-wifi-ble-whip-2.svg)
+</details>
 
 - 図2 は谷が浅く広い。帯域 (2400〜2483.5 MHz) の中で SWR はほぼ平らで、Smith チャートの点は
   中心の左寄りに短い弧で固まる
@@ -175,6 +187,8 @@ notes:
 1 端子なので最後を短絡。コイルの直列抵抗は 1 µΩ に固定)。CH0 の電圧から |Γ (ガンマ)| = |2·V − 1| を `.meas` で読み、
 SWR = (1 + |Γ|)/(1 − |Γ|) にした。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 2402 MHz | SWR / \|X\| | 1.44 / 6.7 Ω | 1.438 / 6.67 Ω | 合う |
@@ -183,6 +197,8 @@ SWR = (1 + |Γ|)/(1 − |Γ|) にした。理想のモデルどうしの比べ�
 | 図3 | 2402 MHz | SWR / \|X\| | 2.15 / 22.8 Ω | 2.148 / 22.8 Ω | 合う |
 | 図3 | 2440 MHz | SWR | 1.67 | 1.667 | 合う |
 | 図3 | 2480 MHz | SWR / R / \|X\| | 2.17 / 30 Ω / 23.2 Ω | 2.165 / 30.0 Ω / 23.2 Ω | 合う |
+
+</details>
 
 LTspice の `.meas` は虚部の符号を落とした (大きさだけが返る) ので、X は大きさで比べた。
 符号 (2402 MHz で容量性、2480 MHz で誘導性) は直列 RLC の式による。SWR 2 以下の幅は算術 (Python で

@@ -28,6 +28,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/03-arago-disk.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 磁石を回す駆動モータ
@@ -44,7 +48,7 @@ notes:
   - text 2,6: "モータの軸に磁石を 2 個、極を向かい合わせて付ける"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/03-arago-disk.svg)
+</details>
 
 - モータの軸の先に小さな磁石を 2 個 (N・S を向かい合わせて) 固定し、回転する
   磁界を作る。電気的にはただの DC モータの駆動回路

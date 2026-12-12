@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/04-opamp-amplifiers.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 反転増幅と非反転増幅
@@ -63,7 +67,7 @@ style:
   pitch: 1.3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/04-opamp-amplifiers.svg)
+</details>
 
 - 上 (U1) が反転増幅。R_in (10 kΩ (キロオーム)) を通して − へ、+ は GND。ゲイン = −R_f1/R_in
   = −100k/10k = **−10 倍**
@@ -72,6 +76,10 @@ style:
 - 大きさが同じ (10 倍) で符号だけ違うように値を選んである。同じ入力からどちらも作れる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/04-opamp-amplifiers.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -111,7 +119,7 @@ notes:
   - text small: 2 回目の測定は AD.2+ を U1.7 (OUT2、非反転側) に挿し替える
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/04-opamp-amplifiers.svg)
+</details>
 
 - Rin・Rf1 が 1 回路目 (反転)、R2b・R3b1・R3b2 が 2 回路目 (非反転)。U1 は `r180` で置き、
   上の段 (e14〜e17) が 4・3・2・1 番 (1 回路目の側)、下の段 (f14〜f17) が 5・6・7・8 番
@@ -136,6 +144,10 @@ notes:
 見やすくした (V/div が 10 倍違うので、2 本は同じ高さに見える)。図4 は 2 ch とも 1 V/div にそろえ、
 10 倍の差を高さのまま見せる。2 回の画面で CH2 の高さは同じで、向きだけが逆になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/04-opamp-amplifiers-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 — 反転増幅の OUT1 (CH2) は 10 倍で上下が逆 (V/div は別)
@@ -146,7 +158,11 @@ ch2: {wave: ch1 | gain -10, range: 1V/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/04-opamp-amplifiers-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/04-opamp-amplifiers-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -158,7 +174,7 @@ ch2: {wave: ch1 | gain 10, range: 1V/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/04-opamp-amplifiers-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -202,11 +218,15 @@ FG が引く電流は R_in (10 kΩ、仮想接地へ) の分だけで、50 Ω �
 
 `sim/04-opamp-amplifiers.cir` で理想のオペアンプ (利得 10⁶) を 0.2 V、1 kHz で走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | OUT1 (反転) | 2.0 V、180° | 2.000 V、−180° | 合う |
 | OUT2 (非反転) | 2.0 V、0° | 2.000 V | 合う |
 | U1.− の電圧 | ほぼ 0 V | 2 µV (マイクロボルト) | 合う |
+
+</details>
 
 ## 出典
 

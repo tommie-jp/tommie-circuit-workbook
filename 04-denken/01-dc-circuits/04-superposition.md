@@ -23,6 +23,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/04-superposition-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 E1 だけを残す (E2 は短絡)
@@ -43,7 +47,11 @@ wires:
   - 5,5 -- 9,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/04-superposition-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/04-superposition-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -65,7 +73,7 @@ wires:
   - 5,5 -- 9,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/04-superposition-2.svg)
+</details>
 
 - 図1 は 1-3 の E2 (3 V) を短絡 (素の線 SH1) に置き換えた回路
 - 図2 は 1-3 の E1 (5 V) を短絡に置き換えた回路
@@ -75,6 +83,10 @@ wires:
 
 1-3 と同じブレッドボードを使う。電源を 1 つ止める代わりに、
 **電源を外してその 2 つの穴を線でつなぐ** (短絡)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/04-superposition.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +117,7 @@ notes:
   - text: "E2 を外し、20 列を GND レールへ直結した (最後の黒い線)"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/04-superposition.svg)
+</details>
 
 - R1 (400 Ω (オーム)) は 1-3 と同じく 200 Ω の 2 本 (R1a・R1b) の直列。電源と抵抗の値は
   1-3 の部品の表のとおり (E1 = 5 V、E2 = 3 V)
@@ -149,11 +161,15 @@ notes:
 
 `sim/04-superposition.cir` で E1 のみ・E2 のみ・両方を走らせた。計器は理想。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | E1 のみ (I1' / I2' / I3') | 10.71 / −3.57 / 7.14 mA | 10.714 / −3.571 / 7.143 mA | 合う |
 | E2 のみ | −2.14 / 10.71 / 8.57 mA | −2.143 / 10.714 / 8.571 mA | 合う |
 | 両方 | 8.57 / 7.14 / 15.71 mA | 8.571 / 7.143 / 15.714 mA (足し合わせと一致) | 合う |
+
+</details>
 
 ## 出典
 

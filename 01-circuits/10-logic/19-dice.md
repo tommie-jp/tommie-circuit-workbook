@@ -19,6 +19,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/19-dice.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 押している間 555 が発振し 4017 が Q0 から Q5 を回る (Q6 でリセット)
@@ -103,7 +107,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/19-dice.svg)
+</details>
 
 - 555 (U555) は 3-2 の非安定で、R1 1 kΩ (キロオーム)・R2 10 kΩ・C1 100 nF。f = 1 ÷ (0.693 × (R1 + 2 R2) × C1) = 687 Hz (計算値)。
   RESET (4 番) を R<sub>PD</sub> (10 kΩ) で GND に落としてあり、SW を押した間だけ RESET が H になって発振する。
@@ -116,6 +120,10 @@ style:
   Q6 が L になってリセットが終わるので、パルス幅はカウンタ自身の遅れで決まる。動きが不安定な品では、Q6 と RESET の間に 4.7 kΩ、RESET と GND の間に 100 pF を入れて幅を伸ばす (目安)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/19-dice.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -181,7 +189,7 @@ wires:
   - PS.2+ -- a26 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/19-dice.svg)
+</details>
 
 - 10-10 の配線を元に、LED を 6 個 (L1〜L3 は 14・17・20 列、L4〜L6 は 32・35・38 列) にし、Q6 を RESET へ戻した
 - U555 は 3〜6 列、U2 (CD4017) は 22〜29 列。555 の C1 (104) は 8 列から 10 列、10 列を GND へ
@@ -205,6 +213,10 @@ wires:
 | Measurements | Frequency・Duty |
 | カーソル | X1 = 0 (CO の立ち上がり)、X2 = 8.73 ms (次の CO の立ち上がり。クロック 6 周期) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/19-dice.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 SW を押している間のクロック (CH1) 687 Hz と CO (CH2) 114.5 Hz — 6 分の 1 (計算)
@@ -216,7 +228,7 @@ cursors: [0, 8.73ms]
 measure: [freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/19-dice.svg)
+</details>
 
 - 図3 は計算で作った理想の波形。CH1 の H は約 3.5 V (NE555 の出力の目安、10-10)。CD4017 の入力のしきい値にぎりぎりなので、
   数え方が乱れるときは TLC555 に替える (10-10)
@@ -266,6 +278,8 @@ measure: [freq, duty]
 `sim/19-dice.cir` で、4017 の中の 5 段のジョンソンカウンタを LTspice の D-FF (DFLOP) 5 個と解読で表し、Q6 を全段の CLR (RESET) に戻した。
 クロックは時間を縮めて 1 kHz にし、並びだけを見た。555 の周波数は算術を .meas に残した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | n 回目のクロックの後に H の出力 (n = 0〜5) | Q0〜Q5 | それぞれ 5 V | 合う |
@@ -275,6 +289,8 @@ measure: [freq, duty]
 | 555 の周波数 | 687 Hz | 687.0 Hz (算術) | 合う |
 | 555 の H・L | 0.762 ms・0.693 ms | 0.762 ms・0.693 ms (算術) | 合う |
 | CO の周波数 (クロックの 1/6) | 114.5 Hz | 114.5 Hz (算術) | 合う |
+
+</details>
 
 ## 出典
 

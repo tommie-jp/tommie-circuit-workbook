@@ -6,7 +6,7 @@ title: Half Adder and Full Adder (XOR + AND)
 tier: 50
 source: 自作
 board: BB
-ja: 94632dd2e1afcd736bfb5a21a26a81633a4ffb74
+ja: 265b3a746e23d9494aa210f9f83addf1ff852ad2
 ---
 
 # 10-3 Half Adder and Full Adder (XOR + AND)
@@ -22,6 +22,10 @@ from the bit below (Cin). Three CMOS ICs (XOR, AND, OR) are enough.
 In the equations, ⊕ means XOR, · means AND and + means OR.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/circuit/03-adders.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -89,7 +93,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/circuit/03-adders.svg)
+</details>
 
 - Half adder: U1A (XOR, PIN 1, 2 → 3) gives the sum S1 = A⊕B, and U2A (AND, PIN 1, 2 → 3) gives the carry C1 = A·B
 - Extension to a full adder: U1B (XOR, PIN 5, 6 → 4) gives the sum S = Cin⊕S1, U2B (AND, PIN 5, 6 → 4)
@@ -112,6 +116,10 @@ style:
   (rough guide). With 330 Ω left in place, H could drop below 3 V
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/breadboard/03-adders.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -204,7 +212,7 @@ wires:
   - j56 -- -b56 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/breadboard/03-adders.svg)
+</details>
 
 - U1 (CD4070, XOR) occupies columns 14 to 20, U2 (CD4081, AND) columns 37 to 43, and U3 (CD4071, OR)
   columns 51 to 57. All have the notch on the left, with PIN 1 at the lower left (row f) and PIN 14 at the upper left (row e).
@@ -268,6 +276,8 @@ and only a full adder that can add Cin can represent it.
 
 `sim/03-adders.cir` builds the full adder from ideal logic (XOR, AND, OR) in B sources, steps A, B and C<sub>in</sub> through 000 to 111, and reads S, C<sub>out</sub>, S1 and C1.
 
+<details><summary>Results table</summary>
+
 | A B C<sub>in</sub> | S1 (text / LTspice) | C1 (text / LTspice) | S (text / LTspice) | C<sub>out</sub> (text / LTspice) | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | 0 0 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | Agrees |
@@ -278,6 +288,8 @@ and only a full adder that can add Cin can represent it.
 | 1 0 1 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 | Agrees |
 | 1 1 0 | 0 / 0 | 1 / 1 | 0 / 0 | 1 / 1 | Agrees |
 | 1 1 1 | 0 / 0 | 1 / 1 | 1 / 1 | 1 / 1 | Agrees |
+
+</details>
 
 ## Sources
 

@@ -29,6 +29,10 @@ device: SIM
 図 1 は 1 ビットの比較器だ。X1 が一致 (XNOR)、G1 が a > b、L1 が a < b。
 Nb と Na は、AND の片方の入力を反転する NOT だ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/09-comparator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 比較器の最小の形 (1 ビット)
@@ -66,12 +70,16 @@ style:
   pitch: 0.8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/09-comparator.svg)
+</details>
 
 - a と b の縦線は、黒丸の所だけで枝分かれしている。黒丸の無い交差はつながっていない
 - 入力が (0, 0) と (1, 1) のとき、X1 だけが 1。(1, 0) のとき G1 だけ、(0, 1) のとき L1 だけが 1 になる
 
 図 2 は、これを 4 つ並べた 4 ビットの比較器のブロック図だ。
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/09-comparator.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
 
 ```plantuml
 @startuml
@@ -95,7 +103,7 @@ C0 --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/09-comparator.svg)
+</details>
 
 - gt の式は、「g3 が 1 なら a が大きい。そうでなくても e3 が 1 (上の桁が等しい) で g2 が 1 なら大きい」と、下へ順に続く
 - 上の桁が違うとき、下の桁の e や g が何であっても、e3 が 0 なので下の項は 0 になる
@@ -249,6 +257,10 @@ f 0 0 1 0 1
 組まない題なので、計器は使わない。実行結果の 6 通りをロジックアナライザの画面と同じ形の図 3 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/09-comparator.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 6 通りの比較 (Verilator の実行結果から作った計算の図)
@@ -271,7 +283,7 @@ buses:
   b: b3 b2 b1 b0 hex
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/09-comparator.svg)
+</details>
 
 ## 見るべき値
 

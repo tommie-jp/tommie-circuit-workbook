@@ -6,7 +6,7 @@ title: Series, Parallel and Voltage Dividers
 tier: 50
 source: 自作
 board: BB
-ja: 1613c39cf590baec19559f53c1bdd826570eaa01
+ja: 48538426f2cbea9e57c48b6e505c8852f6d245c4
 ---
 
 # 1-2 Series, Parallel and Voltage Dividers
@@ -19,6 +19,10 @@ It also shows that the **voltage divider** (0-1), where the voltage splits in th
 holds in a circuit that contains a parallel part.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/02-series-parallel.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -37,7 +41,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/02-series-parallel.svg)
+</details>
 
 In Fig. 1, R2 and R3 (2 kΩ each) in parallel make 1 kΩ, which is in series with R1 (1 kΩ) for a total of 2 kΩ.
 The 5 V splits in half between R1 and the parallel part (1 kΩ each).
@@ -49,6 +53,10 @@ The 5 V splits in half between R1 and the parallel part (1 kΩ each).
 - Current in each of R2 and R3: 2.5 V / 2k = **1.25 mA** each (2.5 mA in total)
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/02-series-parallel.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -71,7 +79,7 @@ wires:
   - a15 -- -t15 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/02-series-parallel.svg)
+</details>
 
 The 5 V comes from V+ of the Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on.
 It is the box at the top of Fig. 2: connect V+ to the top + rail and GND to the top − rail.
@@ -108,12 +116,16 @@ the original one, so the meter is in series with the circuit (0-1).
 
 `sim/02-series-parallel.cir` solves Fig. 1 at DC.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Across R1 | 2.5 V | 2.500 V | Match |
 | Across the parallel part | 2.5 V | 2.500 V | Match |
 | Current in each of R2 and R3 | 1.25 mA | 1.250 mA | Match |
 | Total current from the supply | 2.5 mA | 2.500 mA | Match |
+
+</details>
 
 ## Sources
 

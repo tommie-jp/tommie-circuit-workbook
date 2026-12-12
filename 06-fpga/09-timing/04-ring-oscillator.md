@@ -39,6 +39,10 @@ device: FPGA
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/04-ring-oscillator.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -60,7 +64,7 @@ DIV --> OUT : f / 1024
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/04-ring-oscillator.svg)
+</details>
 
 ## Verilog
 
@@ -215,6 +219,10 @@ gowin_pack -d GW1N-9C -o r5.fs pr5.json
 
 AD3 の DIO0 (Logic) で IO38 の `div_out` を読み、DIO1 (Static IO の出力) から IO36 の `en` を 1 にする。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/04-ring-oscillator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 DIO0 で div_out (IO38) を読み、DIO1 から en (IO36) を 1 にする
@@ -237,7 +245,7 @@ wires:
   - U1.GND -| 10.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/04-ring-oscillator.svg)
+</details>
 
 ## 部品
 
@@ -254,6 +262,10 @@ wires:
 AD3 の DIO は **3.3 V** にそろえる (0-4)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/04-ring-oscillator-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -287,7 +299,7 @@ wires:
   - AD.DIO1 -- j3 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/04-ring-oscillator-1.svg)
+</details>
 
 - 置き方と GND の線は 8-3 と同じ。IO38 は 1 番ピン (j1)、IO36 は 3 番ピン (j3)
 - 輪の信号 (数十〜数百 MHz のはず) は FPGA の中だけ。ブレッドボードに出るのは 1/1024 の `div_out` だけで、3 MHz 以下
@@ -297,6 +309,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 8-3 の図3 と同じ置き方 (`@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0 を 1 番ピン、DIO1 を 3 番ピンへつなぐ。9K と同じヘッダの番号を使う。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/04-ring-oscillator-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -330,7 +346,7 @@ wires:
   - AD.DIO1 -- i12 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/04-ring-oscillator-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン |
 | --- | --- | --- |
@@ -363,6 +379,10 @@ IO_LOC "div_out" 73;
 輪の周波数は測るまで分からない。下の図は、**モデル (9-15) の 1 段 0.5 ns・N = 5 の場合の例**で、輪が 200 MHz、`div_out` が 195.3 kHz (周期 5.12 µs (マイクロ秒)) になる。
 実物がこの値になるわけではない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/04-ring-oscillator.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 モデルの例 (1 段 0.5 ns, N = 5)。div_out は 195.3 kHz。実物の値は測って書く
@@ -375,7 +395,7 @@ cursors: [1.28us, 6.4us]
 trigger: div_out rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/04-ring-oscillator.svg)
+</details>
 
 カーソルは H の真ん中 (立ち上がりから 1.28 µs 後) に 1 周期あけて置いた。ΔX (Δ はデルタ) が `div_out` の周期、1/ΔX が周波数。
 10 周期あけて読むと、8 ns の刻みの影響は 1/10 になる。

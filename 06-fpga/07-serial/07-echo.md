@@ -25,6 +25,10 @@ device: PICO
 
 ## つなぎ方
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/07-echo.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -48,13 +52,17 @@ TX --> TXD
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/07-echo.svg)
+</details>
 
 - `uart_rx` は、字を受け終えると `valid` を 1 クロックだけ 1 にして、`data` に字を置く
 - `pend` は、送信が使用中のときだけ字を待たせる場所 (1 字ぶん)。送信が空いていれば、そのまま `uart_tx` に渡る
 - 待たせる場所がふさがっている所へもう 1 字来たら、取りこぼす。そのときは `err` を 1 にして残す
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/07-echo.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -84,7 +92,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/07-echo.svg)
+</details>
 
 - 同じ名前の端子どうしがつながっている (6-2 と同じ描き方)。AD3 の DIO0 が出す字を Pico 2 の GP14 が受け、GP15 が返す字を DIO1 で読む
 - AD3 の GND と Pico 2 の GND (18 番) を共通にする (0-4)
@@ -92,6 +100,10 @@ style:
 - 受信が線を読んだ時刻 `smp` は GP16 に出す。この題では配線しない (7-2 で見た)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/07-echo.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -110,7 +122,7 @@ wires:
   - AD.DIO1 -- j24 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/07-echo.svg)
+</details>
 
 - `pico2 @ h5` は 0-4 と同じ向き。同じ列の j 行の穴に、GP14 (19 番、23 列) へ DIO0 (AD3 が字を出す) の黄、GP15 (20 番、24 列) へ DIO1 (返りを読む) の緑、GND (18 番、22 列) へ黒。赤は使わない
 - 電流はごく小さく、信号は 4800 bps で、ブレッドボードの範囲 (3 MHz 以下) に収まる
@@ -340,6 +352,10 @@ SKEW  1.04  GAP  0 クロック: 送った 256 字、返った 256 字、順番�
 
 シミュレーションの変わり目の時刻を写した。`A` (0x41) を 1 字送った。DIO0 の立ち下がりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/07-echo.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 "A" (0x41) を送ると、約 2.05 ms 後に同じ "A" が返る
@@ -357,7 +373,7 @@ cursors: [0us, 2047.5us]
 trigger: RXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/07-echo.svg)
+</details>
 
 - `A` = 0x41 = 0100 0001 は下位ビットから送るので、スタートの後は 1・0・0・0・0・0・1・0、最後にストップの 1。DIO0 と DIO1 は同じ並び
 - DIO1 (返り) の立ち下がりは 2047.5 µs。DIO0 の字がまだストップビットの途中 (2080 µs まで) のうちに、返りが始まる。UART は送受信が別の線なので同時に動いてよい

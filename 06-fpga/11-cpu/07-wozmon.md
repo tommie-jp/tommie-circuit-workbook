@@ -28,6 +28,10 @@ wozmon は Steve Wozniak が 1976 年に Apple-1 のために書いたモニタ�
 soft-fpga の `harness.cpp` は、64 KB の配列 1 つで Apple-I のメモリを作る。
 6502 から見ると、次のように並ぶ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/07-wozmon.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -53,7 +57,7 @@ TERM --> PIA : 打った字 (大文字にする)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/07-wozmon.svg)
+</details>
 
 - RAM は実物の Apple-I (4 KB か 8 KB) より広い。`harness.cpp` は $0000〜$CFFF をすべて RAM にしている
 - **PIA** (Peripheral Interface Adapter、Motorola の 6820) は、実物ではキーボードと画面の回路をつなぐ IC。
@@ -331,6 +335,10 @@ PC で取ったバスを `logic` のフェンスで描く。4-11 と同じく、
 
 ### ECHO が `\` を書く
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/07-wozmon-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 ECHO は DSP を読んで空きを確かめ、$DC を書く
@@ -350,7 +358,7 @@ cursors: [4.5ms, 9.5ms]
 trigger: WE rising at 9ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/07-wozmon-1.svg)
+</details>
 
 | 時刻 (ms) | addr | data | 何をしているか |
 | --- | --- | --- | --- |
@@ -360,6 +368,10 @@ trigger: WE rising at 9ms
 | 11〜 | $FFF8・$01FB・$01FC | 60 → … | `RTS`。スタックから戻り先を読む |
 
 ### キーを待つ
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/07-wozmon-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -379,7 +391,7 @@ cursors: [3.5ms, 10.5ms]
 trigger: SYNC rising at 1ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/07-wozmon-2.svg)
+</details>
 
 - `LDA $D011` (opcode AD) が 4 クロック、`BPL $FF29` (opcode 10、飛び先は −5 = FB) が飛ぶので 3 クロック。1 周 7 クロック
 - X1 と X2 の間 (7 ms) が 1 周。どちらも addr = $D011 で、次のクロックに届く中身は 00 (ビット 7 が 0 = 字が無い)

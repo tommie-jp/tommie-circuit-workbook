@@ -17,6 +17,10 @@ W1 が出す「きれいな正弦波」は、Wavegen 内部の DAC の丸め誤�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/04-thd-snr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -29,9 +33,13 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/04-thd-snr.svg)
+</details>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/04-thd-snr.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -50,7 +58,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/04-thd-snr.svg)
+</details>
 
 W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1− は上の − レールにまとめる。部品は無い。
 
@@ -64,6 +72,10 @@ W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1�
 **定義**: THD = √(Σ (シグマ) 2 次以上の高調波の実効値²) ÷ 基本波の実効値。
 SNR = 基本波の実効値 ÷ (高調波を除いた雑音の実効値)、どちらも dB で表す。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/04-thd-snr.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 時間で見ると歪みは見えない (1 kHz、Vpp 2.00 V の正弦波)
@@ -73,7 +85,7 @@ ch1: {wave: sine 1kHz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/04-thd-snr.svg)
+</details>
 
 図3 は同じ信号を Scope の時間波形で見た画面。THD が 0.1〜1% 程度の歪みは、時間波形では目で分からない。Spectrum の高調波の線で測る理由になる。
 

@@ -19,6 +19,10 @@ MISO (DOUT)・CS の 4 本で、クロックも AD 自身が出す。分圧で�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/05-spi.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 MCP3008 を SPI で読む
@@ -54,7 +58,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/05-spi.svg)
+</details>
 
 - MCP3008 (`U1`): **16=VDD・15=VREF を共に 3.3 V** (DIO の H レベルと合わせる。
   MCP3008 は 2.7〜5.5 V で動くので 3.3 V でも問題ない)、9=DGND・14=AGND は GND。
@@ -64,6 +68,10 @@ style:
   配線とコマンドが合っているか分かる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/05-spi.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -96,7 +104,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/05-spi.svg)
+</details>
 
 - U1 (MCP3008) は `r180` で置き、下ブロックに 9=DGND (f12) 〜 16=VDD (f19)、
   上ブロックに 1=CH0 (e19) 〜 8=CH7 (e12) が並ぶ (列が逆向き)。こうすると
@@ -122,6 +130,10 @@ MOSI の 8 クロック目の 1 がスタートビット、9 クロック目の 
 MISO は 14 クロック目の null ビット (0) の次、15 クロック目に B9 = 1、16 クロック目に B8 = 0、残りの B7〜B0 は 17〜24 クロック目の 0。
 つまり結果は 0b10_0000_0000 = 512 (下の表の 0b10 と 0x00)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/05-spi.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 SPI Mode 0 で 3 バイトを送る間の 4 本の線
@@ -138,7 +150,7 @@ cursors: [142.5us, 152.5us]
 trigger: CS falling at -15us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/05-spi.svg)
+</details>
 
 カーソルは 15 クロック目 (142.5 µs) と 16 クロック目 (152.5 µs) の CLK が H の真ん中に置いた。X1 で MISO が 1 (B9)、X2 で 0 (B8)。
 ΔX (Δ はデルタ) = 10 µs (1/ΔX = 100 kHz) は Rate と同じ。図の波形は計算で置いたもので、バス (SPI) の読み下しはこの図では出していない。

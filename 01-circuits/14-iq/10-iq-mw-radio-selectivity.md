@@ -40,6 +40,10 @@ Tayloe 検波器が方形波で切り替えるので、**LO の 3 倍 (1785 kHz)
 
 図は計算値 (理想)。594 kHz の局を W1 で作り、LO は 595.000 kHz (Δf (Δ はデルタ) = −1.000 kHz)。I の大きさは 0.2 V<sub>p</sub> に合わせたとした (14-7 と同じ)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/10-iq-mw-radio-selectivity.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 I のスペクトル — 局は 1 kHz、隣 (603 kHz) は 8 kHz に下りる
@@ -58,7 +62,7 @@ signal:
 markers: [1kHz, 600Hz, 1.4kHz, 8kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/spectrum/10-iq-mw-radio-selectivity.svg)
+</details>
 
 - 図1 は I だけのスペクトル。1 kHz (マーカー 1) が局の搬送波で、600 Hz と 1.4 kHz (マーカー 2・3) が 400 Hz の AM の側波
 - 8 kHz (マーカー 4) が隣の局 (W2 の 603 kHz)。LO から +8 kHz で、タンク (−5.1 dB、Q 50 の目安) と Tayloe の 9 kHz の角 (−2.5 dB) で少し落ちた。
@@ -84,9 +88,13 @@ markers: [1kHz, 600Hz, 1.4kHz, 8kHz]
 
 デッキは `sim/07-tank.cir` (バーアンテナの同調、AC 解析)。モデルの仮定は 14-7 の「LTspice での確かめ」と同じ。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 同調 594 kHz、Q 50 で 603 kHz | −5.1 dB | −5.13 dB | 合う |
+
+</details>
 
 - 図1 の振幅 (200 mV から −4.0 dBm、30 mV の側波が −20.5 dBm、83 mV が −11.6 dBm) は、上の同調 (−5.1 dB) と Tayloe の角 (−2.5 dB) を掛けた算術と合う
 - **対象外**: ポリバリコンの実際の Q、放送を受けたときの画面 (局の数と強さで変わる) は実物に依る値で、回路の計算では確かめられない

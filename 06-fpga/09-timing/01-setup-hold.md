@@ -42,6 +42,10 @@ D が立ち上がりの「近く」で変わる、という時刻がそもそも
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/01-setup-hold.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 D フリップフロップ。窓の中で D を動かさない
@@ -62,7 +66,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/01-setup-hold.svg)
+</details>
 
 ## Verilog
 
@@ -180,6 +184,10 @@ Verilator は `$setuphold` を受け付けるが、調べない。違反を見�
 VCD (3-2) を読んで、ロジックアナライザの画面と同じ形に描いた。
 実機で測った波形ではなく、シミュレーションの値だ。WIN はテストベンチの `win` で、窓の中で 1 になる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/01-setup-hold.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 窓 (WIN) の中で D が変わっても、Verilator の Q はきれいに決まる
@@ -193,7 +201,7 @@ signals:
 cursors: [24.5ns, 28ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/01-setup-hold.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

@@ -48,6 +48,10 @@ loop:
 - `sys 1` は「プログラムを終える」システムコール (exit) で、`TRAP` の命令になる (14-7)
 - ラベルには名前を使う。このディスクの `as` に `1:` と `1b` の形の数字のラベルを書くと落ちる、と soft-fpga のメモにある (この題では試していない)
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/05-as-db-loop.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -73,7 +77,7 @@ TRIG --> RUN
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/05-as-db-loop.svg)
+</details>
 
 ## 手順
 
@@ -160,6 +164,10 @@ T=35911931、モード User、PC 000006、VA 000006、物理番地 163106、デ�
 
 発火の前後を図にする。`add` が f1 に入ったクロックを 0 と置いた。図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛で、状態の行は istate がその値である間だけ 1 になる。`Fire` は発火のクロックに置いた、図のための行である。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/05-as-db-loop.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 ループの 1 回は 14 クロック — add r0,r1 が 8、sob r0,loop が 6
@@ -180,7 +188,7 @@ cursors: [0us, 14us]
 trigger: Fire rising at 2us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/05-as-db-loop.svg)
+</details>
 
 | T [クロック] | 命令 | istate | 起きること |
 | --- | --- | --- | --- |

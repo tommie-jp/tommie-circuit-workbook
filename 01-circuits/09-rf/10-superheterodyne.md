@@ -22,6 +22,10 @@ Analog Discovery の W1 の AM 信号を入れ、Spectrum で Q1 のコレクタ
 
 信号の順に 3 枚に分けた。同じ名前の端子 (IF・IFB・AF) どうしがつながる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/10-superheterodyne-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 周波数変換 局発とミキサーを1石で
@@ -91,7 +95,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/10-superheterodyne-1.svg)
+</details>
 
 - **局発 (局部発振器、LO) は受信周波数 + 455 kHz**: f<sub>LO</sub> = f<sub>RF</sub> + f<sub>IF</sub>。1000 kHz の局なら 1455 kHz。Q1 は局発 (発振) とミキサーを 1 石で兼ねる (自励式コンバータ)
 - **発振**: T2 (局発コイル、赤) の 1 次 (左の巻線) は Cc2 で Q1 のエミッタへ帰還し、2 次 (右) は Cp と VC1b とでタンクを作る。
@@ -138,6 +142,10 @@ VC1a (アンテナ) と VC1b (局発) は 1 本の軸で回る 2 連バリコン
 **f<sub>LO</sub> + 455 kHz = f<sub>RF</sub> + 910 kHz** の電波も、局発との差が 455 kHz になる (イメージ)。
 1000 kHz を受けているときは **1910 kHz**。止めるのはアンテナのタンク (T1・VC1a) だけで、IFT では止められない。タンクの Q が 50 (目安) なら、1910 kHz の減衰は
 Q × (1910/1000 − 1000/1910) ≈ 69 倍 (約 37 dB) の計算値。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/10-superheterodyne-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -230,7 +238,7 @@ style:
   pitch: 1.1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/10-superheterodyne-2.svg)
+</details>
 
 - **中間周波増幅**: Q2・Q3 はエミッタ接地。バイアスは Q2 が R3 (33 kΩ)・R4 (10 kΩ)・Re2 (1 kΩ) で Q1 と同じ I<sub>E</sub> ≈ 0.56 mA。
   Q3 は R5 (22 kΩ)・R6 (10 kΩ) でベースが 5 × 10/32 ≈ 1.56 V、I<sub>E</sub> = (1.56 − 0.6)/1 kΩ ≈ 0.96 mA (計算値)。
@@ -240,6 +248,10 @@ style:
 - **検波**: D1 (1N60、ゲルマニウム) が IFT3 の 2 次の包絡線を取り出す。Cd (0.01 µF、455 kHz で 35 Ω) が IF を落とし、
   VR (10 kΩ) との時定数 100 µs は、1 kHz・変調度 30% の追従の条件 (τ (タウ) < √(1 − m²)/(m·2πf) ≈ 506 µs) を満たす
 - 検波の直流を Q2 のベースへ戻す AGC (9-25) は省いた (強い局では VR を絞る)
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/10-superheterodyne-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -293,7 +305,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/10-superheterodyne-3.svg)
+</details>
 
 - **ドライブ段 (Q4)**: R7 (680 Ω) → D2・D3 → Q4 のコレクタへ電流を流す。中点 (Q5・Q6 のエミッタ) が 2.5 V なら D2 の上は 3.15 V、
   I = (5 − 3.15)/680 ≈ 2.7 mA。Q4 のエミッタは 0.27 V、ベースは 0.87 V (LTspice は V<sub>BE</sub> = 0.67 V でベース 0.94 V)
@@ -312,6 +324,10 @@ style:
 3 枚のブレッドボードに分け、IF・IFB・AF の 3 本と +5 V・GND を線でつなぐ (箱「図5 の基板へ」などが相手)。
 電源は 3 枚とも同じ 5 V で、上下のレールは右端 (29・30 列、図5 は 62・63 列) で渡す。
 1 つの穴にはピンか線を 1 本だけ。赤は +5 V、黒は GND、橙はブレッドボードの中のつなぎ、緑は信号の出入り。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/10-superheterodyne-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -383,12 +399,16 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/10-superheterodyne-1.svg)
+</details>
 
 - 上のブロックが Q1 のベース側、下のブロックがエミッタと局発。Q1 は c 行 (11 列 B・12 列 C・13 列 E)
 - 4 列がアンテナの同調で、W1 は Cw を通して入る。AD と VC1 は下に置き、GND と VC1 の E は下の − レールへ
 - T2 は h17〜h20 (A2・A1・B1・B2)。A2 へ Cc2 でエミッタから帰還し、B2 は Cp を通して VC1 の B (`j22`) へ
 - T3 の 2 次 (25・26 列) を次のブレッドボードの IF・IFB へ。スペアナで見るときは、コレクタの空き穴 (a12) から 10 kΩ と 0.01 µF を通す
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/10-superheterodyne-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -473,12 +493,16 @@ wires:
   - -t63 -- -b63 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/10-superheterodyne-2.svg)
+</details>
 
 - 2 段とも図4 と同じ形。Q2 は c7〜c9、Q3 は c20〜c22 (B・C・E)
 - T5 の B1 (28 列) から D1 (b28〜b31) で検波し、VR の中点 W (36 列) を次のブレッドボードの AF へ
 - Analog Discovery の 2+ (CH2) を a28 (検波の前)、1+ (CH1) を a31 (検波の後) に挿す。1−・2−・GND は上の − レールへ
 - 箱は左から「図4 の基板から」・電源・AD の順 (IFB・IF の線が電源と GND の線と交わらないように)
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/10-superheterodyne-3.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -534,7 +558,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/10-superheterodyne-3.svg)
+</details>
 
 - Q4 (g4〜g6)・Q5 (g13〜g15)・Q6 (g21〜g23) は下のブロック、バイアスとダイオードは上のブロック
 - 中点 (23 列) から C2 (b23〜b27) を通してスピーカーへ。Rf (a19〜a23) は c19–a4 の線でベース (4 列) へ戻る
@@ -564,6 +588,10 @@ Analog Discovery (W1・CH1・CH2) だけを使う。見る周波数は 3 MHz ま
 
 レベルは目安。Q1 のコレクタで IF 50 mV、LO 300 mV、RF 2.3 mV、和 2 mV<sub>p</sub> と置き、10 kΩ + 51 Ω の分圧 (約 1/197) をかけた。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/10-superheterodyne.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図7 Q1 のコレクタ 受信 1000kHz のとき
@@ -581,7 +609,7 @@ signal:
 markers: [455k, 1000k, 1455k, 2455k]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/10-superheterodyne.svg)
+</details>
 
 - マーカーは 1 = IF (455 kHz)、2 = RF (1000 kHz)、3 = LO (1455 kHz)、4 = 和 (2455 kHz)
 - **LO が一番大きい** (巻線でコレクタにも強く乗る)。RF と和は IFT1 の同調から外れて小さい
@@ -591,6 +619,10 @@ markers: [455k, 1000k, 1455k, 2455k]
 ### オシロスコープで見る
 
 レベルは目安 (IFT3 の 2 次で peak 0.5 V、D1 の順方向電圧を 0.1 V と置いた)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/10-superheterodyne.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -602,7 +634,7 @@ ch2: {wave: = 0.5V * (1 + 0.3 * sin(2 * pi * 1kHz * t)) * sin(2 * pi * 455kHz * 
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/10-superheterodyne.svg)
+</details>
 
 - CH2 は 455 kHz の IF。200 µs/div では 1 周期 (2.2 µs) は見えず、**包絡線が 1 kHz でふくらむ帯**に見える (山 0.5 × 1.3 = 0.65 V、谷 0.5 × 0.7 = 0.35 V)
 - CH1 は検波出力。包絡線をなぞった 1 kHz の正弦波が直流に乗る
@@ -630,6 +662,8 @@ measure: [vmax, vmin, freq]
 2SC1815 は 9-25 と同じ代用モデル、2SC2120・2SA950 は hFE = 200 と置いた仮定のモデル (実測ではない)。
 トラッキングの表・IFT の L・イメージの減衰・検波の時定数は、式を Python で解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の計算値 | LTspice・式での値 | 判定 |
 | --- | --- | --- | --- |
 | Q1・Q2 のエミッタ電圧 | 0.56 V | 0.527 V (hFE 250、V<sub>BE</sub> 0.63 V) | 合う (V<sub>BE</sub> の仮定の差) |
@@ -644,6 +678,8 @@ measure: [vmax, vmin, freq]
 | イメージの減衰 (Q = 50) | 69 倍、37 dB | 69.3 倍、36.8 dB | 合う |
 | 検波の時定数の上限 | 506 µs | 506.1 µs (RC は 100 µs) | 合う |
 | 出力の低域カット | 90 Hz | 90.4 Hz | 合う |
+
+</details>
 
 図7・図8 のレベルは結合で決まる「目安」。局発と混合を兼ねる 1 石、放送の受信、バーアンテナの感度は対象外。
 

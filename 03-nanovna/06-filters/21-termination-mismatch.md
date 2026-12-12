@@ -56,6 +56,10 @@ E24 の 51 Ω を使う。50 Ω ちょうどでなくても、直流の S21 か�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/21-termination-mismatch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 5 次チェビシェフの両端に終端を変える抵抗 (R1・R2 は直列、R3・R4 は並列)
@@ -90,7 +94,7 @@ notes:
   - text 12,5.5 center: 組 B は R1・R2 が 51 Ω、組 C は R3・R4 が 51 Ω (ほかは 0 Ω か外す)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/21-termination-mismatch.svg)
+</details>
 
 - 図は全部の場所を描いた。組ごとに挿す物は「部品」の表のとおり
 - R3・R4 は SMA に近い側に置く。フィルタから見た相手が「50 Ω の VNA と 51 Ω の並列」になる
@@ -99,6 +103,10 @@ notes:
 
 6-11 の基板を横に 7 列延ばし、両端に R1・R3 と R4・R2 の場所を足した。部品面から見た図。
 R1・R2 は挿し替えるので、リードを長めに残す。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/21-termination-mismatch.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -147,7 +155,7 @@ wires:
   - f32 -- h32 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/21-termination-mismatch.svg)
+</details>
 
 ## 掃引の設定
 
@@ -162,6 +170,10 @@ wires:
 
 3 枚とも掃引とマーカー (1・10.4・28・35 MHz) をそろえる。1 MHz は直流の代わりの基準、
 10.4 MHz は組 B の谷、28 MHz は組 C の谷。組 A (6-11 の図3 と同じ形)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/21-termination-mismatch-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -184,9 +196,13 @@ markers:
   - 35M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/21-termination-mismatch-1.svg)
+</details>
 
 組 B (101 Ω で終端)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/21-termination-mismatch-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -211,9 +227,13 @@ markers:
   - 35M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/21-termination-mismatch-2.svg)
+</details>
 
 組 C (25.2 Ω で終端)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/21-termination-mismatch-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -238,7 +258,7 @@ markers:
   - 35M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/21-termination-mismatch-3.svg)
+</details>
 
 ## 見るべき値
 
@@ -281,6 +301,8 @@ markers:
 `sim/21-termination-mismatch.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 / S11 | −0.01 dB / −24.86 dB | −0.01 dB / −24.86 dB | 合う |
@@ -295,6 +317,8 @@ markers:
 | 図5 | 10.4 MHz | S21 / S11 | −6.43 dB / −9.50 dB | −6.43 dB / −9.50 dB | 合う |
 | 図5 | 28 MHz | S21 / S11 | −7.36 dB / −11.87 dB | −7.36 dB / −11.87 dB | 合う |
 | 図5 | 35 MHz | S21 / S11 | −18.39 dB / −7.23 dB | −18.39 dB / −7.23 dB | 合う |
+
+</details>
 
 12 点すべて図の読み値と合う。
 直流からの差の表 (谷・−3 dB・35 MHz) は、同じモデルを 1 kHz おきに計算して読んだ (算術)。

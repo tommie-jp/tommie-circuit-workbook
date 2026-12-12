@@ -24,6 +24,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/06-flyback.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 フライバックコンバータ (T1 の 2 次は巻き始め B1 を GND へ)
@@ -75,7 +79,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/06-flyback.svg)
+</details>
 
 - 図1 の T1 は FT37-43 (フェライトのトロイダルコア) に 1 次 20 回・2 次 40 回を巻いた手巻きのトランス。巻き始めが A1 と B1 で、同じ向きに巻く (6-8 の極性の点)
 - M1 (2N7000) が 1 次の巻線の下側をスイッチする。ゲートは W1 (0/5 V、50 kHz) から RG (100 Ω。Ω はオーム) で駆動し、RGS (10 kΩ) で W1 を外したときに切っておく
@@ -84,6 +88,10 @@ style:
 - T1 の 2 次の巻き始め B1 からの線は、B2 からの線と交わるが、交点に黒丸は無く、つながっていない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/06-flyback.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -129,7 +137,7 @@ wires:
   - AD1.W1 -- j4 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/06-flyback.svg)
+</details>
 
 図2 は上のブロックに T1 と 2 次の回路、下のブロックに M1 とゲート・クランプを置いた。
 
@@ -157,6 +165,10 @@ wires:
 | Time | 5 µs/div (50 µs に 2.5 周期) |
 | Trigger | CH1、立ち下がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/06-flyback.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ドレイン (CH1) は 4 µs のオンの後に 9 V へ跳ね、出力 (CH2) は約 7.8 V
@@ -168,7 +180,7 @@ cursors: [0.5us, 4.5us]
 measure: [vmax, vmin, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/06-flyback.svg)
+</details>
 
 図3 は LTspice の値で描いた想定の波形で、実測ではない。ドレインは、オンの 4 µs (0〜4 µs。カーソルの間隔 4 µs がその長さ) は 0 V 近く、オフになると 2 次の電圧の半分
 (出力 7.8 V + D2 の 0.35 V を 2 で割った 4.1 V) が電源の 5 V に足されて約 9.1 V になる。2 次の電流が 0 になる (エネルギーを使い切る) と 5 V に戻る。
@@ -216,6 +228,8 @@ RL を外す (負荷なし) と、ためたエネルギーの行き場が無く�
 `sim/06-flyback.cir` で図1 を 20 ms の過渡解析で走らせ、終わりの 2 ms で出力・ドレイン・電流を読んだ。デューティを 10・20・30 % に振った。
 T1 の L は A<sub>L</sub> から、結合係数 0.95 と巻線の抵抗は仮定、2N7000 は 2-17 と同じ代用のモデル。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力 (デューティ 20 %) | 約 7.8 V (損失なしの計算 9.3 V) | 7.76 V | 合う (計算との差は損失) |
@@ -225,6 +239,8 @@ T1 の L は A<sub>L</sub> から、結合係数 0.95 と巻線の抵抗は仮�
 | 電源の電流 (20 %) | 約 13 mA | 13.3 mA | 合う |
 | 効率 (20 %) | 約 76 % | 75.7 % | 本文の値は LTspice の読み |
 | 出力のリップル (20 %) | 約 18 mVpp | 17.6 mVpp | 合う |
+
+</details>
 
 2 次の巻き方を逆 (B2 を GND) にしたモデルでは、出力は 7.6 V でも効率が 37 % に落ち、ドレインが 22 V まで上がった (同じデッキで L2 の向きだけを替えた)。
 巻き始めを取り違えると、出力は出るが別の回路になる。

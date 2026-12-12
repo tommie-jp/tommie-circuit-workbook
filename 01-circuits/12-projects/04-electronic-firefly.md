@@ -18,6 +18,10 @@ LED を点滅させるだけなら 555 で足りるが、明るさを**なめら
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/04-electronic-firefly.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 シュミット (U1B) と積分 (U1A) の三角波で、Q1 が LED の電流をゆっくり増やし減らす
@@ -64,7 +68,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/04-electronic-firefly.svg)
+</details>
 
 - U1 は LM358 (2 回路入り)。図では電源のピンを省いた。8 番が 5 V、4 番が GND。U1A (1〜3 番) が積分、U1B (5〜7 番) がシュミット
 - **基準の電圧 V<sub>ref</sub>**: 単電源なので、R5 (33 kΩ (オーム)) と R6 (18 kΩ) で 5 V × 18 / 51 = 1.76 V を作り、4-19 の 0 V の代わりにする。
@@ -84,6 +88,10 @@ style:
 ## ユニバーサル基板に組む
 
 作品として飾っておくので、ブレッドボードではなく perfboard に組む。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/04-electronic-firefly.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -156,7 +164,7 @@ notes:
   - text x12 red large bold center: 2+
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/04-electronic-firefly.svg)
+</details>
 
 - 部品面から見た図。上の 17 行が 5 V、下の 5 行が GND。左端の a17・a5 に AD3 の Supplies をつなぐ
 - U1 (LM358) は切り欠きを左にして h12〜k12・h9〜k9 に挿す。上の段が左から 8 番 (V+、h12)・7 番 (SQ)・6 番・5 番、下の段が左から 1 番 (TRI、h9)・2 番・3 番・4 番 (GND、k9)
@@ -185,6 +193,10 @@ notes:
 | Measurements | Frequency・Maximum・Minimum |
 | カーソル | X1 を 0.68 s (TRI の山)、X2 を 2.04 s (TRI の谷) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/04-electronic-firefly.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 三角波 (CH1) が上にいる間だけ R3 に電圧が出る (LED の電流 × 68 Ω)
@@ -196,7 +208,7 @@ cursors: [0.68s, 2.04s]
 measure: [freq, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/04-electronic-firefly.svg)
+</details>
 
 - CH1 は 0.58〜2.90 V、0.37 Hz の三角波。X1 (山) で CH1 = 2.90 V・CH2 = 0.78 V (LED は 11 mA)、X2 (谷) で CH2 = 0 V (LED は消えている)
 - 図の CH2 は TRI − 2.12 V を 0 V で切った折れ線で描いた。実物では 3 つの PN 接合がなめらかに開くので、裾が丸く、点き始めは TRI = 1.5 V あたりから。
@@ -237,6 +249,8 @@ measure: [freq, vmax, vmin]
 `sim/04-electronic-firefly.cir` で、電源を入れてから 30 秒の過渡解析をし、10〜30 秒の定常で測った。LM358 は 1 極の汎用モデル
 (出力 High は電源 − 1.5 V、Low は 0.1 V の仮定、入力バイアス電流は無し)、Q1 は 2SC1815 の代用、LED は緑の仮定のモデルで表した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V<sub>ref</sub> | 1.76 V | 1.765 V | 合う |
@@ -247,6 +261,8 @@ measure: [freq, vmax, vmin]
 | LED が点き始める TRI (0.1 mA) | 約 1.5 V | 1.54 V | 合う |
 | 光っている時間 (0.1 mA 以上) | 1.6 秒ほど | 1.59 秒 | 合う |
 | LED の平均の電流・Q1 の V<sub>CE</sub> の最小 | 2.2 mA・飽和しない | 2.23 mA・0.72 V | 合う |
+
+</details>
 
 ## 出典
 

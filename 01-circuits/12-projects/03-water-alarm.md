@@ -24,6 +24,10 @@ board: PF
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/03-water-alarm.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 水で橋渡しされるとダーリントンが導通しブザーが鳴る
@@ -55,7 +59,7 @@ wires:
   - Q2.E -- 9,10
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/03-water-alarm.svg)
+</details>
 
 - P1・P2 が電極 (むき出しの導線の先や、金属のねじ)。乾いている間は
   抵抗が無限大 (未接続) で、Q1 のベースは Rb (1 MΩ) で GND に引かれて
@@ -87,6 +91,10 @@ wires:
 ## ユニバーサル基板に組む
 
 水回りに置いたままにする作品なので、ブレッドボードではなくユニバーサル基板に組む。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/03-water-alarm.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -147,7 +155,7 @@ notes:
   - text i4 red large bold center: 1-/2-
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/03-water-alarm.svg)
+</details>
 
 - 2SC1815 は E-C-B の順 (東芝の実物の並び)。Q1 (e10=E, d10=C, c10=B)・
   Q2 (i10=E, h10=C, g10=B) と、どちらも左右を返して (左から B・C・E) 10 行に揃えて置く。
@@ -201,6 +209,10 @@ notes:
 | Measurements | Maximum・Minimum |
 | カーソル | X1 を水につかる前 (−200 ms)、X2 をつかったあと (500 ms) に置く |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/03-water-alarm.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 電極が水につかると、ベース (CH1) が上がりコレクタ (CH2) が落ちる
@@ -212,7 +224,7 @@ cursors: [-200ms, 500ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/03-water-alarm.svg)
+</details>
 
 - 図3 の X1 (水につかる前) は CH1 が 0 V、CH2 が 5 V。X2 (つかったあと) は CH1 が約 1.4 V (V<sub>BE</sub> 2 段分)、CH2 が約 0.8 V (ダーリントンの V<sub>CE</sub>)。
   上の表 (ベース電圧・V<sub>CE</sub>) の計算値と同じ値で、実測ではない
@@ -241,6 +253,8 @@ measure: [vmax, vmin]
 `sim/03-water-alarm.cir` で、図1 を水の抵抗 R<sub>water</sub> を振って解いた。Q1・Q2 は 2SC1815 の代用 (02-transistors/sim と同じ、BF = 250)、
 ブザーは 30 mA 前後の目安を 167 Ω の抵抗で表した。LED は 1-1 と同じ仮定のモデル。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 乾いている (開) のベースとコレクタ | 0 V・5 V (OFF) | 0 V・5.0 V | 合う |
@@ -251,6 +265,8 @@ measure: [vmax, vmin]
 | R<sub>water</sub> = 300 Ω〜2 kΩ (電極が近い・濃い水) | ベース電流 ≦ 0.5 mA | 0.35 / 0.30 mA、コレクタ 0.78 V | 合う |
 | R<sub>water</sub> = 100 kΩ | 鳴りが鈍くなる | コレクタ 0.81 V (鳴る) | 合う (ブザーは鳴る側) |
 | R<sub>water</sub> = 1 MΩ | 落ちきらない | コレクタ 0.88 V、ベース電流 3.6 µA | 蒸留水でも hFE の積が大きいので鳴る側。ブザーの電圧は 4.1 V |
+
+</details>
 
 本文の「ベースが 1.2 V」は V<sub>BE</sub> を 1 段 0.6 V と置いた目安で、Q2 に 37 mA 流す今の条件では 1.4 V 近くになる。
 コレクタの 0.8 V は図3 と同じ。本文・図3 の値を 1.4 V にそろえた。

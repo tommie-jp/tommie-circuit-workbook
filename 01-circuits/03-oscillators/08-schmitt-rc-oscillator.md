@@ -21,6 +21,10 @@ Analog Discovery 3 (AD3、0-3) の電源で動かし、Scope で C1 の電圧が
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/08-schmitt-rc-oscillator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 40106 の RC 発振
@@ -48,7 +52,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/08-schmitt-rc-oscillator.svg)
+</details>
 
 - 図1 の **U1 の入力と出力を Rf (100 kΩ (キロオーム)) でつなぎ、入力から GND へ C1 (10 nF) を
   入れた**のがこの発振の全て。C1 の電圧が U1 の**上のしきい値 V<sub>T+</sub>**
@@ -77,6 +81,10 @@ style:
   出力が切り替わる瞬間に IC が引く電流を近くから補う
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/08-schmitt-rc-oscillator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -127,7 +135,7 @@ wires:
   - SC.1- -- -b24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/08-schmitt-rc-oscillator.svg)
+</details>
 
 図2 は図1 と同じ並びで、左から C1・Rf、40106、R2・D1 の順。
 
@@ -187,6 +195,10 @@ High の間が充電・Low の間が放電と 1 対 1 に並ぶから。U2 の�
 
 図3 は、見えるはずの画面 (しきい値の典型値で計算して描いた図)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/08-schmitt-rc-oscillator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C1 の電圧 (CH2) が 1.9〜2.9 V を往復し、U1 の出力 (CH1) が反転
@@ -204,7 +216,7 @@ notes:
   - text ch2 389.5us 2.9V: VT+ 2.9 V
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/08-schmitt-rc-oscillator.svg)
+</details>
 
 - CH2 は上り坂 (充電) と下り坂 (放電) が交互に続く、三角に近い波。最大 2.90 V が V<sub>T+</sub>、
   最小 1.90 V が V<sub>T-</sub>。赤い丸の所 (CH2 が V<sub>T+</sub> か V<sub>T-</sub> に届いた瞬間) で CH1 が切り替わる
@@ -234,11 +246,15 @@ U1 の出力の方形波を AD3 の Spectrum で見て奇数倍の高調波を�
 この題は LTspice の対象外。周期は 40106 のしきい値 V<sub>T+</sub>・V<sub>T-</sub> だけで決まり、しきい値はデータシートの典型値を**仮定として置いた値**。
 SPICE のモデルにしても、置いた値から式どおりの周期が出るだけで、実物の確かめにならない。算術で式を確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | 充電 t<sub>H</sub> | 0.390 ms | 1 ms × ln(3.1 ÷ 2.1) = 0.390 ms | 合う |
 | 放電 t<sub>L</sub> | 0.423 ms | 1 ms × ln(2.9 ÷ 1.9) = 0.423 ms | 合う |
 | 周期・周波数 | 0.812 ms・約 1.23 kHz | 0.812 ms・1.231 kHz | 合う |
+
+</details>
 
 ## 出典
 

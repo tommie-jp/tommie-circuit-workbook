@@ -26,6 +26,10 @@ Q が分かれば、比帯域の目安は **Δf (Δ はデルタ) / f₀ ≈ 1 /
 
 7-2 と同じ形の等価回路。今度は**ちょうど 144 MHz で共振**するように C を選ぶ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/06-antenna-bandwidth.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 144 MHz にちょうど合わせたダイポール (直列 RLC の等価回路)
@@ -42,7 +46,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/06-antenna-bandwidth.svg)
+</details>
 
 ## 掃引の設定
 
@@ -61,6 +65,10 @@ wires:
 免許の要らない微弱無線局の上限は、3 m の距離で 500 µV/m (マイクロボルト毎メートル、322 MHz 以下)・35 µV/m
 (322 MHz〜10 GHz) (電波法施行規則 第 6 条)。1 mW に満たない出力 (0-3) でもアンテナから
 出ればこれを超えうるので、**掃引は測る間だけにし、つないだまま掃引を続けない**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/06-antenna-bandwidth.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -82,7 +90,7 @@ notes:
   - band 138.3M 150M: SWR 2 の幅
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/06-antenna-bandwidth.svg)
+</details>
 
 - SWR の最小は 144 MHz 付近で 1.40 (R = 70 Ω と 50 Ω の比)
 - SWR = 2 になる点はおよそ 138.3 MHz と 150.0 MHz。**帯域幅は約 11.7 MHz**
@@ -114,11 +122,15 @@ notes:
 `sim/06-antenna-bandwidth.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 138.3 MHz | SWR | 2.01 | 2.01 | 合う |
 | 図2 | 144 MHz | SWR | 1.40 | 1.40 | 合う |
 | 図2 | 150 MHz | SWR | 1.99 | 1.99 | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

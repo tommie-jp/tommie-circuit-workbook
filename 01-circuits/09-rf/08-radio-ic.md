@@ -24,6 +24,10 @@ LMF501T (三ツ美電機)。どちらも製造は終わっているが、互換�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/08-radio-ic.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 TA7642 の応用回路 (電源 1.5 V)
@@ -69,7 +73,7 @@ notes:
   - text 11.3,6.6 small blue left: "PIN 3 (OUT) は出力と電源の入口"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/08-radio-ic.svg)
+</details>
 
 IC のまわりの定数は、データシートの応用回路 (APPLICATION CIRCUIT) と試験回路 (TEST CIRCUIT) に合わせた。
 
@@ -92,6 +96,10 @@ IC のまわりの定数は、データシートの応用回路 (APPLICATION CIR
 - AGC の幅は typ 30 dB。強い局では利得が自動で下がる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/08-radio-ic.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -158,7 +166,7 @@ wires:
   - +t30 -- +b30 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/08-radio-ic.svg)
+</details>
 
 - 赤レール = +1.5 V、青レール = GND。上下の + レールは 30 列、− レールは 29 列の線でつなぐ
 - IC1 は下のブロックの h 行の 10・11・12 列 (PIN 1・2・3)。印字のある平らな面を手前 (下) に向けると、左から PIN 1・2・3 (データシートの外形図)。
@@ -205,6 +213,10 @@ VC1 は約 100 pF に回しておく (f<sub>0</sub> = 1 / (2π√(250 µH × 100
 | Scope CH2 (2+ = W1 の出力側) | Coupling DC、10 mV/div、Offset −15 mV (0 V を中央より 1.5 目盛下へ) |
 | Scope 時間軸・トリガ | 200 µs/div、CH1 の立ち上がり |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/08-radio-ic.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 AM 試験信号 (CH2) と Cout の出口の検波出力 (CH1) — 出力の大きさは仮定
@@ -216,7 +228,7 @@ measure: [vpp, freq]
 cursors: [250us, 750us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/08-radio-ic.svg)
+</details>
 
 - 図3 は目安の画面で、実測ではない。CH2 は W1 に設定した AM 信号 (1 MHz は塗りつぶされた帯に見え、帯の太さが 1 kHz で太り細りする)。
   CH1 は Cout を通った検波後の 1 kHz で、振幅 10 mV (20 mVpp) は**仮定した値**。

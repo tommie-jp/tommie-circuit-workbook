@@ -20,6 +20,10 @@ board: [BB, PF]
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/08-mcu.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 top to bottom direction
@@ -52,7 +56,7 @@ CLK --> DISP
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/08-mcu.svg)
+</details>
 
 ## ADC と FFT の設計値 (案)
 
@@ -88,6 +92,10 @@ pure Python の FFT 512 点は窓の進み (32 ms) に間に合わない見込�
 
 AM 検波の出力 ([02-radio.md](02-radio.md) の OUT) を、AC 結合で直流を切り、3.3 V の分圧で 1.65 V のバイアスを乗せ、
 コンデンサ 1 つのローパス (約 3 kHz) を通して Pico 2 の ADC0 (GP26) に入れる。電源は Pico 2 の 3V3 ピンから取る。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/08-mcu.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -125,7 +133,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/08-mcu.svg)
+</details>
 
 左から、AC 結合の C1、3.3 V を Ra と Rb で半分にするバイアス、低域をなだらかに落とす Cf、ADC の入力の順に並べた。
 Ra と Rb は同じ 220 kΩ (キロオーム) なので、節点の直流は 3.3 V の半分の 1.65 V になる。
@@ -149,6 +157,10 @@ Ra と Rb は同じ 220 kΩ (キロオーム) なので、節点の直流は 3.3
   精度が出なければ、オペアンプのボルテージフォロワを間に足す。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/08-mcu.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -182,7 +194,11 @@ wires:
   - AD.1- -- -t16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/08-mcu.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/08-mcu.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -227,7 +243,7 @@ notes:
   - mark o11 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/08-mcu.svg)
+</details>
 
 図2 はブレッドボード、図2b は同じ回路をユニバーサル基板に組む図。次の説明は図2 のもので、図2b は「ユニバーサル基板に組むとき」に書く。
 
@@ -278,6 +294,10 @@ notes:
 
 ### 前処理の周波数特性
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/08-mcu-1.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 ADC の前処理の周波数特性 (計算)
@@ -291,9 +311,13 @@ notes:
   - mark 4k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/08-mcu-1.svg)
+</details>
 
 ### ADC 入力の波形
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/08-mcu-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -305,7 +329,11 @@ measure: [vpp, avg, freq]
 cursors: [0, 568us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/08-mcu-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/08-mcu-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -316,7 +344,7 @@ ch1: {wave: "= 26mV * sin(2 * pi * 440Hz * t) * (step(t + 50ms) - step(t - 50ms)
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/08-mcu-2.svg)
+</details>
 
 ### FFT 512 点の結果
 
@@ -324,6 +352,10 @@ spectrum フェンスの AD3 は、掃引の終わりの 2.56 倍が標本化周
 Pico 2 の 8 kHz・512 点とは合わない (8 kHz にするには掃引の終わりが 3.125 kHz で、512 点にはできない)。
 そこで、Pico 2 のプログラムが出す FFT の結果を、graph フェンスで描いた。窓は Hann、縦軸は 440 Hz の山を 0 dB にした相対値。
 **実測ではなく、理想の正弦波から計算した値**で、−60 dB より低い所は −60 dB に切った。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/08-mcu-2.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -428,7 +460,7 @@ notes:
   - mark 875
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/08-mcu-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -454,6 +486,8 @@ check の読み値と突き合わせた値。
 
 `sim/08-mcu.cir` で、AC 結合・バイアス・ローパス (図2) を AC 解析した。FFT は SPICE の対象外で、ビンの算術だけを確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 利得 440 Hz | −5.71 dB | −5.73 dB | 合う |
@@ -463,6 +497,8 @@ check の読み値と突き合わせた値。
 | 低域の折れ点 | 約 3.04 kHz | 3.02 kHz | 合う |
 | 通過する割合 (中域) | 0.524 (−5.6 dB) | 0.524 (−5.6 dB) | 合う |
 | FFT のビン (8 kHz / 512 = 15.6 Hz) | 440 Hz は第 28 ビン、880 Hz は第 56 ビン | 28.2・56.3 | 合う |
+
+</details>
 
 ## 出典
 

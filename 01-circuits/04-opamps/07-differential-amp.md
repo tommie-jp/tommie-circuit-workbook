@@ -17,6 +17,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/07-differential-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 差動増幅
@@ -50,7 +54,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/07-differential-amp.svg)
+</details>
 
 - 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - V1 (0.5 V) は R1 (10 kΩ (キロオーム)) を通って − 入力へ、V2 (0.8 V) は R3 (10 kΩ) を通って + 入力へ入る。
@@ -62,6 +66,10 @@ style:
   同相成分をどれだけ消せるかの比を**同相除去比**と呼び、実測では抵抗の誤差 (E24 系列の 1% 品でも) がその限界になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/07-differential-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -102,7 +110,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/07-differential-amp.svg)
+</details>
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、Wavegen の W1・W2 が V1・V2 に当たる。
   W1 と W2 は振幅 0 V のまま直流のオフセットだけを出す (W1 = 0.5 V、W2 = 0.8 V)。電源のレールの分け方は 4-2 と同じ
@@ -156,12 +164,16 @@ AD3 の Scope (または テスターの直流電圧レンジ) で、GND を基�
 `sim/07-differential-amp.cir` と `sim/07-differential-amp-range.cir` で図1 の直流を解いた。
 オペアンプは 1 極の簡易モデル (出力は V+ − 1.5 V と V− + 0.1 V で頭打ち。LM358 相当の**仮定**で、実測ではない)。入力の同相範囲はモデルに入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V1 = 0.5 V・V2 = 0.8 V | 3.0 V | 3.000 V | 合う |
 | V1 = 1.5 V・V2 = 1.8 V | 3.0 V (変わらない) | 3.000 V | 合う |
 | V1 = V2 = 2 V | 約 0 V | 0 V | 合う (抵抗の誤差は入れていない) |
 | 差を 0.2・0.34・0.4 V にしたとき | 出力は 3.5 V ほどで頭打ち | 2.0 V・3.40 V・3.5 V (頭打ち) | 合う (頭打ちはモデルに置いた値) |
+
+</details>
 
 ## 出典
 

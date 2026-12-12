@@ -46,6 +46,10 @@ E12 の **33 pF** にして 145 MHz で合わせ直すと x = 33.6°、**長さ 
 
 CH0 と CH1 の間を SMA の T 型アダプタで直結し、T の 3 つ目の口にスタブを挿す (5-7 と同じ)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/18-coax-stub-notch-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 T で分けた先端開放の同軸スタブ
@@ -65,7 +69,11 @@ notes:
   - text 5,5.4 center: 開放
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/18-coax-stub-notch-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/18-coax-stub-notch-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -84,7 +92,7 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/18-coax-stub-notch-2.svg)
+</details>
 
 - 図1 の TL1 の先は意図して開放のままにしてある (check が「どこにもつながっていない」と言うのはこのため)。
   長さは表のスタブ A か B
@@ -108,6 +116,10 @@ wires:
 (ノッチの周波数は長さに反比例。1 % 詰めると 1 % 上がる)。マーカーは 2 つのバンドの両端。
 スタブ A の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/18-coax-stub-notch-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -127,9 +139,13 @@ notes:
   - band 430M 440M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/18-coax-stub-notch-1.svg)
+</details>
 
 スタブ B。掃引もマーカーも図4 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/18-coax-stub-notch-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -150,7 +166,7 @@ notes:
   - band 430M 440M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/18-coax-stub-notch-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -182,6 +198,8 @@ notes:
 `sim/18-coax-stub-notch.cir` で、図4・図5 の `dut:` のモデルと、先に 33 pF を付けたスタブを LTspice の AC 解析にかけた
 (50 Ω の電源と 50 Ω の終端。ケーブルは損失の無い T 素子、開放は 1 TΩ)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 本文の数字 (S21) | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 図4 (A) | 144 / 146 MHz | −0.34 / −0.35 dB | −0.34 / −0.35 dB | 合う |
@@ -191,6 +209,8 @@ notes:
 | 33 pF 付き | 144 / 145 / 146 MHz | −36.87 dB / 深い / −36.73 dB | −36.87 / −76.92 / −36.73 dB | 合う |
 | 33 pF 付き | 430 / 435 / 440 MHz | 0.00 dB | 0.00 / 0.00 / 0.00 dB | 合う |
 | 33 pF + ESL 0.5 nH | 145 / 435 MHz | ノッチが下にずれる / 通す | −37.84 / 0.00 dB | 合う |
+
+</details>
 
 t⁴ + 6t² − 3 = 0 → t = 0.681・x = 34.3°・C = 32.2 pF、33 pF での x = 33.6°・127.5 mm、∞ の 441 MHz は算術 (Python で数え直した)。
 

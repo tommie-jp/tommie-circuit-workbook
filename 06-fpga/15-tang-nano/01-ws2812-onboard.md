@@ -203,6 +203,10 @@ openFPGALoader -b tangnano20k top.fs
 **これは測る画面ではない。** 79 番ピンはヘッダの 27 番にも出ている (Sipeed のピン配置図の `2812_DIN`) が、実機で測っていないので、AD3 をつなぐ図にしていない。
 図の枠は、7-12 の Logic の設定 (4 µs/div、100 MS/s) に合わせてある。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/01-ws2812-onboard.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 赤 (G 0x00・R 0x1f・B 0x00) の 24 ビット。12〜16 ビット目の 5 個が長い 1
@@ -216,7 +220,7 @@ cursors: [14259.3ns, 15518.5ns]
 trigger: din rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/01-ws2812-onboard.svg)
+</details>
 
 - 24 個の立ち上がりが 1259.3 ns ごとに並ぶ。R の 0x1f = 0001 1111 の下 5 ビットに当たる 12〜16 番目だけが 815 ns の長い 1
 - X1 と X2 は 12 番目と 13 番目のビットの 1 の中。ΔX (Δ はデルタ) が 1 ビットの 1259.3 ns、1/ΔX が 794 kHz
@@ -224,6 +228,10 @@ trigger: din rising at 0s
 ## 電池で動かす
 
 図2 は、書き込んだあとの Tang Nano 20K を単 3 電池 3 本 (4.5 V) で動かす配線。LED はボードの上にあるので、ほかに線は要らない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/01-ws2812-onboard.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -248,7 +256,7 @@ wires:
   - -t11 -- a11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/01-ws2812-onboard.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` (40 番ピン、10 列) へ赤の線を下ろす。

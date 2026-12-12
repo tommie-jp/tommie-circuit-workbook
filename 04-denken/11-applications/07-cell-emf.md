@@ -28,6 +28,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/07-cell-emf.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電池の等価回路と負荷 (CH1 で端子電圧)
@@ -51,7 +55,7 @@ notes:
   - text 3,7.4 blue: 電池 (等価回路)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/07-cell-emf.svg)
+</details>
 
 - B1 と r は電池の**等価回路** (青い枠の中は電池そのもの)。E と r は実物には別々の部品として無く、測った値から決める。
   図の値はダニエル電池の目安 (E 1.10 V、r 50 Ω (オーム))
@@ -91,6 +95,10 @@ notes:
 
 AD3 の Supplies と Wavegen は使わない — 電池そのものが電源で、AD3 は 2 ch の電圧計として使う。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/07-cell-emf.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 100 Ω をつないだ後の端子電圧 — ボルタ電池は下がり続け、ダニエル電池は保つ (目安)
@@ -105,7 +113,7 @@ notes:
   - text ch2 40s 0.733V: ダニエル電池 (CH2)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/07-cell-emf.svg)
+</details>
 
 図2 の電圧は目安。ボルタ電池は 0.95 V から、100 Ω をつないだ瞬間に r の分だけ下がり (0.63 V)、そのあと分極で τ (タウ) 10 s ほどで 0.2 V 近くまで下がるとした。
 分極の速さと下がる先は、液の濃さ・銅板の磨き方・温度で大きく変わる。
@@ -121,6 +129,10 @@ notes:
 | 470 Ω | 2.12 mA | 0.994 V | 50 Ω |
 | 220 Ω | 4.07 mA | 0.896 V | 50 Ω |
 | 100 Ω | 7.33 mA | 0.733 V | 50 Ω |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/graph/07-cell-emf.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -140,7 +152,7 @@ notes:
   - mark 7.333
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/graph/07-cell-emf.svg)
+</details>
 
 | ボルタ電池・100 Ω | 端子電圧 | 電流 | 見かけの r = (0.95 V − V) / I |
 | --- | --- | --- | --- |
@@ -163,6 +175,8 @@ notes:
 `sim/07-cell-emf.cir` で、ダニエル電池の等価回路 (E 1.10 V・r 50 Ω、仮定) に R_L をつないだ動作点を、R_L の 4 つの値で解いた。
 ボルタ電池の分極は電気化学の現象で SPICE の対象外。図2 の目安の式 0.20 V + 0.433 V × e^(−t/10 s) を算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 kΩ の V / I | 1.048 V / 1.05 mA | 1.0476 V / 1.0476 mA | 合う |
@@ -171,6 +185,8 @@ notes:
 | 100 Ω | 0.733 V / 7.33 mA | 0.7333 V / 7.3333 mA | 合う |
 | (E − V) / I | 50 Ω | 50.00 Ω (4 点とも) | 合う |
 | ボルタ 1 s 後・30 s 後 | 0.592 V / 0.222 V | 算術: 0.20 + 0.433 e^(−0.1) = 0.592、0.20 + 0.433 e^(−3) = 0.222 | 合う |
+
+</details>
 
 ## 出典
 

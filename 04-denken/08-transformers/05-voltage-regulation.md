@@ -29,6 +29,10 @@ AC 出力の AC アダプタで同じことを見るのが 0-5 で、中身の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/05-voltage-regulation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 無負荷と負荷時の 2 次電圧を測る回路
@@ -56,7 +60,7 @@ notes:
   - text 9,5 small: (16 Ω を 2 本並列。33 Ω・16 Ω にも替える)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/05-voltage-regulation.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。1 kHz、振幅 2 V。1 次にシャントは入れない (W1 の出力抵抗はほぼ 0 Ω なので、V1 は負荷によらず 2 V)
 - S1 は RL をつなぐか外すか。実物ではスイッチを使わず、RL の片ピンを抜き挿しする
@@ -64,6 +68,10 @@ notes:
 - RL は 8 Ω (16 Ω を 2 本並列、このトランスの定格の負荷)。軽い負荷として 33 Ω・16 Ω でも測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/05-voltage-regulation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -93,7 +101,7 @@ wires:
   - AD.2- -- -t9 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/05-voltage-regulation.svg)
+</details>
 
 - 配線は 8-4 と同じ。RL は 16 Ω の 2 本 (RL1 を h 行、RL2 を j 行) で、15・18 列の下ブロックに挿すと並列の 8 Ω になる
 - 無負荷を測るときは RL1・RL2 の 18 列側のピンを抜く (図1 の S1 を開くのに当たる)。
@@ -110,6 +118,10 @@ wires:
 
 同じ設定で、無負荷 (図3) と RL = 8 Ω (図4) の 2 回を読む。V2 は数十 mV なので、CH1 だけ 20 mV/div に上げてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/05-voltage-regulation-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 無負荷 — V2 (CH1、20 mV/div) は 56.6 mV
@@ -120,7 +132,11 @@ ch2: {wave: sine 1kHz 2V, range: 1V/div}
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/05-voltage-regulation-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/05-voltage-regulation-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -132,7 +148,7 @@ ch2: {wave: sine 1kHz 2V, range: 1V/div}
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/05-voltage-regulation-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -171,11 +187,15 @@ measure: [vmax, freq]
 
 `sim/04-efficiency-*.cir` と同じ等価回路 (16 Ω は `sim/04-efficiency-16.cir`、8 Ω は `sim/04b-efficiency-8.cir`、33 Ω は `sim/04-efficiency.cir`)。1 kHz の AC 解析。理想変成器 (n = √(10 kΩ / 8 Ω) = 35.36) に、1 次の R1 = 300 Ω・漏れ X = 300 Ω、2 次 R2 = 0.5 Ω (Req = 925 Ω)、励磁 (I0 = 10 µA (マイクロアンペア)、84° 遅れ。R_c = 1.92 MΩ、L_m = 32 H を 1 次端子に並列) を付けた等価回路。値は本文の仮定で、実物のトランスの測定値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 33 Ω V2 / ε | 55.3 mV / 2.25 % | 55.33 mV / 2.24 % ((56.57 − 55.33) ÷ 55.33) | 合う |
 | 16 Ω | 54.1 mV / 4.64 % | 54.06 mV / 4.64 % | 合う |
 | 8 Ω | 51.8 mV / 9.29 % | 51.76 mV / 9.29 % | 合う |
+
+</details>
 
 ## 出典
 

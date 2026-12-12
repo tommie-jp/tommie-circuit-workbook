@@ -69,6 +69,10 @@ Q<sub>e</sub> が下がる (帯域が広がる)。
 各共振器を GND に落とした線路 (タップの下と上に分けた) と端のコンデンサ、2 本の結合を
 上の端の間の小さな容量 C<sub>K</sub> にまとめた。C<sub>K</sub> は部品ではない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/22-combline-model.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 本のコムライン (等価回路。CK は 2 本の線路の結合)
@@ -99,13 +103,17 @@ notes:
   - text 8,7.3 center: T1A・T2A は 1.7 mm、T1B・T2B は 8.89 mm (94.9 Ω、vf 0.563)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/22-combline-model.svg)
+</details>
 
 ## 実体配線図
 
 表の寸法図。縦の 2 本が共振器で、下の端 (y = 20 mm) は基板の縁。縁に銅箔テープを
 巻いて裏の GND とつなぐ (ビアより GND までの長さが短い)。上の端に C1・C2 を縦に載せ、
 その上の GND の島をビアで裏へ落とす。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/22-combline-model.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -140,7 +148,7 @@ notes:
   - text 15,22: 下の縁は銅箔テープで裏の GND へ
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/22-combline-model.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -173,6 +181,10 @@ notes:
 モデルの値は、結合した線路の計算の S21 に合うよう選んだ (線路 94.9 Ω、C<sub>L</sub> 0.446 pF、
 C<sub>K</sub> 0.0631 pF)。マーカーは Wi-Fi の帯域の両端と、その外 ±240 MHz ほど。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/22-combline-model.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -198,7 +210,7 @@ notes:
   - band 2.4G 2.4835G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/22-combline-model.svg)
+</details>
 
 ## 見るべき値
 
@@ -234,12 +246,16 @@ notes:
 `sim/22-combline-model.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。線路は損失なしの T 素子)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 2.2 GHz | S21 / S11 | −11.18 dB / −0.34 dB | −11.18 dB / −0.34 dB | 合う |
 | 図3 | 2.4 GHz | S21 / S11 | −0.58 dB / −9.03 dB | −0.58 dB / −9.03 dB | 合う |
 | 図3 | 2.4835 GHz | S21 / S11 | −0.01 dB / −27.80 dB | −0.01 dB / −27.80 dB | 合う |
 | 図3 | 2.7 GHz | S21 / S11 | −12.41 dB / −0.26 dB | −12.41 dB / −0.26 dB | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

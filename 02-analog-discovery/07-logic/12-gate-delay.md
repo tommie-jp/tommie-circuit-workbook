@@ -19,6 +19,10 @@ Logic (125 MS/s、1 標本 8 ns) では 1 標本と区別がつかない。そ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/12-gate-delay.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 74HC04 の 6 段を Pattern の方形波で叩き、入口と出口を Scope で見る
@@ -61,13 +65,17 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/12-gate-delay.svg)
+</details>
 
 - 74HC04 の 6 個のインバータを数珠つなぎにする (1 番 → 2 番 → 3 番 → … → 13 番 → 12 番)。6 回反転するので、出口 (12 番) は入口 (1 番) と同じ向きの波になる
 - 入口は Pattern の DIO0。同じ点を Scope の 1+ で、出口を 2+ で見る。1−・2− は GND
 - 電源は Supplies の V+ を 3.3 V。DIO の H (3.3 V) を確実に H と読ませるため (7-15)。C1 (0.1 µF (マイクロファラド)) は電源のデカップリング
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/12-gate-delay.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - c14 -- c11 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/12-gate-delay.svg)
+</details>
 
 - U1 (74HC04) は 10〜16 列、切り欠きが左で 1 番が左下 (f10)。14 番 (VCC、10 列の上) を + レールへ、7 番 (GND、16 列の下) を下の − レールへ。C1 は 8 列と − レールの間で、d 行の赤い線で VCC の列へつなぐ
 - 下の列の 1Y→2A・2Y→3A は g 行の白い短い線。3Y (15 列の下) は橙の線で 18 列へ出し、溝を渡って上の 4A (15 列の上) へ戻す。
@@ -125,6 +133,10 @@ wires:
 | Scope の時間 | 20 ns/div、Sample Rate は最速の 125 MS/s。トリガは CH1 の立ち上がり 1.65 V、トリガの点を左から 2 目盛 |
 | カーソル | X1 = CH1 が 1.65 V を切る点 (0)、X2 = CH2 が 1.65 V を切る点 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/12-gate-delay.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入口 (CH1) と 6 段の出口 (CH2) — 50 % の点の差が 6 段ぶんの遅れ
@@ -136,7 +148,7 @@ cursors: [0, 72ns]
 measure: [rise, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/12-gate-delay.svg)
+</details>
 
 図3 は計算で作った理想の画面で、実測ではない。1 段の遅れを 12 ns と仮定し (下の「見るべき値」)、6 段で 72 ns。Scope の帯域は
 9 MHz の 1 次の低域 (時定数 17.7 ns) と仮定した。どちらの縁も 10〜90 % で約 39 ns なまるが、形が同じなので、1.65 V を切る時刻の差 ΔX (Δ はデルタ) は
@@ -174,6 +186,8 @@ measure: [rise, vmax]
 `sim/12-gate-delay.cir` で、1 段を 12 ns 遅れる理想のインバータ (仮定) として 6 段つなぎ、入口と出口を 9 MHz の 1 次の低域 (Scope の帯域の仮定) に通して
 1.65 V の点の差を読んだ。インバータの遅れも Scope の帯域も仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 段の遅れ (1 番 → 2 番) | 12 ns (仮定) | 12.0 ns | 合う (仮定どおりに組めている) |
@@ -181,6 +195,8 @@ measure: [rise, vmax]
 | 6 段の遅れ (Scope の 2 本で読む、立ち上がり) | 約 72 ns | 73.6 ns | 合う (差 1.4 ns。出口の縁が少し遅いぶん) |
 | 同じく立ち下がり | 約 72 ns | 73.7 ns | 合う |
 | CH1・CH2 の立ち上がり (10〜90 %) | 約 39 ns | 38.8 ns・40.2 ns | 合う |
+
+</details>
 
 なまり (39 ns) が遅れの 1 段ぶん (12 ns) より長くても、2 本の 50 % の点の差は 2 % ほどしか変わらなかった。
 

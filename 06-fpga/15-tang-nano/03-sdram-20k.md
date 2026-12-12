@@ -73,6 +73,10 @@ Winbond W9864G2JH の一番遅い等級 (-7) の値を借りた。**GW2AR-18 の
 
 ## コントローラ
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/03-sdram-20k.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -107,7 +111,7 @@ RD --> I
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/03-sdram-20k.svg)
+</details>
 
 状態の間には NOP を 1〜3 クロック挟む (`S_GAP`。図では省いた)。
 
@@ -370,6 +374,10 @@ Warning: Failed to route net 'u_ctrl.clk' from X0Y27/CLK0 to X54Y10/A1 using ded
 
 シミュレーションの時刻を写した。1 語を読む 1 回ぶんで、ACTIVE を出した `clk` の立ち上がりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/03-sdram-20k.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 ACTIVE の 2 クロックあとに READ、その 2 クロックあと (X2) にデータを取る
@@ -387,7 +395,7 @@ signals:
 cursors: [92.59ns, 148.15ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/03-sdram-20k.svg)
+</details>
 
 - `SCLK` は SDRAM へ行くクロック (`clk` の反転)。SDRAM は `SCLK` の立ち上がりで読むので、ACTIVE (`RAS_N` = 0) を 18.5 ns、READ (`CAS_N` = 0) を 92.6 ns (X1) で読む
 - `DQ_OUT` は SDRAM がデータを出している間 (モデルの値。READ を読んだ次の `SCLK` から 6 ns 後に出し、その次の `SCLK` から 3 ns 後に離す)
@@ -397,6 +405,10 @@ cursors: [92.59ns, 148.15ns]
 ## 電池で動かす
 
 図3 は、書き込んだあとの Tang Nano 20K を単 3 電池 3 本 (4.5 V) で動かす配線。合否はボードの上の LED で見るので、書き込んだあとは USB を抜いてよい。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/03-sdram-20k.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -421,7 +433,7 @@ wires:
   - -t11 -- a11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/03-sdram-20k.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` (40 番ピン、10 列) へ赤の線を下ろす。

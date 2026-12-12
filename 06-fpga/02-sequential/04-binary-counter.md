@@ -21,6 +21,10 @@ device: WEB
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/04-binary-counter.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -45,7 +49,7 @@ R --> OUT : count
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/plantuml/04-binary-counter.svg)
+</details>
 
 ## Verilog
 
@@ -124,6 +128,10 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_counter 
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/04-binary-counter.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 上のビットほど半分の速さで反転する
@@ -144,7 +152,7 @@ buses:
 cursors: [100us, 180us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/04-binary-counter.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

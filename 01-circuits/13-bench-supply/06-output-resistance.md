@@ -21,6 +21,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/06-output-resistance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 線の抵抗 (等価回路の RWP・RWN) の電圧を CH1 と CH2 で読む
@@ -58,13 +62,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/06-output-resistance.svg)
+</details>
 
 - RWP・RWN は線とクリップとブレッドボードの接触を 1 本の抵抗に置き換えた等価回路で、部品ではない。値の 0.1 Ω (オーム) は仮定の目安
 - RL (56 Ω、1 W) が負荷。Q1 (2N7000) が W1 の方形波 (100 Hz・0〜5 V) で RL を開け閉めする。RG (100 kΩ) はゲートを 0 V に落とす抵抗
 - CH1 は + の線の両端 (電源装置の + の端子とブレッドボードの + のレール)、CH2 は − の線の両端 (ブレッドボードの − のレールと電源装置の − の端子)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/06-output-resistance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ wires:
   - AD.2- -- PSU.- blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/06-output-resistance.svg)
+</details>
 
 - 電源装置の + (赤) を上の赤いレール (6 列)、− (黒) を上の青いレール (2 列) へ。この 2 本の線が RWP・RWN
 - CH1 は 1+ を**電源装置の + の端子**に直接クリップで挟み (黄)、1− をブレッドボードの赤いレール (8 列) に挿す (橙)。CH2 は 2+ をブレッドボードの青いレール (20 列)、
@@ -115,6 +123,10 @@ wires:
 2. Scope は CH1・CH2 とも 2 mV/div、時間軸 2 ms/div、トリガは CH1 の立ち上がり 4 mV。数 mV しか無いので、Average (平均) を 16 回ほど掛けると読みやすい
 3. CH1・CH2 の Vmax − Vmin を読み、84 mA で割って線の抵抗を求める
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/06-output-resistance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 負荷 (84 mA) が入るたびに、+ の線 (CH1) と - の線 (CH2) で 8.4 mV ずつ落ちる
@@ -125,7 +137,7 @@ ch2: {wave: square 100Hz 8.36mVpp offset 4.18mV, range: 2mV/div, position: -4div
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/06-output-resistance.svg)
+</details>
 
 図3 は理想 (計算) の画面で、線をそれぞれ 0.1 Ω と仮定した。負荷が入っている 5 ms の間だけ、CH1・CH2 が 8.36 mV になる。
 実物の線では値が違ってよく、読んだ値 ÷ 84 mA がその線の抵抗。切り替わりの瞬間の小さな跳ねは、線のインダクタンスと電源装置の応答による。
@@ -159,6 +171,8 @@ measure: [vmax, vmin, freq]
 `sim/06-output-resistance.cir` で図1 を 30 ms 動かした。電源装置は 5.00 V の理想の電源 + 内部抵抗 5 mΩ (仮定)、線は 0.1 Ω ずつ (仮定)、
 2N7000 は 02-transistors の題と同じ仮定のモデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 負荷の電流 (入っているとき・切れているとき) | 84 mA・0 mA | 83.6 mA・0.003 mA | 合う |
@@ -166,6 +180,8 @@ measure: [vmax, vmin, freq]
 | 端子の電圧の動き | 約 0.4 mV | 5.000 → 4.9996 V (0.42 mV) | 合う |
 | ブレッドボードの上の電圧 (切れている・入っている) | 5.000 V・4.983 V | 5.000 V・4.983 V | 合う |
 | Q1 のドレイン-ソースの電圧 | 約 0.3 V | 0.30 V | 合う (モデルの値) |
+
+</details>
 
 モデルの線と内部抵抗は仮定の値なので、ここで確かめたのは「電圧降下 = 電流 × 抵抗」の算術。線の実際の抵抗は測って求める (この題の目的)。
 

@@ -17,6 +17,10 @@ S21 の基準 (0 dB、位相 0°) が決まる。Thru を挟み違えると、�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/03-thru.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 と CH1 を Thru でつなぐ
@@ -42,7 +46,7 @@ notes:
   - text 9,6 blue center: この 2 つを Thru アダプタで直結する
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/03-thru.svg)
+</details>
 
 - 校正キットの Thru は多くの場合**メス–メスの短いアダプタ**。ケーブルの先
   どうしを直接ねじ込む
@@ -64,6 +68,10 @@ notes:
 
 Thru の理想値は、`series R 0` (0 Ω (オーム) の抵抗 = ただの導線) と同じモデルで表せる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/03-thru.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -80,7 +88,7 @@ notes:
   - text 20M -40dB: 理想は平ら (S21 は 0 dB、S11 は −∞ で枠の下)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/03-thru.svg)
+</details>
 
 ## 見るべき値
 

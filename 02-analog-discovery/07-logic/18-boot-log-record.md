@@ -20,6 +20,10 @@ Scope の Record (2-11) と同じ考え方の、Logic 版。ヘルプによれ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/18-boot-log-record.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 の TX (GP0) と RUN を AD3 の DIO で見る
@@ -55,7 +59,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/18-boot-log-record.svg)
+</details>
 
 - Pico 2 の GP0 (UART0 の TX) を DIO0 へ。7-3 と同じ。受けるだけ
 - RUN (30 番) を DIO1 でも見る。RUN は RP2350 の中で約 50 kΩ (オーム) で 3.3 V に引き上げられていて (データシート)、SW1 で GND に落とすとリセットになる。
@@ -63,6 +67,10 @@ style:
 - Pico 2 は USB で給電する。GND は直接の線でも AD3 とつなぐ (7-3)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/18-boot-log-record.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -95,7 +103,7 @@ wires:
   - j27 -- -b27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/18-boot-log-record.svg)
+</details>
 
 - Pico 2 は 7-3 と同じく h5 に、USB を左に向けて挿す。GP0 は h5、GND (3 番) は h7。空いた j5・j7 から AD3 へ、i7 から下の − レールへ
 - RUN (30 番) は上の列の 16 列。白い線で 27 列へ出し、e27 に挿したタクトスイッチ SW1 の上のピンにつなぐ。SW1 の下のピンを − レールへ
@@ -116,6 +124,10 @@ wires:
 1 MHz なら 1 ビット (8.68 µs (マイクロ秒)) を 8.7 標本で撮れ、UART の解読に足りる。ボーレートを上げるなら Rate も上げる (1 ビットに 4 標本以上。目安)。
 10 s を 1 MHz で撮ると 1 本 1,000 万標本で、ふつうのバッファの 300 倍。Record でなければ撮れない (図3 の下のお知らせ)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/18-boot-log-record-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 Record で 10 s — リセット (RUN) の後に boot、0.5 s 後から 1 s ごとに 1 行
@@ -130,7 +142,11 @@ cursors: [1.3s, 1.802s]
 trigger: RUN falling at 1s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/18-boot-log-record-1.svg)
+</details>
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/18-boot-log-record-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -147,7 +163,7 @@ cursors: [0s, 520.8us]
 trigger: TX falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/18-boot-log-record-2.svg)
+</details>
 
 図3・図4 はプログラムから計算した理想の画面で、実測ではない。リセットから最初の文字までを 2 ms と置いた (目安。測って書き直す)。
 図3 は 10 s 全体で、TX の行は文字の並びが 1 目盛 (1 s) に比べて細かすぎるので塗りで描かれる (WaveForms でも縮めると同じに見える)。

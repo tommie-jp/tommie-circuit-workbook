@@ -29,6 +29,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/02-earth-leakage-breaker-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 往きと帰りにシャントを入れた漏電のモデル
@@ -59,7 +63,7 @@ notes:
   - text 12,10 blue: 大地
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/02-earth-leakage-breaker-1.svg)
+</details>
 
 - W1 は AD の波形発生器。1 kHz、振幅 1 V。Rload (220 Ω) が負荷
 - Rgo (10 Ω) が往きの電線、Rret (10 Ω) が帰りの電線に入れたシャント。CH1 は Rgo の両端 (差動入力)、
@@ -70,6 +74,10 @@ notes:
 - G1 と G2 は同じ GND (AD の GND) だが、Rret を通らない道であることが分かるように分けて描いた
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/breadboard/02-earth-leakage-breaker.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -100,7 +108,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/breadboard/02-earth-leakage-breaker.svg)
+</details>
 
 - 往きは W1 → Rgo (3〜8 列) → Rload (8〜13 列) → Rret (13〜18 列) → GND レール。1+ は 3 列、1− は 8 列 (Rgo の両端)。
   2+ は 13 列 (Rret の上の端)、2− は GND。**1− を GND につながない**
@@ -119,6 +127,10 @@ wires:
 | Math | M1 = C1 − C2 (= I_leak × 10 Ω)、5 mV/div |
 | Measure | CH1・CH2・M1 の Maximum (振幅) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/scope/02-earth-leakage-breaker-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S1 を開く (漏電なし) — CH1 と CH2 が重なり、差 (Math) は 0
@@ -130,7 +142,11 @@ math: {expr: ch1 - ch2, unit: V, range: 5mV/div, position: -2div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/scope/02-earth-leakage-breaker-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/scope/02-earth-leakage-breaker-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -143,7 +159,7 @@ math: {expr: ch1 - ch2, unit: V, range: 5mV/div, position: -2div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/scope/02-earth-leakage-breaker-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -155,6 +171,10 @@ measure: [vmax]
 Rgo の両端を 2 本の先端で挟んで CH1 − CH2 を取る手もあるが、差は 50 mV で、振れ (1 V) の 5 % しかなく
 8 bit の分解能に埋もれる。そこで**往きの電流は測らず、大地へ漏れた電流を Rg で直に測る** (図5)。
 Rg の下の端は GND なので、先端 1 本で GND 基準に読める。往きの電流は KCL (I_go = I_ret + I_leak) で出す。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/02-earth-leakage-breaker-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -182,7 +202,7 @@ wires:
   - 12,9 -- 15,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/13-regulations/circuit/02-earth-leakage-breaker-2.svg)
+</details>
 
 - W1 は FG の OUT (Sine、1 kHz、High-Z)。CH2 の先端は Rret の上の端、CH1 の先端は Rg の上の端
   (Rleak と Rg の間)。グランドクリップは 2 本とも GND (電源の接地の側) に当てる。回路の部品は図1 のまま
@@ -219,12 +239,16 @@ wires:
 
 `sim/02-earth-leakage-breaker.cir` で、1 V・1 kHz の AC 解析を S1 開 (漏電なし) と閉 (漏電あり) について行った (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (S1 開 / 閉) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I_go | 4.17 mA / 4.99 mA | 4.17 mA / 4.99 mA | 合う |
 | I_ret | 4.17 mA / 4.13 mA | 4.17 mA / 4.13 mA | 合う |
 | 差 I_leak | 0 / 0.864 mA | 0 / 0.864 mA (Rg に流れる電流) | 合う |
 | Rg の電圧 | 0 / 86.4 mV | 0 / 86.4 mV | 合う |
+
+</details>
 
 ## 出典
 

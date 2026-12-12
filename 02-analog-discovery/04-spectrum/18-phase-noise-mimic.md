@@ -20,6 +20,10 @@ W1 で**わざと揺らして**、周波数のふらつきがスペクトルの�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/18-phase-noise-mimic.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 の VCO (5 番 CONT を W1 で動かす。回路の教科書 3-13 と同じ値)
@@ -53,12 +57,16 @@ wires:
   - 11,5 -- 11,6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/18-phase-noise-mimic.svg)
+</details>
 
 3-13 と同じ値 (Ra・Rb 10 kΩ (Ω はオーム)、C1 68 nF)。CH1 は 3 番 (OUT)。5 番の電圧 V<sub>c</sub> が 2 つのしきい値 (V<sub>c</sub> と V<sub>c</sub>/2) を決めるので、
 V<sub>c</sub> を揺らすと周波数が揺れる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/18-phase-noise-mimic.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - SC.1- -- -b14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/18-phase-noise-mimic.svg)
+</details>
 
 3-13 の図2 と同じ穴に組み、R3・圧電スピーカー SP と CH2 の線を外した。W1 (黄) は 17 列から 5 番 (13 列) へ、CH1 (青) は 3 番 (`j12`)。
 
@@ -112,6 +120,10 @@ wires:
 | Scope | CH1: DC、1 V/div、Time 500 µs/div (マイクロ秒)、Trigger: CH1 の立ち上がり 1.8 V |
 | Spectrum | Source: Channel 1。**Start 766 Hz、Stop 886 Hz** (826 Hz の ±60 Hz)、FFT 点数 8192、Window: Flat-top (線の高さを正しく読む。Flat-top の RBW 約 1.0 Hz でも 20 Hz は分けられる、4-3・4-11)。単位: dBm。20 Hz を分けるため、ビンの幅は 1 Hz より細くする (4-11) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/18-phase-noise-mimic.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 5 番が 3.0 V のとき — 3 番の方形波は 826 Hz、High の割合 62%
@@ -122,9 +134,13 @@ cursors: [0, 1.211ms]
 measure: [freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/18-phase-noise-mimic.svg)
+</details>
 
 図3 は LTspice の周波数と High の割合で描いた想定の波形 (3-13 の図3 と同じ)。W1 を 20 Hz で揺らしても、Scope の画面では周期の 0.8% の揺れしか見えない。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/18-phase-noise-mimic-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -139,7 +155,11 @@ signal: sine 826Hz 2.02V
 markers: [826Hz, 806Hz, 846Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/18-phase-noise-mimic-1.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/18-phase-noise-mimic-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -159,7 +179,7 @@ signal:
 markers: [826Hz, 806Hz, 846Hz, 866Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/18-phase-noise-mimic-2.svg)
+</details>
 
 図4・図5 は 3 番の方形波の基本波だけを描いた (高調波は 1652 Hz から上で画面の外)。図のサンプル周波数は Stop × 2.56 = 2268 Hz (目安) で、
 ビンの幅 0.28 Hz、取り込み時間 3.6 s。実機の値は画面の表示を読む。
@@ -205,6 +225,8 @@ FM の側波帯は、変調指数 β (ベータ) = (周波数の振れ Δf (Δ �
 `sim/18-555-vco-slope.cir` で 5 番を 2.9・3.0・3.1 V にして周波数を測り、`sim/18-555-vco-fm.cir` で 5 番に 3.0 V + 20 mV・20 Hz を入れて 1 s を過渡解析し、
 出力を FFT した (Hann、1 Hz 刻み。線が 1 Hz 刻みのビンに乗るので窓の誤差は小さい)。NE555 は 3-13 と同じ動作のモデル (仮定。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 5 番 2.9 / 3.0 / 3.1 V の周波数 | 859 / 826 / 793 Hz | 859.1 / 825.9 / 793.2 Hz | 合う |
@@ -212,6 +234,8 @@ FM の側波帯は、変調指数 β (ベータ) = (周波数の振れ Δf (Δ �
 | 1 次の側波帯 (806 Hz) | −15.5 dBc | −15.7 dBc | 合う |
 | 1 次の側波帯 (846 Hz) | −15.5 dBc | −15.2 dBc | 合う |
 | 2 次の側波帯 | −37.2 dBc | −45〜−60 dBc (左右で違う) | 合わない。5 番の電圧と周波数が直線でないぶん (3-13 の図4) と、High の割合も一緒に揺れる (振幅の変調) ぶんで、小さい線は理想の FM の式から外れる。本文の表の 2 次は理想の FM の値 |
+
+</details>
 
 搬送波の高さは LTspice で 1.80 V (+15.1 dBm) で、計算の 1.965 V より 0.8 dB 低い (モデルの出力の段のなまりのぶん。目安)。
 

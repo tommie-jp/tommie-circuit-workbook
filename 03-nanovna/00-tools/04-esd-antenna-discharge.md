@@ -48,6 +48,10 @@ NanoVNA の CH0・CH1 の入口は、小さな信号を測るための部品に�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/04-esd-antenna-discharge.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 アンテナの給電点に 1 MΩ の放電抵抗
@@ -68,7 +72,7 @@ notes:
   - text 4.5,1 blue center: 同軸ケーブル
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/04-esd-antenna-discharge.svg)
+</details>
 
 - R1 (1 MΩ) は給電点の中心導体と外皮 (GND) の間に付ける。1/4 W の炭素皮膜でよい
 - R1 は DC では電荷の逃げ道、高周波では 50 Ω に比べてずっと大きいので
@@ -77,6 +81,10 @@ notes:
   は、それ自体が逃げ道になっている。それでも同軸の手元の短絡 (手順 3) はしておく
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/perfboard/04-esd-antenna-discharge.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -102,7 +110,7 @@ wires:
   - o7 -- h7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/perfboard/04-esd-antenna-discharge.svg)
+</details>
 
 J1 に NanoVNA 側の同軸ケーブル、J2 にアンテナの同軸ケーブルをつなぐ。R1 (1 MΩ、1/4 W) は中心導体から GND へ立てて付ける。
 アンテナを繋ぎっぱなしにする測定ではこの基板を挟む。T 型の BNC・SMA アダプタの先に抵抗をねじ込んでもよい。
@@ -121,6 +129,10 @@ J1 に NanoVNA 側の同軸ケーブル、J2 にアンテナの同軸ケーブ�
 
 測るアンテナは、144 MHz 帯のアンテナを R 45 Ω・L 220 nH・C 5.6 pF の直列共振で
 表した**等価回路** (共振 143.4 MHz)。その給電点に 1 MΩ の放電抵抗を足した画面。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/04-esd-antenna-discharge.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -142,7 +154,7 @@ notes:
   - text 158M 4: 放電抵抗の有無で差が出ない
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/04-esd-antenna-discharge.svg)
+</details>
 
 - 放電抵抗を外した等価回路 (`shunt R 1M` の行を消す) でも、読み値は同じ
   SWR 1.11・X 0.0 Ω になる。1 MΩ ∥ 45 Ω の差は 0.002 Ω で、画面の桁に出ない
@@ -165,11 +177,15 @@ notes:
 
 `sim/04-esd-antenna-discharge.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (放電抵抗 1 MΩ あり) | 143.4 MHz | SWR / X | 1.11 / 0.0 Ω | 1.11 / +0.03 Ω | 合う |
 | 同 | 120 MHz / 170 MHz | R + jX | — | 45.0 Ω − j71.0 Ω / 45.0 Ω + j67.8 Ω | 追記 (共振から離れると X が効く) |
 | 放電抵抗なし | 143.4 MHz | SWR / X | 同じ値 | 1.11 / +0.03 Ω | 合う (1 MΩ ∥ 45 Ω の差 0.002 Ω は桁に出ない) |
+
+</details>
 
 共振 f = 1 / (2π√(220 nH × 5.6 pF)) (π はパイ) = 143.4 MHz も合う。静電気の数字は算術で確かめた: 1 nF × 1 kV = 1 µC、½ × 1 nF × (1 kV)² = 0.5 mJ、
 人体モデル 100 pF × 2 kV = 0.2 µC・0.2 mJ、2 kV ÷ 1.5 kΩ ≈ 1.3 A、放電抵抗の時定数 1 MΩ × 1 nF = 1 ms で、表と合う。

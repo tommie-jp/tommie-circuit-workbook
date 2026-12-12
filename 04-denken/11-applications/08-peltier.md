@@ -32,6 +32,10 @@ TEC1-12706 の[データシート](https://peltiermodules.com/peltier.datasheet/
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/08-peltier.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ペルチェ素子に電流を流す (CH1 は素子、CH2 は R1)
@@ -60,7 +64,7 @@ wires:
   - 1,7 -- 7,7 -- 9,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/08-peltier.svg)
+</details>
 
 - V1 は 5 V・2 A 以上の USB の AC アダプタ。電流が 0.9〜1.2 A 流れ、USB 給電の AD3 の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) を超える
 - P1 が TEC1-12706 (40 mm 角)。赤い線が +、黒い線が −。+ から − へ流すと、多くの品で字の刷られた面が冷える (品によって違うので、最初の 1 回は指で触れて確かめる)
@@ -102,6 +106,10 @@ wires:
 | Trigger | Single。CH2 の立ち下がり 1 V (S1 を開いた瞬間)、Position を左へ 4 目盛 |
 | カーソル | X1 = −3 s (流している間)、X2 = 1 s (切った後) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/08-peltier.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 S1 を開いた後の素子の電圧 — 残るのは温度差が作る電圧 α ΔT (目安)
@@ -115,7 +123,7 @@ notes:
   - text 9s 0.427V: 9 s で 37 % に縮む
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/08-peltier.svg)
+</details>
 
 図2 は下の「見るべき値」のモデルの計算 (熱い面 30 °C、冷たい面に熱の出入り無し、冷たい面の熱容量 4.4 J/K は目安)。
 電流を切ると、I R の分 (1.82 V) はすぐ消え、温度差の作る 1.16 V が残る。残りは温度差と一緒に、τ (タウ) = 4.4 J/K ÷ 0.481 W/K ≒ 9 s で下がる。
@@ -148,6 +156,8 @@ notes:
 `sim/08-peltier.cir` で、素子を電気と熱の両方のモデルにして過渡解析した (熱の側は 電圧 = 温度、電流 = 熱流、コンデンサ = 熱容量)。
 α・R・K は上のデータシートからの計算値、冷たい面の熱容量 4.4 J/K と熱い面 30 °C 一定は仮定。0〜300 s 流し、300 s で S1 を開いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流 | 0.919 A | 0.9185 A | 合う |
@@ -155,6 +165,8 @@ notes:
 | 素子の電圧 | 2.98 V | 2.978 V | 合う |
 | 温度差 | 24.0 K | 24.01 K | 合う |
 | 切った 0.2 s 後 / 1 s 後の素子の電圧 | 1.16 V から下がる / 1.04 V | 1.135 V / 1.041 V | 合う |
+
+</details>
 
 ## 出典
 

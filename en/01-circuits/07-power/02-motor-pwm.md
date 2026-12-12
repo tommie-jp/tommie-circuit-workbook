@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: e09939dfc43c8f0dba7e249b9f68cf0a6996671d
+ja: dcad6ad99dea59d32498c524f1bb9ae76d0f8fbe
 ---
 
 # 7-2 PWM control of a DC motor (MOSFET)
@@ -19,6 +19,10 @@ is ON, seen in 3-6). This method is called **PWM** (Pulse Width Modulation), and
 motors today.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/circuit/02-motor-pwm.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -49,7 +53,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/circuit/02-motor-pwm.svg)
+</details>
 
 - PWM (the signal from W1 of the AD, viewed on CH1) stands for a square-wave source (0–5 V, with an adjustable duty
   cycle). In practice, use a function generator (see 0-6) or the PWM output of a microcontroller (a Pico 2 and so on;
@@ -79,6 +83,10 @@ style:
   MOSFET such as the IRLZ44N and thick wire
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/breadboard/02-motor-pwm.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -126,7 +134,7 @@ notes:
   - text: Right end of R1 (column 14) is the PWM input
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/breadboard/02-motor-pwm.svg)
+</details>
 
 - The motor is not plugged into the breadboard; it is connected by wires. +5 V goes from column 2 through R3
   (columns 2 to 5) to the + side of the motor (column 5, brown wire).
@@ -169,6 +177,10 @@ The instruments are W1 of the Analog Discovery 3 (the PWM source) and Scope. The
 show only in the time waveform, so a multimeter is not enough. Set W1 to Simple, Square, Frequency 1 kHz,
 Amplitude 2.5 V, Offset 2.5 V, Symmetry (duty cycle) 50 %. Overlay CH1 (PWM) and CH2 (drain of Q1) at the same 1 V/div.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/scope/02-motor-pwm.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 PWM (CH1) and drain (CH2), 50 % duty
@@ -179,7 +191,7 @@ ch2: {wave: "ch1 | invert | offset 5V | gain 0.96 | offset 200mV", range: 1V/div
 measure: [vmax, vmin, freq, duty]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/scope/02-motor-pwm.svg)
+</details>
 
 Fig. 3 shows the ideal shape. CH2 moves opposite to PWM. While Q1 is ON, the drain falls to near 0 V, and while it is
 OFF, the drain returns to 5 V. The 0.2 V during ON is an estimate, the product of the 4.5 Ω ON resistance of the

@@ -31,6 +31,10 @@ X_m を出し直して使う。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/11-ct-ratio-error.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CT の負担 R_B を変える (7-7 の S1 を外した形)
@@ -58,7 +62,7 @@ style:
   standard: jis
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/11-ct-ratio-error.svg)
+</details>
 
 - 7-7 と同じ CT のモデル。W1 (10 kHz、振幅 5 V) から R_line (510 Ω) を通して 1 次に 9.6 mA を流す (1 次から見ると電流源)
 - 7-7 の S1 を外し、R_B を 2 次に直につなぐ。R_B を 10・47・100・220 Ω と挿し替える
@@ -75,6 +79,10 @@ style:
 | — | 電源 | 使わない (AD3 の Wavegen だけ。9.6 mA) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/11-ct-ratio-error.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +112,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/11-ct-ratio-error.svg)
+</details>
 
 - 7-7 の配線から S1 (h10–h14) と R_B (i14–i19) を抜き、R_B を h10–h19 に挿す。19 列は j19 から下の − レールへ (7-7 のまま)
 - R_B を替えるときは、次の抵抗を i10–i19 に挿してから h 行の抵抗を抜く (一瞬 2 本の並列になるが、2 次は開かない)
@@ -120,6 +128,10 @@ wires:
 
 R_B = 10 Ω では CH2 は 4.8 mV しかなく、位相もほとんど進まない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/11-ct-ratio-error-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R_B 10 Ω — I2 × R_B (CH2、2 mV/div) は 4.80 mV、2.6° 進む
@@ -130,9 +142,13 @@ ch2: {wave: sine 10kHz 4.80mV phase 2.6deg, range: 2mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/11-ct-ratio-error-1.svg)
+</details>
 
 R_B = 220 Ω (X_m と同じくらい) では I2 が 3 割減り、位相は 45° 進む。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/11-ct-ratio-error-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -144,7 +160,7 @@ ch2: {wave: sine 10kHz 74.7mV phase 45deg, range: 25mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/11-ct-ratio-error-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -186,6 +202,8 @@ I1 はどの R_B でも 9.61 mA (CH1 = 96.1 mV)。R_line が電流を決めて�
 `sim/11-ct-ratio-error.cir` で 10 kHz の AC 解析。1 次 5 回 (8.75 µH)・2 次 100 回 (3.5 mH) を k = 0.9999 で結合し、
 R_B を 4 通りに替えて回した。比誤差と位相角は、I1・I2 の実部と虚部から計算した。A<sub>L</sub> は目安で、実物の測定値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I1 | 9.61 mA | 9.610〜9.615 mA | 合う |
@@ -193,6 +211,8 @@ R_B を 4 通りに替えて回した。比誤差と位相角は、I1・I2 の�
 | R_B 47 Ω | 0.470 mA / −2.2 % / 12.1° | 0.4700 mA / −2.22 % / 12.06° | 合う |
 | R_B 100 Ω | 0.437 mA / −9.0 % / 24.4° | 0.4374 mA / −8.98 % / 24.43° | 合う |
 | R_B 220 Ω | 0.340 mA / −29 % / 45.0° | 0.3397 mA / −29.3 % / 44.95° | 合う |
+
+</details>
 
 式 X_m / √(R_B² + X_m²) (X_m = 220 Ω) の値 (−0.10・−2.21・−8.97・−29.3 %) とも合う。
 

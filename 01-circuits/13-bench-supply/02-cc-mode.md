@@ -32,6 +32,10 @@ LED を抵抗なしで定電圧の電源に直につなぐと、LED の順方向
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/02-cc-mode.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CC で LED を光らせる (電流制限は電源、RS は測るだけ)
@@ -59,7 +63,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/02-cc-mode.svg)
+</details>
 
 - RS (10 Ω (オーム)) は電流を電圧に変えて見るためのシャント抵抗。10 mA が流れると両端に
   10 Ω × 10 mA = 0.1 V が出る。CH1 がその電圧 (= 電流)、CH2 が電源の出力電圧
@@ -76,6 +80,10 @@ style:
 (以下、図1 の RS の 0.1 V を含めて出力電圧を 2.1 V と書く。)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/02-cc-mode.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -106,7 +114,7 @@ wires:
   - AD.GND -- -t21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/02-cc-mode.svg)
+</details>
 
 - LED のアノード (10 列) を赤いレールへ、カソード (11 列) から RS (10 Ω) を通して青いレールへ。AD3 の 1+ は 11 列 (RS の上端)、2+ は赤いレール、1−・2−・GND は青いレール。
   LED に直列の抵抗を挟まないのが 13-1 との違い (RS は電流を見るための 10 Ω で、電流を決めるものではない)
@@ -141,6 +149,10 @@ WaveForms の Scope で、1 ch (RS の電圧) を 20 mV/div、2 ch (出力電圧
 トリガは単発 (Single) で 2 ch の立ち上がり 1 V に合わせ、待たせてから電源の出力をオンにする。
 1−・2− は電源の − (GND) につなぐ。電源の出力は接地から浮いているので、GND を − に挟んでよい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/02-cc-mode.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力オンで 2 ch が約 2.1 V、1 ch が 100 mV に落ち着く
@@ -154,7 +166,7 @@ notes:
   - text ch2 4ms 2.1V: 出力は 5 V ではなく約 2.1 V
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/02-cc-mode.svg)
+</details>
 
 図3 は理想 (計算) の画面で、立ち上がりは時定数 0.3 ms の目安の形に描いた。実際の立ち上がりは電源によって違う。
 見るのは立ち上がりの速さではなく、落ち着いた値 (2 ch が約 2.1 V、1 ch が 100 mV = 10 mA) と、設定の 5.0 V にならないこと。

@@ -22,6 +22,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/10-solenoid.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ソレノイドを MOSFET で駆動する (S1 を開くと DZ が入る)
@@ -57,7 +61,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/10-solenoid.svg)
+</details>
 
 - L1 がソレノイドの巻線。巻線そのものの抵抗 (この題では 33 Ω (オーム) の品を例にする) を含む。
   5 V で流れる電流は 5 V ÷ (33 + 1 + 4.5) Ω ≈ 130 mA (1 Ω は Rs、4.5 Ω は 2N7000 の ON 抵抗の典型)。2N7000 の 0.2 A とブレッドボードの 1 穴 200 mA の内側に収まる
@@ -69,6 +73,10 @@ style:
 - 2N7000 の V<sub>DS</sub> の最大は 60 V。DZ を入れたときのドレインの山 (約 18 V) はその内側
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/10-solenoid.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -121,7 +129,7 @@ wires:
   - ADW.GND -- -b24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/10-solenoid.svg)
+</details>
 
 - 5 V の電源は上の + レールへ。5 列と 20 列の上の段が 5 V (`a5`・`a20` から + レールへ)。上下の − レールは 28 列でつなぐ
 - Rs (5→9 列) の 9 列からソレノイドの S+ の線 (橙) へ。S− の線 (茶) は 12 列に挿し、12 列を茶の線で下のブロックへ渡す。12 列がドレインの点
@@ -140,6 +148,10 @@ W1 は Simple の Square、Frequency 10 Hz、Amplitude 2.5 V、Offset 2.5 V (0�
 Scope は 1+ をドレイン (5 V/div)、2+・2− を Rs の両端 (50 mV/div、1 mV = 1 mA) にし、トリガを CH1 の立ち上がり (切った瞬間) にする。
 図3 と図4 は同じ尺度で、S1 を閉じたとき (D1 だけ) と開いたとき (D1 + DZ) を比べる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/10-solenoid-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 D1 だけ — 電流 (CH2) は 1.7 ms かけて 0 になる
@@ -151,7 +163,11 @@ cursors: [10us, 1.7ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/10-solenoid-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/10-solenoid-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -164,7 +180,7 @@ cursors: [10us, 260us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/10-solenoid-2.svg)
+</details>
 
 図3・図4 は LTspice の波形から作った理想の形 (下の「LTspice での確かめ」)。t = 0 が Q1 を切った瞬間。
 切る前は CH2 が 131 mV (130 mA)、ドレイン (CH1) が 0.55 V。
@@ -217,6 +233,8 @@ MOSFET の V<sub>DS</sub> の最大 (2N7000 は 60 V) の内側で選ぶ。
 `sim/10-solenoid.cir` で図1 を回した。L1 は 33 Ω・30 mH の仮定、2N7000 と 1N4007 は 7-2 と同じモデル、DZ は 12 V の仮定のツェナーのモデル。
 プランジャの動き (インダクタンスの変化) は入れていない。実測ではない。図3・図4 の式は、この結果に合わせて作った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ON の電流 | 約 130 mA | 131 mA | 合う |
@@ -226,6 +244,8 @@ MOSFET の V<sub>DS</sub> の最大 (2N7000 は 60 V) の内側で選ぶ。
 | 電流が 0 になるまで (D1 + DZ) | 約 0.26 ms | 0.26 ms (10 % まで 0.23 ms) | 合う |
 | ドレインの山 (D1 だけ / D1 + DZ) | 約 5.8 V / 約 18 V | 5.83 V / 18.15 V | 合う |
 | 切って 0.5 ms・1 ms の電流 (D1 だけ) | 図3 の式で 64 mA・26 mA | 64.2 mA・26.7 mA | 合う |
+
+</details>
 
 ## 出典
 

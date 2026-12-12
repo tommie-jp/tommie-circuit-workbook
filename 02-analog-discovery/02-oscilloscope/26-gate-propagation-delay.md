@@ -20,6 +20,10 @@ CH1 を 1 段めの出力、CH2 を 6 段めの出力にする。どちらも 74
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/26-gate-propagation-delay.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 74HC04 の 6 個のインバータを直列に。CH1 は 1 段め、CH2 は 6 段めの出力
@@ -47,7 +51,7 @@ wires:
   - U1F.out -| 18.5,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/26-gate-propagation-delay.svg)
+</details>
 
 - W1 は 1 MHz、0〜5 V の方形波 (図の 2.5 V は振幅で、オフセットも 2.5 V)。74HC04 の 1A へ
 - 1Y → 2A → … → 6Y と 6 段を順につなぐ。CH1 は 1Y (1 段めの出力)、CH2 は 6Y (6 段めの出力)。
@@ -55,6 +59,10 @@ wires:
 - 74HC04 の電源 (14 番 VCC = Supplies の V+ 5 V、7 番 GND) は図に描いていない。6 回路とも使うので、浮いた入力は無い
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/26-gate-propagation-delay.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - AD.2- -- -b22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/26-gate-propagation-delay.svg)
+</details>
 
 U1 (74HC04) は 10〜16 列。1 番 (1A) が左下の f10。下のブロックに 1A・1Y・2A・2Y・3A・3Y・GND、上のブロックに右から 4Y・4A・5Y・5A・6Y・6A・VCC が並ぶ。
 
@@ -112,6 +120,10 @@ U1 (74HC04) は 10〜16 列。1 番 (1A) が左下の f10。下のブロック�
 
 段あたり 8 ns として、付属ワイヤの経路 (9 MHz、1 次で τ (タウ) = 17.7 ns) で描いたのが図3。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/26-gate-propagation-delay.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 段めの立ち下がり (CH1) から 6 段めの立ち上がり (CH2) まで約 40 ns (5 段)
@@ -123,7 +135,7 @@ cursors: [0, 40ns]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/26-gate-propagation-delay.svg)
+</details>
 
 2 本とも同じ 17.7 ns で丸まっているので、50 % の点の差はちょうど 5 段ぶん (40 ns) のまま残る。
 
@@ -158,11 +170,15 @@ ch の経路が違う (片方だけ BNC アダプタ、片方だけ長いワイ�
 `sim/26-gate-delay-scope.cir` では、1Y と 6Y を 40 ns ずれた理想のパルス (縁は 8 ns。データシートの t<sub>t</sub> 典型) で置き、
 CH1・CH2 の入力経路を 1 次の低域にして、50 % の点の差を読んだ (経路のモデルは仮定)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 本当の遅れ (5 段) | 40 ns | 40.0 ns | 合う |
 | 2 ch とも 9 MHz (τ = 17.7 ns) で読む差 | 40 ns (そろえれば残る) | 40.0 ns | 合う |
 | CH2 だけ 30 MHz (τ = 5.3 ns) で読む差 | 8 ns ほど短く出る | 31.7 ns (−8.3 ns) | 合う |
+
+</details>
 
 ## 出典
 

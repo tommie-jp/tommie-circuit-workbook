@@ -20,6 +20,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/01-relay-driver.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 トランジスタでリレーを駆動する (IN は AD の W1、CH1 は IN、CH2 はコレクタ)
@@ -55,7 +59,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/01-relay-driver.svg)
+</details>
 
 - IN (GPIO など) が H (High、ここでは 5 V) になると、R1 (1 kΩ (キロオーム)) を通してベース電流が流れる。
   Q1 が飽和して (2-1 で見た、完全に ON の状態) コイル (K1 の A1-A2) に電流が流れ、リレーが接点を引き寄せる
@@ -69,6 +73,10 @@ style:
   つなぐためにリレーを使う (この教科書では AC 100 V はつながない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/01-relay-driver.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -111,7 +119,7 @@ notes:
   - text: オレンジの線 (1 列) が IN。W1 が 5V のとき Q1 が入り、リレーが引いて LED が点く
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/01-relay-driver.svg)
+</details>
 
 - リレーは胴の左端を 10 列に置き、中央の溝をまたいで挿す。ピンの並びは、切り欠きを左にした実物を上から見た
   並び (1 番の `A1` が左下の f10)
@@ -144,6 +152,10 @@ notes:
 計器は Analog Discovery 3 の W1 (IN に入れる 0 V / 5 V の方形波) と Scope。リレーの入り切りは波形の変わり目で見るので、W1 を 1 Hz にして (「カチッ」という音と LED の点滅を 1 回ずつ追える速さ。速くしすぎると接点の寿命を縮める)、
 CH1 (IN) と CH2 (コレクタ) を同じ 1 V/div で重ねる。WaveForms の W1 は Simple の Square、Frequency 1 Hz、Amplitude 2.5 V、Offset 2.5 V。Scope の時間軸は 200 ms/div。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/01-relay-driver.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 IN (CH1) とコレクタ (CH2) — 逆向きに動く
@@ -154,7 +166,7 @@ ch2: {wave: square 1Hz 2.35V offset 2.65V phase 180deg, range: 1V/div, position:
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/01-relay-driver.svg)
+</details>
 
 図3 は理想の形で、CH2 は 5 V (Q1 が切れてコイルの先が 5 V) と 0.3 V (飽和。下の SPICE の値) の間を、CH1 と逆向きに動く。
 実物は Q1 が切れる瞬間、コイルの逆起電力で D1 が導通し、コレクタが一瞬だけ約 5.8 V (= 5 V + D1 の順方向電圧 約 0.8 V。SPICE) になる。

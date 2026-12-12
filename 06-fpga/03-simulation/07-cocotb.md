@@ -34,6 +34,10 @@ Python の標準ライブラリがそのまま使えるのが効いてくる。
 
 ## 流れの図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/07-cocotb.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -59,7 +63,7 @@ COCO --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/07-cocotb.svg)
+</details>
 
 ## Verilog
 
@@ -209,6 +213,10 @@ cocotb のクロックは最初が high なので、`clk` は 0 ns から 1 で�
 カーソルは、2 つの `assert` が読む値の手前に置いた。
 X1 (64 ns) は、65 ns の谷でリセットを掛ける直前で `q` = 5。X2 (74 ns) は、70 ns の立ち上がりでリセットが効いたあとで `q` = 0。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/07-cocotb.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 数えている途中でリセットを掛けると、次の立ち上がりで q が 0 に戻る
@@ -226,7 +234,7 @@ buses:
 cursors: [64ns, 74ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/07-cocotb.svg)
+</details>
 
 ## 見るべき値
 

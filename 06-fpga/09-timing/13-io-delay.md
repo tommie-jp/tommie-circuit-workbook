@@ -94,6 +94,10 @@ LUT4 69・ALU 24・DFF 40・IOB 11。`Max frequency` は 168.95 MHz (PASS at 27.
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/13-io-delay.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 IO39・IO37・IO36 から 74HC595 へ、9 番を IO38 へ戻す
@@ -138,7 +142,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/13-io-delay.svg)
+</details>
 
 - 図3の IO39 の線は、IO37・IO36 の線と交わるが、つながっていない (点が無い)。AD3 の DIO0〜DIO2 の線も同じ
 - 74HC595 の SRCLR (10 番) は 3.3 V に固定してクリアしない。OE (13 番) は GND に固定して出力を常に出す (7-18 と同じ)
@@ -160,6 +164,10 @@ style:
 74HC595 はデータシートの電源電圧の範囲が 2〜6 V なので 3.3 V で動く。AD3 の DIO は 3.3 V にそろえる (0-4)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/13-io-delay-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -209,7 +217,7 @@ notes:
   - text: + レールは 3V3 の 3.3 V (74HC595 の電源)。電池の約 4.2 V は + レールを通さず、D1 から 5V のピン (a18) へ直に入れる
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/13-io-delay-1.svg)
+</details>
 
 - Tang Nano 9K は 9-2 と同じ `@ b1` で、下の列 (j 行) の 1〜4 列が IO38・IO37・IO36・IO39。上の列の 23 列が GND、24 列が 3V3
 - 74HC595 は 7-18 と同じく溝をまたぎ、切り欠きを右にして `@ e30 r180`。下の列に 9 番 QH' (30 列)〜16 番 VCC (37 列)、上の列の 30 列が 8 番 GND
@@ -225,6 +233,10 @@ notes:
 
 20K は `@ b10` で挿し、左の 1〜9 列を電池とダイオードに空ける (8-3 の図3)。ボードが 29 列まで来るので、74HC595 は 5 列右へずらして `@ e35 r180` にした。
 ほかの配線の考えは図4 と同じで、+ レールは 3V3 (25 番ピン、25 列)、電池は D<sub>1</sub> から `5V` (40 番ピン、`a10`) へ直に入れる。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/13-io-delay-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -274,7 +286,7 @@ notes:
   - text: + レールは 3V3 の 3.3 V (74HC595 の電源)。電池の約 4.2 V は + レールを通さず、D1 から 5V のピン (a10) へ直に入れる
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/13-io-delay-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン |
 | --- | --- | --- |
@@ -320,6 +332,10 @@ IO_LOC "led_n[5]" 20;
 テストベンチの正しい側の 2 回目 (0x3C を送り、0xA5 が戻る) を、最初の SRCLK の立ち上がりを 0 にして描いた (シミュレーションの値)。
 QH' の遅れはモデルの 200 ns (2 V の最大) で、3.3 V の実物はもっと短いはず。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/13-io-delay.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図6 SER は SRCLK の立ち上がりの 296 ns 前に変わる。QH は前の 0xA5 を返す
@@ -336,7 +352,7 @@ cursors: [-148ns, 148ns]
 trigger: SRCLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/13-io-delay.svg)
+</details>
 
 ## 見るべき値
 

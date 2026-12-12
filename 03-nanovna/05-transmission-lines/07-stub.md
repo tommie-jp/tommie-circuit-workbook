@@ -21,6 +21,10 @@ device: H4
 CH0 と CH1 の間を SMA の T 型アダプタで直結し、T の 3 つ目の口に 1 m の
 ケーブルを挿す (3-2 の並列治具と同じ考え方)。先は開放 (図1) と短絡 (図2)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/07-stub-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 先端開放のスタブ (1 m) を T で分岐
@@ -41,7 +45,11 @@ notes:
   - text 5.3,3.5 left: 1 m・vf 0.66
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/07-stub-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/07-stub-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -61,7 +69,7 @@ notes:
   - text 5.3,3.5 left: 1 m・vf 0.66
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/07-stub-2.svg)
+</details>
 
 - TL1 の外皮は T の外側 (GND) につながる。図では線路の記号 1 つで表した
 - 短絡は SMA の短絡プラグ (校正キットの Short) を先に挿せばよい。開放は
@@ -84,6 +92,10 @@ notes:
 マーカーは 2 つの図で同じ 4 点 (開放のノッチ 2 つと短絡のノッチ 2 つ) に置く。
 見えるはずの画面 (理想のモデル)。先端開放。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/07-stub-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -100,9 +112,13 @@ markers:
   - 197.8631M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/07-stub-1.svg)
+</details>
 
 先端短絡。掃引もマーカーも図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/07-stub-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -120,7 +136,7 @@ markers:
   - 197.8631M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/07-stub-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -160,6 +176,8 @@ Z が 0 になる所で信号は地へ逃げ、S21 が落ちる。
 `sim/07-stub.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 49.4658 MHz | S21 | −110.99 dB | −109.65 dB | 合う |
@@ -170,6 +188,8 @@ Z が 0 になる所で信号は地へ逃げ、S21 が落ちる。
 | 図4 | 98.9316 MHz | S21 | −104.97 dB | −98.96 dB | 合う |
 | 図4 | 148.3973 MHz | S21 | 0.00 dB | 0.00 dB | 合う |
 | 図4 | 197.8631 MHz | S21 | −106.13 dB | −86.81 dB | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。
 

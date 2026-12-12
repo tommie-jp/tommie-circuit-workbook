@@ -22,6 +22,10 @@ device: H4
 3-3 と同じ形のスルー治具。中心導体をつなぐ線の長さがそのまま寄生インダクタンス
 になる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/06-fixture-limit.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スルー治具 (3-3 と同じ形)
@@ -40,9 +44,13 @@ notes:
   - text 8,1 center: CH1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/06-fixture-limit.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/06-fixture-limit.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -59,7 +67,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/06-fixture-limit.svg)
+</details>
 
 図 2 は、3-3 と同じ 5×7 cm のユニバーサル基板のスルー (部品面から見た図)。中心導体の間はユニバーサル基板の幅
 いっぱいの 23 穴 (5.8 cm) になる。GND は凹の腕どうし (j0〜j25) を信号の線のすぐ
@@ -99,6 +107,10 @@ wires:
 
 0 Ω のスルーに寄生インダクタンス 52 nH を直列に足したモデル。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/06-fixture-limit.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -117,7 +129,7 @@ notes:
   - text 50M -60dB: S11 が −20 dB を超える所が限界の目安
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/06-fixture-limit.svg)
+</details>
 
 ## 見るべき値
 
@@ -146,6 +158,8 @@ notes:
 
 `sim/06-fixture-limit.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 52.1 nH、10 MHz の S21 / S11 | 0.00 dB / −29.70 dB | 0.00 dB / −29.70 dB | 合う |
@@ -154,6 +168,8 @@ notes:
 | 23 nH で S11 が −20 dB になる周波数 | 約 69 MHz | 69.2 MHz で −20.04 dB | 合う |
 | 9.5 nH | 約 170 MHz | 167.6 MHz で −20.04 dB (168 MHz で −20.0 dB) | 合う |
 | 3.7 nH | 約 430 MHz | 430 MHz で −20.05 dB | 合う |
+
+</details>
 
 ## 出典
 

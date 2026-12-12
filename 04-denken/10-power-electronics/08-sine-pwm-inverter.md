@@ -29,6 +29,10 @@ Vd = 5 V なら基本波の振幅は 4.0 V (実効値 2.83 V)。f₀ は 10 mH �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/08-sine-pwm-inverter-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 正弦波 (W1) と三角波 (W2) を LM393 で比べる
@@ -63,7 +67,7 @@ wires:
   - U1B.out -- 11,10.38 -- 13,10.38
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/08-sine-pwm-inverter-1.svg)
+</details>
 
 - U1A・U1B は LM393 (2 回路入りの比較器、TI) の 2 回路。U1A は + に正弦波、− に三角波で、正弦波が上なら出力が H (AIN1)。
   U1B は入力を逆につないだので、出力 (AIN2) はいつも AIN1 の反対
@@ -71,6 +75,10 @@ wires:
 - LM393 の入力は 0 V から電源 − 2 V (ここでは 3 V) までで比べる (TI のデータシートの同相入力電圧範囲)。
   三角波を 0.5〜3.0 V にしたのはそのため
 - ピンは 1 番 1OUT・2 番 1IN−・3 番 1IN+・4 番 GND・5 番 2IN+・6 番 2IN−・7 番 2OUT・8 番 VCC
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/08-sine-pwm-inverter-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -103,7 +111,7 @@ notes:
   - text 13.6,3.5 blue: F
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/08-sine-pwm-inverter-2.svg)
+</details>
 
 - S1〜S4 は DRV8833 (TI) の中の MOSFET (10-6 と同じモジュール)。AIN1 = H・AIN2 = L で S1・S4 がオン (A が +5 V、B が GND)、
   逆なら S3・S2 がオン。Vd は AD の Supplies の 5 V
@@ -113,6 +121,10 @@ notes:
   10 mH のリード品の定格 (数十 mA) に収まる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/08-sine-pwm-inverter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -172,7 +184,7 @@ wires:
   - AD.1- -- j28 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/08-sine-pwm-inverter.svg)
+</details>
 
 - LM393 は切り欠きを左にして 10〜13 列。下の列が 1〜4 番 (f10〜f13)、上の列が右から 5〜8 番 (e13〜e10)
 - 正弦波 (W1、青) は j12 の 3 番 (1IN+) から h 行で 15 列へ、溝を渡って d 行で 12 列の 6 番 (2IN−) へ。
@@ -196,6 +208,10 @@ wires:
 (200 µs の間、W1 はほとんど動かない)。A は 70 % の間だけ 5 V になり、B はその逆なので、A − B の平均は
 (2 × 0.7 − 1) × 5 V = 2.0 V。出力 (CH1) はそれを均した値で、L1 の巻線の抵抗の分だけ下がって 1.94 V。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/08-sine-pwm-inverter-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 W1 が 2.25 V の瞬間 — A (CH2) は 70 % だけ 5 V、出力 (CH1) は 1.94 V
@@ -206,10 +222,14 @@ ch2: {wave: "= 5V * clip((2.25V - 0.5V - 2.5V * abs(abs(abs(abs(t / 25us) - 4) -
 measure: [avg, duty, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/08-sine-pwm-inverter-1.svg)
+</details>
 
 図5 は 5 ms/div。CH2 の 2+ を W1 (下のブロックの 12 列の空いた穴、g12) へ挿し替え、出力と W1 を並べる。
 出力は W1 と同じ形の正弦波で、LC の遅れは 0.6° だけ (計算値)。図は搬送波の残り (山で 32 mVpp ほど) を描いていない。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/08-sine-pwm-inverter-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -221,7 +241,7 @@ ch2: {wave: sine 50Hz 1V offset 1.75V, range: 1V/div, position: -0.25div}
 measure: [vpp, rms, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/08-sine-pwm-inverter-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -258,6 +278,8 @@ measure: [vpp, rms, freq, phase]
 `sim/08-sine-pwm-inverter.cir` で、W1・W2 を比べる理想の比較器、オン抵抗 0.2 Ω ずつのスイッチ (仮定)、
 L1 10 mH (巻線の抵抗 15 Ω と仮定)・C1 1 µF・RL 470 Ω を過渡解析した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の振幅 | 3.88 V | 3.89 V (山の 0.2 ms の平均 3.877 V) | 合う |
@@ -266,6 +288,8 @@ L1 10 mH (巻線の抵抗 15 Ω と仮定)・C1 1 µF・RL 470 Ω を過渡解�
 | 出力の歪み (7 次まで) | — | 0.005 % (雑音と搬送波を含めて 0.71 %) | 正弦波になる |
 | L1 の電流 (山) | 11 mA | 10.97 mA | 合う |
 | 電源の平均電流 | 3.3 mA ほど | 3.32 mA | 合う |
+
+</details>
 
 図4 の 1.94 V と 70 % は算術 ((2.25 − 0.5) / 2.5 = 0.70、(2 × 0.7 − 1) × 5 V × 470 / 485.4 = 1.94 V)。
 

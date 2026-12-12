@@ -31,6 +31,10 @@ AD3 の信号発生器 W1 で確かめる。回路の働き・銅張り基板の
 このときマイクのバイアス用の Rmic (2.2 kΩ) は要らないので外す (W1 は直流を流さず、Rmic が残ると
 分圧の下側に並んで 100 Ω の値をずらす)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/18-fm-transmitter-wavegen.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 マイクの代わりに AD の W1 (1kHz) を分圧して入れる
@@ -74,7 +78,7 @@ wires:
   - 8,3 -- 8,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/18-fm-transmitter-wavegen.svg)
+</details>
 
 ## 実体配線図
 
@@ -84,6 +88,10 @@ GND は電源の − と同じ GND (裏の面) の島へ渡す。V+ は 9-4 の�
 MIC の島から GND の島 (via) へ渡す。9-4 の図 2 にあった上の VA の島は使わないので切り出さない。
 `copper-fence check` のネットリストは、図 1 の回路図 (VIN = W1 と Rin の節点、MIC = Rin・Rd・Cmic の節点)
 と一致する。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/18-fm-transmitter-wavegen.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -147,7 +155,7 @@ wires:
   - WIRE.A -- ANT
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/18-fm-transmitter-wavegen.svg)
+</details>
 
 ## 部品
 
@@ -198,6 +206,10 @@ J<sub>3</sub> = 0.073) を使い、合計 −50 dBm から 20 log<sub>10</sub>|J
 | ±2 kHz | 80 MHz ± 2 kHz | −61.8 dBm |
 | ±3 kHz | 80 MHz ± 3 kHz | −72.8 dBm |
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/18-fm-transmitter-wavegen.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 1kHz で変調した搬送波の側波 (目安)
@@ -219,7 +231,7 @@ signal:
 markers: [80M, 80.001M, 79.999M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/18-fm-transmitter-wavegen.svg)
+</details>
 
 - 実物の搬送波は 73〜80 MHz のどこかに出るので、図の 80 MHz は「コイルを広げて 80 MHz に合わせた」ときの姿
   (9-4 の図 3 と同じ仮定)。中心は実物の搬送波に合わせる

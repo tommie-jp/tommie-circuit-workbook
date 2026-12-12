@@ -38,6 +38,10 @@ device: WEB
 
 `cc` はコンパイラの本体ではなく、段を順に呼ぶ小さなプログラムである。V6 のソース (`/usr/source/s1/cc.c`) から、段の順と途中のファイルを読み取って図にした。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/12-ed-cc-hello.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -62,7 +66,7 @@ LD --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/12-ed-cc-hello.svg)
+</details>
 
 - `cc` 自身は 7,186 バイトである。4 つの段を `fork` と `exec` (14-7) で 1 つずつ動かし、終わるのを待つ
 - `-O` を付けると、`c1` と `as` の間に `/lib/c2` (8,188 バイト) が入り、アセンブリの無駄を削る。付けなければ `c2` は走らない

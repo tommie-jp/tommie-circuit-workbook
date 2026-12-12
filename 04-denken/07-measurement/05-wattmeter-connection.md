@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/05-wattmeter-connection.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 単相の負荷と電力計のモデル (電圧コイルは電源側)
@@ -50,7 +54,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/05-wattmeter-connection.svg)
+</details>
 
 - 負荷は R_L (100 Ω) と C1 (1 µF (マイクロファラド)) の直列。1 kHz で X_C = 159 Ω、|Z| = 188 Ω、力率 0.53 (進み)
 - R_C (10 Ω) が電流コイルのモデルで、戻りの線 (GND の側) に入れた。B の電圧 (CH2) ÷ 10 Ω が
@@ -61,6 +65,10 @@ style:
   電圧コイルの電圧 (A − B) × i ((C1 − C2) × C2 / 10)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/05-wattmeter-connection.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/05-wattmeter-connection.svg)
+</details>
 
 - 5 列が A (W1 と CH1)。R_L (5〜10 列)、C1 (12〜15 列)、R_C (17〜21 列) の順に直列にし、
   21 列を GND のレールへ。15 列が B で CH2 (2+)
@@ -111,6 +119,10 @@ wires:
 
 Wavegen の電流は最大 5.4 mA (R_P の分を含む) で、この本の目安 10 mA に収まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/05-wattmeter-connection-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 電源側 — 電流 (CH2) は 55° 進み、読み (Math の Avg) は 1.47 mW
@@ -122,7 +134,11 @@ math: {expr: ch1 * ch2 / 10, unit: W, range: 2mW/div, position: -2div}
 measure: [vmax, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/05-wattmeter-connection-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/05-wattmeter-connection-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -135,7 +151,7 @@ math: {expr: (ch1 - ch2) * ch2 / 10, unit: W, range: 2mW/div, position: -2div}
 measure: [vmax, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/05-wattmeter-connection-2.svg)
+</details>
 
 CH2 は 20 mV/div、CH1 は 500 mV/div と V/div を分けた (電流の電圧は数十 mV)。赤の線が
 瞬時電力で、2 倍の周波数で揺れる。一瞬だけ負になる所は、C1 が電源へエネルギーを返している。
@@ -184,12 +200,16 @@ GND の側に置いたので、電流は CH2 の 1 本で読める。
 
 `sim/05-wattmeter-connection-src.cir` (電源側) と `-load.cir` (負荷側) で 1 kHz、振幅 1 V の AC 解析を行い、電力計の読みを 0.5 Re(V I*)、負荷の本当の電力を 0.5 I_L² R_L で求めた。周波数 1 kHz は本文の X_C = 159 Ω と |Z| = 188 Ω から逆算した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電源側 電流 / 位相 | 5.17 mA、55.3° 進み | 5.17 mA、55.3° | 合う |
 | 電源側 読み / 本当 | 1.47 / 1.34 mW | 1.469 / 1.336 mW | 合う |
 | 負荷側 電流 / 位相 | 5.39 mA、51.4° 進み | 5.39 mA、51.4° | 合う |
 | 負荷側 読み / 本当 | 1.54 / 1.32 mW | 1.537 / 1.324 mW | 合う |
+
+</details>
 
 ## 出典
 

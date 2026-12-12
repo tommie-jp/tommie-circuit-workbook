@@ -33,6 +33,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/21-split-emitter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 エミッタ抵抗を RE1 と RE2 に分ける (RE2 だけ CE でバイパス)
@@ -71,7 +75,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/21-split-emitter.svg)
+</details>
 
 図1 は 2-3 の図1 と同じ回路で、エミッタの 1 kΩ を `RE1` (100 Ω) と `RE2` (910 Ω) に分け、`CE` を `RE2` にだけ
 並列にした。電源は Analog Discovery の V+ (5 V)、入力は W1 から `CIN` へ、CH2 で入力を、CH1 で出力を見る。
@@ -88,6 +92,10 @@ style:
   この回路では 128 Ω のうちの 28 Ω だけが動くので約 2 % で済む (見積り)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/21-split-emitter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -132,7 +140,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/21-split-emitter.svg)
+</details>
 
 図2 は 2-3 の図2 と同じ並びで、エミッタ (列 21) から先と、出力の取り出し方を変えた。5 V は Analog Discovery の V+ (赤) から上の + レールへ
 (WaveForms の Supplies で V+ を 5 V にする)。
@@ -150,6 +158,10 @@ wires:
 
 W1 を 1 kHz・20 mVpp の正弦波にする。CH2 (入力) は 5 mV/div、CH1 (出力) は 50 mV/div で並べる (尺度が 10 倍違う)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/21-split-emitter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH2) と出力 (CH1) — 出力は約 17 倍で逆位相
@@ -160,7 +172,7 @@ ch2: {wave: sine 1kHz 20mVpp, range: 5mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/21-split-emitter.svg)
+</details>
 
 図3 の CH1 は約 340 mVpp で、CH2 (20 mVpp) の約 17 倍。CH2 の山で CH1 が谷になる (位相 180°)。
 2-3 (10 mVpp → 790 mVpp) より入力を 2 倍にしても出力は半分以下で、利得が抵抗の比で抑えられている。
@@ -203,6 +215,8 @@ measure: [vpp, freq, phase]
 `sim/21-split-emitter-thd.cir` で出力 1 Vpp のときの歪み率を読んだ。Q1 は 2-3 と同じ 2SC1815 の代用モデル
 (hFE 250・f<sub>T</sub> 45 MHz 前後の目安から作った仮定で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ベース電圧 | 約 1.63 V | 1.64 V | 合う |
@@ -218,6 +232,8 @@ measure: [vpp, freq, phase]
 | --- | --- | --- | --- | --- |
 | この題 (RE1 100 Ω・RE2 910 Ω) | 59 mVpp | 0.98 Vpp | 1.74 % | −36.4 dB (3 次 −41.3 dB) |
 | 2-3 の全バイパス (RE 1 kΩ、CE で全部バイパス) | 12.7 mVpp | 0.97 Vpp | 5.33 % | −25.5 dB (3 次 −46.1 dB) |
+
+</details>
 
 `RE1` の負帰還で歪みが 3 分の 1 (5.33 % / 1.74 % ≈ 3.1) になった。目安の係数 1 + gm × RE1 = 1 + 100 / 28 ≈ 4.6 より小さいのは、
 モデルのベースの抵抗 (r<sub>bb′</sub> 50 Ω) と信号源が直列に入って帰還の効きを少し弱めるため。

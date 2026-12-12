@@ -166,6 +166,10 @@ MASKED=0: 3000 周で y が変わった回数 0
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/14-soft-fpga-timing.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 GP16 に AD3 の Patterns、GP10 から GP14 を AD3 の Logic で読む
@@ -205,7 +209,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/14-soft-fpga-timing.svg)
+</details>
 
 - 1 台の AD3 を 2 つの箱に分けて描いた (5-3 と同じ)。Patterns の DIO0 を、Logic でも `A` として読む
 - 電源は Pico 2 の USB。ピンは全部 3.3 V で、AD3 の DIO も 3.3 V にそろえる (0-3・0-4)
@@ -222,6 +226,10 @@ style:
 電源は教科書の既定の 5 V ではなく **3.3 V** (Pico 2 のピン)。ピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/14-soft-fpga-timing.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -255,7 +263,7 @@ wires:
   - LOG.GND -- -b27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/14-soft-fpga-timing.svg)
+</details>
 
 - Pico 2 は USB を左に向けて `@ h5` (5-3 と同じ)。下の列の 14〜17 番 (GP10〜GP13) が 18〜21 列、19 番 (GP14) が 23 列。上の列の 21 番 (GP16) が 24 列、38 番 GND が 7 列
 - 上下の − レールは左端の 2 列でつなぐ。信号は 10 kHz と Pico 2 の書き込みの速さで、ブレッドボードの範囲 (3 MHz 以下) に収まる見込み (1 周の時間は測って書く)
@@ -275,6 +283,10 @@ wires:
 図4 は、**1 周を 5 µs、周の頭で読んでから 5 µs 後に書く**と置いた仮の例。実物の周の長さは `eval()` の時間で決まり、測るまで分からない (5-5)。
 b と c のずれは、この目盛 (3 µs/div) では見えない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/14-soft-fpga-timing.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 仮の例 (1 周 5 µs)。A の変化は次に読む周で B・C・Q に同時に出て、Y は動かない
@@ -293,7 +305,7 @@ cursors: [4.5us, 9.5us]
 trigger: A rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/14-soft-fpga-timing.svg)
+</details>
 
 ## 見るべき値
 

@@ -24,6 +24,10 @@ C<sub>GD</sub> の充電に使われ、ゲートの電圧は一定の値 (**ミ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/17-mosfet-gate-drive.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2N7000 のゲート駆動 (RG・RPD と、ゲート-ドレインの CM)
@@ -55,7 +59,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/17-mosfet-gate-drive.svg)
+</details>
 
 図1 の電源は AD3 の V+ (5 V)。W1 は 0/5 V・10 kHz の方形波で、`RG` を通してゲートへ。CH1 でゲート、CH2 でドレインを見る。
 
@@ -70,6 +74,10 @@ style:
   ゲートは数十 pF のコンデンサなので、指を近づけたりドレインからの漏れで電荷がたまると、半端にオンになる。`RPD` がその電荷を逃がす
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/17-mosfet-gate-drive.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ wires:
   - AD.2- -- -t27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/17-mosfet-gate-drive.svg)
+</details>
 
 図2 は 2-5 と同じ向きに Q1 を挿す。5 V は AD3 の V+ (赤) から上の + レールへ。
 
@@ -113,6 +121,10 @@ wires:
 計器は AD3 のオシロ (µs の切り替えの波形を見るため)。W1 を Square、10 kHz、Amplitude 2.5 V、Offset 2.5 V (0/5 V) にする。
 CH1・CH2 とも 1 V/div・Offset −3 V、時間軸 1 µs/div、CH1 の立ち上がり 1 V でトリガ (Normal)。カーソル X1・X2 を CH1 の平らな所の両端に置く。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/17-mosfet-gate-drive.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 RG 10 kΩ・CM 100 pF — ゲート (CH1) は 2.5 V で約 2.3 µs 止まる
@@ -124,7 +136,7 @@ cursors: [0.72us, 2.98us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/17-mosfet-gate-drive.svg)
+</details>
 
 図3 の CH1 は 2.5 V まで上がると止まり (X1)、CH2 が 5 V から 0.06 V まで落ち切る (X2) と、また 4.55 V へ向けて上がる。
 X1 から X2 まで約 2.3 µs。図は LTspice の波形 (下の節) を、指数と直線でつないだ形。
@@ -162,6 +174,8 @@ X1 から X2 まで約 2.3 µs。図は LTspice の波形 (下の節) を、指�
 2N7000 は 2-5 と同じ LEVEL=1 の代用モデル (しきい値 2.1 V) に、内部の容量として C<sub>GS</sub> 20 pF・C<sub>GD</sub> 5 pF を外に置いた仮定。
 AD3 のオシロの入力容量を両方の点に 20 pF ずつ置いた (仮定)。どれも実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | オンのときのゲート (RG 10 kΩ / 1 kΩ) | 4.55 V / 4.95 V | 4.55 V / 4.95 V | 合う |
@@ -171,6 +185,8 @@ AD3 のオシロの入力容量を両方の点に 20 pF ずつ置いた (仮定)
 | ドレインの 90→10 % (RG 1 kΩ・CM あり) | 約 0.2 µs | 0.19 µs | 合う |
 | ドレインの 90→10 % (RG 10 kΩ・CM なし) | 約 0.16 µs | 0.16 µs | 本文の値は LTspice の読み |
 | ドレインの 10→90 % (切るとき、RG 10 kΩ・CM あり) | 約 1.8 µs | 1.75 µs | 本文の値は LTspice の読み |
+
+</details>
 
 切るときが入れるときより少し速いのは、平坦部の間のゲートの電流が 2.5 V / 10 kΩ に `RPD` の 2.5 V / 100 kΩ が加わって、0.275 mA になるため。
 2N7000 の実物のしきい値は 0.8〜3 V と個体差が大きいので (2-5)、平坦部の電圧と長さは個体で動く。

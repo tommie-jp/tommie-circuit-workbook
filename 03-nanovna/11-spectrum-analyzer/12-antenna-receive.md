@@ -51,6 +51,10 @@ device: SA
 
 **FM 放送帯の例** (見えるはずの画面の例。局の周波数と電界強度は仮の値で、自分の地域の局に置き換える)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/12-antenna-receive-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図1 FM 放送帯の例 — 70・60・50 dBµV/m の 3 局をダイポールで受ける
@@ -66,12 +70,16 @@ signal:
 markers: [80M, 82.5M, 85.2M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/12-antenna-receive-1.svg)
+</details>
 
 - 図は局を 1 本の線で描いた。実物は FM の振れで RBW より少し太い山になる
 - 帯の外 (95 MHz より上) にも、ほかの業務の電波が見えることがある。局と見分けるには周波数の割当を調べる
 
 **430 MHz 帯の例** (MAX HOLD。2 回の送信を貯めた画面。周波数と強さは仮の値)。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/12-antenna-receive-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -88,7 +96,7 @@ hold:
 markers: [433M, 435.5M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/12-antenna-receive-2.svg)
+</details>
 
 - マーカー 2 の −89.9 dBm は、−90 dBm の電波にフロア (−106.8 dBm) の電力がわずかに足された読み
 - `MAX HOLD` は点ごとに一番大きかった値を残す。見ている間に 1 度でも出た電波が残り、どの周波数が

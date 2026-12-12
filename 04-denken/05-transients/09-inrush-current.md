@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/09-inrush-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 全波整流と平滑コンデンサ。電源との間に電流を見る Rs を入れる
@@ -55,7 +59,7 @@ notes:
   - text 13,2.3 blue: 出力 (CH2)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/09-inrush-current.svg)
+</details>
 
 - ブリッジ (D2〜D5) と C1 (100 µF (マイクロファラド)) は 10-2 と同じ。負荷 RL は 10 kΩ (キロオーム) に軽くして、
   定常の電流を小さくした (突入との差を大きく見せるため)
@@ -65,6 +69,10 @@ notes:
 - W1 は振幅 5 V、50 Hz の正弦波。止めておき、Scope を待たせてから出し始める
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/09-inrush-current.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -95,7 +103,7 @@ wires:
   - e18 -- f18 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/09-inrush-current.svg)
+</details>
 
 - 10-2 の図2 と同じブリッジ (D2〜D5) と C1。W1 は 1 列に入れ、Rs (1〜4 列) を通してブリッジの入口 (4 列) へ
 - RL は 10-2 の 1.5 kΩ を 10 kΩ に替える (下の段の 12・18 列)
@@ -115,6 +123,10 @@ wires:
 Wavegen の Phase を 0° にすると 0 V から出し始め、山の 90° で出すときと比べられる。
 電流の向きは半周期ごとに逆になるので、CH1 は正と負に振れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/09-inrush-current.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入れた瞬間の電流 (CH1) は 7.7 mA、0.1 s 後でも 3.4 mA。定常の山は 1.3 mA
@@ -127,7 +139,7 @@ cursors: [200us, 800ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/09-inrush-current.svg)
+</details>
 
 図3 は LTspice で計算した波形を `09-inrush-current.csv` に置いて重ねた (実測ではない)。破線は 0 V の位置。
 CH1 の縦は Rs の電圧なので、470 Ω で割ると電流になる (3.63 V が 7.7 mA)。
@@ -176,6 +188,8 @@ FG の 50 Ω は Rs に足され、最初の山は 7.0 mA ほどに下がる (�
 1.5 s まで走らせた。最初の山は t = 20 µs から読んだ (t = 0 の跳びでダイオードの容量に流れる、1 µs に満たない
 9.6 mA の針を除く。実物では W1 の立ち上がりが有限なので出ない)。ダイオードは 10-2 と同じモデルで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 最初の山 (Phase 90°) | 7.7 mA | 7.74 mA | 合う |
@@ -184,6 +198,8 @@ FG の 50 Ω は Rs に足され、最初の山は 7.0 mA ほどに下がる (�
 | 定常の山 | 1.32 mA | 1.324 mA | 合う |
 | 定常の C1 の電圧 / リップル | 3.18 V / 21 mVpp | 3.183 V / 20.5 mVpp | 合う |
 | 90 % に届く時間 | 0.23 s | 0.232 s | 合う |
+
+</details>
 
 ## 出典
 

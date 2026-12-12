@@ -33,6 +33,10 @@ SWR = (1 + |Γ|) / (1 − |Γ|)。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/19-connector-quality.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0-CH1 間に SMA の中継 1 つ (中継は等価回路)
@@ -51,7 +55,7 @@ notes:
   - text 5,2.8 center: 中継 (1 nH か 0.2 nH)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/19-connector-quality.svg)
+</details>
 
 - L1 は中継の**等価回路** (安い物で 1 nH、規格品で 0.2 nH と仮定)。中継の長さ (15 mm ほど) の遅れは、
   校正の Thru に同じ形の中継を使えば消える
@@ -73,6 +77,10 @@ notes:
 
 安い真鍮の中継 (1 nH と仮定) の見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/19-connector-quality-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -88,9 +96,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/19-connector-quality-1.svg)
+</details>
 
 金メッキの規格品 (0.2 nH と仮定)。掃引とマーカーは図2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/19-connector-quality-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -107,7 +119,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/19-connector-quality-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -144,6 +156,8 @@ markers:
 
 `sim/19-connector-quality.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (1 nH) | 1 GHz | S11 | −24.05 dB | −24.05 dB | 合う |
@@ -152,6 +166,8 @@ markers:
 | 図3 (0.2 nH) | 1 GHz | S11 | −38.02 dB | −38.02 dB | 合う |
 | 図3 | 2.4 GHz | S11 | −30.42 dB | −30.42 dB | 合う |
 | 図3 | 3 GHz | S11 | −28.48 dB | −28.48 dB | 合う |
+
+</details>
 
 .meas は大きさを線形で出すので、20 log₁₀ で dB に直した。SWR (1.45・1.08) と再現性の表は式と目安で、LTspice では確かめていない。
 

@@ -29,6 +29,10 @@ D = 25 % で 1/3 倍 (1.67 V)、50 % で 1 倍 (5.00 V)、60 % で 1.5 倍 (7.50
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/11-buck-boost.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 昇降圧チョッパ。入力は -5 V、出力 Y は GND より上
@@ -65,7 +69,7 @@ notes:
   - text 1.4,11.6 blue: -5 V
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/11-buck-boost.svg)
+</details>
 
 - Vin は AD の Supplies の V− (−5 V)。電源の + が GND、− が −5 V の線
 - Q1 (2N7000) のソースを −5 V に置く。ゲートの W1 は −5 V と 0 V を行き来する方形波 (100 kHz)。V_GS は 0 V と 5 V になり、
@@ -76,6 +80,10 @@ notes:
 - CH1 は出力 Y、CH2 はスイッチの節点 X。どちらも GND から測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/11-buck-boost.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -114,7 +122,7 @@ wires:
   - ADT.1- -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/11-buck-boost.svg)
+</details>
 
 - 上の青レールが GND、下の青レールが −5 V (AD の V−)。下の青レールへの線は、負の電源なので青にした。赤レールは使わない
 - Q1 は平らな面を手前にして左から S・G・D (5・6・7 列、下のブロック)。S (j5) を下の青レール (−5 V)、G (j6) に W1、D (7 列) が X
@@ -135,6 +143,10 @@ wires:
 **D は 60 % より上げない。** D を上げるほど出力と電流が急に増え、75 % では理想で 15 V・入力 0.48 W (計算値。60 % の 4 倍あまり)、100 % では L1 が −5 V を短絡する。
 Offset を 0 V にすると (0〜5 V)、V_GS が 5〜10 V になってオンのままになり、L1 が −5 V を GND へ短絡する。必ず −2.5 V にしてから Supplies を入れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/11-buck-boost.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 D 50 % — X (CH2) は -4.9 V と +4.8 V を行き来し、出力 (CH1) は +4.50 V
@@ -145,7 +157,7 @@ ch2: {wave: square 100kHz 4.87V offset -0.06V, range: 2V/div}
 measure: [avg, vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/11-buck-boost.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -182,6 +194,8 @@ D = 50 % は計算値 (Q1 のオン抵抗 3.4 Ω、L1 の巻線の抵抗 3 Ω (�
 `sim/11-buck-boost.cir` で、Vin = −5 V、2N7000 を V_GS = 5 V でオン抵抗 3.4 Ω ほどの LEVEL 1 のモデル、
 1N5819 に似せたモデル (どちらも仮定)、L1 1 mH (巻線の抵抗 3 Ω と仮定)、C1 10 µF、RL 470 Ω を、D = 25・50・60 % で過渡解析した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Vout (D = 50 %) | +4.50 V | +4.502 V | 合う |
@@ -190,6 +204,8 @@ D = 50 % は計算値 (Q1 のオン抵抗 3.4 Ω、L1 の巻線の抵抗 3 Ω (�
 | 出力のリップル (D = 50 %) | 5 mVpp ほど | 5.2 mVpp | 合う |
 | Vout (D = 25 % / 60 %) | +1.80 V / +6.70 V | +1.797 V / +6.697 V | 合う (LTspice の値を書いた) |
 | 電源の平均の電流 (D = 50 % / 60 %) | 10 mA / 22 mA | 9.7 mA / 21.5 mA | 合う |
+
+</details>
 
 D = 50 % の 4.50 V は算術でも出る: I_L = 4.5 V ÷ 470 Ω ÷ 0.5 = 19.1 mA、0.5 × (5 − 19.1 mA × 6.4 Ω) = 0.5 × (Vout + 0.31 V + 19.1 mA × 3 Ω) から Vout = 4.51 V。
 

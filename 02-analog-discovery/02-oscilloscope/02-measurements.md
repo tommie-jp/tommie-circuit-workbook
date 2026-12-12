@@ -15,6 +15,10 @@ Scope の **Measurements** (自動計測) を使う。デューティ比 30% の
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/02-measurements.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 デューティ 30% の方形波
@@ -28,11 +32,15 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/02-measurements.svg)
+</details>
 
 W1 は振幅 1.65 V・オフセット 1.65 V (0〜3.3 V)、デューティ 30% の方形波。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/02-measurements.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -52,7 +60,7 @@ wires:
   - AD.1- -- a10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/02-measurements.svg)
+</details>
 
 ## 計器の設定
 
@@ -60,6 +68,10 @@ wires:
 | --- | --- |
 | Wavegen (W1) | 方形波、1 kHz、振幅 1.65 V、オフセット 1.65 V、デューティ 30% |
 | Scope (CH1) | DC、Measurements に Vpp・Vmax・Vmin・Average・RMS・Frequency・Duty Cycle を追加 |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/02-measurements.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -70,7 +82,7 @@ ch1: {wave: square 1kHz 1.65V offset 1.65V duty 30%, range: 500mV/div, position:
 measure: [vmax, avg, rms, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/02-measurements.svg)
+</details>
 
 ## 見るべき値
 

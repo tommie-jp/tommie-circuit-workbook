@@ -16,6 +16,10 @@ Scope を時間軸ではなく **XY 表示** (CH1 を横軸、CH2 を縦軸) に
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/05-xy-lissajous.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 と W2 をそれぞれ CH1・CH2 に直結
@@ -31,11 +35,15 @@ wires:
   - 1,3 -- 3,3 -- 5,3 -- 7,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/05-xy-lissajous.svg)
+</details>
 
 外部の部品は無く、`W1`→`1+`、`W2`→`2+`、GND 共通のループバック。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/05-xy-lissajous.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -57,7 +65,7 @@ wires:
   - AD.2- -- -t11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/05-xy-lissajous.svg)
+</details>
 
 W1 と 1+ を 5 列、W2 と 2+ を 9 列に挿す。GND・1−・2− は上の − レールにまとめる。部品は無い。
 
@@ -69,6 +77,10 @@ W1 と 1+ を 5 列、W2 と 2+ を 9 列に挿す。GND・1−・2− は上の
 | Wavegen (W2) | 正弦波、1 kHz、振幅 1 V、位相 90° |
 | Scope | 表示モードを **XY** に切り替え、X = CH1、Y = CH2 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/05-xy-lissajous-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 位相差 90°・同じ振幅は円になる
@@ -78,7 +90,11 @@ ch2: {wave: sine 1kHz 1V phase 90deg, range: 500mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/05-xy-lissajous-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/05-xy-lissajous-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -89,7 +105,11 @@ ch2: {wave: sine 1kHz 1V, range: 500mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/05-xy-lissajous-2.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/05-xy-lissajous-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -100,7 +120,7 @@ ch2: {wave: sine 2kHz 1V, range: 500mV/div}
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/05-xy-lissajous-3.svg)
+</details>
 
 ## 見るべき値
 

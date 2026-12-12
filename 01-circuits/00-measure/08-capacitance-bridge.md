@@ -26,6 +26,10 @@ R<sub>1</sub> と R<sub>2</sub> の比は可変抵抗 1 本のつまみで動か
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/08-capacitance-bridge.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ド・ソーティのブリッジ。P と Q の差 (CH1) が 0 になるまで P1 を回す
@@ -60,7 +64,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/08-capacitance-bridge.svg)
+</details>
 
 Wavegen の W1 から 1 kHz・2 Vpp の正弦波を上の点 (A) に入れる。左の辺は `CS` と `R1` + `P1` の左側、
 右の辺は `CX` と `R2` + `P1` の右側で、`P1` のワイパーが GND。CH1 を P (+) と Q (−) の間に差動でつなぎ、2 点の差を見る。
@@ -75,6 +79,10 @@ Wavegen の W1 から 1 kHz・2 Vpp の正弦波を上の点 (A) に入れる。
   差は **0.50 Vpp** (計算値) 残る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/08-capacitance-bridge.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/08-capacitance-bridge.svg)
+</details>
 
 上のブロックの列 3 と列 12 が図1 の A (W1 の入る点。黄の線でつなぐ)、列 8 が P、列 18 が Q。
 
@@ -132,6 +140,10 @@ wires:
 
 W1 から流れる電流は 0.2 mA ほどで、W1 の約 10 mA に収まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/08-capacitance-bridge.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 つまみが真ん中 — P と Q の差 (CH1) が 0.50 Vpp 残る
@@ -142,7 +154,7 @@ ch2: {wave: sine 1kHz 2Vpp, range: 500mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/08-capacitance-bridge.svg)
+</details>
 
 図3 はつまみが真ん中 (R<sub>1</sub> = R<sub>2</sub> = 6 kΩ) で、`CX` が 47 nF のとき (CH1 は CH2 の 5 倍の尺度で拡大してある)。`P1` を回して CH1 の振幅が一番小さい所を探す。
 釣り合いでは CH1 がほぼ平らになる (理想のコンデンサなら 0 V)。
@@ -179,12 +191,16 @@ C<sub>x</sub> = 0.1 µF × (1 kΩ + R<sub>a</sub>) / (1 kΩ + R<sub>b</sub>) で
 `sim/08-capacitance-bridge.cir` で、図1 の C<sub>x</sub> = 47 nF に対し、R<sub>a</sub> を真ん中 (5 kΩ)・釣り合い (2.837 kΩ)・
 釣り合い + 100 Ω (2.937 kΩ) の 3 通りにして、1 kHz の .ac で P − Q の大きさと位相を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 真ん中の P − Q | 0.50 Vpp、−46° | 0.504 Vpp。P は +14.9°・Q は +29.4° 進み、差は −45.7° | 合う |
 | 釣り合いの P − Q | ほぼ 0 | 0.07 mVpp (R<sub>a</sub> を 3 桁に丸めた残り) | 合う |
 | 釣り合い + 100 Ω | 約 27 mVpp | 26.9 mVpp | 合う |
 | 釣り合いの周波数依存 (500 Hz・2 kHz) | 変わらない | 0.10 mVpp・0.04 mVpp (どちらも釣り合ったまま) | 合う |
+
+</details>
 
 差の位相は、P と Q の位相と大きさ (0.967・0.871) から組み立てた値。真ん中の P − Q の大きさは 500 Hz で 0.70 Vpp、2 kHz で 0.29 Vpp と
 周波数で変わるが、釣り合いの位置は変わらない。

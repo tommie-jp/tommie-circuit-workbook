@@ -19,6 +19,10 @@ V<sub>F</sub> が下がって電流が増え、さらに発熱するという悪
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/06-power-led-constant-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM317 の 2 端子定電流回路でパワー LED を光らせる
@@ -41,7 +45,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/06-power-led-constant-current.svg)
+</details>
 
 - LM317 は、OUT と ADJ の間をいつも 1.25 V (データシートの基準電圧) に保つ。
   R1 (3.6 Ω (オーム)) にこの電圧が掛かるので、流れる電流は I = 1.25 V / R1 = 1.25 / 3.6 ≈ 347 mA に決まる。
@@ -61,6 +65,10 @@ style:
 LED に約 350 mA が流れるので、ブレッドボードの 1 穴 200 mA の上限 (README の基板の表) を超える。
 この電流が通る道 (U1 のピン・R1・D1) はブレッドボードに挿せないため、1 本の線・ランドごとに定常 500 mA まで通せる
 ユニバーサル基板 (perfboard、5×7 cm) に半田付けする。電源の 9 V は 12 V 以下、周波数は直流なので、perfboard の範囲に収まる。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/perfboard/06-power-led-constant-current.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -102,7 +110,7 @@ wires:
   - AD.1- -- i12
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/perfboard/06-power-led-constant-current.svg)
+</details>
 
 - ユニバーサル基板は 5×7 cm (18 列 × 24 行、1.6 mm の FR-4)。部品面から見た図で、上の A 行側が + の電源、下の V 行が GND の筋
 - U1 (LM317、TO-220) のピンは、平らな面 (放熱板の金具の側) を手前に見て左から ADJ・OUT・IN。図の 4・5・6 列がその順。

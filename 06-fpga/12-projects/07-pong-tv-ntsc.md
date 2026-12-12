@@ -99,6 +99,10 @@ Pong は 262 行で 1 画面にし、飛び越さない。毎回同じ行の上�
 映像の電圧の「黒より下」の段に埋め込んで同じ 1 本の線で送る。テレビは同期分離回路でそれを切り出し、発振回路の位相を引き込む。
 ビームが右端から左端へ、下から上へ戻る間 (帰線) は、映像を黒にして消す (ブランキング)。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/07-pong-tv-ntsc.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -150,7 +154,7 @@ PIX ..> JS
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/plantuml/07-pong-tv-ntsc.svg)
+</details>
 
 - 黄がカウンタと発振回路 (時間を作る物)、緑が比較器、赤が混ぜる所。1972 年の Pong は、この図の真ん中の列を 7400 系の TTL で作った
   (HSYNC・VSYNC・HBLANK・VBLANK は、`h` `v` のカウンタの出力をゲートで組んだ比較器。12-3 の壁やネットと同じ作り)
@@ -179,6 +183,10 @@ D/A 変換器も発振回路も無い。12-3 で `pixel` を 1 ビットにし�
 1 行 63.56 µs のうち映像に使えるのは 53.3 µs で、12-3 の 160 画素をそこに並べると 1 画素は 0.333 µs になる。
 時刻は、HSYNC の立ち下がりを 0 とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/07-pong-tv-ntsc-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 1 行 63.56 µs。HSYNC の後にビームが左から右へ走り、pixel が 1 の間だけ白く光る
@@ -192,9 +200,13 @@ signals:
 cursors: [0s, 5.08us, 8.89us, 63.56us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/07-pong-tv-ntsc-1.svg)
+</details>
 
 図3 は、図2 の HSYNC のまわり (ブランキングの 10.2 µs) を 2 µs/div に広げたもの。フロントポーチ・同期・バックポーチの 3 つの間が見える。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/07-pong-tv-ntsc-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -209,7 +221,7 @@ signals:
 cursors: [-1.27us, 0s, 5.08us, 8.89us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/07-pong-tv-ntsc-2.svg)
+</details>
 
 | 図2 の印 | 図3 の印 | 時刻 (µs) | 何が起きるか | 米国の規格 (Holden が引く値) | 1972 年の Pong |
 | --- | --- | --- | --- | --- | --- |
@@ -232,6 +244,10 @@ cursors: [-1.27us, 0s, 5.08us, 8.89us]
 
 映像の電圧そのものを、オシロで見た形にすると図4 になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/scope/07-pong-tv-ntsc.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 コンポジット映像の 1 行 (59 行め)。同期 0 V・黒 0.3 V・白 1 V の 3 段
@@ -249,7 +265,7 @@ notes:
   - text 35.4us 1V: 白 (球)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/scope/07-pong-tv-ntsc.svg)
+</details>
 
 - t = 0 で 0.3 V から 0 V へ落ちる**立ち下がり**が HSYNC の始まりで、0 V が 5.08 µs 続いて 0.3 V へ戻る (立ち上がり)。
   テレビの同期分離回路は、0.3 V より下だけを取り出して水平の発振回路に渡す。図のトリガ (Trig CH1 ↓ 150 mV) も、この立ち下がりに掛けてある
@@ -263,6 +279,10 @@ notes:
 
 縦も同じ作りである。垂直の帰線の間に VSYNC を出し、その前後をブランキングにする。図5 は 1972 年の Pong の数 (Holden) で描いた。
 ラケットと球の縦の窓 (Pong の信号の名で VPAD と VVID) は、`v` の比較器の出力そのもので、横の窓 (図2 の PIXEL) との AND が画面の形になる。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/07-pong-tv-ntsc-3.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -278,7 +298,7 @@ signals:
 cursors: [0s, 16.65ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/logic/07-pong-tv-ntsc-3.svg)
+</details>
 
 | 時刻 (ms) | 何が起きるか | 1972 年の Pong |
 | --- | --- | --- |

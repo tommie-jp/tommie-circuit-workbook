@@ -30,6 +30,10 @@ device: SIM
 
 図 1 は、このテストベンチの流れだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/03-self-check.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -54,7 +58,7 @@ stop
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/03-self-check.svg)
+</details>
 
 ## Verilog
 
@@ -167,6 +171,10 @@ FAIL: 24 クロックで不一致 13 件
 実機で測った波形ではなく、実行結果から作った計算の図で、反転 1 回を 0.5 ms と見なした。
 カーソルは、クロック 11 の立ち上がり (図の 3.0 ms) の high の真ん中に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/03-self-check.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 数え方を間違えた counter4 の q と期待値 exp (計算の図。クロック 8〜14)
@@ -189,7 +197,7 @@ buses:
 cursors: [3.25ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/03-self-check.svg)
+</details>
 
 ## 見るべき値
 

@@ -6,7 +6,7 @@ title: Binary Counter (4 bits, 4040)
 tier: 50
 source: 自作
 board: BB
-ja: dd8b7b805ff37e2c48aa8003108053cbeb3117e8
+ja: 58c118e7b678e36957b776bd37eb63aa4d9a6b99
 ---
 
 # 10-4 Binary Counter (4 bits, 4040)
@@ -27,6 +27,10 @@ Inside, 12 T flip-flops (seen in 10-5) are chained so that the output of one sta
 clock of the next (a ripple counter, so called because the count travels from stage to stage like a ripple).
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/circuit/04-binary-counter.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -92,7 +96,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/circuit/04-binary-counter.svg)
+</details>
 
 - The 555 is a standard astable (R1 10 kΩ, R2 47 kΩ, C1 10 µF).
   T ≈ 0.69 × (10 kΩ + 2 × 47 kΩ) × 10 µF ≈ 0.72 s, f = 1/T ≈ 1.4 Hz (calculated value)
@@ -115,6 +119,10 @@ style:
   If the LEDs are too dim, use high-brightness LEDs or switch to the 74HC4040, which has the same pin arrangement
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/breadboard/04-binary-counter.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -184,7 +192,7 @@ wires:
   - SC.2- -- -t31 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/breadboard/04-binary-counter.svg)
+</details>
 
 - The power supply is Supplies on the Analog Discovery 3 (AD3, the USB instrument used in 0-3), with V+ set to 5 V.
   Connect V+ of the AD3 at the upper left to the top red rail (column 1) and GND to the top blue rail (column 2).
@@ -227,6 +235,10 @@ or set the time range to 500 ms/div to fit about 7 periods on one screen.
 | Measurements | Frequency, Duty |
 | Cursors | Place X1 and X2 just after two successive falling edges of the clock. ΔX (Δ is delta) is one clock period = half a period of Q1 |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/scope/04-binary-counter.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Clock (CH1) and Q1 (CH2), Q1 halves the frequency
@@ -238,7 +250,7 @@ cursors: [400ms, 1.117s]
 measure: [freq, duty, vmax, vmin]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/10-logic/scope/04-binary-counter.svg)
+</details>
 
 - CH1 (the clock) in Fig. 3 swings between about 0.1 V and about 3.5 V. High lasts about 0.39 s and Low about 0.32 s
   (from the equations in 3-2, tH = 0.69 × (R1 + R2) × C1 and tL = 0.69 × R2 × C1; calculated values)
@@ -272,12 +284,16 @@ is disturbing the clock of the 4040. Add a 0.1 µF ceramic capacitor between the
 
 The insides of the 555 and the 4040 are outside what SPICE handles (LTspice has no standard 555 model), so the astable equation T = ln 2 × (R1 + 2 R2) × C1 was checked with arithmetic computed by .meas in `sim/04-binary-counter.cir`.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | Arithmetic | Verdict |
 | --- | --- | --- | --- |
 | Period T | about 0.72 s | 0.721 s (1.387 Hz) | Agrees |
 | Duty cycle | about 54.8 % (Fig. 3) | 54.8 % | Agrees |
 | One cycle of 16 clocks | about 11.5 s | 11.5 s | Agrees |
 | Frequency of Q1 (half the clock) | about 0.69 Hz (0.697 Hz in Fig. 3) | 0.694 Hz | Agrees (Fig. 3 uses ln 2 rounded to 0.69) |
+
+</details>
 
 The count sequence (0000 → 0101 → 1010 → 1111 → 0000) is ordinary binary counting, not something to check with SPICE.
 

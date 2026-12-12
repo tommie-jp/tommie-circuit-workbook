@@ -19,6 +19,10 @@ source: 自作
 
 並列 (C1 = C2 = 100 µF (マイクロファラド) を並列にすると 200 µF)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/08-cap-series-parallel-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 並列にしたコンデンサを充電する
@@ -39,9 +43,13 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/08-cap-series-parallel-1.svg)
+</details>
 
 直列 (C1 = C2 = 100 µF を直列にすると 50 µF)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/08-cap-series-parallel-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -61,7 +69,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/08-cap-series-parallel-2.svg)
+</details>
 
 `R1` = `R2` = 1 kΩ (キロオーム、同じ抵抗を使う)。
 
@@ -79,6 +87,10 @@ style:
 
 図1 (並列) をブレッドボードに組むと図3 になる。回路図のスイッチ `S1` は、ブレッドボードでは押している間だけ
 つながる押しボタンにした。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/08-cap-series-parallel-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -104,7 +116,7 @@ wires:
   - j21 -- -b21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/08-cap-series-parallel-1.svg)
+</details>
 
 押しボタン `S1` は溝をまたいで `e5` に挿す。上側のピン (列 5 の上半分) に + レールから
 赤線を下ろし、押すと下側のピン (列 7 の下半分) に 5 V が出る。`R1` はその列 7 の `g7` から
@@ -114,6 +126,10 @@ wires:
 つなぐ。
 
 図2 (直列) は、同じブレッドボードの `C2` と橙の線を外して図4 のように挿し替える。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/08-cap-series-parallel-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -137,7 +153,7 @@ wires:
   - j18 -- -b18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/08-cap-series-parallel-2.svg)
+</details>
 
 図4 の `C3` の − (`h15`) と `C4` の + (`f15`) は同じ列 15 の下半分でつながる。これが 2 個の
 コンデンサの間の点。`C4` の − (`f18`) の列 18 から、黒線で − レールへ落とす。
@@ -148,6 +164,10 @@ wires:
 τ = 0.05 秒は目では追えないので、充電の曲線は Analog Discovery (AD) で見る。
 押しボタンと電源を外し、AD の W1 から 0 V ↔ 5 V の方形波を入れて、充電と放電を
 くり返させる (W1 が 0 V の間は、同じ `R` を通して放電する)。図5 は並列の場合。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/08-cap-series-parallel-3.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -173,7 +193,7 @@ wires:
   - a16 -- -t16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/08-cap-series-parallel-3.svg)
+</details>
 
 `R1` は列 5 と列 10 の上半分。W1 (黄) と CH1 の 1+ (橙) を入力の列 5 に、CH2 の 2+ (青) を
 コンデンサの + がある列 10 に挿す。`C1` は + を `d10`、− を `d13`、`C2` は + を `b10`、
@@ -186,6 +206,10 @@ wires:
 | Wavegen | W1: Square、**0.5 Hz** (半周期 1 秒 = 並列の 5τ)、Amplitude 2.5 V、Offset 2.5 V (0 V ↔ 5 V) |
 | Scope | CH1・CH2 とも 1 V/div、時間 200 ms/div、Trigger: CH1 立ち上がり 2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/08-cap-series-parallel-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図6 並列 (200 µF、τ = 0.20 秒) — 1τ で 63 %
@@ -197,7 +221,11 @@ cursors: [0, 200ms]
 measure: [vmax, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/08-cap-series-parallel-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/08-cap-series-parallel-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -210,7 +238,7 @@ cursors: [0, 50ms]
 measure: [vmax, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/08-cap-series-parallel-2.svg)
+</details>
 
 図6 と図7 は同じ 200 ms/div で並べてある。カーソル X2 の所で CH2 はどちらも約 3.16 V
 (5 V × 0.63) で、そこまでにかかる時間が 0.20 秒と 0.05 秒と 4 倍違う。図7 は X1 と X2 が
@@ -243,12 +271,16 @@ measure: [vmax, rise]
 
 `sim/08-cap-series-parallel.cir` で、並列 (100 µF × 2) と直列 (100 µF × 2) を 1 kΩ で充電する過渡解析をした (5 V)。
 
+<details><summary>結果の表</summary>
+
 | 経過時間 | 並列の充電率 (本文) | 並列 (LTspice) | 直列の充電率 (本文) | 直列 (LTspice) | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 0.05 秒 | 約 22 % | 22.1 % | 約 63 % | 63.2 % | 合う |
 | 0.20 秒 | 約 63 % | 63.2 % | 約 98 % | 98.2 % | 合う |
 | 0.60 秒 | 約 95 % | 95.0 % | ほぼ 100 % | 100 % | 合う |
 | 1.00 秒 | 約 99 % | 99.3 % | ほぼ 100 % | 100 % | 合う |
+
+</details>
 
 CH2 が 3.16 V になる時間は並列 0.200 秒・直列 0.050 秒。Rise (10〜90 %) は τ の 2.2 倍 (0.44 秒・0.11 秒) で、RC の式のとおり。
 

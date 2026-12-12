@@ -36,6 +36,10 @@ device: SIM
 
 図 1 は、展開した式の `c1` と `c2` を 2 入力のゲートで描いたもの。A1 (`p0·cin`) は c1 と c2 の両方で使う。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/15-carry-lookahead.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 c1 と c2 を g と p から直に作る (桁上げ先見の 2 ビットぶん)
@@ -82,7 +86,7 @@ style:
   pitch: 0.8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/15-carry-lookahead.svg)
+</details>
 
 - c2 は c1 を使っていない。cin から c2 までは A1 → A3 → O3 の 3 つで届く。
   リップルなら cin → c1 (AND・OR) → c2 (AND・OR) の 4 つで、桁ごとに 2 つずつ増える
@@ -197,6 +201,10 @@ yosys -p "read_verilog 15-carry-lookahead.v; synth -noabc -flatten -top cla16; l
 組まない題なので、計器は使わない。遅れを付けたシミュレーションの結果を、ロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、ゲート 1 つを 1 ns とした計算の図だ。`_r` がリップル、`_c` が桁上げ先見。`s15` は和の最上位のビット。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/15-carry-lookahead.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 0xFFFF + 0x0001 の桁上げが届く時刻 (ゲート 1 つ = 1 ns の計算の図)
@@ -213,7 +221,7 @@ signals:
 cursors: [6ns, 32ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/15-carry-lookahead.svg)
+</details>
 
 ## 見るべき値 (実行結果)
 

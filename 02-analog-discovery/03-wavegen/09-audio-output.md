@@ -17,6 +17,10 @@ W1 は可聴域 (20 Hz〜20 kHz) の波形をそのまま出せるので、小�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/09-audio-output.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スピーカーを電流制限抵抗で鳴らす
@@ -32,12 +36,16 @@ wires:
   - 9,1 -- 9,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/09-audio-output.svg)
+</details>
 
 R1 とスピーカーを直列にし、W1・GND につなぐ。
 CH1 は W1 の出力 (R1 + スピーカーの両端) をそのまま読む。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/09-audio-output.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -59,7 +67,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/09-audio-output.svg)
+</details>
 
 W1 → R1 (150 Ω) → スピーカー → GND の順に直列。CH1 (1+・1−) は W1 の出力と GND の間を読む。
 スピーカーはリード線の付いた小型のものを挿す。リードが太くて挿せないときは、ワニ口クリップで R1 の端と GND につなぐ。電源 (Supplies) は使わず、W1 の出力だけで鳴らす。
@@ -71,6 +79,10 @@ W1 → R1 (150 Ω) → スピーカー → GND の順に直列。CH1 (1+・1−)
 | Wavegen | W1: Sine、**440 Hz** (ラの音、A4)、Amplitude 1 V、Offset 0 V |
 | Scope | CH1: DC 結合、Range 500 mV/div、Time/div 500 µs/div (マイクロ秒、440 Hz の 1 周期が画面に入る) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/09-audio-output.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 440 Hz の 1 周期は 2.273 ms
@@ -81,7 +93,7 @@ cursors: [0, 2.273ms]
 measure: [vpp, freq, period]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/09-audio-output.svg)
+</details>
 
 ## 見るべき値
 

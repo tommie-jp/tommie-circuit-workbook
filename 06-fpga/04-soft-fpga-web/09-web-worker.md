@@ -23,6 +23,10 @@ soft-fpga では、06-8080 と 09-pdp11 が Worker で回している (`web/sim-
 
 ## 仕組み
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/09-web-worker.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -45,7 +49,7 @@ end note
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/09-web-worker.svg)
+</details>
 
 - Worker と主スレッドはメモリを分け合わない。値は `postMessage` で送る
 - 送るのはリングバッファの**写し**。Worker の中で `HEAPU32.slice(…)` で写しを作り、その `ArrayBuffer` を Transferable (2 つ目の引数) として渡す。渡した `ArrayBuffer` は持ち主が主スレッドに移るので、中身を写し直す手間がかからない

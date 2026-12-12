@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/03-rl-current-rise-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RL 直列の電流の立ち上がり
@@ -43,7 +47,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/03-rl-current-rise-1.svg)
+</details>
 
 - R1 (1 kΩ (キロオーム)) と L1 (10 mH) で τ = L / R = 10 µs (マイクロ秒)
 - 電流 i は R1 の両端の電圧を 1 kΩ で割って求める (i = V_R1 / R1)。R1 の両端は
@@ -52,6 +56,10 @@ style:
   無視する (3-7 で扱った注意と同じ)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/03-rl-current-rise.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -76,7 +84,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/03-rl-current-rise.svg)
+</details>
 
 - CH1 (1+) は入力、CH1− は GND。CH2 は R1 の両端の**差動** (2+ が入力側の b5、
   2− が中間点の a10) — GND にはつながない
@@ -91,6 +99,10 @@ wires:
 
 R1 の両端 (CH2) は電流 × 1 kΩ なので、RC の充電と同じ形で τ = L / R = 10 µs で立ち上がる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/03-rl-current-rise.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 立ち上がりから 1τ (10 µs) で電流 (CH2) は 63 % に届く
@@ -102,7 +114,7 @@ cursors: [0, 10us]
 measure: [vmax, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/03-rl-current-rise.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -113,6 +125,10 @@ L1 を短絡して回路が変わる ([回路の本の 0-3](../../01-circuits/00
 **回路はそのまま、入力と中間点を GND 基準で測り、Math の CH1 − CH2 で R1 の両端を
 読む** (図4)。R1 の両端は 0〜1.9 V で、振れ (2 V) のほぼ全部なので、8 bit でも
 埋もれない。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/03-rl-current-rise-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -133,7 +149,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/03-rl-current-rise-2.svg)
+</details>
 
 - FG は Square、2 kHz、**2 Vpp、Offset 1 V** (AD の Amplitude 1 V は山の高さ)、出力は
   High-Z ([0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))
@@ -173,12 +189,16 @@ CH1 − CH2 の読みは、1 τ で 1.20 V、2 τ で 1.65 V、3 τ で 1.81 V�
 
 `sim/03-rl-current-rise.cir` で 0 → 2 V の段を R1 = 1 kΩ、L1 = 10 mH (巻線抵抗は 0) に加えて走らせた。CH2 = R1 の電圧。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 τ (10 µs) | 1.26 V | 1.264 V | 合う |
 | 2 τ | 1.73 V | 1.729 V | 合う |
 | 3 τ | 1.90 V | 1.900 V | 合う |
 | 5 τ | 1.99 V | 1.987 V | 合う |
+
+</details>
 
 ## 出典
 

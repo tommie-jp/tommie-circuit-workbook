@@ -20,6 +20,10 @@ MOSFET は**電圧で電流を動かす**。ゲートには直流の電流がほ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/08-mosfet-id-vgs.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Vgs を W1 で振り、Rd の電圧から Id を測る
@@ -52,7 +56,7 @@ wires:
   - AD.GND -| 4,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/08-mosfet-id-vgs.svg)
+</details>
 
 - W1 → Rg (100 Ω、Ω はオーム) → ゲート。Rg はゲートと配線の容量で発振しないように入れる止め抵抗で、直流の電圧は落ちない
 - CH1 (1+) はゲート、1− は GND。ソースが GND なので CH1 がそのまま V<sub>gs</sub>
@@ -60,6 +64,10 @@ wires:
   Rd は I<sub>d</sub> を最大 5 V / 330 Ω = 15 mA に抑える役も持つ (しきい値の低い個体で W1 を上げすぎても壊さない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/08-mosfet-id-vgs.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/08-mosfet-id-vgs.svg)
+</details>
 
 - Q1 (2N7000) は表のとおり左から S・G・D (g20〜g22) で描いた。**2N7000 のピンの並びは資料で食い違う**
   (S G D と D G S の両方がある) ので、挿す前にテスターで確かめ、違えば G を真ん中に保ったまま S と D の穴を入れ替える
@@ -104,6 +112,10 @@ wires:
 | Wavegen | W1: Triangle、10 Hz、Offset 1.5 V、Amplitude 1.5 V (0〜3 V を往復) |
 | Scope | XY 表示 (X = CH1、Y = CH2)。CH1 500 mV/div、CH2 1 V/div |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/08-mosfet-id-vgs.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Vgs (X) と Id × 330 Ω (Y)。2.1 V を越えると 2 乗で立ち上がる (計算)
@@ -113,7 +125,7 @@ ch2: {wave: "= min(16.5 / 1V * max(ch1 - 2.1V, 0V)^2, 4.82V)", range: 1V/div, po
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/08-mosfet-id-vgs.svg)
+</details>
 
 図3 は 2N7000 を V<sub>th</sub> = 2.1 V、K = 50 mA/V<sup>2</sup> と置いた飽和の式の計算値 (Y = 330 Ω × 50 mA/V<sup>2</sup> × (V<sub>gs</sub> − 2.1 V)<sup>2</sup>)。
 V<sub>gs</sub> が 2.62 V を越えると V<sub>ds</sub> が V<sub>gs</sub> − V<sub>th</sub> より小さくなって線形領域に入り、I<sub>d</sub> は Rd で決まる
@@ -142,6 +154,10 @@ V<sub>gs</sub> が 2.62 V を越えると V<sub>ds</sub> が V<sub>gs</sub> − 
 
 √I<sub>d</sub> を V<sub>gs</sub> に対して描くと直線になる。傾きが √K (= 7.07 √mA/V)、横軸との交点が V<sub>th</sub>。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/08-mosfet-id-vgs.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 √Id は Vgs に比例する。直線を延ばして横軸と交わる所が Vth (計算)
@@ -159,7 +175,7 @@ notes:
   - mark 2.5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/08-mosfet-id-vgs.svg)
+</details>
 
 - 直線に乗るのは 2.2〜2.6 V の飽和領域だけ。2.62 V より上は線形領域で、点は直線の下へ曲がる
 - 資料の V<sub>GS(th)</sub> は「I<sub>d</sub> = 1 mA になる V<sub>gs</sub>」で定めた値で、√I<sub>d</sub> の直線の交点とは定義が違う。
@@ -171,6 +187,8 @@ notes:
 `sim/08-mosfet-id-vgs.cir` で図1 を直流で解いた (W1 を 0〜3 V に掃引)。2N7000 は他の題と同じ LEVEL 1 のモデル
 (V<sub>TO</sub> 2.1 V、K<sub>P</sub> 0.1 A/V<sup>2</sup> = K の 2 倍、λ (ラムダ) 0.01)。**仮定で、実測の値ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I<sub>d</sub> (V<sub>gs</sub> = 2.2・2.4・2.5・2.6 V) | 0.50・4.50・8.00・12.5 mA | 0.52・4.66・8.18・12.6 mA | 合う (λ で 2〜4 % 多い) |
@@ -178,6 +196,8 @@ notes:
 | 頭打ちの I<sub>d</sub> (V<sub>gs</sub> = 2.8・3.0 V) | 約 14.6 mA | 14.4・14.6 mA | 合う |
 | I<sub>d</sub> = 1 mA の V<sub>gs</sub> | 2.24 V | 2.24 V | 合う |
 | I<sub>d</sub> = 10 mA の V<sub>gs</sub> | 2.55 V | 2.54 V | 合う |
+
+</details>
 
 ## 出典
 

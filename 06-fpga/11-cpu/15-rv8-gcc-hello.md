@@ -187,6 +187,10 @@ PASS (全部)
 
 GCC の Hello の初めを、100 ns から 1 µs (マイクロ秒) ぶん描いた。クロックの数え方と時刻は 11-13 と同じ (n クロックめが n × 37.037 ns)。PC は下の 6 ビットだけ出した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/15-rv8-gcc-hello.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 jal で main (0x14) へ飛び、19 クロック後に TXD が下がる
@@ -213,7 +217,7 @@ buses:
 cursors: [333.333ns, 1037.037ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/15-rv8-gcc-hello.svg)
+</details>
 
 - PC は 0x00 (`lui`)・0x04 (`addi`)・0x08 (`jal`) と 3 クロックずつ進み、X1 (9 クロックめ) で 0x14 へ飛ぶ。`jal ra, main` が実行され、ra に 0x0C が入った
 - 0x14・0x18 の `li` (ADDI) が 3 クロックずつ、0x1C の `lbu` が 5 クロック (STATE = 2 が 2 クロック)、0x20 の `addi` が 3 クロック

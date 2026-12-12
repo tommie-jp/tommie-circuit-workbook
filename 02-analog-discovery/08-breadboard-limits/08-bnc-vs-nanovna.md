@@ -21,6 +21,10 @@ VNA の教科書 (LiteVNA64) で続ける。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/08-bnc-vs-nanovna.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 SMA スルー治具を AD3 の BNC 入力へ
@@ -55,7 +59,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/08-bnc-vs-nanovna.svg)
+</details>
 
 - J1 (P1) が入力側、J2 (P2) が出力側。AD の BNC アダプタ経由の配線なので、
   1+・2+ の名前は BNC を挟んでも変わらない (0-5 で確かめたとおり)
@@ -68,6 +72,10 @@ style:
 
 治具そのものは VNA の教科書 (LiteVNA64) の 3-3 と同じ perfboard (端面 SMA 2 つ、
 中心導体どうしを 1 本の線でつなぐだけ)。**1 度作れば両方の計器で使い回す。**
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/perfboard/08-bnc-vs-nanovna.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/perfboard/08-bnc-vs-nanovna.svg)
+</details>
 
 - J1 (P1) が i1、J2 (P2) が i24。中心導体どうしを i 行 1 本でつなぐだけの、
   部品を挟まない「素通し」の治具
@@ -108,6 +116,10 @@ S11 の大きさ \|Γ (ガンマ)\| = 32.7 Ω / \|100 Ω + j32.7 Ω\| = 0.311 �
 S21 の変化は 0.44 dB と小さく、LOGMAG の枠 (0〜−80 dB) では上端に張り付くので、図3 は反射の SWR とリアクタンス X で見せる
 (S21 の dB の値は図4 のグラフ)。X は 25 MHz で 8.2 Ω、100 MHz で 32.7 Ω と周波数に比例して増え、治具が小さなインダクタンスに見えることを示す。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/vna/08-bnc-vs-nanovna.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 sweep: 1M-100M 101
@@ -121,7 +133,7 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/vna/08-bnc-vs-nanovna.svg)
+</details>
 
 ## 見るべき値
 
@@ -134,6 +146,10 @@ markers:
 | 10 MHz | +0.04 dB (52.1 nH と CH2 の入力容量 24 pF の持ち上がり) | −0.0046 dB |
 | 25 MHz | +0.27 dB (同上、AD の上限) | −0.0290 dB |
 | 100 MHz | 測れない (AD の範囲外) | **−0.44 dB** |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/08-bnc-vs-nanovna.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -152,7 +168,7 @@ notes:
   - mark 25M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/08-bnc-vs-nanovna.svg)
+</details>
 
 AD の線は 25 MHz (上限) で止まる。1 MHz〜25 MHz の重なりでは 2 本の差は 10 MHz で 0.05 dB、25 MHz で 0.30 dB (AD +0.27 dB、VNA −0.03 dB) に収まる。
 
@@ -172,12 +188,16 @@ S21 の低下としてそのまま見える。**1〜25 MHz の重なる範囲で
 
 `sim/08-bnc-vs-nanovna.cir` で、スルー治具の中心導体 (52.1 nH の直列インダクタ) を、50 Ω の系 (LiteVNA64) と AD3 の入力 (1 MΩ ∥ 24 pF、電圧比) で解いた。治具の寄生は本文の仮定 (経験式) で、**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 (AD / VNA) | LTspice (AD / VNA の S21) | 判定 |
 | --- | --- | --- | --- |
 | 1 MHz | 0.00 dB / −0.00 dB | +0.000 dB / −0.000 dB | 合う |
 | 10 MHz | +0.04 dB / −0.0046 dB | +0.043 dB / −0.0046 dB | 直した (旧 0.00 dB) |
 | 25 MHz | +0.27 dB / −0.0290 dB | +0.272 dB / −0.0290 dB | 直した (旧 0.00 dB) |
 | 100 MHz | 測れない / −0.44 dB | (範囲外) / −0.442 dB | 合う |
+
+</details>
 
 AD の列を 0.00 dB としていたのを、CH2 の入力容量 24 pF が 52.1 nH と作る持ち上がり (1 / (1 − ω²LC)) の分、10 MHz で +0.04 dB、25 MHz で +0.27 dB に直した。表・図4 の線・重なる範囲の差 (0.03 dB → 25 MHz で 0.30 dB) も合わせた。VNA の SWR 1.90 (100 MHz、X = 32.7 Ω) は算術 (|Γ| = 32.7 / |100 + j32.7| = 0.311、SWR = 1.90) のとおり。
 

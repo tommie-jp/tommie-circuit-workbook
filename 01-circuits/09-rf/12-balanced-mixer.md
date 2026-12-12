@@ -40,6 +40,10 @@ LO が作る電流も 2 本の出力に同じだけ流す (差を取れば消え
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/12-balanced-mixer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 SA612 のバランスドミキサー (W2 が RF、W1 が LO)
@@ -83,7 +87,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/12-balanced-mixer.svg)
+</details>
 
 図1 の `+5V` は AD の電源出力 V+ (Supplies で 5 V)。SA612 は 4.5〜8 V で動き、流す電流は 2.4 mA ほど (データシートの代表値)。
 
@@ -107,6 +111,10 @@ style:
   SA612 の中身そのものではないので、実物の同相分の大きさは測って確かめる (数字は目安)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/12-balanced-mixer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -143,7 +151,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/12-balanced-mixer.svg)
+</details>
 
 - U1 (SA612) は 15〜18 列で溝をまたぐ (切り欠きを左、PIN 1 は左下の f15)。下の列が PIN 1〜4 (15〜18 列)、上の列が PIN 8〜5 (15〜18 列)
 - **電源**: AD の V+ (赤) を上の + レールへ、GND (黒) を上の − レールへ。+ レールから a15 (PIN 8) へ赤い線。
@@ -177,6 +185,10 @@ Analog Discovery だけを使う。周波数が 2.5 MHz 以下なので、W1・W
 OUT_A の IF は 10 mV × 7.08 = 70.8 mV<sub>p</sub>、差動 (CH1) はその 2 倍の **142 mV = −7.0 dBm** (rms で表す)。
 LO と RF の漏れは作りや配線で変わるので、図には目安 (LO 2 mV、RF 1 mV) で描いた。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/12-balanced-mixer.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 差動の出力 (CH1) — 和と差が立ち、LO と RF はほぼ消える
@@ -195,7 +207,7 @@ signal:
 markers: [100k, 1M, 1.1M, 2.1M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/12-balanced-mixer.svg)
+</details>
 
 - 図3 では、100 kHz (差、マーカー 1) と 2.1 MHz (和、マーカー 4) が同じ高さで立つ。これが掛け算の証拠
 - 1.9 MHz は 3 × LO − RF (3 − 1.1 = 1.9 MHz)。LO で切り替えるスイッチは方形波に近く、
@@ -228,6 +240,8 @@ markers: [100k, 1M, 1.1M, 2.1M]
 LO は 1 MHz・0.2 V (波高値)、RF は 1.1 MHz・10 mV (波高値)。過渡解析の 100 µs (マイクロ秒、20〜120 µs) を、各周波数の成分に分けて読んだ。
 SA612 の内部は公開されていないので、エミッタ抵抗は変換利得が 17 dB に近づくように置いた目安から作った仮定で、実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の計算値 | LTspice (波高値) | 判定 |
 | --- | --- | --- | --- |
 | 片側 (A) の 100 kHz | 70.8 mV | 72.9 mV (利得 7.3 倍 = 17.3 dB) | 合う |
@@ -237,6 +251,8 @@ SA612 の内部は公開されていないので、エミッタ抵抗は変換�
 | LO の漏れ (1 MHz) | 差動 約 −44 dBm (目安) | 片側 2.05 mV (−43.8 dBm)、差動 0.00 mV | 片側は近い。完全に対称なモデルなので差動は 0 |
 | RF の漏れ (1.1 MHz) | 差動 約 −50 dBm (目安) | 片側 0.2 mV、差動 0.19 mV | 目安より小さい (モデルは対称で漏れが少ない) |
 | 2 MHz の揺れ | A・B に同相で乗る | 各側 17.2 mV (同相)、差動 0.00 mV。IF の約 1/4 | 合う (旧版の「IF の約 1/12」はモデルの違いで、17 dB の利得にすると約 1/4) |
+
+</details>
 
 SA612 の変換利得 17 dB と入出力の 1.5 kΩ はデータシートの代表値で、実物の漏れの大きさは回路の作りで変わるので、LTspice の対象外
 (測って確かめる)。ダイオードリングの −3.9 dB と単一ダイオードの −6 dB・−10 dB は、スイッチの関数のフーリエ級数

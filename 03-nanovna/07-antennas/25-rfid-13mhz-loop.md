@@ -36,6 +36,10 @@ Q (クオリティファクタ) を下げる**ダンピング抵抗** R1 を入�
 
 ループ L1 は基板の外に張り、両端を基板に半田付けする。R<sub>loss</sub> (0.5 Ω) はループの線の損失で、部品ではない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/25-rfid-13mhz-loop.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 13.56 MHz のループと整合回路 (C1・C2) とダンピング抵抗 (R1)
@@ -57,7 +61,7 @@ notes:
   - text 11.2,3 left: ループ (損失 0.5 Ω を含む)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/25-rfid-13mhz-loop.svg)
+</details>
 
 ## 部品
 
@@ -71,6 +75,10 @@ notes:
 | 基板 | 7×5 cm (24 × 18 穴)、1.6 mm の FR-4 | 部品は 3 つだけ。13.56 MHz は基板の範囲 (10 MHz) を超えるが、線を数 mm に縮めた端面 SMA の治具はこの冊では 300 MHz まで perfboard に組む (前書き) |
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/25-rfid-13mhz-loop.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - q13 -- q15 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/25-rfid-13mhz-loop.svg)
+</details>
 
 - L1 の所 (q10・q13) に、ループの線の両端を挿して半田付けする。ループは基板の右へ張り出す
 - GND は 15 行の黒い線 1 本にまとめ、J1 の外皮・C2・ループの戻りをつなぐ
@@ -122,6 +130,10 @@ L = X / (2π × 13.56 MHz) で、X = 85.2 Ω なら 1.00 µH。L が違えば、
 
 組んだ回路の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/25-rfid-13mhz-loop-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -142,9 +154,13 @@ markers:
   - 13.76M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/25-rfid-13mhz-loop-1.svg)
+</details>
 
 R1 を 0 Ω の線に替えた (ダンピング無しの)**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/25-rfid-13mhz-loop-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -165,7 +181,7 @@ markers:
   - 13.76M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/25-rfid-13mhz-loop-2.svg)
+</details>
 
 - 図3 は Smith の点が 13.56 MHz で中心のすぐ近くを通る。SWR の谷は 13.54 MHz
 - 図4 は点が r = 0.13 の円の近くを通り、中心に届かない (SWR の枠は 10/目盛。図3 の 1/目盛 では上に振り切れる)。整合回路は R1 を含めた 3.8 Ω に合わせて計算したので、
@@ -219,6 +235,8 @@ markers:
 `sim/25-rfid-13mhz-loop.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と、1 端子のモデルの先を短絡。
 ループの損失は L に直列の 0.5 Ω。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 13.32 MHz | SWR / R / \|X\| | 2.00 / 41.9 Ω / 31.4 Ω | 2.00 / 41.9 Ω / 31.4 Ω | 合う |
@@ -227,6 +245,8 @@ markers:
 | 図4 | 13.32 MHz | SWR / R / \|X\| | 11.63 / 5.6 Ω / 27.1 Ω | 11.63 / 5.6 Ω / 27.1 Ω | 合う |
 | 図4 | 13.56 MHz | SWR / R / \|X\| | 7.81 / 6.7 Ω / 9.8 Ω | 7.81 / 6.7 Ω / 9.8 Ω | 合う |
 | 図4 | 13.76 MHz | SWR / R / \|X\| | 11.77 / 7.8 Ω / 45.7 Ω | 11.77 / 7.8 Ω / 45.7 Ω | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。X は `.meas` の結果の符号があてにならないので大きさで比べた。
 

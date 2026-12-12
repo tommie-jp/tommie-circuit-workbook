@@ -22,6 +22,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/03-oscilloscope.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 非安定でつくる方形波
@@ -55,7 +59,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/03-oscilloscope.svg)
+</details>
 
 図1 のように、555 の 2 番 (TRIG) と 6 番 (THRES) をつなぐと非安定になる。8 番 (VCC) と
 4 番 (RESET) は電源 +5 V に、1 番 (GND) はグラウンドにつなぐ。5 番 (CONT) は今回使わず
@@ -74,6 +78,10 @@ R1 = R2 = 10 kΩ (キロオーム)、C1 = 10 nF のとき、周波数と Duty �
 555 (NE555) は出力の段で 1.5 V ほど落ちるので、High でも VCC いっぱいまでは振れない。NE555 は出力が切り替わる瞬間に電源から大きな電流を引くので、波形の角のひげが目立つときは 8 番と 1 番の間に 0.1 µF のセラミックコンデンサを足す。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/03-oscilloscope.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -107,7 +115,7 @@ wires:
   - +t29 -- +b29 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/03-oscilloscope.svg)
+</details>
 
 図2 では 555 をブレッドボードの中央の溝をまたいで挿す。ピンは、それぞれが挿さった列の穴を使ってつなぐ。
 上の列 10〜13 が 8〜5 番、下の列 10〜13 が 1〜4 番 (1 番は左下)。
@@ -140,6 +148,10 @@ wires:
 この題の計器は AD3 の Scope (10 MHz 以下の時間波形を見る標準の計器)。4.8 kHz の波形なので範囲に収まる。
 PC オシロなら付属ソフトの Scope 画面で同じように設定する。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/03-oscilloscope.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 555 の出力 (3 番)。カーソルで High 139 µs、Freq で 4.8 kHz を読む
@@ -150,7 +162,7 @@ cursors: [0, 139us]
 measure: [vpp, vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/scope/03-oscilloscope.svg)
+</details>
 
 ### Analog Discovery と汎用オシロの読み替え
 
@@ -199,6 +211,8 @@ measure: [vpp, vmax, vmin, freq]
 `sim/03-oscilloscope.cir` で、図1 の 555 を理想の振る舞いモデルにして過渡解析を走らせた
 (しきい値 1/3・2/3 V<sub>CC</sub> をヒステリシスつきスイッチで表す。出力段の電圧降下は入れていない。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 周期 | 約 208 µs (4.8 kHz) | 207.8 µs | 合う |
@@ -206,6 +220,8 @@ measure: [vpp, vmax, vmin, freq]
 | Low の時間 | 約 69 µs | 約 67 µs (同上) | 合う |
 | Duty 比 | 約 67 % | 約 67 % | 合う |
 | C1 の振れ | 1/3〜2/3 V<sub>CC</sub> | 1.67〜3.33 V | 合う |
+
+</details>
 
 出力の High 約 3.5 V・Low 約 0.2 V は NE555 の出力段のデータシートの値で、振る舞いモデルには入れていない (対象外)。
 

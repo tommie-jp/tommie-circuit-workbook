@@ -18,6 +18,10 @@ LED の代わりにダイオードを入れて逆起電力を逃がすのが、7
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/02-back-emf.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コイルを切った瞬間に LED が光る (CH1 は L1 の上端の電圧)
@@ -36,7 +40,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/02-back-emf.svg)
+</details>
 
 - D1 は、アノードを GND 側、カソードを L1 の上側に向けて、L1 と並列に入れる。
   ふだん電流が流れる向きとは逆向きだ
@@ -51,6 +55,10 @@ style:
   これより高い電源では壊れる恐れがある
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/02-back-emf.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -80,7 +88,7 @@ notes:
   - text: D1 は L1 と同じ 15・20 列 (別の行) に置き、コイルと並列にする
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/02-back-emf.svg)
+</details>
 
 - 5 V は Analog Discovery の Supplies の V+ (WaveForms で 5 V にする) から上の + レールへ、GND は − レールへ入れる。
   回路の電流は約 24 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる。
@@ -106,6 +114,10 @@ notes:
 計器は Analog Discovery 3 の Scope (1+ = L1 の上端、1− = GND)。LED が光るのは約 1 ms の一瞬なので、波形でないと電圧が見えない。
 トリガは CH1 の立ち下がり (0 V) に合わせ、WaveForms の Single (1 回だけ取り込む) にして待ち、S1 を開く。時間軸は 500 µs/div (マイクロ秒)、縦軸は 1 V/div。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/02-back-emf.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S1 を開いた瞬間の L1 の上端の電圧 (近似の形)
@@ -116,7 +128,7 @@ cursors: [-500us, 500us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/02-back-emf.svg)
+</details>
 
 図3 は下の「見るべき値」の計算値を使った近似で、実測ではない。S1 を開く前は、L1 の上端に巻線抵抗ぶんの電圧
 (24.4 mA × 25 Ω ≈ 0.61 V) が出ている。開いた瞬間に上端は LED の順方向電圧 V<sub>F</sub> = 2 V の逆向き (−2 V) に落ち、

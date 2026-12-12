@@ -18,6 +18,10 @@ ESR がずっと小さく、位相は −90° にほぼぴったり近づく。�
 
 6-2 と同じ回路。C<sub>DUT</sub> を電解 → セラミックに差し替える。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/06-electrolytic-vs-ceramic.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗と DUT (電解からセラミックに差し替え)
@@ -42,12 +46,16 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/06-electrolytic-vs-ceramic.svg)
+</details>
 
 ## 実体配線図
 
 6-2 と同じ配線。**電解 (帯を GND 側に) → セラミック (極性なし、向きは自由)**
 に差し替えるだけ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/06-electrolytic-vs-ceramic.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -71,7 +79,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/06-electrolytic-vs-ceramic.svg)
+</details>
 
 セラミックに差し替えるときは `capacitor/ceramic` (極性なし。どちら向きでもよい)。
 
@@ -97,6 +105,10 @@ ESR が 8 Ω から 0.02 Ω に減り、回路全体の \|Z\| が 53.2 Ω から
 I = 0.4 V / 47.3 Ω = 8.46 mA、CH1 は 8.46 mA × 33 Ω = 0.279 V (電解は 0.248 V)、
 CH2 は 8.46 mA × 33.86 Ω = 0.286 V (電解は 0.262 V)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/06-electrolytic-vs-ceramic.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 セラミックの CH2 は CH1 より 90° 近く遅れる
@@ -107,7 +119,7 @@ ch2: {wave: sine 1kHz 0.286V offset 0.5V phase -89.97deg, range: 100mV/div, posi
 measure: [vpp, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/06-electrolytic-vs-ceramic.svg)
+</details>
 
 図3 の位相は CH1 に対して −90.0°。6-2 の図3 (電解) の −76.7° より 13° 深い。
 
@@ -123,6 +135,10 @@ measure: [vpp, avg, phase]
 | セラミック 4.7 µF | 33.9 Ω | **−89.97°** | 0.02 Ω |
 
 同じモデル (C + ESR) で周波数を振ると、ESR の差は位相にだけはっきり出る (図4)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/06-electrolytic-vs-ceramic.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -140,7 +156,7 @@ notes:
   - mark 1k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/06-electrolytic-vs-ceramic.svg)
+</details>
 
 周波数が上がって X<sub>C</sub> が ESR に近づくほど電解の位相は 0° へ戻り、\|Z\| は
 8 Ω で下げ止まる。セラミックは 100 kHz でも −86.6° にとどまる (ESL はモデルに入れていない)。
@@ -162,6 +178,8 @@ notes:
 
 `sim/02-capacitor-c-esr.cir` (6-2 と同じ回路、ESR を 8 Ω と 0.02 Ω に振る) で解いた。ESR は本文の仮定で、**実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電解 (ESR 8 Ω) の \|Z\|、位相 (1 kHz) | 34.8 Ω、−76.7° | 34.8 Ω、−76.7° | 合う |
@@ -169,6 +187,8 @@ notes:
 | セラミックの CH1・CH2 | 0.279 V・0.286 V | 0.279 V・0.287 V | 合う |
 | セラミックの位相 (100 kHz) | −86.6° | −86.6° | 合う |
 | 電解の位相 (100 kHz) | 0° 側へ戻る | −2.4° (X<sub>C</sub> 0.34 Ω が ESR 8 Ω よりずっと小さい) | 合う |
+
+</details>
 
 ## 出典
 

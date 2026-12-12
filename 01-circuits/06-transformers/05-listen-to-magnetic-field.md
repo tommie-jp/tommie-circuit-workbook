@@ -19,6 +19,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/05-listen-to-magnetic-field.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コイルで磁界の音を拾う
@@ -33,7 +37,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/05-listen-to-magnetic-field.svg)
+</details>
 
 - L1 は、太めのボビンや空のフィルムケースなどに細いエナメル線を 1000 回ほど
   巻いた自作コイル。部品としてはただのコイルだが、ここでは周りの磁界を
@@ -57,6 +61,10 @@ style:
   よく鳴らない。聞こえるブーンには、100 Hz・150 Hz などの倍音 (元の周波数の整数倍の成分) が多く混じる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/05-listen-to-magnetic-field.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -83,7 +91,7 @@ notes:
   - text below: コイル L1 は自作 (約 1000 回巻き)。電源はつながない
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/05-listen-to-magnetic-field.svg)
+</details>
 
 - L1 (自作コイル) の 2 本のピンを 5 列と 9 列に挿す。コイルは太めのボビンに巻いた物で、ブレッドボードの上には**置かず**、リード線を伸ばしてブレッドボードから離して持つ。ブレッドボードに挿すのはピンだけ
   (ブレッドボードの上に置くと、ブレッドボードの金属の帯が磁界を乱す)
@@ -102,6 +110,10 @@ notes:
 | Time | 5 ms/div (50 Hz が 2.5 周期) |
 | Trigger | CH1、立ち上がり、0 V (トリガが掛からないときは Auto にする) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/05-listen-to-magnetic-field.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 コイルの起電力 — 50 Hz 地域で約 4.9 mV (目安の想定図)
@@ -112,7 +124,7 @@ cursors: [5ms, 15ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/05-listen-to-magnetic-field.svg)
+</details>
 
 図3 は、下の表の 50 Hz 地域の計算値 (約 4.9 mV の振幅) を描いた**目安の図**。磁界の強さは AC アダプタとの距離と向きで大きく変わるので、実機の振幅は数倍違う。
 カーソルを山 (X1、5 ms) と谷 (X2、15 ms) に置くと ±4.9 mV と読める。コイルを磁界と直角にすると、この波形はほぼ消える。

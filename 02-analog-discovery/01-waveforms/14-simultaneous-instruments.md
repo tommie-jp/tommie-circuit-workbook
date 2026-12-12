@@ -24,6 +24,10 @@ Voltmeter も同じで、Scope・Logger・Spectrum と同時には使えない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/14-simultaneous-instruments.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 の方形波を R1・C1 (1.59 kHz のローパス) に通す
@@ -40,12 +44,16 @@ wires:
   - 1,4 -- 3,4 -- 5,4 -- 7,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/14-simultaneous-instruments.svg)
+</details>
 
 - W1 は 1 kHz、0〜2 V の方形波 (振幅 1 V・オフセット 1 V)
 - R1 (1 kΩ (キロオーム))・C1 (100 nF) の遮断周波数は 1 ÷ (2π (π はパイ) × 1 kΩ × 100 nF) = 1.59 kHz、時定数 τ (タウ) = 0.1 ms
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/14-simultaneous-instruments.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -69,7 +77,7 @@ wires:
   - a13 -- -t13 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/14-simultaneous-instruments.svg)
+</details>
 
 ## 計器の設定
 
@@ -84,6 +92,10 @@ wires:
 手順 1 (Busy を見る): Scope で Run → Spectrum で Run を押すと Scope が Busy になる → Logger で Run を押すと Spectrum が Busy になる。
 入力を握るのはいつも最後に押した 1 つ。手順 2 では Spectrum と Logger を Stop にして、Scope だけを走らせる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/14-simultaneous-instruments.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH2 は τ = 0.1 ms で丸まる — Vpp 1.97 V、平均 1.00 V
@@ -94,7 +106,11 @@ ch2: {wave: ch1 | rc 100us, range: 500mV/div, position: -2div}
 measure: [avg, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/14-simultaneous-instruments.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/spectrum/14-simultaneous-instruments.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -115,7 +131,7 @@ signal:
 markers: [1kHz, 3kHz, 5kHz, 7kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/spectrum/14-simultaneous-instruments.svg)
+</details>
 
 図4 は CH2 の方形波の奇数次の高調波 (振幅 4/π ÷ n V) に、RC の |H| を掛けた値で描いた。Spectrum の窓で見ても、
 Scope の FFT の表示で見ても、同じ記録から計算するので値は同じになるはず (表示の細かい設定は目安)。
@@ -144,6 +160,8 @@ Scope の FFT の表示で見ても、同じ記録から計算するので値は
 `sim/14-simultaneous-instruments.cir` (過渡解析、40〜50 ms の定常) で CH2 の平均・Vpp を、
 `sim/14-simultaneous-instruments-ac.cir` (AC 解析) で各高調波の |H| を読んだ。どちらも CH2 の入力 1 MΩ を負荷に入れた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH2 の平均 | 1.00 V | 0.999 V | 合う |
@@ -151,6 +169,8 @@ Scope の FFT の表示で見ても、同じ記録から計算するので値は
 | −3 dB の周波数 | 1.59 kHz | 1.592 kHz | 合う |
 | H の大きさ (1・3・5・7 kHz) | 0.847・0.469・0.303・0.222 | 0.846・0.469・0.303・0.222 | 合う |
 | 基本波の dBm | 10.6 dBm (= 4/π × 0.847 = 1.078 V) | 4/π × 0.846 = 1.077 V → 10.6 dBm | 合う |
+
+</details>
 
 ## 出典
 

@@ -57,6 +57,10 @@ S21 の読み (Response) = S21 ÷ (1 − Γ<sub>s</sub> × S11)
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/15-enhanced-response.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ソースの整合のずれ (60 Ω の線) と DUT (並列 50 Ω)
@@ -82,7 +86,7 @@ notes:
   - text 11.6,2 blue left: CH1 へ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/15-enhanced-response.svg)
+</details>
 
 T1 は校正の基準面より CH0 側に残ったずれ (等価回路)。CH1 側は理想の 50 Ω とした (負荷の整合のずれは 0)。
 
@@ -102,6 +106,10 @@ T1 は校正の基準面より CH0 側に残ったずれ (等価回路)。CH1 �
 
 Enhanced response を入れたときに**見えるはずの画面** (DUT の本当の値)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/15-enhanced-response-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -118,9 +126,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/15-enhanced-response-1.svg)
+</details>
 
 ずれの線 (60 Ω・5 cm) だけの反射 (Log Mag と SWR)。CH0 側から見たソースの整合 Γ<sub>s</sub> の大きさにあたる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/15-enhanced-response-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -138,7 +150,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/15-enhanced-response-2.svg)
+</details>
 
 - Γ<sub>s</sub> は 1.05 GHz と 3.15 GHz の近くで大きく、2.1 GHz (λ/2) でほぼ 0 になる
 - Response だけの読みは、この Γ<sub>s</sub> と DUT の S11 (−1/3) の掛け算のぶんだけ、図2 の −3.52 dB から外れる
@@ -166,12 +178,16 @@ S21 の読み (計算値)。DUT の本当の値は −3.52 dB。
 
 `sim/15-enhanced-response.cir` で、ずれの線 + Thru と、ずれの線 + DUT の S21 を LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端)。Response の読みはその比、Enhanced response は比に (1 − Γ<sub>s</sub> × S11) を掛けた算術。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 0.5 / 1.05 / 1.5 / 2.1 / 3 GHz | Γ<sub>s</sub> (図3) | −18.15 / −14.88 / −16.97 / −68 / −15.09 dB | −18.15 / −14.88 / −16.97 / −67.99 / −15.09 dB | 合う |
 | 同 | Response だけの S21 | −3.77 / −4.03 / −3.84 / −3.52 / −4.01 dB | −3.768 / −4.029 / −3.842 / −3.522 / −4.006 dB | 合う |
 | 同 | Enhanced response の S21 | −3.52 dB | −3.522 dB (5 点とも) | 合う |
 | 同 | DUT の S11 / S21 (図2) | −9.54 / −3.52 dB | −9.54 / −3.522 dB | 合う |
+
+</details>
 
 ## 出典
 

@@ -18,6 +18,10 @@ AD3 の Wavegen は変調に位相も選べる (仕様の「modulation (phase, A
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/14-pm-psk.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 (変調あり) を CH1、W2 (基準) を CH2 に直結
@@ -33,7 +37,7 @@ wires:
   - 1,3 -- 3,3 -- 5,3 -- 7,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/14-pm-psk.svg)
+</details>
 
 実体配線図は 1-7 の図2 と同じ (W1 と 1+、W2 と 2+ をそれぞれ同じ列に挿し、GND・1−・2− を − レールへ)。前の題の配線をそのまま使い、測り方だけを足す題なので再掲しない。
 
@@ -56,6 +60,10 @@ W1 と W2 は同期させないと、基準との位相差が少しずつ流れ�
 
 **BPSK**: 変調の方形波が +1 の間は CH1 が CH2 より 90° 進み、−1 の間は 90° 遅れる。境目で CH1 の向きが反転する (図2)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/14-pm-psk.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 BPSK — 500 µs ごとに CH1 の向きが反転する (CH2 は基準)
@@ -67,10 +75,14 @@ cursors: [0, 500us]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/14-pm-psk.svg)
+</details>
 
 BPSK のスペクトルには搬送波 (10 kHz) が無く、±1 kHz・±3 kHz・±5 kHz … の奇数次の線が並ぶ (図3)。
 1010… と交互に並ぶビット列は 1 kHz の方形波なので、方形波の奇数次の高調波 (4-2) が搬送波の両側に写る。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/spectrum/14-pm-psk.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -91,7 +103,7 @@ signal:
 markers: [11kHz, 13kHz, 15kHz, 10kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/spectrum/14-pm-psk.svg)
+</details>
 
 ## 見るべき値
 

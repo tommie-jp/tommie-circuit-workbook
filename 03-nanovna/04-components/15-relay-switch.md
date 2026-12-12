@@ -24,6 +24,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/15-relay-switch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 リレーの接点 (コイルは使わない)
@@ -42,7 +46,7 @@ notes:
   - text 7,6 center: "閉じた接点 (COM1 と NC1) を測るつなぎ方"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/15-relay-switch.svg)
+</details>
 
 - 図は電気を流さないときの接点。COM1–NC1 が閉じている
 - 開いた接点を測るときは、CH1 へ出すピンを NC1 から **NO1** に替える
@@ -51,6 +55,10 @@ notes:
 ## 実体配線図
 
 G5V-2 は実物を上から見て、切り欠きを左に置いた並びで描く。ピンの名前は胴の外に出る。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/15-relay-switch-1.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -82,7 +90,11 @@ wires:
   - o7 -- GND black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/15-relay-switch-1.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/15-relay-switch-2.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -111,7 +123,7 @@ wires:
   - o7 -- GND black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/15-relay-switch-2.svg)
+</details>
 
 - 入る線は A1 (i5) のピンを避けて j 行を回り、下から COM1 (i8) に入る
 - 図2 は NC1 (i10) から、NO1 (i12) のピンを避けて j 行を回って J2 へ。図3 は NO1 (i12) から
@@ -132,6 +144,10 @@ wires:
 
 **1. 閉じた接点** — 見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/15-relay-switch-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -148,10 +164,14 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/15-relay-switch-1.svg)
+</details>
 
 **2. 開いた接点** — 同じ掃引で。S11 は 300 MHz でも −0.15 dB (ほぼ全部が返る) で
 0 dB の線から離れないので、漏れの S21 だけを出す。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/15-relay-switch-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -168,7 +188,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/15-relay-switch-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -195,6 +215,8 @@ markers:
 `sim/15-relay-switch.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図4 | 10 MHz | S21 / S11 | 0.00 dB / −40.51 dB | 0.00 dB / −40.51 dB | 合う |
@@ -203,6 +225,8 @@ markers:
 | 図5 | 10 MHz | S21 | −44.04 dB | −44.04 dB | 合う |
 | 図5 | 100 MHz | S21 | −24.05 dB | −24.05 dB | 合う |
 | 図5 | 300 MHz | S21 | −14.65 dB | −14.65 dB | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

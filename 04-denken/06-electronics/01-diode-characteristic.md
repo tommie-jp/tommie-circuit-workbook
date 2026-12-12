@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/01-diode-characteristic-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイオードの電圧電流特性
@@ -40,7 +44,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/01-diode-characteristic-1.svg)
+</details>
 
 - V1 は AD の Wavegen (三角波)。Offset 0.5 V、Amplitude 1.5 V なので、
   −1 V から +2 V までゆっくり動く
@@ -49,6 +53,10 @@ style:
 - D1 は 1N4148 (小信号シリコンダイオード)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/01-diode-characteristic.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - AD.1- -- -t19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/01-diode-characteristic.svg)
+</details>
 
 - CH1 (1+/1−) はダイオードの両端 (a15 と GND)。CH2 は R1 の両端の差動
   (2+ が b5、2− が a10) で、電流の代わりになる
@@ -90,6 +98,10 @@ XY 表示に出る曲線は、下の表の 5 点を通る (図3)。理想の曲�
 1 kΩ × I_S = 4.4 µV (マイクロボルト)、nV_T = 1.9 × 25.9 mV = 49.21 mV とした。XY には時間軸が無いので、CH1 は
 ダイオードの両端が動く範囲 (−1.00〜0.62 V) を三角波で往復させている。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/01-diode-characteristic.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ダイオードの V–I — 0.5 V を越えると電流 (CH2) が急に立ち上がる
@@ -99,7 +111,7 @@ ch2: {wave: = 4.4uV * (exp(ch1 / 49.21mV) - 1), range: 200mV/div, position: -4di
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/scope/01-diode-characteristic.svg)
+</details>
 
 CH1 の Vmin (−1.00 V) が逆方向の端、Vmax (0.62 V) が順方向の端。そのときの CH2 の Vmax は
 1.38 V で、÷ 1 kΩ で 1.38 mA になる。
@@ -114,6 +126,10 @@ AD 版は CH2 を R1 の両端に差動で当てる (2− は 10 列)。10 列�
 R1 の両端 (電流) を読む** (図4)。ダイオードの両端 (CH1) は 1 本の先端で直に読める。
 この題で大事なのは、電流が変わってもほとんど動かないダイオードの電圧のほうなので、
 そちらを引き算にしない。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/01-diode-characteristic-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -134,7 +150,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/01-diode-characteristic-2.svg)
+</details>
 
 - FG は Triangle、100 Hz、**3 Vpp、Offset 0.5 V** (AD の Amplitude 1.5 V は山の高さ)、
   出力は High-Z ([0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))
@@ -162,6 +178,10 @@ style:
 | 1.5 V | 0.60 V | 0.90 mA |
 | 2.0 V | 0.62 V | 1.38 mA |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/01-diode-characteristic-1.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 ダイオードの V–I (計算) — 0.5 V を越えると電流が急に立ち上がる
@@ -174,7 +194,11 @@ notes:
   - mark 0.6227
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/01-diode-characteristic-1.svg)
+</details>
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/01-diode-characteristic-2.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -189,7 +213,7 @@ notes:
   - mark 0.6227
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/01-diode-characteristic-2.svg)
+</details>
 
 分かること:
 
@@ -205,6 +229,8 @@ notes:
 
 `sim/01-diode-characteristic.cir` で 1N4148 を本文と同じ I_S = 4.4 nA、n = 1.9 の指数モデルとし、R1 = 1 kΩ 経由の直流を走らせた (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | −1.0 V | −1.00 V、ほぼ 0 mA | −1.000 V、−4.4 µA | 合う |
@@ -212,6 +238,8 @@ notes:
 | 1.0 V | 0.57 V、0.43 mA | 0.565 V、0.435 mA | 合う |
 | 1.5 V | 0.60 V、0.90 mA | 0.601 V、0.899 mA | 合う |
 | 2.0 V | 0.62 V、1.38 mA | 0.622 V、1.378 mA | 合う |
+
+</details>
 
 ## 出典
 

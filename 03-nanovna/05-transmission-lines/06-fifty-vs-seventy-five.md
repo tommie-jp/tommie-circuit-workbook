@@ -18,6 +18,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/06-fifty-vs-seventy-five.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 75 Ω のケーブルを 50 Ω 系につなぐ
@@ -33,7 +37,7 @@ notes:
   - text 8.2,2: 先端 (75 Ω または 50 Ω で終端)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/06-fifty-vs-seventy-five.svg)
+</details>
 
 ## 掃引の設定
 
@@ -51,6 +55,10 @@ notes:
 先を正しく 75 Ω で終端 — 線路のどこにも反射を起こす場所が無いので、
 入口 (50/75 の境目) の分だけの一定の SWR になる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/06-fifty-vs-seventy-five-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -67,10 +75,14 @@ markers:
   - 49.47M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/06-fifty-vs-seventy-five-1.svg)
+</details>
 
 先を (75 Ω ではなく) **50 Ω で終端してしまった**場合 — 入口と先端の
 両方で反射が起き、線路の長さぶんだけ位相が回るので、SWR が周波数で揺れる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/06-fifty-vs-seventy-five-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -88,7 +100,7 @@ markers:
   - 49.47M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/06-fifty-vs-seventy-five-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -122,12 +134,16 @@ markers:
 `sim/06-fifty-vs-seventy-five.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 24.73 MHz | SWR | 1.50 | 1.50 | 合う |
 | 図2 | 49.47 MHz | SWR | 1.50 | 1.50 | 合う |
 | 図3 | 24.73 MHz | SWR | 2.25 | 2.25 | 合う |
 | 図3 | 49.47 MHz | SWR | 1.00 | 1.00 | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

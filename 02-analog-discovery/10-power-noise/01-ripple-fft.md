@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/01-ripple-fft.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ブリッジ整流と平滑
@@ -46,7 +50,7 @@ wires:
   - AD.GND -| 12.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/01-ripple-fft.svg)
+</details>
 
 - V1 は AC アダプタの二次側 (9 V<sub>rms</sub> ≒ 振幅 12.7 V、商用周波数を仮に
   60 Hz とする。50 Hz 地域では読み替える)
@@ -57,6 +61,10 @@ wires:
 - Csmooth (470 µF (マイクロファラド)) と Rload (1 kΩ (キロオーム)) が平滑・負荷。AD は Rload の両端を見るだけ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/01-ripple-fft.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -94,7 +102,7 @@ wires:
   - AD.1- -- -t23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/01-ripple-fft.svg)
+</details>
 
 - D1・D2 の向いた先 (10 列) が DC+、D3・D4 の元 (3 列・17 列) を上の − レールへ
   落として DC− にする。4 つのダイオードそれぞれ**アノード側の帯の無い方**を図の向きに挿す
@@ -112,6 +120,10 @@ wires:
 リップルを「200 mVpp・120 Hz の鋸歯状波」と見なして描いた画面 (直流の 11 V は
 0 Hz の線になるので省いた。平均の回数は描けない)。鋸歯状波の n 次は基本波の 1/n。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/spectrum/01-ripple-fft.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 リップルの線が 120 Hz とその整数倍に並ぶ (鋸歯状波のモデル)
@@ -125,13 +137,17 @@ signal: sawtooth 120Hz 200mVpp
 markers: [120Hz, 240Hz, 360Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/spectrum/01-ripple-fft.svg)
+</details>
 
 Scope の時間波形でも見ると、リップルの形が分かる。ただし約 11 V の直流に乗った 0.2 V の揺れなので、
 AD3 本体のピン (2×15 のヘッダー) では拡大できない。本体の入力は DC 結合だけで、直流を打ち消す Offset も
 0.5 V/div 以下の細かい目盛では ±2.5 V までしか動かせないからだ。時間波形を見るときは AD3 に **BNC アダプタ** を付け、
 CH1 のジャンパを AC にする (AC 結合。約 1.6 Hz より低い成分を切る)。BNC ケーブル (先がクリップのもの) の芯を
 上の + レール、外皮を上の − レールに当てる。FFT は直流を 0 Hz の線に分けるので、Spectrum はヘッダーのまま (DC 結合) でよい。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/01-ripple-fft.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -142,7 +158,7 @@ ch1: {wave: sine 60Hz 12.7V | abs | offset -1.4V | clip 0V | peak 470ms | offset
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/01-ripple-fft.svg)
+</details>
 
 図4 は整流後の電圧の 11 V ほどの直流を、BNC アダプタの AC 結合で除いた画面。山ごとにコンデンサが充電され、次の山までの間に負荷へ放電して
 電圧が下がる。この下がり幅がリップルで、FFT の 120 Hz の線と同じ現象を時間で見たもの。

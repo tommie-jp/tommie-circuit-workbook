@@ -34,6 +34,10 @@ device: SIM
 
 ## 2 つの装置
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/09-clock-rk11.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -57,7 +61,7 @@ RK --> RAM : CPU を通さずに書く (DMA)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/09-clock-rk11.svg)
+</details>
 
 カーネルが RK11 に読みを頼む時は、4 本のレジスタをこの順に書く。
 
@@ -115,6 +119,10 @@ B. sleep 5: Enter から次の '#' まで 3856472 クロック、その間の刻
 
 ### 時計は 10 001 クロックごと
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/09-clock-rk11-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 時計の割り込みのハンドラ — 10 001 クロックごとに 565 クロック
@@ -127,7 +135,7 @@ signals:
 cursors: [290us, 10291us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/09-clock-rk11-1.svg)
+</details>
 
 図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛で、0 は割り込みの線が上がったクロックである。
 `clock_handler` は、ベクタ 100 を読んでから `rtt` で戻るまでを 1 にした、図のための行 (画面では `Vec` と `PC` で読む)。
@@ -177,6 +185,10 @@ UNIX は刻みを 60 回で 1 秒と数える。このモデルでは 60 × 10 0
 実物の RK05 は、頼まれてからヘッドを動かし、円板が回ってくるのを待つ。平均で 70 ms かかる。このモデルのディスクは待たずに転送を始める。
 「RK seek」は、GO から転送の準備までの間に、決まったクロック数の待ちを足す設定である。待っている間、ring の `RK` は 23 になる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/09-clock-rk11-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 RK seek 4096 の読み 1 回 — GO から 12 276 クロックで割り込みの線が上がる
@@ -192,7 +204,7 @@ signals:
 cursors: [0us, 12276us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/09-clock-rk11-2.svg)
+</details>
 
 図 3 も 1 クロックを 1 µs と置いた仮の目盛で、0 が GO を書いたクロック。4 本とも ring の `RK` の値から作った図のための行で、`RK_busy` は 0 でない間、`seek` は 23、`setup` は 1〜12、`words` は 13 と 14 の間を 1 にした。
 

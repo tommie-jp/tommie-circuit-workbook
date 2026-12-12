@@ -26,6 +26,10 @@ GND へ引くことはできるが、+ へ持ち上げることはできない)�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/17-lm393-open-collector.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM393 で 2.5 V と比べる (出力はオープンコレクタ + プルアップ)
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/17-lm393-open-collector.svg)
+</details>
 
 - U1 は LM393 の片方 (記号は OP アンプと同じ三角で描いた)。電源は 5 V の単電源で、LM393 の入力は GND から 5 V − 1.5 V = 3.5 V までが働く範囲 (25 °C)
 - **+ 入力は基準の 2.5 V** (R1・R2、10 kΩ (キロオーム) と 10 kΩ の分圧)。− 入力に W1 (2.5 V を中心に ±0.5 V の方形波、1 kHz) を入れる。
@@ -63,6 +67,10 @@ style:
 - 図の三角は OP アンプと同じだが、出力は「GND へ引くか、手を離すか」の 2 つしか無い。だから**プルアップ抵抗が無いと High にならない**
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/17-lm393-open-collector.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -102,7 +110,7 @@ notes:
   - text below: 上下とも 赤レール = +5V、青レール = GND (単電源)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/17-lm393-open-collector.svg)
+</details>
 
 - 5 V の単電源。AD3 は下に置き、V+ は下の赤レール、GND は下の青レールへ。上のレールには 1 列の赤と 4 列の黒で渡す。電流は 1 mA ほどで、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - LM393 は 12 列〜15 列。**下ブロック側の回路 (PIN 1〜3) を使う**。PIN 8 (12 列) は `a12 → +t12` で +5 V、PIN 4 (15 列) は `j15 → -b15` で GND
@@ -125,6 +133,10 @@ W1 は 1 kHz の方形波 (2.0 V〜3.0 V)。CH1 で − 入力、CH2 で出力�
 | Time | 5 µs/div。トリガの点を左から 1 目盛に置く |
 | Trigger | CH1、立ち下がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/17-lm393-open-collector.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力が 2.5 V を下回ると、出力 (CH2) は Rpu × CL = 10 µs でゆっくり上がる
@@ -136,7 +148,7 @@ cursors: [2.35us, 24.3us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/17-lm393-open-collector.svg)
+</details>
 
 図3 は t = 0 で入力が 3.0 V から 2.0 V へ下がった所。出力は LM393 の応答時間 (約 1.3 µs) の後に上がり始め、時定数 10 µs の指数の曲線で 5 V に近づく。
 カーソル X1 (2.35 µs) と X2 (24.3 µs) は出力が 0.5 V (10 %) と 4.5 V (90 %) を通る所で、間が立ち上がり時間 2.2 × τ = 22 µs。
@@ -176,6 +188,8 @@ measure: [vmax, vmin]
 `sim/17-lm393-open-collector.cir` で図1 を過渡解析で走らせ、Rpu を 10 kΩ と 1 kΩ の 2 通りにした。
 LM393 は振る舞いのモデル (入力の差で 0 / 1 を決め、応答時間 約 1.3 µs、出力は 27 Ω で GND へ落とすオープンコレクタ。データシートの代表値から作った**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の Low (Rpu 10 kΩ / 1 kΩ) | 約 0.01 V / 0.13 V | 0.013 V / 0.131 V | 合う |
@@ -184,6 +198,8 @@ LM393 は振る舞いのモデル (入力の差で 0 / 1 を決め、応答時�
 | 立ち下がり | 1 µs 以下 | 0.07 µs | 合う (モデルの 27 Ω で決まる。実物は吸い込める電流で決まり、もう少し遅い) |
 | 出力が 2.5 V に届くまで (Rpu 10 kΩ) | 約 8 µs | 8.25 µs | 合う |
 | Low の間に吸う電流 (Rpu 10 kΩ / 1 kΩ) | 0.5 mA / 5 mA | 0.50 mA / 4.87 mA | 合う |
+
+</details>
 
 ## 出典
 

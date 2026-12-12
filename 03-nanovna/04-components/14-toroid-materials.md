@@ -22,6 +22,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 4-4 と同じく、3-1 の直列治具に挿して CH1 側を Short で終わらせ、1 端子の Z として測る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/14-toroid-materials.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具にトロイダルコイルを挿す (CH1 側は Short)
@@ -40,7 +44,7 @@ notes:
   - text 5,1.5 center: 10 回巻き
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/14-toroid-materials.svg)
+</details>
 
 | コア | 材質 | 初透磁率 µi (µ はマイクロ) | A<sub>L</sub> (メーカーの表) | 10 回の L (計算値) | 使いどころの目安 |
 | --- | --- | --- | --- | --- | --- |
@@ -52,6 +56,10 @@ L = A<sub>L</sub> × 巻き数²。巻線はポリウレタン線 0.4 mm を 10 
 手巻き。
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/14-toroid-materials.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -72,7 +80,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/14-toroid-materials.svg)
+</details>
 
 - 図の L1 はトロイダルコアに巻いたコイルの形で、FT37-43 に 10 回巻いた例 (値の `FT37-43 10t` から、`check` が L = AL × 巻数² の目安 35 µH をお知らせで出す。
   ほかの 2 つのコアは型番を替える)。実物はコアを ユニバーサル基板に寝かせ、巻線の両端を i6 と i9 に挿す
@@ -91,6 +99,10 @@ wires:
 
 3 つを同じ設定で並べる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/14-toroid-materials-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -106,7 +118,11 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/14-toroid-materials-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/14-toroid-materials-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -123,7 +139,11 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/14-toroid-materials-2.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/14-toroid-materials-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -140,7 +160,7 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/14-toroid-materials-3.svg)
+</details>
 
 ## 見るべき値
 
@@ -168,6 +188,8 @@ markers:
 `sim/14-toroid-materials.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | \|Z\| | 220.5 Ω | 220.5 Ω | 合う |
@@ -176,6 +198,8 @@ markers:
 | 図4 | 10 MHz | \|Z\| | 361.3 Ω | 361.3 Ω | 合う |
 | 図5 | 1 MHz | \|Z\| | 2.5 Ω | 2.52 Ω | 合う |
 | 図5 | 10 MHz | \|Z\| | 25.2 Ω | 25.2 Ω | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

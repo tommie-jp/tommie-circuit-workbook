@@ -20,6 +20,10 @@ C1 の電圧が電源の 2/3 (Vcc の 2/3) まで上がると出力を Low に�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/02-555-astable.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 非安定
@@ -58,7 +62,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/02-555-astable.svg)
+</details>
 
 - 図1 の **2 番 (TRIG) と 6 番 (THRES) を直結**するのが非安定接続の印。この 1 点の電圧が
   1/3 Vcc〜2/3 Vcc の間を上下し続け、それに合わせて 3 番 (OUT) が反転する
@@ -69,6 +73,10 @@ style:
   付けておくのが定石
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/02-555-astable.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -113,7 +121,7 @@ wires:
   - SC.1- -- -b14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/02-555-astable.svg)
+</details>
 
 - 図2 の **DIP8 (8 ピンの IC) は溝をまたいで挿す** (e 行と f 行)。1 番 (GND) が左下の f10、8 番 (VCC) が
   左上の e10。切り欠きを左に向ける
@@ -138,6 +146,10 @@ wires:
 | Time | 200 ms/div (2 秒で周期が約 2.8 個見える) |
 | Trigger | CH1、立ち上がり、1.8 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/02-555-astable.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 555 の出力 (3 番) — High が約 0.40 秒、周期が約 0.72 秒
@@ -148,7 +160,7 @@ cursors: [1ms, 396ms]
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/02-555-astable.svg)
+</details>
 
 図3 は計算値 (High 約 3.5 V、Low は 0 V と置いた) の想定の波形で、実測ではない。カーソルの間隔 395 ms が High の時間 (LED が点いている間)。
 1 周期 (約 0.72 秒) から引いた残りが Low の約 0.33 秒。High がわずかに長いので、デューティ比は 55 % ほどになる。
@@ -192,6 +204,8 @@ Ra を 0 に近づけるとデューティ比は 50% に近づくが、Ra が小
 NE555 は動作のモデル (分圧 5 kΩ × 3、2 個の比較器と SR ラッチ、出力は High が V<sub>CC</sub> − 1.5 V・Low が 0.1 V、放電は 10 Ω) で、
 データシートの値から置いた**仮定であり、実測ではない**。LED は 2 V (8 mA 付近) のモデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 周波数 (周期) | 約 1.39 Hz (0.72 秒) | 1.41 Hz (0.709 秒) | 合う (放電の 10 Ω と比較器のしきい値の差で 1.5 % ほど短い) |
@@ -200,6 +214,8 @@ NE555 は動作のモデル (分圧 5 kΩ × 3、2 個の比較器と SR ラッ�
 | デューティ比 (High の割合) | 約 55% | 54.7% | 合う |
 | 出力の High | 約 3.5 V (V<sub>CC</sub> − 1.5 V) | 3.5 V (仮定) | モデルに置いた値のとおり |
 | LED の電流 (点灯中) | 約 6.8 mA | 6.8 mA | 合う |
+
+</details>
 
 ## 出典
 

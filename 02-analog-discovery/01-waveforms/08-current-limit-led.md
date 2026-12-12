@@ -29,6 +29,10 @@ LED の定格 (20 mA) よりずっと高い。**AD3 自体を守るものであ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/08-current-limit-led.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 抵抗を直列に入れて LED を V+ につなぐ
@@ -41,13 +45,17 @@ wires:
   - 5,1 -- 1,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/08-current-limit-led.svg)
+</details>
 
 V+（Supplies）→ R1（330 Ω (オーム)）→ LED → GND。R1 が無いと LED の順方向抵抗はごく
 小さいので大電流が流れ、LED か AD3 自体を壊す恐れがある。**これは実機では
 試さない**。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/08-current-limit-led.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -69,7 +77,7 @@ wires:
   - AD.GND -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/08-current-limit-led.svg)
+</details>
 
 R1（5〜8 列）の先（8 列）が LED のアノード。CH1（`1+` / `1-`）は LED の両端
 （8 列と GND）を読み、LED の順方向電圧をそのまま示す。
@@ -96,6 +104,10 @@ LED の V<sub>F</sub> ≈ 2.0 V と仮定（0-2 と同じ）。電流 = (V+ − 
 V+ を 2〜5 V で動かしたときの電流を計算で描くと、V<sub>F</sub> (2.0 V) から先で
 傾き 1/330 Ω の直線になる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/08-current-limit-led.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 R1 = 330 Ω のまま V+ を変える — 3 V で 3.0 mA、5 V で 9.1 mA
@@ -109,7 +121,7 @@ notes:
   - mark 5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/08-current-limit-led.svg)
+</details>
 
 mA の Current Limit が無い以上、**抵抗を省いてよい場面は無い**。LED の
 電流は、ここで確かめたとおり電圧と直列抵抗の組み合わせで決める。

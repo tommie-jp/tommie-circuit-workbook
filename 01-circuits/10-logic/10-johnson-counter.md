@@ -30,6 +30,10 @@ CD4017 は、クロックが来るたびに 10 本の出力 Q0〜Q9 のうち H 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/10-johnson-counter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 のクロックで 4017 の Q0 から Q9 を順に点ける
@@ -134,7 +138,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/10-johnson-counter.svg)
+</details>
 
 - 555 (U555) は 3-2 と同じ非安定。R1 10 kΩ (キロオーム)、R2 68 kΩ、C1 2.2 µF (マイクロファラド) で
   T = 0.693 × (R1 + 2 R2) × C1 = 0.223 秒、f = 4.49 Hz (計算値)。光は 0.22 秒ごとに隣へ動き、10 個を 2.23 秒で 1 周する
@@ -148,6 +152,10 @@ style:
 - CO (12 番) は、次の 4017 の CLOCK につなげば 100 進に伸ばせる出力。この題では計器で見るだけ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/10-johnson-counter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -220,7 +228,7 @@ wires:
   - PS.2- -- -t7 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/10-johnson-counter.svg)
+</details>
 
 - 電源は AD3 の Supplies の V+ (5 V)。上の赤レールと青レールに入れ、下のレールとは右端 (62・63 列) でつなぐ
 - U555 (NE555) は 3〜6 列、U2 (CD4017) は 22〜29 列。どちらも切り欠きが左で、1 番が左下 (f 行)
@@ -252,6 +260,10 @@ Logic で 1 本ずつ順に H が移ることを見る。
 | カーソル | X1 = 0 (CO の立ち上がり)、X2 = 2.226 s (次の CO の立ち上がり。クロック 10 周期) |
 | Logic | DIO0 (CLOCK)・DIO1〜DIO10 (Q0〜Q9)・DIO11 (CO)。標本化 1 kHz、250 ms/div、トリガは DIO11 の立ち上がり |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/10-johnson-counter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 クロック (CH1) 4.49 Hz と CO (CH2) 0.449 Hz — 10 分の 1 でデューティ 50 %
@@ -263,12 +275,16 @@ cursors: [0, 2.226s]
 measure: [freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/10-johnson-counter.svg)
+</details>
 
 - 図3 は計算で作った理想の波形。CH1 の H は約 3.5 V、L は約 0.1 V (10-4 と同じ NE555 の出力の目安)。
   CD4017 の CLOCK は 5 V で H と読むのに 3.5 V が要る (CD4000 系の入力の保証値) ので、NE555 の H はぎりぎり。
   数えないときや数が飛ぶときは、出力が電源いっぱいまで振れる TLC555 (ピンの並びは同じ) に替える
 - CO は 0 V と 5 V を行き来し、周期はクロック 10 周期の 2.226 s (0.449 Hz)。デューティはクロックのデューティに依らず 50 %
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/10-johnson-counter.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -293,7 +309,7 @@ cursors: [0s, 2226.4ms]
 trigger: CO rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/logic/10-johnson-counter.svg)
+</details>
 
 - どの時刻でも、Q0〜Q9 のうち H は 1 本だけ。クロックの立ち上がりのたびに隣へ移る
 - カーソルの ΔX (Δ はデルタ) = 2.226 s がクロック 10 周期。X2 で Q0 に戻る
@@ -329,6 +345,8 @@ trigger: CO rising at 0s
 `sim/10-johnson-counter.cir` で、4017 の中を 10-5 と同じ NAND 6 個の D-FF 5 段 (最後の段の Q̄ を先頭へ戻す) と
 2 入力の解読 10 本で表し、時間を縮めた 1 kHz のクロックを入れた。555 の周期は 10-4 と同じく算術を .meas に残した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | n 回目のクロックの後に H の出力 (n = 0〜9) | Qn | Q0〜Q9 がそれぞれ 5 V | 合う |
@@ -338,6 +356,8 @@ trigger: CO rising at 0s
 | CO が L になる所 | 5 回目のクロック | 4.50 ms (5 回目の立ち上がり) | 合う |
 | 555 の周期・周波数 | 0.223 s・4.49 Hz | 0.2226 s・4.492 Hz (算術) | 合う |
 | 555 の H・L | 0.119 s・0.104 s | 0.1189 s・0.1037 s (算術) | 合う |
+
+</details>
 
 ## 出典
 

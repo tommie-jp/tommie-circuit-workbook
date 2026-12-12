@@ -21,6 +21,10 @@ GND の線が作る**輪 (ループ) のインダクタンス**だ。輪の面�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/13-copper-tape-plane.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗 Rref と、信号の線と戻りが作る輪 Lloop (等価回路)
@@ -43,12 +47,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/13-copper-tape-plane.svg)
+</details>
 
 - L<sub>loop</sub> は部品ではなく、信号の線と戻りの道が作る輪のインダクタンス (等価回路)。図の値は戻りの線 (A) のときの見積り
 - CH1 は R<sub>ref</sub> の両端 (電流)、CH2 は輪の両端。8-3 と同じく、CH2 / CH1 の比と R<sub>ref</sub> から L を出す
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/perfboard/13-copper-tape-plane.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -82,7 +90,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/perfboard/13-copper-tape-plane.svg)
+</details>
 
 - 白の信号の線は f10 から x10 まで 18 穴 (45.7 mm)。A では黒の戻りの線で x10 → x6 → f6 と戻す (信号の線から 4 行、10.16 mm 離れる)
 - B では黒の線を外し、半田面の f4〜x12 (青の枠。字は m13) に銅テープを貼る。x10 と f6 の穴のランドをテープに半田付けし、戻りの電流をテープに流す。
@@ -103,6 +111,10 @@ style:
 10 MHz は AD3 の 2×15 ヘッダ直の帯域 (9 MHz @ −3 dB) を超えるので、BNC アダプタ (Scope 30+ MHz、Wavegen 12 MHz @ −3 dB) を付ける。
 CH1 と CH2 の比で読むので、帯域の影響は小さい (目安)。読んだ値から L = (V<sub>CH2</sub> / V<sub>CH1</sub>) × R<sub>ref</sub> / (2πf) (π (パイ))。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/13-copper-tape-plane.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 A (戻りの線) の 10 MHz — 輪の電圧 (CH2) が電流 (CH1) より大きく、90° 進む
@@ -113,7 +125,7 @@ ch2: {wave: sine 10MHz 24.8mV phase 90deg, range: 10mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/13-copper-tape-plane.svg)
+</details>
 
 B (銅テープ) では CH1 が 26.5 mV に増え、CH2 が 14.0 mV に減る。2 つの大小が入れ替わるのが目印。
 
@@ -149,10 +161,14 @@ L ≒ 0.2 × l × ln(2h / r) nH = 22.7 nH (どちらも**仮定**の近似。輪
 
 `sim/13-copper-tape-plane.cir` で、W1 30 mV → R<sub>ref</sub> 2.7 Ω → L<sub>loop</sub> (63.2 nH / 22.7 nH、本文の仮定) を 10 MHz で交流解析した。
 
+<details><summary>結果の表</summary>
+
 | 条件 | 本文の数字 (電流・CH1・CH2) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A 戻りの線 | 6.25 mA・16.9 mV・24.8 mV、+90° | 6.247 mA・16.87 mV・24.81 mV、+90.0° | 合う |
 | B 銅テープ | 9.82 mA・26.5 mV・14.0 mV、+90° | 9.822 mA・26.52 mV・14.01 mV、+90.0° | 合う |
+
+</details>
 
 L の近似式 (平行線と面の上の線) の値そのものは、式の算術で出した (LTspice は L を与えて解いただけ)。
 

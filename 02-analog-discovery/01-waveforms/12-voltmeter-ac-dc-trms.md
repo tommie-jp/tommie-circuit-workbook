@@ -24,6 +24,10 @@ WaveForms の **Voltmeter** は、1 つの入力について 3 つの値を並�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/12-voltmeter-ac-dc-trms.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 を CH1 で読み、R1・C1 のローパスの出力を CH2 で読む
@@ -40,13 +44,17 @@ wires:
   - 1,4 -- 3,4 -- 5,4 -- 7,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/12-voltmeter-ac-dc-trms.svg)
+</details>
 
 - W1 は 1 kHz の正弦波、振幅 1 V、オフセット 0.5 V (−0.5〜+1.5 V)。あとで方形波 (0〜2 V) にも替える
 - R1 (1 kΩ (キロオーム))・C1 (1 µF (マイクロファラド)) の遮断周波数は 1 ÷ (2π (π はパイ) × 1 kΩ × 1 µF) = 159 Hz。
   1 kHz の交流分は約 1/6 に減り、直流分はそのまま通る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/12-voltmeter-ac-dc-trms.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -70,7 +78,7 @@ wires:
   - a13 -- -t13 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/12-voltmeter-ac-dc-trms.svg)
+</details>
 
 - C1 はフィルムコンデンサ (極性なし)。W1 が負まで振れるので電解は使わない
 - W1 が R1 に流す電流は最大 1.5 V ÷ 1 kΩ = 1.5 mA で、Wavegen の 30 mA の 1/20
@@ -86,6 +94,10 @@ wires:
 Voltmeter と Scope は同じアナログ入力を使うので、同時には動かせない (Reference Manual の Voltmeter の節)。
 先に Voltmeter で読み、止めてから Scope で波の形を見る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/12-voltmeter-ac-dc-trms.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH1 は Vpp 2.00 V、CH2 は Vpp 0.314 V — 平均はどちらも 0.50 V
@@ -96,7 +108,7 @@ ch2: {wave: ch1 | rc 1ms, range: 500mV/div}
 measure: [avg, rms, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/12-voltmeter-ac-dc-trms.svg)
+</details>
 
 Scope の RMS は True RMS (波全体)。AC RMS は Scope の Measurements には直接出ないので、Voltmeter で読む。
 
@@ -132,6 +144,8 @@ Scope の RMS は True RMS (波全体)。AC RMS は Scope の Measurements に�
 `sim/12-voltmeter-ac-dc-trms.cir` で、正弦波と方形波を同じ R1・C1 (CH2 の 1 MΩ も負荷に入れた) に通し、
 40〜60 ms (定常) の平均と実効値を `.meas` で読んだ。AC RMS は √(True RMS² − DC²) で出した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 正弦波 CH1 の DC / True RMS | 0.500 / 0.866 V | 0.500 / 0.866 V | 合う |
@@ -139,6 +153,8 @@ Scope の RMS は True RMS (波全体)。AC RMS は Scope の Measurements に�
 | 方形波 CH1 の DC / True RMS | 1.00 / 1.41 V | 1.000 / 1.414 V | 合う |
 | 方形波 CH2 の DC / AC RMS / True RMS | 1.00 / 0.143 / 1.01 V | 0.9990 / 0.1426 / 1.0091 V | 合う |
 | 方形波 CH2 の Vpp | 0.49 V | 0.490 V | 合う (2 tanh(T ÷ 4τ (τ はタウ)) = 0.4898 V) |
+
+</details>
 
 ## 出典
 

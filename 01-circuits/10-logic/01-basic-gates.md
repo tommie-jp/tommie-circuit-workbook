@@ -27,6 +27,10 @@ LED が点いていれば出力は 1、消えていれば 0。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/01-basic-gates.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AND・OR・NOTを並べて比べる
@@ -84,7 +88,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/01-basic-gates.svg)
+</details>
 
 - U1 (CD4081、AND) と U2 (CD4071、OR) は同じ A・B を入力にする。どちらも 4 回路入りで、
   ゲート1 (PIN 1・2→3) だけを使う
@@ -123,6 +127,10 @@ V<sub>OH</sub> は流す電流で決まる。出力の電圧の落ちと電流�
 74HC 系 (AND は 74HC08、OR は 74HC32、NOT は 74HC04) に替える。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/01-basic-gates.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -198,7 +206,7 @@ wires:
   - j56 -- -b56 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/01-basic-gates.svg)
+</details>
 
 - 電源は Analog Discovery 3 (AD3、0-3 で使った USB 計測器) の Supplies。WaveForms の Supplies で
   V+ を 5 V にする (単3 電池 3 本や USB の 5 V でもよい)。上の赤レール = +5 V、青レール = GND。
@@ -256,12 +264,16 @@ GND の間を測る。LED が点いているときは約 3.3〜4 V (1)、消え�
 
 `sim/01-basic-gates.cir` で、ゲートを B 電源の理想の論理 (しきい値 2.5 V)、出力段を R<sub>on</sub> = 400 Ω / 800 Ω の 5 V 電源 (CD4000 系の出力電流のデータシートからの見積り。実測ではない) に置き、1 kΩ + LED を駆動した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | AND (A, B = 00 / 01 / 10 / 11) | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 5 V | 合う |
 | OR (A, B = 00 / 01 / 10 / 11) | 0 / 1 / 1 / 1 | 0 / 5 / 5 / 5 V | 合う |
 | LED が点いているときの出力の電圧 (1) | 約 3.3〜4 V | 3.6 V (R<sub>on</sub> 800 Ω)〜4.1 V (400 Ω)、電流 1.7〜2.2 mA | 合う |
 | 消えているときの出力 (0) | ほぼ 0 V | 0 V | 合う |
+
+</details>
 
 ## 出典
 

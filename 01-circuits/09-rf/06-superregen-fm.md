@@ -23,6 +23,10 @@ Analog Discovery 3 とオシロの図は入れない (75〜110 MHz は 10 MHz �
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/06-superregen-fm.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コルピッツ発振+クエンチ回路のFM超再生受信機
@@ -77,7 +81,7 @@ wires:
   - 21,2 |- 23,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/06-superregen-fm.svg)
+</details>
 
 - **タンクと発振回路は 9-4 とほぼ同じ**: L1 (100 nH) と C1・C2 (33 pF・33 pF) のコルピッツ。合成容量 C<sub>s</sub> = 33p×33p/(33p+33p) **= 16.5 pF**
 - **同調**: L1 と並列の **VC1 (ポリバリコンの FM 側、4.5〜24.5 pF)** のつまみで合わせる。タンクの容量は C<sub>s</sub> + VC1 = 21〜41 pF で、
@@ -133,6 +137,10 @@ hFE が小さいとクエンチしない理由と、実物の f<sub>q</sub> を 
 島の浮遊容量とピンのインダクタンスで同調範囲が 74〜102 MHz ほどに下がる見積もりは 9-30。ピンは切り詰める。
 
 **範囲の確認**: 5 V・1 mA 以下 (分圧の約 0.34 mA と Q1 の 0.13〜0.57 mA)・75〜110 MHz は、銅張り基板の範囲 (10 MHz 超〜1 GHz) に収まる。島の幅は最小 4mm (3mm 以上)、溝は最小 1.5mm (0.3mm 以上)。商用電源は使わない。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/06-superregen-fm.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -214,7 +222,7 @@ wires:
   - EAR.B -- GEAR black
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/06-superregen-fm.svg)
+</details>
 
 - 5×7cm を横に置いた 70×50mm、FR-4・1.6mm・両面 1oz。表は島だけを残して剥がし (または銅板を貼り)、
   **裏の銅は全面を GND** にする。下の段が裏から見た図で、丸い印が via。島は端から 5mm 以上 (1cm の余白は取れなかった)

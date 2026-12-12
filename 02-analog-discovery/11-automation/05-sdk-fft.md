@@ -19,6 +19,10 @@ FFT は、点数 N を半分ずつに分け (偶数番と奇数番)、それぞ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/05-sdk-fft.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 を 1+ に直につなぐ (基板を使わない)
@@ -37,7 +41,7 @@ wires:
   - AD.GND -| 8,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/05-sdk-fft.svg)
+</details>
 
 - W1 を 1+ に、1− を GND に、AD3 の線で直につなぐ。実体配線図は無い (基板を使わない。線 2 本を AD3 のヘッダーどうしに挿すだけ)
 - W1 は振幅 1 V (−1〜+1 V) の方形波。Scope の入力 (±25 V) と 5 V のレンジ (±2.5 V) に収まる
@@ -143,6 +147,10 @@ if __name__ == "__main__":
 - `to_dbm()` は FFT の値を振幅に直し (2 × |X| / N)、50 Ω (オーム) の電力 (振幅² ÷ 2 ÷ 50 Ω) を mW で割って dBm にする。WaveForms の Spectrum の単位 dBm と同じ (10-1 と同じ約束)
 - `capture()` は 11-2 と同じ呼び順。`FDwfAnalogInFrequencyGet` で、実際に選ばれた標本化を読み直す (125 kHz にならなければ線の位置がずれる)
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/05-sdk-fft.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 取り込む方形波 — 976.5625 Hz、±1 V
@@ -152,7 +160,11 @@ ch1: {wave: square 976.5625Hz 1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/05-sdk-fft.svg)
+</details>
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/spectrum/05-sdk-fft.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -167,7 +179,7 @@ signal: square 976.5625Hz 1V
 markers: [976.5625Hz, 2929.6875Hz, 4882.8125Hz, 6835.9375Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/spectrum/05-sdk-fft.svg)
+</details>
 
 この節のコードは AD3 で**実行して確かめていない** (実機は未確認)。`fft()` と `to_dbm()` は、AD3 の代わりに作った ±1 V の方形波 (8192 点) を渡して PC で動かし、
 numpy の FFT との差が 3 × 10<sup>−12</sup> 以下になること、各次の高さが下の表と合うことを確かめた。

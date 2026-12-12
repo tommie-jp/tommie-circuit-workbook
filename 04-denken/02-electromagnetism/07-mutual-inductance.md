@@ -25,6 +25,10 @@ k が 1 に近づくのを見る。変圧器 (第 8 章) は k を 1 に近づ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/07-mutual-inductance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コイル 1 に流し、コイル 2 の電圧を読む
@@ -50,7 +54,7 @@ notes:
   - text 5,4 left blue: L1 と L2 の距離 d
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/07-mutual-inductance.svg)
+</details>
 
 - W1 は AD の波形発生器。100 kHz、振幅 1 V。L1 と R<sub>ref</sub> (150 Ω (オーム)) を直列に流れる電流は 6.13 mA (2-6 と同じ)
 - CH1 は R<sub>ref</sub> の両端で、I1 = CH1 / 150 Ω
@@ -61,6 +65,10 @@ notes:
 ## 実体配線図
 
 L<sub>1</sub>・L<sub>2</sub> は筒をブレッドボードの外の机に置き、両端のリードをブレッドボードの穴に挿す (リードが届かなければ、つなぎ線で延ばす)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/07-mutual-inductance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -86,7 +94,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/07-mutual-inductance.svg)
+</details>
 
 - W1 → L<sub>1</sub> (5〜10 列) → R<sub>ref</sub> (10〜15 列) → GND レール (15 列)。1+ は R<sub>ref</sub> の上 (10 列)、1− は GND
 - L<sub>2</sub> (20〜25 列) は L<sub>1</sub> とつながない。20 列を GND レールへ、25 列に 2+ を当てる
@@ -119,6 +127,10 @@ wires:
 
 d = 0 の画面。V2 は I1 より 90° 進む (L2 の向きを逆にすると 90° 遅れる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/07-mutual-inductance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 d = 0 — V2 (CH2) は I1 の分 (CH1) より 90° 進む
@@ -129,7 +141,7 @@ ch2: {wave: sine 100kHz 46.2mV phase 90deg, range: 20mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/07-mutual-inductance.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -170,6 +182,8 @@ measure: [vmax, freq, phase]
 
 `sim/07-mutual-inductance.cir` で L1・L2 = 95.9 µH を結合係数 k で結び、100 kHz で L1 に 6.13 mA を流して L2 (開放) の電圧を読んだ。k の値は本文の表から入れた (幾何の計算は SPICE の対象外)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | d = 20 mm (k 0.020) | 7.3 mV | 7.4 mV (k = 0.0197 なら 7.28 mV) | 合う |
@@ -178,6 +192,8 @@ measure: [vmax, freq, phase]
 | 2 mm (k 0.097) | 35.7 mV | 35.8 mV | 合う |
 | 0 (k 0.125) | 46.2 mV | 46.2 mV | 合う |
 | 重ね巻き (M 95.7 µH) | 369 mV | 368.6 mV (L2 を外層の 101.5 µH とし k = 0.97) | 合う |
+
+</details>
 
 k の表の値は有効 2〜3 桁に丸めてあり、V2 の差はその丸めによる。L1 = L2 = 95.9 µH のまま k = 0.97 とすると M は 93 µH になるので、重ね巻きの k ≈ 0.97 は外層 (L2 ≈ 101.5 µH) を含めた値と読む。
 

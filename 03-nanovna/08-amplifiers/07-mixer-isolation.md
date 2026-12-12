@@ -48,6 +48,10 @@ L-R は C = 54 fF、L-I は C = 72 fF。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/07-mixer-isolation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LO を CH0、RF を CH1 へ。IF は 50 Ω で終端
@@ -73,7 +77,7 @@ notes:
   - text 7,5 left: J3 に挿した 50 Ω の Load (校正キット)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/07-mixer-isolation.svg)
+</details>
 
 - U1 のピンは LO = 8 番、RF = 1 番、IF = 3・4 番 (**2 本を外でつなぐ**、データシートの指示)、
   GND = 2・5・6・7 番。図は 3 つの信号のピンだけを描いた
@@ -82,6 +86,10 @@ notes:
   もう一度混ざって値が変わる
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/07-mixer-isolation.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -136,7 +144,7 @@ notes:
   - text o10: 2
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/07-mixer-isolation.svg)
+</details>
 
 - 青い枠が SBL-1+ の缶、枠の中の数字が PIN 番号。**ピンは 5.08 mm (2 穴) おきの 2 列 × 4 本**なので、穴を 1 つずつ
   飛ばして挿す。部品面 (上) から見て、上の列が左から 7・5・3・1、下の列が 8・6・4・2
@@ -160,6 +168,10 @@ notes:
 
 **LO → RF** (図1 のつなぎ方) の見えるはずの画面 (漏れを 54 fF にした等価回路)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/07-mixer-isolation-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -175,9 +187,13 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/07-mixer-isolation-1.svg)
+</details>
 
 **LO → IF** (CH1 を J3 へ、Load を J2 へ移す) の見えるはずの画面。設定は図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/07-mixer-isolation-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -194,7 +210,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/07-mixer-isolation-2.svg)
+</details>
 
 - どちらも右上がりの線 (周波数とともに漏れが増える)。等価回路は 1 けたで 20 dB だが、
   データシートの値は 10〜300 MHz で約 27 dB 変わり、1 けたあたり 18 dB ほど。
@@ -222,6 +238,8 @@ markers:
 `sim/07-mixer-isolation.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10 MHz | S21 | −69.39 dB | −69.39 dB | 合う |
@@ -230,6 +248,8 @@ markers:
 | 図4 | 10 MHz | S21 | −66.89 dB | −66.89 dB | 合う |
 | 図4 | 100 MHz | S21 | −46.89 dB | −46.89 dB | 合う |
 | 図4 | 300 MHz | S21 | −37.35 dB | −37.35 dB | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

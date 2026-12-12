@@ -44,6 +44,10 @@ Verilog の側はピンの番号を知らない。どのポートをどのピン
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/plantuml/03-gpio-io.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -68,7 +72,7 @@ WR ..> RD : 次の周
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/plantuml/03-gpio-io.svg)
+</details>
 
 `io_reg.v` は 2 ビットのレジスタ (D フリップフロップ 2 個、2-1) で、クロックの立ち上がりごとに `sw` を `led` に写す。
 読む・eval・書くを 1 周で順に行うので、同じ周で読んだ値が、その周の終わりにピンに出る。
@@ -184,6 +188,10 @@ loop 6: GP17=1 GP16=1 -> GP14=0 GP15=0
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/03-gpio-io.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 DIP スイッチ 2 本と LED 2 個を Pico 2 につなぐ
@@ -212,7 +220,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/03-gpio-io.svg)
+</details>
 
 - Pico 2 の箱は左右を入れ替えて描いた (`mirror`)。入力の GP17・GP16 が左、出力の GP14・GP15 が右に来る
 - DIP スイッチ SW1 は 4 連のうち 1 と 2 だけを使う。A の側が GND、B の側が GPIO。3 と 4 は何もつながない
@@ -220,6 +228,10 @@ style:
 - LED の電流は 1 個あたり 5-2 と同じ約 3.9 mA (計算値)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/03-gpio-io.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -267,7 +279,7 @@ wires:
   - LOG.GND -- -b44 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/03-gpio-io.svg)
+</details>
 
 - 左半分 (GP14 → R1 → D1) は 5-2 の図2 と同じ。GP15 は橙の線 j24 → j25・g25 → g33 で R2 (h33〜h36) へ。D2 は f36・f37
 - 入力は Pico 2 の上の列のピン。GP17 (22 番、23 列) は緑の線 a27・c27 → c40 で SW1 の 1 番 (e40) へ、
@@ -292,6 +304,10 @@ AD3 の Patterns で入力のピンに一定の速さの方形波を入れ、Log
 
 標本化 100 kS/s は、一番速い 100 Hz の 1000 倍。窓 40 ms は 4000 標本で、AD3 の 1 本 32 768 標本に収まる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/03-gpio-io.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 入力のピンが L のビットだけ、出力のピンが H になる
@@ -310,7 +326,7 @@ cursors: [2.5ms, 12.5ms]
 trigger: GP17 falling at 5ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/03-gpio-io.svg)
+</details>
 
 - IN と OUT はピンの電圧の並び (H = 1)。IN の 0b11 → 0b10 → 0b01 → 0b00 に対し、OUT は 0b00 → 0b01 → 0b10 → 0b11 と、ビットごとに逆になる
 - 図4 は、入力から出力までの遅れを 0 と置いて描いた (まだ測っていない)。40 µs (マイクロ秒、4 ms/div の 1 目盛の 1/100) より短い遅れは

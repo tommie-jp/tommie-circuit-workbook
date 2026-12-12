@@ -27,6 +27,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/09-joule-heating.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 セメント抵抗のヒータと LM35 の温度計
@@ -57,7 +61,7 @@ wires:
   - 10,7 -- 12,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/09-joule-heating.svg)
+</details>
 
 - 左がヒータの回路。V1 は 5 V・1 A 以上の USB の AC アダプタ、R1 は 10 Ω・5 W のセメント抵抗。電流 0.5 A (2.5 W) は USB 給電の AD3 の Supplies の目安 (2 レールで 1 W) を超える。
   CH2 で R1 の両端の電圧を測り、P = CH2² / R1 とする (R1 は使う前にテスターで測る)
@@ -99,6 +103,10 @@ wires:
 | カーソル | X1 = 0、X2 = 120 s (初めの傾きを読む) |
 | Logger | 冷めていく 30 分は Scope の画面に入らないので、WaveForms の Logger で CH1 を 1 s ごとに記録する |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/09-joule-heating.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 ヒータを入れてから 10 分の LM35 の出力 (10 mV/°C、計算値)
@@ -112,7 +120,7 @@ notes:
   - text 540s 0.371V: 10 分で 13 K 上がる
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/09-joule-heating.svg)
+</details>
 
 ## 見るべき値
 
@@ -145,12 +153,16 @@ notes:
 `sim/09-joule-heating.cir` で、熱の側を電気のモデル (熱容量 91.2 J/K をコンデンサ、空気への熱抵抗 14 K/W を抵抗、R1 の電力を電流源) にして
 30 分を過渡解析した。熱抵抗 14 K/W は仮定の目安。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ヒータの電力 | 2.5 W | 2.500 W | 合う |
 | 2 分後の ΔT | 3.14 K | 3.141 K | 合う |
 | 10 分後の ΔT / 電力量 | 13.1 K / 1500 J | 13.14 K / 1500 J | 合う |
 | 2 分の傾きから求めた c | 0.943 J/(g·K) | 0.9429 J/(g·K) | 合う |
+
+</details>
 
 ## 出典
 

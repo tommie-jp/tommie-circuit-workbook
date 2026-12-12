@@ -39,6 +39,10 @@ DC の抵抗は、組んだ後にテスターで J1・J2 の中心と外の間�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/16-cal-verification.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 検証用の標準 A (51 Ω) と B (10 dB アッテネータの先を短絡)
@@ -66,7 +70,7 @@ notes:
   - text 7,9 blue center: 標準 B (42.43 Ω、-21.73 dB)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/circuit/16-cal-verification.svg)
+</details>
 
 J1・J2 は CH0 のケーブルの先につなぐ (どちらも 1 ポートの標準)。
 
@@ -74,6 +78,10 @@ J1・J2 は CH0 のケーブルの先につなぐ (どちらも 1 ポートの�
 
 5×7 cm のユニバーサル基板 (横置き、1.6 mm の FR-4) の左の縁に、端面 SMA を 2 つ並べる。
 基板の上の 2 つの組 (行 6 と行 13) の真ん中が基板の高さの中央になる。GND の筋は 9 行目。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/perfboard/16-cal-verification.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -107,7 +115,7 @@ wires:
   - h9 -- m9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/perfboard/16-cal-verification.svg)
+</details>
 
 - 上の組 (J2) が標準 B。R2・R4 (27 Ω) は 6 行目の本線、R3 (36 Ω) は GND の筋へ落ちる枝。
   R4 の先 (m6) から GND の筋 (m9) へ下ろす黒い線が「先の短絡」。**この線をできるだけ短く**
@@ -129,6 +137,10 @@ wires:
 
 標準 B の**見えるはずの画面** (理想のモデル。抵抗の寄生分は入れていない)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/16-cal-verification-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -148,9 +160,13 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/16-cal-verification-1.svg)
+</details>
 
 標準 A。R1 のピンと基板の線のインダクタンスを 2 nH と**仮定**した (3-9 の自作 Load と同じ見積もり)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/16-cal-verification-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -170,7 +186,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/01-calibration/vna/16-cal-verification-2.svg)
+</details>
 
 - 標準 A は 10 MHz では −40.0 dB (51 Ω の抵抗のぶん)。周波数を上げると 2 nH のぶん反射が増え、
   300 MHz で −28.3 dB。**比べるのは 10 MHz の値**。上の周波数は校正ではなく標準 A の寄生分を見ている
@@ -201,11 +217,15 @@ markers:
 
 `sim/16-cal-verification.cir` で、図3・図4 と 3-5 のアッテネータのモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端、最後を短絡。コイルの直列抵抗は 1 µΩ (マイクロオーム))。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 標準 A の S11 (10 / 100 / 300 MHz) | −40.02 / −35.97 / −28.27 dB | −40.02 / −35.97 / −28.27 dB (51.00 + j0.13 / j1.26 / j3.77 Ω) | 合う |
 | 標準 B の S11 (同) | −21.73 dB、180°、42.43 Ω | −21.73 dB、180.00°、42.43 Ω | 合う |
 | 3-5 のアッテネータの S21 (同) | −10.07 dB | −10.067 dB | 合う |
+
+</details>
 
 DC の値の式 (51 − 50) ÷ (51 + 50) → −40.09 dB と、27 + 36 × 27 ÷ (36 + 27) = 42.43 Ω → −21.73 dB は算術でも合う。
 

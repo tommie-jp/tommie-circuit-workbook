@@ -43,6 +43,10 @@ device: V2
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/05-hand-body-desk.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 V2 の CH0 に 2.4 GHz のアンテナを直に付ける
@@ -60,7 +64,7 @@ notes:
   - text 8,3 blue left: 手・体・机が近づく
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/05-hand-body-desk.svg)
+</details>
 
 - ケーブルを使わず CH0 に直に付けると、ケーブルの外皮を伝う電流 (これも放射する) の
   影響が減る。ケーブルを使うなら、校正をケーブルの先で行い、ケーブルに手を触れない
@@ -82,6 +86,10 @@ notes:
 
 **何も近くに無い** ときの見えるはずの画面。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/05-hand-body-desk-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -102,9 +110,13 @@ notes:
   - band 2.4G 2.4835G: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/05-hand-body-desk-1.svg)
+</details>
 
 **手で握った** ときの見えるはずの画面。設定は図2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/05-hand-body-desk-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -126,7 +138,7 @@ notes:
   - band 2.4G 2.4835G: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/05-hand-body-desk-2.svg)
+</details>
 
 - 図2 は 2.45 GHz で谷 (SWR 1.0)。Smith では中心を通る
 - 図3 は谷が 100 MHz 下へ動き、谷の底も 1.4 に上がる。Smith の輪は中心から右 (R の大きい側) へずれる。
@@ -154,6 +166,8 @@ notes:
 
 `sim/05-hand-body-desk.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 状態 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 何も近くに無い (R 50 Ω・C 0.2245 pF) | 谷 / 谷の SWR | 2.45 GHz / 1.00 | 2.45 GHz / 1.00 | 合う |
@@ -161,6 +175,8 @@ notes:
 | 机 (55 Ω・0.234 pF) | 2.40 / 2.45 / 2.4835 GHz の SWR | 1.10 / 1.28 / 1.46 | 1.10 / 1.28 / 1.46 | 合う |
 | 手 (70 Ω・0.244 pF、図3) | 2.35 GHz の SWR (谷) | 1.40 | 1.40 | 合う |
 | 同 | 2.40 / 2.45 / 2.4835 GHz の SWR | 1.48 / 1.67 / 1.84 | 1.48 / 1.67 / 1.84 | 合う |
+
+</details>
 
 共振 f₀ = 1 / (2π√(18.8 nH × C)) は、0.2245 pF で 2.45 GHz、0.234 pF で 2.40 GHz、0.244 pF で 2.35 GHz と合う (算術)。
 微弱無線局の許容値 (3 m で 35 µV/m) は法令の数字で、SPICE の対象外。

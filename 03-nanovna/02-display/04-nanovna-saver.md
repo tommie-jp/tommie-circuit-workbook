@@ -48,6 +48,10 @@ device: H4
 点数を増やすと、同じ理想の Thru でも**滑らかな線**になる (点が増える
 ぶん、細かい特徴を見落としにくくなる)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/04-nanovna-saver.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -64,7 +68,7 @@ notes:
   - text 20M -40dB: 理想は平ら (S21 は 0 dB、S11 は −∞ で枠の下)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/04-nanovna-saver.svg)
+</details>
 
 ## 見るべき値
 

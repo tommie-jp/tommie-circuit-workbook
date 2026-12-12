@@ -21,6 +21,10 @@ AD3 の Protocol の UART が読めるか、文字化けするかの境目を測
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/20-baud-skew-pico.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 の GP15 から UART の TXD を出し、AD3 の DIO0 で読む
@@ -42,12 +46,16 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/20-baud-skew-pico.svg)
+</details>
 
 - 7-1 と同じ回路。Pico 2 の GP15 が送る線 (TXD)、AD3 の DIO0 が受ける側。AD3 の GND と Pico 2 の GND (18 番) を共通にする (0-4)
 - この題では、**送る側の 1 ビットの長さだけを変えて**、AD3 の Protocol (受け手) が読み間違えるところを見る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/20-baud-skew-pico.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -65,7 +73,7 @@ wires:
   - AD.DIO0 -- j24 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/20-baud-skew-pico.svg)
+</details>
 
 - 7-1 と同じ配線。GP15 (24 列) に DIO0 の黄、GND (22 列) に黒。赤は使わない
 - 信号は 4800 bps 前後で、ブレッドボードの範囲 (3 MHz 以下) に収まる
@@ -235,6 +243,10 @@ verilator --binary --timing --top-module tb_rows tb_rows.v skew_top.v hello_top.
 7-2 の受け手がどこで読んでいるかを、シミュレーションで見る。送り手を +5.0 % ずらし (1 ビット 218.4 µs)、0x55 (0101 0101、
 1 ビットごとに変わる字) を 1 字送った。`SMP` は 7-2 の `sample` (線を読んだ直後に 1 クロックだけ 1)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/20-baud-skew-pico.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 ずれ +5.0 % の送り手 (0x55)。最後の読み (SMP) はストップビットの中
@@ -249,7 +261,7 @@ cursors: [1965.6us, 2004.5us]
 trigger: TXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/20-baud-skew-pico.svg)
+</details>
 
 - 送り手のビットの境目は 218.4 µs ごと。`SMP` の間隔は 208 µs (受け手の 1 ビット) で、少しずつ**前へずれていく**
 - 1 つ目の読みはスタートビットの真ん中 (0.55 ビット目)。最後の 10 回目 (ストップビット) の読みは 2004.5 µs

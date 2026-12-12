@@ -20,6 +20,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/15-logic-threshold.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 0-5 V の三角波を 74HC04 (5 V) と AD3 の DIO0 に入れる
@@ -64,7 +68,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/15-logic-threshold.svg)
+</details>
 
 - Wavegen の W1 を 74HC04 の 1 番 (1A) と Scope の 1+ に。同じ点から R1 (1 kΩ (オーム)) を通して DIO0 へ。
   R1 は、W1 を誤って ±5 V の範囲いっぱいに振ったときに DIO0 へ流れる電流を絞るため
@@ -72,6 +76,10 @@ style:
 - 74HC04 は Supplies の V+ で 5 V。C1 (0.1 µF (マイクロファラド)) は電源のデカップリング。使わない入力は GND に固定する (浮かせると中途の電圧になり、電流が流れる)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/15-logic-threshold.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +116,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/15-logic-threshold.svg)
+</details>
 
 - U1 (74HC04) は 10〜16 列、1 番が左下 (f10)。14 番 (10 列の上) を + レール、7 番 (16 列の下) を − レールへ。
   使わない入力 6A・5A・4A (11・13・15 列の上) と 2A・3A (12・14 列の下) は − レールへ。C1 は 8 列から − レール、d 行の赤い線で VCC の列へ
@@ -125,6 +133,10 @@ wires:
 | Logic | DIO0 と DIO1。Rate 100 kHz、10 ms/div。トリガは DIO1 の立ち下がり |
 | (ほかに) | Scope の View で XY にすると、横が入口・縦が出口の**伝達特性**になる。しきい値は縦が 2.5 V を切る横の値 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/15-logic-threshold.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 三角波 (CH1) が約 2.5 V を切る所で 74HC04 の出力 (CH2) が反転する
@@ -136,7 +148,11 @@ cursors: [-10ms, 0]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/15-logic-threshold.svg)
+</details>
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/15-logic-threshold.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -152,7 +168,7 @@ cursors: [-10ms, 0s]
 trigger: DIO1 falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/15-logic-threshold.svg)
+</details>
 
 図3・図4 は計算で作った理想の画面で、実測ではない。74HC04 のしきい値を電源の半分 (2.5 V)、AD3 の DIO0 のしきい値を 1.5 V と置いた (どちらも目安。
 AD3 の DIO の値は手元の資料に無いので、測って書き直す)。X2 (0 s) で三角波が 2.5 V を切り、74HC04 の出口が H→L になる (図3 の CH2・図4 の DIO1)。
@@ -195,12 +211,16 @@ AD3 の DIO の値は手元の資料に無いので、測って書き直す)。X
 `sim/15-logic-threshold.cir` で、CMOS のインバータを NMOS と PMOS の 1 次のモデル (しきい値 ±0.8 V、大きさをそろえた仮定) で表し、入力を 0〜5 V で掃引した。
 74HC04 の中身は公開されていないので、形を確かめるためのモデルで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | しきい値 (電源 5 V) | 約 2.5 V | 2.50 V | 合う |
 | しきい値 (電源 3.3 V) | 約 1.65 V | 1.65 V | 合う |
 | 入口 3.3 V のときの出口 (5 V) | L (0 V 近く) | 0.18 V | 合う (L とは読める) |
 | 入口 3.3 V のときの電源の電流 (5 V) | 数十 µA | 42 µA | 合う (入口 0 V では 0 に近い) |
+
+</details>
 
 図3・図4 の数は算術で確かめた。10 Hz・0〜5 V の三角波は 1 V を 10 ms で上る (5 V ÷ 50 ms) ので、1.5 V と 2.5 V の点は 10 ms 離れる。図3 の X1・X2 の CH1 の読み (1.50 V・2.50 V) と合う。
 

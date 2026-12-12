@@ -20,6 +20,10 @@ D-FF を一列につなぎ、前の段の Q を次の段の D に入れる。す
 
 ## 論理図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/06-shift-register.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 4 段のシフトレジスタ。Q3 は 4 クロック前の DIN
@@ -70,7 +74,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/06-shift-register.svg)
+</details>
 
 図1 はリセットを省いて描いた。Verilog では、`rst` が 1 のとき 4 段とも 0 にする (各段の D の前に AND が付く。2-3)。
 
@@ -135,6 +139,10 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_shift4 s
 
 ## シミュレーションの波形
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/06-shift-register.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 DIN の 1 が 1 クロックごとに 1 段ずつ進む
@@ -152,7 +160,7 @@ buses:
 cursors: [40us, 60us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/06-shift-register.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

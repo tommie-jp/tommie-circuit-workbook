@@ -30,6 +30,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/14-null-deflection.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 つの回路で零位法 (CH1) と偏位法 (CH2) を比べる
@@ -57,13 +61,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/14-null-deflection.svg)
+</details>
 
 - V1 は AD の Supplies の V+。5.0 V と 4.5 V の 2 段にする (4.5 V は「電池が減った」ときのモデル)
 - 左の辺は R1 (1 kΩ) と R3 (半固定抵抗 10 kΩ を可変抵抗として使う)、右の辺は R2 (1 kΩ) と測る R_x (4.7 kΩ)
 - CH1 は P と Q の間 (差動、零位法の検出器)。CH2 は R2 の両端 (差動、偏位法の電流計)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/14-null-deflection.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -96,7 +104,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/14-null-deflection.svg)
+</details>
 
 - 上の + レールが V+。3 列から R1 (3〜8 列)、8 列が P で CH1 の 1+。8 列から緑の線で溝を渡って R3 の 1 番 (h8)。
   R3 のワイパー w (9 列) を下の GND のレールへ。R3 の 3 番 (h10) は使わない (1 番と w の間を可変抵抗として使う)
@@ -158,6 +166,10 @@ AD 版は CH1 も CH2 も差動。汎用オシロのグランドクリップを 
 | **4.7 kΩ** | **0** | **0** |
 | 5.1 kΩ | +57.5 mV | +51.8 mV |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/14-null-deflection.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 零位法 — 電源が 5.0 V でも 4.5 V でも CH1 は R3 = 4.7 kΩ で 0
@@ -172,7 +184,7 @@ notes:
   - mark 5.1
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/graph/14-null-deflection.svg)
+</details>
 
 分かること:
 
@@ -188,12 +200,16 @@ notes:
 
 `sim/14-null-deflection.cir` で、E = 5 V と 4.5 V、R3 = 4.3・4.7・5.1 kΩ の直流の動作点を求めた (オシロの入力は開放)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH2 (5.0 V / 4.5 V) | 0.877 V / 0.789 V | 0.8772 V / 0.7895 V | 合う |
 | 偏位法の答え (算術) | 4.70 / 5.33 kΩ | 5 ÷ 0.8772 mA − 1 k = 4.70 k、5 ÷ 0.7895 mA − 1 k = 5.33 k | 合う |
 | CH1、E = 5.0 V | −66.2 / 0 / +57.5 mV | −66.20 / 0.000 / +57.52 mV | 合う |
 | CH1、E = 4.5 V | −59.6 / 0 / +51.8 mV | −59.58 / 0.000 / +51.77 mV | 合う |
+
+</details>
 
 ## 出典
 

@@ -19,6 +19,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/03-three-terminal-regulator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 7805 で 5V を作る (V1 は AD3 の電源、7 から 10 V)
@@ -44,7 +48,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/03-three-terminal-regulator.svg)
+</details>
 
 - Cin (0.33 µF (マイクロファラド)) は入力側、Cout (0.1 µF) は出力側のコンデンサ。どちらも発振を防ぎ、
   負荷の急な変化への応答を良くするためにデータシートが指定する定石の値
@@ -56,6 +60,10 @@ style:
 - 入力が 7 V を超えていれば出力は 5 V のまま。7805 のドロップアウト (5-2 で見た、出力を保つのに要る入出力の差) は約 2 V
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/03-three-terminal-regulator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - AD.2- -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/03-three-terminal-regulator.svg)
+</details>
 
 - 7805 (TO-220) は、型番の印字面を手前に、ピンを下にして持つと、左から IN・GND・OUT。上に放熱板 (穴の開いた金属) が来る。
   図の 7805 もこの向きで描いてあり、型番が胴に刻んである
@@ -106,6 +114,10 @@ wires:
   1− と 2− は V− につなぐ (GND ピンと同じ電位)。V− は −3.5 〜 −5 V になるが、Scope の入力範囲 (±25 V) に収まる
 
 ## ユニバーサル基板の実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/perfboard/03-three-terminal-regulator.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -168,7 +180,7 @@ style:
     sides: left bottom
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/perfboard/03-three-terminal-regulator.svg)
+</details>
 
 - 電源を使い続けるなら、ブレッドボードの配線は接触が不安定なので、ユニバーサル基板に半田付けして残す。
   電圧は 7〜10 V (12 V 以下)、電流は約 14 mA (500 mA 以下)、周波数は直流なので、ユニバーサル基板の範囲に収まる
@@ -217,6 +229,10 @@ style:
    Offset には、中央に置きたい電圧の符号を逆にした値を入れる
 3. 25 秒ごとに V+ を 0.5 V ずつ、V− も同じだけ上げる (±3.5 V → ±4 V → ±4.5 V → ±5 V)。入力は 7 V → 8 V → 9 V → 10 V と階段になる
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/03-three-terminal-regulator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 電源電圧 (CH2) を 7 V から 10 V へ上げても、出力 (CH1) は 5 V のまま
@@ -228,7 +244,7 @@ cursors: [12s, 62s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/03-three-terminal-regulator.svg)
+</details>
 
 - 図の画面は、7805 が理想どおりに働いたときの形 (実測の CSV を `data:` に重ねると、実線で出る)
 - CH2 (入力) は 1 V ずつの階段で、CH1 (出力) は 500 mV/div に拡大しても平らな線のまま。

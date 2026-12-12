@@ -17,6 +17,10 @@ AD3 の Wavegen の帯域は BNC アダプタ有りで **12 MHz (−3 dB)** な�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/15-output-bandwidth-10mhz-square.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結、BNC アダプタと同軸)
@@ -29,7 +33,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/15-output-bandwidth-10mhz-square.svg)
+</details>
 
 実体配線図は載せない。BNC アダプタの W1 の BNC と CH1 の BNC を 50 cm ほどの同軸ケーブル 1 本で結ぶだけで、基板を使わない (付属ワイヤで結ぶなら 3-3 の図2 と同じ)。
 BNC アダプタの W1 の出力ジャンパは 0 Ω (オーム) 側 (0-6 と同じ)、CH1 は 1 MΩ のまま終端しない。ケーブルが短いので反射は無視する (目安)。
@@ -44,6 +48,10 @@ BNC アダプタの W1 の出力ジャンパは 0 Ω (オーム) 側 (0-6 と同
 経路は W1 (12 MHz) と Scope (BNC アダプタ有りで 30 MHz) の 2 段で、それぞれを 1 次のローパスと仮定して描く
 (時定数 τ (タウ) = 1/(2π (π はパイ) × 12 MHz) = 13.3 ns と 1/(2π × 30 MHz) = 5.3 ns)。0-6 と同じ考え方で、実機の角はこれより複雑に崩れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/15-output-bandwidth-10mhz-square-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 10 MHz の Square (CH1) は 1.85 Vpp、Sine (CH2) は 1.46 Vpp
@@ -54,7 +62,11 @@ ch2: {wave: sine 10MHz 1V | rc 13.26ns | rc 5.305ns, range: 500mV/div}
 measure: [vpp, rise, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/15-output-bandwidth-10mhz-square-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/15-output-bandwidth-10mhz-square-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -65,7 +77,7 @@ ch1: {wave: square 1MHz 1V | rc 13.26ns | rc 5.305ns, range: 500mV/div}
 measure: [vpp, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/15-output-bandwidth-10mhz-square-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -103,6 +115,8 @@ measure: [vpp, rise]
 `sim/15-output-bandwidth-10mhz.cir` (過渡解析) と `sim/15-output-bandwidth-10mhz-ac.cir` (交流解析) で、−3 dB 12 MHz と 30 MHz の
 1 次ローパスをバッファで 2 段に重ねたモデルに、振幅 1 V の方形波と正弦を通した。モデルは仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 10 MHz の Square の Vpp | 1.85 V | 1.851 V | 合う |
@@ -111,6 +125,8 @@ measure: [vpp, rise]
 | 30 MHz・50 MHz の利得 | 0.263・0.120 | 0.2626・0.1201 | 合う |
 | 1 MHz の Square の Vpp・立ち上がり | 2.00 V・約 33 ns | 2.000 V・32.7 ns | 合う |
 | 経路全体の −3 dB | 約 10.6 MHz | 10.59 MHz | 合う |
+
+</details>
 
 ## 出典
 

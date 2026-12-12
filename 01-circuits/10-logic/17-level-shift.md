@@ -22,6 +22,10 @@ Raspberry Pi Pico 2 (第 11 章) やセンサーの多くは 3.3 V で動き、1
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/17-level-shift.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 78L33 で 3.3 V を作り 2N7000 1 個で 3.3 V 側と 5 V 側をつなぐ
@@ -61,7 +65,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/17-level-shift.svg)
+</details>
 
 - U1 (78L33) が AD3 の 5 V から 3.3 V を作る。Cin 0.33 µF (マイクロファラド)・Cout 0.1 µF は 78L33 のデータシートの推奨の値
 - Q1 のゲートは 3.3 V に固定。ソースが 3.3 V 側 (LV)、ドレインが 5 V 側 (HV)。RL・RH (10 kΩ (キロオーム)) がそれぞれの電源へ引き上げる
@@ -76,6 +80,10 @@ style:
   オンが弱い。L が上がるときは、しきい値の低い MOSFET (BSS138 など) を載せた市販の変換基板に替える
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/17-level-shift.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -116,7 +124,7 @@ wires:
   - AD.2- -- -b21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/17-level-shift.svg)
+</details>
 
 - この図では**下の赤レールが 5 V** (AD3 の V+)、**上の赤レールが 3.3 V** (78L33 の出力)。青レールは上下とも GND で、右端でつなぐ
 - U1 (78L33、TO-92) は 3〜5 列で、平らな面を手前にして左から OUT・GND・IN。IN (5 列) を下の赤レール (5 V)、GND (4 列) を青レールへ。
@@ -141,6 +149,10 @@ wires:
 | Measurements | Max・Min・Frequency |
 | カーソル | X1 = 25 µs (H の中)、X2 = 75 µs (L の中) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/17-level-shift.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 3.3 V 側 (CH1) の 0〜3.3 V が 5 V 側 (CH2) で 0〜5 V になる (計算)
@@ -152,7 +164,7 @@ cursors: [25us, 75us]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/17-level-shift.svg)
+</details>
 
 - 図3 は計算で作った理想の波形。CH2 の L は LTspice の 10 mV ほどにした。5 V 側は L のとき Q1 で引かれ、H のとき RH で戻る
 - 5 V 側の立ち上がりは RH と線の容量で決まる。プローブと配線を 20 pF とすると 0.44 µs (LTspice。目安) で、この時間軸では縦の線。
@@ -186,6 +198,8 @@ measure: [vmax, vmin, freq]
 `sim/17-level-shift.cir` で、2N7000 を LEVEL 1 の近似にボディダイオードを足した形 (仮定) にし、しきい値を .step で 2.1 V (典型) と 3.0 V (データシートの最大) にした。
 3.3 V は理想の電源、線の容量は各 20 pF とした (目安)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice (しきい値 2.1 V / 3.0 V) | 判定 |
 | --- | --- | --- | --- |
 | 3.3 V 側 H → 5 V 側 | 5.0 V | 5.00 V / 5.00 V | 合う |
@@ -194,6 +208,8 @@ measure: [vmax, vmin, freq]
 | 5 V 側 L → 3.3 V 側 | 10 mV 前後 | 2.8 mV / 11.2 mV | 合う |
 | L の間に RH を流れる電流 | 0.5 mA | 0.500 mA / 0.498 mA | 合う |
 | 5 V 側の立ち上がり (10 → 90 %) | 0.44 µs (目安) | 0.445 µs / 0.441 µs | 合う |
+
+</details>
 
 しきい値 3.0 V の場合でも L は 20 mV 未満で、3.3 V・5 V のどちらの入力にも十分低い。ただし LEVEL 1 の近似は
 しきい値の近くの電流を大きめに出すので、実物のしきい値が高い品では L がもっと上がることがある (実機で確かめる)。

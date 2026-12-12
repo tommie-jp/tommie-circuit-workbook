@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/04-neutral-wire.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Y 結線に中性線を足す
@@ -66,7 +70,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/04-neutral-wire.svg)
+</details>
 
 - RN (10 Ω (オーム)) が中性線のシャント。中性点 N と GND (G4) の間に入れ、両端の電圧を
   読めば中性線の電流が分かる (4-2 では N を浮かせたまま、ここでは GND に落とす
@@ -75,6 +79,10 @@ style:
   RN を足しても回路の動きはほとんど変わらない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/04-neutral-wire.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -126,7 +134,7 @@ notes:
   - text small: R3・R4・R5 が Y 結線。列 53 が中性点 N。RN が N と GND (−t レール) の間
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/04-neutral-wire.svg)
+</details>
 
 - 中性点 N (列 53) から RN (10 Ω) を通って 57 列 (c57) へ、そこから GND レール (−t、AD.GND と同じ) へつなぐ。
   N を GND に直結せず、必ず RN を挟むことで電流を電圧として読める
@@ -146,6 +154,10 @@ notes:
 2 kΩ に替えたときのもので、RN の両端に 4.88 mV (計算値) が 1 相目と逆向きに立つ。
 CH1 は 2 mV/div、CH2 は 500 mV/div と V/div を分けてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/04-neutral-wire.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R3 を 2 kΩ にすると RN (CH1) に 1 相目と逆向きの電圧が立つ
@@ -156,7 +168,7 @@ ch2: {wave: sine 1kHz 1V, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/04-neutral-wire.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -224,10 +236,14 @@ R3 だけを 2 kΩ に替えると、RN の両端に 4.88 mV (計算値) が立�
 
 `sim/04-neutral-wire.cir` と `sim/04b-neutral-wire-unbalanced.cir` で Y 負荷 1 kΩ × 3 に RN = 10 Ω の中性線をつないだ。電源は 1 相目 0°、2 相目 −120°、反転加算 (R = 10 kΩ) の理想オペアンプで 3 相目 = −(v1 + v2) とした。TL071 の実物のオフセットや帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | RN の両端 (平衡) | 0 V | 0.000 V (< 1 µV (マイクロボルト)) | 合う |
 | R4 を 2 kΩ に | 0 でない値が出る | 4.88 mV (+60°) | 合う |
+
+</details>
 
 ## 出典
 

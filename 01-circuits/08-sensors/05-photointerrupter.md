@@ -17,6 +17,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/05-photointerrupter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 光を遮るとインジケータが点く
@@ -46,7 +50,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/05-photointerrupter.svg)
+</details>
 
 - D1 (赤外線 LED) は、R1 (220 Ω (オーム)) で決まる電流で光りっぱなしになる。赤外線は人の目には見えない
   (スマートフォンのカメラ越しに見ると、紫っぽく光って見えることがある)
@@ -61,6 +65,10 @@ style:
   Q2 は OFF で、D2 の通り道が切れて消えている
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/05-photointerrupter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ notes:
   - text: D1 (赤外線 LED) と Q1 (フォトトランジスタ) を向かい合わせて置き、間に紙を通す
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/05-photointerrupter.svg)
+</details>
 
 - AD3 の V+ (+5 V) と GND は上のレールに入れ、右端 (30 列) で下の − レールへ渡す
 - D1 (赤外線 LED、6→9 列) と Q1 (フォトトランジスタ、16→19 列) は上のブロックに挿し、
@@ -151,6 +159,8 @@ Q1 は目に見える光にも感じる。窓ぎわの日光や白熱灯の下�
 
 `sim/05-photointerrupter.cir` で、光の有無を Q1 のベース電流 (20 µA / 0) で表して図1 を直流で解いた。フォトトランジスタ・赤外線 LED は仮定のモデル (V<sub>F</sub> 1.2 V @ 17 mA、hFE 100。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | D1 (赤外線 LED) の電流 | 約 17.3 mA | 17.3 mA | 合う |
@@ -159,6 +169,8 @@ Q1 は目に見える光にも感じる。窓ぎわの日光や白熱灯の下�
 | Q2 のベース電流 (遮ったとき) | 約 215 µA | 214 µA | 合う |
 | D2 の電流 (遮ったとき) | 約 8.5 mA | 8.6 mA | 合う |
 | D2 の電流 (光が通っているとき) | 0 (消灯) | 0 | 合う |
+
+</details>
 
 ## 出典
 

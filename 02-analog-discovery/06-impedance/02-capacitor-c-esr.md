@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/02-capacitor-c-esr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗と電解コンデンサ
@@ -40,7 +44,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/02-capacitor-c-esr.svg)
+</details>
 
 - C<sub>DUT</sub> は 4.7 µF (マイクロファラド) の小型電解コンデンサ。**電解は極性がある**ので、
   帯 (−側) を GND 側に向ける
@@ -48,6 +52,10 @@ wires:
   1ch と 2ch の振幅が同じ桁になって読みやすい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/02-capacitor-c-esr.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -71,7 +79,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/02-capacitor-c-esr.svg)
+</details>
 
 - 電解コンデンサは**帯のある側 (−) を 14 列 = GND 側**に挿す。逆に挿すと壊れる
 - 配線の考え方は 6-1 と同じ。10 列が Rref とコンデンサの中点
@@ -93,6 +101,10 @@ Offset 0.5 V を足すと、コンデンサは 0.5 V に充電された上で ±
 
 Xc がまだ ESR より大きいので、位相は −90° に近いがぴったりではない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/02-capacitor-c-esr.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH2 (C の電圧) が CH1 (電流) より 76.7° 遅れる — 90° に足りないぶんが ESR
@@ -103,7 +115,7 @@ ch2: {wave: sine 1kHz 0.262V offset 0.5V phase -76.7deg, range: 100mV/div, posit
 measure: [vpp, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/02-capacitor-c-esr.svg)
+</details>
 
 Vpp の半分が表の振幅 (CH1 0.248 V・CH2 0.262 V)。CH2 の Avg 0.5 V がオフセットの分。
 
@@ -126,6 +138,8 @@ Vpp の半分が表の振幅 (CH1 0.248 V・CH2 0.262 V)。CH2 の Avg 0.5 V が
 
 `sim/02-capacitor-c-esr.cir` で図1 (Rref 33 Ω、4.7 µF に ESR 8 Ω を直列、W1 の振幅 0.4 V) を 1 kHz で解いた。ESR は本文の仮定 (8 Ω) で、**実測ではない**。0.5 V のオフセットは直流なので交流解析には出ない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 (Rref の両端) | 0.248 V | 0.248 V | 合う |
@@ -133,6 +147,8 @@ Vpp の半分が表の振幅 (CH1 0.248 V・CH2 0.262 V)。CH2 の Avg 0.5 V が
 | \|Z\| | 34.8 Ω | 34.8 Ω (= 33 Ω × 1.054) | 合う |
 | 位相 (CH2 − CH1) | −76.7° | −76.7° | 合う |
 | ESR の逆算 | 8 Ω | \|Z\| cos 76.7° = 8.0 Ω | 合う |
+
+</details>
 
 ## 出典
 

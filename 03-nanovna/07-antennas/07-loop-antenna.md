@@ -38,6 +38,10 @@ device: H4
 ループを給電点の等価回路 (直列 R-L-C) で表し、その手前に 75 Ω の同軸 T1 を入れる。
 **直結のときは T1 を外して J1 から R1 へ直接**。基板は使わない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/07-loop-antenna.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 波長ループの給電点 (等価回路) と 75 Ω の同軸
@@ -56,7 +60,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/07-loop-antenna.svg)
+</details>
 
 - R1 = 120 Ω が放射抵抗、L1・C1 は共振を 430 MHz に置くための値 (**等価回路**。
   Q = 2π (π はパイ) f L / R ≈ 8.1 はダイポールと同じくらいに選んだ)
@@ -93,6 +97,10 @@ wires:
 
 直結のときの**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/07-loop-antenna-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -112,9 +120,13 @@ markers:
   - 449.7M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/07-loop-antenna-1.svg)
+</details>
 
 75 Ω・11.5 cm の同軸を挟んだときの**見えるはずの画面** (設定は図2 と同じ)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/07-loop-antenna-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -138,7 +150,7 @@ notes:
   - band 410.7M 449.7M: SWR 2 の幅
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/07-loop-antenna-2.svg)
+</details>
 
 - 図2 は共振 (430 MHz) で Smith が実軸の r = 2.4 (120 Ω) に来る。SWR の谷は 2.40 で、
   **どこでも 2 を切らない**
@@ -167,6 +179,8 @@ notes:
 `sim/07-loop-antenna.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 410.7 MHz | SWR | 3.85 | 3.85 | 合う |
@@ -175,6 +189,8 @@ notes:
 | 図3 | 410.7 MHz | SWR | 2.00 | 2.00 | 合う |
 | 図3 | 430 MHz | SWR | 1.07 | 1.07 | 合う |
 | 図3 | 449.7 MHz | SWR | 2.00 | 2.00 | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

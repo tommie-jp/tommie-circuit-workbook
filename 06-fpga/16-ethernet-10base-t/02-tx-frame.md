@@ -293,6 +293,10 @@ IP 192.168.1.251 → 255.255.255.255  UDP 1234 → 1234  データ 'FPGA 10BASE-
 
 ### Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/02-tx-frame-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 フレーム 1 個 — tx_busy が H の間は 57.9 µs
@@ -305,10 +309,14 @@ cursors: [15us, 72.9us]
 trigger: tx_busy rising at 10us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/02-tx-frame-1.svg)
+</details>
 
 図1 は `tx_busy` だけを載せた (10 µs/div では `tx_p` と `tx_m` の変わり目が細かすぎて読めない)。
 X1 は立ち上がりの 5 µs 後、X2 は立ち下がりの 5 µs 後に置いたので、ΔX (Δ はデルタ) = 57.9 µs が H の長さと同じになる。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/02-tx-frame-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -324,7 +332,7 @@ cursors: [225ns, 325ns]
 trigger: tx_busy rising at 50ns
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/16-ethernet-10base-t/logic/02-tx-frame-2.svg)
+</details>
 
 プリアンブル (`0x55` = LSB から 1, 0, 1, 0, …) の頭。ビット 1 は LOW → HIGH (`tx_m` が H、次に `tx_p` が H)、ビット 0 はその逆。
 1 と 0 が交互なので、同じ向きのシンボルが 2 つ続き、**変わり目は 100 ns ごとのビットの真ん中だけ**になる。

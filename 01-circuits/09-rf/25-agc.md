@@ -35,6 +35,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/25-agc.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AGC 付きの 1 段増幅 (出力の大きさで G を引き下げる)
@@ -85,7 +89,7 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/25-agc.svg)
+</details>
 
 - **動作点** (計算): R1・R2・R<sub>B</sub> の分圧で V<sub>B</sub> = **1.07 V**、V<sub>E</sub> = 0.435 V、I<sub>C</sub> = (5 V − 3.05 V) / 2.2 kΩ ≈ **0.89 mA**、
   V<sub>C</sub> = **3.05 V**。待機の G は **0.255 V** (R2 を流れる約 54 µA が R<sub>B</sub> を通るため)
@@ -99,6 +103,10 @@ style:
 - **出力**: C<sub>OUT</sub> (100 nF) で直流を除く。AD3 の CH1 の入力 (約 1 MΩ) と合わせて 1.6 Hz の高域通過で、100 kHz は素通し
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/25-agc.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -144,7 +152,7 @@ wires:
   - j14 -- -b14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/25-agc.svg)
+</details>
 
 - **増幅段 (上のブロック)**: 9-11 の図 4 と同じ並び。5 V は AD の V+ (赤) から上の + レールへ。**Q1 は `d19` (B)・`d20` (C)・`d21` (E)**
   (2SC1815 は平らな面を手前に、左から E・C・B。穴に挿す向きに注意)
@@ -175,6 +183,10 @@ W1 の Amplitude は波高値 (片側)。図 3・4 の CH2 は 2 つの図で同
 CH2 (入力) は W1 の式、CH1 (出力) は計算した振幅の正弦波 (位相は反転)。図 5 は G の電圧を、階段状の入力に対する 2 つの時定数
 (下がる 21 ms・戻る 41 ms) の指数で描いた。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/25-agc-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 弱い入力 (5 mV) — AGC は動かず、約 32 倍で出る
@@ -185,7 +197,11 @@ ch1: {wave: sine 100kHz 80.8mV phase 180deg, range: 50mV/div, position: -2.35div
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/25-agc-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/25-agc-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -197,7 +213,11 @@ ch1: {wave: sine 100kHz 565mV phase 180deg, range: 500mV/div, position: -2.3div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/25-agc-2.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/25-agc-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -209,7 +229,7 @@ cursors: [17ms, 287ms]
 measure: [vmax, vmin, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/25-agc-3.svg)
+</details>
 
 ## 見るべき値
 
@@ -225,6 +245,10 @@ measure: [vmax, vmin, vpp]
 | 100 mV (図 4) | 1.13 Vpp | 3.09 Vpp | −0.054 V |
 | 200 mV | 1.30 Vpp | 4.33 Vpp | −0.181 V |
 | 300 mV | 1.43 Vpp | 4.39 Vpp | −0.270 V |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/graph/25-agc.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -256,7 +280,7 @@ notes:
   - mark 20
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/graph/25-agc.svg)
+</details>
 
 - **AGC は 20 mV あたりから効き始める** (図 6 の破線)。ここまでは 2 本の線が重なり、20 mV で AGC あり 0.57 Vpp・なし 0.65 Vpp と離れ始める。
   出力の波高値が約 0.3 V (0.6 Vpp) を超える所が、2 つのダイオードが導通を始める所に当たる

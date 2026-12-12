@@ -23,6 +23,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 **コモンモードのつなぎ方** — 2 本の巻線を並列にして直列の位置に入れる。2 本に同じ向きの
 電流が流れ、磁束が足し合う。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/11-common-mode-choke-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コモンモード (2 本の巻線を並列に)
@@ -43,10 +47,14 @@ wires:
   - J2.2 -- 10,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/11-common-mode-choke-1.svg)
+</details>
 
 **ディファレンシャルモードのつなぎ方** — 巻線 A を通った電流が巻線 B を**逆向き**に
 戻る。行きと帰りの電流と同じで、磁束が打ち消し合う。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/11-common-mode-choke-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -66,7 +74,7 @@ wires:
   - J2.2 -- 10,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/11-common-mode-choke-2.svg)
+</details>
 
 - L1 は巻線 2 本の部品をトランスの記号で描いた。A1・B1 が巻き始め (データシートの ● のピン)
 - 1 本の巻線のインダクタンスを 1 mH (コモンモード)、2 本を逆向きに通したときに残る
@@ -77,6 +85,10 @@ wires:
 
 ピンの並びは、左の列が巻線 A (上が A1)、右の列が巻線 B (上が B1) とする。
 実物のピンの並びは品ごとに違うので、データシートのピンの図で確かめる。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/11-common-mode-choke-1.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -109,7 +121,11 @@ wires:
   - o9 -- o6 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/11-common-mode-choke-1.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/11-common-mode-choke-2.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -138,7 +154,7 @@ wires:
   - o9 -- o6 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/11-common-mode-choke-2.svg)
+</details>
 
 - 違いは**上の 2 本のピン (i6・i9) を h 行で結ぶか**と、**CH1 へ出すピン**だけ。コモンモードは
   下の結び (l 行) から、ディファレンシャルモードは B1 (i9) から出す。GND は m 行
@@ -157,6 +173,10 @@ wires:
 **1. コモンモード** — 見えるはずの画面。1 mH と 10 pF の並列共振 (1.59 MHz) で
 いちばん通らない。理想の谷は枠の下へ抜ける (印 3 は −94 dB) が、実物はコアの損失で丸まる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/11-common-mode-choke-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -173,9 +193,13 @@ markers:
   - 1.59M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/11-common-mode-choke-1.svg)
+</details>
 
 **2. ディファレンシャルモード** — 同じ設定で。漏れの 2 µH しか残らず、ほとんど素通り。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/11-common-mode-choke-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -193,7 +217,7 @@ markers:
   - 1.59M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/11-common-mode-choke-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -224,6 +248,8 @@ markers:
 `sim/11-common-mode-choke.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図5 | 100 kHz | S21 / S21 位相 | −16.11 dB / −80.95° | −16.11 dB / −80.9° | 合う |
@@ -232,6 +258,8 @@ markers:
 | 図6 | 100 kHz | S21 / S21 位相 | −0.09 dB / −0.71° | −0.09 dB / −0.7° | 合う |
 | 図6 | 1 MHz | S21 / S21 位相 | −0.15 dB / −7.09° | −0.15 dB / −7.1° | 合う |
 | 図6 | 1.59 MHz | S21 / S21 位相 | −0.25 dB / −11.20° | −0.25 dB / −11.2° | 合う |
+
+</details>
 
 6 点すべて図の読み値と合う。
 

@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/18-inrush-single.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スイッチを入れた瞬間に 100 µF へ流れ込む電流を R1 の両端で読む
@@ -39,7 +43,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/18-inrush-single.svg)
+</details>
 
 - V1 は AD3 の Supplies の V+ (5 V)。SW1 (タクトスイッチ) を押すと、R1 (220 Ω (オーム)) を通して C1 (100 µF (マイクロファラド)、電解) と RL (1 kΩ、機器の負荷の代わり) に電源が入る
 - C1 と RL が「入口にコンデンサのある機器」のモデル。R1 は突入電流を抑える抵抗 (実際の機器では NTC サーミスタなど) で、
@@ -49,6 +53,10 @@ style:
   V+ が下がる。220 Ω なら最大でも 5 V / 220 Ω = 22.7 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に十分収まる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/18-inrush-single.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - a24 -- -t24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/18-inrush-single.svg)
+</details>
 
 - V+ (赤) は上の + レールから左端の赤い線で下の + レールへ回し、`j10` から SW1 の下側のピンへ入れる。
   SW1 は溝をまたぎ、押すと下側 (10・12 列の f〜j) と上側 (10・12 列の a〜e) がつながる。上側の 10 列と 12 列は中でつながっている
@@ -97,6 +105,10 @@ wires:
 | Trigger | Mode は **Normal** (Auto だと待ちきれずに勝手に取り込む)、Source CH1、Edge、Rising、2.5 V |
 | 取り込み | **Single** を押してから SW1 を押し、押したまま 100 ms 以上待つ。取り込むと止まる |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/18-inrush-single.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 押した瞬間に 22.7 mA (CH2 = 5 V) が流れ、τ = 18 ms で 4.1 mA へ落ちる
@@ -109,7 +121,7 @@ cursors: [50us, 18.08ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/18-inrush-single.svg)
+</details>
 
 図3 は理想の形 (スイッチの接点のはねと Supplies の電圧の下がりは描いていない)。CH1 (橙) は押した瞬間に 5 V へ立ち、
 CH2 (青、R1 の両端) は 5 V から始まって指数関数で 0.90 V へ下がる。Math (赤) が C1 の電圧で、0 から 4.10 V へ上がる。
@@ -156,6 +168,8 @@ Normal の Single は**条件が来るまで待ち、来たら 1 枚だけ残し
 `sim/18-inrush-single.cir` で図1 を過渡解析で走らせた。SW1 は理想のスイッチ (はね無し)、Supplies の内部抵抗と C1 の ESR は 0 と**仮定**した (実測ではない)。
 1 ms で押し、201 ms で離し、251 ms で押し直した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 突入電流のピーク | 22.7 mA | 22.73 mA | 合う |
@@ -165,6 +179,8 @@ Normal の Single は**条件が来るまで待ち、来たら 1 枚だけ残し
 | 定常の C1 の電圧 | 4.10 V | 4.098 V | 合う |
 | 離して 50 ms 後の C1 の電圧 | 2.49 V | 2.486 V | 合う |
 | 押し直したときの山 | 11.4 mA | 11.43 mA | 合う |
+
+</details>
 
 ## 出典
 

@@ -19,6 +19,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/02-row-capacitance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗と列間の寄生容量
@@ -53,7 +57,7 @@ notes:
   - text 10.9,5.7 orange right: 部品ではない
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/02-row-capacitance.svg)
+</details>
 
 - C<sub>stray</sub> は**部品ではない**。実装した部品ではなく、ブレッドボードの 2 つの列が
   近いことで生じる寄生容量を表す (実体配線図には現れない)
@@ -66,6 +70,10 @@ notes:
   ≈ 50 pF で約 320 Ω) に合わせた値
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/02-row-capacitance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ notes:
   - text h10 orange left bold: (部品ではない。差し込む部品はない)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/02-row-capacitance.svg)
+</details>
 
 - Rref の先 (10 列、a〜e) には部品を**わざと何もつながない** (計器の 1− と 2+ だけ)。
   10 列と、GND に落とした隣の 11 列 (同じ a〜e の側。`a11 -- -t11`) だけが、
@@ -121,6 +129,10 @@ CH2 に現れない (ノイズに埋もれる)。
 **BNC アダプタを付けて**測る (Scope 30+ MHz、Wavegen 12 MHz @ −3 dB)。CH1 を基準にした比を
 読むので、2 つのチャンネルが同じ帯域を持つ限り、帯域の影響は小さい (目安)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/02-row-capacitance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 11 列の線を挿した 10 MHz — CH2 (10 列) が CH1 (Rref の両端) より 90° 遅れる
@@ -132,7 +144,7 @@ cursors: [25ns, 50ns]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/02-row-capacitance.svg)
+</details>
 
 図3 は 11 列の線を挿したときの 10 MHz の画面 (計算値。BNC アダプタを付けて測る)。
 CH1 は電流に比例し、容量にかかる CH2 の電圧は電流より 1/4 周期 (25 ns) 遅れる。
@@ -162,6 +174,10 @@ C = I / (2πf (π はパイ) × V<sub>CH2</sub>) で求める (CH2 は CH1 よ�
 
 同じ計算を周波数に対して並べると、2 本が分かれるのは数 MHz より上だけだと分かる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/02-row-capacitance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 CH2 の振幅は 1 MHz では挿しても抜いても同じ、10 MHz で 18 mV 分かれる
@@ -175,11 +191,13 @@ notes:
   - mark 10M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/02-row-capacitance.svg)
+</details>
 
 ## LTspice での確かめ
 
 `sim/02-row-capacitance.cir` で、Rref 330 Ω と 10 列の容量 (入力容量 48 pF に、C<sub>stray</sub> 2.5 pF を挿す / 抜く) を 10 MHz・1 MHz で解いた (容量は本文の仮定)。
+
+<details><summary>結果の表</summary>
 
 | 項目 | 本文の数字 (抜く / 挿す) | LTspice (抜く / 挿す) | 判定 |
 | --- | --- | --- | --- |
@@ -188,6 +206,8 @@ notes:
 | CH2 の差 | 18 mV | 18 mV | 合う |
 | CH2 (1 MHz) | 0.995 V / 0.995 V | 0.995 V / 0.995 V | 合う |
 | 位相 (CH2 − CH1、10 MHz) | −90° | −90.0° | 合う |
+
+</details>
 
 ## 出典
 

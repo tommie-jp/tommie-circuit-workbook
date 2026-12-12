@@ -23,6 +23,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/01-back-emf-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 モータの端子電圧と電流
@@ -42,7 +46,7 @@ wires:
   - 1,7 -- 3,7 -- 6,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/01-back-emf-1.svg)
+</details>
 
 - B1 は単 3 電池 (1〜3 本) で 1.5 V / 3.0 V / 4.5 V の 3 段を作る
 - Rs1 (10 Ω (オーム)) はモータの電流 I を読むシャント。CH2 はその両端 (差動)
@@ -52,6 +56,10 @@ wires:
   Ra = V / I で測っておく (この実験では 3 Ω とする)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/01-back-emf.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - AD.2- -- e11 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/01-back-emf.svg)
+</details>
 
 - S1 で電池を入り切りする。Rs1 (10 Ω) はモータの電流を電圧に変えるシャント
 - 電池 (BAT) とモータ (MOT) はブレッドボードの外の機器として描く。電池は上の赤・青レールへ、
@@ -116,6 +124,10 @@ CH2 のクリップを 7 列か 11 列に当てると、電池 (7 列) かモー
 CH1 − CH2 で引くと 8 bit の分解能に埋もれる。そこで **Rs1 をモータの GND 側へ移す** (図3)。
 試験の図とはシャントの位置が変わるが、直列なので流れる電流は同じ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/01-back-emf-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方
@@ -135,7 +147,7 @@ wires:
   - 1,7 -- 4,7 -- 6,7 -- 8,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/01-back-emf-2.svg)
+</details>
 
 - ブレッドボードの変え方: Rs1 を 7〜11 列から抜き、7 列と 11 列を線でつなぐ。MOT の − を青レールから
   空いた 15 列へ挿し替え、Rs1 を 15 列と青レールの間に挿す
@@ -167,6 +179,8 @@ V を上げるほどモータの回る音・見た目の速さもはっきり増
 `sim/01-back-emf.cir` で、電池 1.5 / 3.0 / 4.5 V、Rs = 10 Ω、Ra = 3 Ω の動作点を解いた。
 モータは Ra と、摩擦の分の 15 mA を流し続ける定電流の負荷で置いた (電圧によらず 15 mA の仮定。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V (CH1) 1.5 V の電池 | 1.35 V | 1.350 V | 合う |
@@ -174,6 +188,8 @@ V を上げるほどモータの回る音・見た目の速さもはっきり増
 | V (CH1) 4.5 V の電池 | 4.35 V | 4.350 V | 合う |
 | E = V − I×Ra (1.5 / 3.0 / 4.5 V) | 1.305 / 2.805 / 4.305 V | 1.305 / 2.805 / 4.305 V | 合う |
 | E の比 (3.0 V / 4.5 V を 1.5 V に対して) | 2.15 倍 / 3.30 倍 | 2.149 倍 / 3.299 倍 | 合う |
+
+</details>
 
 摩擦の電流を一定としたときの直流の算術の確認で、電流が電圧によらず一定だから E が V にほぼ比例して見える。
 

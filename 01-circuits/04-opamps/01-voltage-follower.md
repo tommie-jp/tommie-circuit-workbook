@@ -28,6 +28,10 @@ OP アンプが 2 回路入った LM358 を使う。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/01-voltage-follower.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ボルテージフォロア
@@ -56,7 +60,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/01-voltage-follower.svg)
+</details>
 
 - 図1 の VP・VN は 5 V の電源 2 つを直列にしたもの。中点を GND にすると、上が +5 V・下が −5 V の
   両電源になる。この章では Analog Discovery 3 (AD3) の Supplies で作る。V+ を +5 V、V− を −5 V に
@@ -71,6 +75,10 @@ style:
 - RL (1 kΩ) は「フォロアが無かったら重い負荷」を模した抵抗
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/01-voltage-follower.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/01-voltage-follower.svg)
+</details>
 
 - 図2 の左上の箱が AD3 の Supplies。**V+ (+5 V) は上の赤レール、GND は上の青レール、
   V− (−5 V) は下の青レール**へ入れる。下の青レールは GND ではないので取り違えない
@@ -164,12 +172,16 @@ notes:
 出力は V+ − 1.5 V と V− + 0.1 V で頭打ち。LM358 相当の**仮定**で、実測ではない)。出力抵抗はモデルに入れていないので、
 本文の出力インピーダンス (300 Ω ÷ (1 + A)) は LTspice では確かめず、算術のみ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V<sub>in</sub> (無負荷の分圧点) | 約 −1.80 V | −1.803 V | 合う |
 | 出力 (RL あり) | 約 −1.80 V | −1.803 V | 合う |
 | RL に流れる電流 | 約 1.80 mA | 1.803 mA | 合う |
 | (参考) 分圧点に RL を直結 | 約 −0.05 V | −0.055 V (−1.803 V × 1 kΩ ÷ 33 kΩ) | 合う (算術) |
+
+</details>
 
 ## 出典
 

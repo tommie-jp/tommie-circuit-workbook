@@ -38,6 +38,10 @@ device: FPGA
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/05-glitch.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -64,7 +68,7 @@ F --> R
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/05-glitch.svg)
+</details>
 
 ## Verilog
 
@@ -249,6 +253,10 @@ VCD をロジックアナライザの画面の形に描いた (モデルの波�
 D2・D45 は、a を 2 ns・45 ns 遅らせたもの。Y2・Y45 は `a ^ D`。YR2・YR45 は、それを 27 MHz の FF で受けた出力。
 YZ は遅れ無しの `glitch.v` の出力。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/05-glitch-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 a が変わるたびに Y2 は 2 ns、Y45 は 45 ns のパルス。FF が拾うのは Y45 だけ
@@ -268,7 +276,7 @@ signals:
 cursors: [279ns, 318ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/05-glitch-1.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 
@@ -310,6 +318,10 @@ gowin_pack -d GW1N-9C -o g.fs pg.json
 
 AD3 の DIO0・DIO1・DIO2 を Logic の入力にして、IO38 (`a_out`)・IO37 (`y_raw`)・IO36 (`y_reg`) を読む。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/05-glitch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 DIO0・DIO1・DIO2 で a_out・y_raw・y_reg を読む
@@ -334,7 +346,7 @@ wires:
   - U1.GND -| 10.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/05-glitch.svg)
+</details>
 
 ## 部品
 
@@ -351,6 +363,10 @@ wires:
 AD3 の DIO は **3.3 V** にそろえる (0-4)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/05-glitch-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -385,7 +401,7 @@ wires:
   - AD.DIO2 -- j3 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/05-glitch-1.svg)
+</details>
 
 - a は 1.6875 MHz で、ブレッドボードの範囲 (3 MHz 以下) に収まる。細いパルスの中身は、それより速い成分を含む。
   **ブレッドボードの線の寄生容量が ns のパルスをなまらせる**ことがある。見えなくなったら線を短くする
@@ -395,6 +411,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 8-3 の図3 と同じ置き方 (`@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0〜DIO2 を下の列の 1〜3 番ピンへつなぐ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/05-glitch-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -429,7 +449,7 @@ wires:
   - AD.DIO2 -- i12 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/05-glitch-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン |
 | --- | --- | --- |
@@ -465,6 +485,10 @@ IO_LOC "y_reg" 75;
 図6は、**パルスの幅を仮に 24 ns (3 標本) とした例**。実物の幅は、遅れる経路の LUT 16 個の遅れで決まり、測るまで分からない。
 8 ns より細ければ、Logic の画面には出ないか、1 標本だけ現れる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/05-glitch-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図6 仮の例 (幅 24 ns)。y_raw は a_out の変わり目に細いパルス。y_reg は 0 のまま
@@ -480,7 +504,7 @@ cursors: [8ns, 200ns]
 trigger: a_out rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/05-glitch-2.svg)
+</details>
 
 ## 見るべき値
 

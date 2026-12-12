@@ -30,6 +30,10 @@ device: SIM
 図 1 は `my_xor` の中身だ。XOR は「a と b のどちらか一方だけが 1」のときに 1 になる。
 OR (a か b が 1) から AND (両方 1) を引いた形で、`(a | b) & ~(a & b)` と書ける。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/02-module-port-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 my_xor の中身 (論理図)
@@ -61,13 +65,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/02-module-port-1.svg)
+</details>
 
 - G1 の出力が `a_or_b`、G2 の出力が `a_and_b`、G3 でそれを反転し、G4 で G1 の出力と AND を取る
 - a の横線は b の縦線と 1 か所で交わる。黒丸が無いので、つながっていない
 
 図 2 は、この箱を 2 つつないだ `parity3` だ。a と b を 1 つ目の XOR に入れ、その出力と c を 2 つ目の XOR に入れる。
 図の X1 が Verilog の `u_ab`、X2 が `u_y` に当たる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/02-module-port-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -94,7 +102,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/02-module-port-2.svg)
+</details>
 
 ## Verilog
 
@@ -182,6 +190,10 @@ Verilator は、呼ばれていない側の module を自動で見つけ、い�
 組まない題なので、計器は使わない。実行結果を、ロジックアナライザの画面と同じ形の図 3 に描く。
 実機で測った波形ではなく、上の実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/02-module-port.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 a b c を 000 から 111 まで順に変えたときの y (Verilator の実行結果から作った計算の図)
@@ -194,7 +206,7 @@ signals:
   y: pattern 01101001 bit 1ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/02-module-port.svg)
+</details>
 
 ## 見るべき値
 

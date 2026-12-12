@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/07-differentiator-integrator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 微分回路 (上) と積分回路 (下) に同じ方形波を入れる
@@ -54,7 +58,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/07-differentiator-integrator.svg)
+</details>
 
 - 上が CR の微分回路。C1 (10 nF) と R1 (10 kΩ (キロオーム)) で τ = 100 µs (マイクロ秒)
 - 下が RC の積分回路。R2 (10 kΩ) と C2 (1 µF) で τ = 10 ms
@@ -63,6 +67,10 @@ style:
 - W1 が流す電流は、微分回路の山で 2 V / 10 kΩ = 0.2 mA、積分回路で 0.1 mA。10 mA よりずっと小さい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/07-differentiator-integrator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ notes:
   - text small: 2 回目は AD.2+ を h12 (C2 の上の端) に挿し替える
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/07-differentiator-integrator.svg)
+</details>
 
 - 5〜8 列が C1、8 列から − のレールへ R1。8 列が微分回路の出力
 - 入力の 5 列は黄色の短い線で溝を渡り、下の段の 5〜12 列に R2、12 列から下の − のレールへ C2。
@@ -108,6 +116,10 @@ notes:
 | Cursors | 1 回目は X1 = 0、X2 = 100 µs (1 τ)。2 回目は X1 = 0、X2 = 1 ms (半周期) |
 | Measure | CH2 の Maximum・Minimum (1 回目)、Peak-Peak・Average (2 回目) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/07-differentiator-integrator-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 微分回路 — 跳びのたびに ±2 V の山、1 τ (100 µs) で 0.74 V
@@ -119,7 +131,11 @@ cursors: [0, 100us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/07-differentiator-integrator-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/07-differentiator-integrator-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -132,7 +148,7 @@ cursors: [0, 1ms]
 measure: [vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/07-differentiator-integrator-2.svg)
+</details>
 
 図3 の CH2 は 1 次の高域 (CR) の式、図4 は 1 次の低域 (RC) の式で描いた理想の波形である。
 図4 の CH2 の 0 V は画面のずっと下にあり、見えているのは 1 V のまわりの ±50 mV だけ (1 V を中央から 1 目盛上に置き、CH1 と重ならないようにした)。
@@ -184,6 +200,8 @@ measure: [vpp, avg]
 `sim/07-differentiator-integrator.cir` で 0 → 2 V、500 Hz の方形波を微分回路 (10 nF・10 kΩ) と
 積分回路 (10 kΩ・1 µF) に同時に加え、定常になった 0.2 s 以降を読んだ (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 微分の山 (最大 / 最小) | +2.00 V / −2.00 V | +2.000 V / −2.000 V | 合う |
@@ -192,6 +210,8 @@ measure: [vpp, avg]
 | 積分の Peak-Peak | 0.100 V | 0.0999 V | 合う |
 | 積分の Average | 1.00 V | 1.000 V | 合う |
 | 積分の上りの傾き | 100 mV/ms | 0.950 V → 1.050 V (1 ms) | 合う |
+
+</details>
 
 ## 出典
 

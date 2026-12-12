@@ -27,6 +27,10 @@ v × i を平均して、3 つの和と式を比べる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/05-three-phase-power.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相電源と C + R の Y 負荷 (N は GND)
@@ -78,7 +82,7 @@ notes:
   - text 22.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/05-three-phase-power.svg)
+</details>
 
 - 左が 4-1 の三相電源。1 相目・2 相目は AD の W1・W2、3 相目は U1 (TL071) の反転加算回路の出力
 - 各相の負荷は C (220 nF) と R (1 kΩ (キロオーム)) の直列。3 つの R の下の端が中性点 N で、GND につなぐ。
@@ -87,6 +91,10 @@ notes:
   CH2 ÷ 1 kΩ が相電流
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/05-three-phase-power.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -139,7 +147,7 @@ notes:
   - text small: 35・42・49 列が 1・2・3 相目。R の右の端 (41・48・55 列) が N で、GND のレールへ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/05-three-phase-power.svg)
+</details>
 
 - 三相電源の部分 (TL071・R1・R2・Rf と、g・h・j 行で右へ運ぶ線) は 4-4 と同じ
 - 各相は C (b 行) と R (d 行) の直列。R の右の端から GND のレール (−t) へ黒い線を渡す。
@@ -160,6 +168,10 @@ notes:
 3 つの相を順に測り、M1 の Average を足す。相電流は 0.81 mA で、W1・W2 の電流は加算回路の
 0.1 mA と合わせても 1 mA に届かない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/05-three-phase-power.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 相目 — 相電流 (CH2) は 35.9° 進み、p (Math) の平均 0.328 mW
@@ -171,7 +183,7 @@ math: {expr: ch1 * ch2 / 1000, unit: W, range: 200uW/div, position: 0div}
 measure: [vmax, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/05-three-phase-power.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -250,6 +262,8 @@ AD-B は測るだけ (Wavegen も Supplies も使わない)。
 
 `sim/05-three-phase-power.cir` で各相 C = 220 nF + R = 1 kΩ の Y 負荷 (N は GND) を 1 kHz で走らせ、電力は電圧と電流のフェーザから 0.5 V I cos θ で計算した。電源は 1 相目 0°、2 相目 −120°、反転加算 (R = 10 kΩ) の理想オペアンプで 3 相目 = −(v1 + v2) とした。TL071 の実物のオフセットや帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 相電流の振幅 (CH2) | 0.810 V | 0.810 V | 合う |
@@ -257,6 +271,8 @@ AD-B は測るだけ (Wavegen も Supplies も使わない)。
 | P_1 | 0.328 mW | 0.328 mW | 合う |
 | 3 相の和 | 0.985 mW | 0.985 mW | 合う |
 | 線間電圧の振幅 | 1.732 V (実効値 1.225 V) | 1.732 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/17-dc-ac-superposition.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直流 (V+) と交流 (W1) を抵抗で重ね、コンデンサで交流分を取り出す
@@ -51,7 +55,7 @@ wires:
   - 1,7 -- 5,7 -- 7,7 -- 9,7 -- 12,7 -- 16,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/17-dc-ac-superposition.svg)
+</details>
 
 - Supplies は AD の V+ の 5 V、W1 は波形発生器の 1 kHz・振幅 2.5 V。R1 (2 kΩ (キロオーム))・R2 (1 kΩ)・R3 (1 kΩ) の
   節点で 2 つが重なる。重ね合わせの理 (1-4) で、直流分は 5 V × 1 kΩ‖1 kΩ ÷ (2 kΩ + 500 Ω) = 1 V、
@@ -74,6 +78,10 @@ V+ と W1 から流れる電流はどちらも最大 2.5 mA (計算値) で、�
 W1 には V+ からの直流 1 mA が流れ込むが、波形発生器はこれを吸い込める (出力は電圧源として働く)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/17-dc-ac-superposition.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -110,7 +118,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/17-dc-ac-superposition.svg)
+</details>
 
 - 4 列が V+ (上の + レールから赤い線)、16 列 (上) が W1、10 列が重ね合わせの節点 (1+)。節点は青い線で溝の下へ渡す
 - 下の半分: R3 は 10 列から 6 列へ、C1 は 10 列から 15 列へ、R4 は 15 列から 20 列へ。6 列と 20 列から下の − レールへ落とす
@@ -130,6 +138,10 @@ wires:
 
 C1 と R4 は時定数 0.1 s なので、つないでから 1 s ほど待ち、CH2 の平均が 0 V に落ち着いてから読む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/17-dc-ac-superposition.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH1 は 1 V の直流に 1 V の交流 (実効値 1.22 V)、CH2 は交流分だけ (0.707 V)
@@ -141,7 +153,7 @@ math: {expr: ch1 * ch1 / 1000, unit: W, range: 1mW/div, position: -3.5div}
 measure: [avg, rms, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/17-dc-ac-superposition.svg)
+</details>
 
 CH2 の 0 V も CH1 と同じ位置 (下から 2.5 目盛) に置いたので、2 つの波の差が直流分 1 V に見える。
 
@@ -185,6 +197,8 @@ CH1・CH2 とも GND 基準なので、汎用のオシロでも先端を当て�
 
 `sim/17-dc-ac-superposition.cir` で V+ = 5 V (R1 = 2 kΩ)、W1 = 2.5 V・1 kHz (R2 = 1 kΩ)、R3 = 1 kΩ、C1 = 1 µF と R4 = 100 kΩ の枝を過渡解析した (10〜20 ms の 10 周期で `.meas`)。C1 は動作点で 1 V に充電された所から始まる。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 の平均 (直流分) | 1.00 V | 1.000 V | 合う |
@@ -193,6 +207,8 @@ CH1・CH2 とも GND 基準なので、汎用のオシロでも先端を当て�
 | R3 の電力 | 1.50 mW | 1.496 mW | 合う |
 | CH2 の平均 / 実効値 | 0 V / 0.704 V | −1.4 mV / 0.704 V | 合う (平均の −1.4 mV は C1 の充電の残り) |
 | V+・W1 の電流の最大 | 2.5 mA | 2.50 mA / 2.50 mA | 合う |
+
+</details>
 
 ## 出典
 

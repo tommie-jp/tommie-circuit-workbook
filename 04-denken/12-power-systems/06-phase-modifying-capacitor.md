@@ -29,6 +29,10 @@ R + L の線路の先に遅れ力率の負荷 (抵抗とコイルの並列) を�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/06-phase-modifying-capacitor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 線路 (Rline・Lline) と遅れ力率の負荷、調相用の C1
@@ -57,7 +61,7 @@ notes:
   - text 16,8 blue: 負荷
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/circuit/06-phase-modifying-capacitor.svg)
+</details>
 
 - W1 は AD の波形発生器。1 kHz、振幅 0.5 V。Rline (10 Ω (オーム)) と Lline (10 mH、X = 62.8 Ω) が線路
 - 負荷は Rload (220 Ω) と Lload (33 mH、1 kHz で 207 Ω) の並列。Rload が有効電力を、Lload が遅れの
@@ -66,6 +70,10 @@ notes:
 - CH1 (M1) が送電端の電圧、CH2 (M2) が受電端の電圧。どちらも GND 基準
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/06-phase-modifying-capacitor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/breadboard/06-phase-modifying-capacitor.svg)
+</details>
 
 - 3 列が送電端 (W1 と CH1 の 1+)。Rline (3〜8 列) → Lline (8〜14 列) と進み、14 列が受電端 (CH2 の 2+)
 - 上のブロック: S1 (14〜18 列) を挿すと C1 (18〜22 列) が入り、22 列から上の青いレール (GND) へ戻る
@@ -130,6 +138,10 @@ wires:
 | Scope | CH1 = 送電端、CH2 = 受電端。どちらも 200 mV/div。Average を 16 回 |
 | Measure | CH1・CH2 の Maximum (振幅)、CH1 に対する CH2 の Phase |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/06-phase-modifying-capacitor-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 S2 だけ閉じる (負荷あり・C1 なし) — 受電端は 0.365 V に下がる
@@ -140,7 +152,11 @@ ch2: {wave: sine 1kHz 0.365V phase -10.0deg, range: 200mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/06-phase-modifying-capacitor-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/06-phase-modifying-capacitor-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -152,7 +168,7 @@ ch2: {wave: sine 1kHz 0.500V phase -17.5deg, range: 200mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/12-power-systems/scope/06-phase-modifying-capacitor-2.svg)
+</details>
 
 図4 では 2 本の振幅がそろい、受電端は送電端より 17.5° 遅れたまま。調相がそろえるのは電圧の**大きさ**で、
 位相の差は有効電力を運ぶのに要る。
@@ -201,6 +217,8 @@ W1 は FG の OUT (Sine、1 kHz、High-Z) に読み替え、FG の 50 Ω の分�
 `sim/06-phase-modifying-capacitor.cir` で、振幅 0.5 V・1 kHz の AC 解析を表の 3 つの状態について行った
 (理想の計器、巻線抵抗は 0)。位相の符号は .meas が逆に出たので、手計算で遅れと確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 重負荷・調相なしの Vr | 0.365 V、10.0° 遅れ | 0.365 V、10.0° 遅れ | 合う |
@@ -208,6 +226,8 @@ W1 は FG の OUT (Sine、1 kHz、High-Z) に読み替え、FG の 50 Ω の分�
 | 軽負荷・C1 を残した Vr | 0.822 V、5.9° 遅れ | 0.822 V、5.9° 遅れ | 合う |
 | 線電流 (3 つの状態) | 2.42 / 2.39 / 5.16 mA | 2.42 / 2.39 / 5.16 mA | 合う |
 | 負荷の有効電力 (調相なし / あり) | 0.303 / 0.568 mW | (算術) Vr² / 2 / 220 Ω = 0.303 / 0.568 mW | 合う |
+
+</details>
 
 ## 出典
 

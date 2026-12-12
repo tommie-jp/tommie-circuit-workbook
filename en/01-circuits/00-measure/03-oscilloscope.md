@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: a87c6b8f693f079288c056210baef8c058af2f79
+ja: b665bfa0c1ba90d53d5f17e8918457ab080e4447
 ---
 
 # 0-3 Viewing Waveforms on an Oscilloscope — The 555 Output on a PC Oscilloscope or the AD3
@@ -21,6 +21,10 @@ A connection that moves between High and Low by itself as soon as the power is o
 Analog Discovery 3 (AD3, a USB instrument that combines an oscilloscope, a waveform generator and a power supply in one unit).
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/circuit/03-oscilloscope.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -55,7 +59,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/circuit/03-oscilloscope.svg)
+</details>
 
 As in Fig. 1, connecting pin 2 (TRIG) and pin 6 (THRES) of the 555 makes it astable. Pin 8 (VCC) and
 pin 4 (RESET) go to the +5 V supply, and pin 1 (GND) goes to ground. Pin 5 (CONT) is not used this time and is
@@ -74,6 +78,10 @@ With a 5 V supply, the output (pin 3) is a square wave of **about 0.2 V to about
 The output stage of the 555 (NE555) drops about 1.5 V, so even High does not swing all the way up to VCC. The NE555 draws a large current from the supply at the moment the output switches, so if the spikes at the corners of the waveform stand out, add a 0.1 µF ceramic capacitor between pin 8 and pin 1.
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/breadboard/03-oscilloscope.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -107,7 +115,7 @@ wires:
   - +t29 -- +b29 red
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/breadboard/03-oscilloscope.svg)
+</details>
 
 In Fig. 2, the 555 straddles the center gap of the breadboard. Its pins are connected through the holes of the columns they are plugged into.
 Columns 10 to 13 in the upper block are pins 8 to 5, and columns 10 to 13 in the lower block are pins 1 to 4 (pin 1 is at the lower left).
@@ -140,6 +148,10 @@ and how many seconds one horizontal division is (the time range), and read the s
 The instrument for this exercise is the Scope of the AD3 (the standard instrument for time waveforms up to 10 MHz). A 4.8 kHz waveform is within its range.
 With a PC oscilloscope, set up the Scope screen of its software in the same way.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/scope/03-oscilloscope.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 555 pin 3, cursors read High 139 µs
@@ -150,7 +162,7 @@ cursors: [0, 139us]
 measure: [vpp, vmax, vmin, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/00-measure/scope/03-oscilloscope.svg)
+</details>
 
 ### Reading AD terminals on a general-purpose oscilloscope
 
@@ -200,6 +212,8 @@ one number, close to the average of the square wave (with Low 0.2 V, High 3.5 V 
 `sim/03-oscilloscope.cir` runs a transient analysis with the 555 of Fig. 1 replaced by an ideal behavioral model
 (the thresholds of 1/3 and 2/3 V<sub>CC</sub> are represented by switches with hysteresis. The voltage drop of the output stage is not included. This is not a measurement).
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Period | about 208 µs (4.8 kHz) | 207.8 µs | Match |
@@ -207,6 +221,8 @@ one number, close to the average of the square wave (with Low 0.2 V, High 3.5 V 
 | Low time | about 69 µs | about 67 µs (same as above) | Match |
 | Duty ratio | about 67 % | about 67 % | Match |
 | Swing of C1 | 1/3 to 2/3 V<sub>CC</sub> | 1.67 to 3.33 V | Match |
+
+</details>
 
 The output High of about 3.5 V and Low of about 0.2 V are the datasheet values of the NE555 output stage and are not in the behavioral model (out of scope).
 

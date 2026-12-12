@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: cdd0d12ac2ecbe51e9a5559078b828b22d194a51
+ja: 192477fff597ede60a0c6feeb3f6a7c9e266df87
 ---
 
 # 9-28 Seeing the Carrier and Harmonics of the FM Transmitter with a tinySA
@@ -57,6 +57,10 @@ you **spread the turns of the coil a little to tune to 80 MHz** (spreading raise
 
 ## Instrument screen
 
+![Spectrum analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/spectrum/28-fm-transmitter-tinysa.svg)
+
+<details><summary>Figure source (spectrum fence)</summary>
+
 ```spectrum
 # Spectrum analyzer screen (tommie-fence spectrum fence)
 title: Fig. 1 80MHz carrier and harmonics (estimate)
@@ -72,7 +76,7 @@ signal:
 markers: [80M, 160M, 240M]
 ```
 
-![Spectrum analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/spectrum/28-fm-transmitter-tinysa.svg)
+</details>
 
 - **All the heights in the figure are rough guides (estimates)**. There are three assumptions. (1) The carrier is picked up by the tinySA at several tens of centimeters from
   the 20 cm antenna and the 2.2 pF coupling at **−50 dBm** (it moves by ±15 dB with the direction of the antenna and reflections from the desk and your hand).

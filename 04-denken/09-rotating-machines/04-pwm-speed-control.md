@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/04-pwm-speed-control.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 MOSFET でモータを PWM 駆動する
@@ -55,7 +59,7 @@ wires:
   - 1,9 -- 3,9 -- 5,9 -- 7,9 -- 12,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/04-pwm-speed-control.svg)
+</details>
 
 - B1 は単 3 電池 3 本 (4.5 V)。起動の一瞬はモータに Vs / Ra = 1.5 A ほど流れる (巻線が止まっていて E = 0 のため)。
   USB 給電の AD の Supplies の目安 (5 V で 200 mA) を超え、モータの突入と逆起電力から AD3 を守るためにも電池にする
@@ -67,6 +71,10 @@ wires:
 - M3 (CH1) はモータの両端 (差動)、M2 (CH2) は W1 (ゲートを駆動する方形波)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/04-pwm-speed-control.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -114,7 +122,7 @@ wires:
   - e19 -- f19 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/04-pwm-speed-control.svg)
+</details>
 
 - Q1 (IRLZ44N、TO-220) は印字の面を手前にして左から G・D・S。下のブロックの 14 列 (G)・15 列 (D)・16 列 (S)。
   胴が穴を覆うので、各列の空いた j 行から線を出す。S (j16) は下の青レール (GND) へ
@@ -137,6 +145,10 @@ wires:
 
 D = 50 % の画面。モータの端子は、Q1 がオンの間は電池の 4.5 V、オフの間は 0 V (理想) を行き来し、平均が 2.25 V になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/04-pwm-speed-control.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 D 50 % — モータの電圧 (CH1) の平均は 2.25 V
@@ -147,7 +159,7 @@ ch2: {wave: square 20kHz 2.5V offset 2.5V, range: 2V/div, position: 1div}
 measure: [avg, freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/04-pwm-speed-control.svg)
+</details>
 
 図は理想の形。実物では、オフの間にモータの電流が D1 を通って流れ続けるあいだ、端子は −0.3 V
 (D1 の順電圧) になる。無負荷の小さい電流だと、電流がオフの途中で 0 まで落ちて (不連続)、残りの時間は
@@ -195,12 +207,16 @@ Q1 での損失がほとんど無い (オン抵抗 0.035 Ω × 15 mA の 2 乗 �
 (IS = 0.3 µA、N = 1.1 の仮定) で過渡解析した。モータは Ra = 3 Ω、L = 2 mH (仮定) と、本文の E (D × Vs − 15 mA × 3 Ω) の電圧源。
 **部品の値は仮定で、実測ではない。**
 
+<details><summary>結果の表</summary>
+
 | D | 本文の Vavg | LTspice の Vavg (モータの両端の平均) | 判定 |
 | --- | --- | --- | --- |
 | 25 % | 1.13 V | 1.107 V | 合う (差 2 %) |
 | 50 % | 2.25 V | 2.245 V | 合う |
 | 75 % | 3.38 V | 3.362 V | 合う |
 | 100 % (D = 0.999) | 4.50 V | 4.496 V | 合う |
+
+</details>
 
 - 平均の電流は 9〜15 mA と D で少し違う (E を本文の値に固定したため。電流の不連続の影響)。
   E の違いに直すと I × Ra で 0.03 V 以内なので、止めた直後の E (本文の表) の違いは数 % に収まる。

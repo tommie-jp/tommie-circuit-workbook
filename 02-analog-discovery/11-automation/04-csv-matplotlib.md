@@ -95,6 +95,10 @@ if __name__ == "__main__":
 
 `sweep.png` に出るはずの図は図1 (理論の線と、11-1 の表の 8 点の位置の目印)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/04-csv-matplotlib.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 sweep.png に出るはずの図 — 8 点が理論の線に乗る (計算)
@@ -109,7 +113,7 @@ notes:
   - mark 10k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/graph/04-csv-matplotlib.svg)
+</details>
 
 この節のコードは、11-1 の見るべき値の表 (理論の 8 点) を `sweep.tsv` に、作った 3 行を `batch.csv` にして、PC の Python 3 (matplotlib 3.6) で動かして
 2 枚の PNG ができることを確かめた。AD3 で測った表ではまだ動かしていない (実機は未確認)。

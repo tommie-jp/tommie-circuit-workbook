@@ -21,6 +21,10 @@ PNP は「エミッタよりベースを下げる」と導通する。ロジッ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/11-pnp-high-side.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 PNP ハイサイドスイッチ (W1 で入れ、CH2 で入力、CH1 でコレクタを見る)
@@ -56,7 +60,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/11-pnp-high-side.svg)
+</details>
 
 図1 の +5 V は Analog Discovery の電源出力 V+ (WaveForms の Supplies で 5 V にして入れる)。
 流れるのは LED の 6 mA ほどなので V+ で足りる。ロジック入力の代わりに W1 の 0 V / 5 V の方形波を
@@ -88,6 +92,10 @@ style:
 十分なオーバードライブを残しつつ、`RB2`・`Q2` の負担を抑える値。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/11-pnp-high-side.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -122,7 +130,7 @@ wires:
   - AD.1- -- -t25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/11-pnp-high-side.svg)
+</details>
 
 図2 のとおり、5 V は Analog Discovery の V+ (赤) から上の + レールの `+t1` へ、GND (黒) は `-t2` へ入れる。
 
@@ -143,6 +151,10 @@ wires:
 W1 を 100 Hz・0 V / 5 V の方形波にし (目には半分の明るさで点きっぱなしに見える。点滅を目で見たいときは 1 Hz に下げる)、
 CH2 (入力) と CH1 (Q1 のコレクタ) を同じ 1 V/div で重ねる (図3)。トリガは CH2 の立ち上がり 2.5 V (Normal)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/11-pnp-high-side.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH2) とコレクタ (CH1) — 入力が 5 V の間だけコレクタが 4.8 V に上がる
@@ -153,7 +165,7 @@ ch2: {wave: square 100Hz 2.5V offset 2.5V, range: 1V/div, position: -3div}
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/11-pnp-high-side.svg)
+</details>
 
 - CH2 は 0 V と 5 V を 100 Hz で行き来する
 - CH1 は入力と**同じ向き**に動く (2-1 の NPN ローサイドは逆向きだった)。入力 5 V の間は
@@ -192,6 +204,8 @@ measure: [vmax, vmin, freq]
 Q1 は 2SA1015、Q2 は 2SC1815 の代用モデル (`09-rf/sim/agc.cir` と同じ IS・BF・VAF・IKF の PNP と NPN。目安から作った仮定で、実測ではない)、
 LED は V<sub>F</sub> が約 1.5 V (1 µA (マイクロアンペア))・約 2.0 V (8.5 mA) になる仮定のモデル、CH1 は 1 MΩ の負荷として置いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | W1 = 5 V の Q1 のベース電圧 | 約 4.3 V | 4.28 V | 合う |
@@ -199,6 +213,8 @@ LED は V<sub>F</sub> が約 1.5 V (1 µA (マイクロアンペア))・約 2.0 
 | W1 = 5 V のコレクタ (CH1) | 約 4.8 V | 4.90 V | 合う (V<sub>EC(sat)</sub> は 0.1 V。本文は 0.2 V の目安) |
 | W1 = 5 V の LED の電流 | 約 6.0 mA | 6.2 mA | 合う |
 | W1 = 0 V のコレクタ・Q1 のベース・LED の電流 | 約 0 V・約 5 V・流れない | 0.000005 V・5.0 V・0 | 合う |
+
+</details>
 
 ## 出典
 

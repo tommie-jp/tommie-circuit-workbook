@@ -20,6 +20,10 @@ C1 (0.1 µF (マイクロファラド)) を挿したときと抜いたときで�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/12-decoupling-ground.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 GP15 の 1 MHz で 74HC04 を動かす。C1 は VCC のピンの脇に置く
@@ -54,7 +58,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/12-decoupling-ground.svg)
+</details>
 
 - GP15 の 1 MHz の方形波を 1A (1 番) に入れ、1Y (2 番) で C2 (100 pF。長い線や次の IC の入力の代わり) を充放電する
 - **C1 は VCC (14 番) と GND のすぐ横**。回路図では VCC の線の途中に描いたが、実物では「3V3 から来た線が C1 に着いてから IC に入る」ように置く
@@ -62,6 +66,10 @@ style:
 - **GND も電源と同じく線**。GND の線が長いと、戻りの電流で IC の GND のピンが持ち上がる (グラウンドバウンス)。Pico 2 と 74HC04 の GND は太く短く、1 点でまとめる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/12-decoupling-ground.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - SC2.2- -- -t45 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/12-decoupling-ground.svg)
+</details>
 
 - 74HC04 (U2) は e35 に挿す。上の列が左から 14 番 (VCC)・6A・6Y・5A・5Y・4A・4Y、下の列が左から 1A・1Y・2A・2Y・3A・3Y・7 番 (GND)
 - VCC (35 列の上) は `a35` から上の + レール (Pico 2 の 3V3) へ。C1 (35〜33 列、b 行) は VCC の列と、上の − レールへ落とした 33 列の間
@@ -139,6 +147,10 @@ wires:
 | Measurements | Minimum・Maximum |
 | カーソル | X1 を 0 (切り替わりの瞬間)、X2 を 100 ns (落ち着いたあと) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/12-decoupling-ground.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 C1 を抜いたとき — 1Y (CH1) が上がる瞬間に VCC (CH2) が落ち込む
@@ -150,7 +162,7 @@ cursors: [0, 100ns]
 measure: [vmin, vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/12-decoupling-ground.svg)
+</details>
 
 - 1Y が H へ上がる瞬間 (X1)、C2 を充電する電流を長い線が出せず、VCC が 3.3 V から 1.3 V ほどまで落ち込む (下の LTspice のモデルの値。図は形を簡単にした)
 - 数十 ns で元に戻る (X2 で 3.3 V)。落ち込みが入力の L の上限 (3.3 V のとき 74HC04 で 1 V 前後、データシートの V<sub>IL</sub> は電源に比例) を下回ると、
@@ -206,12 +218,16 @@ out = PWM(Pin(15), freq=1_000_000, duty_u16=32768)   # 1 MHz、H が 50 %
 `sim/12-decoupling-ground.cir` で、3V3 から VCC までの線を 150 nH + 0.1 Ω (オーム、15 cm の目安、仮定)、74HC04 の出力を内部抵抗 40 Ω の源 (仮定)、
 IC の中の容量を 10 pF (仮定)、C1 を 100 nF + ESL 2 nH (仮定) で表して、1 MHz で 100 pF を充放電させた。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | C1 なしの VCC の底 | 1.3 V ほど | 1.33 V (揺れ 3.0 Vpp) | 合う (モデルの値) |
 | C1 ありの VCC の底 | 0.15 V ほどの落ち込み | 3.20 V (揺れ 0.15 Vpp) | 合う |
 | 線を流れる電流の山 (C1 なし → あり) | — | 47 mA → 1.9 mA | 追記 (C1 があると、長い線には平均に近い電流しか流れない) |
 | 平均の電流 | 約 0.33 mA (100 pF × 3.3 V × 1 MHz) | — | 算術 |
+
+</details>
 
 C1 なしの値は、IC の中の容量を 10 pF と小さく置いた悪い側の見積り。実物はブレッドボードの線どうしの容量などで、もっと小さくなりうる。
 

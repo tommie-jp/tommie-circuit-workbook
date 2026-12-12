@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/02-tester-ac-dc.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 方形波を 2 種類のテスターで読む
@@ -47,7 +51,7 @@ wires:
   - 5,5 -- 5,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/circuit/02-tester-ac-dc.svg)
+</details>
 
 - V1 は AD の波形発生器 (W1)。方形波、振幅 1 V、オフセット 0 V (±1 V を往復する)
 - R1 はただの負荷。値はテスターの入力インピーダンスより十分小さければよい
@@ -55,6 +59,10 @@ wires:
   (実際にはテスターを 1 台ずつ順に当ててもよい)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/02-tester-ac-dc.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -77,7 +85,7 @@ notes:
   - text: "R1 の両端 (5・10 列) にテスターを当てる。実効値形と平均値形を順に 2 回読む"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/breadboard/02-tester-ac-dc.svg)
+</details>
 
 - R1 の両端 (5 列と 10 列) が測定点。テスターのリードをここに当てる
 - AD3 の Scope は 1+ (青) を 5 列に、1− (黒) を GND のレールへ挿す (図3)。
@@ -119,6 +127,10 @@ AD3 の Scope で、R1 の両端の波形 (CH1) と、それを全波整流し�
 | トリガ | CH1 の立ち上がり、0 V |
 | Measurements | CH1: RMS・DC (平均)。Math: DC (平均) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/02-tester-ac-dc.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 方形波 (CH1) とその整流 (M) — 整流平均は 1 V、実効値も 1 V
@@ -130,7 +142,7 @@ cursors: [250us, 750us]
 measure: [rms, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/00-tools/scope/02-tester-ac-dc.svg)
+</details>
 
 - CH1 は ±1 V を行き来する方形波で、実効値 (RMS) は 1.00 V、平均 (DC) は 0 V。M1 (真の実効値形) の読みと同じ
 - Math (|CH1|) は常に 1 V の一定値で、整流平均は約 1.00 V (check の読みは 999 mV、標本化の端数)。M2 (平均値形) はこの 1.00 V に 1.11 を掛けて 1.11 V と表示する
@@ -162,6 +174,8 @@ measure: [rms, avg]
 
 `sim/02-tester-ac-dc.cir` で、振幅 1 V・1 kHz の方形波と三角波を過渡解析し、実効値 (RMS) と整流平均値を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 方形波の実効値 | 1.00 V | 1.000 V | 合う |
@@ -169,6 +183,8 @@ measure: [rms, avg]
 | 方形波の誤差 | +11 % | +11 % | 合う |
 | 三角波の整流平均値 / 実効値 | 0.5 V / 0.577 V | 0.500 V / 0.577 V | 合う |
 | 三角波の平均値形の表示と誤差 | 0.555 V、約 −3.8 % | 0.555 V、−3.9 % | 合う |
+
+</details>
 
 ## 出典
 

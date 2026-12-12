@@ -43,6 +43,10 @@ V2 系は基本波方式なのでこの段差が無い。
 
 H4 の全域を 1 本のスルー (0 Ω) で見ると、**理想値は端から端まで平ら**になる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/01-device-range-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -59,7 +63,7 @@ notes:
   - text 100M -40dB: 理想は平ら (S21 は 0 dB、S11 は −∞ で枠の下)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/01-device-range-1.svg)
+</details>
 
 - 50 kHz でも 1.5 GHz でも S21 は 0 dB、S11 は検出限界以下 (実用上 0)。
   掃引の欄に上限の表示は出ない。H4 の上限は、高調波の作り方という
@@ -69,6 +73,10 @@ notes:
 
 範囲を 3 GHz まで広げて `device: h4` のまま掃引すると、フェンス自身が
 範囲外だとお知らせで言う。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/01-device-range-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -89,7 +97,7 @@ expect:
     why: 範囲の外を見せる図
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/01-device-range-2.svg)
+</details>
 
 - 図は出るが、**「NanoVNA-H4 は 1.5 GHz までです」**と言われる。実機でも
   1.5 GHz より上は測れない (どう見えるかは 9-1 で確かめる)

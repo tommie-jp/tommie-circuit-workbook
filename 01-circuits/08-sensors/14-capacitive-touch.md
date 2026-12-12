@@ -26,6 +26,10 @@ Analog Discovery 3 (AD3) のオシロに 2 つの出力を並べ、触れたと�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/14-capacitive-touch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 40106 の RC 発振を 2 組 (A は基準、B の C2 に電極を並べる)
@@ -67,7 +71,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/14-capacitive-touch.svg)
+</details>
 
 - **発振 A (U1E・U1F)**: 3-8 と同じ形で、Rf を 1 MΩ (メガオーム)、C を 100 pF に替えた。しきい値が典型値 (5 V で V<sub>T+</sub> 2.9 V・V<sub>T−</sub> 1.9 V) なら、
   周期は 0.81 × R × C。C には部品の 100 pF のほかに、配線と 40106 の入力の容量 (浮遊容量) が並ぶ。浮遊容量を 10 pF と**仮定**すると、
@@ -81,6 +85,10 @@ style:
 - U1 は 1 個の 40106 で、6 回路のうち 4 回路を使う。回路の名前 (A〜F) は TI の CD40106B の端子の名前で、入力が A〜F、出力が G〜L
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/14-capacitive-touch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -130,7 +138,7 @@ wires:
   - SC.2- -- -b22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/14-capacitive-touch.svg)
+</details>
 
 - 5 V は AD3 の Supplies の V+ から上の + レールへ。上下の − レールを左端でつなぐ
 - **40106** は溝をまたいで、切り欠きを左に。14 番 (VDD) を + レールへ、7 番 (VSS、下の 18 列) を − レールへ。C3 は 9〜12 列 (上) で 14 番の隣
@@ -152,6 +160,10 @@ wires:
 
 見えるはずの画面 (電極に指で触れた状態。浮遊容量 10 pF・指の容量 30 pF を**仮定**した計算値で、実測ではない)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/14-capacitive-touch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 触れると B (CH2) の周波数が基準 A (CH1) より約 2 割下がる
@@ -163,7 +175,7 @@ measure: [freq, period, duty]
 cursors: [0, 114.2us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/14-capacitive-touch.svg)
+</details>
 
 - 触れていないとき、CH1 と CH2 はどちらも約 11.1 kHz (部品のばらつきで数 % ずれる。ずれは触れたときの変化よりずっと小さい)
 - 電極に触れると CH2 だけが約 8.8 kHz に下がる。カーソル X1・X2 の差 (114 µs) が、触れたときの B の 1 周期
@@ -200,12 +212,16 @@ cursors: [0, 114.2us]
 `sim/14-capacitive-touch.cir` で、発振 A と B を同時に解き、B の CT を 0 と 30 pF に振った。40106 は LTspice の SCHMITT
 (V<sub>T+</sub> 2.9 V・V<sub>T−</sub> 1.9 V) で置き、浮遊容量 10 pF を両方の C に並べた (仮定)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A の周波数 | 約 11.2 kHz (計算 11.19 kHz) | 11.14 kHz | 合う (切り替わりの遅れ 0.1 µs の分だけ低い) |
 | B の周波数、触れていない | A と同じ | 11.14 kHz | 合う |
 | B の周波数、触れている (CT 30 pF) | 約 8.8 kHz (計算 8.79 kHz) | 8.76 kHz | 合う (−21.4 %) |
 | C2 の電圧の上と下 | 2.9 V と 1.9 V | 2.90 V と 1.90 V | 合う (しきい値の間を往復する) |
+
+</details>
 
 指の容量の 30 pF は仮定で、電極の大きさ、ビニールテープの厚さ、体と大地の間の容量で大きく変わる。測ったら、
 「見るべき値」の最後の行の式で逆算した値を本文に書く。

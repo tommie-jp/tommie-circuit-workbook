@@ -22,6 +22,10 @@ AD3 の Scope には、入力の 1 本ごとに**フィルタのチャネル**�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/21-fir-filter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 kHz の信号 (W1) に 50 kHz の雑音 (W2) を抵抗で混ぜる
@@ -39,7 +43,7 @@ wires:
   - 1,6 -- 3,6 -- 6,6 -- 9,6
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/21-fir-filter.svg)
+</details>
 
 - W1 (1 kHz、振幅 1 V) が見たい信号、W2 (50 kHz、振幅 0.5 V) が雑音の代わり (スイッチング電源の雑音のモデル)
 - R1・R2 (10 kΩ (キロオーム)) で混ぜた点は、2 つの電圧の平均 (W1 + W2) / 2。Scope の入力抵抗 1 MΩ が 5 kΩ の出力抵抗を引くので、
@@ -47,6 +51,10 @@ wires:
 - CH1 は W1 そのもの (位相の基準)、CH2 が混ぜた点。フィルタは CH2 に掛ける
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/21-fir-filter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -71,7 +79,7 @@ wires:
   - AD.2- -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/21-fir-filter.svg)
+</details>
 
 - R1 は W1 の 5 列から混ぜる点の 10 列へ、R2 は W2 の 15 列から同じ 10 列へ。2+ (青) は 10 列
 - 1+ (橙) は 3 列に挿し、黄の線で W1 の 5 列とつなぐ (同じ列へ上から 2 本下ろさないため)
@@ -93,6 +101,10 @@ Source を Decimate にすると、フィルタは Scope の Rate (ここでは 
 桁違いに多いタップが要る。**FIR の切れ味は、タップ数 ÷ Rate (= フィルタが見る時間の長さ、64 µs) で決まる。**
 Filter の編集画面に伝達特性の下見があるので、50 kHz の落ち方をそこで先に確かめる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/21-fir-filter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH2 (混ぜた後) の 50 kHz を、CH2 の FIR フィルタ (赤) が取り除く
@@ -104,7 +116,7 @@ math: {expr: 0.4962V * sin(2 * pi * 1kHz * (t - 31.5us)), range: 200mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/21-fir-filter.svg)
+</details>
 
 図3 の赤い線 (フェンスでは Math の位置) がフィルタのチャネル。理想の FIR (下の算術の値) の出力を描いた:
 50 kHz は 0.4 % (−48 dB) に落ちて見えなくなり、1 kHz は 0.997 倍で残る。CH1 (W1、500 mV/div) とは尺度が違うので、振幅は数で比べる。
@@ -146,6 +158,8 @@ WaveForms の FIR Window の作り方は公開されていないので、細か�
 `sim/21-fir-mix.cir` で混ぜる回路 (図1) を AC 解析した。Scope の入力は 1 MΩ の抵抗と**仮定**し、入力の容量は無視した (実測ではない)。
 FIR は Scope の中の数の計算なので SPICE では解かず、上の窓関数法の算術 (Python で係数を作り、周波数応答を計算) で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice / 算術 | 判定 |
 | --- | --- | --- | --- |
 | W1 から CH2 への利得 (1 kHz) | 0.4975 | 0.4975 (LTspice) | 合う |
@@ -154,6 +168,8 @@ FIR は Scope の中の数の計算なので SPICE では解かず、上の窓�
 | FIR の 5 kHz・10 kHz の利得 | −0.6 dB・−2.4 dB | −0.59 dB・−2.37 dB (算術) | 合う |
 | 群遅延 | 31.5 µs | 31.5 µs (算術、(N − 1) / 2 / f<sub>s</sub>) | 合う |
 | 16 タップの 50 kHz の利得 | −4.2 dB | −4.17 dB (算術) | 合う |
+
+</details>
 
 ## 出典
 

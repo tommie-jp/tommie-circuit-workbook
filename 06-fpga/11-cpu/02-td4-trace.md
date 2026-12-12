@@ -149,6 +149,10 @@ endmodule
 1 クロックを 1 ms と置いて描く。時刻 0 はリセット中の 2 つめの立ち上がり (ハーネスの 2 つめのリセットのサンプル) で、PC = 0、命令は 35 (0 番地の `MOV A,0101`) が見えている。
 1 ms から 16 ms の立ち上がりが、上の表のクロック 1〜16。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/02-td4-trace-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 PC・命令・桁上げ — C はクロック 4 の ADD で 1 になり、次の JNC で 0 に戻る
@@ -170,7 +174,11 @@ style:
   width: 1600
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/02-td4-trace-1.svg)
+</details>
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/02-td4-trace-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -192,7 +200,7 @@ style:
   width: 1600
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/02-td4-trace-2.svg)
+</details>
 
 - 図1 では命令を上 4 ビット (`opcode`) と下 4 ビット (`Im`) の 2 本のバスに分けた。8 ビットの 16 進 (2 桁) は、1 クロックの幅に収まらないため
 - 図1 の X1 (4.5 ms) では `opcode` = E・`Im` = 0 (`JNC 0000`) で、C = 1。だから 5 ms の立ち上がりで PC は 0 ではなく 5 へ進む

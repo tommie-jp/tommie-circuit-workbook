@@ -19,6 +19,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/07-wheatstone-bridge.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ホイートストンブリッジ
@@ -39,7 +43,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/07-wheatstone-bridge.svg)
+</details>
 
 図1 の `R1` = `R2` = 1 kΩ (キロオーム、比を決める既知の 2 本)、`R3` は 0〜2 kΩ の可変抵抗 (図の値は最大値)、
 `RX` = 680 Ω は測りたい未知の抵抗 (ここでは正解を 680 Ω として計算する)。
@@ -59,6 +63,10 @@ style:
 `R3` を追い込める。0-4 で見た検流計の性質がここでも生きる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/07-wheatstone-bridge.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - SC.1- -- a24 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/07-wheatstone-bridge.svg)
+</details>
 
 直流のブリッジなので、オシロの波形の図は付けない。電源は Analog Discovery 3 (AD3) の
 Supplies の +5 V (電流は約 5 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる)。図2 では検流計の代わりに
@@ -133,12 +141,16 @@ Supplies の +5 V (電流は約 5 mA で、USB 給電の Supplies の目安 (2 �
 
 `sim/07-wheatstone-bridge.cir` で R3 を振り、検流計の両端の電圧 V<sub>A</sub> − V<sub>B</sub> を直流で解いた (5 V、R1 = R2 = 1 kΩ、RX = 680 Ω)。
 
+<details><summary>結果の表</summary>
+
 | R3 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1000 Ω | 約 0.48 V | 0.476 V | 合う |
 | 800 Ω | 約 0.20 V | 0.198 V | 合う |
 | 680 Ω | 0 V | 0.000 V | 合う |
 | 600 Ω | 約 −0.15 V | −0.149 V | 合う |
+
+</details>
 
 ## 出典
 

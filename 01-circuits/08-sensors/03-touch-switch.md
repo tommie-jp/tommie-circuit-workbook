@@ -19,6 +19,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/03-touch-switch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 指で触れると LED が点く
@@ -48,7 +52,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/03-touch-switch.svg)
+</details>
 
 - TPA (電源側の端子) と TPB (Q1 のベース側の端子) の間に指を置くと、肌の抵抗
   (数百 kΩ) を通してわずかな電流が流れ込む。R1 (1 MΩ) はベースを GND に軽く引くプルダウンで、
@@ -64,6 +68,10 @@ style:
   1.6 MΩ ほどまでなら (計算値、下の「見るべき値」)、触れると LED は R4 で決まる電流まで目一杯点灯する
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/03-touch-switch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -102,7 +110,7 @@ notes:
   - text: 触れる 2 点は下のブロックの 11 列 (ベース側) と 13 列 (+5V 側)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/03-touch-switch.svg)
+</details>
 
 - AD3 の V+ (+5 V) と GND は上のレールに入れ、右端 (29・30 列) で下のレールへ渡す
 - 触れる 2 点は、下のブロックの 11 列 (緑の線で Q1 のベースの 8 列とつながる) と 13 列 (下の + レールへつながる)。
@@ -159,6 +167,8 @@ LED の点灯は目で見る。Q2 のコレクタの電圧 (21 列と GND の間
 
 `sim/03-touch-switch.cir` で、指の抵抗を 470 kΩ / 1.6 MΩ / 3 MΩ に振って図1 を直流で解いた。Q1・Q2 は hFE = 100 に合わせた代用モデル (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 指 470 kΩ を流れる電流 (Q1 のベースの節点へ) | 約 7.7 µA | 7.76 µA | 合う |
@@ -168,6 +178,8 @@ LED の点灯は目で見る。Q2 のコレクタの電圧 (21 列と GND の間
 | Q2 のコレクタの電圧 | 約 0.2 V | 0.13 V | 合う |
 | 指 1.6 MΩ のとき | 点き切る限界 | LED 8.4 mA (点いている) | 合う |
 | 指 3 MΩ のとき | — | LED 0.73 mA (うっすら) | 限界より先 |
+
+</details>
 
 ## 出典
 

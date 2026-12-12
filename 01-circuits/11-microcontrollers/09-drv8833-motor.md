@@ -26,6 +26,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/09-drv8833-motor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 の PWM 2 本で DRV8833 の A 側の H ブリッジを動かす
@@ -55,7 +59,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/09-drv8833-motor.svg)
+</details>
 
 - GP14 (AIN1) と GP15 (AIN2) は、RP2350 の PWM の同じスライス (7 番) の A と B。同じ周波数 (20 kHz) で、H の長さだけ別に決められる
 - DRV8833 は Pololu 2130 の基板 (DRV8833 Dual Motor Driver Carrier) で使う。モータの電源 VIN は 5 V、入力の H は 2 V 以上 (データシートの V<sub>IH</sub>) なので、
@@ -66,6 +70,10 @@ style:
 - モータの 5 V は Pico 2 とは別の USB アダプタ (1 A 以上) から取る。停動で約 0.18 A (5 V で約 0.9 W) を引くので、モータの逆起電力と突入電流から AD3 を守るため、AD3 の Supplies は使わない。GND は Pico 2 とつなぐ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/09-drv8833-motor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -119,7 +127,7 @@ wires:
   - SC.2- -- -t31 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/09-drv8833-motor.svg)
+</details>
 
 - DRV8833 の基板とモータは基板の外に置き、線でつなぐ。ピンの名前は Pololu 2130 の印字と同じ
 - Pico 2 の `GND` (7 列の上) を上の − レールへ。上下の − レールは右端の線でつなぐ。下の + レールが 5 V (USB アダプタの V+)
@@ -154,6 +162,10 @@ wires:
 | Measurements | Frequency・Duty |
 | カーソル | X1 を 10 µs (AIN2 が H)、X2 を 35 µs (AIN2 が L) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/09-drv8833-motor.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 前進 50 % — AIN2 (CH1) が L の間だけ AOUT1 (CH2) が 5 V
@@ -165,7 +177,7 @@ cursors: [10us, 35us]
 measure: [freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/09-drv8833-motor.svg)
+</details>
 
 - CH1 (AIN2) は 20 kHz・H が 50 %。CH2 (AOUT1) はその裏返しで、AIN2 が L の 25 µs だけ 5 V、H の 25 µs は 0 V (ブレーキ)
 - X1 (10 µs) は AIN2 = 3.3 V・AOUT1 = 0 V、X2 (35 µs) は AIN2 = 0 V・AOUT1 = 5 V
@@ -263,12 +275,16 @@ while True:
 `sim/09-drv8833-motor.cir` で、前進・スロー減衰 (AIN1 = H、AIN2 = 20 kHz の PWM) を解いた。DRV8833 の MOSFET は 0.18 Ω のスイッチ、
 モータは止めた状態 (逆起電力 0) の巻線を 11.8 Ω + 1 mH (インダクタンスは仮定) で表した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | AOUT1 の平均 (50 %) | 約 2.5 V | 2.48 V | 合う |
 | 停動の電流の平均 (50 %) | 約 92 mA | 92.1 mA | 合う |
 | 同 (80 %) | 4.0 V ÷ 27.2 Ω ≈ 147 mA (算術) | 147 mA | 合う |
 | 電流の揺れ (50 %) | — | 60 mApp | 追記 (1 mH の仮定による。インダクタンスが大きいほど小さい) |
+
+</details>
 
 100 % の停動は 5 V ÷ 27.2 Ω ≈ 0.18 A (算術)。ブレーキの間も電流が流れ続けるので、平均の電流は「平均の電圧 ÷ 抵抗」で決まる。
 PWM の周期は算術で確かめた (150 MHz ÷ (7499 + 1) = 20 kHz、50 % で AIN2 のレベル 3750)。

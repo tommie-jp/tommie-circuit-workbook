@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/11-lc-resonance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列共振 (上) と並列共振 (下)。どちらも L 10 mH・C 10 nF で f0 は 15.9 kHz
@@ -73,7 +77,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/11-lc-resonance.svg)
+</details>
 
 W1 (Analog Discovery 3 (AD3) の Wavegen) から、上の直列と下の並列の両方に同じ正弦波を入れる。CH2 で W1 を、CH1 で M (直列の C1 の電圧) か P (並列の電圧) を見る。
 
@@ -87,6 +91,10 @@ W1 (Analog Discovery 3 (AD3) の Wavegen) から、上の直列と下の並列�
   たまたま直列と同じになるように選んである。帯域 (山の高さの 1/√2 の幅) は f<sub>0</sub> / Q ≈ **1.9 kHz**
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/11-lc-resonance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -118,7 +126,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/11-lc-resonance.svg)
+</details>
 
 - **上のブロック (直列)**: W1 が列 3。`R1` で列 6、`L1` で **列 12 = M**、`C1` で列 15、列 15 を上の − レールへ。CH1 の 1+ は M (a12)
 - **下のブロック (並列)**: 列 3 の W1 を黄の線で下へ渡し、`R2` で **列 9 = P** へ。`L2` は P から列 15 (下の − レールへ)、`C2` は P から下の − レールへ縦に挿す
@@ -144,6 +152,10 @@ W1 から流れる電流は、直列の f<sub>0</sub> で最大 4.2 mA (振幅 0
 f<sub>0</sub> は部品の誤差 (C の ±5 %、L の ±10 %) で 15.9 kHz から数 % ずれる。周波数を少しずつ動かし、直列は CH1 が最大になる所、
 並列は CH1 と CH2 の位相差が 0 になる所を f<sub>0</sub> とする。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/11-lc-resonance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 直列共振の f0 — C1 の電圧 (CH1) は入力 (CH2) の 8.3 倍で 90° 遅れる (同じ 2 V/div)
@@ -154,7 +166,7 @@ ch2: {wave: sine 15.9kHz 1Vpp, range: 2V/div}
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/scope/11-lc-resonance.svg)
+</details>
 
 図3 の CH1 は 8.25 Vpp で、CH2 の 1 Vpp の 8.3 倍。CH2 の山から 1/4 周期遅れて CH1 の山が来る。
 C1 には入力の 8 倍の電圧がかかるので、C1 は耐圧 50 V の品を使う (入力を 3 V<sub>p</sub> にすると 25 V<sub>p</sub> になる)。
@@ -184,6 +196,10 @@ C1 には入力の 8 倍の電圧がかかるので、C1 は耐圧 50 V の品�
 
 測った値を周波数ごとに dB (20 log<sub>10</sub>(CH1 / CH2)) にして並べると図4 になる。直列は f<sub>0</sub> で +18 dB の山、並列は −1.7 dB の山で、
 どちらも同じ幅の山 (Q が同じ) になる。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/graph/11-lc-resonance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -240,7 +256,7 @@ notes:
   - band 15k 16.9k: 並列の帯域
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/graph/11-lc-resonance.svg)
+</details>
 
 図4 の線は図1 の回路 (巻線抵抗 20 Ω、CH1 の入力 1 MΩ を含む) から計算した値で、下の LTspice の値と 3 つの周波数で突き合わせてある。
 
@@ -248,6 +264,8 @@ notes:
 
 `sim/11-lc-resonance.cir` で図1 の 2 つの回路を .ac (2〜100 kHz) で解き、W1 に対する M と P の大きさと位相を読んだ。
 コイルの巻線抵抗 20 Ω は 9-1 の実測に合わせた仮定、CH1 の入力は 1 MΩ。
+
+<details><summary>結果の表</summary>
 
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
@@ -259,6 +277,8 @@ notes:
 | 10 kHz の M・P | 1.64 倍・0.10 倍 | 1.64 倍・0.103 倍 | 合う |
 | 25 kHz の M・P | 0.68 倍・0.11 倍 | 0.676 倍・0.106 倍 | 合う |
 | 並列の帯域の下の端 | 15.0 kHz | 14.94 kHz | 合う |
+
+</details>
 
 ## 出典
 

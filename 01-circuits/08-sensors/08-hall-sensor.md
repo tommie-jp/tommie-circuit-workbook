@@ -18,6 +18,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/08-hall-sensor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 磁石を近づけると LED が点く
@@ -42,7 +46,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/08-hall-sensor.svg)
+</details>
 
 - A3144 の OUT はオープンコレクタで、負論理 (検知したときに L になる) だ。
   オープンコレクタは、出力が中のトランジスタのコレクタそのもので、GND に落とすか、何もつながっていない状態
@@ -56,6 +60,10 @@ style:
   N 極や、面と平行な向きでは反応しない品が多い
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/08-hall-sensor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -78,7 +86,7 @@ wires:
   - +t13 -- a13 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/08-hall-sensor.svg)
+</details>
 
 - 5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ (WaveForms で 5 V にして出力を入れる)。V+ を上の + レール、GND を上の − レールへつなぎ、下のレールは使わない
 - U1 (A3144、UA = TO-92 より小さい 3 ピン) は、型番の印字のある面 (表) を手前にして左から VCC・GND・OUT。8・9・10 列に挿し、VCC (8 列) は赤の線で + レール、GND (9 列) は黒の線で − レールへ短く引く
@@ -116,10 +124,14 @@ OUT の電圧は、テスターの DC 電圧レンジで OUT と GND の間を�
 
 A3144 の内部 (ホール素子とヒステリシス) は SPICE の対象外で、OUT のオープンコレクタを「0.2 V の電圧源 (磁石あり) / 開放 (なし)」に置いて `sim/08-hall-sensor.cir` で LED の側だけ解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | D1 の電流 (ON のとき) | 約 8.5 mA | 8.5 mA | 合う |
 | D1 の電流 (OFF のとき) | 0 (消灯) | 0 | 合う |
+
+</details>
 
 動作点・復帰点 (ガウス) はデータシートの値で、SPICE では確かめられない。
 

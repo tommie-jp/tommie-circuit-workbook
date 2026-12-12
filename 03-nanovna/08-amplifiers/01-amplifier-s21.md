@@ -62,6 +62,10 @@ CH0 の出力がこれより大きいと利得が小さく読めるので、そ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/01-amplifier-s21.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2SC1815 1 段増幅 + 出力アッテネータ
@@ -101,7 +105,7 @@ wires:
   - J2.2 -- 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/01-amplifier-s21.svg)
+</details>
 
 - Q1 のコレクタ抵抗 Rc (270 Ω) と先の 50 Ω が並列で利得を決める。エミッタの Re (200 Ω) は
   Ce (10 µF) でバイパスして交流的には短絡し、直流の動作点だけを安定させる
@@ -109,6 +113,10 @@ wires:
   (100 Ω・68 Ω・100 Ω、8-3 と同じ設計)。ここを通してから CH1 へ
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/01-amplifier-s21.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -164,7 +172,7 @@ wires:
   - h25 -- h23 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/01-amplifier-s21.svg)
+</details>
 
 - Q1 は変換基板に載せた TO-92 (`transistor` は 3 ピン)。ピンの並びは 2SC1815 の
   実物 (1 = E、2 = C、3 = B) に合わせて配線する
@@ -184,6 +192,10 @@ wires:
 
 **アンプを挟む前に、出力アッテネータ単体の S21 を確かめる**画面
 (利得は描けないので、この基準を先に見る)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/01-amplifier-s21.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -205,7 +217,7 @@ notes:
   - text 3M -30dB: 基準 −9.63 dB。アンプを挟むと 1 MHz で +12.3 dB (計算)
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/01-amplifier-s21.svg)
+</details>
 
 - アッテネータだけなら周波数によらず一定 (−9.63 dB、計算値)。**この基準を
   確かめてから**アンプをアッテネータの前に足す
@@ -244,6 +256,8 @@ notes:
 `sim/01-amplifier-s21.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 | −9.63 dB | −9.63 dB | 合う |
@@ -262,6 +276,8 @@ notes:
 | 5 MHz | +19.1 dB | +19.1 dB | +9.4 dB | +9.5 dB | 合う |
 | 10 MHz | +15.1 dB | +15.1 dB | +5.5 dB | +5.5 dB | 合う |
 | 30 MHz | +6.4 dB | +6.5 dB | −3.2 dB | −3.2 dB | 合う |
+
+</details>
 
 低い周波数の目安 +22.4 dB は (R<sub>c</sub> ∥ 50 Ω) / r<sub>e</sub>′ = 42.2 Ω / 6.05 Ω = 6.97 倍 (16.9 dB) に、入力の 50 Ω が r<sub>π</sub> に対して小さいぶんの +5.5 dB を足した算術の値で、LTspice の 1 MHz の +21.8 dB (r<sub>bb′</sub> と C<sub>1</sub> で少し削れる) と 0.6 dB 違う。目安の表の値であって、1 MHz の読み値は +21.8 dB。
 

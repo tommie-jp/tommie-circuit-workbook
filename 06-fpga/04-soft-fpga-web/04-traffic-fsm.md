@@ -30,6 +30,10 @@ soft-fpga の例 `02-traffic-fsm` は、歩行者ボタンの付いた信号機�
 
 ## 状態遷移図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/04-traffic-fsm.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -44,7 +48,7 @@ WALK --> GREEN : timer が 0\n(400 クロック)\nbtn_req を 0 に戻す
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/04-traffic-fsm.svg)
+</details>
 
 - 青 (GREEN) の間にボタンを押すと、`btn_req` が 1 になって残る。黄 (YELLOW) の終わりでそれを見て、赤 (RED) でなく歩行者 (WALK) へ進む
 - WALK では車の信号は赤 (`red` も 1)、歩行者の灯 `walk` が 1。終わると `btn_req` が 0 に戻り、GREEN へ戻る
@@ -167,6 +171,10 @@ Verilator の lint (`-Wall`) は、警告なしで通る (確かめた)。
 クロック 200 回目にボタンを押したとして、2000 クロックぶんを `logic` のフェンスで描く。
 ブラウザの画面には時間の単位が無いので、1 クロックを 1 ms と置いた仮の目盛。`clk` は細かすぎるので描かない。`btn` は 1 クロックだけの合図で、この目盛では見えないので、押した結果の `btn_req` から描く。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/04-traffic-fsm.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 ボタンを押すと YELLOW の次が RED でなく WALK になる
@@ -186,7 +194,7 @@ cursors: [350ms, 800ms]
 trigger: btn_req rising at 199ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/04-traffic-fsm.svg)
+</details>
 
 - `state` の数は、0 = GREEN、1 = YELLOW、2 = RED、3 = WALK
 - X1 (350 ms) は GREEN で `btn_req` が 1、X2 (800 ms) は WALK で `red` と `walk` が 1

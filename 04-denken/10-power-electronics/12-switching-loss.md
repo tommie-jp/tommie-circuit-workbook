@@ -30,6 +30,10 @@ Vd = 5 V、RL = 100 Ω (オーム) なら、オンの電流は約 48 mA。切り
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/12-switching-loss.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2N7000 で 100 Ω を切る。Rg でゲートを遅くする
@@ -56,7 +60,7 @@ notes:
   - text 6.4,4.6 blue: D
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/12-switching-loss.svg)
+</details>
 
 - Q1 (2N7000) が 100 Ω の負荷 RL をローサイドで切る (10-3 と同じ置き方)。Vd は AD の Supplies の V+ (5 V)
 - Rg (100 kΩ) がゲートへの電流を絞る。ゲートの容量 (Ciss 22 pF、Vishay の典型値) を 100 kΩ で充放電するので、
@@ -65,6 +69,10 @@ notes:
   Math の CH1 × (5 − CH1) / 100 で 1 ch だけから出る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/12-switching-loss.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - a15 -- +t15 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/12-switching-loss.svg)
+</details>
 
 - Q1 は平らな面を手前にして左から S・G・D (5・6・7 列)。S は a5 から青レールへ
   ※ **実物で確かめる: onsemi の 2007 年版の図は S G D、2022 年版の表は D G S で食い違う。この教科書の図のピンの名前は 2007 年版 (S G D) に従う。実物はテスタで確かめる**
@@ -112,6 +120,10 @@ wires:
 その間だけ電圧と電流が両方とも残って、損失が山になる。山の高さは V_DS = 2.5 V のときの 2.5 V × 25 mA = 62.5 mW。
 左の平らな所の 8.2 mW (Math) はオンの間の導通損失 (0.17 V × 48 mA)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/12-switching-loss.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 切る瞬間 — V_DS (CH1) が上がる 1.4 µs の間だけ、損失 (Math) が山になる
@@ -124,9 +136,13 @@ cursors: [-700ns, 700ns]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/12-switching-loss.svg)
+</details>
 
 周波数を 1・10・20・50 kHz と変え、Math の Average を読む。切り替えのエネルギーは周波数に依らないので、損失は周波数の 1 次式になる (図4)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/graph/12-switching-loss.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -141,7 +157,7 @@ notes:
   - mark 38
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/graph/12-switching-loss.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -181,6 +197,8 @@ notes:
 一定の容量 (Cgs 20 pF・Cgd 2 pF・Cds 11 pF) を付け (どれも仮定。実物の Crss は V_DS が低いほど大きく、切り替えはもっと遅くなりうる)、
 Rg 100 kΩ・RL 100 Ω・Vd 5 V で、1・10・20・50 kHz を過渡解析し、V_DS × I_D を平均した。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | オンの V_DS | 0.17 V | 0.1715 V | 合う |
@@ -188,6 +206,8 @@ Rg 100 kΩ・RL 100 Ω・Vd 5 V で、1・10・20・50 kHz を過渡解析し、
 | 1 周期の切り替えのエネルギー | 109 nJ | (9.566 − 4.253) mW ÷ 49 kHz = 108.4 nJ | 合う |
 | V_DS の立ち上がり | 1.4 µs ほど | 0.4 V → 5.0 V が約 1.4 µs | 合う |
 | 損失の山 | 62.5 mW | 62.5 mW | 合う |
+
+</details>
 
 温度の上がりは算術 (9.57 mW × 312.5 °C/W = 3.0 °C)。2N7000 の熱は SPICE のモデルに入っていない。
 

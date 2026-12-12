@@ -27,6 +27,10 @@ AD の Math を電力計の代わりにして確かめる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/08-two-wattmeter-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 二電力計法の 1 つ目 (a 線の電流と a-c の線間電圧)
@@ -76,7 +80,11 @@ notes:
   - text 22.3,4: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/08-two-wattmeter-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/08-two-wattmeter-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -113,7 +121,7 @@ notes:
   - text 1,8: c 線
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/08-two-wattmeter-2.svg)
+</details>
 
 - 図1 の左は 4-1 の三相電源。負荷は 4-5 と同じ C (220 nF) + R (1 kΩ (キロオーム)) の Y で、**N はどこにもつながない** (3 線式)
 - CH1 は a 線 (1 相目) と c 線 (3 相目) の間の線間電圧 (差動)。CH2 は Ra の両端 (差動) で、÷ 1 kΩ が a 線の電流。
@@ -122,6 +130,10 @@ notes:
 - 図2 は試験の図の形。電力計は電流コイルを線に直列に、電圧コイル (青の線) を c 線との間に入れる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/08-two-wattmeter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -173,7 +185,7 @@ notes:
   - text small: 35・42・49 列が a・b・c 線。41・48・55 列を束ねた緑の線が N (GND につながない)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/08-two-wattmeter.svg)
+</details>
 
 - 三相電源と C + R は 4-5 と同じ。R の右の端 (41・48・55 列) は a 行と c 行の緑の線で束ねて N にし、GND にはつながない。
 - 1 つ目: 1+ を 35 列 (a 線)、1− を 49 列 (c 線)、2+ を 38 列 (Ca と Ra のつなぎ目)、2− を 55 列 (a55、N)
@@ -190,6 +202,10 @@ notes:
 | Math | M1 = C1 × C2 / 1000 (単位 W、500 µW/div (マイクロワット)) |
 | Measure | CH1・CH2 の Amplitude、CH1 に対する CH2 の Phase、M1 の Average |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/08-two-wattmeter-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 1 つ目 — 電流 (CH2) は線間電圧 (CH1) より 65.9° 進み、P_1 = 0.287 mW
@@ -201,7 +217,11 @@ math: {expr: ch1 * ch2 / 1000, unit: W, range: 500uW/div, position: -1div}
 measure: [vmax, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/08-two-wattmeter-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/08-two-wattmeter-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -214,7 +234,7 @@ math: {expr: ch1 * ch2 / 1000, unit: W, range: 500uW/div, position: -1div}
 measure: [vmax, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/08-two-wattmeter-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -295,6 +315,8 @@ AD-B は測るだけ (Wavegen も Supplies も使わない)。
 
 `sim/08-two-wattmeter-220n.cir` と `sim/08-two-wattmeter-100n.cir` で各相 C + R = 1 kΩ の Y 負荷を走らせ、P_1 = 0.5 Re(V_ac I_a*)、P_2 = 0.5 Re(V_bc I_b*) をフェーザから計算した。電源は 1 相目 0°、2 相目 −120°、反転加算 (R = 10 kΩ) の理想オペアンプで 3 相目 = −(v1 + v2) とした。TL071 の実物のオフセットや帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | C = 220 nF の位相 1 つ目 / 2 つ目 | +65.9° / +5.9° | +65.88° / +5.88° | 合う |
@@ -302,6 +324,8 @@ AD-B は測るだけ (Wavegen も Supplies も使わない)。
 | C = 100 nF の位相 | +87.9° / +27.9° | +87.86° / +27.86° | 合う |
 | P_1 / P_2 / 和 | 0.017 / 0.407 / 0.425 mW | 0.017 / 0.407 / 0.425 mW | 合う |
 | 相電流 (CH2 の振幅) | 0.810 / 0.532 V | 0.810 / 0.532 V | 合う |
+
+</details>
 
 ## 出典
 

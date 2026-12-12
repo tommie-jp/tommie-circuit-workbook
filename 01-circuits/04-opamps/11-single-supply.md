@@ -21,6 +21,10 @@ USB の 5 V や電池 1 本など**単電源**しか無いことが多い。交�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/11-single-supply.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 単電源 + 仮想GND (LM358 の片方を仮想GND、もう片方を増幅に使う)
@@ -59,7 +63,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/11-single-supply.svg)
+</details>
 
 - 図1 の下半分が仮想 GND を作る部分、上半分が増幅する部分。
   **R1・R2 (各 10 kΩ (キロオーム)) が Vcc/2 = 2.5 V を作る分圧、U1 はそれをバッファする
@@ -80,6 +84,10 @@ style:
   替える (今どきの低電圧回路の定番)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/11-single-supply.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -128,7 +136,7 @@ notes:
   - text below: 上下とも 赤レール = +5V、青レール = GND (単電源なので −5V は無い)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/11-single-supply.svg)
+</details>
 
 - 図2 の AD3 は、Supplies の V+ (+5 V) が図1 の V1 (単電源)、W1 が V2 (信号源) に当たる。V− は使わない。
   V+ は上の赤レール、GND は上の青レールへ入れ、下のレールには 1 列の赤い線と 4 列の黒い線で渡す。電流は LED なしで 5 mA 前後、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
@@ -154,6 +162,10 @@ W1 は 1 kHz・振幅 0.3 V の正弦波 (オフセット 0 V。GND 基準)、Sc
 | Time | 200 µs/div (1 kHz が 2 周期) |
 | Trigger | CH2、立ち上がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/11-single-supply.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH1) は 0 V が中心、出力 (CH2) は 2.5 V が中心で ±0.6 V
@@ -165,7 +177,7 @@ cursors: [250us, 750us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/11-single-supply.svg)
+</details>
 
 図3 は CH1 が 100 mV/div で 0.6 Vpp (6 目盛、入力、0 V 中心)、CH2 が 500 mV/div で 1.2 Vpp (約 2.4 目盛、出力、2.5 V 中心)。CH2 は Scope のオフセットを −2.5 V にして、2.5 V の線を画面の中心に置く。
 カーソルを山 (X1、250 µs) と谷 (X2、750 µs) に置くと、CH2 の読みが 3.1 V と 1.9 V (表の「1.9〜3.1 V」) になる。
@@ -208,6 +220,8 @@ W1 (1 kHz・振幅 0.3 V の正弦波) を入れてオシロで見る。オシ�
 `sim/11-single-supply.cir` で図1 を過渡解析で走らせた (5 V 単電源、1 kHz・0.3 V)。オペアンプは 1 極の簡易モデル
 (出力は V+ − 1.5 V と GND + 0.1 V で頭打ち。LM358 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 仮想 GND (U1 の出力) | 2.5 V | 2.500 V | 合う |
@@ -215,6 +229,8 @@ W1 (1 kHz・振幅 0.3 V の正弦波) を入れてオシロで見る。オシ�
 | 出力の直流 (信号 0) | 2.5 V | 2.499 V | 合う |
 | 出力の範囲 (0.3 V × 2) | 1.9〜3.1 V | 1.900〜3.099 V | 合う |
 | 上側の余裕 | 0.4 V | 0.40 V (3.5 V まで) | 合う |
+
+</details>
 
 ## 出典
 

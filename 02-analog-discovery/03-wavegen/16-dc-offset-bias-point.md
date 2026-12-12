@@ -17,6 +17,10 @@ Offset のつまみ 1 つで動作点を動かし、出力の正弦波が上で�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/16-dc-offset-bias-point.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 の Offset がそのままベースのバイアスになる
@@ -40,7 +44,7 @@ wires:
   - 3,6 -- 3,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/16-dc-offset-bias-point.svg)
+</details>
 
 - V1 (W1) は Offset (直流) と Amplitude 0.3 V・1 kHz の正弦の和。RB (1 kΩ (キロオーム)) は W1 から流れ込むベース電流を抑える守りで、電圧はほとんど落ちない
 - RE (1 kΩ) がエミッタの抵抗。コレクタの電流は I<sub>C</sub> ≈ (V<sub>offset</sub> − 0.63 V) / RE で、h<sub>FE</sub> にほとんどよらない
@@ -48,6 +52,10 @@ wires:
 - CH1 は W1、CH2 はコレクタ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/16-dc-offset-bias-point.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -75,7 +83,7 @@ wires:
   - AD.V+ -- +t20 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/16-dc-offset-bias-point.svg)
+</details>
 
 - Q1 (2SC1815) は平らな面を奥 (a 行側) に向けて e 行の 10・11・12 列に挿す。左から B・C・E (手前から見た E・C・B の裏返し)
 - RB は 5 列 (W1) から 10 列 (B) へ。RC は 11 列 (C) から 7 列へ、7 列を + レールへ。RE は 12 列 (E) から 16 列へ、16 列を − レールへ
@@ -105,6 +113,10 @@ Offset が 1.25 V を超えると W1 の出力は ±1.25 V のレンジを外れ
 
 Offset 1.4 V では、CH2 は CH1 と逆向きに 2.1 倍で振れる (図3)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/16-dc-offset-bias-point-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Offset 1.4 V — コレクタ (CH2) は 3.32 V を中心に 1.26 Vpp で逆向きに振れる
@@ -115,9 +127,13 @@ ch2: {wave: = 3.321V - 2.105 * (ch1 - 1.4V), range: 500mV/div, position: -4div}
 measure: [vmax, vmin, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/16-dc-offset-bias-point-1.svg)
+</details>
 
 Offset 2.0 V では、入力の山 (2.3 V) で Q1 が飽和し、CH2 の谷が 1.67 V で平らになる (図4)。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/16-dc-offset-bias-point-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -129,7 +145,7 @@ ch2: {wave: "= max(1.667V, 2.046V - 2.137 * (ch1 - 2V))", range: 500mV/div, posi
 measure: [vmax, vmin, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/16-dc-offset-bias-point-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -143,6 +159,10 @@ LTspice の値 (2SC1815 の近似のモデル。h<sub>FE</sub> 250 と仮定)。
 
 Offset を 0〜3 V と 0.1 V ずつ変え、Amplitude を 0 にして CH2 の Average を読むと、直流の伝達特性が描ける (図5)。
 Wavegen の DC の機能 (3-1) で同じことをしてもよい。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/graph/16-dc-offset-bias-point.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -188,7 +208,7 @@ notes:
   - mark 2.0
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/graph/16-dc-offset-bias-point.svg)
+</details>
 
 分かること:
 
@@ -204,6 +224,8 @@ notes:
 `sim/16-dc-offset-bias-point.cir` (過渡解析、Offset 0.8・1.4・2.0 V と振幅 0・0.3 V) と `sim/16-dc-offset-bias-point-dc.cir` (直流の掃引) で回した。
 2SC1815 は他の題と同じ近似のモデルで、実測ではない。表の数は LTspice の値そのもので、図3・図4 の CH2 はその値に合わせた折れ線の近似。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Offset 1.4 V の動作点・振れ | 3.32 V、1.26 Vpp | 3.321 V、1.257 Vpp | 合う |
@@ -211,6 +233,8 @@ notes:
 | Offset 2.0 V の谷 (飽和) | 1.66 V | 1.664 V | 合う |
 | 飽和の始まり (V<sub>CE</sub> = 0.3 V) | 約 2.1 V | 2.13 V | 合う |
 | V+ の電流の最大 | 1.5 mA | 1.52 mA | 合う (USB 給電の Supplies の目安 200 mA よりずっと小さい) |
+
+</details>
 
 ## 出典
 

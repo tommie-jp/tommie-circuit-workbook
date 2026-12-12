@@ -42,6 +42,10 @@ CPU が外の出来事 (タイマが時間を告げた、ボタンが押され�
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/10-interrupt.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -66,7 +70,7 @@ RETI --> MAIN : 中断した次の命令から
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/10-interrupt.svg)
+</details>
 
 ## Verilog
 
@@ -580,6 +584,10 @@ Verilator と iverilog で同じ出力になった。
 周期 40 で `main.s` を走らせたときの 2 回目の割り込みを描いた。`+vcd` を付けて走らせ、VCD を読んでロジックアナライザの画面と同じ形にした
 (シミュレーションの値)。PC の 7 ビット目と A の 7〜6 ビット目はいつも 0 なので出していない。クロックの 10 µs (マイクロ秒) は試験台で決めた値。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/10-interrupt.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 受け付けから 22 クロックで 0x1A に戻る。A は 0x22 のまま
@@ -612,7 +620,7 @@ buses:
 cursors: [25us, 245us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/10-interrupt.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

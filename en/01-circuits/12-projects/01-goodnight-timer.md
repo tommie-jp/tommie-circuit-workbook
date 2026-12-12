@@ -6,7 +6,7 @@ title: Goodnight Timer — 555 Monostable + MOSFET
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: e8e32c5b8e77c8f4d7b4f293b6f6827e42be307f
+ja: 96da12518403a80f2e6007a4b433898ee0aaec19
 ---
 
 # 12-1 Goodnight Timer — 555 Monostable + MOSFET
@@ -17,6 +17,10 @@ after about 19 minutes: a "goodnight timer". Chapter 12 turns earlier circuits i
 breadboard, then solder them onto a perfboard to keep them.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/circuit/01-goodnight-timer.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -57,7 +61,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/circuit/01-goodnight-timer.svg)
+</details>
 
 - PIN 2 (TRIG) of U1 is normally H through Rtrig (100 kΩ). The moment SWtrig is pressed it goes L
   and the monostable starts
@@ -78,6 +82,10 @@ style:
 - PIN 4 (RESET) is tied directly to PIN 8 (VDD) to disable it
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/breadboard/01-goodnight-timer.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -129,7 +137,7 @@ wires:
   - a28 -- +t28 red
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/breadboard/01-goodnight-timer.svg)
+</details>
 
 - The top and bottom rails are joined at the right end (columns 29 and 30). Connect PIN 8 of U1 (upper side of column 10) and
   PIN 4 (lower side of column 13) to the + rail, and PIN 1 (lower side of column 10) to the − rail
@@ -152,6 +160,10 @@ wires:
   The current, DLED and the TLC555 together, is about 7 mA, which V+ of the AD3 on USB power can deliver (5-4)
 
 ## Building it on a perfboard
+
+![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/perfboard/01-goodnight-timer.svg)
+
+<details><summary>Figure source (perfboard fence)</summary>
 
 ```perfboard
 # Perfboard wiring diagram (tommie-fence perfboard fence)
@@ -214,7 +226,7 @@ wires:
   - m8 -- m5 black
 ```
 
-![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/perfboard/01-goodnight-timer.svg)
+</details>
 
 - Run one rail each for power along row 18 (top, red) and GND along row 5 (bottom, black),
   and connect the supply at a18 and a5 at the left end
@@ -268,6 +280,10 @@ Watch only OUT (PIN 3).
 | Measurements | Maximum |
 | Cursors | When the record is lengthened, place X1 on the rising edge of OUT and X2 on the falling edge. ΔX is T |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/scope/01-goodnight-timer.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 4 First 9 min after the press, OUT stays H
@@ -277,7 +293,7 @@ ch1: {wave: = 5V * step(t), range: 1V/div, position: -3div}
 measure: [vmax]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/12-projects/scope/01-goodnight-timer.svg)
+</details>
 
 - CH1 (OUT) in Fig. 4 rises to about 5 V at the moment of the press (t = 0) and stays H throughout the figure
 - Meanwhile the voltage of Ct rises in a curve from 0 V toward 5 V.
@@ -310,6 +326,8 @@ it is more reliable to count the oscillation of a 555 with a counter such as the
 for C<sub>t</sub> to reach 2/3 V<sub>CC</sub>. The 555 is ideal (no input bias current, being the CMOS version), Q1 uses a substitute model for the 2N7000
 (the same as in 02-transistors/sim, threshold 2.1 V), and the LED uses the same assumed model as in 1-1. These are not measurements.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | T (no leakage) | about 1137 s (about 19 minutes) | 1136 s | Agrees |
@@ -317,6 +335,8 @@ for C<sub>t</sub> to reach 2/3 V<sub>CC</sub>. The 555 is ideal (no input bias c
 | C<sub>t</sub> at 480 s | about 1.86 V | 1.86 V | Agrees |
 | Current in DLED (OUT = 5 V) | about 6.4 mA | 6.37 mA (0.02 V across D-S of Q1) | Agrees |
 | T when the leakage of the electrolytic capacitor is represented by a 20 MΩ parallel resistor (about 0.25 µA at 5 V) | "gets longer" (no number) | 1451 s (about 24 minutes) | Added note (below) |
+
+</details>
 
 Even a leakage of about 0.25 µA lengthens T by about 30 %.
 For R<sub>t</sub> = 2.2 MΩ, T ≈ 532 s (about 9 minutes) and the charging current ≈ 2.3 µA; for C<sub>t</sub> = 100 µF, T ≈ 517 s (about 8.6 minutes). Both agree with the numbers in the text (arithmetic).

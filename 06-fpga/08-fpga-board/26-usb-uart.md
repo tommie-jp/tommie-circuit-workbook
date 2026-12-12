@@ -26,6 +26,10 @@ Tang Nano 9K の USB-C は、書き込みのほかに **USB シリアル**も兼
 
 ## つなぎ方
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/26-usb-uart.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -50,7 +54,7 @@ E --> MON : rxd と txd の写し
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/26-usb-uart.svg)
+</details>
 
 - 17 番・18 番ピンはボードの上で USB シリアルにつながっていて、ヘッダには出ていない。そこで同じ信号の**写し**を IO38・IO37 に出し、AD3 で読む
 - 向きは FPGA から見て書く。`rxd` (18 番) が PC から来る線、`txd` (17 番) が PC へ行く線
@@ -151,6 +155,10 @@ python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 
 接続は 8-3 と同じ。IO38 (`rxd` の写し) を DIO0、IO37 (`txd` の写し) を DIO1 で読む。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/26-usb-uart.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 rxd と txd の写し (IO38・IO37) を AD3 の DIO0・DIO1 で読む
@@ -173,7 +181,7 @@ wires:
   - U1.GND -| 10.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/26-usb-uart.svg)
+</details>
 
 ## 部品
 
@@ -190,6 +198,10 @@ wires:
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/26-usb-uart-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -223,7 +235,7 @@ wires:
   - AD.DIO1 -- j2 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/26-usb-uart-1.svg)
+</details>
 
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
   **この題は USB-C で PC と字をやり取りするので、USB-C のケーブルは外さない。** 電池は、書き込んだエコーを PC から離して置くときだけの物で、そのときは字のやり取りもできない
@@ -231,6 +243,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 20K でも USB-C が USB シリアルを兼ねる。並びは 8-3 の図4 と同じで、写しの 2 本を 1 番・2 番ピン (IO73・IO74) に出す。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/26-usb-uart-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -264,7 +280,7 @@ wires:
   - AD.DIO1 -- i11 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/26-usb-uart-2.svg)
+</details>
 
 | 信号 | 9K | 20K |
 | --- | --- | --- |
@@ -307,6 +323,10 @@ IO_LOC "txd_mon" 74;
 
 シミュレーションの時刻を写した。PC の端末で `A` (0x41) を 1 字打った。DIO0 の立ち下がりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/26-usb-uart.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 "A" (0x41) を打つと、85 µs 後に同じ "A" が返る
@@ -324,7 +344,7 @@ cursors: [0us, 85.03us]
 trigger: RXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/26-usb-uart.svg)
+</details>
 
 - DIO1 (返り) の立ち下がりは 85.03 µs。DIO0 の字のストップビット (78.1〜86.8 µs) の途中で、返りが始まる
 - 受信は −2.34 % 遅い刻みで読むので、ストップビットを読むのは字の頭から 9.5 ビットより後ろになる。返りの頭が 7-7 より後ろ寄りなのはそのため

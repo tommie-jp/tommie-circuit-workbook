@@ -26,6 +26,10 @@ L を測る。2 つの差から M が求まる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/08-series-aiding-opposing.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2 つのコイルを直列に (和動接続)
@@ -49,7 +53,7 @@ notes:
   - text 4.3,4.2 left small: 始め
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/08-series-aiding-opposing.svg)
+</details>
 
 - L1・L2 は 2-7 の 100 回のコイル (95.9 µH (マイクロヘンリー) ずつ)。筒を一直線に並べ、端を突き合わせる (k = 0.125)
 - 図の「始め」は巻線の始め (試験の図では ● で描く)。L1 の終わりを L2 の始めにつなぐと、同じ向きの電流が同じ向きの磁束を作る (和動)。
@@ -66,6 +70,10 @@ notes:
 コイルを巻くとき、始めのリードに印 (テープなど) を付けておく。筒は同じ向き (始めが左) にそろえて並べる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/08-series-aiding-opposing.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -107,7 +115,7 @@ notes:
   - text: "差動接続は L2 の 2 本 (7 列と 12 列) を入れ替える"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/08-series-aiding-opposing.svg)
+</details>
 
 - 3 列が W1 と L1 の始め (溝をまたぐ黄色の線で上下をつなぐ)
 - 7 列 (下) で L1 の終わりと L2 の始めがつながる。12 列が L2 の終わりと R<sub>ref</sub> の上
@@ -124,6 +132,10 @@ notes:
 
 和動接続の画面。差動接続では CH1 が 0.567 V に下がり、CH2 が 0.807 V に上がる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/08-series-aiding-opposing.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 和動接続 — コイルの電圧 0.663 V、電流の分 0.733 V
@@ -134,7 +146,7 @@ ch2: {wave: sine 100kHz 733mV phase -88.7deg, range: 500mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/08-series-aiding-opposing.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -178,12 +190,16 @@ L1 と L2 の直列にしたもので、ブレッドボードは 1− の白い�
 
 `sim/08-series-aiding-opposing.cir` で L1・L2 = 95.9 µH (k = ±0.125、巻線抵抗は各 1.55 Ω と仮定) を直列にして 100 kHz で走らせた。差動は k の符号を逆にした。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH2 (Rref の振幅) 和動 / 差動 | 0.733 V / 0.807 V | 0.734 V / 0.807 V | 合う |
 | CH1 (コイルの振幅) | 0.663 V / 0.567 V | 0.663 V / 0.567 V | 合う |
 | L+ / L− (算術) | 215.8 / 167.8 µH | 191.8 ± 24 µH | 合う |
 | X = ωL (算術) | 135.6 / 105.4 Ω | 135.6 / 105.4 Ω | 合う |
+
+</details>
 
 ## 出典
 

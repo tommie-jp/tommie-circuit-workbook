@@ -16,6 +16,10 @@ Static I/O は、AD3 のデジタル入出力ピン (`DIO0`〜) を
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/04-static-io.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 DIO0 で LED を光らせ、DIO1 でボタンを読む
@@ -41,7 +45,7 @@ wires:
   - AD.GND -| 9,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/04-static-io.svg)
+</details>
 
 - `DIO0` → R1 (470 Ω (オーム)) → LED → GND。Static I/O で `DIO0` を **Output・High**
   にすると LED が点く。**`DIO` の High は Supplies の V+ (5 V) とは別物で、
@@ -53,6 +57,10 @@ wires:
   ピンに 5 V を入れても壊れない。`DIO1` は **Input** にして状態を読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/04-static-io.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - i25 -- -t25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/04-static-io.svg)
+</details>
 
 - SW1 (`@ e20`) は溝をまたぐタクトスイッチ。手前側 (20 列) に V+、
   向こう側 (20 列の下ブロック。R2 の上端 j20 と同じ列) が `DIO1` の節点

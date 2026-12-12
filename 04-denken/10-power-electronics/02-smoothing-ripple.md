@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/02-smoothing-ripple-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 全波整流にコンデンサを足す
@@ -48,12 +52,16 @@ wires:
   - 12,7 -- 14,7 -- 16,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/02-smoothing-ripple-1.svg)
+</details>
 
 - 10-1 の全波整流ブリッジ (D2〜D5) と同じ形。出力に C1 (100 µF (マイクロファラド)) を並列に足す
 - RL (1.5 kΩ (キロオーム)) が負荷。CH1 (M1) は C1・RL の両端を読む
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/02-smoothing-ripple.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -81,7 +89,7 @@ wires:
   - e18 -- f18 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/02-smoothing-ripple.svg)
+</details>
 
 - 10-1 の図3 と同じブリッジ (D2〜D5)。12 列 (+) と 18 列 (−) の間に電解
   コンデンサ C1 を足し、負荷 RL は下のブロックの 12・18 列に挿す
@@ -100,6 +108,10 @@ wires:
 Range を 50 mV/div にする。10 µF では Offset −3 V・500 mV/div (0 V はどちらも画面の外)。コンデンサは
 山の近くで一気に充電され、谷までは τ (タウ) = RL·C (100 µF で 150 ms、10 µF で 15 ms) で放電する。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/02-smoothing-ripple-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 100 µF — 約 3.7 V の上に 0.22 Vpp のリップル (50 mV/div)
@@ -109,7 +121,11 @@ ch1: {wave: = 5V * abs(sin(2 * pi * 50Hz * t)) - 1.2V | clip 0V | peak 150ms, ra
 measure: [vmax, avg, vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/02-smoothing-ripple-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/02-smoothing-ripple-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -120,7 +136,7 @@ ch1: {wave: = 5V * abs(sin(2 * pi * 50Hz * t)) - 1.2V | clip 0V | peak 15ms, ran
 measure: [vmax, avg, vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/02-smoothing-ripple-2.svg)
+</details>
 
 どちらも山 (Vmax) は 3.80 V で同じ。容量を 1/10 にすると谷が深くなり、Vdc (Avg) は 3.69 V から
 3.11 V に下がる。リップルの周波数 (Freq) は電源の 2 倍の 100 Hz。
@@ -134,6 +150,10 @@ W1 は FG の OUT (High-Z、50 Hz、振幅 5 V。Vpp で入れる機種なら 10
 18 列が大地を通って FG の GND (青レール) とつながり、負の半周期に D4 が FG の出力を GND へじかに
 短絡する (10-1 と同じ)。そこで**回路はそのままで、2 本の先端を 12 列と 18 列に当て、CH1 − CH2 で引く**
 (図5)。出力 (約 3.3 V) は各点の振れ (約 4.5 V) の 7 割あり、Vdc は 8 bit でも埋もれない。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/02-smoothing-ripple-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -162,7 +182,7 @@ wires:
   - 11,11 -- 15,11 -- 19,11
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/02-smoothing-ripple-2.svg)
+</details>
 
 - CH1 の先端は 12 列 (+)、CH2 の先端は 18 列 (−)、グランドクリップは 2 本とも青レール。
   ブレッドボードの部品は図2 のまま動かさない
@@ -203,6 +223,8 @@ wires:
 `sim/02-smoothing-ripple.cir` で、全波ブリッジ + C1 + RL = 1.5 kΩ (5 V 振幅、50 Hz、電源は理想の 0 Ω) を、
 定常になった 1.3 s 以降 0.2 s で読んだ。ダイオードは順電圧 0.6 V ほどのモデル (D6) と 1N4148 の一般的な値 (D4148)。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice (D6) | LTspice (D4148) | 判定 |
 | --- | --- | --- | --- | --- |
 | 100 µF の山 | 3.80 V | 3.72 V | 3.61 V | 合う (下の注) |
@@ -210,6 +232,8 @@ wires:
 | 100 µF の Vdc | 3.69 V | 3.63 V | 3.52 V | 合う (下の注) |
 | 10 µF の Vpp | 約 1.46 V | 1.40 V | 1.35 V | 合う |
 | 10 µF の Vdc | 約 3.1 V | 3.12 V | 3.09 V | 合う |
+
+</details>
 
 注: 本文は Vf = 0.6 V 一定で刻んだ計算値。実際のダイオードは充電の電流が大きい山の近くで順電圧が 0.6 V より上がる
 ので、山と Vdc が 0.1 V ほど低く出る。リップルの大きさと 100 Hz の周波数は変わらない。

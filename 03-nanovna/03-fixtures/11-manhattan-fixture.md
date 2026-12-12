@@ -26,6 +26,10 @@ NanoVNA の出力 (0 dBm 以下) だけを通すので、銅張り基板の使�
 Manhattan の治具に 51 Ω を並列に入れたときの等価回路。L1・L2 は SMA の島から真ん中の島へ渡す
 線 (5 mm)、Le は 1608 のチップ抵抗と半田のインダクタンス。値は見積もり (目安)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/11-manhattan-fixture.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Manhattan の並列治具 (等価回路)
@@ -49,7 +53,7 @@ wires:
   - J2.2 -- 11,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/11-manhattan-fixture.svg)
+</details>
 
 - R1 が測る部品 (DUT)。GND への道は Le の 1 nH だけで、ほかの線を通らない
 - 3-2 の perfboard の治具に同じ 51 Ω (リード品) を入れると、L1・L2 は 26 nH ずつ
@@ -68,6 +72,10 @@ wires:
 ## 銅張り基板の寸法図
 
 表が GND の面 (`ground: front`)。島のまわりの溝は 0.5 mm。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/copper/11-manhattan-fixture.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -92,7 +100,7 @@ notes:
   - text 14,21: R1 は P1 から GND の面へ
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/copper/11-manhattan-fixture.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -119,6 +127,10 @@ notes:
 
 **Manhattan の治具に 51 Ω** の見えるはずの画面 (図1 の等価回路)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/11-manhattan-fixture-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -137,9 +149,13 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/11-manhattan-fixture-1.svg)
+</details>
 
 **3-2 の形の perfboard の治具に 51 Ω** の見えるはずの画面 (同じ設定)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/11-manhattan-fixture-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -159,7 +175,7 @@ markers:
   - 300M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/11-manhattan-fixture-2.svg)
+</details>
 
 - 51 Ω を並列に入れた理想は S21 −3.47 dB・S11 −9.66 dB で平ら (CH0 から見て 51 Ω ∥ 50 Ω = 25.2 Ω)
 - 図3 は 300 MHz でも S21 が理想から 0.1 dB も離れず、S11 も 0.3 dB しか動かない。図4 は 100 MHz で離れ始め、300 MHz で S21 が
@@ -186,6 +202,8 @@ markers:
 
 `sim/11-manhattan-fixture.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (Manhattan) | 30 MHz | S21 / S11 | −3.47 dB / −9.65 dB | −3.47 dB / −9.65 dB | 合う |
@@ -193,6 +211,8 @@ markers:
 | 図4 (perfboard) | 100 MHz | S21 / S11 | −3.99 dB / −7.41 dB | −3.99 dB / −7.41 dB | 合う |
 | 図4 | 300 MHz | S21 / S11 | −6.93 dB / −3.01 dB | −6.93 dB / −3.01 dB | 合う |
 | 図3 / 図4 | 300 MHz | R + jX | 25.3 Ω + j7.6 Ω / 26.0 Ω + j67.9 Ω | 25.28 Ω + j7.56 Ω / 25.97 Ω + j67.88 Ω | 合う |
+
+</details>
 
 ジャンパの見積もりは算術で確かめた。直線の導線の経験式 L (nH) ≈ 0.2 l {ln(2l/d) − 0.75} に
 l = 5 mm・d = 0.5 mm を入れると 2.9 nH、l = 10 mm で 6.9 nH。perfboard の戻り道 23 mm・d = 0.64 mm は 16.1 nH。

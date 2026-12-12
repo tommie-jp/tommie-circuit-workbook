@@ -68,6 +68,10 @@ board: PF
 VNA の 50 Ω をフィルタの 200 Ω に合わせるため、両端に**直列の 150 Ω** を入れる (50 Ω + 150 Ω = 200 Ω)。
 R1・R2 は測るための部品で、6-10 の受信機には入れない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/09-crystal-ladder-filter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 水晶 4 個のラダーフィルタと、50 Ω 系で測るための直列抵抗
@@ -101,7 +105,7 @@ notes:
   - text 10,1.2 center: フィルタ本体 (C1 から C5 まで)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/09-crystal-ladder-filter.svg)
+</details>
 
 - 信号は左の CH0 (VNA の出力) から右の CH1 (VNA の入力) へ流れる
 - X1〜X4 が直列、C2・C3・C4 が GND への並列、C1・C5 が両端の直列。コンデンサは 5 個とも 220 pF
@@ -111,6 +115,10 @@ notes:
 ## 実体配線図
 
 部品面から見た図。5×7 cm のユニバーサル基板を横に使い、左の端面 SMA から右の端面 SMA へ 1 列に並べる。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/09-crystal-ladder-filter.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -157,7 +165,7 @@ wires:
   - p9 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/09-crystal-ladder-filter.svg)
+</details>
 
 - 信号の列は 13 行、GND の筋は 9 行。GND は左右の SMA の外皮 (縁のパッド) を 1 本でつなぎ、C2・C3・C4 をそこへ落とす
 - R1・R2 は SMA のすぐ脇に縦に置く。入口 (左) と出口 (右) を基板の両端に離すのは、信号が水晶を飛び越えて漏れるのを防ぐため。
@@ -212,6 +220,10 @@ LiteVNA64 の CH0 を J1、CH1 を J2 に SMA ケーブルでつなぐ。
 
 見えるはずの画面 (図1 の回路を、見積りの水晶で計算した理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/vna/09-crystal-ladder-filter.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 title: 図3 水晶 4 個のラダー — 幅 461 Hz、山 −16.0 dB
@@ -240,7 +252,7 @@ notes:
   - band 4.915283M 4.915744M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/vna/09-crystal-ladder-filter.svg)
+</details>
 
 ## 見るべき値
 
@@ -308,6 +320,8 @@ notes:
 同じ回路を LTspice の AC 解析にかけて突き合わせた (`sim/09-ladder-200ohm.cir` は 200 Ω の終端、`sim/09-ladder-jig50.cir` は図3 と同じ 50 Ω 系の治具)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 山の損失 (200 Ω の終端、4.915514 MHz) | 4.0 dB | 3.98 dB | 合う |
@@ -317,6 +331,8 @@ notes:
 | 通過帯域の波 | なし | 0 dB | 合う |
 | 中心の 700 Hz 下 / 上 (200 Ω) | −41.0 / −45.7 dB | −40.99 / −45.68 dB | 合う |
 | 中心の 1.4 kHz 下 / 上 (山から) | −58.6 / −69.2 dB | −58.6 / −69.2 dB | 合う |
+
+</details>
 
 LTspice で確かめていない物: C を替えた表・水晶のばらつきの表・L 型の整合の数 (算術だけ)。
 水晶の定数そのもの (C<sub>m</sub>・R<sub>s</sub>・C<sub>0</sub>) は見積りで、実物を測るまで決まらない。

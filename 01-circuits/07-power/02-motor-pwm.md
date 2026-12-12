@@ -19,6 +19,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/02-motor-pwm.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 モータを MOSFET で PWM 駆動する (CH2 は Q1 のドレインの電圧)
@@ -48,7 +52,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/02-motor-pwm.svg)
+</details>
 
 - PWM (AD の W1 が出す信号。CH1 で見る) は方形波の電源 (0〜5 V、デューティ比を変えられる) を表す。実際はファンクションジェネレータ
   (0-6 参照) か、マイコン (Pico 2 など。11-4 で扱う) の PWM 出力を使う
@@ -75,6 +79,10 @@ style:
   もっと大きいモータは、ブレッドボードの外で、IRLZ44N のようなロジックレベルのパワー MOSFET と太い線で回す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/02-motor-pwm.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -122,7 +130,7 @@ notes:
   - text: R1 の右端 (14 列) が PWM 信号の入り口。AD の W1 かマイコンをつなぐ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/02-motor-pwm.svg)
+</details>
 
 - モータはブレッドボードに挿さず、線でつなぐ。+5 V は 2 列から R3 (2→5 列) を通ってモータの + 側 (5 列、茶の線) へ行く。
   D1 のカソード (5 列) がモータの + 側、アノード (8 列) がモータの − 側で、D1 はモータに並列に入る。
@@ -160,6 +168,10 @@ notes:
 W1 は Simple の Square、Frequency 1 kHz、Amplitude 2.5 V、Offset 2.5 V、Symmetry (デューティ比) 50 %。
 CH1 (PWM) と CH2 (Q1 のドレイン) を同じ 1 V/div で重ねる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/02-motor-pwm.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 PWM (CH1) とドレイン (CH2) — デューティ比 50 %
@@ -170,7 +182,7 @@ ch2: {wave: "ch1 | invert | offset 5V | gain 0.96 | offset 200mV", range: 1V/div
 measure: [vmax, vmin, freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/02-motor-pwm.svg)
+</details>
 
 図3 は理想の形。CH2 は PWM と逆向きに動く。Q1 が ON の間はドレインが 0 V 近くに落ち、OFF の間は 5 V に戻る。
 ON の間の値 0.2 V は、回っているときのモータの電流を数十 mA (目安) として、2N7000 の ON 抵抗 4.5 Ω との積から見積もった値で、実測ではない

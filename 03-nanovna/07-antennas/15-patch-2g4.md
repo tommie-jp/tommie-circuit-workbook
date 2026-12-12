@@ -43,6 +43,10 @@ c は光の速さ (3.00 × 10<sup>8</sup> m/s)、h は基板の厚さ (1.6 mm)�
 給電点から見たパッチの**等価回路** (共振の近くだけ)。パッチは両端が開いた半波長の共振器で、
 給電点では並列共振 (L ∥ R ∥ C) に見える (7-14 の逆 F と同じ形)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/15-patch-2g4.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 パッチアンテナの給電点 (並列 RLC の等価回路)
@@ -63,7 +67,7 @@ wires:
   - 6,4 -- 8,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/15-patch-2g4.svg)
+</details>
 
 | 基板 | C1 | 共振 f<sub>0</sub> | Q |
 | --- | --- | --- | --- |
@@ -78,6 +82,10 @@ R1 = 50 Ω はインセットで合わせた後の値。Q = 28 は次の見積�
 
 7×10 cm の両面の FR4 (厚さ 1.6 mm、εr 4.4 の目安) から 70 mm × 70 mm を切り出し、表を剥がしてパッチと給電の線を残す。
 裏は全面の銅 (GND) のまま。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/copper/15-patch-2g4.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -101,7 +109,7 @@ notes:
   - arrow 42,44 37.1,39
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/copper/15-patch-2g4.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -134,6 +142,10 @@ NanoVNA-H4 は 1.5 GHz までなので測れない。
 
 設計どおり (εr = 4.4) の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/15-patch-2g4-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -154,9 +166,13 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/15-patch-2g4-1.svg)
+</details>
 
 εr が 4.6 の基板で作った場合の**見えるはずの画面** (設定は図3 と同じ)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/15-patch-2g4-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -178,7 +194,7 @@ notes:
   - band 2400M 2483.5M: 2.4 GHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/15-patch-2g4-2.svg)
+</details>
 
 - 図3 は谷が帯域の真ん中にあるが、谷の幅 (SWR 2 以下で 61 MHz) は帯域 (83.5 MHz) より狭い。
   Smith チャートの線は中心を通る円で、帯域の両端 (マーカー 2・4) では中心から上下へ大きく離れる
@@ -210,6 +226,8 @@ notes:
 理想のモデルどうしの比べで、実測ではない。パッチの寸法・縁の抵抗・インセットの深さ・εr による共振のずれは
 LTspice では計算できない (電磁界の計算が要る) ので、上の式を Python で算術した (G1・G12 は数値積分)。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 2402 MHz | SWR | 2.32 | 2.318 | 合う |
@@ -219,6 +237,8 @@ LTspice では計算できない (電磁界の計算が要る) ので、上の�
 | 図4 | 2402 MHz | SWR | 1.40 | 1.405 | 合う |
 | 図4 | 2440 MHz | SWR | 3.24 | 3.237 | 合う |
 | 図4 | 2480 MHz | SWR | 6.59 | 6.593 | 合う |
+
+</details>
 
 ## 出典
 

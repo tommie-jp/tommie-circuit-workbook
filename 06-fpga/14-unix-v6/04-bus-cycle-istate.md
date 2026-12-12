@@ -46,6 +46,10 @@ ring (4-8) の 5 語めの下位 5 ビットが istate、その上の 16 ビッ�
 
 名前は RTL の定数の名前である。命令の種類と相手の書き方で、通る状態が決まる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/04-bus-cycle-istate.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -83,7 +87,7 @@ E -right-> W
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/plantuml/04-bus-cycle-istate.svg)
+</details>
 
 ## 手順
 
@@ -142,6 +146,10 @@ UNIX の中では、どの命令で止まるかは選べない。選ぶ方法は
 
 `MOV 2(R1),R2` は「R1 + 2 の番地の語を R2 へ入れる」命令で、2 語ある。1 語めが命令 (016102)、2 語めが足す数 (2) である。上の 14 行を図にする。図は 1 クロックを 1 µs (マイクロ秒) と置いた仮の目盛で、状態の行は istate がその値である間だけ 1 になる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/04-bus-cycle-istate-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 MOV 2(R1),R2 は 14 クロック — 読みが 3 回 (命令・足す数・相手の値)
@@ -163,7 +171,7 @@ cursors: [0us, 14us]
 trigger: f1 rising at 0us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/04-bus-cycle-istate-1.svg)
+</details>
 
 | T [クロック] | istate | 起きること |
 | --- | --- | --- |
@@ -187,6 +195,10 @@ trigger: f1 rising at 0us
 
 `INC (R1)` は「R1 の指す番地の語に 1 を足す」命令で、相手は 1 つしか無い。s の状態を通らず、d の状態で値を読み、w1 で書き戻す。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/04-bus-cycle-istate-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 INC (R1) は 12 クロック — 同じ番地を読んで (d4)、書く (w1)
@@ -207,7 +219,7 @@ cursors: [0us, 12us]
 trigger: f1 rising at 0us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/14-unix-v6/logic/04-bus-cycle-istate-2.svg)
+</details>
 
 - d4 で番地 2000 から 000266 を読み、e1 で 1 を足し、w1 で同じ番地へ 000267 を書く
 - w1 が 3 クロックになる。`WR` が 1 なのは後ろの 2 クロックである

@@ -18,6 +18,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/06-integrator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 積分器
@@ -49,7 +53,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/06-integrator.svg)
+</details>
 
 - 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - V1 は 1 kHz **方形波**、振幅 ±1 V。**Cf (帰還のコンデンサ) が Rin と組んで
@@ -66,6 +70,10 @@ style:
   作り、オフセット誤差が打ち消し合う
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/06-integrator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -105,7 +113,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/06-integrator.svg)
+</details>
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 (方形波) に当たる。電源のレールの分け方は 4-2 と同じ
   (下の青レールは −5 V で、GND ではない)。OP アンプ 1 個と抵抗の電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
@@ -130,6 +138,10 @@ W1 は 1 kHz・振幅 1 V の方形波 (オフセット 0 V)、Scope は CH1 を
 | Time | 200 µs/div (マイクロ秒、1 kHz が 2 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/06-integrator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力の方形波 (CH1) と出力の三角波 (CH2)
@@ -141,7 +153,7 @@ cursors: [50us, 450us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/06-integrator.svg)
+</details>
 
 図3 は CH1 が 500 mV/div、CH2 が 200 mV/div。CH1 は 2 Vpp (4 目盛) の方形波、CH2 は 0.5 Vpp (2.5 目盛) の三角波。
 方形波が High の半周期 (0〜500 µs) の間、出力は直線で下がり、Low の間は上がる。カーソルを 50 µs と 450 µs に置くと、CH1 は 1 V のまま、CH2 は +0.2 V から −0.2 V へ変わる。ΔV (Δ はデルタ) = −0.4 V を 400 µs で割ると傾き −1 V/ms で、下の表の値と合う。
@@ -182,11 +194,15 @@ Rbleed を小さくして低域の利得を抑えるほど、この下限が上�
 `sim/06-integrator.cir` で図1 を過渡解析で走らせた (1 kHz の ±1 V 方形波、20〜30 ms を読む)。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz、SR 0.3 V/µs。LM358 相当の**仮定**。入力バイアス電流・オフセットは入れていない。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の傾き (V<sub>in</sub> = +1 V の半周期) | 約 −1 V/ms | −0.999 V/ms | 合う |
 | 出力の振幅 | 約 0.5 Vpp | 0.503 Vpp | 合う |
 | 出力の中心 | 0 V のまわり | 20 ms 以降 −0.24 V から 0 へ戻る途中 (時定数 R<sub>bleed</sub>C<sub>f</sub> = 0.1 秒) | 起動直後の直流のずれ。Rbleed のおかげで 0.1 秒の時定数で消える |
+
+</details>
 
 ## 出典
 

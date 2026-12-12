@@ -50,6 +50,10 @@ board: BB
 
 2 枚とも同じ配線で、違うのは GP15 の先 (ボタンか LED) だけ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/17-nrf24-pico-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 送る側 (ボタンの状態を送る)
@@ -87,7 +91,11 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/17-nrf24-pico-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/17-nrf24-pico-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -127,7 +135,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/17-nrf24-pico-2.svg)
+</details>
 
 - **SPI0 を使う** (SPI は 9-16 で見た、クロックに合わせて 1 ビットずつ送る通信。MOSI はマイコン → モジュール、MISO はモジュール → マイコンの向き):
   Pico 2 の **GP2 = SCK (PIN 4)**、**GP3 = MOSI (SPI0 TX、PIN 5)**、
@@ -147,6 +155,10 @@ style:
 
 nRF24L01+ の 2×4 のピンヘッダはブレッドボードに挿せない (2 列が 2.54mm で並び、溝をまたげない) ので、
 モジュールはブレッドボードの外に置き、メスのジャンパ線でブレッドボードへつなぐ。2 枚とも同じ並びで、違うのは GP15 の先だけ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/17-nrf24-pico-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -184,7 +196,11 @@ wires:
   - -t28 -- a28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/17-nrf24-pico-1.svg)
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/17-nrf24-pico-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -222,7 +238,7 @@ wires:
   - -b31 -- j31 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/17-nrf24-pico-2.svg)
+</details>
 
 - Pico 2 は溝をまたいで 5〜24 列に挿す (USB を左)。**3V3 (PIN 36、9 列)** から赤で上の + レールへ、
   **GND38 (7 列)** から黒で上の − レールへ。60・62 列で上下のレールを渡す (赤は + だけ、黒は GND だけ)
@@ -627,6 +643,10 @@ while time.ticks_diff(time.ticks_ms(), t0) < 5000:   # 5 秒で止める
 | 表示 | MAX HOLD (5 秒送る間に山を積み上げる) |
 | マーカー | peak |
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/17-nrf24-pico.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図5 RF_CH 76 のパケットを MAX HOLD で重ねる (30cm 先)
@@ -641,7 +661,7 @@ signal: sine 2476MHz -48dBm
 markers: [peak]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/spectrum/17-nrf24-pico.svg)
+</details>
 
 - 山の位置は **2400 + 76 = 2476 MHz**。RF_CH を 1 変えると 1 MHz 動く
 - 高さの目安は、出力 −18 dBm から 30cm の自由空間の損失を引いたもの。波長は
@@ -683,11 +703,15 @@ markers: [peak]
 この題は **SPICE の対象外**: 2.4 GHz の部分は nRF24L01+ モジュールの中だけにあり、ブレッドボードの回路は SPI・電源・LED・ボタンの直流とデジタルで、動きは SPI のプログラムと電波の実測に依る。
 回路で決まる数字だけを算術で確かめた。デッキは無い。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | 算術の値 | 判定 |
 | --- | --- | --- | --- |
 | D1 の電流 | 約 3.9 mA ((3.3 V − 2.0 V) ÷ 330 Ω) | 3.94 mA | 合う |
 | 出力 −18 dBm | 約 16 µW | 15.8 µW | 合う |
 | 30 cm の自由空間の損失 (2476 MHz) | 29.9 dB、山の高さ 約 −48 dBm | 29.86 dB、−47.9 dBm | 合う |
+
+</details>
 
 パスコンの効き (10 µF + 0.1 µF)、送信時の電流の跳ね、通信の成否、tinySA の山の形は、実物に依る値で、回路の計算では確かめられない。
 

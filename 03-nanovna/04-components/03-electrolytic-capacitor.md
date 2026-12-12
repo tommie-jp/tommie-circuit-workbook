@@ -17,6 +17,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/03-electrolytic-capacitor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具に電解コンデンサを挿す
@@ -33,11 +37,15 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/03-electrolytic-capacitor.svg)
+</details>
 
 C1 は極性がある。先に書いたピン (J1 側) が +。
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/03-electrolytic-capacitor.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -58,7 +66,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/03-electrolytic-capacitor.svg)
+</details>
 
 リード品の電解コンデンサは積層セラミックより ESL が大きい。ここでは
 ESR ≈ 0.8 Ω (オーム、汎用品の代表値)、ESL ≈ 8 nH と見積もる。
@@ -75,6 +83,10 @@ ESR ≈ 0.8 Ω (オーム、汎用品の代表値)、ESL ≈ 8 nH と見積も�
 | 表示 | S11 の \|Z\| (対数)。最後を短絡にして 1 端子の Z 測定にする |
 
 見えるはずの画面 (理想のモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/03-electrolytic-capacitor.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -94,7 +106,7 @@ notes:
   - text 1M 0.4Ω: 178 kHz (SRF)〜1 MHz は ESR の 0.8 Ω で平ら
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/03-electrolytic-capacitor.svg)
+</details>
 
 ## 見るべき値
 
@@ -126,11 +138,15 @@ ESR の組み合わせでは、H4 で掃引できる範囲はほぼ最初から 
 `sim/03-electrolytic-capacitor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | \|Z\| | 0.8 Ω | 0.801 Ω | 合う |
 | 図3 | 15.9 MHz | \|Z\| | 1.1 Ω | 1.13 Ω | 合う |
 | 図3 | 50 MHz | \|Z\| | 2.6 Ω | 2.64 Ω | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

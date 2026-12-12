@@ -17,6 +17,10 @@ Wavegen の W1 を PWM (パルス幅変調) の信号源にして、MOSFET (2N70
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/11-pwm-mosfet-motor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 の PWM で MOSFET を開閉する (CH2 は Q1 のドレイン)
@@ -45,7 +49,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/11-pwm-mosfet-motor.svg)
+</details>
 
 - W1 が 0 V / 5 V の方形波を出し、R1 (100 Ω (オーム)) を通して Q1 のゲートを開閉する。R2 (10 kΩ) はゲートを GND へ引くプルダウン
 - B1 は外の 5 V の電源 (AC アダプタか電源装置)。モータの電流は停動 (軸を止めた状態) で約 0.16 A (0.8 W) になる。
@@ -54,6 +58,10 @@ style:
   値の決め方は回路の教科書の 7-2
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/11-pwm-mosfet-motor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - AD.GND -- -b21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/11-pwm-mosfet-motor.svg)
+</details>
 
 - 並びは回路の教科書の 7-2 の図2 と同じ。W1 (黄) と 1+ (青) は R1 の右端の 14 列、2+ (緑) は Q1 のドレインの 8 列
 - Q1 (2N7000) は平らな面を奥 (a 行側) に向けて挿し、h 行の 8・9・10 列が D・G・S。
@@ -130,6 +138,10 @@ Amplitude は Offset から上下に振る幅 (3-1) なので、2.5 V ± 2.5 V �
 5 V は Wavegen の出力の範囲 ±5 V の内側。振幅が ±1.25 V を超えるので、W1 は 10 Vpp のレンジ (分解能 665 µV) で出す (仕様)。
 ゲートに流れる電流は R2 の 5 V ÷ 10 kΩ = 0.5 mA と、ゲートの容量の充放電だけで、W1 の上限 30 mA (3-5) よりずっと小さい。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/11-pwm-mosfet-motor.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 デューティ比 25 % — CH1 が 5 V の間だけ CH2 (ドレイン) が 0.2 V に落ちる
@@ -140,7 +152,7 @@ ch2: {wave: "ch1 | invert | offset 5V | gain 0.96 | offset 200mV", range: 1V/div
 measure: [duty, freq, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/11-pwm-mosfet-motor.svg)
+</details>
 
 CH2 の ON の間の 0.2 V は、回っているときの電流を数十 mA (目安) として 2N7000 の ON 抵抗 4.5 Ω から見積もった値で、実測ではない。
 OFF になる瞬間は D1 が逆起電力を逃がすので、ドレインは一瞬だけ 5 V より約 0.8 V 高くなる (図3 には描いていない)。
@@ -171,6 +183,8 @@ W1 が 2.5 V を出し続けるときは役に立たない (W1 の出力イン�
 `sim/11-pwm-mosfet-motor.cir` と `sim/11-pwm-mosfet-motor-idle.cir` は回路の教科書の 7-2 のデッキと同じモデル (停動 = 逆起電力 0、巻線 11.8 Ω・1 mH は仮定、
 2N7000 は V<sub>GS</sub> = 4.5 V で 4.5 Ω になる近似) に、ゲートを 2.5 V の直流にした場合を足した。D1 は図1 のとおりモータだけに並列に置いた。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 停動の電流の最大 (100 %) | 約 0.16 A | 0.161 A | 合う |
@@ -178,6 +192,8 @@ W1 が 2.5 V を出し続けるときは役に立たない (W1 の出力イン�
 | 停動のモータの平均電流 (1 kHz、25 / 50 / 75 %) | 0.25・0.5・0.75 × 0.16 A = 40・80・120 mA | 42・82・122 mA | 合う (デューティ比に比例。OFF の初めに D1 を回るぶん少し多い) |
 | 20 kHz のモータの平均電流 (25 / 50 / 75 %) | ほぼ同じ | 38・91・128 mA | 合う (1 kHz との差は 1 割以内)。電源の平均電流は 12・53・106 mA に減る (1 kHz は 35・75・116 mA)。軸を止めたモデルでの値で、回っているときは**未確認** |
 | ゲート 2.5 V の Q1 (V<sub>GS(th)</sub> = 2.1 / 1.2 / 0.8 V) | 最大で約 0.23 W | 6.8 mA・0.03 W / 77 mA・0.23 W / 130 mA・0.20 W | 合う。2N7000 の許容損失 0.4 W の内側だが、温まり続ける |
+
+</details>
 
 ## 出典
 

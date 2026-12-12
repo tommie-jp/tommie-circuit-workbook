@@ -27,6 +27,10 @@ A-D 変換器は、連続した電圧を飛び飛びの整数 (コード) に置
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/14-adc-quantization.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Wavegen の三角波を Pico 2 の ADC0 (GP26) で読む
@@ -62,7 +66,7 @@ wires:
   - 9.5,8 -- 10,8 -- 10.5,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/14-adc-quantization.svg)
+</details>
 
 - W1 (AD3 の Wavegen) の三角波を R1 (1 kΩ (キロオーム)) を通して GP26 (ADC0) に入れる。R1 は W1 を誤って 5 V にしたときに、ADC の入力を守る抵抗
 - C1 (100 nF) は、ADC が標本を取る瞬間の電流を受けるコンデンサ。R1・C1 の時定数は 0.1 ms で、1 Hz の三角波にはほとんど遅れを足さない
@@ -71,6 +75,10 @@ wires:
 - 回路は Analog Discovery の教科書の 7-21 と同じ。あちらは 12 ビットのコードの雑音と非直線性を見る題、こちらはビット数と量子化誤差を見る題
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/14-adc-quantization.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - AD.2- -- -t36 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/14-adc-quantization.svg)
+</details>
 
 - Pico 2 は h5 に置き、ピン 21〜40 の列を上のブロック (a〜e 行) に出す。GP26 (ピン 31) は 14 列、ADC_VREF (ピン 35) は 10 列、AGND (ピン 33) は 12 列、GND (ピン 38) は 7 列
 - 14 列 (GP26) から黄色の線で 27 列へ。27 列に R1 と C1 の片方、R1 のもう片方 (31 列) に W1、C1 のもう片方 (29 列) を GND のレールへ
@@ -124,6 +132,10 @@ wires:
 | Scope | CH1 (GP26)・CH2 (ADC_VREF) とも 500 mV/div、Offset −4 div。Time base 100 ms/div。Trigger は CH1 の立ち上がり 1.65 V、Position を左端へ |
 | カーソル | X1 = 0、X2 = 250 ms (三角波の山) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/14-adc-quantization.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ADC0 に入れる三角波 (1 Hz、0.15〜3.15 V) と ADC_VREF
@@ -135,7 +147,7 @@ cursors: [0, 250ms]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/14-adc-quantization.svg)
+</details>
 
 ## Pico 2 のプログラム
 
@@ -230,6 +242,10 @@ for bits in (4, 6, 8):
 
 計算値。V_ref = 3.3 V、誤差は 12 ビットの読みを基準にした値 (1 LSB / √12 に、12 ビットの段の幅の分がわずかに乗る)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/graph/14-adc-quantization.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 4 ビットに落としたときの読みと量子化誤差 (段の幅 1 LSB = 206 mV)
@@ -247,7 +263,7 @@ notes:
   - level -103.1mV
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/graph/14-adc-quantization.svg)
+</details>
 
 | ビット数 n | 段の数 2ⁿ | 1 LSB | 誤差の幅 (±½ LSB) | 誤差の実効値 1 LSB / √12 | プログラムの出力 (rms) | 理想の S/N |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -272,12 +288,16 @@ notes:
 プログラムの出力の列は下の「プログラムでの確かめ」の値。
 `sim/14-adc-quantization.cir` では、R1・C1 と ADC の入力 (100 kΩ とした) が三角波に足す差を過渡解析した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice / 算術 | 判定 |
 | --- | --- | --- | --- |
 | 1 LSB (4・8・12 ビット) | 206.25 mV・12.89 mV・0.806 mV | 3.3 / 16・3.3 / 256・3.3 / 4096 = 206.25・12.891・0.8057 mV (算術) | 合う |
 | 誤差の実効値 (4 ビット) | 59.5 mV | 206.25 / √12 = 59.54 mV (算術) | 合う |
 | S/N (12 ビット) | 74.0 dB | 6.02 × 12 + 1.76 = 74.00 dB (算術) | 合う |
 | 1.65 V を上る所での W1 と ADC の入力の差 | 16.9 mV (分圧 16.3 mV + 遅れ 0.6 mV) | 16.92 mV | 合う |
+
+</details>
 
 ## プログラムでの確かめ
 

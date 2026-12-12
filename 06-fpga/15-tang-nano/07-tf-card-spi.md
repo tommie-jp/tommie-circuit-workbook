@@ -100,6 +100,10 @@ def crc7(data):                     # data は頭の 5 バイト
 
 ## つなぎ方
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/07-tf-card-spi.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -128,7 +132,7 @@ C --> LED
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/07-tf-card-spi.svg)
+</details>
 
 PC へ送るのは **32 バイト**。15-6 と同じく、UART が空くまで次の SCK を出さずに待つ。
 
@@ -250,6 +254,10 @@ if len(data) == 32:
 
 シミュレーションの変わり目の時刻を写した。最初の命令 (CMD0) の CS の立ち下がりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/07-tf-card-spi.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 CMD0 の 6 バイトを送り、0xFF を 1 バイトおいて R1 = 0x01 が返る
@@ -264,7 +272,7 @@ signals:
 cursors: [0us, 142us, 162.37us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/07-tf-card-spi.svg)
+</details>
 
 - 0 s より左は、CS = 1 のまま送る 80 個のクロックの最後の 8 個。MOSI は 1 のまま
 - MOSI は 0x40 (0100 0000) の 1 が 2.59 µs (マイクロ秒) から 1 ビットぶん、そのあと引数の 0 が続き、101.56 µs から CRC の 0x95 (1001 0101)。そのあとは 0xFF
@@ -275,6 +283,10 @@ cursors: [0us, 142us, 162.37us]
 ## 電池で動かす
 
 図3 は、書き込んだあとの Tang Nano 9K を単 3 電池 3 本 (4.5 V) で動かす配線。読んだ値は USB シリアルで PC へ送るので、PC で読むあいだは USB をつないだままにする (D<sub>1</sub> があるので電池をつないだままでもよい)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/07-tf-card-spi.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -299,7 +311,7 @@ wires:
   - -t32 -- a32 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/07-tf-card-spi.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` (31 番ピン、27 列) へ赤の線を下ろす。

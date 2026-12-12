@@ -15,6 +15,10 @@ board: [BB, PF]
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/02-radio.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 top to bottom direction
@@ -37,9 +41,13 @@ DET --> OUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/02-radio.svg)
+</details>
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/02-radio.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -127,12 +135,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/02-radio.svg)
+</details>
 
 左から、同調回路、高周波増幅 1 段目 (Q1)、2 段目 (Q2)、AM 検波 (D1) の順に並べた。
 電源は 5 V の単電源で、電源の記号は 4 か所に分けて置いた。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/02-radio.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -215,7 +227,11 @@ notes:
   - text tiny blue: "青い数字は計算値 (hFE 200、無信号のとき)。電圧は GND から"
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/02-radio.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/02-radio.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -312,7 +328,7 @@ notes:
   - mark k2 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/02-radio.svg)
+</details>
 
 図2 はブレッドボード、図2b は同じ回路をユニバーサル基板に組む図。次の説明は図2 のもので、図2b は「ユニバーサル基板に組むとき」に書く。
 
@@ -392,6 +408,10 @@ Analog Discovery 3 のオシロスコープを、BNC アダプタを付けて使
 
 見えるはずの画面 (推測) を、scope フェンスで描いた。**波の大きさは仮の値で、実測ではない**。波を見やすくするため、BNC アダプタのジャンパで CH1・CH2 を AC 結合にする (約 1.6 Hz より低い成分を切る)。図もその画面で、直流分は除いてある。AD3 本体のピンの入力は DC 結合だけで、直流を打ち消す Offset も 0.5 V/div 以下の細かい目盛では ±2.5 V までしか動かせないので、約 3 V の直流は打ち消せない。直流分 (CH1 は約 3 V、CH2 は約 3.4 V) は、テスターか、ジャンパを DC に戻して Avg で読む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/02-radio-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CH1 検波出力 (AC 結合。時報の 440 Hz が出ているとき、推測)
@@ -401,10 +421,14 @@ ch1: sine 440Hz 50mV
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/02-radio-1.svg)
+</details>
 
 - 時報の 440 Hz が出ているあいだ、検波出力に 440 Hz の正弦波 (周期 約 2.3 ms) が乗る。振幅は仮に 50 mV (100 mVpp)
 - 放送の音声は一定の高さではないので、普段の番組では、この形にはならない
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/02-radio-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -415,7 +439,7 @@ ch2: sine 594kHz 100mV
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/02-radio-2.svg)
+</details>
 
 - 搬送波の周期は 約 1.68 µs なので、画面 (20 µs) に約 12 周期が入る。振幅は仮に 100 mV (200 mVpp)
 - 振幅は、音声の強さに合わせて、ゆっくり (数 ms の周期で) 大きくなったり小さくなったりする (AM 変調)。2 µs/div の画面では、この変化は見えない。時間軸を 1 ms/div にすると、搬送波が密に並んだ帯になり、帯の太さが音声に合わせて変わる
@@ -423,6 +447,10 @@ measure: [vpp, freq]
 ### Analog Discovery 3 の FFT (スペクトル) で見る
 
 同じ 2 つの場所を、WaveForms の Spectrum (FFT) でも見られる。波形では見えない**搬送波と側波の高さ**が分かる。見えるはずの画面 (推測) を、spectrum フェンスで描いた。**振幅は仮の値 (CH1 は 50 mV、CH2 は 100 mV、変調度は 0.3) で、実測ではない。** 実測したら WaveForms の CSV を題のファイルの隣に置き、`data:` で重ねる。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/spectrum/02-radio-1.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -437,10 +465,14 @@ signal: sine 440Hz 50mV
 markers: [440Hz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/spectrum/02-radio-1.svg)
+</details>
 
 - 440 Hz に山が 1 本立つ。50 mV<sub>p</sub> の正弦波は −16.02 dBm (読み値)。1 V<sub>p</sub> の正弦波が 10.00 dBm にあたる
 - 検波出力の直流分 (約 3 V) は 0 Hz に大きな線として出る。見やすくするため、CH1 を AC 結合 (BNC アダプタのジャンパ) にして測る
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/spectrum/02-radio-2.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -459,7 +491,7 @@ signal:
 markers: [594kHz, 593.56kHz, 594.44kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/spectrum/02-radio-2.svg)
+</details>
 
 | マーカー | 周波数 | レベル (読み値) | 意味 |
 | --- | --- | --- | --- |
@@ -545,6 +577,8 @@ hFE を 200、ベースとエミッタの間を 0.65 V と仮定した計算値�
 
 `sim/02-radio.cir` で、図1 の 2 段の直流の動作点を解いた (2SC1815 の代用モデル、hFE 200。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (hFE 200・V<sub>BE</sub> 0.65 V の計算) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ベース (負荷あり) | 約 1.06 V (無負荷) | 0.99 V | 合う (無負荷の値。ベース電流で 6 % 下がる) |
@@ -556,6 +590,8 @@ hFE を 200、ベースとエミッタの間を 0.65 V と仮定した計算値�
 | 594 kHz の周期・440 Hz の周期 | 約 1.68 µs・約 2.3 ms | 1.68 µs・2.27 ms | 合う |
 | 50 mV<sub>p</sub> の正弦波 (50 Ω) | −16.02 dBm | −16.02 dBm | 合う |
 | 搬送波 100 mV<sub>p</sub>・側波 (m = 0.3) | −10 dBm・搬送波より約 16.5 dB 低い | −10.00 dBm・−16.5 dB | 合う |
+
+</details>
 
 ## 出典
 

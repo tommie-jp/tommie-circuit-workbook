@@ -19,6 +19,10 @@ Pico 2 は 10 kS/s で 60 s 読み、コードごとの度数 (ヒストグラ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/21-pico-adc-linearity.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Wavegen の電圧を Pico 2 の ADC0 (GP26) と Scope で同時に読む
@@ -54,7 +58,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/21-pico-adc-linearity.svg)
+</details>
 
 - R1 (1 kΩ (キロオーム)) は保護。W1 は ±5 V まで出せるので、設定を誤って 3.3 V を超えても GP26 に流れ込む電流を (5 − 3.3) / 1 kΩ = 1.7 mA に抑える
 - C1 (100 nF) は ADC が標本を取る瞬間の電流を受け持つ。R1・C1 の時定数は 0.1 ms で、3.3 Hz の三角波には遅れ 0.1 ms しか生まない
@@ -64,6 +68,10 @@ style:
   (Pico 2 のデータシート)。2+ で ADC_VREF を読み、コードを電圧に直すときに使う
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/21-pico-adc-linearity.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -94,7 +102,7 @@ wires:
   - AD.2- -- -t36 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/21-pico-adc-linearity.svg)
+</details>
 
 Pico 2 は h5 (USB が左)。上の列の 14 列が GP26 (31 番)、10 列が ADC_VREF (35 番)、12 列が AGND (33 番)、7 列が GND (38 番)。
 GP26 は b14〜b27 (黄) で右へ出し、27 列に R1 (d27〜d31) と C1 (c27〜c29) を置く。C1 の他端は a29 から −t へ。
@@ -110,6 +118,10 @@ AGND と GND は −t でまとめ、AD3 の GND・1−・2− も −t へ。W1
 
 3.3 Hz は 10 kS/s と割り切れない (1 周期 3030.3 標本) ので、周期ごとに標本の当たる電圧がずれ、60 s でどのコードにも満遍なく当たる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/21-pico-adc-linearity.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 GP26 の三角波 (CH1、0.1〜3.2 V・3.3 Hz) と ADC_VREF (CH2)
@@ -121,7 +133,7 @@ cursors: [-75.76ms, 75.76ms]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/21-pico-adc-linearity.svg)
+</details>
 
 CH2 の 3.27 V は目安 (3.3 V から 30 mV 下がった値)。実物の値を読んで、下の式の 3.27 V を置き換える。
 
@@ -233,6 +245,10 @@ MicroPython は 1 回の処理が 100 µs に収まらないと間隔が延び�
 | DC 1.65 V の平均 | 2048 (3.3 V)・2067 (3.27 V) | 図4 の傾きのずれ (18.8 LSB) |
 | DC 1.65 V の標準偏差 | 1〜2 LSB rms (目安) | 雑音。ENOB 9〜9.5 ビット (データシート) を雑音と歪みに直すと 2.3〜1.6 LSB rms |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/graph/21-pico-adc-linearity.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 コードの誤差 (読み − 4096 × V / 3.3) — ADC_VREF が 3.27 V なら傾きがずれる
@@ -247,7 +263,7 @@ notes:
   - mark 3.2
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/graph/21-pico-adc-linearity.svg)
+</details>
 
 **直線性の読み方**: W1 を DC にして 0.1 V から 3.2 V まで 0.1 V ずつ変え、各点の平均コードを CH1 の電圧に対して並べると、
 直線からのずれが INL (積分非直線性)。ADC_VREF の違いは傾き (利得の誤差) として出るので、先に直線を当てはめてから残りを見る。
@@ -258,11 +274,15 @@ RP2350 のデータシートは INL と DNL の値をまだ載せていない (�
 
 `02-analog-discovery/07-logic/sim/21-pico-adc-input.cir`。W1 の三角波 (3.3 Hz、0.1〜3.2 V) → R1 → GP26 と C1、ADC の入力を抵抗 R<sub>in</sub> と置いた (仮定)。
 
+<details><summary>結果の表</summary>
+
 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- |
 | 遅れ 0.1 ms (R1・C1 の時定数) | 0.101 ms (R<sub>in</sub> 100 MΩ) | 合う |
 | GP26 の振れ 0.1〜3.2 V | 0.101〜3.199 V (R<sub>in</sub> 100 MΩ) | 合う |
 | 最悪の入力インピーダンス 100 kΩ で約 1 % 下がる | 上端 3.167 V (−1.0 %)、遅れ 0.91 ms | 合う (1+ も同じ点を読むので比べる相手は同じ) |
+
+</details>
 
 1 コードの度数 156・誤差 18.8 LSB・36.4 LSB は算術 (600,000 / (3972 − 124)、4096 × V × (1/3.27 − 1/3.3))。
 

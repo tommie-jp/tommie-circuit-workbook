@@ -17,6 +17,10 @@ GBW (利得帯域幅積) を確かめる。続けて **Wavegen で方形波**を
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/02-opamp-gbw-slew-rate.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 LM358 非反転増幅 (単電源、利得 11 倍)
@@ -57,7 +61,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/02-opamp-gbw-slew-rate.svg)
+</details>
 
 - R1・R2 (100 kΩ (キロオーム)) が **Vcc/2 のバイアス**、Cin (1 µF (マイクロファラド)) が W1 を交流だけ重ねる
   結合コンデンサ
@@ -67,6 +71,10 @@ style:
   (交流成分だけを見る)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/02-opamp-gbw-slew-rate.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +116,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/02-opamp-gbw-slew-rate.svg)
+</details>
 
 - LM358 (`U1`) は `r180` で置き、使う 1〜4 番を上ブロックに揃える:
   4=GND (e12)・3=IN1+ (e13)・2=IN1− (e14)・1=OUT1 (e15)。8=VCC (f15) は +b へ
@@ -136,6 +144,10 @@ wires:
 τ (タウ) = 1/(2π (π はパイ) × 90.9 kHz) = 1.75 µs)。CH2 と CH3 は同じ 500 mV/div、入力 CH1 は
 振幅が 1/11 なので 50 mV/div にしてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/02-opamp-gbw-slew-rate.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力は 1.8 V を 6 µs かけて直線で上る (CH2)。帯域だけなら 3.85 µs (CH3)
@@ -148,7 +160,7 @@ cursors: [0, 6us]
 measure: [vpp, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/02-opamp-gbw-slew-rate.svg)
+</details>
 
 CH2 の Rise (10〜90 %) は 4.8 µs と出る。1.8 V 全部を振り切る時間 (カーソルの 0〜6 µs) は
 6 µs で、見るべき値の表の「実際の立ち上がり時間」はこちらを指す。CH3 の Rise は
@@ -173,6 +185,10 @@ GBW から予想した帯域と実際の立ち上がりが合わないときは�
 
 Network で見える利得を計算で描く (GBW 1 MHz の 1 次の極、Cg と Rg の低域も入れた)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/02-opamp-gbw-slew-rate.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 利得 20.8 dB、−3 dB は 90.9 kHz (計算)
@@ -186,7 +202,7 @@ notes:
   - mark 90.9k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/02-opamp-gbw-slew-rate.svg)
+</details>
 
 分かること:
 
@@ -200,6 +216,8 @@ notes:
 オペアンプは 1 極の簡易モデル (GBW 1 MHz、SR 0.3 V/µs、出力は V+ − 1.5 V と V− + 0.1 V で頭打ち。LM358 の代表値を置いた**仮定**で、実測ではない)。
 入力は ±82 mV の方形波 (出力 ±0.9 V、バイアス 2.5 V)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 交流利得 | 11 倍 (20.8 dB) | 20.8 dB (1 kHz 以上で平ら) | 合う |
@@ -207,6 +225,8 @@ notes:
 | 帯域だけの立ち上がり (10〜90 %) | 3.85 µs | 3.72 µs (SR を 10 V/µs にしたとき) | 合う |
 | 立ち上がり (SR 0.3 V/µs) | 4.8 µs (10〜90 %、直線)・6 µs (全振幅) | 5.4 µs (10〜90 %)・7.8 µs (1.65〜3.35 V) | スルーレート律速は確認。直線の 4.8 µs に帯域の丸みが足されて 1 割ほど長い |
 | 出力の振れ | ±0.9 V | 1.57〜3.42 V (±0.92 V) | 合う |
+
+</details>
 
 ## 出典
 

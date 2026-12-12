@@ -59,6 +59,10 @@ ring (4-8) は、1 クロックに 1 サンプル、直近の決まった数だ�
 書き戻しの記録だけでは足りない。ring に残っている間に 1 度も書かれなかったレジスタの値は、記録のどこにも無い。
 それを補うのが**写し**で、ring が止まった直後に 1 度だけ、32 本を全部読んで取っておく。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/11-register-panel.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -87,7 +91,7 @@ R3 --> PANEL
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/11-register-panel.svg)
+</details>
 
 決まりは 3 つで、レジスタ 1 本ずつに当てる (`web/regs-panel.js` の `_xAt`)。
 

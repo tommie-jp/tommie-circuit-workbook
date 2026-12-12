@@ -48,6 +48,10 @@ Q<sub>e</sub> = 12.6 なら **θ = 20.6°**、長さにして中央から 3.8 mm
 ヘアピンの線路は SPICE や回路図の記号で描けないので、**同じ帯域と損失の LC の等価回路** (6-12 と同じ作り方。
 形の目安) を描く。損失は FR4 の上の線路の共振器の Q を 70 と見積もって入れた (目安)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/15-hairpin-bpf.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ヘアピン 3 段の等価回路 (共振器 3 つを結合)
@@ -73,7 +77,7 @@ wires:
   - J2.2 -- 16,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/15-hairpin-bpf.svg)
+</details>
 
 - 3 つの共振 (L1 と C1、L2 と C2、L3 と C3) が、図2 の R1・R2・R3 に当たる。どれも 2.45 GHz で共振する
 - 実物にこの L と C の部品は無い。銅の線路の長さと隙間がこの働きをする
@@ -83,6 +87,10 @@ wires:
 2.4 GHz は perfboard の目安 (300 MHz) をはるかに超え、Z0 の決まった線路そのものが部品になるので、銅張り基板に彫る。
 FR4 は 1 GHz を超えると損失とばらつきが増える。それでも安く手に入るので FR4 で作り、損失 (Q 70、目安) を図に織り込んだ。
 両面の FR4 (1.6 mm、比誘電率 4.4) で、裏は全面の銅 (GND)。5×7 cm から 58 mm × 30 mm を切り出す。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/15-hairpin-bpf.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -104,7 +112,7 @@ notes:
   - dim 14.94,4 20.94,4
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/15-hairpin-bpf.svg)
+</details>
 
 | 何 | 寸法・置き方 (線の中心で測る) |
 | --- | --- |
@@ -134,6 +142,10 @@ notes:
 
 等価回路 (図1) の**見えるはずの画面**。塗った帯は 2.4〜2.4835 GHz (2.4 GHz 帯)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/15-hairpin-bpf.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -158,7 +170,7 @@ notes:
   - band 2.4G 2.4835G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/15-hairpin-bpf.svg)
+</details>
 
 ## 見るべき値
 
@@ -188,12 +200,16 @@ notes:
 `sim/15-hairpin-bpf.cir` で、図の `dut:` の等価回路を LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。結合線路そのもの (隙間とタップ) は SPICE で扱えないので、上の式の算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 2.35 GHz | S21 / S11 | −3.60 dB / −14.68 dB | −3.60 dB / −14.68 dB | 合う |
 | 2.45 GHz | 同 | −2.41 dB / −23.95 dB | −2.41 dB / −23.95 dB | 合う |
 | 2.55 GHz | 同 | −3.19 dB / −15.75 dB | −3.19 dB / −15.75 dB | 合う |
 | 2.70 GHz | 同 | −17.90 dB / −0.69 dB | −17.90 dB / −0.69 dB | 合う |
+
+</details>
 
 算術: k = 0.082 / √(1.032 × 1.147) = 0.0750、Q<sub>e</sub> = 1.032 / 0.082 = 12.6、sin²θ = π / (2 × 12.6) → θ = 20.6°。
 R1〜R3 の中心線の長さ 6 + 13.14 × 2 = 32.3 mm は図2 の電気長 173° (copper フェンスの計算) と合う。

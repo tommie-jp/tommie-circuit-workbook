@@ -45,6 +45,10 @@ device: SIM
 `pipe_full` は、段を何十段もつなぐと、一番後ろの `ready` が全部の段を組み合わせ回路で抜けて一番前まで届く。1 クロックの中で通る道が長くなり、クロックを上げられない (9-3・9-10)。
 `pipe_skid` (スキッドバッファ) は、`in_ready` をレジスタの出力だけで作るので、この道が段ごとに切れる。代わりに、先が止まったことを知るのが 1 クロック遅れ、その 1 クロックに来た語を予備のレジスタに逃がす。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/10-valid-ready.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -66,7 +70,7 @@ title 図1 pipe_skid の 3 つの状態。予備が埋まっている間だけ i
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/10-valid-ready.svg)
+</details>
 
 状態のレジスタは「本が埋まっている」`mv` と「予備が埋まっている」`sv` の 2 ビットで、`mv` = 0 かつ `sv` = 1 は来ない。何も起きないクロックの、自分へ戻る矢印は省いた。
 
@@ -142,6 +146,10 @@ PASS
 
 送り手はいつも `valid` = 1、受け手は 5〜6 クロック目と 11 クロック目に `ready` を下げる。`pipe_skid` の両側を `sim/10-valid-ready-wave-tb.v` で書き出した。1 クロックを 1 ms と置いた仮の目盛。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/10-valid-ready.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 先が止まると、来た 1 語を予備に逃がし、1 クロック遅れて in_ready を下げる
@@ -163,7 +171,7 @@ cursors: [5.5ms, 6.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/10-valid-ready.svg)
+</details>
 
 - X1 (5.5 ms) は受け手が止まった最初のクロック。`OUT_DATA` の 4 は渡らないが、`IN_READY` はまだ 1 で、入口の 5 を受けて予備に入れる (`SKID` が 1 になるのは次のクロック)
 - X2 (6.5 ms) で `IN_READY` が 0 になる。送り手は 6 を載せたまま、8 ms に受け取られるまで待つ (約束 1)。ΔX = 1 ms が、先が止まったことを入口が知るまでの遅れ

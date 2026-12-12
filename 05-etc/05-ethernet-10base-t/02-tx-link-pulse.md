@@ -30,6 +30,10 @@ GPIO 2 本を抵抗 2 本で RJ45 につなぐだけで、10BASE-T の**リン�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/circuit/02-tx-link-pulse.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 の PIO と抵抗 2 本で 10BASE-T を送る
@@ -69,7 +73,7 @@ notes:
   - text 4,11.25 small left: 差動の振幅は 3.3 V の 100 / 194 で 1.70 V (計算)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/circuit/02-tx-link-pulse.svg)
+</details>
 
 | 部品 | 値 | 備考 |
 | --- | --- | --- |
@@ -89,6 +93,10 @@ notes:
 - **PoE (電源を重畳するスイッチ) にはつながない。** トランスが無いので、48 V が GPIO に入る (出典の注意)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/perfboard/02-tx-link-pulse.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -120,7 +128,7 @@ notes:
 unused: [J1.P3, J1.P4, J1.P5, J1.P6, J1.P7, J1.P8]
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/perfboard/02-tx-link-pulse.svg)
+</details>
 
 - 基板は **7×9 cm を横に置いた 9×7 cm** (31 列 × 26 行、英字が列・数字は下から)。この章の 5-6 までを 1 枚の基板に組むので、
   5-3 の受信回路が入る大きさにした (5×7 cm では受信回路と 74HC14 の配線が収まらない)。Pico 2 は C〜V 列の 2〜9 行に載り、
@@ -154,6 +162,10 @@ GPIO の H/L は Logic (3.3 V LVCMOS、125 MS/s)。10 MHz までなので両方�
 
 ### ロジアナで見る GPIO の H/L
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/02-tx-link-pulse-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 リンクパルス — GP17 (TX+) だけが 100 ns H
@@ -167,10 +179,14 @@ cursors: [350ns, 450ns]
 trigger: TXP rising at 300ns
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/02-tx-link-pulse-1.svg)
+</details>
 
 図3 の X1 (350 ns) はパルスの中、X2 (450 ns) はパルスが終わった後で、ΔX (Δ はデルタ) = 100 ns がパルスの幅と同じ。
 125 MS/s なら 100 ns は 12 標本で、幅は 8 ns 刻みで読める。
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/02-tx-link-pulse-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -185,13 +201,17 @@ cursors: [125ns, 225ns]
 trigger: TXP rising at 50ns
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/02-tx-link-pulse-2.svg)
+</details>
 
 図4 はプリアンブル (`0x55` = LSB から 1,0,1,0,…) の先頭。ビット 1 は LOW→HIGH (TXM が H → TXP が H)、
 ビット 0 は HIGH→LOW。TXP と TXM は常に反対で、両方 L なのはアイドルのときだけ。
 X1・X2 は 100 ns 離した 2 点で、1 ビットの長さ。
 
 ### オシロで見る線路の差動波形
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/02-tx-link-pulse-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -203,7 +223,11 @@ cursors: [0, 100ns]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/02-tx-link-pulse-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/02-tx-link-pulse-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -215,7 +239,7 @@ cursors: [0, 200ns]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/02-tx-link-pulse-2.svg)
+</details>
 
 実物は角が丸く、立ち上がりに GPIO と線の容量によるなまりが出る。相手のトランスを通ったあとの
 波形 (5-1 の図4 のような、負に振れてから戻る形) はルータ側でしか見えない。
@@ -510,11 +534,15 @@ MicroPython は 1 語ずつ `put` するので、72 語を積む間に FIFO (8 �
 `sim/02-tx-link-pulse.cir` で、GP17 = 3.3 V・GP16 = 0 V (HIGH のシンボル) のときの線路の差動電圧を解いた。
 GPIO は理想の電圧源 (内部抵抗 0)、相手は 100 Ω の終端 (トランスは理想)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 線路の差動電圧 | 1.70 V | 1.701 V | 合う |
 | GPIO 1 本の電流 | 17 mA | 17.0 mA | 合う (12 mA 設定の上限を超えるので、実物は下がる) |
 | R1・R2 を 100 Ω にしたとき | 1.10 V・11 mA | 1.100 V・11.0 mA | 合う |
+
+</details>
 
 リンクパルスの幅・間隔・フレームの長さはプログラムが決める数で、SPICE の対象外。
 

@@ -20,6 +20,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/09-water-level-electrodes.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電極間の抵抗が下がるとトランジスタが ON になる
@@ -42,7 +46,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/09-water-level-electrodes.svg)
+</details>
 
 - RS は 2 本の電極間 (水や土) の抵抗で、図1 では値の変わる抵抗の記号で表した。R1 (固定 10 kΩ (キロオーム)) との分圧の中点が、
   Q1 のベースにつながる。電極間の抵抗が下がる (水分が増える) ほど、中点の電圧は
@@ -58,6 +62,10 @@ style:
   R1 の値は実測して電極に合わせて選び直すとよい
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/09-water-level-electrodes.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - j12 -- +b12 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/09-water-level-electrodes.svg)
+</details>
 
 - 5 V の電源は Analog Discovery 3 (AD3) の Supplies の V+ (WaveForms で 5 V にして出力を入れる)。V+ を上の + レール、GND を上の − レールへつなぎ、右端の 2 本で下のレールへ渡す
 - 電極はブレッドボードに挿さず、片方 (E2、赤の線) を + レールへ、もう片方 (E1、黄の線) を 6 列へつなぐ。6 列が RS と R1 の分圧の中点で、R1 (6→10 列) の右端 (10 列) は黒の線で − レールへ落とす。緑の線で 6 列を下のブロックの Q1 のベース (6 列) へ渡す
@@ -136,12 +144,16 @@ wires:
 
 `sim/09-water-level-electrodes.cir` で、電極間の抵抗 R<sub>S</sub> を 300 Ω / 2 kΩ / 50 kΩ / 1 MΩ に振って図1 を直流で解いた。Q1 は 2SC1815 の代用モデル、LED は 1-1 と同じ仮定のモデル (実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | R<sub>S</sub> | 本文の中点 (Q1 を付けない値) | LTspice の中点 (Q1 あり) | LED の電流 (LTspice) | 判定 |
 | --- | --- | --- | --- | --- |
 | 1 MΩ (乾いている) | 約 0.05 V | 0.05 V | 0 | 合う (OFF) |
 | 50 kΩ (湿った土) | 約 0.8 V | 0.68 V | 4.5 mA | 合う (切り替わる付近) |
 | 2 kΩ (水道水) | 約 4.2 V | 0.78 V | 8.8 mA | 合う (ON。Q1 が 0.7 V 台に押さえる) |
 | 300 Ω (塩水) | 約 4.9 V | 1.14 V | 8.8 mA | 合う (ON。ベースに 14 mA 流れ、r<sub>bb′</sub> で V<sub>BE</sub> が 1.1 V まで上がる) |
+
+</details>
 
 「Q1 を付けない値」は 5 V × 10 kΩ / (R<sub>S</sub> + 10 kΩ) の算術。300 Ω のようにベース電流が大きい場合は、実際には R<sub>S</sub> に直列に抵抗を入れて電流を制限する。
 

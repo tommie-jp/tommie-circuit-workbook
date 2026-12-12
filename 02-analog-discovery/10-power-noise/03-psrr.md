@@ -20,6 +20,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/03-psrr.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 7805 の入力に W1 のリップルを足し、出力との比を測る
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/circuit/03-psrr.svg)
+</details>
 
 - V<sub>P</sub>・V<sub>M</sub> は AD3 の Supplies の V+ (+5 V) と V− (−5 V)。5-3 と同じく **7805 の GND を V− につなぎ**、
   入力を V+ − V− = 10 V にする。7805 は入力と出力の差が 2 V ほど要るので、AD3 の 5 V だけでは動かない
@@ -63,6 +67,10 @@ style:
 - CH1 は 7805 の入力、CH2 は出力。どちらも 1− と 2− を V− に当てて差動で読む (AD3 の Scope は差動入力)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/03-psrr.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -95,7 +103,7 @@ wires:
   - j21 -- -b21 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/breadboard/03-psrr.svg)
+</details>
 
 - 7805 (TO-220) は印字面を手前にして左から IN・GND・OUT。ピンを下のブロックの f15〜f17 に挿す (胴は溝の上に出る)
 - V+ (赤) は下の赤レール、V− (黒) は下の青レール。下の青レールが 7805 の GND (V−) で、1−・2− もここへ
@@ -114,6 +122,10 @@ wires:
 
 まず Scope で直流の電圧を確かめる。CH1 が 9 V 前後、CH2 が 5 V 前後なら 7805 が働いている。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/03-psrr.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 kHz を足したときの Scope の画面 — CH1 は揺れ、CH2 は平らに見える
@@ -124,13 +136,17 @@ ch2: {wave: dc 5V, range: 2V/div, position: -3div}
 measure: [vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/scope/03-psrr.svg)
+</details>
 
 図3 は 2 V/div の同じ尺度で入力と出力を並べた画面 (計算)。CH1 は 9 V の上で 0.8 Vpp 揺れ、CH2 は平らな 5 V に見える。
 出力に漏れるリップルは 40 µV ほどで、Scope の 1 目盛の 1 万分の 1 にも満たない。**時間波形では見えない大きさを、
 Network は掃引の周波数だけを取り出して (同じ周波数の成分だけを足し合わせて) 読む。** だから PSRR は Scope でなく Network で測る。
 
 Network の画面は、利得 (CH2 / CH1) を dB で描く。見えるはずの線は図4。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/graph/03-psrr.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -159,7 +175,7 @@ notes:
   - mark 100k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/10-power-noise/graph/03-psrr.svg)
+</details>
 
 ## 部品
 
@@ -203,6 +219,8 @@ notes:
 入力のリップルを 81 dB 下げて出し、2 kHz から上で 20 dB/dec で漏れを増やす。出力インピーダンスは 8 mΩ と 0.32 µH (1.2 Ω と並列)、消費電流は 5 mA。
 LTspice で確かめたのは、注入の回路 (R1・R3・C1・C3) が入力にどれだけ乗せるかと、モデルが図に合っているかで、7805 そのものの値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 入力の直流 | 9.0 V (10 mA) | 9.00 V (10.0 mA) | 合う |
@@ -212,6 +230,8 @@ LTspice で確かめたのは、注入の回路 (R1・R3・C1・C3) が入力に
 | 利得 10 kHz | −67 dB | −66.9 dB | モデル (データシート 約 −67 dB) |
 | 利得 100 kHz | −47 dB | −46.9 dB | モデル (データシート 約 −49 dB。2 dB 浅い) |
 | 出力のリップル 120 Hz・100 kHz | 36 µV・145 µV | 35.6 µV・145 µV | 合う |
+
+</details>
 
 ## 出典
 

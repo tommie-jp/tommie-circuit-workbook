@@ -18,6 +18,10 @@ Network の **Source** 設定には、いつも使ってきた「Wavegen C1」�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/12-external-oscillator-mode.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 スルー (基準) の結線
@@ -31,13 +35,17 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/12-external-oscillator-mode.svg)
+</details>
 
 5-5・5-8 と同じスルー (W1 を CH1・CH2 の両方に直結)。ここでは
 W1 を**「外部の信号源」に見立て**、Network からは操作しない (周波数を Network
 の掃引ではなく Wavegen 側で直接決める)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/12-external-oscillator-mode.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -58,7 +66,7 @@ wires:
   - AD.2- -- -t10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/12-external-oscillator-mode.svg)
+</details>
 
 W1・1+・2+ を同じ 5 列に挿し、GND・1−・2− は上の − レールにまとめる。部品は無く、電源も使わない。
 Source: External のときも、W1 は Network ではなく Wavegen の画面で 2.5 kHz に決める。
@@ -73,6 +81,10 @@ Source: External のときも、W1 は Network ではなく Wavegen の画面で
 スルーなので、Network が見つける 2.5 kHz の成分は CH1 と CH2 で同じ波形になる (図3)。
 周期は 1 / 2.5 kHz = 400 µs (マイクロ秒)、Vpp は両方 2.00 V で、位相差は 0° になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/12-external-oscillator-mode.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 2.5 kHz のスルー — CH1 と CH2 は同じ波形 (利得 0 dB・位相 0°)
@@ -84,7 +96,7 @@ cursors: [0, 400us]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/12-external-oscillator-mode.svg)
+</details>
 
 ## 見るべき値
 

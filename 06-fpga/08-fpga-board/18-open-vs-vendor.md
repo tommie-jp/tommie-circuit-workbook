@@ -26,6 +26,10 @@ Analog Discovery 3 の設定と `logic` の図は入れない (道具の出力�
 
 ## 2 つの道筋
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/18-open-vs-vendor.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -56,7 +60,7 @@ FS2 --> L
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/18-open-vs-vendor.svg)
+</details>
 
 | 段 | 開いた道具 (この本) | メーカーの道具 |
 | --- | --- | --- |
@@ -133,6 +137,10 @@ Gowin EDA は手元に無いので、次の手順で数を取り、上の表の�
 
 ### 2 つの `.fs` を測るときの配線
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/18-open-vs-vendor.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図2 配線は 8-13 のまま。j1〜j3 を DIO0〜DIO2 へ
@@ -166,7 +174,7 @@ wires:
   - AD.DIO2 -- j3 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/18-open-vs-vendor.svg)
+</details>
 
 - 8-13 の図3 と同じ配線に、8-3 と同じ電池の配線を足した (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)
 - どちらの `.fs` も同じ配線で測る。書き込むたびに USB-C のケーブルが要る

@@ -70,6 +70,10 @@ T37-2 の A<sub>L</sub> は 4.0 nH/回² (メーカーの表の値。使える�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/03-input-tuning.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 入力の同調回路をVNAの治具に組む (T37-2 に2次32回・リンク4回)
@@ -102,7 +106,7 @@ notes:
   - text 9,2.6 small blue: 熱い側
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/circuit/03-input-tuning.svg)
+</details>
 
 - **J1 (CH0)** がアンテナの端子にあたる。T1 の 1 次 (A1-A2) がリンク 4 回、2 次 (B1-B2) が 32 回
 - **C1 と TC1** が 2 次と並列共振する。C1 は温度で値の動かない C0G (CH) のセラミック
@@ -113,6 +117,10 @@ notes:
   **S21 は 10 log(1550 ÷ 50) = 14.9 dB 低く出る**。これは治具の見かけの損失で、受信機に組めば無い
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/03-input-tuning.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -153,7 +161,7 @@ notes:
   - arrow h13 h12 yellow
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/perfboard/03-input-tuning.svg)
+</details>
 
 - 基板は 5×7 cm を横に使う。10 行が信号の通り道、5 行が GND の筋 (黒)。両端の SMA の外皮を 9 行から 5 行へ落とす
 - **T1** は F 列にリンク (F10 が J1 側、F7 が GND)、J 列に 2 次 (J10 が熱い側、J7 が GND)。コアは基板から浮かせず、寝かせて置く
@@ -174,6 +182,10 @@ AD3 の Scope を熱い側に直に挟むと、入力の約 24 pF が同調の�
 | 点数 | 581 (50 kHz おき) | 321 (10 kHz おき) |
 | 校正 | SOLT と Thru (ケーブルの先で) | 同じ (範囲を変えたら取り直す) |
 | 表示 | S21 の LOGMAG (10 dB/目盛) | S21 の LOGMAG (4 dB/目盛) と S11 の SWR (5/目盛) |
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/vna/03-input-tuning-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -196,7 +208,11 @@ notes:
   - band 7M 7.2M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/vna/03-input-tuning-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/vna/03-input-tuning-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -220,7 +236,7 @@ notes:
   - band 7M 7.45M: 受ける範囲
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/06-ham-receiver/vna/03-input-tuning-2.svg)
+</details>
 
 図4 の帯は、受ける範囲 (7 MHz 帯の 7.0〜7.2 MHz と、短波放送の 7.2〜7.45 MHz)。
 
@@ -283,6 +299,8 @@ notes:
 1 次側に換算した図3・図4 の `dut:` の読み値と突き合わせた (50 Ω の電源と 50 Ω の終端。コイルの損失は 2 次に並列の 27.4 kΩ)。
 理想のモデルどうしの比べで、実測ではない。同じ数は `sim/03-input-tuning.py` (算術) でも出した。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 図・本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 山の周波数と S21 | 7.1 MHz、−15.80 dB | 7.100 MHz、−15.80 dB | 合う |
@@ -293,6 +311,8 @@ notes:
 | 14.2 MHz・21.3 MHz の S21 | −34.20 dB・−39.15 dB | −34.20 dB・−39.15 dB | 合う |
 | 2 次の両端の電圧 (治具、電源の起電力 1 V) | — | 2.51 V (1.55 kΩ の負荷で) | 参考 |
 | 結合係数 0.9 のとき | 山 −16.2 dB、幅 1.21 MHz | −16.18 dB、6.521〜7.734 MHz | 見積り |
+
+</details>
 
 確かめていない物: コイルの無負荷 Q (150 は見積り)、実物の結合係数、巻線の間と基板の浮遊容量、トリマの実際の範囲。どれも実物を測って決まる。
 

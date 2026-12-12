@@ -147,6 +147,10 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work -v <GCC を展開し�
 
 **時間の目盛は仮** (反転 1 回を 30 µs と置いて描いた。実測ではない)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/18-hazard3-same-code.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 GP17 の 1 周期が 6008 命令 (反転 1 回を仮に 30 µs として描いた。実測ではない)
@@ -160,7 +164,7 @@ cursors: [0us, 60us]
 trigger: GP17 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/18-hazard3-same-code.svg)
+</details>
 
 - **1 秒の命令の数 = 6008 ÷ ΔX (秒)**。11-16 の図1・11-17 の図1 と同じ読み方で、時間軸だけが違う
 - 図の仮の値 (ΔX = 60 µs) なら 1 億命令/s になる。これは仮の目盛での計算で、測った値ではない

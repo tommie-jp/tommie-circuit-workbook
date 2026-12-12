@@ -27,6 +27,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/12-ladder-line.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 450 Ω のラダーライン 1 m を CH0 へ。先を開放・短絡
@@ -44,7 +48,7 @@ notes:
   - text 4.5,2.7 center: 平行 2 線・1 m
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/12-ladder-line.svg)
+</details>
 
 - 図の GND は「2 本のうちの片方」。平行 2 線には外皮が無く、2 本は対等
   (平衡)。CH0 の SMA の芯線に 1 本、外側に 1 本を、それぞれ 1 cm 以下の短い
@@ -69,6 +73,10 @@ notes:
 
 見えるはずの画面 (理想のモデル)。まず先端開放。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/12-ladder-line-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -85,11 +93,15 @@ markers:
   - 68.2M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/12-ladder-line-1.svg)
+</details>
 
 先端短絡。短絡では λ/4 (68.2 MHz) で X が無限大に跳ね、X の枠の目盛が
 数千 Ω に広がって 450 Ω が読めなくなる。そこで**掃引を λ/8 の周り
 (20〜50 MHz) に絞った** (図2 と違うのは掃引とマーカーの数だけ)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/12-ladder-line-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -106,7 +118,7 @@ markers:
   - 34.1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/12-ladder-line-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -139,11 +151,15 @@ markers:
 `sim/12-ladder-line.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 34.1 MHz | X | −450.0 Ω | −450.0 Ω | 合う |
 | 図2 | 68.2 MHz | X | 0.0 Ω | −0.0288 Ω | 合う |
 | 図3 | 34.1 MHz | X | 450.0 Ω | 450.0 Ω | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

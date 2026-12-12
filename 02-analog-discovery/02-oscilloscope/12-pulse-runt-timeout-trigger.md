@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/12-pulse-runt-timeout-trigger.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 方形波にボタンで異常を作り込む
@@ -33,7 +37,7 @@ wires:
   - 9,1 |- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/12-pulse-runt-timeout-trigger.svg)
+</details>
 
 W1（2 kHz、0〜3.3 V の方形波）→ R1（1 kΩ (キロオーム)、直列）→ CH1 の節点。SW1（ボタン）と
 R2（330 Ω）は CH1 の節点から GND への「わざと作る短絡経路」。普段は開いていて
@@ -43,6 +47,10 @@ R1 は Wavegen の出力電流を AD3 の歪みなく出せる上限（30 mA）�
 （押している間 3.3 V ÷ 1.33 kΩ ≈ 2.5 mA）。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/12-pulse-runt-timeout-trigger.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -67,7 +75,7 @@ wires:
   - -t25 -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/12-pulse-runt-timeout-trigger.svg)
+</details>
 
 W1 は 5 列から R1 を通って 10 列へ。CH1 (1+) は R1 の後ろの 10 列で測る。
 SW1（`@ e15`、溝をまたぐタクトスイッチ）の上側（e15 の 15 列）が信号線、下側
@@ -85,6 +93,10 @@ SW1（`@ e15`、溝をまたぐタクトスイッチ）の上側（e15 の 15 �
 Runt トリガで Single にし、High の途中でボタンを押したときに捕まる画面。
 押している半周期だけ山が 0.82 V で止まる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/12-pulse-runt-timeout-trigger.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Runt で捕まえた 1 回 — 山が 0.5 V を越え 3.0 V に届かず 0.82 V で戻る
@@ -97,7 +109,7 @@ notes:
   - text 125us 0.82V: 0.82 V
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/12-pulse-runt-timeout-trigger.svg)
+</details>
 
 ## 見るべき値
 

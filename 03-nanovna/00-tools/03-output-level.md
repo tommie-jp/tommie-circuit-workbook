@@ -38,6 +38,10 @@ CH0 よりずっと大きいことがある」という前提で、**測る前�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/03-output-level.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 アンプの出力にアッテネータを挟んで CH1 へ
@@ -65,7 +69,7 @@ notes:
   - text 2,3 blue center: 測るアンプ (DUT)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/circuit/03-output-level.svg)
+</details>
 
 - R1・R3 (43 Ω (オーム)) と R2 (11 Ω) は 50 Ω 系の**20 dB T 型アッテネータ**。
   理屈どおりの値 (40.9 Ω・10.1 Ω) を E24 に丸めた (10 dB 版の丸め方は 3-5)
@@ -75,6 +79,10 @@ notes:
 ## 実体配線図
 
 3-5 の perfboard のアッテネータを、20 dB の値 (43・11・43 Ω) に替えた。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/perfboard/03-output-level.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -105,7 +113,7 @@ wires:
   - o7 -- h7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/perfboard/03-output-level.svg)
+</details>
 
 J1 にアンプの出力のケーブルを、J2 に NanoVNA の CH1 のケーブルを付ける。
 抵抗は 0.25 W 品を使う。+20 dBm (100 mW) を入れたときの電流は I = √(0.1 W ÷ 50 Ω) ≈ 45 mA で、
@@ -125,6 +133,10 @@ R1 の発熱は 45 mA の 2 乗 × 43 Ω ≈ 0.09 W (R2 は約 0.01 W) と、0.2
 
 43 Ω・11 Ω・43 Ω のパッドだけを理想のモデルで見ると、平らに約 20 dB 落ちる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/03-output-level.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -143,7 +155,7 @@ notes:
   - text 100M -50dB: S21 は −19.76 dB で平ら、S11 は E24 の丸めで −31.19 dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/00-tools/vna/03-output-level.svg)
+</details>
 
 ## 見るべき値
 
@@ -157,12 +169,16 @@ notes:
 
 `sim/03-output-level.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (43・11・43 Ω) | 1 MHz〜1.5 GHz | S21 | −19.76 dB | −19.76 dB (全域で平ら) | 合う |
 | 図3 | 同上 | S11 | −31.19 dB | −31.19 dB | 合う |
 | 図3 | 同上 | 入口の抵抗 | 52.8 Ω | 52.84 Ω | 合う |
 | 理屈どおり (40.9・10.1・40.9 Ω) | 100 MHz | S21 / S11 | −20 dB / −80 dB まで下がる | −20.00 dB / −80.00 dB | 合う |
+
+</details>
 
 20 dB の減衰は +20 dBm (100 mW) を約 1 mW に落とす (算術)。+20 dBm のときの電流 √(0.1 W ÷ 50 Ω) ≈ 45 mA と R1 の発熱 (45 mA)² × 43 Ω ≈ 0.09 W も合う。
 

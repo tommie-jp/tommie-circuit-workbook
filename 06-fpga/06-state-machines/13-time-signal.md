@@ -106,6 +106,10 @@ Verilator の lint は警告なしで通る (`verilator --lint-only -Wall time_s
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/13-time-signal.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AD3 が出す T440・T880 を GP2・GP3 で読み、GP15 に正時パルス
@@ -150,7 +154,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/13-time-signal.svg)
+</details>
 
 - 線で結ぶ代わりに、同じ名前の端子どうしがつながっている
 - AD3 の DIO0・DIO1 は Patterns (出力) で、時報の検出回路 (05-etc 2-3) の T440・T880 の代わりに、決めた時刻に H を出す。DIO2〜DIO4 は Logic (入力) で、正時パルスと状態 ST を読む
@@ -172,6 +176,10 @@ style:
 LED の電流は (3.3 V − 2.0 V) ÷ 330 Ω ≈ 3.9 mA (計算値。LED の順電圧を 2.0 V と置いた)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/13-time-signal.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -197,7 +205,7 @@ wires:
   - AD.GND -- -b50 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/13-time-signal.svg)
+</details>
 
 - Pico 2 は USB を左に向けて `@ h5` に挿す (6-2 と同じ)。下の列 (h 行) の 3 番 GND は 7 列、4〜7 番の GP2〜GP5 は 8〜11 列、20 番 GP15 は 24 列
 - GND は 3 番 (7 列) から下の − レールへ。LED の 330 Ω と AD3 の GND も下の − レールに挿す
@@ -338,6 +346,10 @@ delay from 880 Hz onset to pulse: 5..125 ms
 
 シミュレーションの 1 (正しい時報) の時刻を写した。880 Hz を 3.84 s で止めたのは、Patterns の 4 s の繰り返しに収めるため (止める時刻はパルスに関係しない)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/13-time-signal.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 440 Hz の 3 回で ST が 1・2・3 と進み、880 Hz の次の刻みで正時パルス
@@ -357,7 +369,7 @@ cursors: [3040ms, 3125ms]
 trigger: T440 rising at 40ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/13-time-signal.svg)
+</details>
 
 - ST は 1 回目の 440 Hz の後の刻み (0.25 s) で 1、2 回目 (1.25 s) で 2、3 回目 (2.25 s) で 3 になる。2-4 の図1 と同じ時刻
 - X1 (3.04 s) は 880 Hz の頭、X2 (3.125 s) は正時パルスの立ち上がり。ΔX = 85 ms は、880 Hz を 3.125 s の刻みで標本化するまでの待ち

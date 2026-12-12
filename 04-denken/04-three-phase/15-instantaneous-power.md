@@ -55,6 +55,10 @@ board: BB
 (W2 は W1 より 120° = 333.3 µs 遅れる、と Wavegen で決めてあるから)。CSV の時刻にこの量を足し、1 ms の周期で折り返してから、
 同じ時刻の M1 を 3 つ足す。表計算ソフトで行える。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/15-instantaneous-power.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図1 1 回目 (a 相) — p_a (Math) は 2 kHz で脈打ち、Avg 0.328 mW
@@ -66,9 +70,13 @@ math: {expr: ch1 * ch2 / 1000, unit: W, range: 200uW/div, position: -2div}
 measure: [vmax, vmin, avg, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/15-instantaneous-power.svg)
+</details>
 
 2 回目・3 回目の画面も図1 と同じ形 (それぞれの相の電圧でトリガを取るから)。違いは時間の原点だけだ。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/graph/15-instantaneous-power.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -84,7 +92,7 @@ notes:
   - mark 0.45
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/graph/15-instantaneous-power.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -123,12 +131,16 @@ notes:
 `sim/15-instantaneous-power.cir` で過渡解析 (12 ms、終わりの 2 ms を読む) を行った。4-5 と同じ負荷と、理想オペアンプの反転加算の電源で、
 B 電源に p_a・p_b・p_c とその和を作り、1 周期の窓 (10.2〜11.2 ms) で最大・最小・平均を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | p_a の最大 / 最小 | 0.733 / −0.077 mW | 0.7330 / −0.0769 mW | 合う |
 | 3 相の和 | 0.985 mW で一定 | 0.98463 mW、振れ 0.005 µW | 合う |
 | p_a の平均 | 0.328 mW | 0.318 mW (窓が 0.976 ms で 1 周期に足りないため。算術では 0.405 × 0.810 = 0.328) | 合う (算術) |
 | 時間の原点のずれ | 333.3 / 666.7 µs | 算術 1 ms × 120° / 360°、× 240° / 360° | 合う (算術) |
+
+</details>
 
 ## 出典
 

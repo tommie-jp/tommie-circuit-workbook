@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/07-current-transformer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CT のモデル (一次 5 回・二次 100 回)
@@ -54,7 +58,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/07-current-transformer.svg)
+</details>
 
 - CT はフェライトのリング (FT-37-43 など、外径 9.5 mm) に**二次を 100 回**巻き、リングの穴に
   **一次の線を 5 回**通して作る (貫通形)。変流比は 5 : 100 = 1 : 20。回路図では変圧器の記号で描く
@@ -68,6 +72,10 @@ style:
 
 CT のモデル (リング) はブレッドボードの外に置き、一次の 2 本の端 (5 回通した線の両端) と二次の 2 本の端 (100 回巻いた線の両端) をブレッドボードの穴に挿す。
 一次は上の半分 (a〜e 行)、二次は下の半分 (f〜j 行) を使う。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/07-current-transformer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -98,7 +106,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/07-current-transformer.svg)
+</details>
 
 - 一次: W1 → R<sub>line</sub> (3〜7 列) → CT の一次 (10 列と 13 列) → R<sub>S</sub> (13〜18 列) → GND レール。
   CH1 (1+) は 13 列 (R<sub>S</sub> の上の端)
@@ -121,6 +129,10 @@ wires:
 一次電流は 9.6 mA (山) で、Wavegen の 10 mA に収まる。二次を閉じたときの 4.8 mV は小さいので、
 CH2 は 2 mV/div にし、Average で雑音を落とす。二次を開いたら CH2 を 50 mV/div に上げる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/07-current-transformer-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 二次を閉じた (R_B = 10 Ω) — 二次の電圧 (CH2、2 mV/div) は 4.8 mV
@@ -131,7 +143,11 @@ ch2: {wave: sine 10kHz 4.81mV, range: 2mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/07-current-transformer-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/07-current-transformer-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -143,7 +159,7 @@ ch2: {wave: sine 10kHz 127mV phase 90deg, range: 50mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/07-current-transformer-2.svg)
+</details>
 
 2 枚は CH2 の V/div が 25 倍違う。同じ 9.6 mA の一次電流で、二次の電圧が 26 倍になる。
 
@@ -189,11 +205,15 @@ measure: [vmax, phase]
 
 `sim/07-current-transformer.cir` で一次 5 回 (10.5 µH)・二次 100 回 (4.2 mH) を k = 0.9999 の結合で組み、10 kHz、振幅 5 V の AC 解析を行った。A_L = 420 nH/回² は本文の仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 一次電流 (CH1 ÷ 10 Ω) | 9.6 mA | 9.62 mA | 合う |
 | 閉 CH2 | 4.8 mV、ほぼ 0° | 4.80 mV、2° | 合う |
 | 開 CH2 | 127 mV、90° 進み | 126.9 mV、89.9° | 合う |
+
+</details>
 
 ## 出典
 

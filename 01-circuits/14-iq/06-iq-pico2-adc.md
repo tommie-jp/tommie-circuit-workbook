@@ -61,6 +61,10 @@ CPU は 4 ms ごとに届く 2000 個の値を計算するだけにする。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/06-iq-pico2-adc-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Tayloe 検波器 (3.3 V。A0・A1・A2・A3 は図2 の差動増幅へ)
@@ -156,7 +160,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/06-iq-pico2-adc-1.svg)
+</details>
 
 回路図は 2 枚に分けた。図1 が Tayloe 検波器、図2 が I と Q の差動増幅と Pico 2 だ。
 図1 の左下の箱 X1 と図2 の左の箱 X2 は部品ではなく、A0〜A3 の 4 本の線が図をまたいで続くことを示す。
@@ -171,6 +175,10 @@ style:
   番号の順ではない。だから **I = A0 − A3、Q = A1 − A2** (14-5 と同じ)。帰還の 2 本は箱の上と下を回り、
   線の交差が 2 か所ある (黒丸の無い交差はつながっていない)
 - C5・C6 (100 nF) は U1・U2 の電源のパスコン
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/06-iq-pico2-adc-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -267,7 +275,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/06-iq-pico2-adc-2.svg)
+</details>
 
 - **上**: U3A が I の差動増幅。R2 (100 kΩ)・R3 (200 kΩ) で + 入力を (2·A0 + VREF)/3 にし、
   R4 (100 kΩ)・R5 (200 kΩ) で出力 = **VREF + 2 × (A0 − A3)**。出力は Pico 2 の **GP26 (ADC0)** へ
@@ -280,6 +288,10 @@ style:
 - CH1・CH2 は AD3 の Scope。ADC の入口 (GP26・GP27) を GND に対して見る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/06-iq-pico2-adc-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -379,7 +391,7 @@ notes:
   - text: レールは上下とも 赤 = +3.3V (図4 の Pico 2 の 3V3)、青 = GND
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/06-iq-pico2-adc-1.svg)
+</details>
 
 - ブレッドボードは **full (63 列)**。部品が多いので、Pico 2 は図4 の別のハーフのブレッドボードに挿し、
   I・Q・3V3・GND の 4 本のジャンパ線でつなぐ (図3 の下の 3 つの箱)
@@ -405,6 +417,10 @@ notes:
 - **出力**: U3 の VOUTA (30 列) を橙で Pico 2 の GP26 へ、U4 の VOUTA (50 列) を茶で GP27 へ。どちらも R2・R6 をよけて 33・53 列の右から下ろす
 - **ブレッドボードで組んでよい理由**: いちばん高い周波数は W1 の 1.992 MHz で、ブレッドボードの 3 MHz 以下に収まる。
   電流は IC 4 個で数 mA で、Pico 2 の 3V3 (最大 300 mA) にも、ブレッドボードの 500 mA にも遠い
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/06-iq-pico2-adc-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -440,7 +456,7 @@ notes:
   - text: GP26 (ADC0) = I、GP27 (ADC1) = Q。赤レール = +3.3V (3V3 OUT)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/06-iq-pico2-adc-2.svg)
+</details>
 
 - Pico 2 は PC の USB から給電し、プログラムの表示もこの USB のシリアルで受ける。GND38 (PIN 38) を − レールへ、3V3 (PIN 36) を + レールへ
 - Pico 2 はピンが d 行と i 行に来るように挿し、上の a〜c 行を空ける。GP26 (PIN 31、14 列) と GP27 (PIN 32、13 列) の a 行に図3 からの I・Q を挿し、
@@ -717,6 +733,10 @@ MicroPython のプログラムは実行していない (未確認)。
 計算値 (スイッチと RC を時間で解いた結果)。W2 = 499 kHz・0.5 Vpp、R<sub>on</sub> を 100 Ω とした。
 Tayloe の出口の I・Q は 0.417 V<sub>p</sub> (1 kHz)、差動増幅で 2 倍して ADC の入口では **1.65 V ± 0.834 V (1.67 Vpp)**。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/06-iq-pico2-adc-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 ADC の入口 (W2 499 kHz) — Q (CH2) が I より 250 µs 進む
@@ -728,11 +748,15 @@ cursors: [-250us, 0]
 measure: [vpp, avg, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/06-iq-pico2-adc-1.svg)
+</details>
 
 - CH1 (GP26 = I) と CH2 (GP27 = Q) は同じ 1 kHz・1.67 Vpp・平均 1.65 V。0〜3.3 V の ADC の範囲の真ん中に収まる
 - CH2 は CH1 より 250 µs (90°) **早く**同じ所を通る。これが「RF が LO より上」の印で、プログラムは +1.000 kHz と出す。
   W2 を 497 kHz にすると、CH2 は 250 µs **遅れ**、−1.000 kHz と出る
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/06-iq-pico2-adc-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -743,7 +767,7 @@ ch2: {wave: sine 1kHz 0.834V offset 1.65V phase 90deg, range: 250mV/div, positio
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/06-iq-pico2-adc-2.svg)
+</details>
 
 - 中心が (1.65 V, 1.65 V) の円。プログラムはこの中心 (VREF) を引いて、点の向き φ と半径 A を計算している
 - 回る向きは止まった画面では分からない (時間の図5 で先後を見る)。円がつぶれていれば I と Q の利得か位相がずれている
@@ -779,6 +803,8 @@ xy: ch1 ch2
 デッキは `sim/06-iq-pico2-adc.cir` (過渡解析。Tayloe 検波器と I の差動増幅)。**74HC4052 は電圧制御スイッチのモデル (オン抵抗 100 Ω) で、実測ではない仮定**。MCP6002 は理想の演算増幅器と置いた。
 3.3 V、W2 は 1.65 V に 0.25 V<sub>p</sub>、R1 1 kΩ、C1〜C4 は 10 nF。Δf は 497・499・500・502 kHz の 4 点。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I の振幅 (1 kHz、増幅器なし) | 0.434 V (負荷なし) | 0.432 V | 合う (0.5 % 差) |
@@ -788,6 +814,8 @@ xy: ch1 ch2
 | Q と I の先後 | 499 kHz で Q が 90° 進む、497 kHz で 90° 遅れる | +90.0°、−90.0° (増幅器なし) | 合う |
 | 表示の大きさ 499 / 500 / 502 kHz | 0.83 / 0.76 / 0.59 Vpp | 0.83 / 0.76 / 0.59 Vpp | 合う |
 | 低域の角 | 約 3.6 kHz (1 / (2π · 4 · 1100 Ω · 10 nF)) | 500 kHz で 0.392 V (1 kHz の 0.907 倍)、502 kHz で 0.300 V | 合う |
+
+</details>
 
 - LTspice の絶対値が本文より 0.5 % 低いのは、スイッチのモデルと切り替えの隙間の違いによるもの。比 (−0.35 dB、−3.0 dB) と先後は本文と同じなので、数字は直していない
 - 増幅器の負荷は I だけに掛けた (Q は無負荷)。このモデルでは I の負荷で Q との位相が 0.6° ほどずれて見える (10 kΩ / 20 kΩ では 4.6°)。実物は Q にも同じ増幅器が付くので、この差は出ない

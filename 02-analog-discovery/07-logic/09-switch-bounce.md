@@ -19,6 +19,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/09-switch-bounce.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 タクトスイッチのチャタリングを Logic で見る
@@ -38,7 +42,7 @@ wires:
   - AD.GND -| 7,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/09-switch-bounce.svg)
+</details>
 
 - R1 (10 kΩ (キロオーム)) は**プルアップ**。スイッチが離れている間、DIO0 は R1 を通じて
   H (3.3 V) に保たれる
@@ -48,6 +52,10 @@ wires:
   AD にも負担にならない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/09-switch-bounce.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -70,7 +78,7 @@ wires:
   - AD.DIO0 -- i5 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/09-switch-bounce.svg)
+</details>
 
 - `button @ e5` は溝をまたぐタクトスイッチで、e5・e7・f5・f7 の 4 穴を占める。
   **e5 と e7 (上ブロック側) は内部でつながっていて 1 本のピン、f5 と f7
@@ -97,6 +105,10 @@ wires:
 Logic で押した瞬間を撮ると、図3 のような形になる。t = 0 の立ち下がりが最初の接触、そのあと H・L を 3 回行き来して 2.4 ms で L に落ち着く。
 この時刻は典型的な形を見せるための**仮の値**で、押し方・個体で変わる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/09-switch-bounce.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 押した瞬間、DIO0 が H と L を行き来する
@@ -110,7 +122,7 @@ cursors: [225us, 2.35ms]
 trigger: DIO0 falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/logic/09-switch-bounce.svg)
+</details>
 
 カーソルは最初に跳ね上がった H の真ん中 (225 µs) と、最後に跳ね上がった H の真ん中 (2.35 ms)。どちらも DIO0 = 1。
 ΔX (Δ はデルタ) = 2.125 ms は、この図の例で跳ね返りが続いた時間の目安 (最初の H から最後の H まで)。

@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/04-square-wave-period.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC 直列に方形波を加える (5-1 と同じ回路)
@@ -44,13 +48,17 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/circuit/04-square-wave-period.svg)
+</details>
 
 - 回路と部品は 5-1 と同じ (R1 = 10 kΩ (キロオーム)、C1 = 100 nF、τ = 1.0 ms)
 - 変えるのは Wavegen の周波数だけ。100 Hz・500 Hz・5 kHz の 3 通りで、
   半周期 T_h はそれぞれ 5 ms (5 τ)・1 ms (1 τ)・0.1 ms (0.1 τ)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/04-square-wave-period.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -75,7 +83,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/breadboard/04-square-wave-period.svg)
+</details>
 
 - 配線は 5-1 と同じ。CH1 (1+) は入力 (5 列)、CH2 (2+) は出力 (15 列、C1 の上の端)。
   1− と 2− は GND のレール
@@ -91,6 +99,10 @@ wires:
 3 枚とも CH1 と CH2 を同じ尺度で描き、周期に合わせて Time base だけを変えた。
 横軸はどれも 2〜2.5 周期ぶんなので、形の違いは半周期と τ の比だけから来る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/04-square-wave-period-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 100 Hz (半周期 5τ) — 出力 (CH2) は毎回ほぼ 0 V と 2 V に届く
@@ -101,7 +113,11 @@ ch2: {wave: ch1 | rc 1ms, range: 500mV/div, position: -3div}
 measure: [vmax, vmin, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/04-square-wave-period-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/04-square-wave-period-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -113,7 +129,11 @@ ch2: {wave: ch1 | rc 1ms, range: 500mV/div, position: -3div}
 measure: [vmax, vmin, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/04-square-wave-period-2.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/04-square-wave-period-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -125,7 +145,7 @@ ch2: {wave: ch1 | rc 1ms, range: 500mV/div, position: -3div}
 measure: [vmax, vmin, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/scope/04-square-wave-period-3.svg)
+</details>
 
 図5 の CH2 の揺れ (0.1 V) は 500 mV/div では 0.2 目盛しかない。形を見るときは
 CH2 だけを 20 mV/div にし、Offset (Position) を −1 V にして 1 V を画面の中央へ寄せる。
@@ -158,6 +178,10 @@ CH2 だけを 20 mV/div にし、Offset (Position) を −1 V にして 1 V を�
 | 500 Hz | 1 ms | 1 | 1.46 V | 0.54 V | 0.92 V |
 | 5 kHz | 0.1 ms | 0.1 | 1.05 V | 0.95 V | 0.10 V |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/graph/04-square-wave-period.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図6 出力の振れ (計算) — 半周期が τ を下回ると振れが小さくなる
@@ -171,7 +195,7 @@ notes:
   - mark 5k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/05-transients/graph/04-square-wave-period.svg)
+</details>
 
 式は V tanh(T_h / 2τ) を指数で書き直したもの (T_h = 1 / 2f)。
 
@@ -190,11 +214,15 @@ notes:
 
 `sim/04-square-wave-period-100.cir`・`-500.cir`・`-5k.cir` で 0〜2 V の方形波を R1 = 10 kΩ、C1 = 100 nF に加え、40 周期走らせた最後の 10 周期の山と谷を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 100 Hz | 山 1.99 / 谷 0.01 / 振れ 1.97 V | 1.987 / 0.013 / 1.973 V | 合う |
 | 500 Hz | 1.46 / 0.54 / 0.92 V | 1.462 / 0.538 / 0.924 V | 合う |
 | 5 kHz | 1.05 / 0.95 / 0.10 V | 1.050 / 0.948 / 0.102 V | 合う |
+
+</details>
 
 ## 出典
 

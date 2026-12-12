@@ -34,6 +34,10 @@ device: SIM
 
 図 1 は、このテストベンチの流れだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/09-random.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -59,7 +63,7 @@ stop
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/09-random.svg)
+</details>
 
 ## Verilog
 
@@ -192,6 +196,10 @@ NG: 57 番め a=0x1f105d4a b=0x00000000 cin=1 で 0x01f105d4a、期待は 0x01f1
 入力を変えた 1 回を 1 ms と見なして並べ、32 ビットのうち下の 8 ビットだけを出した (`ng` はテストベンチの判定)。
 カーソル X1 は、最初の不一致の 10 番め (10.5 ms) に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/09-random.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 間違い 2 に端を混ぜた乱数を流した最初の 12 通り (下の 8 ビット)。10 番めで ng
@@ -231,7 +239,7 @@ buses:
 cursors: [10.5ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/09-random.svg)
+</details>
 
 ## 見るべき値
 

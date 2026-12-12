@@ -18,6 +18,10 @@ OP アンプの基本形の 4 つ目。この題では CdS (硫化カドミウ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/04-comparator-cds.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 比較器 (CdS)
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/04-comparator-cds.svg)
+</details>
 
 - 左の VP・VN は ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)。図1 では CDS1・RFIX と VR1 の電源も兼ねる
 - **CDS1・RFIX の分圧点が − 入力。** 明るいと CDS1 は低抵抗 (約 1 kΩ (キロオーム))、
@@ -73,6 +77,10 @@ style:
   下げない。これで D1 の逆電圧は逆耐圧の目安 5 V を大きく下回る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/04-comparator-cds.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -122,7 +130,7 @@ notes:
   - text below: 上は 赤 +5V・青 GND、下は 赤 +5V・青 −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/04-comparator-cds.svg)
+</details>
 
 - 図2 の左上の AD3 Supplies は図1 の VP・VN (±5 V 電源) に当たる。V+ は上の赤レール、GND は上の青レール、
   V− はブレッドボードの左端を下ろして下の青レールへ入れる。下の赤レールは 1 列目の赤い線で上の赤レールから +5 V をもらう
@@ -152,6 +160,10 @@ notes:
 | Time | 100 ms/div。Mode は Repeated でなく Single か Screen にして、手で CdS を覆う |
 | Trigger | CH1、立ち下がり、0 V (− 入力が + 入力の 0 V を下回った瞬間) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/04-comparator-cds.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CdS を覆った瞬間 — − 入力 (CH1) が 0 V を切ると出力 (CH2) が High に
@@ -165,7 +177,7 @@ notes:
   - text ch2 0 3.5V: 出力が +3.5 V へ (LED 点灯)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/04-comparator-cds.svg)
+</details>
 
 図3 の波形は表の計算値を階段で描いた想定図で、実際の CdS は変わり方が数十 ms ほどなだらかになる。CH1 が +4.1 V (明るい) から
 −4.5 V (暗い) に動き、0 V を横切った所で CH2 が −4.5 V から +3.5 V に跳ぶ。CH1 が 0 V を越えるたびに CH2 が反転するので、
@@ -210,6 +222,8 @@ CdS の抵抗値は個体差が大きい (データシートの代表値から�
 オペアンプは 1 極の簡易モデル。出力 High は V+ − 1.5 V = 3.5 V、Low は 17 mA を吸い込むので V− + 0.5 V = −4.5 V と**仮定した**
 (LM358 の吸い込み時の電圧降下の仮定で、実測ではない)。LED は 2 V (8 mA 付近) のモデル、DP は 1N4148 の標準モデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 明所 (1 kΩ) の − 入力 | 約 +4.1 V | +4.09 V | 合う |
@@ -218,6 +232,8 @@ CdS の抵抗値は個体差が大きい (データシートの代表値から�
 | 暗所の出力・LED 電流 | +3.5 V、約 6.8 mA | +3.5 V (仮定)、6.83 mA | 合う |
 | しきい値 (CDS1 = 10 kΩ) | − 入力 = 0 V | 0 V、出力 0 V (切り替わる点) | 合う |
 | 明所の R1 電流 (DP 経由) | 約 17 mA | 17.2 mA | 合う |
+
+</details>
 
 ## 出典
 

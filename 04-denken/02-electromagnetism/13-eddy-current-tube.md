@@ -29,6 +29,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/13-eddy-current-tube.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 管に巻いた 2 つのコイルを AD3 の 2 ch へ
@@ -53,7 +57,7 @@ notes:
   - text 2,6 right small: 下のコイル (30 cm 下)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/13-eddy-current-tube.svg)
+</details>
 
 - L1・L2 は管の外に巻いたコイル (各 100 回)。間隔は 30 cm。L1 を管の上の口から 35 cm 下に置く
   (磁石が終端速度に達してから通る)
@@ -99,6 +103,10 @@ notes:
 アルミ管の画面 (図3)。2 つの山は同じ形で、間が 2.95 s あく。山の形は磁石が近づくと正、離れると負
 (コイルの巻く向きで逆になる)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/13-eddy-current-tube.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 上のコイル (CH1) と下のコイル (CH2) の山の間が 2.95 s
@@ -110,7 +118,7 @@ cursors: [96.6ms, 3.0466s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/13-eddy-current-tube.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -157,6 +165,8 @@ measure: [vmax, vmin]
 
 SPICE の対象外 (磁石の運動とうず電流の力の題)。式の値を算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | 磁気モーメント (B_r V / µ0) | 1.08 A·m² | 1.2 × 1.131 × 10⁻⁶ / µ0 = 1.080 A·m² | 合う |
@@ -167,6 +177,8 @@ SPICE の対象外 (磁石の運動とうず電流の力の題)。式の値を�
 | アクリル管の速さ √(2 g h) (h = 0.35 m) | 2.62 m/s・±2.1 V | 2.619 m/s・2.11 V | 合う |
 | アクリル管の時間差 √(2 × 0.65 / g) − √(2 × 0.35 / g) | 97 ms | 96.95 ms | 合う |
 | 熱 m g v_t | 8.5 mW | 8.45 mW | 合う |
+
+</details>
 
 ## 出典
 

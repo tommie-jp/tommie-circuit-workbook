@@ -25,6 +25,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/12-battery-checker.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電池残量チェッカー (LM324 の 3 回路で 1.4・1.2・1.0 V と比べる)
@@ -68,7 +72,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/12-battery-checker.svg)
+</details>
 
 - 分圧 (RA 36 kΩ (オーム)・RB 2 kΩ・RC 2 kΩ・RD 10 kΩ、合計 50 kΩ) に 5 V を掛けると 0.1 mA が流れ、RD の上が 1.0 V、RC の上が 1.2 V、RB の上が 1.4 V になる。
   4 本とも E24 の値で、計算どおりの 1.0・1.2・1.4 V がちょうど出る
@@ -79,6 +83,10 @@ style:
 - CH1 は電池 (W1) の電圧
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/12-battery-checker.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -135,7 +143,7 @@ wires:
   - AD1.2- -- -b11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/12-battery-checker.svg)
+</details>
 
 - LM324 (DIP-14) は切り欠きを左にして 14〜20 列に挿す。下の f 行が 1〜7 番、上の e 行が 14〜8 番 (右から左)
 - 分圧は上のブロックの左。+5 V の 1 列から RA (`b1`–`b5`)・RB (`c5`–`c9`)・RC (`d9`–`d13`) とつなぎ、RD (`a13`) を青いレールへ。
@@ -154,6 +162,10 @@ wires:
 10 秒かけて 0.9 V と 1.6 V の間を往復する。Scope は CH1 (W1) を 200 mV/div、CH2 (緑の出力) を 1 V/div、時間軸 1 s/div、
 トリガは CH1 の立ち上がり 1.25 V。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/12-battery-checker.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 W1 (CH1) が 1.4 V を超える間だけ、緑の LED の出力 (CH2) が High
@@ -169,7 +181,7 @@ notes:
   - text ch2 2.5s 3.5V: 緑が点く (1.4 V より上)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/12-battery-checker.svg)
+</details>
 
 図3 は理想 (計算) の画面。CH1 が 1.4 V を上へ超える X1 (1.07 s) で CH2 が High (約 3.5 V) になり、1.4 V を下へ割る X2 (3.93 s) で 0 V に戻る。
 同じ往復の間に、黄は 1.2 V を割る 5.36 s で、赤は 1.0 V を割る 6.79 s で消え、赤は 1.0 V を超え直す 8.22 s でまた点く。
@@ -210,6 +222,8 @@ CH2 を U1B・U1C の出力 (20 列の下・上) に付け替えると、それ�
 `sim/12-battery-checker.cir` で図1 を W1 の三角波 (図3 と同じ時刻) で 10 秒動かした。LM324 は 04-opamps の題と同じ汎用のオペアンプのモデル
 (仮定: GBW 1 MHz、出力 High は電源 − 1.5 V)、LED は他の題と同じ仮定のモデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | しきい値 (RB・RC・RD の上) | 1.40・1.20・1.00 V | 1.400・1.200・1.000 V | 合う |
@@ -218,6 +232,8 @@ CH2 を U1B・U1C の出力 (20 列の下・上) に付け替えると、それ�
 | 黄が消える・赤が消える・赤が点く時刻 | 5.36 s・6.79 s・8.22 s | 5.359 s・6.787 s・8.216 s | 合う |
 | 出力の High | 約 3.5 V | 3.50 V (モデルの決め) | モデルの仮定どおり |
 | LED の電流 (緑・赤) | 約 4.5 mA | 4.41 mA・4.64 mA | 合う |
+
+</details>
 
 出力の High の 3.5 V はモデルに入れた仮定なので、LTspice は確かめていない。実物で CH2 を読んで比べる。
 

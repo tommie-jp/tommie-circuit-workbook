@@ -24,6 +24,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/14-lemon-battery.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 レモン電池 4 個の直列で赤 LED を点ける (1 個 0.9 V・内部抵抗 1 kΩ の目安)
@@ -50,7 +54,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/circuit/14-lemon-battery.svg)
+</details>
 
 B1〜B4 はレモン 4 個 (それぞれに亜鉛の釘と銅の板を 1 組ずつ差す)。となりのレモンの銅 (+) と亜鉛 (−) をみの虫クリップの線でつないで直列にする。
 CH2 で 1 個目 (B1) の電圧を、CH1 で 4 個の合計を見る。
@@ -64,6 +68,10 @@ CH2 で 1 個目 (B1) の電圧を、CH1 で 4 個の合計を見る。
 - 内部抵抗が大きいので、電池の出口を直接 LED につないでよい (電流を決める抵抗の役を、果物がしている)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/14-lemon-battery.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/01-basics/breadboard/14-lemon-battery.svg)
+</details>
 
 図2 では、レモン 1 個を電池の記号 (B1〜B4) で描いた。実物では、レモンから出したみの虫クリップの線を、ブレッドボードのその列に挿したジャンパ線に挟む。
 
@@ -142,12 +150,16 @@ AD3 の Scope の入力は約 1 MΩ で、内部抵抗 1 kΩ の電池には 0.1
 `sim/14-lemon-battery.cir` で、レモン 1 個を「0.9 V の電圧源と 1 kΩ」の直列 (仮定。化学の反応や分極は入れていない) とし、個数と負荷を替えて .op で解いた。
 LED は 1-1 と同じモデル (仮定)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 個 + 1 kΩ | 0.45 V・0.45 mA | 0.450 V・0.450 mA | 合う |
 | 4 個 + 赤 LED | 約 1.8 V・0.44 mA | 1.84 V・0.441 mA | 合う |
 | 3 個 + 赤 LED | 約 0.3 mA | 1.81 V・0.295 mA | 合う |
 | 4 個 + 1 kΩ | (参考) | 0.72 V・0.72 mA | 4 kΩ と 1 kΩ の分圧 |
+
+</details>
 
 LTspice が確かめるのは「内部抵抗の大きな電池」としての計算だけで、0.9 V や 1 kΩ そのものは確かめていない (実物で測る値)。
 

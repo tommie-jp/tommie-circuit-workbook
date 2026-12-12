@@ -16,6 +16,10 @@ Scope (オシロスコープ) で見る。0-3 のループバックとの違い�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/02-first-sine.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 正弦波を作って測る
@@ -29,12 +33,16 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/02-first-sine.svg)
+</details>
 
 W1 (Wavegen の `W1`) に負荷 R1 (1 kΩ (キロオーム)) をつなぎ、CH1 で R1 の両端 (= W1 の
 出力そのもの) を読む。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/02-first-sine.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -54,7 +62,7 @@ wires:
   - AD.1- -- a10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/02-first-sine.svg)
+</details>
 
 - R1 は W1 と GND の間の負荷。5 列が W1 側、10 列が GND 側
 - CH1 (`1+` / `1-`) は R1 の両端に、5 列・10 列の別の穴から挿す
@@ -67,6 +75,10 @@ wires:
 | Wavegen (W1) | 正弦波、1 kHz、振幅 1 V (2 Vpp)、オフセット 0 V |
 | Scope (CH1) | DC、Range ±2 V 程度、Auto トリガ、Time/div 0.2 ms 程度 (画面に 2 周期) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/02-first-sine.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R1 の両端 — Vpp 2.00 V、カーソルの間が 1 周期 1.00 ms
@@ -77,7 +89,7 @@ cursors: [0, 1ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/02-first-sine.svg)
+</details>
 
 ## 見るべき値
 

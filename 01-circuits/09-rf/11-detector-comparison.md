@@ -45,6 +45,10 @@ V<sub>T</sub> = 25.85 mV は室温の熱電圧 (kT/q)。歪み率 (THD) は、�
 
 ### ダイオード検波
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/11-detector-comparison-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイオード検波 (W1 の AM を D1 で検波し、CH2 と CH1 で比べる)
@@ -70,7 +74,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/11-detector-comparison-1.svg)
+</details>
 
 - 9-2 のゲルマラジオの検波部と同じ形。**バイアスは掛けない** (9-3 のように直流を流して
   立ち上がりに乗せる工夫はしない)。ダイオードの曲がりそのものを見るため
@@ -80,6 +84,10 @@ style:
   その内側 (谷で包絡線に置いていかれる「斜めのクリップ」が起きない)
 
 ### トランジスタ検波
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/11-detector-comparison-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -119,7 +127,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/11-detector-comparison-2.svg)
+</details>
 
 `+5V` は AD の電源出力 V+ (WaveForms の Supplies で 5 V にする)。形は 2-3 の
 エミッタ接地増幅と同じで、値だけを検波向きに変えてある。
@@ -140,6 +148,10 @@ style:
 ## 実体配線図
 
 2 つの検波器を別々に組む。AD の W1 と CH1・CH2 は、測る回路へ付け替える。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/11-detector-comparison-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -165,13 +177,17 @@ wires:
   - a17 -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/11-detector-comparison-1.svg)
+</details>
 
 - **入力 (5 列)**: W1 (黄) を `a5`、CH2 の 2+ (青) を `b5` に挿す。D1 のアノードも同じ列 (`c5`)
 - **出力 (10 列)**: D1 のカソード (`c10`・帯の側)、C1 の左リード (`b10`)、R1 の左リード (`d10`) が同じ列。
   CH1 の 1+ (橙) を `a10` に挿す
 - C1 の右リード (13 列) と R1 の右リード (17 列) は、黒の線で上の − レール (GND) へ
 - AD の GND・2−・1− (黒) も上の − レールへ。この回路は電源を使わない
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/11-detector-comparison-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -207,7 +223,7 @@ wires:
   - a29 -- -t29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/breadboard/11-detector-comparison-2.svg)
+</details>
 
 2-3 のブレッドボードと同じ並びで、値を検波向きに替え、CC を足した。5 V は AD の V+ (赤) から上の + レールへ。
 
@@ -246,6 +262,10 @@ Analog Discovery だけを使う。搬送波は 100 kHz、音は 1 kHz で、ど
 
 ### 弱い入力 (搬送波 20 mV)
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/11-detector-comparison-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 ダイオード検波・弱い入力 — 出力は 1mVpp に届かない
@@ -256,7 +276,11 @@ ch1: {wave: "= 2.05 * (20mV * (1 + 0.5 * sin(2 * pi * 1kHz * t)) * sin(2 * pi * 
 measure: [vpp, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/11-detector-comparison-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/11-detector-comparison-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -268,9 +292,13 @@ ch1: {wave: "= 5V - min(2.07V * exp((20mV * (1 + 0.5 * sin(2 * pi * 1kHz * t)) *
 measure: [vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/11-detector-comparison-2.svg)
+</details>
 
 ### 強い入力 (搬送波 1 V)
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/11-detector-comparison-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -282,7 +310,11 @@ ch1: {wave: = 1V * (1 + 0.5 * sin(2 * pi * 1kHz * t)) * sin(2 * pi * 100kHz * t)
 measure: [vpp, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/11-detector-comparison-3.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/11-detector-comparison-4.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -294,7 +326,7 @@ ch1: {wave: "= 5V - min(2.07V * exp((1V * (1 + 0.5 * sin(2 * pi * 1kHz * t)) * s
 measure: [vpp, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/11-detector-comparison-4.svg)
+</details>
 
 ## 見るべき値
 
@@ -332,6 +364,8 @@ measure: [vpp, avg, freq]
 トランジスタ検波は、直流が落ち着くのに RE × CE = 0.47 s かかるので、エミッタの電圧を .ic で何点か与えて
 CE を流れる平均の電流が 0 になる点を探し、その点の波形を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 入力 | 検波 | 本文の計算値 (音の振幅・直流・歪み率) | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 20 mV | ダイオード | 0.41 mV・0.46 mV・約 10 % | 0.41 mV・0.51 mV・10.2 % | 合う |
@@ -341,6 +375,8 @@ CE を流れる平均の電流が 0 になる点を探し、その点の波形�
 | 1 V | ダイオード | 0.46 V・0.72 V・約 1 % | 0.46 V・0.76 V・1.0 % | 合う |
 | 1 V | トランジスタ | 2.6 V・3.56 V・約 53 % | 2.36 V・3.39 V・40 % (V<sub>C</sub> は 0.68〜5.0 V) | 近い (頭打ちの形は同じ。歪み率は近似の違いで 40〜53 %) |
 | 弱い入力の出力の比 | | 約 660 倍 | 約 680 倍 (0.278 V / 0.41 mV) | 合う |
+
+</details>
 
 強い入力のトランジスタ検波で、本文の近似はエミッタの上がり分を 1.213 V と置いたが、LTspice の平均電流が釣り合う点は
 約 0.66 V (弱い入力は 0.47 V) だった。音の大きさと頭打ちの様子は近いので、結論 (強い入力ではダイオードがきれい) は変わらない。

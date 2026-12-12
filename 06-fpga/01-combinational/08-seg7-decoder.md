@@ -38,6 +38,10 @@ device: SIM
 - d2 の反転·d0 の反転 (0・2・8・A)
 - d1·d0 の反転 (2・6・A・E)
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/08-seg7-decoder.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 セグメント e のゲート
@@ -97,7 +101,7 @@ style:
   pitch: 0.8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/08-seg7-decoder.svg)
+</details>
 
 - T1 が d3·d2、T2 が d3·d1、T3 が d2 の反転·d0 の反転、T4 が d1·d0 の反転。N2・N0 は d2・d0 を反転する NOT
 - 縦線の黒丸の所だけがつながっている。黒丸の無い交差は、線が重なって見えるだけでつながらない
@@ -231,6 +235,10 @@ same が 0 の入力: 0 通り
 組まない題なので、計器は使わない。実行結果をロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/08-seg7-decoder.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 d を 0 から F まで変えたときの a〜g (Verilator の実行結果から作った計算の図)
@@ -253,7 +261,7 @@ buses:
   seg: g f e d c b a hex
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/08-seg7-decoder.svg)
+</details>
 
 ## 見るべき値
 

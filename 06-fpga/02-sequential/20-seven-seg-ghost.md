@@ -89,6 +89,10 @@ FPGA の時計 (12-4) のようにクロックが速ければ、消す時間を 
 
 リセットから 215 s 後、カウンタが `0215` を出している所。設計値とシミュレーションの値 (2-15 の試験) で描いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/20-seven-seg-ghost.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 消す版 (BLANK = 1)。光る 1 ms と消す 1 ms が交互に来る
@@ -107,7 +111,7 @@ cursors: [8.5ms, 16.5ms]
 trigger: DRV1 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/20-seven-seg-ghost.svg)
+</details>
 
 - 桁と桁の間の 1 ms は、`DRV` も `SA` `SF` も全部 L。模様はこの間に入れ替わる
 - 1 つの桁は 8 ms に 1 回光る。カーソルの間隔 8 ms が 1 つの桁の周期で、1/ΔX (Δ はデルタ) = 125 Hz。光る時間は 1 ms のままなので、デューティは 1/8

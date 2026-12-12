@@ -48,6 +48,10 @@ device: FPGA
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/08-dds.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -73,7 +77,7 @@ ROM --> DAC
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/08-dds.svg)
+</details>
 
 ## Verilog
 
@@ -204,6 +208,10 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 
 FPGA の出力 9 本を、そのまま AD3 の Logic に入れる。部品は無い。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/08-dds.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 dac の 8 本と sync を AD3 の DIO0 から DIO8 で読む。GND は共通
@@ -231,7 +239,7 @@ wires:
   - U1.GND -| 7.5,11.25
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/08-dds.svg)
+</details>
 
 - AD3 の DIO は 3.3 V の信号を読める。FPGA のピンも 3.3 V なので、間に何も入れない (0-4)
 - 27 MHz のクロック (52 番) とリセットの押しボタン (4 番) は、ボードの上で FPGA につながっている
@@ -250,6 +258,10 @@ wires:
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/08-dds-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -290,7 +302,7 @@ wires:
   - AD.DIO8 -- j9 pink [v-55, h-152]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/08-dds-1.svg)
+</details>
 
 - 置き方は 8-3・8-13 と同じ (`@ b1`)。下の列の 1〜9 番ピンが j1〜j9 に出る
 - 線の色: 黒は GND だけ。`dac[0]` から順に緑・黄・橙・青・紫・灰・白・茶、`sync` が桃。赤は電池からボードの `5V` までの + だけ
@@ -302,6 +314,10 @@ wires:
 
 8-3 の図3 と同じ置き方 (`@ b10`。左の 1〜9 列に電池とダイオード) で、下の列のヘッダの 1〜5 番と 8〜11 番を使う。
 **6・7 番 (IO15・IO16) と 15〜18 番 (IO17〜IO20) は 20K ではボードの LED にもつながる番号** (8-25) なので、外へ出す信号には使わない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/08-dds-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -342,7 +358,7 @@ wires:
   - AD.DIO8 -- j20 pink
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/08-dds-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン |
 | --- | --- | --- |
@@ -400,6 +416,10 @@ IO_LOC "sync" 26;
 
 シミュレーションでクロックの番号を出した値を、1 クロック = 1/27 µs で時刻に直して描いた (測った値ではない)。t = 0 はリセットを解いた立ち上がり。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/08-dds.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 DAC は 128 から 255 へ上り 0 へ下りて 100 us で 128 に戻る
@@ -422,9 +442,13 @@ cursors: [30us, 80us]
 trigger: SYNC rising at 100us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/08-dds.svg)
+</details>
 
 DAC のバスの値を時刻に対して描くと、次のような階段になる。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/graph/08-dds.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -439,7 +463,7 @@ notes:
   - mark 50
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/graph/08-dds.svg)
+</details>
 
 - 階段は、上の表の式に、番地が変わる時刻 (6.2498 µs ごと) を入れて描いた計算値。シミュレーションで変わった時刻 (6.296 µs・12.556 µs …) とは、`dac` のレジスタの 1 クロック (0.037 µs) と、段の長さの揺れの分だけずれる
 - 階段は正弦より平均で半段 (3.1 µs、11.25°) 遅れて見える。段の値は番地の頭の位相で決めたため

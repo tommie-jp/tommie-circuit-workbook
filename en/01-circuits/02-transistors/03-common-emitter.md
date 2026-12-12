@@ -6,7 +6,7 @@ title: Common-Emitter Amplifier (Self-Bias)
 tier: 50
 source: 自作
 board: BB
-ja: ba1d7299f3019586d8efd7432ba8358510daf698
+ja: 97ae613cd7f7277392e10bb1581c291c9c4c368c
 ---
 
 # 2-3 Common-Emitter Amplifier (Self-Bias)
@@ -24,6 +24,10 @@ increase, the voltage across `RE` rises, the base-emitter voltage falls, and the
 2-8 calls this form divider bias and compares it with other methods.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/03-common-emitter.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -63,7 +67,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/03-common-emitter.svg)
+</details>
 
 The input goes from W1 to `CIN`, and CH2 reads the input while CH1 reads the output. `CE` (the bypass capacitor)
 lets only the AC bypass `RE` so that the gain is at its maximum.
@@ -85,6 +89,10 @@ only about 0.2 V at Ve, so the operating point would swing widely with the sprea
 - With CE removed (`RE` now acts), Av ≈ −RC/RE = −2.2k/1k ≈ **−2.2 times**
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-1.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -121,7 +129,7 @@ wires:
   - a26 -- -t26 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-1.svg)
+</details>
 
 For the 5 V, set V+ to 5 V in Supplies in WaveForms and bring it to the top + rail with a red wire. It draws only about 1 mA, so V+ is enough.
 
@@ -139,6 +147,10 @@ For the 5 V, set V+ to 5 V in Supplies in WaveForms and bring it to the top + ra
 Set W1 to a 1 kHz, 10 mVpp sine wave. Put CH2 (input) at 2 mV/div and CH1 (output) at 200 mV/div
 side by side.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/03-common-emitter.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 CH2 in 2 mV/div, CH1 out 200 mV/div, 79×, inverted
@@ -149,7 +161,7 @@ ch2: {wave: sine 1kHz 10mVpp, range: 2mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/03-common-emitter.svg)
+</details>
 
 In Fig. 3, CH1 is about 790 mVpp, about 79 times CH2 (10 mVpp). CH1 has a trough where CH2 has a peak (phase 180°, inverting amplification). 10 mVpp is a small setting for W1 of the AD, so if the
 waveform looks finely disturbed, use Average.
@@ -169,6 +181,10 @@ How to read S21, S11 and the Smith chart, and the THRU calibration, are the same
   amplifier with a gain of 79 should stay within a few mV. **Stack two 20 dB SMA attenuators (40 dB in total) on CH0
   and calibrate THRU with them attached** (the attenuators drop out in the calibration). With 40 dB the amplitude at the base is
   about 6 mVpp (with one 20 dB attenuator it is about 55 mVpp, the collector current saturates and the waveform is crushed)
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-2.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -212,10 +228,14 @@ wires:
   - a26 -- -t26 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/03-common-emitter-2.svg)
+</details>
 
 Fig. 5 is a graph of S21 **calculated** by replacing the transistor with a small-signal model (hybrid π (pi))
 (it is not a VNA screen).
+
+![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/graph/03-common-emitter.svg)
+
+<details><summary>Figure source (graph fence)</summary>
 
 ```graph
 # Graph (tommie-fence graph fence)
@@ -279,7 +299,7 @@ notes:
   - mark 50M
 ```
 
-![Graph](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/graph/03-common-emitter.svg)
+</details>
 
 - The dashed 0 dB line is the through connection. At low frequency S21 is **about +10.6 dB
   (|S21| ≈ 3.4) with phase 180°** (inverted). It is much smaller than the 79 times (+38 dB) seen on the oscilloscope because
@@ -310,6 +330,10 @@ For the input side (S11), replace the circuit with an equivalent circuit as in 2
 the stray capacitance at the base node (5 pF), the bias R1 ∥ R2 (6.7 kΩ), rbb′ (50 Ω), and finally the transistor input rπ (= β / gm ≈ 4.2 kΩ)
 in parallel with the capacitance of Cπ plus the Miller part (127 pF + 11 pF ≈ 138 pF). The emitter is grounded for AC through `CE`.
 
+![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/vna/03-common-emitter.svg)
+
+<details><summary>Figure source (vna fence)</summary>
+
 ```vna
 # NanoVNA screen (tommie-fence vna fence)
 device: litevna64
@@ -332,7 +356,7 @@ markers:
   - 50M
 ```
 
-![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/vna/03-common-emitter.svg)
+</details>
 
 - Fig. 5 and Fig. 6 are calculated, not measured. After measuring, put the Touchstone file (`.s2p`) next to the file of this exercise and overlay it on Fig. 6 with `data:`
 
@@ -367,6 +391,8 @@ Measure the DC voltages (base, emitter, collector) with W1 off, using the multim
 plus a capacitance and TF that put f<sub>T</sub> around 45 MHz (C<sub>π</sub> ≈ 130 pF). It is an assumption made from rough guides, not a measurement).
 S21 uses the VNA arrangement with 50 Ω source and load (small signal, without the 20 dB ATT); the clip leads and stray capacitance are not included.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Base voltage | about 1.63 V | 1.64 V | Match |
@@ -377,6 +403,8 @@ S21 uses the VNA arrangement with 50 Ω source and load (small signal, without t
 | S21 (1 MHz, 50 Ω load) | +10.6 dB | +10.9 dB | Match |
 | S21 (13 MHz) | +7.6 dB (the −3 dB point) | +7.6 dB | Match |
 | S21 (50 MHz) | about −1.0 dB | −1.7 dB | Match (Fig. 5 includes the 80 nH lead and 5 pF stray capacitance) |
+
+</details>
 
 The differences at the emitter and collector (0.07 to 0.15 V) are within 10 % and stay within the "about" of the text.
 

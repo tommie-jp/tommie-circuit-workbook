@@ -54,6 +54,10 @@ Analog Discovery 3 で状態遷移だけを試験する。回路図 (2-4 の図4
 
 ### 図 1・1b: ユニット 1 (同期とエッジ検出)
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図1 同期とエッジ検出のブレッドボード (ユニット 1)
@@ -162,7 +166,11 @@ wires:
   - a27 -- a24 pink
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-1.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/09-state-machine-build-1.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -356,13 +364,17 @@ wires:
   - al14 -- al12 purple
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/09-state-machine-build-1.svg)
+</details>
 
 - 図 1b: 9×15 cm のユニバーサル基板を横に置く (54 列 × 33 行)。+ の筋を上 (30 行)、GND の筋を下 (4 行) に通し、IC は左から U6 が `e15`、U5 が `v15`、U7 が `ag15`、U8 が `ar15` に向きをそろえて 1 列に並べた (回していない)。74HC74 の 1Q→2D と 1PRE→1CLR は胴の下 (半田面) で結ぶ。IC のあいだの列が縦の線で埋まるので、隣の IC へ渡る 4 本 (A5 の `aa13`〜`ae13`、B1 の `af13`〜`ah13`、NE440 の `ae14`〜`al14`、E440 の `aq13`〜`at13`) も半田面で胴の下を通す。信号線の道筋と他ユニットの箱のピンの並びは、交差が少なくなるように選んだ (+ と GND の筋と各 IC への電源の線が基板を区切るので、いくつかは跨ぐ)。check のネットリストは図 1 と同じ
 
 - IC は 74HC74 が 2 個 (U5、U6)、74HC04 (U7)、74HC08 (U8)。CLK は 4 つのフリップフロップの CLK ピン (PIN 3、11) へ、箱の CLK から 1 本ずつ引く。
 
 ### 図 2・2b: ユニット 2 (間隔タイマと窓)
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -446,7 +458,11 @@ wires:
   - i21 -- i15 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-2.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/09-state-machine-build-2.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -584,13 +600,17 @@ wires:
   - s9 -- s12 green
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/09-state-machine-build-2.svg)
+</details>
 
 - 図 2b: 7×9 cm のユニバーサル基板 (26 列 × 31 行)。IC は U11 が `f6`、U9 が `h24`、U10 が `r16` (U9・U10 は 180 度回した)。+5 V は上の `c` 行から U11 の VCC と U9 の ENT へ配り、U9 の中を通って VCC (`h24`) から U10 へ回す。GND は U9 の上の `d` 行の筋から右の縁の 25 列を下りて U10 へ、U10 から 10 列を上がって U11 へ回す。+ と GND の線は交わらない。半田面で胴の下を通す線は、どれも同じ IC の中の結線: U9 の CLR・B・ENP・ENT を VCC へ、U11 の使わないゲートの入力を GND へ、U10 の 1Y→3A と 2A→3B。U10 の 2A→3B (QD) の線は、ピンの並びの都合で QC・1Y・TO の線と交わる。ほかの交差は、信号が電源の枝を跨ぐ所。check のネットリストは図 2 と同じ
 
 - 74HC163 (U9) のデータ入力は、B (PIN 4) だけ +5 V、A・C・D (PIN 3、5、6) は GND で、値 2 を読み込む。CLR (PIN 1)、ENP (PIN 7)、ENT (PIN 10) は +5 V。
 
 ### 図 3・3b: ユニット 3 (状態を動かす条件)
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-3.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -692,7 +712,11 @@ wires:
   - b26 -- b38 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-3.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/09-state-machine-build-3.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -871,13 +895,17 @@ wires:
   - at16 -- at17 green
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/09-state-machine-build-3.svg)
+</details>
 
 - 図 3b: 9×15 cm のユニバーサル基板を横に置く (54 列 × 33 行)。IC は U12 が `c20`、U13 が `q20`、U14 が `ae20`、U15 が `as20` で、信号の流れの順に横一列に向きをそろえて並べた (回していない)。+ の筋を上 (30 行)、GND の筋を下 (9 行) に通し、各 IC の VCC (左上) は上の筋へ、GND (右下) は下の筋へ短い枝で結ぶ。S3 の箱は上、ほかの箱は下に置いた。半田面で胴の下を通す線は、どれも同じ IC の中の結線: 4 個とも使わないゲートの入力を GND へ、U13 の 2A→3B (E440)、U14 の 2Y→3A。信号どうしが交わるのは、同じ箱へ行く 2 本のピンに挟まれたピン (U13 と U14 の 1B、U15 の 1A) へ、別の IC から線が来る所。ほかの交差は、信号が電源の枝を跨ぐ所。check のネットリストは図 3 と同じ
 
 - IC は 74HC86 (U12)、74HC08 (U13)、74HC32 (U14)、74HC02 (U15)。入力が 9 本と出力が 3 本ある。図 3 では入力を上の箱、S3 だけ下の箱から入れる。図 3b は逆で、S3 を上の箱、ほかを下の箱から入れる。
 
 ### 図 4・4b: ユニット 4 (状態レジスタと出力)
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-4.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -941,7 +969,11 @@ wires:
   - b23 -- b20 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-4.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/09-state-machine-build-4.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -1065,7 +1097,7 @@ wires:
   - r4 -- r8 pink
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/09-state-machine-build-4.svg)
+</details>
 
 - 図 4b: 5×7 cm のユニバーサル基板を横に置く (24 列 × 18 行)。IC は U16 が `k8` (180 度回した)、U17 が `n11` (回していない)。+ の筋を上 (14 行)、GND の筋を下 (3 行) に通し、U16 の VCC (右下) は 12 列を上がって + の筋へ、U17 の VCC (左上) は上の筋へ結ぶ。半田面で胴の下を通す線は、どれも同じ IC の中の結線: U16 の ENP→ENT (EN) と、U17 の 1Y→3A (S3)。信号どうしが交わるのは、QA と QB が U16 と U17 で同じ向きに並ぶ所と、U17 の 2Y→3B が胴の外を回るので OUT と 3A がそれを跨ぐ所。ほかの交差は、信号が電源の枝を跨ぐ所。check のネットリストは図 4 と同じ
 
@@ -1077,6 +1109,10 @@ wires:
 ブロック全体の 74HC は 13 個で、8 Hz の遅い動作なので、電流は目安で 1 mA に満たず、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる。
 T880 は 3 回目の T440 のあと、+5 V の線を押しボタンで触れて H にする。AD3 の DIO は 3.3 V の出力で、74HC (5 V) の H の下限 3.5 V に届かないので使わない。
 本物の T440・T880 は検出の回路 ([03-detect.md](03-detect.md)) が作る。ここでは、それが無くても状態遷移だけを試験できるようにする。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-5.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -1115,7 +1151,7 @@ wires:
   - AD.2- -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/09-state-machine-build-5.svg)
+</details>
 
 - 基板 1〜4 の電源 (5 V と GND) と、4 枚のブレッドボードの間の信号は、これまでの図のとおり。AD3 とつなぐのは、基板 1 の CLK・T440・T880 の入力と、基板 4 の OUT の出力
 - 押しボタン S1 (12 列) は +5 V につなぎ、T880 (8 列) へ渡す。R1 (10 kΩ (キロオーム)) は、押さないとき T880 を L に保つプルダウン
@@ -1129,6 +1165,10 @@ wires:
 図6 は、T440 の 3 回のあと T880 を触れたときの見えるはずの画面で、2-4 の図1 (計算) と同じ時刻を CH1・CH2 で見たもの。
 **OUT は T880 のあとの 3.125〜3.25 秒に 1 クロック (0.125 秒) だけ H になる。** 4 回目の T440 を出したり、間隔を 1.5 秒にしたりすると、OUT は出ない (2-4 の図2・図3)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/09-state-machine-build.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図6 T440 (CH1) が 3 回来たあと、OUT (CH2) に 0.125 s のパルスが 1 つ
@@ -1140,7 +1180,7 @@ cursors: [1.5s, 3.2s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/09-state-machine-build.svg)
+</details>
 
 ## 見るべき値
 

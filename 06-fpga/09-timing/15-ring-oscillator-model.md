@@ -113,6 +113,10 @@ N = 9: 周期 9.000 ns (2 x N x TPD = 9.000 ns)
 モデルの周期は、`2 × N × TPD` と一致した。モデルは式を確かめただけで、実物の遅れについては何も言っていない。
 図1は、N = 5 のモデルの各段の出力。モデルの時刻で 10 ns に `en` を 1 にしたあと、変化が 0.5 ns ずつずれて輪を回る。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/15-ring-oscillator-model.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 モデル (TPD = 0.5 ns, N = 5)。変化は 1 段ずつ 0.5 ns ずれ、周期は 5 ns
@@ -129,7 +133,7 @@ signals:
 cursors: [12.6ns, 17.6ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/15-ring-oscillator-model.svg)
+</details>
 
 W0〜W4 は各段の出力 (W0 が NAND、W4 が最後のインバータ)。カーソル X1 = 12.6 ns と X2 = 17.6 ns は W4 の立ち下がりの 2 つで、
 ΔX (Δ はデルタ) = 5.00 ns、1/ΔX = 200 MHz。`2 × 5 × 0.5 ns = 5 ns` と合う。**モデルの値であって、FPGA の値ではない。**

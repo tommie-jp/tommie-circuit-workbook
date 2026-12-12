@@ -44,6 +44,10 @@ SPI はモード 0 (7-4)。この題で使う命令は 3 つ。
 
 ## つなぎ方
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/06-spi-flash-read.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -70,7 +74,7 @@ U --> PC : txd (17)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/plantuml/06-spi-flash-read.svg)
+</details>
 
 - 7-4 の `spi_master` は 1 バイトごとに CS を上げる。フラッシュの命令は**何バイトも続く間 CS を 0 のままにする**ので、CS を外へ出した `spi_byte` を作った
 - UART の 1 バイト (86.8 µs) は SPI の 1 バイト (1.2 µs) よりずっと遅い。**SPI のクロックはマスターが出すので、UART が空くまで次の SCK を出さずに待てる。**
@@ -295,6 +299,10 @@ openFPGALoader -b tangnano9k --external-flash -o 0x100000 data.bin
 
 シミュレーションの変わり目の時刻を写した。0x9F の命令の CS の立ち下がりを 0 s とし、命令の 1 バイトと、返ってくる最初の 1 バイトを見る。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/06-spi-flash-read.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 0x9F を送ると、次の 8 クロックで 0x85 が返る (モデルの値)
@@ -309,7 +317,7 @@ signals:
 cursors: [148ns, 296ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/logic/06-spi-flash-read.svg)
+</details>
 
 - MOSI は 0x9F = 1001 1111 を上のビットから出す。SCK の立ち上がり (148 ns から 148 ns ごと) の所で 1・0・0・1・1・1・1・1 と読める
 - MISO は 2 バイト目の 8 クロックで 0x85 = 1000 0101。フラッシュは SCK の立ち下がりで次のビットを出し、FPGA は次の立ち上がりの直前に読む
@@ -320,6 +328,10 @@ cursors: [148ns, 296ns]
 ## 電池で動かす
 
 図3 は、書き込んだあとの Tang Nano 9K を単 3 電池 3 本 (4.5 V) で動かす配線。読んだ値は USB シリアルで PC へ送るので、PC で読むあいだは USB をつないだままにする (D<sub>1</sub> があるので電池をつないだままでもよい)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/06-spi-flash-read.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -344,7 +356,7 @@ wires:
   - -t32 -- a32 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/06-spi-flash-read.svg)
+</details>
 
 - 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
   上の + レール (`a5` から) へ。+ レールからボードの `5V` (31 番ピン、27 列) へ赤の線を下ろす。

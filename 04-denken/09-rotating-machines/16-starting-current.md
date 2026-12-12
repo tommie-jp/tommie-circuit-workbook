@@ -31,6 +31,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/16-starting-current.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 S2 を開けば Rst を通して、閉じれば直入れで始動する
@@ -56,7 +60,7 @@ wires:
   - 1,9 -- 7,9 -- 9,9 -- 11,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/16-starting-current.svg)
+</details>
 
 - B1 は単 3 電池 3 本 (4.5 V)。始動の一瞬に 1 A を超えて流れ、USB 給電の AD3 の Supplies の目安 (5 V で 200 mA) を超えるので 9-1 と同じ電池にする
 - S1 が電源のスイッチ。S2 は始動抵抗 Rst (10 Ω) を短絡するスイッチで、**閉じておけば直入れ、開いておけば Rst を通した始動**
@@ -75,6 +79,10 @@ wires:
 | — | 計器 | Analog Discovery 3 の Scope (2 ch) |
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/16-starting-current.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -117,7 +125,7 @@ wires:
   - AD.2- -- -b24 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/16-starting-current.svg)
+</details>
 
 - 電池は上の赤・青レール。S1 (4〜8 列) の先の 8 列から、Rst (b 行) と S2 (d 行) が並んで 13 列へ渡る
 - 13 列がモータの + (橙)、17 列がモータの − (緑)。Rs (17〜21 列) の先は 21 列から上の青レールへ
@@ -136,6 +144,10 @@ wires:
 手順: S1 を切り、S2 を閉じる (直入れ)。Scope を Single で待たせて S1 を入れる (図3)。S1 を切ってモータが止まるのを待ち、
 S2 を開いてもう一度 (図4)。図4 のあと、回り切ってから S2 を閉じると、Rst の分の電圧が戻って少し速くなる (始動器の操作そのもの)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/16-starting-current-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 直入れ — 始動電流の山は 1.05 A、16 ms で半分に下がる
@@ -147,7 +159,11 @@ cursors: [1.8ms, 15.9ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/16-starting-current-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/16-starting-current-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -160,7 +176,7 @@ cursors: [1ms, 51.8ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/16-starting-current-2.svg)
+</details>
 
 図はモデルの理想の形。電流の立ち上がりは巻線のインダクタンス (L / (Ra + R) = 0.5 ms・0.14 ms) で少し丸まり、
 その間にも回り出すので、山は Is = V / (Ra + R) より少し低い。図4 の CH1 だけ縦を 100 mV/div に上げた (200 mV/div では 1.6 目盛しか振れない)。
@@ -195,6 +211,8 @@ GND 基準の題で、測る所は図1 のまま ([回路の本の 0-3](../../01
 コンデンサ J / (Ke × Kt) = 4.88 mF に置き換えた (その電圧が E)。摩擦は回っている間だけ流れる 15 mA。電池は内部抵抗なし。
 **モータの値はモデルの仮定で、実測ではない。** Rst = 0 と 10 Ω を別々に回した。
 
+<details><summary>結果の表</summary>
+
 | 始動 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 直入れ | 山 | 1.05 A | 1.047 A | 合う |
@@ -204,6 +222,8 @@ GND 基準の題で、測る所は図1 のまま ([回路の本の 0-3](../../01
 | Rst 10 Ω | 山 | 0.318 A | 0.318 A | 合う |
 | Rst 10 Ω | 半分に下がる時刻 | 51.8 ms | 51.78 ms | 合う |
 | Rst 10 Ω | 100 ms 後 | 86 mA | 86.0 mA | 合う |
+
+</details>
 
 図3・図4 は、この結果を 2 つの指数の式で近づけて描いた (山と半分の時刻を LTspice に合わせた)。
 

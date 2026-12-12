@@ -252,6 +252,10 @@ OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で数えた (`
 
 時刻はシミュレーションのクロックの数 × 37.037 ns (27 MHz) で、測った値ではない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/17-picorv32-fpga-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 pin0 は 30 038 クロックで 1 周期。27 MHz なら 1.1125 ms (899 Hz)
@@ -265,10 +269,14 @@ cursors: [0us, 1112.519us]
 trigger: PIN0 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/17-picorv32-fpga-1.svg)
+</details>
 
 - ΔX (Δ はデルタ) = 1.1125 ms が 6008 命令ぶん。**1 秒の命令の数 = 6008 ÷ ΔX = 540 万命令/s**
 - 反転から反転までは 15 019 クロック = 556.26 µs。11-16 の Soft-FPGA と**クロックの数は同じ**で、1 クロックの長さだけが違う
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/17-picorv32-fpga-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -285,7 +293,7 @@ cursors: [0us, 86.741us]
 trigger: TXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/17-picorv32-fpga-2.svg)
+</details>
 
 - `H` (0x48) と `e` (0x65) のスタートビットの間隔は 2342 クロック = 86.74 µs (11-13 の図3 と同じ)
 - S1 を離してから最初のスタートビットまでは 55 クロック (2.0 µs) ほど。ボタンを 2 段で受ける分と、スタックの用意の命令の分である

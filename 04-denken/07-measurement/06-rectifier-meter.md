@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/06-rectifier-meter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 整流形の計器のモデル (精密全波整流と平均)
@@ -68,7 +72,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/06-rectifier-meter.svg)
+</details>
 
 - U1・U2 は TL072 の 2 回路。電源は AD の Supplies の ±5 V
 - **1 段目 (U1、R1・R2・D1・D2)** は精密半波整流。v > 0 のとき X = −v、v < 0 のとき X = 0。
@@ -79,6 +83,10 @@ style:
   これが可動コイルの計器の振れに当たる。表示の値は、この直流を 1.11 倍して求める
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/06-rectifier-meter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -119,7 +127,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/06-rectifier-meter.svg)
+</details>
 
 - TL072 は `r180` で置き、上の段 (e14〜e17) が 4・3・2・1 番 (1 段目)、下の段 (f14〜f17) が 5・6・7・8 番 (2 段目)
 - 1 段目: 3 番 (15 列) は黒い線で GND。R1 (6〜10 列) から緑の線で 2 番 (16 列) へ。D2 (16〜17 列、帯を 16 列)
@@ -140,6 +148,10 @@ wires:
 
 波形を切り替えたら 0.1 s (5 R5C1) 待ってから読む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/06-rectifier-meter-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 正弦波 — 出力 (CH2) は平均値 1.27 V、1.11 倍すると CH1 の RMS 1.41 V と合う
@@ -150,7 +162,11 @@ ch2: {wave: ch1 | abs | rc 20ms, range: 1V/div, position: 0div}
 measure: [vmax, rms, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/06-rectifier-meter-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/06-rectifier-meter-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -162,7 +178,7 @@ ch2: {wave: ch1 | abs | rc 20ms, range: 1V/div, position: 0div}
 measure: [vmax, rms, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/scope/06-rectifier-meter-2.svg)
+</details>
 
 図の CH2 は v の絶対値を時定数 20 ms で均した理想の線 (リップルは 1 % 足らず)。
 
@@ -206,12 +222,16 @@ measure: [vmax, rms, avg]
 
 `sim/06-rectifier-meter.cir` で山 2 V の正弦波・方形波・三角波 (1 kHz) の実効値と |v| の平均値を過渡解析で読んだ。計器のダイオードの落ちは入れていない (理想整流)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 正弦波 実効値 / 平均 | 1.41 / 1.27 V | 1.412 / 1.271 V | 合う |
 | 方形波 | 2.00 / 2.00 V | 2.000 / 2.000 V | 合う |
 | 三角波 | 1.15 / 1.00 V | 1.155 / 1.000 V | 合う |
 | 表示 (1.11 × 平均) | 1.41 / 2.22 / 1.11 V | 1.41 / 2.22 / 1.11 V | 合う |
+
+</details>
 
 ## 出典
 

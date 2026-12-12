@@ -24,6 +24,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/15-ring-oscillator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 リングオシレータ (CD4069UB のインバータ 3 段、各段に R と C)
@@ -63,7 +67,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/15-ring-oscillator.svg)
+</details>
 
 - 図1 は 3 つのインバータ U1A・U1B・U1C (同じ CD4069UB の中) と、各段の R1〜R3・C1〜C3。C3 から先の線が下を回って U1A の入力へ戻る輪
 - CD4069UB はバッファの無いインバータ (UB) で、入力がゆっくり変わっても出力が暴れにくい。74HC04 (バッファ付き) は入力の変化を 4.5 V で 500 ns 以内にするよう
@@ -71,6 +75,10 @@ style:
 - CH1 は 1 段目の出力 (2 番)、CH2 は 2 段目の出力 (4 番)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/15-ring-oscillator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -109,7 +117,7 @@ wires:
   - SC.2- -- -b20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/15-ring-oscillator.svg)
+</details>
 
 図2 は CD4069UB を溝をまたいで 12〜18 列に挿した (切り欠きを左、1 番が左下の `f12`)。使うのは下の側のインバータ 3 つ (1→2、3→4、5→6 番)。
 
@@ -130,6 +138,10 @@ wires:
 | Time | 10 µs/div (100 µs に約 3 周期) |
 | Trigger | CH1、立ち上がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/15-ring-oscillator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 段目 (CH1) と 2 段目 (CH2) — 約 31 kHz、2 段目は 5.4 µs 遅れて逆向き
@@ -141,7 +153,7 @@ cursors: [0, 5.38us]
 measure: [freq, vmax, vmin, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/15-ring-oscillator.svg)
+</details>
 
 図3 は LTspice の値で描いた想定の波形で、実測ではない。CH1 が上がってから 5.4 µs (カーソルの間隔) で CH2 が下がる。これが 1 段の遅れ t<sub>d</sub> で、
 6 倍 (32.3 µs) が 1 周期。出力の High と Low は 50 % ずつ。2 つの波は同じ尺度 (2 V/div) で、重ならないよう 0 V の位置だけを上下にずらした。
@@ -182,6 +194,8 @@ CD4069UB のしきい値は電源の半分の近くで個体ごとに少しず�
 `sim/15-ring-oscillator.cir` で図1 を過渡解析で走らせ、周波数・High の割合・1 段の遅れ・各点の振れを読んだ。
 CD4069UB は動作のモデル (しきい値 2.5 V、利得 約 25 倍、出力の抵抗 1 kΩ、入力の容量 10 pF) で、データシートの値から置いた仮定であり、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 周波数 (C 1 nF) | 約 31 kHz | 30.98 kHz | 合う |
@@ -191,6 +205,8 @@ CD4069UB は動作のモデル (しきい値 2.5 V、利得 約 25 倍、出力�
 | 出力の High の割合 | 約 50 % | 50.0 % | 合う |
 | 出力の振れ | 0.1〜4.9 V | 0.10〜4.90 V | 合う (モデルに置いた出力の抵抗の分) |
 | 各段の入力の振れ | 約 1.0〜4.0 V | 1.00〜4.00 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -49,6 +49,10 @@ A・B は電流で上限が決まり、電圧の余裕を使い切れない。�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/20-collector-loads-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 抵抗負荷 (Rc 270 Ω、8-1 と同じ段)
@@ -82,13 +86,17 @@ wires:
   - J2.2 -- 11,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/20-collector-loads-1.svg)
+</details>
 
 - 8-1 の段 (R1・R2・Re・Rc) と同じ。違いはエミッタのバイパス Ce を 10 µF の電解から **1 µF の積層セラミック** に替えたこと
   (電解は MHz で ESL が効いてバイパスにならない。1 µF は 1.9 MHz で 0.08 Ω)
 - 8-1 で基板に載せていた出力のアッテネータは、この題では**ケーブルの先の SMA のパッド**にして校正に含める (「掃引の設定」)。
   だから S21 の読みがそのままアンプの利得になる
 - J1・J2 の外皮は GND。電源は +5 V の記号で描き、ブレッドボードでは上のレールに入れる
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/20-collector-loads-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -123,13 +131,17 @@ wires:
   - J2.2 -- 11,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/20-collector-loads-2.svg)
+</details>
 
 - Rc を軸物のコイル 100 µH (8-4 のバイアス T と同じ物) に替えただけ。**直流は通し (コレクタは 5 V)、交流では 1.2 kΩ の高い Z** で、50 Ω の負荷に電流を渡す
 - 100 µH の軸物は 9 MHz あたりに自己共振がある (8-4 の図3)。それより上ではコイルでなくコンデンサ (約 3 pF) に見えるが、
   30 MHz でも 1.8 kΩ あるので、この題の範囲では負荷の邪魔をしない。**チョークの上限は、自己共振よりトランジスタの f<sub>T</sub> が先に効く**
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/breadboard/20-collector-loads.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -170,7 +182,7 @@ wires:
   - d8 -- d15 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/breadboard/20-collector-loads.svg)
+</details>
 
 - 左が共通の段 (C1・R1・R2・Q1・Re・Ce)、**15 列目から右が負荷**。灰色の線 (8 → 15 列目) がコレクタを負荷まで運ぶ。
   1.9 MHz なら 7 穴ぶん (18 mm) の線は問題にならない
@@ -201,6 +213,10 @@ VNA 自身の出力より強くなって CH1 の上限 (0-3) に届かないよ�
 ## 見るべき値
 
 計算値 (ハイブリッド π の等価回路、f<sub>T</sub> 80 MHz、h<sub>FE</sub> 200。パッドは校正に含めた後の S21)。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/20-collector-loads.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -260,7 +276,7 @@ notes:
   - band 1.8M 1.9M: 1.9 MHz 帯
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/20-collector-loads.svg)
+</details>
 
 | 負荷 | 1 MHz | 1.857 MHz | 5 MHz | 10 MHz | 30 MHz | 山・3 dB 幅 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -277,10 +293,14 @@ notes:
 8-1 と同じハイブリッド π のモデル (g<sub>m</sub> 0.165 S、r<sub>π</sub> 1.2 kΩ、C<sub>π</sub> 327 pF、C<sub>µ</sub> 2 pF、r<sub>bb′</sub> 50 Ω、r<sub>o</sub> 23 kΩ) を置いて解いた。
 図4 と「見るべき値」の表はその値。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 負荷 | S21 の目安 (本文の式) | LTspice (1.857 MHz) | 判定 |
 | --- | --- | --- | --- |
 | A 抵抗 | 22.4 dB | 21.5 dB | 合う (r<sub>bb′</sub>・r<sub>o</sub> と、1.9 MHz で f<sub>T</sub> の落ちが始まる分) |
 | B チョーク | 23.5 dB | 23.0 dB | 合う |
+
+</details>
 
 f<sub>T</sub> を 200 MHz (C<sub>π</sub> 129 pF) にしても 1.857 MHz の値は A・B とも +0.5 dB 以内しか変わらない (5 MHz より上の落ち方は大きく変わる)。
 

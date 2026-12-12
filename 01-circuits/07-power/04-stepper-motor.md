@@ -17,6 +17,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/04-stepper-motor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ULN2003 ボードでステッピングモータを駆動する
@@ -57,7 +61,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/04-stepper-motor.svg)
+</details>
 
 - ULN2003 は、ダーリントン接続 (2-4 で見た、トランジスタ 2 個の組) のスイッチを 7 回路入れた IC で、
   そのうち 4 回路をこのモジュールが使う。各入力には直列抵抗 (約 2.7 kΩ (キロオーム)) が内蔵されているので、
@@ -74,6 +78,10 @@ style:
 
 28BYJ-48 に付いてくる ULN2003 ドライバボードの代わりに、ULN2003A の IC そのもの (DIP-16) をブレッドボードに挿して、同じ回路を組む。
 モータはブレッドボードに挿さず、線 (COM と A〜D の 5 本) でつなぐ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/04-stepper-motor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -126,7 +134,7 @@ wires:
   - ADS.GND -- -b16 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/04-stepper-motor.svg)
+</details>
 
 - 上のレールの左上に別電源の 5 V (赤が +、黒が −) を入れる。U1 の 9 番 (COM、12 列の上段) と、モータの COM (赤線、14 列の + レール) を + に、
   8 番 (GND、12 列の下段) を下の − レールへつなぐ。上下の + レール (29 列) と − レール (20 列) は、それぞれ線でつなぐ (レールは上下でつながっていない)
@@ -154,6 +162,10 @@ wires:
 Patterns は DIO0〜DIO3 を Custom の 4 本のパルス (1 本ずつ順に H) にして、ステップの間隔を 10 ms (100 Hz) にする。
 Scope は 1+ を IN1、2+ を IN2 にして、2 ch とも 500 mV/div、10 ms/div。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/04-stepper-motor.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 IN1 の次に IN2 が H になる — 1 ステップ 10 ms (100 Hz)
@@ -165,7 +177,7 @@ cursors: [5ms, 15ms]
 measure: [vmax, freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/04-stepper-motor.svg)
+</details>
 
 図3 は理想の形。IN1 は 40 ms の周期で 10 ms だけ H (3.3 V) になり、IN2 はそれより 10 ms 遅れて 10 ms だけ H になる。
 カーソルの 5 ms は IN1 だけが H の真ん中、15 ms は IN2 だけが H の真ん中で、2 つの間 ΔX (Δ はデルタ) = 10 ms が 1 ステップの時間 (1/ΔX = 100 Hz)。

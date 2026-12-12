@@ -31,6 +31,10 @@ device: SA
 図 1 は発振回路を 1 つの箱にまとめ、tinySA へつなぐ所を描く。**発振回路の中は回路の教科書の
 3-2 の図 1 と同じ形**で、値を上のとおり替え、LED (R1・D1) は外す。部品の配線は図 2。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/05-square-wave-harmonics-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 の発振回路を 20 dB パッドで tinySA へ
@@ -59,7 +63,7 @@ wires:
   - X2.GND -| 11,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/05-square-wave-harmonics-1.svg)
+</details>
 
 - 555 (NE555、バイポーラ) の出力の High は電源より低い。TI のデータシートでは
   5 V・100 mA 引き出したときの V<sub>OH</sub> が標準 3.3 V (電源から約 1.7 V 落ちる)。
@@ -80,6 +84,10 @@ wires:
 約 20 mA に抑える** (出力抵抗 約 45 Ω は、データシートの 4.5 V・4 mA での V<sub>OH</sub> 4.3 V・
 V<sub>OL</sub> 0.17 V から見積もった目安)。
 こちらは比較のための回路図だけで、ブレッドボードには組まない。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/05-square-wave-harmonics-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -110,7 +118,7 @@ wires:
   - X2.GND -| 14,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/05-square-wave-harmonics-2.svg)
+</details>
 
 - パッドの入口の電圧は High で 5 V × 52.8 / (45 + 150 + 52.8) ≈ **1.07 V**、Low で 0 V。
   555 の版より振幅が小さく、どの次数も約 10 dB 低く出る
@@ -121,6 +129,10 @@ wires:
 
 555 の版だけをブレッドボードに組む。回路の教科書の 3-2 の配線から LED (R1・D1) を外し、
 3 番 (OUT) を ATT 経由で tinySA へ出す。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/breadboard/05-square-wave-harmonics.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -163,7 +175,7 @@ wires:
   - SA.GND -- -b19 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/breadboard/05-square-wave-harmonics.svg)
+</details>
 
 - 上の赤いレールに 5 V を入れる (Analog Discovery 3 の Supplies の V+ か、USB の 5 V)。上下のレールは 1 列で渡してある
 - DIP8 の挿し方と電源・RESET の考え方は回路の教科書の 3-2 と同じ (溝をまたいで挿す、
@@ -234,6 +246,8 @@ D はデータシートの標準のしきい値 (5 V で V<sub>T+</sub> 2.9 V・
 `sim/05-square-wave-harmonics.cir` で、555 (D = 56.6 %・V<sub>H</sub> = 3.3 V・189.5 kHz) と 40106 + 74HC14 (D = 47.9 %・74HC14 の出力抵抗 45 Ω + R<sub>s</sub> 150 Ω・V<sub>H</sub> = 5 V・177.3 kHz) を
 理想のパルス源 (立ち上がり・立ち下がり 100 ns) にして、20 dB パッドの先 (50 Ω) の電圧を `.four` で読んだ。電力は V<sub>peak</sub>² / (2 × 50 Ω)。しきい値・デューティは本文の値で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 版 | 次数 | 本文の電力 / 基本波との差 | LTspice | 判定 |
 | --- | --- | --- | --- | --- |
 | 555 | 1 | −3.7 dBm / 0 dB | −3.7 dBm / 0 dB | 合う |
@@ -246,6 +260,8 @@ D はデータシートの標準のしきい値 (5 V で V<sub>T+</sub> 2.9 V・
 | 同 | 3 | −23.1 dBm / −9.7 dB | −23.1 dBm / −9.7 dB | 合う |
 | 同 | 4 | −37.3 dBm / −23.9 dB | −37.1 dBm / −23.8 dB | 合う |
 | 同 | 5 | −27.8 dBm / −14.4 dB | −27.9 dBm / −14.6 dB | 合う |
+
+</details>
 
 本文の周波数 (189.5 kHz・177.3 kHz)・D (56.6 %)・パッド入口の電圧 (1.07 V)・High のときの電流 (62 mA) も算術で合う。しきい値から D を出す所 (V<sub>T+</sub> 2.9 V・V<sub>T−</sub> 1.9 V) と NE555 の出力の High (3.3 V) はデータシートの値で、SPICE の対象外。
 

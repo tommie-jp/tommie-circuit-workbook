@@ -37,6 +37,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/13-saw-filter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 SAW フィルタを CH0 と CH1 の間に (50 Ω のまま)
@@ -59,7 +63,7 @@ wires:
   - J2.2 -- 15,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/13-saw-filter.svg)
+</details>
 
 - U1 は 3 ピンの箱の記号で代わりに描いた。実物の GND は 4 本 (1・3・4・6 番) で、図では 1 本にまとめた
 - T1・T2 は図2 の線路 (L1 と L1n、L2n と L2)。915 MHz 用は U1 を SF2098E に替えるだけ
@@ -70,6 +74,10 @@ wires:
 両面の銅張り基板 (FR4、1.6 mm) に**コプレーナ線路 (CPWG)** を彫る。表の銅に溝を 2 本切って線を残し、
 表の残りと裏の全面を GND にする。SAW の GND の 4 本のピンは、線の両脇の表の GND にそのまま乗る。
 同じ基板を 2 枚作り、U1 だけ替える。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/13-saw-filter.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -103,7 +111,7 @@ notes:
   - text 30,20.5: "U1 (3×3 mm): 2 番が入力・5 番が出力・ほかは GND"
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/copper/13-saw-filter.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -130,6 +138,10 @@ notes:
 図のモデルは、規格の帯域と損失に合わせた LC の**等価回路** (チェビシェフ 0.5 dB を 3 段と 5 段、
 共振器の Q で損失を入れた。形の目安で、SAW の中身ではない)。SF2136E の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/13-saw-filter-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -153,9 +165,13 @@ notes:
   - band 433.05M 434.79M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/13-saw-filter-1.svg)
+</details>
 
 SF2098E。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/13-saw-filter-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -185,7 +201,7 @@ notes:
   - band 902M 928M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/13-saw-filter-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -223,6 +239,8 @@ notes:
 `sim/13-saw-filter.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 431.44 MHz | S21 | −5.02 dB | −5.03 dB | 合う |
@@ -233,6 +251,8 @@ notes:
 | 図4 | 915 MHz | S21 / S11 | −1.90 dB / −22.47 dB | −1.90 dB / −22.46 dB | 合う |
 | 図4 | 928 MHz | S21 / S11 | −2.91 dB / −10.95 dB | −2.92 dB / −10.95 dB | 合う |
 | 図4 | 940 MHz | S21 / S11 | −28.68 dB / −0.41 dB | −28.68 dB / −0.41 dB | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。VSWR 1.8 → S11 −10.9 dB (Γ (ガンマ) = 0.8/2.8) と、60 Ω の段差の −21 dB は算術。
 

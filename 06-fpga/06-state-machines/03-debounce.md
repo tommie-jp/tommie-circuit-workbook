@@ -32,6 +32,10 @@ device: PICO
 
 跳ねを取る回路は、「今採っている値」(`clean_n`) と、「違う値が何クロック続いたか」(`cnt`) を持つ小さな状態機械。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/03-debounce.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -45,13 +49,17 @@ skinparam defaultFontName "Noto Sans CJK JP"
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/03-debounce.svg)
+</details>
 
 - 状態は `clean_n` の 1 ビット (1 = 離している、0 = 押している)。`cnt` は状態に付いたデータで、6-1 の `timer` と同じ役
 - 入力が今の状態と同じ値に戻ったら、`cnt` を 0 から数え直す。跳ねている間は 20 まで届かない
 - 押している状態へ移るクロックで、`press` を 1 クロックだけ 1 にする
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/03-debounce.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -105,7 +113,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/circuit/03-debounce.svg)
+</details>
 
 - 回路は 6-2 と同じ。線で結ぶ代わりに、同じ名前の端子どうしがつながっている
 - `RAW` は D1 (生の入力で反転)、`CLN` は D2 (跳ねを取ってから反転)、`HLD` は D3 (跳ねを取った値)、`BTN` は押しボタン
@@ -128,6 +136,10 @@ style:
 電源は 3.3 V (Pico 2 の GPIO)。教科書の既定の 5 V から外すのは、Pico 2 のピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/03-debounce.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -164,7 +176,7 @@ wires:
   - AD.GND -- -b50 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/breadboard/03-debounce.svg)
+</details>
 
 - 6-2 の図3と同じ配線。D1 (30 列) が GP15、D2 (36 列) が GP14、D3 (42 列) が GP16、ボタン (3 列) が GP0
 - AD3 の DIO3 (紫) をボタンの 3 列に挿し、跳ねる入力をそのまま見る。DIO0〜DIO2 (緑) は 3 つの LED の列
@@ -390,6 +402,10 @@ PASS
 ボタンの跳ねは、シミュレーションに入れた例の形 (押してから 3.1 ms、2 回離れる) をそのまま描いた。
 実物の跳ねの回数と長さはボタンごとに違う。D1〜D3 の時刻は、この跳ねを入れたシミュレーションの値。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/03-debounce.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 跳ねると D1 は 2 回反転して元に戻り、D2 は約 25 ms 後に 1 回だけ変わる (跳ねは例)
@@ -406,7 +422,7 @@ cursors: [14ms, 40ms]
 trigger: BTN falling at 10ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/03-debounce.svg)
+</details>
 
 - X1 (14 ms) は跳ね終わった直後。D1 は 1 (12.5 ms で点いた) で、D2・D3 はまだ 0
 - X2 (40 ms) では D1 は 0 に戻り (15.5 ms で消えた)、D2 と D3 が 1。押したのは 1 回なので、正しいのは D2

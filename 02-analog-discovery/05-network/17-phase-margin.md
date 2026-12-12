@@ -22,6 +22,10 @@ CH1 で − 入力、CH2 で出力を見ると、比 CH2/CH1 は −A(f) × (出
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/17-phase-margin.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 フォロアの輪を交流だけ切る (Rdc 1 MΩ で直流を閉じ、Cinj から W1 を注入)
@@ -47,7 +51,7 @@ wires:
   - 13,3 -- 15,3 -- 17,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/17-phase-margin.svg)
+</details>
 
 - U1 は 5-14 と同じ LM358 のフォロアで、出力に C<sub>L</sub> (470 pF。外す・1 nF にも替える)。違うのは帰還の線だけ
 - R<sub>dc</sub> (1 MΩ) と C<sub>inj</sub> (1 µF) の角周波数は 1/(2π (π はパイ) × 1 MΩ × 1 µF) = 0.16 Hz。掃引の 10 kHz では C<sub>inj</sub> の
@@ -55,6 +59,10 @@ wires:
 - 測る比 H = CH2/CH1 = −T。**|H| = 1 の周波数での H の位相が、そのまま位相余裕**になる (T の位相 + 180°)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/17-phase-margin.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -87,7 +95,7 @@ wires:
   - AD.2- -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/17-phase-margin.svg)
+</details>
 
 - 5-14 の図2 から、白の帰還の線 (1 番と 2 番の間) を R<sub>dc</sub> (1 MΩ) に替え、W1 を C<sub>inj</sub> (1 µF) を通して 2 番 (IN1−、9 列) へ入れる
 - CH1 (1+) は 9 列 (− 入力)、CH2 (2+) は 8 列 (出力)。C<sub>L</sub> は 8 列から下の − レールへ
@@ -108,6 +116,10 @@ W1 を 5 mV と小さくするのは、低い周波数でループ利得が大�
 0 dB の周波数 (C<sub>L</sub> 470 pF で 861 kHz) の時間波形が図3 (計算値)。CH1 と CH2 は同じ振幅で、CH2 が 26° 進む。
 この 26° が位相余裕。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/17-phase-margin.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 CL 470 pF・861 kHz — 振幅は同じ (|T| 1)、CH2 が 26° 進む = 位相余裕 26°
@@ -118,7 +130,7 @@ ch2: {wave: sine 861kHz 5mV phase 26.4deg, range: 2mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/17-phase-margin.svg)
+</details>
 
 ## 部品
 
@@ -141,6 +153,10 @@ measure: [vpp, phase]
 | C<sub>L</sub> 470 pF | 861 kHz | **26°** | +7.27 dB |
 | C<sub>L</sub> 1 nF | 700 kHz | **16°** | +11.5 dB |
 | R<sub>iso</sub> 1 kΩ + 470 pF (C<sub>L</sub> を R<sub>iso</sub> の先に) | 857 kHz | 58° | 山なし |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/17-phase-margin.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -248,7 +264,7 @@ notes:
   - mark 700k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/17-phase-margin.svg)
+</details>
 
 分かること:
 
@@ -266,6 +282,8 @@ notes:
 `sim/17-phase-margin.cir` で図1 を AC 解析した。オペアンプは 5-14 と同じ線形のモデル (仮定で、実測ではない)。
 C<sub>L</sub> を 24 pF・494 pF・1.024 nF、R<sub>iso</sub> 1 kΩ + 494 pF に振り、H = V(出力)/V(− 入力) の 0 dB の点を読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 10 kHz の \|H\| | 120 倍 (41.6 dB) | 119.96 倍 | 合う |
@@ -273,6 +291,8 @@ C<sub>L</sub> を 24 pF・494 pF・1.024 nF、R<sub>iso</sub> 1 kΩ + 494 pF に
 | 0 dB の周波数・位相 (470 pF) | 861 kHz・26° | 860.6 kHz・26.4° | 合う |
 | 0 dB の周波数・位相 (1 nF) | 700 kHz・16° | 700.2 kHz・16.2° | 合う |
 | 0 dB の周波数・位相 (R<sub>iso</sub> 1 kΩ) | 857 kHz・58° | 856.7 kHz・58.2° | 合う |
+
+</details>
 
 ## 出典
 

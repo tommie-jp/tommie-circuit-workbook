@@ -53,6 +53,10 @@ MLT-3 で、どちらも教科書の範囲を超える。
 クロックを取り戻せるので、別にクロックの線を引かなくてよい。代わりに、線の上の変わり目は
 ビットの速さの 2 倍 (最大 20 M 回/秒) になる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/01-link-pulse.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 マンチェスター符号 — 1 はビットの中央で立ち上がり、0 は立ち下がり
@@ -65,7 +69,7 @@ signals:
 cursors: [850ns, 950ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/logic/01-link-pulse.svg)
+</details>
 
 図1 は符号の説明の図で、計器の画面ではない (BIT はビットの区切りを示す 10 MHz、DATA は送るビット、
 TX が線の上の電圧の高低)。DATA の `1010101011` はプリアンブルの終わりと SFD (後述) の終わりで、
@@ -116,6 +120,10 @@ PC に番地を配るので、設定は要らない。PC からルータの番�
 
 ## つなぎ方
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/plantuml/01-link-pulse.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -131,10 +139,14 @@ BO .. AD : ピン 3・6 を 1+ 1-\nピン 1・2 を 2+ 2-
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/plantuml/01-link-pulse.svg)
+</details>
 
 PC とルータの間に覗き窓を挟み、ルータから PC へ向かう対 (ピン 3・6) にオシロの ch1、PC からルータへ向かう対
 (ピン 1・2) に ch2 を掛ける。10BASE-T と 100BASE-TX が使う線は、この 4 本だけ (ピン 4・5・7・8 は使わない)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/circuit/01-link-pulse.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -173,7 +185,7 @@ notes:
   - text 1,3.9 small left: ピン 3・6 (ルータから PC へ)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/circuit/01-link-pulse.svg)
+</details>
 
 ### 方法 A: 短い LAN ケーブルの途中を剥ぐ (おすすめ)
 
@@ -194,6 +206,10 @@ notes:
 何度でも使え、短絡の心配がない。ただし 2 個のジャックは向きが逆になるので、**ピン 1・2・3・6 の 4 本が基板の上で交差する**
 (ジャックを基板の左右の縁に向かい合わせに置くと、ピンの並びが上下で逆になるため)。交差は被覆線で跨ぐ。
 ピン 4・5・7・8 は使わないので渡さない。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/perfboard/01-link-pulse.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -238,7 +254,7 @@ notes:
 unused: [J1.P4, J1.P5, J1.P7, J1.P8, J2.P4, J2.P5, J2.P7, J2.P8]
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/perfboard/01-link-pulse.svg)
+</details>
 
 - 7×5 cm のユニバーサル基板 (24 列 × 18 行) を横に置き、**J1 (ルータ側) を F 列の 16〜9 行、J2 (PC 側) を S 列の 9〜16 行**に、
   ヘッダの 8 本を挿す。J1 は上からピン 1〜8 (P1〜P8)、J2 は 180° 回した向きなので下からピン 1〜8
@@ -291,6 +307,10 @@ USB の NIC には 10 Mb/s を選べない物がある。選べない PC では�
 62.5 µs 後) が入る。16 ビットで「自分は 10/100 の全二重・半二重ができる」と相手に伝える
 (自動ネゴシエーション)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/01-link-pulse-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 FLP バースト — 125 µs ごとのクロックパルス (ch1 = ルータからの対)
@@ -301,7 +321,7 @@ cursors: [0, 125us]
 measure: [vmax, period]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/01-link-pulse-1.svg)
+</details>
 
 図3 はクロックパルスだけを描いた (データパルスはビットが 1 の所にだけ、2 本の真ん中 62.5 µs に出る)。
 時間軸を 500 µs/div にすると 1 バースト (2 ms ほど) が入り、20 ms/div にすると 16 ms ごとの
@@ -315,6 +335,10 @@ PC を 10 Mb/s にしてからつなぐ。両方が FLP を交わして 10BASE-T
 16 ms (8〜24 ms) ごとに出す。NLP は幅 100 ns の正のパルス 1 発で、FLP の 1 発と同じ形だ。
 ch1 (ルータの送り) と ch2 (PC の送り) のどちらにも、独立に出る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/01-link-pulse-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 NLP 1 発 — 幅 100 ns、振幅 2.5 V
@@ -325,7 +349,7 @@ cursors: [0, 100ns]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/01-link-pulse-2.svg)
+</details>
 
 図4 の `pulse 62.5Hz` は 16 ms ごとの繰り返しで、1 画面 (1 µs) には 1 発だけが入る。
 実物のパルスは角が丸く、立ち下がりのあとに小さく負に振れてから 0 V に戻る (トランスの応答)。
@@ -337,6 +361,10 @@ PC からルータに `ping` を打つ。ch2 (PC の送り) に要求のフレ�
 応答のフレームが出る。フレームの先頭はプリアンブルで、`1010…` のマンチェスターは
 **5 MHz の方形波** (±2.5 V) に見える。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/01-link-pulse-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図5 プリアンブル — 1010… のマンチェスターは 5 MHz の方形波
@@ -347,7 +375,7 @@ cursors: [0, 200ns]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/05-ethernet-10base-t/scope/01-link-pulse-3.svg)
+</details>
 
 プリアンブルのあと (SFD の最後の `11` から) はデータに応じて変わり目の間隔が 50 ns と 100 ns で
 混ざり、方形波には見えなくなる。フレームの終わりは正側に 250 ns 以上とどまってから 0 V に戻る

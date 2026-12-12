@@ -139,6 +139,10 @@ verilator --binary --timing --top-module tb_rup 11-rup-tb.v 11-rup.v 01-uart-tx.
 
 シミュレーションの最初の `PI` CR LF と、その応答の変わり目を写した。`P` のスタートビットの立ち下がりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/11-rup.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 PI と CR LF を送ると、LF を受けた直後から +PI と CR LF が返る
@@ -156,7 +160,7 @@ cursors: [6344us, 8391.5us]
 trigger: RXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/11-rup.svg)
+</details>
 
 - 読み下しは 16 進で出した。図の読み下しの速さは 4808 bps (1 ビット 208 µs) にした。テストベンチの送り手も Pico 2 の送信も 1 ビット 208 µs (16 クロック) で、4800 bps (208.3 µs) で読むと、字の間をあけない送り手の 2 字目の頭を取り違えるため。IN は 0x50 (`P`)・0x49 (`I`)・0x0D (CR)・0x0A (LF)、OUT は 0x2B (`+`)・0x50・0x49・0x0D・0x0A
 - X1 (6344 µs) は LF のスタートビットの真ん中、X2 (8391.5 µs) は応答の `+` のスタートビットの真ん中。ΔX の 2047.5 µs が

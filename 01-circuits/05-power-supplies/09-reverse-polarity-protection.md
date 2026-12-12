@@ -20,6 +20,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/09-reverse-polarity-protection-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイオード方式
@@ -36,7 +40,11 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/09-reverse-polarity-protection-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/09-reverse-polarity-protection-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -59,7 +67,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/09-reverse-polarity-protection-2.svg)
+</details>
 
 - 図1: D1 (ショットキーダイオード、1N5819) を電源の + 側に直列に入れるだけ。
   正しい向きなら D1 が導通して電流が流れ、逆向きなら D1 が電流を止める。
@@ -83,6 +91,10 @@ style:
 負荷電流は約 50 mA (5 V で 0.25 W) で、USB 給電の Supplies の目安には収まる。ただし逆接続の実験では電源の線を入れ替えるので、AD3 の V+ と GND を入れ替えると Scope と共通の AD3 の GND が回路の + 側に来て取り違えやすい。**ここは USB アダプタ (5 V) を電源にし、AD3 は電圧を読む Scope だけに使う。**
 ブレッドボードを通る電流は 50 mA で、1 穴 200 mA の範囲に収まる。逆接続の実験は、電源の線を入れ替える (+5 V を GND の穴へ、GND を +5 V の穴へ) ことで行う。
 この題は直流の電圧だけを見るので、オシロの波形の図は付けない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/09-reverse-polarity-protection-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -115,10 +127,14 @@ notes:
   - text below: 上の赤レール = +5V、青レール = GND。逆接続の実験は PS の線を入れ替える
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/09-reverse-polarity-protection-1.svg)
+</details>
 
 - D1 (1N5819) はアノードを 10 列、カソード (帯のある側) を 14 列に挿す。+5 V は赤の線 `+t10 → a10` で D1 のアノードの列へ。RL1 (100 Ω (オーム)、1/2 W 以上) は D1 のカソードの列 14 から 18 列へ渡し、黒の線 `a18 → -t18` で GND へ
 - Scope の 1+ (橙) は D1 のカソードの 14 列 (`d14`、負荷に届く電圧)、2+ (緑) は上の赤レール (電源の電圧)。1− と 2− (黒) は上の青レールへ。2 つの差が D1 の電圧降下 (約 0.4 V)
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/09-reverse-polarity-protection-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -152,7 +168,7 @@ notes:
   - text below: 上の赤レール = +5V、青レール = GND。ゲート (10 列) は GND、ドレイン (11 列) は電源側
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/09-reverse-polarity-protection-2.svg)
+</details>
 
 - Q1 (IRF9540、TO-220) は、印字のある面を手前に、ピンを下に向けて、左から G (ゲート)・D (ドレイン)・S (ソース) の順。図は G を 10 列、D を 11 列、S を 12 列に挿す。この並びは Vishay の IRF9540 のデータシート (Document Number 91078、S11-0512 Rev. B、2011-03-21 版) の TO-220AB の図 (G・D・S) と合う。別のメーカーの品を使うときはその品のデータシートも見る
 - **ゲート (10 列) は黒の線 `a10 → -t10` で GND へ、ドレイン (11 列) は赤の線 `+t11 → a11` で電源の + 側へ、ソース (12 列) は負荷へ**。2-5 の MOSFET スイッチと D・S の向きが逆。RL2 (100 Ω、1/2 W 以上) は 12 列から 16 列へ渡し、黒の線 `a16 → -t16` で GND へ
@@ -188,12 +204,16 @@ LTspice (1N5819 は一般に出回るモデル、IRF9540 は V<sub>th</sub> = �
 RL = 100 Ω・電池 5 V を確かめた。逆向きにつなぐと、どちらの方式も RL の電流は 0 (ダイオード 32 µA (マイクロアンペア)、MOSFET 1 nA) で、保護は効く。
 正しい向きの値は次のとおりで、表の仮定 (0.40 V・0.2 Ω) と少し違う。
 
+<details><summary>結果の表</summary>
+
 | 項目 | ダイオード方式 | P-MOSFET 方式 |
 | --- | --- | --- |
 | 負荷電流 | 47.4 mA | 49.6 mA |
 | 保護素子の電圧降下 | 0.26 V (表の仮定 0.40 V) | 0.044 V (表の仮定 0.010 V) |
 | 負荷に届く電圧 | 4.74 V | 4.96 V |
 | 保護素子の消費電力 | 12 mW | 2.2 mW |
+
+</details>
 
 ダイオードの V<sub>F</sub> は、モデルでは 47 mA で 0.26 V と、表の 0.40 V より低い。
 MOSFET の降下が表より大きいのは、V<sub>GS</sub> が約 −5 V しかなく、R<sub>DS(on)</sub> が 0.2 Ω ではなく 0.9 Ω 前後まで上がるため。

@@ -22,6 +22,10 @@ CH1 のレベルでトリガしても同じ絵は出せるが、それは段の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/23-digital-bus-trigger.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 74HC393 の 4 ビットを抵抗の重みで 1 本の電圧にする
@@ -68,7 +72,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/23-digital-bus-trigger.svg)
+</details>
 
 - W1 (1 kHz、0〜3.3 V の方形波。図の 1.65 V は振幅で、オフセットも 1.65 V) を 74HC393 の 1CLK へ。1CLR は GND (数え続ける)。
   74HC393 は **CLK の立ち下がりで 1 つ進む** 4 ビットの 2 進カウンタで、1QA が最下位
@@ -82,6 +86,10 @@ RD (1QD、最上位) 10 kΩ (キロオーム)、RC 20 kΩ、RB 40 kΩ、RA 80 k�
 OUT から見た抵抗は 4 本の並列で 5.3 kΩ。CH1 の 1 MΩ で 0.5 % 下がる。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/23-digital-bus-trigger.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -118,7 +126,7 @@ wires:
   - AD.1- -- -b26 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/23-digital-bus-trigger.svg)
+</details>
 
 U1 (74HC393) は 12〜18 列。1 番 (1CLK) が左下の f12 で、下のブロックに 1CLK・1CLR・1QA〜1QD・GND が並ぶ。
 カウンタの出力は 4 列が隣り合うので、抵抗を左右に分けた: 1QA・1QB の RA・RB は左の 6 列へ、1QC・1QD の RC・RD は右の 24 列へ。
@@ -141,6 +149,10 @@ U1 (74HC393) は 12〜18 列。1 番 (1CLK) が左下の f12 で、下のブロ�
 CH1 に見えるはずの画面が図3、同じ瞬間のデジタル ch が図4 (Scope の画面ではデジタル ch は CH1 の下に並ぶ。ここでは分けて描いた)。
 図3 のトリガは描く都合で CH1 の 3.2 V の立ち上がりにしてある。3.2 V を上に横切るのは 14→15 の 1 か所だけなので、Bus = 15 でトリガしたのと同じ絵になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/23-digital-bus-trigger.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 バス = 15 でトリガした CH1 (t = 0 で 3.30 V、1 ms 後に 0 V)
@@ -151,7 +163,11 @@ cursors: [-0.5ms, 0.5ms]
 measure: [vmax, vmin, period]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/23-digital-bus-trigger.svg)
+</details>
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/logic/23-digital-bus-trigger.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -169,7 +185,7 @@ cursors: [10ms, 11ms]
 trigger: Q0 rising at 10.5ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/logic/23-digital-bus-trigger.svg)
+</details>
 
 図4 の横軸は窓の左端からの時刻で、図3 の t = 0 が図4 の 10.5 ms (T の印) に当たる。
 カーソル X1・X2 は図3 も図4 も、トリガの 0.5 ms 前と 0.5 ms 後 (番号 14 と 15)。
@@ -214,12 +230,16 @@ trigger: Q0 rising at 10.5ms
 `sim/23-bus-trigger-dac.cir` で、番号 n (0〜15) の 4 ビットを 0 V / 3.3 V の理想の電圧源にして (74HC393 の出力抵抗は 0 と仮定)、
 RA〜RD と CH1 の 1 MΩ をつないだ OUT を `.dc` で読んだ。カウンタの動きとトリガの条件は算術で確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 番号 1 の OUT | 0.214 V | 0.213 V | 合う |
 | 番号 7 / 8 の OUT | 1.54 V / 1.76 V | 1.535 V / 1.748 V | 合う (1 MΩ のぶん 0.5 % 低い) |
 | 番号 14 の OUT | 3.09 V | 3.069 V | 合う (同上) |
 | 番号 15 の OUT | 3.30 V (1 MΩ で 3.28 V) | 3.283 V | 合う |
+
+</details>
 
 算術: 1 kHz の立ち下がりごとに 1 つ進むので、15 は 16 ms に 1 回、1 ms だけ続く。図3 の読み値 (X1 3.09 V、X2 3.30 V、周期 16.00 ms) と合う。
 途中の値は、n から n + 1 への変化で下から続く 1 のビットが順に 0 になる並びを書き出して数えた (0 が途中に出るのは 1→2・3→4・7→8 の 3 か所、15 は 0 か所)。

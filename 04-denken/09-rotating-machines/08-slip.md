@@ -29,6 +29,10 @@ s = 0 では缶から見た磁束が変わらず、うず電流もトルクも�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/08-slip.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 磁石を回すモータ (左) と、ストロボの LED (右)
@@ -55,7 +59,7 @@ wires:
   - 10,8 -- 12,8 -- 15,8
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/08-slip.svg)
+</details>
 
 - 左: 9-3 と同じ、軸の先に磁石 2 個 (N・S を向かい合わせて) を付けたモータを、単 3 電池 1 本 (1.5 V) で回す。缶を安全な速さに抑えるため、9-3 の電池 1〜3 本の一番遅い段にする
 - Rs (1 Ω) はモータの GND 側のシャント。CH1 = I × 1 Ω に整流子のリップルが乗る。リップルの周波数 f から磁石の回転数は Ns = 60 f / 6 = 10 f [rpm] (9-2、1 回転に 6 回)
@@ -98,6 +102,10 @@ wires:
 3. そのまま缶の黒い印を見る。缶は磁石より遅いので、印は**ゆっくり逆向きに回って**見える。10 秒に何回、逆に回るかを数える。逆に回る速さが Ns − N (すべりの速さ)
 4. 缶の縁に紙の帯を軽く当ててブレーキを掛ける。印が速く逆に回り出して数えられなくなったら、W1 を下げて**缶の印が止まる**周波数を探す。それが N / 60
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/08-slip.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 リップル 206 Hz = 磁石 2060 rpm、ストロボ 34.3 Hz で磁石の印が止まる
@@ -108,7 +116,7 @@ ch2: {wave: pulse 34.3Hz 2.5V offset 2.5V duty 10%, range: 2V/div, position: 0.8
 measure: [avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/08-slip.svg)
+</details>
 
 図は手順 2 の画面。リップルの形と振幅 (±3 mA) は**仮の値** (整流子の作りで違う)。電流 30 mA は 9-1 の無負荷の 15 mA に、磁石の保持具の空気の抵抗と、
 缶のうず電流が磁石を引き戻す力 (缶を回す力の反作用) の分を足した目安。
@@ -141,6 +149,8 @@ GND 基準の題 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscillos
 
 見るのは回転の速さで、うず電流のトルクは SPICE の対象外。式の算術だけ確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | Ns | 2060 rpm | (1.5 − 0.03 × 4) ÷ 0.00067 = 2059.7 | 合う |
@@ -150,6 +160,8 @@ GND 基準の題 ([回路の本の 0-3](../../01-circuits/00-measure/03-oscillos
 | s = 0.20 の N とストロボ | 1650 rpm、27.5 Hz | 0.80 × 2059.7 = 1647.8、/ 60 = 27.46 | 合う |
 | 二次周波数 | 1.0 Hz / 6.9 Hz | 0.03 × 34.33 = 1.03、0.20 × 34.33 = 6.87 | 合う |
 | LED の電流 | 9.1 mA | (5 − 2.0) / 330 = 9.09 mA | 合う |
+
+</details>
 
 ## 出典
 

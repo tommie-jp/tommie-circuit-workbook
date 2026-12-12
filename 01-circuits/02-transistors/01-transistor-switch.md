@@ -26,6 +26,10 @@ hFE が 100 なら、ベースに 1 mA 流すとコレクタに最大 100 mA 流
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/01-transistor-switch.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 NPN トランジスタで LED をスイッチする (W1 で入れ、CH2 と CH1 で比べる)
@@ -53,7 +57,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/01-transistor-switch.svg)
+</details>
 
 +5 V は Analog Discovery の電源出力 V+ (WaveForms の Supplies で 5 V にして入れる)。
 入力はスイッチの代わりに W1 (Analog Discovery の波形発生器。1-3 で使った) の 0 V / 5 V の方形波で入れる。
@@ -68,6 +72,10 @@ W1 を 0 V にすると LED は消える。CH2 は入力 (`RB` の左端)、CH1 
   ずっと小さいので、hFE が低い個体でも確実に飽和する (スイッチとして使うときの基本)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/01-transistor-switch.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -97,7 +105,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/01-transistor-switch.svg)
+</details>
 
 図2 のとおり、部品はすべて上半分に挿し、GND はすべて上の − レールに取る (下のレールは使わない)。
 5 V は Analog Discovery の V+ (赤) から上の + レールへ。
@@ -115,6 +123,10 @@ wires:
 
 W1 を 100 Hz・0 V / 5 V の方形波にし (目には半分の明るさで点きっぱなしに見える。点滅を目で見たいときは 1 Hz に下げる)、CH2 (入力) と CH1 (コレクタ) を同じ 1 V/div で重ねる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/01-transistor-switch.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH2) とコレクタ (CH1) — 入力が 5 V の間だけコレクタが 0.2 V に落ちる
@@ -125,7 +137,7 @@ ch2: {wave: square 100Hz 2.5V offset 2.5V, range: 1V/div, position: -3div}
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/01-transistor-switch.svg)
+</details>
 
 図3 の CH1 は CH2 を裏返した形になる。エミッタを GND につなぐこの形 (エミッタ接地) のスイッチは、入力と出力が逆向きに動く。入力が 5 V の間、コレクタは
 V<sub>CE(sat)</sub> ≈ **0.2 V** まで落ち、LED には (5 − 0.2 − 2.0) / 330 Ω ≈ 8.5 mA が流れる。
@@ -161,6 +173,8 @@ V<sub>CE(sat)</sub> ≈ **0.2 V** まで落ち、LED には (5 − 0.2 − 2.0) 
 Q1 は 2SC1815 の代用モデル (`09-rf/sim/agc.cir` と同じ IS・BF・VAF・IKF。目安から作った仮定で、実測ではない)、
 LED は V<sub>F</sub> が約 1.5 V (1 µA)・約 2.0 V (8.5 mA) になる仮定のモデル、CH1 は 1 MΩ の負荷として置いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I<sub>B</sub> (W1 = 5 V、RB = 10 kΩ) | 0.43 mA | 0.428 mA | 合う |
@@ -168,6 +182,8 @@ LED は V<sub>F</sub> が約 1.5 V (1 µA)・約 2.0 V (8.5 mA) になる仮定�
 | V<sub>CE(sat)</sub> | 約 0.2 V | 0.14 V | 合う (モデルの値。本文はデータシートの目安) |
 | W1 = 0 V のコレクタ (CH1 に 1 MΩ) | 約 3.5 V | 3.43 V | 合う |
 | RB = 100 kΩ (I<sub>B</sub> ≈ 43 µA、hFE = 250 のモデル) | hFE 200 超なら点いたまま | I<sub>C</sub> 8.4 mA、V<sub>CE</sub> 0.23 V で点いたまま | 合う |
+
+</details>
 
 hFE を 100 に下げたモデルなら RB = 100 kΩ では I<sub>C</sub> が 4 mA 台に減って暗くなる (本文の「O ランクでは飽和が外れる」と同じ向き)。
 

@@ -18,6 +18,10 @@ MOSFET) は、どちらもローサイドだった。同じ負荷 (LED) を今�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/07-high-side-low-side.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ローサイド (左) とハイサイド (右) の比較
@@ -56,7 +60,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/07-high-side-low-side.svg)
+</details>
 
 - ローサイド (図1 の左): 負荷 (R1・D1) を VCC 側に固定し、GND 側を Q1 (N チャネル
   MOSFET) で開閉する。2-1・7-2 と同じ形。IN1 (GPIO) が H で ON になる、素直な向きだ。
@@ -76,6 +80,10 @@ style:
   7-8 のゲートドライバ IC 参照)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/07-high-side-low-side.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -121,7 +129,7 @@ wires:
   - AD.2- -- -t6 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/07-high-side-low-side.svg)
+</details>
 
 - 電源は AD3 の Supplies の V+ (5 V) を使う。LED 2 個で約 18 mA (下の表の 9 mA × 2) なので、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まり、ブレッドボードの 1 穴 200 mA・ブレッドボード全体 500 mA の内側でもある
 - 左がローサイド、右がハイサイド。+ レールの赤い線は上下 (`+t29` と `+b29`) をつないで、ブレッドボードの下側の Q2 のソースと Rpu2 にも 5 V を届ける。− レールも同じ (`-t30` と `-b30`)
@@ -153,6 +161,10 @@ Q1 (2N7000) のピンの並びについて、**実物で確かめる: onsemi の
 W1・W2 はどちらも Simple の Square、Frequency 100 Hz、Amplitude 2.5 V、Offset 2.5 V、Symmetry 50 % (0〜5 V の方形波)。
 目で見て確かめるときは 1 Hz にする。Scope は 1+ を IN1、2+ を Q2 のドレインにして、2 ch とも 1 V/div、2 ms/div。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/07-high-side-low-side.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 IN が H の間は D1 (ローサイド) が、L の間は D2 (ハイサイド) が点く
@@ -164,7 +176,7 @@ cursors: [2.5ms, 7.5ms]
 measure: [vmax, vmin, freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/07-high-side-low-side.svg)
+</details>
 
 図3 は理想の形。CH1 は IN1 (= IN2)、CH2 は Q2 のドレイン。カーソルの 2.5 ms は IN が H の真ん中 (CH1 = 5 V、CH2 = 0 V)、7.5 ms は L の真ん中 (CH1 = 0 V、CH2 = 約 4.9 V)。
 IN が H の間は Q1 が ON で D1 が点き、Q2 は OFF でドレインは R2・D2 を通って GND に引かれ 0 V になる。

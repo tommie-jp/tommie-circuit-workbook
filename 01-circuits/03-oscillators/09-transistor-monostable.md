@@ -25,6 +25,10 @@ Q2 のコレクタ (出力) に約 0.26 秒のパルスが出ること、その�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/09-transistor-monostable.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 単安定マルチバイブレータ (C1 の帰還と R3 の帰還、引き金は DT から Q1 のベースへ)
@@ -78,7 +82,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/09-transistor-monostable.svg)
+</details>
 
 - 図1 の左が Q1、右が Q2。**C1 は Q1 のコレクタから Q2 のベースへ** (3-1 と同じコンデンサの帰還)、
   **R3 は Q2 のコレクタから Q1 のベースへ** (抵抗の帰還)。R3 の線 (5 行目) が R2 から Q2 のベースへ下りる線 (7 列) と交わる所に黒丸は無く、つながっていない
@@ -87,6 +91,10 @@ style:
 - LED (D1) は Q1 のコレクタにあり、パルスの間 (Q1 がオン) だけ点く。CH1 は Q2 のコレクタ (出力)、CH2 は Q2 のベース (時間を決める点)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/09-transistor-monostable.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -135,7 +143,7 @@ wires:
   - SC.2- -- -b12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/09-transistor-monostable.svg)
+</details>
 
 図2 は回路図と同じく左に Q1、右に Q2 を置いた。上のブロック (a〜e 行) に抵抗・LED・C1、下のブロック (f〜j 行) にトランジスタと引き金を置く。
 
@@ -162,6 +170,10 @@ wires:
 | Time | 100 ms/div、トリガの位置を左から 1 目盛。2 ch とも 0 V を中央から 1 目盛下に |
 | Trigger | CH1、立ち上がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/09-transistor-monostable.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 出力 (CH1) は約 0.26 秒の 1 回のパルス、Q2 のベース (CH2) は −2.7 V から戻る
@@ -173,7 +185,7 @@ cursors: [1ms, 265.5ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/09-transistor-monostable.svg)
+</details>
 
 図3 は LTspice の値 (下の「LTspice での確かめ」) で描いた想定の波形で、実測ではない。引き金で CH1 が 0.14 V から 4.6 V へ上がり、
 カーソルの間隔 264.5 ms のあと元に戻る。同じ瞬間に CH2 は 0.7 V から −2.7 V へ跳び、R2 と C1 の時定数 (0.47 秒) で 5 V へ向かって上がる。
@@ -222,6 +234,8 @@ t ≈ R2 × C1 × ln((5 − (−2.7)) / (5 − 0.6)) = 47 kΩ × 10 µF × ln(7.
 `sim/09-transistor-monostable.cir` で図1 を過渡解析で走らせ、2 回目のパルスの幅と各点の電圧を読んだ。
 Q1・Q2 は 3-1 と同じ 2SC1815 のモデル (BF を 120・250・400 に振る)、LED は 2 V (8 mA 付近) の赤のモデル、1N4148 は汎用のモデルで、どれも仮定であり実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | パルスの幅 (hFE 250) | 約 0.263 秒 (式) | 0.2646 秒 | 合う |
@@ -232,6 +246,8 @@ Q1・Q2 は 3-1 と同じ 2SC1815 のモデル (BF を 120・250・400 に振る
 | パルスの間の LED の電流 | 約 8.6 mA | 8.6 mA | 合う |
 | パルスの間の Q1 のコレクタ | 約 0.14 V | 0.14 V | 合う |
 | 待っている間の Q1 のコレクタ | 約 3.5 V | 3.48 V | 合う |
+
+</details>
 
 ## 出典
 

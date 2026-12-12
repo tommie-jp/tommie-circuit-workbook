@@ -41,6 +41,10 @@ V2 は基本波で作るので段が無い。V2 の値は版によって公表�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/04-dynamic-range.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 から 20 + 20 + 10 dB を通して CH1 へ
@@ -79,7 +83,7 @@ wires:
   - J2.2 -- 12,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/circuit/04-dynamic-range.svg)
+</details>
 
 - A1〜A3 は SMA の固定アッテネータ (オス・メスの筒)。ケーブルの先で校正してから、
   アッテネータどうしを直に重ねてつなぐ
@@ -100,6 +104,10 @@ wires:
 | 平均・帯域 | 既定のまま 1 回測り、次に平均を増やして (または IF の帯域を狭めて) もう 1 回。床が何 dB 下がるかも読む |
 
 **H4** で 50 dB を測ったときの見えるはずの画面。帯ごとの床 (仕様の値) を注釈で書き込んだ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/04-dynamic-range-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -128,13 +136,17 @@ notes:
   - text 600M -60dB: 床 −60 dB
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/04-dynamic-range-1.svg)
+</details>
 
 - 理想の線は全域で −50 dB。実物では 100 MHz と 600 MHz は −50 dB が読め、
   **1.2 GHz の読みは −40 dB 前後でばらつく** (床に埋もれた)
 - 300 MHz と 900 MHz で床が段になるのは、高調波の次数が変わる所 (0-1。段そのものは 9-10 で測る)
 
 **V2** で同じ 50 dB を測ったときの見えるはずの画面。設定は機種と範囲だけ変えた。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/04-dynamic-range-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -161,7 +173,7 @@ notes:
   - band 1.5G 3G: H4 では出ない帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/09-ghz/vna/04-dynamic-range-2.svg)
+</details>
 
 - V2 が 1.2 GHz でも −50 dB を読めれば、同じ帯で H4 より 10 dB 以上広い
 - 2.4 GHz でも読めるか、読めなければ床がいくつかを、Load を 2 つ付けた測り方で確かめて
@@ -184,10 +196,14 @@ notes:
 
 `sim/04-dynamic-range.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2・図3 (20 + 20 + 10 dB のパッド) | 100 MHz・600 MHz・1.2 GHz・2.4 GHz | S21 | −50.0 dB | −50.00 dB | 合う |
 | 同 | 同 | S11 | (理想) | −119.9 dB (検出限界以下) | 合う |
+
+</details>
 
 H4 の床 (70 / 60 / 40 dB) と、平均 4 倍で 6 dB という数字 (10 log₁₀ 4 = 6.02 dB) は計器の仕様で、SPICE の対象外 (後者は算術で合う)。
 

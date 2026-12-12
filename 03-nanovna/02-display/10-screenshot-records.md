@@ -54,6 +54,10 @@ device: H4
 
 2-6 と同じ DUT。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/10-screenshot-records.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 記録する測定 (CH0 の先に R L C を直列)
@@ -74,9 +78,13 @@ wires:
   - 7,1.88 -- 8,1.88
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/circuit/10-screenshot-records.svg)
+</details>
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/perfboard/10-screenshot-records.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -101,7 +109,7 @@ wires:
   - b9 -- GND black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/perfboard/10-screenshot-records.svg)
+</details>
 
 2-6 の基板をそのまま使う。J1 に NanoVNA の CH0 のケーブルをつなぐ。ユニバーサル基板に流れる電流は、NanoVNA の出力が 0 dBm 以下なので数 mA 以下で、ユニバーサル基板の範囲 (1 穴 200 mA) に収まる。
 
@@ -119,6 +127,10 @@ wires:
 この教科書の `vna` の図は、`notes:` に `source` を書くと、**図の下に設定そのもの**
 (範囲・点数・DUT・トレース・マーカー) を刷る。本体のスクリーンショットには校正や
 DUT の中身は写らないので、記録の表で補う。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/10-screenshot-records.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -139,7 +151,7 @@ notes:
   - source
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/02-display/vna/10-screenshot-records.svg)
+</details>
 
 - 読み値は 50.33 MHz で SWR 2.27、22.0 Ω + j0.0 Ω。2-6 の表と同じ点を、形式を変えて
   見ている
@@ -159,11 +171,15 @@ notes:
 
 `sim/10-screenshot-records.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 50.33 MHz | SWR | 2.27 | 2.27 | 合う |
 | 同 | 50.33 MHz | Z | 22.0 Ω + j0.0 Ω | 22.00 Ω + j0.00 Ω | 合う |
 | 同 | 50.33 MHz | S11 (Γ = 0.389) | — | −8.20 dB (0.389) | 2-6 の表と合う |
+
+</details>
 
 ## 出典
 

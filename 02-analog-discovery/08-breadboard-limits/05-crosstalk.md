@@ -20,6 +20,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/05-crosstalk.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 加害側と被害側、寄生容量と終端抵抗
@@ -42,7 +46,7 @@ wires:
   - AD.GND -| 12,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/05-crosstalk.svg)
+</details>
 
 - 加害側 (c3) は W1 が直接駆動し、1+ でその振幅を確かめる
 - 被害側 (c9) は Cstray 経由でしかつながっていない。Rterm (100 Ω) は
@@ -51,6 +55,10 @@ wires:
 - C<sub>stray</sub> は 8-2 と同じく部品ではなく、列が近いことで生じる寄生容量
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/05-crosstalk.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - a11 -- -t11 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/05-crosstalk.svg)
+</details>
 
 - 5 列 (加害側) と 6 列 (被害側) は、8-2 (10 列と 11 列) と同じく隣り合った列
   (どちらも a〜e の側)。Rterm は 6 列から GND レールへ (11 列を経由)。**外した状態も試すので、いったん挿さずに測ってから
@@ -97,6 +105,10 @@ wires:
 図3 の CH2 は振幅 1 V × 9.43 % = 94.3 mV (ほぼ CH1 と同位相)、
 図4 の CH2 は 1 V × 1.55 % = 15.5 mV で、被害側の抵抗 100 Ω のぶん CH1 より 80.5° 進む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/05-crosstalk-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 被害側が浮いたままの 10 MHz (CH2 は 50 mV/div)
@@ -107,7 +119,11 @@ ch2: {wave: sine 10MHz 94.3mV, range: 50mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/05-crosstalk-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/05-crosstalk-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -119,7 +135,7 @@ ch2: {wave: sine 10MHz 15.5mV phase 80.5deg, range: 10mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/05-crosstalk-2.svg)
+</details>
 
 読み値は図3 が CH1 2.00 V・CH2 189 mV (振幅の 2 倍)、図4 が CH2 31 mV・位相 80.5°。
 
@@ -142,6 +158,10 @@ measure: [vpp, phase]
 しない**というのが、ここでの実用上の教訓 (8-9 のデカップリングの置き場所にも
 通じる考え方)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/05-crosstalk.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図5 浮いた列の漏れは −20.5 dB で頭打ち、100 Ω の終端で 10 MHz でも −36 dB
@@ -156,7 +176,7 @@ notes:
   - level -20.5dB
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/05-crosstalk.svg)
+</details>
 
 分かること:
 
@@ -168,12 +188,16 @@ notes:
 
 `sim/05-crosstalk.cir` で、加害側 (0 Ω) → C<sub>stray</sub> 2.5 pF → 被害側 (オシロ入力 1 MΩ ∥ 24 pF、R<sub>term</sub> 無し / 100 Ω) の漏れを交流解析した。
 
+<details><summary>結果の表</summary>
+
 | 条件 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 浮いたまま、1 kHz | −36.2 dB (1.5 %) | −36.20 dB | 合う |
 | 浮いたまま、10 MHz | −20.5 dB (9.4 %)、ほぼ同位相 | −20.51 dB、+0.03° | 合う |
 | R<sub>term</sub> 100 Ω、1 MHz | −56 dB | −56.08 dB | 合う |
 | R<sub>term</sub> 100 Ω、10 MHz | −36.2 dB (1.55 %)、+80.5° | −36.20 dB、+80.5° | 合う |
+
+</details>
 
 ## 出典
 

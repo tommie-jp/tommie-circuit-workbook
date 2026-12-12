@@ -29,6 +29,10 @@ AD のネットワークアナライザで確かめる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/09-negative-feedback.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 非反転増幅の帰還を変える
@@ -54,7 +58,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/09-negative-feedback.svg)
+</details>
 
 - U1 は TL072 の 1 回路目。電源は AD の Supplies の ±5 V
 - R_f = 100 kΩ (キロオーム) のまま、R1 を **1 kΩ (A = 101)**・**10 kΩ (A = 11)**・**外す (A = 1)** と
@@ -62,6 +66,10 @@ style:
 - 入力はネットワークアナライザの W1 (振幅 10 mV)。CH1 で入力、CH2 で出力を測り、比をとる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/09-negative-feedback.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -96,7 +104,7 @@ notes:
   - text small: TL072 (1 回路目で非反転増幅)。使わない 2 回路目は 5 番を GND、6・7 番をつなぐ
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/09-negative-feedback.svg)
+</details>
 
 - TL072 は `r180` で置き、上の段 (e14〜e17) が 4・3・2・1 番。3 番 (IN1+、15 列) に W1 と CH1、
   1 番 (OUT1、17 列) から緑の線で 24 列へ出して CH2 (2+)
@@ -118,6 +126,10 @@ notes:
 10 MHz まで掃引できるが、付属の線で配線すると 9 MHz あたりから上は線そのものの影響が出る。
 A = 1 の −3 dB (約 3 MHz) はその手前で読める。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/09-negative-feedback.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 帰還の量と帯域 (計算) — 増幅度を 1/10 にすると帯域が 10 倍に
@@ -134,7 +146,7 @@ notes:
   - mark 3M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/graph/09-negative-feedback.svg)
+</details>
 
 開ループの線は TL072 の代表値 (直流の増幅度 20 万倍 = 106 dB、GBW 3 MHz) から、
 折れ点を 3 MHz ÷ 20 万 = 15 Hz として描いた。帰還をかけた 3 本は、どれも開ループの線に
@@ -186,12 +198,16 @@ notes:
 
 `sim/09-negative-feedback-1k.cir`・`-10k.cir`・`-open.cir` で 1 次遅れのオペアンプ (A0 = 10⁵、GBW = 3 MHz。本文の TL072 の代表値で、実測ではない) に R_f = 100 kΩ を付けて AC 解析を行った。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | R1 = 1 kΩ の f_H | 29.7 kHz (A = 101) | 29.67 kHz | 合う |
 | R1 = 10 kΩ | 273 kHz (A = 11) | 272.7 kHz | 合う |
 | 外す | 3.0 MHz (A = 1) | 3.000 MHz | 合う |
 | 低い周波数の利得 | 40.1 / 20.8 / 0 dB | 1 kHz で 40.1 / 20.8 / 0 dB (101 倍 / 10.9 倍 / 1) | 合う |
+
+</details>
 
 ## 出典
 

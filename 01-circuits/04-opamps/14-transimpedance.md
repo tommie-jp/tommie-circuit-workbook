@@ -21,6 +21,10 @@ Rf に並列の Cf が無いと出力の角が跳ねる (帰還が不安定に�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/14-transimpedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 フォトダイオードの光電流を Rf で電圧に変える (Cf で安定に)
@@ -62,7 +66,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/14-transimpedance.svg)
+</details>
 
 - 左下の VP・VN は ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - **左は光を出す側**: W1 (0 V と 4 V の方形波、1 kHz) で赤 LED の D1 を点滅させる。R1 (330 Ω) で電流は (4 − 1.9) / 330 ≈ 6.4 mA
@@ -76,6 +80,10 @@ style:
 - Rf を大きくすると感度 (V/A) が上がる。ただし部屋の明かり (BPW34 で 1 klx に約 75 µA (マイクロアンペア)) でも出力が振れ切らない値に止める
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/14-transimpedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -115,7 +123,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/14-transimpedance.svg)
+</details>
 
 - AD3 の V+ は上の赤レール、GND は上の青レール、V− は左端を回して下の青レールへ。電流は LED の 6.4 mA (W1 から) と数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
 - LM358 は 14 列〜17 列。**上ブロック側の回路 (PIN 5〜7) を使う**。+ 入力 (PIN 5、17 列) は `a17 → -t17` で GND、PIN 8 (14 列) は `a14 → +t14` で +5 V、PIN 4 (17 列) は `j17 → -b17` で −5 V
@@ -139,6 +147,10 @@ W1 は 1 kHz の方形波 (Low 0 V・High 4 V)。CH1 で W1、CH2 で TIA の出
 | Time | 200 µs/div (1 kHz が 2 周期) |
 | Trigger | CH1、立ち上がり、2 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/14-transimpedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 LED の点滅 (CH1) とフォトダイオードの出力 (CH2、Iph 20 µA × 10 kΩ)
@@ -150,7 +162,7 @@ cursors: [250us, 750us]
 measure: [vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/14-transimpedance.svg)
+</details>
 
 図3 は光電流を 20 µA と**仮定した**想定図 (LED と D2 の距離と向きで大きく変わる)。CH2 は LED が点いている間 0.2 V、消えている間 0 V で、
 カーソル X1 (250 µs) と X2 (750 µs) が点灯と消灯のそれぞれの真ん中を読む。読んだ高さを 10 kΩ で割ると、光電流が分かる (0.2 V なら 20 µA)。
@@ -190,6 +202,8 @@ LED と D2 を黒い筒で覆ってから測る。表の光電流は 20 µA の�
 C<sub>D</sub> 70 pF (データシートの代表値) で表した。Cf を 100 pF と 0 の 2 通り、比べの「抵抗だけで受ける」も同じファイルで解いた。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz。LM358 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力 (点灯) | 0.2 V | 0.200 V | 合う |
@@ -198,6 +212,8 @@ C<sub>D</sub> 70 pF (データシートの代表値) で表した。Cf を 100 p
 | 立ち上がり (Cf 100 pF) | 約 2.2 µs | 2.05 µs | 合う |
 | Cf を抜いたとき | 約 0.5 µs、行き過ぎ 約 45 % | 0.54 µs、最大 0.290 V (行き過ぎ 45 %) | 合う |
 | 抵抗だけで受けた D2 の電圧 | 約 −0.2 V | −0.200 V | 合う (ダイオードの順方向の電流はモデルに入れていない) |
+
+</details>
 
 ## 出典
 

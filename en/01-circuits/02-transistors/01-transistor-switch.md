@@ -6,7 +6,7 @@ title: Transistor Switch (LED)
 tier: 50
 source: 自作
 board: BB
-ja: 9f8f2a0257e1591e39c0e9e67f0d85d3b3ec41c0
+ja: f7b1ffdca8067d5b561a31b44b2584828086cb0d
 ---
 
 # 2-1 Transistor Switch (LED)
@@ -24,6 +24,10 @@ In this exercise you switch the voltage at the base between 0 V and 5 V to turn 
 using the transistor as a switch. This is the most basic circuit for turning an LED or a relay on and off with a weak signal such as a microcontroller output.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/01-transistor-switch.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -52,7 +56,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/circuit/01-transistor-switch.svg)
+</details>
 
 The +5 V comes from the supply output V+ of the Analog Discovery (set it to 5 V in the WaveForms Supplies).
 In place of a switch, the input is the 0 V / 5 V square wave from W1 (the waveform generator of the Analog Discovery, used in 1-3).
@@ -67,6 +71,10 @@ When W1 goes to 0 V, the LED goes out. CH2 reads the input (the left end of `RB`
   so even a unit with a low hFE saturates reliably (the basic rule when using a transistor as a switch)
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/01-transistor-switch.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -96,7 +104,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/breadboard/01-transistor-switch.svg)
+</details>
 
 As in Fig. 2, all the parts are plugged into the upper half, and every GND is taken from the top − rail (the bottom rails are not used).
 The 5 V goes from V+ (red) of the Analog Discovery to the top + rail.
@@ -114,6 +122,10 @@ so insert it **with the flat face toward the back**.
 
 Set W1 to a 100 Hz, 0 V / 5 V square wave (to the eye the LED stays lit at half brightness; to see it blink, lower the frequency to 1 Hz), and overlay CH2 (input) and CH1 (collector) at the same 1 V/div.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/01-transistor-switch.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Input (CH2) and collector (CH1), 0.2 V while on
@@ -124,7 +136,7 @@ ch2: {wave: square 100Hz 2.5V offset 2.5V, range: 1V/div, position: -3div}
 measure: [vmax, vmin, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/02-transistors/scope/01-transistor-switch.svg)
+</details>
 
 CH1 in Fig. 3 is CH2 turned upside down. A switch of this form, with the emitter grounded (common emitter), moves the output opposite to the input. While the input is 5 V, the collector
 falls to V<sub>CE(sat)</sub> ≈ **0.2 V**, and (5 − 0.2 − 2.0) / 330 Ω ≈ 8.5 mA flows through the LED.
@@ -160,6 +172,8 @@ Read the two end values with Max and Min in Measurements.
 Q1 is a substitute model for the 2SC1815 (the same IS, BF, VAF and IKF as `09-rf/sim/agc.cir`; an assumption made from rough guides, not a measurement),
 the LED is a model assumed to have V<sub>F</sub> of about 1.5 V (at 1 µA) and about 2.0 V (at 8.5 mA), and CH1 is placed as a 1 MΩ load.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | I<sub>B</sub> (W1 = 5 V, RB = 10 kΩ) | 0.43 mA | 0.428 mA | Match |
@@ -167,6 +181,8 @@ the LED is a model assumed to have V<sub>F</sub> of about 1.5 V (at 1 µA) and a
 | V<sub>CE(sat)</sub> | about 0.2 V | 0.14 V | Match (a model value. The text uses the rough guide from the datasheet) |
 | Collector with W1 = 0 V (1 MΩ on CH1) | about 3.5 V | 3.43 V | Match |
 | RB = 100 kΩ (I<sub>B</sub> ≈ 43 µA, model with hFE = 250) | Stays lit if hFE is above 200 | Stays lit with I<sub>C</sub> 8.4 mA and V<sub>CE</sub> 0.23 V | Match |
+
+</details>
 
 With the model's hFE lowered to 100, RB = 100 kΩ cuts I<sub>C</sub> to the 4 mA range and the LED goes dim (the same direction as "an O-rank unit drops out of saturation" in the text).
 

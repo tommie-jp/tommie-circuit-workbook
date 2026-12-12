@@ -17,6 +17,10 @@ RAM やディスクへ**流し込みながら**記録するモードで、バッ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/11-record-mode.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 正弦波を作って測る (1-2 と同じ)
@@ -30,11 +34,15 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/circuit/11-record-mode.svg)
+</details>
 
 1-2 と同じ、正弦波 → 負荷抵抗 → CH1 の回路。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/11-record-mode.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -54,7 +62,7 @@ wires:
   - AD.1- -- a10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/breadboard/11-record-mode.svg)
+</details>
 
 ## 計器の設定
 
@@ -66,6 +74,10 @@ wires:
 記録したあとにスクロールして取り出した 5 ms ぶん (5 周期) が図3。10 s 全体は画面に収まらないので、
 一部を拡大して見る。波形そのものは Repeated モードと同じで、違うのは記録の長さだけ。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/11-record-mode.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 記録した 10 s のうち 5 ms を拡大 — 1.000 kHz・Vpp 2.00 V の正弦波が続く
@@ -76,7 +88,7 @@ cursors: [0, 1ms]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/02-oscilloscope/scope/11-record-mode.svg)
+</details>
 
 ## 見るべき値
 

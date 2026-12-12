@@ -42,6 +42,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/26-transformer-balun.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 トランス型バランの平衡度を測る (測り方 P)
@@ -66,7 +70,7 @@ notes:
   - text 6.5,2.9 center: N
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/26-transformer-balun.svg)
+</details>
 
 - T1 の 2 次 (B1・B2) は GND に繋がない。B1 が P、B2 が N
 - 測り方 N では、J2 (CH1) と R1 を**入れ替える** (B2 を CH1 に、B1 を R1 に)
@@ -76,6 +80,10 @@ notes:
 
 4-10 のユニバーサル基板の 2 次の GND を外し、B2 (k8) から R1・R2 (100 Ω の並列) を通して GND へ落とす。
 GND の筋は 4 行目を回す。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/26-transformer-balun.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -108,7 +116,7 @@ wires:
   - y4 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/26-transformer-balun.svg)
+</details>
 
 - 巻き始め (A1・B1) が上の 10 行目、巻き終わり (A2・B2) が 8 行目 (4-10 と同じ)
 - 測り方 N に替えるときは、k10–x10 と k8–m8 の 2 本を外し、k8–x10 と k10–m8 に付け替える。
@@ -136,6 +144,10 @@ wires:
 
 **測り方 P** の、巻線の容量の無い理想の画面。理想では測り方 N も大きさが同じで、位相が 180° ずれるだけ。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/26-transformer-balun.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -155,7 +167,7 @@ markers:
   - 100M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/26-transformer-balun.svg)
+</details>
 
 −3.5 dB は損失ではない。平衡の 100 Ω のうち CH1 に掛かるのは半分 (P か N の片側) なので、
 \|S21\| = 2 × (2/3) × (1/2) = 2/3 になる。1 MHz で少し下がるのは励磁インダクタンス、
@@ -163,6 +175,10 @@ markers:
 
 **平衡度** — 巻線の容量 (5 pF ずつ) を入れて、測り方 P と N の差を計算した値。VNA の画面ではなく、
 2 つの Touchstone から読む量なのでグラフで示す。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/graph/26-transformer-balun.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -195,7 +211,7 @@ notes:
   - mark 100M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/graph/26-transformer-balun.svg)
+</details>
 
 ## 見るべき値
 
@@ -224,6 +240,8 @@ notes:
 `sim/26-transformer-balun.cir` で、図3 の `dut:` の梯子と、結合コイル (K、k = 22.4 / 22.45) に巻線の容量を
 足した測り方 P と N の回路を LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図・表の値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 / 位相 | −3.77 dB / +13.1° | −3.77 dB / 13.1° | 合う |
@@ -233,6 +251,8 @@ notes:
 | 図4 | 100 MHz | P / N の \|S21\| | −4.99 dB / −3.59 dB | −4.99 dB / −3.59 dB | 合う |
 | 図4 | 30 MHz | P / N の位相 | −4.9° / +169.6° | 4.9° / 169.6° | 合う (大きさ) |
 | 図4 | 100 MHz | P / N の位相 | −17.5° / +143.0° | 17.5° / 143.0° | 合う (大きさ) |
+
+</details>
 
 大きさ (dB) は 7 行すべて合う。LTspice の .meas が返す位相は符号の無い値だったので、位相は大きさだけを比べ、
 符号は同じ回路を節点方程式で解いた値 (表の左) から読んだ。図4 の不平衡はその値から

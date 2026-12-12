@@ -38,6 +38,10 @@ Analog Discovery 3 とロジックアナライザの画面の図は付けない�
 - **ビットストリーム**は、決めた置き場所と配線を、FPGA に書き込む 0 と 1 の並びに直したもの
 - Tang Nano 9K の FPGA は GW1NR-9 (型番 `GW1NR-LV9QN88PC6/I5`)。道具には型番と系列 (`GW1N-9C`) を渡す
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/10-open-synthesis.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -64,7 +68,7 @@ F --> L
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/10-open-synthesis.svg)
+</details>
 
 ## 1. OSS CAD Suite を入れる
 
@@ -198,6 +202,10 @@ Info: No Fmax available; no interior timing paths found in design.
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/10-open-synthesis-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図1 DIP スイッチ 3 つを 55・54・53 番へ。電池でも動かせる
@@ -228,7 +236,7 @@ wires:
   - j20 -- j28 orange [v3]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/10-open-synthesis-1.svg)
+</details>
 
 - DIP スイッチは溝をまたいで 28〜31 列に挿す (8-6 と同じ)。下の列 (j 行) に FPGA の 18〜20 番ピン (IO53・IO54・IO55) から橙と黄の線を引き、
   上の列は a 行から上の − レール (GND) へ落とす。ON にするとピンが 0 になる (FPGA の中のプルアップ、`PULL_MODE=UP`)。31 列のスイッチは使わない
@@ -241,6 +249,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 20K (8-2・8-25) は 8-3 の図3 と同じく `@ b10` に挿す。DIP スイッチは 4 列右の 32〜35 列に置き、同じ 18〜20 列のピンから線を引く。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/10-open-synthesis-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -272,7 +284,7 @@ wires:
   - j20 -- j32 orange [v3]
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/10-open-synthesis-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン | 20K の制約ファイル |
 | --- | --- | --- | --- |

@@ -19,6 +19,10 @@ GPIO の電圧が変わった瞬間に、Pico 2 は今の仕事を止めて、�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/08-rotary-encoder-irq.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 KY-040 の CLK・DT・SW を Pico 2 の GPIO の割り込みで読む
@@ -49,7 +53,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/circuit/08-rotary-encoder-irq.svg)
+</details>
 
 - CLK を GP14、DT を GP15、SW を GP13 へ。モジュールの VCC は Pico 2 の 3V3 (3.3 V) につなぐ。5 V にすると CLK・DT が 5 V まで上がる
   (RP2350 は 3.3 V で動いているときは 5.5 V まで耐えるが、電源を入れる順で外れることがあるので、3.3 V にそろえる)
@@ -60,6 +64,10 @@ style:
 - C1 の上の線は DT の線と交わっているが、つながっていない (点の無い交差)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/08-rotary-encoder-irq.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -92,7 +100,7 @@ wires:
   - SC.2- -- -t49 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/breadboard/08-rotary-encoder-irq.svg)
+</details>
 
 - Pico 2 の `3V3` (9 列の上) を上の + レールへ、`GND` (7 列の上) を上の − レールへ
 - KY-040 (M1) は a40〜a44 に挿す。並びは左から CLK・DT・SW・VCC・GND (基板の印字 `+` が VCC)。**品によって並びが違う**ので、手元の基板の印字で確かめる。
@@ -126,6 +134,10 @@ wires:
 | Measurements | Frequency・Phase |
 | カーソル | X1 を 1 ms (CLK が落ちた直後)、X2 を 13.5 ms (CLK が上がった直後) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/08-rotary-encoder-irq.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 時計回りに回したときの CLK (CH1) と DT (CH2) — DT が 4 分の 1 周期遅れる
@@ -137,7 +149,7 @@ cursors: [1ms, 13.5ms]
 measure: [freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/11-microcontrollers/scope/08-rotary-encoder-irq.svg)
+</details>
 
 - 時計回りでは CLK が先に変わり、DT が 6.25 ms (周期の 4 分の 1、位相で −90°) 遅れて続く。X1 (CLK が落ちた直後) の DT は 3.3 V (H) で、これが「時計回り」の印
 - 反時計回りでは DT が先に変わるので、CLK が落ちた瞬間の DT は L。図の CH2 を CH1 より先に動かした形になる
@@ -252,11 +264,15 @@ while True:
 `sim/08-rotary-encoder-irq.cir` で、CLK の 1 本 (プルアップ 10 kΩ、C1 10 nF、接点) に、閉じた直後に 20 µs 開くはねを 2 回、
 開いた直後に 20 µs 閉じるはねを 1 回入れた (はねの形は仮定)。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 閉じた直後のはね (20 µs 開く) の山 | H と読まれない | 0.60 V | 合う (RP2350 の入力の L の上限 0.8 V (3.3 V のとき) より低い) |
 | 開いたときの立ち上がり (10 %→90 %) | 約 0.22 ms | 0.220 ms | 合う |
 | 開いた 30 µs 後のはね (閉じる) の前の電圧 | H と読まれない | 0.86 V (算術: 3.3 V × (1 − e<sup>−0.3</sup>)) | 合う (H の下限 2.0 V に届く前に戻る) |
+
+</details>
 
 位相のずれ (4 分の 1 周期 = 6.25 ms @ 40 Hz) は算術で確かめた。
 

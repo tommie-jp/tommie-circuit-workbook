@@ -28,6 +28,10 @@ device: H4
 
 7-6 と同じ直列 RLC の**等価回路**。手の影響は **C1 と R1 の値の変化**として表す。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/11-hand-effect.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ダイポールの給電点 (等価回路)。手で R1 と C1 が変わる
@@ -44,7 +48,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/11-hand-effect.svg)
+</details>
 
 | 状態 | R1 | C1 | 共振 f<sub>0</sub> |
 | --- | --- | --- | --- |
@@ -76,6 +80,10 @@ wires:
 
 手を離したときの**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/11-hand-effect-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -94,9 +102,13 @@ markers:
   - 144M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/11-hand-effect-1.svg)
+</details>
 
 エレメントの先に手を近づけたときの**見えるはずの画面** (設定は図2 と同じ。R1・C1 だけ仮定の値に)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/11-hand-effect-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -116,7 +128,7 @@ markers:
   - 144M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/11-hand-effect-2.svg)
+</details>
 
 - X の枠の目盛は図ごとに自動で決まる (図2 と図3 で 0 の高さが違う) ので、値は読み値の表で比べる
 - SWR の谷が 144 MHz から 140 MHz へ**左に動く**。X が 0 を横切る点も同じだけ動く
@@ -153,12 +165,16 @@ markers:
 `sim/11-hand-effect.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 140 MHz | SWR / X | 1.73 / −26.1 Ω | 1.73 / −26.1 Ω | 合う |
 | 図2 | 144 MHz | SWR / X | 1.40 / −0.6 Ω | 1.40 / −0.579 Ω | 合う |
 | 図3 | 140 MHz | SWR / X | 1.60 / −0.8 Ω | 1.60 / −0.805 Ω | 合う |
 | 図3 | 144 MHz | SWR / X | 1.82 / 24.0 Ω | 1.82 / 24.0 Ω | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

@@ -20,6 +20,10 @@ OP アンプは + 入力 = − 入力になるように出力を動かす。− 
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/02-non-inverting-amp.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 非反転増幅
@@ -52,7 +56,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/02-non-inverting-amp.svg)
+</details>
 
 - 左の VP・VN は OP アンプの ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - V1 は 1 kHz・振幅 0.1 V (0 V から山までの高さ。山から谷までは 0.2 Vpp) の信号発生器。C1 (1 µF (マイクロファラド)) で直流を切り (交流だけを通す)、Rb (100 kΩ (キロオーム)) で
@@ -62,6 +66,10 @@ style:
   入力バイアス電流 (入力にわずかに流れ込む直流) で誤差が出る (LM358 は数十 nA なので 100 kΩ でも問題ない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/02-non-inverting-amp.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -103,7 +111,7 @@ notes:
   - text below: 上の赤レール = +5V、上の青レール = GND、下の青レール = −5V (V−)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/02-non-inverting-amp.svg)
+</details>
 
 - 図2 の AD3 は、Supplies (V+・V−) が図1 の VP・VN、W1 が V1 (信号発生器) に当たる。
   電源のレールの分け方は 4-1 と同じ (下の青レールは −5 V で、GND ではない)。
@@ -127,6 +135,10 @@ W1 は 1 kHz・振幅 0.1 V の正弦波 (オフセット 0 V) に、Scope は C
 | Time | 200 µs/div (1 kHz が 2 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/02-non-inverting-amp.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 入力 (CH1) と出力 (CH2) — 出力は 11 倍で同じ向き
@@ -137,7 +149,7 @@ ch2: {wave: sine 1kHz 1.1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/02-non-inverting-amp.svg)
+</details>
 
 図3 は 2 本とも 500 mV/div。CH1 (入力) は 0.2 Vpp (0.4 目盛) の小さな波、CH2 (出力) は 2.2 Vpp (4.4 目盛) で、高さは 11 倍。
 山と谷は同じ時刻に来るので、向きは反転しない。入力が小さくて読みにくいときは、CH1 だけ 50 mV/div に切り替えて形を見る。
@@ -178,12 +190,16 @@ LM358 の出力は、吸い込む電流が約 50 µA を超えると出力段の
 `sim/02-non-inverting-amp.cir` で図1 を過渡解析で走らせた (1 kHz、0.1 V)。オペアンプは 1 極の簡易モデル
 (GBW 1 MHz、SR 0.3 V/µs、出力は V+ − 1.5 V と V− + 0.1 V で頭打ち。LM358 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 入力振幅 (+入力) | 0.1 V | 0.1 V (0.200 Vpp) | 合う |
 | 出力振幅 (R3 = 10 kΩ) | 1.1 V | 1.100 V (2.20 Vpp) | 合う |
 | 出力の位相 | 入力と同じ | 0° (1 kHz で同相) | 合う |
 | R3 を 20 kΩ にしたとき | 21 倍 | 2.10 V (4.20 Vpp、21 倍) | 合う |
+
+</details>
 
 ## 出典
 

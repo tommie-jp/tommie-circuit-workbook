@@ -29,6 +29,10 @@ V1 = 2 V (振幅) なら V2 = 2 V ÷ 35.4 = 56.6 mV (2 次は開放なので巻�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/06-polarity-test.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 U と u をつないで V と v の間を測る
@@ -59,7 +63,7 @@ notes:
   - text 5.8,4.6 small: v
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/06-polarity-test.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。1 kHz、振幅 2 V。1 次の U に入れ、V を GND にする
 - U と u を線でつなぐ。2 次のもう一方の端子 v と V (GND) の間の電圧が、試験の電圧計の読み V
@@ -67,6 +71,10 @@ notes:
 - どちらの線を u にするかで結果が変わる。まず 2 次の線を 1 通りにつないで測り、次に 2 次の 2 本を入れ替えて測る
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/06-polarity-test.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -95,7 +103,7 @@ wires:
   - AD.2- -- -t23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/06-polarity-test.svg)
+</details>
 
 - T1 は 8-1 と同じ挿し方。1 次 (10 kΩ 側) の 2 本を上のブロックの 15 列 (U)・18 列 (V)、2 次 (8 Ω 側) の 2 本を下のブロックの 15 列 (u)・18 列 (v)
 - U と u は緑の線 3 本 (15 列 → 12 列 → 溝を渡る → 15 列) でつなぐ。トランスの胴をよけるため 12 列を回る
@@ -113,6 +121,10 @@ wires:
 
 CH1 と CH2 は 1 V/div では重なって見分けられない。Math の CH2 − CH1 が、V1 と比べて逆相 (180°) なら減極性、同相 (0°) なら加極性。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/06-polarity-test-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 減極性 — V (CH2) は 1.943 V、CH2 − CH1 は V1 と逆相
@@ -124,7 +136,11 @@ math: {expr: ch2 - ch1, unit: V, range: 20mV/div, position: -1div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/06-polarity-test-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/06-polarity-test-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -137,7 +153,7 @@ math: {expr: ch2 - ch1, unit: V, range: 20mV/div, position: -1div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/06-polarity-test-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -173,10 +189,14 @@ CH1 の先端を U (b15)、CH2 の先端を v (i18)、グランドクリップ�
 
 SPICE の対象外 (極性は巻き方向の向きの話で、等価回路では符号を決めるだけ)。算術で確かめた (V2 = 2 V ÷ 35.36 = 56.6 mV)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 減極性 V | 1.943 V | 2 − 0.0566 = 1.943 V | 合う |
 | 加極性 V | 2.057 V | 2 + 0.0566 = 2.057 V | 合う |
+
+</details>
 
 ## 出典
 

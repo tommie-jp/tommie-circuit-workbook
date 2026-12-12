@@ -18,6 +18,10 @@ board: —
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/05-impedance-adapter-autorange.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 アダプタを挟んだ接続
@@ -50,7 +54,7 @@ wires:
   - ADP.DUT- -| DUT.P2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/05-impedance-adapter-autorange.svg)
+</details>
 
 - アダプタは AD3 の 2×15 コネクタにそのまま挿す (W1・GND・1±・2± の 6 本は
   基板内部で結線済み)。**DUT はアダプタの端子台 (J2) に挟むだけ**で、
@@ -76,6 +80,10 @@ DUT を 100 nF のコンデンサ、W1 の振幅を 1 V、周波数を 1 kHz と
 電流は 1 V / 1879.6 Ω = 0.532 mA。CH1 (Rref の両端) は 0.532 mA × 1 kΩ = 0.532 V、
 CH2 (DUT の両端) は 0.532 mA × 1591.5 Ω = 0.847 V、CH2 は CH1 より 90° 遅れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/05-impedance-adapter-autorange.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図2 CH2 (100 nF の電圧) は CH1 (電流) より 90° 遅れる
@@ -86,7 +94,7 @@ ch2: {wave: sine 1kHz 0.847V phase -90deg, range: 500mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/05-impedance-adapter-autorange.svg)
+</details>
 
 図2 の Vpp は CH1 1.06 V・CH2 1.69 V (振幅の 2 倍)。
 

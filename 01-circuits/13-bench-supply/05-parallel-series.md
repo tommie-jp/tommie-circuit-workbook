@@ -22,6 +22,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/05-parallel-series.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 出力 A と B を並列にして 1 つの負荷に電流を足す
@@ -63,13 +67,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/05-parallel-series.svg)
+</details>
 
 - A は 5.05 V、B は 5.00 V に合わせ (わざと 50 mV ずらす。実物でも 2 つの表示が同じでも数十 mV はずれている)、どちらも電流制限 30 mA
 - RSA・RSB (1 Ω (オーム)) はそれぞれの出力の電流を見るシャント。CH1 が A の電流 (1 mA で 1 mV)、CH2 が B の電流
 - RL (100 Ω) は 50 mA を取る負荷。1 つの出力の電流制限 30 mA では足りない。SW1 で入れる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/05-parallel-series.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -106,7 +114,7 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/05-parallel-series.svg)
+</details>
 
 - A+ (赤) は 3 列、B+ (赤) は 13 列へ下ろし、短い赤の線で下のブロックへ渡す。A− と B− (黒) は上の青いレール (GND)
 - RSA (`g3`–`g8`) と RSB (`g13`–`g9`) を、8・9 列で合流させる (青の短い線 `h8`–`h9`)。ここが 2 つの出力を並べた点
@@ -122,6 +130,10 @@ wires:
 2. Scope は CH1・CH2 とも 10 mV/div、0 V を下から 1 目盛 (−4 div)、時間軸 1 ms/div。トリガは単発で CH1 の立ち上がり 15 mV
 3. SW1 を入れる (t = 0)。電源装置の表示で A が CC に、B が CV のままであることも見る
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/05-parallel-series.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 SW1 を入れると A は電流制限の 30 mA (CH1)、残りの 20 mA を B (CH2) が出す
@@ -136,7 +148,7 @@ notes:
   - text ch2 1ms 19.8mV: B (CV)
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/05-parallel-series.svg)
+</details>
 
 図3 は理想 (計算) の画面。SW1 で CH1 (A) が 30.0 mV (= 30 mA) に、CH2 (B) が 19.8 mV (= 19.8 mA) に上がる。足すと 49.8 mA で、RL が取る電流。
 実物では切り替わりの瞬間に電源装置の応答の山が出ることがあるが、落ち着いた値で読む。
@@ -178,6 +190,8 @@ RL を 220 Ω (22.8 mA) にすると、A だけで足りるので A が CV の 5
 `sim/05-parallel-series.cir` で図1 と直列の回路を解いた。電源装置の出力は CV/CC のモデル (電流制限の電流源と、設定電圧へ逃がす理想ダイオード) で、
 電流を吸い込めないよう出力に逆流止めの理想ダイオードを入れた。出力の抵抗と応答の遅れは入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | SW1 の前の A・B の電流 | 0 mA | 0.00005 mA・0 mA | 合う |
@@ -185,6 +199,8 @@ RL を 220 Ω (22.8 mA) にすると、A だけで足りるので A が CV の 5
 | RL の電圧 | 4.98 V | 4.980 V | 合う |
 | A・B の出力の電圧 | 5.01 V・5.00 V | 5.010 V・5.000 V | 合う |
 | 直列の電圧・電流 | 12.0 V・5.0 mA | 12.0 V・5.00 mA | 合う |
+
+</details>
 
 モデルの出力は理想なので、実物の電源装置どうしの応答の差 (切り替わりで A と B が引っ張り合う揺れ) は確かめていない。
 

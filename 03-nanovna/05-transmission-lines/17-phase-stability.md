@@ -34,6 +34,10 @@ GHz の測定で、校正したあとにケーブルを動かすと **S21 の位
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/17-phase-stability.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0-CH1 間に 30 cm のケーブル (RG-316 かセミリジッド)
@@ -52,7 +56,7 @@ notes:
   - text 5.5,2.7 center: 30 cm・両端 SMA
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/17-phase-stability.svg)
+</details>
 
 - TL1 は CH0 と CH1 の SMA に**変換を挟まず直に**挿す (U の字に回す)。校正に使った CH0・CH1 の
   ケーブル (使うなら) はテープで机に留め、TL1 だけを動かす
@@ -76,6 +80,10 @@ notes:
 
 まっすぐ (U の字) のときの見えるはずの画面 (理想のモデル、損失は見ない)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/17-phase-stability-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -89,9 +97,13 @@ markers:
   - 2.4G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/17-phase-stability-1.svg)
+</details>
 
 RG-316 を筒に巻いた (電気長が 0.1 % 延びたと仮定)。掃引・尺度・マーカーは図2 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/17-phase-stability-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -106,7 +118,7 @@ markers:
   - 2.4G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/17-phase-stability-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -137,11 +149,15 @@ markers:
 
 `sim/17-phase-stability.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端、損失の無い T 素子)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 (vf 0.70) | 2.4 GHz | S21 の位相 | −155.14° | 155.14° (大きさ) | 合う |
 | 図3 (vf 0.6993) | 2.4 GHz | S21 の位相 | −156.38° | 156.38° (大きさ) | 合う |
 | 図2 | 2.4 GHz | \|S21\| | 0.00 dB | 1.000 (0.00 dB) | 合う |
+
+</details>
 
 .meas の ph() は符号を落として返すので、大きさで比べた (符号は遅れなので負)。差 1.24° と、
 セミリジッドの 0.12° (k = 0.0001) は Δφ の式の算術。

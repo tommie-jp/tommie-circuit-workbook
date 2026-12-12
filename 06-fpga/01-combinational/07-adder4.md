@@ -28,6 +28,10 @@ device: SIM
 
 図 1 は、全加算器 (1-6) を 4 つ並べた構成のブロック図だ。各ブロックの中身は 1-6 の図 2 と同じ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/07-adder4.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -53,7 +57,7 @@ FA3 --> COUT
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/plantuml/07-adder4.svg)
+</details>
 
 - 桁上げの線 (c1・c2・c3) が、左 (下の桁) から右 (上の桁) へ 1 本ずつ渡る
 - 下の桁の桁上げが決まるまで、上の桁の答えは確定しない。桁数が増えると、その分だけ待つ段が増える (この比べ方は 1-15 で扱う)
@@ -178,6 +182,10 @@ f f 1 f 1 1
 組まない題なので、計器は使わない。実行結果をロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、入力を変えた 1 回を 1 ms と見なして並べた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/07-adder4.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 5 通りの足し算 (same は + 演算子の加算器と同じなら 1) (Verilator の実行結果から作った計算の図)
@@ -205,7 +213,7 @@ buses:
   sum: sum3 sum2 sum1 sum0 hex
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/07-adder4.svg)
+</details>
 
 ## 見るべき値
 

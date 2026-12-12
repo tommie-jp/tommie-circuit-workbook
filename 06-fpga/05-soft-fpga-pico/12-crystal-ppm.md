@@ -95,6 +95,10 @@ ppm と 1 日のずれ (計算値):
 
 図1・図2 は 5-5 と同じ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/12-crystal-ppm.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 4 個・DIP スイッチ・AD3 の Logic をつなぐ
@@ -158,11 +162,15 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/12-crystal-ppm.svg)
+</details>
 
 - 配線は 5-5 と同じ。AD3 は GP18 (`led` の写し) を DIO2 で読む。GND は共通
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/12-crystal-ppm.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -212,7 +220,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/12-crystal-ppm.svg)
+</details>
 
 - 配線は 5-5 と同じ。AD3 は DIO2 (緑、`led` の写し) と DIO0 (白、CLK) を読む
 - DIP スイッチは下の列の左から 4・3・2・1。**右端が SW1**。SW1・SW2・SW4 を ON、SW3 を OFF にする
@@ -244,6 +252,10 @@ CSV からは、5-10 の `jitter.py` が、立ち上がりの間隔の最小・�
 
 図3 は、`led` の 1 Hz。0.5 s ずつ H と L が続く。ΔX は 4 周期 (4 s)。ずれは 0 と置いて描いた (設計値)。実機では、ΔX が 4.000 s からわずかにずれる。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/12-crystal-ppm.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 blink の led は 1 Hz。4 周期 (4 s) を X1 と X2 で挟む
@@ -257,7 +269,7 @@ cursors: [0s, 4s]
 trigger: MON0 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/12-crystal-ppm.svg)
+</details>
 
 - X1 は、トリガの立ち上がり (0 s)。X2 は 4 周期後の立ち上がり (4 s)
 - 4 s が 4.000 s より 1 ms 長く読めたら、(4.001 − 4) ÷ 4 × 10⁶ = 250 ppm。1 回の取り込みの刻みは 1 ms なので、**この読み方は 250 ppm より細かくは読めない**。

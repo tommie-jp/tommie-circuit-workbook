@@ -110,6 +110,10 @@ Icarus Verilog 12.0 は遅いので、1 回が数秒から十数秒で終わる�
 
 図 1 は、上の表の速さを対数のグラフにしたもの (Icarus の 256 は 2 回の真ん中の 200 にした)。● が測った点で、線で結んだ。横の破線は Tang Nano 9K の発振器の 27 MHz。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/graph/16-sim-speed.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図1 回路の規模とシミュレーションの速さ (この PC、1 スレッド)
@@ -130,7 +134,7 @@ notes:
   - level 27MHz
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/graph/16-sim-speed.svg)
+</details>
 
 - Verilator は、N = 1 と 16 でほとんど変わらず、毎秒 3,000 万クロックほど回った。1 クロックぶんの計算より、`eval()` を呼ぶ手間のほうが大きい。
   N が 256・1,024 と増えると、ほぼ回路の大きさに比例して遅くなる (256 → 1,024 で 4 倍の回路に 3.5 倍の時間)

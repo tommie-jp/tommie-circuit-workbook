@@ -98,6 +98,10 @@ openFPGALoader -b tangnano9k --detect
 この題ではボードに何も書き込まないので、回路は AD3 との接続だけになる。
 8-4・8-5・8-7 は、この接続のまま測る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/03-connect-board.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Tang Nano 9K の IO38・IO37 を AD3 の DIO0・DIO1 で読む。GND は共通
@@ -120,7 +124,7 @@ wires:
   - U1.GND -| 10.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/03-connect-board.svg)
+</details>
 
 - U1 のピンの名前は、Sipeed のピン配置図の FPGA のピン番号に `IO` を付けたもの (`IO38` は FPGA の 38 番ピン)。
   左の数 (`01`〜`48`) はヘッダのピンの番号で、FPGA のピン番号とは別である
@@ -143,6 +147,10 @@ wires:
 ボードは USB-C の 5 V (または電池の約 4.2 V を `5V` のピンへ) で動き、ボードの上で 3.3 V を作る。ブレッドボードの + レールには電池の電圧だけが来る。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/03-connect-board-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -176,7 +184,7 @@ wires:
   - AD.DIO1 -- j2 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/03-connect-board-1.svg)
+</details>
 
 - Tang Nano 9K は 2 列のヘッダの間が 9 ピッチ (22.8 mm) ある。ブレッドボードの溝をまたいで、b 行と i 行に挿す (`@ b1`)。
   向かいに挿せる組は a↔h・b↔i・c↔j の 3 つで、b↔i なら外側に 1 穴 (a 行・j 行) が残る
@@ -203,6 +211,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 20K (8-2・8-25) も同じ形で挿せる。ヘッダの列の間が 8 ピッチ (20.32 mm) なので b 行と h 行に挿し、ボードが 20 列ぶんと短いので 10 列から挿して、左の 1〜9 列を電池とダイオードに空ける。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/03-connect-board-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -236,7 +248,7 @@ wires:
   - AD.DIO1 -- i11 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/03-connect-board-2.svg)
+</details>
 
 - 1〜20 番のピンが下の列 (h 行)、21〜40 番が上の列 (b 行)。`5V` は 40 番 (10 列)、`GND` は 39 番 (11 列) で、9K と場所が違う
 - 9K の IO38・IO37 (1 番・2 番ピン) の場所には、20K では IO73・IO74 が来る。8-4 から先の題を 20K で組むときは、

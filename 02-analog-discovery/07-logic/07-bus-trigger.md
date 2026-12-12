@@ -19,6 +19,10 @@ Bus を作り、その Bus が特定の値になった瞬間でトリガでき�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/07-bus-trigger.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pattern でクロックを作り 4017 を動かす
@@ -52,7 +56,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/circuit/07-bus-trigger.svg)
+</details>
 
 回路は 7-2 と同じ (**16=VDD・8=GND、13=CE・15=MR は GND に固定して常時
 カウント**。14=CLK に Pattern の DIO0、3=Q0・2=Q1・4=Q2 を DIO1〜DIO3 で
@@ -60,6 +64,10 @@ style:
 DIO の H は 3.3 V 固定で、5 V で動かすと VIH に届かない)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/07-bus-trigger.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -89,7 +97,7 @@ wires:
   - -t23 -- -b23 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/breadboard/07-bus-trigger.svg)
+</details>
 
 配線も 7-2 と同じ (16=VDD (e12) を +t で電源へ。13=CE・15=MR (上ブロック) を
 -t で GND に固定、8=GND (下ブロック) は -b へ。3=Q0・2=Q1・4=Q2 は下ブロック
@@ -106,6 +114,10 @@ wires:
 
 Bus1 = `2` でトリガした瞬間の Q0 (DIO1) と Q1 (DIO2) を電圧で描くと次のようになる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/07-bus-trigger.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 t = 0 で Q0 (CH1) が下がり Q1 (CH2) が上がる。10 ms 後に Q1 が下がり Q2 へ
@@ -116,7 +128,7 @@ ch2: {wave: pulse 10Hz 1.65V offset 1.65V duty 10%, range: 1V/div, position: -3.
 cursors: [0, 10ms]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/07-logic/scope/07-bus-trigger.svg)
+</details>
 
 2 本を同じ 1 V/div で上下に分けて並べた (重ねると H と L が見分けにくいため)。
 

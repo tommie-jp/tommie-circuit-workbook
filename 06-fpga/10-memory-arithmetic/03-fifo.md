@@ -39,6 +39,10 @@ UART で受けた文字を、CPU が取りに来るまで溜めておく。速�
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/03-fifo.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -68,7 +72,7 @@ R --> F
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/03-fifo.svg)
+</details>
 
 ## Verilog
 
@@ -208,6 +212,10 @@ verilator --timescale 1us/1ns --binary --timing --trace --top-module tb_fifo fif
 
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/03-fifo.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 満杯 (FULL) のとき E は入らず、空 (EMPTY) のとき POP は何も起こさない
@@ -237,7 +245,7 @@ buses:
 cursors: [60us, 120us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/03-fifo.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

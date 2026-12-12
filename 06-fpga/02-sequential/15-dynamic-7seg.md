@@ -37,6 +37,10 @@ Pico 2 の Soft-FPGA で、2-9 の 10 進カウンタを 4 桁に伸ばした 00
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/15-dynamic-7seg.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 の 12 本のピンから抵抗とトランジスタを通して 4 桁の 7 セグを光らせる
@@ -156,7 +160,7 @@ wires:
   - AD.GND |- 2.5,2.75 -- 2.5,3.1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/circuit/15-dynamic-7seg.svg)
+</details>
 
 - セグメント (a〜g・dp) は 4 桁で共通のアノード。光らせたい桁の DIGk だけをトランジスタで GND へ落とす
 - `DRV1`〜`DRV4` は Verilog の `dig[3]`〜`dig[0]`。1 にした桁のカソードが GND になる
@@ -181,6 +185,10 @@ wires:
 電源は既定の 5 V でなく **3.3 V** (Pico 2 の GPIO。5 V を入れると壊れる。0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/breadboard/15-dynamic-7seg.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -259,7 +267,7 @@ notes:
   - text: 給電は Pico 2 の USB (5 V)。ピンは 3.3 V。電源レールは GND (−) だけ使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/breadboard/15-dynamic-7seg.svg)
+</details>
 
 - Pico 2 は USB を左に向け、溝をまたいで挿す (`@ g2`)。1〜20 番が下の列、40〜21 番が上の列で、上は a 行、下は h〜j 行から線を取る
 - 7 セグ (DS1) も溝をまたぐ (`@ b52`)。胴が左右へ 7 列ずつはみ出すので、上のピンは a 行、下のピンは g〜j 行から取る
@@ -663,6 +671,10 @@ add_soft_fpga(seg215b seg215b.cpp dyn7seg_blank)
 
 リセットから 215 s 後、`0215` を出している所 (設計値と上の試験の値)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/15-dynamic-7seg.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 4 つの桁を 1 ms ずつ順に光らせる。a と f は光っている桁の数字 (0215) で変わる
@@ -681,7 +693,7 @@ cursors: [0.5ms, 4.5ms]
 trigger: DRV1 rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/02-sequential/logic/15-dynamic-7seg.svg)
+</details>
 
 - 1 つの桁は 4 ms に 1 回、1 ms だけ光る (デューティ 1/4)。カーソルの間隔 4 ms が周期で、1/ΔX (Δ はデルタ) = 250 Hz
 - `DRV1`〜`DRV4` は、どの瞬間も 1 本だけが H

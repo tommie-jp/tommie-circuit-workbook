@@ -6,7 +6,7 @@ title: Current Waveform of LC Resonance — Phase on Either Side of Resonance, O
 tier: 100
 source: 自作
 board: BB
-ja: c7e429b642b0b963108ebcfd5feaf599b4292e7b
+ja: c08fcf87576cfbd254feff546dd2963bd4944a27
 ---
 
 # 9-32 Current Waveform of LC Resonance — Phase on Either Side of Resonance, Output Resistance of the Generator, and Why the LED Stays out of the Loop
@@ -26,6 +26,10 @@ This exercise has no wiring diagram or Analog Discovery 3 figure. It uses the sa
 Keep the instrument settings of 9-1 and use a generator with a 50 Ω output. CH1 is the generator output, and CH2 is the voltage across R1 (loop current × 100 Ω).
 At 12 kHz, lower CH2 to 200 mV/div.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/32-lc-resonance-phase.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 1 Below resonance (12kHz), CH2 smaller, leads CH1
@@ -36,7 +40,7 @@ ch2: {wave: sine 12kHz 1.01Vpp phase 78deg, range: 200mV/div}
 measure: [vpp, freq, phase]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/09-rf/scope/32-lc-resonance-phase.svg)
+</details>
 
 ## Values to check
 

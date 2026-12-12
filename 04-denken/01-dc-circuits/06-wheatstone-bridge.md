@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/06-wheatstone-bridge.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ホイートストンブリッジ
@@ -42,7 +46,7 @@ wires:
   - 9,7 -| 1,7
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/06-wheatstone-bridge.svg)
+</details>
 
 - R1・R2 (ともに 1 kΩ (キロオーム)) が比較の基準の枝。R3 は 0〜5 kΩ の可変抵抗、
   Rx は値を知りたい抵抗 (ここでは 3.3 kΩ の実物を入れて確かめる)
@@ -50,6 +54,10 @@ wires:
 - 検流計 GA1 が対角線 (節点 B・D の間)。R3 を回して GA1 の針が 0 になる点を探す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/06-wheatstone-bridge.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -80,7 +88,7 @@ wires:
   - GA.- -- e33 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/06-wheatstone-bridge.svg)
+</details>
 
 - R1 (c 行) と R2 (d 行) が 10 列でつながり、節点 B を作る。R3 (半固定抵抗器) が節点 A
   (30 列、電源の + 側から b 行の赤い線で渡る) から分かれて節点 D (R3 のワイパー) を
@@ -126,12 +134,16 @@ wires:
 
 `sim/06b-wheatstone-open.cir` (検流計なし) と `sim/06-wheatstone-bridge.cir` (検流計を 100 Ω の抵抗と仮定) で走らせた。検流計の内部抵抗 100 Ω は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 節点 B / D (R3 = 2.0 kΩ、検流計なし) | 2.50 V / 3.11 V | 2.500 V / 3.113 V | 合う |
 | 節点 B / D (R3 = 3.3 kΩ) | 2.50 V / 2.50 V | 2.500 V / 2.500 V | 合う |
 | 節点 B / D (R3 = 4.5 kΩ) | 2.50 V / 2.12 V | 2.500 V / 2.115 V | 合う |
 | 検流計の電流 (100 Ω を付ける) | 2.0 kΩ と 4.5 kΩ で逆向きに振れ、平衡で 0 | −0.33 mA / 0 / +0.15 mA (向きは B→D を正) | 合う (向きは B と D の高低で決まる) |
+
+</details>
 
 ## 出典
 

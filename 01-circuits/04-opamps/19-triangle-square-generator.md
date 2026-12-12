@@ -19,6 +19,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/19-triangle-square-generator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 積分 (U1) とシュミット (U2) を輪にした三角波・方形波の発振回路
@@ -59,7 +63,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/19-triangle-square-generator.svg)
+</details>
 
 - 右上の VP・VN は ±2.5 V 電源。AD3 の Supplies の V+ を 2.5 V、V− を −2.5 V にして作る (理由は部品の表)
 - **U1 は 4-6 の積分回路** (R = 10 kΩ (キロオーム)、C = 47 nF)。入力 (SQ) が +2.5 V の間は TRI が 2.5 V / (R × C) = 5.3 V/ms の傾きで下がり、−2.5 V の間は同じ傾きで上がる
@@ -71,6 +75,10 @@ style:
 - 周波数を変えるには R か C を替える。三角波の振幅を変えるには R1 / R2 の比を替える (周波数も一緒に変わる)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/19-triangle-square-generator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -112,7 +120,7 @@ notes:
   - text below: 赤レール = +2.5V、青レール = GND (上下とも)。−2.5V は V− から PIN 4 へ直に
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/19-triangle-square-generator.svg)
+</details>
 
 - AD3 の V+ (+2.5 V) は上の赤レール、GND は上の青レール、下の青レールは 1 列の黒で GND をもらう。**−2.5 V はレールに置かず、AD3 の V− (青) から PIN 4 (15 列) へ直に入れる** (4-16 と同じ)。
   電流は 1 mA ほど
@@ -137,6 +145,10 @@ notes:
 | Time | 200 µs/div (マイクロ秒、1 kHz が 2 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/19-triangle-square-generator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 方形波 (CH1) が High の間は三角波 (CH2) が下がり、Low の間は上がる
@@ -148,7 +160,7 @@ cursors: [0, 481us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/19-triangle-square-generator.svg)
+</details>
 
 図3 の CH1 (SQ) は ±2.5 V (5 目盛) の方形波、CH2 (TRI) は ±1.25 V (5 目盛) の三角波。カーソル X1 (0 µs) は SQ が立ち上がる瞬間で、TRI はちょうど上のしきい値 +1.25 V にいる。
 X2 (481 µs) は SQ が立ち下がる瞬間で、TRI は下のしきい値 −1.25 V。ΔX (Δ はデルタ) が半周期 (481 µs) で、周波数は 1.04 kHz (LTspice の値で描いた)。
@@ -190,6 +202,8 @@ LM358 で組むと、出力の上は V+ − 1.5 V までしか振れず、下は
 `sim/19-triangle-square-generator.cir` で図1 を過渡解析で 20 ms 走らせ、後半の 10 ms を読んだ (起動のため TRI の初期値を 1 V にした)。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz・スルーレート 0.6 V/µs・出力は電源から 25 mV まで。MCP6002 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | SQ の高さ | ±2.5 V | ±2.475 V | 合う |
@@ -197,6 +211,8 @@ LM358 で組むと、出力の上は V+ − 1.5 V までしか振れず、下は
 | 周期 | 約 0.94 ms (計算) | 0.963 ms (1.04 kHz) | 近い (スルーレートで 2 % 長い) |
 | 半周期 | 約 0.47 ms | 0.481 ms (デューティ 50 %) | 近い (同じ理由) |
 | SQ の立ち上がり (−2 V→+2 V) | 約 7 µs | 6.7 µs | 合う (4 V / 0.6 V/µs) |
+
+</details>
 
 ## 出典
 

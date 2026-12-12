@@ -18,6 +18,10 @@ Impedance で 100 kHz〜10 MHz を掃引し、直列の R<sub>s</sub> と X<sub>
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/12-ferrite-bead.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗とフェライトビーズ
@@ -42,7 +46,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/12-ferrite-bead.svg)
+</details>
 
 - FB<sub>DUT</sub> はリード付き (アキシアル) のフェライトビーズ。Rref (基準抵抗) は 100 Ω (オーム)。
   ビーズの \|Z\| は 10 MHz で 80 Ω ほどになるので、その桁に合わせた
@@ -50,6 +54,10 @@ wires:
   L だけなら X が周波数に比例して増え続けるが、R<sub>p</sub> が並列にあるので、高い周波数では \|Z\| が R<sub>p</sub> に近づく
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/12-ferrite-bead.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/12-ferrite-bead.svg)
+</details>
 
 - 配線は 6-2 と同じで、10 列が Rref とビーズの中点。ビーズは極性が無い
 - **3 MHz より上はブレッドボードの浮遊容量を含む目安。** 10 列と 14 列の間の容量 (数 pF、目安) は 10 MHz で
@@ -93,6 +101,10 @@ wires:
 Impedance は CH1 と CH2 の比で読むので、2 つのチャンネルが同じだけ下がる分は打ち消し合う (目安)。
 R<sub>s</sub> と X<sub>s</sub> が等しくなる 7.23 MHz では、CH2 が CH1 より 45° 進む。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/12-ferrite-bead.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 7.23 MHz では R と X が同じ大きさ — CH2 (ビーズ) は CH1 (電流) より 45° 進む
@@ -103,7 +115,7 @@ ch2: {wave: sine 7.23MHz 0.447V phase 45deg, range: 200mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/12-ferrite-bead.svg)
+</details>
 
 コイルなら位相は +90°、抵抗なら 0°。その真ん中の 45° が、ビーズの性格が変わる所。
 
@@ -128,6 +140,10 @@ R と X が等しくなる周波数は f<sub>c</sub> = R<sub>p</sub> / (2π (パ
 | 7.23 MHz (f<sub>c</sub>) | 70.7 Ω | 50.0 Ω | 50.0 Ω | **+45.0°** | 0.632 V・0.447 V | **R と X が同じ** |
 | 10 MHz | 81.0 Ω | 65.7 Ω | 47.5 Ω | +35.9° | 0.580 V・0.470 V | R が主。X はもう増えない |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/12-ferrite-bead.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 ビーズは 7.23 MHz より上で R が X を追い越す (X が主の領域から R が主の領域へ)
@@ -143,7 +159,7 @@ notes:
   - mark 7.234M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/12-ferrite-bead.svg)
+</details>
 
 分かること:
 
@@ -158,12 +174,16 @@ notes:
 `sim/12-ferrite-bead.cir` で図1 (Rref 100 Ω、ビーズは L 2.2 µH と R<sub>p</sub> 100 Ω の並列に R<sub>dc</sub> 0.02 Ω を直列、W1 の振幅 1 V) を
 100 kHz〜10 MHz で交流解析した。等価回路の値は本文の仮定で、**実測ではない**。位相は V(CH2) の位相から Rref の電流の位相を引いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | \|Z\| (1 MHz) | 13.7 Ω | 13.70 Ω | 合う |
 | \|Z\| と位相 (7.23 MHz) | 70.7 Ω、+45.0° | 70.72 Ω、+45.0° (7.20 MHz で +45.1°、7.24 MHz で +45.0°) | 合う |
 | CH1・CH2 (7.23 MHz) | 0.632 V・0.447 V | 0.6324 V・0.4472 V | 合う |
 | \|Z\| (10 MHz) | 81.0 Ω | 81.04 Ω | 合う |
+
+</details>
 
 ## 出典
 

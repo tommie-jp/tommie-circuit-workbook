@@ -19,6 +19,10 @@ v<sub>2</sub> / v<sub>1</sub> = R<sub>x</sub> / (R1 + R<sub>x</sub>) なので�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/03-batch-measurement.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準の R1 と被測定の R2 の分圧を SDK で測る
@@ -43,12 +47,16 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/circuit/03-batch-measurement.svg)
+</details>
 
 - 11-1 の RC ローパスの C を、被測定の抵抗 R2 に替えた形。R1 は基準で、1 % の金属皮膜にする (測る値の確からしさは R1 で決まる)
 - W1 は 1 V<sub>p</sub>・1 kHz。R2 が 1 kΩ なら v<sub>2</sub> は 0.5 V<sub>p</sub>、流れる電流は 0.5 mA<sub>p</sub>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/breadboard/03-batch-measurement.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -72,7 +80,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/breadboard/03-batch-measurement.svg)
+</details>
 
 - 配線は 11-1 と同じで、C1 の場所 (`d10`〜`d14`) に R2 を挿す。R2 だけを抜き差しするので、R1 と線には触れない
 - 挿し替える間は W1 を出したままでよい (1 V・0.5 mA なので、触れても部品は傷まない)
@@ -188,6 +196,10 @@ if __name__ == "__main__":
 - `capture()` の関数名と呼び順は 11-2 と同じ。開けないとき (`hdwf` が 0) は止まって理由を出す
 - `report()` が CSV を書く。11-4 はこの CSV を matplotlib でグラフにする
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/03-batch-measurement.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 本め (1 kΩ) を測っている画面 — CH2 は CH1 のちょうど半分
@@ -198,7 +210,7 @@ ch2: {wave: ch1 | gain 0.5, range: 500mV/div}
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/11-automation/scope/03-batch-measurement.svg)
+</details>
 
 この節のコードは AD3 で**実行して確かめていない** (実機は未確認)。分圧の逆算・DFT の振幅・CSV の書き出しは、
 AD3 の代わりに作った正弦波の列を渡して PC で確かめた (950・1000・1050 Ω を 950.0・1000.0・1050.0 Ω と読んだ)。
@@ -232,11 +244,15 @@ AD3 の代わりに作った正弦波の列を渡して PC で確かめた (950�
 
 `sim/03-batch-divider.cir` で図1 を交流解析し、R2 を 950・1000・1050 Ω に替えて 1 kHz の v<sub>2</sub> (v<sub>1</sub> = 1 V) を読んだ。
 
+<details><summary>結果の表</summary>
+
 | R2 | 本文の比 | LTspice | 逆算した R<sub>x</sub> | 判定 |
 | --- | --- | --- | --- | --- |
 | 950 Ω | 0.4872 | 0.4872 (−6.246 dB) | 950 Ω | 合う |
 | 1000 Ω | 0.5000 | 0.5000 (−6.021 dB) | 1000 Ω | 合う |
 | 1050 Ω | 0.5122 | 0.5122 (−5.811 dB) | 1050 Ω | 合う |
+
+</details>
 
 ## 出典
 

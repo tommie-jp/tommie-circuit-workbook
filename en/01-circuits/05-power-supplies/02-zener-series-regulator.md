@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-ja: 04851467bb2bfda57ee257a4a50b3b5a889ab451
+ja: a81a3f541a62a9943a78c2c4d2435d363ab8fef1
 ---
 
 # 5-2 Series regulator with a zener diode and a transistor
@@ -21,6 +21,10 @@ Even if the current through it changes somewhat, the voltage across it stays nea
 A transistor in series with the load drops the voltage and keeps the output constant, so this type is called a **series regulator**.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/02-zener-series-regulator.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -47,7 +51,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/02-zener-series-regulator.svg)
+</details>
 
 - Rz is the resistor that feeds current to DZ, and DZ (a 5.1 V part) is the reference. The base of Q1 is
   fixed at the voltage across DZ. In this circuit the current through DZ is about 5.8 mA, and the zener voltage at that current is
@@ -60,6 +64,10 @@ style:
   when the load current is large. This is the weakness of this type, and 3-terminal regulators share it
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/02-zener-series-regulator.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -94,7 +102,7 @@ wires:
   - AD.1- -- -b20 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/02-zener-series-regulator.svg)
+</details>
 
 - Insert the zener (DZ) with the striped side (cathode) in column 9 and the anode in column 13.
   The anode goes from a13 to the − rail, and the cathode connects to Rz and the base

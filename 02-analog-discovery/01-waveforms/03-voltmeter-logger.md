@@ -16,6 +16,10 @@ Data Logger (データロガー) で 1 分間記録する。オシロが「速�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/03-voltmeter-logger.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 分圧回路
@@ -29,11 +33,15 @@ wires:
   - 1,3 -- 3,3 -- 5,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/03-voltmeter-logger.svg)
+</details>
 
 V+ (5 V) を R1 (2.2 kΩ (キロオーム)) と R2 (1 kΩ) で分圧し、その中点を CH1 で読む。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/03-voltmeter-logger.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -54,7 +62,7 @@ wires:
   - AD.1- -- a15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/03-voltmeter-logger.svg)
+</details>
 
 R1 と R2 は 10 列の穴 (c10 / d10) で中点を共有する。CH1 はその中点
 (b10) と GND (a15) から読む。
@@ -80,6 +88,10 @@ R1 と R2 は 10 列の穴 (c10 / d10) で中点を共有する。CH1 はその�
 Data Logger の画面は、横軸 0〜60 s に 1.56 V の水平な線が引かれるだけになる
 (計算値で描いた目安)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/03-voltmeter-logger.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 分圧の 60 秒 — 1.56 V のまま動かない
@@ -91,7 +103,7 @@ notes:
   - mark 30
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/03-voltmeter-logger.svg)
+</details>
 
 ## LTspice での確かめ (対象外)
 

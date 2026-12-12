@@ -71,6 +71,10 @@ AD3 の W1・W2 の試験の電波も、タンクに入れるだけでアンテ�
 3 枚に分けた。同じ名前の端子 (AN、A0〜A3、VREF、S0、S1、I、Q) はつながっている。
 図1 と図2 は 3.3 V (Pico 2 の 3V3 OUT)、図3 の LM386 だけ 5 V (Pico 2 の VBUS = USB の 5 V)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/07-iq-mw-radio-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 バーアンテナと Tayloe 検波器 (74HC4052、3.3V)
@@ -151,7 +155,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/07-iq-mw-radio-1.svg)
+</details>
 
 - **T1 (バーアンテナ)** は 9-10 の T1 と同じ中波用 (主巻線 約 330 µH (マイクロヘンリー) + 結合巻線 (リンク巻線))。
   主巻線と VC1 (ポリバリコン 20〜260 pF) で 531〜1602 kHz に同調する。531 kHz で VC1 + 浮遊容量 ≈ 272 pF (計算値)
@@ -167,6 +171,10 @@ style:
   AM の片側の帯域 4.5 kHz と、残りのずれ Δf (最大 2.9 kHz) の和 7.4 kHz を通す
 - 図1 では U1 の隣に描いたが、実体配線図では図5 の基板の入口に挿す (理由は「実体配線図」)
 - **C3 (100 nF)** は U1 の PIN 16 と PIN 8 のそばに挿すパスコン
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/07-iq-mw-radio-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -261,7 +269,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/07-iq-mw-radio-2.svg)
+</details>
 
 - I は U2、Q は U3 (どちらも MCP6002、レール to レールの 2 回路入り)。3.3 V で 0〜3.3 V を振れるので、Pico 2 の ADC の範囲を使い切れる。
   LM358 は出力が電源より 1.5 V 低い所までしか上がらず、TL072 は ± の電源が要るので使わない
@@ -275,6 +283,10 @@ style:
   リンク巻線と R1 の間に足す。強すぎて ADC が振り切れる (I・Q が 0 V や 3.3 V に張り付く) なら、R15・R25 を 22 kΩ に下げる
 - 図の小さな数字は MCP6002 のピンの番号。1 段目は B の回路 (PIN 5・6・7)、2 段目は A の回路 (PIN 1・2・3)。
   電源は PIN 8 (+3.3 V) と PIN 4 (GND) で、C4・C5 (100 nF) をそのそばに挿す
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/07-iq-mw-radio-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -353,7 +365,7 @@ style:
   pitch: 1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/circuit/07-iq-mw-radio-3.svg)
+</details>
 
 - **U1 (Pico 2)** は PC の USB から給電する。**3V3 (PIN 36)** から図1・図2 の 3.3 V を、**VBUS (PIN 40)** から LM386 の 5 V を取る
 - **GP2 (PIN 4) = S0、GP3 (PIN 5) = S1**。PIO が LO の 4 状態を出す
@@ -375,6 +387,10 @@ style:
 
 **ブレッドボードで組んでよい理由。** 通る一番高い周波数は、アンテナからの中波と PIO の S0・S1 (どちらも 1.6 MHz 以下) で、この本の決めの 3 MHz に収まる。
 電流は Pico 2 と LM386 で 150 mA ほど (目安) で、ブレッドボードの 500 mA に収まる。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/07-iq-mw-radio-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -449,7 +465,7 @@ wires:
   - -t62 -- -b62 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/07-iq-mw-radio-1.svg)
+</details>
 
 - U1 (74HC4052) は 30〜37 列で溝をまたぐ (切り欠きを左、PIN 1 は左下の f30)。下の列が PIN 1〜8、上の列が PIN 16〜9
 - **アンテナの側は下の段**: AD3 の W1 (黄、j2) は Cw1 (h2〜h9) で、W2 (緑、j6) は Cw2 (f6〜f9) で 9 列のタンクへ入る。
@@ -461,6 +477,10 @@ wires:
   A2・A1・A0・A3 (31・32・34・35 列) は図5 の基板へ (緑・緑・青・青)、S0・S1 (36・37 列) は図6 の基板の GP2・GP3 から (紫・茶)
 - **U1 の下の列**: BN (32 列)・E (35 列)・VEE (36 列)・GND (37 列) を、それぞれの列から下の − レールへ。B0・B2・B3・B1 は何も挿さない
 - 3.3 V と GND は図6 の基板の Pico 2 から来る (上のレールの 45・46 列)。上下のレールは右端で渡す
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/07-iq-mw-radio-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -527,7 +547,7 @@ wires:
   - a62 -- -t62 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/07-iq-mw-radio-2.svg)
+</details>
 
 - U2 (I) は 20〜23 列、U3 (Q) は 50〜53 列で溝をまたぐ (同じ並びを 30 列ずらした)
 - **入口**: 図4 の基板の A3 (青、a6) と A0 (青、a29) から、R10 (c6〜c22) と R11 (c29〜c23) で 1 段目の − (PIN 6、22 列) と + (PIN 5、23 列) へ。
@@ -543,6 +563,10 @@ wires:
   非反転の入力 (PIN 3、22 列の下) は g22〜g27 の白い線で VREF へ (e27〜f27 の白い線が上と下の 27 列を渡す)
 - 出力 I (j20、黄) と Q (j50、紫) を図6 の基板へ。電源は PIN 8 (20・50 列の上) を上の + レールへ、PIN 4 (23・53 列の下) を下の − レールへ。
   C4・C5 は上のレールの間に挿す
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/07-iq-mw-radio-3.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -627,7 +651,7 @@ wires:
   - -t63 -- -b63 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/breadboard/07-iq-mw-radio-3.svg)
+</details>
 
 - U1 (Pico 2) は 3〜22 列 (下の h 行が PIN 1〜20、上の c 行が PIN 40〜21)。上の + レールは **5 V** (VBUS、3 列から赤い線)
 - 3V3 (PIN 36、7 列) は a7 から図4 の基板へ (赤)。GND は GND38 (5 列) から上の − レールへ
@@ -695,6 +719,10 @@ Pico 2 には 14-8 の C/C++ のプログラム (`iqradio.c`) を書き込んで
 
 図はどれも計算値 (理想)。594 kHz の局を W1 で作り、LO は 595.000 kHz (Δf = −1.000 kHz)。I と Q の大きさは 0.2 V<sub>p</sub> に合わせたとした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/logic/07-iq-mw-radio.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図7 PIO が出す S0 と S1 (594 kHz を受けるとき、LO 595.000 kHz)
@@ -711,13 +739,17 @@ cursors: [630.252ns, 2310.924ns]
 trigger: S0 rising at 420.168ns
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/logic/07-iq-mw-radio.svg)
+</details>
 
 - S0 は LO の周波数の方形波 (デューティ 50 %)、S1 は S0 より **1/4 周期 (420 ns) 遅れた**同じ方形波
 - 下のバス (S1 S0 の 10 進) が **0 → 1 → 3 → 2** と回る (74HC4052 の開く出口は A0 → A1 → A3 → A2)
 - カーソル X1・X2 は、S0 が H・S1 が L の状態の真ん中に 1 周期あけて置いた。
   **ΔX = 1.681 µs、1/ΔX = 595.0 kHz** が LO の周波数 (sys 142.8 MHz ÷ (4 × 60))
 - 局を変えて周期が 14-8 の表のとおりに変わるのを確かめる。AD3 の Logic は 1 本 32,768 標本まで撮れ、100 MHz なら 327 µs ぶん
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/07-iq-mw-radio-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -730,12 +762,16 @@ cursors: [0, 250us]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/07-iq-mw-radio-1.svg)
+</details>
 
 - I も Q も 1.000 kHz の正弦。局 (594 kHz) と LO (595 kHz) の差 |Δf| が、そのまま音の周波数になって出てくる (直接変換)
 - **Q が I より 90° (250 µs) 遅れる**。局が LO より**下**にあるとき Q が遅れ、上にあると進む。
   カーソル X1 は I が 1.65 V を上へ切る所、X2 は Q が同じく上へ切る所で、**ΔX = 250.0 µs**
 - エンコーダで 603 kHz にすると LO と Δf が変わる (14-8 の表)。シリアルに出る `df` と、Scope の周波数と、Q の先・後が合うかを見る
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/07-iq-mw-radio-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -746,7 +782,11 @@ ch2: {wave: sine 1kHz 200mV offset 1.65V phase -90deg, range: 100mV/div, positio
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/07-iq-mw-radio-2.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/07-iq-mw-radio-3.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -757,7 +797,7 @@ ch2: {wave: = 1.65V + 0.2V * (1 + 0.3 * sin(2 * pi * 400Hz * t)) * sin(2 * pi * 
 xy: ch1 ch2
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/14-iq/scope/07-iq-mw-radio-3.svg)
+</details>
 
 - 図9: 変調の無い局は**半径 0.2 V の円**になり、1 秒に 1000 回 (Δf = 1 kHz) 回る。静止した絵では向きは見えないので、向きは図8 の先後で見る
 - 図10: W1 に AM (400 Hz、30 %) を掛けると、**半径が 0.2 × (1 ± 0.3) = 0.14〜0.26 V の間で伸び縮み**する。
@@ -788,6 +828,8 @@ xy: ch1 ch2
 **74HC4052 は電圧制御スイッチのモデル (オン抵抗 100 Ω) で、MCP6002 は GBW 1 MHz の 1 次のモデル。どちらも実測ではない仮定**。
 リンク巻線は 1.65 V の直流に 0.1 V<sub>p</sub> の電圧源、R1 100 Ω、LO は 595 kHz で置いた。
 
+<details><summary>結果の表</summary>
+
 | 確かめること | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Tayloe の利得 (1 kHz、47 nF) | 約 1.75 倍 | 1.74 倍 | 合う |
@@ -800,6 +842,8 @@ xy: ch1 ch2
 | 入力換算オフセット 4.5 mV の出力 | 「2 段目で 11 倍」 | 1 段目の出力 −49.7 mV、最後の出力 −4.5 mV | 直した (下記) |
 | C10 が無いとき (比べ) | 約 0.45 V 片寄る | 0.447 V | 合う |
 | 531 kHz に必要な容量 | VC1 + 浮遊 ≈ 272 pF | 272.2 pF (L 330 µH) | 合う |
+
+</details>
 
 - **オフセットの文を直した**: 最後の出力に残るのは 2 段目自身のオフセット 4.5 mV ほどで、1 段目のオフセット (約 50 mV) は C10 で切れる。
   C10 を短絡したときだけ 0.45 V 片寄る (これが C10 を入れる理由)

@@ -17,6 +17,10 @@ Wavegen の W1 は単純な波形だけでなく、**AM (振幅変調)** と **F
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/03-am-fm.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -29,11 +33,15 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/03-am-fm.svg)
+</details>
 
 W1 の出力をそのまま 1+ で読む (配線は図2)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/03-am-fm.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -52,7 +60,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/03-am-fm.svg)
+</details>
 
 W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1− は上の − レールにまとめる。部品は無い。
 
@@ -66,6 +74,10 @@ W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1�
 AM は変調の 1 周期 (1 ms) が収まるよう 200 µs/div に広げる (図3)。
 FM の周期の違いは 2 % しかないので、2 µs/div に縮めて変調の山 (t = 0) の 1 周期をカーソルで読む (図4)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/03-am-fm-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 AM のエンベロープは 1.5 V と 0.5 V の間を変調信号の形でなぞる
@@ -78,7 +90,11 @@ notes:
   - text 750us -0.5V: 谷 0.5 V
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/03-am-fm-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/03-am-fm-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -90,7 +106,7 @@ cursors: [0, 9.804us]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/03-am-fm-2.svg)
+</details>
 
 ## 見るべき値
 

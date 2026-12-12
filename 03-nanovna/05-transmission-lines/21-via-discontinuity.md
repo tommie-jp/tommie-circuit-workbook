@@ -32,6 +32,10 @@ via を、長さ h (基板の厚さ)・直径 d の線とみなすと、イン�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/21-via-discontinuity.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 CH0 に 30 mm のマイクロストリップ、先を via で GND へ (via は等価回路)
@@ -50,7 +54,7 @@ notes:
   - text 8.6,3 left: via
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/21-via-discontinuity.svg)
+</details>
 
 - L1 は via の**等価回路** (1 本で 1 nH、近い 2 本で 0.6 nH の見積り)
 - TL1 は図2 の線 (幅 3.06 mm、50 Ω、速度係数 0.548)
@@ -58,6 +62,10 @@ notes:
 ## 実体配線図
 
 5×7 cm の両面基板から 40 mm × 20 mm を 2 枚切り出す。
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/copper/21-via-discontinuity.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -82,7 +90,7 @@ sheets:
       J2: sma left 10 CH0
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/copper/21-via-discontinuity.svg)
+</details>
 
 | 何 | 寸法・置き方 |
 | --- | --- |
@@ -109,6 +117,10 @@ sheets:
 
 ポート延長の**前** (線の 30 mm が入ったまま)。見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/21-via-discontinuity-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: v2
@@ -126,9 +138,13 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/21-via-discontinuity-1.svg)
+</details>
 
 ポート延長の**後** (via 1 本だけが残る)。掃引とマーカーは図3 と同じ。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/21-via-discontinuity-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -146,7 +162,7 @@ markers:
   - 3G
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/21-via-discontinuity-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -171,6 +187,8 @@ markers:
 
 `sim/21-via-discontinuity.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源、先は短絡。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (線 + 1 nH) | 1 GHz | X | 162.5 Ω | 162.54 Ω | 合う |
@@ -178,6 +196,8 @@ markers:
 | 図3 | 3 GHz | X | 38.9 Ω | 38.89 Ω | 合う |
 | 図4 (1 nH) | 1 GHz / 2.4 GHz / 3 GHz | X | 6.3 / 15.1 / 18.8 Ω | 6.28 / 15.08 / 18.85 Ω | 合う |
 | via 2 本 (0.6 nH) | 1 GHz / 2.4 GHz / 3 GHz | X | 3.8 / 9.0 / 11.3 Ω | 3.77 / 9.05 / 11.31 Ω | 合う |
+
+</details>
 
 .meas の im() は符号を落として返すので、大きさで比べた (図3 の 2.4 GHz の符号は check の読み値から負)。
 L と M の見積り (0.99 nH・0.22 nH・0.60 nH) は上の式の算術。

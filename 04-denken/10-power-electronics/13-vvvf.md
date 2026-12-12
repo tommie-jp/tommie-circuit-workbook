@@ -34,6 +34,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/13-vvvf.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相の 3 本 (DIO0-2) と PWM (DIO3) を 74HCT08 で AND して L293D へ
@@ -99,7 +103,7 @@ notes:
   - text 10.3,8.9 small: L293D 10 番から 11 番
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/circuit/13-vvvf.svg)
+</details>
 
 - A1 は AD の Patterns (3.3 V の出力)。DIO0〜DIO2 は 9-6 と同じ 120° ずつずれた方形波 (周波数 f)、DIO3 は 20 kHz・デューティ比 D の PWM
 - U2A〜U2C は 74HCT08 (2 入力 AND が 4 回路)。相の信号が H で PWM も H のときだけ出力が H になる。
@@ -110,6 +114,10 @@ notes:
 - M1 は 9-6 と同じジンバル用の BLDC (2804、14 極、相間 約 10 Ω (オーム))。電源は USB の 5 V (1 A 以上)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/13-vvvf.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -179,7 +187,7 @@ wires:
   - AD.2- -- -b20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/breadboard/13-vvvf.svg)
+</details>
 
 - フルサイズのブレッドボード。左に 74HCT08 (3〜9 列)、右に L293D (14〜21 列)。どちらも切り欠きを左にし、下の列が 1 番から
 - 74HCT08 の電源: 14 番 (e3) を赤、7 番 (f9) を青、使わない 12・13 番 (e5・e4) を青へ。L293D の電源と GND は 9-6 と同じ (16・9・1・8 番を赤、4・5・12・13 番を青)
@@ -201,6 +209,10 @@ wires:
 f と D を上の表の組で変える。D をそのままにして f だけ下げると、9-6 と同じ 0.4 A が流れ続ける。
 図は 7 Hz・D 50 % のとき。L293D の出力の段で電圧が下がるので、H は約 4.3 V (0.23 A のとき、3 Ω のスイッチとみた計算値)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/13-vvvf-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 7 Hz・D 50 % — V (CH2) は U (CH1) より 120° (47.6 ms) 遅れる
@@ -212,7 +224,11 @@ cursors: [0, 47.6ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/13-vvvf-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/13-vvvf-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -223,7 +239,7 @@ ch1: {wave: square 20kHz 2.15V offset 2.15V, range: 2V/div, position: -3div}
 measure: [freq, duty, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/10-power-electronics/scope/13-vvvf-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -258,10 +274,14 @@ measure: [freq, duty, avg]
 `sim/13-vvvf.cir` で、6 ステップの三相 (3.5・7・14 Hz) と 20 kHz の PWM (D = 25・50・100 %) を理想の AND で合わせ、
 L293D を 3 Ω のスイッチ、モータを星形の 1 相 5 Ω + 1 mH (逆起電力なし) とみて過渡解析した (どれも仮定)。モータの回転と脱調は SPICE に無い。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 巻線の電流の山 (25 / 50 / 100 %) | 0.12 / 0.23 / 0.42 A | 0.120 / 0.229 / 0.416 A | 合う |
 | 電源の電流の平均 | 26 / 104 / 413 mA | 26.0 / 103.7 / 412.8 mA | 合う |
+
+</details>
 
 算術: 6 ステップの 1 つの状態では、2 相が並列で 1 相に直列なので 5 + 2.5 = 7.5 Ω、スイッチも 3 + 1.5 = 4.5 Ω で、合わせて 12 Ω。
 電流は D × 5 V ÷ 12 Ω = 0.42 × D A。電源の電流は PWM の H の間だけ流れるので、その D 倍 (0.42 × D² A)。回転数は 120 × f / 14 × 0.5 分。

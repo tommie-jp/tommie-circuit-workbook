@@ -17,6 +17,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/16-thermistor-cds.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 基準抵抗とサーミスタ (CdS も同じ所に差し替える)
@@ -41,13 +45,17 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/circuit/16-thermistor-cds.svg)
+</details>
 
 - TH1 は NTC サーミスタ 10 kΩ (オーム) @ 25 °C、B 定数 3950 (回路の教科書の 8-2 と同じ物)。CdS は GL5528 (8-1 と同じ物) で、
   同じ穴に差し替える
 - Rref (基準抵抗) は 10 kΩ。25 °C のサーミスタと、10 lux の CdS (どちらも 10 kΩ 前後) と同じ値にした
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/16-thermistor-cds.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -71,7 +79,7 @@ wires:
   - AD.GND -- -t17 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/breadboard/16-thermistor-cds.svg)
+</details>
 
 - 配線は 6-2 と同じで、10 列が Rref とセンサーの中点。サーミスタも CdS も極性は無い
 - 0 °C と 50 °C を測るときは、サーミスタを 2 本の線 (10 列・14 列へ) で延ばし、ポリ袋に入れて氷水やぬるま湯に沈める
@@ -92,6 +100,10 @@ wires:
 (スマートフォンの照度計アプリで読むとよい)。
 **流す電流は小さい。** 最大でも 0.5 V / 10.4 kΩ ≈ 48 µA (マイクロアンペア)、センサーの電力は数 µW で、自己発熱は 0.01 °C の桁 (目安)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/16-thermistor-cds.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 32 °C (指でつまむ) — CH2 (サーミスタ) は CH1 より小さく、位相は 0° (抵抗)
@@ -102,7 +114,7 @@ ch2: {wave: sine 1kHz 0.212V, range: 100mV/div}
 measure: [vpp, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/scope/16-thermistor-cds.svg)
+</details>
 
 25 °C では CH1 と CH2 がどちらも 0.25 V で重なる。指でつまむと CH2 が下がり (NTC は温まると抵抗が下がる)、
 比 0.212 / 0.288 = 0.74 から R = 7.38 kΩ と読める。
@@ -131,6 +143,10 @@ CdS は 8-1 と同じ 10 lux で 10 kΩ に、**R ∝ (照度)<sup>−0.7</sup> 
 | CdS | 100 lux | 2.00 kΩ | 0.417 V | 0.083 V | 0° |
 | CdS | 1,000 lux | 398 Ω | 0.481 V | 0.019 V | 0° |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/16-thermistor-cds-1.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 NTC は 0 °C の 33.6 kΩ から 50 °C の 3.59 kΩ へ約 1/10
@@ -145,7 +161,11 @@ notes:
   - mark 50
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/16-thermistor-cds-1.svg)
+</details>
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/16-thermistor-cds-2.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -160,7 +180,7 @@ notes:
   - mark 100
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/06-impedance/graph/16-thermistor-cds-2.svg)
+</details>
 
 分かること:
 
@@ -176,12 +196,16 @@ notes:
 `sim/16-thermistor-cds.cir` で図1 (Rref 10 kΩ、W1 の振幅 0.5 V) のセンサーを表の抵抗に振り (`.step`)、1 kHz で交流解析した。
 抵抗の値は本文の式と仮定から出した値で、**実測ではない**。計器の入力 (2 本で 500 kΩ) を付けた場合も解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 32 °C (7.38 kΩ) の CH1・CH2 | 0.288 V・0.212 V | 0.2877 V・0.2123 V、位相 0° | 合う |
 | 0 °C (33.6 kΩ) の CH1・CH2 | 0.115 V・0.385 V | 0.1146 V・0.3854 V | 合う |
 | 1,000 lux (398 Ω) の CH2 | 0.019 V | 0.0191 V | 合う |
 | 1 lux (50.1 kΩ) を入力 500 kΩ 付きで読んだ R | 45.6 kΩ (−9 %) | 45.55 kΩ (V<sub>CH2</sub> を Rref の電流で割った値) | 合う |
+
+</details>
 
 ## 出典
 

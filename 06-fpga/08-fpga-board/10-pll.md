@@ -79,6 +79,10 @@ endmodule
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/10-pll.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -103,7 +107,7 @@ PLL --> LED : locked (反転)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/10-pll.svg)
+</details>
 
 ## Verilog
 
@@ -251,6 +255,10 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 
 接続は 8-3 と同じで、IO38 だけを測る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/10-pll.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 IO38 の 2 MHz を AD3 の DIO0 で読む。接続は 8-3 と同じ
@@ -271,7 +279,7 @@ wires:
   - U1.GND |- 10.5,8.74 -- 10.5,9.3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/10-pll.svg)
+</details>
 
 ボードの LED (10 番ピン) とクロック (52 番) はボード上でつながり、ヘッダに出ていない。`DIO1` は使わない。
 
@@ -289,6 +297,10 @@ wires:
 電源は既定の 5 V でなく **3.3 V** (FPGA のピン。5 V を入れると壊れる。0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/10-pll-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -321,7 +333,7 @@ wires:
   - AD.DIO0 -- j1 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/10-pll-1.svg)
+</details>
 
 - 置き方と線の色は 8-3 と同じ。IO38 は 1 番ピン (j1)
 - 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して動かすときに使う。`5V` のピンから入れて動くかは確かめていない
@@ -330,6 +342,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 置き方と電池の配線は 8-3 の図3 と同じ (`@ b10`、電池とダイオードは左の 1〜9 列)。2 MHz はヘッダの 1 番ピン (IO73) へ出す。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/10-pll-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -362,7 +378,7 @@ wires:
   - AD.DIO0 -- i10 green
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/10-pll-2.svg)
+</details>
 
 | 信号 | 9K | 20K | 20K のヘッダ |
 | --- | --- | --- | --- |
@@ -394,6 +410,10 @@ IO_LOC "led_n" 15;
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/10-pll.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図5 IO38 は周期 500 ns の方形波。H と L が 250 ns ずつ
@@ -407,7 +427,7 @@ cursors: [250ns, 750ns]
 trigger: out_2m rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/10-pll.svg)
+</details>
 
 カーソルは H の真ん中 (立ち上がりから 250 ns 後) に、1 周期あけて置いた。ΔX (Δ はデルタ) が周期、1/ΔX が周波数。
 

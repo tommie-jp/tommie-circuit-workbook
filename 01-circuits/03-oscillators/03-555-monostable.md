@@ -18,6 +18,10 @@ NE555 を単安定 (monostable) 接続にする。**単安定**は、ふだん�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/03-555-monostable.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555 単安定
@@ -57,7 +61,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/03-555-monostable.svg)
+</details>
 
 - 図1 の **2 番 (TRIG) は、ふだんは R2 で Vcc 側へ引き上げてある** (プルアップ)。SW1 を押すと GND に
   落ち、それが引き金になって 3 番 (OUT) が High になる
@@ -66,6 +70,10 @@ style:
 - 4 番 (RESET) は Vcc に固定、5 番 (CONT) は Cc (0.01 µF (マイクロファラド)) で GND にノイズ対策
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/03-555-monostable.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -113,7 +121,7 @@ wires:
   - SC.2- -- -b15 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/03-555-monostable.svg)
+</details>
 
 - 図2 の **R1 の右リード (11 列) が 7 番、6 番 (12 列) とは `a11--a12` の 1 本だけで結ぶ**
   (どちらも R1・C1 の同じ 1 点)
@@ -142,6 +150,10 @@ CH2 を 2 番 (TRIG、押したときの合図)、CH1 を 3 番 (OUT、パルス
 | Time | 250 ms/div。トリガの位置を左端の近く (1 目盛) に動かすと、パルスの終わりまで入る |
 | Trigger | CH2、立ち下がり、2.5 V。Mode は Normal か Single にして、SW1 を押す |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/03-555-monostable.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 SW1 を押すと (CH2 が Low)、OUT (CH1) が約 1.1 秒だけ High になる
@@ -153,7 +165,7 @@ cursors: [10ms, 1.11s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/03-555-monostable.svg)
+</details>
 
 図3 は計算値 (OUT の High は 3.5 V、スイッチを 150 ms 押したと置いた) の想定の波形で、実測ではない。CH2 の 2 番が Low に落ちた瞬間に CH1 の OUT が立ち上がる。
 150 ms 後にスイッチを離して 2 番が 5 V に戻っても、OUT は変わらず約 1.1 秒 (1.1 × 100 kΩ (キロオーム) × 10 µF) で Low に戻る。
@@ -194,11 +206,15 @@ R1 を 1 MΩ にすると約 11 秒まで延ばせる (555 の DISCH の内部�
 `sim/03-555-monostable.cir` で図1 を過渡解析で走らせた。SW1 は 1 秒に 50 ms 押し、1.5 秒にもう一度押している。
 NE555 は動作のモデル (3-2 の `sim/02-555-astable.cir` と同じ。比較器・SR ラッチ、出力 High は V<sub>CC</sub> − 1.5 V) で、**仮定であり実測ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | パルス幅 | 約 1.1 秒 | 1.09 秒 (立ち上がり 1.0005 秒、立ち下がり 2.091 秒) | 合う |
 | パルス中の 3 番の電圧 | 約 3.5 V | 3.5 V (仮定) | モデルに置いた値のとおり |
 | パルス中にもう一度押す (1.5 秒) | 延びない | 2.091 秒で消える (延びない) | 合う |
+
+</details>
 
 ## 出典
 

@@ -91,6 +91,10 @@ T = 180 s ÷ 1634 = 110.159 ms。半周期は 55 079.6 µs で、タイマには
 区切りが 60 s ちょうどにならないのは、最初のループだけ `OUT` が無く 1 クロック短いため。
 区切りどうしの間 (545 クロック) が 60.037 s で揃う。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/03-td4-timer.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -114,11 +118,15 @@ stop
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/03-td4-timer.svg)
+</details>
 
 ## 回路図
 
 図2・図3 は 5-8 と同じ。この題では GP17 (AUX) を、3 分たった印として AD3 の DIO1 で読む。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/circuit/03-td4-timer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -183,9 +191,13 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/circuit/03-td4-timer.svg)
+</details>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/breadboard/03-td4-timer.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -235,7 +247,7 @@ wires:
   - AD.DIO0 -- a34 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/breadboard/03-td4-timer.svg)
+</details>
 
 - LED は左が下の桁 (OUT0)。1 分たつと左端、2 分で左の 2 個、3 分で 4 個全部が点く
 - **SW4 はブレッドボードの左端**のスイッチ (5-8 のとおり、右端が SW1)。速回しにするときは、SW4 を ON にしてから Pico 2 の電源を入れる (USB を挿し直す)。動いている間に替えても効かない
@@ -354,6 +366,10 @@ int main() {
 
 ### 速回し (SW4 ON、1 kHz)
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/03-td4-timer-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 速回しの 1 kHz では、LED が 0.544 s・1.089 s・1.634 s に増える
@@ -373,12 +389,16 @@ cursors: [0.544s, 1.634s]
 trigger: AUX rising at 1.634s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/03-td4-timer-1.svg)
+</details>
 
 - CLK (DIO0) は図に入れていない。1 ms ごとの変わり目は 2 s の窓には細かすぎて、実機の画面でも塗りに見える。数は CLK ではなく OUT と AUX の時刻で読む
 - ΔX = 1.090 s は、1 分たった (544 番め) から 3 分たった (1634 番め) までの 1090 クロック。1 クロックが 1 ms なので、時刻の ms がそのまま命令の数になる
 
 ### 3 分のタイマー (SW4 OFF)
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/03-td4-timer-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -399,7 +419,7 @@ cursors: [59.927s, 180.001s]
 trigger: AUX rising at 180.001s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/03-td4-timer-2.svg)
+</details>
 
 - CLK (DIO0) は図から外した。200 s の窓に 1 816 周期が入り、線にならないため
 - ΔX = 120.074 s は 1090 クロック × 110.16 ms。図4 の 1.090 s のちょうど 110.16 倍になる

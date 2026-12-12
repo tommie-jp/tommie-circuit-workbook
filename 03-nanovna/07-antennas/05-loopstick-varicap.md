@@ -40,6 +40,10 @@ L = 330 µH (マイクロヘンリー、実効値)、バリコン C = 20〜260 p
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/05-loopstick-varicap.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 タップ付きループスティックの給電点 (等価回路)
@@ -56,7 +60,7 @@ wires:
   - J1.2 -- 2,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/05-loopstick-varicap.svg)
+</details>
 
 - R1 = 20 Ω は**実在の抵抗ではなく**、タップで下がった見かけのインピーダンス
   (共振点での値)。実際に基板にはんだ付けするのは L1 (コイル) と C1 (バリコン) だけ
@@ -64,6 +68,10 @@ wires:
   図には容量を書かず、狙う値 (100 pF) は下の表に書く
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/05-loopstick-varicap.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -85,7 +93,7 @@ wires:
   - k7 -- k8 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/05-loopstick-varicap.svg)
+</details>
 
 - L1 がループスティックのコイル (330 µH)。実物はフェライト棒に巻いた線だが、
   ここでは軸物インダクタの記号で表す。記号は 2 端子なので、J1 からの線 (i3) は
@@ -107,6 +115,10 @@ wires:
 
 C = 100 pF (可変範囲のほぼ中間) の**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/05-loopstick-varicap.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -126,7 +138,7 @@ markers:
   - 900k
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/05-loopstick-varicap.svg)
+</details>
 
 - 共振 (876 kHz) で SWR は最小 2.50 (タップの見かけ抵抗 20 Ω と 50 Ω の比)。
   完全な 1.00 にはならないが、共振点だけ大きく谷ができるのが分かる
@@ -156,11 +168,15 @@ markers:
 `sim/05-loopstick-varicap.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 850 kHz | SWR / X | 14.93 / −110.0 Ω | 14.93 / −110.0 Ω | 合う |
 | 図3 | 876 kHz | SWR / X | 2.50 / −0.5 Ω | 2.50 / −0.494 Ω | 合う |
 | 図3 | 900 kHz | SWR / X | 12.37 / 97.7 Ω | 12.37 / 97.7 Ω | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

@@ -18,6 +18,10 @@ Wavegen の `W1` と `W2` は**同じ内部クロックから作られる**の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/07-wavegen-2ch-phase.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1 と W2 をそれぞれ CH1・CH2 に直結
@@ -33,11 +37,15 @@ wires:
   - 1,3 -- 3,3 -- 5,3 -- 7,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/07-wavegen-2ch-phase.svg)
+</details>
 
 外部の部品は無く、`W1`→`1+`、`W2`→`2+`、GND 共通のループバック（2-5 と同じ配線）。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/07-wavegen-2ch-phase.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -59,7 +67,7 @@ wires:
   - AD.2- -- -t12 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/07-wavegen-2ch-phase.svg)
+</details>
 
 W1 と 1+ は 5 列、W2 と 2+ は 8 列に挿し、列の内側でつなぐ。GND・1−・2− は上の − レールにまとめる。部品は無く、電源も使わない。
 
@@ -75,6 +83,10 @@ W1 と 1+ は 5 列、W2 と 2+ は 8 列に挿し、列の内側でつなぐ。
 次の図3・図4は Time/div と V/div を揃え、周波数だけを変えた。W2 の位相 90° は
 W1 より**進む**向きなので、CH2 は CH1 より左 (早い時刻) で 0 V を上に横切る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/07-wavegen-2ch-phase-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 10 kHz — CH2 は CH1 より 25.0 μs 早く 0 V を横切る (90°)
@@ -86,7 +98,11 @@ cursors: [-25us, 0]
 measure: [freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/07-wavegen-2ch-phase-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/07-wavegen-2ch-phase-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -99,7 +115,7 @@ cursors: [-12.5us, 0]
 measure: [freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/07-wavegen-2ch-phase-2.svg)
+</details>
 
 ## 見るべき値
 

@@ -35,6 +35,10 @@ Icarus Verilog はこの 4 つの値 (4 値) をそのまま計算する。Veril
 
 図 1 は、テストベンチ `tb_xz` が並べた 3 つの回路だ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/11-x-and-z.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -60,7 +64,7 @@ MUX --> OUT : y_if, y_q
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/11-x-and-z.svg)
+</details>
 
 ## Verilog
 
@@ -172,6 +176,10 @@ Verilator を `--x-initial unique` で作り直し、種を変えて走らせた
 ロジックアナライザの画面と同じ形の図 2 に重ねる。VCD の変化の時刻から作った計算の図で、実機で測った波形ではない。
 4 値の X はロジックアナライザの画面に描けないので、Icarus の `xxxx` は図に無い。レーン `d` は既定、`s` は種 1、`t` は種 3 の `q` のビットだ。カーソル X1 は 10 ns の表示の時刻に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/11-x-and-z.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 リセットの無いカウンタ (Verilator)。始めの値が 0・5・7 と違う
@@ -199,7 +207,7 @@ buses:
 cursors: [10ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/11-x-and-z.svg)
+</details>
 
 ## 見るべき値
 

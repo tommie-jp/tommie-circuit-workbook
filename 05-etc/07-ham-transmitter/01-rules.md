@@ -21,6 +21,10 @@ board: —
 
 ## 何をするのに、何が要るか
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/plantuml/01-rules-1.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -46,7 +50,7 @@ RX --> N0
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/plantuml/01-rules-1.svg)
+</details>
 
 ## 免許が要る根拠
 
@@ -149,6 +153,10 @@ JARD の[手続きのガイド](https://www.jard.or.jp/warranty/kihondata/guidan
 送信機系統図は、発振から出力までの段を箱で並べ、段ごとに働き・使う石・周波数を書いたブロック図。7-5 (計画) の 2 石の送信機なら、次のような形になる
 (石と値は計画の物で、7-5 を書くときに確かめ直す。電源の電圧も書く)。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/plantuml/01-rules-2.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -171,7 +179,7 @@ KEY --> OSC
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/07-ham-transmitter/plantuml/01-rules-2.svg)
+</details>
 
 tinySA Ultra で測った画面で JARD の保証を受けたという報告は、ネットに複数ある
 ([QRP Labs の QMX を測った動画](https://www.youtube.com/watch?v=uQbrSesYH48) (2024-05 に保証)、[UV-K1 を測って変更申請まで進めた記事](https://www.jh4vaj.com/archives/52738))。

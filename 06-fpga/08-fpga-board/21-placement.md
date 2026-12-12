@@ -137,6 +137,10 @@ Y28  .......P..P....................................
 
 ### ピンを動かした回路を書き込むなら
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/21-placement.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図1 出力を 25〜27 番にしたら、AD3 はヘッダの 5〜7 番へ
@@ -170,7 +174,7 @@ wires:
   - AD.DIO2 -- j7 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/21-placement.svg)
+</details>
 
 - `sim/21-placement-other-pins.cst` の 25・26・27 番は FPGA のピンの番号で、ヘッダでは 5・6・7 番 (下の列の 5〜7 列) に当たる。8-13 の図3 の j1〜j3 から、AD3 の線を挿し替えるだけで測れる
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)

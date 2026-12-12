@@ -28,6 +28,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/08-quarter-wave-transformer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 100 Ω の負荷を 75 Ω・50 cm の同軸で CH0 へ
@@ -45,7 +49,7 @@ notes:
   - text 4.5,2.7 center: 3C-2V・50 cm
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/08-quarter-wave-transformer.svg)
+</details>
 
 | 部品 | 値 | メモ |
 | --- | --- | --- |
@@ -57,6 +61,10 @@ notes:
   (見るべき値の表より数 MHz 低く出る目安)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/perfboard/08-quarter-wave-transformer.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - b9 -- GND black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/perfboard/08-quarter-wave-transformer.svg)
+</details>
 
 J2 に 75 Ω・50 cm の同軸 (TL1) をつなぎ、TL1 の反対側を NanoVNA の CH0 につなぐ。TL1 は図の部品ではなくケーブルで、基板に付けるのは R1 (100 Ω) の負荷だけ。
 ユニバーサル基板に流れる電流は、NanoVNA の出力が 0 dBm 以下なので数 mA 以下で、ユニバーサル基板の範囲 (1 穴 200 mA) に収まる。
@@ -94,6 +102,10 @@ J2 に 75 Ω・50 cm の同軸 (TL1) をつなぎ、TL1 の反対側を NanoVNA 
 | 表示 | S11 の SWR と Smith |
 
 見えるはずの画面 (理想のモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/08-quarter-wave-transformer.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -116,7 +128,7 @@ notes:
   - band 62.4M 138.5M: SWR 1.5 以下
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/08-quarter-wave-transformer.svg)
+</details>
 
 ## 見るべき値
 
@@ -151,12 +163,16 @@ notes:
 `sim/08-quarter-wave-transformer.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10 MHz | SWR | 1.98 | 1.98 | 合う |
 | 図3 | 62.4 MHz | SWR | 1.50 | 1.50 | 合う |
 | 図3 | 100.43 MHz | SWR | 1.13 | 1.13 | 合う |
 | 図3 | 200.87 MHz | SWR | 2.00 | 2.00 | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

@@ -44,6 +44,10 @@ device: FPGA
 
 ## 論理図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/02-sync-two-ff.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -68,7 +72,7 @@ CLK --> F2
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/02-sync-two-ff.svg)
+</details>
 
 ## Verilog
 
@@ -202,6 +206,10 @@ Q の変わり目 5 回
 
 VCD をロジックアナライザの画面の形に描いた (シミュレーションの値)。IN は入力、Q1 は 1 段目、Q は 2 段目の出力。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/02-sync-two-ff-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 Q は Q1 のちょうど 1 クロック後。700 ns と 800 ns のパルスは取りこぼされた
@@ -215,7 +223,7 @@ signals:
 cursors: [140ns, 180ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/02-sync-two-ff-1.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 
@@ -257,6 +265,10 @@ gowin_pack -d GW1N-9C -o t.fs p.json
 
 8-3 の接続に、AD3 の DIO2 (Patterns の出力) から IO36 への線を足した。DIO0・DIO1 (Logic) で IO38・IO37 を読む。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/02-sync-two-ff.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 DIO2 を IO36 へ。DIO0 は 2 段目、DIO1 は 1 段目を読む
@@ -281,7 +293,7 @@ wires:
   - U1.GND -| 10.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/02-sync-two-ff.svg)
+</details>
 
 ## 部品
 
@@ -298,6 +310,10 @@ wires:
 AD3 の DIO は **3.3 V** にそろえる (0-4)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/02-sync-two-ff-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -332,7 +348,7 @@ wires:
   - AD.DIO2 -- j3 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/02-sync-two-ff-1.svg)
+</details>
 
 - 緑 (IO38・2 段目)・黄 (IO37・1 段目) は Logic の入力、青 (IO36) は Patterns の出力
 - 信号は 1 MHz 以下で、ブレッドボードの範囲 (3 MHz 以下) に収まる。27 MHz のクロックはボードの上だけを通る
@@ -342,6 +358,10 @@ wires:
 ### Tang Nano 20K で組むとき
 
 8-3 の図3 と同じ置き方 (`@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0〜DIO2 を下の列の 1〜3 番ピンへつなぐ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/02-sync-two-ff-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -376,7 +396,7 @@ wires:
   - AD.DIO2 -- i12 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/02-sync-two-ff-2.svg)
+</details>
 
 | 信号 | 9K のピン | 20K のピン |
 | --- | --- | --- |
@@ -414,6 +434,10 @@ IO_LOC "ff1_out" 74;
 DIO1 は 32 ns、DIO0 は 72 ns の標本で初めて 1 になる。実機では AD3 と FPGA のクロックが独立なので、トリガのたびに遅れが変わる。
 **図の値はシミュレーションの位相の例である。**
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/02-sync-two-ff-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図6 DIO2 の立ち上がりを 0 に。DIO1 は 32 ns、DIO0 は 72 ns の標本で 1
@@ -429,7 +453,7 @@ cursors: [48ns, 88ns]
 trigger: IN rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/02-sync-two-ff-2.svg)
+</details>
 
 ## 見るべき値
 

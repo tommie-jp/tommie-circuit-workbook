@@ -28,6 +28,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/02-motor-as-generator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 モータを発電機にして開放電圧を見る
@@ -44,12 +48,16 @@ notes:
   - text 5,4: "指で軸を回す (発電機として使う)"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/circuit/02-motor-as-generator.svg)
+</details>
 
 - 電源は無く、モータの軸を指で回すことで起電力が生じる
 - CH1 はモータの両端をそのまま読む (開放電圧。負荷はつながない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/02-motor-as-generator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -73,7 +81,7 @@ wires:
   - AD.1- -- f8 white
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/breadboard/02-motor-as-generator.svg)
+</details>
 
 - MOT (モータ) だけをブレッドボードの外の機器として描く。電源も他の部品も無い
 - AD の CH1 (1+・1−) を下のブロックの 5 列・8 列 (f 行) につなぎ、モータの両端をそのまま読む。
@@ -86,6 +94,10 @@ wires:
 | Scope | CH1 = モータの両端 (V)。Time/div は 5〜20 ms 程度 (リップルの山が見える範囲) |
 | Measure | CH1 の Frequency (リップルの周波数 f_ripple)、Average や Peak-Peak (振幅の目安) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/02-motor-as-generator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Offset で直流を打ち消すと、300 rpm のリップルは 30 Hz (振幅は目安)
@@ -95,7 +107,7 @@ ch1: {wave: sine 30Hz 0.02V offset 0.2V, range: 10mV/div, position: -20div}
 measure: [freq, vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/09-rotating-machines/scope/02-motor-as-generator.svg)
+</details>
 
 図は遅く回した場合 (表の 300 rpm) のリップルを拡大したもの。AD3 本体のピンの入力は DC 結合だけなので、CH1 の Offset を −0.2 V にして
 E の平均 0.20 V を画面の中央に寄せ、10 mV/div に上げた。E の平均は Measurements の Avg (0.20 V) で読める。
@@ -133,6 +145,8 @@ E = Ke × N の直接の証拠になる。9-1 では電源電圧を手掛かり�
 回路は電圧計を 1 つ付けただけのモータで、起電力は回転数から決まる量 (SPICE で解く回路ではない)。
 式の算術だけ確かめた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | 算術 | 判定 |
 | --- | --- | --- | --- |
 | 300 rpm の回転数 | 5 rev/s | 300 ÷ 60 = 5 | 合う |
@@ -142,6 +156,8 @@ E = Ke × N の直接の証拠になる。9-1 では電源電圧を手掛かり�
 | E (1200 rpm) | 0.80 V | 0.67 mV × 1200 = 0.804 V | 合う |
 | 回転数 4 倍のときの E と周波数 | 約 4 倍 | 0.804 / 0.201 = 4.0、120 / 30 = 4.0 | 合う |
 | 図3 の周期 (30 Hz、10 ms/div) | 山が 3 つ強 | 周期 33.3 ms = 3.3 div | 合う |
+
+</details>
 
 ## 出典
 

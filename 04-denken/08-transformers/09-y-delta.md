@@ -30,6 +30,10 @@ V_U = 1 V (振幅) なら V_UV = 1.732 V、V_uv = 1 V ÷ 35.36 = 28.3 mV。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/09-y-delta.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Y-デルタ結線 (1 次は Y で中性点を GND に、2 次はデルタ)
@@ -72,7 +76,7 @@ notes:
   - text 7.5,11 small: 2 次 デルタ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/09-y-delta.svg)
+</details>
 
 - U・V・W は 4-1 の回路の 3 相 (U = W1 の 0°、V = W2 の −120°、W = OP アンプの出力の +120°。振幅 1 V、1 kHz)。中性点は 4-1 の GND
 - T1〜T3 は 8-1 と同じトランス。1 次 (10 kΩ 側) の A1 を U・V・W に、A2 を GND (中性点) につなぐ (Y)
@@ -91,6 +95,10 @@ notes:
 1 次に流れるのは励磁電流 (1 台 10 µA (マイクロアンペア)、8-2) だけで、TL071 にも Wavegen にも軽い。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/09-y-delta.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -133,7 +141,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/09-y-delta.svg)
+</details>
 
 - 3 台のトランスは 1 次を上のブロック、2 次を下のブロックに挿す。T1 は A1 = c6・A2 = c3・B1 = f3・B2 = f6、
   T2・T3 は 9 列ずつ右へずらした同じ挿し方 (A1 を右の列にしたのは、A2 から − レールへの線と U の線を交差させないため)
@@ -152,6 +160,10 @@ wires:
 | Scope | CH1 = U–V (差動)、500 mV/div。CH2 = u–v (差動)、10 mV/div。200 µs/div (マイクロ秒) |
 | Measure | CH1・CH2 の Amplitude と、CH1 に対する CH2 の Phase。CH2 は Average を 16 回 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/09-y-delta.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 次の線間 U–V (CH1) に対して、2 次の線間 u–v (CH2) は 30° 遅れる
@@ -162,7 +174,7 @@ ch2: {wave: sine 1kHz 28.3mV phase -30deg, range: 10mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/09-y-delta.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -206,12 +218,16 @@ measure: [vmax, freq, phase]
 励磁 R_c = 1.92 MΩ・L_m = 32 H) を 3 台、1 次を Y、2 次を Δ にした。3 相は理想の電圧源 (1 V、0°・−120°・+120°)。
 Δ を閉じる前は `sim/09-y-delta-open.cir` (T3 の B2 を開いた)。値は本文の仮定で、実物のトランスの測定値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | V_UV | 1.732 V ∠30° | 1.7321 V (実部 1.500・虚部 0.866 = 30°) | 合う |
 | V_uv | 28.3 mV ∠0° (−30° のずれ) | 28.28 mV (虚部 0) | 合う |
 | 開いた角 | 0 V | 1 × 10⁻¹⁷ V | 合う |
 | 逆に挿した開いた角 | 56.6 mV | 2 × 28.28 mV (算術。SPICE は回していない) | 合う |
+
+</details>
 
 ## 出典
 

@@ -21,6 +21,10 @@ AD3 の入力の雑音より大きくなるように、利得を 101 倍に上�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/16-input-noise.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 利得 101 倍の LM358。入力を交流で GND に落とし、出力の雑音を測る
@@ -67,7 +71,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/16-input-noise.svg)
+</details>
 
 - 非反転入力 (+) は R1・R2 で 2.0 V に置き、Cb (10 µF) で交流を GND に落とす。分圧の 13.2 kΩ (オーム) の熱雑音 (15 nV/√Hz) も
   Cb で 2 Hz より上は消える
@@ -76,6 +80,10 @@ style:
 - CH2 は出力 (1=OUT1) と GND。CH1 は使わない (計器の雑音を測るときに、1+ と 1− を GND に当てて比べる)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/16-input-noise.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -114,7 +122,7 @@ wires:
   - -t1 -- -b1 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/16-input-noise.svg)
+</details>
 
 - 9-12 の配置から W1 と CH1 を外し、8=V+ を下の + レール経由で AD3 の V+ へ (`j15 -- +b15`、上下の + レールは 29 列で渡す)
 - 計器の線は短く。CH2 の線 (灰) が長いと、商用電源の 50/60 Hz を拾ってスペクトルに線が立つ
@@ -132,6 +140,10 @@ wires:
 
 WaveForms の Spectrum には雑音を V/√Hz で出す単位がある版もある (目安。版で違う)。無ければ下の式で dBm から直す。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/spectrum/16-input-noise.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図3 出力の雑音のフロアは −91 dBm (1 bin 2.34 Hz あたり。4.06 µV/√Hz の計算)
@@ -145,7 +157,7 @@ floor: -91dBm
 markers: [1kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/spectrum/16-input-noise.svg)
+</details>
 
 図3 は出力の雑音密度を 4.06 µV/√Hz の白色雑音と置いた計算値。Hann の窓の等価雑音帯域は 1.5 bin = 2.34 Hz なので、
 1 bin に入る雑音は 4.06 µV/√Hz × √2.34 Hz = 6.22 µV<sub>rms</sub>、50 Ω の電力で −91.1 dBm。実物では 50/60 Hz とその倍の線が乗る。
@@ -177,6 +189,10 @@ markers: [1kHz]
 | 出力の実効値 (10 Hz〜10 kHz) | 0.36 mV<sub>rms</sub> | 9.9 kHz で雑音利得が下がる分も入れた。Scope の AC RMS で比べられる |
 | 10 Hz の入力換算 | 約 55 nV/√Hz (目安) | 1/f 雑音。資料の LM358B の図では 10 Hz で約 55、100 Hz より上で約 40 |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/16-input-noise.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 入力換算雑音。1 kHz で 40 nV/√Hz、低い周波数で 1/f 雑音が増える (資料の図からの目安)
@@ -190,7 +206,7 @@ notes:
   - mark 1k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/16-input-noise.svg)
+</details>
 
 - 低い周波数で増えるのが 1/f 雑音。図は資料の LM358B の雑音の図 (V<sub>S</sub> = 36 V) を「角の周波数 9 Hz」の式に置いた目安で、
   手元の LM358 では違ってよい
@@ -202,11 +218,15 @@ notes:
 `sim/16-input-noise.cir` で図1 の雑音解析 (.noise) をした。オペアンプは 9-2 と同じ汎用モデルで雑音を持たないので、
 **40 nV/√Hz を非反転入力に直列の 96.6 kΩ の熱雑音で置いた** (電流の流れない抵抗)。1/f 雑音と電流雑音は入っていない。仮定で、実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 出力の雑音密度 100 Hz・1 kHz | 4.06 µV/√Hz | 4.01・4.04 µV/√Hz | 合う |
 | 出力の雑音密度 9.9 kHz | 2.87 µV/√Hz (−3 dB) | 2.87 µV/√Hz | 合う |
 | 出力の実効値 (10 Hz〜10 kHz) | 0.36 mV<sub>rms</sub> | 0.359 mV<sub>rms</sub> | 合う |
+
+</details>
 
 1 bin の −91.1 dBm と dBm から密度に直す式は、Python で計算して確かめた (LTspice の対象外)。
 

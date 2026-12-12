@@ -18,6 +18,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/16-highpass-bandpass.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 サレンキーのハイパス (U1) とローパス (U2) を縦につなぐ
@@ -64,7 +68,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/circuit/16-highpass-bandpass.svg)
+</details>
 
 - 左下の VP・VN は ±5 V 電源。AD3 の Supplies の V+・V− で作る (4-1 と同じ)
 - **U1 はハイパス**。4-10 のローパスの R と C を入れ替えた形で、入力から C1・C2 (47 nF) を直列に通り、R2 (16 kΩ (キロオーム)) で GND へ、
@@ -76,6 +80,10 @@ style:
 - 通過域の中心は 2 つの遮断周波数の相乗平均 √(296 × 3090) ≈ 960 Hz で、利得は 1 倍 (0 dB)。両側とも −40 dB/decade で落ちる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/16-highpass-bandpass.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -121,7 +129,7 @@ notes:
   - text below: 赤レール = +5V、青レール = GND (上下とも)。−5V は AD3 の V− から PIN 4 へ直に入れる
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/breadboard/16-highpass-bandpass.svg)
+</details>
 
 - 上下の青レールはどちらも GND (1 列の黒で渡す)。+5 V は上の赤レールだけ。**−5 V はレールに置かず、AD3 の V− (青) から PIN 4 (17 列) へ直に入れる**。
   2 段とも GND に落とす部品 (R2 と C4) があるので、GND を上下のレールに置いた。電流は数 mA で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる
@@ -146,6 +154,10 @@ notes:
 | Time | 2 ms/div (100 Hz が 2 周期) |
 | Trigger | CH1、立ち上がり、0 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/16-highpass-bandpass.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 100 Hz を入れる — 出力 (CH2) は 0.11 倍に落ち、位相が 149° 進む
@@ -157,7 +169,7 @@ cursors: [-1.64ms, 2.5ms]
 measure: [vpp, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/04-opamps/scope/16-highpass-bandpass.svg)
+</details>
 
 図3 の CH1 は 2 Vpp (4 目盛)、CH2 は 0.23 Vpp (約 4.5 目盛)。尺度が 10 倍違うので、同じくらいの高さに見えて振幅は約 1/9 になっている。
 カーソル X2 (2.5 ms) は CH1 の山、X1 (−1.64 ms) は CH2 の山。CH2 の山は CH1 の山より 149° (4.14 ms) 早く来る。2 次のハイパスは低い周波数で
@@ -199,6 +211,8 @@ W1 の周波数を変えながら出力の振幅を読むか、Network で 10 Hz
 `sim/16-highpass-bandpass.cir` で図1 の周波数応答 (AC 解析、10 Hz〜100 kHz) を読んだ。
 オペアンプは 1 極の簡易モデル (GBW 1 MHz。LM358 相当の**仮定**で、実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 1 kHz の利得 | 約 1.0 倍 | 0.995 倍 (最大 0.996 倍。山なし) | 合う |
@@ -208,6 +222,8 @@ W1 の周波数を変えながら出力の振幅を読むか、Network で 10 Hz
 | 100 Hz の利得と位相 | 0.11 倍、149° | 0.113 倍、148.8° | 合う |
 | 30 Hz の利得 | 0.010 倍 | 0.0103 倍 | 合う |
 | 10 kHz の利得 | 0.095 倍 | 0.0954 倍 | 合う |
+
+</details>
 
 ## 出典
 

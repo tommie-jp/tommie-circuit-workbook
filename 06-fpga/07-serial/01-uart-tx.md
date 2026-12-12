@@ -52,6 +52,10 @@ Pico 2 の Soft-FPGA は、クロックを 5-7 のタイマ割り込みで固定
 
 ## 送る順の図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/01-uart-tx.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -77,13 +81,17 @@ SH --> TXD
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/plantuml/01-uart-tx.svg)
+</details>
 
 - `start` が来たら、シフトレジスタ `shreg` に {ストップの 1、データ 8 ビット、スタートの 0} を入れる。右端がスタートビット
 - `cnt` が 0〜15 を数え、15 のクロックで `shreg` を右へ 1 ビット送る。空いた左端には 1 を入れる (送り終わるとアイドルの 1 が出続ける)
 - `nbits` が 0 になったら送り終わり。`busy` が 0 に戻り、次の字を受け付ける
 
 ## 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/01-uart-tx.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -106,13 +114,17 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/01-uart-tx.svg)
+</details>
 
 - Pico 2 の GP15 が送る線 (TXD)。AD3 は DIO0 で読むだけで、何も出さない
 - AD3 の GND と Pico 2 の GND (18 番) を共通にする (0-4)
 - 部品は Pico 2 と AD3 だけ。電源は Pico 2 の USB で、ピンは 3.3 V (0-3)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/01-uart-tx.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -130,7 +142,7 @@ wires:
   - AD.DIO0 -- j24 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/01-uart-tx.svg)
+</details>
 
 - `pico2 @ h5` は 0-4 と同じ向き。GP15 (20 番) は 24 列、GND (18 番) は 22 列。同じ列の j 行の穴から線を取る
 - DIO0 は黄、GND は黒。赤は使わない (+ の電源をブレッドボードに配らない)
@@ -395,6 +407,10 @@ PASS
 
 シミュレーションの変わり目の時刻をそのまま写した。`H` の始まりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/01-uart-tx.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 "H" (0x48) は下位ビットから 0001 0010 と出る。1 ビットは 208 µs
@@ -410,7 +426,7 @@ cursors: [936us, 1144us]
 trigger: TXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/01-uart-tx.svg)
+</details>
 
 - 0 s より前はアイドルの 1。0 s で 0 に下がるのがスタートビット
 - `H` = 0x48 = 0100 1000。下位から送るので、スタートの後は 0・0・0・1・0・0・1・0、最後にストップの 1

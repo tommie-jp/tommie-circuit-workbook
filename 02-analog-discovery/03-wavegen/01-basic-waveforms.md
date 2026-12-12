@@ -19,6 +19,10 @@ FFT やネットワークアナライザで振幅が計算と合わなくなる�
 
 W1 を 1+ に直結するだけの**ループバック**。ブレッドボードに部品は載せない (配線は図2)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/01-basic-waveforms.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -31,7 +35,7 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/01-basic-waveforms.svg)
+</details>
 
 - V1 は波形の種類を切り替える W1 の代わり (図では正弦の記号を使うが、実際は
   Sine / Square / Triangle / Ramp Up / DC を Wavegen の画面で選ぶ)
@@ -39,6 +43,10 @@ wires:
   読みが浮く** (0-1 の話)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/01-basic-waveforms.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -57,7 +65,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/01-basic-waveforms.svg)
+</details>
 
 W1 と 1+ は 5 列に挿すだけで、列の内側でつながる。GND と 1− は上の − レールにまとめる。部品は無い。
 
@@ -74,6 +82,10 @@ DC だけは Amplitude が効かず、Offset の値がそのまま出力にな�
 
 Sine と Ramp Up を同じ設定で読むと、形は違っても最大・最小・平均は同じ所に出る。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/01-basic-waveforms-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Sine は +2.5 V と −1.5 V の間を振れ、平均は Offset の 0.5 V
@@ -83,7 +95,11 @@ ch1: {wave: sine 1kHz 2V offset 0.5V, range: 1V/div}
 measure: [vmax, vmin, vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/01-basic-waveforms-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/01-basic-waveforms-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -94,7 +110,7 @@ ch1: {wave: sawtooth 1kHz 2V offset 0.5V, range: 1V/div}
 measure: [vmax, vmin, vpp, avg]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/01-basic-waveforms-2.svg)
+</details>
 
 ## 見るべき値
 

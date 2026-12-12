@@ -28,6 +28,10 @@ L I² / 2 のまま**であることを確かめる。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/18-inductor-energy-flyback.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コイルの電流をトランジスタで切る (Rd とダイオードで受ける)
@@ -58,7 +62,7 @@ notes:
   - text 4.4,6.4 left small: X
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/circuit/18-inductor-energy-flyback.svg)
+</details>
 
 - VCC は AD3 の Supplies の V+ (5 V)。W1 (50 Hz、0 V と 5 V の方形波) が R_B = 1 kΩ (オーム) を通して Q1 (2SC1815) を
   オン・オフする。オンの間 10 ms で、コイルの電流は I0 = 41.7 mA に達する (L / (R1 + R_L) = 89 µs (µ はマイクロ) の 100 倍以上)
@@ -67,6 +71,10 @@ notes:
 - R_d を 0 (線でつなぐ)・100 Ω・330 Ω と替える。**D1 を外して切らない** (下の注意)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/18-inductor-energy-flyback.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -97,7 +105,7 @@ wires:
   - AD.V+ -- +t26 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/breadboard/18-inductor-energy-flyback.svg)
+</details>
 
 - 上の + レールが AD3 の V+ (5 V)、上の − レールが GND
 - W1 は 2 列。R_B (2〜6 列) が Q1 のベース (6 列)。Q1 は平らな面を向こうにして、左から B・C・E (6・7・8 列)。8 列 (E) から GND
@@ -142,6 +150,10 @@ wires:
 
 R_d = 330 Ω の画面 (図3)。X は 4.50 V から 19.5 V に跳ね、R_d の電圧は 13.7 V から 28.8 µs で 1/e になる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/18-inductor-energy-flyback.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 Rd = 330 Ω — 切った瞬間に X が 19.5 V に跳ね、29 µs で 1/e に落ちる
@@ -153,7 +165,7 @@ cursors: [0.1us, 28.9us]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/02-electromagnetism/scope/18-inductor-energy-flyback.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -193,6 +205,8 @@ measure: [vmax, vmin]
 `sim/18-inductor-energy.cir` で過渡解析を行った (R_d = 0・100・330 Ω の 3 つの回路を並べ、Q1 が切れた後の
 9 ms でエネルギーを積んだ)。2SC1815・1N4148 は教科書のほかの題と同じ代用のモデルで仮定、L1 の浮遊容量は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I0 (切る直前の電流) | 41.7 mA | 41.72 mA | 合う |
@@ -202,6 +216,8 @@ measure: [vmax, vmin]
 | 1/e になる時間 (0・100・330 Ω) | 246・72・28.8 µs | 245.5・72.3・28.8 µs | 合う |
 | エネルギーの合計 (0・100・330 Ω) | 8.74・8.74・8.73 µJ | 8.737・8.733・8.722 µJ | 合う |
 | L I0² / 2 (算術) | 8.70 µJ | 8.702 µJ | 合う (合計との差は切り替えの数 µs の分) |
+
+</details>
 
 ## 出典
 

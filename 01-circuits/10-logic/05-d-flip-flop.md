@@ -21,6 +21,10 @@ D-FF (クロックの立ち上がりで D の値を Q に写す) として、も
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/05-d-flip-flop.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 D-FFとQバー帰還のT-FF (CD4013)
@@ -80,7 +84,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/05-d-flip-flop.svg)
+</details>
 
 - FF1 (D-FF): SWD が D1 (PIN 5) を決める。SWC1 (CLK1、PIN 3) を押すと CLK1 が
   0 V から +5 V へ立ち上がり、その瞬間の D1 の値を Q1 (PIN 1) に写す。押している
@@ -103,6 +107,10 @@ style:
   反転して見えることがある。きれいな 1 パルスにするには 10-9 のチャタリング除去を足す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/05-d-flip-flop.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -155,7 +163,7 @@ wires:
   - PS.2- -- -t29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/05-d-flip-flop.svg)
+</details>
 
 - 電源は Analog Discovery 3 (AD3、0-3 で使った USB 計測器) の Supplies で、V+ を 5 V にする。
   AD3 の V+ を上の赤レール (1 列)、GND を上の青レール (2 列) へ。
@@ -195,6 +203,10 @@ wires:
 | Measurements | Frequency・Vmax・Vmin |
 | カーソル | X1 をクロックの High の中 (2.5 ms)、X2 をその 2 周期あと (22.5 ms) に置く。ΔX (Δ はデルタ) = 20 ms の逆数が Q2 の周波数 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/05-d-flip-flop.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 クロック (CH1) と Q2 (CH2) — Q2 はクロックの立ち上がりで反転し、周波数は半分
@@ -206,7 +218,7 @@ cursors: [2.5ms, 22.5ms]
 measure: [freq, vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/scope/05-d-flip-flop.svg)
+</details>
 
 - 図3 の CH1 (クロック) は 0 V と 5 V を行き来し、周波数は 100 Hz (周期 10 ms)。
   CH2 (Q2) はクロックの立ち上がりのたびに (0・10 ms・20 ms…) 0 V と約 4 V が入れ替わる。立ち下がりでは動かない
@@ -232,6 +244,8 @@ T-FF の Q2 は、CLK2 を 2 回押してようやく 1 周する。CLK2 に一�
 
 `sim/05-d-flip-flop.cir` で、CD4013 の代わりに NAND 6 個の立ち上がりエッジの D-FF (B 電源の理想の NAND + 遅れ) を置き、図1 の操作を順に入れた (FF2 は Q バーを D に戻した T-FF)。
 
+<details><summary>結果の表</summary>
+
 | 操作 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 初期 (D = 0、クロックなし) | Q1 = 0 | Q1 = 0 V | 合う |
@@ -240,6 +254,8 @@ T-FF の Q2 は、CLK2 を 2 回押してようやく 1 周する。CLK2 に一�
 | D = 0 でクロック | Q1 が 0 に変わる | Q1 = 0 V | 合う |
 | D = 0 のまま 2 回目のクロック、D を 1 に戻すだけ | 変わらない | Q1 = 0 V | 合う |
 | T-FF にクロック 1 回目 / 2 回目 | 反転 / また反転 | Q2 = 5 V / 0 V | 合う |
+
+</details>
 
 ## 出典
 

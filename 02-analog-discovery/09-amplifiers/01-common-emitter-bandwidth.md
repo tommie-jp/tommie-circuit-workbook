@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/01-common-emitter-bandwidth.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 エミッタ接地増幅回路
@@ -48,7 +52,7 @@ wires:
   - 9,9 -- 17,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/01-common-emitter-bandwidth.svg)
+</details>
 
 - R1・R2 (39 kΩ (キロオーム)・12 kΩ) がベースの分圧、Re (220 Ω、バイパスなし) がエミッタの
   負帰還。Rc (1 kΩ) がコレクタ負荷
@@ -56,6 +60,10 @@ wires:
 - Cin (1 µF (マイクロファラド)) は直流を切る結合コンデンサ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/01-common-emitter-bandwidth.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -90,7 +98,7 @@ wires:
   - -t28 -- -b28 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/01-common-emitter-bandwidth.svg)
+</details>
 
 - `Q1` の実際のピンの並びは平らな面を見て E・C・B。図のとおり左から B・C・E
   (g20・g21・g22) に挿すには**平らな面を奥 (a〜e 側) に向ける**
@@ -114,6 +122,10 @@ Network の代わりにオシロで中域の波形を見るときは、Wavegen �
 そこで AD3 に **BNC アダプタ** を付け、CH1 のジャンパは DC、CH2 のジャンパは AC にする (AC 結合。約 1.6 Hz より低い成分を切る)。
 BNC ケーブル (先がクリップのもの) の芯を 1+・2+ の所、外皮を GND に当てる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/01-common-emitter-bandwidth.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 中域 (10 kHz) で CH2 (コレクタ) は CH1 (入力 50 mV) を約 4.3 倍にして逆向きにする
@@ -124,7 +136,7 @@ ch2: {wave: sine 10kHz 0.216V phase 180deg, range: 100mV/div}
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/scope/01-common-emitter-bandwidth.svg)
+</details>
 
 図3 は計算値 (中域利得 4.32 倍、出力は入力と逆相)。CH1 は 20 mV/div、CH2 は 100 mV/div と尺度を変えてあるので、
 波の高さは CH1 のほうが高く見えるが、Vpp は CH1 0.10 V、CH2 0.43 V で 4.3 倍。
@@ -150,6 +162,10 @@ measure: [vpp]
 低域の −3 dB が 20.8 Hz になる。高域は Rc と 24 pF の 6.63 MHz。この 2 つの
 折れ点を入れた計算の利得を図にする。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/01-common-emitter-bandwidth.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 中域 12.7 dB、−3 dB は 20.8 Hz と 6.63 MHz (計算)
@@ -165,7 +181,7 @@ notes:
   - mark 6.63M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/01-common-emitter-bandwidth.svg)
+</details>
 
 分かること:
 
@@ -179,6 +195,8 @@ notes:
 Q1 は `09-rf/sim/agc.cir` と同じ 2SC1815 のモデル (IS・VAF・IKF・RB・CJE・CJC・TF。BF は 120・200・400 に振る)、出力に AD3 の入力容量 24 pF を付けた。
 **モデルは仮定で、実測の値ではない**。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 (hFE 200) | LTspice (BF 200) | 判定 |
 | --- | --- | --- | --- |
 | ベース電圧 V<sub>b</sub> | 1.18 V (簡易近似) | 1.09 V | ベース電流と V<sub>BE</sub> の分だけ低い。本文の注記どおり |
@@ -189,6 +207,8 @@ Q1 は `09-rf/sim/agc.cir` と同じ 2SC1815 のモデル (IS・VAF・IKF・RB�
 | 高域 −3 dB | 約 6.63 MHz | 6.2 MHz | 合う (モデルはコレクタ・ベース間の容量 2 pF が利得 4 倍で効く分だけ低い) |
 | 1 MHz の利得 | 0.10 dB しか下がらない | 0.11 dB 下がる (12.43 dB) | 合う |
 | hFE 120・400 での中域利得 | hFE によらずほぼ一定 | 12.46 dB・12.60 dB | 合う (差 0.15 dB) |
+
+</details>
 
 ## 出典
 

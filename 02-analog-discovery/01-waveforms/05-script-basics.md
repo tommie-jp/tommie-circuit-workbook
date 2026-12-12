@@ -17,6 +17,10 @@ WaveForms の **Script** はボタンを毎回押す代わりに JavaScript も�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/05-script-basics.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 正弦波を作って測る (1-2 と同じ)
@@ -30,9 +34,13 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/circuit/05-script-basics.svg)
+</details>
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/05-script-basics.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -52,7 +60,7 @@ wires:
   - AD.1- -- a10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/breadboard/05-script-basics.svg)
+</details>
 
 ## Script
 
@@ -94,6 +102,10 @@ Wavegen1.stop();
 | Wavegen (W1) | 正弦波、1 kHz、振幅はスクリプトが 0.5 / 1.0 / 1.5 V の順に変える |
 | Scope (CH1) | DC、Range 5 V、Auto トリガ (Script から `measure("Amplitude")` で読む) |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/05-script-basics.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 振幅 1.0 V の設定なら Scope は Vpp 2.00 V を読む (1 kHz の正弦波)
@@ -104,7 +116,7 @@ cursors: [250us, 750us]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/scope/05-script-basics.svg)
+</details>
 
 図3 は振幅 1.0 V の回のオシロの画面。1 kHz なので 1 周期が 1 ms で、`measure("Amplitude")` が返す値の 2 倍の Vpp を画面の表にも出す。
 
@@ -115,6 +127,10 @@ measure: [vpp, freq]
 | 0.5 V | 1.00 V |
 | 1.0 V | 2.00 V |
 | 1.5 V | 3.00 V |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/05-script-basics.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -129,7 +145,7 @@ notes:
   - mark 1.5
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/01-waveforms/graph/05-script-basics.svg)
+</details>
 
 Log ウィンドウに 3 行の表が出て、振幅を 2 倍にすると Vpp も 2 倍になる
 (負荷 1 kΩ (キロオーム) が Wavegen の出力インピーダンスに対して十分大きいため)

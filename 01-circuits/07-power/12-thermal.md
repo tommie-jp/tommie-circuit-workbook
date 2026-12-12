@@ -22,6 +22,10 @@ IRLZ44N のデータシートでは、放熱器なしの θ<sub>JA</sub> (接合
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/12-thermal.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 7-11 の電子負荷に温度センサー U2 (LM35) を足す
@@ -69,7 +73,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/circuit/12-thermal.svg)
+</details>
 
 - 電子負荷 (U1・Q1・Rs・R2・C1・Rg・DUT) は 7-11 の図1 と同じ。W1 は直流 1.0 V にして、100 mA を引き続ける
 - U2 (LM35) の出力 V<sub>OUT</sub> は 10 mV/°C (25 °C で 250 mV)。電源 V<sub>S</sub> は AD3 の V+ (5 V)。LM35 は電気では Q1 とつながっておらず、
@@ -77,6 +81,10 @@ style:
 - IRLZ44N のタブはドレインにつながっている。LM35 の胴は樹脂なので触れてよいが、LM35 のピンや放熱器以外の金物をタブに触れさせない
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/12-thermal.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -129,7 +137,7 @@ wires:
   - ADB.1- -- -b25 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/breadboard/12-thermal.svg)
+</details>
 
 - 7-11 の図2 に U2 (LM35、下のブロックの 21・22・23 列。印字面を手前にして左から V<sub>S</sub>・V<sub>OUT</sub>・GND) を足した。
   U2 を Q1 の右に挿し、ピンを曲げて胴を Q1 のタブに当てる
@@ -143,6 +151,10 @@ wires:
 W1 は Simple の DC、Offset 1.0 V (100 mA)。Scope は 1+ を LM35、2+ を Rs の上にして、1+ を 100 mV/div、2+ を 500 mV/div、時間軸 60 s/div (1 画面 10 分)。
 遅い時間軸では、画面が埋まるまで 10 分かかる。W1 を出すと同時に記録を始める (t = 0 が画面の左端)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/12-thermal-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 放熱器なし — タブは 10 分で約 24 °C 上がる (CH1 の 240 mV)
@@ -154,7 +166,11 @@ cursors: [0, 600s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/12-thermal-1.svg)
+</details>
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/12-thermal-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -167,7 +183,7 @@ cursors: [0, 600s]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/07-power/scope/12-thermal-2.svg)
+</details>
 
 図3・図4 は熱の等価回路の LTspice の値 (下) から作った理想の形で、周りの温度を 25 °C とした。図4 の放熱器の 20 °C/W と、熱容量は仮定。
 2 つは同じ尺度で、CH1 の 100 mV が 10 °C。
@@ -212,6 +228,8 @@ P = (V<sub>DUT</sub> − V<sub>Rs</sub>) × V<sub>Rs</sub> ÷ 10 Ω で出す (5
 `sim/12-thermal.cir` で、Q1 の熱を電気の等価回路 (電流 1 A = 1 W、電圧 1 V = 1 °C、抵抗 1 Ω = 1 °C/W、容量 1 F = 1 J/K) にして回した。
 電力 0.395 W は 7-11 の LTspice の値。熱抵抗はデータシートの値、放熱器の θ<sub>SA</sub> 20 °C/W と熱容量 (胴 1.5 J/K・放熱器 10 J/K) は仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | タブの上がり (放熱器なし、30 分) | 約 24 °C | 23.9 °C | 合う |
@@ -220,6 +238,8 @@ P = (V<sub>DUT</sub> − V<sub>Rs</sub>) × V<sub>Rs</sub> ÷ 10 Ω で出す (5
 | タブの上がり (放熱器あり、30 分 / 10 分) | 約 8 °C / 7.5 °C (75 mV) | 8.1 °C / 7.5 °C | 合う |
 | 時定数 (放熱器あり) | 約 4 分 | 227 s | 合う |
 | 接合部とタブの差 | 約 0.6 °C | 0.55 °C | 合う |
+
+</details>
 
 ## 出典
 

@@ -22,6 +22,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/04-dual-supply-series.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 電源装置の出力 A と B を直列にして +5 V と -5 V (つなぎ目が GND)
@@ -58,7 +62,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/04-dual-supply-series.svg)
+</details>
 
 - A・B は電源装置の 2 つの出力 (どちらも 5.0 V、電流制限 50 mA)。VP (+5 V) を TL072 の 8 番 (VCC+)、VN (−5 V) を 4 番 (VCC−) へ
 - C1・C2 (0.1 µF (マイクロファラド)) は TL072 のすぐそばのデカップリング。+5 V と GND、GND と −5 V の間に 1 個ずつ
@@ -66,6 +70,10 @@ style:
 - CH1 が入力、CH2 が出力
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/04-dual-supply-series.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -109,7 +117,7 @@ wires:
   - AD.GND -- j20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/04-dual-supply-series.svg)
+</details>
 
 - 電源装置の A+ (赤) を上の赤いレール、A− と B+ (黒) を上の青いレールへ。この 2 本の黒い線が「つなぎ目 = GND」。B− (青) は下の青いレール (−5 V)
 - −5 V の線と下のレールは青、GND は黒、+5 V は赤で分ける。下の青いレールは GND ではなく −5 V なので、取り違えない
@@ -129,6 +137,10 @@ wires:
 2. 出力を入れ、テスターで GND から見た +5 V と −5 V を確かめる (A+ が +5.0 V、B− が −5.0 V)。逆に出たら A と B を取り違えている
 3. W1 を正弦波・1 kHz・振幅 0.5 V (1 Vpp)、Scope は CH1・CH2 とも 500 mV/div、時間軸 200 µs/div、トリガは CH1 の立ち上がり 0 V
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/04-dual-supply-series.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 ±5 V で動く TL072 — 入力 1 Vpp (CH1) が 2 Vpp で反転して出る (CH2)
@@ -139,7 +151,7 @@ ch2: {wave: ch1 | gain -2, range: 500mV/div}
 measure: [vpp, avg, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/04-dual-supply-series.svg)
+</details>
 
 図3 は理想 (計算) の画面。CH2 は CH1 の 2 倍の 2 Vpp で、山と谷が逆。平均は 0 V で、出力が GND の上下に同じだけ振れている。
 これが単電源では出せない「0 V を中心に振れる出力」で、両電源を作った意味。
@@ -173,6 +185,8 @@ measure: [vpp, avg, freq]
 `sim/04-dual-supply-series.cir` で図1 を 10 ms 動かした。A・B は理想の 5 V の電源を直列にし、TL072 は 04-opamps の題と同じ汎用のモデル
 (仮定: GBW 3 MHz、出力は電源から 1.5 V 内側まで)。TL072 自身の電流は 2.8 mA (1 回路 1.4 mA の 2 回路ぶん、データシートの典型の仮定) の電流源で入れた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | A+ と B− の間 | 10.0 V | 10.0 V | 合う |
@@ -180,6 +194,8 @@ measure: [vpp, avg, freq]
 | 出力の平均 | 0 V | 0.02 mV | 合う |
 | 入力と出力の向き | 逆 | 入力の 0 V の上りと出力の 0 V の下りが同じ時刻 (5.000 ms) | 合う |
 | A・B の電流 | 約 2.8 mA | 2.80 mA・2.80 mA (モデルに入れた値) | モデルの仮定どおり |
+
+</details>
 
 まちがえた GND (B− を GND) は、モデルのオペアンプが入力の範囲を持たないので確かめていない。データシートの入力の範囲から言える事として書いた。
 

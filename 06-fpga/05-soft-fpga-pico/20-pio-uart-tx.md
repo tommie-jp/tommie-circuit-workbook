@@ -223,6 +223,10 @@ target_link_libraries(uart520 hardware_pio)
 
 図1 は PIO のエミュレータで確かめた 'H' のビットの並びを、計算した 1 ビット (8.68 µs) で描いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/20-pio-uart-tx.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 PIO が刻む 'H' (0x48) の 1 字。1 ビット 8.68 µs (115 200 bps)
@@ -238,7 +242,7 @@ cursors: [4.34us, 13.02us]
 trigger: TX falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/20-pio-uart-tx.svg)
+</details>
 
 - 'H' は 0x48 = 0100 1000。下位から送るので、スタートの 0 の後に 0・0・0・1・0・0・1・0、最後にストップの 1
 - 4 字の間は 2 ms で、1 ms/div では 1 字が 6 px ほどの細い塊になる。字の間は CLK の周期で数え、ビットは図1 の目盛で読む

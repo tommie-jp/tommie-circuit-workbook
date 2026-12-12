@@ -38,6 +38,10 @@ device: FPGA
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/11-reset-sync.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -60,7 +64,7 @@ R2 --> RG : rst_n
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/plantuml/11-reset-sync.svg)
+</details>
 
 ## Verilog
 
@@ -114,6 +118,10 @@ vvp -n rst.out
 VCD を読んで描いた (シミュレーションの値)。立ち上がり (1055.6 ns) の 0.5 ns 前に解いた回。RST1 は `q[1]` に届くリセット、
 QR は合わせないリング、RSTS は `rst_sync` の出力、QS は合わせたリング。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/11-reset-sync.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 解くのが立ち上がりの 0.5 ns 前。合わせないと 1 が消え (QR = 0x0)、合わせれば回る (QS)
@@ -139,7 +147,7 @@ buses:
 cursors: [1080ns, 1150ns]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/logic/11-reset-sync.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

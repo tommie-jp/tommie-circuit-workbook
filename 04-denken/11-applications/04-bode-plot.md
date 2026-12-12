@@ -30,6 +30,10 @@ board: BB
 
 11-3 と同じ回路。W1 を方形波から正弦波に替え、Network が周波数を掃引する。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/04-bode-plot.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 一次遅れ系 (11-3 と同じ RC)
@@ -53,12 +57,16 @@ notes:
   - text 13,1 blue: 出力
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/04-bode-plot.svg)
+</details>
 
 - K = R2 / (R1 + R2) = 0.5、T = C1 × (R1 ∥ R2) = 100 nF × 10 kΩ (キロオーム) = 1.0 ms、f_c = 1 / (2π × 1.0 ms) = 159 Hz
 - CH1 (M1) が入力、CH2 (M2) が出力。Network は CH2 ÷ CH1 の大きさと位相差を周波数ごとに描く
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/04-bode-plot.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -85,7 +93,7 @@ wires:
   - a22 -- -t22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/04-bode-plot.svg)
+</details>
 
 - 11-3 のブレッドボードのまま。5 列が入力 (W1 と CH1)、14 列が出力 (CH2)
 - R2 を抜くと K = 1・T = 2.0 ms (f_c = 79.6 Hz) の回路になる。平らな所が 0 dB に上がり、
@@ -101,6 +109,10 @@ wires:
 
 掃引の範囲は折れ点 159 Hz の上下に 1 桁と 3 桁。低い側の 1 桁で平らな所を、高い側の 3 桁で
 −20 dB/dec の傾きを見る。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/graph/04-bode-plot.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -122,10 +134,14 @@ notes:
   - mark 15.92k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/graph/04-bode-plot.svg)
+</details>
 
 折れ点 f_c での画面をオシロで見ると次のとおり。出力 (CH2) は入力の 0.354 倍 (0.5 × 0.707) で、45° 遅れる。
 CH2 は小さいので V/div を CH1 より細かく (200 mV/div) してある。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/04-bode-plot.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -137,7 +153,7 @@ ch2: {wave: sine 159.2Hz 0.354V phase -45deg, range: 200mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/scope/04-bode-plot.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -181,12 +197,16 @@ Offset 0 V、High-Z)、CH1 の先端は 5 列、CH2 の先端は 14 列、グラ
 
 `sim/04-bode-plot.cir` で、11-3 と同じ RC (R1 = 20 kΩ、C1 = 100 nF、R2 = 20 kΩ) の AC 解析を折れ点の前後 4 点で行った (理想の計器)。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文のゲイン / 位相 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 15.9 Hz | −6.06 dB / −5.7° | −6.064 dB / −5.7° | 合う |
 | 159 Hz | −9.03 dB / −45.0° | −9.031 dB / −45.0° | 合う |
 | 1.59 kHz | −26.1 dB / −84.3° | −26.06 dB / −84.3° | 合う |
 | 15.9 kHz | −46.0 dB / −89.4° | −46.02 dB / −89.4° | 合う |
+
+</details>
 
 ## 出典
 

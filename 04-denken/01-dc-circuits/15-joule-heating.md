@@ -29,6 +29,10 @@ RH の温度の上がり方をサーミスタで測る。**電流が半分なら
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/15-joule-heating.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RH に 5 V を掛け、S1 を開くと RS が入って電流が半分になる
@@ -56,7 +60,7 @@ wires:
   - 13,5 -- 15,5
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/circuit/15-joule-heating.svg)
+</details>
 
 - 左が発熱の回路。電源は 5 V の USB の AC アダプタ。S1 を閉じると RS が短絡され、RH に 5 V が掛かる (0.152 A)。
   S1 を開くと RS が直列に入り、電流は半分の 0.076 A
@@ -80,6 +84,10 @@ wires:
 RH はリードを長めに残し、胴をブレッドボードから 1 cm ほど浮かせて挿す (ブレッドボードの樹脂を温めないため)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/15-joule-heating.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -115,7 +123,7 @@ notes:
   - text small: TH は RH の胴に貼る (図では RH の脇に置いた)。RH・RS は 5 W のセメント抵抗
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/breadboard/15-joule-heating.svg)
+</details>
 
 - 上のブロック: USB-C の 5 V (+ レール) から 10 列へ。RS (10〜19 列) と、それをまたぐ S1 (10 列と 19 列)。19 列を橙の線で下のブロックへ渡す
 - 下のブロック: RH は 19〜28 列で、28 列から − レールへ。上下の − レールは 30 列でつなぐ
@@ -145,6 +153,10 @@ notes:
 | S1 開 (RS あり) | 2.50 V | 75.8 mA | 0.189 W | 114 J | 9.5 K | 34.5 °C | 2.06 V |
 | S1 閉 (RS なし) | 5.00 V | 151.5 mA | 0.758 W | 455 J | 37.9 K | 62.9 °C | 1.07 V |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/graph/15-joule-heating.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 RH の温度。電流を 2 倍にすると温度上昇は 4 倍 (計算値、θ と熱容量は仮定)
@@ -158,7 +170,7 @@ notes:
   - mark 15
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/01-dc-circuits/graph/15-joule-heating.svg)
+</details>
 
 図3 の印は、時定数の 2.5 分 (上がり幅の 63 %) と、ほぼ落ち着いた 15 分。2.5 分で S1 閉は 49.0 °C、S1 開は 31.0 °C。
 
@@ -176,6 +188,8 @@ notes:
 `sim/15-joule-heating.cir` で、熱を電気の回路に置き換えて (熱抵抗 50 K/W を 50 Ω、熱容量 3 J/K を 3 F、RH の電力を電流源) 1200 秒の過渡解析をした。
 サーミスタは B 定数の式の抵抗。θ と熱容量は本文の仮定で、熱の動きそのものを確かめたのではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | S1 閉の電流・電力 | 151.5 mA・0.758 W | 151.5 mA・0.7575 W | 合う |
@@ -183,6 +197,8 @@ notes:
 | 落ち着いた温度上昇 (S1 閉 / 開) | 37.9 K / 9.5 K | 37.86 K / 9.47 K (20 分後) | 合う |
 | 2.5 分 (150 s) の温度上昇 (S1 閉 / 開) | 24.0 K / 6.0 K (63 %) | 23.95 K / 5.99 K | 合う |
 | CH2 (記録の前 / S1 開 / S1 閉) | 2.50 V / 2.06 V / 1.07 V | 2.500 V / 2.061 V / 1.072 V | 合う |
+
+</details>
 
 ## 出典
 

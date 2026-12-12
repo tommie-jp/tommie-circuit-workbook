@@ -22,6 +22,10 @@ Analog Discovery 3 (AD3) の Wavegen の W1 はこれと**違う**。仕様の�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/05-output-impedance.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 出力インピーダンスを測る
@@ -37,7 +41,7 @@ wires:
   - 9,1 -- 9,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/circuit/05-output-impedance.svg)
+</details>
 
 - S1 を開けたままだと CH1 は開放電圧をそのまま読む (CH1 自身の入力抵抗は
   1 MΩ 以上あり、無視できる)
@@ -46,6 +50,10 @@ wires:
 - 50 Ω は E24 に無いので、**100 Ω を 2 本並列**にして作る (図2 の RL1・RL2)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/05-output-impedance.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -68,7 +76,7 @@ wires:
   - a13 -- -t13 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/breadboard/05-output-impedance.svg)
+</details>
 
 S1 を抜いたまま (開放) 測ってから、挿して (短絡) もう一度測る。実際にスイッチを
 用意できないときはジャンパ線の抜き差しでよい。R<sub>L</sub> は 50 Ω に固定し、
@@ -81,6 +89,10 @@ S1 を抜いたまま (開放) 測ってから、挿して (短絡) もう一度
 | Wavegen | W1: Sine、1 kHz、Offset 0 V。**Amplitude を 0.5 V → 1 V → 1.5 V → 2 V の順に上げる** |
 | Scope | CH1: DC 結合、Range は振幅に合わせて調整 (0.5 V/div など)。Measure の Amplitude (0-peak) だけでなく、**波形の頭の形も目で見る** |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/05-output-impedance.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 50 Ω をつなぐ前 (CH1) とつないだ後 (CH2) の 1 kHz の正弦波 — 振幅の差は約 3 %
@@ -91,7 +103,7 @@ ch2: {wave: sine 1kHz 0.485V, range: 200mV/div}
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/scope/05-output-impedance.svg)
+</details>
 
 図3 は読み方の例の値 (V<sub>open</sub> = 0.500 V、V<sub>L</sub> = 0.485 V) を、同じ尺度で重ねた画面。
 ベンチの発生器なら 50 Ω でちょうど半分 (0.25 V) になるところが、W1 では 3 % ほどしか下がらない。
@@ -128,6 +140,10 @@ R<sub>o</sub> = 50 × (0.500 / 0.485 − 1) ≈ **1.5 Ω**。ここで測る R<s
 | 1.5 V | 30.0 mA (歪みなく出せる上限ちょうど) | ここまでは仕様の範囲。頭が丸まり始めるかは個体次第 (**未確認**) |
 | 2.0 V | 40.0 mA (ハードウェアの遮断の値ちょうど) | 30 mA を超えるので仕様の範囲外。頭が潰れて見えるはず (遮断されたときの見え方は**未確認**) |
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/graph/05-output-impedance.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 負荷電流は Amplitude に比例し、1.5 V で歪みなしの上限 30 mA に届く
@@ -146,7 +162,7 @@ notes:
   - mark 2
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/03-wavegen/graph/05-output-impedance.svg)
+</details>
 
 分かること:
 

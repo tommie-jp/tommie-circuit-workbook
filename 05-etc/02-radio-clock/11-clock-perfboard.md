@@ -35,6 +35,10 @@ board: PF
 
 ### 窓判定 1/2
 
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/11-clock-perfboard-1.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
+
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
 title: 図1 窓判定のユニバーサル基板 1/2 (ユニット 6)
@@ -145,7 +149,7 @@ notes:
   - parts
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/11-clock-perfboard-1.svg)
+</details>
 
 図1 は、[2-7](07-clock.md) の図7 (ブレッドボード) と同じ回路をユニバーサル基板に組む図だ。U36・U40・U37 の 3 個を、9×7 cm (31 列 × 26 行) のユニバーサル基板に 1 列に並べた。5×7 cm (24 × 18) には 3 個の IC が横に入らない。7×9 cm の横置きで、上下の電源筋と信号の道が通った。
 
@@ -181,6 +185,10 @@ notes:
 | ACC | U37 の 6 番 2Y |
 
 ### 窓判定 2/2
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/11-clock-perfboard-2.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -290,7 +298,7 @@ notes:
   - parts
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/11-clock-perfboard-2.svg)
+</details>
 
 図2 は、[2-7](07-clock.md) の図8 (ブレッドボード) と同じ回路をユニバーサル基板に組む図だ。U38・U39・U43 の 3 個を、9×7 cm (31 列 × 26 行) のユニバーサル基板に 1 列に並べた。5×7 cm (24 × 18) には 3 個の IC が横に入らない。7×9 cm の横置きで、上下の電源筋と信号の道が通った。
 
@@ -321,6 +329,10 @@ notes:
 | WH | U43 の 6 |
 
 ### 同期と設定
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/11-clock-perfboard-3.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -449,7 +461,7 @@ notes:
   - parts
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/11-clock-perfboard-3.svg)
+</details>
 
 図3 は、[2-7](07-clock.md) の図9 (ブレッドボード) と同じ回路をユニバーサル基板に組む図だ。設定ボタンとパワーオンの RC (R14・S14・C14・R15・C15) を左に、U45・U44・U41 を右に、15×9 cm (54 列 × 33 行) のユニバーサル基板に並べた。5×7 cm と 7×9 cm は、部品と IC 3 個で 40 穴ほど要るので収まらない。
 

@@ -20,6 +20,10 @@ era: 古
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/05-hfe-checker.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 一定のベース電流でコレクタ電流を読む
@@ -42,7 +46,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/circuit/05-hfe-checker.svg)
+</details>
 
 `RB` (1 MΩ (メガオーム)) がベース電流を、トランジスタの種類によらずほぼ一定に決める。
 
@@ -59,6 +63,10 @@ style:
   手計算で求める
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/05-hfe-checker.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -81,7 +89,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/00-measure/breadboard/05-hfe-checker.svg)
+</details>
 
 5 V は Analog Discovery 3 (AD3) の Supplies の V+ から上の + レールへ、GND は上の − レールへ。
 電流は 3 mA ほどで、ブレッドボードの範囲と AD3 の電源 (USB 給電の目安は 2 レールで 1 W、5 V で 200 mA) に収まる。
@@ -128,6 +136,8 @@ RB を 100 kΩ に替えると I<sub>B</sub> は 10 倍 (約 43 µA) になる�
 `sim/05-hfe-checker.cir` で図1 を、hFE (BF) を 200・400・700 に振って解いた。2SC1815 の .model は
 02-transistors/sim と同じ (IS・VAF・IKF)。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | I<sub>B</sub> | 約 4.3 µA | 4.33〜4.37 µA (V<sub>BE</sub> 0.67 V) | 合う |
@@ -135,6 +145,8 @@ RB を 100 kΩ に替えると I<sub>B</sub> は 10 倍 (約 43 µA) になる�
 | I<sub>C</sub> (hFE 700) | 約 3.01 mA | 3.01 mA | 合う |
 | V<sub>C</sub> (hFE 200〜400) | 約 3.3〜4.1 V | 3.24〜4.10 V | 合う |
 | V<sub>C</sub> (hFE 700) | 約 1.99 V | 1.99 V | 合う |
+
+</details>
 
 ## 出典
 

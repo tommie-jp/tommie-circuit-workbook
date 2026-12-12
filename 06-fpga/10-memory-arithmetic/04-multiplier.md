@@ -45,6 +45,10 @@ a = 13、b = 11 (2 進で 00001011) のとき。b は 1 回ごとに 1 ビット
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/04-multiplier.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -70,7 +74,7 @@ ADD --> P
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/plantuml/04-multiplier.svg)
+</details>
 
 ## Verilog
 
@@ -234,6 +238,10 @@ PASS: 13 x 11
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。実機で測った波形ではなく、シミュレーションの値だ。
 A・B は上位 4 ビット (7〜4) が常に 0 なので下位 4 ビットだけ、P は上位 8 ビット (15〜8) が常に 0 なので下位 8 ビットだけを出した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/04-multiplier.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 8 クロックで DONE。P は 13 × 11 = 143 (0x8F)
@@ -267,7 +275,7 @@ buses:
 cursors: [50us, 110us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/logic/04-multiplier.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

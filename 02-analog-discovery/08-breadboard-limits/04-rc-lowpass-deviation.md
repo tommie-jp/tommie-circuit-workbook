@@ -21,6 +21,10 @@ R = 10 kΩ (キロオーム)・C = 10 pF (理想の折れ点 1.59 MHz) という
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/04-rc-lowpass-deviation.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパスと並列に乗る寄生容量
@@ -48,7 +52,7 @@ wires:
   - AD.GND -| 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/circuit/04-rc-lowpass-deviation.svg)
+</details>
 
 - C<sub>stray</sub> は 8-2 で測った**列間の寄生容量**。C1 (10 pF) と並列に乗るので、
   ブレッドボードの側で効く容量は 10 + 2.5 = 12.5 pF — 入力容量を数える前でも**理論値より 25% 大きい**
@@ -57,6 +61,10 @@ wires:
   C<sub>stray</sub> と並列に乗るので、効く容量は 10 + 24 + 2.5 = 36.5 pF になる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/04-rc-lowpass-deviation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -81,7 +89,7 @@ wires:
   - a20 -- -t20 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/breadboard/04-rc-lowpass-deviation.svg)
+</details>
 
 - R1 (10 列) と C1 (15 列) の間を渡す配線が**そのまま 8-2 の「隣の列」**にもなる。
   この図に寄生容量は描かれていない — **描かなくても勝手に乗る**のがブレッドボードの
@@ -99,6 +107,10 @@ wires:
 **BNC アダプタを付けて**測る (Scope 30+ MHz、Wavegen 12 MHz @ −3 dB)。CH1 を基準にした比を
 読むので、2 つのチャンネルが同じ帯域を持つ限り、帯域の影響は小さい (目安)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/04-rc-lowpass-deviation.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 MHz で CH2 (出力) は 0.40 倍・約 66° 遅れ (理論は 0.85 倍・32°)
@@ -110,7 +122,7 @@ cursors: [250ns, 434ns]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/scope/04-rc-lowpass-deviation.svg)
+</details>
 
 図3 は 1 MHz の 1 点を、実測相当 (36.5 pF) の計算値でオシロの時間波形にした画面 (BNC アダプタを付けて測る)。
 CH2 の Vpp は 0.80 V (入力 2.00 V の 0.40 倍 = −7.97 dB)、カーソルの間 184 ns は 1 周期 1 µs (マイクロ秒) の 66.4° ぶんの遅れ。
@@ -128,6 +140,10 @@ AD3 の入力容量 24 pF を足す (34 pF) と **468 kHz**、さらに C<sub>st
 | 10 MHz | −16.07 dB、−81.0° | −26.60 dB、−87.3° | −27.22 dB、−87.5° |
 
 C<sub>stray</sub> だけの効き (34 pF と 36.5 pF の差) は 1 MHz で約 0.5 dB、10 MHz で約 0.6 dB。
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/04-rc-lowpass-deviation.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -148,7 +164,7 @@ notes:
   - level -3dB
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/08-breadboard-limits/graph/04-rc-lowpass-deviation.svg)
+</details>
 
 **ずれの大半は計器の入力容量 (24 pF) で、ブレッドボードの寄生 (2.5 pF) はその上に乗る小さい分。**
 それでも 8-2 のやり方 (挿す・抜くの差) なら 2.5 pF だけを取り出せる。
@@ -163,12 +179,16 @@ notes:
 
 `sim/04-rc-lowpass-deviation.cir` で R1 10 kΩ に載せる容量 (10 pF / 34 pF / 36.5 pF / 34.3 pF) を振って交流解析した (容量は本文の仮定)。
 
+<details><summary>結果の表</summary>
+
 | 容量 | 本文の数字 (1 MHz、10 MHz) | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 10 pF (理論) | −1.45 dB、−32.1° / −16.07 dB、−81.0° | −1.445 dB、−32.1° / −16.072 dB、−81.0° | 合う |
 | 34 pF (入力容量込み) | −7.45 dB、−64.9° / −26.60 dB、−87.3° | −7.454 dB、−64.9° / −26.603 dB、−87.3° | 合う |
 | 36.5 pF (実測相当) | −7.97 dB、−66.4° / −27.22 dB、−87.5° | −7.965 dB、−66.4° / −27.218 dB、−87.5° | 合う |
 | 折れ点 (10 / 34 / 36.5 pF) | 1.59 MHz / 468 kHz / 436 kHz | 1.592 MHz / 468.1 kHz / 436.0 kHz | 合う |
+
+</details>
 
 ## 出典
 

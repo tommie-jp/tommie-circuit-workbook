@@ -32,6 +32,10 @@ device: H4
 
 アンテナを直列 R-L-C の等価回路で表し、10 m の同軸 (TL1) で CH0 へ繋ぐ。基板は使わない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/24-swr-through-lossy-cable.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 10 m の同軸の先のアンテナ (等価回路) と、2 つの校正面
@@ -54,7 +58,7 @@ notes:
   - text 5.5,3 center: 10 m・vf 0.66・損失 3 dB
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/24-swr-through-lossy-cable.svg)
+</details>
 
 - R1・L1・C1 は**等価回路**の値。7-3 の 430 MHz の 1/4 波長ホイップを長く作りすぎた形で、自分の共振は 414 MHz。
   435 MHz では 36 + j45.8 Ω (オーム、誘導性)
@@ -82,6 +86,10 @@ notes:
 
 給電点 (面 B) で測った**見えるはずの画面**。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/24-swr-through-lossy-cable-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -103,10 +111,14 @@ notes:
   - band 430M 440M: 430 MHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/24-swr-through-lossy-cable-1.svg)
+</details>
 
 同じアンテナを 10 m の同軸の根元 (面 A) で測った**見えるはずの画面**。モデルは損の無い同軸 (`line`) と、
 3 dB の整合した減衰器 (π (パイ) 型の抵抗 292・17.6・292 Ω、部品ではなく損失の代わり) の縦続。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/24-swr-through-lossy-cable-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -133,9 +145,13 @@ notes:
   - band 430M 440M: 430 MHz 帯
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/24-swr-through-lossy-cable-2.svg)
+</details>
 
 アンテナを外して同軸の先を開放にした**見えるはずの画面** (面 A)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/24-swr-through-lossy-cable-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -155,7 +171,7 @@ markers:
   - 435M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/24-swr-through-lossy-cable-3.svg)
+</details>
 
 - 図2 の点は Smith の上半分 (誘導性) をゆっくり動く。SWR の谷は帯の外 (414 MHz) にある
 - 図3 は同じアンテナの点が、同軸の長さの分だけ速く回る (1 MHz で約 0.1 周) 渦巻きになる。中心からの距離は図2 の半分。
@@ -196,11 +212,15 @@ markers:
 同軸は損失の無い T 素子で TD = 10 m / (0.66 c)、損は 3 dB の π 型の抵抗。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 損失ごとの表は式の算術で確かめた。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 430 / 435 / 440 MHz | SWR | 2.36 / 2.93 / 3.61 | 2.36 / 2.93 / 3.61 | 合う |
 | 図3 | 430 / 435 / 440 MHz | SWR | 1.51 / 1.65 / 1.79 | 1.51 / 1.65 / 1.79 | 合う |
 | 図4 | 430 / 435 / 440 MHz | SWR | 3.01 (435 MHz のマーカー) | 3.01 / 3.01 / 3.01 | 合う |
+
+</details>
 
 9 点すべて見るべき値の表と合う。
 

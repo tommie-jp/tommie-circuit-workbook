@@ -35,6 +35,10 @@ device: SIM
 
 図 1 は、1 つの場合を流す流れだ。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/14-uart-e2e.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -59,7 +63,7 @@ CASES --> CMP : 送った字の列
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/plantuml/14-uart-e2e.svg)
+</details>
 
 ## テストベンチ
 
@@ -158,6 +162,10 @@ XFAIL all256-gap0    送った 256 字、返った 256 字、フレームエラ�
 UART の読み下し (4800 bps・8N1) を付ける。実機で測った波形ではない。時刻はリセットを外したときを 0 にした。
 カーソル X1 は `rxd` の 1 字めのスタートビットの頭 (429 µs)、X2 は `txd` の返しのスタートビットの頭 (2,470 µs) に置いた。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/14-uart-e2e.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 text-gap4 の始め。rxd に H・e を送り、txd から H が返る (4800 bps)
@@ -173,7 +181,7 @@ decode:
 cursors: [429us, 2470us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/03-simulation/logic/14-uart-e2e.svg)
+</details>
 
 ## 見るべき値
 

@@ -6,7 +6,7 @@ title: H-bridge — forward and reverse
 tier: 50
 source: 自作
 board: BB
-ja: f3cda33df8caf752eefba60cc9a43cddcfcc95c1
+ja: 5f154598f922a2e99c54b2b8a626305440fbb9be
 ---
 
 # 7-3 H-bridge — forward and reverse
@@ -22,6 +22,10 @@ A practical H-bridge does the same thing faster with transistors or MOSFETs, and
 that drives them.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/circuit/03-h-bridge.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -46,7 +50,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/circuit/03-h-bridge.svg)
+</details>
 
 - M1 is the same RF-300CA-11440 as in 7-2 (stall 0.17 A at 2 V, winding resistance about 11.8 Ω). To limit the current
   when the shaft is stopped, a 15 Ω resistor R1 (1 W), the same as R3 in 7-2, is put in series.
@@ -67,6 +71,10 @@ style:
   semiconductor switches such as transistors, the diodes are required
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/breadboard/03-h-bridge.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -109,7 +117,7 @@ notes:
   - text: On SW1 and SW2, 1 = +5V, 2 = GND, c to motor and R1
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/breadboard/03-h-bridge.svg)
+</details>
 
 - Insert both SW1 and SW2 in the upper block and use the +5 V and GND of the upper rails.
   Connect pin 1 (columns 5 and 12) to the + rail and pin 2 (columns 7 and 14) to the − rail
@@ -144,6 +152,10 @@ and the difference between direction and brake shows in the sign of the voltage,
 than a multimeter. Set Scope in WaveForms to Single (one capture), time base 1 s/div, vertical 2 V/div, and trigger on
 a falling edge of CH1 at 2.5 V. Wait for the trigger, then switch from forward.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/scope/03-h-bridge.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Forward, brake, reverse (+5, 0, −5 V)
@@ -154,7 +166,7 @@ cursors: [-2s, 3s]
 measure: [vmax, vmin]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/07-power/scope/03-h-bridge.svg)
+</details>
 
 Fig. 3 shows the ideal shape, and the switching times are an example of operating by hand (brake at t = 0, reverse 2 s
 later). In a real circuit the contacts bounce at the moment of switching and cause a short disturbance.

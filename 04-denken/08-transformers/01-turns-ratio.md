@@ -27,6 +27,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/01-turns-ratio-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 巻数比を測る回路
@@ -55,7 +59,7 @@ notes:
   - text 7.05,4.54 left small: (16 Ω を 2 本並列)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/01-turns-ratio-1.svg)
+</details>
 
 - W1 は AD の波形発生器 (Wavegen)。1 kHz、振幅 2 V
 - Rs1 (100 Ω) は 1 次電流 I1 を読むシャント。10 kΩ に反射した 2 次負荷に対して
@@ -66,6 +70,10 @@ notes:
   (2 ch しか無いので 2 回に分けて測る)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/01-turns-ratio.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -94,7 +102,7 @@ wires:
   - a18 -- -t18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/breadboard/01-turns-ratio.svg)
+</details>
 
 - T1 の 1 次リード (10 kΩ側) を 15・18 列の上ブロック、2 次リード (8 Ω側) を同じ
   15・18 列の下ブロックに挿す。上下は別ネットなので、4 ピンがそのまま 1 次・2 次を分ける
@@ -119,6 +127,10 @@ wires:
 2 次の負荷は抵抗 (8 Ω) なので、I1 は V1 とほぼ同じ位相になる (巻線のリアクタンスと励磁電流の分で 5° ほど遅れる)。
 値は巻線抵抗 (8-3) と励磁電流 (8-2) を入れた計算値 (1.98 V・18.3 mV) で描いた。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/01-turns-ratio-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 1 回目 — V1 (CH1、1 V/div) と I1 の分 (CH2、10 mV/div) はほぼ同じ位相
@@ -129,9 +141,13 @@ ch2: {wave: sine 1kHz 18.3mV phase -4.7deg, range: 10mV/div, position: -2div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/01-turns-ratio-1.svg)
+</details>
 
 2 回目は CH1 を RL の両端へ挿し替える。V2 は I1 の分と同じ桁なので、2 本とも 20 mV/div で並べる。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/01-turns-ratio-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -143,7 +159,7 @@ ch2: {wave: sine 1kHz 18.3mV, range: 20mV/div}
 measure: [vmax, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/scope/01-turns-ratio-2.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -153,6 +169,10 @@ measure: [vmax, freq]
 AD の CH2 は Rs1 の両端を差動で挟み、1− は巻線の下の端 (GND) に当てている。Rs1 の電圧 (18 mV) は
 振れ (2 V) の 1 % しかないので、2 本の先端で引く方法は使えない。**Rs1 を 1 次巻線の GND 側へ
 移し**、CH2 の 1 本で直に読む (図5)。直列の順を入れ替えただけなので、I1 は変わらない。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/01-turns-ratio-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -183,7 +203,7 @@ notes:
   - text 9.2,4.4 left small: (16 Ω を 2 本並列)
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/08-transformers/circuit/01-turns-ratio-2.svg)
+</details>
 
 - ブレッドボードは Rs1 (e3–e7) を抜いて 3 列と 7 列を線でつなぎ、18 列から − レールへの
   黒い線 (a18) を Rs1 (100 Ω) に替える。18 列が T1 の 1 次の下と Rs1 のつなぎ目になる
@@ -222,6 +242,8 @@ n より大きく出る。巻線抵抗を無視した理想変成器なら V2 = 
 
 `sim/01-turns-ratio.cir` で 1 kHz の AC 解析。理想変成器 (n = √(10 kΩ / 8 Ω) = 35.36) に、1 次の R1 = 300 Ω・漏れ X = 300 Ω、2 次 R2 = 0.5 Ω (Req = 925 Ω)、励磁 (I0 = 10 µA、84° 遅れ。R_c = 1.92 MΩ、L_m = 32 H を 1 次端子に並列) を付けた等価回路。値は本文の仮定で、実物のトランスの測定値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 (V1) | 1.98 V | 1.982 V | 合う |
@@ -229,6 +251,8 @@ n より大きく出る。巻線抵抗を無視した理想変成器なら V2 = 
 | V2 | 51.3 mV | 51.3 mV | 合う |
 | I2 / V1 ÷ V2 | 6.41 mA / 38.6 | 6.41 mA / 38.6 | 合う |
 | I2 ÷ I1 | 35.0 | 35.05 | 合う |
+
+</details>
 
 ## 出典
 

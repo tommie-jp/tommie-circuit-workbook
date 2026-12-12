@@ -18,6 +18,10 @@ GND につなぐ。ここでは同じ 2 点を、リード線の順を変えて�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/01-connections.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 同じ 2 点を極性を変えて読む
@@ -31,7 +35,7 @@ wires:
   - 1,3 -- 3,3 -- 5,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/circuit/01-connections.svg)
+</details>
 
 - V1 は電源ツールの V+ (GND に対して +5 V)
 - M1 (CH1) は `1+` を V+、`1-` を GND につないだ**普通の向き**。+5.00 V を読む
@@ -39,6 +43,10 @@ wires:
   −5.00 V になる。差動入力は「どちらが + でどちらが − か」で符号が決まる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/01-connections.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -60,7 +68,7 @@ wires:
   - AD.2- -- +t15 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/breadboard/01-connections.svg)
+</details>
 
 - CH1 は色の約束どおり (`1+` が赤レール、`1-` が黒 = GND レール)
 - CH2 は**色は約束どおりに挿してあるのに、+ / − の割り当てが逆** —
@@ -89,6 +97,10 @@ wires:
 V+ の設定を 0〜5 V で動かしたときの 2 つの読みを並べると、2 本は 0 V を軸に
 鏡映しになる。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/01-connections.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 CH2 の読みはいつも CH1 の符号を反転した値 — 5 V で +5.00 V と −5.00 V
@@ -102,7 +114,7 @@ notes:
   - level 0V
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/00-tools/graph/01-connections.svg)
+</details>
 
 ## LTspice での確かめ (対象外)
 

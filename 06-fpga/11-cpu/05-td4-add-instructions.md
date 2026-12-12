@@ -45,6 +45,10 @@ TD4 の命令は 12 個しかない。プログラムを書くと、すぐに足
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/05-td4-add-instructions.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -70,7 +74,7 @@ ADD --> FLG : 桁上げ・0 か
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/plantuml/05-td4-add-instructions.svg)
+</details>
 
 TD4 の加算器は「x + 即値」だった。TD4X では、もう片方 (y) と桁の入り (cin) も命令で選ぶ。
 加算器は 1 つのまま、`ADD A,B` も `SUB A,B` も同じ加算器を通る。
@@ -376,6 +380,10 @@ Verilator と iverilog で同じ出力になった。
 VCD を読んで、ロジックアナライザの画面と同じ形に描いた。クロックの 10 µs は試験台で決めた値で、意味は無い。
 B は 5 より大きくならないので下位 3 ビットだけを出した。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/05-td4-add-instructions.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 B が 0 になったクロックでゼロフラグが立ち、JZ で抜けて OUT に 15 が出る
@@ -408,7 +416,7 @@ buses:
 cursors: [205us, 225us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/11-cpu/logic/05-td4-add-instructions.svg)
+</details>
 
 ## 見るべき値 (シミュレーションを実行して得た値)
 

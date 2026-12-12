@@ -22,6 +22,10 @@ Q1 の電圧利得は約 1 倍で、ミラー効果が消える。電流はそ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/12-cascode.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 カスコード (Q1 のコレクタに Q2 のベース接地を重ねる)
@@ -67,7 +71,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/circuit/12-cascode.svg)
+</details>
 
 図1 の電源は Analog Discovery 3 (AD3) の V+ (5 V)。入力は W1 から `RS` (10 kΩ) を通して入れる。`RS` は信号源の抵抗の代わりで、
 ミラー効果の容量と組むローパスを見やすくするために置いた。CH1 で W1、CH2 でコレクタ (OUT) を見る。
@@ -83,6 +87,10 @@ style:
   カスコードでは C<sub>µ</sub> が 2 倍 (8 pF) にしかならず ≈ **580 kHz** (C<sub>µ</sub>・C<sub>π</sub> は LTspice のモデルの値で、目安)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/12-cascode.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -128,7 +136,7 @@ wires:
   - -t29 -- -b29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/breadboard/12-cascode.svg)
+</details>
 
 図2 は、上のブロックに入力とバイアスの抵抗、下のブロックに 2 つのトランジスタを置いた。5 V は AD3 の V+ (赤) から上の + レールへ。
 **下のレールは列 29・30 の線で上のレールとつなぐ** (レールは上下で別々)。
@@ -148,6 +156,10 @@ Q2 は B-E 間が逆向きにかかって切れ、動作点はほぼ変わらな
 CH2 (出力) は 50 mV/div で、CH2 の Offset を −2.8 V にして直流を画面の中央に戻す。時間軸は 1 µs/div、CH1 の立ち下がりでトリガする。
 Measure で CH2 の Rise Time (10〜90 %) を出す。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/12-cascode-1.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 カスコード — 入力 (CH1) が下がると出力 (CH2) が約 0.64 µs で上がる
@@ -158,9 +170,13 @@ ch2: {wave: ch1 | invert | gain 17 | rc 0.29us, range: 50mV/div}
 measure: [vpp, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/12-cascode-1.svg)
+</details>
 
 図3 はカスコード (J1 なし)、図4 は J1 を挿したエミッタ接地。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/12-cascode-2.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -172,7 +188,7 @@ ch2: {wave: ch1 | invert | gain 17 | rc 0.83us, range: 50mV/div}
 measure: [vpp, rise]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/02-transistors/scope/12-cascode-2.svg)
+</details>
 
 図3・図4 の出力は振れ (340 mVpp) が同じで、立ち上がりだけが違う。1 次のローパスとみなすと、立ち上がりの時間は 0.35 / f<sub>−3dB</sub> で、
 カスコードは約 0.6 µs、エミッタ接地は約 2 µs になる (図は LTspice の値 0.64 µs・1.83 µs に合わせた 1 次の近似)。
@@ -214,6 +230,8 @@ AD3 の Network Analyzer で 1 kHz〜10 MHz を掃引すれば、−3 dB の周�
 J1 は C-E 間の抵抗 `rj` で、1 mΩ (J1 あり) と 1 GΩ (なし) に振った。Q1・Q2 は 2-3 と同じ 2SC1815 の代用モデル (C<sub>µ</sub> 4 pF・τ<sub>F</sub> (タウ) 2.8 ns の仮定で、実測ではない)。
 出力には AD3 の入力の容量の代わりに 20 pF を置いた (仮定)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | Q1 / Q2 のベース電圧 | 1.47 V / 2.30 V | 1.42 V / 2.24 V | 近い (ベース電流の分だけ低い) |
@@ -223,6 +241,8 @@ J1 は C-E 間の抵抗 `rj` で、1 mΩ (J1 あり) と 1 GΩ (なし) に振�
 | 1 kHz の利得 (W1 から) | 約 17 倍 | 16.1 倍 / 16.3 倍 | 近い (同じ利得) |
 | −3 dB の周波数 (カスコード / J1 あり) | 約 580 kHz / 160 kHz | 560 kHz / 202 kHz | 近い (比は本文 3.6 倍・LTspice 2.8 倍) |
 | 立ち上がり 10〜90 % (カスコード / J1 あり) | 約 0.6 µs / 約 1.8 µs | 0.64 µs / 1.83 µs | 合う (本文の値は LTspice の読み) |
+
+</details>
 
 本文の −3 dB の見積りは、ベースの節点だけの 1 次のローパスとした。エミッタ接地の 160 kHz が LTspice より低いのは、
 ミラー効果の倍率 (1 + A) を低い周波数の A で数えたため (高い周波数では A が下がり、容量も減る)。

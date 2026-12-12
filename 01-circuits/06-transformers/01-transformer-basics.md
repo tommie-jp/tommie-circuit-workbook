@@ -24,6 +24,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/01-transformer-basics.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 トランスで昇圧する (CH1 は 1 次、CH2 は 2 次の電圧)
@@ -51,7 +55,7 @@ style:
   pitch: 0.9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/circuit/01-transformer-basics.svg)
+</details>
 
 - W1 は AD3 の Wavegen (正弦波、1 kHz、振幅 1 V)。T1 の 600 Ω 巻線 (A1 = 白、A2 = 緑) を 1 次にして W1 で駆動する。
   600 Ω 巻線の中点 (黒) は使わない
@@ -61,6 +65,10 @@ style:
 - 巻数比 4.15 は、インピーダンスの比の平方根 √(10 kΩ / 600 Ω) = 4.08 に近い。インピーダンスは巻数比の 2 乗で変わる
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/01-transformer-basics.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -93,7 +101,7 @@ notes:
   - text: 1 次 (5・8 列) を W1 へ、2 次 (13・16 列) に負荷 R1。T1 の黒 (中点) は挿さない
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/breadboard/01-transformer-basics.svg)
+</details>
 
 - ST-75 のリード線は 5 本。600 Ω 巻線が白・黒 (中点)・緑、10 kΩ 巻線が赤・緑で、緑は 2 本ある。
   どの緑がどちらの巻線かは、テスターの抵抗レンジで確かめる (赤との間が約 420 Ω の緑が 10 kΩ 巻線、白との間が約 21 Ω の緑が 600 Ω 巻線)
@@ -138,6 +146,10 @@ AD2 のリファレンスマニュアル (§2.1 の Figure 3) の入力回路で
 2 次の両端の電位は、2 つの 1 MΩ が釣り合う所で GND に対しておよそ ±2.1 V (4.15 V の振幅の半分ずつ) になり、入力範囲の ±25 V に収まる。
 2 次の両端に掛かる 2 MΩ は、R1 の 10 kΩ に比べて十分大きく、読みを変えない。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/01-transformer-basics.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 R1 なしの 1 次 (CH1) と 2 次 (CH2) — 2 次は 1 次の 4.15 倍で同じ向き
@@ -148,7 +160,7 @@ ch2: {wave: sine 1kHz 4.15V, range: 2V/div}
 measure: [vpp, rms, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/06-transformers/scope/01-transformer-basics.svg)
+</details>
 
 図3 は巻数比 1:4.15 の理想のトランスで描いた、R1 を挿さないときの画面。
 CH1 の読み値は 2.00 Vpp・0.707 V、CH2 は 8.30 Vpp・2.93 V で、下の表と一致する。

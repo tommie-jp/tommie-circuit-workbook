@@ -23,6 +23,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 直列治具の真ん中に、**直流を止めるコンデンサ (C1・C2)** とバリキャップ D1 を
 挟む。直流は R1・R2 (100 kΩ (キロオーム)) を通して D1 の両端だけにかける。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/09-varicap.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 バリキャップに逆向きの直流をかけて直列治具で測る
@@ -53,7 +57,7 @@ notes:
   - text 5,2.3 center: 10 kΩ
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/09-varicap.svg)
+</details>
 
 - D1 は**カソードが CH0 側 (左)**。R1 がカソードへ +、R2 がアノードへ − をつなぐので、
   逆向き (カソードが高い) の電圧がかかる。電圧は VR1 で 0〜9 V に変える
@@ -64,6 +68,10 @@ notes:
 - R1・R2 (100 kΩ) は高周波には開放に見え、治具の 50 Ω にほとんど効かない
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/09-varicap.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -106,7 +114,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/09-varicap.svg)
+</details>
 
 - 信号は i 行をまっすぐ通る。バイアスは上 (e〜h 行) から R1・R2 で D1 の両ピンへ降りる
 - 電池の − (青) は GND ではない。j 行の GND とつながないまま、VR1 と R2 へ行く
@@ -134,6 +142,10 @@ wires:
 
 **1 V** のときに見えるはずの画面 (C1・C2 も入れた理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/09-varicap-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -150,9 +162,13 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/09-varicap-1.svg)
+</details>
 
 **8 V** のとき (同じ設定)。容量が小さいぶん、ずっと通りにくい。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/09-varicap-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -170,7 +186,7 @@ markers:
   - 1M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/09-varicap-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -211,10 +227,14 @@ Z に入るので、この式の C は 1 % ほど小さく出る (485 pF → 480
 `sim/09-varicap.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 / S21 位相 | −10.78 dB / 73.21° | −10.78 dB / 73.2° | 合う |
 | 図4 | 1 MHz | S21 / S21 位相 | −36.08 dB / 89.10° | −36.08 dB / 89.1° | 合う |
+
+</details>
 
 2 点すべて図の読み値と合う。
 

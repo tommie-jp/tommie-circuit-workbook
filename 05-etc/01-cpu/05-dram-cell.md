@@ -28,6 +28,10 @@ board: BB
 
 ## 全体の構成
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/05-dram-cell.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -63,7 +67,7 @@ BUF --> CH1
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/plantuml/05-dram-cell.svg)
+</details>
 
 | 動き | 押すもの | 何が起きるか |
 | --- | --- | --- |
@@ -76,6 +80,10 @@ BUF --> CH1
 
 回路図は 2 枚。図1 がセルとワード線とセルの電圧を見るフォロワ、図2 がビット線に値を出す側と読む側だ。
 **BL (ビット線) は図をまたいで同じ線**になる。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/05-dram-cell-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -116,7 +124,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/05-dram-cell-1.svg)
+</details>
 
 - **Q1 がスイッチ、C1 が記憶**。Q1 のゲートがワード線 (WL)、ドレインがビット線 (BL)、ソースと C1 の上の端がセルの節点だ。
   実物の DRAM と同じく、N ch の MOSFET をそのままパスゲートに使う
@@ -128,6 +136,10 @@ style:
 - Q1 のゲートが 5 V のとき、セルは **5 V − V<sub>GS</sub> までしか上がらない** (ソースフォロワの動き)。
   V<sub>GS(th)</sub> が 2.1 V (代表) の 2N7000 では約 3.5 V、V<sub>GS(th)</sub> の個体差 (0.8〜3 V) で 2〜4 V に散る。
   **実物の DRAM はワード線を電源より高く昇圧して、この落ちを無くしている**
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/05-dram-cell-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -167,7 +179,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/circuit/05-dram-cell-2.svg)
+</details>
 
 - **書く側**: SW1 の 1 番が ON なら 5 V、OFF なら R1 (10 kΩ) で 0 V。S1 を押している間だけ、その値が BL に出る。
   S1 を離すと BL はどこにもつながらず**浮く**。実物の DRAM でも、読むときのビット線は浮いた (プリチャージした) 状態から始まる
@@ -199,6 +211,10 @@ style:
 
 **ブレッドボードは full 1 枚。** 左から、SW1 (DIP スイッチ)、S1、Q1 と C1、S2、U3 (MCP6002)、S3、R5 と D1、R3・R4 の順に置く。
 Q1 と S2 は下の組、U3 のフォロワ (A) は下の組、コンパレータ (B) は上の組に来るように挿してある。AD3 は下に置く。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/05-dram-cell.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -251,7 +267,7 @@ wires:
   - c27 -- c32 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/breadboard/05-dram-cell.svg)
+</details>
 
 - **電源**: AD3 の V+ (5 V、赤) を下の + レールの 45 列に、GND (黒) を下の − レールの 46 列に入れる。上と下のレールは右端 (60 列) でつなぐ。
   **赤は +5 V の線だけ、黒は GND の線だけ**に使った
@@ -303,6 +319,10 @@ Q1 のゲートとドレインの間の容量 (C<sub>rss</sub> 数 pF) で WL �
 図4 は、上の手順で見えるはずの画面だ (漏れを 10 nA (300 MΩ 相当) と置いた計算で、実測ではない)。
 カーソルは **X1 = 9.9 s** (読む直前。下がっているがまだ 1) と **X2 = 14.2 s** (戻した直後) に置いた。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/scope/05-dram-cell.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 セルの電圧 (CH1) とワード線 (CH2) — 書いて、漏れて、読んで、戻す (計算)
@@ -318,7 +338,7 @@ notes:
   - text 14.3s 4V: 戻す
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/01-cpu/scope/05-dram-cell.svg)
+</details>
 
 ## 見るべき値 (目安)
 
@@ -369,6 +389,8 @@ notes:
 2N7000 のモデルは LTspice の付属ライブラリ (standard.mos) に無いので、同じ TO-92 の N ch MOSFET の BS170 のモデル (V<sub>GS(th)</sub> 2.14 V) で代用した。
 MOSFET のモデルの漏れは実物より小さすぎるので、漏れは 300 MΩ の抵抗 (3 V で 10 nA) で置いた。これは見積りで、実測で合わせる。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 書いた直後のセルの電圧 | 約 3.5 V | 3.55 V (0.5 s) | 合う |
@@ -377,6 +399,8 @@ MOSFET のモデルの漏れは実物より小さすぎるので、漏れは 300
 | しきい値 | 1.24 V | 1.241 V | 合う |
 | LED の電流 | 3.8 mA | 3.78 mA | 合う |
 | AD3 を直に当てたときの時定数 | 0.1 s | 0.1 s | 合う |
+
+</details>
 
 ## 出典
 

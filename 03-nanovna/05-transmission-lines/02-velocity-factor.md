@@ -17,6 +17,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/02-velocity-factor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 先を開放した 1 m のスタブを T で分岐
@@ -37,7 +41,7 @@ notes:
   - text 5.3,3.5 left: 1 m・vf 0.66
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/02-velocity-factor.svg)
+</details>
 
 CH0 と CH1 の間を SMA の T 型アダプタで直結し、T の 3 つ目の口に 1 m の
 ケーブルを挿す (3-2 の並列治具と同じ考え方)。TL1 の先 (d5) は意図して
@@ -58,6 +62,10 @@ CH0 と CH1 の間を SMA の T 型アダプタで直結し、T の 3 つ目の�
 
 見えるはずの画面 (理想のモデル。長さ 1 m・速度係数 0.66 と仮定)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/02-velocity-factor.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -76,7 +84,7 @@ notes:
   - text 60M -60dB: 間隔 Δf = 98.93 MHz → vf 0.660
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/02-velocity-factor.svg)
+</details>
 
 ## 見るべき値
 
@@ -111,11 +119,15 @@ vf = 2 × 1 × 98.93×10⁶ / (2.998×10⁸) ≈ 0.660
 `sim/02-velocity-factor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 49.4658 MHz | S21 | −110.99 dB | −109.65 dB | 合う |
 | 図2 | 148.3973 MHz | S21 | −113.50 dB | −90.73 dB | 合う |
 | 図2 | 247.3288 MHz | S21 | −117.04 dB | −88.13 dB | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

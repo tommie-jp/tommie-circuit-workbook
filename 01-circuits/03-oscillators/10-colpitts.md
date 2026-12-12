@@ -27,6 +27,10 @@ LC は共振の周波数のところだけで大きく振れる (共振の Q が
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/10-colpitts.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 コルピッツ発振回路 (ベース接地、L1 と C1・C2 で約 0.93 MHz)
@@ -65,7 +69,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/10-colpitts.svg)
+</details>
 
 - 図1 の左がベースの直流の分圧 (R1・R2) と、ベースを交流的に GND へ落とす CB。真ん中が Q1、右が LC の共振回路 (L1・C1・C2)
 - **L1 は電源からコレクタへ** 直流を通す。コレクタの直流は 5 V で、交流はその上下に振れる
@@ -73,6 +77,10 @@ style:
 - RE (1 kΩ。Ω はオーム) はエミッタの直流の通り道。CH1 はエミッタ、CH2 はコレクタ
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/10-colpitts.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -114,7 +122,7 @@ wires:
   - AD1.2- -- -b10 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/10-colpitts.svg)
+</details>
 
 図2 は、Q1 を下のブロックの h 行に置き、エミッタ (14 列) とコレクタ (15 列) を溝をまたぐ線で上のブロックへ持ち上げた。
 上のブロックがエミッタと LC の部品、下のブロックがベースの部品になる。
@@ -139,6 +147,10 @@ wires:
 | Time | 500 ns/div (5 µs に約 4.7 周期) |
 | Trigger | CH2、立ち上がり、5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/10-colpitts.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 エミッタ (CH1) とコレクタ (CH2) — 同じ位相で約 0.93 MHz
@@ -150,7 +162,7 @@ cursors: [268ns, 1.339us]
 measure: [vpp, vmax, vmin, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/10-colpitts.svg)
+</details>
 
 図3 は LTspice の値 (下の表) で描いた想定の波形で、実測ではない。実際の波形はトランジスタが振り切れる所で少しだけ平らになる
 (LTspice ではコレクタの高調波歪みが 2.4 %、エミッタが 1.0 %)。カーソルの間隔 1.07 µs が 1 周期 (山から次の山)。
@@ -198,6 +210,8 @@ C1 を外すと帰還が無くなり、発振は止まる。
 Q1 は 3-1 と同じ 2SC1815 のモデル (BF を 120・250・400 に振る)。L1 の巻線の抵抗 6 Ω (1 MHz で Q 約 50) と、
 Scope の入力 (1 MΩ と 20 pF) を CH1・CH2 に置いたのは仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 発振の周波数 (hFE 250) | 約 0.93 MHz (計算 949 kHz) | 934 kHz | 合う (計算より 1.6 % 低い。プローブとトランジスタの容量の分) |
@@ -208,6 +222,8 @@ Scope の入力 (1 MΩ と 20 pF) を CH1・CH2 に置いたのは仮定で、�
 | 電源の電流 | 約 1 mA | 0.97 mA | 合う |
 | 高調波歪み (コレクタ / エミッタ) | 2.4 % / 1.0 % | 2.36 % / 1.02 % | 本文の値は LTspice の読み |
 | C2 を 3.3 nF / 4.7 nF にしたとき (同じデッキの C2 だけを替えた) | 0.89 / 0.86 MHz、エミッタ 2.1 / 1.6 Vpp | 891 / 864 kHz、2.12 / 1.56 Vpp | 本文の値は LTspice の読み |
+
+</details>
 
 ## 出典
 

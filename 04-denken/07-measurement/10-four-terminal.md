@@ -29,6 +29,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/10-four-terminal.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 4 端子法。電流の線と電圧の線を分ける
@@ -59,7 +63,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/10-four-terminal.svg)
+</details>
 
 - V1 は AD の Supplies の V+ (5 V)。R_L (150 Ω) で電流を約 31 mA に決める
 - r_1・r_2 は電流の線 (φ0.2 mm の銅線 1 m を往きと帰りに 1 本ずつ) の抵抗で、部品ではない (等価回路。1 本 0.55 Ω、計算値)
@@ -68,6 +72,10 @@ style:
 - **2 端子の読み**は、CH1 を S1 と S2 (線の手前) に付け替えて取る。テスターの 2 本のリードで測るのと同じ形
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/10-four-terminal.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -111,7 +119,7 @@ wires:
   - a27 -- -t27 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/breadboard/10-four-terminal.svg)
+</details>
 
 - 5 V を 3 列から R_L (3〜8 列) に入れる。8 列が S1。橙の線で下の段へ降り、電流の線 L1 (1 m、巻いたままでよい) を通って
   14 列へ戻り、R_x (14〜18 列) へ。18 列から電流の線 L2 を通って 23 列 (S2)、R_S (23〜27 列) から GND のレールへ
@@ -180,6 +188,8 @@ CH2 の読みは 0.308 V。CH1 の電圧の線 (1+・1−) に流れる電流は
 
 `sim/10-four-terminal.cir` で直流の動作点を求めた。線の抵抗は 0.5475 Ω (ρ L ÷ A の計算値)、オシロの入力は 1 MΩ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 電流 I | 30.8 mA | 30.85 mA | 合う |
@@ -187,6 +197,8 @@ CH2 の読みは 0.308 V。CH1 の電圧の線 (1+・1−) に流れる電流は
 | 4 端子の電圧 | 30.8 mV | 30.85 mV | 合う |
 | 2 端子の電圧 | 64.6 mV | 64.62 mV | 合う |
 | 読んだ抵抗 (算術) | 2.09 Ω / 1.00 Ω | 64.62 ÷ 30.85 = 2.095、30.85 ÷ 30.85 = 1.000 | 合う |
+
+</details>
 
 ## 出典
 

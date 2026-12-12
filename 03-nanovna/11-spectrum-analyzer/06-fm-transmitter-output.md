@@ -33,6 +33,10 @@ tinySA のアンテナで**空中から拾った**。拾った高さはアンテ
 ANT の島に同軸の芯線を、すぐ隣の GND の via に網線を半田付けし、11-4 の 20 dB パッド
 (43 Ω・11 Ω・43 Ω) を通して tinySA の RF へ入れる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/06-fm-transmitter-output.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 9-4 の送信機の出口を 20 dB パッドで tinySA へ
@@ -63,7 +67,7 @@ wires:
   - X2.GND -| 13,4
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/circuit/06-fm-transmitter-output.svg)
+</details>
 
 - **周波数が下がる**: 空中に出すときの Cant の先はアンテナ線 (数 pF) だが、
   50 Ω をつなぐと Cant (80 MHz で約 904 Ω) の先がほぼ GND になり、2.2 pF がそのまま
@@ -105,6 +109,10 @@ wires:
 
 コイルを合わせ直して 80.0 MHz にしたときの**見えるはずの画面** (LTspice のモデルの計算値)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/06-fm-transmitter-output.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図2 パッド越しに見た搬送波 80 MHz と 2〜4 倍の高調波 (計算値)
@@ -123,7 +131,7 @@ signal:
 markers: [80M, 160M, 240M, 320M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/11-spectrum-analyzer/spectrum/06-fm-transmitter-output.svg)
+</details>
 
 - マーカーは 1 = 搬送波、2〜4 = 2〜4 倍。5 倍 (400 MHz) は線だけ見える
 - ノイズフロアは RBW 300 kHz・減衰 10 dB で約 −82 dBm (−102 dBm @ 30 kHz からの換算、11-2)。
@@ -163,6 +171,8 @@ LTspice のモデルの計算値 (2SC3355 は 9-4 と同じ仮定のモデル、
 つないで過渡解析を走らせ、発振が落ち着いた 4〜5 µs (マイクロ秒) の `.four` で高調波を読んだ。
 Q1 は 9-4 と同じ 2SC3355 の代用モデル (仮定)。L1 はパラメータにして 260 nH と 196.9 nH の 2 通りで走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | L1 = 260 nH のままの発振周波数 | 約 69.2 MHz | 69.21 MHz | 合う |
@@ -172,6 +182,8 @@ Q1 は 9-4 と同じ 2SC3355 の代用モデル (仮定)。L1 はパラメータ
 | 4 倍 / 5 倍 | −21.6 / −32.6 dBc | −21.58 / −32.64 dB | 合う |
 | コレクタの 2 倍 / 3 倍 | −17.0 / −23.8 dBc | −17.0 / −23.8 dB | 合う |
 | パッドの手前の電力 | 約 +1.3 dBm | −18.50 + 19.76 = +1.26 dBm (パッドの減衰は 11-4 の値) | 合う |
+
+</details>
 
 出口とコレクタの差 6.0 dB (2 倍)・9.4 dB (3 倍) は 20 log₁₀ 2 = 6.02 dB・20 log₁₀ 3 = 9.54 dB と合う。
 モデルの発振中のエミッタ電流は 3.2 mA (9-4 の直流の 0.69 mA から増える。9-27 と同じ)。

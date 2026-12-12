@@ -21,6 +21,10 @@ source: 自作
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/07-inrush-short-reverse.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 470 µF の回路を電流制限 100 mA の電源装置で入れる (D1 は逆接続の保護)
@@ -51,13 +55,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/circuit/07-inrush-short-reverse.svg)
+</details>
 
 - PSU は電源装置 (5.00 V、電流制限 100 mA)。C1 (470 µF・16 V) は回路の電源のコンデンサ、RL (1 kΩ (オーム)) は回路の消費電流の代わり (5 mA)
 - D1 (1N5819) はカソードを + 側に向けた逆接続の保護。正しくつないだときは逆向きなので流れない
 - RS (1 Ω) は戻りの電流を見るシャント。CH2 が RS の両端 (1 mA で 1 mV)、CH1 が C1 の両端
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/07-inrush-short-reverse.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -99,7 +107,7 @@ wires:
   - AD.2- -- i24 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/breadboard/07-inrush-short-reverse.svg)
+</details>
 
 - 電源装置の + (赤) を上の赤いレール (VO)、− (黒) を下の青いレール (GND) へ。上の青いレールは C1 の − の側で、RS を通って GND へ戻る
 - C1 は + を上の赤いレール、− を上の青いレールに挿す (12 列)。RL も同じレールの間 (16 列)
@@ -118,6 +126,10 @@ wires:
 4. 短絡: 出力を入れたまま、上の赤いレールと上の青いレールを線で一瞬つなぐ。電源装置の表示が CC・約 0 V・100 mA になる。数秒で外す
 5. 逆接続: 出力を切り、電源装置の + と − の線をブレッドボードの側で入れ替えて出力を入れる。CH1 が約 −0.3 V、電源装置の表示が CC・100 mA になる。すぐに切って戻す
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/07-inrush-short-reverse.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 100 mA (CH2) で 470 µF を一定の速さで充電し、24 ms で 5 V (CH1)
@@ -129,7 +141,7 @@ cursors: [11.9ms, 30ms]
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/13-bench-supply/scope/07-inrush-short-reverse.svg)
+</details>
 
 図3 は理想 (計算) の画面。CH2 は 100 mV (= 100 mA) で平らで、その間 CH1 は直線で上がる。X1 (11.9 ms) で 2.5 V、24.1 ms で 5 V に届くと
 電源装置は CV に戻り、電流は RL の 5 mA (CH2 5 mV) に落ちる。直線で上がるのが定電流で充電している印で、RC の充電 (指数の形) とは違う。
@@ -167,6 +179,8 @@ CH2 の立ち上がりに細い山が見えたらそれで、電流制限は「�
 `sim/07-inrush-short-reverse.cir` で、図1 の電源を t = 0 で入れたときと、電源を逆につないだときを解いた。電源装置は CV/CC のモデル
 (5-15 と同じ。出力のコンデンサは入れていない)、C1 は 470 µF + ESR 0.1 Ω (仮定)、D1 は 1N5819 のモデル。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 充電の間の電流 | 100 mA | 100.0 mA | 合う |
@@ -174,6 +188,8 @@ CH2 の立ち上がりに細い山が見えたらそれで、電流制限は「�
 | 落ち着いた後の C1 の電圧・電流 | 4.995 V・5.0 mA | 4.995 V・5.03 mA | 合う |
 | 逆接続の電流・C1 の電圧 | 100 mA・約 −0.3 V | 100.0 mA・−0.29 V | 合う |
 | 逆接続の電源装置の電圧 | 約 0.4 V | 0.39 V | 合う |
+
+</details>
 
 5 V に届く時刻 24.1 ms は、式 t = −RC × ln(1 − V ÷ (I × R)) (R = 1 kΩ、I = 100 mA) の値で、LTspice の 4.9 V の時刻と同じ曲線の上にある。短絡は算術 (電流 = 電流制限) だけで、LTspice には掛けていない。
 

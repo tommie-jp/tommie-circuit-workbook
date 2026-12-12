@@ -108,6 +108,10 @@ nextpnr が `blink_out` の出力のバッファを置いた場所を `pnr37.jso
 
 接続は 8-3 と同じ。この題で読むのは DIO1 (IO37)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/05-constraints.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 制約ファイルを書き換えると点滅は IO37 (DIO1) に移る。接続は 8-3 と同じ
@@ -130,7 +134,7 @@ wires:
   - U1.GND -| 10.5,9
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/05-constraints.svg)
+</details>
 
 ## 部品
 
@@ -146,6 +150,10 @@ wires:
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/05-constraints-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -179,7 +187,7 @@ wires:
   - AD.DIO1 -- j2 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/05-constraints-1.svg)
+</details>
 
 - IO37 は 2 番ピンで、下の列の 2 列 (j2)。8-3 で黄の線を挿してある
 - 信号は 1 Hz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
@@ -189,6 +197,10 @@ wires:
 
 置き方と電池の配線は 8-3 の図3 と同じ。8-4 の 20K の制約ファイル (`blink_out` が 73 番 = ヘッダの 1 番) から、
 `blink_out` を 9K の IO37 と同じ 2 番ピン (IO74、i11) に移す。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/05-constraints-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -222,7 +234,7 @@ wires:
   - AD.DIO1 -- i11 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/05-constraints-2.svg)
+</details>
 
 | 制約ファイル | 9K | 20K |
 | --- | --- | --- |
@@ -251,6 +263,10 @@ sed 's/"blink_out" 73/"blink_out" 74/' top.cst > a74.cst
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/05-constraints.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 点滅は DIO1 (IO37) に移る。周期は 8-4 と同じ 1 s
@@ -264,7 +280,7 @@ cursors: [250ms, 1250ms]
 trigger: blink_out rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/05-constraints.svg)
+</details>
 
 IO38 (DIO0) は、書き換えたあとは回路から外れる。外れたピンの電圧は FPGA の既定で決まり、この本では確かめていないので図に載せない。
 

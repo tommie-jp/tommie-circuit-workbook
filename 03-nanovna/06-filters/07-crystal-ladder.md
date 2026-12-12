@@ -47,6 +47,10 @@ Co = 4 pF、fs = 10.002 MHz) とする (**仮定**。実物の値は 4-6 の方�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/07-crystal-ladder.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 水晶 3 個のラダーフィルタ (10 MHz、CW 用の幅)
@@ -71,7 +75,7 @@ wires:
   - J2.2 -- 15,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/07-crystal-ladder.svg)
+</details>
 
 | 部品 | 値 | メモ |
 | --- | --- | --- |
@@ -81,6 +85,10 @@ wires:
 ## 実体配線図
 
 部品面から見た図。水晶は i 行に直列に並べ、C1・C2 は下の l 行 (GND) へ落とす。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/07-crystal-ladder.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -115,7 +123,7 @@ wires:
   - t9 -- t7 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/07-crystal-ladder.svg)
+</details>
 
 - 水晶のケース (金属の缶) は、つなげるなら GND へ。入口と出口の水晶のケースが
   近いと、容量で信号が水晶を飛び越え、阻止帯域が浅くなる
@@ -130,6 +138,10 @@ wires:
 | 表示 | S21 の Log Mag |
 
 水晶の実験は狭い掃引が要る (4-6)。見えるはずの画面 (理想のモデル)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/07-crystal-ladder.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -153,7 +165,7 @@ notes:
   - band 10.00201M 10.00275M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/07-crystal-ladder.svg)
+</details>
 
 ## 見るべき値
 
@@ -194,12 +206,16 @@ notes:
 `sim/07-crystal-ladder.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 10.002 MHz | S21 | −8.80 dB | −8.81 dB | 合う |
 | 図3 | 10.0022 MHz | S21 | −5.74 dB | −5.76 dB | 合う |
 | 図3 | 10.0028 MHz | S21 | −8.72 dB | −8.75 dB | 合う |
 | 図3 | 10.0035 MHz | S21 | −36.58 dB | −36.58 dB | 合う |
+
+</details>
 
 4 点すべて図の読み値と合う。
 

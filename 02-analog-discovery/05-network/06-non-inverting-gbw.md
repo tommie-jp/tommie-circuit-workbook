@@ -16,6 +16,10 @@ LM358 (GBW ≈ 1 MHz、データシート代表値) を使う。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/06-non-inverting-gbw.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 非反転増幅
@@ -38,13 +42,17 @@ wires:
   - 9,3 -- 9,2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/06-non-inverting-gbw.svg)
+</details>
 
 利得 A<sub>v</sub> = 1 + R<sub>f</sub> / R<sub>in</sub>。図は R<sub>f</sub> = 10 kΩ (キロオーム)
 (A<sub>v</sub> = 11) の状態。**R<sub>f</sub> を 100 kΩ に差し替えると A<sub>v</sub> = 101**
 になる。W1 の Amplitude は 20 mV に抑える (出力が電源レールに近づかないように)。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/06-non-inverting-gbw.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - +b20 -- +t20 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/06-non-inverting-gbw.svg)
+</details>
 
 - U1 (LM358) は 2 回路入り。使うのは 1 回路目 (1 番 OUT・2 番 IN−・3 番 IN+・
   4 番 V−)、5〜8 番は 8 番が V+、5〜7 番が使わない側の回路 (5 番 IN2+・6 番 IN2−・7 番 OUT2)
@@ -98,6 +106,10 @@ wires:
 | Wavegen | W1: Amplitude 20 mV |
 | Network | Start 1 kHz、Stop 1 MHz、Log、Steps 101、Reference: Channel 1 |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/06-non-inverting-gbw.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 利得 11 倍 — 1 kHz で CH2 は CH1 の 11 倍 (20 mV → 220 mV)
@@ -108,7 +120,7 @@ ch2: {wave: sine 1kHz 220mV, range: 100mV/div}
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/06-non-inverting-gbw.svg)
+</details>
 
 図3 は帯域より十分低い 1 kHz の画面 (計算値)。CH1 は 10 mV/div、CH2 は 100 mV/div と尺度を 10 倍変えてあるので、
 波の高さが同じに見えても CH2 は 11 倍。Vpp は CH1 0.04 V、CH2 0.44 V。R<sub>f</sub> を 100 kΩ にすると CH2 は 2.02 V<sub>p</sub> に増える。
@@ -122,6 +134,10 @@ measure: [vpp]
 | --- | --- | --- | --- |
 | 10 kΩ | 11 | 20.8 dB | 90.9 kHz |
 | 100 kΩ | 101 | 40.1 dB | 9.90 kHz |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/06-non-inverting-gbw.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -137,7 +153,7 @@ notes:
   - mark 90.9k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/06-non-inverting-gbw.svg)
+</details>
 
 分かること (図4):
 
@@ -159,6 +175,8 @@ notes:
 
 `sim/06-non-inverting-gbw.cir` で図1 を解いた。オペアンプは 1 次のモデル (DC 利得 100 dB、GBW = 1 MHz。LM358 の代表値からの仮定で、実測ではない)。R<sub>in</sub> = 1 kΩ、R<sub>f</sub> = 10 kΩ / 100 kΩ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 直流側の利得 (R<sub>f</sub> 10 kΩ) | 20.8 dB (11 倍) | 20.83 dB (1 kHz) | 合う |
@@ -166,6 +184,8 @@ notes:
 | 直流側の利得 (R<sub>f</sub> 100 kΩ) | 40.1 dB (101 倍) | 40.03 dB (1 kHz。1 MHz / 1 kHz = 1000 倍のループ利得が有限なぶん 0.06 dB 低い) | 合う |
 | −3 dB 点 (R<sub>f</sub> 100 kΩ) | 9.90 kHz | 10.0 kHz (1 kHz の値 40.03 dB から −3 dB の点。閉ループの極は 9.91 kHz) | 合う |
 | 100 kΩ で 10 kHz の利得 | 37.1 dB (図4 の mark) | 37.03 dB | 合う |
+
+</details>
 
 ## 出典
 

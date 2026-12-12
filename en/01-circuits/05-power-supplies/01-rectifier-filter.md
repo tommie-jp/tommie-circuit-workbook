@@ -6,7 +6,7 @@ title: Half-wave, full-wave and bridge rectification with smoothing (low-voltage
 tier: 50
 source: 自作
 board: BB
-ja: 12752e4e60a71c78797b69b9ef6a6b84afdea5fe
+ja: 2553be28ebd90086bd3df4b2ccc81ee457d39939
 ---
 
 # 5-1 Half-wave, full-wave and bridge rectification with smoothing (low-voltage AC)
@@ -22,6 +22,10 @@ An ordinary AC adapter has a DC output and cannot be used for this exercise.
 With 9 V, the rectified voltage stays at or below 12 V and the peak at or below 20 V, which is within what a breadboard can handle.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/01-rectifier-filter.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -50,7 +54,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/01-rectifier-filter.svg)
+</details>
 
 - V1 is the output of a 9 V (RMS) AC adapter. Its amplitude (peak) is 9 × √2 ≈ 12.7 V
 - In Fig. 1, D1 and D2 are on the upper side (toward +) and D3 and D4 on the lower side (toward GND). This is the bridge rectifier;
@@ -62,6 +66,10 @@ style:
   Use a **1 W class** resistor for RL (metal oxide film, for example); at exactly 9 V the load is about half the rating. If the adapter voltage is higher than marked, see the note in "Values to check"
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/01-rectifier-filter.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -98,7 +106,7 @@ wires:
   - AD.1- -- -b22 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/01-rectifier-filter.svg)
+</details>
 
 - The cathodes of D1 and D2 (column 8, lower block) form DC+, and the anodes of D3 and D4 (column 8, upper block) form DC−.
   DC+ goes out to the bottom + rail and DC− to the top − rail. C1 and RL are taken from the rails at columns 16 and 20.
@@ -124,6 +132,10 @@ Fig. 3 shows how the rectified waveform changes with C1 attached and removed (a 
 On the real circuit you measure twice with the same 1+. Fig. 3 draws the two waveforms overlaid as CH1 and CH2
 (when removing C1, unplug the adapter first).
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/scope/01-rectifier-filter.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 Rectified (CH1, C1 off), smoothed (CH2, C1 on)
@@ -134,7 +146,7 @@ ch2: {wave: "ch1 | peak 220ms", range: 2V/div, position: -2div}
 measure: [vmax, vmin, vpp, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/scope/01-rectifier-filter.svg)
+</details>
 
 ## Parts
 

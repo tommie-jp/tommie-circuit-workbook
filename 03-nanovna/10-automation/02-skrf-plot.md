@@ -35,6 +35,10 @@ Saver の画面の写し (2-10) と違い、軸・尺度・重ねる線を自分
 
 Python で描く図と見比べる、VNA の理想の画面。マーカーは表の 3 つの周波数。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/02-skrf-plot.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -57,7 +61,7 @@ markers:
   - 40M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/10-automation/vna/02-skrf-plot.svg)
+</details>
 
 ## 描くスクリプト
 
@@ -163,11 +167,15 @@ scikit-rf 2.2.0・matplotlib 3.11.2 で動かした。PNG には実測の実線�
 `sim/02-skrf-plot.cir` で、6-1 の 7 次ローパスを AC 解析にかけた。回路 a は理想 (図1・スクリプトの理想)、
 回路 b は試験に使った合成の「実測」(コイルに直列の 1.18 Ω と 2.0 Ω。仮定) で、どちらも実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の理想 | LTspice (a) | 合成の実測の補間 | LTspice (b) | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 20 MHz | −0.06 dB | −0.06 dB | −0.55 dB | −0.54 dB | 合う |
 | 28.4 MHz | −2.98 dB | −2.98 dB | −3.67 dB | −3.64 dB | 合う (差 0.03 dB は線形補間の誤差) |
 | 40 MHz | −19.55 dB | −19.55 dB | −19.84 dB | −19.85 dB | 合う |
+
+</details>
 
 理想の 3 つは 6-1 の LTspice の表 (−0.06・−2.98・−19.55 dB) とも同じ。Q 約 50 は 2π (π (パイ) は円周率) × 28.4 MHz × 330 nH ÷ 1.18 Ω = 49.9 (算術)。
 

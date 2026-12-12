@@ -16,6 +16,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/01-rc-lowpass-bode.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RC ローパス
@@ -32,11 +36,15 @@ wires:
   - 7,1 -- 9,1
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/circuit/01-rc-lowpass-bode.svg)
+</details>
 
 R1 = 1 kΩ (キロオーム)、C1 = 100 nF → **f<sub>c</sub> = 1 / (2πRC (π はパイ)) ≈ 1.59 kHz**。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/01-rc-lowpass-bode.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -60,7 +68,7 @@ wires:
   - a14 -- -t14 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/breadboard/01-rc-lowpass-bode.svg)
+</details>
 
 ## 計器の設定
 
@@ -68,6 +76,10 @@ wires:
 | --- | --- |
 | Wavegen | W1: Amplitude 1 V (Network が自動で掃引する) |
 | Network | Start 100 Hz、Stop 100 kHz、**Log**、Steps 101、Reference: Channel 1、表示: Bode (利得 dB・位相 deg) |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/01-rc-lowpass-bode.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -80,7 +92,7 @@ cursors: [25us, 47.5us]
 measure: [vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/scope/01-rc-lowpass-bode.svg)
+</details>
 
 図3 は Network が掃引の途中で測っている 10 kHz の 1 点を、オシロの時間波形で見た画面。
 CH2 の Vpp は 0.31 V (入力 2.00 V の 0.157 倍 = −16.07 dB)、カーソルの間 22.5 µs (マイクロ秒) は
@@ -97,6 +109,10 @@ CH2 の Vpp は 0.31 V (入力 2.00 V の 0.157 倍 = −16.07 dB)、カーソ�
 | 1.59 kHz (f<sub>c</sub>) | −3.01 dB | −45.0° |
 | 10 kHz | −16.07 dB | −81.0° |
 | 100 kHz | −35.96 dB | −89.1° |
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/01-rc-lowpass-bode.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -117,7 +133,7 @@ notes:
   - mark 100k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/05-network/graph/01-rc-lowpass-bode.svg)
+</details>
 
 分かること:
 
@@ -135,6 +151,8 @@ notes:
 
 `sim/01-rc-lowpass-bode.cir` で図1 (R1 1 kΩ・C1 100 nF、理想の素子) を交流解析した。
 
+<details><summary>結果の表</summary>
+
 | 周波数 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 100 Hz | −0.02 dB、−3.6° | −0.017 dB、−3.60° | 合う |
@@ -142,6 +160,8 @@ notes:
 | 10 kHz | −16.07 dB、−81.0° | −16.072 dB、−80.96° | 合う |
 | 100 kHz | −35.96 dB、−89.1° | −35.965 dB、−89.09° | 合う |
 | −3 dB 点 | 1.59 kHz | 1591.5 Hz | 合う |
+
+</details>
 
 ## 出典
 

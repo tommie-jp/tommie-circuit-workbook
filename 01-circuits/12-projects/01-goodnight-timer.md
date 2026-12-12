@@ -18,6 +18,10 @@ MOSFET スイッチ (2-5) を組み合わせた実用回路。ボタンを押す
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/01-goodnight-timer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 555単安定(CMOS版)でMOSFETを約19分だけON
@@ -57,7 +61,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/circuit/01-goodnight-timer.svg)
+</details>
 
 - U1 の PIN 2 (TRIG) は Rtrig (100 kΩ (キロオーム)) で普段は H。SWtrig を押した瞬間に L になり、
   単安定が始まる
@@ -78,6 +82,10 @@ style:
 - PIN 4 (RESET) は PIN 8 (VDD) にそのまま結んで無効にする
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/breadboard/01-goodnight-timer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -129,7 +137,7 @@ wires:
   - a28 -- +t28 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/breadboard/01-goodnight-timer.svg)
+</details>
 
 - 上下のレールは右端 (29・30 列) でつなぐ。U1 (e10) の PIN 8 (10 列の上) と
   PIN 4 (13 列の下) を + レール、PIN 1 (10 列の下) を − レールへ
@@ -152,6 +160,10 @@ wires:
   電流は DLED と TLC555 で 7 mA ほどで、USB 給電の AD3 の V+ で足りる (5-4)
 
 ## ユニバーサル基板に組む
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/01-goodnight-timer.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -214,7 +226,7 @@ wires:
   - m8 -- m5 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/perfboard/01-goodnight-timer.svg)
+</details>
 
 - 電源は上の 18 行 (赤)、GND は下の 5 行 (黒) に 1 本ずつ筋を通し、
   左端の a18・a5 に電源をつなぐ
@@ -268,6 +280,10 @@ AD3 の Scope (入力 1 MΩ) では、Ct は Rt との分圧の 5 V × 1 MΩ / (
 | Measurements | Maximum |
 | カーソル | 記録を延ばしたとき、X1 を OUT の立ち上がり、X2 を立ち下がりに置く。ΔX が T |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/01-goodnight-timer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 押してから最初の 9 分 — OUT は H のまま
@@ -277,7 +293,7 @@ ch1: {wave: = 5V * step(t), range: 1V/div, position: -3div}
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/12-projects/scope/01-goodnight-timer.svg)
+</details>
 
 - 図4 の CH1 (OUT) は押した瞬間 (t = 0) に約 5 V へ上がり、図の間ずっと H のまま
 - その間、Ct の電圧は 0 V から 5 V に向かって曲線で上がっている。
@@ -310,6 +326,8 @@ Ct (220 µF) を 100 µF に替えると T ≈ 8.6 分になる。
 C<sub>t</sub> が 2/3 V<sub>CC</sub> に届くまでの時間 T を読んだ。555 は理想 (CMOS 版なので入力バイアス電流なし)、Q1 は 2N7000 の代用モデル
 (02-transistors/sim と同じ。しきい値 2.1 V)、LED は 1-1 と同じ仮定のモデル。実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | T (漏れなし) | 約 1137 秒 (約 19 分) | 1136 秒 | 合う |
@@ -317,6 +335,8 @@ C<sub>t</sub> が 2/3 V<sub>CC</sub> に届くまでの時間 T を読んだ。5
 | 480 秒のときの C<sub>t</sub> | 約 1.86 V | 1.86 V | 合う |
 | DLED の電流 (OUT = 5 V) | 約 6.4 mA | 6.37 mA (Q1 の D-S 間 0.02 V) | 合う |
 | 電解コンデンサの漏れを 20 MΩ の並列抵抗 (約 0.25 µA @ 5 V) で表したときの T | 「延びる」(数字なし) | 1451 秒 (約 24 分) | 追記 (下) |
+
+</details>
 
 漏れが 0.25 µA 程度でも T は 3 割ほど延びる。
 R<sub>t</sub> = 2.2 MΩ のときは T ≈ 532 秒 (約 9 分)・充電電流 ≈ 2.3 µA、C<sub>t</sub> = 100 µF のときは T ≈ 517 秒 (約 8.6 分) で、本文の数字と合う (算術)。

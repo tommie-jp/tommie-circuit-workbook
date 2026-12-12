@@ -22,6 +22,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/05-crystal-oscillator.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 水晶発振 (ピアース)
@@ -57,7 +61,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/circuit/05-crystal-oscillator.svg)
+</details>
 
 - 図1 の U1A・U1B・U1C は、同じ 74HC04 (U1、1 個) の中のインバータ。U1A (1 番入力・2 番出力) が発振、U1B (3 番入力・4 番出力) が緩衝、
   U1C (5 番入力・6 番出力) は使わない残り 4 個をまとめて描いたもの (9・11・13 番の入力と 8・10・12 番の出力も同じ扱い)
@@ -71,6 +75,10 @@ style:
   1 段はさんで外に出す
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/05-crystal-oscillator.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -111,7 +119,7 @@ wires:
   - a13 -- -t13 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/breadboard/05-crystal-oscillator.svg)
+</details>
 
 - 図2 の **U1 は 14 ピンの 74HC04。使うのは 1 番・2 番 (発振用。図1 の U1A) と 3 番・4 番
   (緩衝用。図1 の U1B) の 2 ゲートだけ。** 7 番が GND、14 番が VCC
@@ -154,6 +162,10 @@ wires:
 | Time | 50 ns/div (500 ns で 2 周期)。Sample Rate は最大にする |
 | Trigger | CH1、立ち上がり、2.5 V |
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/05-crystal-oscillator.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 U1B の出力 (4 番) — 4 MHz の方形波 (周期 250 ns)
@@ -164,7 +176,7 @@ cursors: [-62.5ns, 187.5ns]
 measure: [vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/scope/05-crystal-oscillator.svg)
+</details>
 
 図3 は計算の想定図で、実測ではない。5 V の方形波に、AD3 の 9 MHz の帯域を 1 次遅れ (時定数 17.7 ns = 1 ÷ (2π (π はパイ) × 9 MHz)) で重ねた。
 カーソルの間隔 250 ns が 1 周期で、周波数に直すと 4 MHz。立ち上がりの丸みは、74HC04 自身の遅れではなく、ほぼ計器の帯域によるもの。
@@ -178,6 +190,10 @@ NanoVNA の教科書の 3-1 の直列治具のように水晶を CH0 と CH1 の
 03-nanovna/04-components/06-crystal.md (4-6)。
 
 見えるはずの画面 (理想のモデル。HC-49/U の 4 MHz の典型値として C<sub>m</sub> = 31.66 fF、L<sub>m</sub> = 50 mH、R<sub>m</sub> = 50 Ω、C<sub>0</sub> = 5 pF を仮定した目安で、実測ではない)。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/vna/05-crystal-oscillator.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -193,7 +209,7 @@ markers:
   - 4.0127M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/03-oscillators/vna/05-crystal-oscillator.svg)
+</details>
 
 f<sub>p</sub> = f<sub>s</sub>·√(1 + C<sub>m</sub>/C<sub>0</sub>) ≈ 4.0127 MHz で、f<sub>s</sub> との差は約 13 kHz。
 図の読み値は、f<sub>s</sub> (4.000 MHz) で −4.0 dB (R<sub>m</sub> = 50 Ω が 50 Ω の 2 つの間に直列に入るため 0 dB にはならない)、

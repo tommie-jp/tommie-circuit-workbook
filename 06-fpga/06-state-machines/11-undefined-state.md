@@ -25,6 +25,10 @@ yosys は状態の符号をワンホットに付け替え、`default` の行を�
 
 赤で待ち、`go` で青 → 青 → 黄 → 赤と一回りして待ちに戻る。信号機の一回りを短くした物である。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/11-undefined-state.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -49,7 +53,7 @@ U --> U : default が空 (cycle5_stay)
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/plantuml/11-undefined-state.svg)
+</details>
 
 ## Verilog
 
@@ -163,6 +167,10 @@ cycle5_keep_syn  codes  8, undefined  3 (all lamps off  3): back in 1 clock  3, 
 `go` を押し続け、4 クロック目の頭で、RTL の `cycle5` に 6 を、合成した `cycle5_syn` に 00101 (S0 と S2 の 2 ビット) を書き込んだ。
 `sim/11-undefined-state-wave-tb.v` の出力を写した。1 クロックを 1 ms と置いた仮の目盛。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/11-undefined-state.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 RTL は 1 クロックで赤に戻る。合成した回路は 2 つの灯が点いたまま回り続ける
@@ -184,7 +192,7 @@ cursors: [4.5ms, 5.5ms]
 trigger: CLK rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/06-state-machines/logic/11-undefined-state.svg)
+</details>
 
 - X1 (4.5 ms) は書き込んだ直後。RTL は状態 6 で灯が全部消え、合成した回路は赤と青が同時に点く
 - X2 (5.5 ms) で RTL は S0 (赤) に戻り、そのあとは 5 クロックの一回りを正しく続ける。ΔX = 1 ms が戻るまでの時間

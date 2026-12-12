@@ -30,6 +30,10 @@ device: SIM
 - Windows の `C:\Users\…` は、MSYS2 の中では `/c/Users/…` と書く
 - Pico SDK (第 5 章から) はこの題で入れない。0-2 の Docker のコンテナを使う
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/08-msys2-windows.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -50,7 +54,7 @@ S --> C
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/plantuml/08-msys2-windows.svg)
+</details>
 
 ## 1. MSYS2 を入れる
 

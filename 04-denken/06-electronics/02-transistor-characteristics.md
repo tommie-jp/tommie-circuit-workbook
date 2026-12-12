@@ -24,6 +24,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/02-transistor-characteristics-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 固定バイアスで hFE を測る
@@ -45,7 +49,7 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/02-transistor-characteristics-1.svg)
+</details>
 
 - R_B (470 kΩ (キロオーム)) がベース電流を決め、R_C (1 kΩ) がコレクタ電流を電圧に変える
 - Q1 は 2SC1815 (GR ランク、h_FE は個体差があり 200〜400 程度)。ここでは
@@ -53,6 +57,10 @@ style:
 - V_CC は AD の Supplies (+5 V)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/02-transistor-characteristics.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -79,7 +87,7 @@ wires:
   - AD.2+ -- +t20 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/breadboard/02-transistor-characteristics.svg)
+</details>
 
 - +t (赤レール) が +5 V。R_B・R_C ともここから取る (R_B は 10 列、R_C は 24 列から)。
   もう片方のピンはベース (15 列)・コレクタ (16 列) に直に挿す
@@ -105,6 +113,10 @@ R_C に 5 V がそのまま掛かる ([回路の本の 0-3](../../01-circuits/00
 測る点は +5 V・ベース・コレクタの 3 つだが、どれも直流なので同時に測らなくてよい。
 引いた差は 4.40 V と 2.34 V で、5 V の振れの半分前後あるので 8 bit でも埋もれない。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/02-transistor-characteristics-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図3 汎用オシロでの測り方
@@ -129,7 +141,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/02-transistor-characteristics-2.svg)
+</details>
 
 - V+ は安定化電源の 5 V。電流制限は 10 mA (飽和しても I_C は 5 V ÷ 1 kΩ = 5 mA まで)
   ([0-6](../../01-circuits/00-measure/06-bench-supply-limiting.md))
@@ -173,12 +185,16 @@ style:
 
 `sim/02-transistor-characteristics.cir` で 2SC1815 の代用モデル (`01-circuits/09-rf/sim/agc.cir` と同じ IS・BF = 250・VAF・IKF。実測ではない) を V_CC = 5 V、R_B = 470 kΩ、R_C = 1 kΩ で走らせた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | CH1 (R_B の両端) | 4.40 V (V_BE = 0.6 V の仮定) | 4.34 V (V_BE = 0.66 V) | 合う (V_BE の仮定の差 0.06 V だけ) |
 | I_B | 9.36 µA | 9.23 µA | 合う |
 | CH2 (R_C の両端) | 2.34 V | 2.32 V | 合う |
 | V_CE | 2.66 V | 2.68 V | 合う |
+
+</details>
 
 ## 出典
 

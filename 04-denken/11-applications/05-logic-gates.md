@@ -26,6 +26,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/05-logic-gates.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 AND・OR・NOT に同じ入力を入れる
@@ -68,7 +72,7 @@ notes:
   - text 2,9 blue: B
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/circuit/05-logic-gates.svg)
+</details>
 
 - SA・SB が入力のスイッチ。閉じると VCC (5 V) につながって 1、開くとプルダウン抵抗 RA・RB (10 kΩ (キロオーム)) で
   0 V に落ちて 0。CMOS の入力は浮かせると 1 とも 0 ともつかず揺れるので、開いている間も抵抗で 0 に決めておく
@@ -78,6 +82,10 @@ notes:
 - 論理記号の図では IC の電源のピン (14 番が VCC、7 番が GND) を省く。実体配線図には描いてある
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/05-logic-gates.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -151,7 +159,7 @@ notes:
   - text small: 各 IC の 1 番のゲート (名前が 1 で始まるピン) を使う
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/11-applications/breadboard/05-logic-gates.svg)
+</details>
 
 - AD を下に置き、Supplies の V+ (5 V) を下の赤いレール、GND を下の青いレールに入れる。
   右端の 62・63 列の線で、上下の赤どうし・青どうしをつなぐ
@@ -208,11 +216,15 @@ AD の Patterns (DIO) で A・B を作り、Logic で出力を並べて見るこ
 真理値表は論理 (算術) で、4 行とも AND・OR・NOT の定義に合うことを確かめた。出力が H のときの電圧だけ、
 `sim/05-logic-gates.cir` で、出力段を 5 V + 60 Ω (74HC の出力抵抗の仮定。データシートの値ではない) と LED + 1 kΩ で解いた。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | H の出力電圧 | 約 4.8 V | 4.82 V | 合う |
 | LED の電流 | 約 3 mA | 3.02 mA | 合う |
 | 入力の 1 の下限との余裕 | 3.5 V より十分高い | 4.82 − 3.5 = 1.3 V | 合う |
+
+</details>
 
 ## 出典
 

@@ -22,6 +22,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/01-rectifier-filter.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ブリッジ整流と平滑 (CH1 は Analog Discovery のオシロで C1 の両端を見る)
@@ -49,7 +53,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/circuit/01-rectifier-filter.svg)
+</details>
 
 - V1 は 9 V (実効値) の AC アダプタの出力。振幅 (ピーク) は 9 × √2 ≈ 12.7 V
 - 図1 では D1・D2 が上側 (+ へ)、D3・D4 が下側 (GND へ) につながる。これがブリッジ整流の形で、
@@ -61,6 +65,10 @@ style:
   RL は **1 W 級**の抵抗 (酸化金属皮膜など) を使う (9 V ちょうどなら定格の半分ほど。アダプタの電圧が表示より高いときは「見るべき値」の注を見る)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/01-rectifier-filter.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -97,7 +105,7 @@ wires:
   - AD.1- -- -b22 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/breadboard/01-rectifier-filter.svg)
+</details>
 
 - D1・D2 のカソード (8 列の下のブロック) が DC+、D3・D4 のアノード (8 列の上のブロック) が DC− になる。
   DC+ は下の + レールへ、DC− は上の − レールへ出し、C1 と RL はレールから 16・20 列に取る。
@@ -123,6 +131,10 @@ C1 を付けた状態と外した状態で、整流の波形がどう変わる�
 実機では同じ 1+ で 2 回測る。図3 は 2 回の波形を CH1・CH2 として重ねて描いた
 (C1 を外すときは、アダプタを抜いてから外す)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/01-rectifier-filter.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 整流直後 (CH1、C1 を外す) と平滑後 (CH2、C1 を付ける)
@@ -133,7 +145,7 @@ ch2: {wave: "ch1 | peak 220ms", range: 2V/div, position: -2div}
 measure: [vmax, vmin, vpp, freq]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/05-power-supplies/scope/01-rectifier-filter.svg)
+</details>
 
 ## 部品
 

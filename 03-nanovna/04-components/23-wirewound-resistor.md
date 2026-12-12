@@ -34,6 +34,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 4-1 の直列治具に、測る抵抗 R1 を挿す。CH1 側の SMA には校正キットの Short を挿し、
 CH0 から見た R1 だけのインピーダンスを S11 から読む (4-1 と同じ 1 端子の測り方)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/23-wirewound-resistor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具に巻線抵抗を挿し、先を短絡する
@@ -50,13 +54,17 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/circuit/23-wirewound-resistor.svg)
+</details>
 
 ## 実体配線図
 
 3-1 の直列治具と同じ基板。巻線抵抗は胴が長い (5 W のセメント抵抗で 22 mm ほど) ので、
 SMA の間の 3 cm に寝かせ、ピンを切って穴まで短く曲げる。図の胴は 1/2 W の大きさで描いてある
 (5 W の胴の形はフェンスに無い。f10–s10 の間に実物の胴が収まる)。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/23-wirewound-resistor.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -77,7 +85,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/perfboard/23-wirewound-resistor.svg)
+</details>
 
 R1 を巻線 10 Ω と金属皮膜 10 Ω で挿し替えて、2 回測る。金属皮膜は 4 穴ぶん (f10–i10) で足りるが、
 同じ穴に挿すとピンの長さが同じになり、比べやすい。
@@ -103,6 +111,10 @@ R1 を巻線 10 Ω と金属皮膜 10 Ω で挿し替えて、2 回測る。金�
 
 **巻線 10 Ω** — 見えるはずの画面。1.59 MHz で X が R に追いつき、その上では X が R の何倍にもなる。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/23-wirewound-resistor-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -122,9 +134,13 @@ expect:
     why: R がほぼ 10 Ω のまま動かないことを見せる図
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/23-wirewound-resistor-1.svg)
+</details>
 
 **金属皮膜 10 Ω** — 同じ掃引。X は 20 MHz でも 2 Ω に届かない。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/23-wirewound-resistor-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -142,9 +158,13 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/23-wirewound-resistor-2.svg)
+</details>
 
 **巻線 10 Ω の自己共振** — 巻線どうしの容量 C<sub>p</sub> と L が並列に共振し、\|Z\| が山になる。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/23-wirewound-resistor-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -162,7 +182,7 @@ markers:
   - 140M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/04-components/vna/23-wirewound-resistor-3.svg)
+</details>
 
 ## 見るべき値
 
@@ -195,6 +215,8 @@ markers:
 `sim/23-wirewound-resistor.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源で CH0 を駆動し、先を短絡。
 CH0 から見た Z = 50·V(n0) / (Vs − V(n0)))。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1.59 MHz | R / X | 10.0 Ω / 10.0 Ω | 10.01 Ω / 9.99 Ω | 合う |
@@ -204,6 +226,8 @@ CH0 から見た Z = 50·V(n0) / (Vs − V(n0)))。理想のモデルどうし�
 | 図5 | 10 MHz | \|Z\| | 64.9 Ω | 64.9 Ω (10.41 + j64.06) | 合う |
 | 図5 | 71.2 MHz | \|Z\| | 20.00 kΩ | 20.00 kΩ (R 19.97 kΩ・\|X\| 1.04 kΩ) | 合う |
 | 図5 | 140 MHz | \|Z\| | 306.6 Ω | 306.6 Ω (R 1.21 Ω・\|X\| 306.6 Ω) | 合う |
+
+</details>
 
 7 点すべて図の読み値と合う。図5 の 140 MHz の X の符号 (− = 容量性) はモデルの式から読む (LTspice の .meas の出力では符号を確かめていない)。
 

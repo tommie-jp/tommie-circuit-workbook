@@ -24,6 +24,10 @@ W1 を 50 Hz にすると LED は 1 秒に 50 回点滅するが、目には連�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/31-27mhz-rc-toy-receiver.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 受信機 (同調・検波・LM358 のコンパレータで LED)
@@ -67,7 +71,7 @@ notes:
   - text 26,11 blue: "PIN 8:+5V PIN 4:GND"
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/circuit/31-27mhz-rc-toy-receiver.svg)
+</details>
 
 - **同調**: L2 (1 µH (マイクロヘンリー)) と C3 (22 pF)・CT2 (5〜30 pF) の並列で 27〜52 pF、
   **22.1〜30.6 MHz** (計算値) を回せる。27.145 MHz には CT2 ≈ 34.4 pF − 22 pF **≈ 12.4 pF**。
@@ -105,6 +109,10 @@ notes:
 図3 の入口に電源のデカップリング (0.1 µF) は置かない。電流は LED の約 3 mA だけで、信号は 50 Hz の断続なので、電源の揺れが問題にならない (デカップリングは、電流が大きい・速い信号を扱う段で置く)。
 
 ### 受信機の高周波部 (銅張り基板)
+
+![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/31-27mhz-rc-toy-receiver.svg)
+
+<details><summary>図の元 (copper フェンス)</summary>
 
 ```copper
 # 銅張り基板の寸法図 (tommie-fence の copper フェンス)
@@ -164,7 +172,7 @@ wires:
   - NEXT.GND -- GRd black
 ```
 
-![銅張り基板の寸法図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/copper/31-27mhz-rc-toy-receiver.svg)
+</details>
 
 - 銅張り基板は送信機と同じ 5×7cm の横置き (70×50mm)。銅張り基板の外の箱は AD (上)・アンテナの線 (左)・図3 の基板 (右)。
   **図の島と回路図 (図1) の節点の対応**
@@ -190,6 +198,10 @@ wires:
 (1 本の線あたり 500 mA 以下)、信号は 50 Hz の断続と DC (10 MHz 以下)。ユニバーサル基板は 5×7cm (18×24 穴、
 1.6mm の FR-4・両面スルーホール) の 1 枚目で、部品と線の外周に 1 穴の余白を残して収まる。
 図は部品面から見た図で、部品のピンはその穴を通して裏の半田面で半田付けする。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/perfboard/31-27mhz-rc-toy-receiver.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -257,7 +269,7 @@ wires:
   - h15 -- i15 white
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/perfboard/31-27mhz-rc-toy-receiver.svg)
+</details>
 
 - 上の c 行の赤い筋が +5 V (AD の V+)、下の w 行の黒い筋が GND。AD の GND は上の a 行を右へ回して 18 列を降ろし、w18 へ。
   AD の箱は 2 つで、左上が電源 (V+・GND)、下の中ほどが CH1 の 1+・1− (AD CH1。1+ は 9 列で n9、1− は 10 列で w10 へ。
@@ -298,6 +310,10 @@ wires:
 
 ## 計器の画面
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/31-27mhz-rc-toy-receiver.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図4 キー (CH2) と受信機の検波出力 (CH1)
@@ -308,7 +324,7 @@ ch2: {wave: square 50Hz 2.5V offset 2.5V, range: 2V/div, position: -2div}
 measure: [vmax, vmin, freq, duty]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/09-rf/scope/31-27mhz-rc-toy-receiver.svg)
+</details>
 
 CH1 は CH2 と同じ 50 Hz・デューティ 50% で上がり下がりする。高さの 0.3 V は
 アンテナの間 10cm での目安で、**距離を離すとすぐ小さくなる** (近くの電界は距離の
@@ -331,10 +347,14 @@ CH1 は CH2 と同じ 50 Hz・デューティ 50% で上がり下がりする。
 デッキは `sim/14-27mhz-rc-toy-rx.cir` (受信機の同調)。1SS108 は I<sub>S</sub> = 20nA・n = 1.05・R<sub>S</sub> = 5 Ω・C<sub>J0</sub> = 1 pF、
 アンテナの容量は 3 pF、L2 は 9-14 の L1 と同じ Q = 50 と置いた。どれも目安から作った仮定で、実測の値ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の計算値 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 受信機の同調、CT2 = 12.4 pF | 27.145 MHz | アンテナの容量とダイオードで 26.1 MHz。27.145 MHz には約 9 pF | 直した (注記を足した。トリマの範囲に収まる) |
 | 計算だけで確かめた値 | 次の行 | 式による | 合う |
+
+</details>
 
 計算だけの値 (式を Python で解いた): 受信機の同調 30.6〜22.1 MHz・CT2 12.38 pF・ωL (ω はオメガ) 170.6 Ω・Q = 50 で 8.5 kΩ、
 Cd × Rd = 100 µs、コンパレータのしきい値 49.5 mV、LED の電流 3.19 mA (出力 3.5 V と置いた目安)。

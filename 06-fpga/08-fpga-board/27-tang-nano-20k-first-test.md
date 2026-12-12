@@ -418,6 +418,10 @@ openFPGALoader -b tangnano20k top.fs
 
 ## 実体配線図
 
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/27-tang-nano-20k-first-test.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
 title: 図1 Tang Nano 20K に電池と AD3 の Logic をつなぐ
@@ -453,7 +457,7 @@ wires:
   - AD.GND -- j29 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/27-tang-nano-20k-first-test.svg)
+</details>
 
 - ボードは 10 列から挿す。LED のピンは下の列に `IO15` `IO16` (15・16 列) と `IO17` `IO20` `IO19` `IO18` (24〜27 列。番号の順ではない) で並ぶ
 - AD3 の DIO0〜DIO5 を、線が交わらないよう左からこの順につなぎ、GND を `GND` (29 列) へつなぐ。
@@ -476,6 +480,10 @@ wires:
 
 ## Logic に見えるはずの画面
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/27-tang-nano-20k-first-test.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 0 (点灯) が led_n[0] から led_n[5] へ 0.5 s ごとに移り、3 s で 1 周する
@@ -494,7 +502,7 @@ cursors: [250ms, 3250ms]
 trigger: led_n0 falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/logic/27-tang-nano-20k-first-test.svg)
+</details>
 
 カーソルは `led_n[0]` の 0 の真ん中に 2 本、1 周あけて置いた。ΔX (Δ はデルタ) が 1 周の 3.000 s になる。
 0 にならない線があれば、そのピンのヘッダの半田付けを疑う。

@@ -43,6 +43,10 @@ device: LV64
 
 50 Ω に 8.2 µH (マイクロヘンリー) のコイルを直列に付けた負荷 (Z = 50 + jωL)。50 Ω は E24 に無いので、**100 Ω を 2 本並列**にして作る。**R = 50 Ω の円** (中心を通る円) の上半分を、中心から右へ回る。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/02-sweep-rotation-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 の回路 (50 Ω (100 Ω の 2 本並列) と 8.2 µH の直列)
@@ -62,7 +66,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/02-sweep-rotation-1.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/02-sweep-rotation-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -80,11 +88,15 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/02-sweep-rotation-1.svg)
+</details>
 
 ## 50 Ω に直列のコンデンサ
 
 50 Ω (100 Ω の 2 本並列) に 3.3 nF のコンデンサを直列に付けた負荷 (Z = 50 − j / (ωC))。**同じ r = 1 の円の下半分**で、低い周波数では右端の近く (x が大きな負) から始まり、周波数を上げると中心へ近づく。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/02-sweep-rotation-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -105,7 +117,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/02-sweep-rotation-2.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/02-sweep-rotation-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -123,12 +139,16 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/02-sweep-rotation-2.svg)
+</details>
 
 ## コイルとコンデンサを両方 — 共振
 
 24 Ω (E24) に 8.2 µH と 3.3 nF を直列に付けた負荷。**共振周波数 f0 = 1 / (2π (パイ) √(LC)) ≈ 968 kHz** で、コイルとコンデンサのリアクタンスが打ち消し合って、純粋な抵抗 24 Ω (z = 0.48) になる。
 f0 より下は容量性 (下半分)、上は誘導性 (上半分) で、**実軸をちょうど f0 で横切る**。r = 0.48 の円の上を、下から上へ時計回りに動く。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/02-sweep-rotation-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -147,7 +167,11 @@ style:
   pitch: 1.0
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/circuit/02-sweep-rotation-3.svg)
+</details>
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/02-sweep-rotation-3.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -167,13 +191,17 @@ markers:
   - 3M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/vna/02-sweep-rotation-3.svg)
+</details>
 
 - 実軸を横切る周波数が共振周波数で、そこの抵抗が直列の抵抗そのもの (24 Ω)。**共振周波数と損失の抵抗を、Smith チャートの 1 点から読める**
 - 部品の自己共振周波数 (第 4 章) も、同じように「実軸を横切る周波数」で読める
 - 掃引の幅を広げすぎると、円が実軸近くに詰まって読みにくい。**共振を見たいときは、f0 の前後 3〜5 倍くらい**の範囲にする
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/02-sweep-rotation.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -199,7 +227,7 @@ wires:
   - VNA.RF -- e3 orange
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/12-smith-chart/breadboard/02-sweep-rotation.svg)
+</details>
 
 - 列ごとに負荷が 1 つ: **図 1 (50 Ω + 8.2 µH) は 3 列目、図 2 (50 Ω + 3.3 nF) は 11 列目、図 3 (24 Ω + 8.2 µH + 3.3 nF) は 19 列目**。選ぶのはオレンジの線 1 本で、測る負荷の列の e の行へ挿し替える
 - 50 Ω は **100 Ω の 2 本並列** (R1 と R2、R3 と R4)。2 本は同じ 2 つの列 (3 列目と 7 列目、11 列目と 15 列目) にまたがる。その先のコイル L1・コンデンサ C1 が上の − レール (GND) へ
@@ -229,6 +257,8 @@ wires:
 `sim/02-sweep-rotation.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図1 | 100 kHz | Z | 50.0 Ω + j5.2 Ω | 50.0 Ω + j5.2 Ω | 合う |
@@ -241,6 +271,8 @@ wires:
 | 図3 | 968 kHz | Z | 24.0 Ω + j0.1 Ω | 24.0 Ω + j0.1 Ω | 合う |
 | 図3 | 1.5 MHz | Z | 24.0 Ω + j45.1 Ω | 24.0 Ω + j45.1 Ω | 合う |
 | 図3 | 3 MHz | Z | 24.0 Ω + j138.5 Ω | 24.0 Ω + j138.5 Ω | 合う |
+
+</details>
 
 10 点すべて図の読み値と合う。
 

@@ -36,6 +36,10 @@ Baud を正しく合わせないと何が見えるかも、シミュレーショ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/03-uart-protocol.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 の GP15 から字を送り、AD3 の DIO0 (Protocol の RX) で受ける
@@ -57,12 +61,16 @@ style:
   grid: on
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/circuit/03-uart-protocol.svg)
+</details>
 
 - 7-1 と同じ回路。Pico 2 の GP15 が送る線 (TXD)、AD3 の DIO0 が受ける側
 - Protocol の UART は RX に DIO0 を選ぶ。AD3 からは何も出さない (TX の DIO は使わない)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/03-uart-protocol.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -80,7 +88,7 @@ wires:
   - AD.DIO0 -- j24 yellow
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/breadboard/03-uart-protocol.svg)
+</details>
 
 - 7-1 と同じ配線。GP15 (24 列) に DIO0 の黄、GND (22 列) に黒
 - 信号は 4800 bps で、ブレッドボードの範囲 (3 MHz 以下) に収まる
@@ -292,6 +300,10 @@ Hex の表示では、1 行が `43 4E 54 3D 31 0D 0A` のように 7 バイト�
 
 シミュレーションの 2 行目 (`CNT=1`) の変わり目の時刻を写した。行の最初の立ち下がりを 0 s とした。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/03-uart-protocol.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 1 行 "CNT=1" と CR LF。1 字は 2.106 ms ごと
@@ -308,7 +320,7 @@ cursors: [104us, 2210us]
 trigger: TXD falling at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/07-serial/logic/03-uart-protocol.svg)
+</details>
 
 - 上の読み下しは ASCII、下は 16 進。`C` = 0x43、`N` = 0x4E、…、CR = 0x0D、LF = 0x0A
 - X1 (104 µs) と X2 (2.210 ms) は、1 字目と 2 字目のスタートビットの真ん中。ΔX (Δ はデルタ) = 2.106 ms が 1 字の間隔で、1/ΔX = 474.8 Hz は 1 秒に送れる字の数 (474.8 字/s)

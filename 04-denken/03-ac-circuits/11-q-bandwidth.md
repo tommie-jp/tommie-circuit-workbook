@@ -27,6 +27,10 @@ f0 / Q になる。R を 150 Ω (オーム) と 470 Ω に替えて、AD の Net
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/11-q-bandwidth.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 RLC 直列 (R1 は GND の側)
@@ -50,7 +54,7 @@ notes:
   - text 5,5 blue: 2 回目は R1 を 470 Ω に替える
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/circuit/11-q-bandwidth.svg)
+</details>
 
 - 3-5 と同じ L1・C1 で、R1 を GND の側に置いた。CH1 は電源の電圧 V、CH2 は R1 の電圧 V_R で、
   どちらも GND 基準。**V_R ÷ R1 が電流なので、CH2 ÷ CH1 の形がそのまま共振曲線になる**
@@ -59,6 +63,10 @@ notes:
   見るべき値は r = 0 (理想) と r = 235 Ω (データシートの上限) の 2 通りで出した
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/11-q-bandwidth.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -85,7 +93,7 @@ notes:
   - text: 2 回目は R1 を抜き、470 Ω を同じ c17–c22 に挿す
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/breadboard/11-q-bandwidth.svg)
+</details>
 
 - 5 列が W1、12 列が L1 と C1 のつなぎ目、17 列が C1 と R1 のつなぎ目、22 列が GND 側
 - CH1 は 1+ を 5 列、CH2 は 2+ を 17 列。1− と 2− は GND のレール
@@ -105,6 +113,10 @@ Network は W1 を掃引し、CH2 ÷ CH1 の大きさと位相を描く。CH1 �
 
 f2 (1.72 kHz、R1 = 150 Ω) の画面。V_R は電源の 0.707 倍で、45° 遅れる。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/11-q-bandwidth.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 f2 (1.72 kHz) — V_R (CH2) は 0.707 倍、45° 遅れる
@@ -115,7 +127,7 @@ ch2: {wave: sine 1.715kHz 0.707V phase -45deg, range: 500mV/div}
 measure: [vmax, freq, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/scope/11-q-bandwidth.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -151,6 +163,10 @@ measure: [vmax, freq, phase]
 
 右の 2 列では、−3 dB は 0 dB からではなく**山の高さから** 3 dB 下を読む。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/11-q-bandwidth.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図4 R が小さいほど山は細い — −3 dB の幅が帯域幅
@@ -168,7 +184,7 @@ notes:
   - mark 2.009k
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/03-ac-circuits/graph/11-q-bandwidth.svg)
+</details>
 
 分かること:
 
@@ -187,6 +203,8 @@ notes:
 
 `sim/11-q-bandwidth.cir` で L1 = 100 mH、C1 = 100 nF、R1 = 150 / 470 Ω、巻線抵抗 r = 0 / 235 Ω の 4 組を AC 解析し、−3 dB の周波数は山の高さ ÷ √2 で読んだ。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | f1 / f2 (150 Ω) | 1.48 / 1.72 kHz | 1.477 / 1.715 kHz | 合う |
@@ -197,6 +215,8 @@ notes:
 | 1 kHz (4 組) | −16.3 / −7.2 / −16.8 / −8.1 dB | −16.26 / −7.16 / −16.80 / −8.10 dB | 合う |
 | 2 kHz (4 組) | −10.2 / −2.9 / −12.0 / −5.1 dB | −10.19 / −2.93 / −12.05 / −5.07 dB | 合う |
 | 帯域幅 f2 − f1 (150 Ω) | 239 Hz | 238.7 Hz | 合う |
+
+</details>
 
 ## 出典
 

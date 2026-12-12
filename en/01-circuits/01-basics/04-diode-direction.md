@@ -6,7 +6,7 @@ title: Diode Direction and Forward Voltage — Comparing LED Colors
 tier: 50
 source: 自作
 board: BB
-ja: 8e0a9f74534d1cfa9224c4ebe18e5854804ca42b
+ja: 53d73f21ea25d20c0e8b591c7a8a9e520b83cd2a
 ---
 
 # 1-4 Diode Direction and Forward Voltage — Comparing LED Colors
@@ -19,6 +19,10 @@ through the same resistor and compare them. Then insert one more LED backwards a
 Diode direction is the basis of the later rectifier circuits (Chapter 5) and protection circuits.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/04-diode-direction.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -44,7 +48,7 @@ style:
   pitch: 1.2
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/circuit/04-diode-direction.svg)
+</details>
 
 In Fig. 1, D1 (red) and D2 (blue) face the same way. Only D3 (red) is **deliberately reversed**.
 The supply is the same 5 V for all of them, and every resistor is 330 Ω.
@@ -57,6 +61,10 @@ The supply is the same 5 V for all of them, and every resistor is 330 Ω.
   the resistor limits the current to 5 V/330 Ω ≈ 15 mA or less, so the LED is not damaged
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/04-diode-direction.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -86,7 +94,7 @@ wires:
   - a23 -- -t23 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/01-basics/breadboard/04-diode-direction.svg)
+</details>
 
 The 5 V supply comes from V+ of Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on.
 It is the box at the top of Fig. 2. Connect V+ to the top + rail and GND to the top − rail. The total current is about 15 mA,
@@ -123,11 +131,15 @@ Use the DC voltage range of a multimeter to measure across each LED and each res
 
 `sim/04-diode-direction.cir` solves Fig. 1 at DC. The LED models are assumptions (red is the same as in 1-1; for blue, IS is tuned so that V<sub>F</sub> is 3.2 V at 5.5 mA. They are not measured).
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Voltage and current of D1 (red) | about 2.0 V, about 9.1 mA | 2.00 V, 9.08 mA | Agrees |
 | Voltage and current of D2 (blue) | about 3.2 V, about 5.5 mA | 3.20 V, 5.44 mA | Agrees |
 | Voltage and current of D3 (reversed) | about 5 V, almost 0 | 5.00 V, 0.1 nA | Agrees |
+
+</details>
 
 ## Sources
 

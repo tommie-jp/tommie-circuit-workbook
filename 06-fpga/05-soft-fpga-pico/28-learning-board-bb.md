@@ -35,6 +35,10 @@ Verilog の側は `seg` と `dig` の 12 本のままで、シフトレジスタ
 
 図1 が Pico 2 と直結の入出力、図2 が 7 セグの駆動。同じ名前の端子どうしがつながっている。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/28-learning-board-bb-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 Pico 2 に LED 8 個を直に、スライドスイッチと押しボタンを GND との間に
@@ -135,7 +139,11 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/28-learning-board-bb-1.svg)
+</details>
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/28-learning-board-bb-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -281,7 +289,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/28-learning-board-bb-2.svg)
+</details>
 
 - `SER` → U3 → `SER2` → U2 の順につなぐ。先に送った 8 ビットが U3 を通り抜けて U2 に残る
 - U2 の 8 本は 220 Ω (オーム) を通してセグメントへ。出力とセグメントの対応は、次の実体配線図で線が交わりにくい順にした (表1)
@@ -319,6 +327,10 @@ style:
 ## 実体配線図
 
 ブレッドボード 2 枚に分ける。1 枚めが Pico 2 と直結の入出力、2 枚めが 7 セグの駆動で、基板の間の信号は `SER` `SRCLK` `RCLK` の 3 本と電源だけ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/28-learning-board-bb.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -466,7 +478,7 @@ links:
   - 入出力.-t 7セグ.-t 7セグ.-b
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/28-learning-board-bb.svg)
+</details>
 
 - 1 枚め: Pico 2 は USB を左に向けて `@ h3` に挿す。下の列の GP2〜GP13 はブレッドボードの下を回して右へ、入れ子にして線を交えない
 - LED は a 行から − レールへ挿し、抵抗は同じ列で溝をまたぐ。左から `led[7]`〜`led[0]` で、数の読みと同じ並び
@@ -650,6 +662,10 @@ int main() {
 
 リセットの直後、スイッチもボタンも触っていないとき、右端の桁 (`dig[0]`) に `0` を出す 1 語。`seg` = 0x3F を表1 で並べ替えると U2 へ 0xFA、`dig` = 0001 は U3 へ 0x10 なので、語は 0xFA10。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/28-learning-board-bb.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図4 16 ビットの語 0xFA10 を送り、RCLK で出力に写す
@@ -665,7 +681,7 @@ cursors: [0.5us, 15.5us]
 trigger: SRCLK rising at 0.5us
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/28-learning-board-bb.svg)
+</details>
 
 - SRCLK は 1 µs の周期で 16 回。カーソルの間の 15 µs が、立ち上がり 16 回ぶんの間隔
 - SER は SRCLK の立ち上がりの所で読む。先頭から 1111 1010 0001 0000 = 0xFA10

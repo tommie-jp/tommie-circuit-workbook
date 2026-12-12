@@ -19,6 +19,10 @@ era: 今
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/10-temperature-ic.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 温度センサー IC の出力を取り出す
@@ -44,7 +48,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/10-temperature-ic.svg)
+</details>
 
 - LM35 は、10 mV/°C で 0 °C のとき 0 V という、ゲタ (オフセット) の無い特性。25 °C の
   室温なら約 250 mV が出る。マイナスの温度を測るには負電源が要る
@@ -62,6 +66,10 @@ style:
 電源は Analog Discovery 3 (AD3) の Supplies の +5 V (LM35 の消費電流は 60 µA 未満 (データシート) で、USB 給電の Supplies の目安 (2 レールで 1 W、5 V で 200 mA) に収まる)。
 V<sub>out</sub> は AD3 の Scope の 1+ / 1− を直流の電圧計として当てて読む (テスターの DCV でも同じ値が読める)。
 この題は直流の電圧だけを見るので、オシロの波形の図は付けない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/10-temperature-ic.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -91,7 +99,7 @@ wires:
   - SC.1- -- e10 gray
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/10-temperature-ic.svg)
+</details>
 
 - U1 (LM35、TO-92) は、平らな印字面を手前にして左から +Vs・Vout・GND (データシートの TO-92 の底面図の 1・2・3 と同じ並び)。
   8・9・10 列の b 行に挿す。+Vs (8 列) は赤の線で上の + レール、GND (10 列) は黒の線で上の − レールへ短く引く
@@ -132,6 +140,8 @@ V<sub>out</sub> は、テスターの DC 電圧レンジ (mV が読めるレン�
 
 LM35・TMP36 の内部は SPICE の対象外で、データシートの式 V<sub>out</sub> = 0.01 × T (LM35)・0.5 + 0.01 × T (TMP36) を `sim/10-temperature-ic.cir` の .meas で計算して表と突き合わせた (算術)。
 
+<details><summary>結果の表</summary>
+
 | 温度 | LM35 (本文) | LM35 (算術) | TMP36 (本文) | TMP36 (算術) | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 0 °C | 0 V | 0 V | 0.50 V | 0.50 V | 合う |
@@ -139,6 +149,8 @@ LM35・TMP36 の内部は SPICE の対象外で、データシートの式 V<sub
 | 37 °C | 0.37 V | 0.37 V | 0.87 V | 0.87 V | 合う |
 | 100 °C | 1.00 V | 1.00 V | 1.50 V | 1.50 V | 合う |
 | −10 °C | 測れない | — | 0.40 V | 0.40 V | 合う |
+
+</details>
 
 ## 出典
 

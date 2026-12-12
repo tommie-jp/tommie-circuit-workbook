@@ -36,6 +36,10 @@ Tang Nano 9K 向けに合成すると、Z がどこに残るかも確かめる�
 
 図 1 は、2 つの 3 ステートのバッファの出力を 1 本の線 `bus` にまとめた回路。R1 は、どちらも放したときに線を 1 にするプルアップの抵抗だ。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/17-tristate-inout.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3 ステートのバッファ 2 つで 1 本の線を分け合う (R1 はプルアップ)
@@ -71,7 +75,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/circuit/17-tristate-inout.svg)
+</details>
 
 - U1 と U2 は図で箱にした。Verilog の `oe ? a : 1'bz` 1 行が箱 1 つに当たる
 - 出力どうしを直につなげるのは、3 ステートのバッファだからだ。ふつうの出力 (いつも 0 か 1 を出す) をつなぐと、違う値のときにショートになる
@@ -168,6 +172,10 @@ Verilator は値を 0 と 1 だけで持つので、Z と X を表せない。�
 組まない題なので、計器は使わない。プルアップした `bus_p` の 0〜6 行を、ロジックアナライザの画面と同じ形の図 2 に描く。
 実機で測った波形ではなく、実行結果から作った計算の図で、1 行を 1 ms とした。ぶつかる 7 行目は、ロジックアナライザでは 0 か 1 にしか見えないので描かない。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/17-tristate-inout.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 oe0 と oe1 のどちらかが 1 なら、その a が bus_p に出る (実行結果から作った図)
@@ -183,7 +191,7 @@ signals:
 cursors: [0.5ms, 6.5ms]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/01-combinational/logic/17-tristate-inout.svg)
+</details>
 
 - X1 (0.5 ms) と X2 (6.5 ms) は、だれも出していない所。`bus_p` はプルアップで 1 になっている。
   プルアップの無い `bus_f` は、ここで `z` だった (画面には描けない)

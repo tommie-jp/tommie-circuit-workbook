@@ -20,6 +20,10 @@ LM358 の非反転増幅に入れる。**増幅回路がわずかでも非線形
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/04-two-tone-imd.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 W1・W2 を抵抗で足し合わせて増幅回路へ
@@ -66,7 +70,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/circuit/04-two-tone-imd.svg)
+</details>
 
 - Rsuma・Rsumb (各 10 kΩ (キロオーム)) が W1・W2 を足し合わせる抵抗。**足し合わせる時点で
   それぞれの振幅は半分になる** (等しい抵抗どうしの分圧) ので、Wavegen 側の
@@ -75,6 +79,10 @@ style:
 - 1+ が入力のバイアス点、2+ が出力
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/04-two-tone-imd.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -119,7 +127,7 @@ wires:
   - -t1 -- -b1 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/breadboard/04-two-tone-imd.svg)
+</details>
 
 - Rsuma (W1 側、3 列) と Rsumb (W2 側、4 列) の先を 7 列で合流させる。ここが
   2 つの正弦波を足した節点で、Cin (7〜10 列) を通って 9-2 と同じバイアス点
@@ -160,6 +168,10 @@ wires:
 IM3 の高さそのものは実測でしか決まらないので、図には「入力を上げたときの増え方」
 だけを描く (どちらも今の入力を 0 dB とした増し分)。
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/04-two-tone-imd.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図3 入力を 6 dB 上げると、基本波は 6 dB、IM3 は 18 dB 上がる (弱い非線形の計算)
@@ -172,7 +184,7 @@ notes:
   - mark 6
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/09-amplifiers/graph/04-two-tone-imd.svg)
+</details>
 
 分かること:
 

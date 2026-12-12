@@ -19,6 +19,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/09-connector-discontinuity.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 1 m + 継ぎ目 + 1 m、先は 50 Ω の Load (継ぎ目は等価回路)
@@ -42,7 +46,7 @@ notes:
   - text 7.5,2.7 center: 継ぎ目
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/circuit/09-connector-discontinuity.svg)
+</details>
 
 - TL1・TL2 は 5-2 と同じ vf 0.66 のケーブル。R1 は校正キットの Load (50 Ω) を
   先に挿す
@@ -67,6 +71,10 @@ notes:
 
 見えるはずの画面 (理想のモデル)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/09-connector-discontinuity-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -87,10 +95,14 @@ markers:
   - 900M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/09-connector-discontinuity-1.svg)
+</details>
 
 比べるために、R1 を外して先端を**開放**にする (全反射の山を並べて、大きさの
 物差しにする)。掃引は図2 と同じ。Log Mag は全反射で 0 dB に張り付くだけなので省いた。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/09-connector-discontinuity-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -106,7 +118,7 @@ traces:
   - S11 tdr vf 0.66
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/05-transmission-lines/vna/09-connector-discontinuity-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -143,11 +155,15 @@ traces:
 `sim/09-connector-discontinuity.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図2 | 100 MHz | S11 | −30.06 dB | −30.06 dB | 合う |
 | 図2 | 450 MHz | S11 | −17.08 dB | −17.08 dB | 合う |
 | 図2 | 900 MHz | S11 | −11.31 dB | −11.31 dB | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

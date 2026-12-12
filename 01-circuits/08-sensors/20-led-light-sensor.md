@@ -26,6 +26,10 @@ LED を受光素子にすると、フォトダイオードと違う点が 2 つ�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/20-led-light-sensor.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 受光の LED (D1) の光電流を 2SC1815 のベースに入れる
@@ -58,7 +62,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/circuit/20-led-light-sensor.svg)
+</details>
 
 - **D1 (受光)** はアノードを Q1 のベース、カソードを GND (エミッタと同じ) につなぐ。光が当たると、D1 は電池としてアノードが + になる向きに
   光電流 I<sub>ph</sub> を出し、それがそのままベース電流になる。電源から D1 に電流は流さない (光らせない)
@@ -70,6 +74,10 @@ style:
 - **D2 (光源)**: 8-19 と同じく、W1 の 0〜4 V の方形波で R2 (330 Ω) を通して点滅させる (点いているときは約 6.4 mA)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/20-led-light-sensor.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -108,7 +116,7 @@ wires:
   - SC.1- -- -b18 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/breadboard/20-led-light-sensor.svg)
+</details>
 
 - 5 V は AD3 の Supplies の V+ から上の + レールへ。右端の列 30 で下の + レールへ渡し、上下の − レールは左端でつなぐ
 - **Q1 (2SC1815)** は印字の面を手前にして、列 15〜17 に E・C・B の順で挿す。E (列 15) は − レールへ
@@ -126,6 +134,10 @@ CH1 は 5 V の近くで振れるので、CH1 の位置を下げて (−8 目盛
 
 見えるはずの画面 (D1 の光電流を 0.5 µA、Q1 の h<sub>FE</sub> を 250 と**仮定**した計算値で、実測ではない)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/20-led-light-sensor.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 D2 が点く (CH2 が H) とコレクタ (CH1) が約 1.3 V 下がる
@@ -137,7 +149,7 @@ measure: [vmax, vmin, freq]
 cursors: [300us, 800us]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/08-sensors/scope/20-led-light-sensor.svg)
+</details>
 
 - CH2 が H (D2 が点灯) の間、CH1 は 4.98 V から約 3.7 V に下がる。CH1 は CH2 と逆向きの方形波になる
 - 変わり目は 8-19 (2 µs ほど) よりずっとなまり、数十 µs かかる。横を 20 µs/div にすると、指数の曲線で落ちるのが見える
@@ -175,6 +187,8 @@ cursors: [300us, 800us]
 `sim/20-led-light-sensor.cir` で図1 の受光の側を解いた。D1 は「光電流 + LED のダイオード + 接合容量 30 pF」、Q1 は 2-21 と同じ 2SC1815 の代用のモデル
 (h<sub>FE</sub> 250)。光電流は 1 kHz の方形で 0.5 µA と 1.5 µA の 2 通りを**仮定**した。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | コレクタ、暗い | 約 5 V | 4.98 V | 合う |
@@ -182,6 +196,8 @@ cursors: [300us, 800us]
 | コレクタ、光電流 1.5 µA | 約 1.25 V (5 − 3 × 1.25) | 1.24 V | 合う (I<sub>C</sub> 376 µA) |
 | ベース、点灯中 | 約 0.6 V | 0.58〜0.61 V | 合う |
 | 立ち下がり・立ち上がり (10〜90 %) | 数十 µs | 18〜26 µs・26〜42 µs | 合う (光電流が小さいほど遅い) |
+
+</details>
 
 色を選ぶ性質 (緑の LED が赤い光に感じないこと) は、LED の材料の性質で、SPICE では確かめられない。
 

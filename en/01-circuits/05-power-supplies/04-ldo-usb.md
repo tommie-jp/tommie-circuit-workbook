@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: [BB, PF]
 era: 今
-ja: bc3218d84dd50bb1b0c9a504ceab71e8c044edb9
+ja: 94eac3ed8d3f7c0dddda8e8d94aa47a15ae06853
 ---
 
 # 5-4 LDO — USB 5 V → 3.3 V
@@ -17,6 +17,10 @@ Make 3.3 V, the standard voltage for today's microcontrollers (such as the Pico 
 of 1.7 V). An LDO (Low Drop Out) is a three-terminal regulator with a small dropout (5-2). It is the power circuit you see most often on USB-powered boards.
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/04-ldo-usb.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -43,7 +47,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/circuit/04-ldo-usb.svg)
+</details>
 
 - J1 is a USB Type-C connector. Only VBUS (+5 V) and GND are used as power.
   CC1 and CC2 are pins that tell the other side (a PC or a charger) whether the connected device is the one that
@@ -68,6 +72,10 @@ style:
 - Rled and Dled are an indicator LED that shows whether 3.3 V is present
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/04-ldo-usb.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -107,7 +115,7 @@ wires:
   - SC.1- -- -b11 black
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/breadboard/04-ldo-usb.svg)
+</details>
 
 - The 5 V input comes from V+ of Supplies on the AD3 (set to 5 V in WaveForms) and goes to the left end of the upper + rail (`+t1`).
   It is carried to the lower + rail at column 29 and brought to column 8 (IN) (`j8`). The input current is about 14 mA (see the table of values to check), which Supplies on USB power can deliver (AD3 Reference Manual: on USB power, up to 5.5 W together with the unit itself). GND goes to the upper
@@ -126,6 +134,10 @@ wires:
 If you keep using it as a USB 5 V supply, solder it onto a perfboard instead of the breadboard, whose connections are unreliable.
 The voltage is 5 V, the current is about 14 mA and the frequency is DC, so it is within the range of a perfboard
 (12 V or less continuous, 500 mA or less).
+
+![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/perfboard/04-ldo-usb.svg)
+
+<details><summary>Figure source (perf fence)</summary>
 
 ```perf
 # Perfboard wiring diagram (tommie-fence perf fence)
@@ -182,7 +194,7 @@ style:
     sides: left bottom
 ```
 
-![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/05-power-supplies/perfboard/04-ldo-usb.svg)
+</details>
 
 - The perfboard is a 5×7 cm board with pads (double-sided through-hole, with long narrow copper pads along the left and
   right edges), used in landscape (24 columns × 18 rows, 1.6 mm FR-4). Addresses follow the board's printing: letters

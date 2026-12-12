@@ -25,6 +25,10 @@ board: BB
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/02-star-connection-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 三相電源に Y 結線の負荷
@@ -65,7 +69,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/02-star-connection-1.svg)
+</details>
 
 - R3・R4・R5 (各 1 kΩ (キロオーム)) が Y 結線の負荷。3 本が集まる点 (N) はどこにもつながず、
   浮かせたまま (**中性線なし**。中性線ありは 4-4)
@@ -75,6 +79,10 @@ style:
   1.1 mA)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/02-star-connection.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -123,7 +131,7 @@ notes:
   - text small: R3・R4・R5 (各 1k) が Y 結線。b53 (R5 の右) が中性点 N (浮かせたまま)
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/breadboard/02-star-connection.svg)
+</details>
 
 - 1 相目 (R3) を b35 の列、2 相目 (R4) を b42 の列、3 相目 (R5) を b49 の列から
   取り出し、d 行と a 行の緑の線で 39・46・53 列を束ねて中性点 N (53 列) にする。
@@ -147,6 +155,10 @@ notes:
 
 1 回目の画面。CH1 が相電圧、CH2 が線間電圧で、2 つは同じ V/div にしてある。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/02-star-connection.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図3 線間電圧 (CH2) は相電圧 (CH1) の √3 倍で 30° 進む
@@ -157,7 +169,7 @@ ch2: {wave: sine 1kHz 1.732V phase 30deg, range: 500mV/div}
 measure: [vmax, phase]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/scope/02-star-connection.svg)
+</details>
 
 ### オシロスコープと信号発生器
 
@@ -171,6 +183,10 @@ GND と短絡する。
 **回路はそのまま、先端を当てる点を GND 基準で測り、Math の CH1 − CH2 で引く** (図4)。
 引いた結果 (相電圧・線間電圧) は元の 2 つの波と同じくらいの大きさなので、8 bit のオシロでも埋もれない。
 測る点は 1 相目・2 相目・N の 3 つで、2 ch では 2 回に分ける。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/02-star-connection-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -207,7 +223,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/04-three-phase/circuit/02-star-connection-2.svg)
+</details>
 
 - U1 は図1 の OP アンプの出力 (3 相目)。FG₁・FG₂ は FG の CH1・CH2。
   グランドクリップは 2 本とも GND のレールに挟む
@@ -280,12 +296,16 @@ AD-B は測るだけ (Wavegen も Supplies も使わない)。
 
 `sim/02-star-connection.cir` で各相 1 kΩ の Y 負荷 (N は浮かせる) を走らせた。電源は 1 相目 0°、2 相目 −120°、反転加算 (R = 10 kΩ) の理想オペアンプで 3 相目 = −(v1 + v2) とした。TL071 の実物のオフセットや帯域は入れていない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 相電圧の振幅 | 1.00 V | 1.000 V | 合う |
 | 線間電圧の振幅 | 1.73 V | 1.732 V | 合う |
 | 線間電圧の位相 | +30° | +30.0° | 合う |
 | N の電圧 | 0 V | 0.000 V (< 1 µV) | 合う |
+
+</details>
 
 ## 出典
 

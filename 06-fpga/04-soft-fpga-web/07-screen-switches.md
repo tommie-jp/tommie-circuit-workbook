@@ -23,6 +23,10 @@ device: WEB
 
 押してから `btn` に 1 が入るまでに、3 つの層をくぐる。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/07-screen-switches.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -43,7 +47,7 @@ wasm -> rtl : 2 回目からの step() で\ntop->btn = 0
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/07-screen-switches.svg)
+</details>
 
 - `index.html` はボタンの `click` で `Module._press_btn()` を呼ぶだけ。JS から呼べる C++ の関数は、ビルドで `EXPORTED_FUNCTIONS` に書いたものだけ (`scripts/build-wasm-02.sh` に `"_press_btn"` がある)
 - `harness.cpp` の `press_btn()` は、`pending_btn` を 1 にするだけで Verilog には触らない
@@ -227,6 +231,10 @@ PC で先に確かめるなら、`main_linux.cpp` (スイッチの 4 通りと�
 `CLK` の立ち上がりが `step()` の中の `clk` 0 → 1 で、入力はその 0.5 ms 前 (low の間) に変わるように描いた。
 `presses` は 4 ビットだが、2 回しか押さないので下位 2 ビット (`P1` `P0`) だけを描く。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/07-screen-switches.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図1 スイッチは入れたまま残り、ボタンは 1 クロックだけの合図になる
@@ -247,7 +255,7 @@ cursors: [8.25ms, 12.25ms]
 trigger: BTN rising at 9.5ms
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/logic/07-screen-switches.svg)
+</details>
 
 - `SW0` `SW1` は押した後も値が残り、`AND` `OR` はスイッチと同じ時刻に変わる (組み合わせ回路)
 - `BTN` は 1 クロック (1 ms) だけ 1 で、`presses` はその間の `CLK` の立ち上がり (10 ms・14 ms) で 1 増える

@@ -36,6 +36,10 @@ Logic では EXT と CLK の立ち上がりの数の差で見える。
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/18-ext-clock-step.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 5-5 の回路に、AD3 の DIO6 から GP22 へ外のクロックを足す
@@ -100,12 +104,16 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/circuit/18-ext-clock-step.svg)
+</details>
 
 - 5-5 の図1 に DIO6 → GP22 の 1 本を足しただけ。GP22 は Pico 2 の 29 番ピン
 - GP22 は内蔵のプルダウンで、AD3 を外しても L に決まる。AD3 の DIO は 3.3 V で、Pico 2 の GPIO とそろう (0-4)
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/18-ext-clock-step.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -157,7 +165,7 @@ wires:
 
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/breadboard/18-ext-clock-step.svg)
+</details>
 
 - 足すのは AD3 の DIO6 から a26 (GP22) への紫の線 1 本。ほかは 5-5 の図2 と同じ
 - DIO6 は、この題では AD3 から**出す**側 (Patterns か StaticIO)。DIO0〜DIO5 は読む側
@@ -245,6 +253,10 @@ AD3 の DIO6 を出す側に、ほかを Logic で読む。Patterns と StaticIO
 
 図3 は PC とエミュレータで確かめた値の並び (EXT の立ち上がりごとに 1 増える)。**CLK と MON の EXT からの遅れは測っていないので描いていない** (同じ時刻に描いた)。
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/18-ext-clock-step.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図3 EXT の立ち上がりごとに count[3:0] が 1 進む (Patterns の 1 kHz)
@@ -265,7 +277,7 @@ cursors: [250us, 1.25ms]
 trigger: EXT rising at 0s
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/05-soft-fpga-pico/logic/18-ext-clock-step.svg)
+</details>
 
 - t = 0 の立ち上がりで `count` が 0 から 1 になる。9 ms までに 10 回立ち上がり、COUNT は 0xA
 - EXT を止めれば COUNT も止まる。クロックを決めているのは Pico 2 ではなく AD3

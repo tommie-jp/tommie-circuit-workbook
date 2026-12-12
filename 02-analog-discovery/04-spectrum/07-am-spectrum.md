@@ -17,6 +17,10 @@ DSB (両側波帯) の AM は、搬送波 1 本と、その両脇に変調周波
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/07-am-spectrum.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 ループバック (W1 を 1+ に直結)
@@ -29,11 +33,15 @@ wires:
   - 1,3 -- 3,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/circuit/07-am-spectrum.svg)
+</details>
 
 3-3 と同じ AM 波を W1 から出し、CH1 で読む。
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/07-am-spectrum.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -52,7 +60,7 @@ wires:
   - AD.1- -- -t8 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/breadboard/07-am-spectrum.svg)
+</details>
 
 W1 と 1+ は同じ 5 列に挿し、GND と 1− は上の − レールにまとめる。部品は無く、電源も使わない。
 
@@ -64,6 +72,10 @@ W1 と 1+ は同じ 5 列に挿し、GND と 1− は上の − レールにま�
 | Spectrum | Source: Channel 1。**Start 90 kHz、Stop 110 kHz**。サンプル周波数 250 kHz、FFT 点数 32768。Window: **Flat-top** (振幅を正しく読むため、4-1・4-3)。単位: dBm |
 
 画面は次のようになる。搬送波の両側 1 kHz に側波帯が 1 本ずつ立つ。
+
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/07-am-spectrum.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
 
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
@@ -81,10 +93,14 @@ signal:
 markers: [100kHz, 99kHz, 101kHz]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/spectrum/07-am-spectrum.svg)
+</details>
 
 同じ AM 波を時間軸で見ると図4 になる。山は A<sub>c</sub>(1 + m) = 1.5 V、谷は A<sub>c</sub>(1 − m) = 0.5 V
 (3-3 で見たエンベロープ)。図3 の側波帯の高さ −12.04 dB は、この山と谷の振れ幅 (m = 0.5) から決まっている。
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/07-am-spectrum.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -95,7 +111,7 @@ ch1: {wave: = 1V * (1 + 0.5 * sin(2 * pi * 1kHz * t)) * sin(2 * pi * 100kHz * t)
 measure: [vmax]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/02-analog-discovery/04-spectrum/scope/07-am-spectrum.svg)
+</details>
 
 ## 見るべき値
 

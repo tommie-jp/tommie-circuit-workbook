@@ -59,6 +59,10 @@ rx_count <= rx_count + ((rx_valid && rx_ready) ? 5'd1 : 5'd0)
 Linux のドライバ (`drivers/tty/serial/liteuart.c`) は、割り込みが来ると `rxempty` が 0 の間、`rxtx` を読んでは `ev_pending` に受信のビットを書く。
 読むだけでは FIFO は進まず、書いて初めて次の字が頭に来る。モデルはこの手順に合わせてある。
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/05-uart-rx.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 skinparam shadowing false
@@ -91,7 +95,7 @@ TX --> OUT : main.cpp が\nputchar()
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/plantuml/05-uart-rx.svg)
+</details>
 
 ### ビットの線は無い
 
@@ -184,6 +188,10 @@ newline at cycle 337372059; first output +48857, prompt +2757246 clocks; 178 cha
 
 ### 字が入ってからトラップまで
 
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/05-uart-rx-1.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
+
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
 title: 図2 字が FIFO に入り、次のクロックで割り込みの線が立ち、134 クロックめにトラップに入る
@@ -198,7 +206,7 @@ signals:
 cursors: [0s, 2.68us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/05-uart-rx-1.svg)
+</details>
 
 図の時刻は、SoC が前提にする 50 MHz (1 クロック 20 ns) で描いた。13-4 の図の 10 ns は試験台の `$time` の刻みで、回路の動きには関わらない。
 時計の線は、150 クロックが 1 枚に入ると塗りつぶしになるので描いていない。
@@ -210,6 +218,10 @@ cursors: [0s, 2.68us]
 - 13-9 は、同じ所をブラウザの Logic Analyzer の波形で見る
 
 ### トラップからエコーまで
+
+![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/05-uart-rx-2.svg)
+
+<details><summary>図の元 (logic フェンス)</summary>
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
@@ -224,7 +236,7 @@ signals:
 cursors: [0s, 872.16us]
 ```
 
-![ロジックアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/13-linux/logic/05-uart-rx-2.svg)
+</details>
 
 | クロック | 時刻 (50 MHz) | 出来事 |
 | --- | --- | --- |

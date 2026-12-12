@@ -17,6 +17,10 @@ device: H4
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/01-series-fixture.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 直列治具
@@ -33,13 +37,17 @@ wires:
   - J2.2 -- 8,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/circuit/01-series-fixture.svg)
+</details>
 
 - R1 が測る部品 (DUT)。ここでは 100 Ω (オーム) の抵抗を入れて、治具が正しく作れたかを確かめる
 - 2 つの SMA の外皮 (GND) は治具の上でつなぐ。つながないと、GND の戻り道が
   ケーブルの外側を回って値が狂う
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/01-series-fixture.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -60,7 +68,7 @@ wires:
   - 09 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/perfboard/01-series-fixture.svg)
+</details>
 
 - 端面 SMA の凹の腕 (GND) をユニバーサル基板の縁の銅箔に半田付けし、中心導体をユニバーサル基板の穴に通す
 - **中心導体から部品までの線はできるだけ短く**。長い線はそのぶんインダクタンスに
@@ -86,6 +94,10 @@ wires:
 
 100 Ω を入れたときに**見えるはずの画面** (理想のモデルから計算した破線)。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/01-series-fixture.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: h4
@@ -103,7 +115,7 @@ notes:
   - text 20M -20dB: S21 も S11 も −6.02 dB で重なる
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/03-fixtures/vna/01-series-fixture.svg)
+</details>
 
 - S21 と S11 はどちらも −6.02 dB で重なる。Smith では実軸の r = 3 (150 Ω) の 1 点
 - 測ったら NanoVNA-Saver で Touchstone (`.s2p`) に保存してこのファイルの隣に置き、
@@ -127,11 +139,15 @@ notes:
 
 `sim/01-series-fixture.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。1 端子の `dut:` は最後を短絡か開放。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 (直列 100 Ω) | 10 MHz・300 MHz | S21 / S11 | −6.02 dB / −6.02 dB | −6.02 dB / −6.02 dB | 合う |
 | 同 | 同 | Smith | r = 3 (150 Ω) | 150.0 Ω + j0.0 Ω | 合う |
 | 0 Ω (太い銅線) | 10 MHz | S21 / S11 | 0 dB / 検出限界以下 | 0.00 dB / 検出限界以下 | 合う |
+
+</details>
 
 本文の「左が約 11 nH、右が約 34 nH で、300 MHz で約 +j85 Ω」も、(11.3 + 34.0) nH × 2π (π はパイ) × 300 MHz = 85.4 Ω と合う (算術)。
 

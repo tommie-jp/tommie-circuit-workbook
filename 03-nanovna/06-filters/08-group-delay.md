@@ -32,6 +32,10 @@ NanoVNA は隣り合う 2 点の位相の差から求める。点の間隔が広
 
 **作るのはチェビシェフ** (6-5 と同じユニバーサル基板)。バターワース (6-5 の図2) は計算だけで比べる。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/08-group-delay.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 5 次チェビシェフ 0.5 dB ローパス (6-5 と同じ)
@@ -56,11 +60,15 @@ wires:
   - J2.2 -- 14,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/circuit/08-group-delay.svg)
+</details>
 
 ## 実体配線図
 
 6-5 の図3 と同じユニバーサル基板。部品面から見た図。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/08-group-delay.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -96,7 +104,7 @@ wires:
   - f25 -- h25 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/08-group-delay.svg)
+</details>
 
 ## 掃引の設定
 
@@ -109,6 +117,10 @@ wires:
 
 2 枚とも掃引とマーカー (1・10・28・30 MHz) を同じにする。チェビシェフ
 (作る方) の**見えるはずの画面**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/08-group-delay-1.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -131,10 +143,14 @@ markers:
   - 30M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/08-group-delay-1.svg)
+</details>
 
 バターワース (6-5 の図2 の値、計算だけ)。群遅延の枠の目盛は図が値に合わせて決めるので、
 図3 (10 ns/目盛) と図4 (2.5 ns/目盛) で違う。**高さは目盛ではなく読み値の表で比べる**。
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/08-group-delay-2.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -157,7 +173,7 @@ markers:
   - 30M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/vna/08-group-delay-2.svg)
+</details>
 
 ## 見るべき値
 
@@ -191,6 +207,8 @@ markers:
 `sim/08-group-delay.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω (オーム) の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ (マイクロオーム) に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 1 MHz | S21 / 群遅延 | −0.01 dB / 22.267 ns | −0.01 dB / 22.27 ns | 合う |
@@ -201,6 +219,8 @@ markers:
 | 図4 | 10 MHz | S21 / 群遅延 | −0.02 dB / 17.381 ns | −0.02 dB / 17.38 ns | 合う |
 | 図4 | 28 MHz | S21 / 群遅延 | −1.29 dB / 26.155 ns | −1.29 dB / 26.15 ns | 合う |
 | 図4 | 30 MHz | S21 / 群遅延 | −2.20 dB / 26.345 ns | −2.20 dB / 26.35 ns | 合う |
+
+</details>
 
 8 点すべて図の読み値と合う。
 

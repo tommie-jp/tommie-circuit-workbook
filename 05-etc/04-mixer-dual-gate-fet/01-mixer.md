@@ -62,6 +62,10 @@ LO を方形波にしても、G2 で開け閉めするスイッチとして混�
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/circuit/01-mixer.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図01 3SK291 デュアルゲート FET ミキサー (+5 V・50 Ω 入出力・IF 455 kHz)
@@ -136,7 +140,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/circuit/01-mixer.svg)
+</details>
 
 左から RF と LO を入れ、中央の 3SK291 (U1) で混ぜ、右のセラミックフィルタ (FL1) で 455 kHz を選んで IF OUT へ出す。
 電源の記号 (+5 V) は、G1 の分圧を遠くの電源の線まで引き回さないよう 2 か所に置いた (同じ名前なので同じ電源)。
@@ -197,6 +201,10 @@ style:
 LO の最大は 2.055 MHz で、ブレッドボードの上限 (3 MHz) に収まる。電流は 10 mA ほど。
 基板は `full` (63 列)。G1・G2・D の 3 つの列に 3 部品ずつ集まり、`half` (30 列) には収まらなかった。
 AD3 を下に置いて、電源・W1 (RF)・W2 (LO)・1+ (IF OUT)・2+ (LO の入口) をつなぐ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/breadboard/01-mixer.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -264,7 +272,7 @@ wires:
   - c48 -- c50 blue
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/breadboard/01-mixer.svg)
+</details>
 
 - 電源: AD3 の V+ (Supplies で 5 V) を赤で +t2 へ、GND を黒で -b4 へ。上下のレールは右端で渡す (赤 +t62〜+b62、黒 -t61〜-b61)
 - 上のブロック (a〜e 行): 左から C1・R1 (RF の入口)、U1 の D (31 列) から右へ C3 と L1 の並列タンク、C4、R7、FL1、C5、L2、R8 (IF の出口)
@@ -299,6 +307,10 @@ wires:
 電源は USB-C (J4) を左下に付けた。変換基板は幅 9.2 mm (約 3.6 穴) で、後ろの縁に並ぶ 4 つの四角いパッドを 5 行の c5〜f5 の穴に合わせて付ける。変換基板は 5 行から下へ伸び、基板の下の縁まで覆う (実物は長さ 14.5 mm だが、図は 5 穴に詰める)。変換基板の下には線を通さない。パッドは左から GND (c5)・D+ (d5)・D- (e5)・VBUS (f5) の順で (基板の刷り字は `V`)、**線はこのパッドへつなぐ**。差し込み口を下に向けて、GND が左端、VBUS が右端。D+ と D- は使わない (`unused:` に並べて、ERC の「つながっていない」から外した)。USB-C の 5.1 kΩ の CC プルダウンは、**内蔵の電源取り出し用の変換基板を使う前提**で図には描かない
 (内蔵でない基板なら CC1・CC2 に 5.1 kΩ を GND へ足す)。
 図は部品面から見たもの。下に半田面 (左右が逆) の図を付けた。
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/perfboard/01-mixer.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -406,7 +418,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/perfboard/01-mixer.svg)
+</details>
 
 5×7 cm に収めるために、次のようにした。
 
@@ -514,6 +526,10 @@ LO は G2 の直流 (1.41 V) の周りを ±0.7 V (+7 dBm のとき) 振る。G1
 計算値。IF OUT は 4-2 の解析 (RF −30 dBm・LO +7 dBm のとき **−28.6 dBm** = 11.7 mV<sub>p</sub>) による。
 LO と RF の漏れは、フィルタの阻止域の深さを仮定した**目安**で、実物では変わる (下の表)。
 
+![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/spectrum/01-mixer.svg)
+
+<details><summary>図の元 (spectrum フェンス)</summary>
+
 ```spectrum
 # スペクトラムアナライザの画面 (tommie-fence の spectrum フェンス)
 title: 図04 IF OUT のスペクトル (RF 1.000 MHz −30 dBm、LO 1.455 MHz +7 dBm)
@@ -530,12 +546,16 @@ signal:
 markers: [455k, 1.455M, 1M]
 ```
 
-![スペクトラムアナライザの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/spectrum/01-mixer.svg)
+</details>
 
 - 455 kHz の山が一番高く、−28.6 dBm で立つ。RF −30 dBm から見て **+1.4 dB の変換利得**
 - 山のほかに見えるのは LO (1.455 MHz) と RF (1.000 MHz) の漏れ。**どちらも IF より十分低い**が、
   高さはセラミックフィルタの阻止域で決まる (下の表)。図の値は仮定の目安
 - 影像側 (1.910 MHz) と和 (2.455 MHz) の成分は、フィルタと L2 で落ちて見えない
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/scope/01-mixer.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
@@ -547,7 +567,7 @@ cursors: [0, 2.2us]
 measure: [freq, vpp]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/04-mixer-dual-gate-fet/scope/01-mixer.svg)
+</details>
 
 - RF を 0.1 V (−10 dBm) にしたときの波形。IF OUT は 0.12 V<sub>p</sub> (0.23 Vpp) の 455 kHz の正弦波
 - 1 周期は 2.2 µs。1 µs/div なら 10 目盛で 4.5 周期が見える。RF と LO の周波数の差で決まるので、

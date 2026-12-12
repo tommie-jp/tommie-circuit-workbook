@@ -18,6 +18,10 @@ board: [BB, PF]
 
 ## ブロック図
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/03-detect.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 top to bottom direction
@@ -48,7 +52,7 @@ CMP8 --> T8
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/plantuml/03-detect.svg)
+</details>
 
 440 Hz の予報音は約 0.1 秒と短いので、平滑はアタックを速くする。しきい値は可変抵抗で調整する。比較器には正帰還のヒステリシス (約 0.1 V) を付け、しきい値の近くでの出力のばたつきを防ぐ。
 
@@ -57,6 +61,10 @@ CMP8 --> T8
 信号は 3 つの図に分けて描く。図の間は、同じ名前の端子 (AFO と AFI、VB と VBI、TH と THI) でつなぐ。
 
 ### 入力増幅、基準電圧、しきい値
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/03-detect-1.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -113,13 +121,17 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/03-detect-1.svg)
+</details>
 
 - **入力増幅 (U1)**: [02-radio.md](02-radio.md) の検波出力 (直流が約 3 V 乗っている) を C<sub>in</sub> で交流にして、反転増幅 (R<sub>f</sub> ÷ R<sub>in</sub> = 10 倍) する。出力 AFO が音声信号
 - **基準電圧 (U2)**: 5 V を R<sub>a</sub> と R<sub>b</sub> で割った 2.5 V をボルテージフォロワで受け、VB にする。単電源の OP アンプが交流を扱う中心の電圧で、U1 の + 入力と、2 つのフィルタが使う
 - **しきい値 (R6、VR1、R7)**: 5 V を分圧し、VR1 で TH を約 2.0 V〜2.8 V の範囲で変える。2 つの比較器が共有する
 
 ### 440 Hz の検出
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/03-detect-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -184,7 +196,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/03-detect-2.svg)
+</details>
 
 1. **帯域通過フィルタ (U3A)**: 多重帰還形 (MFB) の帯域通過フィルタ。中心 440 Hz、Q 約 9、利得 約 2 倍
 2. **整流と平滑 (D1、C<sub>p</sub>、R<sub>p</sub>)**: ダイオードが山を拾って C<sub>p</sub> に溜める。**溜まるのは速く (アタック)、抜けるのは遅い (R<sub>p</sub> × C<sub>p</sub> = 100 ms、リリース)**。約 0.1 秒の短い音でも、比較器が判定できる長さに引き延ばせる
@@ -199,6 +211,10 @@ style:
 - LM393 の入力バイアス電流は最大 250 nA で、R<sub>s</sub> (47 kΩ) に流れても約 12 mV のずれで、幅の約 1 割に収まる
 
 ### 880 Hz の検出
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/03-detect-3.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
@@ -263,7 +279,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/circuit/03-detect-3.svg)
+</details>
 
 図 2 と同じ形で、フィルタの値だけが違う。中心は 880 Hz、Q は約 9、利得は約 1.8 倍。TH と VB は図 2 と共通にする。ヒステリシスの R<sub>s</sub> (47 kΩ) と R<sub>h</sub> (2.2 MΩ) も図 2 と同じ値で、U4B の出力 T880 から + 入力へ戻す。
 
@@ -276,6 +292,10 @@ style:
 ユニバーサル基板は、在庫の順位の先頭の 5×7 cm を横置き (24 列 × 18 行、厚み 1.6 mm の FR-4) にした。3 枚とも、この基板に収まった。図は部品面から見たもので、下に半田面 (左右が逆) の図を付けた。LM358 と LM393 は 90 度回して挿す (左の列が 1〜4 番、右の列が 8〜5 番)。3 枚を 1 枚にまとめる案は試していない。他の基板へつなぐ端子は、図 4b では基板の外の機器の箱で、図 5b と図 6b では基板の縁の穴に名前の字を添えて示した。
 
 ### 図 4: 入力増幅、基準電圧、しきい値の基板
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/03-detect-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -329,7 +349,11 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/03-detect-1.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/03-detect-1.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -414,7 +438,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/03-detect-1.svg)
+</details>
 
 ブレッドボードで組む手順は次のとおり。
 
@@ -432,6 +456,10 @@ style:
 - 外から来る線を半田付けする穴: IN は `c6`、AF は `h18`、VB は `i18`、TH は `j18`、+5 V は `v17`、GND は `d18` (検波側)・`g18` (LINK 側)・`w4` (電源側)
 
 ### 図 5: 帯域通過フィルタのユニバーサル基板
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/03-detect-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -499,7 +527,11 @@ wires:
   - -t30 -- -b30 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/03-detect-2.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/03-detect-2.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -577,7 +609,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/03-detect-2.svg)
+</details>
 
 ブレッドボードで組む手順は次のとおり。
 
@@ -596,6 +628,10 @@ style:
 - 外から来る線を半田付けする穴: AF440 は `c1`、VB は `h1`、GND は `j1`、AF880 は `t1`、P440 は `i18`、+5 V は `m18`、P880 は `p18`。+5 V は 8 番だけ、GND は 4 番だけに付く。線は交差しない
 
 ### 図 6: 整流と平滑、比較器のユニバーサル基板
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/03-detect-3.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
@@ -670,7 +706,11 @@ wires:
   - +t30 -- +b30 red
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/breadboard/03-detect-3.svg)
+</details>
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/03-detect-3.svg)
+
+<details><summary>図の元 (perf フェンス)</summary>
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
@@ -757,7 +797,7 @@ style:
   back: on
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/perfboard/03-detect-3.svg)
+</details>
 
 ブレッドボードで組む手順は次のとおり。
 
@@ -811,6 +851,10 @@ MFB 帯域通過フィルタの式 (C1 = C2 = C) で決めて、抵抗を E24 �
 
 ### 帯域通過フィルタの周波数応答
 
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/03-detect.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
+
 ```graph
 # グラフ (tommie-fence の graph フェンス)
 title: 図7 440 Hz 側と 880 Hz 側の帯域通過フィルタの利得 (計算)
@@ -825,7 +869,7 @@ notes:
   - level 0dB
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/graph/03-detect.svg)
+</details>
 
 図 7 の見るべき値は、次のとおり。上の表と同じ数になる。
 
@@ -842,6 +886,10 @@ notes:
 BPF の出力の振幅は 0.8 V (ピーク) と仮定した。この値は、AF の入力が約 0.4 V のときの値で、実際の受信の強さで変わる。
 BPF の応答は時定数 7 ms の立ち上がりとし、しきい値 TH は 2.4 V に置いた。比較器のヒステリシス (R<sub>s</sub> = 47 kΩ、R<sub>h</sub> = 2.2 MΩ) は、C<sub>p</sub> の電圧 (CH2) が 2.45 V を超えたとき H になり、2.34 V を下回ったとき L に戻る、として計算した。H のあいだ帰還の電流が C<sub>p</sub> を持ち上げる分 (約 0.2 V の目標のずれ) は、図では省いた (含めると立ち下がりが約 0.5 ms 遅くなる計算)。
 
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/03-detect.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
 title: 図8 約 0.1 秒の 440 Hz の音で、BPF の出力・平滑・T440 がどう動くか (ヒステリシスあり、計算)
@@ -854,7 +902,7 @@ cursors: [50ms, 120ms]
 measure: [vmax, vmin]
 ```
 
-![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/05-etc/02-radio-clock/scope/03-detect.svg)
+</details>
 
 図 8 の見るべき値は、次のとおり。
 
@@ -922,6 +970,8 @@ H を 0.125 秒より十分長くする必要がある。次の [04-state-machin
 
 `sim/03-detect.cir` で、MFB 帯域通過フィルタ (図2・図3) を AC 解析した (LM358 は利得帯域幅 1 MHz の 1 次の近似、出力は理想。実測ではない)。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | 440 Hz 側の中心の利得 | 6.02 dB (2.0 倍) | 5.97 dB (ピークは 6.0 dB) | 合う |
@@ -932,6 +982,8 @@ H を 0.125 秒より十分長くする必要がある。次の [04-state-machin
 | ヒステリシスの幅 | 約 0.105 V | 0.1046 V (5 V × 47 kΩ / 2.247 MΩ) | 合う |
 | 平滑のさざ波 (440 Hz) | 約 55 mV | 54.5 mV (2.4 V × 2.27 ms / 100 ms) | 合う |
 | しきい値 TH の範囲 | 約 2.0 V〜2.8 V | 2.03 V〜2.75 V | 合う |
+
+</details>
 
 R2 の値 (910 Ω・1 kΩ) と中心周波数の式 f<sub>0</sub> = √((R1 + R2) / (R1 R2 R3)) / (2π (π はパイ) C) は、440 Hz 側で 440.5 Hz・Q 9.1・利得 R3 / (2 R1) = 2.0 となって本文と合う。
 

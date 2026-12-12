@@ -18,6 +18,10 @@ device: WEB
 
 ## 道のり
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/01-how-soft-fpga-works.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -40,7 +44,7 @@ EM --> WEB : _sim_run_n()\n_get_ring_ptr()\n_get_head()
 @enduml
 ```
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/04-soft-fpga-web/plantuml/01-how-soft-fpga-works.svg)
+</details>
 
 ## 各段の仕事
 

@@ -6,7 +6,7 @@ title: Non-inverting amplifier
 tier: 50
 source: 自作
 board: BB
-ja: 5de6eb524fb1d2898f2e6fe1d63a4b4850519540
+ja: 13f86381db4e5d02aa4194f7bdb2ba0882ccf9b2
 ---
 
 # 4-2 Non-inverting amplifier
@@ -19,6 +19,10 @@ The op amp moves its output so that the + input equals the − input. The voltag
 so output × R2/(R2+R3) = input. Solving this gives output = input × (1 + R3/R2).
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/02-non-inverting-amp.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -52,7 +56,7 @@ style:
   grid: on
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/circuit/02-non-inverting-amp.svg)
+</details>
 
 - VP and VN on the left are the ±5 V supply of the op amp. They are made with V+ and V− of the AD3 Supplies, as in 4-1
 - V1 is a signal generator of 1 kHz and 0.1 V amplitude (the height from 0 V to the peak; 0.2 Vpp from peak to trough). C1 (1 µF) blocks DC (passes AC only), and Rb (100 kΩ) sets
@@ -62,6 +66,10 @@ style:
   (the small DC current that flows into the input) causes an error (the LM358 draws tens of nA, so 100 kΩ is no problem)
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/02-non-inverting-amp.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -103,7 +111,7 @@ notes:
   - text below: Top red +5V, top blue GND, bottom blue −5V (V−)
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/breadboard/02-non-inverting-amp.svg)
+</details>
 
 - In Fig. 2, the AD3 Supplies (V+, V−) correspond to VP and VN of Fig. 1, and W1 corresponds to V1 (the signal generator).
   The rails are used as in 4-1 (the bottom blue rail is −5 V, not GND).
@@ -127,6 +135,10 @@ Set W1 to a 1 kHz sine wave of 0.1 V amplitude (offset 0 V). On the Scope, use C
 | Time | 200 µs/div (2 periods of 1 kHz) |
 | Trigger | CH1, rising edge, 0 V |
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/scope/02-non-inverting-amp.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 CH2 is 11 times CH1, in the same direction
@@ -137,7 +149,7 @@ ch2: {wave: sine 1kHz 1.1V, range: 500mV/div}
 measure: [vpp, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/04-opamps/scope/02-non-inverting-amp.svg)
+</details>
 
 In Fig. 3 both traces are at 500 mV/div. CH1 (input) is a small wave of 0.2 Vpp (0.4 division), and CH2 (output) is 2.2 Vpp (4.4 divisions), 11 times as tall.
 The peaks and troughs come at the same times, so the direction is not inverted. If the input is too small to read, switch only CH1 to 50 mV/div to see its shape.
@@ -178,12 +190,16 @@ a small step may appear where the output passes about −0.55 V (50 µA × 11 k�
 `sim/02-non-inverting-amp.cir` runs Fig. 1 as a transient analysis (1 kHz, 0.1 V). The op amp is a simple one-pole model
 (GBW 1 MHz, SR 0.3 V/µs, the output tops out at V+ − 1.5 V and V− + 0.1 V). It is an **assumption** modeled on the LM358, not a measurement.
 
+<details><summary>Results table</summary>
+
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Input amplitude (+ input) | 0.1 V | 0.1 V (0.200 Vpp) | Match |
 | Output amplitude (R3 = 10 kΩ) | 1.1 V | 1.100 V (2.20 Vpp) | Match |
 | Output phase | same as the input | 0° (in phase at 1 kHz) | Match |
 | With R3 changed to 20 kΩ | 21 times | 2.10 V (4.20 Vpp, 21 times) | Match |
+
+</details>
 
 ## Sources
 

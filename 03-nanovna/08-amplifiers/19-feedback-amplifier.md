@@ -50,6 +50,10 @@ R<sub>F</sub> はバイアスも兼ねる。トランスの直流抵抗はほぼ
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/19-feedback-amplifier.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 2N5109 の広帯域帰還アンプ (RF 750 Ω・RE1 10 Ω、出力は 4:1 の単巻きトランス)
@@ -96,7 +100,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/circuit/19-feedback-amplifier.svg)
+</details>
 
 - **R<sub>F</sub> (750 Ω) がコレクタからベースへの帰還、R<sub>E1</sub> (10 Ω) がエミッタの帰還**。R<sub>E2</sub> (47 Ω) は直流の動作点を決めるだけで、
   C<sub>E</sub> (1 µF (マイクロファラド)) でバイパスする (2-21 のエミッタ抵抗の分け方と同じ)
@@ -107,6 +111,10 @@ style:
 - C<sub>OUT</sub> は中点の直流 (5 V) を切る
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/19-feedback-amplifier.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -181,7 +189,7 @@ wires:
   - h18 -- o18 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/perfboard/19-feedback-amplifier.svg)
+</details>
 
 - 信号は左の SMA (CH0) から右の SMA (CH1) へ。**端面 SMA の 2 本の腕 (`g0`・`f19`・`h19` など) は GND** で、基板の縁の銅箔に半田付けする
 - **TO-39 の 2N5109 は E と C が向かい合い (0.2 インチ)、B がその間から直角に出る**。Q1 は `g8` (E)・`f7` (B)・`e8` (C) の
@@ -213,6 +221,10 @@ wires:
 図3 は入力側 (S11) を等価回路で計算した画面。帰還で決まる約 51 Ω と R<sub>2</sub> (470 Ω) の並列に、
 ベースの入力容量 (C<sub>ob</sub> のミラー効果で約 40 pF) を並列に置いた。
 
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/19-feedback-amplifier.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
+
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
 device: litevna64
@@ -232,11 +244,15 @@ markers:
   - 30M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/vna/19-feedback-amplifier.svg)
+</details>
 
 - 1〜10 MHz では S11 が −20 dB より下 (反射 1 % 以下)、Smith の点は中心 (50 Ω) のすぐ近く。**帰還が入力を 50 Ω に合わせている**
 - 30 MHz では入力容量 (40 pF で 130 Ω) が効いて −13 dB ほどに上がる。LTspice の S11 (下の表) と同じ傾向
 - S21 は利得があるので `dut:` では描けない。下の図4 に LTspice で計算した線を置く
+
+![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/19-feedback-amplifier.svg)
+
+<details><summary>図の元 (graph フェンス)</summary>
 
 ```graph
 # グラフ (tommie-fence の graph フェンス)
@@ -297,7 +313,7 @@ notes:
   - mark 30M
 ```
 
-![グラフ](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/08-amplifiers/graph/19-feedback-amplifier.svg)
+</details>
 
 - **S21 は 1〜30 MHz で 15.7〜15.9 dB** (0.2 dB の中)。−3 dB は 110 MHz (計算)。2N5109 の f<sub>T</sub> (1.2 GHz) が高いので、
   落ち始めはトランスの漏れインダクタンスと C<sub>ob</sub> のミラー効果で決まる
@@ -356,6 +372,8 @@ R<sub>E1</sub> を上げると利得が下がり、入力抵抗は上がる。�
 読んだ。S22 は `sim/19-feedback-amplifier-s22.cir` (信号源を出力側に置いて同じ計算)、動作点は `sim/19-feedback-amplifier-op.cir`。
 2N5109 のモデルは hFE 80・f<sub>T</sub> 約 1.2 GHz・C<sub>ob</sub> 3 pF の目安から作った仮定、T1 は 35 µH + 35 µH・結合 0.995 の仮定で、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 項目 | 本文の数字 | LTspice | 判定 |
 | --- | --- | --- | --- |
 | ベース電圧 | 約 1.86 V | 1.856 V | 合う |
@@ -368,6 +386,8 @@ R<sub>E1</sub> を上げると利得が下がり、入力抵抗は上がる。�
 | S21 の −3 dB | — | 110 MHz | 図4 のとおり |
 | S11 (3.5 MHz) | −20 dB より下 | −23.0 dB | 合う |
 | S22 (3.5 MHz) | −19 dB (計算) | −20.5 dB | 合う |
+
+</details>
 
 図3 の等価回路 (40 pF ∥ 470 Ω ∥ 51 Ω) は 1 MHz で −27 dB になり、LTspice の −20 dB より良く出る。1 MHz の違いはトランスの励磁インダクタンス
 (等価回路に入れていない) のぶんで、3.5〜30 MHz では両者が 1 dB の中で合う。

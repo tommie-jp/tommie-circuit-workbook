@@ -23,6 +23,10 @@ reviewed: 2026-12-05
 
 ## 回路図
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/03-adders.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 半加算器を全加算器に拡張する
@@ -89,7 +93,7 @@ style:
   pitch: 1.2
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/circuit/03-adders.svg)
+</details>
 
 - 半加算器: U1A (XOR、PIN 1・2→3) が和 S1 = A⊕B、U2A (AND、PIN 1・2→3) が繰り上がり C1 = A·B
 - 全加算器への拡張: U1B (XOR、PIN 5・6→4) が和 S = Cin⊕S1、U2B (AND、PIN 5・6→4)
@@ -112,6 +116,10 @@ style:
   ので、表どおりに動く (目安)。330 Ω のままだと H が 3 V を切るおそれがある
 
 ## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/03-adders.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
@@ -204,7 +212,7 @@ wires:
   - j56 -- -b56 black
 ```
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/01-circuits/10-logic/breadboard/03-adders.svg)
+</details>
 
 - U1 (CD4070, XOR) は 14〜20 列、U2 (CD4081, AND) は 37〜43 列、U3 (CD4071, OR)
   は 51〜57 列。どれも切り欠きが左で、PIN 1 が左下 (f 行)、PIN 14 が左上 (e 行)。
@@ -268,6 +276,8 @@ Cout を 2 の位、S を 1 の位として読むと、A + B + Cin の答えに�
 
 `sim/03-adders.cir` で、全加算器を B 電源の理想の論理 (XOR・AND・OR) で組み、A・B・C<sub>in</sub> を 000〜111 に振って S と C<sub>out</sub>、S1・C1 を読んだ。
 
+<details><summary>結果の表</summary>
+
 | A B C<sub>in</sub> | S1 (本文 / LTspice) | C1 (本文 / LTspice) | S (本文 / LTspice) | C<sub>out</sub> (本文 / LTspice) | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 0 0 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 合う |
@@ -278,6 +288,8 @@ Cout を 2 の位、S を 1 の位として読むと、A + B + Cin の答えに�
 | 1 0 1 | 1 / 1 | 0 / 0 | 0 / 0 | 1 / 1 | 合う |
 | 1 1 0 | 0 / 0 | 1 / 1 | 0 / 0 | 1 / 1 | 合う |
 | 1 1 1 | 0 / 0 | 1 / 1 | 1 / 1 | 1 / 1 | 合う |
+
+</details>
 
 ## 出典
 

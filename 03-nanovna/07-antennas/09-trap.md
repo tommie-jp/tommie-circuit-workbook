@@ -39,6 +39,10 @@ S パラメータを見る題なので、AD3 とオシロの図は使わない (
 3-1 の直列治具の形で、CH0 と CH1 の間にトラップを入れる。C は 47 pF と 3.3 pF の並列
 (50.3 pF。7.1 MHz に要る 50.2 pF が E12 に無いため)。
 
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/09-trap.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 トラップ (L と C の並列) を直列治具で測る
@@ -59,7 +63,7 @@ wires:
   - J2.2 -- 10,3
 ```
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/circuit/09-trap.svg)
+</details>
 
 - L1 は軸物の 10 µH (7 MHz で Q 50 前後のもの)。Q は計算で**仮定**した値で、
   実物の Q は共振の谷の深さから逆算できる (見るべき値)
@@ -67,6 +71,10 @@ wires:
   耐圧の高いコンデンサと太い線の空芯コイルで作り直す (測り方は同じ)
 
 ## 実体配線図
+
+![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/09-trap.svg)
+
+<details><summary>図の元 (perfboard フェンス)</summary>
 
 ```perfboard
 # ユニバーサル基板の実体配線図 (tommie-fence の perfboard フェンス)
@@ -95,7 +103,7 @@ wires:
   - o9 -- y9 black
 ```
 
-![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/perfboard/09-trap.svg)
+</details>
 
 - L1・C1・C2 の 3 つを 5 列と 11 列の縦の線で並列にする
 - J1 と J2 の外皮は n 行の GND の線でつなぐ (トラップの外側を回す)
@@ -108,6 +116,10 @@ wires:
 | 点数 | 201 |
 | 校正 | SOLT (CH0・CH1 の両方。Thru を含む) |
 | 表示 | S21 の Log Mag、S11 の X (CH1 の 50 Ω は純抵抗なので、X はトラップの X) |
+
+![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/09-trap.svg)
+
+<details><summary>図の元 (vna フェンス)</summary>
 
 ```vna
 # NanoVNA の画面 (tommie-fence の vna フェンス)
@@ -125,7 +137,7 @@ markers:
   - 10M
 ```
 
-![NanoVNA の画面](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/07-antennas/vna/09-trap.svg)
+</details>
 
 - S21 は 7.1 MHz で深い谷 (−47 dB)。**谷の周波数がトラップの共振**
 - S11 の X は 3.5 MHz で +290 Ω (コイル)、7.1 MHz を境に符号が反転し、10 MHz で −637 Ω (コンデンサ)
@@ -152,11 +164,15 @@ markers:
 `sim/09-trap.cir` で、図の `dut:` のモデルを LTspice の AC 解析にかけた (50 Ω の電源と 50 Ω の終端。LTspice のコイルに付く既定の直列抵抗は 1 µΩ に固定)。
 理想のモデルどうしの比べで、実測ではない。
 
+<details><summary>結果の表</summary>
+
 | 図 | 周波数 | 項目 | 図の読み値 | LTspice | 判定 |
 | --- | --- | --- | --- | --- | --- |
 | 図3 | 3.5 MHz | S21 / X | −9.90 dB / 290.4 Ω | −9.90 dB / 290.4 Ω | 合う |
 | 図3 | 7.1 MHz | S21 / X | −47.01 dB / −1.59 kΩ | −47.01 dB / −1.59 k Ω | 合う |
 | 図3 | 10 MHz | S21 / X | −16.21 dB / −637.1 Ω | −16.21 dB / −637.1 Ω | 合う |
+
+</details>
 
 3 点すべて図の読み値と合う。
 

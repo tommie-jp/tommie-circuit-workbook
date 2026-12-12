@@ -6,7 +6,7 @@ title: Transformer basics — step-up, step-down and isolation with low-voltage 
 tier: 50
 source: 自作
 board: BB
-ja: 8de3981fe42de571bd7a7a288a3a79e47e36c2dd
+ja: 34ca4359a6993a944e371ec5d0a26b092d7018d5
 ---
 
 # 6-1 Transformer basics — step-up, step-down and isolation with low-voltage AC
@@ -27,6 +27,10 @@ type with lead wires). The values in the [catalog](https://akizukidenshi.com/goo
 This exercise calls the two windings the "10 kΩ winding" and the "600 Ω winding".
 
 ## Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/circuit/01-transformer-basics.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
@@ -55,7 +59,7 @@ style:
   pitch: 0.9
 ```
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/circuit/01-transformer-basics.svg)
+</details>
 
 - W1 is the Wavegen of the AD3 (sine wave, 1 kHz, amplitude 1 V). The 600 Ω winding of T1 (A1 = white, A2 = green) is
   used as the primary and driven by W1. The center tap (black) of the 600 Ω winding is not used
@@ -68,6 +72,10 @@ style:
   with the square of the turns ratio
 
 ## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/breadboard/01-transformer-basics.svg)
+
+<details><summary>Figure source (breadboard fence)</summary>
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
@@ -100,7 +108,7 @@ notes:
   - text: Primary (5, 8) to W1, R1 on secondary (13, 16). T1 black (center tap) stays unplugged
 ```
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/breadboard/01-transformer-basics.svg)
+</details>
 
 - The ST-75 has five lead wires. The 600 Ω winding has white, black (center tap) and green, and the 10 kΩ winding has
   red and green, so there are two green wires. Check which green belongs to which winding with the resistance range of
@@ -159,6 +167,10 @@ The potentials of the two ends of the secondary settle, where the two 1 MΩ bala
 (each is half of the 4.15 V amplitude), which is inside the input range of ±25 V.
 The 2 MΩ across the two ends of the secondary is large enough compared with the 10 kΩ of R1 that it does not change the reading.
 
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/scope/01-transformer-basics.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
 title: Fig. 3 No R1 — CH2 (secondary) is 4.15x CH1, in phase
@@ -169,7 +181,7 @@ ch2: {wave: sine 1kHz 4.15V, range: 2V/div}
 measure: [vpp, rms, freq]
 ```
 
-![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/01-circuits/06-transformers/scope/01-transformer-basics.svg)
+</details>
 
 Fig. 3 is the screen without R1, drawn for an ideal transformer with a turns ratio of 1:4.15.
 The readings are 2.00 Vpp and 0.707 V for CH1 and 8.30 Vpp and 2.93 V for CH2, which agree with the table below.
