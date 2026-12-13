@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 8df9704c2ff9e0a3fc66e4e25bb3fff74fde7f78
+ja: 81952190758e39d8053184d8f5a7ac5a43254a09
 ---
 
 # 9-2 Receive an outside signal with two flip-flops
@@ -107,7 +107,7 @@ The top level for the Tang Nano 20K.
 // top_sync2.v  top level for the Tang Nano 20K. Receives the signal from the AD3 Patterns with 2 stages and brings out stage 1 and stage 2
 module top_sync2 (
     input  clk,        // pin 4. The board's 27 MHz
-    input  async_in,   // pin 75. Signal unrelated to the clock, from DIO2 (Patterns) of the AD3
+    input  async_in,   // pin 77. Signal unrelated to the clock, from DIO2 (Patterns) of the AD3
     output sync_out,   // pin 73. Signal received with 2 stages (read by DIO0 of the AD3)
     output ff1_out     // pin 74. First-stage output (read by DIO1 of the AD3)
 );
@@ -120,7 +120,7 @@ The constraint file `sync2.cst`. How to write it is in 8-5.
 ```text
 IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "async_in" 75;
+IO_LOC "async_in" 77;
 IO_PORT "async_in" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 IO_LOC "sync_out" 73;
 IO_PORT "sync_out" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -265,7 +265,8 @@ gowin_pack -d GW2A-18C -o t.fs p.json
 
 ## Schematic
 
-A wire from DIO2 of the AD3 (the Patterns output) to IO75 is added to the connections of 8-3. DIO0 and DIO1 (Logic) read IO73 and IO74.
+A wire from DIO2 of the AD3 (the Patterns output) to IO77 (header pin 5) is added to the connections of 8-3. DIO0 and DIO1 (Logic) read IO73 and IO74.
+Header pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/02-sync-two-ff-1.svg)
 
@@ -273,7 +274,7 @@ A wire from DIO2 of the AD3 (the Patterns output) to IO75 is added to the connec
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 3 DIO2 to IO75. DIO0 reads stage 2, DIO1 stage 1
+title: Fig. 3 DIO2 to IO77. DIO0 reads stage 2, DIO1 stage 1
 parts:
   AD:
     type: device
@@ -287,7 +288,8 @@ parts:
 wires:
   - AD.DIO0 -- U1.IO73
   - AD.DIO1 -- U1.IO74
-  - AD.DIO2 -- U1.IO75
+  - AD.DIO2 -| 6,4.75
+  - U1.IO77 -- 6,4.75
   - AD.GND -| 5.5,5.2
   - U1.GND39 -| 10.5,5
 ```
@@ -316,7 +318,7 @@ Set the DIO of the AD3 to **3.3 V** (0-4).
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 Wiring as in 8-3 plus DIO2 (i12). IO75 is lower pin 3
+title: Fig. 4 Wiring as in 8-3 plus DIO2 (i14). IO77 is lower pin 5
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -344,12 +346,12 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
   - AD.DIO1 -- i11 yellow
-  - AD.DIO2 -- i12 blue
+  - AD.DIO2 -- i14 blue
 ```
 
 </details>
 
-- Green (IO73, stage 2) and yellow (IO74, stage 1) are Logic inputs; blue (IO75) is the Patterns output
+- Green (IO73, stage 2) and yellow (IO74, stage 1) are Logic inputs; blue (IO77) is the Patterns output
 - The signals are 1 MHz or less, within the range of the breadboard (3 MHz or less). The 27 MHz clock stays on the board
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time).
   **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
@@ -435,7 +437,7 @@ wires:
 | `clk` (the board's 27 MHz) | 4 | 52 (8-25) |
 | `sync_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
 | `ff1_out` (DIO1) | header pin 2 = IO74 | header pin 2 = IO37 |
-| `async_in` (DIO2) | header pin 3 = IO75 | header pin 3 = IO36 |
+| `async_in` (DIO2) | header pin 5 = IO77 | header pin 3 = IO36 |
 
 Only the 4 `IO_LOC` lines of the constraint file change (the `IO_PORT` lines are the same as for the 20K). The file is `sim/02-sync-two-ff.cst`.
 The top level `top_sync2.v` is the same (only the pin numbers in the comments differ).

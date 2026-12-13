@@ -1,7 +1,7 @@
 // top_sync2.v  Tang Nano 20K に載せる最上位。AD3 の Patterns からの信号を 2 段で受け、1 段目と 2 段目を外へ出す
 module top_sync2 (
     input  clk,        // 4 番ピン。ボードの 27 MHz
-    input  async_in,   // 75 番ピン。AD3 の DIO2 (Patterns) から来る、クロックと無関係な信号
+    input  async_in,   // 77 番ピン。AD3 の DIO2 (Patterns) から来る、クロックと無関係な信号
     output sync_out,   // 73 番ピン。2 段で受けた信号 (AD3 の DIO0 で読む)
     output ff1_out     // 74 番ピン。1 段目の出力 (AD3 の DIO1 で読む)
 );

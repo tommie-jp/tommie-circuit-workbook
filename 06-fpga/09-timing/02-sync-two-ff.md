@@ -106,7 +106,7 @@ Tang Nano 20K に載せる最上位。
 // top_sync2.v  Tang Nano 20K に載せる最上位。AD3 の Patterns からの信号を 2 段で受け、1 段目と 2 段目を外へ出す
 module top_sync2 (
     input  clk,        // 4 番ピン。ボードの 27 MHz
-    input  async_in,   // 75 番ピン。AD3 の DIO2 (Patterns) から来る、クロックと無関係な信号
+    input  async_in,   // 77 番ピン。AD3 の DIO2 (Patterns) から来る、クロックと無関係な信号
     output sync_out,   // 73 番ピン。2 段で受けた信号 (AD3 の DIO0 で読む)
     output ff1_out     // 74 番ピン。1 段目の出力 (AD3 の DIO1 で読む)
 );
@@ -119,7 +119,7 @@ endmodule
 ```text
 IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "async_in" 75;
+IO_LOC "async_in" 77;
 IO_PORT "async_in" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 IO_LOC "sync_out" 73;
 IO_PORT "sync_out" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -264,7 +264,8 @@ gowin_pack -d GW2A-18C -o t.fs p.json
 
 ## 回路図
 
-8-3 の接続に、AD3 の DIO2 (Patterns の出力) から IO75 への線を足した。DIO0・DIO1 (Logic) で IO73・IO74 を読む。
+8-3 の接続に、AD3 の DIO2 (Patterns の出力) から IO77 (ヘッダ 5 番) への線を足した。DIO0・DIO1 (Logic) で IO73・IO74 を読む。
+ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/02-sync-two-ff-1.svg)
 
@@ -272,7 +273,7 @@ gowin_pack -d GW2A-18C -o t.fs p.json
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図3 DIO2 を IO75 へ。DIO0 は 2 段目、DIO1 は 1 段目を読む
+title: 図3 DIO2 を IO77 へ。DIO0 は 2 段目、DIO1 は 1 段目を読む
 parts:
   AD:
     type: device
@@ -286,7 +287,8 @@ parts:
 wires:
   - AD.DIO0 -- U1.IO73
   - AD.DIO1 -- U1.IO74
-  - AD.DIO2 -- U1.IO75
+  - AD.DIO2 -| 6,4.75
+  - U1.IO77 -- 6,4.75
   - AD.GND -| 5.5,5.2
   - U1.GND39 -| 10.5,5
 ```
@@ -315,7 +317,7 @@ AD3 の DIO は **3.3 V** にそろえる (0-4)。
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図4 配線は 8-3 のまま、DIO2 (i12) を足す。IO75 は下の列の 3 番ピン
+title: 図4 配線は 8-3 のまま、DIO2 (i14) を足す。IO77 は下の列の 5 番ピン
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -343,12 +345,12 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
   - AD.DIO1 -- i11 yellow
-  - AD.DIO2 -- i12 blue
+  - AD.DIO2 -- i14 blue
 ```
 
 </details>
 
-- 緑 (IO73・2 段目)・黄 (IO74・1 段目) は Logic の入力、青 (IO75) は Patterns の出力
+- 緑 (IO73・2 段目)・黄 (IO74・1 段目) は Logic の入力、青 (IO77) は Patterns の出力
 - 信号は 1 MHz 以下で、ブレッドボードの範囲 (3 MHz 以下) に収まる。27 MHz のクロックはボードの上だけを通る
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
   **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
@@ -434,7 +436,7 @@ wires:
 | `clk` (ボードの 27 MHz) | 4 | 52 (8-25) |
 | `sync_out` (DIO0) | ヘッダ 1 番 = IO73 | ヘッダ 1 番 = IO38 |
 | `ff1_out` (DIO1) | ヘッダ 2 番 = IO74 | ヘッダ 2 番 = IO37 |
-| `async_in` (DIO2) | ヘッダ 3 番 = IO75 | ヘッダ 3 番 = IO36 |
+| `async_in` (DIO2) | ヘッダ 5 番 = IO77 | ヘッダ 3 番 = IO36 |
 
 制約ファイルで替わるのは `IO_LOC` の 4 行だけ (`IO_PORT` の行は 20K と同じ)。置き場は `sim/02-sync-two-ff.cst`。
 最上位の `top_sync2.v` は同じ物を使う (ピンの番号は注釈が違うだけ)。
