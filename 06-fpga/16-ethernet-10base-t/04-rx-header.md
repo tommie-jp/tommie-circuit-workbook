@@ -17,6 +17,7 @@ device: FPGA
 
 基板は [16-3](03-rx-manchester.md) のまま使う。回路図と実体配線図は 16-3 の図1・図2 で、この題では載せない (足すのは Verilog だけ)。
 オシロと Logic の図も載せない。見る物は PC の端末に出る字で、ボードの USB シリアル (8-26) はヘッダのピンに出ていない。
+Tang Nano 9K で組むときは、合成・配置配線の節の終わりの「Tang Nano 9K で組むとき」を開く (8-2)。
 
 ## ねらい
 
@@ -199,8 +200,8 @@ endmodule
 - 桁かどうか (`is_digit`) は、桁でない 16 か所を並べた表にした。はじめは `pos >= 2 && pos <= 13` のような範囲の比較を 4 組並べたが、
   配置配線の LUT4 が 900 から 2,283 (2.5 倍) に増えた。同じ意味でも書き方で回路の大きさが変わる例 (8-8)
 
-最上位 `top_hdr.v` は 16-3 に `eth_hdr` を足し、`txd` をボードの USB シリアル (17 番ピン。8-26) につなぐ。
-LED (11 番) は `good` のたびに反転する。全文は `sim/04-rx-header.v`。
+最上位 `top_hdr_20k` は 16-3 に `eth_hdr` を足し、`txd` をボードの USB シリアル (69 番ピン。8-26) につなぐ。
+ボードの LED (16 番) は `good` のたびに反転する。全文は `sim/04-rx-header-20k.v`、制約は `sim/04-rx-header-20k.cst`。
 
 ## シミュレーション
 
@@ -234,14 +235,49 @@ good が 1 になった回数: 2
 
 ## 合成・配置配線
 
-手順は 16-1 と同じ (最上位は `top_hdr`、ファイルに `eth_hdr.v` と 7-1 の `uart_tx.v` を足す)。書き込みは未実行。
+手順は 16-1 と同じ (最上位は `top_hdr_20k`、ファイルに `eth_hdr.v` と 7-1 の `uart_tx.v` を足す)。書き込みは未実行。
+
+```bash
+# WSL2 の bash
+yosys -p "read_verilog top_hdr_20k.v pll60.v eth_tx.v eth_rx.v eth_hdr.v uart_tx.v; synth_gowin -family gw2a -top top_hdr_20k -json top.json"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 60
+gowin_pack -d GW2A-18C -o top.fs pnr.json
+```
+
+| 見る所 | 結果 |
+| --- | --- |
+| nextpnr の使った量 | IOB 8 / 384・LUT4 900 / 20,736・ALU 196 / 15,552・DFF 477 / 15,552・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 172.86 MHz (PASS at 60.00 MHz) |
+| `top.fs` の大きさ | 4,618,782 バイト |
+
+16-3 から増えたのは LUT4 473・DFF 333。DFF の多くは、先頭の 14 バイト (112 ビット) と桁 (124 ビット) を覚えるレジスタ。
+
+### Tang Nano 9K で組むとき
+
+<details><summary>9K のピンの表・最上位と制約・合成の結果</summary>
+
+9K (8-2) でも基板は 16-3 の 9K の基板 (16-3 の図4・図5) のまま使い、`eth_hdr.v` は 1 行も変えない。違うのはピンの番号だけ。
+
+| 信号 | 20K のピン (ヘッダの番号) | 9K のピン (ヘッダの番号) |
+| --- | --- | --- |
+| `rxd`・`rx_active` | IO41・IO42 (35・36 番) | IO49・IO48 (29・30 番) |
+| `tx_p`・`tx_m` | IO71・IO72 (23・24 番) | IO32・IO31 (27・28 番) |
+| `uart_txd` (ボードの USB シリアル) | 69 | 17 |
+| `clk` (ボードの 27 MHz) | 4 | 52 |
+| `led_lock_n`・`led_good_n` (ボードの LED) | 15・16 | 10・11 |
+
+9K の最上位は `top_hdr` (置き場は `sim/04-rx-header.v`)、制約は `sim/04-rx-header.cst`。
+書き込みは `openFPGALoader -b tangnano9k top.fs`。合成・配置配線は、機種の名前を替えて打つ (16-3 の 9K の小節と同じ)。
 
 | 見る所 | 結果 |
 | --- | --- |
 | nextpnr の使った量 | IOB 8 / 276・LUT4 900 / 8,640・ALU 196 / 6,480・DFF 477 / 6,480・rPLL 1 / 2 |
 | 60 MHz の最高の周波数の見積り | 84.18 MHz (PASS at 60.00 MHz) |
 
-16-3 から増えたのは LUT4 473・DFF 333。DFF の多くは、先頭の 14 バイト (112 ビット) と桁 (124 ビット) を覚えるレジスタ。
+見るべき値は、LED の番号を上の表で読み替える。
+
+</details>
 
 ## 動かす
 
@@ -249,7 +285,7 @@ PC とボードを USB-C でつなぎ、8-26 と同じ打ち方で端末を開�
 
 ```bash
 # WSL2 の bash
-openFPGALoader -b tangnano9k top.fs
+openFPGALoader -b tangnano20k top.fs
 python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ```
 
@@ -271,7 +307,7 @@ ping -c 3 192.168.1.250
 | よその機器宛てのフレーム | 行が出ない | 試験台の 2 個め |
 | 壊れたフレーム | `NG` (LED は変わらない) | 試験台の 4 個め |
 | 1 行を送る時間 | 4.1 ms | 47 字 × 521 クロック × 10 ビット |
-| ボードの LED (11 番) | 自分宛てで壊れていないフレームのたびに反転 | `good` |
+| ボードの LED (16 番) | 自分宛てで壊れていないフレームのたびに反転 | `good` |
 | nextpnr の使った量 | LUT4 900・DFF 477 | 配置配線の出力 |
 
 - 自分の送ったフレーム (1 秒ごとの UDP) は、自分には返ってこない。送信と受信は別の対で、ルータは送り元のポートへは送り返さない
@@ -279,8 +315,9 @@ ping -c 3 192.168.1.250
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
-置き場は `sim/04-rx-header-eth-hdr.v` `sim/04-rx-header.v` `sim/04-rx-header-tb.v` `sim/04-rx-header.cst` (送受信は 16-2・16-3、UART は `07-serial/sim/01-uart-tx.v`)。
+Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文と 9K の小節のファイルを走らせた。
+置き場は `sim/04-rx-header-eth-hdr.v` `sim/04-rx-header-tb.v` (送受信は 16-2・16-3、UART は `07-serial/sim/01-uart-tx.v`)、
+20K は `sim/04-rx-header-20k.v` `sim/04-rx-header-20k.cst` (PLL は `sim/01-link-pulse-pll60-20k.v`)、9K は `sim/04-rx-header.v` `sim/04-rx-header.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -291,9 +328,13 @@ Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowi
 | `good` の回数 | 2 | 2 | 合った |
 | 行の形 | `D=… S=… T=0800 L=040` | 同じ | 合った |
 | CRC の決まった値 | `0xDEBB20E3` | Python で 16-2 のフレームと FCS を通して `DEBB20E3` | 合った |
-| nextpnr の使用量 | IOB 8・LUT4 900・ALU 196・DFF 477 | 同じ | 合った |
-| 60 MHz の最高の周波数 | 84.18 MHz | 84.18 MHz (PASS at 60.00 MHz) | 合った |
-| 範囲の比較で書いた版の LUT4 | 2,283 (表にした版は 900) | 2,283 / 8,640 (26 %)。表にした版は 900 | 合った |
+| 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 8・LUT4 900・ALU 196・DFF 477・rPLL 1 / 2 | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 172.86 MHz | 172.86 MHz (PASS at 60.00 MHz) | 合った |
+| 20K の `top.fs` | 4,618,782 バイト | 同じ | 合った |
+| 範囲の比較で書いた版の LUT4 (20K) | 2,283 (表にした版は 900) | 2,283 / 20,736 (11 %)。表にした版は 900 | 合った |
+| 9K の nextpnr の使用量 | IOB 8・LUT4 900・ALU 196・DFF 477 | 同じ | 合った |
+| 9K の 60 MHz の最高の周波数 | 84.18 MHz | 84.18 MHz (PASS at 60.00 MHz) | 合った |
+| 範囲の比較で書いた版の LUT4 (9K) | 2,283 | 2,283 / 8,640 (26 %) | 合った |
 
 確かめていない数: PC の端末に出る行、実物の LAN のフレームを読めること (実機が要る)。
 

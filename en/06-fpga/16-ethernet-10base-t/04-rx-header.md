@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: 6ed397e7654fa5bf279c4ffe746f1b75448d474a
+ja: a1ab60c52cbea814ec4779971ba5a6281a13ee0d
 ---
 
 # 16-4 Reading a frame — checking the destination MAC and CRC in logic, and printing the header over USB serial
@@ -18,6 +18,7 @@ ja: 6ed397e7654fa5bf279c4ffe746f1b75448d474a
 
 The board of [16-3](03-rx-manchester.md) is used as it is. The schematic and wiring diagram are Fig. 1 and Fig. 2 of 16-3 and are not repeated here (only Verilog is added).
 There are no oscilloscope or Logic figures either. What is looked at is the text in the PC's terminal, and the board's USB serial (8-26) is not brought out to the header pins.
+To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the synthesis and place-and-route section (8-2).
 
 ## Aim
 
@@ -200,8 +201,8 @@ endmodule
 - Whether a position is a digit (`is_digit`) is a table listing the 16 non-digit places. At first it was four range comparisons such as `pos >= 2 && pos <= 13`,
   but the LUT4 count after place-and-route rose from 900 to 2,283 (2.5 times). An example of the same meaning giving a different circuit size depending on how it is written (8-8)
 
-The top module `top_hdr.v` adds `eth_hdr` to 16-3 and connects `txd` to the board's USB serial (pin 17, 8-26).
-The LED (pin 11) toggles at each `good`. The full text is sim/04-rx-header.v.
+The top module `top_hdr_20k` adds `eth_hdr` to 16-3 and connects `txd` to the board's USB serial (pin 69, 8-26).
+The board LED (pin 16) toggles at each `good`. The full text is sim/04-rx-header-20k.v and the constraints are sim/04-rx-header-20k.cst.
 
 ## Simulation
 
@@ -235,14 +236,49 @@ times good went to 1: 2
 
 ## Synthesis and place-and-route
 
-The steps are the same as in 16-1 (the top module is `top_hdr`, and `eth_hdr.v` and `uart_tx.v` of 7-1 are added to the files). Programming the board was not done.
+The steps are the same as in 16-1 (the top module is `top_hdr_20k`, and `eth_hdr.v` and `uart_tx.v` of 7-1 are added to the files). Programming the board was not done.
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top_hdr_20k.v pll60.v eth_tx.v eth_rx.v eth_hdr.v uart_tx.v; synth_gowin -family gw2a -top top_hdr_20k -json top.json"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 60
+gowin_pack -d GW2A-18C -o top.fs pnr.json
+```
+
+| What to look at | Result |
+| --- | --- |
+| resources used (nextpnr) | IOB 8 / 384, LUT4 900 / 20,736, ALU 196 / 15,552, DFF 477 / 15,552, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 172.86 MHz (PASS at 60.00 MHz) |
+| size of `top.fs` | 4,618,782 bytes |
+
+The increase over 16-3 is 473 LUT4 and 333 DFF. Most of the DFFs are the registers that remember the first 14 bytes (112 bits) and the digits (124 bits).
+
+### Building it with the Tang Nano 9K
+
+<details><summary>Pin table, top level, constraints and synthesis results for the 9K</summary>
+
+On the 9K (8-2) the 9K board of 16-3 (Fig. 4 and Fig. 5 of 16-3) is used as it is, and `eth_hdr.v` does not change by a single line. Only the pin numbers differ.
+
+| Signal | 20K pin (header number) | 9K pin (header number) |
+| --- | --- | --- |
+| `rxd`, `rx_active` | IO41, IO42 (35, 36) | IO49, IO48 (29, 30) |
+| `tx_p`, `tx_m` | IO71, IO72 (23, 24) | IO32, IO31 (27, 28) |
+| `uart_txd` (board USB serial) | 69 | 17 |
+| `clk` (27 MHz on the board) | 4 | 52 |
+| `led_lock_n`, `led_good_n` (board LEDs) | 15, 16 | 10, 11 |
+
+The 9K top module is `top_hdr` (in sim/04-rx-header.v), with the constraints in sim/04-rx-header.cst.
+Program with `openFPGALoader -b tangnano9k top.fs`. Run synthesis and place-and-route with the device names changed (as in the 9K subsection of 16-3).
 
 | What to look at | Result |
 | --- | --- |
 | resources used (nextpnr) | IOB 8 / 276, LUT4 900 / 8,640, ALU 196 / 6,480, DFF 477 / 6,480, rPLL 1 / 2 |
 | maximum frequency estimate for 60 MHz | 84.18 MHz (PASS at 60.00 MHz) |
 
-The increase over 16-3 is 473 LUT4 and 333 DFF. Most of the DFFs are the registers that remember the first 14 bytes (112 bits) and the digits (124 bits).
+For the expected values, read the LED numbers from the table above.
+
+</details>
 
 ## Run it
 
@@ -250,7 +286,7 @@ Connect the PC and the board with USB-C and open a terminal as in 8-26 (115,200 
 
 ```bash
 # bash on WSL2
-openFPGALoader -b tangnano9k top.fs
+openFPGALoader -b tangnano20k top.fs
 python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ```
 
@@ -272,7 +308,7 @@ Calculated values and values from the tools. Not measured on hardware.
 | frame for another device | no line | the second frame of the testbench |
 | corrupted frame | `NG` (the LED does not change) | the fourth frame of the testbench |
 | time to send one line | 4.1 ms | 47 characters × 521 clocks × 10 bits |
-| board LED (pin 11) | toggles for each frame that is for us and not corrupted | `good` |
+| board LED (pin 16) | toggles for each frame that is for us and not corrupted | `good` |
 | resources used (nextpnr) | 900 LUT4, 477 DFF | place-and-route output |
 
 - The frames we send ourselves (UDP once a second) do not come back to us. Transmit and receive are separate pairs, and the router does not send a frame back to the port it came from
@@ -280,8 +316,9 @@ Calculated values and values from the tools. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-Run with Verilator 5.053, Python 3, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
-The files are sim/04-rx-header-eth-hdr.v, sim/04-rx-header.v, sim/04-rx-header-tb.v and sim/04-rx-header.cst (transmit and receive from 16-2 and 16-3, the UART is 07-serial/sim/01-uart-tx.v).
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files are sim/04-rx-header-eth-hdr.v and sim/04-rx-header-tb.v (transmit and receive from 16-2 and 16-3, the UART is 07-serial/sim/01-uart-tx.v),
+for the 20K sim/04-rx-header-20k.v and sim/04-rx-header-20k.cst (the PLL is sim/01-link-pulse-pll60-20k.v), and for the 9K sim/04-rx-header.v and sim/04-rx-header.cst.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -292,9 +329,13 @@ The files are sim/04-rx-header-eth-hdr.v, sim/04-rx-header.v, sim/04-rx-header-t
 | times `good` | 2 | 2 | Agrees |
 | line format | `D=… S=… T=0800 L=040` | same | Agrees |
 | fixed CRC value | `0xDEBB20E3` | `DEBB20E3` from the 16-2 frame and FCS in Python | Agrees |
-| resources used (nextpnr) | IOB 8, LUT4 900, ALU 196, DFF 477 | same | Agrees |
-| maximum frequency for 60 MHz | 84.18 MHz | 84.18 MHz (PASS at 60.00 MHz) | Agrees |
-| LUT4 of the version written with range comparisons | 2,283 (900 for the table version) | 2,283 / 8,640 (26 %). The table version is 900 | Agrees |
+| 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 8, LUT4 900, ALU 196, DFF 477, rPLL 1 / 2 | same | Agrees |
+| 20K maximum frequency for 60 MHz | 172.86 MHz | 172.86 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K `top.fs` | 4,618,782 bytes | same | Agrees |
+| LUT4 of the version written with range comparisons (20K) | 2,283 (900 for the table version) | 2,283 / 20,736 (11 %). The table version is 900 | Agrees |
+| 9K resources used (nextpnr) | IOB 8, LUT4 900, ALU 196, DFF 477 | same | Agrees |
+| 9K maximum frequency for 60 MHz | 84.18 MHz | 84.18 MHz (PASS at 60.00 MHz) | Agrees |
+| LUT4 of the version written with range comparisons (9K) | 2,283 | 2,283 / 8,640 (26 %) | Agrees |
 
 Numbers not checked: the lines in the PC's terminal, and reading real LAN frames (hardware is needed).
 
