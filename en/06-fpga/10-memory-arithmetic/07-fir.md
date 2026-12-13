@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: d81419950009c3c456f90895f4310ffb37b269f7
+ja: d03f2d2c54e08c18fafa504806ec361c88cbe892
 ---
 
 # 10-7 FIR filter
@@ -375,7 +375,7 @@ wires:
   - U1.IO53 -- 10.5,10.75
   - U1.IO52 -- 10.5,11
   - 14,4 -- 16,4
-  - U1.IO75 -| 16,6
+  - U1.IO77 -| 16,6
   - U1.IO27 -| 18,6
   - U1.IO28 -| 20,6
   - U1.IO25 -| 22,6
@@ -413,9 +413,11 @@ Some pins of the 20K header are connected to parts on the board. They were check
 | 51, 54, 55, 56 | PA_EN, DIN, WS, BCK of the I2S amplifier (MAX98357A) (15-10) |
 | 79 | WS2812 (15-1) |
 | 80, 85 | TF card |
+| 75, 76, 86 | The BL616 on the board (the programmer and USB serial chip). 75 is its boot strap (BOOT) |
 
 - The SPI pins 52, 53, 71, 72 are the pins Sipeed's NES example uses for an external joystick (SPI), and they sit at positions 21 to 24 of the header
-- The R-2R pins 27 to 31 are shared with the LCD terminals (40-pin FPC). This exercise does not connect an LCD, so they can be used. 25, 26 and 75 appear in none of Sipeed's examples (taken to be free, but not checked in the board's schematic)
+- The 8 R-2R pins (25 to 31 and 77) are shared with the LCD terminals (40-pin FPC). This exercise does not connect an LCD, so they can be used
+- Header pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pins 28 (IO86) and 38 (IO76) also reach the BL616
 - All header pins are 3.3 V (8-25)
 
 ### Parts
@@ -487,7 +489,7 @@ wires:
   - j14 -- j48 orange [h10, v40, h670]
   - j13 -- j51 brown [h10, v47, h750]
   - j12 -- j54 gray [h10, v54, h830]
-  - j7 -- j57 white [h10, v61, h990]
+  - j9 -- j57 white [h10, v61, h950]
   - a60 -- -t60 black
   - AD.W1 -- i33 pink
   - AD.1+ -- j33 pink
@@ -503,7 +505,7 @@ wires:
 - The MCP3008 goes in columns 26 to 33 with its notch to the left (column 25 has to stay empty, or its body hits the 20K board). The upper row (e26 to e33) is 16 VDD, 15 VREF, 14 AGND, 13 CLK, 12 DOUT, 11 DIN, 10 CS, 9 DGND, and the lower row (f26 to f33) is CH0 to CH7
 - The 4 SPI wires go from a21 to a24 of the 20K, around the outside above the board, into a29 to a32 of the MCP3008. The inner one (yellow) runs lowest and the outer one (orange) highest, so they cross neither each other nor the short power wires (columns 26 to 28 and 33)
 - The input is CH7 (f33). With CH0 (f26), the AD3 wires coming from above would cross the SPI wires. W1 goes in i33 and 1+ in j33, in the CH7 column
-- The R-2R is built as in 12-5, in columns 36 to 60. `dac[7]` (pin 31, h18) goes to R<sub>7</sub> in column 36, and `dac[0]` (pin 75, h7) to R<sub>0</sub> in column 57. The 8 wires are nested: the inner one (purple) runs shallowest and the outer one (white) deepest, around the lower edge of the board
+- The R-2R is built as in 12-5, in columns 36 to 60. `dac[7]` (pin 31, h18) goes to R<sub>7</sub> in column 36, and `dac[0]` (pin 77, h9) to R<sub>0</sub> in column 57. The 8 wires are nested: the inner one (purple) runs shallowest and the outer one (white) deepest, around the lower edge of the board
 - The output goes from a36 at the node of column 36 (the `dac[7]` node) to 2+ of the AD3. R<sub>T</sub> runs from the node of column 57 to column 60, and column 60 goes down to the GND rail
 - Power: 3V3 of the 20K (pin 25, a20) goes to the top + rail, GND (pin 26, a19) to the − rail. VDD and VREF of the MCP3008 (a26, a27) come from the + rail, AGND and DGND (a28, a33) from the − rail
 - Wire colors: red only for 3.3 V, black only for GND. The 8 wires to the R-2R are white, gray, brown, orange, yellow, green, blue, purple from `dac[0]` up (as in 12-5)
@@ -585,7 +587,7 @@ IO_LOC "adc_din" 71;
 IO_PORT "adc_din" IO_TYPE=LVCMOS33;
 IO_LOC "adc_cs_n" 72;
 IO_PORT "adc_cs_n" IO_TYPE=LVCMOS33;
-// to the R-2R. Pins 27-31 are shared with the LCD terminals (no LCD connected), 25, 26 and 75 are not used in the examples
+// to the R-2R. Pins 25-31 and 77 are shared with the LCD terminals (no LCD connected). Pin 75 (header pin 3) reaches the BL616 BOOT, so it is not used
 IO_LOC "dac[7]" 31;
 IO_LOC "dac[6]" 30;
 IO_LOC "dac[5]" 29;
@@ -593,7 +595,7 @@ IO_LOC "dac[4]" 26;
 IO_LOC "dac[3]" 25;
 IO_LOC "dac[2]" 28;
 IO_LOC "dac[1]" 27;
-IO_LOC "dac[0]" 75;
+IO_LOC "dac[0]" 77;
 IO_PORT "dac[7]" IO_TYPE=LVCMOS33;
 IO_PORT "dac[6]" IO_TYPE=LVCMOS33;
 IO_PORT "dac[5]" IO_TYPE=LVCMOS33;
@@ -622,7 +624,7 @@ openFPGALoader -b tangnano20k fir_top.fs
 The testbench `tb_fir_sweep` (`sim/07-fir-sweep-tb.v`) connects a model that imitates the behavior of the MCP3008 to `fir_top`.
 The model freezes the input voltage as 10 bits on the 13th falling edge of CLK and puts out B9 to B0 from the 14th on.
 It changes the frequency of the input sine over 23 points from 100 Hz to 19.5 kHz, treats `dac` as the voltage 3.3 V × `dac` ÷ 256, and takes the component at the input frequency on every 27 MHz clock (the same quantity the Network Analyzer measures).
-The results are written to `07-fir-sweep.csv` and overlaid as ○ in Fig. 5. lint gave 0 warnings, and place-and-route passed at 27 MHz (maximum 151.5 MHz).
+The results are written to `07-fir-sweep.csv` and overlaid as ○ in Fig. 5. lint gave 0 warnings, and place-and-route passed at 27 MHz (maximum 154.25 MHz).
 
 ### Building on the Tang Nano 9K
 
@@ -788,7 +790,7 @@ wires:
 | `adc_dout` (DOUT) | IO53 | pin 22 | IO31 | pin 28, `a21` |
 | `adc_din` (DIN) | IO71 | pin 23 | IO49 | pin 29, `a20` |
 | `adc_cs_n` (CS/SHDN) | IO72 | pin 24 | IO48 | pin 30, `a19` |
-| `dac[0]` – `dac[3]` | IO75, IO27, IO28, IO25 | pins 3, 8–10 | IO40, IO35, IO41, IO42 | pins 13–16, `j13`–`j16` |
+| `dac[0]` – `dac[3]` | IO77, IO27, IO28, IO25 | pins 5, 8–10 | IO40, IO35, IO41, IO42 | pins 13–16, `j13`–`j16` |
 | `dac[4]` – `dac[7]` | IO26, IO29, IO30, IO31 | pins 11–14 | IO51, IO53, IO54, IO55 | pins 17–20, `j17`–`j20` |
 | 3.3 V | 3V3 | pin 25 | 3V3 | pin 25, `a24` |
 | GND | GND | pin 26 | GND | pin 26, `a23` |
@@ -965,7 +967,7 @@ After `ce` was added to `fir5`, all the items of the first half were run again.
 | SPI command and CLK count | 0x01 0xF0 0x00 (CH7), 24 CLKs | all 10 483 samples (PASS) | Agrees |
 | sampling frequency | 40 kHz | 10 483 samples in 262 ms (40.0 kHz) | Agrees |
 | sweep gain (○ in Fig. 5) | calculated (FIR and hold) 5 kHz −2.98 dB, 10 kHz −13.0 dB, 15 kHz −35.5 dB | −2.94, −12.8, −35.9 dB | Agrees (the difference is the rounding to 8 bits) |
-| place-and-route (20K, 27 MHz) | passes | maximum 151.5 MHz. LUT4 189, ALU 60, DFF 78, IOB 14 | Agrees |
+| place-and-route (20K, 27 MHz) | passes | maximum 154.25 MHz. LUT4 182, ALU 52, DFF 78, IOB 14 | Agrees |
 | connections of Fig. 3 and Fig. 4 | the same | same netlist (`npm run parity`) | Agrees |
 | lint of the 9K (`-Wall`, `fir_top_9k` as top level) | 0 warnings | 0 | Agrees |
 | sweep of the 9K (`tb_fir_sweep_9k`) | PASS, the 23 points the same as `07-fir-sweep.csv` | the same (10 483 samples, no difference with `diff`) | Agrees |
