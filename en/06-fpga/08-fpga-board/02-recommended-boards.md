@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (値は各社・各店・Sipeed・Digilent・Lattice の公開ページ。調べた日は 2026-10-05)
 board: —
 device: FPGA
-ja: 457cf5f1799b4c635176834795f646d16670de28
+ja: 7de6f7b80e033682e2a923609fb1b6da3a0166aa
 ---
 
 # 8-2 Recommended FPGA boards — compared by size, features, price and amount of information
@@ -93,6 +93,7 @@ Each was counted once, so these are **rough guides**.
 
 Drawbacks: the **price** is 6.3 times a Pico 2 and 1.7 times the 9K. The header has 40 pins, fewer than the 9K (48).
 **The buttons on the board read 1 when pressed**, the opposite of the 9K (0 when pressed; table below). 5 V is not allowed (0-3, 8-5).
+**Do not use header pin 3 (IO75).** On the board it goes straight to the boot-select (BOOT) pin of the programmer chip BL616, pulled down to GND through 10 kΩ (Sipeed schematic v3921). If pin 3 is high at power-up, the BL616 may start in its download mode and the board can no longer be programmed over USB (read from the schematic, not checked on hardware). Pins 28 (IO86) and 38 (IO76) also reach the BL616, so the 20K circuits in this book use none of the three.
 
 ### Starting with the 9K
 
@@ -138,6 +139,7 @@ Differences between the 9K and the 20K (the full table is in 8-25; the same desi
 | Memory in the package | 64 Mbit PSRAM | 64 Mbit SDRAM |
 | HDMI differential output | `ELVDS_OBUF` (`LVDS25E`) | `TLVDS_OBUF` (`LVDS25`) |
 | Programmer chip | BL702 | BL616 |
+| Header pins wired to the programmer chip | not checked | 3 (IO75, BOOT of the BL616), 28 (IO86), 38 (IO76). Not used in this book |
 
 - **The buttons are the other way round**, so match the reset polarity in the top level, and change `PULL_MODE` in the `.cst` from `UP` to `DOWN` (8-25)
 - **For HDMI, change the names of the parts too.** The pin settings alone stop at making the bitstream (15-8)
@@ -163,6 +165,7 @@ There is no Verilog. LUT and FF counts, prices and accessories are values from t
 
 Original work. The values were read on the following pages.
 
+- Pin 3 (IO75) of the 20K and the BOOT of the BL616: Sipeed Tang Nano 20K schematic v3921 ([copy](https://iot-kmutnb.github.io/blogs/fpga/tang_nano_boards/tang_nano_20k_schematic_v1.3.pdf))
 - Prices and stock: product pages of [Akizuki Denshi Tsusho](https://akizukidenshi.com/)
   ([Tang Nano 9K](https://akizukidenshi.com/catalog/g/g117448/),
   [Tang Nano 20K](https://akizukidenshi.com/catalog/g/g130974/),
