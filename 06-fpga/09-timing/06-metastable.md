@@ -14,11 +14,12 @@ device: FPGA
 > [!WARNING]
 > **この題は実機で組んでいない。** 見張りの回路を合成・配置配線・ビットストリーム作りまで手元の PC で通し、
 > メタステーブルの**仮の値のモデル**を Icarus Verilog で動かした。書き込みと AD3 での測定はしていない。
-> モデルの窓 100 ps・τ (タウ) 50 ps は決めた値で、GW1NR-9 の値ではない。
+> モデルの窓 100 ps・τ (タウ) 50 ps は決めた値で、GW2AR-18 (Tang Nano 20K の FPGA) の値ではない。
 
 9-1 で、窓の中で D が変わると Q が 0 とも 1 とも決まらない時間ができる (メタステーブル) と書き、
 9-2 で、それに備えて FF を 2 段にした。この題では、その「決まらない時間」がどのくらいの長さで、
 どのくらいの頻度で 2 段目まで残るかを、モデルと見張りの回路の 2 つで調べる。
+Tang Nano 9K で組むときは、題の終わりの「Tang Nano 9K で組むとき」を開く (8-2)。
 
 - **モデル** (シミュレーション): D を窓の真ん中へ近づけるほど、Q が決まるまでの時間が延びるのを数で見る
 - **見張りの回路** (実機): 1 段目の出力を 2 つの FF で同時に受け、2 つが食い違った回数を数える。
@@ -42,7 +43,7 @@ MTBF = e^(t/τ) ÷ (W × f_clk × f_data)
   f_data 入力が 1 秒に変わる回数 (1 MHz の方形波なら 2 × 10^6 回)
 ```
 
-- 待てる時間 t は、1 クロックから、1 段目から 2 段目までの経路の遅れを引いたもの。下の配置配線の見積りで 36.21 ns になった
+- 待てる時間 t は、1 クロックから、1 段目から 2 段目までの経路の遅れを引いたもの。下の配置配線の見積りで 36.39 ns になった
 - ブレッドボードの線もオシロも ps の出来事は見えない。**見えるのは回数だけ**なので、食い違いを FF で数えて、AD3 が読める長さ (2.43 ms) に伸ばして出す
 
 ## 論理図
@@ -130,27 +131,27 @@ FFa は上下を返して描いた (CLK のピンが上)。CLK の線は左で I
 - そこで `dff1` の中で、合成のときだけ Gowin の `DFF` を直に置き、`(* keep *)` を付けた (`ifdef SYNTHESIS`。
   シミュレーションでは普通の `always`)。全文は `sim/06-metastable.v`
 - 最上位 `top_meta` (`sim/06-metastable-top.v`) は、`err` が 1 になると 16 ビットの数を 0xFFFF にして、
-  0 まで数える間 (65535 クロック = 2.43 ms) `err_out` を 1 にする。板の LED (10 番ピン) は一度でも食い違えば点いたまま
+  0 まで数える間 (65535 クロック = 2.43 ms) `err_out` を 1 にする。ボードの LED (15 番ピン) は一度でも食い違えば点いたまま
 
-ピンは 9-2 と同じ。IO36 が入力 (AD3 の DIO2 から)、IO37 が `sync_out` (DIO1 へ)、IO38 が `err_out` (DIO0 へ)。
-制約は `sim/06-metastable.cst` (9-2 の `sync2.cst` に `led_n` の 10 番ピンを足した形)。
+ピンは 9-2 と同じ。IO75 が入力 (AD3 の DIO2 から)、IO74 が `sync_out` (DIO1 へ)、IO73 が `err_out` (DIO0 へ)。
+制約は `sim/06-metastable-20k.cst` (9-2 の `sim/02-sync-two-ff-20k.cst` に `led_n` の 15 番ピンを足した形)。
 
 ## 合成と配置配線
 
-8-4 の 3 手を、OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した (書き込みは未実行)。
+8-25 の 20K の 3 手を、OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した (書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
-yosys -p "read_verilog top_meta.v meta_detect.v; synth_gowin -top top_meta -json m.json; stat"
+yosys -p "read_verilog top_meta.v meta_detect.v; synth_gowin -family gw2a -top top_meta -json m.json; stat"
 nextpnr-himbaechel --json m.json --write pm.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=meta.cst --freq 27
-gowin_pack -d GW1N-9C -o m.fs pm.json
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=meta-20k.cst --freq 27
+gowin_pack -d GW2A-18C -o m.fs pm.json
 ```
 
-- 合成した結果は DFF 20・DFFE 1 (`r1`・`ra`・`rb`・`err`・`hold` の 16・`seen`)。**`ra` と `rb` は 2 つとも残った**
-- `Max frequency` は 1209.19 MHz (一番遅い経路 0.83 ns)。どの FF から FF への経路も 0.83 ns 以下なので、
-  `r1` から `ra`・`rb` への経路も 0.83 ns 以下である。最小の余裕 (slack) は 36.21 ns と出た
-- 1 段目が決まるのを待てる時間は、少なくとも 37.04 − 0.83 = 36.21 ns ある
+- 合成した結果は DFF 20・DFFE 1 (`r1`・`ra`・`rb`・`err`・`hold` の 16・`seen`)。**`ra` と `rb` は 2 つとも残った**。`dff1` の Gowin の `DFF` は 20K の品種 (GW2A) でも置ける
+- `Max frequency` は 1550.39 MHz (一番遅い経路 0.64 ns)。どの FF から FF への経路も 0.64 ns 以下なので、
+  `r1` から `ra`・`rb` への経路も 0.64 ns 以下である。最小の余裕 (slack) は 36.39 ns と出た
+- 1 段目が決まるのを待てる時間は、少なくとも 37.04 − 0.64 ≒ 36.39 ns ある
 
 ## モデルで見る
 
@@ -184,7 +185,7 @@ MTBF の目安 (W = 100 ps・τ = 50 ps・f_clk = 27 MHz・f_data = 2e6 回/s)
   決まるのを待てる時間   0.50 ns: log10(MTBF/s) =    0.61
   決まるのを待てる時間   1.00 ns: log10(MTBF/s) =    4.95
   決まるのを待てる時間   2.00 ns: log10(MTBF/s) =   13.64
-  決まるのを待てる時間  36.21 ns: log10(MTBF/s) =  310.78
+  決まるのを待てる時間  36.39 ns: log10(MTBF/s) =  312.35
 ```
 
 ## シミュレーションの波形
@@ -235,14 +236,14 @@ MTBF の目安 (モデルの仮の値 W = 100 ps・τ = 50 ps による)。
 | 0.5 ns | 0.61 | 約 4 秒 |
 | 1 ns | 4.95 | 約 25 時間 |
 | 2 ns | 13.64 | 約 140 万年 |
-| 36.21 ns (この題の 2 段目) | 310.78 | 10<sup>310</sup> 秒 (宇宙の年齢は 10<sup>17</sup> 秒台) |
+| 36.39 ns (この題の 2 段目) | 312.35 | 10<sup>312</sup> 秒 (宇宙の年齢は 10<sup>17</sup> 秒台) |
 
 待てる時間を 0.5 ns 延ばすごとに MTBF は e<sup>10</sup> ≈ 2 万倍になる。2 段目まで 1 クロック待つ同期回路が効くのはこのためである。
 逆に、クロックを速くして待てる時間が 1 ns を切ると、見張りの回路で数えられるほど食い違いが出始める (目安)。
 
 ## 回路図・実体配線図
 
-回路図は 9-2 の 9K の図6 のまま (IO36 ← DIO2、IO37 → DIO1、IO38 → DIO0)。実体配線図も 9-2 の図7 と同じで、書き込むビットストリームを替えるだけである。
+回路図は 9-2 の図3 のまま (IO75 ← DIO2、IO74 → DIO1、IO73 → DIO0)。実体配線図も 9-2 の図4 と同じで、書き込むビットストリームを替えるだけである。
 電池の配線を描き込んだ形を図3 に再掲する。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-1.svg)
@@ -251,54 +252,7 @@ MTBF の目安 (モデルの仮の値 W = 100 ps・τ = 50 ps による)。
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 配線は 9-2 のまま。IO38 → DIO0 (err_out)、IO37 → DIO1、IO36 ← DIO2
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: 電池 4.5V (単3×3)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic・Patterns
-    pins: [DIO0, DIO1, DIO2, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 blue
-```
-
-</details>
-
-- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
-  **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
-- 板の LED (10 番ピン) はボードの上の物で、配線は要らない
-
-### Tang Nano 20K で組むとき
-
-9-2 の図4 と同じ配線 (`@ b10`、DIO0〜DIO2 を下の列の 1〜3 番ピン) で組める。
-
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-2.svg)
-
-<details><summary>図の元 (bread フェンス)</summary>
-
-```bread
-# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図4 20K で組むとき。DIO0〜DIO2 は 1〜3 番ピン (IO73〜IO75) へ
+title: 図3 配線は 9-2 のまま。IO73 → DIO0 (err_out)、IO74 → DIO1、IO75 ← DIO2
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -331,34 +285,99 @@ wires:
 
 </details>
 
-| 信号 | 9K のピン | 20K のピン |
-| --- | --- | --- |
-| `clk` (ボードの 27 MHz) | 52 | 4 (8-25) |
-| `err_out` (DIO0) | ヘッダ 1 番 = IO38 | ヘッダ 1 番 = IO73 |
-| `sync_out` (DIO1) | ヘッダ 2 番 = IO37 | ヘッダ 2 番 = IO74 |
-| `async_in` (DIO2) | ヘッダ 3 番 = IO36 | ヘッダ 3 番 = IO75 |
-| `led_n` (板の LED、0 で点く) | 10 | 15 (8-25) |
+- 置き方は 8-3 の図2 と同じ (`@ b10`)。DIO0〜DIO2 は下の列の 1〜3 番ピン (IO73〜IO75、`i10`〜`i12`) へ
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
+  **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
+- ボードの LED (15 番ピン) はボードの上の物で、配線は要らない
 
-制約ファイルで替わるのは `IO_LOC` の 5 行だけ。置き場は `sim/06-metastable-20k.cst`。
+### Tang Nano 9K で組むとき
 
-```text
-IO_LOC "clk" 4;
-IO_LOC "async_in" 75;
-IO_LOC "sync_out" 74;
-IO_LOC "err_out" 73;
-IO_LOC "led_n" 15;
+<details><summary>9K の実体配線図・ピンの表・制約・合成の結果 (図5)</summary>
+
+9K (8-2) の回路図は 9-2 の図6 (IO36 ← DIO2、IO37 → DIO1、IO38 → DIO0)、実体配線図は 9-2 の図7 と同じ。電池の配線を描き込んだ形を図5 に置く。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図5 9K で組むとき。IO38 → DIO0 (err_out)、IO37 → DIO1、IO36 ← DIO2
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic・Patterns
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j2 yellow
+  - AD.DIO2 -- j3 blue
 ```
 
-- 合成・配置配線は 8-25 の 20K の 3 手 (`synth_gowin -family gw2a`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) で通した。
-  `dff1` の Gowin の `DFF` は 20K の品種 (GW2A) でも置けて、LUT4 43・ALU 18・DFF 21・IOB 5、`Max frequency` 1550.39 MHz (27 MHz で PASS)。書き込みは未実行
-- 20K は FPGA が別の品種なので、τ と窓の幅 (この題の仮の値) も 9K と同じとは限らない
+</details>
+
+- 部品は 20K と同じで、U1 を Sipeed Tang Nano 9K (GW1NR-9)、ブレッドボードを full (63 列) に替える
+
+| 信号 | 20K のピン | 9K のピン |
+| --- | --- | --- |
+| `clk` (ボードの 27 MHz) | 4 (8-25) | 52 |
+| `err_out` (DIO0) | ヘッダ 1 番 = IO73 | ヘッダ 1 番 = IO38 |
+| `sync_out` (DIO1) | ヘッダ 2 番 = IO74 | ヘッダ 2 番 = IO37 |
+| `async_in` (DIO2) | ヘッダ 3 番 = IO75 | ヘッダ 3 番 = IO36 |
+| `led_n` (ボードの LED、0 で点く) | 15 (8-25) | 10 |
+
+制約ファイルで替わるのは `IO_LOC` の 5 行だけ。置き場は `sim/06-metastable.cst` (9-2 の `sync2.cst` に `led_n` の 10 番ピンを足した形)。
+
+```text
+IO_LOC "clk" 52;
+IO_LOC "async_in" 36;
+IO_LOC "sync_out" 37;
+IO_LOC "err_out" 38;
+IO_LOC "led_n" 10;
+```
+
+9K の合成・配置配線は、機種の名前を替えて打つ。
+
+```bash
+# WSL2 の bash
+yosys -p "read_verilog top_meta.v meta_detect.v; synth_gowin -top top_meta -json m.json; stat"
+nextpnr-himbaechel --json m.json --write pm.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=meta.cst --freq 27
+gowin_pack -d GW1N-9C -o m.fs pm.json
+```
+
+- 合成した結果は 20K と同じく DFF 20・DFFE 1。`ra` と `rb` は 2 つとも残った
+- `Max frequency` は 1209.19 MHz (一番遅い経路 0.83 ns)。最小の余裕 (slack) は 36.21 ns で、1 段目が決まるのを待てる時間は少なくとも 37.04 − 0.83 = 36.21 ns
+- 待てる時間 36.21 ns での MTBF の目安は log10(MTBF / 秒) = 310.78 (モデルの仮の値 W = 100 ps・τ = 50 ps による)。20K の 36.39 ns との差は 0.18 ns で、MTBF は e<sup>3.6</sup> ≈ 37 倍しか違わない
+- 9K と 20K は FPGA が別の品種なので、τ と窓の幅 (この題の仮の値) も同じとは限らない
+
+</details>
 
 ## 部品
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み |
-| — | ブレッドボード (full、63 列) | 1 | 9-2 のまま |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA ボード。USB-C から給電と書き込み |
+| — | ブレッドボード (half、30 列) | 1 | 9-2 のまま |
 | — | ジャンパ線 | 9 本 | 9-2 のまま (GND の 3 本、DIO の 3 本、電池の + の 3 本) |
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
@@ -384,7 +403,7 @@ IO_LOC "led_n" 15;
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図5 3 秒の窓で err_out は一度も 1 にならない (MTBF の目安は 10^310 秒)
+title: 図4 3 秒の窓で err_out は一度も 1 にならない (MTBF の目安は 10^312 秒)
 device: ad3
 time: 300ms/div
 sample: 10kHz
@@ -401,9 +420,9 @@ cursors: [500ms, 2.5s]
 
 | 項目 | 見るべき値 | どこで得たか |
 | --- | --- | --- |
-| 1 段目が待てる時間 | 36.21 ns 以上 | 37.04 ns − 0.83 ns (nextpnr の見積り) |
-| 食い違いの回数 | 0 回 (MTBF の目安 10<sup>310</sup> 秒) | 計算値 (τ と W は仮の値) |
-| 食い違いの回数 (実機、1 時間) | 測って書く | 板の LED が点かないか、`err_out` に 1 が出ないかを見る |
+| 1 段目が待てる時間 | 36.39 ns 以上 | 37.04 ns − 0.64 ns (nextpnr の見積り) |
+| 食い違いの回数 | 0 回 (MTBF の目安 10<sup>312</sup> 秒) | 計算値 (τ と W は仮の値) |
+| 食い違いの回数 (実機、1 時間) | 測って書く | ボードの LED が点かないか、`err_out` に 1 が出ないかを見る |
 | `sync_out` の遅れ | 37.04〜74.07 ns (9-2 と同じ) | 計算値 |
 
 0 回なら、モデルの目安と矛盾しない。1 回でも出たら、待てる時間が足りないのではなく、配線の誤り
@@ -412,19 +431,22 @@ cursors: [500ms, 2.5s]
 
 ## シミュレーションでの確かめ
 
-置き場は `sim/06-metastable.v`・`sim/06-metastable-top.v`・`sim/06-metastable.cst`・`sim/06-metastable-20k.cst`・`sim/06-metastable-model.v`・`sim/06-metastable-tb.v`。
+置き場は `sim/06-metastable.v`・`sim/06-metastable-top.v`・`sim/06-metastable-20k.cst`・`sim/06-metastable.cst`・`sim/06-metastable-model.v`・`sim/06-metastable-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (Verilator 5.042、`-Wall`、`top_meta` と `meta_detect`) | 警告 0 件 | 0 件 (`sim/` ではファイル名が違うので `-Wno-DECLFILENAME` を足した) | 合った |
 | モデル (Icarus Verilog 12.0、`-Wall`) | 本文の `text` | 同じ行が出た | 合った |
 | 図2 の時刻 | D・Q1・Q の変わり目 | VCD の値 (1 fs 刻み) を 1 ps に丸めた | 合った |
-| 合成 (Yosys 0.70+16) | DFF 20・DFFE 1 | 同じ。`ra`・`rb` を `(* keep *)` 付きの普通の `reg` にすると FF 18 個 (DFF 2・DFFE 16) で `rb`・`err`・`seen` が消えた | 合った |
-| 配置配線 (nextpnr-himbaechel 0.11.1-63、`--freq 27`) | 1209.19 MHz、最小の余裕 36.21 ns | 同じ (PASS at 27.00 MHz)。LUT4 43・ALU 18・DFF 21 | 合った |
-| `gowin_pack` | ビットストリームができる | `.fs` ができた (書き込みは未実行) | 合った |
-| 20K (`sim/06-metastable-20k.cst`) | 合成・配置配線・ビットストリームが通る | LUT4 43・ALU 18・DFF 21・IOB 5、1550.39 MHz (PASS at 27.00 MHz)、`.fs` ができた | 合った |
+| 合成 (Yosys 0.70+16、20K) | DFF 20・DFFE 1 | 同じ | 合った |
+| 配置配線 (20K、nextpnr-himbaechel 0.11.1-63、`--freq 27`) | 1550.39 MHz、最小の余裕 36.39 ns | 同じ (PASS at 27.00 MHz、slack の最小 36,392 ps)。LUT4 43・ALU 18・DFF 21・IOB 5 | 合った |
+| モデルの MTBF (待てる時間 36.39 ns) | log10 = 312.35 | 同じ (Icarus Verilog 14.0 devel) | 合った |
+| `gowin_pack` (20K) | ビットストリームができる | `.fs` ができた (書き込みは未実行) | 合った |
+| 9K の合成 (Yosys 0.70+16) | DFF 20・DFFE 1 | 同じ。`ra`・`rb` を `(* keep *)` 付きの普通の `reg` にすると FF 18 個 (DFF 2・DFFE 16) で `rb`・`err`・`seen` が消えた | 合った |
+| 9K の配置配線 | 1209.19 MHz、最小の余裕 36.21 ns | 同じ (PASS at 27.00 MHz)。LUT4 43・ALU 18・DFF 21 | 合った |
+| 9K のモデルの MTBF (待てる時間 36.21 ns) | log10 = 310.78 | 同じ (試験台の値が 36.21 だった版の出力) | 合った |
 
-確かめていない数: GW1NR-9 の実物の τ と窓の幅 (データシートに無く、測るにはクロックを上げて食い違いの数を数える)、実機の食い違いの回数。
+確かめていない数: GW2AR-18 と GW1NR-9 の実物の τ と窓の幅 (データシートに無く、測るにはクロックを上げて食い違いの数を数える)、実機の食い違いの回数。
 
 ## 出典
 
