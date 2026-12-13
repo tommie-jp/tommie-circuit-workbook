@@ -184,6 +184,19 @@ Alerts keep their kind (`> [!WARNING]`, `> [!NOTE]`). "実機で動かしてい�
 | みの虫クリップ | alligator clip | |
 | 被覆線 | insulated wire | |
 | 変換基板 / DIP 化基板 | breakout board | |
+| タクトスイッチ | tactile switch | |
+| 回路の教科書 / NanoVNA の教科書 | the circuits book / the NanoVNA book | "4-20 of the circuits book" |
+| 位相余裕 / ループ利得 | phase margin / loop gain | |
+| 電源電圧変動除去比 / 同相信号除去比 | PSRR / CMRR | |
+| 入力換算雑音 / 等価雑音帯域幅 | input-referred noise / equivalent noise bandwidth (ENBW) | |
+| 自己共振周波数 | self-resonant frequency (SRF) | |
+| 寄生容量 / 浮遊容量 | parasitic capacitance / stray capacitance | |
+| 窓関数 / 分解能帯域幅 / ビン | window function / resolution bandwidth (RBW) / bin | |
+| 伝搬遅延 / スキュー | propagation delay / skew | |
+| セットアップ時間 / ホールド時間 | setup time / hold time | |
+| 行き過ぎ / 揺れ | overshoot / ringing | |
+| 一点接地 | single-point grounding | |
+| 端子台 | terminal block | |
 
 Instruments and tools keep their names: Analog Discovery 3 (AD3), WaveForms (menu names Scope, Wavegen, Supplies,
 Logic, Spectrum, Network, Patterns, Protocol), LiteVNA64, NanoVNA, tinySA Ultra, LTspice, Pico 2, Pico SDK,
@@ -204,7 +217,7 @@ MicroPython, Verilator, Yosys, nextpnr.
 - Section and table headings use sentence case ("Parts list", not "Parts List").
 - Do not write `1s` / `2s` / `0s` for digits (en-check reads them as seconds): use "ones place", "twos place", "zeros and ones".
 - Title limits are by width, not only by count: a `scope`, `spectrum`, `vna`, `graph` or `copper` title is cut with "…" past
-  about 55 characters, a `breadboard` title on a half board past about 50 and `notes:` past about 55–60. Shorten the title and render the figure to check.
+  about 55 characters, a `breadboard` title on a half board past about 50, a `logic` title past about 48, and `notes:` past about 55–60. Shorten the title and render the figure to check.
 - Inside a figure `title:` and `- text:` annotation do not use a colon followed by a space, `=` or `;` — YAML breaks (the annotation
   disappears from the figure) or the fence's own check refuses it. Use a comma or a dash.
 - Cross-book references: write the book name ("10-3 of the Analog Discovery book").
@@ -220,6 +233,12 @@ MicroPython, Verilator, Yosys, nextpnr.
 - Code is copied byte for byte. The one exception is a Japanese string inside code (a `print` label): en-check refuses
   Japanese in a fence, so translate the string and nothing else. The Japanese file stays the source for `npm run pico:test`.
 - IC pin numbers: in prose `pin N`. Keep `PIN N` only where the Japanese chapter writes it in a breadboard figure (chapters 10 and 12).
+- Measured or calculated data for a figure (`data:` → `.csv`, `.s1p`, `.s2p`): every fence refuses `/` and `..` in `data:`, so copy the
+  Japanese file byte for byte, under the same name, into the English chapter folder, and keep the `data:` line as in the Japanese fence
+  (only a legend word such as 計算 → "calculated" is translated). The copy must stay identical to the Japanese file.
+- Inside a `circuit` title the fence also refuses `±`, `×` and Greek letters such as `τ`: write "plus/minus 5 V", "times", "time constant".
+- Japanese reading notes for units and letters ("(キロオーム)", "µ はマイクロ") are dropped. A Greek letter used as a symbol still gets its name once.
+- A fence name in Japanese (a device pin such as 端) is translated (`end`) everywhere it appears in that fence, because en-check refuses Japanese in a fence.
 
 ## Style
 
