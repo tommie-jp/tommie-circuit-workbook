@@ -1,10 +1,11 @@
 `timescale 1ns / 1ps
 // 試験のためのフラッシュのモデル。0x9F (JEDEC ID) と 0x03 (読み出し) にだけ答える。
 // 0xAB (パワーダウンから起こす) を受けるまでは、何にも答えない (MISO は 1 のまま)。
-// 中身は 0x100000 番地から "Hello, Tang 9K!\n" の 16 字、ほかは消したままの 0xFF。
+// 中身は 0x100000 番地から TEXT の 16 字 (既定は "Hello, Tang 9K!\n")、ほかは消したままの 0xFF。
 // SCK の立ち上がりで MOSI を読み、立ち下がりで MISO を変える (モード 0)
 module flash_model #(
-    parameter [23:0] ID = 24'h856016      // Sipeed の例のモデル P25Q32H.v と同じ値 (メーカー 0x85・種類 0x60・容量 0x16)
+    parameter [23:0]  ID   = 24'h856016,             // Sipeed の例のモデル P25Q32H.v と同じ値 (メーカー 0x85・種類 0x60・容量 0x16)
+    parameter [127:0] TEXT = "Hello, Tang 9K!\n"      // 0x100000 番地から置く 16 字
 ) (
     input      cs_n,
     input      sck,
@@ -12,11 +13,9 @@ module flash_model #(
     output reg miso
 );
     reg [7:0]  text [0:15];
+    integer    i;
     initial begin
-        text[0]  = "H"; text[1]  = "e"; text[2]  = "l"; text[3]  = "l";
-        text[4]  = "o"; text[5]  = ","; text[6]  = " "; text[7]  = "T";
-        text[8]  = "a"; text[9]  = "n"; text[10] = "g"; text[11] = " ";
-        text[12] = "9"; text[13] = "K"; text[14] = "!"; text[15] = 8'h0A;
+        for (i = 0; i < 16; i = i + 1) text[i] = TEXT[127 - 8 * i -: 8];
         miso = 1'b1;
     end
 

@@ -16,14 +16,15 @@ device: FPGA
 > 届くバイトを確かめ、合成・配置配線・ビットストリーム作りまで手元の PC で通した。書き込みと、実物のフラッシュの答えは確かめていない。
 > フラッシュの型番も確かめていない。「見るべき値」はシミュレーションの値。
 
-Tang Nano 9K には **32 Mbit (4 M バイト) の SPI フラッシュ**が載っている。ビットストリームを残す所として 8-12 で名前が出た石で、
+Tang Nano 20K には **64 Mbit (8 M バイト) の SPI フラッシュ**が載っている。ビットストリームを残す所として 8-12 で名前が出た石で、
 FPGA の 59〜62 番ピンにつながっている。この 4 本を自分の回路から動かせば、**フラッシュをデータの置き場として読める。**
-ブロック RAM (468 kbit、8-11) に入らない大きな表・絵・プログラムを置くのに使う。
+ブロック RAM (828 kbit、8-2) に入らない大きな表・絵・プログラムを置くのに使う。
+Tang Nano 9K で組むときは、題の終わりの「Tang Nano 9K で組むとき」を開く (8-2)。
 
 この題では、フラッシュの **ID の 3 バイト**と、**0x100000 番地からの 16 バイト**を読んで、ボードの USB シリアル (8-26) で PC へ送る。
 
-Analog Discovery 3 は入れない。フラッシュの 4 本も USB シリアルもボードの上の配線で、ヘッダに出ていない。実体配線図は、ボードを電池で動かす配線 (図3) だけを描く。
-画面の図は、シミュレーションの変わり目の時刻から描いた (図2)。
+Analog Discovery 3 は入れない。フラッシュの 4 本も USB シリアルもボードの上の配線で、ヘッダに出ていない。回路図も描かない (ヘッダにつなぐ部品が無い)。
+実体配線図は、ボードを電池で動かす配線 (図3) だけを描く。画面の図は、シミュレーションの変わり目の時刻から描いた (図2)。
 
 ## フラッシュの命令
 
@@ -32,14 +33,19 @@ SPI はモード 0 (7-4)。この題で使う命令は 3 つ。
 
 | 命令 | 名前 | FPGA が送る | フラッシュが返す |
 | --- | --- | --- | --- |
-| 0xAB | パワーダウンから起こす | 命令の 1 バイトだけ | なし。起きるまで 30 µs (マイクロ秒) 待つ |
+| 0xAB | パワーダウンから起こす | 命令の 1 バイトだけ | なし。起きるまで待つ (9K の例のモデルでは 30 µs (マイクロ秒)) |
 | 0x9F | ID を読む | 命令の 1 バイト | メーカー・種類・容量の 3 バイト |
 | 0x03 | 読み出し | 命令と番地 3 バイト (上位から) | その番地から 1 バイトずつ。CS を上げるまで番地が 1 ずつ進む |
 
-- 命令の番号と 30 µs は、Sipeed の例 (TangNano-9K-example の `picotiny/sim/P25Q32H.v`、Puya P25Q32H のモデル) の `RES`・`RDID`・`READ1X`・`tRES1` から取った。
-  **ボードの石が P25Q32H かは未確認。** Sipeed のページには型番が無く、この例の名前が手がかりになるだけである
-- 0xAB を先に送るのは、同じ例の `spimemio_puya.v` が読む前にフラッシュを起こしているため。起きているフラッシュに送っても害は無い
-- 同じモデルでは、ID の 3 バイトは 0x85・0x60・0x16。容量の 0x16 は 2 の 22 乗バイト = 4 M バイト = 32 Mbit を表す
+- 3 つの命令は、書き込みの道具 openFPGALoader がどのフラッシュにも使う番号と同じ (`spiFlash.cpp` の `FLASH_POWER_UP` = 0xAB・`FLASH_READ` = 0x03、ID は 0x9F)。
+  番号の出どころと 30 µs は、9K の小節に書いた Sipeed の例 (Puya P25Q32H のモデル)
+- **20K の石の型番は確かめていない。** Sipeed のページは「64Mbits Flash」と書くだけで、回路図は開けなかった。手がかりは 2 つで、食い違う。
+  LiteX の 20K の設定は「XT25F64B」(XTX) と書き、20K に書き込んだ人の openFPGALoader の記録は「Winbond W25Q64」と出している。
+  作った時期で石が替わったのかもしれない
+- openFPGALoader は読んだ ID で石の名前を引く。表で「Winbond W25Q64」は ID 0xEF・0x40・0x17。この題のモデルにはこの値を置いた。
+  3 バイト目の 0x17 は容量で、2 の 23 乗バイト = 8 M バイト = 64 Mbit を表す。XT25F64B なら 1 バイト目 (メーカー) が違うはず (未確認)
+- 0xAB を先に送るのは、9K の例の `spimemio_puya.v` が読む前にフラッシュを起こしているため。起きているフラッシュに送っても害は無い。
+  20K の石が起きるまでの時間は確かめていないが、この題は 100 µs 待つ
 - 0x03 は遅い読み方で、石ごとに SCK の上限がある (未確認)。この題の SCK は 6.75 MHz
 
 ## つなぎ方
@@ -58,7 +64,7 @@ skinparam rectangle {
 }
 title 図1 flash_read が命令の順を決め、読んだバイトを 1 つずつ UART へ渡す
 
-rectangle "SPI フラッシュ\n32 Mbit" as F #E8F0FE
+rectangle "SPI フラッシュ\n64 Mbit" as F #E8F0FE
 rectangle "spi_byte\n1 バイトの送受" as S #E6F4EA
 rectangle "flash_read\n0xAB → 0x9F → 0x03" as C #FFF8E1
 rectangle "uart_tx (7-1)\n115 200 bps" as U #E6F4EA
@@ -70,7 +76,7 @@ S --> F : SCK (59)・MOSI (61)
 F --> S : MISO (62)
 C --> F : CS (60)
 C --> U : 読んだバイト
-U --> PC : txd (17)
+U --> PC : txd (69)
 @enduml
 ```
 
@@ -231,8 +237,9 @@ endmodule
 
 ### top.v と制約ファイル
 
-最上位は、電源を入れた直後の 15 クロックとボタン (4 番ピン) を押している間をリセットにして、`flash_read` を 1 つ入れるだけ (`sim/06-spi-flash-read-top.v`)。
-ボタンを離すたびに読み直す。送り終えると LED (10 番ピン) が点く。フラッシュの 4 本の制約は次のとおり。
+最上位は、電源を入れた直後の 15 クロックとボタン S1 (88 番ピン、押すと 1) を押している間をリセットにして、`flash_read` を 1 つ入れるだけ
+(`sim/06-spi-flash-read-top-20k.v` の `top_20k`)。ボタンを離すたびに読み直す。送り終えると LED (15 番ピン、0 で点く) が点く。
+クロックは 4 番、USB シリアルの `txd` は 69 番 (8-25・8-26)。制約ファイルは `sim/06-spi-flash-read-20k.cst`。フラッシュの 4 本は次のとおり。
 
 ```text
 IO_LOC "flash_clk" 59;
@@ -245,31 +252,33 @@ IO_LOC "flash_miso" 62;
 IO_PORT "flash_miso" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 ```
 
-番号は Sipeed の例 (`picotiny/project/picotiny.cst` の `flash_clk`・`flash_csb`・`flash_mosi`・`flash_miso`) と同じ。
-Gowin のピンの表 (UG803) では、この 4 本は MCLK・MCS_N・MO・MI という名前で、**FPGA が自分でフラッシュからビットストリームを読む働き (MSPI) のピン**である。
+番号は LiteX の 20K の設定 (`sipeed_tang_nano_20k.py` の `spiflash`: `clk` 59・`cs_n` 60・`mosi` 61・`miso` 62) と同じ。
+Sipeed の 20K の例には、フラッシュのピンを使う制約ファイルが無かった。
+Apicula の GW2AR-18 (QN88) のピンの表では、この 4 本は MCLK・MCS_N・MO・MI という名前で、**FPGA が自分でフラッシュからビットストリームを読む働き (MSPI) のピン**である。
+9K でも番号は同じ 59〜62 番 (9K の小節)。
 
 ## 動かす
 
 ```bash
 # WSL2 の bash
-yosys -p "read_verilog top.v flash_read.v spi_byte.v uart_tx.v; synth_gowin -top top -json top.json; stat"
+yosys -p "read_verilog top_20k.v flash_read.v spi_byte.v uart_tx.v; synth_gowin -family gw2a -top top_20k -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C \
     --vopt cst=top.cst --freq 27
-gowin_pack -d GW1N-9C --mspi_as_gpio -o top.fs pnr.json
-openFPGALoader -b tangnano9k top.fs
+gowin_pack -d GW2A-18C --mspi_as_gpio -o top.fs pnr.json
+openFPGALoader -b tangnano20k top.fs
 ```
 
-8-4 と違うのは 3 行目の **`--mspi_as_gpio`** だけ。MSPI の 4 本を、ふつうの入出力として使う指定である。
+機種の名前は 8-25 の「4 手の打ち方」のとおり。8-25 と違うのは 3 行目の **`--mspi_as_gpio`** だけ。MSPI の 4 本を、ふつうの入出力として使う指定である。
 
 - Apicula の説明は「Configure MSPI pins as GPIO」「**Warning: This disables MSPI programming functionality**」。
   MSPI の働きが止まるので、**この回路が動いている間、FPGA はこのフラッシュから自分で起動できない**
-- GW1NR-9 は FPGA の中にもフラッシュを持つ (Gowin のデータシート DS117)。openFPGALoader のボードの表も Tang Nano 9K を「Flash: IF/EF」(内蔵と外付け) と書く。
-  ビットストリームを内蔵の側に置けば、外付けの 32 Mbit はまるごとデータに使えるはずだが、どちらに書かれるかは 8-12 のとおり**未確認**
+- GW2AR-18 は FPGA の中にフラッシュを持たない。Sipeed のページも「外付けのフラッシュにファームウェアを置く」と書く。ビットストリームは、このフラッシュの頭に置かれる。
+  LiteX の 20K の設定は `use_mspi_as_gpio` を 1 にしてこのフラッシュを使っている (ふだんどおりこのフラッシュから起動できるかは未確認)
 - `--mspi_as_gpio` を付けた回路を書いたあと、次の書き込みが USB (JTAG) から通るかも**未確認**。試すうちは SRAM に書く (4 行目。電源を切れば元に戻る)
-- 手元では、`--mspi_as_gpio` を付けなくても配置配線は 59〜62 番を受け付け、`.fs` もできた。付けた物と付けない物は同じ大きさで、中身が 8 バイト違った
+- 手元では、`--mspi_as_gpio` を付けなくても配置配線は 59〜62 番を受け付け、`.fs` もできた。付けた物と付けない物は同じ大きさで、中身が 14 バイト違った
 
-4 行目は**未実行**。PC では、先にポートを開いてからボードのボタンを押して離す (回路はリセットのあと 1 回だけ送る)。
+4 行目は**未実行**。PC では、先にポートを開いてからボードのボタン S1 を押して離す (回路はリセットのあと 1 回だけ送る)。
 
 ```python
 import serial
@@ -288,12 +297,12 @@ openFPGALoader の `--help` には、番地を指定する `-o` (`--offset`、�
 
 ```bash
 # WSL2 の bash
-printf 'Hello, Tang 9K!\n' > data.bin
-openFPGALoader -b tangnano9k --external-flash -o 0x100000 data.bin
+printf 'Hello, Tang 20K!' > data.bin
+openFPGALoader -b tangnano20k --external-flash -o 0x100000 data.bin
 ```
 
-**未実行。** この打ち方で Tang Nano 9K のフラッシュの 0x100000 番地に書けるかは確かめていない。
-0x100000 (1 M バイト目) にしたのは、ビットストリーム (約 258 k バイト、8-12) が先頭に置かれていても重ならないため。
+**未実行。** この打ち方で Tang Nano 20K のフラッシュの 0x100000 番地に書けるかは確かめていない。20K のフラッシュへの書き方 (`-f` か `--external-flash` か) も 8-12 のとおり未確認。
+0x100000 (1 M バイト目) にしたのは、20K のビットストリーム (約 577 キロバイト、8-12) が先頭に置かれていても重ならないため。
 
 ## SCK と MOSI・MISO に見えるはずの波形
 
@@ -305,7 +314,7 @@ openFPGALoader -b tangnano9k --external-flash -o 0x100000 data.bin
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図2 0x9F を送ると、次の 8 クロックで 0x85 が返る (モデルの値)
+title: 図2 0x9F を送ると、次の 8 クロックで 0xEF が返る (モデルの値)
 device: generic
 time: 300ns/div
 start: -300ns
@@ -313,29 +322,135 @@ signals:
   CS: edges -300ns=1 0ns=0
   SCK: edges -300ns=0 148ns=1 222ns=0 296ns=1 370ns=0 444ns=1 519ns=0 593ns=1 667ns=0 741ns=1 815ns=0 889ns=1 963ns=0 1037ns=1 1111ns=0 1185ns=1 1259ns=0 1482ns=1 1556ns=0 1630ns=1 1704ns=0 1778ns=1 1852ns=0 1926ns=1 2000ns=0 2074ns=1 2148ns=0 2222ns=1 2296ns=0 2370ns=1 2445ns=0 2519ns=1 2593ns=0
   MOSI: edges -300ns=1 222ns=0 519ns=1 1407ns=0
-  MISO: edges -300ns=1 1556ns=0 2148ns=1 2296ns=0 2445ns=1 2593ns=0
+  MISO: edges -300ns=1 1852ns=0 2000ns=1 2593ns=0
 cursors: [148ns, 296ns]
 ```
 
 </details>
 
 - MOSI は 0x9F = 1001 1111 を上のビットから出す。SCK の立ち上がり (148 ns から 148 ns ごと) の所で 1・0・0・1・1・1・1・1 と読める
-- MISO は 2 バイト目の 8 クロックで 0x85 = 1000 0101。フラッシュは SCK の立ち下がりで次のビットを出し、FPGA は次の立ち上がりの直前に読む
+- MISO は 2 バイト目の 8 クロックで 0xEF = 1110 1111 (20K のモデルの値)。フラッシュは SCK の立ち下がりで次のビットを出し、FPGA は次の立ち上がりの直前に読む。
+  2593 ns の立ち下がりは、ID の 2 バイト目 (0x40) の頭の 0
 - 1 バイト目と 2 バイト目の間 (1259 ns から 1482 ns) は、SCK の L が 3 クロックぶん長い。`flash_read` が次のバイトを頼むまでの時間
 - X1 から X2 が SCK の 1 周期 148 ns (6.75 MHz)
-- このあと 0x85 を UART で送る 86.8 µs の間、SCK は止まる。図の窓 (3 µs) には入らない
+- このあと 0xEF を UART で送る 86.8 µs の間、SCK は止まる。図の窓 (3 µs) には入らない
 
 ## 電池で動かす
 
-図3 は、書き込んだあとの Tang Nano 9K を単 3 電池 3 本 (4.5 V) で動かす配線。読んだ値は USB シリアルで PC へ送るので、PC で読むあいだは USB をつないだままにする (D<sub>1</sub> があるので電池をつないだままでもよい)。
+図3 は、書き込んだあとの Tang Nano 20K を単 3 電池 3 本 (4.5 V) で動かす配線。読んだ値は USB シリアルで PC へ送るので、PC で読むあいだは USB をつないだままにする (D<sub>1</sub> があるので電池をつないだままでもよい)。
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/06-spi-flash-read.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/06-spi-flash-read-1.svg)
 
 <details><summary>図の元 (breadboard フェンス)</summary>
 
 ```breadboard
 # ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
-title: 図3 Tang Nano 9K を単 3 電池 3 本で動かす
+title: 図3 Tang Nano 20K を単 3 電池 3 本で動かす
+board: full
+parts:
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  U1: tang-nano-20k @ b10 onboard=S1,LED
+  W1:
+    type: usb-cable
+    from: U1.USB
+  D1: schottky c1 c5 1N5819 cap=above
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+```
+
+</details>
+
+- 電池の + は 1 列 (`a1`) へ入れ、ショットキーダイオード D<sub>1</sub> (1N5819。`c1` がアノード、帯の側のカソードが `c5`) を通して
+  上の + レール (`a5` から) へ。+ レールからボードの `5V` (40 番ピン、10 列) へ赤の線を下ろす。
+  電池の − は上の − レールへ、ボードの `GND` (39 番ピン、11 列) も − レールへ
+- **D<sub>1</sub> は、USB のケーブルと電池を同時につないだとき、USB の 5 V が電池へ流れ込むのを止める** (01-circuits 11-11 で Pico 2 の VSYS に入れたのと同じ考え)。
+  電池の 4.5 V は D<sub>1</sub> で 0.3 V ほど下がり、`5V` には約 4.2 V が入る (計算値)。USB をつなぐと USB の 5 V のほうが高いので、ボードは USB から電気を取る
+- ボードは 10 列から挿し、左の 1〜9 列を電池と D<sub>1</sub> に空ける。USB-C のケーブルは書き込みのとき (図の左) だけ要る
+- 図にはボードの上の S1 (読み直すボタン) と LED (15 番ピンは左端の 1 個) だけを描いた
+- **`5V` のピンから入れた電気でボードが動くか、4.2 V でボードの中の電源 (3.3 V ほか) が出るかは確かめていない** (8-3)。
+  動かないときは、ニッケル水素電池 4 本 (4.8 V) に替えるか、USB-C から給電する
+- ブレッドボードを流れるのはボードの電流 (100 mA 前後の見込み。測っていない) だけで、ブレッドボードの範囲 (1 穴 200 mA・全体 500 mA) に収まる
+
+### Tang Nano 9K で組むとき
+
+<details><summary>9K のフラッシュ・ピンの表・最上位と制約・打ち方と結果・実体配線図 (図4)</summary>
+
+Tang Nano 9K (8-2) には **32 Mbit (4 M バイト) の SPI フラッシュ**が載っている。つながるピンは 20K と同じ 59〜62 番で、`flash_read` と `spi_byte` は 1 行も変えない。
+替わるのは最上位と制約ファイルだけ (置き場は `sim/06-spi-flash-read-top.v` の `top` と `sim/06-spi-flash-read.cst`)。
+
+| 信号 | 20K のピン | 9K のピン |
+| --- | --- | --- |
+| `flash_clk`・`flash_cs_n`・`flash_mosi`・`flash_miso` | 59・60・61・62 | 59・60・61・62 (同じ) |
+| `clk` (ボードの 27 MHz) | 4 | 52 |
+| 読み直すボタン | 88 (`btn`。押すと 1) | 4 (`rst_n`。押すと 0) |
+| `txd` (ボードの USB シリアル。図1 の txd) | 69 | 17 |
+| 送り終えた LED (`fin_n`。0 で点く) | 15 | 10 |
+
+- 9K のフラッシュの型番も**未確認**。Sipeed のページには型番が無く、Sipeed の例 (TangNano-9K-example の `picotiny/sim/P25Q32H.v`、Puya P25Q32H のモデル) の名前が手がかりになるだけである。
+  命令の番号と起きるまでの 30 µs は、このモデルの `RES`・`RDID`・`READ1X`・`tRES1` から取った
+- 同じモデルでは、ID の 3 バイトは 0x85・0x60・0x16。容量の 0x16 は 2 の 22 乗バイト = 4 M バイト = 32 Mbit を表す。9K の試験では、モデルにこの ID と `Hello, Tang 9K!` と改行の 16 字を置いた
+- 9K のピンの番号は Sipeed の例 (`picotiny/project/picotiny.cst` の `flash_clk`・`flash_csb`・`flash_mosi`・`flash_miso`) と同じ。
+  Gowin のピンの表 (UG803) でも MCLK・MCS_N・MO・MI
+- 9K のブロック RAM は 468 kbit (8-11)
+
+9K の最上位は、リセットを `(por != 4'd15) || !rst_n` にする (ボタンが押すと 0 のため)。ほかは `top_20k` と同じ。9K の制約ファイルは次のとおり。
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "flash_clk" 59;
+IO_PORT "flash_clk" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "flash_cs_n" 60;
+IO_PORT "flash_cs_n" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "flash_mosi" 61;
+IO_PORT "flash_mosi" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "flash_miso" 62;
+IO_PORT "flash_miso" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "txd" 17;
+IO_PORT "txd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "fin_n" 10;
+IO_PORT "fin_n" PULL_MODE=UP DRIVE=8;
+```
+
+9K の合成から書き込みまでは、機種の名前を替えて打つ。
+
+```bash
+# WSL2 の bash
+yosys -p "read_verilog top.v flash_read.v spi_byte.v uart_tx.v; synth_gowin -top top -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
+    --vopt cst=top.cst --freq 27
+gowin_pack -d GW1N-9C --mspi_as_gpio -o top.fs pnr.json
+openFPGALoader -b tangnano9k top.fs
+```
+
+- GW1NR-9 は FPGA の中にもフラッシュを持つ (Gowin のデータシート DS117)。openFPGALoader のボードの表も Tang Nano 9K を「Flash: IF/EF」(内蔵と外付け) と書く。
+  ビットストリームを内蔵の側に置けば、外付けの 32 Mbit はまるごとデータに使えるはずだが、どちらに書かれるかは 8-12 のとおり**未確認**
+- 9K でも `--mspi_as_gpio` を付けなくても `.fs` はでき、付けた物と付けない物は同じ大きさ (2,069,320 バイト) で、中身が 8 バイト違った
+- 使った量は 20K と同じ LUT4 226・ALU 62・DFF 101・IOB 8 (nextpnr の数え方)。最高の周波数は 131.46 MHz (27 MHz で PASS)
+- データは `printf 'Hello, Tang 9K!\n' > data.bin` を `openFPGALoader -b tangnano9k --external-flash -o 0x100000 data.bin` で書く (**未実行**)。
+  9K のビットストリーム (約 258 キロバイト、8-12) とも重ならない
+- 9K の ID の命令の答えは、モデルでは 0x85 = 1000 0101 (図2 の MISO の形が 20K と違う)
+
+図4 は、9K を電池で動かす配線。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/06-spi-flash-read-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図4 Tang Nano 9K を単 3 電池 3 本で動かす
 board: full
 parts:
   BAT:
@@ -366,7 +481,9 @@ wires:
 - ボードは 10 列から挿し、左の 1〜9 列を電池と D<sub>1</sub> に空ける。USB-C のケーブルは書き込みのとき (図の左) だけ要る
 - **`5V` のピンから入れた電気でボードが動くか、4.2 V でボードの中の電源 (3.3 V ほか) が出るかは確かめていない** (ボードの回路図を読めていない)。
   動かないときは、ニッケル水素電池 4 本 (4.8 V) に替えるか、USB-C から給電する
-- ブレッドボードを流れるのはボードの電流 (100 mA 前後の見込み。測っていない) だけで、板の範囲 (1 穴 200 mA・全体 500 mA) に収まる
+- ブレッドボードを流れるのはボードの電流 (100 mA 前後の見込み。測っていない) だけで、ブレッドボードの範囲 (1 穴 200 mA・全体 500 mA) に収まる
+
+</details>
 
 ## 見るべき値
 
@@ -375,49 +492,64 @@ wires:
 | 見る所 | シミュレーション | 実機 (測って書く) |
 | --- | --- | --- |
 | PC に届くバイト数 | 19 | |
-| ID の 3 バイト | 85 60 16 (モデルに置いた値。P25Q32H なら同じはず) | |
-| 0x100000 からの 16 バイト | `Hello, Tang 9K!` と改行 (モデルに置いた値) | 書く前は FF が 16 個のはず |
+| ID の 3 バイト | EF 40 17 (モデルに置いた値。W25Q64 なら同じはず。石が違えば 1 バイト目が違う) | |
+| 0x100000 からの 16 バイト | `Hello, Tang 20K!` (モデルに置いた値) | 書く前は FF が 16 個のはず |
 | SCK の周期 | 148.15 ns (6.750 MHz) | — (ヘッダに出ていない) |
-| 0xAB から次の命令まで | 100.1 µs (30 µs より長い) | — |
+| 0xAB から次の命令まで | 100.1 µs | — |
 | 読み出しの命令の CS = 0 の長さ | 1.33 ms (16 バイト。UART の 15 バイトぶんの待ちを含む) | — |
 | リセットから送り終えるまで | 2.81 ms | — |
 | 使った量 | LUT4 226・ALU 62・DFF 101・IOB 8 (nextpnr の数え方) | — |
 
 ID が FF FF FF か 00 00 00 なら、フラッシュが答えていない。`--mspi_as_gpio` の付け忘れ、ピンの番号、MISO と MOSI の取り違えを順に疑う。
-ID の 3 バイト目が 0x16 でなければ、容量が 32 Mbit でない石である (3 バイト目の読み方は石のデータシートで確かめる)。
+ID の 3 バイト目が 0x17 でなければ、容量が 64 Mbit でない石である (3 バイト目の読み方は石のデータシートで確かめる)。
+読めた ID は、20K の石の型番を決める手がかりになる。
 
 ## シミュレーションでの確かめ
 
 Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula 0.35.dev3)。
-置き場は `sim/06-spi-flash-read-spi-byte.v`・`sim/06-spi-flash-read.v`・`sim/06-spi-flash-read-top.v`・`sim/06-spi-flash-read.cst` と、
-試験の `sim/06-spi-flash-read-model.v` (0xAB で起き、0x9F と 0x03 に答える自作のフラッシュのモデル)・`sim/06-spi-flash-read-tb.v` (UART を PC の代わりに受けて期待の 19 バイトと比べる)。
+置き場は `sim/06-spi-flash-read-spi-byte.v`・`sim/06-spi-flash-read.v` と、20K の `sim/06-spi-flash-read-top-20k.v`・`sim/06-spi-flash-read-20k.cst`、
+9K の `sim/06-spi-flash-read-top.v`・`sim/06-spi-flash-read.cst`。試験は `sim/06-spi-flash-read-model.v` (0xAB で起き、0x9F と 0x03 に答える自作のフラッシュのモデル。ID と中身は `parameter`) と、
+`sim/06-spi-flash-read-20k-tb.v`・`sim/06-spi-flash-read-tb.v` (UART を PC の代わりに受けて期待の 19 バイトと比べる。20K と 9K)。
 `uart_tx` は 7-1 の原本 (`06-fpga/07-serial/sim/01-uart-tx.v`)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
-| lint (`-Wall`) | (記載なし) | 警告 0 件 | 合った |
-| 届くバイト | 19 バイト。85 60 16 と `Hello, Tang 9K!\n` | 19 バイト、違い 0 | 合った |
-| モデルが受けた命令 | 0xAB・0x9F・0x03 を 1 回ずつ | 1 回ずつ、ほかの命令 0 回 | 合った |
-| SCK | 148.15 ns (6.750 MHz) | 同じ | 合った |
+| lint (`top_20k`、`-Wall`) | (記載なし) | 警告 0 件 (`DECLFILENAME` を外して見た) | 合った |
+| 20K の届くバイト | 19 バイト。EF 40 17 と `Hello, Tang 20K!` | 19 バイト、違い 0 | 合った |
+| 20K のモデルが受けた命令 | 0xAB・0x9F・0x03 を 1 回ずつ | 1 回ずつ、ほかの命令 0 回 | 合った |
+| SCK | 148.15 ns (6.750 MHz) | 同じ (20K・9K) | 合った |
 | 0xAB のあとの待ち | 100.1 µs | 100.1 µs | 合った |
 | 読み出しの CS = 0 | 1.33 ms | 1.33 ms | 合った |
-| 送り終えるまで | 2.81 ms | 2.81 ms | 合った |
-| nextpnr の使用量 | LUT4 226・ALU 62・DFF 101・IOB 8 | 同じ | 合った |
-| 最高の周波数 | (記載なし) | 131.46 MHz (27 MHz で PASS。配置のたびに動く) | — |
-| `gowin_pack --mspi_as_gpio` | `.fs` ができ、付けない物と 8 バイト違う | 2,069,320 バイト、違い 8 バイト | 合った |
+| 送り終えるまで | 2.81 ms | 2.81 ms (20K・9K) | 合った |
+| 図2 の MISO の変わり目 | 1852 ns・2000 ns・2593 ns | 20K の試験の VCD から写した | 合った |
+| 20K の合成 (`-family gw2a`) | (記載なし) | LUT 164・MUX2_LUT 54・ALU 50・DFF 101 (DFF 9・DFFE 4・DFFR 3・DFFRE 74・DFFSE 11) | — |
+| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 226・ALU 62・DFF 101・IOB 8 | 同じ (LUT4 226 / 20,736、IOB 8 / 384) | 合った |
+| 20K の最高の周波数 | (記載なし) | 255.69 MHz (27 MHz で PASS。配置のたびに動く) | — |
+| 20K の `gowin_pack --mspi_as_gpio` | `.fs` ができ、付けない物と 14 バイト違う | 4,618,782 バイト、違い 14 バイト | 合った |
+| 9K の届くバイト | 19 バイト。85 60 16 と `Hello, Tang 9K!\n` | 19 バイト、違い 0 | 合った |
+| 9K のモデルが受けた命令 | 0xAB・0x9F・0x03 を 1 回ずつ | 1 回ずつ、ほかの命令 0 回 | 合った |
+| 9K の nextpnr の使用量 | LUT4 226・ALU 62・DFF 101・IOB 8 | 同じ | 合った |
+| 9K の最高の周波数 | 131.46 MHz | 131.46 MHz (27 MHz で PASS。配置のたびに動く) | 合った |
+| 9K の `gowin_pack --mspi_as_gpio` | `.fs` ができ、付けない物と 8 バイト違う | 2,069,320 バイト、違い 8 バイト | 合った |
 
 モデルは自作で、実物のフラッシュの時間の決まり (CS を上げておく最短の時間、SCK の上限、出力の遅れ) は見ていない。
-確かめていない数: 書き込み、実物の ID、フラッシュへデータを書く打ち方、`--mspi_as_gpio` のあとの書き込み (どれも実機が要る)。
+確かめていない数: 書き込み、実物の ID と 20K の石の型番、フラッシュへデータを書く打ち方、`--mspi_as_gpio` のあとの書き込み (どれも実機が要る)。
 
 ## 出典
 
 自作。`spi_byte` は 7-4 の `spi_master` を元にした。
 
-- フラッシュのピン (59〜62 番): Sipeed の [TangNano-9K-example の picotiny.cst](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/project/picotiny.cst)、
+- 20K のフラッシュの容量 (64 Mbit)・外付けのフラッシュに置くこと: Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+- 20K のフラッシュのピン (59〜62 番) と `use_mspi_as_gpio`: LiteX の [sipeed_tang_nano_20k.py (platforms)](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/platforms/sipeed_tang_nano_20k.py)、
+  石の名前 (XT25F64B): 同じく [sipeed_tang_nano_20k.py (targets)](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/targets/sipeed_tang_nano_20k.py)。
+  ピンの名前 (MCLK・MCS_N・MO・MI): Apicula の GW2A-18C のデータ (`apycula/GW2A-18C.msgpack.xz` の `pinout`、手元の OSS CAD Suite に入っている物)
+- 20K で読んだ石の名前 (Winbond W25Q64): 20K に書き込んだ人の記録 ([MiSTeryNano の INSTALLATION_LINUX.md](https://github.com/MiSTle-Dev/MiSTeryNano/blob/main/INSTALLATION_LINUX.md))。
+  ID と名前の対応・命令の番号: openFPGALoader の [spiFlashdb.hpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlashdb.hpp) と [spiFlash.cpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlash.cpp)
+- 9K のフラッシュのピン (59〜62 番): Sipeed の [TangNano-9K-example の picotiny.cst](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/project/picotiny.cst)、
   ピンの名前 (MCLK・MCS_N・MO・MI): Gowin の [UG803 (GW1NR-9 のピンの表)](https://cdn.gowinsemi.com.cn/UG803E.pdf)
-- 命令 (0xAB・0x9F・0x03)・ID の値・起きるまでの 30 µs: 同じ例の [P25Q32H.v](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/sim/P25Q32H.v) (Puya のフラッシュのモデル) と
+- 命令 (0xAB・0x9F・0x03)・9K の ID の値・起きるまでの 30 µs: 同じ例の [P25Q32H.v](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/sim/P25Q32H.v) (Puya のフラッシュのモデル) と
   [spimemio_puya.v](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/hw/spimemio_puya.v)
 - `--mspi_as_gpio`: Apicula の wiki の [gowin_pack](https://github.com/YosysHQ/apicula/wiki/gowin_pack)
-- 内蔵のフラッシュ: Gowin の [DS117 (GW1NR のデータシート)](https://cdn.gowinsemi.com.cn/DS117E.pdf)、
+- 9K の内蔵のフラッシュ: Gowin の [DS117 (GW1NR のデータシート)](https://cdn.gowinsemi.com.cn/DS117E.pdf)、
   ボードの表: openFPGALoader の [boards.yml](https://github.com/trabucayre/openFPGALoader/blob/master/doc/boards.yml)
-- フラッシュの容量 (32 Mbit): Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
+- 9K のフラッシュの容量 (32 Mbit): Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
