@@ -431,7 +431,7 @@
 
 | # | 題 | 段 | 基板 | 機種 |
 | --- | --- | --- | --- | --- |
-| 16-1 | [60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の回路の Pico 2 を Tang Nano 9K に替える](16-ethernet-10base-t/01-link-pulse.md) | 発展 | PF | FPGA |
+| 16-1 | [60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の回路の Pico 2 を Tang Nano 20K に替える](16-ethernet-10base-t/01-link-pulse.md) | 発展 | PF | FPGA |
 | 16-2 | [フレームを 1 個送る — マンチェスターと CRC-32 を回路で作り、FCS をシミュレーションで確かめる](16-ethernet-10base-t/02-tx-frame.md) | 発展 | PF | FPGA |
 | 16-3 | [受信 — 60 MHz で 6 倍に標本化してマンチェスターを復号し、送信を戻す試験で確かめる](16-ethernet-10base-t/03-rx-manchester.md) | 発展 | PF | FPGA |
 | 16-4 | [フレームを読み下す — 宛先の MAC と CRC を回路で調べ、ヘッダを USB シリアルに出す](16-ethernet-10base-t/04-rx-header.md) | 発展 | PF | FPGA |
