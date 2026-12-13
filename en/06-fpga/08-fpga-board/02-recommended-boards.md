@@ -7,13 +7,18 @@ tier: 50
 source: 自作 (値は各社・各店・Sipeed・Digilent・Lattice の公開ページ。調べた日は 2026-10-05)
 board: —
 device: FPGA
-ja: 834df2aef61d8b688624df44a9110f86aed8d926
+ja: 457cf5f1799b4c635176834795f646d16670de28
 ---
 
 # 8-2 Recommended FPGA boards — compared by size, features, price and amount of information
 
-This exercise compares the boards for Chapter 8. The figures and procedures in this book are written for the **Sipeed Tang Nano 9K**.
+This exercise compares the boards for Chapter 8. The figures and procedures in this book are written for the **Sipeed Tang Nano 20K**.
+To start cheaper, the **Tang Nano 9K** works too. Each exercise has a section "Building it with the Tang Nano 9K" (folded) with the figures and pins for the 9K.
 Other boards work too if you change the pin assignment (8-5) and the clock frequency.
+
+> [!NOTE]
+> In 2026-12 this book changed its standard board from the 9K to the 20K. **The rewrite is not finished, and some exercises still have the 9K in the main text.**
+> In those exercises the main figures are for the 9K, and the 20K is in the section "Building it with the Tang Nano 20K".
 
 It has no wiring diagram, no Analog Discovery 3 and no `logic` figure (**an exercise that is not built**. No signal is measured either).
 
@@ -27,8 +32,8 @@ AMD (Xilinx) Artix-7 uses the 6-input LUT6, and one LUT6 holds more logic.
 
 | Board | FPGA and size | On the board |
 | --- | --- | --- |
-| Sipeed Tang Nano 9K (the standard of this book) | Gowin GW1NR-9. LUT4 8,640, FF 6,480, block RAM 468 kbit, PLL 2 | 27 MHz oscillator, 6 LEDs, 2 buttons, HDMI, 32 Mbit SPI flash, 64 Mbit PSRAM, TF card, built-in USB-JTAG and UART |
-| Sipeed Tang Nano 20K | Gowin GW2AR-18. LUT4 20,736, FF 15,552, block RAM 828 kbit | 64 Mbit SDRAM, HDMI, 6 LEDs and 1 RGB LED, 2 buttons, TF card, 64 Mbit flash |
+| Sipeed Tang Nano 20K (the standard of this book) | Gowin GW2AR-18. LUT4 20,736, FF 15,552, block RAM 828 kbit | 64 Mbit SDRAM, HDMI, 6 LEDs and 1 RGB LED, 2 buttons, TF card, 64 Mbit flash |
+| Sipeed Tang Nano 9K | Gowin GW1NR-9. LUT4 8,640, FF 6,480, block RAM 468 kbit, PLL 2 | 27 MHz oscillator, 6 LEDs, 2 buttons, HDMI, 32 Mbit SPI flash, 64 Mbit PSRAM, TF card, built-in USB-JTAG and UART |
 | Sipeed Tang Primer 25K (kit) | Gowin GW5A-25. LUT4 23,040, block RAM 1,008 kbit, PLL 6 | kit of a core board and a dock. 3 PMODs, USB-A, a 2×20 pin header for SDRAM, 2 buttons |
 | Gowin RUNBER | Gowin GW1N-UV4. LUT count not verified | 12 MHz oscillator, 7-segment display, LEDs, RGB LED, DIP switches, push buttons |
 | Fomu (Lattice iCE40UP5K) | iCE40UP5K. LUT 5,280 (value from the iCEBreaker page. Same chip) | 48 MHz oscillator, 2 MB flash, plugs straight into USB, 4 touch pads, 1 RGB LED. Few pins, not suited to wiring experiments |
@@ -78,57 +83,66 @@ Each was counted once, so these are **rough guides**.
 - The Tang Nano 9K has the most Qiita articles of the Tang boards, but only to the degree that "searching in Japanese finds something"
 - The AMD and Intel university boards have the most on GitHub. But each costs 30,000 to 50,000 yen
 
-## Why this book picks the Tang Nano 9K
+## Why this book picks the Tang Nano 20K
 
-1. **Price**: 3.8 times a Pico 2. A small extra cost on top of the Pico 2 of Chapters 4–7
-2. **Size**: counters, a UART and a small CPU like TD4 fit (measured in 8-8)
+1. **Size and memory**: 2.4 times the LUT4 of the 9K, and 64 Mbit of SDRAM. One board carries even the exercises that need a main memory (LiteX in 8-27, LiteEth in 16-8)
+2. **The pin voltages are the same**: every header pin is 3.3 V. There is no 1.8 V bank to watch, as there is on the 9K ("Starting with the 9K" below)
 3. **Open tools**: Yosys and nextpnr (Apicula) carry it from synthesis to programming
 4. **Link to the origin of TD4**: [simpleTD4](https://github.com/asfdrwe/simpleTD4), the origin of Soft-FPGA-TD4,
    gives in its README the steps to run it on the first Tang Nano (GW1N-1). It is the same Gowin, so the Verilog goes on unchanged (8-22)
 
-Drawback: **BANK3 (IO79–IO86 in the right column) is 1.8 V**, and the other pins are 3.3 V. 5 V is not allowed (0-3, 8-5).
+Drawbacks: the **price** is 6.3 times a Pico 2 and 1.7 times the 9K. The header has 40 pins, fewer than the 9K (48).
+**The buttons on the board read 1 when pressed**, the opposite of the 9K (0 when pressed; table below). 5 V is not allowed (0-3, 8-5).
 
-## Sources of information on the Tang Nano 9K and 20K
+### Starting with the 9K
 
-When in doubt about the board, look at these pages first. The values and pin numbers in this book were also taken from them.
+The 9K is 3.8 times a Pico 2, 2,500 yen cheaper than the 20K. Counters, a UART and a small CPU like TD4 fit (measured in 8-8).
+
+- Open the section "Building it with the Tang Nano 9K" in each exercise. It has the schematic, the wiring diagram, the pin mapping and the constraint file for the 9K
+- **BANK3 (IO79–IO86 in the right column) is 1.8 V**, and the other pins are 3.3 V. Do not connect 3.3 V parts to BANK3
+- The exercises that need SDRAM (15-3, 8-27, 16-8) cannot be built on the 9K. The exercise on the PSRAM, which only the 9K has, is 15-2
+
+## Sources for the Tang Nano 9K and 20K
+
+When in doubt about a board, look at these pages first. The values and pin numbers in this book come from them too.
 
 | Board | Official (Sipeed) | Akizuki Denshi |
 | --- | --- | --- |
-| Tang Nano 9K | [Tang Nano 9K on the Sipeed Wiki](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html), [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) | [Tang Nano 9K (117448)](https://akizukidenshi.com/catalog/g/g117448/) |
-| Tang Nano 20K | [Tang Nano 20K on the Sipeed Wiki](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html), [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) | [Tang Nano 20K (130974)](https://akizukidenshi.com/catalog/g/g130974/) |
+| Tang Nano 9K | [Sipeed Wiki: Tang Nano 9K](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html), [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) | [Tang Nano 9K (117448)](https://akizukidenshi.com/catalog/g/g117448/) |
+| Tang Nano 20K | [Sipeed Wiki: Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html), [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) | [Tang Nano 20K (130974)](https://akizukidenshi.com/catalog/g/g130974/) |
 
-- **Sipeed Wiki**: the specifications, pinout diagram, schematic and dimension drawing, plus how to install Gowin EDA and the steps of the examples. The English version is listed
-  (change `en` in the URL to `zh` for the Chinese version). Check the pin voltages (the 1.8 V bank of the 9K) in the pinout diagram here
-- **TangNano-9K-example / TangNano-20K-example**: Sipeed's example repositories. They are the model for the pin numbers in the constraints file (`.cst`),
-  and the constraints file of 8-5 and the move to the 20K in 8-25 were copied from them
-- **Akizuki Denshi product pages**: a Japanese description with the main specifications, the price with tax and the stock. The place to go when buying in Japan.
-  The 20K page also links to the maker's Wiki and the datasheet
+- **Sipeed Wiki**: specifications, pinout diagrams, schematics, dimension drawings, and how to install Gowin EDA and run the examples. The English version is listed
+  (change `en` in the URL to `zh` for the Chinese version). Check the pin voltages (the 1.8 V bank of the 9K) on the pinout diagram here
+- **TangNano-9K-example / TangNano-20K-example**: Sipeed's example repositories. They are the model for the pin numbers in the constraint files (`.cst`);
+  the constraint file of 8-5 and the move to the 20K in 8-25 were copied from them
+- **Akizuki Denshi product pages**: a Japanese description, the main specifications, the price with tax and the stock. The place to buy in Japan.
+  The 20K page also links to the manufacturer's wiki and datasheet
 
 > [!CAUTION]
-> **The 9K and the 20K are not pin compatible.** The same pin number has a different role
-> (pin 4 is a button on the 9K and the clock on the 20K). For information too, look at the page of the board in your hand.
+> **The 9K and the 20K are not pin compatible.** A pin with the same number has another role
+> (pin 4 is a button on the 9K and the clock on the 20K). Look at the pages for the board in your hand.
 >
-> **The Verilog does not go on unchanged. Rewrite the pin settings (the constraints file `.cst`).**
-> If you put a design on the 20K with the 9K `.cst`, place-and-route passes but it does not work. The steps are in 8-25.
+> **The Verilog does not go on as it is. Rewrite the pin settings (the constraint file `.cst`).**
+> With the 9K `.cst` on the 20K, place and route passes but the design does not work. The steps are in 8-25.
 
-Differences between the 9K and the 20K (the detailed table is in 8-25, and 15-8 synthesizes the same designs for both and compares them):
+Differences between the 9K and the 20K (the full table is in 8-25; the same design synthesized for both is compared in 15-8):
 
 | Item | Tang Nano 9K | Tang Nano 20K |
 | --- | --- | --- |
 | FPGA and the name given to the tools | GW1NR-9 (`GW1NR-LV9QN88PC6/I5`) | GW2AR-18 (`GW2AR-LV18QN88C8/I7`) |
 | Clock (27 MHz) | pin 52 | pin 4 |
-| Board LEDs (6, lit by 0) | pins 10, 11, 13–16 | pins 15–20 |
+| LEDs on the board (6, lit by 0) | pins 10, 11, 13–16 | pins 15–20 |
 | Push buttons | pins 4 and 3. **0 when pressed** | pins 88 and 87. **1 when pressed** |
-| USB serial (FPGA → PC, PC → FPGA) | pin 17, pin 18 | pin 69, pin 70 |
-| Header pin voltage | 3.3 V. But BANK3 (IO79–IO86) is 1.8 V | all 3.3 V |
-| Memory inside the package | PSRAM 64 Mbit | SDRAM 64 Mbit |
+| USB serial (FPGA → PC, PC → FPGA) | pins 17 and 18 | pins 69 and 70 |
+| Voltage of the header pins | 3.3 V, but BANK3 (IO79–IO86) is 1.8 V | all 3.3 V |
+| Memory in the package | 64 Mbit PSRAM | 64 Mbit SDRAM |
 | HDMI differential output | `ELVDS_OBUF` (`LVDS25E`) | `TLVDS_OBUF` (`LVDS25`) |
 | Programmer chip | BL702 | BL616 |
 
-- **The button polarity is reversed**, so match the reset polarity in the top level and change `PULL_MODE` in the `.cst` from `UP` to `DOWN` (8-25)
-- **HDMI also needs a different primitive name**. Changing only the pin settings stops at bitstream generation (15-8)
-- **The memory is a different part**. PSRAM and SDRAM need different read/write circuits, so the 9K PSRAM circuit (15-2) cannot be used on the 20K (for the 20K see 15-3)
-- For the four steps (synthesis, place-and-route, bitstream generation and programming), change only the device name ("The four steps" in 8-25)
+- **The buttons are the other way round**, so match the reset polarity in the top level, and change `PULL_MODE` in the `.cst` from `UP` to `DOWN` (8-25)
+- **For HDMI, change the names of the parts too.** The pin settings alone stop at making the bitstream (15-8)
+- **The memories are different parts.** PSRAM and SDRAM need different read and write circuits, so the PSRAM circuit of the 9K (15-2) cannot be used on the 20K (the 20K is 15-3)
+- Synthesis, place and route, making the bitstream and programming change only the device name (8-25, "the four steps")
 
 ## Values to check
 

@@ -11,8 +11,13 @@ device: FPGA
 
 # 8-2 おすすめの FPGA ボード — 規模・出来ること・価格・情報の多さで比べる
 
-第 8 章で使うボードを比べる。この本の図と手順は **Sipeed Tang Nano 9K** で書く。
+第 8 章で使うボードを比べる。この本の図と手順は **Sipeed Tang Nano 20K** で書く。
+安く始めたいなら **Tang Nano 9K** でもよい。各題の「Tang Nano 9K で組むとき」の小節 (畳んである) に、9K の図とピンを置く。
 ほかのボードでも、ピンの割り当て (8-5) とクロックの周波数を変えれば進める。
+
+> [!NOTE]
+> この本は 2026-12 に標準を 9K から 20K に替えた。**書き換えの途中で、9K を本文にしている題がまだ残っている。**
+> その題は、本文の図が 9K で、20K は「Tang Nano 20K で組むとき」の小節にある。
 
 実体配線図・Analog Discovery 3・`logic` の図は入れない (**組まない題**。信号も測らない)。
 
@@ -26,8 +31,8 @@ AMD (Xilinx) の Artix-7 は 6 入力の LUT6 で、LUT6 のほうが 1 個で�
 
 | ボード | FPGA と規模 | 載っている物 |
 | --- | --- | --- |
-| Sipeed Tang Nano 9K (この本の標準) | Gowin GW1NR-9。LUT4 8,640・FF 6,480・ブロック RAM 468 kbit・PLL 2 | 27 MHz の発振器、LED 6、ボタン 2、HDMI、SPI フラッシュ 32 Mbit、PSRAM 64 Mbit、TF カード、USB-JTAG と UART を内蔵 |
-| Sipeed Tang Nano 20K | Gowin GW2AR-18。LUT4 20,736・FF 15,552・ブロック RAM 828 kbit | SDRAM 64 Mbit、HDMI、LED 6 と RGB LED 1、ボタン 2、TF カード、フラッシュ 64 Mbit |
+| Sipeed Tang Nano 20K (この本の標準) | Gowin GW2AR-18。LUT4 20,736・FF 15,552・ブロック RAM 828 kbit | SDRAM 64 Mbit、HDMI、LED 6 と RGB LED 1、ボタン 2、TF カード、フラッシュ 64 Mbit |
+| Sipeed Tang Nano 9K | Gowin GW1NR-9。LUT4 8,640・FF 6,480・ブロック RAM 468 kbit・PLL 2 | 27 MHz の発振器、LED 6、ボタン 2、HDMI、SPI フラッシュ 32 Mbit、PSRAM 64 Mbit、TF カード、USB-JTAG と UART を内蔵 |
 | Sipeed Tang Primer 25K (キット) | Gowin GW5A-25。LUT4 23,040・ブロック RAM 1,008 kbit・PLL 6 | コアボードとドックのキット。PMOD 3、USB-A、SDRAM 用の 2×20 ピン、ボタン 2 |
 | Gowin RUNBER | Gowin GW1N-UV4。LUT の数は未確認 | 12 MHz の発振器、7 セグ、LED、RGB LED、DIP スイッチ、押しボタン |
 | Fomu (Lattice iCE40UP5K) | iCE40UP5K。LUT 5,280 (iCEBreaker のページの値。同じチップ) | 48 MHz の発振器、フラッシュ 2 MB、USB に直に挿す形、タッチパッド 4、RGB LED 1。ピンが少なく、配線の実験には向かない |
@@ -77,15 +82,24 @@ AMD (Xilinx) の Artix-7 は 6 入力の LUT6 で、LUT6 のほうが 1 個で�
 - Tang Nano 9K の Qiita の記事は Tang 系で最多だが、「日本語で調べれば出る」程度
 - GitHub の数が多いのは AMD と Intel の大学向けボード。ただし 1 台 3〜5 万円
 
-## この本が Tang Nano 9K を選ぶ理由
+## この本が Tang Nano 20K を選ぶ理由
 
-1. **価格**: Pico 2 の 3.8 倍。第 4〜7 章の Pico 2 に足す出費が小さい
-2. **規模**: カウンタ・UART・TD4 のような小さな CPU は載る (8-8 で実測)
+1. **規模とメモリ**: LUT4 が 9K の 2.4 倍で、SDRAM 64 Mbit がある。主記憶の要る題 (8-27 の LiteX・16-8 の LiteEth) まで、1 枚のボードで通せる
+2. **ピンの電圧がそろっている**: ヘッダのピンは全部 3.3 V。9K の 1.8 V のバンク (下の「9K で始めるとき」) を気にしなくてよい
 3. **開いた道具**: Yosys と nextpnr (Apicula) で合成から書き込みまで通せる
 4. **TD4 の元との縁**: Soft-FPGA-TD4 の元の [simpleTD4](https://github.com/asfdrwe/simpleTD4) は
    初代の Tang Nano (GW1N-1) で動かす手順を README に書いている。同じ Gowin なので Verilog はそのまま載る (8-22)
 
-欠点: **BANK3 (右の列の IO79〜IO86) は 1.8 V** で、ほかのピンは 3.3 V。5 V は不可 (0-3・8-5)。
+欠点: **価格**が Pico 2 の 6.3 倍で、9K の 1.7 倍。ヘッダのピンは 40 本で、9K (48 本) より少ない。
+**ボードのボタンは押すと 1** で、9K (押すと 0) と逆 (下の表)。5 V は不可 (0-3・8-5)。
+
+### 9K で始めるとき
+
+9K は Pico 2 の 3.8 倍で、20K より 2,500 円安い。カウンタ・UART・TD4 のような小さな CPU は載る (8-8 で実測)。
+
+- 各題の「Tang Nano 9K で組むとき」の小節を開く。9K の回路図・実体配線図・ピンの対応・制約ファイルがある
+- **BANK3 (右の列の IO79〜IO86) は 1.8 V** で、ほかのピンは 3.3 V。3.3 V の部品を BANK3 につながない
+- SDRAM が要る題 (15-3・8-27・16-8) は 9K では組めない。9K だけにある PSRAM の題は 15-2
 
 ## Tang Nano 9K・20K の情報源
 

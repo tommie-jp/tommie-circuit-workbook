@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 055f718e30c6ffd17dbeb8a028584070d7f004d4
+ja: 7fe6cc7f54577b09f4a370884049c22474c52083
 ---
 
 # 15-7 Reading a TF Card in SPI Mode — Initialization and One 512-Byte Block
