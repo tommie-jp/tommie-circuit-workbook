@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (値は各社・各店・Sipeed・Digilent・Lattice の公開ページ。調べた日は 2026-10-05)
 board: —
 device: FPGA
-ja: 352b8ad22a84306fe7a32ebea6490c5a5cb8877a
+ja: 834df2aef61d8b688624df44a9110f86aed8d926
 ---
 
 # 8-2 Recommended FPGA boards — compared by size, features, price and amount of information
@@ -87,6 +87,48 @@ Each was counted once, so these are **rough guides**.
    gives in its README the steps to run it on the first Tang Nano (GW1N-1). It is the same Gowin, so the Verilog goes on unchanged (8-22)
 
 Drawback: **BANK3 (IO79–IO86 in the right column) is 1.8 V**, and the other pins are 3.3 V. 5 V is not allowed (0-3, 8-5).
+
+## Sources of information on the Tang Nano 9K and 20K
+
+When in doubt about the board, look at these pages first. The values and pin numbers in this book were also taken from them.
+
+| Board | Official (Sipeed) | Akizuki Denshi |
+| --- | --- | --- |
+| Tang Nano 9K | [Tang Nano 9K on the Sipeed Wiki](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html), [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) | [Tang Nano 9K (117448)](https://akizukidenshi.com/catalog/g/g117448/) |
+| Tang Nano 20K | [Tang Nano 20K on the Sipeed Wiki](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html), [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) | [Tang Nano 20K (130974)](https://akizukidenshi.com/catalog/g/g130974/) |
+
+- **Sipeed Wiki**: the specifications, pinout diagram, schematic and dimension drawing, plus how to install Gowin EDA and the steps of the examples. The English version is listed
+  (change `en` in the URL to `zh` for the Chinese version). Check the pin voltages (the 1.8 V bank of the 9K) in the pinout diagram here
+- **TangNano-9K-example / TangNano-20K-example**: Sipeed's example repositories. They are the model for the pin numbers in the constraints file (`.cst`),
+  and the constraints file of 8-5 and the move to the 20K in 8-25 were copied from them
+- **Akizuki Denshi product pages**: a Japanese description with the main specifications, the price with tax and the stock. The place to go when buying in Japan.
+  The 20K page also links to the maker's Wiki and the datasheet
+
+> [!CAUTION]
+> **The 9K and the 20K are not pin compatible.** The same pin number has a different role
+> (pin 4 is a button on the 9K and the clock on the 20K). For information too, look at the page of the board in your hand.
+>
+> **The Verilog does not go on unchanged. Rewrite the pin settings (the constraints file `.cst`).**
+> If you put a design on the 20K with the 9K `.cst`, place-and-route passes but it does not work. The steps are in 8-25.
+
+Differences between the 9K and the 20K (the detailed table is in 8-25, and 15-8 synthesizes the same designs for both and compares them):
+
+| Item | Tang Nano 9K | Tang Nano 20K |
+| --- | --- | --- |
+| FPGA and the name given to the tools | GW1NR-9 (`GW1NR-LV9QN88PC6/I5`) | GW2AR-18 (`GW2AR-LV18QN88C8/I7`) |
+| Clock (27 MHz) | pin 52 | pin 4 |
+| Board LEDs (6, lit by 0) | pins 10, 11, 13–16 | pins 15–20 |
+| Push buttons | pins 4 and 3. **0 when pressed** | pins 88 and 87. **1 when pressed** |
+| USB serial (FPGA → PC, PC → FPGA) | pin 17, pin 18 | pin 69, pin 70 |
+| Header pin voltage | 3.3 V. But BANK3 (IO79–IO86) is 1.8 V | all 3.3 V |
+| Memory inside the package | PSRAM 64 Mbit | SDRAM 64 Mbit |
+| HDMI differential output | `ELVDS_OBUF` (`LVDS25E`) | `TLVDS_OBUF` (`LVDS25`) |
+| Programmer chip | BL702 | BL616 |
+
+- **The button polarity is reversed**, so match the reset polarity in the top level and change `PULL_MODE` in the `.cst` from `UP` to `DOWN` (8-25)
+- **HDMI also needs a different primitive name**. Changing only the pin settings stops at bitstream generation (15-8)
+- **The memory is a different part**. PSRAM and SDRAM need different read/write circuits, so the 9K PSRAM circuit (15-2) cannot be used on the 20K (for the 20K see 15-3)
+- For the four steps (synthesis, place-and-route, bitstream generation and programming), change only the device name ("The four steps" in 8-25)
 
 ## Values to check
 
