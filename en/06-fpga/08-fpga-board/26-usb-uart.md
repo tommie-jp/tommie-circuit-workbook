@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 373c334717f5777dd576b9584f8f299d645d8669
+ja: f69d4151f6c1f31d5e30fee336fcd62e80ff1939
 ---
 
 # 8-26 Talking to the PC over the board's USB serial — the echo of 7-7 at 27 MHz and 115 200 bps
@@ -17,8 +17,9 @@ ja: 373c334717f5777dd576b9584f8f299d645d8669
 > and synthesis, place-and-route and bitstream generation were run on a PC. Programming, the exchange in a terminal on the PC and the measurement with the AD3 have not been done.
 > The "Values to check" are simulation values and calculated values.
 
-Besides programming, the USB-C of the Tang Nano 9K also serves as a **USB serial** port. The programming chip on the board (BL702) shows the PC one serial port,
-and its other end is connected to FPGA pins 17 and 18. **Without adding a UART adapter cable or a jumper wire, the FPGA circuit can exchange characters with the PC.**
+Besides programming, the USB-C of the Tang Nano 20K also serves as a **USB serial** port. The programming chip on the board (BL616) shows the PC a serial port,
+and its other end is connected to FPGA pins 69 and 70. **Without adding a UART adapter cable or a jumper wire, the FPGA circuit can exchange characters with the PC.**
+To build it with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the exercise (8-2).
 
 This exercise puts the echo-back of 7-7 (`echo_top`) on the board without changing the Verilog. Only two `parameter` values change:
 the clock to 27 MHz and the baud rate to **115 200 bps**. Characters typed in a terminal on the PC pass through the FPGA and come back to the screen.
@@ -42,14 +43,14 @@ skinparam rectangle {
 title Fig. 1 PC terminal → USB serial → echo_top → USB serial → PC terminal
 
 rectangle "PC terminal\n115 200 bps, 8N1" as PC
-rectangle "Board USB serial\n(BL702)" as USB #E8F0FE
+rectangle "Board USB serial\n(BL616)" as USB #E8F0FE
 rectangle "echo_top (7-7)\nCLK_HZ = 27 000 000\nBAUD = 115 200" as E #FFF8E1
-rectangle "Pin 10\nboard LED (lit by 0)" as LED
-rectangle "IO38, IO37\nbreadboard → AD3" as MON
+rectangle "Pin 15\nboard LED (lit by 0)" as LED
+rectangle "IO73, IO74\nbreadboard → AD3" as MON
 
 PC --> USB : USB-C
-USB --> E : rxd (pin 18)
-E --> USB : txd (pin 17)
+USB --> E : rxd (pin 70)
+E --> USB : txd (pin 69)
 E --> LED : err inverted (err_n)
 E --> MON : copies of rxd and txd
 @enduml
@@ -57,23 +58,24 @@ E --> MON : copies of rxd and txd
 
 </details>
 
-- Pins 17 and 18 are connected to the USB serial on the board and do not appear on the header. So **copies** of the same signals go to IO38 and IO37, where the AD3 reads them
-- Directions are written as seen from the FPGA. `rxd` (pin 18) is the line from the PC, and `txd` (pin 17) the line to the PC
+- Pins 69 and 70 are connected to the USB serial on the board and do not appear on the header. So **copies** of the same signals go to IO73 and IO74 (header pins 1 and 2), where the AD3 reads them
+- Directions are written as seen from the FPGA. `rxd` (pin 70) is the line from the PC, and `txd` (pin 69) the line to the PC
 
 ## Verilog
 
-`echo_top.v`, `uart_tx.v` and `uart_rx.v` are the ones from 7-7, 7-1 and 7-2 as they are (not copied here). Only the top level `top.v` is new.
+`echo_top.v`, `uart_tx.v` and `uart_rx.v` are the ones from 7-7, 7-1 and 7-2 as they are (not copied here). The top level `top.v` and the wrapper `top20k.v` for the 20K button are new.
+`top.v` is the same for the 9K and the 20K, and the pins are set by the constraints file.
 
 ```verilog
-// Top level for the Tang Nano 9K. Uses the echo_top of 7-7 with the values for 27 MHz and 115 200 bps
+// Top level that uses the echo_top of 7-7 with the values for 27 MHz and 115 200 bps (same for 9K and 20K. Pins are set by the constraints file)
 module top (
-    input  clk,        // pin 52. The board's 27 MHz
-    input  rst_n,      // pin 4. Board push button (0 when pressed)
-    input  rxd,        // pin 18. PC → FPGA (the board's USB serial)
-    output txd,        // pin 17. FPGA → PC
-    output err_n,      // pin 10. Board LED (lit by 0). Stays lit after an overrun or a framing error
-    output rxd_mon,    // pin 38 (IO38). Copy of rxd. Out to the breadboard, read by the AD3
-    output txd_mon     // pin 37 (IO37). Copy of txd
+    input  clk,        // The board's 27 MHz (pin 4 on the 20K, pin 52 on the 9K)
+    input  rst_n,      // Reset by 0 (on the 20K the wrapper inverts the button and passes it)
+    input  rxd,        // PC → FPGA (the board's USB serial. Pin 70 on the 20K, pin 18 on the 9K)
+    output txd,        // FPGA → PC (pin 69 on the 20K, pin 17 on the 9K)
+    output err_n,      // Board LED (lit by 0. Pin 15 on the 20K, pin 10 on the 9K). Stays lit after an overrun or a framing error
+    output rxd_mon,    // Copy of rxd (IO73 on the 20K, IO38 on the 9K). Out to the breadboard, read by the AD3
+    output txd_mon     // Copy of txd (IO74 on the 20K, IO37 on the 9K)
 );
     wire err;
     wire smp;          // the time the receiver read the line (7-2). Not used in this exercise
@@ -89,26 +91,44 @@ module top (
 endmodule
 ```
 
-The constraints file `top.cst` is the one from 8-4 with 4 lines added.
+The 20K button reads 1 when pressed, so `top` is wrapped in `top20k` (`sim/26-usb-uart-20k.v`), which inverts the button and passes it to `rst_n` (8-25).
+
+```verilog
+// Wrapper that puts the top of 8-26 on the Tang Nano 20K. The 20K button reads 1 when pressed, so it is inverted and passed to rst_n (8-25)
+module top20k (
+    input  clk,        // pin 4. The board's 27 MHz
+    input  btn,        // pin 88. Board push button S1 (1 when pressed)
+    input  rxd,        // pin 70. PC → FPGA (the board's USB serial)
+    output txd,        // pin 69. FPGA → PC
+    output err_n,      // pin 15. Board LED (lit by 0)
+    output rxd_mon,    // pin 73 (header pin 1). Copy of rxd
+    output txd_mon     // pin 74 (header pin 2). Copy of txd
+);
+    top u (.clk(clk), .rst_n(~btn), .rxd(rxd), .txd(txd), .err_n(err_n),
+           .rxd_mon(rxd_mon), .txd_mon(txd_mon));
+endmodule
+```
+
+The constraints file `top.cst` (stored as `sim/26-usb-uart-20k.cst`).
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "rst_n" 4;
-IO_PORT "rst_n" PULL_MODE=UP;
-IO_LOC "rxd" 18;
+IO_LOC "btn" 88;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "rxd" 70;
 IO_PORT "rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "txd" 17;
+IO_LOC "txd" 69;
 IO_PORT "txd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "err_n" 10;
-IO_PORT "err_n" PULL_MODE=UP DRIVE=8;
-IO_LOC "rxd_mon" 38;
+IO_LOC "err_n" 15;
+IO_PORT "err_n" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "rxd_mon" 73;
 IO_PORT "rxd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "txd_mon" 37;
+IO_LOC "txd_mon" 74;
 IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-Pins 17 and 18 are the same numbers as in the Sipeed example (`uart/src/top.cst` of TangNano-9K-example). The lint (`verilator --lint-only -Wall`) gives 0 warnings.
+Pins 69 and 70 are the same numbers as in the Sipeed example (`uart/src/top.cst` of TangNano-20K-example) (8-25). The lint (`verilator --lint-only -Wall`) gives 0 warnings.
 
 ## How many clocks is one bit
 
@@ -127,16 +147,16 @@ Pins 17 and 18 are the same numbers as in the Sipeed example (`uart/src/top.cst`
 
 ## Run it
 
-From synthesis to programming, the same 4 steps as 8-4.
+From synthesis to programming, the same 4 steps as 8-4, with the device names as in "How to type the 4 steps" of 8-25.
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top.v echo_top.v uart_tx.v uart_rx.v; synth_gowin -top top -json top.json; stat"
+yosys -p "read_verilog top20k.v top.v echo_top.v uart_tx.v uart_rx.v; synth_gowin -family gw2a -top top20k -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C \
     --vopt cst=top.cst --freq 27
-gowin_pack -d GW1N-9C -o top.fs pnr.json
-openFPGALoader -b tangnano9k top.fs
+gowin_pack -d GW2A-18C -o top.fs pnr.json
+openFPGALoader -b tangnano20k top.fs
 ```
 
 Programming (the 4th command) is **not run**. After programming, open a terminal on the PC.
@@ -147,54 +167,54 @@ python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ```
 
 - `miniterm` is the terminal included in Python's pyserial. It sends typed characters as they are and shows received characters on screen. Quit with Ctrl+]
-- The port name varies with the PC (`/dev/ttyUSB0`, `/dev/ttyUSB1`, or `COM3` and so on on Windows). The board shows two ports, one for programming and one for serial, so
-  if no characters come back, try the other one (**not verified**. To be added when it is connected)
+- The USB serial chip of the 20K is a BL616, which the PC sees as the 2 ports of an FT2232 (`0403:6010`). On Linux, `/dev/ttyUSB0` is programming (JTAG) and **`/dev/ttyUSB1` is the FPGA UART**, with the by-id name `usb-SIPEED_USB_Debugger_…-if01-port0` (checked on WSL2 on 2026-12-12. How to find it is in 8-27). On Windows it becomes `COM3` or similar. Whether the echo comes back has not been seen yet, because programming has not been run
 - If the typed characters appear on screen, the round trip PC → FPGA → PC works. `miniterm` does not show typed characters itself, so the characters you see are the ones the FPGA returned
-- While the push button on pin 4 is held, the circuit is in reset and no characters come back
+- While push button S1 (pin 88) is held, the circuit is in reset and no characters come back
+- **The 20K's USB serial (BL616) drops characters when sending and receiving at the same time.** Even with the inside of the FPGA reduced to one wire (`txd = rxd`), sending 80 characters or more at once returned only 65 ("sending and receiving at the same time drops characters" in the [side note of 8-27 (in Japanese)](../../../06-fpga/08-fpga-board/27-uart-limit/README.md), 2026-12-12). When trying the echo, send at most 64 characters at a time
 
 ## Schematic
 
-The connection is the same as in 8-3. DIO0 reads IO38 (the copy of `rxd`) and DIO1 reads IO37 (the copy of `txd`).
+The connection is the same as in 8-3. DIO0 reads IO73 (the copy of `rxd`) and DIO1 reads IO74 (the copy of `txd`).
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/26-usb-uart.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/26-usb-uart-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 2 AD3 DIO0, DIO1 read copies of rxd, txd (IO38, IO37)
+title: Fig. 2 AD3 DIO0, DIO1 read copies of rxd, txd (IO73, IO74)
 parts:
   AD:
     type: device
-    at: 1,3.8
+    at: 4,4
     label: AD3
     pins: [DIO0, DIO1, GND]
     turn: mirror
-  U1: tang-nano-9k 8,6
-  G1: ground 3.5,4.8
-  G2: ground 10.5,9
+  U1: tang-nano-20k 8,6
+  G1: ground 5.5,5
+  G2: ground 10.5,5
 wires:
-  - AD.DIO0 -| 5,3.24
-  - U1.IO38 |- 5,3.24
-  - AD.DIO1 -| 5.5,3.48
-  - U1.IO37 |- 5.5,3.48
-  - AD.GND -| 3.5,4.8
-  - U1.GND -| 10.5,9
+  - AD.DIO0 -- U1.IO73
+  - AD.DIO1 -- U1.IO74
+  - AD.GND -| 5.5,5
+  - U1.GND39 -| 10.5,5
 ```
 
 </details>
+
+- IO73 and IO74 are 3.3 V pins. All header pins of the 20K are 3.3 V (8-2)
 
 ## Parts
 
 | Part | Value / part number | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | The FPGA board. Power, programming and USB serial from USB-C |
-| — | Breadboard (full, 63 columns) | 1 | |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | The FPGA board. Power, programming and USB serial from USB-C |
+| — | Breadboard (half, 30 columns) | 1 | The board covers columns 10 to 29, and the batteries and D<sub>1</sub> go in columns 1 to 9 on the left |
 | — | Jumper wires | 8 | 3 for GND, 2 for DIO, 3 for the battery + |
 | — | USB-C cable (one that carries data) | 1 | The PC and the board. Programming and USB serial |
 | BAT | 3 AA batteries and a battery box (4.5 V) | 1 | The power supply when running away from the PC (8-3). Not used in this exercise |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries |
-| AD | Analog Discovery 3 | 1 | Logic reads IO38 and IO37 |
+| AD | Analog Discovery 3 | 1 | Logic reads IO73 and IO74 |
 
 The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V on an FPGA pin destroys it (0-3).
 
@@ -206,52 +226,7 @@ The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 Wired as in 8-3, IO38 (j1) to DIO0, IO37 (j2) to DIO1
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Batt 4.5V (3xAA)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic
-    pins: [DIO0, DIO1, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-```
-
-</details>
-
-- The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified).
-  **This exercise exchanges characters with the PC over USB-C, so do not disconnect the USB-C cable.** The batteries are only for placing the programmed echo away from the PC, and then no characters can be exchanged
-
-### Building it with the Tang Nano 20K
-
-On the 20K too, USB-C also serves as the USB serial. The layout is the same as Fig. 4 of 8-3, and the two copies go to pins 1 and 2 (IO73, IO74).
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/26-usb-uart-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 With the 20K, copies on pins 1, 2 (IO73, IO74)
+title: Fig. 3 As in 8-3, IO73 (i10) to DIO0, IO74 (i11) to DIO1
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -283,34 +258,133 @@ wires:
 
 </details>
 
-| Signal | 9K | 20K |
-| --- | --- | --- |
-| Clock `clk` (27 MHz) | pin 52 | pin 4 |
-| Button (S1) | pin 4 (`rst_n`, 0 when pressed) | pin 88 (`btn`, 1 when pressed. Inverted by the wrapper and passed to `rst_n`) |
-| `rxd` (PC → FPGA) | pin 18 | pin 70 |
-| `txd` (FPGA → PC) | pin 17 | pin 69 |
-| `err_n` (board LED) | pin 10 | pin 15 |
-| `rxd_mon` (to DIO0) | pin 38 (header pin 1) | pin 73 (header pin 1) |
-| `txd_mon` (to DIO1) | pin 37 (header pin 2) | pin 74 (header pin 2) |
-
-`top.v` is unchanged and wrapped in `sim/26-usb-uart-20k.v` (`top20k`), which inverts the button. These are the only lines that change in the 20K constraints file `sim/26-usb-uart-20k.cst`.
-
-```text
-IO_LOC "clk" 4;
-IO_LOC "btn" 88;
-IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "rxd" 70;
-IO_LOC "txd" 69;
-IO_LOC "err_n" 15;
-IO_LOC "rxd_mon" 73;
-IO_LOC "txd_mon" 74;
-```
-
-- Synthesis, place-and-route and bitstream generation passed on the 20K side of the 4 steps of 8-25 (programming not run). The amount used is LUT4 117, ALU 32, DFF 75, IOB 7, and the estimated maximum frequency is 360.10 MHz
-- The USB serial chip of the 20K is a BL616, which the PC sees as the 2 ports of an FT2232 (`0403:6010`). On Linux, `/dev/ttyUSB0` is programming (JTAG) and **`/dev/ttyUSB1` is the FPGA UART**, with the by-id name `usb-SIPEED_USB_Debugger_…-if01-port0` (checked on WSL2 on 2026-12-12. How to find it is in 8-27). Open `/dev/ttyUSB1` in the terminal as above. Whether the echo comes back has not been seen yet, because programming has not been run
-- **The 20K's USB serial (BL616) drops characters when sending and receiving at the same time.** Even with the inside of the FPGA reduced to one wire (`txd = rxd`), sending 80 characters or more at once returned only 65 ("sending and receiving at the same time drops characters" in the [side note of 8-27 (in Japanese)](../../../06-fpga/08-fpga-board/27-uart-limit/README.md), 2026-12-12). When trying the echo on the 20K, send at most 64 characters at a time
+- The placement and the wire colors are the same as Fig. 2 of 8-3 (`@ b10`). The two copies go to header pins 1 and 2 (IO73, IO74. Columns 10 and 11 of the lower row)
+- The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified).
+  **This exercise exchanges characters with the PC over USB-C, so do not disconnect the USB-C cable.** The batteries are only for placing the programmed echo away from the PC, and then no characters can be exchanged
 
 The signals are 115 200 bps (the narrowest pulse is 8.7 µs (microseconds)), within the range of the breadboard (3 MHz or below).
+
+### Building it with the Tang Nano 9K
+
+<details><summary>9K schematic, wiring diagram, pin table, constraints, commands and results (Fig. 5, Fig. 6)</summary>
+
+On the 9K (8-2) too, USB-C also serves as the USB serial. The programming chip is a BL702, and its other end is connected to FPGA pins 17 and 18.
+The placement is the same as in "Building it with the Tang Nano 9K" of 8-3 (`@ b1` on a full breadboard), and the two copies go to header pins 1 and 2 (IO38, IO37).
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/26-usb-uart-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 5 AD3 DIO0, DIO1 read copies of rxd, txd (IO38, IO37)
+parts:
+  AD:
+    type: device
+    at: 1,3.8
+    label: AD3
+    pins: [DIO0, DIO1, GND]
+    turn: mirror
+  U1: tang-nano-9k 8,6
+  G1: ground 3.5,4.8
+  G2: ground 10.5,9
+wires:
+  - AD.DIO0 -| 5,3.24
+  - U1.IO38 |- 5,3.24
+  - AD.DIO1 -| 5.5,3.48
+  - U1.IO37 |- 5.5,3.48
+  - AD.GND -| 3.5,4.8
+  - U1.GND -| 10.5,9
+```
+
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/26-usb-uart-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 6 With the 9K, IO38 (j1) to DIO0, IO37 (j2) to DIO1
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j2 yellow
+```
+
+</details>
+
+| Signal | 20K | 9K |
+| --- | --- | --- |
+| Clock `clk` (27 MHz) | pin 4 | pin 52 |
+| Button (S1) | pin 88 (`btn`, 1 when pressed. Inverted by the wrapper and passed to `rst_n`) | pin 4 (`rst_n`, 0 when pressed. `top` is the top level) |
+| `rxd` (PC → FPGA) | pin 70 | pin 18 |
+| `txd` (FPGA → PC) | pin 69 | pin 17 |
+| `err_n` (board LED) | pin 15 | pin 10 |
+| `rxd_mon` (to DIO0) | pin 73 (header pin 1) | pin 38 (header pin 1) |
+| `txd_mon` (to DIO1) | pin 74 (header pin 2) | pin 37 (header pin 2) |
+
+The 9K constraints file `sim/26-usb-uart.cst`. Pins 17 and 18 are the same numbers as in the Sipeed example (`uart/src/top.cst` of TangNano-9K-example).
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "rxd" 18;
+IO_PORT "rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "txd" 17;
+IO_PORT "txd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "err_n" 10;
+IO_PORT "err_n" PULL_MODE=UP DRIVE=8;
+IO_LOC "rxd_mon" 38;
+IO_PORT "rxd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "txd_mon" 37;
+IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+The 4 steps for the 9K (programming not run):
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top.v echo_top.v uart_tx.v uart_rx.v; synth_gowin -top top -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
+    --vopt cst=top.cst --freq 27
+gowin_pack -d GW1N-9C -o top.fs pnr.json
+openFPGALoader -b tangnano9k top.fs
+```
+
+- The amount used is LUT4 112, ALU 32, DFF 75, IOB 7 (as nextpnr counts), and the estimated maximum clock frequency is 180.90 MHz (PASS at 27 MHz). The `.fs` is 2,069,320 bytes
+- The port name varies with the PC (`/dev/ttyUSB0`, `/dev/ttyUSB1`, or `COM3` and so on on Windows). The 9K also shows two ports, one for programming and one for serial, so
+  if no characters come back, try the other one (**not verified**. To be added when it is connected)
+- The 9K reset is the push button on pin 4, and while it is held no characters come back
+- **`IO79` to `IO86` in the right column (BANK3) are 1.8 V**, so this book does not use them for lines to measure (0-3). IO38 and IO37 are 3.3 V
+
+</details>
 
 ## Instrument settings
 
@@ -331,7 +405,7 @@ The times are copied from the simulation. `A` (0x41) was typed once in the PC te
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 5 Type "A" (0x41), the same "A" returns 85 µs later
+title: Fig. 4 Type "A" (0x41), the same "A" returns 85 µs later
 device: ad3
 time: 20us/div
 start: -20us
@@ -362,9 +436,9 @@ Simulation values and calculated values. Not measured on hardware. Read them wit
 | Length of one bit of the reply (DIO1) | 8.667 µs (234 clocks. 115 385 bps, +0.16 %) | |
 | Delay of the reply (head of the character to head of the reply) | 85.03 µs | |
 | Decoding | the same character as typed comes back | |
-| Reply when 256 characters are sent with no gap | 256 characters. The LED stays off | |
-| Amount used | LUT4 112, ALU 32, DFF 75, IOB 7 (as nextpnr counts) | — |
-| Maximum clock frequency | 180.90 MHz (nextpnr estimate. PASS at 27 MHz) | — |
+| Reply when 256 characters are sent with no gap | 256 characters. The LED stays off (simulation of the inside of the FPGA. Send at most 64 characters at a time over the 20K's USB serial) | |
+| Amount used | LUT4 117, ALU 32, DFF 75, IOB 7 (as nextpnr counts) | — |
+| Maximum clock frequency | 360.10 MHz (nextpnr estimate. PASS at 27 MHz) | — |
 
 The exact rate of the 115 200 bps produced by the board's USB serial has **not been measured**. Measuring the length of one character (10 bits) on DIO0 with Logic will tell.
 If it is faster than 115 385 bps, sending continuously with no gap drops characters and lights the LED. Then put a FIFO between the receiver and the transmitter (7-10).
@@ -372,8 +446,8 @@ If it is faster than 115 385 bps, sending continuously with no gap drops charact
 ## Verification by simulation
 
 The `top.v` of the text was run with the originals of 7-7, 7-1 and 7-2 in Icarus Verilog 12.0 and Verilator 5.042.
-The files are `sim/26-usb-uart-top.v`, `sim/26-usb-uart.cst` and `sim/26-usb-uart-tb.v` (a test with a 27 MHz clock that sends 0x00–0xFF in place of the PC and counts the replies.
-`BAUD_PC` sets the baud rate of the PC side and `GAP_BITS` the gap between characters). Synthesis is Yosys 0.70+16 and place-and-route nextpnr-himbaechel 0.11.1-63.
+The files are `sim/26-usb-uart-top.v`, `sim/26-usb-uart-20k.v`, `sim/26-usb-uart-20k.cst` and `sim/26-usb-uart-tb.v` (a test with a 27 MHz clock that sends 0x00–0xFF in place of the PC and counts the replies.
+`BAUD_PC` sets the baud rate of the PC side and `GAP_BITS` the gap between characters). The 9K uses `sim/26-usb-uart.cst`. Synthesis is Yosys 0.70+16 and place-and-route nextpnr-himbaechel 0.11.1-63.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -383,17 +457,21 @@ The files are `sim/26-usb-uart-top.v`, `sim/26-usb-uart.cst` and `sim/26-usb-uar
 | Delay of the reply | 85.03 µs | 85.03 µs | Agrees |
 | Range where all come back with a 2-bit gap | 109 000 to 118 000 bps | misreads at 108 000 and 119 000 bps, 256 characters from 109 000 to 118 000 bps (tried in 1 000 bps steps) | Agrees |
 | Upper boundary with no gap | comes back up to 115 500 bps, drops at 116 000 bps | same (tried with 256 characters. Sending longer would drop even just above 115 385 bps) | Agrees |
-| nextpnr usage | LUT4 112, ALU 32, DFF 75, IOB 7 | same | Agrees |
-| Maximum frequency | 180.90 MHz | 180.90 MHz (moves by a few MHz with each placement) | Agrees |
-| `gowin_pack` | makes a `.fs` | 2,069,320 bytes | Agrees |
-| 20K (`top20k`, `sim/26-usb-uart-20k.v`, `sim/26-usb-uart-20k.cst`) | LUT4 117, ALU 32, DFF 75, IOB 7, 360.10 MHz | same. 4,618,782 bytes with `gowin_pack -d GW2A-18C` | Agrees |
+| 20K nextpnr usage (`top20k`, `GW2AR-LV18QN88C8/I7`) | LUT4 117, ALU 32, DFF 75, IOB 7 | same (re-run on 2026-12-14) | Agrees |
+| 20K maximum frequency | 360.10 MHz | 360.10 MHz (481.70 MHz estimated before routing) | Agrees |
+| 20K `gowin_pack` | makes a `.fs` | 4,618,782 bytes with `-d GW2A-18C` | Agrees |
+| 9K nextpnr usage | LUT4 112, ALU 32, DFF 75, IOB 7 | same | Agrees |
+| 9K maximum frequency | 180.90 MHz | 180.90 MHz (moves by a few MHz with each placement) | Agrees |
+| 9K `gowin_pack` | makes a `.fs` | 2,069,320 bytes | Agrees |
 
-Numbers not checked: programming (9K and 20K), the port name on the PC, the actual baud rate of the USB serial, and the AD3 measurement (they need the hardware).
+Numbers not checked: programming (20K and 9K), the port name on the 9K PC, the actual baud rate of the USB serial, and the AD3 measurement (they need the hardware).
 
 ## Sources
 
 Original work. `echo_top`, `uart_tx` and `uart_rx` are the originals of 7-7, 7-1 and 7-2.
 
-- USB serial pins (17 and 18) and how to write the constraints: `uart/src/top.cst` of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
-- The board's USB serial (BL702) and its specifications: Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
+- 20K USB serial pins (69 and 70), button (88), LED (15) and how to write the constraints: `uart/src/top.cst` and others of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (8-25)
+- The 20K board's USB serial (BL616) and its specifications: Sipeed's [Tang Nano 20K page](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+- 9K USB serial pins (17 and 18) and how to write the constraints: `uart/src/top.cst` of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
+- The 9K board's USB serial (BL702) and its specifications: Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
 - Terminal: [miniterm of pySerial](https://pyserial.readthedocs.io/en/latest/tools.html)

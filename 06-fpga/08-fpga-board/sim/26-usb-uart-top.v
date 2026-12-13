@@ -1,12 +1,12 @@
-// Tang Nano 9K に載せる最上位。7-7 の echo_top を、27 MHz と 115 200 bps の値で入れる
+// 7-7 の echo_top を、27 MHz と 115 200 bps の値で入れる最上位 (9K と 20K で同じ。ピンは制約ファイルで決める)
 module top (
-    input  clk,        // 52 番ピン。ボードの 27 MHz
-    input  rst_n,      // 4 番ピン。ボードの押しボタン (押すと 0)
-    input  rxd,        // 18 番ピン。PC → FPGA (ボードの USB シリアル)
-    output txd,        // 17 番ピン。FPGA → PC
-    output err_n,      // 10 番ピン。ボードの LED (0 で点く)。取りこぼしかフレームエラーで点いたまま
-    output rxd_mon,    // 38 番ピン (IO38)。rxd の写し。ブレッドボードへ出して AD3 で読む
-    output txd_mon     // 37 番ピン (IO37)。txd の写し
+    input  clk,        // ボードの 27 MHz (20K は 4 番、9K は 52 番ピン)
+    input  rst_n,      // 0 でリセット (20K は包みでボタンを反転して渡す)
+    input  rxd,        // PC → FPGA (ボードの USB シリアル。20K は 70 番、9K は 18 番ピン)
+    output txd,        // FPGA → PC (20K は 69 番、9K は 17 番ピン)
+    output err_n,      // ボードの LED (0 で点く。20K は 15 番、9K は 10 番ピン)。取りこぼしかフレームエラーで点いたまま
+    output rxd_mon,    // rxd の写し (20K は IO73、9K は IO38)。ブレッドボードへ出して AD3 で読む
+    output txd_mon     // txd の写し (20K は IO74、9K は IO37)
 );
     wire err;
     wire smp;          // 受信が線を読んだ時刻 (7-2)。この題では使わない
