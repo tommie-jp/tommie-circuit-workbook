@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: b08ac1d081166b70ede526f186fbaeef6e62b40e
+ja: 2707fbcb6d5e663b9e3e95d5e75a34c5ad1f1517
 ---
 
 # 8-13 Signals to the breadboard stay at 3 MHz or below — divide a fast clock before taking it out
@@ -17,10 +17,11 @@ ja: b08ac1d081166b70ede526f186fbaeef6e62b40e
 > were run on a PC. Programming and the measurement with the AD3 have not been run.
 > The "Values to check" are calculated values and simulation values, not measured values.
 
-The clock inside the Tang Nano 9K is 27 MHz, and with the PLL of 8-10 it can be 108 MHz.
+The clock inside the Tang Nano 20K is 27 MHz, and with the PLL of 8-10 it can be 108 MHz.
 Inside the FPGA, logic runs at this speed. But **a signal taken out to the breadboard and measured with the AD3 stays at 3 MHz or below**.
 This is the rule for the exercises up to the Introductory tier of this book. The reason: within the stray capacitance of the breadboard and the bandwidth of the AD3 oscilloscope (9 MHz),
 you measure what you built (the "tiers and frequencies" section of `.claude/skills/workbook-writing/SKILL.md`).
+To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the exercise (8-2).
 
 A signal for a pin is made by **dividing** a fast clock. This exercise makes three from 27 MHz: 3 MHz, 1 MHz and 100 kHz.
 
@@ -59,13 +60,13 @@ skinparam rectangle {
 }
 title Fig. 1 The 27 MHz clock is used only inside the FPGA, and three counters divide it for the pins
 
-rectangle "Pin 52\n27 MHz oscillator" as CLK
+rectangle "Pin 4\n27 MHz oscillator" as CLK
 rectangle "clkdiv N = 9" as D1 #FFF8E1
 rectangle "clkdiv N = 27" as D2 #FFF8E1
 rectangle "clkdiv N = 270" as D3 #FFF8E1
-rectangle "IO38\n3 MHz" as O1
-rectangle "IO37\n1 MHz" as O2
-rectangle "IO36\n100 kHz" as O3
+rectangle "IO73\n3 MHz" as O1
+rectangle "IO74\n1 MHz" as O2
+rectangle "IO75\n100 kHz" as O3
 
 CLK --> D1
 CLK --> D2
@@ -82,6 +83,8 @@ The three `clkdiv` are counters that all run on the 27 MHz clock (`clk`), and ea
 **Do not use a divided signal as the clock of other logic.** Only take it to a pin (2-17).
 
 ## Verilog
+
+`clkdiv` is the same for the 9K and the 20K. Only the top level and the constraints file change with the board.
 
 ```verilog
 // Outputs a square wave of the clock divided by N. The counter counts from 0 to N - 1 and is 1 only for the first N / 2 clocks
@@ -108,19 +111,16 @@ module clkdiv #(
             out <= (nxt < HIGH);                // decided by the next counter value (out is an FF output)
         end
 endmodule
-```
 
 ```verilog
-// Divides 27 MHz and outputs 3 signals at frequencies fit for the breadboard (3 MHz or below)
-module top_div (
-    input  clk,        // pin 52. The board's 27 MHz
-    input  rst_n,      // pin 4. Board push button (0 when pressed)
-    output out_3m,     // IO38. 27 MHz ÷ 9   = 3 MHz
-    output out_1m,     // IO37. 27 MHz ÷ 27  = 1 MHz
-    output out_100k    // IO36. 27 MHz ÷ 270 = 100 kHz
+// Top level that runs the dividers of 8-13 on the Tang Nano 20K. It differs from top_div only in the button polarity and the pin numbers
+module top_div_20k (
+    input  clk,        // pin 4. The board's 27 MHz
+    input  rst,        // pin 88. Board push button S1 (1 when pressed)
+    output out_3m,     // pin 73 (header pin 1). 27 MHz ÷ 9   = 3 MHz
+    output out_1m,     // pin 74 (header pin 2). 27 MHz ÷ 27  = 1 MHz
+    output out_100k    // pin 75 (header pin 3). 27 MHz ÷ 270 = 100 kHz
 );
-    wire rst = ~rst_n;
-
     clkdiv #(.N(9))   d3m   (.clk(clk), .rst(rst), .out(out_3m));
     clkdiv #(.N(27))  d1m   (.clk(clk), .rst(rst), .out(out_1m));
     clkdiv #(.N(270)) d100k (.clk(clk), .rst(rst), .out(out_100k));
@@ -131,25 +131,28 @@ endmodule
   a glitch could appear at the moment the counter digits change. Only FF outputs go out
 - During reset `out` is 1, and it starts H at counter 0. The rising edges of the three outputs line up when the reset is released
 - `HIGH` is `N / 2` (rounded down), so with an odd N, H is shorter. For 50 %, use an even N
+- The 20K button gives 1 when pressed, so the button input (`rst`) goes straight to the reset of `clkdiv` (8-25). The file is `sim/13-divide-for-breadboard-20k.v`
 
-The constraints file `top.cst` has 5 pairs: the clock, the reset and the three outputs.
+The constraints file `top.cst` has 5 pairs: the clock, the reset and the three outputs (the file is `sim/13-divide-for-breadboard-20k.cst`).
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "rst_n" 4;
-IO_PORT "rst_n" PULL_MODE=UP;
-IO_LOC "out_3m" 38;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "out_3m" 73;
 IO_PORT "out_3m" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "out_1m" 37;
+IO_LOC "out_1m" 74;
 IO_PORT "out_1m" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "out_100k" 36;
+IO_LOC "out_100k" 75;
 IO_PORT "out_100k" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
+- The button should read 0 when not pressed, so `rst` is set to `PULL_MODE=DOWN` (8-25)
+
 ```bash
 # bash on WSL2
-verilator --lint-only -Wall top_div.v clkdiv.v
+verilator --lint-only -Wall top_div_20k.v clkdiv.v
 ```
 
 The lint gives 0 warnings.
@@ -159,19 +162,19 @@ The lint gives 0 warnings.
 Count the clocks one by one and total the clocks of H and L over 2700 clocks (10 times 270 clocks. 270 is the least common multiple of the three periods 9, 27 and 270).
 
 ```verilog
-// runs with 1 clock = 2 time units instead of 27 MHz, and counts the clocks of H and L of out_3m, out_1m and out_100k
-module tb_div;
+// runs the 20K top level (top_div_20k. rst = 1 resets) with 1 clock = 2 time units, and counts the clocks of H and L of out_3m, out_1m and out_100k
+module tb_div_20k;
     reg clk = 1'b0;
-    reg rst_n = 1'b0;
+    reg rst = 1'b1;
     wire out_3m, out_1m, out_100k;
     integer n = 0;
     integer h3 = 0, l3 = 0, h1 = 0, l1 = 0, hk = 0, lk = 0;
 
-    top_div dut (.clk(clk), .rst_n(rst_n), .out_3m(out_3m), .out_1m(out_1m), .out_100k(out_100k));
+    top_div_20k dut (.clk(clk), .rst(rst), .out_3m(out_3m), .out_1m(out_1m), .out_100k(out_100k));
 
     always #1 clk = ~clk;
 
-    always @(posedge clk) if (rst_n) begin
+    always @(posedge clk) if (!rst) begin
         if (out_3m)   h3 = h3 + 1; else l3 = l3 + 1;
         if (out_1m)   h1 = h1 + 1; else l1 = l1 + 1;
         if (out_100k) hk = hk + 1; else lk = lk + 1;
@@ -179,7 +182,7 @@ module tb_div;
     end
 
     initial begin
-        #10 rst_n = 1'b1;
+        #10 rst = 1'b0;
         // count 2700 clocks = 10 times 270 clocks (the least common multiple of the 3 periods 9, 27, 270)
         wait (n == 2700);
         $display("out_3m   : H %0d clocks, L %0d clocks (total of 2700 clocks)", h3, l3);
@@ -192,8 +195,8 @@ endmodule
 
 ```bash
 # bash on WSL2
-verilator --binary --timing --top-module tb_div tb.v top_div.v clkdiv.v
-./obj_dir/Vtb_div
+verilator --binary --timing --top-module tb_div_20k tb.v top_div_20k.v clkdiv.v
+./obj_dir/Vtb_div_20k
 ```
 
 ```text
@@ -207,84 +210,83 @@ out_100k : H 1350 clocks, L 1350 clocks
 
 ## Synthesis and place-and-route
 
-The same three steps as 8-4 were run (programming not run).
+The same three steps as 8-4 were run (programming not run). The part names follow "The 4 steps" in 8-25.
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top_div.v clkdiv.v; synth_gowin -top top_div -json top.json; stat"
+yosys -p "read_verilog top_div_20k.v clkdiv.v; synth_gowin -family gw2a -top top_div_20k -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 27
-gowin_pack -d GW1N-9C -o top.fs pnr.json
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
+gowin_pack -d GW2A-18C -o top.fs pnr.json
 ```
 
-| Where to look | yosys 0.33 | yosys 0.69+274 |
-| --- | --- | --- |
-| LUT (LUT1–4) | 56 | 33 |
-| MUX2_LUT | 4 | 12 |
-| ALU | 32 | 30 |
-| FF | 21 | 21 |
-| LUT4 of nextpnr (LUT + ALU) | 98 / 8,640 | 75 / 8,640 |
-| Estimated maximum frequency (nextpnr) | 151.38 MHz (PASS at 27 MHz) | 222.22 MHz (PASS at 27 MHz) |
+| Where to look | yosys 0.70+16 |
+| --- | --- |
+| LUT (LUT1–4) | 32 |
+| MUX2_LUT | 12 |
+| ALU | 30 |
+| FF | 21 (DFFR 18, DFFS 3) |
+| LUT4 of nextpnr (LUT + ALU) | 74 / 20,736 |
+| Estimated maximum frequency (nextpnr) | 416.84 MHz (PASS at 27 MHz) |
 
-There are 21 FFs: the counters of 4 + 5 + 9 bits and the 3 output FFs (4 + 5 + 9 + 3 = 21, independent of the version).
+There are 21 FFs: the counters of 4 + 5 + 9 bits and the 3 output FFs (4 + 5 + 9 + 3 = 21).
+The local yosys 0.33 has no `-family` option for `synth_gowin` (`Unknown option`), so it could not synthesize for the 20K.
 
 ### Taking 27 MHz straight to a pin
 
-The tools also passed a circuit with only `assign out_raw = clk;` (`top_raw`).
+The tools also passed a circuit with only `assign out_raw = clk;` (`top_raw`). The constraints put `clk` on pin 4 and `out_raw` on pin 73 (`sim/13-divide-for-breadboard-raw-20k.cst`).
 
 | Circuit | Result |
 | --- | --- |
-| `top_raw` (27 MHz straight to a pin) | synthesis, place-and-route and bitstream generation all **passed with no error** (IOB 2 / 276, `.fs` 2,069,320 characters) |
+| `top_raw` (27 MHz straight to a pin) | synthesis, place-and-route and bitstream generation all **passed with no error** (IOB 2 / 384, `.fs` 4,618,782 bytes) |
 
-**The tools do not stop you from taking a signal that is too fast to the breadboard.** As with the 1.8 V pins of 8-5, you watch it yourself.
+**The tools do not stop you from taking a signal that is too fast to the breadboard.** You watch it yourself.
 Before taking a signal to a pin, check in `top.v` that the signal sent out by `assign` is not the 27 MHz clock itself.
 
 ## Schematic
 
-The connection is the same as in 8-3. This exercise measures the three lines IO38, IO37 and IO36.
+The connection is the same as in 8-3. This exercise measures the three lines IO73, IO74 and IO75.
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 2 AD3 DIO0-DIO2 read IO38, IO37, IO36, GND shared
+title: Fig. 2 AD3 DIO0-DIO2 read 20K IO73-IO75, GND shared
 parts:
   AD:
     type: device
-    at: 1,3.8
+    at: 4,4
     label: AD3
     pins: [DIO0, DIO1, DIO2, GND]
     turn: mirror
-  U1: tang-nano-9k 8,6
-  G1: ground 3.5,5
-  G2: ground 10.5,9.3
+  U1: tang-nano-20k 8,6
+  G1: ground 5.5,5.3
+  G2: ground 10.5,5.3
 wires:
-  - AD.DIO0 -| 5,3.24
-  - U1.IO38 |- 5,3.24
-  - AD.DIO1 -| 5.5,3.49
-  - U1.IO37 |- 5.5,3.49
-  - AD.DIO2 -| 6,3.74
-  - U1.IO36 |- 6,3.74
-  - AD.GND -| 3.5,5
-  - U1.GND |- 10.5,8.74 -- 10.5,9.3
+  - AD.DIO0 -- U1.IO73
+  - AD.DIO1 -- U1.IO74
+  - AD.DIO2 -- U1.IO75
+  - AD.GND -| 5.5,5.3
+  - U1.GND39 -| 10.5,5.3
 ```
 
 </details>
 
-- The 27 MHz clock (pin 52) and the reset push button (pin 4) are connected to the FPGA on the board
+- The 27 MHz clock (pin 4) and the reset push button (pin 88) are connected to the FPGA on the board
+- IO73–IO75 are 3.3 V pins. All header pins of the 20K are 3.3 V (8-2)
 
 ## Parts
 
 | Part | Value / part number | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | The FPGA board. Power and programming from USB-C (after programming it can also run on batteries) |
-| — | Breadboard (full, 63 columns) | 1 | |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | The FPGA board. Power and programming from USB-C (after programming it can also run on batteries) |
+| — | Breadboard (half, 30 columns) | 1 | The board covers columns 10–29; the batteries and D<sub>1</sub> go in columns 1–9 on the left |
 | — | Jumper wires | 9 | 3 for GND, 3 for DIO, 3 for the battery + |
 | BAT | 3 AA batteries and a battery box (4.5 V) | 1 | The power supply when running away from the PC (8-3). Insert its leads into the breadboard |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries (8-3) |
-| AD | Analog Discovery 3 | 1 | Logic measures IO38, IO37 and IO36 |
+| AD | Analog Discovery 3 | 1 | Logic measures IO73, IO74 and IO75 |
 
 The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V on an FPGA pin destroys it (0-3).
 
@@ -296,54 +298,7 @@ The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 Wired as in 8-3, j1-j3 to DIO0-DIO2, battery-ready
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Batt 4.5V (3xAA)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic
-    pins: [DIO0, DIO1, DIO2, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 orange
-```
-
-</details>
-
-- The placement and wire colors are the same as in 8-3. IO38, IO37 and IO36 are pins 1, 2 and 3, in columns 1, 2 and 3 of the lower row
-- The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for running away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
-- The signals are 3 MHz or below. Shorter wires are better
-
-### Building it with the Tang Nano 20K
-
-The placement and the battery wiring are the same as Fig. 3 of 8-3 (`@ b10`, the batteries and the diode in columns 1–9 on the left). The three outputs go to header pins 1–3, the same as on the 9K, and DIO0–DIO2 are taken from row i.
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 With the Tang Nano 20K, to pins 1-3 (IO73-IO75)
+title: Fig. 3 Wired as in 8-3, i10-i12 to DIO0-DIO2, battery-ready
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -376,27 +331,154 @@ wires:
 
 </details>
 
-| Signal | 9K pin (header number) | 20K pin (header number) |
-| --- | --- | --- |
-| `out_3m` | IO38 (pin 1) | IO73 (pin 1) |
-| `out_1m` | IO37 (pin 2) | IO74 (pin 2) |
-| `out_100k` | IO36 (pin 3) | IO75 (pin 3) |
-| `clk` (the board's 27 MHz) | 52 | 4 |
-| Reset push button | 4 (`rst_n`, 0 when pressed) | 88 (`rst`, 1 when pressed) |
+- The placement and wire colors are the same as in Fig. 2 of 8-3 (`@ b10`). IO73, IO74 and IO75 are header pins 1, 2 and 3, in columns 10, 11 and 12 of the lower row
+- The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for running away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
+- The signals are 3 MHz or below. Shorter wires are better
+- Header pins 6 and 7 of the 20K (IO15, IO16) are shared with the board LEDs, so avoid them when adding a fourth output or more, and use pin 4 (IO85), pin 5 (IO77) and pin 8 (IO27) in that order
 
-The lines that change in the 20K constraints file are these (the whole file is `sim/13-divide-for-breadboard-20k.cst`).
+### Building it with the Tang Nano 9K
 
-```text
-IO_LOC "clk" 4;
-IO_LOC "rst" 88;
-IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "out_3m" 73;
-IO_LOC "out_1m" 74;
-IO_LOC "out_100k" 75;
+<details><summary>Schematic, wiring diagram, pin table, top level, constraints and synthesis results for the 9K (Fig. 5, Fig. 6)</summary>
+
+On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b1` on a full breadboard, with the batteries and the diode in columns 28–32 on the right). The three outputs go to header pins 1–3 (IO38, IO37, IO36), and DIO0–DIO2 are taken from row j.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 5 AD3 DIO0-DIO2 read IO38, IO37, IO36, GND shared
+parts:
+  AD:
+    type: device
+    at: 1,3.8
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, GND]
+    turn: mirror
+  U1: tang-nano-9k 8,6
+  G1: ground 3.5,5
+  G2: ground 10.5,9.3
+wires:
+  - AD.DIO0 -| 5,3.24
+  - U1.IO38 |- 5,3.24
+  - AD.DIO1 -| 5.5,3.49
+  - U1.IO37 |- 5.5,3.49
+  - AD.DIO2 -| 6,3.74
+  - U1.IO36 |- 6,3.74
+  - AD.GND -| 3.5,5
+  - U1.GND |- 10.5,8.74 -- 10.5,9.3
 ```
 
-- The 20K button gives 1 when pressed, so the top level names the reset input `rst` and drops the NOT of `~rst_n` (8-25). `clkdiv` does not change by a single line. The top level is `sim/13-divide-for-breadboard-20k.v` (`top_div_20k`)
-- Header pins 6 and 7 of the 20K (IO15, IO16) are shared with the board LEDs, so avoid them when adding a fourth output or more, and use pin 4 (IO85), pin 5 (IO77) and pin 8 (IO27) in that order
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/13-divide-for-breadboard-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 6 With the Tang Nano 9K, j1-j3 to DIO0-DIO2
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j2 yellow
+  - AD.DIO2 -- j3 orange
+```
+
+</details>
+
+| Signal | 20K pin (header number) | 9K pin (header number) |
+| --- | --- | --- |
+| `out_3m` | IO73 (pin 1) | IO38 (pin 1) |
+| `out_1m` | IO74 (pin 2) | IO37 (pin 2) |
+| `out_100k` | IO75 (pin 3) | IO36 (pin 3) |
+| `clk` (the board's 27 MHz) | 4 | 52 |
+| Reset push button | 88 (`rst`, 1 when pressed) | 4 (`rst_n`, 0 when pressed) |
+
+The 9K button gives 0 when pressed, so the top level names the reset input `rst_n` and passes it through a NOT. `clkdiv` does not change by a single line (the file is `sim/13-divide-for-breadboard.v`).
+
+```verilog
+// Divides 27 MHz and outputs 3 signals at frequencies fit for the breadboard (3 MHz or below)
+module top_div (
+    input  clk,        // pin 52. The board's 27 MHz
+    input  rst_n,      // pin 4. Board push button (0 when pressed)
+    output out_3m,     // IO38. 27 MHz ÷ 9   = 3 MHz
+    output out_1m,     // IO37. 27 MHz ÷ 27  = 1 MHz
+    output out_100k    // IO36. 27 MHz ÷ 270 = 100 kHz
+);
+    wire rst = ~rst_n;
+
+    clkdiv #(.N(9))   d3m   (.clk(clk), .rst(rst), .out(out_3m));
+    clkdiv #(.N(27))  d1m   (.clk(clk), .rst(rst), .out(out_1m));
+    clkdiv #(.N(270)) d100k (.clk(clk), .rst(rst), .out(out_100k));
+endmodule
+```
+
+The 9K constraints file (the file is `sim/13-divide-for-breadboard.cst`):
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "out_3m" 38;
+IO_PORT "out_3m" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "out_1m" 37;
+IO_PORT "out_1m" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "out_100k" 36;
+IO_PORT "out_100k" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+For the simulation, the testbench of the text has `rst` replaced by `rst_n` (0 at first, 1 at `#10`) and runs `top_div` (the file is `sim/13-divide-for-breadboard-tb.v`). The clocks of H and L were the same as on the 20K: 1200 and 1500, 1300 and 1400, 1350 and 1350.
+
+For the 9K, synthesis and place-and-route are run with the part names changed.
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top_div.v clkdiv.v; synth_gowin -top top_div -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 27
+gowin_pack -d GW1N-9C -o top.fs pnr.json
+```
+
+| Where to look | yosys 0.33 | yosys 0.69+274 |
+| --- | --- | --- |
+| LUT (LUT1–4) | 56 | 33 |
+| MUX2_LUT | 4 | 12 |
+| ALU | 32 | 30 |
+| FF | 21 | 21 |
+| LUT4 of nextpnr (LUT + ALU) | 98 / 8,640 | 75 / 8,640 |
+| Estimated maximum frequency (nextpnr) | 151.38 MHz (PASS at 27 MHz) | 222.22 MHz (PASS at 27 MHz) |
+
+- `top_raw` (27 MHz straight to a pin) also passed with no error on the 9K (IOB 2 / 276, `.fs` 2,069,320 characters). As with the 1.8 V pins of the 9K (8-5), the tools do not stop you
+- **`IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used for the lines measured in this book (0-3). IO38, IO37 and IO36 are 3.3 V
+- The board name is `tangnano9k` (`openFPGALoader -b tangnano9k`. Not run)
+
+</details>
 
 ## Instrument settings
 
@@ -415,7 +497,7 @@ IO_LOC "out_100k" 75;
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 5 3 MHz, 1 MHz, 100 kHz from 27 MHz, edges aligned
+title: Fig. 4 3 MHz, 1 MHz, 100 kHz from 27 MHz, edges aligned
 device: ad3
 time: 200ns/div
 start: -200ns
@@ -440,38 +522,42 @@ Calculated values and simulation values. Not measured on hardware.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
-| Period and frequency of IO38 | 333 ns, 3.000 MHz (rough guide) | 27 MHz ÷ 9 (calculated value). In practice off by the crystal error (ppm) |
-| H and L of IO38 | 148 ns, 185 ns (rough guide. Duty cycle 44.4 %) | 4 clocks, 5 clocks ÷ 27 MHz (calculated value) |
-| Period of IO37 | 1.000 µs (rough guide) | 27 clocks ÷ 27 MHz (calculated value) |
-| H and L of IO37 | 481 ns, 519 ns (rough guide) | 13 clocks, 14 clocks (calculated value. 13 and 14 checked in simulation) |
-| Period of IO36 | 10.00 µs (rough guide) | 270 clocks ÷ 27 MHz (calculated value) |
+| Period and frequency of IO73 | 333 ns, 3.000 MHz (rough guide) | 27 MHz ÷ 9 (calculated value). In practice off by the crystal error (ppm) |
+| H and L of IO73 | 148 ns, 185 ns (rough guide. Duty cycle 44.4 %) | 4 clocks, 5 clocks ÷ 27 MHz (calculated value) |
+| Period of IO74 | 1.000 µs (rough guide) | 27 clocks ÷ 27 MHz (calculated value) |
+| H and L of IO74 | 481 ns, 519 ns (rough guide) | 13 clocks, 14 clocks (calculated value. 13 and 14 checked in simulation) |
+| Period of IO75 | 10.00 µs (rough guide) | 270 clocks ÷ 27 MHz (calculated value) |
 | Offset between the three rising edges | 0 (aligned. Rough guide) | during reset all three are 1, and they start counting together on the clock of release |
-| Amount used | LUT4 98 (0.33) / 75 (0.69), FF 21, IOB 5 | nextpnr |
+| Amount used | LUT4 74, FF 21, IOB 5 (0.70+16) | nextpnr |
 
 When measured on hardware, add the width of H of 3 MHz (expected 148 ns). The ΔX reading (3 periods in the 1 µs window) can be checked in the 10 ns steps of 100 MS/s.
 Taking 27 MHz (or 108 MHz) to a pin and measuring it is outside the scope of this book, and belongs in a separate exercise.
 
 ## Verification by simulation
 
-The `clkdiv.v`, `top_div.v` and `tb_div.v` of the text were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
-The files are `sim/13-divide-for-breadboard-clkdiv.v` `sim/13-divide-for-breadboard.v`
-`sim/13-divide-for-breadboard-tb.v` `sim/13-divide-for-breadboard-raw.v` (`top_raw`).
+The files of the text and of the 9K subsection were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+The files are `sim/13-divide-for-breadboard-clkdiv.v` `sim/13-divide-for-breadboard-20k.v` `sim/13-divide-for-breadboard-20k.cst`
+`sim/13-divide-for-breadboard-20k-tb.v` `sim/13-divide-for-breadboard-raw.v` (`top_raw`) `sim/13-divide-for-breadboard-raw-20k.cst`,
+and for the 9K `sim/13-divide-for-breadboard.v` `sim/13-divide-for-breadboard.cst` `sim/13-divide-for-breadboard-tb.v`.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
-| lint (`-Wall`) | 0 warnings | 0 | Agrees |
-| H and L of `out_3m` (2700 clocks) | 1200, 1500 | same | Agrees |
-| H and L of `out_1m` | 1300, 1400 | same | Agrees |
-| H and L of `out_100k` | 1350, 1350 | same | Agrees |
-| Synthesis (0.33) | LUT 56, MUX2_LUT 4, ALU 32, FF 21 | same (DFFR 18, DFFS 3) | Agrees |
-| `top_raw` (27 MHz straight to a pin) | synthesis passes | passed (IBUF 1, OBUF 1) | Agrees |
-| Synthesis (0.70+16) | LUT 33, MUX2_LUT 12, ALU 30, FF 21 | same | Agrees |
-| nextpnr (`json` of 0.33) | LUT4 98, 151.38 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5) | Agrees |
-| nextpnr (`json` of 0.70+16) | LUT4 75, 222.22 MHz | same | Agrees |
-| Place-and-route and bitstream of `top_raw` | no error, IOB 2 / 276, `.fs` 2,069,320 | same (`No Fmax available` with both versions) | Agrees |
-| Synthesis and place-and-route for the 20K (`sim/13-divide-for-breadboard-20k.v`, `-20k.cst`, `synth_gowin -family gw2a`, `GW2AR-LV18QN88C8/I7`, `gowin_pack -d GW2A-18C`) | passes | passed (0.70+16. Lint 0 apart from `DECLFILENAME`. LUT4 74, ALU 42, DFF 21, IOB 5, 416.84 MHz, PASS at 27 MHz, `.fs` 4,618,782 characters) | Agrees |
+| lint (`top_div_20k.v clkdiv.v`, `-Wall`) | 0 warnings | 0 (in `sim/` the file names differ from the module names, so `DECLFILENAME` was turned off) | Agrees |
+| 20K, H and L of `out_3m` (2700 clocks) | 1200, 1500 | same | Agrees |
+| 20K, H and L of `out_1m` | 1300, 1400 | same | Agrees |
+| 20K, H and L of `out_100k` | 1350, 1350 | same | Agrees |
+| 20K synthesis (0.70+16, `-family gw2a`) | LUT 32, MUX2_LUT 12, ALU 30, FF 21 | same (LUT1 11, LUT2 5, LUT3 7, LUT4 9, DFFR 18, DFFS 3) | Agrees |
+| 20K synthesis (0.33) | not possible | `synth_gowin -family` gives `Unknown option` | Agrees |
+| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74, 416.84 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5 / 384. `.fs` 4,618,782 bytes) | Agrees |
+| 20K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 384, `.fs` 4,618,782 bytes | same (`No Fmax available`) | Agrees |
+| 9K, H and L of `top_div` | same as the 20K | same (1200, 1500; 1300, 1400; 1350, 1350) | Agrees |
+| 9K synthesis (0.33) | LUT 56, MUX2_LUT 4, ALU 32, FF 21 | same (DFFR 18, DFFS 3) | Agrees |
+| 9K synthesis (0.70+16) | LUT 33, MUX2_LUT 12, ALU 30, FF 21 | same | Agrees |
+| 9K nextpnr (`json` of 0.33) | LUT4 98, 151.38 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5) | Agrees |
+| 9K nextpnr (`json` of 0.70+16) | LUT4 75, 222.22 MHz | same | Agrees |
+| 9K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 276, `.fs` 2,069,320 | same (`No Fmax available` with both versions) | Agrees |
 
-The numbers of the 0.69+274 column in the text were the same with the 0.70+16 used here. No numbers are left unchecked (programming and measurement of the 20K have not been run).
+The numbers of the 0.69+274 column in the 9K subsection were the same with the 0.70+16 used here. No numbers are left unchecked (programming and measurement have not been run).
 
 ## Sources
 
@@ -479,4 +565,5 @@ Original work.
 
 - The 3 MHz rule: the "tiers and frequencies" section of this book's `README.md`, and the table of tiers and frequencies in `.claude/skills/workbook-writing/SKILL.md`
 - Sampling guide (4 times the fastest change or more): the `instrument-screen` guide. Upper limit of the AD3 Logic, 125 MS/s: the cheat sheet of the tommie-fence logic fence (`device: ad3`)
-- The 27 MHz clock (pin 52) and the reset push button (pin 4): the constraints files of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
+- The 20K's 27 MHz clock (pin 4) and reset push button (pin 88, 1 when pressed, `PULL_MODE=DOWN`): the constraints files of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (8-25)
+- The 9K's 27 MHz clock (pin 52) and reset push button (pin 4): the constraints files of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)

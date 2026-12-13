@@ -1,0 +1,4 @@
+IO_LOC "clk" 4;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "out_raw" 73;
+IO_PORT "out_raw" IO_TYPE=LVCMOS33 DRIVE=8;
