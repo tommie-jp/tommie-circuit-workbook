@@ -420,7 +420,7 @@ The carrier leak is not in the model (ideal multiplication).
 
 <details><summary>Results table</summary>
 
-| What was checked | Number in the text | LTspice | Verdict |
+| What was checked | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Audio at PIN 1 of each SA612 (995 Hz) | 8.5 mV<sub>p</sub> (0.428 times) | 8.51 mV, 8.51 mV | Agrees |
 | Rejection of the lower sideband at 500 Hz | 9.6 dB | 9.6 dB | Agrees |

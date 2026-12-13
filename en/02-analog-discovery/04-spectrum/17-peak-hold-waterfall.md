@@ -155,4 +155,4 @@ Original work. The names and operation of the instruments are from Digilent's
 [WaveForms Reference Manual](https://digilent.com/reference/software/waveforms/waveforms-3/reference-manual)
 (the Wavegen and Spectrum sections).
 
-Reference: [Spectrogram (Wikipedia)](https://en.wikipedia.org/wiki/Spectrogram)
+See also: [Spectrogram (Wikipedia)](https://en.wikipedia.org/wiki/Spectrogram)

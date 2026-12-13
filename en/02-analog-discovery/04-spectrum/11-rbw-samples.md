@@ -191,4 +191,4 @@ Original work. The names and operation of the instruments are from Digilent's
 [WaveForms Reference Manual](https://digilent.com/reference/software/waveforms/waveforms-3/reference-manual)
 (the Spectrum section). The ENBW of the windows are standard values found in signal-processing textbooks.
 
-Reference: [Window function (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/窓関数)
+See also: [Window function (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/窓関数)

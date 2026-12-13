@@ -216,7 +216,7 @@ Case B is `sim/06-switching-noise.cir`, and case A is arithmetic (input current 
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Verdict |
+| Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Module output (C) | 7.5 V, 32 mVpp | 7.50 V, 32.4 mVpp | agrees |
 | 7805 output (C) | 5.0 V, 0.7 mVpp | 5.00 V, 0.69 mVpp | agrees |

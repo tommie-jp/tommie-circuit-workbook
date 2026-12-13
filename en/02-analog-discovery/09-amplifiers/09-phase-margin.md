@@ -265,4 +265,4 @@ it). This is why the step in Fig. 3 is 10 mV.
 Original work. Instrument names and operation follow Digilent's
 [Using the Network Analyzer](https://digilent.com/reference/test-and-measurement/guides/waveforms-network-analyzer).
 The GBW of the LM358 is a typical value from the manufacturer's [datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf).
-Reference: [Negative feedback (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/負帰還)
+See also: [Negative feedback (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/負帰還)

@@ -273,4 +273,4 @@ Original work. The names and operation of the instruments are from Digilent's
 [WaveForms Reference Manual](https://digilent.com/reference/software/waveforms/waveforms-3/reference-manual)
 (the Wavegen and Spectrum sections). The pin order of the 2SC1815 is from the documents in `datasheets.md`.
 
-Reference: [Intermodulation (Wikipedia)](https://en.wikipedia.org/wiki/Intermodulation), [Third-order intercept point (Wikipedia)](https://en.wikipedia.org/wiki/Third-order_intercept_point)
+See also: [Intermodulation (Wikipedia)](https://en.wikipedia.org/wiki/Intermodulation), [Third-order intercept point (Wikipedia)](https://en.wikipedia.org/wiki/Third-order_intercept_point)

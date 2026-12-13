@@ -204,7 +204,7 @@ Calculated. The ESR and ESL (equivalent series inductance, including the leads a
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Verdict |
+| Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Corner of C1 | 15.9 kHz | 15.9 kHz (−1.45 dB at 10 kHz) | agrees |
 | C2 at 120 Hz | −17.6 dB | −17.6 dB | agrees |

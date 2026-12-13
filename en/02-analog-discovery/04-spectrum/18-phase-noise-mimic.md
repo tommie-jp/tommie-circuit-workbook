@@ -244,4 +244,4 @@ The carrier height in LTspice is 1.80 V (+15.1 dBm), 0.8 dB lower than the calcu
 
 Original work. The circuit is the same as 3-13 of the circuits book (VCO — pin 5 of the 555). The Bessel-function formula for FM sidebands is the standard derivation found in communications engineering textbooks.
 
-Reference: [Phase noise (Wikipedia)](https://en.wikipedia.org/wiki/Phase_noise), [TI NE555 datasheet](https://www.ti.com/lit/ds/symlink/ne555.pdf)
+See also: [Phase noise (Wikipedia)](https://en.wikipedia.org/wiki/Phase_noise), [TI NE555 datasheet](https://www.ti.com/lit/ds/symlink/ne555.pdf)

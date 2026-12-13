@@ -251,7 +251,7 @@ The calculated values in the text and the LTspice values **all agreed**, so the 
 
 <details><summary>Results table</summary>
 
-| What was checked | Number in the text | LTspice | Verdict |
+| What was checked | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Vpp of I and Q and phase difference at 498 kHz | 0.707 V, 0.707 V, 90° | 0.7071 V, 0.7071 V, 90.0° | Agrees |
 | Vpp of I and Q and phase difference at 300 kHz | 0.516 V, 0.856 V, 90° | 0.516 V, 0.857 V, 90.0° | Agrees |
@@ -271,4 +271,4 @@ The calculated values in the text and the LTspice values **all agreed**, so the 
 Original work. The phases of RC and CR (−45° and +45°) and the ratio jωRC of the two outputs are calculated from the transfer functions of first-order low-pass and high-pass filters.
 The numbers were checked by hand calculation and with LTspice.
 
-Reference: [Polyphase filter (Wikipedia)](https://en.wikipedia.org/wiki/Polyphase_filter), [I/Q data (Wikipedia)](https://en.wikipedia.org/wiki/I/Q_data)
+See also: [Polyphase filter (Wikipedia)](https://en.wikipedia.org/wiki/Polyphase_filter), [I/Q data (Wikipedia)](https://en.wikipedia.org/wiki/I/Q_data)

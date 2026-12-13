@@ -370,7 +370,7 @@ Which wave is ahead and the effect of the network and C11 are values set by the 
 
 <details><summary>Results table</summary>
 
-| What was checked | Number in the text | LTspice | Verdict |
+| What was checked | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | LO at the network outputs (498 kHz, no load) | 0.354 Vpp, difference 90.0° | 0.3536 Vpp, 0.3535 Vpp, 90.0° | Agrees |
 | Network outputs at 300 kHz and 800 kHz (I : Q, W1 at 0.5 Vpp) | at 300 kHz 0.516 : 0.856 times 0.5 = 0.258 : 0.428, at 800 kHz 0.849 : 0.528 times 0.5 = 0.425 : 0.264 (14-1), difference 90° | 0.258 : 0.428 Vpp at 300 kHz, 0.4245 : 0.2642 Vpp at 800 kHz, both 90.0° | Agrees |
@@ -396,4 +396,4 @@ come from the NXP SA612A datasheet and application note AN1983. The phase differ
 calculated values from the network equations and the trigonometry of multiplication (90.0° at 300 k, 498 k and 800 kHz was checked with LTspice).
 The size of the IF is a rough guide from the estimate in 9-12 and has not been measured.
 
-Reference: [I/Q data (Wikipedia)](https://en.wikipedia.org/wiki/I/Q_data), [Image frequency (Wikipedia)](https://en.wikipedia.org/wiki/Image_frequency)
+See also: [I/Q data (Wikipedia)](https://en.wikipedia.org/wiki/I/Q_data), [Image frequency (Wikipedia)](https://en.wikipedia.org/wiki/Image_frequency)

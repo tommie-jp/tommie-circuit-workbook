@@ -210,4 +210,4 @@ What it shows:
 
 Original work. The microphone amplifier stage is the same as 8-4 of the circuits book (reacting to sound with a microphone).
 
-Reference: [Electret microphone (Wikipedia)](https://en.wikipedia.org/wiki/Electret_microphone), [Fast Fourier transform (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/高速フーリエ変換), [Analog Discovery 3 Reference Manual (Digilent, PDF)](https://assets.testequity.com/te1/Documents/pdf/digilent/Digilent_Analog-Discovery-3-Reference-Manual_1123.pdf)
+See also: [Electret microphone (Wikipedia)](https://en.wikipedia.org/wiki/Electret_microphone), [Fast Fourier transform (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/高速フーリエ変換), [Analog Discovery 3 Reference Manual (Digilent, PDF)](https://assets.testequity.com/te1/Documents/pdf/digilent/Digilent_Analog-Discovery-3-Reference-Manual_1123.pdf)

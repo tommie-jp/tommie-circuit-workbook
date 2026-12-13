@@ -295,4 +295,4 @@ the internal resistance of the model act a little as feedback. The +6 % with bal
 
 Original work. Emitter ballast and base stoppers are standard practice for power amplifiers with transistors in parallel.
 
-Reference: [Thermal runaway (Wikipedia, section Semiconductors)](https://en.wikipedia.org/wiki/Thermal_runaway), [2N3866 datasheet (Central Semiconductor)](https://www.triopak.fi/files/product/Central%20Semiconductor/2N3866_series.pdf)
+See also: [Thermal runaway (Wikipedia, section Semiconductors)](https://en.wikipedia.org/wiki/Thermal_runaway), [2N3866 datasheet (Central Semiconductor)](https://www.triopak.fi/files/product/Central%20Semiconductor/2N3866_series.pdf)

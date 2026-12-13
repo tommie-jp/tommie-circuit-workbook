@@ -218,4 +218,4 @@ The frequency is f = 1.44 / (21 kΩ × 68 nF) = 1008 Hz (1010 Hz with the exact 
 Original work. The Fourier series of a rectangular wave (amplitude (2A/nπ)|sin(nπD)|) is the standard derivation found in
 signal-processing textbooks. The formula for the 555 oscillation is the same one used in 2-8.
 
-Reference: [Fourier series (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/フーリエ級数), [TI NE555 datasheet](https://www.ti.com/lit/ds/symlink/ne555.pdf), [WaveForms Spectrum Analyzer (Digilent)](https://digilent.com/reference/test-and-measurement/guides/waveforms-spectrum-analyzer)
+See also: [Fourier series (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/フーリエ級数), [TI NE555 datasheet](https://www.ti.com/lit/ds/symlink/ne555.pdf), [WaveForms Spectrum Analyzer (Digilent)](https://digilent.com/reference/test-and-measurement/guides/waveforms-spectrum-analyzer)

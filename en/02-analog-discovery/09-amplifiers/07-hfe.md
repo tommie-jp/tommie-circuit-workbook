@@ -193,4 +193,4 @@ Q1 uses the same 2SC1815 model as 9-6 (BF 200, VAF 100 V, IKF 0.15 A). **It is a
 
 Original work. Instrument names and operation follow Digilent's
 [Using the Oscilloscope](https://digilent.com/reference/test-and-measurement/guides/waveforms-oscilloscope).
-Reference: [Bipolar transistor (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/バイポーラトランジスタ)
+See also: [Bipolar transistor (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/バイポーラトランジスタ)

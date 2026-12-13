@@ -276,4 +276,4 @@ the supply voltage of 4.5 to 8 V, the input and output resistance of 1.5 kΩ, th
 are from the NXP SA612A datasheet and application note AN1983. The conversion loss of the diode ring (ideal 3.9 dB) is
 a calculated value from the Fourier series of the switching function.
 
-Reference: [Frequency mixer (Wikipedia)](https://en.wikipedia.org/wiki/Frequency_mixer), [ミキサ (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ミキサ)
+See also: [Frequency mixer (Wikipedia)](https://en.wikipedia.org/wiki/Frequency_mixer), [ミキサ (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ミキサ)

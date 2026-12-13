@@ -254,4 +254,4 @@ within the ±2.5 V range (calculated value).
 Original work. The op-amp noise, gain-bandwidth and current values are typical values for the new die from TI's [TL07x datasheet (SLOS080W)](https://www.ti.com/lit/ds/symlink/tl071.pdf).
 The instrument operation is from Digilent's [WaveForms Reference Manual](https://digilent.com/reference/software/waveforms/waveforms-3/reference-manual).
 
-Reference: [Thermal noise (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/熱雑音), [Pink noise (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ピンクノイズ)
+See also: [Thermal noise (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/熱雑音), [Pink noise (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ピンクノイズ)

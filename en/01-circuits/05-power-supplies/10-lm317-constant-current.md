@@ -190,7 +190,7 @@ OUT = ADJ + 1.25 V, and OUT does not exceed IN − 3 V (it levels off at the low
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Match |
+| Item | Value in the text | LTspice | Match |
 | --- | --- | --- | --- |
 | Current (RL 0, 100, 250 Ω) | 12.5 mA | 12.55 mA (including the 50 µA from ADJ) | Agrees |
 | Across R1 (RL 250 Ω) | 1.25 V | 1.250 V | Agrees |

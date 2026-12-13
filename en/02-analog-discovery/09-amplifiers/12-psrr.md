@@ -254,4 +254,4 @@ multiplied by the noise gain)**. It is not a measured value.
 Original work. Instrument names and operation follow Digilent's
 [Using the Network Analyzer](https://digilent.com/reference/test-and-measurement/guides/waveforms-network-analyzer).
 The PSRR, supply current and noise values are from TI's [LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf) (the electrical characteristics table of the LM358 and the CMRR and PSRR vs Frequency graph of the LM358B).
-Reference: [Power supply rejection ratio (Wikipedia)](https://en.wikipedia.org/wiki/Power_supply_rejection_ratio)
+See also: [Power supply rejection ratio (Wikipedia)](https://en.wikipedia.org/wiki/Power_supply_rejection_ratio)

@@ -175,7 +175,7 @@ Q1 and Q2 are substitute models fitted to h<sub>FE</sub> = 100 (not measured).
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Verdict |
+| Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Current through a 470 kΩ finger (into the base node of Q1) | about 7.7 µA | 7.76 µA | agrees |
 | Current entering the base of Q1 (after subtracting R1) | about 6.3 µA | 6.4 µA (7.76 − 1.35) | agrees |

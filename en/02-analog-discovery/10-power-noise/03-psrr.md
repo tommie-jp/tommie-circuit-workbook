@@ -222,7 +222,7 @@ What LTspice checked is how much the injection circuit (R1, R3, C1, C3) puts on 
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Verdict |
+| Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Input DC | 9.0 V (10 mA) | 9.00 V (10.0 mA) | agrees |
 | Input ripple at 120 Hz, 10 kHz, 100 kHz | 0.40 V, 0.25 V, 32 mV | 0.399 V, 0.251 V, 32.1 mV | agrees |

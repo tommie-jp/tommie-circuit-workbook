@@ -251,4 +251,4 @@ Original work. The microphone amplifier is the same as 4-10, and the way of driv
 [WaveForms Reference Manual](https://digilent.com/reference/software/waveforms/waveforms-3/reference-manual)
 (the Custom section of Wavegen and the Spectrum section).
 
-Reference: [Pink noise (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ピンクノイズ)
+See also: [Pink noise (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ピンクノイズ)

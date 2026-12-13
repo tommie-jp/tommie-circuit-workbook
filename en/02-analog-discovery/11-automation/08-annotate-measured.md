@@ -116,7 +116,7 @@ on the theory line (the reading at 3 kHz is −6.58 dB). It has not yet been run
 
 Calculated. Comparing the readings of Fig. 1 and Fig. 2 (`check`) with the numbers in the text.
 
-| Figure | `check` reading | Number in the text | When they do not agree |
+| Figure | `check` reading | Value in the text | When they do not agree |
 | --- | --- | --- | --- |
 | Fig. 1 (mark 3k) | −6.58 dB | 11-1 table −6.58 dB | fix the line equation or the mark frequency |
 | Fig. 2 (Vpp) | CH2 0.94 Vpp (twice 0.469 V) | 0.469 V | fix the `rc` time constant (R × C = 100 µs (microseconds)) |

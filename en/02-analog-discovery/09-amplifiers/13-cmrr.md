@@ -253,4 +253,4 @@ Python (LTspice was not run).
 Original work. Instrument names and operation follow Digilent's
 [Using the Network Analyzer](https://digilent.com/reference/test-and-measurement/guides/waveforms-network-analyzer).
 The CMRR of the LM358 (the typical value in the table and the CMRR vs Frequency graph) is from TI's [LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf).
-Reference: [Common-mode rejection ratio (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/同相信号除去比)
+See also: [Common-mode rejection ratio (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/同相信号除去比)

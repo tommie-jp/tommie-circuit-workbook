@@ -193,7 +193,7 @@ The FFT was calculated from 15 periods taken from the LTspice waveform.
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Verdict |
+| Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Output DC | 5.0 V | 4.96 V | agrees (the duty cycle was matched) |
 | Swing | about 30 mVpp | 30.3 mVpp (Fig. 3 reads 30.3 mVpp) | agrees |

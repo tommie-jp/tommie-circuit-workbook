@@ -166,4 +166,4 @@ Original work. The names and operation of the instruments are from Digilent's
 [WaveForms Reference Manual](https://digilent.com/reference/software/waveforms/waveforms-3/reference-manual)
 (the Spectrum section). The definitions of SFDR, dBc and dBFS are the standard ones found in textbooks on A/D and D/A conversion.
 
-Reference: [Spurious-free dynamic range (Wikipedia)](https://en.wikipedia.org/wiki/Spurious-free_dynamic_range)
+See also: [Spurious-free dynamic range (Wikipedia)](https://en.wikipedia.org/wiki/Spurious-free_dynamic_range)

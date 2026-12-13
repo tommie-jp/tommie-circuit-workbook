@@ -223,4 +223,4 @@ draws them converted to power in 50 Ω (dBm).
 
 Original work. Instrument names and operation follow Digilent's
 [Using the Spectrum Analyzer](https://digilent.com/reference/test-and-measurement/guides/waveforms-spectrum-analyzer).
-Reference: [Total harmonic distortion (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/全高調波歪)
+See also: [Total harmonic distortion (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/全高調波歪)

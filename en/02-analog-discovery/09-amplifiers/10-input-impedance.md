@@ -232,4 +232,4 @@ Q1 uses the same 2SC1815 model as 9-1 (BF changed over 120, 200 and 400). **It i
 
 Original work. Instrument names and operation follow Digilent's
 [Using the Network Analyzer](https://digilent.com/reference/test-and-measurement/guides/waveforms-network-analyzer).
-Reference: [Input impedance (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/入力インピーダンス)
+See also: [Input impedance (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/入力インピーダンス)

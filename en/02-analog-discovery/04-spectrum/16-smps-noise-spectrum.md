@@ -212,4 +212,4 @@ The comb heights were calculated by arithmetic from the Fourier series of the as
 
 Original work. The module and the wiring are the same as 5-6 of the circuits book. The oscillator frequency is the Oscillator frequency in TI's [LM2596 datasheet (SNVS124G)](https://www.ti.com/lit/ds/symlink/lm2596.pdf).
 
-Reference: [DC-DC converter (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/DC-DCコンバータ), [Buck converter (Wikipedia)](https://en.wikipedia.org/wiki/Buck_converter)
+See also: [DC-DC converter (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/DC-DCコンバータ), [Buck converter (Wikipedia)](https://en.wikipedia.org/wiki/Buck_converter)

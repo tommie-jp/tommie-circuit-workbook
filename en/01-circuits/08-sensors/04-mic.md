@@ -331,7 +331,7 @@ to h<sub>FE</sub> = 100, and the LED is the same assumed model as in 1-1 (not me
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Verdict |
+| Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Base current of Q1 | about 43 µA | 43.2 µA | agrees |
 | Collector current of Q1 (no sound) | about 4.3 mA | 4.26 mA | agrees |

@@ -186,7 +186,7 @@ Calculated (the LTspice values below). The jump of CH1 (Vpp) when the load turns
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Verdict |
+| Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Load current | 22 mA | 22.3 mA | agrees |
 | Jump of CH1 (1), (2), (3) | 22, 11, 0 mV | 22.1, 11.1, 0 mV | agrees |

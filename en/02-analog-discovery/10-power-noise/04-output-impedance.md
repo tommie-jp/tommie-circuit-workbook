@@ -223,7 +223,7 @@ Calculated. The 7805 is the same model as 10-3 (an assumption matched to Figure 
 
 <details><summary>Results table</summary>
 
-| Item | Number in the text | LTspice | Verdict |
+| Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Z<sub>out</sub> at 1 kHz | 19 mΩ | 19.0 mΩ | agrees (model) |
 | Z<sub>out</sub> at 100 kHz (C2, none, electrolytic) | 0.21, 0.21, 0.15 Ω | 0.208, 0.206, 0.153 Ω | agrees (model) |

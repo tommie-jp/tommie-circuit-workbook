@@ -197,6 +197,21 @@ Alerts keep their kind (`> [!WARNING]`, `> [!NOTE]`). "実機で動かしてい�
 | 行き過ぎ / 揺れ | overshoot / ringing | |
 | 一点接地 | single-point grounding | |
 | 端子台 | terminal block | |
+| 治具 / スルー / 端面 SMA | fixture / thru / edge-mount SMA | |
+| 基準面 / ポート延長 / 電気長 | reference plane / port extension / electrical length | |
+| 速度係数 / 短縮率 | velocity factor | |
+| 特性インピーダンス / (実効) 比誘電率 | characteristic impedance / (effective) relative permittivity | |
+| 群遅延 / 挿入損失 / リターンロス | group delay / insertion loss / return loss | |
+| 反射係数 | reflection coefficient Γ (gamma) | |
+| スミスチャートの外周 | rim | |
+| 凹の腕 (治具) | recessed arms | |
+| L 形整合 | L network | |
+| 校正標準 / 自作校正キット | calibration standard / homemade calibration kit | |
+| 励磁インダクタンス / 漏れインダクタンス | magnetizing inductance / leakage inductance | |
+| 給電点 / 放射抵抗 / 放射効率 | feed point / radiation resistance / radiation efficiency | |
+| バラン / 平衡 / 不平衡 | balun / balanced / unbalanced | |
+| 島 (銅張り基板) / ベタ | island / ground plane | |
+| 〃 (表の同上) | (same) | |
 
 Instruments and tools keep their names: Analog Discovery 3 (AD3), WaveForms (menu names Scope, Wavegen, Supplies,
 Logic, Spectrum, Network, Patterns, Protocol), LiteVNA64, NanoVNA, tinySA Ultra, LTspice, Pico 2, Pico SDK,
@@ -239,6 +254,12 @@ MicroPython, Verilator, Yosys, nextpnr.
 - Inside a `circuit` title the fence also refuses `±`, `×` and Greek letters such as `τ`: write "plus/minus 5 V", "times", "time constant".
 - Japanese reading notes for units and letters ("(キロオーム)", "µ はマイクロ") are dropped. A Greek letter used as a symbol still gets its name once.
 - A fence name in Japanese (a device pin such as 端) is translated (`end`) everywhere it appears in that fence, because en-check refuses Japanese in a fence.
+- `expect:` `match:` in a `vna` fence is matched against the fence's own notice, which stays Japanese in the English figure. Use the
+  ASCII part of that notice (`S21 LOGMAG`, `S11 R`, `1.5 GHz`) and translate `why:`. en-check does not see a `match:` that hits
+  nothing: run `npx vna-fence check <file>` to be sure it still hits.
+- `参考:` is "See also:". Results table headings: 図の読み値 = "Figure reading", 本文の数字 = "Value in the text", 判定 = "Verdict", 合う = "Agrees".
+- A hand-drawn SVG with Japanese text gets an English copy in the English chapter folder. A photo is not copied: point to the Japanese one by a relative path.
+- A side note (`<NN>-<name>/README.md`) is not translated yet: link to the Japanese one and end the link text with "(in Japanese)".
 
 ## Style
 
@@ -269,8 +290,8 @@ Translate `title:`, annotation text and other human-readable strings. The figure
 are often longer than Japanese ones, so check that labels do not overlap or run off the figure.
 To look at the SVGs as PNG, use headless Chrome (`google-chrome --headless --screenshot`). ImageMagick draws `circuit` figures
 blank (they use `currentColor`) and misplaces breadboard part icons; replace `currentColor` with `#000` in a copy if you must use it.
-A perfboard or breadboard figure with `sheets:` cannot be translated yet: the fence joins the title and the sheet name with "・"
-even in English, and `npm run render -- --en` refuses the figure (12-9 waits for that fix).
+A perfboard, breadboard or copper figure with `sheets:` cannot be translated yet: the fence joins the title and the sheet name with "・"
+even in English, and `npm run render -- --en` refuses the figure (01-circuits 12-9 and six NanoVNA exercises wait for that fix).
 
 The first line of a fence (`# Schematic (tommie-fence circuit fence)`) and the image line under it are written
 by `npm run figures`, not by hand.

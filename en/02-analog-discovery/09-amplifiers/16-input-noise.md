@@ -251,4 +251,4 @@ for LTspice).
 Original work. Instrument names and operation follow Digilent's
 [Using the Spectrum Analyzer](https://digilent.com/reference/test-and-measurement/guides/waveforms-spectrum-analyzer).
 The noise of the LM358 (the typical value at 1 kHz and the Input Voltage Noise Spectral Density vs Frequency graph of the LM358B) is from TI's [LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf).
-Reference: [Thermal noise (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/熱雑音)
+See also: [Thermal noise (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/熱雑音)

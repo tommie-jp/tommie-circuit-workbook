@@ -265,4 +265,4 @@ Reception of broadcast FM radio waves and the bar antenna are out of scope.
 
 Original work.
 
-Reference: [周波数変調 (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/周波数変調), [検波 (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/検波)
+See also: [周波数変調 (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/周波数変調), [検波 (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/検波)

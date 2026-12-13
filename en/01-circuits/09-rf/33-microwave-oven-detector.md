@@ -631,5 +631,5 @@ Original work. The pin order of the 1SS154 (1 = NC, 2 = anode, 3 = cathode), the
 [the Toshiba datasheet (1SS154, 2007-11-01)](https://akizukidenshi.com/goodsaffix/1SS154.pdf), and the pin order of the MCP6002 from
 [the Microchip datasheet (DS20001733L)](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf).
 
-Reference: [トランジスタ技術 2026 年 12 月号「2.4 GHz レクテナの製作」(PDF of the opening pages)](https://toragi.cqpub.co.jp/wp-content/uploads/2612p122.pdf) (Transistor Gijutsu, December 2026, "Building a 2.4 GHz rectenna"; the trigger for building this. The circuit is different),
+See also: [トランジスタ技術 2026 年 12 月号「2.4 GHz レクテナの製作」(PDF of the opening pages)](https://toragi.cqpub.co.jp/wp-content/uploads/2612p122.pdf) (Transistor Gijutsu, December 2026, "Building a 2.4 GHz rectenna"; the trigger for building this. The circuit is different),
 [BfS (German Federal Office for Radiation Protection) Microwave ovens](https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html) (leakage limit 5 mW/cm², the average of measurements, how it falls off with distance)

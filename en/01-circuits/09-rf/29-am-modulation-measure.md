@@ -267,4 +267,4 @@ the 2nd at −24.0 dB, the 3rd at −9.7 dB and the 5th at −14.4 dB (relative 
 Original work. The technical standard for very-low-power radio stations under the Radio Act is from Article 6 of the Enforcement Regulations for the Radio Act, Ministry of Internal Affairs and Communications.
 The 50 Ω output resistance of the function generator is the same assumption as in 9-1, and the output impedance (0 Ω) of the Wavegen of the Analog Discovery 3
 is from the Digilent specification.
-Reference: [TLC555 datasheet (Texas Instruments, SLFS043K)](https://www.ti.com/lit/ds/symlink/tlc555.pdf)
+See also: [TLC555 datasheet (Texas Instruments, SLFS043K)](https://www.ti.com/lit/ds/symlink/tlc555.pdf)

@@ -142,7 +142,7 @@ The third row is a model that stacks a 9 MHz first-order low-pass in two stages,
 
 <details><summary>Results table</summary>
 
-| Path | Number in the text | LTspice | Verdict |
+| Path | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | Supplied wires (first order, τ = 25 ns) | about 51 ns (amplitude up to 1.93 V) | 51.2 ns, amplitude ±0.964 V (= 1.93 Vpp) | agrees |
 | Coax (first order, τ = 14.3 ns) | about 31 ns | 31.3 ns, amplitude ±0.998 V | agrees |

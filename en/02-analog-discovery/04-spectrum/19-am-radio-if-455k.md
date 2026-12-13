@@ -226,4 +226,4 @@ There is no SPICE model of the ceramic filter itself, so the filter attenuation 
 Original work. The filter values are from Murata's CERAFIL catalog (Cat.No.P05E-16, CFULA455KE4A-B0), the same as 6-12 of the NanoVNA book.
 The place of the IF stage follows 9-10 of the circuits book (superheterodyne).
 
-Reference: [Superheterodyne receiver (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/スーパーヘテロダイン受信機), [Medium wave broadcasting (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/中波放送)
+See also: [Superheterodyne receiver (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/スーパーヘテロダイン受信機), [Medium wave broadcasting (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/中波放送)

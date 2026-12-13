@@ -219,4 +219,4 @@ exercises (V<sub>TO</sub> 2.1 V, K<sub>P</sub> 0.1 A/V<sup>2</sup> = twice K, λ
 Original work. Instrument names and operation follow Digilent's
 [Using the Oscilloscope](https://digilent.com/reference/test-and-measurement/guides/waveforms-oscilloscope).
 The range of V<sub>GS(th)</sub> (0.8–3 V at I<sub>d</sub> = 1 mA) is from the [Vishay 2N7000 / BS170 datasheet](https://www.vishay.com/docs/70226/70226.pdf).
-Reference: [MOSFET (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/MOSFET)
+See also: [MOSFET (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/MOSFET)

@@ -425,7 +425,7 @@ The check of the rejection depth (ideal parts, parts off value) is in 14-9.
 
 <details><summary>Results table</summary>
 
-| What was checked | Number in the text | LTspice | Verdict |
+| What was checked | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
 | I (CH1) with W2 = 448.2 kHz | 48.9 mV<sub>p</sub> (rough guide) | 47.2 mV<sub>p</sub> | Within the rough guide (below) |
 | Output (CH2) with W2 = 448.2 kHz | 66.9 mV<sub>p</sub>, 1.37 times I | 64.0 mV<sub>p</sub>, 1.357 times I | Within the rough guide (below) |

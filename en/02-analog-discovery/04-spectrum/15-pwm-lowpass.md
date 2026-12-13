@@ -220,4 +220,4 @@ Original work. The names and operation of the instruments are from Digilent's
 [WaveForms Reference Manual](https://digilent.com/reference/software/waveforms/waveforms-3/reference-manual)
 (the Wavegen and Spectrum sections). The Fourier series of a pulse train is the standard formula found in signal-processing textbooks.
 
-Reference: [Pulse-width modulation (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/パルス幅変調)
+See also: [Pulse-width modulation (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/パルス幅変調)

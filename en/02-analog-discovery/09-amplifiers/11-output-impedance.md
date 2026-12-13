@@ -211,4 +211,4 @@ Q1 uses the same 2SC1815 model as 9-1 (BF at 150 to match the assumption of 2-2)
 
 Original work. Instrument names and operation follow Digilent's
 [Using the Oscilloscope](https://digilent.com/reference/test-and-measurement/guides/waveforms-oscilloscope).
-Reference: [Emitter follower (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/エミッタフォロワ)
+See also: [Emitter follower (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/エミッタフォロワ)
