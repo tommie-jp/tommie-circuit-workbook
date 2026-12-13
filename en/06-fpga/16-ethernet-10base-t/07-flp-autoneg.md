@@ -7,7 +7,7 @@ tier: 300
 source: 自作。手順は UNH-IOL の Clause 28 の解説から
 board: PF
 device: FPGA
-ja: 23650969bf894118e7a7fa75f0e9a1f4f6690b6b
+ja: fa60d2f724e3ee25faeb9d5f3a202f06f4cac418
 ---
 
 # 16-7 Announcing full duplex with FLP bursts — auto-negotiation up to the Ack
@@ -21,6 +21,7 @@ ja: 23650969bf894118e7a7fa75f0e9a1f4f6690b6b
 
 The board of [16-3](03-rx-manchester.md) is used as it is. The schematic and wiring diagram are Fig. 1 and Fig. 2 of 16-3 and are not repeated here (only Verilog is added).
 There are no oscilloscope or Logic figures either. The shape of a burst is in Fig. 3 of 05-etc 5-1; what this exercise looks at is the LEDs and the output of `ethtool` on the PC.
+To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the synthesis and place-and-route section (8-2).
 
 ## Aim
 
@@ -251,7 +252,8 @@ endmodule
 - The receiving side, as in 16-3, looks at the transitions of `rxd` after the flip-flops. The difference is that the unit is 62.5 µs rather than 100 ns
 - `same`, `acks` and `lones` are 2-bit counters that count "3 times in a row". A different word starts the count again
 
-The top module `top_an.v` puts `flp_an` in front of the circuit of 16-6. Until negotiation finishes, the frame circuits are held in reset and the transmit pins are switched. The full text is sim/07-flp-autoneg.v.
+The top module `top_an_20k` puts `flp_an` in front of the circuit of 16-6. Until negotiation finishes, the frame circuits are held in reset and the transmit pins are switched.
+The full text is sim/07-flp-autoneg-20k.v and the constraints are sim/07-flp-autoneg-20k.cst.
 
 ```verilog
     wire rst_eth = rst | ~an_done;      // keep the frame circuits stopped until negotiation finishes
@@ -261,7 +263,7 @@ The top module `top_an.v` puts `flp_an` in front of the circuit of 16-6. Until n
     assign tx_m = an_done ? eth_m : 1'b0;
 ```
 
-Two LEDs are added. Pin 13 is "finished", pin 14 "agreed on full duplex".
+Two board LEDs are added. Pin 17 is "finished", pin 18 "agreed on full duplex".
 
 ## Simulation
 
@@ -310,18 +312,45 @@ deviation of position interval from 62.5 us: max 0.000 us
 
 ## Synthesis and place-and-route
 
-The steps are the same as in 16-1 (the top module is `top_an`). Programming the board was not done.
+The steps are the same as in 16-4 (the top module is `top_an_20k`, and `eth_reply.v` of 16-6 and `flp_an.v` are added to the files). Programming the board was not done.
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 10 / 276, LUT4 1,720 / 8,640, ALU 562 / 6,480, DFF 730 / 6,480, BSRAM 1 / 26, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 74.70 MHz (PASS at 60.00 MHz) |
+| resources used (nextpnr) | IOB 10 / 384, LUT4 1,717 / 20,736, ALU 562 / 15,552, DFF 730 / 15,552, BSRAM 1 / 46, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 186.71 MHz (PASS at 60.00 MHz) |
+| size of `top.fs` | 7,261,470 bytes |
 
-The auto-negotiation part is 369 LUT4 and 156 DFF. With the whole chapter (16-1 to 16-7) included, it is 20 % of the LUTs of the 9K.
+The auto-negotiation part is 366 LUT4 and 156 DFF. With the whole chapter (16-1 to 16-7) included, it is 8 % of the LUTs of the 20K.
+
+### Building it with the Tang Nano 9K
+
+<details><summary>Pin table, top level, constraints and synthesis results for the 9K</summary>
+
+On the 9K (8-2) the 9K board of 16-3 (Fig. 4 and Fig. 5 of 16-3) is used as it is, and `flp_an.v` does not change by a single line. Only the pin numbers differ.
+
+| Signal | 20K pin (header number) | 9K pin (header number) |
+| --- | --- | --- |
+| `rxd`, `tx_busy` | IO41, IO42 (35, 36) | IO49, IO48 (29, 30) |
+| `tx_p`, `tx_m` | IO71, IO72 (23, 24) | IO32, IO31 (27, 28) |
+| `uart_txd` (board USB serial) | 69 | 17 |
+| `clk` (27 MHz on the board) | 4 | 52 |
+| `led_lock_n`, `led_reply_n` (board LEDs) | 15, 16 | 10, 11 |
+| `led_done_n`, `led_fd_n` (board LEDs) | 17, 18 | 13, 14 |
+
+The 9K top module is `top_an` (in sim/07-flp-autoneg.v), with the constraints in sim/07-flp-autoneg.cst. Run synthesis and place-and-route with the device names changed (as in the 9K subsection of 16-3).
+
+| What to look at | Result |
+| --- | --- |
+| resources used (nextpnr) | IOB 10 / 276, LUT4 1,717 / 8,640, ALU 562 / 6,480, DFF 730 / 6,480, BSRAM 1 / 26, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 89.57 MHz (PASS at 60.00 MHz) |
+
+With the whole chapter included, it is 20 % of the LUTs of the 9K. For the expected values and the steps when it does not finish, read the LED numbers from the table above.
+
+</details>
 
 ## Run it
 
-Program the board and watch the LEDs on pins 13 and 14. When a PC is **connected directly**, the result can also be read on the PC side (many recent LAN ports swap the transmit and receive pairs automatically).
+Program the board and watch the LEDs on pins 17 and 18. When a PC is **connected directly**, the result can also be read on the PC side (many recent LAN ports swap the transmit and receive pairs automatically).
 
 ```bash
 # bash on a Linux PC (WSL2 does not reach the LAN directly with its default NAT)
@@ -334,20 +363,20 @@ Calculated values and values from the tools. Not measured on hardware.
 
 | What | Value | Basis |
 | --- | --- | --- |
-| LED (pin 13) | lights about 0.4 seconds after power-on | 200 ms of silence + 13 bursts (208 ms) |
-| LED (pin 14) | lights if the partner can do full duplex | D6 of the partner's word |
+| board LED (pin 17) | lights about 0.4 seconds after power-on | 200 ms of silence + 13 bursts (208 ms) |
+| board LED (pin 18) | lights if the partner can do full duplex | D6 of the partner's word |
 | `ethtool` output | `Speed: 10Mb/s`, `Duplex: Full`. The line of the partner's advertised modes shows 10baseT Half and Full | word `0x0061` |
 | interval between positions | 62.5 µs (3,750 clocks) | "deviation 0.000 µs" from the decoder |
 | burst interval | 16.000 ms | the decoder |
 | words sent | `0x0061` 3 or more times, `0x4061` 10 or more times | the decoder (more if the partner is slow) |
 | `ping` and UDP echo | work as in 16-5 and 16-6 | after finishing, it is the circuit of 16-6 |
-| resources used (nextpnr) | 1,720 LUT4 (20 % of the 9K) | place-and-route output |
+| resources used (nextpnr) | 1,717 LUT4 (8 % of the 20K) | place-and-route output |
 
 ## When it does not finish
 
-1. **Pin 13 does not light** — the partner's pulses are not being counted. Look at `RXD` (the purple dot in Fig. 2 of 16-3) with Logic on the AD3 and see whether rising edges come every 62.5 µs or 125 µs.
+1. **Pin 17 does not light** — the partner's pulses are not being counted. Look at `RXD` (the purple dot in Fig. 2 of 16-3) with Logic on the AD3 and see whether rising edges come every 62.5 µs or 125 µs.
    If not, it is the receive circuit (whether the 74HC14 keeps up with 100 ns pulses). Changing to a faster family (74AHC14, 74LVC14) is an option (5-3)
-2. **Pin 13 lights but pin 14 does not** — the partner did not announce full duplex, or it finished by parallel detection. Printing `partner` in the same form as the terminal of 16-4 to see the partner's word helps
+2. **Pin 17 lights but pin 18 does not** — the partner did not announce full duplex, or it finished by parallel detection. Printing `partner` in the same form as the terminal of 16-4 to see the partner's word helps
 3. **They light, but the router's LED does not, or `ping` fails** — the partner has not received our word (only our side finished first). Compare the shape on the sending side with Fig. 3 of 5-1 using Scope on the AD3
 4. **It just will not work** — remove `flp_an` and go back to 16-6. It is treated as half duplex, but communication works
 
@@ -361,13 +390,14 @@ Calculated values and values from the tools. Not measured on hardware.
 ## Chapter summary
 
 In 16-1 to 16-7, link pulses, frame transmission, reception, destination and CRC, ARP and ping, UDP echo and auto-negotiation were built
-with 6 resistors, a 74HC14 and 20 % of the LUTs of a Tang Nano 9K. **None of the exercises has yet been run on hardware.** When building, go in order from 16-1, checking each exercise with the LEDs and the terminal.
+with 6 resistors, a 74HC14 and 8 % of the LUTs of a Tang Nano 20K. **None of the exercises has yet been run on hardware.** When building, go in order from 16-1, checking each exercise with the LEDs and the terminal.
 Communication with retransmission (TCP) has many states and becomes large in logic alone. Putting a CPU on the FPGA (Chapter 11, 15-11) and writing it as a program is the next step.
 
 ## Verification by simulation (including items out of scope)
 
-Run with Verilator 5.053, Python 3, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
-The files are sim/07-flp-autoneg-flp-an.v, sim/07-flp-autoneg.v, sim/07-flp-autoneg-tb.v, sim/07-flp-autoneg-check.py and sim/07-flp-autoneg.cst.
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files are sim/07-flp-autoneg-flp-an.v, sim/07-flp-autoneg-tb.v and sim/07-flp-autoneg-check.py,
+for the 20K sim/07-flp-autoneg-20k.v and sim/07-flp-autoneg-20k.cst (the PLL is sim/01-link-pulse-pll60-20k.v), and for the 9K sim/07-flp-autoneg.v and sim/07-flp-autoneg.cst.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -378,8 +408,11 @@ The files are sim/07-flp-autoneg-flp-an.v, sim/07-flp-autoneg.v, sim/07-flp-auto
 | burst interval | 16 ms | 16.000 to 16.000 ms | Agrees |
 | clock pulses | 17 per burst | 17 in every burst (checked by the decoder) | Agrees |
 | words sent | `0x0061`, then `0x4061` with Ack set | `0x0061` × 3, `0x4061` × 10 | Agrees |
-| resources used (nextpnr) | IOB 10, LUT4 1,720, ALU 562, DFF 730, BSRAM 1 | same | Agrees |
-| maximum frequency for 60 MHz | 74.70 MHz | 74.70 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 10, LUT4 1,717, ALU 562, DFF 730, BSRAM 1, rPLL 1 / 2 | same | Agrees |
+| 20K maximum frequency for 60 MHz | 186.71 MHz | 186.71 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
+| 20K `top.fs` | 7,261,470 bytes | same | Agrees |
+| 9K resources used (nextpnr) | IOB 10, LUT4 1,717, ALU 562, DFF 730, BSRAM 1 | LUT4 1,717 (rerun on 2026-12-14; the earlier text had LUT4 1,720) | Fixed |
+| 9K maximum frequency for 60 MHz | 89.57 MHz | 89.57 MHz (PASS at 60.00 MHz; same on 2 runs; the earlier text had 74.70 MHz) | Fixed |
 
 Numbers not checked: negotiation finishing with a real router or PC, the `ethtool` output, the shape of FLP pulses after the 74HC14, and the time to finish (hardware is needed).
 No comparison with the text of the standard was made either.
