@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: 974d2ed053fcbaf0417b745c61fb16accd703a3c
+ja: a2dc36a14d780744b60fcec0a24ed0bde8739120
 ---
 
 # 16-5 Answering ARP and ping — an IP address held by a state machine alone
@@ -19,6 +19,7 @@ ja: 974d2ed053fcbaf0417b745c61fb16accd703a3c
 
 The board is the one from [16-3](03-rx-manchester.md), unchanged. The schematic and wiring diagram are Fig. 1 and Fig. 2 of 16-3 and are not repeated here (only Verilog is added).
 No oscilloscope or Logic figures either. What you look at is the result of `ping` on the PC; the timing on the wire is given as numbers in the table below.
+To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the synthesis and place-and-route section (8-2).
 
 ## Aim
 
@@ -292,8 +293,9 @@ endmodule
 - There are three states: listen (`S_LISTEN`), wait the gap (`S_GAP`) and send (`S_SEND`). While sending, the next frame is not written to memory (so the reply's content is not destroyed)
 - Own MAC and IP are `parameter`s. Change the IP address to fit the router's LAN
 
-The top level `top_reply.v` only connects receive (16-3), header display (16-4), this circuit and send (16-2). The "UDP once a second" carried on since 16-2 is removed
-(`eth_tx` keeps sending link pulses). `tx_busy` goes out on IO48. The full text is `sim/05-arp-ping.v`.
+The top level `top_reply_20k` only connects receive (16-3), header display (16-4), this circuit and send (16-2). The "UDP once a second" carried on since 16-2 is removed
+(`eth_tx` keeps sending link pulses). `tx_busy` goes out on IO42 (header pin 36). This is the pin that carried `rx_active` in 16-3 and 16-4;
+this exercise does not bring `rx_active` out, so the measuring line is moved to `tx_busy`. The full text is `sim/05-arp-ping-20k.v`, the constraints `sim/05-arp-ping-20k.cst`.
 
 ## Simulation
 
@@ -346,19 +348,46 @@ The ARP asking for another IP got no answer, so there were two replies. Neither 
 | circuit's echo reply | 69.1 µs | same length as the request |
 | head of request to end of reply | about 148 µs | sum of the above |
 
-To see it with Logic on the AD3, put DIO0 on `RXD` (the purple circle in Fig. 2 of 16-3) and DIO1 on IO48 (`tx_busy`), and trigger on the rising edge of DIO1.
+To see it with Logic on the AD3, put DIO0 on `RXD` (the purple circle in Fig. 2 of 16-3) and DIO1 on IO42 (`tx_busy`), and trigger on the rising edge of DIO1.
 The time from `RXD` going quiet to `tx_busy` rising is the gap.
 
 ## Synthesis and place-and-route
 
-The procedure is the same as 16-1 (the top level is `top_reply`). Programming has not been done.
+The procedure is the same as 16-4 (the top level is `top_reply_20k`, and `eth_reply.v` is added to the files). Programming has not been done.
+
+| What it looks at | Result |
+| --- | --- |
+| resources used by nextpnr | IOB 8 / 384, LUT4 1,281 / 20,736, ALU 364 / 15,552, DFF 572 / 15,552, **BSRAM 1 / 46**, rPLL 1 / 2 |
+| estimated maximum frequency at 60 MHz | 169.00 MHz (PASS at 60.00 MHz) |
+| size of `top.fs` | 7,261,470 bytes |
+
+The 2,048 bytes of memory became one block RAM. LUTs are about 6 % of the 20K.
+
+### Building it with the Tang Nano 9K
+
+<details><summary>Pin table, top level, constraints and synthesis results for the 9K</summary>
+
+On the 9K (8-2) the 9K board of 16-3 (Fig. 4 and Fig. 5 of 16-3) is used as it is, and `eth_reply.v` does not change by a single line. Only the pin numbers differ.
+
+| Signal | 20K pin (header number) | 9K pin (header number) |
+| --- | --- | --- |
+| `rxd` | IO41 (35) | IO49 (29) |
+| `tx_busy` | IO42 (36) | IO48 (30) |
+| `tx_p`, `tx_m` | IO71, IO72 (23, 24) | IO32, IO31 (27, 28) |
+| `uart_txd` (board USB serial) | 69 | 17 |
+| `clk` (27 MHz on the board) | 4 | 52 |
+| `led_lock_n`, `led_reply_n` (board LEDs) | 15, 16 | 10, 11 |
+
+The 9K top level is `top_reply` (in `sim/05-arp-ping.v`), with the constraints in `sim/05-arp-ping.cst`. Run synthesis and place-and-route with the device names changed (as in the 9K subsection of 16-3).
 
 | What it looks at | Result |
 | --- | --- |
 | resources used by nextpnr | IOB 8 / 276, LUT4 1,281 / 8,640, ALU 364 / 6,480, DFF 572 / 6,480, **BSRAM 1 / 26**, rPLL 1 / 2 |
 | estimated maximum frequency at 60 MHz | 86.64 MHz (PASS at 60.00 MHz) |
 
-The 2,048 bytes of memory became one block RAM. LUTs are about 15 % of the 9K.
+LUTs are about 15 % of the 9K. For the expected values, read the pin and LED numbers from the table above.
+
+</details>
 
 ## Run it
 
@@ -379,7 +408,7 @@ Calculated values and tool values. Not measured on hardware.
 | result of `ping` | 4 sent, 4 returned. Time expected to be under 1 ms | 148 µs on the wire. The rest is time inside the PC and router |
 | `ip neigh` table | `192.168.1.251 … lladdr 02:00:00:00:00:02` | ARP reply |
 | lines on the 16-4 terminal | one line `T=0806` (ARP), then `T=0800` (ping) once a second | `eth_hdr` |
-| board LED (number 11) | toggles each time a reply is sent | `replied` |
+| board LED (number 16) | toggles each time a reply is sent | `replied` |
 | end of receive to start of send | 10.05 µs (at least 9.6 µs) | 603 clocks in the testbench |
 | resources used by nextpnr | LUT4 1,281, DFF 572, BSRAM 1 | place-and-route output |
 
@@ -393,8 +422,9 @@ Calculated values and tool values. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-Run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
-The files are `sim/05-arp-ping-eth-reply.v`, `sim/05-arp-ping.v`, `sim/05-arp-ping-tb.v`, `sim/05-arp-ping-frames.py` and `sim/05-arp-ping.cst`.
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files are `sim/05-arp-ping-eth-reply.v`, `sim/05-arp-ping-tb.v` and `sim/05-arp-ping-frames.py`,
+for the 20K `sim/05-arp-ping-20k.v` and `sim/05-arp-ping-20k.cst` (the PLL is `sim/01-link-pulse-pll60-20k.v`), and for the 9K `sim/05-arp-ping.v` and `sim/05-arp-ping.cst`.
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
@@ -404,8 +434,11 @@ The files are `sim/05-arp-ping-eth-reply.v`, `sim/05-arp-ping.v`, `sim/05-arp-pi
 | echo reply | same as the 74 bytes built from scratch | same. FCS `74f95e78` also matches | Agrees |
 | IP and ICMP checksums | 0 when re-added | both 0 | Agrees |
 | end of receive to start of send | 10.05 µs | 603 clocks | Agrees |
-| resources used by nextpnr | IOB 8, LUT4 1,281, ALU 364, DFF 572, BSRAM 1 | same | Agrees |
-| maximum frequency at 60 MHz | 86.64 MHz | 86.64 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K resources used by nextpnr (`GW2AR-LV18QN88C8/I7`) | IOB 8, LUT4 1,281, ALU 364, DFF 572, BSRAM 1, rPLL 1 / 2 | same | Agrees |
+| 20K maximum frequency at 60 MHz | 169.00 MHz | 169.00 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K `top.fs` | 7,261,470 bytes | same | Agrees |
+| 9K resources used by nextpnr | IOB 8, LUT4 1,281, ALU 364, DFF 572, BSRAM 1 | same | Agrees |
+| 9K maximum frequency at 60 MHz | 86.64 MHz | 86.64 MHz (PASS at 60.00 MHz) | Agrees |
 
 Not checked: that `ping` from a PC gets through, the `ping` time, and behavior through the router (needs hardware).
 The test frames were made in Python; small differences in the ARP and ICMP that a real PC sends (IP options, VLAN tags) were not tried.

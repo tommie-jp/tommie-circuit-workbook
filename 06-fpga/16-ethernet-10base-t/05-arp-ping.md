@@ -18,6 +18,7 @@ device: FPGA
 
 基板は [16-3](03-rx-manchester.md) のまま使う。回路図と実体配線図は 16-3 の図1・図2 で、この題では載せない (足すのは Verilog だけ)。
 オシロと Logic の図も載せない。見る物は PC の `ping` の結果で、線の上の時刻は下の表に数で書いた。
+Tang Nano 9K で組むときは、合成・配置配線の節の終わりの「Tang Nano 9K で組むとき」を開く (8-2)。
 
 ## ねらい
 
@@ -291,8 +292,9 @@ endmodule
 - 状態は 3 つ。聞く (`S_LISTEN`)・間をあける (`S_GAP`)・送る (`S_SEND`)。送っている間は次のフレームをメモリに書かない (返事の中身を壊さないため)
 - 自分の MAC と IP は `parameter`。IP アドレスはルータの LAN に合わせて書き換える
 
-最上位 `top_reply.v` は、受信 (16-3)・ヘッダの表示 (16-4)・この回路・送信 (16-2) をつなぐだけ。16-2 から続けてきた「1 秒ごとの UDP」は外した
-(リンクパルスは `eth_tx` が出し続ける)。`tx_busy` を IO48 に出す。全文は `sim/05-arp-ping.v`。
+最上位 `top_reply_20k` は、受信 (16-3)・ヘッダの表示 (16-4)・この回路・送信 (16-2) をつなぐだけ。16-2 から続けてきた「1 秒ごとの UDP」は外した
+(リンクパルスは `eth_tx` が出し続ける)。`tx_busy` を IO42 (ヘッダの 36 番) に出す。16-3・16-4 で `rx_active` を出していたピンで、
+この題では `rx_active` を外に出さないので、測る線をこちらに替えた。全文は `sim/05-arp-ping-20k.v`、制約は `sim/05-arp-ping-20k.cst`。
 
 ## シミュレーション
 
@@ -345,19 +347,46 @@ python3 -I 05-arp-ping-frames.py check dump.txt arp ping
 | 回路のエコー応答 | 69.1 µs | 要求と同じ長さ |
 | 要求の頭から応答の終わりまで | 148 µs ほど | 上の和 |
 
-AD3 の Logic で見るなら、DIO0 を `RXD` (16-3 の図2 の紫の丸)、DIO1 を IO48 (`tx_busy`) に当て、DIO1 の立ち上がりでトリガをかける。
+AD3 の Logic で見るなら、DIO0 を `RXD` (16-3 の図2 の紫の丸)、DIO1 を IO42 (`tx_busy`) に当て、DIO1 の立ち上がりでトリガをかける。
 `RXD` が黙ってから `tx_busy` が上がるまでが「間」。
 
 ## 合成・配置配線
 
-手順は 16-1 と同じ (最上位は `top_reply`)。書き込みは未実行。
+手順は 16-4 と同じ (最上位は `top_reply_20k`、ファイルに `eth_reply.v` を足す)。書き込みは未実行。
+
+| 見る所 | 結果 |
+| --- | --- |
+| nextpnr の使った量 | IOB 8 / 384・LUT4 1,281 / 20,736・ALU 364 / 15,552・DFF 572 / 15,552・**BSRAM 1 / 46**・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 169.00 MHz (PASS at 60.00 MHz) |
+| `top.fs` の大きさ | 7,261,470 バイト |
+
+2,048 バイトのメモリはブロック RAM 1 個になった。LUT は 20K の 6 % ほど。
+
+### Tang Nano 9K で組むとき
+
+<details><summary>9K のピンの表・最上位と制約・合成の結果</summary>
+
+9K (8-2) でも基板は 16-3 の 9K の基板 (16-3 の図4・図5) のまま使い、`eth_reply.v` は 1 行も変えない。違うのはピンの番号だけ。
+
+| 信号 | 20K のピン (ヘッダの番号) | 9K のピン (ヘッダの番号) |
+| --- | --- | --- |
+| `rxd` | IO41 (35 番) | IO49 (29 番) |
+| `tx_busy` | IO42 (36 番) | IO48 (30 番) |
+| `tx_p`・`tx_m` | IO71・IO72 (23・24 番) | IO32・IO31 (27・28 番) |
+| `uart_txd` (ボードの USB シリアル) | 69 | 17 |
+| `clk` (ボードの 27 MHz) | 4 | 52 |
+| `led_lock_n`・`led_reply_n` (ボードの LED) | 15・16 | 10・11 |
+
+9K の最上位は `top_reply` (置き場は `sim/05-arp-ping.v`)、制約は `sim/05-arp-ping.cst`。合成・配置配線は、機種の名前を替えて打つ (16-3 の 9K の小節と同じ)。
 
 | 見る所 | 結果 |
 | --- | --- |
 | nextpnr の使った量 | IOB 8 / 276・LUT4 1,281 / 8,640・ALU 364 / 6,480・DFF 572 / 6,480・**BSRAM 1 / 26**・rPLL 1 / 2 |
 | 60 MHz の最高の周波数の見積り | 86.64 MHz (PASS at 60.00 MHz) |
 
-2,048 バイトのメモリはブロック RAM 1 個になった。LUT は 9K の 15 % ほど。
+LUT は 9K の 15 % ほど。見るべき値は、ピンと LED の番号を上の表で読み替える。
+
+</details>
 
 ## 動かす
 
@@ -378,7 +407,7 @@ ip neigh show 192.168.1.251
 | `ping` の結果 | 4 個送って 4 個返る。時間は 1 ms より短い見込み | 線の上は 148 µs。残りは PC とルータの中の時間 |
 | `ip neigh` の表 | `192.168.1.251 … lladdr 02:00:00:00:00:02` | ARP の応答 |
 | 16-4 の端末の行 | `T=0806` (ARP) が 1 行、続いて `T=0800` (ping) が 1 秒ごと | `eth_hdr` |
-| ボードの LED (11 番) | 返事を送るたびに反転 | `replied` |
+| ボードの LED (16 番) | 返事を送るたびに反転 | `replied` |
 | 受け終わりから送り始めまで | 10.05 µs (9.6 µs 以上) | 試験台の 603 クロック |
 | nextpnr の使った量 | LUT4 1,281・DFF 572・BSRAM 1 | 配置配線の出力 |
 
@@ -392,8 +421,9 @@ ip neigh show 192.168.1.251
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
-置き場は `sim/05-arp-ping-eth-reply.v` `sim/05-arp-ping.v` `sim/05-arp-ping-tb.v` `sim/05-arp-ping-frames.py` `sim/05-arp-ping.cst`。
+Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文と 9K の小節のファイルを走らせた。
+置き場は `sim/05-arp-ping-eth-reply.v` `sim/05-arp-ping-tb.v` `sim/05-arp-ping-frames.py`、
+20K は `sim/05-arp-ping-20k.v` `sim/05-arp-ping-20k.cst` (PLL は `sim/01-link-pulse-pll60-20k.v`)、9K は `sim/05-arp-ping.v` `sim/05-arp-ping.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -403,8 +433,11 @@ Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-
 | エコー応答 | 一から組み立てた 74 バイトと同じ | 同じ。FCS `74f95e78` も一致 | 合った |
 | IP・ICMP の検査和 | 足し直すと 0 | どちらも 0 | 合った |
 | 受け終わりから送り始めまで | 10.05 µs | 603 クロック | 合った |
-| nextpnr の使用量 | IOB 8・LUT4 1,281・ALU 364・DFF 572・BSRAM 1 | 同じ | 合った |
-| 60 MHz の最高の周波数 | 86.64 MHz | 86.64 MHz (PASS at 60.00 MHz) | 合った |
+| 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 8・LUT4 1,281・ALU 364・DFF 572・BSRAM 1・rPLL 1 / 2 | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 169.00 MHz | 169.00 MHz (PASS at 60.00 MHz) | 合った |
+| 20K の `top.fs` | 7,261,470 バイト | 同じ | 合った |
+| 9K の nextpnr の使用量 | IOB 8・LUT4 1,281・ALU 364・DFF 572・BSRAM 1 | 同じ | 合った |
+| 9K の 60 MHz の最高の周波数 | 86.64 MHz | 86.64 MHz (PASS at 60.00 MHz) | 合った |
 
 確かめていない数: PC の `ping` が通ること、`ping` の時間、ルータを通ったときの振る舞い (実機が要る)。
 試験のフレームは Python で作った物で、実物の PC が出す ARP・ICMP の細かい違い (IP のオプション、VLAN の札) は試していない。
