@@ -1,12 +1,12 @@
 `timescale 1ns/1ps
 // top_io.v  75.9 µs ごとに 0xA5 と 0x3C を交互に 74HC595 へ送り、読み戻した値の上 6 ビットを LED に出す
 module top_io (
-    input  wire       clk,       // 52 番ピン。ボードの 27 MHz
-    input  wire       qh,        // 38 番ピン (IO38)。74HC595 の QH' (9 番) から
-    output wire       ser,       // 39 番ピン (IO39)。74HC595 の SER (14 番) へ
-    output wire       srclk,     // 37 番ピン (IO37)。SRCLK (11 番) へ
-    output wire       rclk,      // 36 番ピン (IO36)。RCLK (12 番) へ
-    output wire [5:0] led_n      // 10・11・13・14・15・16 番ピン。読み戻しの上 6 ビット (0 で点く)
+    input  wire       clk,       // 4 番ピン。ボードの 27 MHz
+    input  wire       qh,        // 73 番ピン (IO73)。74HC595 の QH' (9 番) から
+    output wire       ser,       // 85 番ピン (IO85)。74HC595 の SER (14 番) へ
+    output wire       srclk,     // 74 番ピン (IO74)。SRCLK (11 番) へ
+    output wire       rclk,      // 75 番ピン (IO75)。RCLK (12 番) へ
+    output wire [5:0] led_n      // 15・16・17・18・19・20 番ピン。読み戻しの上 6 ビット (0 で点く)
 );
     reg [10:0] cnt;              // 2048 クロック = 75.9 µs ごとに送る
     reg        sel;              // 0 なら 0xA5、1 なら 0x3C
