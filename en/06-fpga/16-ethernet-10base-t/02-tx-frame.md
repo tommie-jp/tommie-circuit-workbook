@@ -7,7 +7,7 @@ tier: 300
 source: 自作。フレームの中身は番外 5-2 と同じ形
 board: PF
 device: FPGA
-ja: c5ce1762772fdf42b1fa803002fbe801380459c8
+ja: 07aff79438992bfed02fda1aefbd3b0fc0e1f26b
 ---
 
 # 16-2 Sending one frame — Manchester coding and CRC-32 in logic, the FCS checked in simulation
@@ -18,6 +18,7 @@ ja: c5ce1762772fdf42b1fa803002fbe801380459c8
 
 The board of [16-1](01-link-pulse.md) is used as it is. The schematic and wiring diagram are Fig. 1 and Fig. 2 of 16-1 and are not repeated here (only Verilog is added).
 There is no oscilloscope figure either. What is looked at is a sequence of zeros and ones, so a Logic screen is used (the waveform on the line is in Fig. 5 of 16-1 and Fig. 6 of 05-etc 5-2).
+To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the synthesis and place-and-route section (8-2).
 
 ## Aim
 
@@ -205,8 +206,9 @@ endmodule
 - After a frame is sent, `idle_sym` goes back to 2. The link pulse comes 16 ms after the last one sent, not right behind the frame
 - `start` may come at any time. If it comes right after a link pulse, sending waits until `GAP_SYM` (9.7 µs) has passed
 
-The top module `top_tx.v` puts the 60-byte frame in a table read with `$readmemh` (8-24) and issues `start` once a second.
-`tx_busy` (IO48) is 1 while a frame is being sent and is used as the AD3 trigger. The full text is sim/02-tx-frame.v; the PLL is `pll60.v` of 16-1.
+The top module `top_tx_20k` puts the 60-byte frame in a table read with `$readmemh` (8-24) and issues `start` once a second.
+`tx_busy` (IO42) is 1 while a frame is being sent and is used as the AD3 trigger. It is the same pin as `beat` in 16-1; only its job changes.
+The full text is sim/02-tx-frame-20k.v and the constraints are sim/02-tx-frame-20k.cst. The PLL is `pll60.v` of 16-1 (the 20K version), used as it is.
 
 ```verilog
     reg [7:0] frame [0:63];
@@ -270,14 +272,64 @@ IP 192.168.1.251 → 255.255.255.255  UDP 1234 → 1234  data 'FPGA 10BASE-T 16-
 
 ## Synthesis and place-and-route
 
-The steps are the same as in 16-1 (the top module is `top_tx`, and `eth_tx.v` is added to the files). Programming the board was not done.
+The steps are the same as in 16-1 (the top module is `top_tx_20k`, and `eth_tx.v` is added to the files). Programming the board was not done.
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top_tx_20k.v pll60.v eth_tx.v; synth_gowin -family gw2a -top top_tx_20k -json tx.json"
+nextpnr-himbaechel --json tx.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=tx.cst --freq 60
+gowin_pack -d GW2A-18C -o tx.fs pnr.json
+```
+
+| What to look at | Result |
+| --- | --- |
+| resources used (nextpnr) | IOB 6 / 384, LUT4 367 / 20,736, ALU 112 / 15,552, DFF 126 / 15,552, BSRAM 0 / 46, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 210.35 MHz (PASS at 60.00 MHz) |
+| size of `tx.fs` | 4,618,782 bytes |
+
+The 60-byte table did not become block RAM; it was built from LUTs (BSRAM 0). The LUTs used are about 2 % of the 20K.
+
+### Building it with the Tang Nano 9K
+
+<details><summary>Pin table, top level, constraints and synthesis results for the 9K</summary>
+
+On the 9K (8-2) the 9K board of 16-1 (Fig. 7 of 16-1) is used as it is, and `eth_tx.v` does not change by a single line. Only the pin numbers differ.
+
+| Signal | 20K pin (header number) | 9K pin (header number) |
+| --- | --- | --- |
+| `tx_p`, `tx_m` | IO71, IO72 (23, 24) | IO32, IO31 (27, 28) |
+| `tx_busy` | IO42 (36) | IO48 (30) |
+| `clk` (27 MHz on the board) | 4 | 52 |
+| `led_lock_n`, `led_tx_n` (board LEDs) | 15, 16 | 10, 11 |
+
+The 9K top module is `top_tx` (in sim/02-tx-frame.v), the constraints are sim/02-tx-frame.cst, and the PLL is the 9K `pll60.v` of 16-1.
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "tx_p" 32;
+IO_PORT "tx_p" IO_TYPE=LVCMOS33 DRIVE=24;
+IO_LOC "tx_m" 31;
+IO_PORT "tx_m" IO_TYPE=LVCMOS33 DRIVE=24;
+IO_LOC "tx_busy" 48;
+IO_PORT "tx_busy" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "led_lock_n" 10;
+IO_PORT "led_lock_n" PULL_MODE=UP DRIVE=8;
+IO_LOC "led_tx_n" 11;
+IO_PORT "led_tx_n" PULL_MODE=UP DRIVE=8;
+```
+
+For the 9K, run synthesis and place-and-route with the device names changed (drop `-family` from `synth_gowin`, use `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C` and `gowin_pack -d GW1N-9C`).
 
 | What to look at | Result |
 | --- | --- |
 | resources used (nextpnr) | IOB 6 / 276, LUT4 367 / 8,640, ALU 112 / 6,480, DFF 126 / 6,480, BSRAM 0 / 26, rPLL 1 / 2 |
 | maximum frequency estimate for 60 MHz | 106.73 MHz (PASS at 60.00 MHz) |
 
-The 60-byte table did not become block RAM; it was built from LUTs (BSRAM 0). The LUTs used are about 4 % of the 9K.
+For the instrument settings and expected values, read the pin and LED numbers from the table above (the logic-analyzer GND is Y11).
+
+</details>
 
 ## Instrument settings
 
@@ -285,7 +337,7 @@ The instrument is Logic on the Analog Discovery 3 (3.3 V, 125 MS/s). The connect
 
 | Item | Setting |
 | --- | --- |
-| Logic | DIO2 = IO48 (`tx_busy`), DIO1 = IO32 (`tx_p`), DIO0 = IO31 (`tx_m`), GND = GND of the Tang Nano 9K |
+| Logic | DIO2 = IO42 (`tx_busy`), DIO1 = IO71 (`tx_p`), DIO0 = IO72 (`tx_m`), GND = GND of the Tang Nano 20K (pin 26) |
 | Sampling | 125 MS/s (8 ns). 6 samples per 50 ns symbol |
 | Trigger | rising edge of DIO2. A frame comes once a second |
 | Time base | 10 µs/div for the whole frame (Fig. 1), 100 ns/div for the start of the preamble (Fig. 2) |
@@ -349,7 +401,7 @@ Calculated values and values from the tools. Not measured on hardware.
 | length of one bit (ΔX in Fig. 2) | 100 ns (1/ΔX is 10 MHz) | 6 clocks |
 | FCS | `83 fb 66 62` (in sending order) | agrees with `zlib.crc32` |
 | frame interval | 1 s | `PERIOD_CLK` |
-| board LED (pin 11) | turns on and off once a second | `led_tx_n` |
+| board LED (pin 16) | turns on and off once a second | `led_tx_n` |
 | UDP received on the PC | 192.168.1.251:1234 → 255.255.255.255:1234, `FPGA 10BASE-T 16-2` | `frame.hex` |
 | resources used (nextpnr) | 367 LUT4, 126 DFF | place-and-route output |
 
@@ -363,7 +415,7 @@ nc -ul 1234
 ## When it does not arrive
 
 1. **Is the router's LED on?** — If not, go back to 16-1 (the link pulses come from the same circuit)
-2. **Does the LED on pin 11 change once a second?** — If not, `start` is not being issued
+2. **Does the LED on pin 16 change once a second?** — If not, `start` is not being issued
 3. **Do Fig. 1 and Fig. 2 appear?** — Is the width of `tx_busy` 57.9 µs, and is the start of the preamble shaped as in Fig. 2?
 4. **Is the PC's LAN port counting errors?** — The LAN port and driver discard frames with a wrong FCS, and they do not appear in Wireshark.
    With `ethtool -S <name of the LAN port>`, see whether the CRC error count (its name differs by driver) rises each time a frame is sent.
@@ -372,8 +424,9 @@ nc -ul 1234
 
 ## Verification by simulation (including items out of scope)
 
-Run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
-The files are sim/02-tx-frame-eth-tx.v, sim/02-tx-frame.v, sim/02-tx-frame-tb.v, sim/02-tx-frame-frame.py, sim/02-tx-frame-frame.hex and sim/02-tx-frame.cst.
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files are sim/02-tx-frame-eth-tx.v, sim/02-tx-frame-tb.v, sim/02-tx-frame-frame.py and sim/02-tx-frame-frame.hex,
+for the 20K sim/02-tx-frame-20k.v and sim/02-tx-frame-20k.cst (the PLL is sim/01-link-pulse-pll60-20k.v), and for the 9K sim/02-tx-frame.v and sim/02-tx-frame.cst.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -385,8 +438,11 @@ The files are sim/02-tx-frame-eth-tx.v, sim/02-tx-frame.v, sim/02-tx-frame-tb.v,
 | 60 data bytes | same as `frame.hex` | same | Agrees |
 | FCS | same as `zlib.crc32` | agrees at `83fb6662` | Agrees |
 | IP header checksum | 0 when summed again | 0 | Agrees |
-| resources used (nextpnr) | 367 LUT4, 112 ALU, 126 DFF, 0 BSRAM | same | Agrees |
-| maximum frequency for 60 MHz | 106.73 MHz | 106.73 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 6, LUT4 367, ALU 112, DFF 126, BSRAM 0, rPLL 1 / 2 | same | Agrees |
+| 20K maximum frequency for 60 MHz | 210.35 MHz | 210.35 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
+| 20K `tx.fs` | 4,618,782 bytes | same | Agrees |
+| 9K resources used (nextpnr) | IOB 6, LUT4 367, ALU 112, DFF 126, BSRAM 0 | same | Agrees |
+| 9K maximum frequency for 60 MHz | 106.73 MHz | 106.73 MHz (PASS at 60.00 MHz) | Agrees |
 
 Numbers not checked: the waveform on the line, the router receiving it and passing it to the PC, and its appearing in `nc` on the PC (hardware is needed).
 

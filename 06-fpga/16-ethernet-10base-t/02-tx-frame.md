@@ -17,6 +17,7 @@ device: FPGA
 
 基板は [16-1](01-link-pulse.md) のまま使う。回路図と実体配線図は 16-1 の図1・図2 で、この題では載せない (足すのは Verilog だけ)。
 オシロの図も載せない。見る物が 0 と 1 の並びなので、Logic の画面にした (線路の波形は 16-1 の図5 と番外 5-2 の図6)。
+Tang Nano 9K で組むときは、合成・配置配線の節の終わりの「Tang Nano 9K で組むとき」を開く (8-2)。
 
 ## ねらい
 
@@ -204,8 +205,9 @@ endmodule
 - フレームを送ったあとは `idle_sym` を 2 に戻す。リンクパルスは最後に送った物から 16 ms 後になり、フレームのすぐ後ろには出ない
 - `start` はいつ来てもよい。リンクパルスの直後なら、`GAP_SYM` (9.7 µs) たつまで待ってから送る
 
-最上位 `top_tx.v` は、60 バイトのフレームを `$readmemh` で読んだ表 (8-24) に置き、1 秒ごとに `start` を出す。
-`tx_busy` (IO48) はフレームを送っている間 1 になり、AD3 のトリガに使う。全文は `sim/02-tx-frame.v`、PLL は 16-1 の `pll60.v`。
+最上位 `top_tx_20k` は、60 バイトのフレームを `$readmemh` で読んだ表 (8-24) に置き、1 秒ごとに `start` を出す。
+`tx_busy` (IO42) はフレームを送っている間 1 になり、AD3 のトリガに使う。16-1 の `beat` と同じピンで、役目だけが替わる。
+全文は `sim/02-tx-frame-20k.v`、制約は `sim/02-tx-frame-20k.cst`。PLL は 16-1 の `pll60.v` (20K の版) をそのまま使う。
 
 ```verilog
     reg [7:0] frame [0:63];
@@ -269,14 +271,64 @@ IP 192.168.1.251 → 255.255.255.255  UDP 1234 → 1234  データ 'FPGA 10BASE-
 
 ## 合成・配置配線
 
-手順は 16-1 と同じ (最上位は `top_tx`、ファイルに `eth_tx.v` を足す)。書き込みは未実行。
+手順は 16-1 と同じ (最上位は `top_tx_20k`、ファイルに `eth_tx.v` を足す)。書き込みは未実行。
+
+```bash
+# WSL2 の bash
+yosys -p "read_verilog top_tx_20k.v pll60.v eth_tx.v; synth_gowin -family gw2a -top top_tx_20k -json tx.json"
+nextpnr-himbaechel --json tx.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=tx.cst --freq 60
+gowin_pack -d GW2A-18C -o tx.fs pnr.json
+```
+
+| 見る所 | 結果 |
+| --- | --- |
+| nextpnr の使った量 | IOB 6 / 384・LUT4 367 / 20,736・ALU 112 / 15,552・DFF 126 / 15,552・BSRAM 0 / 46・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 210.35 MHz (PASS at 60.00 MHz) |
+| `tx.fs` の大きさ | 4,618,782 バイト |
+
+60 バイトの表はブロック RAM にならず、LUT で組まれた (BSRAM 0)。使った LUT は 20K の 2 % ほど。
+
+### Tang Nano 9K で組むとき
+
+<details><summary>9K のピンの表・最上位と制約・合成の結果</summary>
+
+9K (8-2) でも基板は 16-1 の 9K の基板 (16-1 の図7) のまま使い、`eth_tx.v` は 1 行も変えない。違うのはピンの番号だけ。
+
+| 信号 | 20K のピン (ヘッダの番号) | 9K のピン (ヘッダの番号) |
+| --- | --- | --- |
+| `tx_p`・`tx_m` | IO71・IO72 (23・24 番) | IO32・IO31 (27・28 番) |
+| `tx_busy` | IO42 (36 番) | IO48 (30 番) |
+| `clk` (ボードの 27 MHz) | 4 | 52 |
+| `led_lock_n`・`led_tx_n` (ボードの LED) | 15・16 | 10・11 |
+
+9K の最上位は `top_tx` (置き場は `sim/02-tx-frame.v`)、制約は `sim/02-tx-frame.cst`、PLL は 16-1 の 9K の `pll60.v`。
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "tx_p" 32;
+IO_PORT "tx_p" IO_TYPE=LVCMOS33 DRIVE=24;
+IO_LOC "tx_m" 31;
+IO_PORT "tx_m" IO_TYPE=LVCMOS33 DRIVE=24;
+IO_LOC "tx_busy" 48;
+IO_PORT "tx_busy" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "led_lock_n" 10;
+IO_PORT "led_lock_n" PULL_MODE=UP DRIVE=8;
+IO_LOC "led_tx_n" 11;
+IO_PORT "led_tx_n" PULL_MODE=UP DRIVE=8;
+```
+
+9K の合成・配置配線は、機種の名前を替えて打つ (`synth_gowin` の `-family` を外し、`--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C`、`gowin_pack -d GW1N-9C`)。
 
 | 見る所 | 結果 |
 | --- | --- |
 | nextpnr の使った量 | IOB 6 / 276・LUT4 367 / 8,640・ALU 112 / 6,480・DFF 126 / 6,480・BSRAM 0 / 26・rPLL 1 / 2 |
 | 60 MHz の最高の周波数の見積り | 106.73 MHz (PASS at 60.00 MHz) |
 
-60 バイトの表はブロック RAM にならず、LUT で組まれた (BSRAM 0)。使った LUT は 9K の 4 % ほど。
+計器の設定と見るべき値は、ピンと LED の番号を上の表で読み替える (ロジアナの GND は Y11)。
+
+</details>
 
 ## 計器の設定
 
@@ -284,7 +336,7 @@ IP 192.168.1.251 → 255.255.255.255  UDP 1234 → 1234  データ 'FPGA 10BASE-
 
 | 項目 | 設定 |
 | --- | --- |
-| Logic | DIO2 = IO48 (`tx_busy`)、DIO1 = IO32 (`tx_p`)、DIO0 = IO31 (`tx_m`)、GND = Tang Nano 9K の GND |
+| Logic | DIO2 = IO42 (`tx_busy`)、DIO1 = IO71 (`tx_p`)、DIO0 = IO72 (`tx_m`)、GND = Tang Nano 20K の GND (26 番) |
 | 標本化 | 125 MS/s (8 ns)。1 シンボル 50 ns に 6 標本 |
 | トリガ | DIO2 の立ち上がり。フレームは 1 秒ごとに来る |
 | 時間軸 | フレーム全体は 10 µs/div (図1)、プリアンブルの頭は 100 ns/div (図2) |
@@ -348,7 +400,7 @@ trigger: tx_busy rising at 50ns
 | 1 ビットの長さ (図2 の ΔX) | 100 ns (1/ΔX は 10 MHz) | 6 クロック |
 | FCS | `83 fb 66 62` (送る順) | `zlib.crc32` と一致 |
 | フレームの間隔 | 1 s | `PERIOD_CLK` |
-| ボードの LED (11 番) | 1 秒ごとに点いたり消えたりする | `led_tx_n` |
+| ボードの LED (16 番) | 1 秒ごとに点いたり消えたりする | `led_tx_n` |
 | PC で受かる UDP | 192.168.1.251:1234 → 255.255.255.255:1234、`FPGA 10BASE-T 16-2` | `frame.hex` |
 | nextpnr の使った量 | LUT4 367・DFF 126 | 配置配線の出力 |
 
@@ -362,7 +414,7 @@ nc -ul 1234
 ## 届かないとき
 
 1. **ルータの LED が点いているか** — 点いていなければ 16-1 に戻る (リンクパルスは同じ回路から出ている)
-2. **11 番の LED が 1 秒ごとに変わるか** — 変わらなければ `start` が出ていない
+2. **16 番の LED が 1 秒ごとに変わるか** — 変わらなければ `start` が出ていない
 3. **図1・図2 が出るか** — `tx_busy` の幅が 57.9 µs で、プリアンブルの頭が図2 の形か
 4. **PC の LAN の口が誤りを数えていないか** — FCS の違うフレームは LAN の口とドライバが捨て、Wireshark には出ない。
    `ethtool -S <LAN の口の名前>` で、CRC の誤りの数 (名前はドライバごとに違う) がフレームを送るたびに増えるかを見る。
@@ -371,8 +423,9 @@ nc -ul 1234
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
-置き場は `sim/02-tx-frame-eth-tx.v` `sim/02-tx-frame.v` `sim/02-tx-frame-tb.v` `sim/02-tx-frame-frame.py` `sim/02-tx-frame-frame.hex` `sim/02-tx-frame.cst`。
+Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文と 9K の小節のファイルを走らせた。
+置き場は `sim/02-tx-frame-eth-tx.v` `sim/02-tx-frame-tb.v` `sim/02-tx-frame-frame.py` `sim/02-tx-frame-frame.hex`、
+20K は `sim/02-tx-frame-20k.v` `sim/02-tx-frame-20k.cst` (PLL は `sim/01-link-pulse-pll60-20k.v`)、9K は `sim/02-tx-frame.v` `sim/02-tx-frame.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -384,8 +437,11 @@ Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-
 | データ 60 バイト | `frame.hex` と同じ | 同じ | 合った |
 | FCS | `zlib.crc32` と同じ | `83fb6662` で一致 | 合った |
 | IP ヘッダの検査和 | 足し直すと 0 | 0 | 合った |
-| nextpnr の使用量 | LUT4 367・ALU 112・DFF 126・BSRAM 0 | 同じ | 合った |
-| 60 MHz の最高の周波数 | 106.73 MHz | 106.73 MHz (PASS at 60.00 MHz) | 合った |
+| 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 6・LUT4 367・ALU 112・DFF 126・BSRAM 0・rPLL 1 / 2 | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 210.35 MHz | 210.35 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
+| 20K の `tx.fs` | 4,618,782 バイト | 同じ | 合った |
+| 9K の nextpnr の使用量 | IOB 6・LUT4 367・ALU 112・DFF 126・BSRAM 0 | 同じ | 合った |
+| 9K の 60 MHz の最高の周波数 | 106.73 MHz | 106.73 MHz (PASS at 60.00 MHz) | 合った |
 
 確かめていない数: 線路の波形、ルータが受けて PC へ配ること、PC の `nc` に出ること (実機が要る)。
 
