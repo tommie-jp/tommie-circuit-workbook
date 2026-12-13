@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fencesIn, tallySaid } from './fences.mjs';
+import { fencesIn, tallySaid, dataFilesOf } from './fences.mjs';
 
 test('finds the three fences a file uses', () => {
   const { found, misspelled } = fencesIn('# t\n\n```circuit\nparts:\n```\n\n```breadboard\n```\n\n```text\n```\n');
@@ -94,4 +94,9 @@ test('tallySaid counts the head lines by tier and skips the indented source line
   ].join('\n');
 
   assert.deepEqual(tallySaid(stderr, { notices: 0, expected: 0, info: 0 }), { notices: 1, expected: 1, info: 1 });
+});
+
+test('dataFilesOf lists the files named by data: lines in the figure fences', () => {
+  const text = '```graph\nx: f Hz 1..2\ndata: 07-fir.csv simulation\n```\n\n```vna\ndata: 08-net.s2p\n```\n';
+  assert.deepEqual(dataFilesOf(text), ['07-fir.csv', '08-net.s2p']);
 });

@@ -141,10 +141,23 @@ export function dataCopyProblems(root = ROOT) {
     .flatMap((path) => {
       const jaPath = jaPathOf(path);
       if (!existsSync(join(root, jaPath))) return [`${path}: 日本語の側に ${jaPath} がありません`];
-      return readFileSync(join(root, path)).equals(readFileSync(join(root, jaPath)))
+      const en = readFileSync(join(root, path));
+      const ja = readFileSync(join(root, jaPath));
+      if (!TABLE_FILE.test(path)) return en.equals(ja) ? [] : [`${path}: 日本語の ${jaPath} と中身が違います (写し直す)`];
+      return dataRows(en.toString('utf8')) === dataRows(ja.toString('utf8'))
         ? []
-        : [`${path}: 日本語の ${jaPath} と中身が違います (写し直す)`];
+        : [`${path}: 日本語の ${jaPath} と数の行が違います (写し直す)`];
     });
+}
+
+const TABLE_FILE = /\.(csv|txt)$/;
+
+/** CSV の数の行だけ。`#` の行と、頭の見出しの行 (1 つめの欄が数でない行) は訳してよいので落とす。 */
+function dataRows(text) {
+  const rows = text.split(/\r?\n/).filter((line) => !line.startsWith('#'));
+  const first = rows.findIndex((line) => line.trim() !== '');
+  if (first >= 0 && Number.isNaN(Number(rows[first].split(/[,;\t]/)[0]))) rows.splice(first, 1);
+  return rows.join('\n');
 }
 
 /** 一覧 (--stale): 古い訳・まだの題。 */

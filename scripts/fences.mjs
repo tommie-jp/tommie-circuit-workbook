@@ -122,3 +122,8 @@ export function tallySaid(stderr, said) {
   }
   return said;
 }
+
+/** 図のフェンスの `data:` の行が指すファイルの名前 (.md の隣に置く)。図の控えの hash に入れる。 */
+export function dataFilesOf(text) {
+  return [...text.matchAll(/^data:\s*(\S+)/gm)].map((match) => match[1]);
+}

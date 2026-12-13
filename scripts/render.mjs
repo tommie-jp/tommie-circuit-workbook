@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { ROOT, readEntries, readExtras } from './collect.mjs';
 import { listEnglish } from './en-check.mjs';
 import { CJK } from './en.mjs';
-import { cliPath, fencesIn } from './fences.mjs';
+import { cliPath, dataFilesOf, fencesIn } from './fences.mjs';
 import { renderPlantuml } from './plantuml.mjs';
 
 const CACHE_DIR = join('out', '.cache');
@@ -47,7 +47,11 @@ function saveManifest(manifest) {
 function groupHash(items) {
   return items.map(({ path }) => {
     const text = readFileSync(join(ROOT, path), 'utf8');
-    return `${path}:${hashText(text)}`;
+    // data: の CSV・Touchstone だけを書き換えても描き直すよう、その中身も hash に入れる
+    const data = dataFilesOf(text)
+      .map((name) => join(ROOT, path, '..', name))
+      .map((file) => (existsSync(file) ? hashText(readFileSync(file, 'utf8')) : 'missing'));
+    return `${path}:${hashText(text)}:${data.join(',')}`;
   }).join('\n');
 }
 

@@ -84,3 +84,9 @@ test('numberRepeatedKeys numbers a repeated part name so each one is compared', 
   const changed = body.replace('vcc 3,3 5V', 'vcc 4,3 5V');
   assert.notEqual(compareFence({ lang: 'circuit', body }, { lang: 'circuit', body: changed }).length, 0);
 });
+
+test('numberRepeatedKeys also numbers a part name that starts with a digit', () => {
+  const body = 'parts:\n  3V3: port 1,1\n  3V3: port 5,1\n';
+  assert.match(numberRepeatedKeys(body), /3V3#2: port 5,1/);
+  assert.equal(compareFence({ lang: 'circuit', body }, { lang: 'circuit', body }).length, 0);
+});

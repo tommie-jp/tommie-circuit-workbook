@@ -154,7 +154,7 @@ export function numberRepeatedKeys(body) {
   return body
     .split('\n')
     .map((line) => {
-      const match = /^( +)([A-Za-z][\w.-]*):( |$)/.exec(line);
+      const match = /^( +)([A-Za-z0-9][\w.-]*):( |$)/.exec(line);
       if (match === null) return line;
       const id = `${match[1].length}:${match[2]}`;
       const count = (seen.get(id) ?? 0) + 1;
