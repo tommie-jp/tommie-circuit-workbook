@@ -95,7 +95,7 @@ UDP の検査和は、UDP のヘッダとデータに加えて、**IP の送り�
 
 - 36〜37 バイトめは、ICMP なら検査和、UDP なら宛先のポート。同じバイトを 2 通りに見て、23 バイトめで決まった種類の方だけが残る
 - UDP の書き換えは、メモリを読む番地を 2 つずらすだけ。決まった値 (`fixed`) は 1 つも増えない
-- 最上位と制約ファイルは 16-5 のまま (`sim/05-arp-ping.v` `sim/05-arp-ping.cst`)。`eth_reply.v` だけを差し替える
+- 最上位と制約ファイルは 16-5 のまま (`sim/05-arp-ping-20k.v` `sim/05-arp-ping-20k.cst`。9K は `sim/05-arp-ping.v` `sim/05-arp-ping.cst`)。`eth_reply.v` だけを差し替える
 
 ## シミュレーション
 
@@ -145,10 +145,13 @@ python3 -I 05-arp-ping-frames.py check dump.txt arp ping udp udpbig
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 8 / 276・LUT4 1,351 / 8,640・ALU 364 / 6,480・DFF 574 / 6,480・BSRAM 1 / 26・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 92.93 MHz (PASS at 60.00 MHz) |
+| nextpnr の使った量 | IOB 8 / 384・LUT4 1,351 / 20,736・ALU 364 / 15,552・DFF 574 / 15,552・BSRAM 1 / 46・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 166.31 MHz (PASS at 60.00 MHz) |
+| `top.fs` の大きさ | 7,261,470 バイト |
 
-この章で足してきた回路の大きさを並べる (Tang Nano 9K、nextpnr の数)。
+Tang Nano 9K (16-5 の 9K の最上位と制約) では、LUT4・ALU・DFF・BSRAM の数は同じで、最高の周波数の見積りは 92.93 MHz (PASS at 60.00 MHz)。
+
+この章で足してきた回路の大きさを並べる (Tang Nano 20K、nextpnr の数。9K でも同じ数になった)。
 
 | 題 | 足した物 | LUT4 | DFF | BSRAM |
 | --- | --- | --- | --- | --- |
@@ -159,7 +162,7 @@ python3 -I 05-arp-ping-frames.py check dump.txt arp ping udp udpbig
 | 16-5 | ARP と ping の返事 | 1,281 | 572 | 1 |
 | 16-6 | UDP エコー | 1,351 | 574 | 1 |
 
-- **ARP・ping・UDP エコーまで入れて、9K の LUT の 16 %。** UDP を足した分は LUT 70 個ほど
+- **ARP・ping・UDP エコーまで入れて、20K の LUT の 6.5 %** (9K なら 16 %)。UDP を足した分は LUT 70 個ほど
 - 一番大きいのは 16-4 の表示 (16 進の字を作って UART で送る所)。通信そのものより、人に見せる所の方が回路を食う
 - 16-2 から 16-4 までは「1 秒ごとの決まった UDP」とその 60 バイトの表が入っていて、16-5 からは外してある
 
@@ -199,8 +202,8 @@ hello
 | 答えるポート | 1234 だけ。ほかのポートには何も返さない | 試験台の 3 個め |
 | 1 回に送れるデータ | 1,472 バイトまで | 試験台の 5 個め (1,514 バイトのフレーム) |
 | 最大のフレームを返す時間 | 1.22 ms (1,526 バイト × 0.8 µs) | プリアンブル 8 + 1,514 + FCS 4 バイト |
-| ボードの LED (11 番) | 返事を送るたびに反転 | `replied` |
-| nextpnr の使った量 | LUT4 1,351 (9K の 16 %)・BSRAM 1 | 配置配線の出力 |
+| ボードの LED (16 番) | 返事を送るたびに反転 | `replied` |
+| nextpnr の使った量 | LUT4 1,351 (20K の 6.5 %)・BSRAM 1 | 配置配線の出力 |
 
 ## 返らないとき
 
@@ -212,7 +215,7 @@ hello
 ## シミュレーションでの確かめ (対象外を含む)
 
 Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
-置き場は `sim/06-udp-echo-eth-reply.v` `sim/06-udp-echo-tb.v` (フレームを作る道具は 16-5 の `sim/05-arp-ping-frames.py`、最上位と制約ファイルも 16-5 の物)。
+置き場は `sim/06-udp-echo-eth-reply.v` `sim/06-udp-echo-tb.v` (フレームを作る道具は 16-5 の `sim/05-arp-ping-frames.py`、最上位と制約ファイルも 16-5 の物。20K は `-20k` の付いた方)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -222,9 +225,12 @@ Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-
 | UDP の返事 (69 バイト) | 一から組み立てた返事と同じ | 同じ。FCS `6526e8ed` も `zlib.crc32` と一致 | 合った |
 | UDP の返事 (1,514 バイト) | 同じ | 同じ。FCS `ffd8149b` も一致 | 合った |
 | IP・UDP の検査和 | 足し直すと 0 | どちらのフレームも 0 | 合った |
-| nextpnr の使用量 | IOB 8・LUT4 1,351・ALU 364・DFF 574・BSRAM 1 | 同じ | 合った |
-| 60 MHz の最高の周波数 | 92.93 MHz | 92.93 MHz (PASS at 60.00 MHz) | 合った |
-| ここまでの大きさの表 | 6 行 | 16-1〜16-5 の各題の配置配線の数と同じ | 合った |
+| 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 8・LUT4 1,351・ALU 364・DFF 574・BSRAM 1・rPLL 1 / 2 | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 166.31 MHz | 166.31 MHz (PASS at 60.00 MHz) | 合った |
+| 20K の `top.fs` | 7,261,470 バイト | 同じ | 合った |
+| 9K の nextpnr の使用量 | IOB 8・LUT4 1,351・ALU 364・DFF 574・BSRAM 1 | 同じ | 合った |
+| 9K の 60 MHz の最高の周波数 | 92.93 MHz | 92.93 MHz (PASS at 60.00 MHz) | 合った |
+| ここまでの大きさの表 | 6 行 | 16-1〜16-5 の各題の 20K の配置配線の数と同じ (9K の数とも同じ) | 合った |
 
 確かめていない数: PC の `nc` に返ること、続けて送ったときに落ちる割合、ルータを通ったときの振る舞い (実機が要る)。
 

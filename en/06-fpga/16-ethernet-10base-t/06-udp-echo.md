@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: 1ee9d0b047ab0baf7f399a392f803c1d0c055048
+ja: 3bef6bd1d2aafba22d8aa7394d402a3cc736d8cc
 ---
 
 # 16-6 UDP echo — sending a received datagram back unchanged
@@ -96,7 +96,7 @@ Only the parts of `eth_reply.v` changed from 16-5 are shown (the full text is `s
 
 - Bytes 36–37 are the checksum for ICMP and the destination port for UDP. The same bytes are read two ways, and only the kind decided at byte 23 survives
 - The UDP rewrite only shifts the memory read address by 2. Not a single fixed value (`fixed`) is added
-- The top level and constraint file stay as in 16-5 (`sim/05-arp-ping.v` `sim/05-arp-ping.cst`). Only `eth_reply.v` is replaced
+- The top level and constraint file stay as in 16-5 (`sim/05-arp-ping-20k.v` `sim/05-arp-ping-20k.cst`; for the 9K `sim/05-arp-ping.v` `sim/05-arp-ping.cst`). Only `eth_reply.v` is replaced
 
 ## Simulation
 
@@ -146,10 +146,13 @@ The procedure is the same as 16-5. Programming has not been done.
 
 | What it looks at | Result |
 | --- | --- |
-| resources used by nextpnr | IOB 8 / 276, LUT4 1,351 / 8,640, ALU 364 / 6,480, DFF 574 / 6,480, BSRAM 1 / 26, rPLL 1 / 2 |
-| estimated maximum frequency at 60 MHz | 92.93 MHz (PASS at 60.00 MHz) |
+| resources used by nextpnr | IOB 8 / 384, LUT4 1,351 / 20,736, ALU 364 / 15,552, DFF 574 / 15,552, BSRAM 1 / 46, rPLL 1 / 2 |
+| estimated maximum frequency at 60 MHz | 166.31 MHz (PASS at 60.00 MHz) |
+| size of `top.fs` | 7,261,470 bytes |
 
-The sizes of the circuits added in this chapter (Tang Nano 9K, nextpnr figures):
+On the Tang Nano 9K (with the 9K top level and constraints of 16-5) the LUT4, ALU, DFF and BSRAM counts are the same, and the estimated maximum frequency is 92.93 MHz (PASS at 60.00 MHz).
+
+The sizes of the circuits added in this chapter (Tang Nano 20K, nextpnr figures; the 9K gave the same numbers):
 
 | Exercise | What was added | LUT4 | DFF | BSRAM |
 | --- | --- | --- | --- | --- |
@@ -160,7 +163,7 @@ The sizes of the circuits added in this chapter (Tang Nano 9K, nextpnr figures):
 | 16-5 | ARP and ping replies | 1,281 | 572 | 1 |
 | 16-6 | UDP echo | 1,351 | 574 | 1 |
 
-- **With ARP, ping and UDP echo in, it is 16 % of the 9K's LUTs.** Adding UDP took about 70 LUTs
+- **With ARP, ping and UDP echo in, it is 6.5 % of the 20K's LUTs** (16 % on the 9K). Adding UDP took about 70 LUTs
 - The largest part is the display of 16-4 (making hex characters and sending them over UART). The part shown to people eats more circuit than the communication itself
 - 16-2 through 16-4 contain the "fixed UDP once a second" and its 60-byte table; from 16-5 on it is removed
 
@@ -200,8 +203,8 @@ Calculated values and tool values. Not measured on hardware.
 | port answered | only 1234. Nothing is returned for other ports | frame 3 of the testbench |
 | data sent at one time | up to 1,472 bytes | frame 5 of the testbench (a 1,514-byte frame) |
 | time to return the largest frame | 1.22 ms (1,526 bytes × 0.8 µs) | preamble 8 + 1,514 + FCS 4 bytes |
-| board LED (number 11) | toggles each time a reply is sent | `replied` |
-| resources used by nextpnr | LUT4 1,351 (16 % of the 9K), BSRAM 1 | place-and-route output |
+| board LED (number 16) | toggles each time a reply is sent | `replied` |
+| resources used by nextpnr | LUT4 1,351 (6.5 % of the 20K), BSRAM 1 | place-and-route output |
 
 ## When no reply comes
 
@@ -213,7 +216,7 @@ Calculated values and tool values. Not measured on hardware.
 ## Verification by simulation (including items out of scope)
 
 Run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
-The files are `sim/06-udp-echo-eth-reply.v` and `sim/06-udp-echo-tb.v` (the frame-making tool is `sim/05-arp-ping-frames.py` of 16-5, and the top level and constraint file are also those of 16-5).
+The files are `sim/06-udp-echo-eth-reply.v` and `sim/06-udp-echo-tb.v` (the frame-making tool is `sim/05-arp-ping-frames.py` of 16-5, and the top level and constraint file are also those of 16-5; for the 20K the ones with `-20k`).
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
@@ -223,9 +226,12 @@ The files are `sim/06-udp-echo-eth-reply.v` and `sim/06-udp-echo-tb.v` (the fram
 | UDP reply (69 bytes) | same as the reply built from scratch | same. FCS `6526e8ed` also matches `zlib.crc32` | Agrees |
 | UDP reply (1,514 bytes) | same | same. FCS `ffd8149b` also matches | Agrees |
 | IP and UDP checksums | 0 when re-added | 0 for both frames | Agrees |
-| resources used by nextpnr | IOB 8, LUT4 1,351, ALU 364, DFF 574, BSRAM 1 | same | Agrees |
-| maximum frequency at 60 MHz | 92.93 MHz | 92.93 MHz (PASS at 60.00 MHz) | Agrees |
-| table of sizes so far | 6 rows | same as the place-and-route figures of each of 16-1 to 16-5 | Agrees |
+| 20K resources used by nextpnr (`GW2AR-LV18QN88C8/I7`) | IOB 8, LUT4 1,351, ALU 364, DFF 574, BSRAM 1, rPLL 1 / 2 | same | Agrees |
+| 20K maximum frequency at 60 MHz | 166.31 MHz | 166.31 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K `top.fs` | 7,261,470 bytes | same | Agrees |
+| 9K resources used by nextpnr | IOB 8, LUT4 1,351, ALU 364, DFF 574, BSRAM 1 | same | Agrees |
+| 9K maximum frequency at 60 MHz | 92.93 MHz | 92.93 MHz (PASS at 60.00 MHz) | Agrees |
+| table of sizes so far | 6 rows | same as the 20K place-and-route figures of each of 16-1 to 16-5 (also the same as the 9K figures) | Agrees |
 
 Not checked: that characters come back to `nc` on a PC, the rate of drops when sending continuously, and behavior through the router (needs hardware).
 
