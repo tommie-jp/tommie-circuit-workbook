@@ -1,4 +1,4 @@
-// fa_top.v  1-6 の全加算器を Tang Nano 9K のピンにつなぐ最上位
+// fa_top.v  1-6 の全加算器を Tang Nano のピンにつなぐ最上位 (20K と 9K で同じ)
 // スイッチ 3 つ (押すと 0) を a・b・cin に、ボードの LED 2 つ (0 で点く) を sum・cout にする
 module fa_top (
     input  wire [2:0] sw_n,    // sw_n[0] = a、sw_n[1] = b、sw_n[2] = cin。0 で入
