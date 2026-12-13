@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 2707fbcb6d5e663b9e3e95d5e75a34c5ad1f1517
+ja: 3c32272fd55fc03f228b71dd3bf7d908560dcd22
 ---
 
 # 8-13 Signals to the breadboard stay at 3 MHz or below — divide a fast clock before taking it out
@@ -66,7 +66,7 @@ rectangle "clkdiv N = 27" as D2 #FFF8E1
 rectangle "clkdiv N = 270" as D3 #FFF8E1
 rectangle "IO73\n3 MHz" as O1
 rectangle "IO74\n1 MHz" as O2
-rectangle "IO75\n100 kHz" as O3
+rectangle "IO77\n100 kHz" as O3
 
 CLK --> D1
 CLK --> D2
@@ -119,7 +119,7 @@ module top_div_20k (
     input  rst,        // pin 88. Board push button S1 (1 when pressed)
     output out_3m,     // pin 73 (header pin 1). 27 MHz ÷ 9   = 3 MHz
     output out_1m,     // pin 74 (header pin 2). 27 MHz ÷ 27  = 1 MHz
-    output out_100k    // pin 75 (header pin 3). 27 MHz ÷ 270 = 100 kHz
+    output out_100k    // pin 77 (header pin 5). 27 MHz ÷ 270 = 100 kHz
 );
     clkdiv #(.N(9))   d3m   (.clk(clk), .rst(rst), .out(out_3m));
     clkdiv #(.N(27))  d1m   (.clk(clk), .rst(rst), .out(out_1m));
@@ -144,11 +144,12 @@ IO_LOC "out_3m" 73;
 IO_PORT "out_3m" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "out_1m" 74;
 IO_PORT "out_1m" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "out_100k" 75;
+IO_LOC "out_100k" 77;
 IO_PORT "out_100k" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - The button should read 0 when not pressed, so `rst` is set to `PULL_MODE=DOWN` (8-25)
+- `out_100k` goes on header pin 5 (IO77), not pin 3 (IO75). Pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). Pin 4 (IO85) is shared with the TF card slot, so it is skipped
 
 ```bash
 # bash on WSL2
@@ -227,7 +228,7 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | ALU | 30 |
 | FF | 21 (DFFR 18, DFFS 3) |
 | LUT4 of nextpnr (LUT + ALU) | 74 / 20,736 |
-| Estimated maximum frequency (nextpnr) | 416.84 MHz (PASS at 27 MHz) |
+| Estimated maximum frequency (nextpnr) | 443.07 MHz (PASS at 27 MHz) |
 
 There are 21 FFs: the counters of 4 + 5 + 9 bits and the 3 output FFs (4 + 5 + 9 + 3 = 21).
 The local yosys 0.33 has no `-family` option for `synth_gowin` (`Unknown option`), so it could not synthesize for the 20K.
@@ -245,7 +246,7 @@ Before taking a signal to a pin, check in `top.v` that the signal sent out by `a
 
 ## Schematic
 
-The connection is the same as in 8-3. This exercise measures the three lines IO73, IO74 and IO75.
+The connection is the same as in 8-3. This exercise measures the three lines IO73, IO74 and IO77.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard-1.svg)
 
@@ -253,7 +254,7 @@ The connection is the same as in 8-3. This exercise measures the three lines IO7
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 2 AD3 DIO0-DIO2 read 20K IO73-IO75, GND shared
+title: Fig. 2 AD3 DIO0-DIO2 read 20K IO73, IO74, IO77, GND shared
 parts:
   AD:
     type: device
@@ -267,7 +268,8 @@ parts:
 wires:
   - AD.DIO0 -- U1.IO73
   - AD.DIO1 -- U1.IO74
-  - AD.DIO2 -- U1.IO75
+  - AD.DIO2 -| 6.5,4.75
+  - U1.IO77 -- 6.5,4.75
   - AD.GND -| 5.5,5.3
   - U1.GND39 -| 10.5,5.3
 ```
@@ -275,7 +277,7 @@ wires:
 </details>
 
 - The 27 MHz clock (pin 4) and the reset push button (pin 88) are connected to the FPGA on the board
-- IO73–IO75 are 3.3 V pins. All header pins of the 20K are 3.3 V (8-2)
+- IO73, IO74 and IO77 are 3.3 V pins. All header pins of the 20K are 3.3 V (8-2)
 
 ## Parts
 
@@ -286,7 +288,7 @@ wires:
 | — | Jumper wires | 9 | 3 for GND, 3 for DIO, 3 for the battery + |
 | BAT | 3 AA batteries and a battery box (4.5 V) | 1 | The power supply when running away from the PC (8-3). Insert its leads into the breadboard |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries (8-3) |
-| AD | Analog Discovery 3 | 1 | Logic measures IO73, IO74 and IO75 |
+| AD | Analog Discovery 3 | 1 | Logic measures IO73, IO74 and IO77 |
 
 The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V on an FPGA pin destroys it (0-3).
 
@@ -298,7 +300,7 @@ The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 Wired as in 8-3, i10-i12 to DIO0-DIO2, battery-ready
+title: Fig. 3 As in 8-3, i10, i11, i14 to DIO0-DIO2, battery-ready
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -326,15 +328,15 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
   - AD.DIO1 -- i11 yellow
-  - AD.DIO2 -- i12 orange
+  - AD.DIO2 -- i14 orange
 ```
 
 </details>
 
-- The placement and wire colors are the same as in Fig. 2 of 8-3 (`@ b10`). IO73, IO74 and IO75 are header pins 1, 2 and 3, in columns 10, 11 and 12 of the lower row
+- The placement and wire colors are the same as in Fig. 2 of 8-3 (`@ b10`). IO73, IO74 and IO77 are header pins 1, 2 and 5, in columns 10, 11 and 14 of the lower row
 - The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for running away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
 - The signals are 3 MHz or below. Shorter wires are better
-- Header pins 6 and 7 of the 20K (IO15, IO16) are shared with the board LEDs, so avoid them when adding a fourth output or more, and use pin 4 (IO85), pin 5 (IO77) and pin 8 (IO27) in that order
+- On the 20K, header pin 3 (IO75) goes to the BL616 boot select, pin 4 (IO85) to the TF card, and pins 6 and 7 (IO15, IO16) to the board LEDs. Avoid these also when adding a fourth output or more, and use pin 8 (IO27) and pin 9 (IO28) in that order
 
 ### Building it with the Tang Nano 9K
 
@@ -415,7 +417,7 @@ wires:
 | --- | --- | --- |
 | `out_3m` | IO73 (pin 1) | IO38 (pin 1) |
 | `out_1m` | IO74 (pin 2) | IO37 (pin 2) |
-| `out_100k` | IO75 (pin 3) | IO36 (pin 3) |
+| `out_100k` | IO77 (pin 5) | IO36 (pin 3) |
 | `clk` (the board's 27 MHz) | 4 | 52 |
 | Reset push button | 88 (`rst`, 1 when pressed) | 4 (`rst_n`, 0 when pressed) |
 
@@ -526,7 +528,7 @@ Calculated values and simulation values. Not measured on hardware.
 | H and L of IO73 | 148 ns, 185 ns (rough guide. Duty cycle 44.4 %) | 4 clocks, 5 clocks ÷ 27 MHz (calculated value) |
 | Period of IO74 | 1.000 µs (rough guide) | 27 clocks ÷ 27 MHz (calculated value) |
 | H and L of IO74 | 481 ns, 519 ns (rough guide) | 13 clocks, 14 clocks (calculated value. 13 and 14 checked in simulation) |
-| Period of IO75 | 10.00 µs (rough guide) | 270 clocks ÷ 27 MHz (calculated value) |
+| Period of IO77 | 10.00 µs (rough guide) | 270 clocks ÷ 27 MHz (calculated value) |
 | Offset between the three rising edges | 0 (aligned. Rough guide) | during reset all three are 1, and they start counting together on the clock of release |
 | Amount used | LUT4 74, FF 21, IOB 5 (0.70+16) | nextpnr |
 
@@ -548,7 +550,7 @@ and for the 9K `sim/13-divide-for-breadboard.v` `sim/13-divide-for-breadboard.cs
 | 20K, H and L of `out_100k` | 1350, 1350 | same | Agrees |
 | 20K synthesis (0.70+16, `-family gw2a`) | LUT 32, MUX2_LUT 12, ALU 30, FF 21 | same (LUT1 11, LUT2 5, LUT3 7, LUT4 9, DFFR 18, DFFS 3) | Agrees |
 | 20K synthesis (0.33) | not possible | `synth_gowin -family` gives `Unknown option` | Agrees |
-| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74, 416.84 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5 / 384. `.fs` 4,618,782 bytes) | Agrees |
+| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74, 443.07 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5 / 384. `.fs` 4,618,782 bytes) | Agrees |
 | 20K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 384, `.fs` 4,618,782 bytes | same (`No Fmax available`) | Agrees |
 | 9K, H and L of `top_div` | same as the 20K | same (1200, 1500; 1300, 1400; 1350, 1350) | Agrees |
 | 9K synthesis (0.33) | LUT 56, MUX2_LUT 4, ALU 32, FF 21 | same (DFFR 18, DFFS 3) | Agrees |
@@ -557,6 +559,7 @@ and for the 9K `sim/13-divide-for-breadboard.v` `sim/13-divide-for-breadboard.cs
 | 9K nextpnr (`json` of 0.70+16) | LUT4 75, 222.22 MHz | same | Agrees |
 | 9K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 276, `.fs` 2,069,320 | same (`No Fmax available` with both versions) | Agrees |
 
+The 20K place and route was run again after moving `out_100k` from pin 75 to pin 77. The estimated maximum frequency changed from 416.84 MHz to 443.07 MHz (the placement changed), and the other numbers stayed the same.
 The numbers of the 0.69+274 column in the 9K subsection were the same with the 0.70+16 used here. No numbers are left unchecked (programming and measurement have not been run).
 
 ## Sources

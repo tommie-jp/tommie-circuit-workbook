@@ -65,7 +65,7 @@ rectangle "clkdiv N = 27" as D2 #FFF8E1
 rectangle "clkdiv N = 270" as D3 #FFF8E1
 rectangle "IO73\n3 MHz" as O1
 rectangle "IO74\n1 MHz" as O2
-rectangle "IO75\n100 kHz" as O3
+rectangle "IO77\n100 kHz" as O3
 
 CLK --> D1
 CLK --> D2
@@ -118,7 +118,7 @@ module top_div_20k (
     input  rst,        // 88 番ピン。ボードの押しボタン S1 (押すと 1)
     output out_3m,     // 73 番ピン (ヘッダの 1 番)。27 MHz ÷ 9   = 3 MHz
     output out_1m,     // 74 番ピン (ヘッダの 2 番)。27 MHz ÷ 27  = 1 MHz
-    output out_100k    // 75 番ピン (ヘッダの 3 番)。27 MHz ÷ 270 = 100 kHz
+    output out_100k    // 77 番ピン (ヘッダの 5 番)。27 MHz ÷ 270 = 100 kHz
 );
     clkdiv #(.N(9))   d3m   (.clk(clk), .rst(rst), .out(out_3m));
     clkdiv #(.N(27))  d1m   (.clk(clk), .rst(rst), .out(out_1m));
@@ -143,11 +143,12 @@ IO_LOC "out_3m" 73;
 IO_PORT "out_3m" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "out_1m" 74;
 IO_PORT "out_1m" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "out_100k" 75;
+IO_LOC "out_100k" 77;
 IO_PORT "out_100k" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - ボタンは押していないとき 0 にしたいので、`rst` は `PULL_MODE=DOWN` にする (8-25)
+- `out_100k` はヘッダの 3 番 (IO75) でなく 5 番 (IO77) に置く。3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。4 番 (IO85) は TF カードの差し込み口と共用なので飛ばす
 
 ```bash
 # WSL2 の bash
@@ -227,7 +228,7 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | ALU | 30 |
 | FF | 21 (DFFR 18・DFFS 3) |
 | nextpnr の LUT4 (LUT + ALU) | 74 / 20,736 |
-| nextpnr の最高の周波数の見積り | 416.84 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 443.07 MHz (27 MHz で PASS) |
 
 FF は 21 個で、カウンタ 4 + 5 + 9 ビットと、出力の FF 3 個 (4 + 5 + 9 + 3 = 21)。
 手元の yosys 0.33 は `synth_gowin` に `-family` の指定が無く (`Unknown option`)、20K の合成はできなかった。
@@ -245,7 +246,7 @@ FF は 21 個で、カウンタ 4 + 5 + 9 ビットと、出力の FF 3 個 (4 +
 
 ## 回路図
 
-接続は 8-3 と同じ。この題では IO73・IO74・IO75 の 3 本を測る。
+接続は 8-3 と同じ。この題では IO73・IO74・IO77 の 3 本を測る。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard-1.svg)
 
@@ -253,7 +254,7 @@ FF は 21 個で、カウンタ 4 + 5 + 9 ビットと、出力の FF 3 個 (4 +
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図2 20K の IO73・IO74・IO75 を AD3 の DIO0・DIO1・DIO2 で読む
+title: 図2 20K の IO73・IO74・IO77 を AD3 の DIO0・DIO1・DIO2 で読む
 parts:
   AD:
     type: device
@@ -267,7 +268,8 @@ parts:
 wires:
   - AD.DIO0 -- U1.IO73
   - AD.DIO1 -- U1.IO74
-  - AD.DIO2 -- U1.IO75
+  - AD.DIO2 -| 6.5,4.75
+  - U1.IO77 -- 6.5,4.75
   - AD.GND -| 5.5,5.3
   - U1.GND39 -| 10.5,5.3
 ```
@@ -275,7 +277,7 @@ wires:
 </details>
 
 - 27 MHz のクロック (4 番) とリセットの押しボタン (88 番) は、ボードの上で FPGA につながっている
-- IO73〜IO75 は 3.3 V のピン。20K のヘッダのピンは全部 3.3 V (8-2)
+- IO73・IO74・IO77 は 3.3 V のピン。20K のヘッダのピンは全部 3.3 V (8-2)
 
 ## 部品
 
@@ -286,7 +288,7 @@ wires:
 | — | ジャンパ線 | 9 本 | GND の 3 本、DIO の 3 本、電池の + の 3 本 |
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
-| AD | Analog Discovery 3 | 1 | Logic で IO73・IO74・IO75 を測る |
+| AD | Analog Discovery 3 | 1 | Logic で IO73・IO74・IO77 を測る |
 
 電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
 
@@ -298,7 +300,7 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 配線は 8-3 のまま。i10〜i12 を DIO0〜DIO2 へ。電池でも動かせる
+title: 図3 配線は 8-3 のまま。i10・i11・i14 を DIO0〜2 へ。電池でも動かせる
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -326,15 +328,15 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
   - AD.DIO1 -- i11 yellow
-  - AD.DIO2 -- i12 orange
+  - AD.DIO2 -- i14 orange
 ```
 
 </details>
 
-- 置き方と線の色は 8-3 の図2 と同じ (`@ b10`)。IO73・IO74・IO75 はヘッダの 1・2・3 番ピンで、下の列の 10・11・12 列
+- 置き方と線の色は 8-3 の図2 と同じ (`@ b10`)。IO73・IO74・IO77 はヘッダの 1・2・5 番ピンで、下の列の 10・11・14 列
 - 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して動かすときに使う。`5V` のピンから入れて動くかは確かめていない
 - 出す信号は 3 MHz 以下。線は短いほうがよい
-- 20K のヘッダの 6・7 番 (IO15・IO16) はボードの LED と共用なので、出力を 4 本以上に増やすときも避け、4 番 (IO85)・5 番 (IO77)・8 番 (IO27) の順に使う
+- 20K のヘッダの 3 番 (IO75) は BL616 の起動の切り替え、4 番 (IO85) は TF カード、6・7 番 (IO15・IO16) はボードの LED につながる。出力を 4 本以上に増やすときもこれらは避け、8 番 (IO27)・9 番 (IO28) の順に使う
 
 ### Tang Nano 9K で組むとき
 
@@ -415,7 +417,7 @@ wires:
 | --- | --- | --- |
 | `out_3m` | IO73 (1 番) | IO38 (1 番) |
 | `out_1m` | IO74 (2 番) | IO37 (2 番) |
-| `out_100k` | IO75 (3 番) | IO36 (3 番) |
+| `out_100k` | IO77 (5 番) | IO36 (3 番) |
 | `clk` (ボードの 27 MHz) | 4 | 52 |
 | リセットの押しボタン | 88 (`rst`。押すと 1) | 4 (`rst_n`。押すと 0) |
 
@@ -526,7 +528,7 @@ trigger: out_3m rising at 0s
 | IO73 の H と L | 148 ns・185 ns (目安。デューティ比 44.4 %) | 4 クロック・5 クロック ÷ 27 MHz (計算値) |
 | IO74 の周期 | 1.000 µs (目安) | 27 クロック ÷ 27 MHz (計算値) |
 | IO74 の H と L | 481 ns・519 ns (目安) | 13 クロック・14 クロック (計算値。シミュレーションで 13・14 を確かめた) |
-| IO75 の周期 | 10.00 µs (目安) | 270 クロック ÷ 27 MHz (計算値) |
+| IO77 の周期 | 10.00 µs (目安) | 270 クロック ÷ 27 MHz (計算値) |
 | 3 本の立ち上がりのずれ | 0 (そろう。目安) | リセット中は 3 本とも 1、解けたクロックで同時に数え始める |
 | 使った量 | LUT4 74・FF 21・IOB 5 (0.70+16) | nextpnr |
 
@@ -548,7 +550,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 20K の `out_100k` の H・L | 1350・1350 | 同じ | 合った |
 | 20K の合成 (0.70+16、`-family gw2a`) | LUT 32・MUX2_LUT 12・ALU 30・FF 21 | 同じ (LUT1 11・LUT2 5・LUT3 7・LUT4 9、DFFR 18・DFFS 3) | 合った |
 | 20K の合成 (0.33) | できない | `synth_gowin -family` が `Unknown option` | 合った |
-| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74・416.84 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5 / 384。`.fs` は 4,618,782 バイト) | 合った |
+| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74・443.07 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5 / 384。`.fs` は 4,618,782 バイト) | 合った |
 | 20K の `top_raw` の配置配線・ビットストリーム | エラー無し・IOB 2 / 384・`.fs` 4,618,782 バイト | 同じ (`No Fmax available`) | 合った |
 | 9K の `top_div` の H・L | 20K と同じ | 同じ (1200・1500、1300・1400、1350・1350) | 合った |
 | 9K の合成 (0.33) | LUT 56・MUX2_LUT 4・ALU 32・FF 21 | 同じ (DFFR 18・DFFS 3) | 合った |
@@ -557,6 +559,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 9K の nextpnr (0.70+16 の `json`) | LUT4 75・222.22 MHz | 同じ | 合った |
 | 9K の `top_raw` の配置配線・ビットストリーム | エラー無し・IOB 2 / 276・`.fs` 2,069,320 | 同じ (`No Fmax available`。どちらの版でも) | 合った |
 
+20K の配置配線は、`out_100k` を 75 番から 77 番へ移したあと回し直した。最高の周波数の見積りは 416.84 MHz から 443.07 MHz に変わり (置き場所が変わるため)、ほかの数は変わらなかった。
 9K の小節の 0.69+274 の列の数は、手元の 0.70+16 で同じだった。確かめていない数は無い (書き込みと測定は実行していない)。
 
 ## 出典

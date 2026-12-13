@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 4f1f95eb0757ac6781c7ccc8292de1927eca4fdd
+ja: 781433f9411b8ce8aee0aa2141f07e53511b6608
 ---
 
 # 8-16 Putting a logic analyzer inside the FPGA
@@ -60,7 +60,7 @@ title Fig. 1 Signals of the watched circuit (8-13) go to the inputs of la instea
 rectangle "Pin 4\n27 MHz" as CLK
 rectangle "Divider of 8-13\nclkdiv × 3" as DIV #FFF8E1
 rectangle "p3 and tick\n(added in this exercise)" as EXTRA #FFF8E1
-rectangle "IO73, IO74, IO75\n(as in 8-13)" as PINS
+rectangle "IO73, IO74, IO77\n(as in 8-13)" as PINS
 rectangle "la (12-6)\n2-stage input → ring memory\n(2 block RAMs)\n→ UART 115 200 bps" as LA #E6F4EA
 rectangle "Pins 69, 70\nUSB serial → PC\nla.py → VCD" as PC
 
@@ -79,7 +79,7 @@ The 8 inputs (ch0–ch7) are connected to the following.
 
 | ch | Signal | On a pin? |
 | --- | --- | --- |
-| 0–2 | `out_3m`, `out_1m`, `out_100k` (the 3 lines of 8-13) | yes (IO73, IO74, IO75) |
+| 0–2 | `out_3m`, `out_1m`, `out_100k` (the 3 lines of 8-13) | yes (IO73, IO74, IO77) |
 | 3 | `p3`: a pulse that is 1 only on the clock where `out_3m` rose (1 clock wide = 37 ns) | no |
 | 4–7 | `tick`: a 4-bit counter that advances one per clock. A ruler for how many clocks apart the read values are | no |
 
@@ -219,7 +219,7 @@ The circuit of 8-13 alone and with `la` put in were compared with yosys 0.70+16 
 | IOB | 5 | 9 | 4 (rxd, txd, 2 LEDs) |
 
 - The ring memory of 4,096 × 8 bits went into 2 block RAMs (2 `DPB` in the `stat` of yosys). **The depth of an inside logic analyzer is set by the free block RAM**
-- The estimated maximum frequency is 257.93 MHz (PASS at 27 MHz). It runs on the same clock as the watched circuit, so a slow logic analyzer lowers the limit of the whole circuit
+- The estimated maximum frequency is 279.80 MHz (PASS at 27 MHz). It runs on the same clock as the watched circuit, so a slow logic analyzer lowers the limit of the whole circuit
 - The LUT4 increase is 499, more than 6 times the circuit of 8-13. Put into a small circuit, the watching tool is larger. Together they are about 3 % of the Tang Nano 20K
 - Synthesize with the yosys of OSS CAD Suite (0.70+16 in this exercise). The OS's yosys 0.33 has no `-family` option for `synth_gowin` (`Unknown option`) and cannot synthesize for the 20K
 
@@ -266,7 +266,7 @@ wires:
 
 - Placement and battery wiring are the same as Fig. 2 of 8-3 (`@ b10`, batteries and diode in columns 1–9 on the left). D<sub>1</sub> stops backflow when USB and the batteries are connected at the same time. Whether it runs when fed from the `5V` pin has not been checked
 - **This exercise sends the stored values to the PC over USB serial, so keep the USB-C cable connected.** The batteries help only when, after programming, the board is taken away from the PC to keep putting out `out_3m` and the others
-- To compare IO73, IO74 and IO75 on the pins with the AD3 (step 4 below), connect i10–i12 to DIO0–DIO2 and GND to the − rail, as in Fig. 3 of 8-13
+- To compare IO73, IO74 and IO77 on the pins with the AD3 (step 4 below), connect i10, i11 and i14 to DIO0–DIO2 and GND to the − rail, as in Fig. 3 of 8-13. Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2)
 - Give `--port` of `la.py` the name of the 20K's USB serial. Programming the 20K and the exchange with `la.py` have not been run
 
 ### Building it with the Tang Nano 9K
@@ -309,7 +309,7 @@ wires:
 
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
-| `out_3m`, `out_1m`, `out_100k` | IO73, IO74, IO75 (header pins 1–3) | IO38, IO37, IO36 (header pins 1–3) |
+| `out_3m`, `out_1m`, `out_100k` | IO73, IO74, IO77 (header pins 1, 2, 5) | IO38, IO37, IO36 (header pins 1–3) |
 | `clk` (the board's 27 MHz) | 4 | 52 |
 | Reset push button | 88 (`rst`, 1 when pressed) | 4 (`rst_n`, 0 when pressed) |
 | `rxd` (PC → FPGA) | 70 | 18 |
@@ -372,7 +372,7 @@ Simulation and synthesis/place-and-route values. Not measured on hardware.
 | Value at the trigger point | `sample[16]` = 0x8F | same |
 | `out_3m` at 1 MS/s | all 4,096 samples the same (appears to stand still) | same |
 | Increase | LUT4 499, ALU 168, DFF 275, BSRAM 2 | nextpnr (yosys 0.70+16) |
-| Estimated maximum frequency | 257.93 MHz | nextpnr 0.11.1-63 |
+| Estimated maximum frequency | 279.80 MHz | nextpnr 0.11.1-63 |
 | VCD returned on hardware | "measure and write" | the steps above |
 
 ## Verification by simulation
@@ -386,7 +386,7 @@ The 9K files `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-intern
 | lint (`-Wall -Wno-DECLFILENAME`, `top_ila_20k`) | 0 | 0 | Agrees |
 | Test (`tb_ila_20k`) | the output above | same (`PASS`) | Agrees |
 | Synthesis (0.70+16, 20K) | `DPB` 2, ALU 171 | same (LUT 363, FF 296) | Agrees |
-| Place-and-route (20K) | LUT4 573, ALU 210, DFF 296, BSRAM 2 / 46, IOB 9, 257.93 MHz | same | Agrees |
+| Place-and-route (20K) | LUT4 573, ALU 210, DFF 296, BSRAM 2 / 46, IOB 9, 279.80 MHz | same | Agrees |
 | 8-13 alone (20K) | LUT4 74, ALU 42, DFF 21 | same | Agrees |
 | 0.33 for the 20K | does not pass, no `-family` | `Unknown option` | Agrees |
 | 20K bitstream | `gowin_pack` passes | passed (7,261,470 bytes) | Agrees |
@@ -396,6 +396,8 @@ The 9K files `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-intern
 | 9K, 0.33 (with `-json`) | `RAM16SDP4` 512, LUT4 101 %, place-and-route stops | same | Agrees |
 | 9K, 0.33 (without `-json`) | `DP` 2 | same | Agrees |
 | 9K bitstream | `gowin_pack` passes | passed (3,556,680 bytes) | Agrees |
+
+The 20K place and route was run again after moving `out_100k` from pin 75 to pin 77 (as in 8-13). The estimated maximum frequency changed from 257.93 MHz to 279.80 MHz (the placement changed); the resources used and the bitstream size stayed the same.
 
 Fig. 2 is drawn from the numbers of the test (periods of 9, 27 and 270 samples, `p3` 1 sample wide). Turning it into a VCD with `la.py` was checked in the test of 12-6 (`test_la.py`) and was not run in this exercise.
 
