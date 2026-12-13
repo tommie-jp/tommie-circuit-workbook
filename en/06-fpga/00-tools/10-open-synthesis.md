@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 43ea19bcd55493008f39a8b4e2086d3ce3a7d3c6
+ja: abad0f1bac2c46ee09fe8444f3381195966b247f
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -249,7 +249,7 @@ wires:
 
 ### Building with the Tang Nano 20K
 
-The 20K (8-2, 8-25) goes in at `@ b10`, as in Fig. 3 of 8-3. The DIP switch goes 4 columns to the right, in columns 32–35, and the wires come from the pins in the same columns 18–20.
+The 20K (8-2, 8-25) goes in at `@ b10`, as in Fig. 2 of 8-3. The DIP switch goes 4 columns to the right, in columns 32–35, and the wires come from the pins in the same columns 18–20.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/00-tools/breadboard/10-open-synthesis-2.svg)
 

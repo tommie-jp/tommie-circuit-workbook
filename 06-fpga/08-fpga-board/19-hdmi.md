@@ -260,7 +260,7 @@ wires:
 
 ### Tang Nano 20K で組むとき
 
-20K にも HDMI の受け口があり、USB-C と反対の端に付いている。挿し方は 8-3 の図3 と同じ。
+20K にも HDMI の受け口があり、USB-C と反対の端に付いている。挿し方は 8-3 の図2 と同じ。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/19-hdmi-2.svg)
 

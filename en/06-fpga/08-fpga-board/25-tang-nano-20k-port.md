@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 90d65dd1a077b7711c49a1becad9d39dc188f3f6
+ja: 2c034b95d70fda197e49f33e411a11ec94b5fad1
 ---
 
 # 8-25 Moving to the Tang Nano 20K — the same Verilog, with only the device, the constraints file and the button polarity changed
@@ -146,7 +146,7 @@ Info: Max frequency for clock 'u.clk': 303.49 MHz (PASS at 27.00 MHz)
 
 ## Wiring diagram
 
-The two header rows of the 20K are 8 pitches apart, so plug it into rows b and h (Fig. 3 of 8-3). Plug it in from column 10 and leave columns 1–9 on the left for the batteries and the diode.
+The two header rows of the 20K are 8 pitches apart, so plug it into rows b and h (Fig. 2 of 8-3). Plug it in from column 10 and leave columns 1–9 on the left for the batteries and the diode.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/25-tang-nano-20k-port.svg)
 
@@ -177,7 +177,7 @@ wires:
 
 </details>
 
-- The battery wiring is the same as Fig. 3 of 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Whether the board runs when powered from `5V` has not been verified).
+- The battery wiring is the same as Fig. 2 of 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Whether the board runs when powered from `5V` has not been verified).
   `5V` is pin 40 (column 10) and `GND` is pin 39 (column 11), in different places from the 9K
 - This exercise watches only the board LED, so nothing connects to the header signal pins. Programming needs a USB-C cable
 

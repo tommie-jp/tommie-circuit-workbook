@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 63124832565fe00470fe9d10cc8cc14bd0df89f9
+ja: 3d7ac15a88a95183b9750566bbe09b1fa2181031
 ---
 
 # 12-6 Building a Small Logic Analyzer
@@ -679,7 +679,7 @@ IO_LOC "txd_mon" 26;
 IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- Pins 69 (FPGA → PC) and 70 (PC → FPGA) are the USB serial port of the board (BL616), and pins 15 and 16 the LEDs of the board. The numbers are the same as in the Sipeed examples (TangNano-20K-example) (8-25)
+- Pins 69 (FPGA → PC) and 70 (PC → FPGA) are the USB serial port of the board (BL616), and pins 15 and 16 the LEDs of the board (lit by 0, as on the 9K; table in 8-2). The numbers are the same as in the Sipeed examples (TangNano-20K-example) (8-25)
 - The 8 inputs are `PULL_MODE=DOWN`. A channel with no wire reads 0
 - Synthesis is `synth_gowin -family gw2a -top top`; how to change the device names is in 8-25. `-family` went through with Yosys 0.70+16 (OSS CAD Suite). Yosys 0.33 does not know this option, so it cannot be used to synthesize for the 20K.
   Synthesis, place-and-route and the bitstream went through with the 3 steps for the 20K (8-25) (see "Verification by simulation" below). Programming the 20K and its operation have not been checked

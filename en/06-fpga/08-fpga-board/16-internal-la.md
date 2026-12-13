@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: a3da62c1a0eada1495fee8f486637f03864e6259
+ja: 6bca56a4b2ab8da99e9ff9ef2ddded80417b4e7b
 ---
 
 # 8-16 Putting a logic analyzer inside the FPGA
@@ -269,11 +269,11 @@ wires:
 
 - The placement and the battery wiring are the same as in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into the `5V` pin has not been checked
 - **This exercise sends the stored values to the PC over USB serial, so keep the USB-C cable connected.** The batteries only help when you take the board away from the PC after programming and keep `out_3m` and the others running
-- To compare IO38, IO37 and IO36 on the pins with the AD3 (step 4 below), connect j1–j3 to DIO0–DIO2 and GND to the − rail, as in Fig. 3 of 8-13
+- To compare IO38, IO37 and IO36 on the pins with the AD3 (step 4 below), connect j1–j3 to DIO0–DIO2 and GND to the − rail, as in Fig. 6 of 8-13
 
 ### Building it with the Tang Nano 20K
 
-The placement and the battery wiring are the same as Fig. 3 of 8-3 (`@ b10`, the batteries and the diode in columns 1–9 on the left).
+The placement and the battery wiring are the same as Fig. 2 of 8-3 (`@ b10`, the batteries and the diode in columns 1–9 on the left).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/16-internal-la-2.svg)
 

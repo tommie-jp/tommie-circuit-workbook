@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 0b70b023006b931b49cb7e5db322a06e5939024e
+ja: c92763605b10d430a5c05301a334fc59140e9be7
 ---
 
 # 8-12 Programming that disappears at power-off, and programming that stays
@@ -180,7 +180,7 @@ wires:
 
 ### Building it with the Tang Nano 20K
 
-The placement and the battery wiring are the same as Fig. 3 of 8-3, on a full breadboard so that the DIO1 wire can go round to the right.
+The placement and the battery wiring are the same as Fig. 2 of 8-3, on a full breadboard so that the DIO1 wire can go round to the right.
 The blinker is the 20K form of 8-4 (`sim/04-blink-flow-20k.v` and `.cst`), with `blink_out` on header pin 1 (IO73).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-2.svg)

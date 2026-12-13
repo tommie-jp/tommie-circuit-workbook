@@ -242,7 +242,7 @@ MTBF の目安 (モデルの仮の値 W = 100 ps・τ = 50 ps による)。
 
 ## 回路図・実体配線図
 
-回路図は 9-2 の図3 のまま (IO36 ← DIO2、IO37 → DIO1、IO38 → DIO0)。実体配線図も 9-2 の図4 と同じで、書き込むビットストリームを替えるだけである。
+回路図は 9-2 の 9K の図6 のまま (IO36 ← DIO2、IO37 → DIO1、IO38 → DIO0)。実体配線図も 9-2 の図7 と同じで、書き込むビットストリームを替えるだけである。
 電池の配線を描き込んだ形を図3 に再掲する。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-1.svg)
@@ -290,7 +290,7 @@ wires:
 
 ### Tang Nano 20K で組むとき
 
-9-2 の図5 と同じ配線 (`@ b10`、DIO0〜DIO2 を下の列の 1〜3 番ピン) で組める。
+9-2 の図4 と同じ配線 (`@ b10`、DIO0〜DIO2 を下の列の 1〜3 番ピン) で組める。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/breadboard/06-metastable-2.svg)
 

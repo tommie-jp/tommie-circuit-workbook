@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: b12b18c7140f75cd4717645d342eb6b1cdc18851
+ja: f2164cbcadf03dbb942a8af66a87816c04a20083
 ---
 
 # 8-18 Comparing the results of open tools and vendor tools
@@ -177,7 +177,7 @@ wires:
 
 </details>
 
-- The wiring of Fig. 3 of 8-13 with the battery wiring of 8-3 added (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified)
+- The wiring of Fig. 6 of 8-13 with the battery wiring of 8-3 added (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified)
 - Both `.fs` files are measured with the same wiring. Each programming needs the USB-C cable
 - No figure for the Tang Nano 20K. This exercise compares the vendor tool on the 9K's FPGA (`GW1NR-LV9QN88PC6/I5`). The same comparison on the 20K would mean measuring again from the Gowin EDA side. The comparison of the 9K and the 20K with the open tools is 15-8
 

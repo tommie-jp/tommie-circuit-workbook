@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 98e84b5a7c6a3d5f99cf9e98b668de3460a03672
+ja: 5f5a27fa1db84cf3b2f9e17330f09201b758ad01
 ---
 
 # 9-6 Seeing metastability
@@ -243,7 +243,7 @@ Conversely, if a faster clock cuts the waiting time below 1 ns, disagreements st
 
 ## Schematic and wiring diagram
 
-The schematic is Fig. 3 of 9-2 as it is (IO36 ← DIO2, IO37 → DIO1, IO38 → DIO0). The wiring diagram is also the same as Fig. 4 of 9-2; only the bitstream you program changes.
+The schematic is the 9K Fig. 6 of 9-2 as it is (IO36 ← DIO2, IO37 → DIO1, IO38 → DIO0). The wiring diagram is also the same as Fig. 7 of 9-2; only the bitstream you program changes.
 Fig. 3 shows it again with the battery wiring drawn in.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/06-metastable-1.svg)
@@ -291,7 +291,7 @@ wires:
 
 ### Building it with the Tang Nano 20K
 
-It can be built with the same wiring as Fig. 5 of 9-2 (`@ b10`, DIO0–DIO2 to pins 1–3 of the bottom row).
+It can be built with the same wiring as Fig. 4 of 9-2 (`@ b10`, DIO0–DIO2 to pins 1–3 of the bottom row).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/06-metastable-2.svg)
 

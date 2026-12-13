@@ -678,7 +678,7 @@ IO_LOC "txd_mon" 26;
 IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- 69 番 (FPGA → PC)・70 番 (PC → FPGA) はボードの USB シリアル (BL616)、15 番・16 番はボードの LED。Sipeed の例 (TangNano-20K-example) と同じ番号 (8-25)
+- 69 番 (FPGA → PC)・70 番 (PC → FPGA) はボードの USB シリアル (BL616)、15 番・16 番はボードの LED (9K と同じく 0 で点く。8-2 の表)。Sipeed の例 (TangNano-20K-example) と同じ番号 (8-25)
 - 8 本の入力は `PULL_MODE=DOWN`。線を挿していないチャネルは 0 に読める
 - 合成は `synth_gowin -family gw2a -top top`、機種の名前の替え方は 8-25。`-family` は Yosys 0.70+16 (OSS CAD Suite) で通した。Yosys 0.33 はこの指定を知らないので、20K の合成には使えない。
   合成・配置配線・ビットストリーム作りは 20K の 3 手 (8-25) で通した (下の「シミュレーションでの確かめ」)。20K への書き込みと動作は確かめていない

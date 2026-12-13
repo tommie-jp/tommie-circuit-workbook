@@ -180,7 +180,7 @@ wires:
 
 ### Tang Nano 20K で組むとき
 
-置き方と電池の配線は 8-3 の図3 と同じで、DIO1 の線を右へ回すため full のブレッドボードにした。
+置き方と電池の配線は 8-3 の図2 と同じで、DIO1 の線を右へ回すため full のブレッドボードにした。
 点滅は 8-4 の 20K の形 (`sim/04-blink-flow-20k.v` と `.cst`) で、`blink_out` はヘッダの 1 番 (IO73) に出る。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-2.svg)

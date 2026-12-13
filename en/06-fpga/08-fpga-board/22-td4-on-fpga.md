@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: fde00173809faa6bfcaec09f5d44ff8a5d51c4f0
+ja: 7b8ecbb103763b403feeb5c93b3e6663978ff5ad
 ---
 
 # 8-22 Running the TD4 on an FPGA — TD4.v unchanged, with a divided 5 Hz as its clock
@@ -22,7 +22,7 @@ ja: fde00173809faa6bfcaec09f5d44ff8a5d51c4f0
 
 ## Schematic and wiring diagram
 
-The circuit, the parts and the constraints file (`td4.cst`) are the same as in 8-6 (the schematic is Fig. 1 of 8-6). The wiring diagram, the wiring of 8-6 with batteries added, is drawn here (Fig. 1).
+The circuit, the parts and the constraints file (`td4.cst`) are the same as in 8-6 (the schematic is Fig. 3 of 8-6). The wiring diagram, the wiring of 8-6 with batteries added, is drawn here (Fig. 1).
 The 4 lines of the DIP switch are `in_port` of the TD4, DIO3–DIO0 of the AD3 read `out`, and DIO4 reads `td4_clk` (header pin 5, IO25).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-1.svg)
@@ -75,14 +75,14 @@ wires:
 
 </details>
 
-- The placement and wire colors are the same as Fig. 2 of 8-6. The DIP switch is in columns 28–31, with yellow and orange wires from FPGA pins 17–20 (IO51, IO53, IO54, IO55)
+- The placement and wire colors are the same as Fig. 4 of 8-6. The DIP switch is in columns 28–31, with yellow and orange wires from FPGA pins 17–20 (IO51, IO53, IO54, IO55)
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified). It sits in columns 35–39, to the right of the DIP switch.
   Red is only for the + from the batteries to the board's `5V` (column 18). Do not run a wire from the upper + rail to an IO pin
 - The 5 Hz TD4 also runs on batteries away from the PC. Only programming uses the USB-C cable
 
 ### Building it with the Tang Nano 20K
 
-The 20K is inserted from column 10 (Fig. 3 of 8-3). The 5 lines to the AD3 are on header pins 1–5, as in 8-6, and the DIP switch moved further on, to pins 8–11.
+The 20K is inserted from column 10 (Fig. 2 of 8-3). The 5 lines to the AD3 are on header pins 1–5, as in 8-6, and the DIP switch moved further on, to pins 8–11.
 Header pins 6 and 7 of the 20K (IO15, IO16) are also connected to the board LEDs, so they are not used for signals going outside (8-25).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-2.svg)

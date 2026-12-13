@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: de59233111f0331aab9759c458cf250871f060ef
+ja: 7ddac604508e99329fb7e12d0cfd3d6e450c29ec
 ---
 
 # 8-19 Putting a picture on HDMI
@@ -261,7 +261,7 @@ wires:
 
 ### Building it with the Tang Nano 20K
 
-The 20K also has an HDMI receptacle, at the end opposite USB-C. It plugs in the same way as Fig. 3 of 8-3.
+The 20K also has an HDMI receptacle, at the end opposite USB-C. It plugs in the same way as Fig. 2 of 8-3.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/19-hdmi-2.svg)
 

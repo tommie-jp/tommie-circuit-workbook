@@ -248,7 +248,7 @@ wires:
 
 ### Tang Nano 20K で組むとき
 
-20K (8-2・8-25) は 8-3 の図3 と同じく `@ b10` に挿す。DIP スイッチは 4 列右の 32〜35 列に置き、同じ 18〜20 列のピンから線を引く。
+20K (8-2・8-25) は 8-3 の図2 と同じく `@ b10` に挿す。DIP スイッチは 4 列右の 32〜35 列に置き、同じ 18〜20 列のピンから線を引く。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/breadboard/10-open-synthesis-2.svg)
 
