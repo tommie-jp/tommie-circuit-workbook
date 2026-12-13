@@ -6,64 +6,20 @@ title: Pong and the TV screen — the size of the 1972 circuit and NTSC scanning
 tier: 300
 source: 自作。1972 年の Pong の数は H. Holden の回路解析と A. Alcorn の話、歴史は Wikipedia ほか (出典の節)
 board: —
-ja: 380f4f594f73b8a32f7ffa58bdd0721c37bfd638
+ja: ea7d0f6bdf5c8b74ab8bed4e5ddcc1d5d6fcb584
 ---
 
 # 12-7 Pong and the TV screen — the size of the 1972 circuit and NTSC scanning
 
-This exercise has no wiring diagram and no Analog Discovery 3 figure, because nothing is built (it covers history and reading a TV signal).
+This exercise has no wiring diagram and no Analog Discovery 3 figure, because nothing is built (it compares the size of the circuit and reads a TV signal).
 
 In 12-3 we wrote a Pong made only of counters and comparators in Verilog and played it in the browser with soft-fpga. This exercise looks at the 1972 Pong it is based on
-from three sides: its place in the history of video games, the size of its circuit built from TTL ICs,
-and how the `pixel` the circuit puts out becomes a black-and-white TV picture (NTSC scanning and sync). Each is compared with the numbers of the 12-3 circuit.
+from two sides: the size of its circuit built from TTL ICs,
+and how the `pixel` the circuit puts out becomes a black-and-white TV picture (NTSC scanning and sync). Its place in the history of video games is split off into a side note from the next section. Each is compared with the numbers of the 12-3 circuit.
 
 ## Pong's place in history
 
-Pong (1972) stood at the entrance to video games becoming an industry. What came before and after is listed briefly with years and numbers (sources at the end).
-
-### Before Pong
-
-| Year | What | Built with | Place |
-| --- | --- | --- | --- |
-| 1958 | Tennis for Two (W. Higinbotham, Brookhaven National Laboratory) | analog computer and oscilloscope | an exhibit for laboratory visitors. No patent was taken, and it did not lead to an industry |
-| 1962 | Spacewar! (MIT students, DEC PDP-1) | computer program | could be played only on university and laboratory computers. Many students saw it, and it became a source for a later maker (N. Bushnell) |
-| 1971 | Computer Space (Bushnell, Dabney) | TTL logic (no CPU) | the first arcade video game. It did not do well commercially (Wikipedia) |
-| 1972 | Magnavox Odyssey (designed by R. Baer) | diode and transistor logic (discrete parts) | the first home console. Bushnell played its table tennis game in May, and it became the basis of Pong |
-
-### Pong (1972)
-
-- Allan Alcorn of Atari built it as a practice assignment given by Bushnell. **It has no CPU and no program, and is built only from 7400-series TTL** (Alcorn's own account)
-- The prototype placed in a bar (Andy Capp's Tavern) drew people who came just to play it within its first two weeks (also Alcorn)
-- The arcade version went on sale in North America on November 29, 1972 (Wikipedia)
-
-[![Photo 1 Atari Pong cabinet](../../../06-fpga/12-projects/03-pong-photo-cabinet-small.jpg)](../../../06-fpga/12-projects/03-pong-photo-cabinet.jpg)
-[![Photo 2 Pong screen and control panel](../../../06-fpga/12-projects/03-pong-photo-screen-small.jpg)](../../../06-fpga/12-projects/03-pong-photo-screen.jpg)
-
-(Click a photo to open it at full size)
-
-- Photo 1 (left) Atari Pong cabinet (Computerspielemuseum, Berlin). On top of the woodgrain cabinet are a yellow front with a black-and-white TV screen, two knobs that move the paddles, and a coin slot
-- Photo 2 (right) Pong screen and control panel. The black-and-white TV shows the left score (15), the dotted net line and the right score (10). The only controls are one knob each for PLAYER 1 and PLAYER 2; turning it moves the paddle up and down
-
-The source and license of the photos are in the Sources at the end.
-
-**Videos** (external sites, so the links may break):
-
-- [Atari Pong Video Arcade Game (1972) — Vimeo, 93 seconds](https://vimeo.com/427804665): footage of children playing at a yellow cabinet. The uploader describes it as a 1972 Atari Pong. Whether the machine is original or restored has not been checked
-- [The Evolution of Video Games: Pong's 50-Year Legacy — YouTube (The Sydney Morning Herald and The Age, 2022)](https://www.youtube.com/watch?v=763CFRuxovo): a commentary on 50 years of Pong. The path from arcade to home
-- [50 Years of Fun With Pong — Computer History Museum article](https://computerhistory.org/blog/50-years-of-fun-with-pong/): the prototype is in the museum's collection (according to Alcorn's 2012 interview in [The Register](https://www.theregister.com/2012/03/05/pong_anniversary_al_alcorn/))
-
-### After Pong
-
-| Year | Event | Meaning |
-| --- | --- | --- |
-| 1973–74 | orders for 2 500 units by 1973, more than 8 000 by the end of 1974 (Wikipedia) | arcade video games became a business. "Pong clones" from Ramtek, Nutting and others appeared within months |
-| 1974–76 | Magnavox sued Atari and others over its patent. Atari settled in 1976 with a license of 1.5 million dollars (in 8 installments) (Wikipedia) | patents and royalties came to apply to the game circuit itself |
-| 1975 | Home Pong for the home (Sears Tele-Games, 98.95 dollars). About 150 000 units in that year's holiday season (Wikipedia) | the circuit was put into one LSI (development cost about 50 000 dollars). Game consoles entered the home |
-| 1975 | Gun Fight (Midway). The first arcade game to use a microprocessor (Intel 8080) | from the era of building with wired logic to the era of building with **a CPU and a program**. After this, more arcade games were built with a CPU and a program |
-| 1976 | General Instrument AY-3-8500 (an LSI holding ball-and-paddle games). About 200 kinds of home consoles such as the Coleco Telstar used it | "the Pong circuit" could be bought as a part, and home consoles with the same play flooded the market |
-
-The 12-3 circuit rebuilds **the 1972 way** (only counters and comparators, no CPU and no program) in Verilog inside an FPGA.
-In other words, it follows the way games were made with gates alone, in the era just before the move to CPUs that came after Pong.
+Pong (1972) stood at the entrance to video games becoming an industry. The timeline before it (Tennis for Two, Spacewar!, Computer Space, the Odyssey) and after it (the clones, the patent lawsuit, Home Pong, the move to games with a CPU), together with the photos and links to videos, is in a side note, [12-7 Pong's place in history (in Japanese)](../../../06-fpga/12-projects/07-pong-history/README.md). The 12-3 circuit follows the 1972 way of making a game from gates alone, just before the move to CPUs.
 
 ## Size of the real Pong circuit
 
@@ -354,12 +310,4 @@ Original work (a commentary comparing the 12-3 circuit with the 1972 Pong). Sour
   The three voltage levels of composite video (1 Vpp, 75 Ω, sync tip 0 V, blanking about 0.3 V, white 1 V) are from the [Composite video (Wikipedia)](https://en.wikipedia.org/wiki/Composite_video) article.
   The TV modification (a 75-dollar Hitachi, the antenna terminal board turned into video and sound inputs): Alcorn's account below
 - Allan Alcorn's own account (about 75 ICs, 7400 series, no microprocessor, cost, TV, paddle 16 scan lines, 4-bit adder, the bar prototype): [First-Hand: The Development of Pong](https://ethw.org/First-Hand:The_Development_of_Pong:_Early_Days_of_Atari_and_the_Video_Game_Industry) on the Engineering and Technology History Wiki
-- Release date, units sold, Home Pong, patent lawsuit, clones: [Pong (Wikipedia)](https://en.wikipedia.org/wiki/Pong)
 - IC count of the board (60-odd, 66): [PONG in a picture frame (e-basteln)](https://www.e-basteln.de/arcade/pong/pong/), [Pong (Atari, 1972) — Arcade Archive](https://arcadearchive.miraheze.org/wiki/Pong_(Atari,_1972))
-- That the Magnavox Odyssey uses diode and transistor logic: [Magnavox Odyssey (Wikipedia)](https://en.wikipedia.org/wiki/Magnavox_Odyssey)
-- That Gun Fight was the first arcade game to use a microprocessor: [Guinness World Records](https://www.guinnessworldrecords.com/world-records/98521-first-arcade-game-to-use-a-microprocessor), [Gun Fight (Wikipedia)](https://en.wikipedia.org/wiki/Gun_Fight)
-- AY-3-8500 and Coleco Telstar: [Coleco Telstar series (Wikipedia)](https://en.wikipedia.org/wiki/Coleco_Telstar_series)
-- Photos (Wikimedia Commons. The rights to each photo belong to its photographer and are separate from this textbook's CC BY 4.0):
-  - Photo 1: by Hanno Böck, CC0 (equivalent to public domain). [Computerspielemuseum-pong.jpg](https://commons.wikimedia.org/wiki/File:Computerspielemuseum-pong.jpg). The cabinet part was cropped and reduced
-  - Photo 2: "Atari Pong and Computer Space" by [Digital Game Museum](https://commons.wikimedia.org/wiki/File:Atari_Pong_and_Computer_Space.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The screen and control panel part was cropped and reduced (the original photo shows the Computer Space cabinet on the right)
-- That the Computer Space circuit is TTL with no CPU, Tennis for Two, Spacewar!: the Wikipedia Pong article above and [Computer Space explanation (pinrepair)](https://www.pinrepair.com/arcade/cspace.htm). **The IC count of Computer Space could not be confirmed**
