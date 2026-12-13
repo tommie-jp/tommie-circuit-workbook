@@ -23,7 +23,7 @@ Of what it reads, it sends the first 16 bytes and the last 2 bytes, together wit
 
 Nothing is written to the card. It only reads, so a card with data on it is not damaged (still, do not use a card whose contents you cannot afford to lose).
 
-The Analog Discovery 3 is not used. All 4 lines of the slot are connected to the FPGA on the board (whether they are brought out to the headers has not been checked). The wiring diagram shows only the wiring that runs the board from batteries (Fig. 3).
+The Analog Discovery 3 is not used. All 4 lines of the slot are connected to the FPGA on the board, and they are also brought out to header pins 1–4 (`IO38` CS, `IO37` MOSI, `IO36` SCLK, `IO39` MISO; Sipeed's pinout diagram). While a card is inserted, do not use these 4 pins for other wiring. The wiring diagram shows only the wiring that runs the board from batteries (Fig. 3).
 The screen figure is drawn from the transition times of the simulation (Fig. 2). Sending and receiving one byte uses the `spi_byte` of 15-6 as it is.
 
 ## Lines and command format
@@ -239,7 +239,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 openFPGALoader -b tangnano9k top.fs
 ```
 
-Programming (line 4) has **not been run**. Insert a card, open the port on the PC, then press and release the button on the board.
+Programming (line 4) has **not been run**. Insert a card, open the port on the PC, then press and release the button S2 (pin 4) on the board.
 
 ```python
 import serial
@@ -299,7 +299,7 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  U1: tang-nano-9k @ b10
+  U1: tang-nano-9k @ b10 onboard=TF,S2
   W1:
     type: usb-cable
     from: U1.USB
@@ -320,6 +320,7 @@ wires:
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on the VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, the 5 V of USB is higher, so the board takes its power from USB
 - The board is inserted from column 10, leaving columns 1–9 on the left free for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)
+- The card slot is on the **back** of the board, at the USB-C end (the dashed "TF (back)" in the figure; whether a card can be inserted and removed while the board is on the breadboard has not been checked). The button to press is S2
 - **Whether the board runs on power fed into the `5V` pin, and whether the power supplies on the board (3.3 V and others) come up from 4.2 V, has not been checked** (the board's schematic has not been read).
   If it does not run, change to 4 NiMH batteries (4.8 V) or feed it from USB-C
 - The only current through the breadboard is the board's current (expected around 100 mA; not measured), which is within the limits of the board (200 mA per hole, 500 mA in all)
@@ -378,7 +379,7 @@ ACMD41 advances only when HCS in the argument is 1, and returns 00 on the 3rd tr
 | `gowin_pack` | a `.fs` is made | 2,069,320 bytes | Agrees |
 
 The model and the circuit were written by the same person from the same document, so **this test cannot find a misreading of the document.** Until it is checked with a real card, the initialization order is only "written as the document says".
-Values not checked: programming the board, the answers and timing of a real card, and whether the 4 lines of the slot are on the headers (all need hardware).
+Values not checked: programming the board, and the answers and timing of a real card (both need hardware).
 
 ## Sources
 
