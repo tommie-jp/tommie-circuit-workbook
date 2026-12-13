@@ -16,7 +16,7 @@ ja: 74d6b2b10f497abdfa5620add0d0d7ea4fff66b0
 > **This exercise has not been built on hardware.** The Verilog was checked in a simulation on a PC, and the Pico 2 program was checked up to building the `.uf2`.
 > Programming the Pico 2, lighting the LED and measuring with the AD3 have not been done. The "Values to check" are simulated values, not measured ones.
 
-[2-4 of 05-etc](../../../05-etc/02-radio-clock/04-state-machine.md) (Japanese only) designed, with 12 74HC ICs (4 units), a circuit that recognizes the radio time signal (440 Hz warning beeps three times one second apart, then 880 Hz on the hour) and puts out a pulse on the hour.
+[2-4 of 05-etc](../../05-etc/02-radio-clock/04-state-machine.md) designed, with 12 74HC ICs (4 units), a circuit that recognizes the radio time signal (440 Hz warning beeps three times one second apart, then 880 Hz on the hour) and puts out a pulse on the hour.
 This exercise rewrites the same design as one Verilog file and runs it on the Soft-FPGA of the Pico 2.
 
 The only thing the rewrite changes is the clock. 2-4 ran every IC on an 8 Hz clock.
@@ -411,6 +411,6 @@ What could not be checked:
 
 ## Sources
 
-Original work. The design is the time-signal state machine of [2-4 of 05-etc](../../../05-etc/02-radio-clock/04-state-machine.md) (Japanese only); this exercise copies it into Verilog.
+Original work. The design is the time-signal state machine of [2-4 of 05-etc](../../05-etc/02-radio-clock/04-state-machine.md); this exercise copies it into Verilog.
 The method of fixing the clock at 1 kHz is 5-7, and the Pico 2 build is 5-1 and 6-18.
 The way of running Verilog on the Pico 2 is `verilator-TD4/main.cpp` of [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4).

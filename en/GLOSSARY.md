@@ -236,6 +236,15 @@ Alerts keep their kind (`> [!WARNING]`, `> [!NOTE]`). "実機で動かしてい�
 | フレームエラー / 再 START / 生成多項式 | framing error / repeated START / generator polynomial | |
 | フロントポーチ / バックポーチ / ドットクロック | front porch / back porch / dot clock | |
 | 「NNN 台」の番地 | the NNN range | no bare `s` |
+| 局発 / BFO / プロダクト検波 / ゼロビート | local oscillator (LO) / BFO (beat frequency oscillator) / product detection / zero beat | 05-etc |
+| 再生式 / ポリバリコン / リンク巻線 / バンドスプレッド | regenerative receiver / polyvaricon / link winding / bandspread | |
+| 負荷時の Q / 無負荷 Q / 形状比 / 動容量 | loaded Q / unloaded Q / shape factor / motional capacitance | |
+| カウンターポイズ / ダミーロード / 熱い側・冷たい側 | counterpoise / dummy load / hot side, cold side | |
+| 正時パルス / 時報 / 予報音・正報音 / 窓判定 | on-the-hour pulse / time signal / warning tone, main tone / window check | |
+| 実効高 / 実効透磁率 / 反磁界係数 / 天蓋 | effective height / effective permeability / demagnetizing factor / top hat | |
+| 差動対 / カレントミラー / 変換コンダクタンス / 擬似応答 | differential pair / current mirror / conversion transconductance / spurious response | |
+| 電波法 / 無線設備規則 / 総合通信局 / 擬似空中線回路 | Radio Act / Regulations for Radio Equipment / Regional Bureau of Telecommunications / dummy antenna circuit | |
+| 帯域外領域 / スプリアス領域 / 不要発射 / 参照帯域幅 | out-of-band domain / spurious domain / unwanted emissions / reference bandwidth | |
 
 Instruments and tools keep their names: Analog Discovery 3 (AD3), WaveForms (menu names Scope, Wavegen, Supplies,
 Logic, Spectrum, Network, Patterns, Protocol), LiteVNA64, NanoVNA, tinySA Ultra, LTspice, Pico 2, Pico SDK,
@@ -287,6 +296,7 @@ MicroPython, Verilator, Yosys, nextpnr.
   nothing: run `npx vna-fence check <file>` to be sure it still hits.
 - `参考:` is "See also:". Results table headings: 図の読み値 = "Figure reading", 本文の数字 = "Value in the text", 判定 = "Verdict", 合う = "Agrees".
 - A hand-drawn SVG with Japanese text gets an English copy in the English chapter folder. A photo is not copied: point to the Japanese one by a relative path.
+- Links to Japanese government and club pages (laws, the ministry, JARD, JARL) end in "(in Japanese)".
 - A side note (`<NN>-<name>/README.md`) is not translated yet: link to the Japanese one and end the link text with "(in Japanese)".
   A link to a Japanese page elsewhere (docs.github.com/ja, MDN in Japanese, a Japanese document in another repository) also ends in "(in Japanese)".
 - The battery box label in a breadboard figure (単3×3 4.5V) is `Batt 4.5V (3xAA)` — not wider than the Japanese label.

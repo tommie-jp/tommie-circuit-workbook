@@ -392,4 +392,4 @@ Original work. The procedure (3 times in a row, Ack, 6–8 more, parallel detect
 - [UNH-IOL 10BASE-T MAU test suite (v5.1)](https://www.iol.unh.edu/sites/default/files/testsuites/ethernet/CL14_MAU/MAU_Test_Suite_v5.1.pdf) — no link is assumed if no link pulse comes for 50–150 ms
 - [DP83848C datasheet (Texas Instruments)](https://www.ti.com/lit/ds/symlink/dp83848c.pdf) — the FLP pulse width (100 ns), and half duplex with a partner that does not announce
 - [Autonegotiation (Wikipedia)](https://en.wikipedia.org/wiki/Autonegotiation) — overall explanation
-- 05-etc [5-1](../../../05-etc/05-ethernet-10base-t/01-link-pulse.md) — viewing the router's FLP bursts on the oscilloscope
+- 05-etc [5-1](../../05-etc/05-ethernet-10base-t/01-link-pulse.md) — viewing the router's FLP bursts on the oscilloscope

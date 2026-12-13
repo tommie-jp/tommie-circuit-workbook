@@ -17,7 +17,7 @@ ja: eab766af88227f2032678c83cda79158e8370add
 > Synthesis, place-and-route and bitstream generation were run on a local PC. Whether the 74HC14 can turn the router's signal back into 0/3.3 V without missing anything
 > is, as in 05-etc 5-3, only calculated, not built and checked.
 
-The receive circuit of 05-etc [5-3](../../../05-etc/05-ethernet-10base-t/03-rx-front-end.md) is added to the board of [16-1](01-link-pulse.md).
+The receive circuit of 05-etc [5-3](../../05-etc/05-ethernet-10base-t/03-rx-front-end.md) is added to the board of [16-1](01-link-pulse.md).
 The reason for building on a perfboard (the signal on the wire is 10 MHz) and the power supply (5 V from USB-C, 3.3 V for the circuit) are the same as in 16-1.
 
 ## Aim
@@ -458,7 +458,7 @@ The receive-circuit model in the testbench is ideal (zero delay, no threshold di
 
 ## Sources
 
-The receive circuit (termination, midpoint bias, 74HC14) is from 05-etc [5-3](../../../05-etc/05-ethernet-10base-t/03-rx-front-end.md). The change to one inverter fed by RX−, and the Verilog, are original work.
+The receive circuit (termination, midpoint bias, 74HC14) is from 05-etc [5-3](../../05-etc/05-ethernet-10base-t/03-rx-front-end.md). The change to one inverter fed by RX−, and the Verilog, are original work.
 
 See also: [10BASE-T FPGA interface on fpga4fun.com](https://www.fpga4fun.com/10BASE-T.html) (an earlier receiver that samples at 48 MHz and counts from each transition to take the next bit; this exercise uses 60 MHz, 6 times),
 [Manchester code (Wikipedia)](https://en.wikipedia.org/wiki/Manchester_code) (the polarity of the IEEE 802.3 code),

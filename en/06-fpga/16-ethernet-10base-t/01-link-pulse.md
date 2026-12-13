@@ -17,7 +17,7 @@ ja: 265fe4722938ceb88c0641c3d8bfd931d0a99c52
 > and synthesis, place-and-route and bitstream generation were run on a PC. Programming the board, checking that the router links, and measuring with the AD3 were not done.
 > The "Values to check" are calculated values and tool values, not measured values.
 
-Chapter 5 of the extra projects in 05-etc ([5-2](../../../05-etc/05-ethernet-10base-t/02-tx-link-pulse.md)) sent 10BASE-T with the PIO of a Raspberry Pi Pico 2 and two resistors.
+Chapter 5 of the extra projects in 05-etc ([5-2](../../05-etc/05-ethernet-10base-t/02-tx-link-pulse.md)) sent 10BASE-T with the PIO of a Raspberry Pi Pico 2 and two resistors.
 This chapter replaces the Pico 2 of the same circuit with a Tang Nano 9K and writes the work the PIO did in Verilog.
 It is built on a perfboard rather than a breadboard for the same reason as 5-2: the signal on the line is 10 MHz (the breadboard's range is up to 3 MHz).
 Power comes from the USB-C (5 V) of the Tang Nano 9K, and the circuit runs at 3.3 V.

@@ -392,7 +392,7 @@ Numbers not checked: the waveform on the line, the router receiving it and passi
 
 ## Sources
 
-Original work. The frame contents and the procedure for receiving on a PC have the same form as 05-etc [5-2](../../../05-etc/05-ethernet-10base-t/02-tx-link-pulse.md).
+Original work. The frame contents and the procedure for receiving on a PC have the same form as 05-etc [5-2](../../05-etc/05-ethernet-10base-t/02-tx-link-pulse.md).
 
 See also: [Ethernet frame (Wikipedia)](https://en.wikipedia.org/wiki/Ethernet_frame) (preamble, SFD, LSB-first order, 64-byte minimum, CRC-32),
 [10BASE-T FPGA interface on fpga4fun.com](https://www.fpga4fun.com/10BASE-T.html) (an earlier example of sending UDP from FPGA pins),
