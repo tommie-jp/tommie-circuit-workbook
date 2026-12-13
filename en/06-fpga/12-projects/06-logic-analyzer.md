@@ -7,18 +7,19 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 459a327ae9cbc992b438ecbdc176f1616f28fe1b
+ja: 63124832565fe00470fe9d10cc8cc14bd0df89f9
 ---
 
 # 12-6 Building a Small Logic Analyzer
 
 > [!WARNING]
 > **This exercise has not been built on hardware.** The Verilog passed self-checking tests run in Verilator and Icarus Verilog, and the test in which Python on the PC turns the bytes returned by the FPGA into a VCD also passed.
-> Synthesis with yosys `synth_gowin` for the FPGA of the Tang Nano 9K (GW1NR-9), place-and-route with nextpnr and the `gowin_pack` bitstream all went through. Programming, exchange over the USB serial port and comparison with the AD3 have not been done.
+> Synthesis with yosys `synth_gowin` for the FPGA of the Tang Nano 20K (GW2AR-18) and for the FPGA of the 9K (GW1NR-9), place-and-route with nextpnr and the `gowin_pack` bitstream all went through. Programming, exchange over the USB serial port and comparison with the AD3 have not been done.
 > The "Values to check" are simulated and calculated values, not measured values.
 
 The AD3 Logic used all through this book is a tool that reads the voltage of its pins at a fixed rate, **stores the values in memory**, and stops and shows them on the screen when a condition (the **trigger**) comes.
-This exercise builds that mechanism inside a Tang Nano 9K.
+This exercise builds that mechanism inside a Tang Nano 20K.
+To build it with the Tang Nano 9K, open "Building it with the Tang Nano 9K" after the wiring diagram (8-2).
 
 - Read 8 pins at a rate obtained by dividing 27 MHz (from 27 MS/s down)
 - Keep writing the values read into the **block RAM** (8-11) of the FPGA as a ring, and when the trigger comes, write a fixed number more and stop. What came before the trigger is kept too (**pre-trigger**)
@@ -40,14 +41,14 @@ The exercises of the building blocks used are these.
 
 | Item | Decision | Reason |
 | --- | --- | --- |
-| Channels | 8, header pins 13–20 (FPGA pins 40, 35, 41, 42, 51, 53, 54, 55). All are 3.3 V inputs | one sample is one byte. The 1.8 V pins `IO79`–`IO86` are not used |
-| Depth | 4096 samples (4096 words × 8 bits) | 2 block RAMs (DP × 2 in yosys). 2 of 26, so it could be deeper |
+| Channels | 8, header pins 1–5 and 8–10 (FPGA pins 73, 74, 75, 85, 77, 27, 28, 25). All are 3.3 V inputs | one sample is one byte. Header pins 6 and 7 also connect to the board's LEDs (8-25), so they are skipped |
+| Depth | 4096 samples (4096 words × 8 bits) | 2 block RAMs (DP × 2 in yosys). 2 of the 46 on the 20K (26 on the 9K), so it could be deeper |
 | Sample rate | 27 MHz ÷ `div` (`div` = 1–65 535). 27 MS/s, 1 MS/s (27), 100 kS/s (270) and so on | only one divider number to hold. Rates that do not divide 27 MHz (such as 10 MS/s) cannot be chosen |
 | Trigger | pattern (channels whose `mask` bit is 1 equal `value`) and, if chosen, the rising edge of one channel. `F` stops without waiting | ANDing the two conditions can express "ch0 is 1 when ch3 rises" |
 | Pre-trigger | 0–4095 samples. The trigger sample is number `pre` in the sequence | the memory is a ring, so keeping what came before needs no extra circuit |
-| Exchange with the PC | the USB serial port of the board (BL702) at 115 200 bps, 8N1 | 4097 bytes go in 0.36 s. At 9600 bps they take 4.3 s |
+| Exchange with the PC | the USB serial port of the board (BL616) at 115 200 bps, 8N1 | 4097 bytes go in 0.36 s. At 9600 bps they take 4.3 s |
 | Input voltage | 3.3 V only. Set the AD3 DIO to 3.3 V and connect directly (0-4) | 5 V on an FPGA pin destroys it (0-3) |
-| Status | two LEDs of the board (pins 10 and 11). One means waiting for the trigger, the other sending | "the trigger does not come" is seen at once |
+| Status | two LEDs of the board (pins 15 and 16). One means waiting for the trigger, the other sending | "the trigger does not come" is seen at once |
 
 ### Error of 115 200 bps
 
@@ -115,7 +116,7 @@ RX --> DIV : div
 
 ## Schematic
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/06-logic-analyzer.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/06-logic-analyzer-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
@@ -125,25 +126,25 @@ title: Fig. 2 AD3 DIO0 to DIO8 straight to 9 pins of the FPGA
 parts:
   AD:
     type: device
-    at: 4,7.25
+    at: 4,4.75
     label: AD3
     pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
     turn: mirror
-  U1: tang-nano-9k 9,6
+  U1: tang-nano-20k 9,6
   G1: ground 5.5,9.2
-  G2: ground 10.5,9.3
+  G2: ground 7,9.2
 wires:
-  - AD.DIO0 -- U1.IO40
-  - AD.DIO1 -- U1.IO35
-  - AD.DIO2 -- U1.IO41
-  - AD.DIO3 -- U1.IO42
-  - AD.DIO4 -- U1.IO51
-  - AD.DIO5 -- U1.IO53
-  - AD.DIO6 -- U1.IO54
-  - AD.DIO7 -- U1.IO55
-  - AD.DIO8 -- U1.IO56
+  - AD.DIO0 -- U1.IO73
+  - AD.DIO1 -- U1.IO74
+  - AD.DIO2 -- U1.IO75
+  - AD.DIO3 -- U1.IO85
+  - AD.DIO4 -- U1.IO77
+  - AD.DIO5 -- 7,5 -- 7,5.5 -- U1.IO27
+  - AD.DIO6 -- 6.75,5.25 -- 6.75,5.75 -- U1.IO28
+  - AD.DIO7 -- 6.5,5.5 -- 6.5,6 -- U1.IO25
+  - AD.DIO8 -- 6.25,5.75 -- 6.25,6.25 -- U1.IO26
   - AD.GND -| 5.5,9.2
-  - U1.GND -| 10.5,9.3
+  - U1.GND20 -| 7,9.2
 notes:
   - text 8,10.3 small: to the PC via U1 USB-C (UART 115200 bps)
 ```
@@ -151,15 +152,16 @@ notes:
 </details>
 
 - AD3 DIO0–DIO7 connect directly to the 8 inputs of the FPGA (`ch[0]`–`ch[7]`). The AD3 Patterns puts the pattern here, and the AD3 Logic reads the same lines
-- DIO8 goes to header pin 21 of the FPGA (`IO56`) and reads a copy of the UART (`txd`) that the homemade analyzer sends to the PC. The real `txd` (pin 17) is connected to the USB serial port on the board and does not come out on the header
-- Pins not in the figure: the 27 MHz clock (pin 52), the USB serial port (pins 17 and 18) and the LEDs (pins 10 and 11) are connected to the FPGA on the board
+- Header pins 6 and 7 (`IO15`, `IO16`) also connect to the board's LEDs (8-25), so they are skipped, and DIO5–DIO7 are drawn with a step down to pins 8–10
+- DIO8 goes to header pin 11 (`IO26`) and reads a copy of the UART (`txd`) that the homemade analyzer sends to the PC. The real `txd` (pin 69) is connected to the USB serial port on the board and does not come out on the header
+- Pins not in the figure: the 27 MHz clock (pin 4), the USB serial port (pins 69 and 70) and the LEDs (pins 15 and 16) are connected to the FPGA on the board (8-25)
 - No resistors in between. The 8 FPGA pins are inputs and the AD3 DIO also drives 3.3 V, so the voltages match. If the FPGA side were made an output by mistake it would fight the AD3, so check the constraint file before programming
 
 ## Parts
 
 | Part | Value, part number | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Powered from USB-C, connected to the PC over USB serial |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA board. Powered from USB-C, connected to the PC over USB serial |
 | — | breadboard (full, 63 columns) | 1 | |
 | — | jumper wires | about 15 | including the 3 for the battery + |
 | BAT | 3 AA batteries and a battery holder (4.5 V) | 1 | power supply when running away from the PC (8-3) |
@@ -177,64 +179,7 @@ The + rail of the breadboard carries only the battery voltage (about 4.2 V) when
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 10 AD3 wires go straight into the 9K pin rows
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Batt 4.5V (3xAA)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3
-    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.DIO0 -- j13 green
-  - AD.DIO1 -- j14 green
-  - AD.DIO2 -- j15 green
-  - AD.DIO3 -- j16 green
-  - AD.DIO4 -- j17 purple
-  - AD.DIO5 -- j18 purple
-  - AD.DIO6 -- j19 purple
-  - AD.DIO7 -- j20 purple
-  - AD.DIO8 -- j21 yellow
-  - AD.GND -- -b28 black
-```
-
-</details>
-
-- The Tang Nano 9K straddles the gap in rows b and i (`@ b1`, the same as 12-4). Pins 1–24 are the lower row, and each wire is taken from the one hole in row j. Pins 13–21 are j13–j21
-- The AD3 wires go into j13–j21. DIO0–DIO3 are green, DIO4–DIO7 purple, and DIO8 for the `txd` copy yellow. Black is only GND. Red is only the + from the battery to `5V` of the board
-- Connect the FPGA GND (pin 26, a23) to the upper GND rail and the AD3 GND to the lower rail, and join the two rails at column 32
-- The current is only the very small current into the FPGA inputs (some tens of µA through the pull-downs, estimate). Keep the signals at 3 MHz or below, within the range of the breadboard
-- The battery wiring is the same as 8-3 (from the battery + through D<sub>1</sub> to the upper + rail, and from the + rail to `5V` of the board (column 18)). D<sub>1</sub> stops reverse current when USB and the battery are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3).
-  This exercise, however, receives its settings and sends what it stored over the USB serial port of the USB-C, so it is normally used with USB-C connected. The battery wiring is drawn to match the figures from Chapter 8 on
-
-### Building with the Tang Nano 20K
-
-The 20K goes into rows b and h, from column 10, leaving columns 1–9 on the left free for the battery and the diode (the same as Fig. 3 of 8-3).
-The 9 AD3 wires are moved to header pins 1–5 and 8–11.
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/breadboard/06-logic-analyzer-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 With the Tang Nano 20K, AD3 to pins 1-5, 8-11
+title: Fig. 3 10 AD3 wires go straight into the 20K pin rows
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -273,37 +218,152 @@ wires:
 
 </details>
 
-| Signal | 9K header (FPGA pin) | 20K header (FPGA pin) |
-| --- | --- | --- |
-| `ch[0]` – `ch[3]` | pins 13–16 (IO40, IO35, IO41, IO42) | pins 1–4 (IO73, IO74, IO75, IO85) |
-| `ch[4]` | pin 17 (IO51) | pin 5 (IO77) |
-| `ch[5]` – `ch[7]` | pins 18–20 (IO53, IO54, IO55) | pins 8–10 (IO27, IO28, IO25) |
-| `txd_mon` | pin 21 (IO56) | pin 11 (IO26) |
-| `txd`, `rxd` (USB serial) | on the board (pins 17 and 18) | on the board (pins 69 and 70) |
-| `led_n[0]`, `led_n[1]` (LED) | on the board (pins 10 and 11) | on the board (pins 15 and 16) |
-| Clock (27 MHz) | on the board (pin 52) | on the board (pin 4) |
+- The Tang Nano 20K straddles the gap in rows b and h, from column 10, leaving columns 1–9 on the left free for the battery and the diode (`@ b10`, the same as 8-3). Pins 1–20 are the lower row (row h), leaving 2 holes, rows i and j, outside. Pins 1–5 are j10–j14 and pins 8–11 are j17–j20
+- The AD3 wires go into j10–j14 and j17–j20. Pins 6 and 7 (j15, j16) also connect to the board's LEDs (8-25), so they are left empty. DIO0–DIO3 are green, DIO4–DIO7 purple, and DIO8 for the `txd` copy yellow. Black is only GND. Red is only the + from the battery to `5V` of the board
+- Connect the FPGA GND (pin 39, a11) to the upper GND rail and the AD3 GND to the lower rail, and join the two rails at column 30
+- The current is only the very small current into the FPGA inputs (some tens of µA through the pull-downs, estimate). Keep the signals at 3 MHz or below, within the range of the breadboard
+- The battery wiring is the same as 8-3 (from the battery + through D<sub>1</sub> (`b1` is the anode, `b5` the cathode) to the upper + rail, and from the + rail to `5V` of the board (pin 40, column 10)). D<sub>1</sub> stops reverse current when USB and the battery are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3).
+  This exercise, however, receives its settings and sends what it stored over the USB serial port of the USB-C, so it is normally used with USB-C connected. The battery wiring is drawn to match the figures from Chapter 8 on
 
-- Header pins 6 and 7 (IO15, IO16) and 15–18 (IO17–IO20) of the 20K are also connected to the LEDs of the board (8-25). They are shared with the LEDs, so they are not used for outside signals, and the wiring jumps from pin 5 to pin 8
-- `top.v` does not use the buttons, so not a single line changes for the 20K. Only the `IO_LOC` numbers of the constraint file change (the `IO_PORT` lines are the same as the 9K `la.cst`; the whole file is `sim/06-la-20k.cst`)
+### Building it with the Tang Nano 9K
 
-```text
-IO_LOC "clk" 4;
-IO_LOC "ch[0]" 73;
-IO_LOC "ch[1]" 74;
-IO_LOC "ch[2]" 75;
-IO_LOC "ch[3]" 85;
-IO_LOC "ch[4]" 77;
-IO_LOC "ch[5]" 27;
-IO_LOC "ch[6]" 28;
-IO_LOC "ch[7]" 25;
-IO_LOC "rxd" 70;
-IO_LOC "txd" 69;
-IO_LOC "led_n[0]" 15;
-IO_LOC "led_n[1]" 16;
-IO_LOC "txd_mon" 26;
+<details><summary>9K schematic, wiring diagram, pin mapping and constraint file (Fig. 6, Fig. 7)</summary>
+
+The 9K (8-2) straddles the gap in rows b and i (`@ b1`, the same as 12-4). The board is 24 columns long, so the battery and the diode go on the right, in columns 28–31.
+On the 9K the 9 AD3 wires go into header pins 13–21 in a row.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/06-logic-analyzer-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 6 On Tang Nano 9K, AD3 DIO0 to DIO8 straight to 9 pins
+parts:
+  AD:
+    type: device
+    at: 4,7.25
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
+    turn: mirror
+  U1: tang-nano-9k 9,6
+  G1: ground 5.5,9.2
+  G2: ground 10.5,9.3
+wires:
+  - AD.DIO0 -- U1.IO40
+  - AD.DIO1 -- U1.IO35
+  - AD.DIO2 -- U1.IO41
+  - AD.DIO3 -- U1.IO42
+  - AD.DIO4 -- U1.IO51
+  - AD.DIO5 -- U1.IO53
+  - AD.DIO6 -- U1.IO54
+  - AD.DIO7 -- U1.IO55
+  - AD.DIO8 -- U1.IO56
+  - AD.GND -| 5.5,9.2
+  - U1.GND -| 10.5,9.3
+notes:
+  - text 8,10.3 small: to the PC via U1 USB-C (UART 115200 bps)
 ```
 
-Synthesis, place-and-route and the bitstream went through in the three steps of the 20K (8-25) (see "Verification by simulation" below). Programming the 20K and its operation have not been checked.
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/breadboard/06-logic-analyzer-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 7 With Tang Nano 9K, 10 AD3 wires into the 9K pin rows
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.DIO0 -- j13 green
+  - AD.DIO1 -- j14 green
+  - AD.DIO2 -- j15 green
+  - AD.DIO3 -- j16 green
+  - AD.DIO4 -- j17 purple
+  - AD.DIO5 -- j18 purple
+  - AD.DIO6 -- j19 purple
+  - AD.DIO7 -- j20 purple
+  - AD.DIO8 -- j21 yellow
+  - AD.GND -- -b28 black
+```
+
+</details>
+
+| Signal | 20K header (FPGA pin) | 9K header (FPGA pin) |
+| --- | --- | --- |
+| `ch[0]` to `ch[3]` | pins 1–4 (IO73, IO74, IO75, IO85) | pins 13–16 (IO40, IO35, IO41, IO42) |
+| `ch[4]` | pin 5 (IO77) | pin 17 (IO51) |
+| `ch[5]` to `ch[7]` | pins 8–10 (IO27, IO28, IO25) | pins 18–20 (IO53, IO54, IO55) |
+| `txd_mon` | pin 11 (IO26) | pin 21 (IO56) |
+| `txd`, `rxd` (USB serial) | on the board (pins 69 and 70) | on the board (pins 17 and 18) |
+| `led_n[0]`, `led_n[1]` (LEDs) | on the board (pins 15 and 16) | on the board (pins 10 and 11) |
+| Clock (27 MHz) | on the board (pin 4) | on the board (pin 52) |
+
+- On the 9K, pins 1–24 are the lower row, and each wire is taken from the one hole in row j. Pins 13–21 are j13–j21
+- The AD3 wires go into j13–j21. DIO0–DIO3 are green, DIO4–DIO7 purple, and DIO8 for the `txd` copy yellow. Black is only GND. Red is only the + from the battery to `5V` of the board
+- Connect the FPGA GND (pin 26, a23) to the upper GND rail and the AD3 GND to the lower rail, and join the two rails at column 32
+- The battery wiring is the same as 8-3 (from the battery + through D<sub>1</sub> to the upper + rail, and from the + rail to `5V` of the board (column 18)). D<sub>1</sub> stops reverse current when USB and the battery are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3)
+- **`IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V**, so they are not used (0-3). All the pins used are in 3.3 V banks
+- `top.v` is used as it is on the 9K too. The constraint file `la.cst` (`sim/06-la.cst`) is as follows
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "ch[0]" 40;
+IO_PORT "ch[0]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "ch[1]" 35;
+IO_PORT "ch[1]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "ch[2]" 41;
+IO_PORT "ch[2]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "ch[3]" 42;
+IO_PORT "ch[3]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "ch[4]" 51;
+IO_PORT "ch[4]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "ch[5]" 53;
+IO_PORT "ch[5]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "ch[6]" 54;
+IO_PORT "ch[6]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "ch[7]" 55;
+IO_PORT "ch[7]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "rxd" 18;
+IO_PORT "rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "txd" 17;
+IO_PORT "txd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "led_n[0]" 10;
+IO_PORT "led_n[0]" PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n[1]" 11;
+IO_PORT "led_n[1]" PULL_MODE=UP DRIVE=8;
+IO_LOC "txd_mon" 56;
+IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+- Pins 17 and 18 are the USB serial port of the board (BL702), and pins 10 and 11 the LEDs of the board (lit at 0). The numbers are the same as in the Sipeed examples (`uart` and `led` of TangNano-9K-example)
+- The results of synthesis (Yosys 0.33), place-and-route and the bitstream for the 9K are in "Verification by simulation" below. Programming is `openFPGALoader -b tangnano9k` (not run)
+
+</details>
 
 ## Verilog
 
@@ -556,7 +616,9 @@ endmodule
 - It sends only once, at the moment `done` becomes 1. After sending `D` it reads and sends 4096 times from the address `start`. The RAM read is 1 clock late, so it waits 2 clocks after putting out the address (`D_RD` `D_WAIT`)
 - As in 7-1, `tx_start` is 1 for only one clock, and the circuit waits for `uart_tx` to take it and `busy` to become 1
 
-### top.v — top level for the Tang Nano 9K
+### top.v — the top level
+
+`top` does not use the button, so not a single line changes on either the 20K or the 9K. The pin numbers in the comments are left as those of the 9K. On the 20K only the constraint file changes (`la-20k.cst` below).
 
 ```verilog
 // Top level for the Tang Nano 9K. Reads 8 pins at a division of 27 MHz and sends to the PC over the USB serial port of the board
@@ -582,41 +644,45 @@ module top (
 endmodule
 ```
 
-### Pin assignment (`la.cst`)
+### Pin assignment (`la-20k.cst`)
+
+The whole file is `sim/06-la-20k.cst`.
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "ch[0]" 40;
+IO_LOC "ch[0]" 73;
 IO_PORT "ch[0]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[1]" 35;
+IO_LOC "ch[1]" 74;
 IO_PORT "ch[1]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[2]" 41;
+IO_LOC "ch[2]" 75;
 IO_PORT "ch[2]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[3]" 42;
+IO_LOC "ch[3]" 85;
 IO_PORT "ch[3]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[4]" 51;
+IO_LOC "ch[4]" 77;
 IO_PORT "ch[4]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[5]" 53;
+IO_LOC "ch[5]" 27;
 IO_PORT "ch[5]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[6]" 54;
+IO_LOC "ch[6]" 28;
 IO_PORT "ch[6]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[7]" 55;
+IO_LOC "ch[7]" 25;
 IO_PORT "ch[7]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "rxd" 18;
+IO_LOC "rxd" 70;
 IO_PORT "rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "txd" 17;
+IO_LOC "txd" 69;
 IO_PORT "txd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "led_n[0]" 10;
+IO_LOC "led_n[0]" 15;
 IO_PORT "led_n[0]" PULL_MODE=UP DRIVE=8;
-IO_LOC "led_n[1]" 11;
+IO_LOC "led_n[1]" 16;
 IO_PORT "led_n[1]" PULL_MODE=UP DRIVE=8;
-IO_LOC "txd_mon" 56;
+IO_LOC "txd_mon" 26;
 IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- Pins 17 and 18 are the USB serial port of the board (BL702), and pins 10 and 11 the LEDs of the board (lit at 0). The numbers are the same as in the Sipeed examples (`uart` and `led` of TangNano-9K-example)
+- Pins 69 (FPGA → PC) and 70 (PC → FPGA) are the USB serial port of the board (BL616), and pins 15 and 16 the LEDs of the board. The numbers are the same as in the Sipeed examples (TangNano-20K-example) (8-25)
 - The 8 inputs are `PULL_MODE=DOWN`. A channel with no wire reads 0
+- Synthesis is `synth_gowin -family gw2a -top top`; how to change the device names is in 8-25. `-family` went through with Yosys 0.70+16 (OSS CAD Suite). Yosys 0.33 does not know this option, so it cannot be used to synthesize for the 20K.
+  Synthesis, place-and-route and the bitstream went through with the 3 steps for the 20K (8-25) (see "Verification by simulation" below). Programming the 20K and its operation have not been checked
 
 ## Run it
 
@@ -1149,7 +1215,7 @@ To check, set the homemade analyzer to 27 MS/s too (`--rate 27M`) and see each v
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 5 1 MHz count from AD3 Patterns, 0x80 at D7 rise
+title: Fig. 4 1 MHz count from AD3 Patterns, 0x80 at D7 rise
 device: ad3
 time: 2us/div
 start: -10us
@@ -1173,7 +1239,7 @@ trigger: D7 rising at 0s
 
 At cursor X1 (−0.5 µs) the bus reads 0x7F, at X2 (0.5 µs) 0x80. At the trigger (rising edge of D7) the counter becomes 0x80.
 Reading the same pattern with the homemade analyzer with a `pattern:10000000` trigger and a pre-trigger of 1024, the VCD shows 0x80 at 1024 µs (sample 1024), increasing by 1 before and after it as well (the same as test 1).
-Showing `ch7`–`ch0` together in hex in GTKWave should give the same sequence as Fig. 5.
+Showing `ch7`–`ch0` together in hex in GTKWave should give the same sequence as Fig. 4.
 
 ### Bytes the homemade analyzer sends to the PC
 
@@ -1183,7 +1249,7 @@ Showing `ch7`–`ch0` together in hex in GTKWave should give the same sequence a
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 6 First 3 bytes to the PC (D, 0x80, 0x81) on DIO8
+title: Fig. 5 First 3 bytes to the PC (D, 0x80, 0x81) on DIO8
 device: ad3
 time: 30us/div
 sample: 10MHz
@@ -1207,13 +1273,13 @@ Simulated and calculated values. Not measured on hardware.
 
 | Item | Value | Where it comes from |
 | --- | --- | --- |
-| Depth | 4096 samples (2 block RAMs) | synthesis (DP × 2), place-and-route (BSRAM 2 / 26) |
+| Depth | 4096 samples (2 block RAMs) | synthesis (DP × 2), place-and-route (BSRAM 2 / 46 on the 20K, 2 / 26 on the 9K) |
 | Fastest sampling | 27 MS/s (every 37.04 ns) | test 2 |
-| Counter at 1 MS/s, trigger 0x80, `pre` 1024 | sample 1024 is 0x80, and the 4096 samples increase by 1 | test 1, Fig. 5 |
+| Counter at 1 MS/s, trigger 0x80, `pre` 1024 | sample 1024 is 0x80, and the 4096 samples increase by 1 | test 1, Fig. 4 |
 | Trigger on the rising edge of ch3 (27 MS/s, `pre` 100) | 0 → 1 at sample 100, 14 times every 300 samples | test 2 |
 | Stop with `F` | all 4096 samples are 0x55 | test 3 |
 | 10 kHz at 100 kS/s | a transition every 5 samples, 819 times | test 4 |
-| Time to send to the PC | 0.355 s (4097 bytes, 115 385 bps) | calculation, Fig. 6 |
+| Time to send to the PC | 0.355 s (4097 bytes, 115 385 bps) | calculation, Fig. 5 |
 | Transmit and receive error | +0.16 %, −2.34 % (inside the range of 7-6, −4.35 to +5.55 %) | calculation |
 | VCD times | every 1 µs at 1 MS/s, trigger at 1 024 000 000 ps | `test_la.py` |
 | Place-and-route speed | 121.5–127.4 MHz, margin over 27 MHz | nextpnr |
@@ -1235,21 +1301,22 @@ The files are `sim/06-la-capture.v` (`capture.v`), `sim/06-la.v` (`la.v`), `sim/
 | Test (`tb_la`, Verilator) | ok on all 12 lines, PASS | ok on all 12 lines, PASS (7.5 seconds) | Agrees |
 | Test (`tb_la`, Icarus Verilog) | ok on all 12 lines, PASS | ok on all 12 lines, PASS (1 minute 28 seconds) | Agrees |
 | `test_la.py` | all 7 ok | all 7 ok (without `la_dump*.txt`, 4 ok and 3 skipped) | Agrees |
-| Synthesis (Yosys 0.33) | (not in the text) | LUT 373 (125 + 65 + 80 + 103), FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9), ALU 135, DP 2, IBUF 10, OBUF 4 | Supplement |
-| Place-and-route (`--freq 27`) | 121.5–127.4 MHz | `Max frequency` 121.48–127.39 MHz (4 runs: `--seed` 1, 2, 3 and none; 127.39 MHz with none), all PASS at 27.00 MHz. LUT4 507, ALU 162, DFF 270, BSRAM 2 / 26, IOB 14 | Agrees |
-| `gowin_pack` | the bitstream is made (programming not done) | the `.fs` was made | Agrees |
+| 9K synthesis (Yosys 0.33) | (not in the text) | LUT 373 (125 + 65 + 80 + 103), FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9), ALU 135, DP 2, IBUF 10, OBUF 4 | Supplement |
+| 9K place-and-route (`--freq 27`) | 121.5–127.4 MHz | `Max frequency` 121.48–127.39 MHz (4 runs: `--seed` 1, 2, 3 and none; 127.39 MHz with none), all PASS at 27.00 MHz. LUT4 507, ALU 162, DFF 270, BSRAM 2 / 26, IOB 14 | Agrees |
+| 9K `gowin_pack` | the bitstream is made (programming not done) | the `.fs` was made | Agrees |
 | 20K synthesis, place-and-route, `.fs` (`top.v` unchanged, `sim/06-la-20k.cst`, Yosys 0.70+16) | goes through | LUT4 507, DFF 270, BSRAM 2 / 46, IOB 14, max frequency 262.12 MHz (PASS at 27 MHz, one run without `--seed`). nextpnr gave 1 warning that it could not route the `ch[4]` (pin 77) line on the dedicated path, and routed it with ordinary routing | Agrees |
-| Readings of Fig. 5 and Fig. 6 | X1 0x7F, X2 0x80, decoded 0x44, 0x80, 0x81 | same as the readings of `logic-fence check` | Agrees |
+| Readings of Fig. 4 and Fig. 5 | X1 0x7F, X2 0x80, decoded 0x44, 0x80, 0x81 | same as the readings of `logic-fence check` | Agrees |
 
 </details>
 
-The GW1NR-9 has 8640 LUTs and 6480 flip-flops, so both usages are about 5 %.
-Not verified: the USB serial port on hardware (whether the BL702 passes 115 200 bps), the current of the input pull-downs, comparison with the AD3 Logic, and programming and operation on the 20K.
+The GW1NR-9 has 8640 LUTs and 6480 flip-flops, so both usages are about 5 %. On the 20K (GW2AR-18) it is LUT4 507 / 20 736 and DFF 270 / 15 552, both under 3 %.
+Not verified: the USB serial port on hardware (whether the BL616 of the 20K and the BL702 of the 9K pass 115 200 bps), the current of the input pull-downs, comparison with the AD3 Logic, and programming and operation on the 20K.
 
 ## Sources
 
 Original work.
 
+- Clock of the Tang Nano 20K (pin 4), USB serial port (pin 69 is FPGA → PC, pin 70 is PC → FPGA), LEDs (pins 15 and 16): the constraint files of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (8-25)
 - Clock of the Tang Nano 9K (pin 52), USB serial port (pin 17 is FPGA → PC, pin 18 is PC → FPGA), LEDs (pins 10 and 11): `uart/src/top.cst` and `led/src/9K_LED_project.cst` of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
 - VCD format: IEEE 1364-2005, Clause 18 (Value change dump (VCD) files)
 - Number of LUTs and flip-flops of the GW1NR-9: Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
