@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 115c5f51dc55f9dd458ef492504b8b1c439bfcc4
+ja: 8a2a2babe106c75edb56b90d94eb84c77d3be82a
 ---
 
 # 10-8 DDS — making a sine wave by adding to the phase
@@ -68,8 +68,8 @@ rectangle "clk\n27 MHz" as CLK
 rectangle "FTW\n6214" as FTW #E8F0FE
 rectangle "phase\n24 bits\nphase + FTW" as ACC #FFF8E1
 rectangle "sine table\n16 words × 8 bits" as ROM #E6F4EA
-rectangle "dac[7:0]\nIO73 to IO25" as DAC #F3E5F5
-rectangle "sync\nIO26" as SYNC #F3E5F5
+rectangle "dac[7:0]\nIO73 to IO26" as DAC #F3E5F5
+rectangle "sync\nIO29" as SYNC #F3E5F5
 
 CLK --> ACC
 FTW --> ACC
@@ -129,16 +129,17 @@ The port comments of `dds16` keep the 9K pin numbers. On the 20K the button is 1
 module top_dds20k (
     input        clk,    // pin 4. The board's 27 MHz
     input        rst,    // pin 88. The board's push button S1 (1 when pressed)
-    output [7:0] dac,    // header pins 1-5, 8-10 (IO73, IO74, IO75, IO85, IO77, IO27, IO28, IO25)
-    output       sync    // header pin 11 (IO26)
+    output [7:0] dac,    // header pins 1, 2, 4, 5, 8-11 (IO73, IO74, IO85, IO77, IO27, IO28, IO25, IO26)
+    output       sync    // header pin 12 (IO29)
 );
     dds16 u (.clk(clk), .rst_n(~rst), .dac(dac), .sync(sync));
 endmodule
 ```
 
 The constraints file `dds-20k.cst` (sim/08-dds-20k.cst) has 11 entries: clock, reset, the 8 `dac` lines and `sync`.
-`dac[0]` to `dac[4]` are pins 1–5 of the bottom row of the Tang Nano 20K (IO73, IO74, IO75, IO85, IO77), `dac[5]` to `dac[7]` are pins 8–10 (IO27, IO28, IO25), and `sync` is pin 11 (IO26).
-**Pins 6 and 7 (IO15, IO16) and 15–18 (IO17 to IO20) are numbers also connected to the on-board LEDs** (8-25), so they are not used for signals taken outside. All 20K header pins are 3.3 V (8-2).
+`dac[0]` to `dac[3]` are pins 1, 2, 4 and 5 of the bottom row of the Tang Nano 20K (IO73, IO74, IO85, IO77), `dac[4]` to `dac[7]` are pins 8–11 (IO27, IO28, IO25, IO26), and `sync` is pin 12 (IO29).
+**Pins 6 and 7 (IO15, IO16) and 15–18 (IO17 to IO20) are numbers also connected to the on-board LEDs** (8-25), so they are not used for signals taken outside.
+Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). All 20K header pins are 3.3 V (8-2).
 
 ```text
 IO_LOC "clk" 4;
@@ -147,8 +148,8 @@ IO_LOC "rst" 88;
 IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 IO_LOC "dac[0]" 73;
 IO_PORT "dac[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-...                       (dac[1] to dac[7] are 74, 75, 85, 77, 27, 28, 25)
-IO_LOC "sync" 26;
+...                       (dac[1] to dac[7] are 74, 85, 77, 27, 28, 25, 26)
+IO_LOC "sync" 29;
 IO_PORT "sync" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -246,13 +247,13 @@ parts:
 wires:
   - AD.DIO0 |- U1.IO73
   - AD.DIO1 |- U1.IO74
-  - AD.DIO2 |- U1.IO75
-  - AD.DIO3 |- U1.IO85
-  - AD.DIO4 |- U1.IO77
-  - AD.DIO5 |- U1.IO27
-  - AD.DIO6 |- U1.IO28
-  - AD.DIO7 |- U1.IO25
-  - AD.DIO8 |- U1.IO26
+  - AD.DIO2 |- U1.IO85
+  - AD.DIO3 |- U1.IO77
+  - AD.DIO4 |- U1.IO27
+  - AD.DIO5 |- U1.IO28
+  - AD.DIO6 |- U1.IO25
+  - AD.DIO7 |- U1.IO26
+  - AD.DIO8 |- U1.IO29
   - AD.GND -- 5,3.5
   - U1.GND20 -| 8,9.75
 ```
@@ -260,7 +261,7 @@ wires:
 </details>
 
 - The DIO of the AD3 can read 3.3 V signals. The FPGA pins are also 3.3 V, so nothing goes in between (0-4)
-- Pins 6 and 7 (IO15, IO16), shared with the board LEDs, are skipped, so DIO5 onward line up from pin 8
+- Pin 3 (IO75), wired to the BL616 BOOT, and pins 6 and 7 (IO15, IO16), shared with the board LEDs, are skipped, so DIO2 onward start from pin 4 and DIO4 onward from pin 8
 - The 27 MHz clock (pin 4) and the reset push button (S1, pin 88, 1 when pressed) are connected to the FPGA on the board (8-25)
 
 ## Parts
@@ -284,7 +285,7 @@ The supply is **3.3 V** (the FPGA pins), not the book's default 5 V. 5 V into an
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 Skip pins 6, 7 (LEDs), 9 lines to DIO0-DIO8
+title: Fig. 3 Skip pins 3 (BOOT), 6, 7 (LEDs); 9 lines to DIO0-8
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -312,18 +313,18 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- j10 green
   - AD.DIO1 -- j11 yellow
-  - AD.DIO2 -- j12 orange
-  - AD.DIO3 -- j13 blue
-  - AD.DIO4 -- j14 purple
-  - AD.DIO5 -- j17 gray
-  - AD.DIO6 -- j18 white
-  - AD.DIO7 -- j19 brown
-  - AD.DIO8 -- j20 pink
+  - AD.DIO2 -- j13 orange
+  - AD.DIO3 -- j14 blue
+  - AD.DIO4 -- j17 purple
+  - AD.DIO5 -- j18 gray
+  - AD.DIO6 -- j19 white
+  - AD.DIO7 -- j20 brown
+  - AD.DIO8 -- j21 pink
 ```
 
 </details>
 
-- The placement is the same as in 8-3 (`@ b10`, with the batteries and diode in columns 1–9 on the left). Pins 1–5 (j10–j14) and 8–11 (j17–j20) of the bottom header row are used
+- The placement is the same as in 8-3 (`@ b10`, with the batteries and diode in columns 1–9 on the left). Pins 1, 2, 4, 5 (j10, j11, j13, j14) and 8–12 (j17–j21) of the bottom header row are used
 - Wire colors: black is GND only. From `dac[0]` upward: green, yellow, orange, blue, purple, gray, white, brown; `sync` is pink. Red is only the + from the batteries to the board's `5V` (pin 40, column 10)
 - Even the fastest `dac` bit changes only once per step of 6.25 µs (160 kHz). This is within the range of the breadboard (3 MHz and below)
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time).
@@ -418,9 +419,9 @@ wires:
 | --- | --- | --- |
 | `clk` (the board's 27 MHz) | 4 (8-25) | 52 |
 | reset (the board's push button S1) | 88 (`rst`, 1 when pressed, 8-25) | 4 (`rst_n`, **0 when pressed**) |
-| `dac[0]` to `dac[4]` (DIO0 to DIO4) | header pins 1–5 = IO73, IO74, IO75, IO85, IO77 | header pins 1–5 = IO38, IO37, IO36, IO39, IO25 |
-| `dac[5]` to `dac[7]` (DIO5 to DIO7) | header pins 8–10 = IO27, IO28, IO25 | header pins 6–8 = IO26, IO27, IO28 |
-| `sync` (DIO8) | header pin 11 = IO26 | header pin 9 = IO29 |
+| `dac[0]` to `dac[4]` (DIO0 to DIO4) | header pins 1, 2, 4, 5, 8 = IO73, IO74, IO85, IO77, IO27 | header pins 1–5 = IO38, IO37, IO36, IO39, IO25 |
+| `dac[5]` to `dac[7]` (DIO5 to DIO7) | header pins 9–11 = IO28, IO25, IO26 | header pins 6–8 = IO26, IO27, IO28 |
+| `sync` (DIO8) | header pin 12 = IO29 | header pin 9 = IO29 |
 
 - The 9K button is 0 when pressed, so `dds16` itself is the top module (`top_dds20k` is not needed)
 - The 9K constraints file `dds.cst` (sim/08-dds.cst) is below. All of them are in the 3.3 V row; **on the 9K, `IO79` to `IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used (0-3)
