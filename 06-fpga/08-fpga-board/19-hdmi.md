@@ -267,7 +267,7 @@ wires:
 
 <details><summary>9K の実体配線図・ピンの表・差動の出力と制約・合成の結果 (図4)</summary>
 
-9K (8-2) にも HDMI の受け口があり、USB-C と反対の端に付いている。ボードを 10 列から挿し、左の 1〜9 列を電池と D<sub>1</sub> に空けた (配線は 15-4 の図3 と同じ)。
+9K (8-2) にも HDMI の受け口があり、USB-C と反対の端に付いている。ボードを 10 列から挿し、左の 1〜9 列を電池と D<sub>1</sub> に空けた (配線は 15-4 の図4 と同じ)。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/19-hdmi-2.svg)
 

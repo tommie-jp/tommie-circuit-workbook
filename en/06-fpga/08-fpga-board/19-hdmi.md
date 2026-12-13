@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 760bc538983a4e60cc0b7f7154cde89a59114473
+ja: e4f526f34078130407c47bd1fcbd045addae586f
 ---
 
 # 8-19 Putting a picture on HDMI
@@ -268,7 +268,7 @@ wires:
 
 <details><summary>Wiring diagram, pin table, differential outputs and constraints, synthesis results for the 9K (Fig. 4)</summary>
 
-The 9K (8-2) also has an HDMI receptacle at the end opposite the USB-C. The board goes in from column 10, leaving columns 1–9 on the left for the batteries and D<sub>1</sub> (the wiring is the same as Fig. 3 of 15-4).
+The 9K (8-2) also has an HDMI receptacle at the end opposite the USB-C. The board goes in from column 10, leaving columns 1–9 on the left for the batteries and D<sub>1</sub> (the wiring is the same as Fig. 4 of 15-4).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/19-hdmi-2.svg)
 
