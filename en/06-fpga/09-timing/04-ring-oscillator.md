@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: bb42aa276ba5bde2fc51d89856dcb2cfc807aaa0
+ja: e36ff3966bb7c8a8cbf0fbcbe6c28ab20a0b3f48
 ---
 
 # 9-4 Measuring propagation delay — a ring oscillator of inverters
@@ -15,7 +15,7 @@ ja: bb42aa276ba5bde2fc51d89856dcb2cfc807aaa0
 > [!WARNING]
 > **This exercise has not been built on hardware.** Synthesis, place-and-route and bitstream generation were run on a local PC,
 > but programming and measurement with the AD3 were not done. **No number for the delay of one inverter stage (propagation delay) is given.**
-> Measure it, then add it to the table. The delay in the model of Fig. 5 is **a placeholder value put in on purpose**.
+> Measure it, then add it to the table. The delay in the model of Fig. 4 is **a placeholder value put in on purpose**.
 
 In 9-3 you read the delays estimated by the place-and-route tool. In this exercise you measure the **delay of one inverter stage** inside the FPGA yourself.
 The delay is too fast for the AD3 to see a single transition. So **an odd number of inverters is connected in a ring** to make it oscillate, and the delay of one stage is worked back from the frequency.
@@ -52,12 +52,12 @@ skinparam defaultFontName "Noto Sans CJK JP"
 skinparam rectangle {
   RoundCorner 6
 }
-title Fig. 1 A ring of N inverters divided to 1/1024, from IO38 to the AD3
+title Fig. 1 A ring of N inverters divided to 1/1024, from IO73 to the AD3
 
-rectangle "en\n(IO36)" as EN #E8F0FE
+rectangle "en\n(IO75)" as EN #E8F0FE
 rectangle "ring of N stages\n1 NAND + N-1 inverters" as RING #FFF8E1
 rectangle "10 FFs\n(each divides by 2)" as DIV #E6F4EA
-rectangle "div_out\n(IO38)" as OUT #F3E5F5
+rectangle "div_out\n(IO73)" as OUT #F3E5F5
 
 EN --> RING : oscillates only while 1
 RING --> DIV : ring frequency f
@@ -145,8 +145,8 @@ module top_ring #(
     parameter N = 5,           // number of ring stages (odd)
     parameter K = 10           // number of divider stages (output is ring frequency / 2^K)
 ) (
-    input  wire en,            // pin 36. Oscillates only while 1 (DIO1 of the AD3)
-    output wire div_out        // pin 38. Read with DIO0 of the AD3
+    input  wire en,            // pin 75. Oscillates only while 1 (DIO1 of the AD3)
+    output wire div_out        // pin 73. Read with DIO0 of the AD3
 );
     wire y;
     wire [K:0] c;              // c[0] is the ring output. c[j] is 1/2 of c[j-1]
@@ -168,9 +168,9 @@ endmodule
 The constraints file `ring.cst`. How to write it is in 8-5.
 
 ```text
-IO_LOC "en" 36;
+IO_LOC "en" 75;
 IO_PORT "en" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "div_out" 38;
+IO_LOC "div_out" 73;
 IO_PORT "div_out" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -185,15 +185,15 @@ Verilator has no delays, so this ring does not oscillate in it. Checking the for
 
 ## Synthesis and place-and-route
 
-The 3 steps of 8-4 were run (yosys 0.69+274, nextpnr 0.11.1-54 and gowin_pack from the OSS CAD Suite. Programming not done).
+3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-63 and gowin_pack from the OSS CAD Suite. Programming not done).
 
 ```bash
 # bash on WSL2
 yosys -p "read_verilog top_ring.v ring.v half.v; chparam -set N 5 top_ring; \
-          synth_gowin -top top_ring -json r5.json; stat"
+          synth_gowin -family gw2a -top top_ring -json r5.json; stat"
 nextpnr-himbaechel --json r5.json --write pr5.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=ring.cst
-gowin_pack -d GW1N-9C -o r5.fs pr5.json
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=ring.cst
+gowin_pack -d GW2A-18C -o r5.fs pr5.json
 ```
 
 | Stages N | LUT1 | LUT2 | DFF | LUT4 count in nextpnr |
@@ -205,6 +205,7 @@ gowin_pack -d GW1N-9C -o r5.fs pr5.json
 
 - The LUT1 count is (N − 1) + 10: the N − 1 inverters of the ring plus the 10 LUT1s that invert the inputs of the divider FFs
 - The one LUT2 is the NAND of the ring
+- nextpnr uses 2 IOBs (`en` and `div_out`)
 - At the end, nextpnr printed `No Fmax available; no interior timing paths found in design.`
   **The ring is a loop of combinational logic, not a path from FF to FF**, so the tool cannot count the ring's delay. That is why it has to be measured
 
@@ -218,32 +219,31 @@ Keeping the boundaries added input and output buffers for each module, so this e
 
 ## Schematic
 
-DIO0 (Logic) of the AD3 reads `div_out` on IO38, and DIO1 (Static IO output) sets `en` on IO36 to 1.
+DIO0 (Logic) of the AD3 reads `div_out` on IO73, and DIO1 (Static IO output) sets `en` on IO75 to 1.
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/04-ring-oscillator.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/04-ring-oscillator-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 2 DIO0 reads div_out (IO38), DIO1 sets en (IO36) to 1
+title: Fig. 2 DIO0 reads div_out (IO73), DIO1 sets en (IO75) to 1
 parts:
   AD:
     type: device
-    at: 1,3.8
+    at: 4,4.25
     label: AD3
     pins: [DIO0, DIO1, GND]
     turn: mirror
-  U1: tang-nano-9k 8,6
-  G1: ground 3.5,4.8
-  G2: ground 10.5,9
+  U1: tang-nano-20k 8,6
+  G1: ground 5.5,5.2
+  G2: ground 10.5,5
 wires:
-  - AD.DIO0 -| 5,3.24
-  - U1.IO38 |- 5,3.24
-  - AD.DIO1 -| 5.5,3.72
-  - U1.IO36 |- 5.5,3.72
-  - AD.GND -| 3.5,4.8
-  - U1.GND -| 10.5,9
+  - AD.DIO0 -| 5,3.75
+  - U1.IO73 -- 5,3.75
+  - AD.DIO1 -- U1.IO75
+  - AD.GND -| 5.5,5.2
+  - U1.GND39 -| 10.5,5
 ```
 
 </details>
@@ -252,8 +252,8 @@ wires:
 
 | Part | Value / part number | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Power and programming over USB-C |
-| — | breadboard (full, 63 columns) | 1 | |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA board. Power and programming over USB-C |
+| — | breadboard (half, 30 columns) | 1 | |
 | — | jumper wires | 8 | 3 for GND, 2 for DIO, 3 for the battery + |
 | BAT | 3 AA batteries and a battery box (4.5 V) | 1 | power supply when running away from the PC (8-3) |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | stops the USB 5 V from flowing into the batteries |
@@ -270,54 +270,7 @@ Set the AD3 DIO to **3.3 V** (0-4).
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 DIO0 (j1) reads div_out, DIO1 (j3) sets en to 1
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Batt 4.5V (3xAA)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic/Static IO
-    pins: [DIO0, DIO1, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j3 blue
-```
-
-</details>
-
-- The placement and the GND wires are the same as 8-3. IO38 is header pin 1 (j1) and IO36 is pin 3 (j3)
-- The ring signal (tens to hundreds of MHz, presumably) stays inside the FPGA. Only the 1/1024 `div_out` comes out to the breadboard, at 3 MHz or less
-- The battery wiring is the same as 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
-  **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs the USB-C cable
-
-### Building it on the Tang Nano 20K
-
-Use the same placement as Fig. 3 of 8-3 (`@ b10`, with the batteries and diode in columns 1–9 on the left), and connect DIO0 to header pin 1 and DIO1 to pin 3. Use the same header numbers as on the 9K.
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/04-ring-oscillator-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 On the 20K, DIO0 to IO73, DIO1 to IO75
+title: Fig. 3 DIO0 (i10) reads div_out, DIO1 (i12) sets en to 1
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -349,21 +302,114 @@ wires:
 
 </details>
 
-| Signal | 9K pin | 20K pin |
-| --- | --- | --- |
-| `div_out` (DIO0) | header pin 1 = IO38 | header pin 1 = IO73 |
-| `en` (DIO1) | header pin 3 = IO36 | header pin 3 = IO75 |
+- The placement and the GND wires are the same as 8-3. IO73 is header pin 1 (i10) and IO75 is pin 3 (i12)
+- The ring signal (tens to hundreds of MHz, presumably) stays inside the FPGA. Only the 1/1024 `div_out` comes out to the breadboard, at 3 MHz or less
+- The battery wiring is the same as 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
+  **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs the USB-C cable
+- On the 20K, `5V` is pin 40 (column 10) and `GND` is pin 39 (column 11)
 
-Only the 2 `IO_LOC` lines change in the constraints file. This circuit does not use the board's clock, buttons or LEDs. The file is `sim/04-ring-oscillator-20k.cst`.
+### Building it with the Tang Nano 9K
 
-```text
-IO_LOC "en" 75;
-IO_LOC "div_out" 73;
+<details><summary>Schematic, wiring diagram, pin map and constraints file for the 9K (Fig. 5, Fig. 6)</summary>
+
+On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b1` on a full breadboard, with the batteries and diode in columns 28–32 on the right), and connect DIO0 to header pin 1 (j1) and DIO1 to pin 3 (j3). Use the same header numbers as on the 20K.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/04-ring-oscillator-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 5 On the 9K, DIO0 reads IO38, DIO1 sets IO36 to 1
+parts:
+  AD:
+    type: device
+    at: 1,3.8
+    label: AD3
+    pins: [DIO0, DIO1, GND]
+    turn: mirror
+  U1: tang-nano-9k 8,6
+  G1: ground 3.5,4.8
+  G2: ground 10.5,9
+wires:
+  - AD.DIO0 -| 5,3.24
+  - U1.IO38 |- 5,3.24
+  - AD.DIO1 -| 5.5,3.72
+  - U1.IO36 |- 5.5,3.72
+  - AD.GND -| 3.5,4.8
+  - U1.GND -| 10.5,9
 ```
 
-- Synthesis and place-and-route went through with the 3 steps for the 20K in 8-25 (`synth_gowin -family gw2a`, `GW2AR-LV18QN88C8/I7`, `gowin_pack -d GW2A-18C`) (N = 5).
-  nextpnr reported LUT4 15, DFF 10, IOB 2 and, as on the 9K, `No Fmax available`. Programming not done
-- The 20K has a different FPGA family (GW2AR-18), so **neither the delay of one stage nor the ring frequency is necessarily the same as on the 9K**. Measure and write it in
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/04-ring-oscillator-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 6 On the 9K, DIO0 to pin 1 (IO38), DIO1 to pin 3 (IO36)
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic/Static IO
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j3 blue
+```
+
+</details>
+
+| Signal | 20K pin | 9K pin |
+| --- | --- | --- |
+| `div_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
+| `en` (DIO1) | header pin 3 = IO75 | header pin 3 = IO36 |
+
+Only the 2 `IO_LOC` lines change in the constraints file. This circuit does not use the board's clock, buttons or LEDs. The file is `sim/04-ring-oscillator.cst`.
+
+```text
+IO_LOC "en" 36;
+IO_LOC "div_out" 38;
+```
+
+Synthesis and place-and-route went through with the 3 steps of 8-4 (yosys 0.69+274, nextpnr 0.11.1-54. Programming not done).
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top_ring.v ring.v half.v; chparam -set N 5 top_ring; \
+          synth_gowin -top top_ring -json r5.json; stat"
+nextpnr-himbaechel --json r5.json --write pr5.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=ring.cst
+gowin_pack -d GW1N-9C -o r5.fs pr5.json
+```
+
+- The counts of LUT1, LUT2 and DFF after synthesis and the LUT4 count in nextpnr (N = 3, 5, 7, 9) were the same as on the 20K. The last line of nextpnr was the same `No Fmax available` line
+- The 9K has a different FPGA family (GW1NR-9), so **neither the delay of one stage nor the ring frequency is necessarily the same as on the 20K**. Measure and write it in
+- On the 9K, `5V` is pin 31 (column 18) and `GND` is pin 26 (column 23), in different places from the 20K (8-3)
+- **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36 and IO38 are 3.3 V
+- The board name for programming is `tangnano9k` (not run)
+
+</details>
 
 ## Instrument settings
 
@@ -386,7 +432,7 @@ The real hardware will not necessarily give this value.
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 5 Model (0.5 ns, N = 5), div_out 195.3 kHz
+title: Fig. 4 Model (0.5 ns, N = 5), div_out 195.3 kHz
 device: ad3
 time: 2us/div
 sample: 50MHz
@@ -438,17 +484,17 @@ The files are `sim/04-ring-oscillator.v` `sim/04-ring-oscillator-half.v` `sim/04
 | --- | --- | --- | --- |
 | lint (`top_ring.v` `ring.v` `half.v`) | 0 warnings | 0 | Agrees |
 | lint with `lint_off UNOPTFLAT` removed | UNOPTFLAT warning | UNOPTFLAT (`top_ring.r.w[0]`) | Agrees |
-| LUT1 after synthesis (N = 3, 5, 7, 9) | 12, 14, 16, 18 | the same | Agrees |
-| LUT2 and DFF after synthesis | 1, 10 | 1, 10 | Agrees |
-| `div_out` of Fig. 5 | 200 MHz ÷ 1024 = 195.3 kHz | as calculated (model value) | Agrees |
-| LUT4 count in nextpnr (N = 3, 5, 7, 9) | 13, 15, 17, 19 | the same | Agrees |
-| last line of nextpnr | `No Fmax available; no interior timing paths found in design.` | the same line for all 4 | Agrees |
-| "It gets removed" (`assign w[i] = ~w[i-1];` with `(* keep *)`, K = 8) | the ring LUTs are only 2 LUT2s, the first divider stage is `DFFN` | LUT2 2, DFFN 1 (plus DFF 7, LUT1 8) | Agrees |
-| `gowin_pack` (N = 5) | a bitstream is produced (programming not done) | the `.fs` was produced | Agrees |
-| 20K (`sim/04-ring-oscillator-20k.cst`, N = 5) | synthesis, place-and-route and bitstream go through | LUT4 15, DFF 10, IOB 2, `No Fmax available`, the `.fs` was produced | Agrees |
+| LUT1 after synthesis (N = 3, 5, 7, 9. 20K with `-family gw2a`, and 9K) | 12, 14, 16, 18 | the same for both | Agrees |
+| LUT2 and DFF after synthesis | 1, 10 | 1, 10 for both | Agrees |
+| `div_out` of Fig. 4 | 200 MHz ÷ 1024 = 195.3 kHz | as calculated (model value) | Agrees |
+| LUT4 count in nextpnr (N = 3, 5, 7, 9. 20K and 9K) | 13, 15, 17, 19 | the same for both. IOB 2 on the 20K | Agrees |
+| last line of nextpnr | `No Fmax available; no interior timing paths found in design.` | the same line for all 4, on both the 20K and the 9K | Agrees |
+| "It gets removed" (`assign w[i] = ~w[i-1];` with `(* keep *)`, K = 8. 20K with `-family gw2a`, and 9K) | the ring LUTs are only 2 LUT2s, the first divider stage is `DFFN` | LUT2 2, DFFN 1 for both (plus DFF 7, LUT1 8) | Agrees |
+| 20K `gowin_pack -d GW2A-18C` (N = 5) | a bitstream is produced (programming not done) | the `.fs` was produced (4,618,782 bytes) | Agrees |
+| 9K `gowin_pack` (N = 5) | a bitstream is produced (programming not done) | the `.fs` was produced | Agrees |
 
-Place-and-route was run again with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite (the text uses 0.69+274 and 0.11.1-54).
-The constraints file is `sim/04-ring-oscillator.cst`. The "It gets removed" version was made by rewriting `ring` with `assign` and `(* keep *)` `wire`s (not kept).
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite (the steps in the 9K subsection use 0.69+274 and 0.11.1-54).
+The constraints files are `sim/04-ring-oscillator-20k.cst` for the 20K and `sim/04-ring-oscillator.cst` for the 9K. The "It gets removed" version was made by rewriting `ring` with `assign` and `(* keep *)` `wire`s (not kept).
 Numbers not checked: the real delay of one stage and the frequency of `div_out` (needs hardware).
 
 ## Sources
@@ -458,4 +504,4 @@ Original work.
 - Measuring delay with a ring oscillator is the standard method for CMOS circuits. The formula is checked with a model in 9-15
 - How to read the LUT `INIT` (inverter `2'b01`, NAND `4'b0111`): the LUT `INIT` values output by yosys's `synth_gowin`
   (`01` for `LUT1`, `0111` for the NAND `LUT2`), confirmed by running it
-- How to invoke the tools (nextpnr `--device` and `--vopt family`, gowin_pack `-d GW1N-9C`): the README of [Apicula](https://github.com/YosysHQ/apicula) (8-4)
+- How to invoke the tools (nextpnr `--device` and `--vopt family`, gowin_pack `-d GW2A-18C` and `-d GW1N-9C`): the README and `examples/Makefile` of [Apicula](https://github.com/YosysHQ/apicula) (8-4, 8-25)
