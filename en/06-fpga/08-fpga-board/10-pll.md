@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 4d6a7f5daa26acdc59b597dd9a72e1b5b564d9d9
+ja: f9ec8359070884ad3262488aba85095d41724f9e
 ---
 
 # 8-10 Making a clock with the PLL
@@ -17,13 +17,14 @@ ja: 4d6a7f5daa26acdc59b597dd9a72e1b5b564d9d9
 > and synthesis, place-and-route and bitstream generation were run on a local PC. Programming the board and measuring with the LED and the AD3 were not done.
 > The "Values to check" are calculated values and tool values, not measured values.
 
-The Tang Nano 9K has only a 27 MHz crystal. Other frequencies are made by the **PLL** inside the FPGA (a circuit that outputs the clock multiplied or divided by an integer). There are 2 PLLs (8-2, and `rPLL: 1/2` in the nextpnr report).
+The Tang Nano 20K has only a 27 MHz crystal. Other frequencies are made by the **PLL** inside the FPGA (a circuit that outputs the clock multiplied or divided by an integer). There are 2 PLLs (`rPLL: 1/2` in the nextpnr report).
+To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the exercise (8-2).
 
 Make a **2 MHz square wave**. Dividing 27 MHz by an integer does not give 2 MHz (27 ÷ 2 = 13.5), so the PLL first makes 108 MHz (4 times), which is then divided by 54. 2 MHz is within the range of the breadboard (3 MHz or lower).
 
 ## Finding the PLL settings
 
-The Gowin PLL (`rPLL`) sets its output with 3 division ratios.
+The Gowin PLL (`rPLL`) sets its output with 3 division ratios. The 20K's FPGA (GW2AR-18) and the 9K's FPGA (GW1NR-9) use the same primitive name (`rPLL`) and the same parameter names; the usable ranges differ.
 
 ```text
 CLKOUT = FCLKIN × (FBDIV_SEL + 1) ÷ (IDIV_SEL + 1)
@@ -34,10 +35,10 @@ VCO    = CLKOUT × ODIV_SEL
 
 ```bash
 # bash on WSL2
-gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 108 -f pll108.v -m pll108
+gowin_pll -d "GW2AR-18 C8/I7" -i 27 -o 108 -f pll108.v -m pll108
 ```
 
-`-d` is `GW1NR-9 C6/I5` from the `gowin_pll -l` list (marked "tested on TangNano9K Board"). The `pll108.v` it writes is as follows.
+`-d` is `GW2AR-18 C8/I7` from the `gowin_pll -l` list. The list marks this part "untested", so it has not been tried on hardware. The `pll108.v` it writes is as follows (the file is `sim/10-pll-pll108-20k.v`).
 
 ```verilog
 module pll108(
@@ -48,9 +49,9 @@ module pll108(
 
     rPLL #(
         .FCLKIN("27.0"),
-        .IDIV_SEL(0), // -> PFD = 27.0 MHz (range: 3-400 MHz)
-        .FBDIV_SEL(3), // -> CLKOUT = 108.0 MHz (range: 3.125-600 MHz)
-        .ODIV_SEL(4) // -> VCO = 432.0 MHz (range: 400-1200 MHz)
+        .IDIV_SEL(0), // -> PFD = 27.0 MHz (range: 3-500 MHz)
+        .FBDIV_SEL(3), // -> CLKOUT = 108.0 MHz (range: 3.90625-625 MHz)
+        .ODIV_SEL(8) // -> VCO = 864.0 MHz (range: 500-1250 MHz)
     ) pll (.CLKOUTP(), .CLKOUTD(), .CLKOUTD3(), .RESET(1'b0), .RESET_P(1'b0), .CLKFB(1'b0), .FBDSEL(6'b0), .IDSEL(6'b0), .ODSEL(6'b0), .PSDA(4'b0), .DUTYDA(4'b0), .FDLY(4'b0),
         .CLKIN(clock_in), // 27.0 MHz
         .CLKOUT(clock_out), // 108.0 MHz
@@ -60,23 +61,25 @@ module pll108(
 endmodule
 ```
 
-- 108 MHz = 27 MHz × (3 + 1) ÷ (0 + 1), and the VCO is 108 × 4 = 432 MHz
-- The `range` in the comments is the range the tool holds: input (PFD) 3–400 MHz, output (CLKOUT) 3.125–600 MHz, VCO 400–1200 MHz
+- 108 MHz = 27 MHz × (3 + 1) ÷ (0 + 1), and the VCO is 108 × 8 = 864 MHz
+- The `range` in the comments is the range the tool holds: input (PFD) 3–500 MHz, output (CLKOUT) 3.90625–625 MHz, VCO 500–1250 MHz
 - `LOCK` (`locked`) becomes 1 when the PLL is stable
 
 ### Only some frequencies can be made (from 27 MHz with `gowin_pll`)
 
+The results requested with `-d "GW2AR-18 C8/I7"` are listed below (produced on 2026-12-14 with `gowin_pll` from the OSS CAD Suite).
+
 | Requested frequency | Frequency made | `IDIV_SEL` | `FBDIV_SEL` | `ODIV_SEL` | VCO |
 | --- | --- | --- | --- | --- | --- |
-| 54 MHz | 54.000 MHz | 0 | 1 | 8 | 432 MHz |
-| 108 MHz | 108.000 MHz | 0 | 3 | 4 | 432 MHz |
-| 100 MHz | **100.286 MHz** | 6 | 25 | 4 | 401.14 MHz |
-| 50 MHz | **50.143 MHz** | 6 | 12 | 8 | 401.14 MHz |
-| 2 MHz | **3.375 MHz** | 7 | 0 | 128 | 432 MHz |
+| 54 MHz | 54.000 MHz | 0 | 1 | 16 | 864 MHz |
+| 108 MHz | 108.000 MHz | 0 | 3 | 8 | 864 MHz |
+| 100 MHz | **100.286 MHz** | 6 | 25 | 8 | 802.29 MHz |
+| 50 MHz | **50.143 MHz** | 6 | 12 | 16 | 802.29 MHz |
+| 2 MHz | **4.500 MHz** | 5 | 0 | 112 | 504 MHz |
 | 600 MHz | **594.000 MHz** | 0 | 21 | 2 | 1188 MHz |
 
 - **100 MHz cannot be made.** The nearest, 100.286 MHz, is off by 0.29 %, which matters for a UART baud rate and the like. Compare the requested value with the value made
-- 2 MHz is below the lower limit of the PLL output (3.125 MHz), and the tool returned 3.375 MHz. This is why the clock is made 108 MHz first and then divided
+- 2 MHz is below the lower limit of the PLL output (3.90625 MHz), and the tool returned 4.500 MHz. This is why the clock is made 108 MHz first and then divided
 
 ## Logic diagram
 
@@ -92,13 +95,13 @@ skinparam defaultFontName "Noto Sans CJK JP"
 skinparam rectangle {
   RoundCorner 6
 }
-title Fig. 1 The PLL turns 27 MHz into 108 MHz, divided by 54 to 2 MHz on IO38. locked drives the LED
+title Fig. 1 The PLL turns 27 MHz into 108 MHz, divided by 54 to 2 MHz on IO73. locked drives the LED
 
-rectangle "pin 52\n27 MHz oscillator" as CLK
+rectangle "pin 4\n27 MHz oscillator" as CLK
 rectangle "rPLL\n× 4\n(pll108)" as PLL #FFF8E1
 rectangle "div2m\ntoggles every 27 clocks\n(divide by 54)" as DIV #FFF8E1
-rectangle "IO38\n2 MHz → AD3" as OUT
-rectangle "pin 10\nboard LED (lit at 0)" as LED
+rectangle "IO73\n2 MHz → AD3" as OUT
+rectangle "pin 15\nboard LED (lit at 0)" as LED
 
 CLK --> PLL : clock_in (27 MHz)
 PLL --> DIV : clock_out (108 MHz)
@@ -112,7 +115,7 @@ PLL --> LED : locked (inverted)
 
 ## Verilog
 
-`pll108.v` is the `gowin_pll` output as it is. The new files are `div2m.v` and `top_pll.v`.
+`pll108.v` is the `gowin_pll` output as it is. The new files are `div2m.v` and `top_pll.v`. These two are the same for the 9K and the 20K; only `pll108.v` and the constraint file change with the board.
 
 ```verilog
 // Divide the 108 MHz clock by 54 to make 2 MHz (50 %). Toggle every 27 clocks
@@ -137,11 +140,11 @@ endmodule
 ```
 
 ```verilog
-// Turn 27 MHz into 108 MHz with the PLL and put the 2 MHz from dividing by 54 on IO38. locked goes to the board LED (lit at 0)
+// Turn 27 MHz into 108 MHz with the PLL and put out the 2 MHz from dividing by 54. locked goes to the board LED (lit at 0)
 module top_pll (
-    input  clk,        // pin 52. The board's 27 MHz
-    output out_2m,     // IO38. Out to the breadboard, measured with the AD3
-    output led_n       // pin 10. Lit once the PLL has locked
+    input  clk,        // pin 4 on the 20K. The board's 27 MHz
+    output out_2m,     // IO73 on the 20K. Out to the breadboard, measured with the AD3
+    output led_n       // pin 15 on the 20K. Lit once the PLL has locked
 );
     wire clk108;
     wire locked;
@@ -157,16 +160,17 @@ endmodule
 - The output toggles every 27 clocks, so the period is 54 clocks. The half period is a whole number of clocks, so the duty cycle is 50 %.
   At 54 MHz the half period would be 13.5 clocks, which does not divide evenly. This is why 108 MHz was chosen
 - `locked`, which changes independently of the clock, is connected to the reset of `div2m`. The circuit only puts out 2 MHz, so it is left as it is
+- No button is used, so no wrapper (`top_*_20k`) to match the button polarity (the 20K reads 1 when pressed. 8-25) is needed
 
-The constraint file `top.cst` has 3 entries: the clock, the LED and IO38.
+The constraint file `top.cst` has 3 entries: the clock, the LED and IO73 (the file is `sim/10-pll-20k.cst`).
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "out_2m" 38;
+IO_LOC "out_2m" 73;
 IO_PORT "out_2m" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "led_n" 10;
-IO_PORT "led_n" PULL_MODE=UP DRIVE=8;
+IO_LOC "led_n" 15;
+IO_PORT "led_n" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
 ```
 
 ### Lint and simulation
@@ -231,69 +235,70 @@ The first 32 include the wait for the reset; after that the output toggles every
 
 ## Synthesis and place-and-route
 
-The same 3 steps as in 8-4 were run (programming not done). The clock given to place-and-route is the PLL output, 108 MHz.
+The same 3 steps as in 8-4 were run (programming not done). The part names follow "The 4 steps" in 8-25. The clock given to place-and-route is the PLL output, 108 MHz.
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top_pll.v pll108.v div2m.v; synth_gowin -top top_pll -json top.json; stat"
+yosys -p "read_verilog top_pll.v pll108.v div2m.v; synth_gowin -family gw2a -top top_pll -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 108
-gowin_pack -d GW1N-9C -o top.fs pnr.json
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 108
+gowin_pack -d GW2A-18C -o top.fs pnr.json
 ```
 
-| Item | Result (the same numbers with yosys 0.33 and 0.69+274) |
+| Item | Result (yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) |
 | --- | --- |
 | cells in `stat` | rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1 |
-| nextpnr utilization | IOB 3 / 276, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, **rPLL 1 / 2** |
-| rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 4 |
-| estimated maximum frequency for 108 MHz | 216.73 MHz (result with 0.69. PASS at 108.00 MHz) |
+| nextpnr utilization | IOB 3 / 384, LUT4 15 / 20,736, ALU 6 / 15,552, DFF 6 / 15,552, **rPLL 1 / 2** |
+| rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 8 |
+| estimated maximum frequency for 108 MHz | 442.87 MHz (PASS at 108.00 MHz) |
 
 - The rPLL in `pnr.json` held the 3 settings from `gowin_pll` as they were
-- The 27 MHz input (`pll.clock_in`) was routed with dedicated clock routing only (nextpnr report)
+- The cell counts are the same as on the 9K. What differs is `ODIV_SEL` (4 on the 9K) and the size of the FPGA (the denominators of the utilization)
+- For the 27 MHz input (`pll.clock_in`), the nextpnr report only says `net was routed`. The words seen on the 9K, "routed with dedicated clock routing only" (`using global resources only`), do not appear
 - PASS is an estimate after routing, and the maximum value changes when the run is repeated (8-4)
 
 ## Schematic
 
-The connections are the same as in 8-3. Only IO38 is measured.
+The connections are the same as in 8-3. Only IO73 is measured.
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/10-pll.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/10-pll-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 2 DIO0 of the AD3 reads 2 MHz on IO38. Wired as in 8-3
+title: Fig. 2 AD3 DIO0 reads the 2 MHz on Tang Nano 20K IO73
 parts:
   AD:
     type: device
-    at: 1,3.8
+    at: 4,4
     label: AD3
     pins: [DIO0, DIO1, GND]
     turn: mirror
-  U1: tang-nano-9k 8,6
-  G1: ground 3.5,4.8
-  G2: ground 10.5,9.3
+  U1: tang-nano-20k 8,6
+  G1: ground 5.5,5
+  G2: ground 10.5,5
 wires:
-  - AD.DIO0 -| 5,3.24
-  - U1.IO38 |- 5,3.24
-  - AD.GND -| 3.5,4.8
-  - U1.GND |- 10.5,8.74 -- 10.5,9.3
+  - AD.DIO0 -- U1.IO73
+  - AD.GND -| 5.5,5
+  - U1.GND39 -| 10.5,5
 ```
 
 </details>
 
-The board LED (pin 10) and the clock (pin 52) are connected on the board and do not come out to the header. `DIO1` is not used.
+The board LED (pin 15) and the clock (pin 4) are connected on the board and do not come out to the header. `DIO1` is not used.
+IO73 is a 3.3 V pin. All header pins of the 20K are 3.3 V (8-2).
 
 ## Parts
 
 | Symbol | Part / value | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Power and programming over USB-C (after programming it can also run on batteries) |
-| — | Breadboard (full, 63 columns) | 1 | |
-| — | Jumper wires | 7 | 3 for GND, 1 for IO38, 3 for the battery + |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA board. Power and programming over USB-C (after programming it can also run on batteries) |
+| — | Breadboard (half, 30 columns) | 1 | The board covers columns 10–29; the batteries and D<sub>1</sub> go in columns 1–9 on the left |
+| — | Jumper wires | 7 | 3 for GND, 1 for IO73, 3 for the battery + |
 | BAT | 3 AA batteries and a battery box (4.5 V) | 1 | Power for running away from the PC (8-3). Its leads plug into the breadboard |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the 5 V of USB from flowing into the batteries (8-3) |
-| AD | Analog Discovery 3 | 1 | Logic measures IO38 |
+| AD | Analog Discovery 3 | 1 | Logic measures IO73 |
 
 The supply is **3.3 V**, not the default 5 V (the FPGA pins. 5 V destroys them. 0-3).
 
@@ -305,52 +310,7 @@ The supply is **3.3 V**, not the default 5 V (the FPGA pins. 5 V destroys them. 
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 Wired as in 8-3, IO38 (j1) to DIO0, battery-ready
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Batt 4.5V (3xAA)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic
-    pins: [DIO0, DIO1, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-```
-
-</details>
-
-- Placement and wire colors are the same as in 8-3. IO38 is pin 1 (j1)
-- The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for running the board away from the PC after programming. Whether it runs when powered through the `5V` pin has not been checked
-- 108 MHz exceeds the range (3 MHz or lower), so it is not put out on a pin (8-13)
-
-### Building it with the Tang Nano 20K
-
-Placement and battery wiring are the same as in Fig. 3 of 8-3 (`@ b10`, with the batteries and the diode in columns 1–9 on the left). The 2 MHz goes out on header pin 1 (IO73).
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/10-pll-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 Built with the Tang Nano 20K. IO73 (pin 1) to DIO0
+title: Fig. 3 Wired as in 8-3, IO73 (i10) to DIO0, battery-ready
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -381,24 +341,134 @@ wires:
 
 </details>
 
-| Signal | 9K | 20K | 20K header |
-| --- | --- | --- | --- |
-| `clk` (27 MHz) | 52 | 4 | on the board (8-25) |
-| `out_2m` | 38 (IO38) | 73 (IO73) | pin 1 (column 10 of the lower rows) |
-| `led_n` | 10 | 15 | board LED (8-25. Lit at 0) |
+- Placement and wire colors are the same as in Fig. 2 of 8-3 (`@ b10`). IO73 is header pin 1 (column 10 of the lower rows, i10)
+- The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for running the board away from the PC after programming. Whether it runs when powered through the `5V` pin has not been checked
+- 108 MHz exceeds the range (3 MHz or lower), so it is not put out on a pin (8-13)
 
-For the 20K, the following 3 lines of the constraint file change (the file is `sim/10-pll-20k.cst`).
+### Building it with the Tang Nano 9K
 
-```text
-IO_LOC "clk" 4;
-IO_LOC "out_2m" 73;
-IO_LOC "led_n" 15;
+<details><summary>Schematic, wiring diagram, pin table, PLL settings and synthesis results for the 9K (Fig. 5, Fig. 6)</summary>
+
+On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b1` on a full breadboard, with the batteries and the diode in columns 28–32 on the right). The 2 MHz goes out on header pin 1 (IO38).
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/10-pll-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 5 AD3 DIO0 reads the 2 MHz on Tang Nano 9K IO38
+parts:
+  AD:
+    type: device
+    at: 1,3.8
+    label: AD3
+    pins: [DIO0, DIO1, GND]
+    turn: mirror
+  U1: tang-nano-9k 8,6
+  G1: ground 3.5,4.8
+  G2: ground 10.5,9.3
+wires:
+  - AD.DIO0 -| 5,3.24
+  - U1.IO38 |- 5,3.24
+  - AD.GND -| 3.5,4.8
+  - U1.GND |- 10.5,8.74 -- 10.5,9.3
 ```
 
-**The PLL settings change too.** The 20K's FPGA (GW2AR-18) has a VCO range of 500–1250 MHz, so the VCO of 432 MHz in the 9K's `pll108.v` is out of range.
-Remade with `gowin_pll -d "GW2AR-18 C8/I7" -i 27 -o 108 -f pll108.v -m pll108`, `IDIV_SEL` 0 and `FBDIV_SEL` 3 stay the same and `ODIV_SEL` becomes 8 (VCO 864 MHz)
-(the `gowin_pll` list marks this part "untested"). `top_pll.v` and `div2m.v` do not change.
-Synthesis, place-and-route and making the `.fs` were run ("Verification by simulation" below). Programming and measurement were not done.
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/10-pll-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 6 Built with the Tang Nano 9K, IO38 (j1) to DIO0
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+```
+
+</details>
+
+| Signal | 20K | 9K | 9K header |
+| --- | --- | --- | --- |
+| `clk` (27 MHz) | 4 | 52 | on the board (8-25) |
+| `out_2m` | 73 (IO73) | 38 (IO38) | pin 1 (column 1 of the lower rows, j1) |
+| `led_n` | 15 | 10 | board LED (8-25. Lit at 0) |
+
+The 9K constraint file is as follows (the file is `sim/10-pll.cst`).
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "out_2m" 38;
+IO_PORT "out_2m" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "led_n" 10;
+IO_PORT "led_n" PULL_MODE=UP DRIVE=8;
+```
+
+**The PLL settings change too.** The 9K's FPGA (GW1NR-9) has a VCO range of 400–1200 MHz (PFD 3–400 MHz, CLKOUT 3.125–600 MHz), which differs from the 20K's ranges.
+Made with `gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 108 -f pll108.v -m pll108` (the list marks it "tested on TangNano9K Board"), `IDIV_SEL` 0 and `FBDIV_SEL` 3 stay the same and `ODIV_SEL` becomes 4 (VCO 432 MHz).
+432 MHz is outside the 20K's VCO range (500–1250 MHz), so the 9K and 20K versions of `pll108.v` cannot be swapped. The file is `sim/10-pll-pll108.v`.
+`top_pll.v` and `div2m.v` do not change.
+
+Results requested from `gowin_pll` for the 9K:
+
+| Requested frequency | Frequency made | `IDIV_SEL` | `FBDIV_SEL` | `ODIV_SEL` | VCO |
+| --- | --- | --- | --- | --- | --- |
+| 54 MHz | 54.000 MHz | 0 | 1 | 8 | 432 MHz |
+| 108 MHz | 108.000 MHz | 0 | 3 | 4 | 432 MHz |
+| 100 MHz | **100.286 MHz** | 6 | 25 | 4 | 401.14 MHz |
+| 50 MHz | **50.143 MHz** | 6 | 12 | 8 | 401.14 MHz |
+| 2 MHz | **3.375 MHz** | 7 | 0 | 128 | 432 MHz |
+| 600 MHz | **594.000 MHz** | 0 | 21 | 2 | 1188 MHz |
+
+For the 9K, synthesis and place-and-route are run with the part names changed.
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top_pll.v pll108.v div2m.v; synth_gowin -top top_pll -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 108
+gowin_pack -d GW1N-9C -o top.fs pnr.json
+```
+
+| Item | 9K result (the same numbers with yosys 0.33 and 0.69+274) |
+| --- | --- |
+| cells in `stat` | the same as the 20K (rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1) |
+| nextpnr utilization | IOB 3 / 276, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, **rPLL 1 / 2** |
+| rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 4 |
+| estimated maximum frequency for 108 MHz | 216.73 MHz (result with 0.69. PASS at 108.00 MHz) |
+
+- The 27 MHz input (`pll.clock_in`) was routed with dedicated clock routing only (nextpnr report)
+- **`IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used for the lines measured in this book (0-3). IO38 is 3.3 V
+- The board name is `tangnano9k` (`openFPGALoader -b tangnano9k`. Not run)
+
+</details>
 
 ## Instrument settings
 
@@ -417,7 +487,7 @@ Synthesis, place-and-route and making the `.fs` were run ("Verification by simul
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 5 IO38, 500 ns square wave, H and L 250 ns each
+title: Fig. 4 IO73, 500 ns square wave, H and L 250 ns each
 device: ad3
 time: 500ns/div
 start: -500ns
@@ -439,8 +509,8 @@ Calculated values and tool values. Not measured on hardware.
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
 | PLL output | 108 MHz (27 MHz × 4) | `gowin_pll` output |
-| `IDIV_SEL`, `FBDIV_SEL`, `ODIV_SEL` | 0, 3, 4 | (same) |
-| VCO | 432 MHz (inside 400–1200 MHz) | (same) |
+| `IDIV_SEL`, `FBDIV_SEL`, `ODIV_SEL` | 0, 3, 8 | (same) |
+| VCO | 864 MHz (inside 500–1250 MHz) | (same) |
 | period of the 2 MHz (ΔX) | 500 ns (calculated value) | 27 clocks × 2 ÷ 108 MHz |
 | frequency (1/ΔX) | 2.000 MHz (rough guide) | (same). In practice it is off by the crystal's error (ppm) |
 | width of H | 250 ns (rough guide) | 27 clocks ÷ 108 MHz |
@@ -451,30 +521,35 @@ When it is measured on hardware, add ΔX. At 50 MS/s the step is 20 ns, so seein
 
 ## Verification by simulation (including items out of scope)
 
-The 4 files in the text were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack and `gowin_pll`. The files are `sim/10-pll-div2m.v` `sim/10-pll.v` `sim/10-pll-pll108.v` `sim/10-pll-tb.v`.
+The files in the text were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack and `gowin_pll`. The files are `sim/10-pll-div2m.v` `sim/10-pll.v` `sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst` `sim/10-pll-tb.v` (for the 9K, `sim/10-pll-pll108.v` `sim/10-pll.cst`).
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
 | lint (`div2m.v`, `-Wall`) | 0 warnings | 0 | Agrees |
 | lint (`top_pll.v pll108.v div2m.v`) | warnings for unconnected outputs in `pll108.v` | 3 PINCONNECTEMPTY. Stops with the MODMISSING error, as there is no `rPLL` model | Agrees |
 | changes of `div2m` | 32 clocks, then every 27 clocks | the same | Agrees |
-| synthesis | rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1 | the same | Agrees |
-| PLL settings (27 MHz × 4 = 108 MHz, VCO 432 MHz) | IDIV 0, FBDIV 3, ODIV 4 | checked with the equation (27 × (3 + 1) ÷ (0 + 1) = 108, 108 × 4 = 432) | Agrees |
-| `gowin_pll` table (54, 108, 100, 50, 2, 600 MHz) | frequency made and IDIV, FBDIV, ODIV, VCO | all 6 rows the same (including 100.286, 50.143, 3.375, 594.000 MHz) | Agrees |
-| nextpnr utilization | IOB 3, LUT4 15, ALU 6, DFF 6, rPLL 1 / 2 | the same (with both the 0.33 and the 0.70+16 `json`) | Agrees |
-| rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 4 | the same | Agrees |
-| routing of `pll.clock_in` | routed with dedicated clock routing only | `net was routed using global resources only` | Agrees |
-| maximum frequency for 108 MHz | 216.73 MHz (PASS at 108.00 MHz) | 216.73 MHz (0.70+16 `json`). 202.88 MHz with the 0.33 `json` | Agrees (0.33 is close; a version difference) |
-| size of `top.fs` | (not stated) | 2,069,320 bytes | Agrees |
-| synthesis and place-and-route for the 20K (`sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst`. `top_pll.v` `div2m.v` unchanged. `-family gw2a`, `GW2AR-LV18QN88C8/I7`) | passes with the 3 pins in the table under Fig. 4 and `ODIV_SEL` 8 | passed. The same cell counts as the 9K (rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1). IOB 3 / 384, LUT4 15 / 20,736, rPLL 1 / 2, estimated maximum frequency for 108 MHz 442.87 MHz (PASS). The rPLL in `pnr.json` has `ODIV_SEL` 8. The `.fs` has 1,358 lines, 4,618,782 characters | Passed (programming not done) |
+| PLL settings (27 MHz × 4 = 108 MHz, VCO 864 MHz) | IDIV 0, FBDIV 3, ODIV 8 | checked with the equation (27 × (3 + 1) ÷ (0 + 1) = 108, 108 × 8 = 864) | Agrees |
+| `gowin_pll` table (`GW2AR-18 C8/I7`, 54, 108, 100, 50, 2, 600 MHz) | frequency made and IDIV, FBDIV, ODIV, VCO | all 6 rows the same (including 100.286, 50.143, 4.500, 594.000 MHz. 2026-12-14) | Agrees |
+| 20K synthesis (`-family gw2a`) | rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1 | the same (0.70+16) | Agrees |
+| 20K nextpnr utilization (`GW2AR-LV18QN88C8/I7`) | IOB 3 / 384, LUT4 15 / 20,736, ALU 6 / 15,552, DFF 6 / 15,552, rPLL 1 / 2 | the same | Agrees |
+| 20K rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 8 | the same | Agrees |
+| 20K routing of `pll.clock_in` | `net was routed` | `'pll.clock_in' net was routed.` | Agrees |
+| 20K maximum frequency for 108 MHz | 442.87 MHz (PASS at 108.00 MHz) | 442.87 MHz (552.79 MHz estimated before routing) | Agrees |
+| 20K size of `top.fs` | (not stated) | 1,358 lines, 4,618,782 bytes | Passed |
+| 9K `gowin_pll` table (`GW1NR-9 C6/I5`) | the 6 rows in the 9K subsection | all 6 rows the same (including 100.286, 50.143, 3.375, 594.000 MHz) | Agrees |
+| 9K synthesis and place-and-route (`GW1NR-LV9QN88PC6/I5`) | same cell counts as the 20K, IOB 3 / 276, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, rPLL 1 / 2, `ODIV_SEL` 4 | the same (with both the 0.33 and the 0.70+16 `json`) | Agrees |
+| 9K routing of `pll.clock_in` | routed with dedicated clock routing only | `net was routed using global resources only` | Agrees |
+| 9K maximum frequency for 108 MHz | 216.73 MHz (PASS at 108.00 MHz) | 216.73 MHz (0.70+16 `json`). 202.88 MHz with the 0.33 `json` | Agrees (0.33 is close; a version difference) |
+| 9K size of `top.fs` | (not stated) | 2,069,320 bytes | Agrees |
 
-Not checked: that 108 MHz actually comes out (the inside of the PLL cannot be simulated) and the AD3 measurement (needs hardware).
+Not checked: that 108 MHz actually comes out (the inside of the PLL cannot be simulated), that the `GW2AR-18 C8/I7` settings work on hardware (the `gowin_pll` list marks it "untested"), and the AD3 measurement (needs hardware).
 
 ## Sources
 
 Original work.
 
-- PLL settings and ranges (PFD 3–400 MHz, CLKOUT 3.125–600 MHz, VCO 400–1200 MHz), and the list saying `GW1NR-9 C6/I5` was tested on the TangNano9K:
-  output of `gowin_pll` (a tool of [Apicula](https://github.com/YosysHQ/apicula)) in the OSS CAD Suite (2026-10-10). **Not checked against Gowin documents**
+- PLL settings and ranges (20K: PFD 3–500 MHz, CLKOUT 3.90625–625 MHz, VCO 500–1250 MHz. 9K: PFD 3–400 MHz, CLKOUT 3.125–600 MHz, VCO 400–1200 MHz), and the list marking `GW2AR-18 C8/I7` "untested" and `GW1NR-9 C6/I5` as tested on the TangNano9K:
+  output of `gowin_pll` (a tool of [Apicula](https://github.com/YosysHQ/apicula)) in the OSS CAD Suite. **Not checked against Gowin documents**
 - Meaning of the `rPLL` parameters (`IDIV_SEL`, `FBDIV_SEL`, `ODIV_SEL`, with `ODIV_SEL` taking 2, 4, 8, 16 … 128): comments in yosys `share/yosys/gowin/cells_sim.v`
-- That there are 2 PLLs: the table in 8-2 (Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)) and `rPLL: 1/2` from nextpnr
+- That there are 2 PLLs: `rPLL: 1/2` from nextpnr (both the 20K and the 9K). For the 9K it is also in the table in 8-2 (Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html))
+- Tang Nano 20K pinout: Sipeed's [Tang Nano 20K page](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
