@@ -548,7 +548,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 自作。
 
 - PLL の設定値と範囲 (20K: PFD 3〜500 MHz・CLKOUT 3.90625〜625 MHz・VCO 500〜1250 MHz。9K: PFD 3〜400 MHz・CLKOUT 3.125〜600 MHz・VCO 400〜1200 MHz)、`GW2AR-18 C8/I7` が「untested」で `GW1NR-9 C6/I5` が TangNano9K で試された品という一覧:
-  OSS CAD Suite の `gowin_pll` ([Apicula](https://github.com/YosysHQ/apicula) の道具) の出力。**Gowin の資料では確かめていない**
+  OSS CAD Suite の `gowin_pll` ([Apicula](https://github.com/YosysHQ/apicula) の道具) の出力。20K の範囲は Gowin の [GW2AR series of FPGA Products Data Sheet (DS226)](https://cdn.gowinsemi.com.cn/DS226E.pdf) (DS226-2.7E) の表 3-20 (C8/I7 の列: PFD 3〜500 MHz・VCO 500〜1250 MHz・出力 3.90625〜625 MHz) と合う。**9K の範囲は Gowin の資料では確かめていない**
 - `rPLL` のパラメータの意味 (`IDIV_SEL`・`FBDIV_SEL`・`ODIV_SEL`、`ODIV_SEL` が 2・4・8・16 … 128 の値): yosys の `share/yosys/gowin/cells_sim.v` のコメント
 - PLL が 2 つ載っていること: nextpnr の `rPLL: 1/2` (20K・9K とも)。9K は 8-2 の表 (Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)) にもある
 - Tang Nano 20K のピン配置: Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)

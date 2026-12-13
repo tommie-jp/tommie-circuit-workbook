@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: f9ec8359070884ad3262488aba85095d41724f9e
+ja: c6368a8ecff1662d31aaa2fa871411940e107939
 ---
 
 # 8-10 Making a clock with the PLL
@@ -549,7 +549,7 @@ Not checked: that 108 MHz actually comes out (the inside of the PLL cannot be si
 Original work.
 
 - PLL settings and ranges (20K: PFD 3–500 MHz, CLKOUT 3.90625–625 MHz, VCO 500–1250 MHz. 9K: PFD 3–400 MHz, CLKOUT 3.125–600 MHz, VCO 400–1200 MHz), and the list marking `GW2AR-18 C8/I7` "untested" and `GW1NR-9 C6/I5` as tested on the TangNano9K:
-  output of `gowin_pll` (a tool of [Apicula](https://github.com/YosysHQ/apicula)) in the OSS CAD Suite. **Not checked against Gowin documents**
+  output of `gowin_pll` (a tool of [Apicula](https://github.com/YosysHQ/apicula)) in the OSS CAD Suite. The 20K ranges agree with Table 3-20 of Gowin's [GW2AR series of FPGA Products Data Sheet (DS226)](https://cdn.gowinsemi.com.cn/DS226E.pdf) (DS226-2.7E) (column C8/I7: PFD 3–500 MHz, VCO 500–1250 MHz, output 3.90625–625 MHz). **The 9K ranges are not checked against Gowin documents**
 - Meaning of the `rPLL` parameters (`IDIV_SEL`, `FBDIV_SEL`, `ODIV_SEL`, with `ODIV_SEL` taking 2, 4, 8, 16 … 128): comments in yosys `share/yosys/gowin/cells_sim.v`
 - That there are 2 PLLs: `rPLL: 1/2` from nextpnr (both the 20K and the 9K). For the 9K it is also in the table in 8-2 (Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html))
 - Tang Nano 20K pinout: Sipeed's [Tang Nano 20K page](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
