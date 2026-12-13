@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 3005072a6ca784d1ca7fa75fb5f8844813b3ee17
+ja: c6ecdb1b8fd904ca5fcfe6cb264b2aac2b2f5050
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
@@ -26,6 +26,7 @@ ja: 3005072a6ca784d1ca7fa75fb5f8844813b3ee17
 | 4-bit counter | 2-4 | advances by 1 at each `press` |
 
 The push button goes between the input pin and GND. Released, the pull-up inside the FPGA (`PULL_MODE=UP`) gives 1. Pressed, it gives 0. No external pull-up is needed (8-5).
+The board is the Tang Nano 20K. To build it with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the exercise (8-2).
 
 ## Logic diagram
 
@@ -43,11 +44,11 @@ skinparam rectangle {
 }
 title Fig. 1 Debounce the push button, count presses in 4 bits, and turn them into a–g of the 7-segment display
 
-rectangle "IO25\npush button (0 when pressed)" as BTN
+rectangle "IO77\npush button (0 when pressed)" as BTN
 rectangle "debounce\nN = 27 000 000 / 50\n(taken after 20 ms)" as DB #FFF8E1
 rectangle "n (4 bits)\n+ 1 at each press" as CNT #FFF8E1
 rectangle "seg7_decoder\n(1-8)" as DEC #E6F4EA
-rectangle "7 pins\nIO36, 39, 49, 31, 32, 37, 38" as SEG
+rectangle "7 pins\nIO75, 85, 71, 53, 52, 74, 73" as SEG
 rectangle "7 × 330 Ω resistors\n→ 7-segment 5161AS" as LED
 
 BTN --> DB : btn_n
@@ -69,9 +70,9 @@ SEG --> LED
 module top_btn_seg #(
     parameter CLK_HZ = 27_000_000
 ) (
-    input        clk,       // pin 52. The board's 27 MHz
-    input        rst_n,     // pin 4. Board push button (0 when pressed)
-    input        btn_n,     // IO25. Push button on the breadboard (0 when pressed)
+    input        clk,       // The board's 27 MHz
+    input        rst_n,     // Reset (reset at 0). On the 20K, top_btn_seg_20k inverts the board's S1 and passes it in
+    input        btn_n,     // Push button on the breadboard (0 when pressed)
     output [6:0] seg        // {g, f, e, d, c, b, a}. Lit by 1
 );
     wire press;
@@ -90,36 +91,53 @@ module top_btn_seg #(
 endmodule
 ```
 
-- The board's push button (pin 4) is the reset. The push button on the breadboard counts
+- The board's push button S1 (pin 88) is the reset. The push button on the breadboard counts
 - The 7-segment display is **common cathode**, lit by a 1 in `seg` (for common anode, `~seg`. 1-8)
 - `debounce` takes a value once it has stayed the same for `N` clocks. For 20 ms, `N` = 27 000 000 / 50 = 540 000
+
+The push button S1 on the 20K board gives 1 when pressed, so `top_btn_seg` is used as it is, and a top level that passes `~rst` to the reset matches the polarity (written as in 8-25).
+
+```verilog
+// Top level for the Tang Nano 20K. Uses top_btn_seg of 8-9 as it is, and only matches the polarity of the board button (8-25)
+module top_btn_seg_20k (
+    input        clk,       // pin 4. The board's 27 MHz
+    input        rst,       // pin 88. Board push button S1 (1 when pressed)
+    input        btn_n,     // IO77 (header pin 5). Push button on the breadboard (0 when pressed)
+    output [6:0] seg        // {g, f, e, d, c, b, a}. Lit by 1
+);
+    top_btn_seg u (.clk(clk), .rst_n(~rst), .btn_n(btn_n), .seg(seg));
+endmodule
+```
 
 The constraints file `top.cst` (a–g are `seg[0]`–`seg[6]`).
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "rst_n" 4;
-IO_PORT "rst_n" PULL_MODE=UP;
-IO_LOC "btn_n" 25;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "btn_n" 77;
 IO_PORT "btn_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "seg[0]" 36;
+IO_LOC "seg[0]" 75;
 IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[1]" 39;
+IO_LOC "seg[1]" 85;
 IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[2]" 49;
+IO_LOC "seg[2]" 71;
 IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[3]" 31;
+IO_LOC "seg[3]" 53;
 IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[4]" 32;
+IO_LOC "seg[4]" 52;
 IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[5]" 37;
+IO_LOC "seg[5]" 74;
 IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[6]" 38;
+IO_LOC "seg[6]" 73;
 IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-All pins are 3.3 V (the 1.8 V IO79–IO86 are not used. 0-3). The HDMI pins IO68–IO77 are avoided too. The numbers are FPGA pin numbers (8-5).
+- All header pins of the 20K are 3.3 V (8-2). The numbers are FPGA pin numbers (8-5)
+- The 5 lines from the lower row (g, f, a, b and the button) use header pins 1–5, and the 3 lines from the upper row (c, d, e) use the lowest numbers of the upper row, 21–23
+- Header pins 6 and 7 and 15–18 (IO15–IO20) are also connected to the board LEDs, so they are not used (8-25)
+- The reset is read with `PULL_MODE=DOWN`. It is 0 while not pressed, so no reset is applied (8-25)
 
 ```bash
 # bash on WSL2
@@ -222,40 +240,235 @@ Each press advanced it by 2. **The bounce at the start of the press is counted a
 
 ## Synthesis and place-and-route
 
-The same three steps as 8-4 were run (programming not run. yosys 0.33 and 0.69+274, nextpnr-himbaechel 0.11.1-54).
+The same three steps as 8-4 were run with the 20K settings (programming not run. yosys 0.70+16, nextpnr-himbaechel 0.11.1-63).
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top_btn_seg.v debounce.v seg7_decoder.v; synth_gowin -top top_btn_seg -json top.json; stat"
+yosys -p "read_verilog top_btn_seg_20k.v top_btn_seg.v debounce.v seg7_decoder.v; synth_gowin -family gw2a -top top_btn_seg_20k -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=top.cst --freq 27
-gowin_pack -d GW1N-9C -o top.fs pnr.json
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
+gowin_pack -d GW2A-18C -o top.fs pnr.json
+openFPGALoader -b tangnano20k top.fs
 ```
 
-| Where to look | yosys 0.33 | yosys 0.69 |
-| --- | --- | --- |
-| LUT (LUT1–4) | 39 | 45 |
-| MUX2_LUT | 10 | 24 |
-| ALU | 24 | 24 |
-| FF | 35 | 35 |
-| LUT4 of nextpnr (LUT + ALU) | 67 / 8,640 | 73 / 8,640 |
-| IOB of nextpnr | 10 / 276 | 10 / 276 |
-| Estimated maximum frequency (nextpnr) | 126.39 MHz (PASS at 27 MHz) | 167.73 MHz (PASS at 27 MHz) |
+| Where to look | yosys 0.70+16 (`-family gw2a`) |
+| --- | --- |
+| LUT (LUT1–4) | 43 (LUT1 3, LUT2 1, LUT3 13, LUT4 26) |
+| MUX2_LUT | 23 (MUX2_LUT5 16, MUX2_LUT6 7) |
+| ALU | 24 |
+| FF | 35 |
+| LUT4 of nextpnr (LUT + ALU) | 71 / 20,736 |
+| IOB of nextpnr | 10 / 384 |
+| Estimated maximum frequency (nextpnr) | 372.86 MHz (PASS at 27 MHz) |
 
 - Of the 35 FFs, `debounce` has 24 (the 20-bit count + the two input stages + `clean_n` and `clean_d`), `n` has 4, and the remaining **7 are
-  `dec.seg[0]`–`[6]`** (names in `top.json`). yosys added FFs that were not written to the output of `seg7_decoder`. They only delay by one clock and cannot be seen (8-8)
-- The 10 IOBs are 3 inputs (`clk` `rst_n` `btn_n`) and 7 outputs (`seg`)
-- `top.fs` is 2,069,320 bytes (gowin_pack), the same size as in 8-4
+  the outputs of `seg7_decoder`** (the 7 `DFF` in the synthesis table). yosys added FFs that were not written to the output of `seg7_decoder`. They only delay by one clock and cannot be seen (8-8)
+- The 10 IOBs are 3 inputs (`clk` `rst` `btn_n`) and 7 outputs (`seg`)
+- `top.fs` is 4,618,782 bytes (gowin_pack), the same size as in 8-4
+- Programming (line 4) has **not been run**
 
 ## Schematic
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/09-button-seg7.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/09-button-seg7-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 2 7 pins drive the display via resistors, button IO25
+title: Fig. 2 7 pins drive the display via resistors, button IO77
+parts:
+  U1: tang-nano-20k 6,6
+  SG: port 4.5,3.75
+  SF: port 4.5,4
+  SA: port 4.5,4.25
+  SB: port 4.5,4.5
+  BTN: port 4.5,4.75
+  SC: port 7.5,8
+  SD: port 7.5,8.25
+  SE: port 7.5,8.5
+  G0: ground 7.8,4.7
+  SA: port 11,1.6
+  R3: resistor 11,1.6 12.5,1.6 330
+  SB: port 11,2.3
+  R4: resistor 11,2.3 12.5,2.3 330
+  SC: port 11,3
+  R7: resistor 11,3 12.5,3 330
+  SD: port 11,3.7
+  R6: resistor 11,3.7 12.5,3.7 330
+  SE: port 11,4.4
+  R5: resistor 11,4.4 12.5,4.4 330
+  SF: port 11,5.1
+  R2: resistor 11,5.1 12.5,5.1 330
+  SG: port 11,5.8
+  R1: resistor 11,5.8 12.5,5.8 330
+  DS1: seg7 18,6 5161AS
+  G1: ground 15,8.6
+  BTN: port 11,7.4
+  SW1: button 11,8 11,9.4
+  G2: ground 11,9.4
+  AD:
+    type: device
+    at: 1,2.5
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, GND]
+    turn: mirror
+  BTN: port 2.5,1.5
+  SG: port 2.5,1.75
+  SF: port 2.5,2
+  SA: port 2.5,2.25
+  SB: port 2.5,2.5
+  SE: port 2.5,2.75
+  SD: port 2.5,3
+  SC: port 2.5,3.25
+  G3: ground 2.5,4.2
+wires:
+  - U1.IO73 -- 4.5,3.75
+  - U1.IO74 -- 4.5,4
+  - U1.IO75 -- 4.5,4.25
+  - U1.IO85 -- 4.5,4.5
+  - U1.IO77 -- 4.5,4.75
+  - U1.IO71 -- 7.5,8
+  - U1.IO53 -- 7.5,8.25
+  - U1.IO52 -- 7.5,8.5
+  - U1.GND39 -| 7.8,4.7
+  - 12.5,1.6 -- 16.8,1.6 -- 16.8,5.03 -| DS1.a
+  - 12.5,2.3 -- 16.5,2.3 -- 16.5,5.28 -| DS1.b
+  - 12.5,3 -- 16.2,3 -- 16.2,5.53 -| DS1.c
+  - 12.5,3.7 -- 15.9,3.7 -- 15.9,5.78 -| DS1.d
+  - 12.5,4.4 -- 15.6,4.4 -- 15.6,6.03 -| DS1.e
+  - 12.5,5.1 -- 15.3,5.1 -- 15.3,6.28 -| DS1.f
+  - 12.5,5.8 -- 15,5.8 -- 15,6.53 -| DS1.g
+  - DS1.COM1 -| 15,8.6
+  - 11,7.4 -- 11,8
+  - AD.DIO0 |- 2.5,1.5
+  - AD.DIO1 |- 2.5,1.75
+  - AD.DIO2 |- 2.5,2
+  - AD.DIO3 |- 2.5,2.25
+  - AD.DIO4 |- 2.5,2.5
+  - AD.DIO5 |- 2.5,2.75
+  - AD.DIO6 |- 2.5,3
+  - AD.DIO7 |- 2.5,3.25
+  - AD.GND |- 2.5,3.5 -- 2.5,4.2
+```
+
+</details>
+
+- **Ports with the same name (open circle and name) are connected to each other.** `SA` on U1 connects to `SA` on the left of R3
+- Segments a–g run from IO75, IO85, IO71, IO53, IO52, IO74 and IO73 through R1–R7 to a–g of DS1
+- `COM1` of DS1 (the common cathode) goes to GND. `COM2` is connected to `COM1` inside the part
+- The push button SW1 is between IO77 (`BTN`) and GND
+- The AD3 reads the button on DIO0, and g, f, a, b, e, d and c on DIO1–DIO7, on the FPGA side of the resistors
+- The board GND is pin 39 (`GND39`). The clock (pin 4) and the reset push button S1 (pin 88) are connected on the board
+
+## Parts
+
+| Part | Value / part number | Qty | Role |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | The FPGA board. Power and programming from USB-C (after programming it can also run on batteries) |
+| DS1 | 5161AS (0.56 inch, 1 digit, 7 segments, common cathode, red) | 1 | Display |
+| R1–R7 | 330 Ω, E24, 1/4 W | 7 | Set the current of each segment |
+| SW1 | Tactile switch (4 pins) | 1 | The counting button |
+| — | Breadboard (full, 63 columns) | 1 | |
+| — | Jumper wires | about 28 | 3 of them for the battery + |
+| BAT | 3 AA batteries and a battery box (4.5 V) | 1 | The power supply when running away from the PC (8-3). Insert its leads into the breadboard |
+| D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries (8-3) |
+| AD | Analog Discovery 3 | 1 | Logic reads 8 lines |
+
+The supply is **3.3 V** (the FPGA pins. 5 V destroys them. 0-3), not the default 5 V. Only the battery's approximately 4.2 V reaches the upper + rail, and it goes into the board's `5V` pin (8-3).
+
+### Resistor value
+
+Take the forward voltage V<sub>F</sub> of the red LED as **2.0 V (rough guide, not checked in the 5161AS datasheet)**.
+
+- Current of one segment = (3.3 V − 2.0 V) ÷ 330 Ω = 3.9 mA (calculated value)
+- Showing 8 puts 7 × 3.9 mA = 27 mA into COM1 (calculated value). That is more than a single board LED, so keep the GND wire thick and short
+- `DRIVE=8` in the constraints file sets 8 mA per pin (8-5), and 3.9 mA is within it.
+  **How many mA the whole FPGA can carry has not been checked.** Check the Gowin documents before making the resistors smaller
+
+## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/09-button-seg7-1.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 3 Display, resistors on 1 board, no AD3, battery-ready
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  SW1: button @ e31
+  R4: resistor e34 f34 330 cap=above
+  R3: resistor e35 f35 330 cap=above:0,-1
+  R2: resistor e36 f36 330 cap=above:0,-2
+  R1: resistor e37 f37 330 cap=right
+  DS1: seg7 @ b46
+  R5: resistor e52 f52 330 cap=right
+  R6: resistor e54 f54 330 cap=right
+  R7: resistor e56 f56 330 cap=right
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - a31 -- -t31 black
+  - a48 -- -t48 black
+  - j14 -- j33 purple [v12]
+  - j13 -- j34 blue [v22]
+  - j12 -- j35 blue [v32]
+  - j11 -- j36 blue [v42]
+  - j10 -- j37 blue [v52]
+  - a29 -- a52 orange [v-63]
+  - a28 -- a54 orange [v-71]
+  - a27 -- a56 orange [v-79]
+  - a34 -- a50 yellow [v-49]
+  - a35 -- a49 yellow [v-41]
+  - a36 -- a47 yellow
+  - a37 -- a46 yellow
+  - g52 -- g46 white
+  - h54 -- h47 white
+  - i56 -- i49 white
+```
+
+</details>
+
+- The Tang Nano 20K is inserted at `@ b10`, as in 8-3, leaving columns 1–9 on the left for the batteries and the diode. Pins 1–20 are taken from the lower row (row j), pins 21–40 from the upper row (row a)
+- The board covers up to near column 30, so the push button starts at column 31
+- The resistors stand across the gap. R1–R4 have the wire from header pins 1–4 (blue) below and go from above to the upper pins of the 7-segment display (yellow). R5–R7 are the other way round (orange from upper-row pins 21–23, and white from below to the lower pins of the display)
+- Purple goes from header pin 5 (IO77, `j14`) to the push button (`j33`)
+- R1–R4 are placed in the reverse order of the upper pins of the display (g, f, a, b), so the yellow wires nest
+- The 7-segment display (DS1) also straddles the gap. Its upper pins (g, f, COM2, a, b) are taken from row a, its lower pins (e, d, COM1, c, dp) from rows g to i
+- Black only for GND. The FPGA GND (pin 39, `a11`), the push button and COM2 go to the upper − rail. Red only for the + from the batteries to the board's `5V`
+- The battery wiring is the same as "Running on batteries" in 8-3. The battery + goes to `a1`, the − to the upper − rail (column 3), from the cathode column (`a5`) of D<sub>1</sub> (`b1`–`b5`) to the upper + rail, and from the + rail down to `5V` (`a10`). D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for counting away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
+- **Do not run a wire from the + rail (about 4.2 V) to an FPGA IO, a resistor or the display** (the IO is 3.3 V. 0-3)
+- **The AD3 is not drawn.** It connects as in the schematic (Fig. 2): DIO1–DIO7 on the FPGA side of the resistors (the lower part of `i34`–`g37` for R1–R4, the upper part of `b52`–`d56` for R5–R7), and DIO0 (the button) on the lower part of column 33 of the push button (`g33` or similar). The AD3 GND goes to the − rail. Fig. 6 of the 9K shows how to run the AD3 wires
+- The display side of the resistors sits at the LED voltage (around 2 V), which does not reach H for Logic, so it is not read
+- The signals change only when the button is pressed, and stay within 3 MHz
+
+### Building it with the Tang Nano 9K
+
+<details><summary>9K schematic, wiring diagram, pin table, constraints file and synthesis results (Fig. 5, Fig. 6)</summary>
+
+The 9K is inserted at `@ b1`, as in Fig. 4 of 8-3. The board covers up to about column 27, so the push button starts at column 28. The resistors, the display and the yellow and white wires use the same holes as Fig. 3 of the 20K.
+On the 9K, `top_btn_seg` takes the board button (pin 4, 0 when pressed) directly as `rst_n`, so the wrapper (`top_btn_seg_20k`) is not needed.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/09-button-seg7-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 5 Tang Nano 9K. Display via resistors, button to IO25
 parts:
   U1: tang-nano-9k 6,6
   SG: port 4.5,3.24
@@ -333,47 +546,13 @@ wires:
 
 </details>
 
-- **Ports with the same name (open circle and name) are connected to each other.** `SA` on U1 connects to `SA` on the left of R3
-- Segments a–g run from IO36, IO39, IO49, IO31, IO32, IO37 and IO38 through R1–R7 to a–g of DS1
-- `COM1` of DS1 (the common cathode) goes to GND. `COM2` is connected to `COM1` inside the part
-- The push button SW1 is between IO25 (`BTN`) and GND
-- The AD3 reads the button on DIO0, and g, f, a, b, e, d and c on DIO1–DIO7, on the FPGA side of the resistors
-- The clock (pin 52) and the reset push button (pin 4) are connected on the board
-
-## Parts
-
-| Part | Value / part number | Qty | Role |
-| --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | The FPGA board. Power and programming from USB-C (after programming it can also run on batteries) |
-| DS1 | 5161AS (0.56 inch, 1 digit, 7 segments, common cathode, red) | 1 | Display |
-| R1–R7 | 330 Ω, E24, 1/4 W | 7 | Set the current of each segment |
-| SW1 | Tactile switch (4 pins) | 1 | The counting button |
-| — | Breadboard (full, 63 columns) | 1 | |
-| — | Jumper wires | about 28 | 3 of them for the battery + |
-| BAT | 3 AA batteries and a battery box (4.5 V) | 1 | The power supply when running away from the PC (8-3). Insert its leads into the breadboard |
-| D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries (8-3) |
-| AD | Analog Discovery 3 | 1 | Logic reads 8 lines |
-
-The supply is **3.3 V** (the FPGA pins. 5 V destroys them. 0-3), not the default 5 V. Only the battery's approximately 4.2 V reaches the upper + rail, and it goes into the board's `5V` pin (8-3).
-
-### Resistor value
-
-Take the forward voltage V<sub>F</sub> of the red LED as **2.0 V (rough guide, not checked in the 5161AS datasheet)**.
-
-- Current of one segment = (3.3 V − 2.0 V) ÷ 330 Ω = 3.9 mA (calculated value)
-- Showing 8 puts 7 × 3.9 mA = 27 mA into COM1 (calculated value). That is more than the single LED of 8-4, so keep the GND wire thick and short
-- `DRIVE=8` in the constraints file sets 8 mA per pin (8-5), and 3.9 mA is within it.
-  **How many mA the whole FPGA can carry has not been checked.** Check the Gowin documents before making the resistors smaller
-
-## Wiring diagram
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/09-button-seg7-1.svg)
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/09-button-seg7-2.svg)
 
 <details><summary>Figure source (bread fence)</summary>
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 Display and resistors on one board, battery-ready
+title: Fig. 6 Tang Nano 9K. Display, resistors and AD3 on one board
 board: full
 parts:
   U1: tang-nano-9k @ b1
@@ -437,117 +616,67 @@ wires:
 
 </details>
 
-- The Tang Nano 9K is placed as in 8-3 (`@ b1`). Pins 1–24 are taken from the lower row (row j), pins 25–48 from the upper row (row a)
-- The board covers up to about column 27, so the push button starts at column 28
-- The resistors stand across the gap. R1–R4 have the FPGA wire (blue) below and go from above to the upper pins of the 7-segment display (yellow). R5–R7 are the other way round (orange and white)
-- R1–R4 are placed in the reverse order of the upper pins of the display (g, f, a, b), so the yellow wires nest
-- The 7-segment display (DS1) also straddles the gap. Its upper pins (g, f, COM2, a, b) are taken from row a, its lower pins (e, d, COM1, c, dp) from rows g to i
-- Black only for GND. The FPGA GND (pin 26), the push button and COM2 go to the upper − rail. The upper and lower − rails are joined at column 63 on the right end. Red only for the + from the batteries to the board's `5V`
+| Signal | 20K pin | 20K header (hole) | 9K pin | 9K header |
+| --- | --- | --- | --- | --- |
+| `seg[6]` (g) | IO73 | pin 1 (`j10`) | IO38 | pin 1 |
+| `seg[5]` (f) | IO74 | pin 2 (`j11`) | IO37 | pin 2 |
+| `seg[0]` (a) | IO75 | pin 3 (`j12`) | IO36 | pin 3 |
+| `seg[1]` (b) | IO85 | pin 4 (`j13`) | IO39 | pin 4 |
+| `btn_n` | IO77 | pin 5 (`j14`) | IO25 | pin 5 |
+| `seg[4]` (e) | IO52 | pin 21 (`a29`) | IO32 | pin 27 |
+| `seg[3]` (d) | IO53 | pin 22 (`a28`) | IO31 | pin 28 |
+| `seg[2]` (c) | IO71 | pin 23 (`a27`) | IO49 | pin 29 |
+| `clk` | 4 | on the board (8-25) | 52 | on the board |
+| Reset | 88 (S1, 1 when pressed) | on the board (8-25) | 4 (**0 when pressed**) | on the board |
+
+The constraints file `top.cst` for the 9K. The top level is `top_btn_seg`, and the reset is named `rst_n`.
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "btn_n" 25;
+IO_PORT "btn_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "seg[0]" 36;
+IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[1]" 39;
+IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[2]" 49;
+IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[3]" 31;
+IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[4]" 32;
+IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[5]" 37;
+IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[6]" 38;
+IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+- All 9K pins used are 3.3 V (the 1.8 V IO79–IO86 (BANK3) are not used. 0-3). The HDMI pins IO68–IO77 are avoided too
+- In the 9K wiring diagram (Fig. 6), pins 1–24 are taken from the lower row (row j), pins 25–48 from the upper row (row a)
+- The FPGA GND (pin 26, `a23`), the push button and COM2 go to the upper − rail. The upper and lower − rails are joined at column 63 on the right end
 - The battery wiring has the same form as "Running on batteries" in 8-3, with the diode D<sub>1</sub> in the free columns at the right end (`c60` is the anode, `c62` the cathode).
   The battery + goes to `a60`, the − to the upper − rail (column 61), from the cathode column of D<sub>1</sub> (`a62`) to the upper + rail, and from the + rail down to `5V` (`a18`).
   Placed inside the loop of orange wires, the battery wires would cross the orange wires, so they are at the right end. For that, the join of the upper and lower − rails moved from column 62 to 63, and the detours of the AD3 DIO5–DIO7 wires moved one column left (the holes are the same)
-- D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for counting away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
-- **Do not run a wire from the + rail (about 4.2 V) to an FPGA IO, a resistor or the display** (the IO is 3.3 V. 0-3)
 - The green AD3 wires are taken from the FPGA side of the resistors. The pin order of the box is chosen so the wires do not cross, and differs from the real one
-- The display side of the resistors sits at the LED voltage (around 2 V), which does not reach H for Logic, so it is not read
-- The signals change only when the button is pressed, and stay within 3 MHz
+- The commands are the same as in the 9K subsection of 8-4 (`synth_gowin -top top_btn_seg`, `GW1NR-LV9QN88PC6/I5`, `GW1N-9C`, `-b tangnano9k`)
 
-### Building it with the Tang Nano 20K
+| Where to look | yosys 0.33 | yosys 0.69 |
+| --- | --- | --- |
+| LUT (LUT1–4) | 39 | 45 |
+| MUX2_LUT | 10 | 24 |
+| ALU | 24 | 24 |
+| FF | 35 | 35 |
+| LUT4 of nextpnr (LUT + ALU) | 67 / 8,640 | 73 / 8,640 |
+| IOB of nextpnr | 10 / 276 | 10 / 276 |
+| Estimated maximum frequency (nextpnr) | 126.39 MHz (PASS at 27 MHz) | 167.73 MHz (PASS at 27 MHz) |
 
-The 20K is inserted at `@ b10`, as in Fig. 3 of 8-3, leaving columns 1–9 on the left for the batteries and the diode. The board covers up to near column 30, so the push button moved 3 columns, to column 31.
-The resistors, the display and the orange, yellow and white wires use the same holes as Fig. 3 of this exercise.
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/09-button-seg7-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 With the Tang Nano 20K, the button moves to column 31
-board: full
-parts:
-  U1: tang-nano-20k @ b10
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Batt 4.5V (3xAA)
-    pins: ["+", "-"]
-  D1: schottky b1 b5 1N5819 cap=above
-  SW1: button @ e31
-  R4: resistor e34 f34 330 cap=above
-  R3: resistor e35 f35 330 cap=above:0,-1
-  R2: resistor e36 f36 330 cap=above:0,-2
-  R1: resistor e37 f37 330 cap=right
-  DS1: seg7 @ b46
-  R5: resistor e52 f52 330 cap=right
-  R6: resistor e54 f54 330 cap=right
-  R7: resistor e56 f56 330 cap=right
-wires:
-  - BAT.+ -- a1 red
-  - BAT.- -- -t3 black
-  - a5 -- +t5 red
-  - +t10 -- a10 red
-  - -t11 -- a11 black
-  - a31 -- -t31 black
-  - a48 -- -t48 black
-  - j14 -- j33 purple [v12]
-  - j13 -- j34 blue [v22]
-  - j12 -- j35 blue [v32]
-  - j11 -- j36 blue [v42]
-  - j10 -- j37 blue [v52]
-  - a29 -- a52 orange [v-63]
-  - a28 -- a54 orange [v-71]
-  - a27 -- a56 orange [v-79]
-  - a34 -- a50 yellow [v-49]
-  - a35 -- a49 yellow [v-41]
-  - a36 -- a47 yellow
-  - a37 -- a46 yellow
-  - g52 -- g46 white
-  - h54 -- h47 white
-  - i56 -- i49 white
-```
+- nextpnr is 0.11.1-54. `top.fs` is 2,069,320 bytes. Programming has not been run
+- The reset push button (pin 4) returns the digit to 0
 
 </details>
-
-Which 20K pin replaces each 9K pin. The 5 lines from the lower row go to the pins with the same numbers, following Fig. 3 of 8-3 (pin 1 IO73, pin 2 IO74).
-The 3 lines from the upper row (c, d, e) go to the lowest numbers of the upper row, 21–23. The wires then have the same shape as Fig. 3.
-Header pins 6 and 7 and 15–18 (IO15–IO20) are also connected to the board LEDs, so they are not used (8-25).
-
-| Signal | 9K pin | 9K header | 20K pin | 20K header (hole) |
-| --- | --- | --- | --- | --- |
-| `seg[6]` (g) | IO38 | pin 1 | IO73 | pin 1 (`j10`) |
-| `seg[5]` (f) | IO37 | pin 2 | IO74 | pin 2 (`j11`) |
-| `seg[0]` (a) | IO36 | pin 3 | IO75 | pin 3 (`j12`) |
-| `seg[1]` (b) | IO39 | pin 4 | IO85 | pin 4 (`j13`) |
-| `btn_n` | IO25 | pin 5 | IO77 | pin 5 (`j14`) |
-| `seg[4]` (e) | IO32 | pin 27 | IO52 | pin 21 (`a29`) |
-| `seg[3]` (d) | IO31 | pin 28 | IO53 | pin 22 (`a28`) |
-| `seg[2]` (c) | IO49 | pin 29 | IO71 | pin 23 (`a27`) |
-| `clk` | 52 | on the board | 4 | on the board (8-25) |
-| Reset | 4 (0 when pressed) | on the board | 88 (S1, 1 when pressed) | on the board (8-25) |
-
-- The 20K board button gives 1 when pressed, so `top_btn_seg` is used as it is, and a top level `top_btn_seg_20k` that passes `~rst` to the reset matches the polarity (written as in 8-25. `sim/09-button-seg7-20k.v`).
-  The push button on the breadboard (`btn_n`) gives 0 when pressed, as on the 9K, and is read with the pull-up inside the FPGA
-- The lines that change in the constraints file (`sim/09-button-seg7-20k.cst`) are these 10. The reset is read with `PULL_MODE=DOWN` (8-25)
-
-```text
-IO_LOC "clk" 4;
-IO_LOC "rst" 88;
-IO_LOC "btn_n" 77;
-IO_LOC "seg[0]" 75;
-IO_LOC "seg[1]" 85;
-IO_LOC "seg[2]" 71;
-IO_LOC "seg[3]" 53;
-IO_LOC "seg[4]" 52;
-IO_LOC "seg[5]" 74;
-IO_LOC "seg[6]" 73;
-```
-
-- The AD3 is not drawn. It connects as in Fig. 3: DIO1–DIO7 on the FPGA side of the resistors (the same holes), and DIO0 (the button) on the lower part of column 33 of the push button (`g33` or similar)
-- Synthesis, place-and-route and making the `.fs` passed for the 20K ("Verification by simulation" below). Programming and the checks with the button and the display have not been run
 
 ## Instrument settings
 
@@ -567,7 +696,7 @@ IO_LOC "seg[6]" 73;
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 5 Press, 20 ms later 0 (0111111) turns to 1 (0000110)
+title: Fig. 4 Press, 20 ms later 0 (0111111) turns to 1 (0000110)
 device: ad3
 time: 5ms/div
 start: -5ms
@@ -605,27 +734,30 @@ Simulation values and calculated values. Not measured on hardware.
 | Without debouncing | one press advances by 2 (changes with the bounce) | simulation of `top_raw` |
 | Current of one segment | 3.9 mA (rough guide) | (3.3 − 2.0) V ÷ 330 Ω. V<sub>F</sub> is a rough guide |
 | H on the FPGA side of the resistors | around 3.3 V (rough guide) | LVCMOS33 output |
-| Amount used | LUT4 67 (0.33) / 73 (0.69), FF 35, IOB 10 | nextpnr |
+| Amount used | LUT4 71, FF 35, IOB 10 (yosys 0.70+16) | nextpnr |
 
-On hardware, press about 10 times and add the maximum and minimum number of bounces on DIO0. The reset push button (pin 4) returns the digit to 0.
+On hardware, press about 10 times and add the maximum and minimum number of bounces on DIO0. The reset push button S1 (pin 88) returns the digit to 0.
 
 ## Verification by simulation (including items out of scope)
 
-The Verilog of the text, `debounce.v` and `seg7_decoder.v` were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+The Verilog of the text, `debounce.v` and `seg7_decoder.v` were run again with Verilator 5.042, Verilator 5.053, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
 The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-seg7-tb.v` `sim/09-button-seg7-raw-tb.v`
-(`-raw-tb.v` is `tb_btn_seg` with only the circuit name changed to `top_raw`).
+(`-raw-tb.v` is `tb_btn_seg` with only the circuit name changed to `top_raw`). The 20K wrapper and constraints are `sim/09-button-seg7-20k.v` `sim/09-button-seg7-20k.cst`, the 9K constraints `sim/09-button-seg7.cst`.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
-| lint (`-Wall`) | 0 warnings | 0 | Agrees |
+| lint (`-Wall`, `top_btn_seg`) | 0 warnings | 0 | Agrees |
+| lint (`-Wall`, with the 20K `top_btn_seg_20k` added) | (not stated) | only the file-name warning `DECLFILENAME` (another module inside `seg7_decoder.v`) | Agrees |
 | Debounced circuit | n = 0, 1, 2, 3, seg = 0111111, 0000110, 1011011, 1001111 (3.0, 207.0, 411.0, 615.0 ms) | same | Agrees |
 | Circuit without debouncing | n = 0, 2, 4, 6 | same | Agrees |
-| Synthesis (0.33) | LUT 39, MUX 10, ALU 24, FF 35 | same (7 DFFs of the FFs are for `seg`) | Agrees |
-| Synthesis (0.70+16) | the 0.69 column (LUT 45, MUX2_LUT 24, ALU 24, FF 35) | same | Agrees |
-| nextpnr (`json` of 0.33) | LUT4 67, IOB 10, 126.39 MHz | same | Agrees |
-| nextpnr (`json` of 0.70+16) | LUT4 73, IOB 10, 167.73 MHz | same | Agrees |
-| Size of `top.fs` | 2,069,320 bytes | same | Agrees |
-| Synthesis and place-and-route for the 20K (`sim/09-button-seg7-20k.v` `sim/09-button-seg7-20k.cst`, `-family gw2a` of Yosys 0.70+16, `GW2AR-LV18QN88C8/I7`) | passes with the pins of the table below Fig. 4 | passed. IOB 10 / 384, LUT4 71 / 20,736, ALU 28, DFF 35, estimated maximum frequency 372.86 MHz (PASS at 27 MHz). The `.fs` is 1,358 lines, 4,618,782 characters. The lint gives only the file-name warning `DECLFILENAME` | Passes (programming not run) |
+| Synthesis (20K, 0.70+16, `-family gw2a`) | LUT 43, MUX2_LUT 23, ALU 24, FF 35 | same (LUT1 3, LUT2 1, LUT3 13, LUT4 26, MUX2_LUT5 16, MUX2_LUT6 7, FFs DFF 7, DFFR 20, DFFRE 4, DFFS 3, DFFSE 1) | Agrees |
+| nextpnr (20K) | LUT4 71, IOB 10, 372.86 MHz | same (ALU 28, DFF 35, PASS at 27 MHz) | Agrees |
+| Size of `top.fs` (20K) | 4,618,782 bytes | same | Agrees |
+| Synthesis (9K, 0.33) | LUT 39, MUX 10, ALU 24, FF 35 | same (7 DFFs of the FFs are for `seg`) | Agrees |
+| Synthesis (9K, 0.70+16) | the 0.69 column (LUT 45, MUX2_LUT 24, ALU 24, FF 35) | same | Agrees |
+| nextpnr (9K, `json` of 0.33) | LUT4 67, IOB 10, 126.39 MHz | same | Agrees |
+| nextpnr (9K, `json` of 0.70+16) | LUT4 73, IOB 10, 167.73 MHz | same | Agrees |
+| Size of `top.fs` (9K) | 2,069,320 bytes | same | Agrees |
 
 Numbers not checked: the number of bounces of the real button.
 
@@ -636,4 +768,5 @@ Original work.
 - `debounce`: 6-3. `seg7_decoder`: 1-8. Pin numbers and how to write the constraints: 8-5
 - Pin order of the 5161AS (notch to the left, the lower 5 pins are e, d, COM, c, dp and the upper 5 pins g, f, COM, a, b): the `seg7` table of tommie-fence
   (`docs/01-syntax.md` of breadboard-fence)
-- The board's reset push button (pin 4) and clock (pin 52): the constraints files of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
+- The 20K board's reset push button S1 (pin 88) and clock (pin 4): the constraints files of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (`hdmi/src/hdmi.cst`, `led/blink_leds/src/blink_leds.cst`)
+- The 9K board's reset push button (pin 4) and clock (pin 52): the constraints files of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)

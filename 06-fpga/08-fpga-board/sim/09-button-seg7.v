@@ -2,9 +2,9 @@
 module top_btn_seg #(
     parameter CLK_HZ = 27_000_000
 ) (
-    input        clk,       // 52 番ピン。ボードの 27 MHz
-    input        rst_n,     // 4 番ピン。ボードの押しボタン (押すと 0)
-    input        btn_n,     // IO25。ブレッドボードの押しボタン (押すと 0)
+    input        clk,       // ボードの 27 MHz
+    input        rst_n,     // リセット (0 でリセット)。20K では top_btn_seg_20k がボードの S1 を反転して渡す
+    input        btn_n,     // ブレッドボードの押しボタン (押すと 0)
     output [6:0] seg        // {g, f, e, d, c, b, a}。1 で点灯
 );
     wire press;
