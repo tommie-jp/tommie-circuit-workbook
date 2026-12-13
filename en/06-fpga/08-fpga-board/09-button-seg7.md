@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: c6ecdb1b8fd904ca5fcfe6cb264b2aac2b2f5050
+ja: 78dd7a853608660d8304f5d87b582676d0bf229e
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
@@ -393,7 +393,7 @@ Take the forward voltage V<sub>F</sub> of the red LED as **2.0 V (rough guide, n
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 Display, resistors on 1 board, no AD3, battery-ready
+title: Fig. 3 Display, resistors, AD3 on 1 board, battery-ready
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -415,6 +415,11 @@ parts:
   R5: resistor e52 f52 330 cap=right
   R6: resistor e54 f54 330 cap=right
   R7: resistor e56 f56 330 cap=right
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO4, DIO3, DIO2, DIO1, DIO0, DIO7, DIO6, DIO5, GND]
 wires:
   - BAT.+ -- a1 red
   - BAT.- -- -t3 black
@@ -438,6 +443,16 @@ wires:
   - g52 -- g46 white
   - h54 -- h47 white
   - i56 -- i49 white
+  - -t63 -- -b63 black
+  - AD.DIO4 -- i34 green [v-28, h52, v-98, h-90]
+  - AD.DIO3 -- i35 green [v-16, h32, v-130, h-90]
+  - AD.DIO2 -- h36 green [v-20, h12, v-146, h-90]
+  - AD.DIO1 -- g37 green [v-20, h-8, v-166, h-90]
+  - AD.DIO0 -- g33 green
+  - AD.DIO7 -- d56 green [v-46, h226, v-216]
+  - AD.DIO6 -- c54 green [v-36, h206, v-246]
+  - AD.DIO5 -- b52 green [v-26, h186, v-276]
+  - AD.GND -- -b61 black [v-16, h196]
 ```
 
 </details>
@@ -451,7 +466,7 @@ wires:
 - Black only for GND. The FPGA GND (pin 39, `a11`), the push button and COM2 go to the upper − rail. Red only for the + from the batteries to the board's `5V`
 - The battery wiring is the same as "Running on batteries" in 8-3. The battery + goes to `a1`, the − to the upper − rail (column 3), from the cathode column (`a5`) of D<sub>1</sub> (`b1`–`b5`) to the upper + rail, and from the + rail down to `5V` (`a10`). D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for counting away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
 - **Do not run a wire from the + rail (about 4.2 V) to an FPGA IO, a resistor or the display** (the IO is 3.3 V. 0-3)
-- **The AD3 is not drawn.** It connects as in the schematic (Fig. 2): DIO1–DIO7 on the FPGA side of the resistors (the lower part of `i34`–`g37` for R1–R4, the upper part of `b52`–`d56` for R5–R7), and DIO0 (the button) on the lower part of column 33 of the push button (`g33` or similar). The AD3 GND goes to the − rail. Fig. 6 of the 9K shows how to run the AD3 wires
+- The green wires of the AD3 go to the FPGA side of the resistors: DIO1–DIO4 to R1–R4 (`i34`–`g37`, lower part), DIO5–DIO7 to R5–R7 (`b52`–`d56`, upper part), and DIO0 (the button) to the lower part of column 33 of the push button (`g33`). The AD3 GND goes to the lower − rail, and the upper and lower − rails are joined at column 63. The DIO0 wire crosses the bundle of blue wires (there is no other way through)
 - The display side of the resistors sits at the LED voltage (around 2 V), which does not reach H for Logic, so it is not read
 - The signals change only when the button is pressed, and stay within 3 MHz
 

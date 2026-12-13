@@ -392,7 +392,7 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 7 セグと抵抗を 1 枚のブレッドボードに組む。AD3 は省いた。電池でも動かせる
+title: 図3 7 セグと抵抗と AD3 を 1 枚のブレッドボードに組む。電池でも動かせる
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -414,6 +414,11 @@ parts:
   R5: resistor e52 f52 330 cap=right
   R6: resistor e54 f54 330 cap=right
   R7: resistor e56 f56 330 cap=right
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO4, DIO3, DIO2, DIO1, DIO0, DIO7, DIO6, DIO5, GND]
 wires:
   - BAT.+ -- a1 red
   - BAT.- -- -t3 black
@@ -437,6 +442,16 @@ wires:
   - g52 -- g46 white
   - h54 -- h47 white
   - i56 -- i49 white
+  - -t63 -- -b63 black
+  - AD.DIO4 -- i34 green [v-28, h52, v-98, h-90]
+  - AD.DIO3 -- i35 green [v-16, h32, v-130, h-90]
+  - AD.DIO2 -- h36 green [v-20, h12, v-146, h-90]
+  - AD.DIO1 -- g37 green [v-20, h-8, v-166, h-90]
+  - AD.DIO0 -- g33 green
+  - AD.DIO7 -- d56 green [v-46, h226, v-216]
+  - AD.DIO6 -- c54 green [v-36, h206, v-246]
+  - AD.DIO5 -- b52 green [v-26, h186, v-276]
+  - AD.GND -- -b61 black [v-16, h196]
 ```
 
 </details>
@@ -450,7 +465,7 @@ wires:
 - 黒は GND だけ。FPGA の GND (39 番、`a11`)・押しボタン・COM2 を上の − レールへ。赤は電池からボードの `5V` までの + だけ
 - 電池の配線は 8-3 の「電池で動かす」と同じ。電池の + は `a1`、− は上の − レール (3 列)、D<sub>1</sub> (`b1`〜`b5`) のカソードの列 (`a5`) から上の + レールへ、+ レールから `5V` (`a10`) へ下ろす。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して数えるときに使う。`5V` のピンから入れて動くかは確かめていない
 - **+ レール (約 4.2 V) から FPGA の IO・抵抗・7 セグへ線を引かない** (IO は 3.3 V。0-3)
-- **AD3 は図に描いていない。** つなぎ方は回路図 (図2) のとおりで、DIO1〜DIO7 は抵抗の FPGA 側 (R1〜R4 は `i34`〜`g37` の下の段、R5〜R7 は `b52`〜`d56` の上の段)、DIO0 (ボタン) は押しボタンの 33 列の下の段 (`g33` など)。AD3 の GND は − レールへ。9K の図6 に AD3 の線の引き方がある
+- AD3 の緑の線は、DIO1〜DIO4 を R1〜R4 の FPGA 側 (`i34`〜`g37`、下の段)、DIO5〜DIO7 を R5〜R7 の FPGA 側 (`b52`〜`d56`、上の段)、DIO0 (ボタン) を押しボタンの 33 列の下の段 (`g33`) へ挿す。AD3 の GND は下の − レールへ挿し、上下の − レールは 63 列でつなぐ。DIO0 の線は青の線の束を渡る (ほかに通す道が無い)
 - 抵抗の 7 セグ側は LED の電圧 (2 V 前後) で Logic の H にかからないので読まない
 - 信号は押したときだけ変わり、3 MHz 以下に収まる
 
