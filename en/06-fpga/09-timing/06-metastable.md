@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 3b6bc30a1dc2d1e67aeb6f71a751addd53d6041f
+ja: 31e49e6c113cce6f426bdde7a633ac719d150837
 ---
 
 # 9-6 Seeing metastability
@@ -44,7 +44,7 @@ MTBF = e^(t/τ) ÷ (W × f_clk × f_data)
   f_data number of input changes per second (2 × 10^6 for a 1 MHz square wave)
 ```
 
-- The waiting time t is 1 clock minus the delay of the path from the first stage to the second. The place-and-route estimate below gave 36.39 ns
+- The waiting time t is 1 clock minus the delay of the path from the first stage to the second. The place-and-route estimate below gave 36.10 ns
 - Neither breadboard wires nor an oscilloscope can see ps events. **Only the count can be seen**, so an FF counts the disagreements and stretches each one to a length the AD3 can read (2.43 ms)
 
 ## Logic diagram
@@ -134,7 +134,7 @@ FFa is drawn upside down (the CLK pin on top). The CLK wire crosses the IN wire 
 - The top level `top_meta` (`sim/06-metastable-top.v`) sets a 16-bit counter to 0xFFFF when `err` becomes 1, and
   holds `err_out` at 1 while it counts down to 0 (65535 clocks = 2.43 ms). The on-board LED (pin 15) stays lit once any disagreement has occurred
 
-The pins are the same as in 9-2. IO75 is the input (from DIO2 of the AD3), IO74 is `sync_out` (to DIO1), IO73 is `err_out` (to DIO0).
+The pins are the same as in 9-2. IO77 (header pin 5) is the input (from DIO2 of the AD3), IO74 is `sync_out` (to DIO1), IO73 is `err_out` (to DIO0).
 The constraints are `sim/06-metastable-20k.cst` (`sim/02-sync-two-ff-20k.cst` of 9-2 with pin 15 for `led_n` added).
 
 ## Synthesis and place-and-route
@@ -150,9 +150,9 @@ gowin_pack -d GW2A-18C -o m.fs pm.json
 ```
 
 - Synthesis gave DFF 20 and DFFE 1 (`r1`, `ra`, `rb`, `err`, the 16 of `hold`, `seen`). **Both `ra` and `rb` remained**. The Gowin `DFF` in `dff1` can also be placed on the 20K family (GW2A)
-- `Max frequency` is 1550.39 MHz (slowest path 0.64 ns). Every FF-to-FF path is 0.64 ns or less, so
-  the paths from `r1` to `ra` and `rb` are also 0.64 ns or less. The minimum slack was reported as 36.39 ns
-- The time the first stage can wait to settle is at least 37.04 − 0.64 ≈ 36.39 ns
+- `Max frequency` is 1068.38 MHz (slowest path 0.94 ns). Every FF-to-FF path is 0.94 ns or less, so
+  the paths from `r1` to `ra` and `rb` are also 0.94 ns or less. The minimum slack was reported as 36.10 ns
+- The time the first stage can wait to settle is at least 37.04 − 0.94 ≈ 36.10 ns
 
 ## Looking at it with the model
 
@@ -186,7 +186,7 @@ MTBF rough guide (W = 100 ps, τ = 50 ps, f_clk = 27 MHz, f_data = 2e6 /s)
   waiting time to settle   0.50 ns: log10(MTBF/s) =    0.61
   waiting time to settle   1.00 ns: log10(MTBF/s) =    4.95
   waiting time to settle   2.00 ns: log10(MTBF/s) =   13.64
-  waiting time to settle  36.39 ns: log10(MTBF/s) =  312.35
+  waiting time to settle  36.10 ns: log10(MTBF/s) =  309.83
 ```
 
 ## Simulated waveforms
@@ -237,14 +237,14 @@ Rough guide to the MTBF (from the model's assumed values W = 100 ps, τ = 50 ps)
 | 0.5 ns | 0.61 | about 4 seconds |
 | 1 ns | 4.95 | about 25 hours |
 | 2 ns | 13.64 | about 1.4 million years |
-| 36.39 ns (the second stage in this exercise) | 312.35 | 10<sup>312</sup> seconds (the age of the universe is of the order of 10<sup>17</sup> seconds) |
+| 36.10 ns (the second stage in this exercise) | 309.83 | 10<sup>309</sup> seconds (the age of the universe is of the order of 10<sup>17</sup> seconds) |
 
 Each 0.5 ns added to the waiting time multiplies the MTBF by e<sup>10</sup> ≈ 20 000. That is why a synchronizer that waits 1 clock until the second stage works.
 Conversely, if a faster clock cuts the waiting time below 1 ns, disagreements start to appear often enough for the monitor circuit to count them (rough guide).
 
 ## Schematic and wiring diagram
 
-The schematic is Fig. 3 of 9-2 as it is (IO75 ← DIO2, IO74 → DIO1, IO73 → DIO0). The wiring diagram is also the same as Fig. 4 of 9-2; only the bitstream you program changes.
+The schematic is Fig. 3 of 9-2 as it is (IO77 ← DIO2, IO74 → DIO1, IO73 → DIO0). The wiring diagram is also the same as Fig. 4 of 9-2; only the bitstream you program changes.
 Fig. 3 shows it again with the battery wiring drawn in.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/06-metastable-1.svg)
@@ -253,7 +253,7 @@ Fig. 3 shows it again with the battery wiring drawn in.
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 As in 9-2, IO73→DIO0, IO74→DIO1, IO75←DIO2
+title: Fig. 3 As in 9-2, IO73→DIO0, IO74→DIO1, IO77←DIO2
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -281,12 +281,12 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
   - AD.DIO1 -- i11 yellow
-  - AD.DIO2 -- i12 blue
+  - AD.DIO2 -- i14 blue
 ```
 
 </details>
 
-- Placement is the same as Fig. 2 of 8-3 (`@ b10`). DIO0–DIO2 go to pins 1–3 of the bottom row (IO73–IO75, `i10`–`i12`)
+- Placement is the same as Fig. 2 of 8-3 (`@ b10`). DIO0 and DIO1 go to pins 1 and 2 of the bottom row (IO73, IO74, `i10`, `i11`), and DIO2 to pin 5 (IO77, `i14`). Pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2)
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
   **Whether the board runs when fed from the `5V` pin has not been checked** (8-3). Programming needs the USB-C cable
 - The on-board LED (pin 15) is on the board itself and needs no wiring
@@ -343,7 +343,7 @@ wires:
 | `clk` (the board's 27 MHz) | 4 (8-25) | 52 |
 | `err_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
 | `sync_out` (DIO1) | header pin 2 = IO74 | header pin 2 = IO37 |
-| `async_in` (DIO2) | header pin 3 = IO75 | header pin 3 = IO36 |
+| `async_in` (DIO2) | header pin 5 = IO77 | header pin 3 = IO36 |
 | `led_n` (on-board LED, lit at 0) | 15 (8-25) | 10 |
 
 Only the 5 `IO_LOC` lines change in the constraints file. The file is `sim/06-metastable.cst` (`sync2.cst` of 9-2 with pin 10 for `led_n` added).
@@ -368,7 +368,7 @@ gowin_pack -d GW1N-9C -o m.fs pm.json
 
 - Synthesis gives DFF 20 and DFFE 1, the same as the 20K. Both `ra` and `rb` remained
 - `Max frequency` is 1209.19 MHz (slowest path 0.83 ns). The minimum slack is 36.21 ns, so the first stage can wait at least 37.04 − 0.83 = 36.21 ns to settle
-- With a waiting time of 36.21 ns, the MTBF guide is log10(MTBF / s) = 310.78 (with the model's assumed values W = 100 ps, τ = 50 ps). The difference from the 36.39 ns of the 20K is 0.18 ns, and the MTBF differs only by e<sup>3.6</sup> ≈ 37 times
+- With a waiting time of 36.21 ns, the MTBF guide is log10(MTBF / s) = 310.78 (with the model's assumed values W = 100 ps, τ = 50 ps). The difference from the 36.10 ns of the 20K is 0.11 ns, and the MTBF differs only by e<sup>2.2</sup> ≈ 9 times
 - The 9K and the 20K use different FPGA families, so τ and the window width (the assumed values of this exercise) are not necessarily the same either
 
 </details>
@@ -404,7 +404,7 @@ The supply is **3.3 V** (the FPGA pins), not the book's default 5 V. 5 V on an F
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 4 err_out never goes to 1 in 3 s (MTBF guide 10^312 s)
+title: Fig. 4 err_out never goes to 1 in 3 s (MTBF guide 10^309 s)
 device: ad3
 time: 300ms/div
 sample: 10kHz
@@ -421,8 +421,8 @@ Calculated values and values from the tools. Not measured on hardware.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
-| Time the first stage can wait | 36.39 ns or more | 37.04 ns − 0.64 ns (nextpnr estimate) |
-| Number of disagreements | 0 (MTBF guide 10<sup>312</sup> seconds) | calculated value (τ and W are assumed values) |
+| Time the first stage can wait | 36.10 ns or more | 37.04 ns − 0.94 ns (nextpnr estimate) |
+| Number of disagreements | 0 (MTBF guide 10<sup>309</sup> seconds) | calculated value (τ and W are assumed values) |
 | Number of disagreements (hardware, 1 hour) | to be measured | check that the on-board LED does not light and that `err_out` never shows a 1 |
 | Delay of `sync_out` | 37.04–74.07 ns (as in 9-2) | calculated value |
 
@@ -440,8 +440,8 @@ The files are `sim/06-metastable.v`, `sim/06-metastable-top.v`, `sim/06-metastab
 | model (Icarus Verilog 12.0, `-Wall`) | the `text` in the text | the same lines came out | Agrees |
 | times in Fig. 2 | edges of D, Q1 and Q | VCD values (in 1 fs steps) rounded to 1 ps | Agrees |
 | synthesis (Yosys 0.70+16, 20K) | DFF 20, DFFE 1 | same | Agrees |
-| place-and-route (20K, nextpnr-himbaechel 0.11.1-63, `--freq 27`) | 1550.39 MHz, minimum slack 36.39 ns | same (PASS at 27.00 MHz, minimum slack 36,392 ps). LUT4 43, ALU 18, DFF 21, IOB 5 | Agrees |
-| model MTBF (waiting time 36.39 ns) | log10 = 312.35 | same (Icarus Verilog 14.0 devel) | Agrees |
+| place-and-route (20K, nextpnr-himbaechel 0.11.1-63, `--freq 27`) | 1068.38 MHz, minimum slack 36.10 ns | same (PASS at 27.00 MHz, minimum slack 36,101 ps). LUT4 43, ALU 18, DFF 21, IOB 5 | Agrees |
+| model MTBF (waiting time 36.10 ns) | log10 = 309.83 | same (Icarus Verilog 14.0 devel) | Agrees |
 | `gowin_pack` (20K) | a bitstream is made | the `.fs` was made (not programmed) | Agrees |
 | 9K synthesis (Yosys 0.70+16) | DFF 20, DFFE 1 | same. With `ra` and `rb` as plain `reg` with `(* keep *)`, 18 FFs (DFF 2, DFFE 16) and `rb`, `err`, `seen` disappeared | Agrees |
 | 9K place-and-route | 1209.19 MHz, minimum slack 36.21 ns | same (PASS at 27.00 MHz). LUT4 43, ALU 18, DFF 21 | Agrees |
