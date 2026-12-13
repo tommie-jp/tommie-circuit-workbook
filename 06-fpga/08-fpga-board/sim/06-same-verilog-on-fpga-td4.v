@@ -1,9 +1,9 @@
-// Tang Nano 9K に TD4 を載せる最上位。TD4.v は Soft-FPGA-TD4 のまま変えない
+// Tang Nano に TD4 を載せる最上位 (9K と 20K で同じ。20K は top20k で包む)。TD4.v は Soft-FPGA-TD4 のまま変えない
 module top_td4 #(
     parameter CLK_HZ = 27_000_000
 ) (
-    input        clk,       // 52 番ピン。ボードの 27 MHz
-    input        rst_n,     // 4 番ピン。ボードの押しボタン (押すと 0)
+    input        clk,       // ボードの 27 MHz (20K は 4 番ピン、9K は 52 番ピン)
+    input        rst_n,     // 押しボタン。0 でリセット (20K は 88 番ピンを top20k で反転、9K は 4 番ピン)
     input  [3:0] sw_n,      // DIP スイッチ。ON で 0 (FPGA の中でプルアップ)
     output [3:0] led_n,     // ボードの LED。0 で点く
     output [3:0] out,       // out_port をヘッダにも出す。AD3 で読む

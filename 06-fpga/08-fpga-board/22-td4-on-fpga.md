@@ -16,13 +16,14 @@ device: FPGA
 > 手元の PC で通した。書き込みと、DIP スイッチ・LED・AD3 での確かめは実行していない。
 > 「見るべき値」はシミュレーションの値と計算値で、測った値ではない。
 
-8-6 では 1-1 のゲートを、Verilog を変えずに Tang Nano 9K に載せた。この題では 5-8 の 4 ビット CPU の TD4 を、
+8-6 では 1-1 のゲートを、Verilog を変えずに Tang Nano 20K に載せた。この題では 5-8 の 4 ビット CPU の TD4 を、
 **`TD4.v` を 1 行も変えずに**載せる。Pico 2 の主ループの役 (クロック・リセット・ピン) を最上位と制約ファイルが受け持つのは 8-6 の表のとおり。
+Tang Nano 9K で組むときは、題の終わりの「Tang Nano 9K で組むとき」を開く (8-2)。
 
 ## 回路図・実体配線図
 
-回路・部品・制約ファイル (`td4.cst`) は 8-6 と同じ (回路図は 8-6 の図3)。実体配線図は 8-6 の配線に電池を足して、ここに描く (図1)。
-DIP スイッチの 4 本が TD4 の `in_port`、AD3 の DIO3〜DIO0 が `out`、DIO4 が `td4_clk` (ヘッダの 5 番、IO25) を読む。
+回路・部品は 8-6 と同じ (回路図は 8-6 の図1)。制約ファイルは `sim/22-td4-on-fpga-20k.cst`。実体配線図は 8-6 の配線に電池を足して、ここに描く (図1)。
+DIP スイッチの 4 本が TD4 の `in_port`、AD3 の DIO3〜DIO0 が `out`、DIO4 が `td4_clk` (ヘッダの 5 番、IO77) を読む。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-1.svg)
 
@@ -30,7 +31,91 @@ DIP スイッチの 4 本が TD4 の `in_port`、AD3 の DIO3〜DIO0 が `out`�
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図1 配線は 8-6 と同じ。電池と D1 は右の 35〜39 列
+title: 図1 AD3 はヘッダの 1〜5 番、DIP スイッチは 8〜11 番。電池でも動かせる
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  SW1: dip-switch4 @ e33 r180
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t38 -- -b38 black
+  - a33 -- -t33 black
+  - a34 -- -t34 black
+  - a35 -- -t35 black
+  - a36 -- -t36 black
+  - j17 -- j36 yellow [v24]
+  - j18 -- j35 orange [v17]
+  - j19 -- j34 yellow [v10]
+  - j20 -- j33 orange [v3]
+  - AD.DIO3 -- j10 green
+  - AD.DIO2 -- j11 green
+  - AD.DIO1 -- j12 green
+  - AD.DIO0 -- j13 green
+  - AD.DIO4 -- j14 purple
+  - AD.GND -- -b25 black
+```
+
+</details>
+
+- 20K は 10 列から挿す (8-3 の図2)。AD3 へ出す 5 本は 8-6 と同じくヘッダの 1〜5 番、DIP スイッチはその先の 8〜11 番 (IO27・IO28・IO25・IO26) で、33〜36 列に挿す
+- 20K のヘッダの 6・7 番 (IO15・IO16) はボードの LED にもつながるピンなので、外へ出す信号には使わない (8-25)
+- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。左の 1〜9 列に置いた。
+  赤は電池からボードの `5V` (10 列) までの + だけで、上の + のレールから IO のピンへ線を引かない
+- 5 Hz の TD4 は電池で PC から離しても動く。書き込みだけは USB-C のケーブルで行う
+
+`top_td4` も `TD4.v` も変えず、20K のボタン (押すと 1) を反転する包み `sim/22-td4-on-fpga-20k.v` (`top20k`) で包む (8-25)。
+20K の制約ファイル `sim/22-td4-on-fpga-20k.cst` のピンの行 (プルアップなどの `IO_PORT` の行は省いた):
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "btn" 88;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "sw_n[3]" 27;
+IO_LOC "sw_n[2]" 28;
+IO_LOC "sw_n[1]" 25;
+IO_LOC "sw_n[0]" 26;
+IO_LOC "led_n[0]" 15;
+IO_LOC "led_n[1]" 16;
+IO_LOC "led_n[2]" 17;
+IO_LOC "led_n[3]" 18;
+IO_LOC "out[3]" 73;
+IO_LOC "out[2]" 74;
+IO_LOC "out[1]" 75;
+IO_LOC "out[0]" 85;
+IO_LOC "td4_clk" 77;
+```
+
+### Tang Nano 9K で組むとき
+
+<details><summary>9K の実体配線図・ピンの表・制約ファイル・合成の結果 (図4)</summary>
+
+9K (8-2) の回路図は 8-6 の図3、制約ファイルは `td4.cst` (`sim/06-same-verilog-on-fpga-td4.cst`)。9K は `top_td4` をそのまま最上位にする (ボタンは押すと 0 なので包みは要らない)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 9K で組むとき。電池と D1 は右の 35〜39 列
 board: full
 parts:
   U1: tang-nano-9k @ b1
@@ -75,98 +160,39 @@ wires:
 </details>
 
 - 置き方と線の色は 8-6 の図4 と同じ。DIP スイッチは 28〜31 列で、FPGA の 17〜20 番ピン (IO51・IO53・IO54・IO55) から黄と橙の線
-- 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。DIP スイッチの右の 35〜39 列に置いた。
-  赤は電池からボードの `5V` (18 列) までの + だけで、上の + のレールから IO のピンへ線を引かない
-- 5 Hz の TD4 は電池で PC から離しても動く。書き込みだけは USB-C のケーブルで行う
+- 電池と D<sub>1</sub> は DIP スイッチの右の 35〜39 列に置いた。赤は電池からボードの `5V` (18 列) までの + だけ
 
-### Tang Nano 20K で組むとき
+| 信号 | 20K | 9K |
+| --- | --- | --- |
+| クロック `clk` (27 MHz) | 4 番 | 52 番 |
+| ボタン (S1) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) | 4 番 (`rst_n`、押すと 0) |
+| `out[3]`〜`out[0]` (AD3 の DIO3〜DIO0) | IO73・IO74・IO75・IO85 (ヘッダの 1〜4 番) | IO38・IO37・IO36・IO39 (ヘッダの 1〜4 番) |
+| `td4_clk` (AD3 の DIO4) | IO77 (ヘッダの 5 番) | IO25 (ヘッダの 5 番) |
+| `sw_n[3]`〜`sw_n[0]` (DIP スイッチ) | IO27・IO28・IO25・IO26 (ヘッダの 8〜11 番) | IO51・IO53・IO54・IO55 (ヘッダの 17〜20 番) |
+| `led_n[0]`〜`led_n[3]` (ボードの LED) | 15・16・17・18 番 | 10・11・13・14 番 |
 
-20K は 10 列から挿す (8-3 の図2)。AD3 へ出す 5 本は 8-6 と同じくヘッダの 1〜5 番、DIP スイッチはその先の 8〜11 番に替えた。
-20K のヘッダの 6・7 番 (IO15・IO16) はボードの LED にもつながるピンなので、外へ出す信号には使わない (8-25)。
+- **9K の IO25 はヘッダの 5 番で、20K の IO25 (ヘッダの 10 番) とは別のピンである。** 番号が同じでも場所は違うので、表の「ヘッダの何番」で挿す
+- ボードのクロック (52 番)・押しボタン (4 番)・LED (10・11・13・14 番) は Sipeed の TangNano-9K-example の `led/src/9K_LED_project.cst` による
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-2.svg)
+9K の合成・配置配線は、8-4 の 9K の打ち方で通した (yosys 0.33・nextpnr 0.11.1-54・gowin_pack。書き込みは未実行)。
 
-<details><summary>図の元 (bread フェンス)</summary>
-
-```bread
-# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図2 Tang Nano 20K で組むとき。AD3 はヘッダの 1〜5 番、DIP スイッチは 8〜11 番
-board: full
-parts:
-  U1: tang-nano-20k @ b10
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: 電池 4.5V (単3×3)
-    pins: ["+", "-"]
-  D1: schottky b1 b5 1N5819 cap=above
-  SW1: dip-switch4 @ e33 r180
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic
-    pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
-wires:
-  - BAT.+ -- a1 red
-  - BAT.- -- -t3 black
-  - a5 -- +t5 red
-  - +t10 -- a10 red
-  - -t11 -- a11 black
-  - -t38 -- -b38 black
-  - a33 -- -t33 black
-  - a34 -- -t34 black
-  - a35 -- -t35 black
-  - a36 -- -t36 black
-  - j17 -- j36 yellow [v24]
-  - j18 -- j35 orange [v17]
-  - j19 -- j34 yellow [v10]
-  - j20 -- j33 orange [v3]
-  - AD.DIO3 -- j10 green
-  - AD.DIO2 -- j11 green
-  - AD.DIO1 -- j12 green
-  - AD.DIO0 -- j13 green
-  - AD.DIO4 -- j14 purple
-  - AD.GND -- -b25 black
+```bash
+# WSL2 の bash
+yosys -p "read_verilog top_td4.v blink.v TD4.v; synth_gowin -top top_td4 -json top_td4.json; stat"
+nextpnr-himbaechel --json top_td4.json --write pnr_td4.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=td4.cst --freq 27
+gowin_pack -d GW1N-9C -o top_td4.fs pnr_td4.json
+openFPGALoader -b tangnano9k top_td4.fs
 ```
+
+| 回路 | 合成した結果 (yosys 0.33) | nextpnr の最高の周波数の見積り |
+| --- | --- | --- |
+| `top_td4` (9K) | LUT 50 (LUT1 25・LUT2 8・LUT3 8・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 27 MHz のクロック 150.74 MHz、TD4 のクロック 226.24 MHz |
+
+yosys 0.70+16 で合成すると、9K でも LUT 28 (LUT1 8・LUT2 1・LUT3 5・LUT4 14)・ALU 29・FF 35、nextpnr の LUT4 62 になる。
+最高の周波数の見積りは `div.clk` 207.34 MHz・`cpu.clock` 182.25 MHz (クロックの名前も版で変わる)。
 
 </details>
-
-| 信号 | 9K | 20K |
-| --- | --- | --- |
-| クロック `clk` (27 MHz) | 52 番 | 4 番 |
-| ボタン (S1) | 4 番 (`rst_n`、押すと 0) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) |
-| `out[3]`〜`out[0]` (AD3 の DIO3〜DIO0) | IO38・IO37・IO36・IO39 (ヘッダの 1〜4 番) | IO73・IO74・IO75・IO85 (ヘッダの 1〜4 番) |
-| `td4_clk` (AD3 の DIO4) | IO25 (ヘッダの 5 番) | IO77 (ヘッダの 5 番) |
-| `sw_n[3]`〜`sw_n[0]` (DIP スイッチ) | IO51・IO53・IO54・IO55 (ヘッダの 17〜20 番) | IO27・IO28・IO25・IO26 (ヘッダの 8〜11 番) |
-| `led_n[0]`〜`led_n[3]` (ボードの LED) | 10・11・13・14 番 | 15・16・17・18 番 |
-
-`top_td4` も `TD4.v` も変えず、ボタンを反転する包み `sim/22-td4-on-fpga-20k.v` (`top20k`) で包む。20K の制約ファイル `sim/22-td4-on-fpga-20k.cst` で替わる行。
-
-```text
-IO_LOC "clk" 4;
-IO_LOC "btn" 88;
-IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "sw_n[3]" 27;
-IO_LOC "sw_n[2]" 28;
-IO_LOC "sw_n[1]" 25;
-IO_LOC "sw_n[0]" 26;
-IO_LOC "led_n[0]" 15;
-IO_LOC "led_n[1]" 16;
-IO_LOC "led_n[2]" 17;
-IO_LOC "led_n[3]" 18;
-IO_LOC "out[3]" 73;
-IO_LOC "out[2]" 74;
-IO_LOC "out[1]" 75;
-IO_LOC "out[0]" 85;
-IO_LOC "td4_clk" 77;
-```
-
-- **20K の IO25 はヘッダの 10 番で、9K の IO25 (ヘッダの 5 番) とは別のピンである。** 番号が同じでも場所は違うので、表の「ヘッダの何番」で挿す
-- 合成・配置配線・ビットストリーム作りは 8-25 の 4 手の 20K の側で通した (書き込みは未実行)。LUT4 62・ALU 34・DFF 35・IOB 15、
-  最高の周波数の見積りは 27 MHz のクロック 385.06 MHz・TD4 のクロック 406.67 MHz
 
 ## 論理図
 
@@ -182,10 +208,10 @@ skinparam defaultFontName "Noto Sans CJK JP"
 skinparam rectangle {
   RoundCorner 6
 }
-title 図3 top_td4 は TD4.v を変えずに入れ、クロック・入力・出力の向きだけを合わせる
+title 図2 top_td4 は TD4.v を変えずに入れ、クロック・入力・出力の向きだけを合わせる
 
-rectangle "52 番ピン\n27 MHz" as CLK
-rectangle "4 番ピン\n押しボタン (押すと 0)" as BTN
+rectangle "4 番ピン\n27 MHz" as CLK
+rectangle "88 番ピンの押しボタン\n(押すと 1。top20k で反転し\nrst_n は押すと 0)" as BTN
 rectangle "DIP スイッチ\nsw_n[3:0] (ON で 0)" as SW
 rectangle "blink\nBLINK_HZ = 5" as DIV #FFF8E1
 rectangle "NOT × 4" as INV #E6F4EA
@@ -217,12 +243,12 @@ CPU --> OUT : out_port
 ### top_td4.v — TD4
 
 ```verilog
-// Tang Nano 9K に TD4 を載せる最上位。TD4.v は Soft-FPGA-TD4 のまま変えない
+// Tang Nano に TD4 を載せる最上位 (9K と 20K で同じ。20K は top20k で包む)。TD4.v は Soft-FPGA-TD4 のまま変えない
 module top_td4 #(
     parameter CLK_HZ = 27_000_000
 ) (
-    input        clk,       // 52 番ピン。ボードの 27 MHz
-    input        rst_n,     // 4 番ピン。ボードの押しボタン (押すと 0)
+    input        clk,       // ボードの 27 MHz (20K は 4 番ピン、9K は 52 番ピン)
+    input        rst_n,     // 押しボタン。0 でリセット (20K は 88 番ピンを top20k で反転、9K は 4 番ピン)
     input  [3:0] sw_n,      // DIP スイッチ。ON で 0 (FPGA の中でプルアップ)
     output [3:0] led_n,     // ボードの LED。0 で点く
     output [3:0] out,       // out_port をヘッダにも出す。AD3 で読む
@@ -248,6 +274,23 @@ endmodule
 **TD4 のクロックに、分周した信号 (`slow`) をそのまま使っている。** 2-17 で「やってはいけない」とする書き方である。
 `TD4.v` はクロックイネーブルの入力を持たないので、変えずに載せるにはこうするしかない。
 5 Hz なら間に合いの心配は無いが、速い回路ではクロックイネーブル (2-5) に書き直す。
+
+### top20k — 20K の包み
+
+```verilog
+// 8-22 の top_td4 を Tang Nano 20K に載せる包み。20K のボタンは押すと 1 なので、反転して rst_n に渡す (8-25)。
+// top_td4 (sim/06-same-verilog-on-fpga-td4.v) も TD4.v も変えない
+module top20k (
+    input        clk,       // 4 番ピン。ボードの 27 MHz
+    input        btn,       // 88 番ピン。ボードの押しボタン S1 (押すと 1)
+    input  [3:0] sw_n,      // DIP スイッチ。ヘッダの 8〜11 番 (IO27・IO28・IO25・IO26)。ON で 0
+    output [3:0] led_n,     // ボードの LED (15〜18 番ピン)。0 で点く
+    output [3:0] out,       // ヘッダの 1〜4 番 (IO73・IO74・IO75・IO85)。AD3 の DIO3〜DIO0
+    output       td4_clk    // ヘッダの 5 番 (IO77)。AD3 の DIO4
+);
+    top_td4 u (.clk(clk), .rst_n(~btn), .sw_n(sw_n), .led_n(led_n), .out(out), .td4_clk(td4_clk));
+endmodule
+```
 
 ### lint
 
@@ -318,25 +361,26 @@ after TD4 clock 11: pc=2 out=0110
 
 ## 合成・配置配線
 
-8-4 と同じ 3 手を通した (yosys 0.33・nextpnr 0.11.1-54・gowin_pack。書き込みは未実行)。
+8-25 の 20K の打ち方で 3 手を通した (yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
-yosys -p "read_verilog top_td4.v blink.v TD4.v; synth_gowin -top top_td4 -json top_td4.json; stat"
-nextpnr-himbaechel --json top_td4.json --write pnr_td4.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=td4.cst --freq 27
-gowin_pack -d GW1N-9C -o top_td4.fs pnr_td4.json
-openFPGALoader -b tangnano9k top_td4.fs
+yosys -p "read_verilog top20k.v top_td4.v blink.v TD4.v; synth_gowin -family gw2a -top top20k -json top20k.json; stat"
+nextpnr-himbaechel --json top20k.json --write pnr_td4.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=22-td4-on-fpga-20k.cst --freq 27
+gowin_pack -d GW2A-18C -o top20k.fs pnr_td4.json
+openFPGALoader -b tangnano20k top20k.fs
 ```
 
-| 回路 | 合成した結果 (yosys 0.33) | nextpnr の最高の周波数の見積り |
+| 回路 | 合成した結果 (yosys 0.70+16) | nextpnr の最高の周波数の見積り |
 | --- | --- | --- |
-| `top_td4` | LUT 50 (LUT1 25・LUT2 8・LUT3 8・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 27 MHz のクロック 150.74 MHz、TD4 のクロック 226.24 MHz |
+| `top20k` | LUT 28 (LUT1 7・LUT2 5・LUT3 7・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29。nextpnr の数え方で LUT4 62・ALU 34・DFF 35・IOB 15 | 27 MHz のクロック 385.06 MHz、TD4 のクロック 406.67 MHz |
 
-- `top_td4` の FF のうち DFFR・DFFRE の 23 個は `blink` (22 ビットのカウンタと `slow`)、DFFC・DFFCE の 12 個が TD4 の分
+- `top20k` の FF のうち DFFR・DFFRE の 23 個は `blink` (22 ビットのカウンタと `slow`)、DFFC・DFFCE の 12 個が TD4 の分
 - TD4 のレジスタは A・B・OUT・PC の 4 ビット × 4 と桁上げの 1 ビットで 17 ビットあるが、合成すると 12 個になった。
   ROM の中身が決まっていて、どこにも効かないレジスタを yosys が消したと見られる。どう消えたかは 8-23 で報告を読む
-- TD4 のクロックは 5 Hz で使うので、最高の周波数の見積りより 4 千万倍以上遅い。間に合いの心配は無い
+- TD4 のクロックは 5 Hz で使うので、最高の周波数の見積りより 8 千万倍以上遅い。間に合いの心配は無い
+- OS の yosys 0.33 は `synth_gowin` に `-family` の指定が無く、20K の合成はできない (8-25)
 
 ## 計器の設定
 
@@ -356,7 +400,7 @@ openFPGALoader -b tangnano9k top_td4.fs
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図4 TD4 の out は 5 Hz のクロックの立ち上がりで変わり、10 クロック (2 s) で 1 巡りする
+title: 図3 TD4 の out は 5 Hz のクロックの立ち上がりで変わり、10 クロック (2 s) で 1 巡りする
 device: ad3
 time: 250ms/div
 start: -150ms
@@ -395,22 +439,23 @@ trigger: td4_clk rising at 0s
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_td4.v` `tb_td4.v` を走らせ直した。
+Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_td4.v` `tb_td4.v` と 20K の包み `sim/22-td4-on-fpga-20k.v`・`sim/22-td4-on-fpga-20k.cst` を走らせ直した。
 `blink.v` は 2-7、`TD4.v` は Soft-FPGA-TD4 の `verilator-TD4/TD4.v` (コミット b74bed1) を使った。
-置き場は 8-6 と同じ `sim/06-same-verilog-on-fpga-td4.v` `sim/06-same-verilog-on-fpga-td4-tb.v`。
+`top_td4.v` と `tb_td4.v` の置き場は 8-6 と同じ `sim/06-same-verilog-on-fpga-td4.v` `sim/06-same-verilog-on-fpga-td4-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (`TD4.v`、`--no-timing`、`-Wall` なし) | 警告 0 件 | 0 件 | 合った |
 | lint (`top_td4.v blink.v TD4.v`、`-Wall`) | 10 件 (ASSIGNDLY 5・PROCASSINIT 2・SYNCASYNCNET 3) | 同じ 10 件。`top_td4.v` の `slow` が 1 件 | 合った |
 | TD4 の `out` の並び (12 クロック) | 0011 0110 1100 1000 1000 1100 0110 0011 0001 0001 0011 0110 | 同じ。pc は 1〜9、0、1、2 | 合った |
-| 図4 の 4 本の pattern | `out3`〜`out0` の 13 個ずつ | 上の並びから読み直して同じ | 合った |
-| 合成 `top_td4` | LUT 50 (25・8・8・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 同じ | 合った |
-| nextpnr `top_td4` (0.33 の `json`) | 27 MHz のクロック 150.74 MHz、TD4 のクロック 226.24 MHz | 同じ (`div.clk` 150.74・`slow` 226.24。使用量は LUT4 86・ALU 36・DFF 35・IOB 15) | 合った |
-| nextpnr `top_td4` (0.70+16 の `json`) | (記載なし) | LUT 28 (LUT1 8・LUT2 1・LUT3 5・LUT4 14)・ALU 29・FF 35。LUT4 62。`div.clk` 207.34 MHz・`cpu.clock` 182.25 MHz (クロックの名前も版で変わる) | 近い (版の差。TD4 のクロックの数は 0.33 より低い) |
-| 20K (`top20k`、`sim/22-td4-on-fpga-20k.v`・`sim/22-td4-on-fpga-20k.cst`、0.70+16) | LUT4 62・ALU 34・DFF 35・IOB 15、385.06 MHz・406.67 MHz | 同じ (`u.clk`・`u.cpu.clock`)。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
+| 図3 の 4 本の pattern | `out3`〜`out0` の 13 個ずつ | 上の並びから読み直して同じ | 合った |
+| 合成 `top20k` (0.70+16) | LUT 28 (7・5・7・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29 | 同じ | 合った |
+| nextpnr `top20k` | LUT4 62・ALU 34・DFF 35・IOB 15、385.06 MHz・406.67 MHz | 同じ (`u.clk`・`u.cpu.clock`)。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
+| 9K の合成 `top_td4` (0.33) | LUT 50 (25・8・8・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 同じ | 合った |
+| 9K の nextpnr `top_td4` (0.33 の `json`) | 27 MHz のクロック 150.74 MHz、TD4 のクロック 226.24 MHz | 同じ (`div.clk` 150.74・`slow` 226.24。使用量は LUT4 86・ALU 36・DFF 35・IOB 15) | 合った |
+| 9K の nextpnr `top_td4` (0.70+16 の `json`) | LUT 28 (8・1・5・14)・ALU 29・FF 35、LUT4 62、207.34 MHz・182.25 MHz | 同じ (`div.clk`・`cpu.clock`) | 合った |
 
-確かめていない数: 実機 (9K・20K) の DIP スイッチ・LED・AD3 の測定。
+確かめていない数: 実機 (20K・9K) の DIP スイッチ・LED・AD3 の測定。
 
 ## 出典
 
@@ -419,4 +464,5 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で�
 - TD4 の Verilog と Pico 2 での動かし方: [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4) の `verilator-TD4/TD4.v` と `main.cpp`。
   TD4.v の元は [asfdrwe/simpleTD4](https://github.com/asfdrwe/simpleTD4) (MIT ライセンス)。simpleTD4 の README は、
   初代の Sipeed Tang Nano (Tang Nano 9K の前の機種) で動かす手順を書いている
-- ボードのクロック (52 番)・押しボタン (4 番)・LED (10・11・13・14 番): Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の `led/src/9K_LED_project.cst`
+- 20K のボードのクロック (4 番)・押しボタン (88 番)・LED (15〜18 番): 8-25 (Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example))
+- 9K のボードのクロック (52 番)・押しボタン (4 番)・LED (10・11・13・14 番): Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の `led/src/9K_LED_project.cst`

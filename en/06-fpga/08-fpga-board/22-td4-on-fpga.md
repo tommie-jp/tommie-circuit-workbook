@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: 7b8ecbb103763b403feeb5c93b3e6663978ff5ad
+ja: d57d014dcf04406868c14fddf79af10327d62369
 ---
 
 # 8-22 Running the TD4 on an FPGA — TD4.v unchanged, with a divided 5 Hz as its clock
@@ -17,13 +17,14 @@ ja: 7b8ecbb103763b403feeb5c93b3e6663978ff5ad
 > were run on a PC. Programming and the checks with the DIP switch, the LEDs and the AD3 have not been run.
 > The "Values to check" are simulation values and calculated values, not measured values.
 
-8-6 put the gates of 1-1 on the Tang Nano 9K without changing the Verilog. This exercise puts the 4-bit CPU TD4 of 5-8 on it
+8-6 put the gates of 1-1 on the Tang Nano 20K without changing the Verilog. This exercise puts the 4-bit CPU TD4 of 5-8 on it
 **without changing a single line of `TD4.v`**. The top level and the constraints file take over the role of the Pico 2 main loop (clock, reset, pins), as in the table of 8-6.
+To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the exercise (8-2).
 
 ## Schematic and wiring diagram
 
-The circuit, the parts and the constraints file (`td4.cst`) are the same as in 8-6 (the schematic is Fig. 3 of 8-6). The wiring diagram, the wiring of 8-6 with batteries added, is drawn here (Fig. 1).
-The 4 lines of the DIP switch are `in_port` of the TD4, DIO3–DIO0 of the AD3 read `out`, and DIO4 reads `td4_clk` (header pin 5, IO25).
+The circuit and the parts are the same as in 8-6 (the schematic is Fig. 1 of 8-6). The constraints file is `sim/22-td4-on-fpga-20k.cst`. The wiring diagram, the wiring of 8-6 with batteries added, is drawn here (Fig. 1).
+The 4 lines of the DIP switch are `in_port` of the TD4, DIO3–DIO0 of the AD3 read `out`, and DIO4 reads `td4_clk` (header pin 5, IO77).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-1.svg)
 
@@ -31,7 +32,91 @@ The 4 lines of the DIP switch are `in_port` of the TD4, DIO3–DIO0 of the AD3 r
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 1 Wired as in 8-6, batteries and D1 in columns 35-39
+title: Fig. 1 AD3 on pins 1-5, DIP switch on 8-11, battery-ready
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  SW1: dip-switch4 @ e33 r180
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t38 -- -b38 black
+  - a33 -- -t33 black
+  - a34 -- -t34 black
+  - a35 -- -t35 black
+  - a36 -- -t36 black
+  - j17 -- j36 yellow [v24]
+  - j18 -- j35 orange [v17]
+  - j19 -- j34 yellow [v10]
+  - j20 -- j33 orange [v3]
+  - AD.DIO3 -- j10 green
+  - AD.DIO2 -- j11 green
+  - AD.DIO1 -- j12 green
+  - AD.DIO0 -- j13 green
+  - AD.DIO4 -- j14 purple
+  - AD.GND -- -b25 black
+```
+
+</details>
+
+- The 20K is inserted from column 10 (Fig. 2 of 8-3). The 5 lines to the AD3 are on header pins 1–5, as in 8-6, and the DIP switch is further on, on pins 8–11 (IO27, IO28, IO25, IO26), in columns 33–36
+- Header pins 6 and 7 of the 20K (IO15, IO16) are also connected to the board LEDs, so they are not used for signals going outside (8-25)
+- The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified). It sits in columns 1–9 on the left.
+  Red is only for the + from the batteries to the board's `5V` (column 10). Do not run a wire from the upper + rail to an IO pin
+- The 5 Hz TD4 also runs on batteries away from the PC. Only programming uses the USB-C cable
+
+Neither `top_td4` nor `TD4.v` changes. They are wrapped in `sim/22-td4-on-fpga-20k.v` (`top20k`), which inverts the 20K button (1 when pressed) (8-25).
+The pin lines of the 20K constraints file `sim/22-td4-on-fpga-20k.cst` (the `IO_PORT` lines for pull-ups and so on are left out):
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "btn" 88;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "sw_n[3]" 27;
+IO_LOC "sw_n[2]" 28;
+IO_LOC "sw_n[1]" 25;
+IO_LOC "sw_n[0]" 26;
+IO_LOC "led_n[0]" 15;
+IO_LOC "led_n[1]" 16;
+IO_LOC "led_n[2]" 17;
+IO_LOC "led_n[3]" 18;
+IO_LOC "out[3]" 73;
+IO_LOC "out[2]" 74;
+IO_LOC "out[1]" 75;
+IO_LOC "out[0]" 85;
+IO_LOC "td4_clk" 77;
+```
+
+### Building it with the Tang Nano 9K
+
+<details><summary>Wiring diagram, pin table, constraints file and synthesis results for the 9K (Fig. 4)</summary>
+
+On the 9K (8-2), the schematic is Fig. 3 of 8-6 and the constraints file is `td4.cst` (`sim/06-same-verilog-on-fpga-td4.cst`). The 9K uses `top_td4` as the top level directly (its button gives 0 when pressed, so no wrapper is needed).
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 4 With the Tang Nano 9K, batteries and D1 in columns 35-39
 board: full
 parts:
   U1: tang-nano-9k @ b1
@@ -76,98 +161,39 @@ wires:
 </details>
 
 - The placement and wire colors are the same as Fig. 4 of 8-6. The DIP switch is in columns 28–31, with yellow and orange wires from FPGA pins 17–20 (IO51, IO53, IO54, IO55)
-- The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified). It sits in columns 35–39, to the right of the DIP switch.
-  Red is only for the + from the batteries to the board's `5V` (column 18). Do not run a wire from the upper + rail to an IO pin
-- The 5 Hz TD4 also runs on batteries away from the PC. Only programming uses the USB-C cable
+- The batteries and D<sub>1</sub> sit in columns 35–39, to the right of the DIP switch. Red is only for the + from the batteries to the board's `5V` (column 18)
 
-### Building it with the Tang Nano 20K
+| Signal | 20K | 9K |
+| --- | --- | --- |
+| Clock `clk` (27 MHz) | pin 4 | pin 52 |
+| Button (S1) | pin 88 (`btn`, 1 when pressed. Inverted by the wrapper and passed to `rst_n`) | pin 4 (`rst_n`, 0 when pressed) |
+| `out[3]`–`out[0]` (DIO3–DIO0 of the AD3) | IO73, IO74, IO75, IO85 (header pins 1–4) | IO38, IO37, IO36, IO39 (header pins 1–4) |
+| `td4_clk` (DIO4 of the AD3) | IO77 (header pin 5) | IO25 (header pin 5) |
+| `sw_n[3]`–`sw_n[0]` (DIP switch) | IO27, IO28, IO25, IO26 (header pins 8–11) | IO51, IO53, IO54, IO55 (header pins 17–20) |
+| `led_n[0]`–`led_n[3]` (board LEDs) | pins 15, 16, 17, 18 | pins 10, 11, 13, 14 |
 
-The 20K is inserted from column 10 (Fig. 2 of 8-3). The 5 lines to the AD3 are on header pins 1–5, as in 8-6, and the DIP switch moved further on, to pins 8–11.
-Header pins 6 and 7 of the 20K (IO15, IO16) are also connected to the board LEDs, so they are not used for signals going outside (8-25).
+- **IO25 of the 9K is header pin 5, a different pin from IO25 of the 20K (header pin 10).** The same number is in a different place, so insert by the "header pin" in the table
+- The board clock (pin 52), push button (pin 4) and LEDs (pins 10, 11, 13, 14) follow `led/src/9K_LED_project.cst` of Sipeed's TangNano-9K-example
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-2.svg)
+Synthesis and place-and-route on the 9K were run with the 9K commands of 8-4 (yosys 0.33, nextpnr 0.11.1-54, gowin_pack. Programming not run).
 
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 2 With the 20K, AD3 on pins 1-5, DIP switch on 8-11
-board: full
-parts:
-  U1: tang-nano-20k @ b10
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Batt 4.5V (3xAA)
-    pins: ["+", "-"]
-  D1: schottky b1 b5 1N5819 cap=above
-  SW1: dip-switch4 @ e33 r180
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic
-    pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
-wires:
-  - BAT.+ -- a1 red
-  - BAT.- -- -t3 black
-  - a5 -- +t5 red
-  - +t10 -- a10 red
-  - -t11 -- a11 black
-  - -t38 -- -b38 black
-  - a33 -- -t33 black
-  - a34 -- -t34 black
-  - a35 -- -t35 black
-  - a36 -- -t36 black
-  - j17 -- j36 yellow [v24]
-  - j18 -- j35 orange [v17]
-  - j19 -- j34 yellow [v10]
-  - j20 -- j33 orange [v3]
-  - AD.DIO3 -- j10 green
-  - AD.DIO2 -- j11 green
-  - AD.DIO1 -- j12 green
-  - AD.DIO0 -- j13 green
-  - AD.DIO4 -- j14 purple
-  - AD.GND -- -b25 black
+```bash
+# bash on WSL2
+yosys -p "read_verilog top_td4.v blink.v TD4.v; synth_gowin -top top_td4 -json top_td4.json; stat"
+nextpnr-himbaechel --json top_td4.json --write pnr_td4.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=td4.cst --freq 27
+gowin_pack -d GW1N-9C -o top_td4.fs pnr_td4.json
+openFPGALoader -b tangnano9k top_td4.fs
 ```
+
+| Circuit | Synthesis result (yosys 0.33) | Estimated maximum frequency (nextpnr) |
+| --- | --- | --- |
+| `top_td4` (9K) | LUT 50 (LUT1 25, LUT2 8, LUT3 8, LUT4 9), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 30 | 150.74 MHz for the 27 MHz clock, 226.24 MHz for the TD4 clock |
+
+Synthesized with yosys 0.70+16, the 9K also gives LUT 28 (LUT1 8, LUT2 1, LUT3 5, LUT4 14), ALU 29, FF 35, and LUT4 62 as nextpnr counts.
+The estimated maximum frequencies are 207.34 MHz for `div.clk` and 182.25 MHz for `cpu.clock` (the clock names change with the version too).
 
 </details>
-
-| Signal | 9K | 20K |
-| --- | --- | --- |
-| Clock `clk` (27 MHz) | pin 52 | pin 4 |
-| Button (S1) | pin 4 (`rst_n`, 0 when pressed) | pin 88 (`btn`, 1 when pressed. Inverted by the wrapper and passed to `rst_n`) |
-| `out[3]`–`out[0]` (DIO3–DIO0 of the AD3) | IO38, IO37, IO36, IO39 (header pins 1–4) | IO73, IO74, IO75, IO85 (header pins 1–4) |
-| `td4_clk` (DIO4 of the AD3) | IO25 (header pin 5) | IO77 (header pin 5) |
-| `sw_n[3]`–`sw_n[0]` (DIP switch) | IO51, IO53, IO54, IO55 (header pins 17–20) | IO27, IO28, IO25, IO26 (header pins 8–11) |
-| `led_n[0]`–`led_n[3]` (board LEDs) | pins 10, 11, 13, 14 | pins 15, 16, 17, 18 |
-
-Neither `top_td4` nor `TD4.v` changes. They are wrapped in `sim/22-td4-on-fpga-20k.v` (`top20k`), which inverts the button. The lines that change in the 20K constraints file `sim/22-td4-on-fpga-20k.cst` are these.
-
-```text
-IO_LOC "clk" 4;
-IO_LOC "btn" 88;
-IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "sw_n[3]" 27;
-IO_LOC "sw_n[2]" 28;
-IO_LOC "sw_n[1]" 25;
-IO_LOC "sw_n[0]" 26;
-IO_LOC "led_n[0]" 15;
-IO_LOC "led_n[1]" 16;
-IO_LOC "led_n[2]" 17;
-IO_LOC "led_n[3]" 18;
-IO_LOC "out[3]" 73;
-IO_LOC "out[2]" 74;
-IO_LOC "out[1]" 75;
-IO_LOC "out[0]" 85;
-IO_LOC "td4_clk" 77;
-```
-
-- **IO25 of the 20K is header pin 10, a different pin from IO25 of the 9K (header pin 5).** The same number is in a different place, so insert by the "header pin" in the table
-- Synthesis, place-and-route and bitstream generation passed on the 20K side of the 4 steps of 8-25 (programming not run). LUT4 62, ALU 34, DFF 35, IOB 15,
-  estimated maximum frequency 385.06 MHz for the 27 MHz clock and 406.67 MHz for the TD4 clock
 
 ## Logic diagram
 
@@ -183,10 +209,10 @@ skinparam defaultFontName "Noto Sans CJK JP"
 skinparam rectangle {
   RoundCorner 6
 }
-title Fig. 3 top_td4 holds TD4.v unchanged and only matches the clock and the polarity of inputs and outputs
+title Fig. 2 top_td4 holds TD4.v unchanged and only matches the clock and the polarity of inputs and outputs
 
-rectangle "Pin 52\n27 MHz" as CLK
-rectangle "Pin 4\npush button (0 when pressed)" as BTN
+rectangle "Pin 4\n27 MHz" as CLK
+rectangle "Push button on pin 88\n(1 when pressed; top20k inverts it,\nso rst_n is 0 when pressed)" as BTN
 rectangle "DIP switch\nsw_n[3:0] (0 when ON)" as SW
 rectangle "blink\nBLINK_HZ = 5" as DIV #FFF8E1
 rectangle "NOT × 4" as INV #E6F4EA
@@ -218,12 +244,12 @@ CPU --> OUT : out_port
 ### top_td4.v — TD4
 
 ```verilog
-// Top level that puts the TD4 on the Tang Nano 9K. TD4.v stays as in Soft-FPGA-TD4, unchanged
+// Top level that puts the TD4 on the Tang Nano (same for the 9K and the 20K; the 20K wraps it in top20k). TD4.v stays as in Soft-FPGA-TD4, unchanged
 module top_td4 #(
     parameter CLK_HZ = 27_000_000
 ) (
-    input        clk,       // pin 52. The board's 27 MHz
-    input        rst_n,     // pin 4. Board push button (0 when pressed)
+    input        clk,       // the board's 27 MHz (pin 4 on the 20K, pin 52 on the 9K)
+    input        rst_n,     // push button. 0 resets (20K: pin 88 inverted by top20k; 9K: pin 4)
     input  [3:0] sw_n,      // DIP switch. 0 when ON (pulled up inside the FPGA)
     output [3:0] led_n,     // board LEDs. Lit by 0
     output [3:0] out,       // out_port also goes to the header. Read by the AD3
@@ -249,6 +275,23 @@ endmodule
 **The divided signal (`slow`) is used directly as the TD4 clock.** This is the style that 2-17 says "do not do".
 `TD4.v` has no clock enable input, so to put it on unchanged there is no other way.
 At 5 Hz there is no worry about timing, but in a fast circuit rewrite it with a clock enable (2-5).
+
+### top20k — the 20K wrapper
+
+```verilog
+// Wrapper that puts the top_td4 of 8-22 on the Tang Nano 20K. The 20K button gives 1 when pressed, so it is inverted into rst_n (8-25).
+// Neither top_td4 (sim/06-same-verilog-on-fpga-td4.v) nor TD4.v changes
+module top20k (
+    input        clk,       // pin 4. The board's 27 MHz
+    input        btn,       // pin 88. Board push button S1 (1 when pressed)
+    input  [3:0] sw_n,      // DIP switch. Header pins 8-11 (IO27, IO28, IO25, IO26). 0 when ON
+    output [3:0] led_n,     // board LEDs (pins 15-18). Lit by 0
+    output [3:0] out,       // header pins 1-4 (IO73, IO74, IO75, IO85). DIO3-DIO0 of the AD3
+    output       td4_clk    // header pin 5 (IO77). DIO4 of the AD3
+);
+    top_td4 u (.clk(clk), .rst_n(~btn), .sw_n(sw_n), .led_n(led_n), .out(out), .td4_clk(td4_clk));
+endmodule
+```
 
 ### lint
 
@@ -319,25 +362,26 @@ after TD4 clock 11: pc=2 out=0110
 
 ## Synthesis and place-and-route
 
-The same three steps as 8-4 were run (yosys 0.33, nextpnr 0.11.1-54, gowin_pack. Programming not run).
+The three steps were run with the 20K commands of 8-25 (yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack. Programming not run).
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top_td4.v blink.v TD4.v; synth_gowin -top top_td4 -json top_td4.json; stat"
-nextpnr-himbaechel --json top_td4.json --write pnr_td4.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=td4.cst --freq 27
-gowin_pack -d GW1N-9C -o top_td4.fs pnr_td4.json
-openFPGALoader -b tangnano9k top_td4.fs
+yosys -p "read_verilog top20k.v top_td4.v blink.v TD4.v; synth_gowin -family gw2a -top top20k -json top20k.json; stat"
+nextpnr-himbaechel --json top20k.json --write pnr_td4.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=22-td4-on-fpga-20k.cst --freq 27
+gowin_pack -d GW2A-18C -o top20k.fs pnr_td4.json
+openFPGALoader -b tangnano20k top20k.fs
 ```
 
-| Circuit | Synthesis result (yosys 0.33) | Estimated maximum frequency (nextpnr) |
+| Circuit | Synthesis result (yosys 0.70+16) | Estimated maximum frequency (nextpnr) |
 | --- | --- | --- |
-| `top_td4` | LUT 50 (LUT1 25, LUT2 8, LUT3 8, LUT4 9), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 30 | 150.74 MHz for the 27 MHz clock, 226.24 MHz for the TD4 clock |
+| `top20k` | LUT 28 (LUT1 7, LUT2 5, LUT3 7, LUT4 9), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 29. As nextpnr counts: LUT4 62, ALU 34, DFF 35, IOB 15 | 385.06 MHz for the 27 MHz clock, 406.67 MHz for the TD4 clock |
 
-- Of the FFs of `top_td4`, the 23 DFFR and DFFRE are `blink` (the 22-bit counter and `slow`), and the 12 DFFC and DFFCE are the TD4
+- Of the FFs of `top20k`, the 23 DFFR and DFFRE are `blink` (the 22-bit counter and `slow`), and the 12 DFFC and DFFCE are the TD4
 - The TD4 registers are A, B, OUT and PC at 4 bits each plus 1 carry bit, 17 bits, but synthesis gave 12.
   The ROM contents are fixed, and yosys appears to have removed registers that affect nothing. How they disappeared is read from the report in 8-23
-- The TD4 clock is used at 5 Hz, over 40 million times slower than the estimated maximum frequency. There is no worry about timing
+- The TD4 clock is used at 5 Hz, over 80 million times slower than the estimated maximum frequency. There is no worry about timing
+- The OS's yosys 0.33 has no `-family` option for `synth_gowin` and cannot synthesize for the 20K (8-25)
 
 ## Instrument settings
 
@@ -357,7 +401,7 @@ openFPGALoader -b tangnano9k top_td4.fs
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 4 TD4 out steps on 5 Hz edges, 10 clocks (2 s) a round
+title: Fig. 3 TD4 out steps on 5 Hz edges, 10 clocks (2 s) a round
 device: ad3
 time: 250ms/div
 start: -150ms
@@ -396,22 +440,23 @@ The sequence should be the same, and only the time step should differ (`sleep_ms
 
 ## Verification by simulation (including items out of scope)
 
-The `top_td4.v` and `tb_td4.v` of the text were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+The `top_td4.v` and `tb_td4.v` of the text and the 20K wrapper `sim/22-td4-on-fpga-20k.v` with `sim/22-td4-on-fpga-20k.cst` were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 `blink.v` is from 2-7, and `TD4.v` is `verilator-TD4/TD4.v` of Soft-FPGA-TD4 (commit b74bed1).
-The files are `sim/06-same-verilog-on-fpga-td4.v` `sim/06-same-verilog-on-fpga-td4-tb.v`, the same as 8-6.
+`top_td4.v` and `tb_td4.v` are in `sim/06-same-verilog-on-fpga-td4.v` `sim/06-same-verilog-on-fpga-td4-tb.v`, the same as 8-6.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
 | lint (`TD4.v`, `--no-timing`, without `-Wall`) | 0 warnings | 0 | Agrees |
 | lint (`top_td4.v blink.v TD4.v`, `-Wall`) | 10 (ASSIGNDLY 5, PROCASSINIT 2, SYNCASYNCNET 3) | the same 10. 1 is on `slow` in `top_td4.v` | Agrees |
 | Sequence of `out` of the TD4 (12 clocks) | 0011 0110 1100 1000 1000 1100 0110 0011 0001 0001 0011 0110 | same. pc is 1–9, 0, 1, 2 | Agrees |
-| The 4 patterns of Fig. 4 | 13 each for `out3`–`out0` | same when read again from the sequence above | Agrees |
-| Synthesis of `top_td4` | LUT 50 (25, 8, 8, 9), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 30 | same | Agrees |
-| nextpnr `top_td4` (`json` of 0.33) | 150.74 MHz for the 27 MHz clock, 226.24 MHz for the TD4 clock | same (`div.clk` 150.74, `slow` 226.24. Usage LUT4 86, ALU 36, DFF 35, IOB 15) | Agrees |
-| nextpnr `top_td4` (`json` of 0.70+16) | (not stated) | LUT 28 (LUT1 8, LUT2 1, LUT3 5, LUT4 14), ALU 29, FF 35. LUT4 62. `div.clk` 207.34 MHz, `cpu.clock` 182.25 MHz (the clock names change with the version too) | Close (version difference. The TD4 clock figure is lower than with 0.33) |
-| 20K (`top20k`, `sim/22-td4-on-fpga-20k.v`, `sim/22-td4-on-fpga-20k.cst`, 0.70+16) | LUT4 62, ALU 34, DFF 35, IOB 15, 385.06 MHz, 406.67 MHz | same (`u.clk`, `u.cpu.clock`). 4,618,782 bytes with `gowin_pack -d GW2A-18C` | Agrees |
+| The 4 patterns of Fig. 3 | 13 each for `out3`–`out0` | same when read again from the sequence above | Agrees |
+| Synthesis of `top20k` (0.70+16) | LUT 28 (7, 5, 7, 9), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 29 | same | Agrees |
+| nextpnr `top20k` | LUT4 62, ALU 34, DFF 35, IOB 15, 385.06 MHz, 406.67 MHz | same (`u.clk`, `u.cpu.clock`). 4,618,782 bytes with `gowin_pack -d GW2A-18C` | Agrees |
+| 9K synthesis of `top_td4` (0.33) | LUT 50 (25, 8, 8, 9), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 30 | same | Agrees |
+| 9K nextpnr `top_td4` (`json` of 0.33) | 150.74 MHz for the 27 MHz clock, 226.24 MHz for the TD4 clock | same (`div.clk` 150.74, `slow` 226.24. Usage LUT4 86, ALU 36, DFF 35, IOB 15) | Agrees |
+| 9K nextpnr `top_td4` (`json` of 0.70+16) | LUT 28 (8, 1, 5, 14), ALU 29, FF 35, LUT4 62, 207.34 MHz, 182.25 MHz | same (`div.clk`, `cpu.clock`) | Agrees |
 
-Numbers not checked: the measurements with the DIP switch, the LEDs and the AD3 on hardware (9K and 20K).
+Numbers not checked: the measurements with the DIP switch, the LEDs and the AD3 on hardware (20K and 9K).
 
 ## Sources
 
@@ -420,4 +465,5 @@ Original work.
 - The TD4 Verilog and how to run it on the Pico 2: `verilator-TD4/TD4.v` and `main.cpp` of [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4).
   TD4.v is originally from [asfdrwe/simpleTD4](https://github.com/asfdrwe/simpleTD4) (MIT license). The README of simpleTD4
   gives steps for running it on the first Sipeed Tang Nano (the model before the Tang Nano 9K)
-- The board's clock (pin 52), push button (pin 4) and LEDs (pins 10, 11, 13, 14): `led/src/9K_LED_project.cst` of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
+- The 20K board's clock (pin 4), push button (pin 88) and LEDs (pins 15–18): 8-25 (Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example))
+- The 9K board's clock (pin 52), push button (pin 4) and LEDs (pins 10, 11, 13, 14): `led/src/9K_LED_project.cst` of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
