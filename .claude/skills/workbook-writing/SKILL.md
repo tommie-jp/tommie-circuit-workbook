@@ -1,11 +1,12 @@
 ---
 name: workbook-writing
-description: tommie-circuit-workbook の題 (1 題 1 ファイル) を新しく書く・直すときに使う。段 (必須 50 / 入門 100 / 中級 200) の選び方、入門までは低周波 (3 MHz 以下) に絞る流儀、front matter、本文の順、部品の値 (E24)、電源 (5 V)、実体配線図・Analog Discovery 3・オシロの図を全題に入れる決まり、書いたあとの検査 (npm run all) と図を PNG で点検する手順をまとめてある。Use when adding or editing a chapter (題) of the circuit / Analog Discovery / NanoVNA / denken workbook and deciding its tier, frequency range, parts, figures and checks.
+description: tommie-circuit-workbook の題 (1 題 1 ファイル) を新しく書く・直すときに使う。段 (必須 50 / 入門 100 / 中級 200 / 発展) の選び方、入門までは低周波 (3 MHz 以下) に絞る流儀、front matter、本文の順、部品の値 (E24)、電源 (5 V)、実体配線図・Analog Discovery 3・オシロの図を全題に入れる決まり、実体配線図に電源を描く決まり、コマンドの枠の 1 行目に打つ所を書く決まり、読み物をおまけに分ける決まり、書いたあとの検査 (npm run all) と図を PNG で点検する手順をまとめてある。Use when adding or editing a chapter (題) of the circuit / Analog Discovery / NanoVNA / denken / etc / FPGA workbook and deciding its tier, frequency range, parts, figures, power in wiring diagrams, shell-place comments, omake (side notes) and checks.
 ---
 
 # 教科書の題を書く
 
-置き場・front matter・本文の順・部品の値・電源は、ルートの `README.md` の「書き方」が正本。
+置き場・front matter・本文の順・部品の値・電源は、ルートの `CONTRIBUTING.md` の「書き方」が正本
+(計器と基板の範囲は `01-circuits/rules.md`)。
 ここには、題を足すときの手順と、段と周波数の決まりをまとめる。
 
 ## 1. 段と周波数の範囲
@@ -77,7 +78,8 @@ CPU に載せる OS や言語処理系) か、複数の計器の組み合わせ�
 4. **数式と数値は確かめる**。LTspice (または ngspice) で解析し、表の値と突き合わせる。確かめていない値は「見積り」と書く。
    `## LTspice での確かめ` の節は、頭の段落 (何をどう解いたか・合ったか) を見せ、表は `<details><summary>結果の表</summary>` に畳む
    Pico 2 のプログラムは `tests/pico/` (層 A: SDK のモック、A': MicroPython のスタブ) で表の値と突き合わせ、題に `## プログラムでの確かめ` を置く
-5. 図は tommie-fence スキルと readable-schematic・breadboard-wiring・instrument-screen の点検表を通す。
+5. 図は、文法を tommie-fence の `packages/<x>-fence/docs/02-cheatsheet.md` と `01-syntax.md` で確かめ、配置は描画 skill
+   (readable-schematic・breadboard-wiring・perfboard-wiring・copper-board・instrument-screen・readable-graph) の点検表を通す。
    `npm run render` で出した SVG を PNG にして目で見る (check はつながりしか見ない)
    画像の行と、フェンスを畳む `<details><summary>図の元 (… フェンス)</summary>`、フェンスの 1 行目の名札のコメント
    (`# 回路図 (tommie-fence の circuit フェンス)`) は `npm run figures` が書く。**手で書かない・直さない**
@@ -150,7 +152,9 @@ CPU に載せる OS や言語処理系) か、複数の計器の組み合わせ�
 - 題を書きながら節が長くなったら、まず「題の手順と見るべき値に要るか」を問う。要らなければおまけへ
 - おまけにしない: 回路図・実体配線図・計器の設定・見るべき値、題名に出てくる計器の節
 - フェンスはおまけにも書ける。`npm run check` と `npm run figures` が題と同じく扱う。図の番号はおまけの中で 1 から
-- 英語版のある題から節を移したら、英語版からも抜いて `ja:` を付け直す (フェンスの数がずれると `npm run en:check` が落ちる)
+- おまけの 1 行目は `# おまけ: <何の話か> — <中身>`。次の段落で元の題を指す (`[<id> <題名>](../<題>.md) のおまけ。…`)
+- おまけは訳さない。英語版のある題から節を移したら、英語版からも抜いて日本語のおまけへリンクし (`(in Japanese)`)、
+  `ja:` を付け直す (フェンスの数がずれると `npm run en:check` が落ちる)
 
 ### 書くモデルの分け方
 
@@ -168,8 +172,9 @@ CPU に載せる OS や言語処理系) か、複数の計器の組み合わせ�
 - 部品のピンは「ピン」と書く。「足」と書かない
 - 回路や部品を数式・等価回路で表したものは「モデル」と書く。「模型」と書かない (理想のモデル・等価回路のモデル・SPICE のモデル)
 - ソフトウェアを動かす側・呼び出す側 (VS Code 拡張・ブラウザの頁など) は「ホスト」と書く。「宿主」と書かない
-- 「ひずみ」は漢字 (歪み)・「センサー」は長音を付ける (README の用語の統一)
-- 文書のギリシャ文字 (Γ・Ω・µ・π・τ など) は、**その文書で最初に出てくる所に読みを ( ) で添える** (例: 反射係数 Γ (ガンマ)、50 Ω (オーム))。2 回目からは書かない。frontmatter と題の見出しは数えず、本文の最初で数える。単位の Ω (オーム) や接頭辞の µ (マイクロ) も同じ、題名だけでなく `tommie-circuit-workbook` からの相対パスを書く
+- 「ひずみ」は漢字 (歪み)・「センサー」は長音を付ける (CONTRIBUTING.md の「用語の統一」)
+- 文書のギリシャ文字 (Γ・Ω・µ・π・τ など) は、**その文書で最初に出てくる所に読みを ( ) で添える** (例: 反射係数 Γ (ガンマ)、50 Ω (オーム))。2 回目からは書かない。frontmatter と題の見出しは数えず、本文の最初で数える。単位の Ω (オーム) や接頭辞の µ (マイクロ) も同じ
+- 教科書の題を指すときは、題名だけでなく `tommie-circuit-workbook` からの相対パスを書く
 - 借りた回路は `source` と本文の出典に出所を書き、図と文は写さず描き直す
 - **出典には URL を付ける。** 名指しした出所はその語にリンクを埋め込み、「自作。」だけの題は下に `参考: [題名](URL)、…` を 1 行足す。URL は curl などで 200 を確かめてから書き、403・404 のものは付けない (CONTRIBUTING.md の「書き方」)
 - **単位の書き方は CONTRIBUTING.md の「単位の書き方」に従う。** 数と単位の間は空白を 1 つ (`10 kΩ`・`100 kHz`・`25 °C`)、
@@ -192,8 +197,8 @@ CPU に載せる OS や言語処理系) か、複数の計器の組み合わせ�
 `en/GLOSSARY.md`、検査は `npm run en:check` (`npm run all` に入る)、一覧は `npm run i18n:stale`。
 訳さない冊は 04-denken (試験の範囲と JIS の記号が前提)。
 
-1. **訳す前に読む**: `en/GLOSSARY.md`・この skill の 1〜3・CONTRIBUTING.md の「単位の書き方」・tommie-fence skill
-   (フェンスの綴り)・図の描画 skill (readable-schematic・breadboard-wiring・perfboard-wiring・copper-board・
+1. **訳す前に読む**: `en/GLOSSARY.md`・この skill の 1〜3・CONTRIBUTING.md の「単位の書き方」・tommie-fence の
+   `packages/<x>-fence/docs/02-cheatsheet.md` (フェンスの綴り)・図の描画 skill (readable-schematic・breadboard-wiring・perfboard-wiring・copper-board・
    instrument-screen・readable-graph)。日本語の規則 (基板・ピン・信号発生器と発振回路の書き分け・単位・
    Greek 文字) は英語でも同じ決めを `en/GLOSSARY.md` に置いてある
 2. **置き場と front matter**: `en/<冊>/<章>/<題>.md` (日本語と同じ名前)。front matter は日本語の題の鍵と値を
