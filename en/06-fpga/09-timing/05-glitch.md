@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 58600c0701d0915cad34c3c28324828ea1bb19a2
+ja: e5cb125fcda9daa4c594a5041fdb31ede5272e28
 ---
 
 # 9-5 Glitches — narrow pulses on a combinational output
@@ -56,9 +56,9 @@ title Fig. 1 a split into 2 paths and XORed. A pulse appears for the delay diffe
 rectangle "a\n(27 MHz / 16)" as A #E8F0FE
 rectangle "LUT × M\n(delayed path)" as D #FFF8E1
 rectangle "XOR\n(a ^ delayed a)" as X #E6F4EA
-rectangle "y_raw\n(IO37)" as Y #F3E5F5
+rectangle "y_raw\n(IO74)" as Y #F3E5F5
 rectangle "FF\n(27 MHz)" as F #FFF8E1
-rectangle "y_reg\n(IO36)" as R #F3E5F5
+rectangle "y_reg\n(IO75)" as R #F3E5F5
 
 A --> D
 A --> X : direct
@@ -120,10 +120,10 @@ endmodule
 module top_glitch #(
     parameter M = 16
 ) (
-    input  wire clk,           // pin 52. The board's 27 MHz
-    output wire a_out,         // pin 38. a (27 MHz / 16 = 1.6875 MHz)
-    output wire y_raw,         // pin 37. The combinational output as it is
-    output reg  y_reg          // pin 36. The same output received by an FF
+    input  wire clk,           // pin 4. The board's 27 MHz
+    output wire a_out,         // pin 73. a (27 MHz / 16 = 1.6875 MHz)
+    output wire y_raw,         // pin 74. The combinational output as it is
+    output reg  y_reg          // pin 75. The same output received by an FF
 );
     reg [3:0] cnt;
     initial cnt = 4'd0;
@@ -146,13 +146,13 @@ endmodule
 The constraints file `glitch.cst`. How to write it is in 8-5.
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "a_out" 38;
+IO_LOC "a_out" 73;
 IO_PORT "a_out" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "y_raw" 37;
+IO_LOC "y_raw" 74;
 IO_PORT "y_raw" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "y_reg" 36;
+IO_LOC "y_reg" 75;
 IO_PORT "y_reg" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -299,27 +299,28 @@ cursors: [279ns, 318ns]
 
 ## Synthesis and place-and-route
 
-The 3 steps of 8-4 were run (yosys 0.69+274, nextpnr 0.11.1-54 and gowin_pack of the OSS CAD Suite. The board was not programmed).
+3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-63 and gowin_pack of the OSS CAD Suite. The board was not programmed).
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top_glitch.v glitch.v; synth_gowin -top top_glitch -json g.json; stat"
+yosys -p "read_verilog top_glitch.v glitch.v; synth_gowin -family gw2a -top top_glitch -json g.json; stat"
 nextpnr-himbaechel --json g.json --write pg.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=glitch.cst --freq 27
-gowin_pack -d GW1N-9C -o g.fs pg.json
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=glitch.cst --freq 27
+gowin_pack -d GW2A-18C -o g.fs pg.json
 ```
 
 - Synthesis gave 5 DFFs (4 for cnt and `y_reg`), 4 ALUs, 17 LUT1 (16 on the delayed path + 1) and 1 LUT2 (the XOR).
-  The 16 LUTs placed directly were not removed
-- **The nextpnr `Max frequency` stayed at 334.45 MHz whether M was 4, 16, 64, 256 or 1024.**
-  The length of the delayed path is not reflected in the estimate (the reason has not been checked). Measure this delay instead of trusting the tool's number
+  The 16 LUTs placed directly were not removed. nextpnr used 24 LUT4, 6 ALU, 5 DFF and 4 IOB
+- **The nextpnr `Max frequency` was 648.93 MHz with M = 4, 16, 64 and 1024, and 620.73 MHz with 256. It does not fall in proportion to M.**
+  The length of the delayed path is not reflected in the estimate. The slowest path in the report was the addition of `cnt` (the ALU carry), not the delayed path
+  (why the tool does not count the delayed path has not been checked). Measure this delay instead of trusting the tool's number
 - With 16 LUTs on the delayed path, the real delay is **to be measured and written here**
 
 ## Schematic
 
-DIO0, DIO1 and DIO2 of the AD3 are Logic inputs that read IO38 (`a_out`), IO37 (`y_raw`) and IO36 (`y_reg`).
+DIO0, DIO1 and DIO2 of the AD3 are Logic inputs that read IO73 (`a_out`), IO74 (`y_raw`) and IO75 (`y_reg`).
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/05-glitch.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/05-glitch-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
@@ -329,22 +330,19 @@ title: Fig. 3 DIO0, DIO1, DIO2 read a_out, y_raw, y_reg
 parts:
   AD:
     type: device
-    at: 1,3.8
+    at: 4,4
     label: AD3
     pins: [DIO0, DIO1, DIO2, GND]
     turn: mirror
-  U1: tang-nano-9k 8,6
-  G1: ground 3.5,5.2
-  G2: ground 10.5,9
+  U1: tang-nano-20k 8,6
+  G1: ground 5.5,5.2
+  G2: ground 10.5,5
 wires:
-  - AD.DIO0 -| 5,3.24
-  - U1.IO38 |- 5,3.24
-  - AD.DIO1 -| 5.5,3.48
-  - U1.IO37 |- 5.5,3.48
-  - AD.DIO2 -| 6,3.72
-  - U1.IO36 |- 6,3.72
-  - AD.GND -| 3.5,5.2
-  - U1.GND -| 10.5,9
+  - AD.DIO0 -- U1.IO73
+  - AD.DIO1 -- U1.IO74
+  - AD.DIO2 -- U1.IO75
+  - AD.GND -| 5.5,5.2
+  - U1.GND39 -| 10.5,5
 ```
 
 </details>
@@ -353,12 +351,12 @@ wires:
 
 | Part | Value / part number | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Power and programming over USB-C |
-| — | Breadboard (full, 63 columns) | 1 | |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA board. Power and programming over USB-C |
+| — | Breadboard (half, 30 columns) | 1 | |
 | — | Jumper wire | 9 | 3 for GND, 3 for DIO, 3 for the battery + |
 | BAT | 3 AA batteries and battery box (4.5 V) | 1 | Power supply for running away from the PC (8-3) |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries |
-| AD | Analog Discovery 3 | 1 | Logic reads IO38, IO37 and IO36 |
+| AD | Analog Discovery 3 | 1 | Logic reads IO73, IO74 and IO75 |
 
 The supply is **3.3 V** (the FPGA pins), not the default 5 V. 5 V would destroy them (0-3).
 Set the AD3 DIO to **3.3 V** (0-4).
@@ -371,55 +369,7 @@ Set the AD3 DIO to **3.3 V** (0-4).
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 8-3 plus DIO2 (j3), IO38-IO36 to DIO0-DIO2
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Batt 4.5V (3xAA)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic
-    pins: [DIO0, DIO1, DIO2, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 blue
-```
-
-</details>
-
-- a is 1.6875 MHz, within the range of the breadboard (3 MHz and below). The narrow pulse itself contains faster components.
-  **The parasitic capacitance of the breadboard wires can round off an ns pulse.** If it disappears, shorten the wires
-- The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
-  **Whether the board runs when powered from the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
-
-### Building it with the Tang Nano 20K
-
-Place it as in Fig. 3 of 8-3 (`@ b10`, with the batteries and the diode in columns 1–9 on the left), and connect DIO0–DIO2 to pins 1–3 of the bottom row.
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/05-glitch-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 5 With the 20K. DIO0–DIO2 go to pins 1–3 (IO73–IO75)
+title: Fig. 4 8-3 plus DIO2 (i12), IO73-IO75 to DIO0-DIO2
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -452,25 +402,121 @@ wires:
 
 </details>
 
-| Signal | 9K pin | 20K pin |
-| --- | --- | --- |
-| `clk` (the board's 27 MHz) | 52 | 4 (8-25) |
-| `a_out` (DIO0) | header pin 1 = IO38 | header pin 1 = IO73 |
-| `y_raw` (DIO1) | header pin 2 = IO37 | header pin 2 = IO74 |
-| `y_reg` (DIO2) | header pin 3 = IO36 | header pin 3 = IO75 |
+- a is 1.6875 MHz, within the range of the breadboard (3 MHz and below). The narrow pulse itself contains faster components.
+  **The parasitic capacitance of the breadboard wires can round off an ns pulse.** If it disappears, shorten the wires
+- The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
+  **Whether the board runs when powered from the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
+- On the 20K, `5V` is pin 40 (column 10) and `GND` is pin 39 (column 11)
 
-Only the 4 `IO_LOC` lines of the constraints file change. The file is `sim/05-glitch-20k.cst`.
+### Building it with the Tang Nano 9K
 
-```text
-IO_LOC "clk" 4;
-IO_LOC "a_out" 73;
-IO_LOC "y_raw" 74;
-IO_LOC "y_reg" 75;
+<details><summary>Schematic, wiring diagram, pin map and constraints file for the 9K (Fig. 6, Fig. 7)</summary>
+
+On the 9K (8-2), place it as in Fig. 4 of 8-3 (`@ b1` on a full breadboard, with the batteries and the diode in columns 28–32 on the right), and connect DIO0–DIO2 to pins 1–3 of the bottom row (j1–j3).
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/05-glitch-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 6 With the 9K. DIO0-DIO2 read IO38, IO37, IO36
+parts:
+  AD:
+    type: device
+    at: 1,3.8
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, GND]
+    turn: mirror
+  U1: tang-nano-9k 8,6
+  G1: ground 3.5,5.2
+  G2: ground 10.5,9
+wires:
+  - AD.DIO0 -| 5,3.24
+  - U1.IO38 |- 5,3.24
+  - AD.DIO1 -| 5.5,3.48
+  - U1.IO37 |- 5.5,3.48
+  - AD.DIO2 -| 6,3.72
+  - U1.IO36 |- 6,3.72
+  - AD.GND -| 3.5,5.2
+  - U1.GND -| 10.5,9
 ```
 
-- Synthesis and place-and-route passed with the 3 steps for the 20K in 8-25 (`synth_gowin -family gw2a`, `GW2AR-LV18QN88C8/I7`, `gowin_pack -d GW2A-18C`) (M = 16).
-  nextpnr reported 24 LUT4, 6 ALU, 5 DFF, 4 IOB and a `Max frequency` of 648.93 MHz (PASS at 27 MHz). The board was not programmed
-- The 20K has a different FPGA family (GW2AR-18), so **the pulse width (the delay of the 16 LUTs on the delayed path) is not necessarily the same as on the 9K**. Measure it and write it here
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/05-glitch-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 7 With the 9K. DIO0-DIO2 to pins 1-3 (IO38-IO36)
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j2 yellow
+  - AD.DIO2 -- j3 blue
+```
+
+</details>
+
+| Signal | 20K pin | 9K pin |
+| --- | --- | --- |
+| `clk` (the board's 27 MHz) | 4 | 52 (8-25) |
+| `a_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
+| `y_raw` (DIO1) | header pin 2 = IO74 | header pin 2 = IO37 |
+| `y_reg` (DIO2) | header pin 3 = IO75 | header pin 3 = IO36 |
+
+Only the 4 `IO_LOC` lines of the constraints file change. The file is `sim/05-glitch.cst`.
+
+```text
+IO_LOC "clk" 52;
+IO_LOC "a_out" 38;
+IO_LOC "y_raw" 37;
+IO_LOC "y_reg" 36;
+```
+
+Synthesis and place-and-route passed with the 3 steps of 8-4 (yosys 0.69+274, nextpnr 0.11.1-54. The board was not programmed).
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top_glitch.v glitch.v; synth_gowin -top top_glitch -json g.json; stat"
+nextpnr-himbaechel --json g.json --write pg.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=glitch.cst --freq 27
+gowin_pack -d GW1N-9C -o g.fs pg.json
+```
+
+- Synthesis gave DFF 5, ALU 4, LUT1 17 and LUT2 1, the same as on the 20K
+- The nextpnr `Max frequency` stayed at 334.45 MHz whether M was 4, 16, 64, 256 or 1024 (620.73–648.93 MHz on the 20K)
+- The 9K has a different FPGA family (GW1NR-9), so **the pulse width (the delay of the 16 LUTs on the delayed path) is not necessarily the same as on the 20K**. Measure it and write it here
+- On the 9K, `5V` is pin 31 (column 18) and `GND` is pin 26 (column 23), in different places from the 20K (8-3)
+- **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO38 are 3.3 V
+- The board name for programming is `tangnano9k` (not run)
+
+</details>
 
 ## Instrument settings
 
@@ -483,7 +529,7 @@ IO_LOC "y_reg" 75;
 
 ## Expected Logic screen
 
-Fig. 6 is **an example that assumes a pulse width of 24 ns (3 samples)**. The real width is set by the delay of the 16 LUTs on the delayed path and is unknown until measured.
+Fig. 5 is **an example that assumes a pulse width of 24 ns (3 samples)**. The real width is set by the delay of the 16 LUTs on the delayed path and is unknown until measured.
 If it is narrower than 8 ns, it does not appear on the Logic screen, or appears as a single sample.
 
 ![Logic analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/logic/05-glitch-2.svg)
@@ -492,7 +538,7 @@ If it is narrower than 8 ns, it does not appear on the Logic screen, or appears 
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 6 Example (24 ns). y_raw pulses, y_reg stays 0
+title: Fig. 5 Example (24 ns). y_raw pulses, y_reg stays 0
 device: ad3
 time: 100ns/div
 start: -100ns
@@ -536,15 +582,18 @@ The 4 files in the text were run again with Verilator 5.042 and Yosys 0.33. They
 | 2 ns model | 33 on y, 0 on the FF output | same | Agrees |
 | 45 ns model | 33 on y, 33 on the FF output | same | Agrees |
 | times in Fig. 2 and in the values to check | at 277.8 ns Y2 and Y45 go to 1, at 279.8 ns Y2 to 0, at 314.8 ns YR45 to 1, at 322.8 ns Y45 to 0, at 351.9 ns YR45 to 0 | same (VCD) | Agrees |
-| synthesized cells (Yosys 0.33) | DFF 5, ALU 4, LUT1 17, LUT2 1 | DFF 5, ALU 4, LUT1 16, LUT2 1 | LUT1 differs by 1 (version difference. The text uses 0.69. With 0.33 only the 16 on the delayed path) |
-| synthesized cells (Yosys 0.70+16) | same as above | DFF 5, ALU 4, LUT1 17, LUT2 1 | Agrees (same as 0.69) |
-| nextpnr `Max frequency` (M = 16, `--freq 27`) | 334.45 MHz | 334.45 MHz (PASS at 27.00 MHz) | Agrees |
-| `Max frequency` for M = 4, 16, 64, 256, 1024 | stays at 334.45 MHz for all | 334.45 MHz for all 5 (M + 1 LUT1) | Agrees |
-| `gowin_pack` | a bitstream is made (not programmed) | the `.fs` was made (M = 16) | Agrees |
-| 20K (`sim/05-glitch-20k.cst`, M = 16) | synthesis, place-and-route and bitstream pass | LUT4 24, ALU 6, DFF 5, IOB 4, 648.93 MHz (PASS at 27.00 MHz), the `.fs` was made | Agrees |
+| 9K synthesized cells (Yosys 0.33) | DFF 5, ALU 4, LUT1 17, LUT2 1 | DFF 5, ALU 4, LUT1 16, LUT2 1 | LUT1 differs by 1 (version difference. The text uses 0.69. With 0.33 only the 16 on the delayed path) |
+| 9K synthesized cells (Yosys 0.70+16) | same as above | DFF 5, ALU 4, LUT1 17, LUT2 1 | Agrees (same as 0.69) |
+| 20K synthesized cells (Yosys 0.70+16, `-family gw2a`, M = 4, 16, 64, 256, 1024) | DFF 5, ALU 4, LUT1 17, LUT2 1 at M = 16 | same (M + 1 LUT1) | Agrees |
+| 20K nextpnr (M = 16, `--freq 27`) | LUT4 24, ALU 6, DFF 5, IOB 4, 648.93 MHz | same (PASS at 27.00 MHz) | Agrees |
+| 20K `Max frequency` for M = 4, 16, 64, 256, 1024 | 648.93, 648.93, 648.93, 620.73, 648.93 MHz | same. M = 256 was run twice, 620.73 MHz both times. The slowest path was the `cnt` ALU in all 5 | Agrees |
+| 20K `gowin_pack -d GW2A-18C` | a bitstream is made (not programmed) | the `.fs` was made (M = 16, 4,618,782 bytes) | Agrees |
+| 9K nextpnr `Max frequency` (M = 16, `--freq 27`) | 334.45 MHz | 334.45 MHz (PASS at 27.00 MHz) | Agrees |
+| 9K `Max frequency` for M = 4, 16, 64, 256, 1024 | stays at 334.45 MHz for all | 334.45 MHz for all 5 (M + 1 LUT1) | Agrees |
+| 9K `gowin_pack` | a bitstream is made (not programmed) | the `.fs` was made (M = 16) | Agrees |
 
-Place-and-route was run again with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite (the text uses 0.69+274 and 0.11.1-54).
-The constraints file is `sim/05-glitch.cst`. The clock was reported under the name `clk_IBUF_I_O`.
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite (the steps in the 9K subsection use 0.69+274 and 0.11.1-54).
+The constraints files are `sim/05-glitch-20k.cst` for the 20K and `sim/05-glitch.cst` for the 9K. The clock was reported under the name `clk_IBUF_I_O`.
 Numbers not checked: the real pulse width needs hardware. Why nextpnr does not reflect M was not investigated in this check either.
 
 ## Sources
@@ -553,4 +602,4 @@ Original work.
 
 - The explanation of glitches (hazards) is a standard topic in digital circuit textbooks
 - How to read the LUT `INIT` (`2'b10` is F = I0): checked by running yosys `synth_gowin` and reading the LUT `INIT` it produced (9-4)
-- Commands (nextpnr `--device` and `--vopt family`, gowin_pack `-d GW1N-9C`): the README of [Apicula](https://github.com/YosysHQ/apicula) (8-4)
+- Commands (nextpnr `--device` and `--vopt family`, gowin_pack `-d GW2A-18C` and `-d GW1N-9C`): the README and `examples/Makefile` of [Apicula](https://github.com/YosysHQ/apicula) (8-4, 8-25)

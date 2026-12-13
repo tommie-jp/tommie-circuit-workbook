@@ -2,10 +2,10 @@
 module top_glitch #(
     parameter M = 16
 ) (
-    input  wire clk,           // 52 番ピン。ボードの 27 MHz
-    output wire a_out,         // 38 番ピン。a (27 MHz / 16 = 1.6875 MHz)
-    output wire y_raw,         // 37 番ピン。組み合わせの出力をそのまま出す
-    output reg  y_reg          // 36 番ピン。同じ出力を FF で受けて出す
+    input  wire clk,           // 4 番ピン。ボードの 27 MHz
+    output wire a_out,         // 73 番ピン。a (27 MHz / 16 = 1.6875 MHz)
+    output wire y_raw,         // 74 番ピン。組み合わせの出力をそのまま出す
+    output reg  y_reg          // 75 番ピン。同じ出力を FF で受けて出す
 );
     reg [3:0] cnt;
     initial cnt = 4'd0;
