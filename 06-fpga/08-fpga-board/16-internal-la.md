@@ -22,20 +22,22 @@ AD3 の Logic で見られるのは、**ピンに出した信号**だけであ�
 
 そこで、**ロジックアナライザそのものを FPGA の中に入れる**。中の信号を FPGA のクロックで読み、ブロック RAM に貯め、
 あとで PC へ送る。この題では、12-6 で作るロジックアナライザ (`la`) を、ピンの代わりに中の信号へつなぐ。見られる側は 8-13 の分周の回路である。
+Tang Nano 9K で組むときは、題の終わりの「Tang Nano 9K で組むとき」を開く (8-2)。
 
-Analog Discovery 3 は入れない (中の信号はボードの USB で PC へ送るので、AD3 が要らない)。実体配線図は、ボードを挿して電池の配線を足した形だけを描く (図3・図4)。
+Analog Discovery 3 は入れない (中の信号はボードの USB で PC へ送るので、AD3 が要らない)。実体配線図は、ボードを挿して電池の配線を足した形だけを描く (図3)。
+回路図は描かない。ボードにつなぐのは USB-C のケーブルと電池だけで、ボードの外に部品が無いため。
 画面の図は、AD3 ではなく、この中のロジックアナライザが返した値を波形にした物 (図2) にする。
 
 ## 2 つのやり方
 
 | やり方 | 道具 | 中身 | PC との道 |
 | --- | --- | --- | --- |
-| 自分で書く (この題) | 12-6 の `la` (Verilog) と `la.py` | 輪のメモリとトリガと UART の送信 | ボードの USB シリアル (17・18 番ピン) |
+| 自分で書く (この題) | 12-6 の `la` (Verilog) と `la.py` | 輪のメモリとトリガと UART の送信 | ボードの USB シリアル (69・70 番ピン) |
 | メーカーの道具 | Gowin EDA の **GAO** (Gowin Analyzer Oscilloscope) | 道具が回路を作って足す。信号は画面で選ぶ | JTAG (書き込みと同じ道) |
 
 Gowin の GAO の手引き (SUG114) は、GAO を「FPGA が条件に合わせて信号をメモリに貯め、JTAG で読み出して画面に出す」物と説明している。
 仕組みはこの題の物と同じで、違うのは回路を誰が書くかと、PC への道である。GAO は Gowin EDA が要り、
-**手元には入っていないので、この題では試していない** (Tang Nano 9K のボードの書き込み器で GAO が動くかも確かめていない。8-18)。
+**手元には入っていないので、この題では試していない** (Tang Nano 20K のボードの書き込み器で GAO が動くかも確かめていない。8-18)。
 自分で書く物は、開いた道具 (yosys・nextpnr) だけで作れ、中身を全部読める。
 
 ## 論理図
@@ -54,12 +56,12 @@ skinparam rectangle {
 }
 title 図1 見られる側 (8-13) の信号をピンではなく la の入力へ。la は貯めた値を USB シリアルで PC へ送る
 
-rectangle "52 番ピン\n27 MHz" as CLK
+rectangle "4 番ピン\n27 MHz" as CLK
 rectangle "8-13 の分周\nclkdiv × 3" as DIV #FFF8E1
 rectangle "p3 と tick\n(この題で足す)" as EXTRA #FFF8E1
-rectangle "IO38・IO37・IO36\n(8-13 のまま)" as PINS
+rectangle "IO73・IO74・IO75\n(8-13 のまま)" as PINS
 rectangle "la (12-6)\n2 段で受ける → 輪のメモリ\n(ブロック RAM 2 個)\n→ UART 115 200 bps" as LA #E6F4EA
-rectangle "17・18 番ピン\nUSB シリアル → PC\nla.py → VCD" as PC
+rectangle "69・70 番ピン\nUSB シリアル → PC\nla.py → VCD" as PC
 
 CLK --> DIV
 DIV --> PINS
@@ -76,18 +78,17 @@ LA --> PC
 
 | ch | 信号 | ピンに出ているか |
 | --- | --- | --- |
-| 0〜2 | `out_3m`・`out_1m`・`out_100k` (8-13 の 3 本) | 出ている (IO38・IO37・IO36) |
+| 0〜2 | `out_3m`・`out_1m`・`out_100k` (8-13 の 3 本) | 出ている (IO73・IO74・IO75) |
 | 3 | `p3`: `out_3m` が立ち上がったクロックだけ 1 になるパルス (幅 1 クロック = 37 ns) | 出ていない |
 | 4〜7 | `tick`: 1 クロックに 1 つ進む 4 ビットのカウンタ。読んだ値どうしが何クロック離れているかの物差し | 出ていない |
 
 ## Verilog
 
-最上位 `top_ila` だけを新しく書いた。`clkdiv` は 8-13、`la` とその中の `capture`・`uart_tx`・`uart_rx` は 12-6 の物を変えずに使う。
-全体は `sim/16-internal-la-top.v`。
+最上位 `top_ila_20k` だけを新しく書いた。`clkdiv` は 8-13、`la` とその中の `capture`・`uart_tx`・`uart_rx` は 12-6 の物を変えずに使う。
+全体は `sim/16-internal-la-20k.v`。
 
 ```verilog
     // ---- 見られる側の回路 (8-13 のまま)
-    wire rst = ~rst_n;
     clkdiv #(.N(9))   d3m   (.clk(clk), .rst(rst), .out(out_3m));
     clkdiv #(.N(27))  d1m   (.clk(clk), .rst(rst), .out(out_1m));
     clkdiv #(.N(270)) d100k (.clk(clk), .rst(rst), .out(out_100k));
@@ -112,21 +113,23 @@ LA --> PC
 - **見られる側の回路は 1 行も変えない。** 入れたロジックアナライザは、見たい信号に線を足しただけである
 - `la` の中の `capture` は、入力を 2 段の FF で受ける (9-2)。ピンから来る信号のための作りだが、中の信号でも害は無く、全部の ch が同じ 2 クロックだけ遅れて貯まる
 - `la_rst` は 12-6 と同じ、電源を入れた直後の 15 クロック。`tick` と `out_3m_d` もこれで 0 にする
+- 20K のボタン (88 番) は押すと 1 なので、入力の `rst` をそのまま `clkdiv` のリセットにつなぐ (8-25)
 
-制約ファイル `sim/16-internal-la.cst` は、8-13 の 5 本と、12-6 の `rxd` (18 番)・`txd` (17 番)・LED 2 本 (10・11 番)。
+制約ファイル `sim/16-internal-la-20k.cst` は、8-13 の 5 本と、`rxd` (70 番)・`txd` (69 番)・LED 2 本 (15・16 番)。
+20K の USB シリアルは 69・70 番 (8-25)。
 `la` の 8 本の入力はピンにつながないので、制約ファイルに書かない。
 
 ```bash
 # WSL2 の bash
-verilator --lint-only -Wall -Wno-DECLFILENAME --top-module top_ila \
-    16-internal-la-top.v clkdiv.v la.v capture.v uart_tx.v uart_rx.v
+verilator --lint-only -Wall -Wno-DECLFILENAME --top-module top_ila_20k \
+    16-internal-la-20k.v clkdiv.v la.v capture.v uart_tx.v uart_rx.v
 ```
 
 lint は、ファイル名の警告 `DECLFILENAME` を除いて 0 件。
 
 ## 動かす (シミュレーション)
 
-テストベンチ `sim/16-internal-la-tb.v` は、12-6 の試験と同じく PC の代わりに設定のバイトを UART で送り、返ってきた `'D'` と 4,096 バイトを調べる。
+テストベンチ `sim/16-internal-la-20k-tb.v` は、12-6 の試験と同じく PC の代わりに設定のバイトを UART で送り、返ってきた `'D'` と 4,096 バイトを調べる。
 
 | 回 | 速さ (`div`) | トリガ | 前に残す数 |
 | --- | --- | --- | --- |
@@ -135,9 +138,9 @@ lint は、ファイル名の警告 `DECLFILENAME` を除いて 0 件。
 
 ```bash
 # WSL2 の bash
-verilator --binary --timing --top-module tb_ila 16-internal-la-tb.v 16-internal-la-top.v \
+verilator --binary --timing --top-module tb_ila_20k 16-internal-la-20k-tb.v 16-internal-la-20k.v \
     clkdiv.v la.v capture.v uart_tx.v uart_rx.v
-./obj_dir/Vtb_ila
+./obj_dir/Vtb_ila_20k
 ```
 
 ```text
@@ -208,22 +211,16 @@ expect:
 
 | 見る所 | 8-13 だけ | `la` を入れた | 増えた分 |
 | --- | --- | --- | --- |
-| LUT4 (nextpnr) | 75 / 8,640 | 574 / 8,640 | 499 |
+| LUT4 (nextpnr) | 74 / 20,736 | 573 / 20,736 | 499 |
 | ALU | 42 | 210 | 168 |
 | DFF | 21 | 296 | 275 |
-| ブロック RAM (BSRAM) | 0 / 26 | 2 / 26 | 2 |
+| ブロック RAM (BSRAM) | 0 / 46 | 2 / 46 | 2 |
 | IOB | 5 | 9 | 4 (rxd・txd・LED 2) |
 
 - 4,096 個 × 8 ビットの輪のメモリは、ブロック RAM 2 個 (yosys の `stat` では `DPB` 2 個) に入った。**中に入れるロジックアナライザの深さは、空いているブロック RAM で決まる**
-- 最高の周波数の見積りは 146.65 MHz (27 MHz で PASS)。見られる側の回路と同じクロックで動くので、ロジックアナライザが遅いと回路全体の上限を下げる
-- 増えた LUT4 は 499 個で、8-13 の回路の 6 倍を超える。小さな回路に入れると、見る道具のほうが大きい。合わせて Tang Nano 9K の 6 % ほどである
-
-### yosys 0.33 では入りきらない
-
-8-4・8-8 で使った yosys 0.33 で `-json` を付けて合成すると、輪のメモリがブロック RAM ではなく LUT で作る小さな RAM (`RAM16SDP4`) 512 個になった。
-LUT4 が 8,772 / 8,640 (101 %) になり、nextpnr は `Unable to place cell … RAM16SDP4` で止まった。
-同じ 0.33 でも `-json` を付けなければ `DP` 2 個に入る。0.33 の `synth_gowin -h` は `-json` を「nextpnr-gowin がまだ対応していない機能を止める」と説明している。
-**メモリの大きい回路は、OSS CAD Suite の新しい yosys (この題では 0.70+16) で合成する。** 12-6 の回路も同じである。
+- 最高の周波数の見積りは 257.93 MHz (27 MHz で PASS)。見られる側の回路と同じクロックで動くので、ロジックアナライザが遅いと回路全体の上限を下げる
+- 増えた LUT4 は 499 個で、8-13 の回路の 6 倍を超える。小さな回路に入れると、見る道具のほうが大きい。合わせて Tang Nano 20K の 3 % ほどである
+- 合成は OSS CAD Suite の yosys (この題では 0.70+16) で行う。OS の yosys 0.33 は `synth_gowin` に `-family` の指定が無く (`Unknown option`)、20K の合成ができない
 
 ## 実体配線図
 
@@ -231,8 +228,8 @@ LUT4 が 8,772 / 8,640 (101 %) になり、nextpnr は `Unable to place cell …
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電・書き込み・USB シリアル |
-| — | ブレッドボード (full、63 列) | 1 | |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA ボード。USB-C から給電・書き込み・USB シリアル |
+| — | ブレッドボード (half、30 列) | 1 | |
 | — | ジャンパ線 | 4 本 | GND の 1 本、電池の + の 3 本 |
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
@@ -243,44 +240,7 @@ LUT4 が 8,772 / 8,640 (101 %) になり、nextpnr は `Unable to place cell …
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 Tang Nano 9K を挿し、USB-C と電池をつなぐ。信号の線は足さない
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: 電池 4.5V (単3×3)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-```
-
-</details>
-
-- 置き方と電池の配線は 8-3 と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れて動くかは確かめていない
-- **この題は貯めた値を USB シリアルで PC へ送るので、USB-C のケーブルはつないだまま使う。** 電池は、書き込んだあと PC から離して `out_3m` などを出し続けるときだけ役に立つ
-- ピンに出している IO38・IO37・IO36 を AD3 で見比べるとき (下の手順 4) は、8-13 の図6 と同じく j1〜j3 を DIO0〜DIO2 へ、GND を − レールへつなぐ
-
-### Tang Nano 20K で組むとき
-
-置き方と電池の配線は 8-3 の図2 と同じ (`@ b10`、電池とダイオードは左の 1〜9 列)。
-
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-2.svg)
-
-<details><summary>図の元 (bread フェンス)</summary>
-
-```bread
-# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図4 Tang Nano 20K で組むとき。USB-C と電池だけをつなぐ
+title: 図3 Tang Nano 20K を挿し、USB-C と電池をつなぐ。信号の線は足さない
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -303,40 +263,102 @@ wires:
 
 </details>
 
-| 信号 | 9K のピン | 20K のピン |
-| --- | --- | --- |
-| `out_3m`・`out_1m`・`out_100k` | IO38・IO37・IO36 (ヘッダの 1〜3 番) | IO73・IO74・IO75 (ヘッダの 1〜3 番) |
-| `clk` (ボードの 27 MHz) | 52 | 4 |
-| リセットの押しボタン | 4 (`rst_n`。押すと 0) | 88 (`rst`。押すと 1) |
-| `rxd` (PC → FPGA) | 18 | 70 |
-| `txd` (FPGA → PC) | 17 | 69 |
-| `led_n[0]`・`led_n[1]` (ボードの LED) | 10・11 | 15・16 |
+- 置き方と電池の配線は 8-3 の図2 と同じ (`@ b10`、電池とダイオードは左の 1〜9 列)。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れて動くかは確かめていない
+- **この題は貯めた値を USB シリアルで PC へ送るので、USB-C のケーブルはつないだまま使う。** 電池は、書き込んだあと PC から離して `out_3m` などを出し続けるときだけ役に立つ
+- ピンに出している IO73・IO74・IO75 を AD3 で見比べるとき (下の手順 4) は、8-13 の図3 と同じく i10〜i12 を DIO0〜DIO2 へ、GND を − レールへつなぐ
+- `la.py` の `--port` には 20K の USB シリアルの名前を渡す。20K での書き込みと `la.py` のやり取りは実行していない
 
-20K の制約ファイルで替わる行は次のとおり (全体は `sim/16-internal-la-20k.cst`)。
+### Tang Nano 9K で組むとき
 
-```text
-IO_LOC "clk" 4;
-IO_LOC "rst" 88;
-IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "out_3m" 73;
-IO_LOC "out_1m" 74;
-IO_LOC "out_100k" 75;
-IO_LOC "rxd" 70;
-IO_LOC "txd" 69;
-IO_LOC "led_n[0]" 15;
-IO_LOC "led_n[1]" 16;
+<details><summary>9K の実体配線図・ピンの表・最上位と制約・合成の結果 (図4)</summary>
+
+9K (8-2) の置き方と電池の配線は 8-3 の「Tang Nano 9K で組むとき」と同じ (full のブレッドボードに `@ b1`、電池とダイオードは右の 28〜31 列)。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 Tang Nano 9K で組むとき。USB-C と電池だけをつなぐ
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
 ```
 
-- 20K のボタンは押すと 1 なので、最上位はリセットの入力を `rst` にして `wire rst = ~rst_n;` の 1 行を外す (8-25)。`la` と `clkdiv` は変えない。最上位は `sim/16-internal-la-20k.v` (`top_ila_20k`)
-- 20K の USB シリアルは 69・70 番 (8-25)。`la.py` の `--port` には 20K の USB シリアルの名前を渡す
-- 書き込みは `openFPGALoader -b tangnano20k` (8-25)。20K での書き込みと `la.py` のやり取りは実行していない
+</details>
+
+- 部品は 20K と同じで、U1 を Sipeed Tang Nano 9K (GW1NR-9)、ブレッドボードを full (63 列) に替える
+- ピンに出している IO38・IO37・IO36 を AD3 で見比べるときは、8-13 の図6 と同じく j1〜j3 を DIO0〜DIO2 へ、GND を − レールへつなぐ
+
+| 信号 | 20K のピン | 9K のピン |
+| --- | --- | --- |
+| `out_3m`・`out_1m`・`out_100k` | IO73・IO74・IO75 (ヘッダの 1〜3 番) | IO38・IO37・IO36 (ヘッダの 1〜3 番) |
+| `clk` (ボードの 27 MHz) | 4 | 52 |
+| リセットの押しボタン | 88 (`rst`。押すと 1) | 4 (`rst_n`。押すと 0) |
+| `rxd` (PC → FPGA) | 70 | 18 |
+| `txd` (FPGA → PC) | 69 | 17 |
+| `led_n[0]`・`led_n[1]` (ボードの LED) | 15・16 | 10・11 |
+
+9K のボタンは押すと 0 なので、最上位 `top_ila` (`sim/16-internal-la-top.v`) はリセットの入力を `rst_n` にし、`wire rst = ~rst_n;` の 1 行を足す。`la` と `clkdiv` は変えない。
+試験は `sim/16-internal-la-tb.v` (`tb_ila`) で、出力は 20K と同じだった。
+
+9K の制約ファイルで替わる行は次のとおり (全体は `sim/16-internal-la.cst`)。
+
+```text
+IO_LOC "clk" 52;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "out_3m" 38;
+IO_LOC "out_1m" 37;
+IO_LOC "out_100k" 36;
+IO_LOC "rxd" 18;
+IO_LOC "txd" 17;
+IO_LOC "led_n[0]" 10;
+IO_LOC "led_n[1]" 11;
+```
+
+9K で使う量 (yosys 0.70+16、nextpnr-himbaechel 0.11.1-63、`--freq 27`):
+
+| 見る所 | 8-13 だけ | `la` を入れた | 増えた分 |
+| --- | --- | --- | --- |
+| LUT4 (nextpnr) | 75 / 8,640 | 574 / 8,640 | 499 |
+| ALU | 42 | 210 | 168 |
+| DFF | 21 | 296 | 275 |
+| ブロック RAM (BSRAM) | 0 / 26 | 2 / 26 | 2 |
+| IOB | 5 | 9 | 4 (rxd・txd・LED 2) |
+
+- 最高の周波数の見積りは 146.65 MHz (27 MHz で PASS)。合わせて Tang Nano 9K の 6 % ほど
+- ビットストリームは 3,556,680 バイト。書き込みは `openFPGALoader -b tangnano9k` (未実行)
+
+**yosys 0.33 では入りきらない。** 8-4・8-8 で使った yosys 0.33 で `-json` を付けて 9K 向けに合成すると、輪のメモリがブロック RAM ではなく LUT で作る小さな RAM (`RAM16SDP4`) 512 個になった。
+LUT4 が 8,772 / 8,640 (101 %) になり、nextpnr は `Unable to place cell … RAM16SDP4` で止まった。
+同じ 0.33 でも `-json` を付けなければ `DP` 2 個に入る。0.33 の `synth_gowin -h` は `-json` を「nextpnr-gowin がまだ対応していない機能を止める」と説明している。
+メモリの大きい回路は、OSS CAD Suite の新しい yosys で合成する。12-6 の回路も同じである。
+
+</details>
 
 ## 実機で確かめる手順
 
-1. `yosys` (0.70+16)・`nextpnr-himbaechel`・`gowin_pack` で `top_ila.fs` を作り、`openFPGALoader -b tangnano9k` で書き込む (8-4)
+1. `yosys` (0.70+16)・`nextpnr-himbaechel`・`gowin_pack` で `top_ila_20k.fs` を作り、`openFPGALoader -b tangnano20k` で書き込む (8-4・8-25)
 2. `python3 la.py --port <ボードの USB シリアル> --rate 27M --trigger rise:2 --pre 16 -o in.vcd` (12-6)
 3. 波形ビューアで `in.vcd` を開き、図2 と同じ並び (`p3` が `out_3m` の立ち上がりに 1 標本) になるかを見る。結果は「測って書く」
-4. 同じ時に AD3 の Logic で IO38 (`out_3m`) を読み (8-13 の配線)、中で読んだ 3 MHz と周期がそろうかを比べる。結果は「測って書く」
+4. 同じ時に AD3 の Logic で IO73 (`out_3m`) を読み (8-13 の配線)、中で読んだ 3 MHz と周期がそろうかを比べる。結果は「測って書く」
 
 ## 見るべき値
 
@@ -349,25 +371,30 @@ IO_LOC "led_n[1]" 16;
 | トリガの所の値 | `sample[16]` = 0x8F | 同上 |
 | 1 MS/s での `out_3m` | 4,096 個とも同じ値 (止まって見える) | 同上 |
 | 増えた量 | LUT4 499・ALU 168・DFF 275・BSRAM 2 | nextpnr (yosys 0.70+16) |
-| 最高の周波数の見積り | 146.65 MHz | nextpnr 0.11.1-63 |
+| 最高の周波数の見積り | 257.93 MHz | nextpnr 0.11.1-63 |
 | 実機で返る VCD | 「測って書く」 | 上の手順 |
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-internal-la.cst` と、
+Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/16-internal-la-20k.v` `sim/16-internal-la-20k-tb.v` `sim/16-internal-la-20k.cst` と、
 8-13 の `sim/13-divide-for-breadboard-clkdiv.v`、12-6 の `sim/06-la.v` `sim/06-la-capture.v` `sim/06-la-uart-tx.v` `sim/06-la-uart-rx.v` を走らせ直した。
+9K の `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-internal-la.cst` も回した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
-| lint (`-Wall -Wno-DECLFILENAME`) | 0 件 | 0 件 | 合った |
-| 試験 (`tb_ila`) | 上の出力 | 同じ (`PASS`) | 合った |
-| 合成 (0.70+16) | `DPB` 2・ALU 171 | 同じ (LUT 364・FF 296) | 合った |
-| 配置配線 (0.70+16 の `json`) | LUT4 574・ALU 210・DFF 296・BSRAM 2・IOB 9・146.65 MHz | 同じ | 合った |
-| 8-13 だけ (0.70+16) | LUT4 75・ALU 42・DFF 21 | 同じ | 合った |
-| 0.33 (`-json` あり) | `RAM16SDP4` 512・LUT4 101 %・配置配線が止まる | 同じ | 合った |
-| 0.33 (`-json` なし) | `DP` 2 | 同じ | 合った |
-| ビットストリーム | `gowin_pack` が通る | 通った (3,556,680 バイト) | 合った |
-| 20K で合成・配置配線 (`sim/16-internal-la-20k.v`・`-20k.cst`、`synth_gowin -family gw2a`・`GW2AR-LV18QN88C8/I7`・`gowin_pack -d GW2A-18C`) | 通る | 通った (0.70+16。lint は `DECLFILENAME` を除き 0 件。LUT4 573・ALU 210・DFF 296・BSRAM 2 / 46・IOB 9、257.93 MHz で 27 MHz を PASS、`.fs` は 7,261,470 バイト) | 合った |
+| lint (`-Wall -Wno-DECLFILENAME`、`top_ila_20k`) | 0 件 | 0 件 | 合った |
+| 試験 (`tb_ila_20k`) | 上の出力 | 同じ (`PASS`) | 合った |
+| 合成 (0.70+16、20K) | `DPB` 2・ALU 171 | 同じ (LUT 363・FF 296) | 合った |
+| 配置配線 (20K) | LUT4 573・ALU 210・DFF 296・BSRAM 2 / 46・IOB 9・257.93 MHz | 同じ | 合った |
+| 8-13 だけ (20K) | LUT4 74・ALU 42・DFF 21 | 同じ | 合った |
+| 0.33 で 20K を合成 | `-family` が無く通らない | `Unknown option` | 合った |
+| 20K のビットストリーム | `gowin_pack` が通る | 通った (7,261,470 バイト) | 合った |
+| 9K の試験 (`tb_ila`) | 20K と同じ出力 | 同じ (`PASS`) | 合った |
+| 9K の配置配線 (0.70+16 の `json`) | LUT4 574・ALU 210・DFF 296・BSRAM 2 / 26・IOB 9・146.65 MHz | 同じ | 合った |
+| 9K の 8-13 だけ | LUT4 75・ALU 42・DFF 21 | 同じ | 合った |
+| 9K の 0.33 (`-json` あり) | `RAM16SDP4` 512・LUT4 101 %・配置配線が止まる | 同じ | 合った |
+| 9K の 0.33 (`-json` なし) | `DP` 2 | 同じ | 合った |
+| 9K のビットストリーム | `gowin_pack` が通る | 通った (3,556,680 バイト) | 合った |
 
 図2 は試験の数 (周期 9・27・270 個、`p3` の幅 1 個) から描いた。`la.py` で VCD にする所は 12-6 の試験 (`test_la.py`) で確かめてあり、この題では回していない。
 
@@ -378,4 +405,5 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 - 見られる側の回路: 8-13。ロジックアナライザ (`la`・`capture`・`uart_tx`・`uart_rx`・`la.py`): 12-6
 - GAO: Gowin の [Gowin Analyzer Oscilloscope User Guide (SUG114)](https://cdn.gowinsemi.com.cn/SUG114E.pdf) の Introduction
 - 合成・配置配線: [Yosys](https://github.com/YosysHQ/yosys)・[nextpnr](https://github.com/YosysHQ/nextpnr)・[Apicula](https://github.com/YosysHQ/apicula)
-- 17・18 番ピンがボードの USB シリアル: Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の制約ファイル (12-6 と同じ)
+- 69・70 番ピンが 20K のボードの USB シリアル: 8-25 (Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の `uart/src/top.cst`)
+- 17・18 番ピンが 9K のボードの USB シリアル: Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の制約ファイル (12-6 と同じ)
