@@ -14,6 +14,7 @@
  * - 単位の書き方 (CONTRIBUTING.md の「単位の書き方」)
  * - 題どうしのリンクの先がある (英語か、無ければ日本語の題)
  * - 図のフェンスを各フェンスの CLI の `check` に掛ける (`title:` の長さ・綴りなど。日本語の題と同じ検査)
+ * - `data:` のために写した CSV・Touchstone が日本語の側と同じ中身 (全部を検査するときだけ)
  */
 
 import { spawnSync } from 'node:child_process';
@@ -128,6 +129,24 @@ function checkBody(jaBody, enBody, data, errors, root, enPath) {
   }
 }
 
+/** 図の `data:` に写した測定・計算のファイル (フェンスは `/` も `..` も書けないので、日本語の側から写す)。 */
+const DATA_FILE = /\.(csv|txt|s1p|s2p)$/i;
+
+/** `en/` に写したデータが日本語の側と同じ中身か。食い違いの文の一覧。 */
+export function dataCopyProblems(root = ROOT) {
+  return walk(join(root, EN))
+    .map((path) => relative(root, path).split(sep).join('/'))
+    .filter((path) => DATA_FILE.test(path))
+    .sort()
+    .flatMap((path) => {
+      const jaPath = jaPathOf(path);
+      if (!existsSync(join(root, jaPath))) return [`${path}: 日本語の側に ${jaPath} がありません`];
+      return readFileSync(join(root, path)).equals(readFileSync(join(root, jaPath)))
+        ? []
+        : [`${path}: 日本語の ${jaPath} と中身が違います (写し直す)`];
+    });
+}
+
 /** 一覧 (--stale): 古い訳・まだの題。 */
 export function staleReport(root = ROOT) {
   const english = new Set(listEnglish(root));
@@ -179,6 +198,12 @@ function main(args) {
     if (errors.length > 0) {
       failed += 1;
       console.error(`${path}:\n${errors.map((error) => `  ${error}`).join('\n')}`);
+    }
+  }
+  if (args.length === 0) {
+    for (const problem of dataCopyProblems()) {
+      failed += 1;
+      console.error(problem);
     }
   }
   if (paths.length > 0) {
