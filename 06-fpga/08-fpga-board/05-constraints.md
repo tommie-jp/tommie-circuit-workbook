@@ -141,7 +141,7 @@ wires:
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み (書き込んだあとは電池でも動かせる) |
-| — | ブレッドボード (half、30 列) | 1 | |
+| — | ブレッドボード (full、63 列) | 1 | |
 | — | ジャンパ線 | 8 本 | GND の 3 本、DIO の 2 本、電池の + の 3 本 |
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線をブレッドボードに挿す |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める (8-3) |
@@ -158,7 +158,7 @@ wires:
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図2 配線は 8-3 のまま。IO37 (j2) を DIO1 で読む。電池でも動かせる
-board: half
+board: full
 parts:
   U1: tang-nano-9k @ b1
   W1:
@@ -169,20 +169,20 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c26 c29 1N5819 cap=below:1,0
+  D1: schottky c28 c31 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a26 red
-  - BAT.- -- -t27 black
-  - a29 -- +t29 red
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
   - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t30 -- -b30 black
-  - AD.GND -- -b27 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
 ```

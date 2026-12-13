@@ -159,7 +159,7 @@ notes:
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電、USB シリアルで PC とつながる |
-| — | ブレッドボード (half、30 列) | 1 | |
+| — | ブレッドボード (full、63 列) | 1 | |
 | — | ジャンパ線 | 約 15 本 | 電池の + の 3 本を含む |
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
@@ -177,7 +177,7 @@ notes:
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図3 AD3 の 10 本を Tang Nano 9K のピンの列にじかに挿す
-board: half
+board: full
 parts:
   U1: tang-nano-9k @ b1
   W1:
@@ -188,19 +188,19 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c26 c29 1N5819 cap=below:1,0
+  D1: schottky c28 c31 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3
     pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
 wires:
-  - BAT.+ -- a26 red
-  - BAT.- -- -t27 black
-  - a29 -- +t29 red
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
   - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t30 -- -b30 black
+  - -t32 -- -b32 black
   - AD.DIO0 -- j13 green
   - AD.DIO1 -- j14 green
   - AD.DIO2 -- j15 green
@@ -210,14 +210,14 @@ wires:
   - AD.DIO6 -- j19 purple
   - AD.DIO7 -- j20 purple
   - AD.DIO8 -- j21 yellow
-  - AD.GND -- -b26 black
+  - AD.GND -- -b28 black
 ```
 
 </details>
 
 - Tang Nano 9K は溝をまたいで b 行と i 行に挿す (`@ b1`、12-4 と同じ)。1〜24 番が下の列で、j 行の 1 穴から線を取る。13〜21 番が j13〜j21
 - AD3 の線は j13〜j21 に挿す。DIO0〜DIO3 は緑、DIO4〜DIO7 は紫、`txd` の写しの DIO8 は黄。黒は GND だけ。赤は電池からボードの `5V` までの + だけ
-- FPGA の GND (26 番ピン、a23) を上の GND のレールへ、AD3 の GND を下のレールへつなぎ、2 本のレールを 30 列でつなぐ
+- FPGA の GND (26 番ピン、a23) を上の GND のレールへ、AD3 の GND を下のレールへつなぎ、2 本のレールを 32 列でつなぐ
 - 流れる電流は FPGA の入力へ向かうごく小さなもの (プルダウンの数十 µA (マイクロアンペア) ほど、見積り)。信号は 3 MHz 以下にして、ブレッドボードの範囲に収める
 - 電池の配線は 8-3 と同じ (電池の + から D<sub>1</sub> を通して上の + レールへ、+ レールからボードの `5V` (18 列) へ)。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れてボードが動くかは確かめていない (8-3)。
   ただしこの題は設定を受けるのも貯めた物を送るのも USB-C の USB シリアルなので、ふだんは USB-C をつないだまま使う。電池の配線は、第 8 章から先の図とそろえて描いた

@@ -193,7 +193,7 @@ board: full
 parts:
   U1: tang-nano-9k @ b20
   C1: capacitor i16 i14 4.7n cap=left
-  C2: capacitor g47 g49 4.7n
+  C2: capacitor g49 g51 4.7n
   W1:
     type: usb-cable
     from: U1.USB
@@ -202,35 +202,35 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c45 c48 1N5819 cap=below:1,0
+  D1: schottky c47 c50 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Scope
     pins: [1-, 1+, 2+, 2-]
 wires:
-  - BAT.+ -- a45 red
-  - BAT.- -- -t46 black
-  - a48 -- +t48 red
+  - BAT.+ -- a47 red
+  - BAT.- -- -t48 black
+  - a50 -- +t50 red
   - +t37 -- a37 red
   - a42 -- -t42 black
-  - -t52 -- -b52 black
+  - -t54 -- -b54 black
   - j20 -- h16 yellow [h-70, v-40]
-  - j41 -- f47 blue
+  - j41 -- f49 blue
   - j14 -- -b14 black
-  - j49 -- -b49 black
+  - j51 -- -b51 black
   - AD.1+ -- j16 yellow
   - AD.1- -- -b13 black
-  - AD.2+ -- j47 blue
-  - AD.2- -- -b50 black
+  - AD.2+ -- j49 blue
+  - AD.2- -- -b52 black
 ```
 
 </details>
 
-- full のブレッドボードの真ん中 (`@ b20`) に Tang Nano 9K を挿し、両側に空いた列を作る。IO38 (1 番ピン) は 20 列、IO57 (22 番ピン) は 41 列の j の穴から、それぞれ左の 16 列 (h の穴)・右の 47 列 (f の穴) へ短い線を渡す
-- コンデンサは C<sub>1</sub> を i の行、C<sub>2</sub> を g の行に寝かせ、もう片方のピンの列 (14 列・49 列) を j の穴から下の GND のレールへつなぐ。AD3 の 1+・2+ は 16 列・47 列の j の穴に挿す
+- full のブレッドボードの真ん中 (`@ b20`) に Tang Nano 9K を挿し、両側に空いた列を作る。IO38 (1 番ピン) は 20 列、IO57 (22 番ピン) は 41 列の j の穴から、それぞれ左の 16 列 (h の穴)・右の 49 列 (f の穴) へ短い線を渡す
+- コンデンサは C<sub>1</sub> を i の行、C<sub>2</sub> を g の行に寝かせ、もう片方のピンの列 (14 列・51 列) を j の穴から下の GND のレールへつなぐ。AD3 の 1+・2+ は 16 列・49 列の j の穴に挿す
 - 2 本のピンを基板の両端から選んだのは、コンデンサと AD3 の線を交差させずに置くため。IO57 は 3.3 V のピンで、1.8 V の IO79〜IO86 (8-5) ではない
-- 電池の配線は 8-3 の「電池で動かす」と同じで、9K を 19 列右へずらしたぶん、D<sub>1</sub> は `c45`→`c48`、+ レールからボードの `5V` (31 番ピン) へは 37 列へ下ろす。
+- 電池の配線は 8-3 の「電池で動かす」と同じで、9K を 19 列右へずらしたぶん、D<sub>1</sub> は `c47`→`c50`、+ レールからボードの `5V` (31 番ピン) へは 37 列へ下ろす。
   D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れて動くかは確かめていない
 - USB-C のケーブルの絵が左の c〜g 行にかぶるので、C<sub>1</sub> は i 行に寝かせ、IO38 の線は `j20` から `h16` へ渡す (右の C<sub>2</sub> は g 行のまま)
 

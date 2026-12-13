@@ -280,20 +280,20 @@ parts:
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
   D1: schottky +t18 a18 1N5819 cap=left:-1.2,0
-  R7: resistor e27 f27 220 cap=above:0.6,0
-  R3: resistor e28 f28 220 cap=above:0,-1
-  R8: resistor e29 f29 220 cap=above:0,-2
-  R4: resistor e30 f30 220 cap=above
-  R5: resistor e31 f31 220 cap=above:0,-1
-  R2: resistor e32 f32 220 cap=above:0,-2
-  R6: resistor e33 f33 220 cap=above
-  R1: resistor e34 f34 220 cap=above:0,-1
-  Q3: transistor d35(B) d36(C) d37(E) 2SC1815 cap=above:0.2,0.6
-  R11: resistor e35 f35 1k cap=right
-  Q2: transistor c37(E) c38(C) c39(B) 2SC1815 cap=above:0,0.3
-  R10: resistor e39 f39 1k cap=left
-  Q1: transistor d40(B) d41(C) d42(E) 2SC1815 cap=above:-0.35,0.6
-  R9: resistor e40 f40 1k cap=right
+  R7: resistor e28 f28 220 cap=above:0.6,0
+  R3: resistor e29 f29 220 cap=above:0,-1
+  R8: resistor e30 f30 220 cap=above:0,-2
+  R4: resistor e31 f31 220 cap=above
+  R5: resistor e32 f32 220 cap=above:0,-1
+  R2: resistor e33 f33 220 cap=above:0,-2
+  R6: resistor e34 f34 220 cap=above
+  R1: resistor e35 f35 220 cap=above:0,-1
+  Q3: transistor d36(B) d37(C) d38(E) 2SC1815 cap=above:0.2,0.6
+  R11: resistor e36 f36 1k cap=right
+  Q2: transistor c38(E) c39(C) c40(B) 2SC1815 cap=above:0,0.3
+  R10: resistor e40 f40 1k cap=left
+  Q1: transistor d41(B) d42(C) d43(E) 2SC1815 cap=above:-0.35,0.6
+  R9: resistor e41 f41 1k cap=right
   DS1: seg7x4 @ b50
   Q4: transistor g56(E) g57(C) g58(B) 2SC1815 cap=right:0,-0.4
   R12: resistor h58 h60 1k cap=right
@@ -306,44 +306,44 @@ wires:
   - BAT.+ -- +t10 red
   - BAT.- -- -t14 black
   - a23 -- -t23 black
-  - e37 -- f37 black
-  - j37 -- -b37 black
-  - e42 -- f42 black
-  - j42 -- -b42 black
+  - e38 -- f38 black
+  - j38 -- -b38 black
+  - e43 -- f43 black
+  - j43 -- -b43 black
   - j56 -- -b56 black
   - -t63 -- -b63 black
-  - a22 -- a27 orange [v-41]
-  - a21 -- a28 brown [v-49]
-  - a20 -- a29 orange [v-63]
-  - a19 -- a30 brown [v-71]
-  - a17 -- a31 orange [v-79]
-  - a32 -- a55 yellow [v-81]
-  - a33 -- a52 gray [v-57]
-  - a34 -- a51 yellow [v-49]
-  - a36 -- a54 white [v-73]
-  - a38 -- a53 white [v-65]
-  - a41 -- a50 white [v-41]
-  - g27 -- g54 orange [v-10]
-  - g28 -- g53 brown
-  - h29 -- h52 orange [v-10]
-  - h30 -- h51 brown
-  - i31 -- i50 orange [v-10]
+  - a22 -- a28 orange [v-41]
+  - a21 -- a29 brown [v-49]
+  - a20 -- a30 orange [v-63]
+  - a19 -- a31 brown [v-71]
+  - a17 -- a32 orange [v-79]
+  - a33 -- a55 yellow [v-81]
+  - a34 -- a52 gray [v-57]
+  - a35 -- a51 yellow [v-49]
+  - a37 -- a54 white [v-73]
+  - a39 -- a53 white [v-65]
+  - a42 -- a50 white [v-41]
+  - g28 -- g54 orange [v-10]
+  - g29 -- g53 brown
+  - h30 -- h52 orange [v-10]
+  - h31 -- h51 brown
+  - i32 -- i50 orange [v-10]
   - h57 -- h55 white
-  - j22 -- j32 yellow [v10]
-  - j21 -- j33 gray [v18]
-  - j20 -- j34 yellow [v26]
-  - j19 -- j35 blue [v42]
-  - j17 -- j39 blue [v62]
-  - j16 -- j40 blue [v72]
-  - j18 -- j38 blue [v52]
-  - i38 -- i60 blue [v10, h440]
+  - j22 -- j33 yellow [v10]
+  - j21 -- j34 gray [v18]
+  - j20 -- j35 yellow [v26]
+  - j19 -- j36 blue [v42]
+  - j17 -- j40 blue [v62]
+  - j16 -- j41 blue [v72]
+  - j18 -- j39 blue [v52]
+  - i39 -- i60 blue [v10, h420]
   - AD.GND -- -b12 black
   - AD.DIO4 -- j14 purple
   - AD.DIO5 -- j15 purple
-  - AD.DIO2 -- i35 green
-  - AD.DIO1 -- i39 green
-  - i40 -- i44 blue
-  - AD.DIO0 -- j44 green
+  - AD.DIO2 -- i36 green
+  - AD.DIO1 -- i40 green
+  - i41 -- i45 blue
+  - AD.DIO0 -- j45 green
   - AD.DIO3 -- j60 green
 ```
 
@@ -352,16 +352,16 @@ wires:
 - Tang Nano 9K は溝をまたいで b 行と i 行に挿す (`@ b1`)。1〜24 番が下の列 (i 行)、25〜48 番が上の列 (b 行)。基板の外側の 1 穴 (a 行・j 行) から線を取る。内側の穴はボードの基板の下になるので使わない
 - 7 セグ (DS1) も溝をまたぐ。胴は 50 mm あり、ピンの列の左右に約 7 列ずつはみ出す。胴の下 (b〜f 行) の穴は使えないので、上のピンは a 行、下のピンは g〜j 行から線を取る
 - R1〜R8 は溝をまたいで縦に挿す。上の列と下の列が別のネットになるので、片方に FPGA、もう片方に 7 セグをつなぐ
-- 抵抗の並べ方で線の交差を減らした。FPGA の上の列のピン (e・d・dp・c・g) から来る R7・R3・R8・R4・R5 を 27〜31 列に、ピンの並びと逆の順に置く。上の橙と茶の線が入れ子になり、FPGA の GND の黒い線 (23 列) をまたいで − レールの上を通る。この 5 本は、7 セグの下のピンへブレッドボードの f〜i 行の間を束にして渡す
+- 抵抗の並べ方で線の交差を減らした。FPGA の上の列のピン (e・d・dp・c・g) から来る R7・R3・R8・R4・R5 を 28〜32 列に、ピンの並びと逆の順に置く。上の橙と茶の線が入れ子になり、FPGA の GND の黒い線 (23 列) をまたいで − レールの上を通る。この 5 本は、7 セグの下のピンへブレッドボードの f〜i 行の間を束にして渡す
 - 7 セグの上のピンへ行く線 (R2・R6・R1 の黄と灰、Q3・Q2・Q1 の白) は、7 セグのピンの並び (DIG1・a・f・DIG2・DIG3・b) の逆の順に出す。ただし R6・R1 (f・a) は、FPGA から来る下の線の並びに合わせて左に置いたので、上で Q3・Q2 の白い線と交わる (ブレッドボードの中を回して右から出すと、トランジスタの名札の上を通るため)。
   6 本は入れ子の高さを決めて − レールの上を渡し、それ以外の交わりは作らない
-- Q3 と Q2 はエミッタの列 (37 列) を共有する (どちらも GND)。エミッタの列 (37 列・42 列) は、溝をまたぐ黒の短い線で下の列へ渡し、j 行から下の − レールへ落とす。上の − レールへ落とすと、7 セグへ行く線をまたぐため
-- Q4 だけ 7 セグの右下 (56〜58 列の g 行) にあり、R12 もその下 (58〜60 列の h 行) に置く (DIG4 は 7 セグの下のピン)。FPGA から R12 へ行く青い線は、FPGA のピンの並びどおり R11 と R10 の線の間の 38 列にいったん下から入れ、そこから i 行と j 行の間を通して 60 列へ運ぶ。
+- Q3 と Q2 はエミッタの列 (38 列) を共有する (どちらも GND)。エミッタの列 (38 列・43 列) は、溝をまたぐ黒の短い線で下の列へ渡し、j 行から下の − レールへ落とす。上の − レールへ落とすと、7 セグへ行く線をまたぐため
+- Q4 だけ 7 セグの右下 (56〜58 列の g 行) にあり、R12 もその下 (58〜60 列の h 行) に置く (DIG4 は 7 セグの下のピン)。FPGA から R12 へ行く青い線は、FPGA のピンの並びどおり R11 と R10 の線の間の 39 列にいったん下から入れ、そこから i 行と j 行の間を通して 60 列へ運ぶ。
   FPGA の下の列から出る青い線 (R2・R6・R1・R11・R12・R10・R9 へ) は、これで入れ子になって交わらない
-- AD3 の DIO0 は、R9 の列 (40 列) から i 行を右へ延ばした 44 列の j 行で、DIO3 は R12 の列 (60 列) で読む。DIO1・DIO2 の緑の線は、FPGA から抵抗へ行く青い線と交わる (R10・R11 の列は青い線の入れ子の内側にあり、ブレッドボードの中に右へ延ばす行も残っていないため)
+- AD3 の DIO0 は、R9 の列 (41 列) から i 行を右へ延ばした 45 列の j 行で、DIO3 は R12 の列 (60 列) で読む。DIO1・DIO2 の緑の線は、FPGA から抵抗へ行く青い線と交わる (R10・R11 の列は青い線の入れ子の内側にあり、ブレッドボードの中に右へ延ばす行も残っていないため)
 - 線の色: 黒は GND だけ。青と白はトランジスタの道 (青が FPGA → ベース抵抗、白がコレクタ → 7 セグの DIG)。黄と灰は a・f・b、橙と茶は e・d・dp・c・g。緑と紫は AD3。赤は電池の + だけ
 - 上と下の GND のレールは右端 (63 列) で 1 本の線でつなぐ
-- 電池で動かすときの配線は 8-3 と形が違う。この図は Tang Nano 9K の右 (25〜34 列) に抵抗と 7 セグへの線が詰まっていて、8-3 のように D<sub>1</sub> を 26〜29 列に置けない (29 列は R<sub>8</sub> の列)。
+- 電池で動かすときの配線は 8-3 と形が違う。この図は Tang Nano 9K の右 (28〜35 列) に抵抗と 7 セグへの線が詰まっていて、8-3 のように D<sub>1</sub> を 28〜31 列に置けない (30 列は R<sub>8</sub> の列)。
   そこで電池の + を上の + レール (10 列) へ挿し、D<sub>1</sub> を + レールの 18 列からボードの `5V` の列 (`a18`) へ縦に挿した (帯の側のカソードが `a18`)。電池の − は上の − レール (14 列) へ。
   上の + レールには電池の 4.5 V が来るが、ほかには何もつながない。D<sub>1</sub> は USB と電池を同時につないだときの逆流止めで、`5V` には約 4.2 V が入る (計算値)。`5V` のピンから入れてボードが動くかは確かめていない (8-3)
 - Tang Nano 20K で組む図は描いていない。この図は 9K のヘッダの並び (`5V`・`GND` のピンの場所) に合わせて抵抗と線の並びを決めてあり、20K では電源のピンの場所が違うので、組み方から描き直しになるため。20K へのピンの替え方は 8-25 (クロック 4 番、ボタン 88 番・87 番で押すと 1、LED と共用の IO15〜IO20 は避ける)

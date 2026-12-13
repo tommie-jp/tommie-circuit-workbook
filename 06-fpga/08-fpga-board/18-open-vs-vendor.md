@@ -144,7 +144,7 @@ Gowin EDA は手元に無いので、次の手順で数を取り、上の表の�
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
 title: 図2 配線は 8-13 のまま。j1〜j3 を DIO0〜DIO2 へ
-board: half
+board: full
 parts:
   U1: tang-nano-9k @ b1
   W1:
@@ -155,20 +155,20 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c26 c29 1N5819 cap=below:1,0
+  D1: schottky c28 c31 1N5819 cap=below:1,0
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, GND]
 wires:
-  - BAT.+ -- a26 red
-  - BAT.- -- -t27 black
-  - a29 -- +t29 red
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
   - +t18 -- a18 red
   - a23 -- -t23 black
-  - -t30 -- -b30 black
-  - AD.GND -- -b27 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
   - AD.DIO0 -- j1 green
   - AD.DIO1 -- j2 yellow
   - AD.DIO2 -- j3 orange
