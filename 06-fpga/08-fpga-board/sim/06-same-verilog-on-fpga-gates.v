@@ -1,4 +1,4 @@
-// Tang Nano 9K に 1-1 の gates を載せる最上位。gates.v は 1-1 のまま変えない
+// Tang Nano 20K (9K でも同じ) に 1-1 の gates を載せる最上位。gates.v は 1-1 のまま変えない
 module top_gates (
     input  [3:2] sw_n,      // DIP スイッチの 1 番と 2 番。ON で 0 (FPGA の中でプルアップ)
     output [3:0] led_n,     // ボードの LED。0 で点く
