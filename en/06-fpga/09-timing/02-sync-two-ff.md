@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 2b9d5c0810cc451563ad0dde065bf1e23a9b00f9
+ja: 8df9704c2ff9e0a3fc66e4e25bb3fff74fde7f78
 ---
 
 # 9-2 Receive an outside signal with two flip-flops
@@ -101,15 +101,15 @@ endmodule
 - `q1` is brought out to measure the first stage. **An ordinary circuit does not bring it out** (the uncertain value also goes onto that wire)
 - Place the two FFs close together. If they are far apart, the wire between them is long and eats into the settling time (how to tell the tools differs from tool to tool, so it is not covered)
 
-The top level for the Tang Nano 9K.
+The top level for the Tang Nano 20K.
 
 ```verilog
-// top_sync2.v  top level for the Tang Nano 9K. Receives the signal from the AD3 Patterns with 2 stages and brings out stage 1 and stage 2
+// top_sync2.v  top level for the Tang Nano 20K. Receives the signal from the AD3 Patterns with 2 stages and brings out stage 1 and stage 2
 module top_sync2 (
-    input  clk,        // pin 52. The board's 27 MHz
-    input  async_in,   // pin 36. Signal unrelated to the clock, from DIO2 (Patterns) of the AD3
-    output sync_out,   // pin 38. Signal received with 2 stages (read by DIO0 of the AD3)
-    output ff1_out     // pin 37. First-stage output (read by DIO1 of the AD3)
+    input  clk,        // pin 4. The board's 27 MHz
+    input  async_in,   // pin 75. Signal unrelated to the clock, from DIO2 (Patterns) of the AD3
+    output sync_out,   // pin 73. Signal received with 2 stages (read by DIO0 of the AD3)
+    output ff1_out     // pin 74. First-stage output (read by DIO1 of the AD3)
 );
     sync2 u (.clk(clk), .d_async(async_in), .q1(ff1_out), .q(sync_out));
 endmodule
@@ -118,13 +118,13 @@ endmodule
 The constraint file `sync2.cst`. How to write it is in 8-5.
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "async_in" 36;
+IO_LOC "async_in" 75;
 IO_PORT "async_in" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "sync_out" 38;
+IO_LOC "sync_out" 73;
 IO_PORT "sync_out" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "ff1_out" 37;
+IO_LOC "ff1_out" 74;
 IO_PORT "ff1_out" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -247,51 +247,49 @@ cursors: [140ns, 180ns]
 
 ## Synthesis and place-and-route
 
-The 3 steps of 8-4 were run (yosys 0.69+274, nextpnr 0.11.1-54 and gowin_pack of the OSS CAD Suite. The board was not programmed).
+3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-63 and gowin_pack of the OSS CAD Suite. The board was not programmed).
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top_sync2.v sync2.v; synth_gowin -top top_sync2 -json t.json; stat"
+yosys -p "read_verilog top_sync2.v sync2.v; synth_gowin -family gw2a -top top_sync2 -json t.json; stat"
 nextpnr-himbaechel --json t.json --write p.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=sync2.cst --freq 27
-gowin_pack -d GW1N-9C -o t.fs p.json
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=sync2.cst --freq 27
+gowin_pack -d GW2A-18C -o t.fs p.json
 ```
 
 - The synthesis result is DFF 2, IBUF 2, OBUF 2, LUT 0. Both FF stages remained
-- The place-and-route estimate `Max frequency for clock` is 1166.86 MHz. It is the value of a path with only one wire from FF to FF,
+- Place-and-route used DFF 2, IOB 4, LUT4 0
+- The place-and-route estimate `Max frequency for clock` is 3759.40 MHz (PASS at 27.00 MHz). It is the value of a path with only one wire from FF to FF,
   and it does not mean the hardware runs that fast (9-3)
 - The path from the input pin (`async_in`) is not included in this estimate
 
 ## Schematic
 
-A wire from DIO2 of the AD3 (the Patterns output) to IO36 is added to the connections of 8-3. DIO0 and DIO1 (Logic) read IO38 and IO37.
+A wire from DIO2 of the AD3 (the Patterns output) to IO75 is added to the connections of 8-3. DIO0 and DIO1 (Logic) read IO73 and IO74.
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/02-sync-two-ff.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/02-sync-two-ff-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 3 DIO2 to IO36. DIO0 reads stage 2, DIO1 stage 1
+title: Fig. 3 DIO2 to IO75. DIO0 reads stage 2, DIO1 stage 1
 parts:
   AD:
     type: device
-    at: 1,3.8
+    at: 4,4
     label: AD3
     pins: [DIO0, DIO1, DIO2, GND]
     turn: mirror
-  U1: tang-nano-9k 8,6
-  G1: ground 3.5,5.2
-  G2: ground 10.5,9
+  U1: tang-nano-20k 8,6
+  G1: ground 5.5,5.2
+  G2: ground 10.5,5
 wires:
-  - AD.DIO0 -| 5,3.24
-  - U1.IO38 |- 5,3.24
-  - AD.DIO1 -| 5.5,3.48
-  - U1.IO37 |- 5.5,3.48
-  - AD.DIO2 -| 6,3.72
-  - U1.IO36 |- 6,3.72
-  - AD.GND -| 3.5,5.2
-  - U1.GND -| 10.5,9
+  - AD.DIO0 -- U1.IO73
+  - AD.DIO1 -- U1.IO74
+  - AD.DIO2 -- U1.IO75
+  - AD.GND -| 5.5,5.2
+  - U1.GND39 -| 10.5,5
 ```
 
 </details>
@@ -300,8 +298,8 @@ wires:
 
 | Part | Value / part number | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Power and programming over USB-C |
-| — | Breadboard (full, 63 columns) | 1 | |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA board. Power and programming over USB-C |
+| — | Breadboard (half, 30 columns) | 1 | |
 | — | Jumper wires | 9 | 3 for GND, 3 for DIO, 3 for the battery + |
 | BAT | 3 AA batteries and a battery box (4.5 V) | 1 | power supply for running away from the PC (8-3) |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | stops the USB 5 V from flowing into the batteries |
@@ -318,55 +316,7 @@ Set the DIO of the AD3 to **3.3 V** (0-4).
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 Wiring as in 8-3 plus DIO2 (j3). IO36 is lower pin 3
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Bat 4.5V (AA×3)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic/Patterns
-    pins: [DIO0, DIO1, DIO2, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 blue
-```
-
-</details>
-
-- Green (IO38, stage 2) and yellow (IO37, stage 1) are Logic inputs; blue (IO36) is the Patterns output
-- The signals are 1 MHz or less, within the range of the breadboard (3 MHz or less). The 27 MHz clock stays on the board
-- The battery wiring is the same as in 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time).
-  **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
-
-### Building it with the Tang Nano 20K
-
-Use the same placement as Fig. 3 of 8-3 (`@ b10`, with the batteries and the diode in columns 1–9 on the left), and connect DIO0–DIO2 to pins 1–3 of the lower row.
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/02-sync-two-ff-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 5 With the 20K. DIO0-DIO2 to pins 1-3 (IO73-IO75)
+title: Fig. 4 Wiring as in 8-3 plus DIO2 (i12). IO75 is lower pin 3
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -399,25 +349,121 @@ wires:
 
 </details>
 
-| Signal | 9K pin | 20K pin |
-| --- | --- | --- |
-| `clk` (the board's 27 MHz) | 52 | 4 (8-25) |
-| `sync_out` (DIO0) | header pin 1 = IO38 | header pin 1 = IO73 |
-| `ff1_out` (DIO1) | header pin 2 = IO37 | header pin 2 = IO74 |
-| `async_in` (DIO2) | header pin 3 = IO36 | header pin 3 = IO75 |
+- Green (IO73, stage 2) and yellow (IO74, stage 1) are Logic inputs; blue (IO75) is the Patterns output
+- The signals are 1 MHz or less, within the range of the breadboard (3 MHz or less). The 27 MHz clock stays on the board
+- The battery wiring is the same as in 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time).
+  **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
+- On the 20K, `5V` is pin 40 (column 10) and `GND` is pin 39 (column 11)
 
-Only the 4 `IO_LOC` lines of the constraint file change (the `IO_PORT` lines are the same as for the 9K). The file is `sim/02-sync-two-ff-20k.cst`.
+### Building it with the Tang Nano 9K
 
-```text
-IO_LOC "clk" 4;
-IO_LOC "async_in" 75;
-IO_LOC "sync_out" 73;
-IO_LOC "ff1_out" 74;
+<details><summary>Schematic, wiring diagram, pin map and constraint file for the 9K (Fig. 6, Fig. 7)</summary>
+
+On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b1` on a full breadboard, with the batteries and the diode in columns 28–32 on the right), and connect DIO0–DIO2 to pins 1–3 of the lower row.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/02-sync-two-ff-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 6 With the 9K. DIO2 to IO36, DIO0/DIO1 read IO38/IO37
+parts:
+  AD:
+    type: device
+    at: 1,3.8
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, GND]
+    turn: mirror
+  U1: tang-nano-9k 8,6
+  G1: ground 3.5,5.2
+  G2: ground 10.5,9
+wires:
+  - AD.DIO0 -| 5,3.24
+  - U1.IO38 |- 5,3.24
+  - AD.DIO1 -| 5.5,3.48
+  - U1.IO37 |- 5.5,3.48
+  - AD.DIO2 -| 6,3.72
+  - U1.IO36 |- 6,3.72
+  - AD.GND -| 3.5,5.2
+  - U1.GND -| 10.5,9
 ```
 
-- Synthesis and place-and-route were run with 3 of the 4 steps for the 20K in 8-25 (`synth_gowin -family gw2a`, `--device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C`, `gowin_pack -d GW2A-18C`).
-  DFF 2, IOB 4, LUT4 0, PASS at 27 MHz. The board was not programmed
-- On the 20K, `5V` is pin 40 (column 10) and `GND` is pin 39 (column 11), in different places from the 9K (8-3)
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/breadboard/02-sync-two-ff-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 7 With the 9K. DIO0-DIO2 to pins 1-3 (IO38-IO36)
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Bat 4.5V (AA×3)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic/Patterns
+    pins: [DIO0, DIO1, DIO2, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j2 yellow
+  - AD.DIO2 -- j3 blue
+```
+
+</details>
+
+| Signal | 20K pin | 9K pin |
+| --- | --- | --- |
+| `clk` (the board's 27 MHz) | 4 | 52 (8-25) |
+| `sync_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
+| `ff1_out` (DIO1) | header pin 2 = IO74 | header pin 2 = IO37 |
+| `async_in` (DIO2) | header pin 3 = IO75 | header pin 3 = IO36 |
+
+Only the 4 `IO_LOC` lines of the constraint file change (the `IO_PORT` lines are the same as for the 20K). The file is `sim/02-sync-two-ff.cst`.
+The top level `top_sync2.v` is the same (only the pin numbers in the comments differ).
+
+```text
+IO_LOC "clk" 52;
+IO_LOC "async_in" 36;
+IO_LOC "sync_out" 38;
+IO_LOC "ff1_out" 37;
+```
+
+Synthesis and place-and-route were run with the 3 steps of 8-4 (yosys 0.69+274, nextpnr 0.11.1-54. The board was not programmed).
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top_sync2.v sync2.v; synth_gowin -top top_sync2 -json t.json; stat"
+nextpnr-himbaechel --json t.json --write p.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=sync2.cst --freq 27
+gowin_pack -d GW1N-9C -o t.fs p.json
+```
+
+- The synthesis result is DFF 2, IBUF 2, OBUF 2, LUT 0, the same as for the 20K
+- The place-and-route estimate `Max frequency for clock` is 1166.86 MHz (3759.40 MHz on the 20K). Both are values of a path with only one wire from FF to FF
+- On the 9K, `5V` is pin 31 (column 18) and `GND` is pin 26 (column 23), in different places from the 20K (8-3)
+- **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO38 are 3.3 V
+- The board name for programming is `tangnano9k` (not run)
+
+</details>
 
 ## Instrument settings
 
@@ -431,7 +477,7 @@ IO_LOC "ff1_out" 74;
 
 ## Expected Logic screen
 
-Fig. 6 is the first change of Fig. 2 (100 ns: IN → Q1 is 29.6 ns, IN → Q is 66.7 ns) read in the 8 ns steps of the AD3.
+Fig. 5 is the first change of Fig. 2 (100 ns: IN → Q1 is 29.6 ns, IN → Q is 66.7 ns) read in the 8 ns steps of the AD3.
 DIO1 is first 1 at the 32 ns sample and DIO0 at the 72 ns sample. On hardware the clocks of the AD3 and the FPGA are independent, so the delay changes at every trigger.
 **The values in the figure are an example of one phase in the simulation.**
 
@@ -441,7 +487,7 @@ DIO1 is first 1 at the 32 ns sample and DIO0 at the 72 ns sample. On hardware th
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 6 DIO2 rise at 0. DIO1 is 1 at 32 ns, DIO0 at 72 ns
+title: Fig. 5 DIO2 rise at 0. DIO1 is 1 at 32 ns, DIO0 at 72 ns
 device: ad3
 time: 20ns/div
 start: -40ns
@@ -483,13 +529,15 @@ The 3 files of the text were run again with Verilator 5.042 and Yosys 0.33. They
 | delay from input to Q | 66.7, 63.0, 47.4, 54.5, 65.6 ns | the same | Agrees |
 | changes of Q1 | 129.6, 425.9, 870.4, 907.4, 1018.5 ns | the same | Agrees |
 | pulses at 700 and 800 ns | missed | no change in Q1 or Q | Agrees |
-| Fig. 6 | 29.6 ns and 66.7 ns read in 8 ns steps | 29.6 → 32, 66.7 → 72 | Agrees |
-| synthesis (`synth_gowin`, Yosys 0.33 and 0.70+16) | DFF 2, IBUF 2, OBUF 2, LUT 0 | the same (cells 6) | Agrees |
-| place-and-route (nextpnr-himbaechel 0.11.1-63, `--freq 27`) | `Max frequency` 1166.86 MHz (PASS at 27.00 MHz) | the same. LUT4 0, DFF 2 | Agrees |
-| `gowin_pack` | a bitstream is made | the `.fs` was made (not programmed) | Agrees |
-| 20K (`sim/02-sync-two-ff-20k.cst`, Yosys 0.70+16, nextpnr 0.11.1-63) | synthesis, place-and-route and bitstream pass | DFF 2, IOB 4, LUT4 0, PASS at 27 MHz, the `.fs` was made | Agrees |
+| Fig. 5 | 29.6 ns and 66.7 ns read in 8 ns steps | 29.6 → 32, 66.7 → 72 | Agrees |
+| 20K synthesis (`synth_gowin -family gw2a`, Yosys 0.70+16) | DFF 2, IBUF 2, OBUF 2, LUT 0 | the same | Agrees |
+| 20K place-and-route (nextpnr-himbaechel 0.11.1-63, `GW2AR-LV18QN88C8/I7`, `--freq 27`) | `Max frequency` 3759.40 MHz (PASS at 27.00 MHz), DFF 2, IOB 4, LUT4 0 | the same | Agrees |
+| 20K `gowin_pack -d GW2A-18C` | a bitstream is made | the `.fs` was made (4,618,782 bytes. Not programmed) | Agrees |
+| 9K synthesis (`synth_gowin`, Yosys 0.33 and 0.70+16) | DFF 2, IBUF 2, OBUF 2, LUT 0 | the same (cells 6) | Agrees |
+| 9K place-and-route (nextpnr-himbaechel 0.11.1-63, `--freq 27`) | `Max frequency` 1166.86 MHz (PASS at 27.00 MHz) | the same. LUT4 0, DFF 2 | Agrees |
+| 9K `gowin_pack` | a bitstream is made | the `.fs` was made (not programmed) | Agrees |
 
-Place-and-route was run again with the versions in the table (the text used Yosys 0.69+274 and nextpnr 0.11.1-54). The constraint file is `sim/02-sync-two-ff.cst`.
+The constraint files are `sim/02-sync-two-ff-20k.cst` for the 20K and `sim/02-sync-two-ff.cst` for the 9K. The 9K place-and-route was run again with the versions in the table (the steps in the 9K subsection used Yosys 0.69+274 and nextpnr 0.11.1-54).
 Numbers not checked: the pin delay, the measurement with the AD3 and the metastability waveform (hardware is needed).
 
 ## Sources
