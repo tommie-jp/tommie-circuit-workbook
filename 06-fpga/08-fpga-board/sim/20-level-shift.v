@@ -2,7 +2,7 @@
 module top_level (
     input  clk,        // ボードの 27 MHz (20K は 4 番、9K は 52 番ピン)
     input  rst_n,      // 0 でリセット (20K は包みでボタンを反転して渡す)
-    output drv_n,      // 2SC1815 のベースへ (20K は IO75、9K は IO57)。トランジスタが反転するので、ここで先に反転しておく
+    output drv_n,      // 2SC1815 のベースへ (20K は IO77、9K は IO57)。トランジスタが反転するので、ここで先に反転しておく
     input  in5,        // 5 V の信号を 10 kΩ と 15 kΩ で分圧した物 (H は約 2.9 V。20K は IO74、9K は IO56)
     output echo        // 受けた値を 3.3 V で出し直す (20K は IO73、9K は IO38。Logic で見るなら DIO0)
 );

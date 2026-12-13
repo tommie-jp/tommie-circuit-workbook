@@ -71,7 +71,7 @@ parts:
   G3: ground 3,11.5
   G4: ground 18.5,11.5
 wires:
-  - U1.IO75 -- 13,10
+  - U1.IO77 -- 14.5,10.5 -- 14.5,10 -- 13,10
   - 11,10 -- Q1.B
   - Q1.E |- 9,11.5
   - Q1.C |- 9,7
@@ -92,7 +92,7 @@ wires:
 
 - この題では、5 V の側の「相手の回路」は置かず、AD3 の 1+ で 5 V の側を見る。74HC などをつなぐなら、Q<sub>1</sub> のコレクタ (AD3 の 1+ の所) から入れる
 - 分圧した 3.0 V 前後の信号を IO74 (ヘッダの 2 番) で受け、FPGA の中で 2 段の FF に通す (9-2)。受けた値は IO73 (ヘッダの 1 番、`echo`) に出し直すが、この図では IO73 につながない (Logic で見るなら DIO0 に)
-- 2SC1815 のベースへは IO75 (ヘッダの 3 番) から出す。20K の `5V` (40 番) と `GND` (39 番) は、ヘッダの 1・2 番の向かいにある
+- 2SC1815 のベースへは IO77 (ヘッダの 5 番) から出す。ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。20K の `5V` (40 番) と `GND` (39 番) は、ヘッダの 1・2 番の向かいにある
 
 ## Verilog
 
@@ -103,7 +103,7 @@ wires:
 module top_level (
     input  clk,        // ボードの 27 MHz (20K は 4 番、9K は 52 番ピン)
     input  rst_n,      // 0 でリセット (20K は包みでボタンを反転して渡す)
-    output drv_n,      // 2SC1815 のベースへ (20K は IO75、9K は IO57)。トランジスタが反転するので、ここで先に反転しておく
+    output drv_n,      // 2SC1815 のベースへ (20K は IO77、9K は IO57)。トランジスタが反転するので、ここで先に反転しておく
     input  in5,        // 5 V の信号を 10 kΩ と 15 kΩ で分圧した物 (H は約 2.9 V。20K は IO74、9K は IO56)
     output echo        // 受けた値を 3.3 V で出し直す (20K は IO73、9K は IO38。Logic で見るなら DIO0)
 );
@@ -141,7 +141,7 @@ endmodule
 module top20k (
     input  clk,        // 4 番ピン。ボードの 27 MHz
     input  btn,        // 88 番ピン。ボードの押しボタン S1 (押すと 1)
-    output drv_n,      // IO75 (ヘッダの 3 番)。2SC1815 のベースへ
+    output drv_n,      // IO77 (ヘッダの 5 番)。2SC1815 のベースへ
     input  in5,        // IO74 (ヘッダの 2 番)。5 V の信号を分圧した物
     output echo        // IO73 (ヘッダの 1 番)。受けた値を 3.3 V で出し直す
 );
@@ -149,14 +149,14 @@ module top20k (
 endmodule
 ```
 
-制約ファイル `sim/20-level-shift-20k.cst`。`drv_n` を 75 番、`in5` を 74 番、`echo` を 73 番に置く。どれも 3.3 V の LVCMOS33 で、5 V の設定は無い。
+制約ファイル `sim/20-level-shift-20k.cst`。`drv_n` を 77 番、`in5` を 74 番、`echo` を 73 番に置く。どれも 3.3 V の LVCMOS33 で、5 V の設定は無い。
 
 ```text
 IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "btn" 88;
 IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "drv_n" 75;
+IO_LOC "drv_n" 77;
 IO_PORT "drv_n" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "in5" 74;
 IO_PORT "in5" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
@@ -255,7 +255,7 @@ wires:
   - a5 -- +t5 red
   - +t10 -- a10 red
   - -t11 -- a11 black
-  - j12 -- j32 yellow
+  - j14 -- j32 yellow
   - f37 -- e37 orange
   - f38 -- e38 black
   - a38 -- -t38 black
@@ -271,7 +271,7 @@ wires:
 
 </details>
 
-- Tang Nano 20K を 10 列から挿し (`@ b10`、8-3 の図2)、右の空いた 32〜43 列に組む。IO75 (ヘッダの 3 番、12 列) から j の行で 32 列へ渡し、R<sub>B</sub> でベース (36 列) へ
+- Tang Nano 20K を 10 列から挿し (`@ b10`、8-3 の図2)、右の空いた 32〜43 列に組む。IO77 (ヘッダの 5 番、14 列) から j の行で 32 列へ渡し、R<sub>B</sub> でベース (36 列) へ
 - 2SC1815 は下の段 (h36〜h38。左から B・C・E)。コレクタとエミッタは溝をまたぐ短い線で上の段へ上げ、R<sub>C</sub>・R<sub>1</sub>・R<sub>2</sub> と電源のレールは上の段にまとめた
 - `5V` (40 番、上の列の 10 列) を上の + のレールへ、`GND` (39 番、11 列) を上の − のレールへ。**+ のレールは 5 V** で、FPGA のピンにはつながない
 - 分圧の 3.0 V は 39 列から、j の行の下を通る青の線で IO74 (ヘッダの 2 番、11 列) へ戻す。分圧の側が若い番号なので、青は黄の外を回る
@@ -391,7 +391,7 @@ notes:
 | クロック `clk` (27 MHz) | 4 番 | 52 番 |
 | ボタン (S1) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) | 4 番 (`rst_n`、押すと 0。`top_level` を最上位にする) |
 | `echo` | IO73 (ヘッダの 1 番) | IO38 (ヘッダの 1 番) |
-| `drv_n` (2SC1815 のベースへ) | IO75 (ヘッダの 3 番) | IO57 (ヘッダの 22 番) |
+| `drv_n` (2SC1815 のベースへ) | IO77 (ヘッダの 5 番) | IO57 (ヘッダの 22 番) |
 | `in5` (分圧した 5 V の信号) | IO74 (ヘッダの 2 番) | IO56 (ヘッダの 21 番) |
 | `5V`・`GND` | 40 番・39 番 | 31 番・26 番 |
 
@@ -448,7 +448,7 @@ measure: [vmax, vmin, freq]
 
 - 図は LTspice の H と L の値 (4.81 V・0.05 V、2.88 V・0.03 V) を方形波にして描いた。20 µs/div では立ち上がりの数百 ns と遅れの 2 µs は線の太さほどで、形は見えない
 - CH2 の H 2.88 V は、FPGA の H の下限 2.0 V より 0.88 V 高く、上限 3.6 V より 0.72 V 低い。**両方に余裕があるかを、この 2 つの差で読む**
-- 遅れを見るなら、時間軸を 1 µs/div にし、IO75 (FPGA の出力) と 1+ を並べる。測ったら「見るべき値」に書く
+- 遅れを見るなら、時間軸を 1 µs/div にし、IO77 (FPGA の出力) と 1+ を並べる。測ったら「見るべき値」に書く
 
 ## 見るべき値
 
@@ -461,7 +461,7 @@ measure: [vmax, vmin, freq]
 | 周波数 | 10.00 kHz | 27 MHz ÷ 2700 (計算)。シミュレーションで H・L 2,700 クロックずつ |
 | 5 V の側が立ち上がるまでの遅れ | 2.07 µs (仮のモデルの目安)。実測は「測って書く」 | LTspice |
 | `echo` が `sq` と同じ向きで戻るか | 戻る (遅れ 58 クロック、外の遅れを 56 クロックと置いたとき) | Verilator・Icarus Verilog |
-| 使った量 | LUT4 21・ALU 14・DFF 15・IOB 5、430.66 MHz (見積り) | nextpnr |
+| 使った量 | LUT4 21・ALU 14・DFF 15・IOB 5、445.04 MHz (見積り) | nextpnr |
 
 ## シミュレーションでの確かめ
 
@@ -472,7 +472,7 @@ Verilator 5.042・Icarus Verilog 12.0・LTspice・Yosys 0.70+16・nextpnr-himbae
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`、`top_level` と `top20k`) | 警告 0 件 | 0 件 | 合った |
 | 試験 (Verilator・Icarus Verilog) | H・L 2700 ずつ、遅れ 58 クロック | 2 つとも同じ | 合った |
-| 20K の配置配線 (0.70+16、`GW2AR-LV18QN88C8/I7`) | LUT4 21・ALU 14・DFF 15・IOB 5・430.66 MHz | 同じ (2026-12-14 に打ち直した) | 合った |
+| 20K の配置配線 (0.70+16、`GW2AR-LV18QN88C8/I7`) | LUT4 21・ALU 14・DFF 15・IOB 5・445.04 MHz | 同じ (2026-12-14、`drv_n` を 75 番から 77 番に移して打ち直した。見積りは 430.66 MHz から変わった) | 合った |
 | 20K のビットストリーム | `gowin_pack -d GW2A-18C` が通る | 通った (4,618,782 バイト) | 合った |
 | 9K の配置配線 (0.70+16 の `json`) | LUT4 22・ALU 14・DFF 15・IOB 5・226.65 MHz | 同じ | 合った |
 | 9K のビットストリーム | `gowin_pack` が通る | 通った (2,069,320 バイト) | 合った |

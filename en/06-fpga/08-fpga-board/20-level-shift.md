@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 027f2593bf4cd344c723c1736459f614cd3bdfca
+ja: d1b03297a7f064a276108c1b162ff6dc85d53851
 ---
 
 # 8-20 Connecting to 5 V circuits — level shifting
@@ -72,7 +72,7 @@ parts:
   G3: ground 3,11.5
   G4: ground 18.5,11.5
 wires:
-  - U1.IO75 -- 13,10
+  - U1.IO77 -- 14.5,10.5 -- 14.5,10 -- 13,10
   - 11,10 -- Q1.B
   - Q1.E |- 9,11.5
   - Q1.C |- 9,7
@@ -93,7 +93,7 @@ wires:
 
 - In this exercise there is no "other circuit" on the 5 V side. 1+ of the AD3 watches the 5 V side. To connect a 74HC or similar, feed it from the collector of Q<sub>1</sub> (where 1+ of the AD3 is)
 - IO74 (header pin 2) receives the divided signal of around 3.0 V, and inside the FPGA it goes through 2 FF stages (9-2). The received value is sent out again on IO73 (header pin 1, `echo`), but this figure does not connect IO73 (to watch it with Logic, use DIO0)
-- The base of the 2SC1815 is driven from IO75 (header pin 3). The 20K's `5V` (pin 40) and `GND` (pin 39) sit opposite header pins 1 and 2
+- The base of the 2SC1815 is driven from IO77 (header pin 5). Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). The 20K's `5V` (pin 40) and `GND` (pin 39) sit opposite header pins 1 and 2
 
 ## Verilog
 
@@ -104,7 +104,7 @@ wires:
 module top_level (
     input  clk,        // the board's 27 MHz (pin 4 on the 20K, pin 52 on the 9K)
     input  rst_n,      // 0 resets (on the 20K the wrapper inverts the button)
-    output drv_n,      // to the base of the 2SC1815 (IO75 on the 20K, IO57 on the 9K). The transistor inverts, so invert here first
+    output drv_n,      // to the base of the 2SC1815 (IO77 on the 20K, IO57 on the 9K). The transistor inverts, so invert here first
     input  in5,        // the 5 V signal divided by 10 kΩ and 15 kΩ (H is about 2.9 V. IO74 on the 20K, IO56 on the 9K)
     output echo        // sends the received value out again at 3.3 V (IO73 on the 20K, IO38 on the 9K. DIO0 to watch it with Logic)
 );
@@ -142,7 +142,7 @@ The 20K button gives 1 when pressed, so `top_level` is wrapped in `top20k` (`sim
 module top20k (
     input  clk,        // pin 4. The board's 27 MHz
     input  btn,        // pin 88. Board push button S1 (1 when pressed)
-    output drv_n,      // IO75 (header pin 3). To the base of the 2SC1815
+    output drv_n,      // IO77 (header pin 5). To the base of the 2SC1815
     input  in5,        // IO74 (header pin 2). The divided 5 V signal
     output echo        // IO73 (header pin 1). Sends the received value out again at 3.3 V
 );
@@ -150,14 +150,14 @@ module top20k (
 endmodule
 ```
 
-The constraints file `sim/20-level-shift-20k.cst` puts `drv_n` on pin 75, `in5` on pin 74 and `echo` on pin 73. All are 3.3 V LVCMOS33, with no 5 V setting.
+The constraints file `sim/20-level-shift-20k.cst` puts `drv_n` on pin 77, `in5` on pin 74 and `echo` on pin 73. All are 3.3 V LVCMOS33, with no 5 V setting.
 
 ```text
 IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "btn" 88;
 IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "drv_n" 75;
+IO_LOC "drv_n" 77;
 IO_PORT "drv_n" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "in5" 74;
 IO_PORT "in5" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
@@ -256,7 +256,7 @@ wires:
   - a5 -- +t5 red
   - +t10 -- a10 red
   - -t11 -- a11 black
-  - j12 -- j32 yellow
+  - j14 -- j32 yellow
   - f37 -- e37 orange
   - f38 -- e38 black
   - a38 -- -t38 black
@@ -272,7 +272,7 @@ wires:
 
 </details>
 
-- The Tang Nano 20K is inserted from column 10 (`@ b10`, Fig. 2 of 8-3), and the circuit is built in the free columns 32–43 on the right. Row j carries IO75 (header pin 3, column 12) to column 32, and R<sub>B</sub> goes to the base (column 36)
+- The Tang Nano 20K is inserted from column 10 (`@ b10`, Fig. 2 of 8-3), and the circuit is built in the free columns 32–43 on the right. Row j carries IO77 (header pin 5, column 14) to column 32, and R<sub>B</sub> goes to the base (column 36)
 - The 2SC1815 is in the lower half (h36–h38, B, C, E from the left). Short wires across the gap bring the collector and emitter up to the upper half, where R<sub>C</sub>, R<sub>1</sub>, R<sub>2</sub> and the power rails are grouped
 - `5V` (pin 40, column 10 of the upper row) goes to the upper + rail, and `GND` (pin 39, column 11) to the upper − rail. **The + rail is 5 V** and is not connected to any FPGA pin
 - The divided 3.0 V returns from column 39 to IO74 (header pin 2, column 11) by the blue wire running below row j. The divider side has the lower number, so the blue wire goes round outside the yellow one
@@ -392,7 +392,7 @@ notes:
 | Clock `clk` (27 MHz) | pin 4 | pin 52 |
 | Button (S1) | pin 88 (`btn`, 1 when pressed. Inverted by the wrapper and passed to `rst_n`) | pin 4 (`rst_n`, 0 when pressed. `top_level` is the top level) |
 | `echo` | IO73 (header pin 1) | IO38 (header pin 1) |
-| `drv_n` (to the base of the 2SC1815) | IO75 (header pin 3) | IO57 (header pin 22) |
+| `drv_n` (to the base of the 2SC1815) | IO77 (header pin 5) | IO57 (header pin 22) |
 | `in5` (the divided 5 V signal) | IO74 (header pin 2) | IO56 (header pin 21) |
 | `5V`, `GND` | pin 40, pin 39 | pin 31, pin 26 |
 
@@ -450,7 +450,7 @@ measure: [vmax, vmin, freq]
 
 - The figure draws the H and L values from LTspice (4.81 V, 0.05 V and 2.88 V, 0.03 V) as square waves. At 20 µs/div the rises of a few hundred ns and the 2 µs delay are about the width of the line, so their shape is not visible
 - H of CH2, 2.88 V, is 0.88 V above the FPGA's lower limit of H (2.0 V) and 0.72 V below its upper limit (3.6 V). **Read from these two differences whether there is margin on both sides**
-- To see the delay, set the time base to 1 µs/div and put IO75 (the FPGA output) next to 1+. When measured, write it in the "Values to check"
+- To see the delay, set the time base to 1 µs/div and put IO77 (the FPGA output) next to 1+. When measured, write it in the "Values to check"
 
 ## Values to check
 
@@ -463,7 +463,7 @@ Calculated values and simulation values. Not measured on hardware.
 | Frequency | 10.00 kHz | 27 MHz ÷ 2700 (calculated). H and L 2,700 clocks each in simulation |
 | Delay until the 5 V side rises | 2.07 µs (rough guide from the provisional model). Measured value is "measure and write" | LTspice |
 | Does `echo` come back with the same sense as `sq`? | yes (delay 58 clocks, with the outside delay set to 56 clocks) | Verilator, Icarus Verilog |
-| Amount used | LUT4 21, ALU 14, DFF 15, IOB 5, 430.66 MHz (estimate) | nextpnr |
+| Amount used | LUT4 21, ALU 14, DFF 15, IOB 5, 445.04 MHz (estimate) | nextpnr |
 
 ## Verification by simulation
 
@@ -474,7 +474,7 @@ and gowin_pack (Apicula 0.35.dev3. The last three all from OSS CAD Suite 2026-10
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`, `top_level` and `top20k`) | 0 warnings | 0 | Agrees |
 | Test (Verilator, Icarus Verilog) | H and L 2700 each, delay 58 clocks | same in both | Agrees |
-| 20K place-and-route (0.70+16, `GW2AR-LV18QN88C8/I7`) | LUT4 21, ALU 14, DFF 15, IOB 5, 430.66 MHz | same (run again on 2026-12-14) | Agrees |
+| 20K place-and-route (0.70+16, `GW2AR-LV18QN88C8/I7`) | LUT4 21, ALU 14, DFF 15, IOB 5, 445.04 MHz | same (run again on 2026-12-14 after moving `drv_n` from pin 75 to pin 77; the estimate changed from 430.66 MHz) | Agrees |
 | 20K bitstream | `gowin_pack -d GW2A-18C` passes | passed (4,618,782 bytes) | Agrees |
 | 9K place-and-route (`json` of 0.70+16) | LUT4 22, ALU 14, DFF 15, IOB 5, 226.65 MHz | same | Agrees |
 | 9K bitstream | `gowin_pack` passes | passed (2,069,320 bytes) | Agrees |
