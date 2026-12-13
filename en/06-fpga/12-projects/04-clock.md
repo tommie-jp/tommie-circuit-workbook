@@ -7,14 +7,14 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: e447f98351a6cc5c2e8596fd8fd02efa8a90b979
+ja: a68457dea89c8eb7ca5e687f5544a2a0a2868e5e
 ---
 
 # 12-4 Clock — count 27 MHz, show the time on a 4-digit 7-segment display, and set it by the time signal
 
 > [!WARNING]
 > **This exercise has not been built on hardware.** The Verilog passed a self-checking test that runs one full day in Verilator,
-> and synthesis with yosys `synth_gowin` for the FPGA of the Tang Nano 9K (GW1NR-9). Place-and-route, programming and lighting the real display have not been checked.
+> and synthesis with yosys `synth_gowin` for the FPGA of the Tang Nano 20K (GW2AR-18) and that of the 9K (GW1NR-9), followed by place-and-route with nextpnr and a bitstream with `gowin_pack`. Programming and lighting the real display have not been checked.
 > The "Values to check" are simulated and calculated values, not measured ones.
 
 Put the building blocks made in Chapters 2 and 6 into one design and make a **clock that shows hours and minutes on a 4-digit 7-segment display**.
@@ -30,8 +30,9 @@ The exercises the blocks come from are:
 | Debouncing | 6-3 | reads the hour and minute buttons and the top-of-the-hour signal every 10 ms |
 | Top-of-the-hour signal | 6-13 | sets the seconds to 0 with the 880 Hz top-of-the-hour pulse of the time signal |
 
-One second is made by counting the **27 MHz oscillator** on the Tang Nano 9K 27 000 000 times. `CLK_HZ` is a `parameter`, so
+One second is made by counting the **27 MHz oscillator** on the Tang Nano 20K 27 000 000 times. `CLK_HZ` is a `parameter`, so
 when an external 32.768 kHz (2^15 Hz) watch oscillator is fitted, setting `CLK_HZ` to 32 768 is all the same circuit needs (section "Drift per day").
+To build it on the Tang Nano 9K, open "Building on the Tang Nano 9K" after the wiring diagram (8-2). The 9K has the same 27 MHz oscillator, and the only things taken from the board are the clock and the 2 buttons.
 
 ## Decisions
 
@@ -40,12 +41,12 @@ when an external 32.768 kHz (2^15 Hz) watch oscillator is fitted, setting `CLK_H
 | Display | 4 digits of hours and minutes (`HH.MM`). The point (dp) of the hours ones digit follows the seconds: on for 0.5 s, off for 0.5 s | a 4-digit 7-segment display has no colon, so the point shows the seconds |
 | 7-segment display | OSL40562-LR (0.56 inch, 4 digits, common cathode) | the segments of the digits are joined inside the part, so the outside wiring is only 8 segment lines and 4 digit lines |
 | Digit common (cathode) | pulled to GND by an NPN transistor 2SC1815 | up to 8 segments' worth of current gathers in one digit. One FPGA pin does not take it |
-| Setting the time | the 2 push buttons of the Tang Nano 9K. One advances the hour by 1, the other advances the minute by 1 and sets the seconds to 0 | they are on the board, so no wiring is needed |
+| Setting the time | the 2 push buttons of the Tang Nano 20K. S1 advances the hour by 1, S2 advances the minute by 1 and sets the seconds to 0 | they are on the board, so no wiring is needed |
 | Snapping to the hour | when `sync_n` goes to 0: up to minute 29, 00 min 00 s of the current hour; from minute 30, 00 min 00 s of the next hour | the top-of-the-hour pulse of the time signal comes every hour. If the clock is within ±30 minutes, it lands on the right hour |
 | Input of the top-of-the-hour signal | in this exercise, Patterns of the AD3 sends a 50 ms L pulse from DIO5 to try it | the circuit that receives the time signal (Chapter 2 of the extra projects, 05-etc) runs on 5 V. The FPGA pins are 3.3 V, so put the level shifter of 8-20 between them when connecting |
-| Power supply | from USB-C to the Tang Nano 9K. Away from the PC, 3 AA batteries into `5V` of the board (8-3) | the 7-segment display and the transistors are driven by the 3.3 V of the FPGA pins. Only the battery voltage reaches the + rail, and it is not connected to the display side |
+| Power supply | from USB-C to the Tang Nano 20K. Away from the PC, 3 AA batteries into `5V` of the board (8-3) | the 7-segment display and the transistors are driven by the 3.3 V of the FPGA pins. Only the battery voltage reaches the + rail, and it is not connected to the display side |
 
-The FPGA pins are 3.3 V (0-3). All the pins used in this exercise are in the 3.3 V rows; the 1.8 V `IO79`–`IO86` are not used.
+The FPGA pins are 3.3 V (0-3). All the header pins of the 20K are 3.3 V (8-2).
 
 ## Block diagram
 
@@ -106,13 +107,285 @@ MUX --> OUT
 
 ## Schematic
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/04-clock.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/04-clock-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
 title: Fig. 2 12 FPGA pins drive 4-digit 7-seg via resistors, NPNs
+parts:
+  U1: tang-nano-20k 5,6
+  SEC: port 3.5,4.25
+  SYNC: port 3.5,4.75
+  DRV1: port 3.5,5.5
+  DRV2: port 3.5,5.75
+  DRV4: port 3.5,6
+  DRV3: port 3.5,6.25
+  SA: port 3.5,6.5
+  SF: port 3.5,6.75
+  SB: port 3.5,7
+  SE: port 6.5,6.75
+  SD: port 6.5,7.75
+  SDP: port 6.5,8
+  SC: port 6.5,8.25
+  SG: port 6.5,8.5
+  G0: ground 6.8,4.7
+  DS1: seg7x4 16,6 OSL40562-LR
+  SA: port 11,1.6
+  R1: resistor 11,1.6 12.5,1.6 220
+  SB: port 11,2.3
+  R2: resistor 11,2.3 12.5,2.3 220
+  SC: port 11,3
+  R3: resistor 11,3 12.5,3 220
+  SD: port 11,3.7
+  R4: resistor 11,3.7 12.5,3.7 220
+  SE: port 11,4.4
+  R5: resistor 11,4.4 12.5,4.4 220
+  SF: port 11,5.1
+  R6: resistor 11,5.1 12.5,5.1 220
+  SG: port 11,5.8
+  R7: resistor 11,5.8 12.5,5.8 220
+  SDP: port 11,6.5
+  R8: resistor 11,6.5 12.5,6.5 220
+  DIG1: port 14.5,6.63
+  DIG2: port 14.5,6.88
+  DIG3: port 14.5,7.13
+  DIG4: port 14.5,7.38
+  DRV1: port 7.1,10
+  R9: resistor 7.1,10 8.6,10 1k
+  Q1: npn 9.5,10 2SC1815
+  DIG1: port 9.5,9
+  G1: ground 9.5,11
+  DRV2: port 10.6,10
+  R10: resistor 10.6,10 12.1,10 1k
+  Q2: npn 13,10 2SC1815
+  DIG2: port 13,9
+  G2: ground 13,11
+  DRV3: port 14.1,10
+  R11: resistor 14.1,10 15.6,10 1k
+  Q3: npn 16.5,10 2SC1815
+  DIG3: port 16.5,9
+  G3: ground 16.5,11
+  DRV4: port 17.6,10
+  R12: resistor 17.6,10 19.1,10 1k
+  Q4: npn 20,10 2SC1815
+  DIG4: port 20,9
+  G4: ground 20,11
+  AD:
+    type: device
+    at: 1,2.5
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, GND]
+    turn: mirror
+  DRV1: port 2.5,1.75
+  DRV2: port 2.5,2
+  DRV3: port 2.5,2.25
+  DRV4: port 2.5,2.5
+  SEC: port 2.5,2.75
+  SYNC: port 2.5,3
+  G5: ground 2.5,3.6
+wires:
+  - U1.IO75 -- 3.5,4.25
+  - U1.IO77 -- 3.5,4.75
+  - U1.IO27 -- 3.5,5.5
+  - U1.IO28 -- 3.5,5.75
+  - U1.IO25 -- 3.5,6
+  - U1.IO26 -- 3.5,6.25
+  - U1.IO29 -- 3.5,6.5
+  - U1.IO30 -- 3.5,6.75
+  - U1.IO31 -- 3.5,7
+  - U1.IO86 -- 6.5,6.75
+  - U1.IO72 -- 6.5,7.75
+  - U1.IO71 -- 6.5,8
+  - U1.IO53 -- 6.5,8.25
+  - U1.IO52 -- 6.5,8.5
+  - U1.GND39 -| 6.8,4.7
+  - 12.5,1.6 -- 14.8,1.6 -- 14.8,4.63 -| DS1.a
+  - 12.5,2.3 -- 14.6,2.3 -- 14.6,4.88 -| DS1.b
+  - 12.5,3 -- 14.4,3 -- 14.4,5.13 -| DS1.c
+  - 12.5,3.7 -- 14.2,3.7 -- 14.2,5.38 -| DS1.d
+  - 12.5,4.4 -- 14,4.4 -- 14,5.63 -| DS1.e
+  - 12.5,5.1 -- 13.8,5.1 -- 13.8,5.88 -| DS1.f
+  - 12.5,5.8 -- 13.6,5.8 -- 13.6,6.13 -| DS1.g
+  - 12.5,6.5 -- 13.4,6.5 -- 13.4,6.38 -| DS1.dp
+  - 14.5,6.63 -| DS1.DIG1
+  - 14.5,6.88 -| DS1.DIG2
+  - 14.5,7.13 -| DS1.DIG3
+  - 14.5,7.38 -| DS1.DIG4
+  - 8.6,10 -- Q1.B
+  - 9.5,9 -- Q1.C
+  - Q1.E -- 9.5,11
+  - 12.1,10 -- Q2.B
+  - 13,9 -- Q2.C
+  - Q2.E -- 13,11
+  - 15.6,10 -- Q3.B
+  - 16.5,9 -- Q3.C
+  - Q3.E -- 16.5,11
+  - 19.1,10 -- Q4.B
+  - 20,9 -- Q4.C
+  - Q4.E -- 20,11
+  - AD.DIO0 |- 2.5,1.75
+  - AD.DIO1 |- 2.5,2
+  - AD.DIO2 |- 2.5,2.25
+  - AD.DIO3 |- 2.5,2.5
+  - AD.DIO4 |- 2.5,2.75
+  - AD.DIO5 |- 2.5,3
+  - AD.GND |- 2.5,3.25 -- 2.5,3.6
+```
+
+</details>
+
+- Instead of drawing wires, **terminals with the same name (a white circle and a name) are connected**. `SA` from a pin of U1 connects to `SA` at the left of R1
+- The pin names of U1 are the FPGA pin numbers in Sipeed's pinout diagram with `IO` in front (`IO27` is FPGA pin 27). They are the same numbers as in the constraint file (`clock-20k.cst`)
+- The segments (a–g, dp) are anodes shared by the 4 digits. Only the DIGk of the digit to light is pulled to GND by its transistor
+- `DRV1`–`DRV4` are `dig[3]`–`dig[0]` of the FPGA. The transistor of a digit set to 1 turns on, and the cathode of that digit goes to GND
+- The AD3 reads `DRV1`–`DRV4` on DIO0–DIO3 and `SEC` on DIO4, and sends `SYNC` (the top-of-the-hour signal) from DIO5
+- Pins not in the figure: the 27 MHz clock (pin 4) and the push buttons S1 (pin 88) and S2 (pin 87) of the board are connected to the FPGA on the board
+- Header pins 6, 7 and 15–18 (IO15–IO20) also go to the LEDs of the board, so they are not used (8-25).
+  Pin 27 (IO79) also goes to the WS2812, pins 4 (IO85) and 37 (IO80) to the TF card, and pins 32–34 (IO51, IO54, IO56) and 30 (IO55) to the I2S amplifier, so they were avoided (10-7)
+
+## Parts
+
+| Part | Value, part number | Qty | Role |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA board. Powered from USB-C |
+| DS1 | OSL40562-LR (0.56 inch, 4-digit 7-segment, common cathode, red) | 1 | display |
+| R1–R8 | 220 Ω (E24), 1/4 W | 8 | set the current of segments a–g and dp |
+| Q1–Q4 | 2SC1815 (NPN) | 4 | pull the cathodes of DIG1–DIG4 to GND |
+| R9–R12 | 1 kΩ (E24), 1/4 W | 4 | set the base current of the transistors |
+| — | breadboard (full, 63 columns) | 1 | |
+| — | jumper wires | about 40 | the battery + goes to the `5V` pin through D<sub>1</sub>, so no extra wire is needed |
+| BAT | 3 AA batteries and a battery holder (4.5 V) | 1 | power supply when running away from the PC (8-3). Insert the leads into the top + and − rails |
+| D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | stops the 5 V of USB from flowing into the batteries |
+| AD | Analog Discovery 3 | 1 | measures with Logic and sends the top-of-the-hour signal with Patterns |
+
+The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V into an FPGA pin destroys it (0-3).
+The 7-segment display is lit by the 3.3 V of the FPGA pins. Only the battery voltage (4.5 V), when running on batteries, reaches the top + rail of the breadboard.
+
+## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/breadboard/04-clock-1.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 3 One breadboard, Tang Nano 20K, USB-C or battery
+board: full
+parts:
+  U1: tang-nano-20k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky +t1 a1 1N5819 cap=right:1.2,0
+  R7: resistor e28 f28 220 cap=above:0.6,0
+  R3: resistor e29 f29 220 cap=above:0,-1
+  R8: resistor e30 f30 220 cap=above:0,-2
+  R4: resistor e31 f31 220 cap=above
+  R5: resistor e32 f32 220 cap=above:0,-1
+  R2: resistor e33 f33 220 cap=above:0,-2
+  R6: resistor e34 f34 220 cap=above
+  R1: resistor e35 f35 220 cap=above:0,-1
+  Q3: transistor d36(B) d37(C) d38(E) 2SC1815 cap=above:0.2,0.6
+  R11: resistor e36 f36 1k cap=right
+  Q2: transistor c38(E) c39(C) c40(B) 2SC1815 cap=above:0,0.3
+  R10: resistor e40 f40 1k cap=left
+  Q1: transistor d41(B) d42(C) d43(E) 2SC1815 cap=above:-0.35,0.6
+  R9: resistor e41 f41 1k cap=right
+  DS1: seg7x4 @ b50
+  Q4: transistor g56(E) g57(C) g58(B) 2SC1815 cap=right:0,-0.4
+  R12: resistor h58 h60 1k cap=right
+  AD:
+    type: device
+    at: bottom
+    label: AD3
+    pins: [GND, DIO4, DIO5, DIO2, DIO1, DIO0, DIO3]
+wires:
+  - BAT.+ -- +t6 red
+  - BAT.- -- -t8 black
+  - a2 -- -t2 black
+  - e38 -- f38 black
+  - j38 -- -b38 black
+  - e43 -- f43 black
+  - j43 -- -b43 black
+  - j56 -- -b56 black
+  - -t63 -- -b63 black
+  - a20 -- a28 orange [v-41]
+  - a19 -- a29 brown [v-49]
+  - a18 -- a30 orange [v-63]
+  - a17 -- a31 brown [v-71]
+  - a13 -- a32 orange [v-79]
+  - a33 -- a55 yellow [v-81]
+  - a34 -- a52 gray [v-57]
+  - a35 -- a51 yellow [v-49]
+  - a37 -- a54 white [v-73]
+  - a39 -- a53 white [v-65]
+  - a42 -- a50 white [v-41]
+  - g28 -- g54 orange [v-10]
+  - g29 -- g53 brown
+  - h30 -- h52 orange [v-10]
+  - h31 -- h51 brown
+  - i32 -- i50 orange [v-10]
+  - h57 -- h55 white
+  - j14 -- j33 yellow [v10]
+  - j13 -- j34 gray [v18]
+  - j12 -- j35 yellow [v26]
+  - j11 -- j36 blue [v42]
+  - j9 -- j40 blue [v62]
+  - j8 -- j41 blue [v72]
+  - j10 -- j39 blue [v52]
+  - i39 -- i60 blue [v10, h420]
+  - AD.GND -- -b2 black
+  - AD.DIO4 -- j3 purple
+  - AD.DIO5 -- j5 purple
+  - AD.DIO2 -- i36 green
+  - AD.DIO1 -- i40 green
+  - i41 -- i45 blue
+  - AD.DIO0 -- j45 green
+  - AD.DIO3 -- j60 green
+```
+
+</details>
+
+- The Tang Nano 20K is inserted across the gap in rows b and h (`@ b1`). Pins 1–20 are the lower row (row h) and pins 21–40 the upper row (row b, right to left). Take wires of the upper row from row a and of the lower row from row j.
+  The board of the module reaches about column 21, shorter than the 9K (about column 27). From the resistors rightward everything is in the same holes as the 9K figure (Fig. 7), so columns 22–27 stay empty
+- The 7-segment display (DS1) also straddles the gap. Its body is 50 mm wide and sticks out about 7 columns to the left and right of the pin rows. The holes under the body (rows b–f) cannot be used, so take the wires of the upper pins from row a and of the lower pins from rows g–j
+- R1–R8 are inserted vertically across the gap. The upper and lower halves are different nets, so one side goes to the FPGA and the other to the 7-segment display
+- The order of the resistors reduces wire crossings. R5, R4, R8, R3, R7, which come from the pins of the upper FPGA row (e, d, dp, c, g), sit in columns 28–32 in the reverse order of the pins (R7 on the left). The orange and brown wires on top nest inside each other and run above the − rail. These 5 wires go together to the lower pins of the 7-segment display between rows f and i of the breadboard.
+  Only e (pin 28, IO86) is at column 13, away from the other 4 (columns 17–20). Columns 14–16 in between are IO79 (WS2812), GND and 3V3, so they were skipped
+- The wires to the upper pins of the 7-segment display (yellow and gray from R2, R6, R1; white from Q3, Q2, Q1) leave in the reverse order of the pins of the display (DIG1, a, f, DIG2, DIG3, b). But R6 and R1 (f, a) are placed on the left to match the order of the lower wires coming from the FPGA, so they cross the white wires of Q3 and Q2 above (routing them through the breadboard to come out on the right would pass over the labels of the transistors).
+  The 6 wires cross above the − rail at set nesting heights, and make no other crossings
+- Q3 and Q2 share the emitter column (column 38) (both are GND). The emitter columns (columns 38 and 43) are carried to the lower half by short black wires across the gap, and dropped from row j to the lower − rail. Dropping them to the upper − rail would cross the wires to the 7-segment display
+- Only Q4 is at the lower right of the 7-segment display (row g of columns 56–58), and R12 is under it (row h of columns 58–60) (DIG4 is a lower pin of the display). The blue wire from the FPGA to R12 first enters from below at column 39, between the wires of R11 and R10, following the order of the FPGA pins, and from there runs between rows i and j to column 60.
+  With this, the blue, yellow and gray wires from the lower FPGA row (pins 8–14, columns 8–14; to R9, R10, R12, R11, R1, R6, R2) nest and do not cross. Pins 6 and 7 are shared with the LEDs, so the lower row is used from pin 8
+- DIO4 of the AD3 (`sec`) goes to pin 3 (IO75, `j3`) and DIO5 (`sync_n`) to pin 5 (IO77, `j5`). Pin 4 (IO85) is shared with the TF card, so it was left free
+- DIO0 of the AD3 reads at row j of column 45, extended along row i to the right from the column of R9 (column 41), and DIO3 reads at the column of R12 (column 60). The green wires of DIO1 and DIO2 cross the blue wires from the FPGA to the resistors (the columns of R10 and R11 are inside the nest of blue wires, and no row is left in the breadboard to extend them to the right)
+- Wire colors: black is GND only. Blue and white are the transistor paths (blue FPGA → base resistor, white collector → DIG of the 7-segment display). Yellow and gray are a, f, b; orange and brown are e, d, dp, c, g. Green and purple are the AD3. Red is the battery + only
+- The GND of the FPGA goes from pin 39 (`a2`) to the top − rail. The upper and lower GND rails are joined by one wire at the right end (column 63)
+- The battery wiring differs in shape from 8-3. With `@ b1`, `5V` of the board (pin 40) comes to column 1 (`a1`), so D<sub>1</sub> is inserted vertically from column 1 of the top + rail to `a1` (the cathode, on the striped side, at `a1`). The battery + goes to the top + rail (column 6) and − to the top − rail (column 8).
+  The top + rail carries the 4.5 V of the batteries, but nothing else is connected to it. D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time; about 4.2 V reaches `5V` (calculated value). Whether the board runs when fed from the `5V` pin has not been checked (8-3)
+- The current is at most about 50 mA in one wire (a transistor collector), and under 0.1 A for the whole breadboard (estimate). The signals are 1 kHz or less, within the range of the breadboard (3 MHz or less)
+
+### Building on the Tang Nano 9K
+
+<details><summary>9K schematic, wiring diagram, pin table, constraint file and synthesis results (Fig. 6, Fig. 7)</summary>
+
+The 9K (8-2) is inserted across the gap in rows b and i (`@ b1`, as for the 20K). The resistors, transistors, 7-segment display and the AD3 wires on the right are in the same holes as Fig. 3 of the 20K; only the wires from the FPGA and the battery wires differ.
+The buttons of the 9K read 0 when pressed, so `top` is used as the top level as it is (no `top20k` needed).
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/04-clock-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 6 On the Tang Nano 9K, 12 pins drive the 7-seg
 parts:
   U1: tang-nano-9k 5,6
   SEC: port 3.5,6.5
@@ -235,40 +508,13 @@ wires:
 
 </details>
 
-- Instead of drawing wires, **terminals with the same name (a white circle and a name) are connected**. `SA` from a pin of U1 connects to `SA` at the left of R1
-- The pin names of U1 are the FPGA pin numbers in Sipeed's pinout diagram with `IO` in front (`IO42` is FPGA pin 42). They are the same numbers as in the constraint file (`clock.cst`)
-- The segments (a–g, dp) are anodes shared by the 4 digits. Only the DIGk of the digit to light is pulled to GND by its transistor
-- `DRV1`–`DRV4` are `dig[3]`–`dig[0]` of the FPGA. The transistor of a digit set to 1 turns on, and the cathode of that digit goes to GND
-- The AD3 reads `DRV1`–`DRV4` on DIO0–DIO3 and `SEC` on DIO4, and sends `SYNC` (the top-of-the-hour signal) from DIO5
-- Pins not in the figure: the 27 MHz clock (pin 52) and the push buttons of the board (pins 3 and 4) are connected to the FPGA on the board
-
-## Parts
-
-| Part | Value, part number | Qty | Role |
-| --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Powered from USB-C |
-| DS1 | OSL40562-LR (0.56 inch, 4-digit 7-segment, common cathode, red) | 1 | display |
-| R1–R8 | 220 Ω (E24), 1/4 W | 8 | set the current of segments a–g and dp |
-| Q1–Q4 | 2SC1815 (NPN) | 4 | pull the cathodes of DIG1–DIG4 to GND |
-| R9–R12 | 1 kΩ (E24), 1/4 W | 4 | set the base current of the transistors |
-| — | breadboard (full, 63 columns) | 1 | |
-| — | jumper wires | about 40 | the battery + goes to the `5V` pin through D<sub>1</sub>, so no extra wire is needed |
-| BAT | 3 AA batteries and a battery holder (4.5 V) | 1 | power supply when running away from the PC (8-3). Insert the leads into the top + and − rails |
-| D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | stops the 5 V of USB from flowing into the batteries |
-| AD | Analog Discovery 3 | 1 | measures with Logic and sends the top-of-the-hour signal with Patterns |
-
-The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V into an FPGA pin destroys it (0-3).
-The 7-segment display is lit by the 3.3 V of the FPGA pins. Only the battery voltage (4.5 V), when running on batteries, reaches the top + rail of the breadboard.
-
-## Wiring diagram
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/breadboard/04-clock.svg)
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/breadboard/04-clock-2.svg)
 
 <details><summary>Figure source (bread fence)</summary>
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 One breadboard, powered by USB-C or a battery
+title: Fig. 7 On the Tang Nano 9K, one breadboard
 board: full
 parts:
   U1: tang-nano-9k @ b1
@@ -350,23 +596,89 @@ wires:
 
 </details>
 
-- The Tang Nano 9K is inserted across the gap in rows b and i (`@ b1`). Pins 1–24 are the lower row (row i) and pins 25–48 the upper row (row b). Take wires from the one outer hole (rows a and j). The inner holes are under the board of the module and are not used
-- The 7-segment display (DS1) also straddles the gap. Its body is 50 mm wide and sticks out about 7 columns to the left and right of the pin rows. The holes under the body (rows b–f) cannot be used, so take the wires of the upper pins from row a and of the lower pins from rows g–j
-- R1–R8 are inserted vertically across the gap. The upper and lower halves are different nets, so one side goes to the FPGA and the other to the 7-segment display
-- The order of the resistors reduces wire crossings. R7, R3, R8, R4, R5, which come from the pins of the upper FPGA row (e, d, dp, c, g), sit in columns 28–32 in the reverse order of the pins. The orange and brown wires on top nest inside each other, cross over the black GND wire of the FPGA (column 23) and run above the − rail. These 5 wires go together to the lower pins of the 7-segment display between rows f and i of the breadboard
-- The wires to the upper pins of the 7-segment display (yellow and gray from R2, R6, R1; white from Q3, Q2, Q1) leave in the reverse order of the pins of the display (DIG1, a, f, DIG2, DIG3, b). But R6 and R1 (f, a) are placed on the left to match the order of the lower wires coming from the FPGA, so they cross the white wires of Q3 and Q2 above (routing them through the breadboard to come out on the right would pass over the labels of the transistors).
-  The 6 wires cross above the − rail at set nesting heights, and make no other crossings
-- Q3 and Q2 share the emitter column (column 38) (both are GND). The emitter columns (columns 38 and 43) are carried to the lower half by short black wires across the gap, and dropped from row j to the lower − rail. Dropping them to the upper − rail would cross the wires to the 7-segment display
-- Only Q4 is at the lower right of the 7-segment display (row g of columns 56–58), and R12 is under it (row h of columns 58–60) (DIG4 is a lower pin of the display). The blue wire from the FPGA to R12 first enters from below at column 39, between the wires of R11 and R10, following the order of the FPGA pins, and from there runs between rows i and j to column 60.
-  With this, the blue wires from the lower FPGA row (to R2, R6, R1, R11, R12, R10, R9) nest and do not cross
-- DIO0 of the AD3 reads at row j of column 45, extended along row i to the right from the column of R9 (column 41), and DIO3 reads at the column of R12 (column 60). The green wires of DIO1 and DIO2 cross the blue wires from the FPGA to the resistors (the columns of R10 and R11 are inside the nest of blue wires, and no row is left in the breadboard to extend them to the right)
-- Wire colors: black is GND only. Blue and white are the transistor paths (blue FPGA → base resistor, white collector → DIG of the 7-segment display). Yellow and gray are a, f, b; orange and brown are e, d, dp, c, g. Green and purple are the AD3. Red is the battery + only
-- The upper and lower GND rails are joined by one wire at the right end (column 63)
-- The battery wiring differs in shape from 8-3. In this figure the resistors and the wires to the 7-segment display fill the right of the Tang Nano 9K (columns 28–35), so D<sub>1</sub> cannot sit in columns 28–31 as in 8-3 (column 30 is the column of R<sub>8</sub>).
-  So the battery + goes to the top + rail (column 10), and D<sub>1</sub> is inserted vertically from column 18 of the + rail to the column of `5V` of the board (`a18`) (the cathode, on the striped side, at `a18`). The battery − goes to the top − rail (column 14).
-  The top + rail carries the 4.5 V of the batteries, but nothing else is connected to it. D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time; about 4.2 V reaches `5V` (calculated value). Whether the board runs when fed from the `5V` pin has not been checked (8-3)
-- No figure is drawn for building on the Tang Nano 20K. The order of the resistors and wires in this figure is fitted to the header layout of the 9K (where the `5V` and `GND` pins are), and the power pins are elsewhere on the 20K, so the layout would have to be redrawn from scratch. How to change the pins for the 20K is in 8-25 (clock on pin 4, buttons on pins 88 and 87 read 1 when pressed, avoid IO15–IO20 shared with the LEDs)
-- The current is at most about 50 mA in one wire (a transistor collector), and under 0.1 A for the whole breadboard (estimate). The signals are 1 kHz or less, within the range of the breadboard (3 MHz or less)
+| Signal | 20K pin | 20K header (hole) | 9K pin | 9K header (hole) |
+| --- | --- | --- | --- | --- |
+| `sec` | IO75 | pin 3, `j3` | IO35 | pin 14, `j14` |
+| `sync_n` | IO77 | pin 5, `j5` | IO41 | pin 15, `j15` |
+| `dig[3]` (DRV1) | IO27 | pin 8, `j8` | IO42 | pin 16, `j16` |
+| `dig[2]` (DRV2) | IO28 | pin 9, `j9` | IO51 | pin 17, `j17` |
+| `dig[0]` (DRV4) | IO25 | pin 10, `j10` | IO53 | pin 18, `j18` |
+| `dig[1]` (DRV3) | IO26 | pin 11, `j11` | IO54 | pin 19, `j19` |
+| `seg[0]` (a) | IO29 | pin 12, `j12` | IO55 | pin 20, `j20` |
+| `seg[5]` (f) | IO30 | pin 13, `j13` | IO56 | pin 21, `j21` |
+| `seg[1]` (b) | IO31 | pin 14, `j14` | IO57 | pin 22, `j22` |
+| `seg[4]` (e) | IO86 | pin 28, `a13` | IO70 | pin 32, `a17` |
+| `seg[3]` (d) | IO72 | pin 24, `a17` | IO48 | pin 30, `a19` |
+| `seg[7]` (dp) | IO71 | pin 23, `a18` | IO49 | pin 29, `a20` |
+| `seg[2]` (c) | IO53 | pin 22, `a19` | IO31 | pin 28, `a21` |
+| `seg[6]` (g) | IO52 | pin 21, `a20` | IO32 | pin 27, `a22` |
+| GND | GND39 | pin 39, `a2` | GND | pin 26, `a23` |
+| `5V` (from the battery) | `5V` | pin 40, `a1` | `5V` | pin 31, `a18` |
+| Hour button | 88 (S1, 1 when pressed) | on the board | 4 (S2, **0 when pressed**) | on the board |
+| Minute button | 87 (S2, 1 when pressed) | on the board | 3 (S1, **0 when pressed**) | on the board |
+| Clock (27 MHz) | 4 | on the board | 52 | on the board |
+
+- On the 9K, pins 1–24 are the lower row (row i) and pins 25–48 the upper row (row b). Take wires from the one outer hole (rows a and j). The inner holes are under the board of the module and are not used
+- The 9K board reaches about column 27, so the resistors start at column 28 (Fig. 3 of the 20K uses the same holes). The orange and brown wires on top cross over the black GND wire of the FPGA (pin 26, column 23) and run above the − rail
+- The hour button is S2 (pin 4) on the 9K and S1 (pin 88) on the 20K. Both are the button on the pin-1 side of the board, at the same place on the board (Sipeed's pinout diagrams; the names S1 and S2 are swapped between the 9K and the 20K)
+- **`IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V**, so they are not used (0-3). All the pins used are in the 3.3 V rows
+- Battery wiring: in this figure the resistors and the wires to the 7-segment display fill the right of the Tang Nano 9K (columns 28–35), so D<sub>1</sub> cannot sit in columns 28–31 as in 8-3 (column 30 is the column of R<sub>8</sub>).
+  So the battery + goes to the top + rail (column 10), and D<sub>1</sub> is inserted vertically from column 18 of the + rail to the column of `5V` of the board (`a18`) (the cathode, on the striped side, at `a18`). The battery − goes to the top − rail (column 14)
+- The constraint file of the 9K, `clock.cst` (`sim/04-clock.cst`), is below. The top level is `top`, and the buttons are named `btn_hour_n` and `btn_min_n`
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "btn_hour_n" 4;
+IO_PORT "btn_hour_n" PULL_MODE=UP;
+IO_LOC "btn_min_n" 3;
+IO_PORT "btn_min_n" PULL_MODE=UP;
+IO_LOC "sync_n" 41;
+IO_PORT "sync_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "seg[0]" 55;
+IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[1]" 57;
+IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[2]" 31;
+IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[3]" 48;
+IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[4]" 70;
+IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[5]" 56;
+IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[6]" 32;
+IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[7]" 49;
+IO_PORT "seg[7]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dig[3]" 42;
+IO_PORT "dig[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dig[2]" 51;
+IO_PORT "dig[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dig[1]" 54;
+IO_PORT "dig[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dig[0]" 53;
+IO_PORT "dig[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "sec" 35;
+IO_PORT "sec" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+- Pin 52 is the 27 MHz oscillator of the board; pins 3 and 4 are the push buttons of the board (0 when pressed). Both are the same numbers as in the constraint files of Sipeed's examples (TangNano-9K-example). The buttons are pulled up inside the FPGA (`PULL_MODE=UP`)
+- Synthesis is `synth_gowin -top top`, place-and-route `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C`, programming `openFPGALoader -b tangnano9k` (8-4; not done)
+
+| Kind | Yosys 0.33 | Yosys 0.70+16 |
+| --- | --- | --- |
+| LUT (LUT1–LUT4) | 90 (19 + 13 + 9 + 49) | 113 (33 + 16 + 15 + 49) |
+| MUX2_LUT | — | 30 |
+| Flip-flops (DFFE, DFFR, DFFRE, DFFS, DFFSE) | 110 (4 + 64 + 30 + 6 + 6) | 110 (the same) |
+| Carry circuits (ALU) | 86 | 90 |
+| I/O buffers (IBUF, OBUF) | 4 + 13 | 4 + 13 |
+| nextpnr LUT4, ALU, DFF, IOB | — | 223, 110, 110, 17 |
+| nextpnr maximum frequency estimate | — | 116.54–133.12 MHz (PASS at 27 MHz) |
+
+The GW1NR-9 has 8640 LUTs and 6480 flip-flops (Sipeed's Tang Nano 9K page), so both fit in 1–2 %.
+
+</details>
 
 ## Verilog
 
@@ -584,7 +896,9 @@ endmodule
 - `dig` lights only the digit at 1. `dig[3]` is the leftmost digit (DIG1 of the OSL40562-LR), `dig[0]` the rightmost (DIG4)
 - `now` is an outlet for the test to watch the 6 digits of hours, minutes and seconds. It does not go to an FPGA pin (`top.v` below)
 
-### top.v — the top level for the Tang Nano 9K
+### top.v — the top level
+
+The pin numbers in the comments of `top` are left as those of the 9K. On the 20K, `top` is wrapped by `top20k` below.
 
 ```verilog
 // Top level for the Tang Nano 9K. The reset button is used for setting the time, so the first 15 clocks after power-up are the reset
@@ -613,47 +927,69 @@ endmodule
 The board buttons are used for setting the time, so there is no reset button. The first 15 clocks after power-up are the reset.
 On a Gowin FPGA, an initial value given with `initial` is the value right after programming (the same in simulation).
 
-### Pin assignment (`clock.cst`)
+### top20k — the wrapper for the Tang Nano 20K
+
+`top.v` is not changed; a wrapper that inverts the buttons (`top20k`, `sim/04-clock-20k.v`) puts it on the 20K (the same form as 12-5). The buttons of the 20K read 1 when pressed, so they are inverted into `btn_hour_n` and `btn_min_n`.
+
+```verilog
+// Wrapper that puts top of 12-4 on the Tang Nano 20K. The buttons of the 20K read 1 when pressed, so they are inverted (8-25)
+module top20k (
+    input        clk,          // pin 4. The 27 MHz of the board
+    input        btn_hour,     // pin 88. Push button S1 of the board (1 when pressed). Advances the hour by 1
+    input        btn_min,      // pin 87. Push button S2 of the board (1 when pressed). Advances the minute by 1
+    input        sync_n,       // header pin 5 (FPGA pin 77). Top-of-the-hour signal (0 when pressed)
+    output [7:0] seg,          // a–g, dp
+    output [3:0] dig,          // to the transistors of DIG1–DIG4
+    output       sec           // header pin 3 (FPGA pin 75). 1 for the first half of each second
+);
+    top u (.clk(clk), .btn_hour_n(~btn_hour), .btn_min_n(~btn_min), .sync_n(sync_n),
+           .seg(seg), .dig(dig), .sec(sec));
+endmodule
+```
+
+### Pin assignment (`clock-20k.cst`)
+
+The whole file is `sim/04-clock-20k.cst`. The `clock.cst` of the 9K is in "Building on the Tang Nano 9K".
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "btn_hour_n" 4;
-IO_PORT "btn_hour_n" PULL_MODE=UP;
-IO_LOC "btn_min_n" 3;
-IO_PORT "btn_min_n" PULL_MODE=UP;
-IO_LOC "sync_n" 41;
+IO_LOC "btn_hour" 88;
+IO_PORT "btn_hour" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "btn_min" 87;
+IO_PORT "btn_min" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "sync_n" 77;
 IO_PORT "sync_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "seg[0]" 55;
+IO_LOC "seg[0]" 29;
 IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[1]" 57;
+IO_LOC "seg[1]" 31;
 IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[2]" 31;
+IO_LOC "seg[2]" 53;
 IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[3]" 48;
+IO_LOC "seg[3]" 72;
 IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[4]" 70;
+IO_LOC "seg[4]" 86;
 IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[5]" 56;
+IO_LOC "seg[5]" 30;
 IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[6]" 32;
+IO_LOC "seg[6]" 52;
 IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[7]" 49;
+IO_LOC "seg[7]" 71;
 IO_PORT "seg[7]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dig[3]" 42;
+IO_LOC "dig[3]" 27;
 IO_PORT "dig[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dig[2]" 51;
+IO_LOC "dig[2]" 28;
 IO_PORT "dig[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dig[1]" 54;
+IO_LOC "dig[1]" 26;
 IO_PORT "dig[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dig[0]" 53;
+IO_LOC "dig[0]" 25;
 IO_PORT "dig[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "sec" 35;
+IO_LOC "sec" 75;
 IO_PORT "sec" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- Pin 52 is the 27 MHz oscillator of the board; pins 3 and 4 are the push buttons of the board (0 when pressed). Both are the same numbers as in the constraint files of Sipeed's examples (TangNano-9K-example)
-- The buttons and `sync_n` are pulled up inside the FPGA (`PULL_MODE=UP`). They read 1 while not pressed
+- Pin 4 is the 27 MHz oscillator of the board; pins 88 and 87 are the push buttons S1 and S2 of the board (1 when pressed). Both are the same numbers as in the constraint files of Sipeed's examples (TangNano-20K-example) (8-25)
+- The buttons are taken with `PULL_MODE=DOWN` (so they read 0 while not pressed). `sync_n` is pulled up inside the FPGA (`PULL_MODE=UP`) and reads 1 while the AD3 is not connected
 - The segment and digit pins are `DRIVE=8` (8 mA), larger than the current of one segment (about 5 mA)
 
 ## Run it
@@ -847,22 +1183,51 @@ sec tick at clock 67500000 (27000000 clocks after the previous one) now=000002
 
 The seconds switched every 27 000 000 clocks (= 1 s) and the digits every 27 000 clocks (= 1 ms).
 
-### Synthesis
+### Direction of the 20K buttons
+
+Run `top20k` at 27 MHz and press S1 (hour) and S2 (minute) by setting them to 1 for 40 ms each (`sim/04-clock-20k-tb.v`). If the time does not advance while they are 0 (not pressed) and advances by 1 when pressed, the inversion is the right way round.
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top.v clock.v tick.v button.v digit.v seg7dec.v; synth_gowin -top top; stat"
+verilator --binary --timing --top-module tb_clock20k tb_clock20k.v top20k.v top.v clock.v tick.v button.v digit.v seg7dec.v
+./obj_dir/Vtb_clock20k
 ```
 
-| Kind | Count |
-| --- | --- |
-| LUT (LUT1–LUT4) | 90 (19 + 13 + 9 + 49) |
-| Flip-flops (DFFE, DFFR, DFFRE, DFFS, DFFSE) | 110 (4 + 64 + 30 + 6 + 6) |
-| Carry circuits (ALU) | 86 |
-| I/O buffers (IBUF, OBUF) | 4 + 13 |
+```text
+released 40 ms: hhmm=0000
+S1 once:        hhmm=0100
+S2 once:        hhmm=0101
+PASS
+```
 
-The GW1NR-9 has 8640 LUTs and 6480 flip-flops (Sipeed's Tang Nano 9K page), so both fit in 1–2 %.
-To program it, run place-and-route (nextpnr or the Gowin IDE) to make an `.fs`, and write it with `openFPGALoader` (8-4). For this exercise, making the `.fs` with nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) was checked (Yosys 0.70+16 counted LUT 113 and ALU 90. Programming has not been done).
+### Synthesis and place-and-route
+
+The 3 steps were run in the 20K way of 8-25 (programming not done; yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack (Apicula 0.35.dev3)).
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog top20k.v top.v clock.v tick.v button.v digit.v seg7dec.v; synth_gowin -family gw2a -top top20k -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=clock-20k.cst --freq 27
+gowin_pack -d GW2A-18C -o clock.fs pnr.json
+openFPGALoader -b tangnano20k clock.fs
+```
+
+| Kind | yosys 0.70+16 (`-family gw2a`) |
+| --- | --- |
+| LUT (LUT1–LUT4) | 110 (28 + 17 + 17 + 48) |
+| MUX2_LUT | 23 (MUX2_LUT5 16, MUX2_LUT6 4, MUX2_LUT7 2, MUX2_LUT8 1) |
+| Flip-flops (DFFE, DFFR, DFFRE, DFFS, DFFSE) | 110 (4 + 64 + 30 + 6 + 6) |
+| Carry circuits (ALU) | 90 |
+| I/O buffers (IBUF, OBUF) | 4 + 13 |
+| nextpnr LUT4 (LUT + ALU) | 220 / 20 736 |
+| nextpnr ALU, DFF, IOB | 110, 110 / 15 552, 17 / 384 |
+| nextpnr maximum frequency estimate | 248.88–264.48 MHz (PASS at 27 MHz) |
+
+- The GW2AR-18 has 20 736 LUT4s and 15 552 flip-flops; both fit in about 1 %
+- The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (253.29 MHz without a seed)
+- `clock.fs` is 4 618 782 bytes (gowin_pack). Programming (line 4) has **not been done**
+- Yosys 0.33 (`/usr/bin/yosys`) does not know `-family gw2a`, so it cannot be used to synthesize for the 20K (12-5). The synthesis results for the 9K are in the table of "Building on the Tang Nano 9K"
 
 ## Instrument settings
 
@@ -961,15 +1326,16 @@ The accuracy of the clock is set by the accuracy of the clock it counts. If the 
 | ±50 ppm | ±4.3 s |
 | ±20 ppm (a common value for 32.768 kHz watch crystals) | ±1.7 s |
 
-The ppm of the 27 MHz oscillator of the Tang Nano 9K could not be confirmed on Sipeed's page. As in 5-12, measure `sec` with the AD3 over a long time to get the ppm.
+The ppm of the 27 MHz oscillator of the Tang Nano 20K could not be confirmed on Sipeed's page (nor that of the 9K). As in 5-12, measure `sec` with the AD3 over a long time to get the ppm.
 The top-of-the-hour signal sets the seconds back to 0 every hour, so the error never grows beyond one hour's drift (±0.18 s at ±50 ppm).
 
 ## Verification by simulation (including items out of scope)
 
-The 8 Verilog files of the text (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
-`tb_clock.v` `tb_clock27m.v`) were extracted and run again with Verilator 5.042 and Yosys 0.33. They are in sim/04-clock.v (`clock.v`), sim/04-clock-tick.v,
+The 10 Verilog files of the text (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
+`top20k.v` `tb_clock.v` `tb_clock27m.v` `tb_clock20k.v`) were extracted and run again with Verilator 5.042, Verilator 5.053, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack. They are in sim/04-clock.v (`clock.v`), sim/04-clock-tick.v,
 sim/04-clock-button.v, sim/04-clock-digit.v, sim/04-clock-seg7dec.v, sim/04-clock-top.v,
 sim/04-clock-tb.v (`tb_clock`) and sim/04-clock-27m-tb.v (`tb_clock27m`).
+The wrapper, constraints and test of the 20K are sim/04-clock-20k.v (`top20k`), sim/04-clock-20k.cst and sim/04-clock-20k-tb.v (`tb_clock20k`); the constraints of the 9K are sim/04-clock.cst.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -977,25 +1343,32 @@ sim/04-clock-tb.v (`tb_clock`) and sim/04-clock-27m-tb.v (`tb_clock27m`).
 | one-day test (`tb_clock`) | all 11 lines ok, PASS (about 14 seconds here) | all 11 lines the same values, PASS (13.6 seconds) | Agrees |
 | interval of the second pulse (27 MHz) | first 13 500 000, then 27 000 000 clocks | the same (13 500 000, 40 500 000, 67 500 000) | Agrees |
 | digit switching | every 27 000 clocks | 27 001, then 27 000 | Agrees |
-| synthesis LUT | 90 (19 + 13 + 9 + 49) | the same | Agrees |
-| synthesis FF | 110 (4 + 64 + 30 + 6 + 6) | the same | Agrees |
-| synthesis ALU, IBUF, OBUF | 86, 4, 13 | the same | Agrees |
+| lint (`-Wall`, `top20k` as top level) | (not stated) | 0 (Verilator 5.053) | Agrees |
+| direction of the 20K buttons (`tb_clock20k`) | hours and minutes 0000 → 0100 → 0101, PASS | the same (Verilator 5.053) | Agrees |
+| one-day test (Verilator 5.053) | PASS | all 11 lines the same values, PASS (16.9 seconds) | Agrees |
+| synthesis (20K, 0.70+16, `-family gw2a`) | LUT 110 (28 + 17 + 17 + 48), MUX2_LUT 23, FF 110, ALU 90, IBUF 4, OBUF 13 | the same | Agrees |
+| place-and-route (20K, `--freq 27`) | LUT4 220, ALU 110, DFF 110, IOB 17, 248.88–264.48 MHz | the same (`--seed` 1, 2, 3 gave 264.48, 251.07, 248.88 MHz, no seed 253.29 MHz; all PASS at 27.00 MHz) | Agrees |
+| `gowin_pack` (20K) | 4 618 782 bytes | the same | Agrees |
+| synthesis (9K) LUT | 90 (19 + 13 + 9 + 49) | the same | Agrees |
+| synthesis (9K) FF | 110 (4 + 64 + 30 + 6 + 6) | the same | Agrees |
+| synthesis (9K) ALU, IBUF, OBUF | 86, 4, 13 | the same | Agrees |
 | drift per day | ±4.3 s at ±50 ppm, ±1.7 s at ±20 ppm | 0.0864 × 50 = 4.32, 0.0864 × 20 = 1.73 | Agrees |
 | base current | about 2.6 mA | (3.3 − 0.75) ÷ 1 kΩ = 2.55 mA | Agrees |
+| synthesis (9K, Yosys 0.70+16) | LUT 90 (19 + 13 + 9 + 49), FF 110, ALU 86, IBUF, OBUF 4, 13 | LUT 113 (LUT1 33 + LUT2 16 + LUT3 15 + LUT4 49), MUX2_LUT 30, FF 110 (4 + 64 + 30 + 6 + 6), ALU 90, IBUF 4, OBUF 13 | Close (version difference. More LUT and ALU. FF, IBUF, OBUF the same) |
+| place-and-route (9K, nextpnr-himbaechel 0.11.1-63, `--freq 27`) | 116.54–133.12 MHz, LUT4 223 | `Max frequency` 116.54–133.12 MHz (4 runs: `--seed` 1, 2, 3 and none; 120.98 MHz without a seed), all PASS at 27.00 MHz. LUT4 223, ALU 110, DFF 110, IOB 17 | Supplementary |
+| `gowin_pack` (9K) | makes a bitstream (programming not done) | the `.fs` was made | Agrees |
 
-| synthesis (Yosys 0.70+16) | LUT 90 (19 + 13 + 9 + 49), FF 110, ALU 86, IBUF, OBUF 4, 13 | LUT 113 (LUT1 33 + LUT2 16 + LUT3 15 + LUT4 49), MUX2_LUT 30, FF 110 (4 + 64 + 30 + 6 + 6), ALU 90, IBUF 4, OBUF 13 | Close (version difference. More LUT and ALU. FF, IBUF, OBUF the same) |
-| place-and-route (nextpnr-himbaechel 0.11.1-63, `--freq 27`) | (not in the text) | `Max frequency` 116.54–133.12 MHz (4 runs: `--seed` 1, 2, 3 and none; 120.98 MHz without a seed), all PASS at 27.00 MHz. LUT4 223, ALU 110, DFF 110, IOB 17 | Supplementary |
-| `gowin_pack` | makes a bitstream (programming not done) | the `.fs` was made | Agrees |
-
-Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite (the constraint file of the text was placed at sim/04-clock.cst).
-The LUT4 223 and ALU 110 of nextpnr read as LUT 113 plus ALU 110 (including those at the entry and exit of the carry chains).
-Values not checked: lighting on hardware, the segment current (4–6 mA), the ppm of the oscillator, and the AD3 measurements of Fig. 4 and Fig. 5.
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite.
+The LUT4 223 and ALU 110 of nextpnr for the 9K read as LUT 113 plus ALU 110 (including those at the entry and exit of the carry chains).
+Values not checked: lighting on hardware, the segment current (4–6 mA), the ppm of the oscillator, the AD3 measurements of Fig. 4 and Fig. 5, and programming the 20K and 9K with the direction of the real buttons.
 
 ## Sources
 
 Original work.
 
 - Pinout and dimensions of the OSL40562-LR: page 2 of the OptoSupply datasheet (Akizuki Denshi Tsusho [https://akizukidenshi.com/goodsaffix/OSL40562-LR.pdf](https://akizukidenshi.com/goodsaffix/OSL40562-LR.pdf))
+- Clock (pin 4), buttons S1 (pin 88) and S2 (pin 87) and the pins shared with the LEDs of the Tang Nano 20K: the constraint files of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (`.cst` of `led/blink_leds` and `hdmi`). The pins shared with the WS2812, TF card and I2S amplifier are in the table of 10-7
 - Clock (pin 52) and buttons (pins 3 and 4) of the Tang Nano 9K, and how to write the constraint file: `led/src/9K_LED_project.cst` and `uart/src/top.cst` of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
 - Number of LUTs and flip-flops of the GW1NR-9: Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
+- Number of LUT4s and flip-flops of the GW2AR-18: the denominators of `Device utilisation` of nextpnr-himbaechel (20 736, 15 552)
 - Maximum ratings and hFE of the 2SC1815: Toshiba datasheet

@@ -13,7 +13,7 @@ device: FPGA
 
 > [!WARNING]
 > **この題は実機で組んでいない。** Verilog は Verilator で 1 日分を回して自分で合否を言う試験を通し、
-> yosys の `synth_gowin` で Tang Nano 9K の FPGA (GW1NR-9) 向けの合成まで通した。配置配線・書き込み・実物の点灯は確かめていない。
+> yosys の `synth_gowin` で Tang Nano 20K の FPGA (GW2AR-18) 向けと 9K の FPGA (GW1NR-9) 向けの合成と、nextpnr の配置配線・`gowin_pack` のビットストリーム作りまで通した。書き込み・実物の点灯は確かめていない。
 > 「見るべき値」はシミュレーションの値と計算値で、測った値ではない。
 
 第 2 章と第 6 章で作った部品を 1 台にまとめて、**時と分を 4 桁の 7 セグに出す時計**を作る。
@@ -29,8 +29,9 @@ device: FPGA
 | チャタリング取り | 6-3 | 時・分のボタンと正時の合図を 10 ms ごとに読む |
 | 正時の合図 | 6-13 | 時報の 880 Hz の正時パルスで秒を 0 に合わせる |
 
-1 秒は、Tang Nano 9K に載っている **27 MHz の発振器**を 27 000 000 回数えて作る。`CLK_HZ` を `parameter` にしてあるので、
+1 秒は、Tang Nano 20K に載っている **27 MHz の発振器**を 27 000 000 回数えて作る。`CLK_HZ` を `parameter` にしてあるので、
 時計用の 32.768 kHz (2^15 Hz) の発振器を外に付けたときは、`CLK_HZ` を 32 768 にするだけで同じ回路が動く (§「1 日のずれ」)。
+Tang Nano 9K で組むときは、実体配線図の後の「Tang Nano 9K で組むとき」を開く (8-2)。9K にも同じ 27 MHz の発振器が載っていて、ボードに頼る物はクロックとボタン 2 つだけである。
 
 ## 決めたこと
 
@@ -39,12 +40,12 @@ device: FPGA
 | 表示 | 時と分の 4 桁 (`HH.MM`)。時の 1 の位の点 (dp) を秒に合わせて 0.5 s 点け、0.5 s 消す | 4 桁の 7 セグにはコロンが無いので、点で秒を見せる |
 | 7 セグ | OSL40562-LR (0.56 インチ 4 桁、カソード共通) | 桁どうしのセグメントが部品の中でつながっていて、外の配線はセグメント 8 本と桁 4 本で済む |
 | 桁の共通 (カソード) | NPN トランジスタ 2SC1815 で GND へ落とす | 1 桁に最大 8 セグメントぶんの電流が集まる。FPGA のピン 1 本で受けない |
-| 時刻合わせ | Tang Nano 9K の押しボタン 2 つ。片方で時を 1 進め、もう片方で分を 1 進めて秒を 0 にする | ボードに付いているので配線が要らない |
+| 時刻合わせ | Tang Nano 20K の押しボタン 2 つ。S1 で時を 1 進め、S2 で分を 1 進めて秒を 0 にする | ボードに付いているので配線が要らない |
 | 正時に合わせる | `sync_n` が 0 になったら、29 分までなら今の時の 00 分 00 秒、30 分からは次の時の 00 分 00 秒にする | 時報の正時パルスは毎正時に来る。時計が ±30 分以内で合っていれば正しい時に揃う |
 | 正時の合図の入口 | この題では AD3 の Patterns で DIO5 から 50 ms の L のパルスを出して試す | 時報を受ける回路 (05-etc 第 2 章) は 5 V で動く。FPGA のピンは 3.3 V なので、つなぐときは 8-20 のレベル変換を挟む |
-| 電源 | USB-C から Tang Nano 9K へ。PC から離すときは単 3 電池 3 本をボードの `5V` へ (8-3) | 7 セグとトランジスタは FPGA のピンの 3.3 V で光らせる。+ レールには電池の電圧だけが来て、7 セグの側へはつながない |
+| 電源 | USB-C から Tang Nano 20K へ。PC から離すときは単 3 電池 3 本をボードの `5V` へ (8-3) | 7 セグとトランジスタは FPGA のピンの 3.3 V で光らせる。+ レールには電池の電圧だけが来て、7 セグの側へはつながない |
 
-FPGA のピンは 3.3 V (0-3)。この題で使うピンは全部 3.3 V の列で、1.8 V の `IO79`〜`IO86` は使わない。
+FPGA のピンは 3.3 V (0-3)。20K のヘッダのピンは全部 3.3 V (8-2)。
 
 ## ブロック図
 
@@ -105,13 +106,285 @@ MUX --> OUT
 
 ## 回路図
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/04-clock.svg)
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/04-clock-1.svg)
 
 <details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図2 FPGA の 12 本のピンから抵抗とトランジスタを通して 4 桁の 7 セグを光らせる
+parts:
+  U1: tang-nano-20k 5,6
+  SEC: port 3.5,4.25
+  SYNC: port 3.5,4.75
+  DRV1: port 3.5,5.5
+  DRV2: port 3.5,5.75
+  DRV4: port 3.5,6
+  DRV3: port 3.5,6.25
+  SA: port 3.5,6.5
+  SF: port 3.5,6.75
+  SB: port 3.5,7
+  SE: port 6.5,6.75
+  SD: port 6.5,7.75
+  SDP: port 6.5,8
+  SC: port 6.5,8.25
+  SG: port 6.5,8.5
+  G0: ground 6.8,4.7
+  DS1: seg7x4 16,6 OSL40562-LR
+  SA: port 11,1.6
+  R1: resistor 11,1.6 12.5,1.6 220
+  SB: port 11,2.3
+  R2: resistor 11,2.3 12.5,2.3 220
+  SC: port 11,3
+  R3: resistor 11,3 12.5,3 220
+  SD: port 11,3.7
+  R4: resistor 11,3.7 12.5,3.7 220
+  SE: port 11,4.4
+  R5: resistor 11,4.4 12.5,4.4 220
+  SF: port 11,5.1
+  R6: resistor 11,5.1 12.5,5.1 220
+  SG: port 11,5.8
+  R7: resistor 11,5.8 12.5,5.8 220
+  SDP: port 11,6.5
+  R8: resistor 11,6.5 12.5,6.5 220
+  DIG1: port 14.5,6.63
+  DIG2: port 14.5,6.88
+  DIG3: port 14.5,7.13
+  DIG4: port 14.5,7.38
+  DRV1: port 7.1,10
+  R9: resistor 7.1,10 8.6,10 1k
+  Q1: npn 9.5,10 2SC1815
+  DIG1: port 9.5,9
+  G1: ground 9.5,11
+  DRV2: port 10.6,10
+  R10: resistor 10.6,10 12.1,10 1k
+  Q2: npn 13,10 2SC1815
+  DIG2: port 13,9
+  G2: ground 13,11
+  DRV3: port 14.1,10
+  R11: resistor 14.1,10 15.6,10 1k
+  Q3: npn 16.5,10 2SC1815
+  DIG3: port 16.5,9
+  G3: ground 16.5,11
+  DRV4: port 17.6,10
+  R12: resistor 17.6,10 19.1,10 1k
+  Q4: npn 20,10 2SC1815
+  DIG4: port 20,9
+  G4: ground 20,11
+  AD:
+    type: device
+    at: 1,2.5
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, GND]
+    turn: mirror
+  DRV1: port 2.5,1.75
+  DRV2: port 2.5,2
+  DRV3: port 2.5,2.25
+  DRV4: port 2.5,2.5
+  SEC: port 2.5,2.75
+  SYNC: port 2.5,3
+  G5: ground 2.5,3.6
+wires:
+  - U1.IO75 -- 3.5,4.25
+  - U1.IO77 -- 3.5,4.75
+  - U1.IO27 -- 3.5,5.5
+  - U1.IO28 -- 3.5,5.75
+  - U1.IO25 -- 3.5,6
+  - U1.IO26 -- 3.5,6.25
+  - U1.IO29 -- 3.5,6.5
+  - U1.IO30 -- 3.5,6.75
+  - U1.IO31 -- 3.5,7
+  - U1.IO86 -- 6.5,6.75
+  - U1.IO72 -- 6.5,7.75
+  - U1.IO71 -- 6.5,8
+  - U1.IO53 -- 6.5,8.25
+  - U1.IO52 -- 6.5,8.5
+  - U1.GND39 -| 6.8,4.7
+  - 12.5,1.6 -- 14.8,1.6 -- 14.8,4.63 -| DS1.a
+  - 12.5,2.3 -- 14.6,2.3 -- 14.6,4.88 -| DS1.b
+  - 12.5,3 -- 14.4,3 -- 14.4,5.13 -| DS1.c
+  - 12.5,3.7 -- 14.2,3.7 -- 14.2,5.38 -| DS1.d
+  - 12.5,4.4 -- 14,4.4 -- 14,5.63 -| DS1.e
+  - 12.5,5.1 -- 13.8,5.1 -- 13.8,5.88 -| DS1.f
+  - 12.5,5.8 -- 13.6,5.8 -- 13.6,6.13 -| DS1.g
+  - 12.5,6.5 -- 13.4,6.5 -- 13.4,6.38 -| DS1.dp
+  - 14.5,6.63 -| DS1.DIG1
+  - 14.5,6.88 -| DS1.DIG2
+  - 14.5,7.13 -| DS1.DIG3
+  - 14.5,7.38 -| DS1.DIG4
+  - 8.6,10 -- Q1.B
+  - 9.5,9 -- Q1.C
+  - Q1.E -- 9.5,11
+  - 12.1,10 -- Q2.B
+  - 13,9 -- Q2.C
+  - Q2.E -- 13,11
+  - 15.6,10 -- Q3.B
+  - 16.5,9 -- Q3.C
+  - Q3.E -- 16.5,11
+  - 19.1,10 -- Q4.B
+  - 20,9 -- Q4.C
+  - Q4.E -- 20,11
+  - AD.DIO0 |- 2.5,1.75
+  - AD.DIO1 |- 2.5,2
+  - AD.DIO2 |- 2.5,2.25
+  - AD.DIO3 |- 2.5,2.5
+  - AD.DIO4 |- 2.5,2.75
+  - AD.DIO5 |- 2.5,3
+  - AD.GND |- 2.5,3.25 -- 2.5,3.6
+```
+
+</details>
+
+- 線で結ぶ代わりに、**同じ名前の端子 (白丸と名前) どうしがつながっている**。U1 のピンから出た `SA` は、R1 の左の `SA` とつながる
+- U1 のピンの名前は Sipeed のピン配置図の FPGA のピン番号に `IO` を付けたもの (`IO27` は FPGA の 27 番ピン)。制約ファイル (`clock-20k.cst`) の番号と同じ
+- セグメント (a〜g・dp) は 4 桁で共通のアノード。光らせたい桁の DIGk だけ、トランジスタで GND へ落とす
+- `DRV1`〜`DRV4` は FPGA の `dig[3]`〜`dig[0]`。1 にした桁のトランジスタがオンになり、その桁のカソードが GND になる
+- AD3 は DIO0〜DIO3 で `DRV1`〜`DRV4`、DIO4 で `SEC` を読み、DIO5 から `SYNC` (正時の合図) を出す
+- 図に無いピン: 27 MHz のクロック (4 番) とボードの押しボタン S1 (88 番)・S2 (87 番) はボードの上で FPGA につながっている
+- ヘッダの 6・7 番と 15〜18 番 (IO15〜IO20) はボードの LED にもつながるので使わない (8-25)。
+  27 番 (IO79) は WS2812、4 番 (IO85) と 37 番 (IO80) は TF カード、32〜34 番 (IO51・IO54・IO56) と 30 番 (IO55) は I2S のアンプにもつながるので避けた (10-7)
+
+## 部品
+
+| 部品 | 値・型番 | 数 | 役 |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA ボード。USB-C から給電 |
+| DS1 | OSL40562-LR (0.56 インチ 4 桁 7 セグ、カソード共通、赤) | 1 | 表示 |
+| R1〜R8 | 220 Ω (オーム、E24)、1/4 W | 8 | セグメント a〜g・dp の電流を決める |
+| Q1〜Q4 | 2SC1815 (NPN) | 4 | DIG1〜DIG4 のカソードを GND へ落とす |
+| R9〜R12 | 1 kΩ (E24)、1/4 W | 4 | トランジスタのベースの電流を決める |
+| — | ブレッドボード (full、63 列) | 1 | |
+| — | ジャンパ線 | 約 40 本 | 電池の + は D<sub>1</sub> で 5V のピンへ渡すので、線は増えない |
+| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線を上の + と − のレールに挿す |
+| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
+| AD | Analog Discovery 3 | 1 | Logic で測り、Patterns で正時の合図を出す |
+
+電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
+7 セグは FPGA のピンの 3.3 V で光らせる。ブレッドボードの上の + レールには、電池で動かすときの電池の電圧 (4.5 V) だけが来る。
+
+## 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/04-clock-1.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図3 1 枚のブレッドボードに組む。電源は USB-C か電池から Tang Nano 20K へ
+board: full
+parts:
+  U1: tang-nano-20k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky +t1 a1 1N5819 cap=right:1.2,0
+  R7: resistor e28 f28 220 cap=above:0.6,0
+  R3: resistor e29 f29 220 cap=above:0,-1
+  R8: resistor e30 f30 220 cap=above:0,-2
+  R4: resistor e31 f31 220 cap=above
+  R5: resistor e32 f32 220 cap=above:0,-1
+  R2: resistor e33 f33 220 cap=above:0,-2
+  R6: resistor e34 f34 220 cap=above
+  R1: resistor e35 f35 220 cap=above:0,-1
+  Q3: transistor d36(B) d37(C) d38(E) 2SC1815 cap=above:0.2,0.6
+  R11: resistor e36 f36 1k cap=right
+  Q2: transistor c38(E) c39(C) c40(B) 2SC1815 cap=above:0,0.3
+  R10: resistor e40 f40 1k cap=left
+  Q1: transistor d41(B) d42(C) d43(E) 2SC1815 cap=above:-0.35,0.6
+  R9: resistor e41 f41 1k cap=right
+  DS1: seg7x4 @ b50
+  Q4: transistor g56(E) g57(C) g58(B) 2SC1815 cap=right:0,-0.4
+  R12: resistor h58 h60 1k cap=right
+  AD:
+    type: device
+    at: bottom
+    label: AD3
+    pins: [GND, DIO4, DIO5, DIO2, DIO1, DIO0, DIO3]
+wires:
+  - BAT.+ -- +t6 red
+  - BAT.- -- -t8 black
+  - a2 -- -t2 black
+  - e38 -- f38 black
+  - j38 -- -b38 black
+  - e43 -- f43 black
+  - j43 -- -b43 black
+  - j56 -- -b56 black
+  - -t63 -- -b63 black
+  - a20 -- a28 orange [v-41]
+  - a19 -- a29 brown [v-49]
+  - a18 -- a30 orange [v-63]
+  - a17 -- a31 brown [v-71]
+  - a13 -- a32 orange [v-79]
+  - a33 -- a55 yellow [v-81]
+  - a34 -- a52 gray [v-57]
+  - a35 -- a51 yellow [v-49]
+  - a37 -- a54 white [v-73]
+  - a39 -- a53 white [v-65]
+  - a42 -- a50 white [v-41]
+  - g28 -- g54 orange [v-10]
+  - g29 -- g53 brown
+  - h30 -- h52 orange [v-10]
+  - h31 -- h51 brown
+  - i32 -- i50 orange [v-10]
+  - h57 -- h55 white
+  - j14 -- j33 yellow [v10]
+  - j13 -- j34 gray [v18]
+  - j12 -- j35 yellow [v26]
+  - j11 -- j36 blue [v42]
+  - j9 -- j40 blue [v62]
+  - j8 -- j41 blue [v72]
+  - j10 -- j39 blue [v52]
+  - i39 -- i60 blue [v10, h420]
+  - AD.GND -- -b2 black
+  - AD.DIO4 -- j3 purple
+  - AD.DIO5 -- j5 purple
+  - AD.DIO2 -- i36 green
+  - AD.DIO1 -- i40 green
+  - i41 -- i45 blue
+  - AD.DIO0 -- j45 green
+  - AD.DIO3 -- j60 green
+```
+
+</details>
+
+- Tang Nano 20K は溝をまたいで b 行と h 行に挿す (`@ b1`)。1〜20 番が下の列 (h 行)、21〜40 番が上の列 (b 行、右から左へ)。上の列は a 行、下の列は j 行から線を取る。
+  ボードの基板は 21 列あたりまでで、9K (27 列あたりまで) より短い。抵抗から右は 9K の図 (図7) と同じ穴に置いたので、22〜27 列は空いている
+- 7 セグ (DS1) も溝をまたぐ。胴は 50 mm あり、ピンの列の左右に約 7 列ずつはみ出す。胴の下 (b〜f 行) の穴は使えないので、上のピンは a 行、下のピンは g〜j 行から線を取る
+- R1〜R8 は溝をまたいで縦に挿す。上の列と下の列が別のネットになるので、片方に FPGA、もう片方に 7 セグをつなぐ
+- 抵抗の並べ方で線の交差を減らした。FPGA の上の列のピン (e・d・dp・c・g) から来る R5・R4・R8・R3・R7 を、ピンの並びと逆の順 (R7 が左) に 28〜32 列に置く。上の橙と茶の線が入れ子になり、− レールの上を通る。この 5 本は、7 セグの下のピンへブレッドボードの f〜i 行の間を束にして渡す。
+  e (28 番、IO86) だけ 13 列で、ほかの 4 本 (17〜20 列) から離れる。間の 14〜16 列は IO79 (WS2812)・GND・3V3 なので飛ばした
+- 7 セグの上のピンへ行く線 (R2・R6・R1 の黄と灰、Q3・Q2・Q1 の白) は、7 セグのピンの並び (DIG1・a・f・DIG2・DIG3・b) の逆の順に出す。ただし R6・R1 (f・a) は、FPGA から来る下の線の並びに合わせて左に置いたので、上で Q3・Q2 の白い線と交わる (ブレッドボードの中を回して右から出すと、トランジスタの名札の上を通るため)。
+  6 本は入れ子の高さを決めて − レールの上を渡し、それ以外の交わりは作らない
+- Q3 と Q2 はエミッタの列 (38 列) を共有する (どちらも GND)。エミッタの列 (38 列・43 列) は、溝をまたぐ黒の短い線で下の列へ渡し、j 行から下の − レールへ落とす。上の − レールへ落とすと、7 セグへ行く線をまたぐため
+- Q4 だけ 7 セグの右下 (56〜58 列の g 行) にあり、R12 もその下 (58〜60 列の h 行) に置く (DIG4 は 7 セグの下のピン)。FPGA から R12 へ行く青い線は、FPGA のピンの並びどおり R11 と R10 の線の間の 39 列にいったん下から入れ、そこから i 行と j 行の間を通して 60 列へ運ぶ。
+  FPGA の下の列 (8〜14 番、8〜14 列) から出る青と黄と灰の線 (R9・R10・R12・R11・R1・R6・R2 へ) は、これで入れ子になって交わらない。6・7 番は LED と共用なので、下の列は 8 番から使う
+- AD3 の DIO4 (`sec`) は 3 番 (IO75、`j3`)、DIO5 (`sync_n`) は 5 番 (IO77、`j5`) に挿す。4 番 (IO85) は TF カードと共用なので空けた
+- AD3 の DIO0 は、R9 の列 (41 列) から i 行を右へ延ばした 45 列の j 行で、DIO3 は R12 の列 (60 列) で読む。DIO1・DIO2 の緑の線は、FPGA から抵抗へ行く青い線と交わる (R10・R11 の列は青い線の入れ子の内側にあり、ブレッドボードの中に右へ延ばす行も残っていないため)
+- 線の色: 黒は GND だけ。青と白はトランジスタの道 (青が FPGA → ベース抵抗、白がコレクタ → 7 セグの DIG)。黄と灰は a・f・b、橙と茶は e・d・dp・c・g。緑と紫は AD3。赤は電池の + だけ
+- FPGA の GND は 39 番 (`a2`) から上の − レールへ。上と下の GND のレールは右端 (63 列) で 1 本の線でつなぐ
+- 電池で動かすときの配線は 8-3 と形が違う。`@ b1` に挿すとボードの `5V` (40 番) が 1 列 (`a1`) に来るので、D<sub>1</sub> を上の + レールの 1 列から `a1` へ縦に挿した (帯の側のカソードが `a1`)。電池の + は上の + レール (6 列)、− は上の − レール (8 列) へ。
+  上の + レールには電池の 4.5 V が来るが、ほかには何もつながない。D<sub>1</sub> は USB と電池を同時につないだときの逆流止めで、`5V` には約 4.2 V が入る (計算値)。`5V` のピンから入れてボードが動くかは確かめていない (8-3)
+- 流れる電流は 1 本の線で最大 50 mA 前後 (トランジスタのコレクタ)、ブレッドボード全体でも 0.1 A 以下 (見積り)。信号は 1 kHz 以下で、ブレッドボードの範囲 (3 MHz 以下) に収まる
+
+### Tang Nano 9K で組むとき
+
+<details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル・合成の結果 (図6・図7)</summary>
+
+9K (8-2) は溝をまたいで b 行と i 行に挿す (`@ b1`、20K と同じ)。抵抗・トランジスタ・7 セグ・AD3 の右側の線は 20K の図3 と同じ穴で、違うのは FPGA から出る線と電池の線である。
+9K のボタンは押すと 0 なので、`top` をそのまま最上位にする (`top20k` は要らない)。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/04-clock-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図6 Tang Nano 9K で組むとき。12 本のピンから抵抗とトランジスタを通して 7 セグへ
 parts:
   U1: tang-nano-9k 5,6
   SEC: port 3.5,6.5
@@ -234,40 +507,13 @@ wires:
 
 </details>
 
-- 線で結ぶ代わりに、**同じ名前の端子 (白丸と名前) どうしがつながっている**。U1 のピンから出た `SA` は、R1 の左の `SA` とつながる
-- U1 のピンの名前は Sipeed のピン配置図の FPGA のピン番号に `IO` を付けたもの (`IO42` は FPGA の 42 番ピン)。制約ファイル (`clock.cst`) の番号と同じ
-- セグメント (a〜g・dp) は 4 桁で共通のアノード。光らせたい桁の DIGk だけ、トランジスタで GND へ落とす
-- `DRV1`〜`DRV4` は FPGA の `dig[3]`〜`dig[0]`。1 にした桁のトランジスタがオンになり、その桁のカソードが GND になる
-- AD3 は DIO0〜DIO3 で `DRV1`〜`DRV4`、DIO4 で `SEC` を読み、DIO5 から `SYNC` (正時の合図) を出す
-- 図に無いピン: 27 MHz のクロック (52 番) とボードの押しボタン (3 番・4 番) はボードの上で FPGA につながっている
-
-## 部品
-
-| 部品 | 値・型番 | 数 | 役 |
-| --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電 |
-| DS1 | OSL40562-LR (0.56 インチ 4 桁 7 セグ、カソード共通、赤) | 1 | 表示 |
-| R1〜R8 | 220 Ω (オーム、E24)、1/4 W | 8 | セグメント a〜g・dp の電流を決める |
-| Q1〜Q4 | 2SC1815 (NPN) | 4 | DIG1〜DIG4 のカソードを GND へ落とす |
-| R9〜R12 | 1 kΩ (E24)、1/4 W | 4 | トランジスタのベースの電流を決める |
-| — | ブレッドボード (full、63 列) | 1 | |
-| — | ジャンパ線 | 約 40 本 | 電池の + は D<sub>1</sub> で 5V のピンへ渡すので、線は増えない |
-| BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3)。リード線を上の + と − のレールに挿す |
-| D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
-| AD | Analog Discovery 3 | 1 | Logic で測り、Patterns で正時の合図を出す |
-
-電源は教科書の既定の 5 V ではなく **3.3 V** (FPGA のピン)。FPGA のピンに 5 V を入れると壊れるため (0-3)。
-7 セグは FPGA のピンの 3.3 V で光らせる。ブレッドボードの上の + レールには、電池で動かすときの電池の電圧 (4.5 V) だけが来る。
-
-## 実体配線図
-
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/04-clock.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/breadboard/04-clock-2.svg)
 
 <details><summary>図の元 (bread フェンス)</summary>
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 1 枚のブレッドボードに組む。電源は USB-C か電池から Tang Nano 9K へ
+title: 図7 Tang Nano 9K で組むとき。1 枚のブレッドボードに組む
 board: full
 parts:
   U1: tang-nano-9k @ b1
@@ -349,23 +595,89 @@ wires:
 
 </details>
 
-- Tang Nano 9K は溝をまたいで b 行と i 行に挿す (`@ b1`)。1〜24 番が下の列 (i 行)、25〜48 番が上の列 (b 行)。基板の外側の 1 穴 (a 行・j 行) から線を取る。内側の穴はボードの基板の下になるので使わない
-- 7 セグ (DS1) も溝をまたぐ。胴は 50 mm あり、ピンの列の左右に約 7 列ずつはみ出す。胴の下 (b〜f 行) の穴は使えないので、上のピンは a 行、下のピンは g〜j 行から線を取る
-- R1〜R8 は溝をまたいで縦に挿す。上の列と下の列が別のネットになるので、片方に FPGA、もう片方に 7 セグをつなぐ
-- 抵抗の並べ方で線の交差を減らした。FPGA の上の列のピン (e・d・dp・c・g) から来る R7・R3・R8・R4・R5 を 28〜32 列に、ピンの並びと逆の順に置く。上の橙と茶の線が入れ子になり、FPGA の GND の黒い線 (23 列) をまたいで − レールの上を通る。この 5 本は、7 セグの下のピンへブレッドボードの f〜i 行の間を束にして渡す
-- 7 セグの上のピンへ行く線 (R2・R6・R1 の黄と灰、Q3・Q2・Q1 の白) は、7 セグのピンの並び (DIG1・a・f・DIG2・DIG3・b) の逆の順に出す。ただし R6・R1 (f・a) は、FPGA から来る下の線の並びに合わせて左に置いたので、上で Q3・Q2 の白い線と交わる (ブレッドボードの中を回して右から出すと、トランジスタの名札の上を通るため)。
-  6 本は入れ子の高さを決めて − レールの上を渡し、それ以外の交わりは作らない
-- Q3 と Q2 はエミッタの列 (38 列) を共有する (どちらも GND)。エミッタの列 (38 列・43 列) は、溝をまたぐ黒の短い線で下の列へ渡し、j 行から下の − レールへ落とす。上の − レールへ落とすと、7 セグへ行く線をまたぐため
-- Q4 だけ 7 セグの右下 (56〜58 列の g 行) にあり、R12 もその下 (58〜60 列の h 行) に置く (DIG4 は 7 セグの下のピン)。FPGA から R12 へ行く青い線は、FPGA のピンの並びどおり R11 と R10 の線の間の 39 列にいったん下から入れ、そこから i 行と j 行の間を通して 60 列へ運ぶ。
-  FPGA の下の列から出る青い線 (R2・R6・R1・R11・R12・R10・R9 へ) は、これで入れ子になって交わらない
-- AD3 の DIO0 は、R9 の列 (41 列) から i 行を右へ延ばした 45 列の j 行で、DIO3 は R12 の列 (60 列) で読む。DIO1・DIO2 の緑の線は、FPGA から抵抗へ行く青い線と交わる (R10・R11 の列は青い線の入れ子の内側にあり、ブレッドボードの中に右へ延ばす行も残っていないため)
-- 線の色: 黒は GND だけ。青と白はトランジスタの道 (青が FPGA → ベース抵抗、白がコレクタ → 7 セグの DIG)。黄と灰は a・f・b、橙と茶は e・d・dp・c・g。緑と紫は AD3。赤は電池の + だけ
-- 上と下の GND のレールは右端 (63 列) で 1 本の線でつなぐ
-- 電池で動かすときの配線は 8-3 と形が違う。この図は Tang Nano 9K の右 (28〜35 列) に抵抗と 7 セグへの線が詰まっていて、8-3 のように D<sub>1</sub> を 28〜31 列に置けない (30 列は R<sub>8</sub> の列)。
-  そこで電池の + を上の + レール (10 列) へ挿し、D<sub>1</sub> を + レールの 18 列からボードの `5V` の列 (`a18`) へ縦に挿した (帯の側のカソードが `a18`)。電池の − は上の − レール (14 列) へ。
-  上の + レールには電池の 4.5 V が来るが、ほかには何もつながない。D<sub>1</sub> は USB と電池を同時につないだときの逆流止めで、`5V` には約 4.2 V が入る (計算値)。`5V` のピンから入れてボードが動くかは確かめていない (8-3)
-- Tang Nano 20K で組む図は描いていない。この図は 9K のヘッダの並び (`5V`・`GND` のピンの場所) に合わせて抵抗と線の並びを決めてあり、20K では電源のピンの場所が違うので、組み方から描き直しになるため。20K へのピンの替え方は 8-25 (クロック 4 番、ボタン 88 番・87 番で押すと 1、LED と共用の IO15〜IO20 は避ける)
-- 流れる電流は 1 本の線で最大 50 mA 前後 (トランジスタのコレクタ)、ブレッドボード全体でも 0.1 A 以下 (見積り)。信号は 1 kHz 以下で、ブレッドボードの範囲 (3 MHz 以下) に収まる
+| 信号 | 20K のピン | 20K のヘッダ (穴) | 9K のピン | 9K のヘッダ (穴) |
+| --- | --- | --- | --- | --- |
+| `sec` | IO75 | 3 番 (`j3`) | IO35 | 14 番 (`j14`) |
+| `sync_n` | IO77 | 5 番 (`j5`) | IO41 | 15 番 (`j15`) |
+| `dig[3]` (DRV1) | IO27 | 8 番 (`j8`) | IO42 | 16 番 (`j16`) |
+| `dig[2]` (DRV2) | IO28 | 9 番 (`j9`) | IO51 | 17 番 (`j17`) |
+| `dig[0]` (DRV4) | IO25 | 10 番 (`j10`) | IO53 | 18 番 (`j18`) |
+| `dig[1]` (DRV3) | IO26 | 11 番 (`j11`) | IO54 | 19 番 (`j19`) |
+| `seg[0]` (a) | IO29 | 12 番 (`j12`) | IO55 | 20 番 (`j20`) |
+| `seg[5]` (f) | IO30 | 13 番 (`j13`) | IO56 | 21 番 (`j21`) |
+| `seg[1]` (b) | IO31 | 14 番 (`j14`) | IO57 | 22 番 (`j22`) |
+| `seg[4]` (e) | IO86 | 28 番 (`a13`) | IO70 | 32 番 (`a17`) |
+| `seg[3]` (d) | IO72 | 24 番 (`a17`) | IO48 | 30 番 (`a19`) |
+| `seg[7]` (dp) | IO71 | 23 番 (`a18`) | IO49 | 29 番 (`a20`) |
+| `seg[2]` (c) | IO53 | 22 番 (`a19`) | IO31 | 28 番 (`a21`) |
+| `seg[6]` (g) | IO52 | 21 番 (`a20`) | IO32 | 27 番 (`a22`) |
+| GND | GND39 | 39 番 (`a2`) | GND | 26 番 (`a23`) |
+| `5V` (電池から) | `5V` | 40 番 (`a1`) | `5V` | 31 番 (`a18`) |
+| 時のボタン | 88 (S1、押すと 1) | ボードの上 | 4 (S2、**押すと 0**) | ボードの上 |
+| 分のボタン | 87 (S2、押すと 1) | ボードの上 | 3 (S1、**押すと 0**) | ボードの上 |
+| クロック (27 MHz) | 4 | ボードの上 | 52 | ボードの上 |
+
+- 9K では 1〜24 番が下の列 (i 行)、25〜48 番が上の列 (b 行)。基板の外側の 1 穴 (a 行・j 行) から線を取る。内側の穴はボードの基板の下になるので使わない
+- 9K のボードは 27 列あたりまで来るので、抵抗は 28 列から並べる (20K の図3 も同じ穴に合わせた)。FPGA の GND (26 番、23 列) の黒い線を、上の橙と茶の線がまたいで − レールの上を通る
+- 時のボタンは、9K では S2 (4 番)、20K では S1 (88 番) にした。どちらもボードの 1 番ピンの側のボタンで、ボードの上の同じ場所にある (Sipeed のピン配置図。S1・S2 の名前が 9K と 20K で逆)
+- **9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので使わない (0-3)。使うピンは全部 3.3 V の列
+- 電池の配線: この図は Tang Nano 9K の右 (28〜35 列) に抵抗と 7 セグへの線が詰まっていて、8-3 のように D<sub>1</sub> を 28〜31 列に置けない (30 列は R<sub>8</sub> の列)。
+  そこで電池の + を上の + レール (10 列) へ挿し、D<sub>1</sub> を + レールの 18 列からボードの `5V` の列 (`a18`) へ縦に挿した (帯の側のカソードが `a18`)。電池の − は上の − レール (14 列) へ
+- 9K の制約ファイル `clock.cst` (`sim/04-clock.cst`) は次のとおり。最上位は `top` で、ボタンの名前は `btn_hour_n` `btn_min_n`
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "btn_hour_n" 4;
+IO_PORT "btn_hour_n" PULL_MODE=UP;
+IO_LOC "btn_min_n" 3;
+IO_PORT "btn_min_n" PULL_MODE=UP;
+IO_LOC "sync_n" 41;
+IO_PORT "sync_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "seg[0]" 55;
+IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[1]" 57;
+IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[2]" 31;
+IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[3]" 48;
+IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[4]" 70;
+IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[5]" 56;
+IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[6]" 32;
+IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "seg[7]" 49;
+IO_PORT "seg[7]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dig[3]" 42;
+IO_PORT "dig[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dig[2]" 51;
+IO_PORT "dig[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dig[1]" 54;
+IO_PORT "dig[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dig[0]" 53;
+IO_PORT "dig[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "sec" 35;
+IO_PORT "sec" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+- 52 番ピンはボードの 27 MHz の発振器、3 番と 4 番はボードの押しボタン (押すと 0)。どちらも Sipeed の例 (TangNano-9K-example) の制約ファイルと同じ番号。ボタンは FPGA の中でプルアップする (`PULL_MODE=UP`)
+- 合成は `synth_gowin -top top`、配置配線は `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C`、書き込みは `openFPGALoader -b tangnano9k` (8-4。未実行)
+
+| 種類 | Yosys 0.33 | Yosys 0.70+16 |
+| --- | --- | --- |
+| LUT (LUT1〜LUT4) | 90 (19 + 13 + 9 + 49) | 113 (33 + 16 + 15 + 49) |
+| MUX2_LUT | — | 30 |
+| フリップフロップ (DFFE・DFFR・DFFRE・DFFS・DFFSE) | 110 (4 + 64 + 30 + 6 + 6) | 110 (同じ) |
+| 桁上げの回路 (ALU) | 86 | 90 |
+| 入出力のバッファ (IBUF・OBUF) | 4 + 13 | 4 + 13 |
+| nextpnr の LUT4・ALU・DFF・IOB | — | 223・110・110・17 |
+| nextpnr の最高の周波数の見積り | — | 116.54〜133.12 MHz (27 MHz で PASS) |
+
+GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個 (Sipeed の Tang Nano 9K のページ) なので、どちらも 1〜2 % に収まる。
+
+</details>
 
 ## Verilog
 
@@ -583,7 +895,9 @@ endmodule
 - `dig` は 1 の桁だけを光らせる。`dig[3]` が左端の桁 (OSL40562-LR の DIG1)、`dig[0]` が右端 (DIG4)
 - `now` は時分秒の 6 桁を試験で見るための出口。FPGA のピンには出さない (下の `top.v`)
 
-### top.v — Tang Nano 9K に載せる最上位
+### top.v — 最上位
+
+`top` の注釈のピンの番号は 9K の物のままにしてある。20K では下の `top20k` で包む。
 
 ```verilog
 // Tang Nano 9K に載せる最上位。リセットのボタンは時刻合わせに使うので、電源を入れた直後の 15 クロックをリセットにする
@@ -612,47 +926,69 @@ endmodule
 ボードのボタンを時刻合わせに使うので、リセットのボタンが無い。電源を入れた直後の 15 クロックをリセットにした。
 `initial` で与えた初期値は、Gowin の FPGA では書き込んだ直後の値になる (シミュレーションでも同じ)。
 
-### ピンの割り当て (`clock.cst`)
+### top20k — Tang Nano 20K に載せる包み
+
+`top.v` は替えず、ボタンを反転する包み (`top20k`、`sim/04-clock-20k.v`) で入れる (12-5 と同じ形)。20K のボタンは押すと 1 なので、反転して `btn_hour_n` `btn_min_n` へ入れる。
+
+```verilog
+// 12-4 の top を Tang Nano 20K に載せる包み。20K のボタンは押すと 1 なので反転して渡す (8-25)
+module top20k (
+    input        clk,          // 4 番ピン。ボードの 27 MHz
+    input        btn_hour,     // 88 番ピン。ボードの押しボタン S1 (押すと 1)。時を 1 進める
+    input        btn_min,      // 87 番ピン。ボードの押しボタン S2 (押すと 1)。分を 1 進める
+    input        sync_n,       // ヘッダの 5 番 (FPGA の 77 番)。正時の合図 (押すと 0)
+    output [7:0] seg,          // a〜g・dp
+    output [3:0] dig,          // DIG1〜DIG4 のトランジスタへ
+    output       sec           // ヘッダの 3 番 (FPGA の 75 番)。秒の前半だけ 1
+);
+    top u (.clk(clk), .btn_hour_n(~btn_hour), .btn_min_n(~btn_min), .sync_n(sync_n),
+           .seg(seg), .dig(dig), .sec(sec));
+endmodule
+```
+
+### ピンの割り当て (`clock-20k.cst`)
+
+全体は `sim/04-clock-20k.cst`。9K の `clock.cst` は「Tang Nano 9K で組むとき」に置いた。
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "btn_hour_n" 4;
-IO_PORT "btn_hour_n" PULL_MODE=UP;
-IO_LOC "btn_min_n" 3;
-IO_PORT "btn_min_n" PULL_MODE=UP;
-IO_LOC "sync_n" 41;
+IO_LOC "btn_hour" 88;
+IO_PORT "btn_hour" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "btn_min" 87;
+IO_PORT "btn_min" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "sync_n" 77;
 IO_PORT "sync_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "seg[0]" 55;
+IO_LOC "seg[0]" 29;
 IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[1]" 57;
+IO_LOC "seg[1]" 31;
 IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[2]" 31;
+IO_LOC "seg[2]" 53;
 IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[3]" 48;
+IO_LOC "seg[3]" 72;
 IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[4]" 70;
+IO_LOC "seg[4]" 86;
 IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[5]" 56;
+IO_LOC "seg[5]" 30;
 IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[6]" 32;
+IO_LOC "seg[6]" 52;
 IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[7]" 49;
+IO_LOC "seg[7]" 71;
 IO_PORT "seg[7]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dig[3]" 42;
+IO_LOC "dig[3]" 27;
 IO_PORT "dig[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dig[2]" 51;
+IO_LOC "dig[2]" 28;
 IO_PORT "dig[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dig[1]" 54;
+IO_LOC "dig[1]" 26;
 IO_PORT "dig[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dig[0]" 53;
+IO_LOC "dig[0]" 25;
 IO_PORT "dig[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "sec" 35;
+IO_LOC "sec" 75;
 IO_PORT "sec" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- 52 番ピンはボードの 27 MHz の発振器、3 番と 4 番はボードの押しボタン (押すと 0)。どちらも Sipeed の例 (TangNano-9K-example) の制約ファイルと同じ番号
-- ボタンと `sync_n` は FPGA の中でプルアップする (`PULL_MODE=UP`)。押していない間は 1 になる
+- 4 番ピンはボードの 27 MHz の発振器、88 番と 87 番はボードの押しボタン S1・S2 (押すと 1)。どちらも Sipeed の例 (TangNano-20K-example) の制約ファイルと同じ番号 (8-25)
+- ボタンは `PULL_MODE=DOWN` で受ける (押していない間を 0 にするため)。`sync_n` は FPGA の中でプルアップする (`PULL_MODE=UP`)。AD3 をつながない間は 1 になる
 - セグメントと桁のピンは `DRIVE=8` (8 mA)。セグメント 1 本の電流 (約 5 mA) より大きくした
 
 ## 動かす
@@ -846,22 +1182,51 @@ sec tick at clock 67500000 (27000000 clocks after the previous one) now=000002
 
 秒は 27 000 000 クロック (= 1 s) ごと、桁は 27 000 クロック (= 1 ms) ごとに切り替わった。
 
-### 合成
+### 20K のボタンの向き
+
+`top20k` を 27 MHz のまま回し、S1 (時) と S2 (分) を 1 にして 40 ms ずつ押す (`sim/04-clock-20k-tb.v`)。押していない間の 0 で時刻が進まず、押すと 1 つ進めば、反転の向きが合っている。
 
 ```bash
 # WSL2 の bash
-yosys -p "read_verilog top.v clock.v tick.v button.v digit.v seg7dec.v; synth_gowin -top top; stat"
+verilator --binary --timing --top-module tb_clock20k tb_clock20k.v top20k.v top.v clock.v tick.v button.v digit.v seg7dec.v
+./obj_dir/Vtb_clock20k
 ```
 
-| 種類 | 数 |
-| --- | --- |
-| LUT (LUT1〜LUT4) | 90 (19 + 13 + 9 + 49) |
-| フリップフロップ (DFFE・DFFR・DFFRE・DFFS・DFFSE) | 110 (4 + 64 + 30 + 6 + 6) |
-| 桁上げの回路 (ALU) | 86 |
-| 入出力のバッファ (IBUF・OBUF) | 4 + 13 |
+```text
+released 40 ms: hhmm=0000
+S1 once:        hhmm=0100
+S2 once:        hhmm=0101
+PASS
+```
 
-GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個 (Sipeed の Tang Nano 9K のページ) なので、どちらも 1〜2 % に収まる。
-書き込むには、配置配線 (nextpnr か Gowin の IDE) を通して `.fs` を作り、`openFPGALoader` で書く (8-4)。この題では nextpnr-himbaechel 0.11.1-63 と gowin_pack (Apicula 0.35.dev3) で `.fs` を作るところまで確かめた (Yosys 0.70+16 では LUT 113・ALU 90 と数えた。書き込みは未実行)。
+### 合成・配置配線
+
+8-25 の 20K の打ち方で 3 手を通した (書き込みは未実行。yosys 0.70+16、nextpnr-himbaechel 0.11.1-63、gowin_pack (Apicula 0.35.dev3))。
+
+```bash
+# WSL2 の bash
+yosys -p "read_verilog top20k.v top.v clock.v tick.v button.v digit.v seg7dec.v; synth_gowin -family gw2a -top top20k -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=clock-20k.cst --freq 27
+gowin_pack -d GW2A-18C -o clock.fs pnr.json
+openFPGALoader -b tangnano20k clock.fs
+```
+
+| 種類 | yosys 0.70+16 (`-family gw2a`) |
+| --- | --- |
+| LUT (LUT1〜LUT4) | 110 (28 + 17 + 17 + 48) |
+| MUX2_LUT | 23 (MUX2_LUT5 16・MUX2_LUT6 4・MUX2_LUT7 2・MUX2_LUT8 1) |
+| フリップフロップ (DFFE・DFFR・DFFRE・DFFS・DFFSE) | 110 (4 + 64 + 30 + 6 + 6) |
+| 桁上げの回路 (ALU) | 90 |
+| 入出力のバッファ (IBUF・OBUF) | 4 + 13 |
+| nextpnr の LUT4 (LUT + ALU) | 220 / 20 736 |
+| nextpnr の ALU・DFF・IOB | 110・110 / 15 552・17 / 384 |
+| nextpnr の最高の周波数の見積り | 248.88〜264.48 MHz (27 MHz で PASS) |
+
+- GW2AR-18 の LUT4 は 20 736 個、フリップフロップは 15 552 個で、どちらも 1 % ほどに収まる
+- 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 253.29 MHz)
+- `clock.fs` は 4 618 782 バイト (gowin_pack)。書き込み (4 行目) は**未実行**
+- Yosys 0.33 (`/usr/bin/yosys`) は `-family gw2a` を知らないので、20K の合成には使えない (12-5)。9K の合成の結果は「Tang Nano 9K で組むとき」の表
 
 ## 計器の設定
 
@@ -960,15 +1325,16 @@ H の電圧は 8 mA の駆動で 2.9〜3.3 V (見積り。Gowin の資料で確�
 | ±50 ppm | ±4.3 s |
 | ±20 ppm (時計用の 32.768 kHz の水晶でよくある値) | ±1.7 s |
 
-Tang Nano 9K の 27 MHz の発振器の ppm は、Sipeed のページでは確かめられなかった。5-12 と同じく、`sec` を AD3 で長い時間測って ppm を出す。
+Tang Nano 20K の 27 MHz の発振器の ppm は、Sipeed のページでは確かめられなかった (9K も同じ)。5-12 と同じく、`sec` を AD3 で長い時間測って ppm を出す。
 正時の合図で毎正時に秒を 0 に戻すので、1 時間のずれ (±50 ppm で ±0.18 s) より大きくはならない。
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042 と Yosys 0.33 で、本文の 8 つの Verilog (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
-`tb_clock.v` `tb_clock27m.v`) を取り出して走らせ直した。置き場は `sim/04-clock.v` (`clock.v`)・`sim/04-clock-tick.v`・
+Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の 10 の Verilog (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
+`top20k.v` `tb_clock.v` `tb_clock27m.v` `tb_clock20k.v`) を取り出して走らせ直した。置き場は `sim/04-clock.v` (`clock.v`)・`sim/04-clock-tick.v`・
 `sim/04-clock-button.v`・`sim/04-clock-digit.v`・`sim/04-clock-seg7dec.v`・`sim/04-clock-top.v`・
 `sim/04-clock-tb.v` (`tb_clock`)・`sim/04-clock-27m-tb.v` (`tb_clock27m`)。
+20K の包みと制約と試験は `sim/04-clock-20k.v` (`top20k`)・`sim/04-clock-20k.cst`・`sim/04-clock-20k-tb.v` (`tb_clock20k`)、9K の制約は `sim/04-clock.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -976,25 +1342,32 @@ Verilator 5.042 と Yosys 0.33 で、本文の 8 つの Verilog (`tick.v` `butto
 | 1 日の試験 (`tb_clock`) | 11 行とも ok、PASS (手元で 14 秒ほど) | 11 行とも同じ値、PASS (13.6 秒) | 合った |
 | 秒の合図の間隔 (27 MHz) | 最初が 13 500 000、以後 27 000 000 クロック | 同じ (13 500 000・40 500 000・67 500 000) | 合った |
 | 桁の切り替え | 27 000 クロックごと | 27 001、以後 27 000 | 合った |
-| 合成 LUT | 90 (19 + 13 + 9 + 49) | 同じ | 合った |
-| 合成 FF | 110 (4 + 64 + 30 + 6 + 6) | 同じ | 合った |
-| 合成 ALU・IBUF・OBUF | 86・4・13 | 同じ | 合った |
+| lint (`-Wall`、`top20k` を最上位) | (記載なし) | 0 件 (Verilator 5.053) | 合った |
+| 20K のボタンの向き (`tb_clock20k`) | `hhmm` (時分) 0000 → 0100 → 0101、PASS | 同じ (Verilator 5.053) | 合った |
+| 1 日の試験 (Verilator 5.053) | PASS | 11 行とも同じ値、PASS (16.9 秒) | 合った |
+| 合成 (20K、0.70+16、`-family gw2a`) | LUT 110 (28 + 17 + 17 + 48)・MUX2_LUT 23・FF 110・ALU 90・IBUF 4・OBUF 13 | 同じ | 合った |
+| 配置配線 (20K、`--freq 27`) | LUT4 220・ALU 110・DFF 110・IOB 17、248.88〜264.48 MHz | 同じ (`--seed` 1・2・3 が 264.48・251.07・248.88 MHz、指定なしが 253.29 MHz。すべて PASS at 27.00 MHz) | 合った |
+| `gowin_pack` (20K) | 4 618 782 バイト | 同じ | 合った |
+| 合成 (9K) LUT | 90 (19 + 13 + 9 + 49) | 同じ | 合った |
+| 合成 (9K) FF | 110 (4 + 64 + 30 + 6 + 6) | 同じ | 合った |
+| 合成 (9K) ALU・IBUF・OBUF | 86・4・13 | 同じ | 合った |
 | 1 日のずれ | ±50 ppm で ±4.3 s、±20 ppm で ±1.7 s | 0.0864 × 50 = 4.32、0.0864 × 20 = 1.73 | 合った |
 | ベース電流 | 約 2.6 mA | (3.3 − 0.75) ÷ 1 kΩ = 2.55 mA | 合った |
+| 合成 (9K、Yosys 0.70+16) | LUT 90 (19 + 13 + 9 + 49)、FF 110、ALU 86、IBUF・OBUF 4・13 | LUT 113 (LUT1 33 + LUT2 16 + LUT3 15 + LUT4 49)、MUX2_LUT 30、FF 110 (4 + 64 + 30 + 6 + 6)、ALU 90、IBUF 4・OBUF 13 | 近い (版の差。LUT・ALU が多い。FF・IBUF・OBUF は同じ) |
+| 配置配線 (9K、nextpnr-himbaechel 0.11.1-63、`--freq 27`) | 116.54〜133.12 MHz、LUT4 223 | `Max frequency` 116.54〜133.12 MHz (`--seed` 1・2・3 と指定なしの 4 回、120.98 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 223、ALU 110、DFF 110、IOB 17 | 補足 |
+| `gowin_pack` (9K) | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
 
-| 合成 (Yosys 0.70+16) | LUT 90 (19 + 13 + 9 + 49)、FF 110、ALU 86、IBUF・OBUF 4・13 | LUT 113 (LUT1 33 + LUT2 16 + LUT3 15 + LUT4 49)、MUX2_LUT 30、FF 110 (4 + 64 + 30 + 6 + 6)、ALU 90、IBUF 4・OBUF 13 | 近い (版の差。LUT・ALU が多い。FF・IBUF・OBUF は同じ) |
-| 配置配線 (nextpnr-himbaechel 0.11.1-63、`--freq 27`) | (本文に無い) | `Max frequency` 116.54〜133.12 MHz (`--seed` 1・2・3 と指定なしの 4 回、120.98 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 223、ALU 110、DFF 110、IOB 17 | 補足 |
-| `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
-
-配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた (制約ファイルは本文のものを `sim/04-clock.cst` に置いた)。
-nextpnr の LUT4 223 と ALU 110 は、LUT 113 に ALU 110 (桁上げの入口・出口の分を含む) を足した数と読める。
-確かめていない数: 実機の点灯・セグメントの電流 (4〜6 mA)・発振器の ppm・図4・図5 の AD3 の測定。
+配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた。
+9K の nextpnr の LUT4 223 と ALU 110 は、LUT 113 に ALU 110 (桁上げの入口・出口の分を含む) を足した数と読める。
+確かめていない数: 実機の点灯・セグメントの電流 (4〜6 mA)・発振器の ppm・図4・図5 の AD3 の測定・20K と 9K への書き込みと実物のボタンの向き。
 
 ## 出典
 
 自作。
 
 - OSL40562-LR のピン配置と寸法: OptoSupply のデータシート (秋月電子通商 [https://akizukidenshi.com/goodsaffix/OSL40562-LR.pdf](https://akizukidenshi.com/goodsaffix/OSL40562-LR.pdf)) の 2 ページ目
+- Tang Nano 20K のクロック (4 番ピン)・ボタン S1 (88 番ピン)・S2 (87 番ピン)・LED と共用のピン: Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の制約ファイル (`led/blink_leds`・`hdmi` の `.cst`)。WS2812・TF カード・I2S のアンプと共用のピンは 10-7 の表
 - Tang Nano 9K のクロック (52 番ピン) とボタン (3 番・4 番ピン)、制約ファイルの書き方: Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の `led/src/9K_LED_project.cst` と `uart/src/top.cst`
 - GW1NR-9 の LUT とフリップフロップの数: Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
+- GW2AR-18 の LUT4 とフリップフロップの数: nextpnr-himbaechel の `Device utilisation` の分母 (20 736・15 552)
 - 2SC1815 の最大定格と hFE: 東芝のデータシート
