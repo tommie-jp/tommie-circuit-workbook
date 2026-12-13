@@ -7,20 +7,21 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 7c18cadb83798baa6a5604f774cb8c4adb546875
+ja: c52c63b948eb1e45e7b168453f43f93ddf532aee
 ---
 
 # 12-5 DDS signal generator
 
 > [!WARNING]
 > **This exercise has not been built on hardware.** The Verilog was run in Verilator through a test that reports its own pass or fail, and the 65 536 output values were put through an FFT in Python to check the spectrum.
-> Synthesis for the Tang Nano 9K FPGA (GW1NR-9) with yosys `synth_gowin`, place-and-route with nextpnr and the bitstream with `gowin_pack` all went through. Programming the board, the R-2R output and measurement with the AD3 have not been done.
+> Synthesis for the Tang Nano 20K FPGA (GW2AR-18) and for the 9K FPGA (GW1NR-9) with yosys `synth_gowin`, place-and-route with nextpnr and the bitstream with `gowin_pack` all went through. Programming the board, the R-2R output and measurement with the AD3 have not been done.
 > The "Values to check" are simulated and calculated values (the values for the R-2R and the oscilloscope input capacitance are estimates), not measured values.
 
 **DDS** (Direct Digital Synthesis) is a method that keeps adding a fixed number every clock to a number that represents the phase, and looks up a sine table with that phase to make the wave.
 The basics are covered in exercise 10-8 (DDS — making a sine wave by adding to the phase) (it did not exist yet when this exercise was written). This exercise puts it together into one signal generator.
+To build it with the Tang Nano 9K, open "Building it with the Tang Nano 9K" after the wiring diagram (8-2).
 
-- Run a 32-bit **phase accumulator** on the **27 MHz** clock of the Tang Nano 9K
+- Run a 32-bit **phase accumulator** on the **27 MHz** clock of the Tang Nano 20K
 - Look up a **sine table of 1024 words × 8 bits** held in block RAM with the top 10 bits of the phase. The table is made in Python and read with `$readmemh` (10-1, 8-24)
 - Turn 8 pins into a voltage of 0–3.3 V with an **R-2R resistor network** (10 kΩ and 20 kΩ)
 - Set the frequency by choosing one of 4 presets (1 kHz, 10 kHz, 100 kHz, 1 MHz) with the board's button, or by sending 8 hex digits from the PC over UART
@@ -34,11 +35,11 @@ The basics are covered in exercise 10-8 (DDS — making a sine wave by adding to
 | Table | 1024 words × 8 bits, one period (looked up with the top 10 bits of the phase) | Fits in one block RAM (SPX9 of 8-11). The spur from truncating to 10 bits is about −60 dBc, smaller than the 8-bit quantization noise (SINAD 49.9 dB) |
 | DAC | 8-bit R-2R. R = 10 kΩ, 2R = 20 kΩ (both E24, 1 % metal film) | The effect of the pin output resistance (tens of Ω) is small next to 20 kΩ (see "R-2R values" below) |
 | Upper limit of the output frequency | 3 MHz or below on a breadboard. With these resistors the amplitude starts to fall from about 0.5 MHz | The bandwidth is set by the R-2R output resistance (10 kΩ) and the oscilloscope input capacitance (see "R-2R values" below) |
-| Frequency setting | The button (pin 4) steps through the presets. UART (9600 bps) takes `ftw` as 8 hex digits + newline | The button needs no wiring. The UART uses `uart_rx` of 7-2 at 27 MHz, 9600 bps (−0.12 % in the table of 7-6) |
-| Sync output | `sync` = a square wave that is 1 in the first half of the phase (0 to π (pi)), on pin 32 | Used as the oscilloscope trigger. It rises where the sine crosses the middle going up |
-| Power supply | From USB-C to the Tang Nano 9K. Away from the PC, 3 AA batteries to the board's `5V` (8-3) | The R-2R runs from the 3.3 V of the pins. Only the battery voltage comes to the + rail, and it is not connected to the R-2R |
+| Frequency setting | The button (pin 88) steps through the presets. UART (9600 bps) takes `ftw` as 8 hex digits + newline | The button needs no wiring. The UART uses `uart_rx` of 7-2 at 27 MHz, 9600 bps (−0.12 % in the table of 7-6) |
+| Sync output | `sync` = a square wave that is 1 in the first half of the phase (0 to π (pi)), on pin 52 (header pin 21) | Used as the oscilloscope trigger. It rises where the sine crosses the middle going up |
+| Power supply | From USB-C to the Tang Nano 20K. Away from the PC, 3 AA batteries to the board's `5V` (8-3) | The R-2R runs from the 3.3 V of the pins. Only the battery voltage comes to the + rail, and it is not connected to the R-2R |
 
-The FPGA pins are 3.3 V (0-3). All the pins used are in the 3.3 V banks; the 1.8 V `IO79` to `IO86` are not used.
+The FPGA pins are 3.3 V (0-3). All header pins of the 20K are 3.3 V (8-2).
 
 ### Choosing the frequency
 
@@ -77,7 +78,7 @@ skinparam rectangle {
 title Fig. 1 Add ftw to the phase every clock, look up the sine table with its top 10 bits, and make a voltage with the R-2R
 
 rectangle "clk\n27 MHz" as CLK
-rectangle "button\n(pin 4)" as BTN
+rectangle "button\n(pin 88)" as BTN
 rectangle "UART receive\n9600 bps" as RX
 rectangle "ftw_cmd\n4 presets\n8 hex digits + newline" as CMD #FFF8E1
 rectangle "phase\n32 bits\nphase + ftw" as ACC #FFF8E1
@@ -85,7 +86,7 @@ rectangle "sine table\n1024 words × 8 bits\n(block RAM)" as ROM #E6F4EA
 rectangle "dac[7:0]" as DAC
 rectangle "R-2R\n10 kΩ / 20 kΩ" as R2R #E6F4EA
 rectangle "output\n0 to 3.3 V" as OUT
-rectangle "sync\n(pin 32)" as SYNC
+rectangle "sync\n(pin 52)" as SYNC
 
 CLK --> ACC
 BTN --> CMD : next preset
@@ -107,7 +108,7 @@ R2R --> OUT
 
 ## Schematic
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/05-dds.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/05-dds-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
@@ -115,8 +116,8 @@ R2R --> OUT
 # Schematic (tommie-fence circuit fence)
 title: Fig. 2 An R-2R network turns 8 pins into 0 to 3.3 V
 parts:
-  U1: tang-nano-9k 3,6 mirror
-  G0: ground 1.5,9.5
+  U1: tang-nano-20k 3,8.5 mirror
+  G0: ground 1.5,7.3
   RT: resistor 5,3 5,5 20k
   GT: ground 5,5
   R0: resistor 7,3 7,5 20k
@@ -134,7 +135,7 @@ parts:
   R12: resistor 15,3 17,3 10k
   R13: resistor 17,3 19,3 10k
   R14: resistor 19,3 21,3 10k
-  SYNC: port 1,8.5
+  SYNC: port 1,11
   AD:
     type: device
     at: 25,3
@@ -144,16 +145,16 @@ parts:
   G1: ground 23.5,4
 wires:
   - 5,3 -- 7,3
-  - U1.IO40 -- 7,6.25 -- 7,5
-  - U1.IO35 -- 9,6.5 -- 9,5
-  - U1.IO41 -- 11,6.75 -- 11,5
-  - U1.IO42 -- 13,7 -- 13,5
-  - U1.IO51 -- 15,7.25 -- 15,5
-  - U1.IO53 -- 17,7.5 -- 17,5
-  - U1.IO54 -- 19,7.75 -- 19,5
-  - U1.IO55 -- 21,8 -- 21,5
-  - U1.IO32 -- 1,8.5
-  - U1.GND -| 1.5,9.5
+  - U1.IO73 -- 7,6.25 -- 7,5
+  - U1.IO74 -- 9,6.5 -- 9,5
+  - U1.IO75 -- 11,6.75 -- 11,5
+  - U1.IO85 -- 13,7 -- 13,5
+  - U1.IO77 -- 15,7.25 -- 15,5
+  - U1.IO27 -- 17,8 -- 17,5
+  - U1.IO28 -- 19,8.25 -- 19,5
+  - U1.IO25 -- 21,8.5 -- 21,5
+  - U1.IO52 -- 1,11
+  - U1.GND39 -| 1.5,7.3
   - 21,3 -- 22,3 |- AD.1+
   - AD.2+ -- 23,2.75
   - AD.1- -- 23.5,3
@@ -167,9 +168,9 @@ wires:
 - In the R-2R, each `dac[k]` enters a node through 20 kΩ (R<sub>k</sub>), and the nodes are joined by 10 kΩ (R<sub>8</sub>–R<sub>14</sub>). The leftmost node goes to GND through 20 kΩ (R<sub>T</sub>)
 - The voltage of the rightmost node is V<sub>out</sub> = 3.3 V × `dac` ÷ 256 (when a pin's H is exactly 3.3 V). `dac` = 255 gives 3.287 V, 128 gives 1.650 V
 - Looking left from any node gives 20 kΩ ‖ 20 kΩ = 10 kΩ, so the weight doubles at each node to the right. The resistance seen from the output (output resistance) is R = 10 kΩ
-- The pin names of U1 are the FPGA pin numbers on the Sipeed pinout diagram with `IO` in front (as in 12-4). The figure mirrors U1 left to right so that the column of pins 1–24 faces right
+- The pin names of U1 are the FPGA pin numbers on the Sipeed pinout diagram with `IO` in front (8-25). The figure mirrors U1 left to right so that the column of pins 1–20 faces right. Pins 6, 7 and 15–18 also connect to the board's LEDs, so they are not used
 - The AD3 watches the output on 1+ and `sync` on 2+. 1− and 2− are GND
-- Pins not in the figure: the 27 MHz clock (pin 52), the button (pin 4) and the USB serial receive line (pin 18) are connected to the FPGA on the board
+- Pins not in the figure: the 27 MHz clock (pin 4), the button (pin 88, 1 when pressed) and the USB serial receive line (pin 70) are connected to the FPGA on the board (8-25)
 
 ### R-2R values
 
@@ -194,7 +195,7 @@ Even a 1 % resistor error can shift the top bit by about 1.3 LSB (128 LSB × 1 %
 
 | Part | Value, part number | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Powered from USB-C, connected to the PC by USB serial |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA board. Powered from USB-C, connected to the PC by USB serial |
 | R0–R7, RT | 20 kΩ (E24), 1 %, 1/4 W | 9 | 2R of the R-2R |
 | R8–R14 | 10 kΩ (E24), 1 %, 1/4 W | 7 | R of the R-2R |
 | — | Breadboard (full, 63 columns) | 1 | |
@@ -214,86 +215,7 @@ The R-2R runs from the 3.3 V of the FPGA pins. Only the battery voltage when run
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 R-2R on right half, 9K fed by USB-C or battery
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: 3x AA 4.5V
-    pins: ["+", "-"]
-  D1: schottky c59 c62 1N5819 cap=below
-  R7: resistor e32 f32 20k
-  R6: resistor e35 f35 20k
-  R5: resistor e38 f38 20k
-  R4: resistor e41 f41 20k
-  R3: resistor e44 f44 20k
-  R2: resistor e47 f47 20k
-  R1: resistor e50 f50 20k
-  R0: resistor e53 f53 20k
-  RT: resistor d53 d56 20k
-  R14: resistor c32 c35 10k
-  R13: resistor b35 b38 10k
-  R12: resistor c38 c41 10k
-  R11: resistor b41 b44 10k
-  R10: resistor c44 c47 10k
-  R9: resistor b47 b50 10k
-  R8: resistor c50 c53 10k
-  AD:
-    type: device
-    at: top
-    label: AD3
-    pins: [GND, 2+, 1-, 2-, 1+]
-wires:
-  - BAT.+ -- a59 red
-  - BAT.- -- -t61 black
-  - a62 -- +t62 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - a56 -- -t56 black
-  - j20 -- j32 purple [h10, v12, h220]
-  - j19 -- j35 blue [h10, v19, h300]
-  - j18 -- j38 green [h10, v26, h380]
-  - j17 -- j41 yellow [h10, v33, h460]
-  - j16 -- j44 orange [h10, v40, h540]
-  - j15 -- j47 brown [h10, v47, h620]
-  - j14 -- j50 gray [h10, v54, h700]
-  - j13 -- j53 white [h10, v61, h780]
-  - AD.GND -- -t20 black
-  - AD.2+ -- a22 pink
-  - AD.1+ -- a32 green
-  - AD.1- -- -t29 black
-  - AD.2- -- -t30 black
-```
-
-</details>
-
-- The Tang Nano 9K straddles the gap in rows b and i (`@ b1`, as in 12-4). Pins 1–24 are the lower row; take each wire from the one hole in row j
-- The R-2R is laid out mirrored from the schematic. R<sub>7</sub> of `dac[7]` (pin 20) is at column 32 on the left, and R<sub>0</sub> of `dac[0]` (pin 13) at column 53 on the right. This nests the 8 wires. The inner wires (purple) run shallow and the outer wires (white) run deeper toward the lower edge of the board, so no two wires cross
-- The 2R resistors (R<sub>0</sub>–R<sub>7</sub>) stand vertically across the gap. The wires from the FPGA come to the lower half (f–j), and the upper half (a–e) holds the R-2R nodes. The R resistors (R<sub>8</sub>–R<sub>14</sub>) join the nodes, alternating between rows b and c
-- R<sub>T</sub> goes from the node at column 53 to column 56. Column 56 goes down to the GND rail
-- The output goes from the node at column 32 (the `dac[7]` node) to 1+ of the AD3. `sync` goes from column 22 of the upper half (pin 27, `IO32`) to 2+. The AD3 pins are ordered GND, 2+, 1−, 2−, 1+ from the left, in the order of the columns they plug into (no wires cross)
-- Wire colors: black is GND only. The 8 wires from the FPGA to the R-2R are, from `dac[0]`, white, gray, brown, orange, yellow, green, blue, purple. Red is only the + from the batteries to the board's `5V`
-- The current is at most about 0.11 mA per pin (3.3 V ÷ 30 kΩ). The signal is 3 MHz or below, within the range of the breadboard
-- The battery wiring has the same form as 8-3, placed at the right end because the left is filled with the AD3 wires. The battery + goes into column 59, through D<sub>1</sub> (`c59` is the anode, `c62` the cathode) to the upper + rail, and from the + rail to the board's `5V` (column 18).
-  D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3). On batteries alone the frequency cannot be set by UART, so choose a preset with the button
-
-### Building with the Tang Nano 20K
-
-The 20K plugs into rows b and h, starting at column 10, leaving columns 1–9 on the left free for the batteries and diode (the same as Fig. 3 of 8-3).
-The right edge of the 20K board comes to column 29, so the R-2R is built 1 column to the right of the 9K figure (columns 33–57).
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/breadboard/05-dds-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 Tang Nano 20K, R-2R 3 cols right, dac 1-5, 8-10
+title: Fig. 3 R-2R on right half, 20K fed by USB-C or battery
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -351,51 +273,199 @@ wires:
 
 </details>
 
-| Signal | 9K header (FPGA pin) | 20K header (FPGA pin) |
-| --- | --- | --- |
-| `dac[0]` – `dac[3]` | 13–16 (IO40, IO35, IO41, IO42) | 1–4 (IO73, IO74, IO75, IO85) |
-| `dac[4]` | 17 (IO51) | 5 (IO77) |
-| `dac[5]` – `dac[7]` | 18–20 (IO53, IO54, IO55) | 8–10 (IO27, IO28, IO25) |
-| `sync` | 27 (IO32) | 21 (IO52) |
-| `rxd` (USB serial) | on the board (pin 18) | on the board (pin 70) |
-| Button | on the board (pin 4, 0 when pressed) | on the board (pin 88, **1 when pressed**) |
-| Clock (27 MHz) | on the board (pin 52) | on the board (pin 4) |
+- The Tang Nano 20K straddles the gap in rows b and h, starting at column 10, leaving columns 1–9 on the left free for the batteries and diode (`@ b10`, as in 8-3). Pins 1–20 are the lower row (row h), leaving 2 holes, rows i and j, outside. Take each wire from row j
+- The 8 `dac` wires come from header pins 1–5 (IO73, IO74, IO75, IO85, IO77) and 8–10 (IO27, IO28, IO25). Pins 6 and 7 (IO15, IO16) and 15–18 (IO17–IO20) also connect to the board's LEDs (8-25), so after pin 5 the assignment jumps to pin 8
+- The R-2R is laid out mirrored from the schematic. R<sub>7</sub> of `dac[7]` (pin 10, column 19) is at column 33 on the left, and R<sub>0</sub> of `dac[0]` (pin 1, column 10) at column 54 on the right. This nests the 8 wires. The inner wires (purple) run shallow and the outer wires (white) run deeper toward the lower edge of the board, so no two wires cross
+- The right edge of the 20K board comes to column 29, so the R-2R is built in columns 33–57
+- The 2R resistors (R<sub>0</sub>–R<sub>7</sub>) stand vertically across the gap. The wires from the FPGA come to the lower half (f–j), and the upper half (a–e) holds the R-2R nodes. The R resistors (R<sub>8</sub>–R<sub>14</sub>) join the nodes, alternating between rows b and c
+- R<sub>T</sub> goes from the node at column 54 to column 57. Column 57 goes down to the GND rail
+- The output goes from the node at column 33 (the `dac[7]` node) to 1+ of the AD3. `sync` goes from column 29 of the upper half (pin 21, `IO52`) to 2+. The AD3 pins are ordered GND, 1−, 2−, 2+, 1+ from the left, in the order of the columns they plug into (no wires cross)
+- Wire colors: black is GND only. The 8 wires from the FPGA to the R-2R are, from `dac[0]`, white, gray, brown, orange, yellow, green, blue, purple. Red is only the + from the batteries to the board's `5V`
+- The current is at most about 0.11 mA per pin (3.3 V ÷ 30 kΩ). The signal is 3 MHz or below, within the range of the breadboard
+- The battery wiring is the same as 8-3. The battery + goes into column 1, through D<sub>1</sub> (`b1` is the anode, `b5` the cathode) to the upper + rail, and from the + rail to the board's `5V` (pin 40, column 10). The board's GND (pin 39, column 11) goes to the upper − rail.
+  D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3). On batteries alone the frequency cannot be set by UART, so choose a preset with the button
 
-- Pins 6 and 7 (IO15, IO16) and 15–18 (IO17–IO20) of the 20K also connect to the board's LEDs (8-25). They are shared with the LEDs, so they are not used for the R-2R; after pin 5 the assignment jumps to pin 8
-- Because the AD3 is at the top, `sync` is taken from pin 21 of the upper row (column 29). The AD3 pins are reordered GND, 1−, 2−, 2+, 1+ from the left (in the order of the columns they plug into; no wires cross)
-- `top.v` is not changed; it goes inside a wrapper that inverts the button (the same form as the 20K in 11-12)
+### Building it with the Tang Nano 9K
 
-```verilog
-// Wrapper that puts the top of 12-5 on the Tang Nano 20K. The 20K button is 1 when pressed, so invert it into btn_n
-module top20k (
-    input        clk,      // pin 4. 27 MHz
-    input        btn,      // pin 88. S1 (1 when pressed)
-    input        rxd,      // pin 70. From the board's USB serial (BL616) to the FPGA
-    output [7:0] dac,      // header pins 1-5, 8-10 (FPGA pins 73, 74, 75, 85, 77, 27, 28, 25)
-    output       sync      // header pin 21 (FPGA pin 52)
-);
-    top u (.clk(clk), .btn_n(~btn), .rxd(rxd), .dac(dac), .sync(sync));
-endmodule
+<details><summary>9K schematic, wiring diagram, pin mapping and constraint file (Fig. 6, Fig. 7)</summary>
+
+The 9K (8-2) straddles the gap in rows b and i (`@ b1`, as in 12-4). The left is filled with the AD3 wires, so the batteries and diode go at the right end, in columns 59–62.
+The R-2R is built 1 column to the left of the 20K figure (columns 32–56), and `dac` uses header pins 13–20 of the 9K.
+As with the 20K, the schematic mirrors U1 left to right so that the column of pins 1–24 of the 9K faces right.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/05-dds-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 6 With Tang Nano 9K, R-2R turns 8 pins into a voltage
+parts:
+  U1: tang-nano-9k 3,6 mirror
+  G0: ground 1.5,9.5
+  RT: resistor 5,3 5,5 20k
+  GT: ground 5,5
+  R0: resistor 7,3 7,5 20k
+  R1: resistor 9,3 9,5 20k
+  R2: resistor 11,3 11,5 20k
+  R3: resistor 13,3 13,5 20k
+  R4: resistor 15,3 15,5 20k
+  R5: resistor 17,3 17,5 20k
+  R6: resistor 19,3 19,5 20k
+  R7: resistor 21,3 21,5 20k
+  R8: resistor 7,3 9,3 10k
+  R9: resistor 9,3 11,3 10k
+  R10: resistor 11,3 13,3 10k
+  R11: resistor 13,3 15,3 10k
+  R12: resistor 15,3 17,3 10k
+  R13: resistor 17,3 19,3 10k
+  R14: resistor 19,3 21,3 10k
+  SYNC: port 1,8.5
+  AD:
+    type: device
+    at: 25,3
+    label: AD3
+    pins: [1+, 2+, 1-, 2-, GND]
+  SYNC: port 23,2.75
+  G1: ground 23.5,4
+wires:
+  - 5,3 -- 7,3
+  - U1.IO40 -- 7,6.25 -- 7,5
+  - U1.IO35 -- 9,6.5 -- 9,5
+  - U1.IO41 -- 11,6.75 -- 11,5
+  - U1.IO42 -- 13,7 -- 13,5
+  - U1.IO51 -- 15,7.25 -- 15,5
+  - U1.IO53 -- 17,7.5 -- 17,5
+  - U1.IO54 -- 19,7.75 -- 19,5
+  - U1.IO55 -- 21,8 -- 21,5
+  - U1.IO32 -- 1,8.5
+  - U1.GND -| 1.5,9.5
+  - 21,3 -- 22,3 |- AD.1+
+  - AD.2+ -- 23,2.75
+  - AD.1- -- 23.5,3
+  - AD.2- -- 23.5,3.25
+  - AD.GND -- 23.5,3.5
+  - 23.5,3 -- 23.5,3.25 -- 23.5,3.5 -- 23.5,4
 ```
 
-The `IO_LOC` lines that change in the 20K constraint file (the whole file is `sim/05-dds-20k.cst`; the button is `PULL_MODE=DOWN`).
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/breadboard/05-dds-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 7 With Tang Nano 9K, R-2R on right half
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 3x AA 4.5V
+    pins: ["+", "-"]
+  D1: schottky c59 c62 1N5819 cap=below
+  R7: resistor e32 f32 20k
+  R6: resistor e35 f35 20k
+  R5: resistor e38 f38 20k
+  R4: resistor e41 f41 20k
+  R3: resistor e44 f44 20k
+  R2: resistor e47 f47 20k
+  R1: resistor e50 f50 20k
+  R0: resistor e53 f53 20k
+  RT: resistor d53 d56 20k
+  R14: resistor c32 c35 10k
+  R13: resistor b35 b38 10k
+  R12: resistor c38 c41 10k
+  R11: resistor b41 b44 10k
+  R10: resistor c44 c47 10k
+  R9: resistor b47 b50 10k
+  R8: resistor c50 c53 10k
+  AD:
+    type: device
+    at: top
+    label: AD3
+    pins: [GND, 2+, 1-, 2-, 1+]
+wires:
+  - BAT.+ -- a59 red
+  - BAT.- -- -t61 black
+  - a62 -- +t62 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - a56 -- -t56 black
+  - j20 -- j32 purple [h10, v12, h220]
+  - j19 -- j35 blue [h10, v19, h300]
+  - j18 -- j38 green [h10, v26, h380]
+  - j17 -- j41 yellow [h10, v33, h460]
+  - j16 -- j44 orange [h10, v40, h540]
+  - j15 -- j47 brown [h10, v47, h620]
+  - j14 -- j50 gray [h10, v54, h700]
+  - j13 -- j53 white [h10, v61, h780]
+  - AD.GND -- -t20 black
+  - AD.2+ -- a22 pink
+  - AD.1+ -- a32 green
+  - AD.1- -- -t29 black
+  - AD.2- -- -t30 black
+```
+
+</details>
+
+| Signal | 20K header (FPGA pin) | 9K header (FPGA pin) |
+| --- | --- | --- |
+| `dac[0]` to `dac[3]` | pins 1–4 (IO73, IO74, IO75, IO85) | pins 13–16 (IO40, IO35, IO41, IO42) |
+| `dac[4]` | pin 5 (IO77) | pin 17 (IO51) |
+| `dac[5]` to `dac[7]` | pins 8–10 (IO27, IO28, IO25) | pins 18–20 (IO53, IO54, IO55) |
+| `sync` | pin 21 (IO52) | pin 27 (IO32) |
+| `rxd` (USB serial) | on the board (pin 70) | on the board (pin 18) |
+| Button | on the board (pin 88, 1 when pressed) | on the board (pin 4, **0 when pressed**) |
+| Clock (27 MHz) | on the board (pin 4) | on the board (pin 52) |
+
+- On the 9K, pins 1–24 are the lower row; take each wire from the one hole in row j
+- The R-2R is laid out mirrored from the schematic. R<sub>7</sub> of `dac[7]` (pin 20) is at column 32 on the left, and R<sub>0</sub> of `dac[0]` (pin 13) at column 53 on the right. This nests the 8 wires. The inner wires (purple) run shallow and the outer wires (white) run deeper toward the lower edge of the board, so no two wires cross
+- The 2R resistors (R<sub>0</sub>–R<sub>7</sub>) stand vertically across the gap. The wires from the FPGA come to the lower half (f–j), and the upper half (a–e) holds the R-2R nodes. The R resistors (R<sub>8</sub>–R<sub>14</sub>) join the nodes, alternating between rows b and c
+- R<sub>T</sub> goes from the node at column 53 to column 56. Column 56 goes down to the GND rail
+- The output goes from the node at column 32 (the `dac[7]` node) to 1+ of the AD3. `sync` goes from column 22 of the upper half (pin 27, `IO32`) to 2+. The AD3 pins are ordered GND, 2+, 1−, 2−, 1+ from the left, in the order of the columns they plug into (no wires cross)
+- The battery wiring has the same form as 8-3, placed at the right end because the left is filled with the AD3 wires. The battery + goes into column 59, through D<sub>1</sub> (`c59` is the anode, `c62` the cathode) to the upper + rail, and from the + rail to the board's `5V` (column 18).
+  D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3). On batteries alone the frequency cannot be set by UART, so choose a preset with the button
+- Connect Scope 1 to the node at column 32 and 2 to column 22 (`sync`)
+- **`IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V**, so they are not used (0-3). All the pins used are in 3.3 V banks
+- The 9K button is 0 when pressed, so `top` is used as the top level as it is (`top20k` is not needed). The constraint file `dds.cst` (`sim/05-dds.cst`) is as follows
 
 ```text
-IO_LOC "clk" 4;
-IO_LOC "btn" 88;
-IO_LOC "rxd" 70;
-IO_LOC "dac[0]" 73;
-IO_LOC "dac[1]" 74;
-IO_LOC "dac[2]" 75;
-IO_LOC "dac[3]" 85;
-IO_LOC "dac[4]" 77;
-IO_LOC "dac[5]" 27;
-IO_LOC "dac[6]" 28;
-IO_LOC "dac[7]" 25;
-IO_LOC "sync" 52;
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "btn_n" 4;
+IO_PORT "btn_n" PULL_MODE=UP;
+IO_LOC "rxd" 18;
+IO_PORT "rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "dac[0]" 40;
+IO_PORT "dac[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dac[1]" 35;
+IO_PORT "dac[1]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dac[2]" 41;
+IO_PORT "dac[2]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dac[3]" 42;
+IO_PORT "dac[3]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dac[4]" 51;
+IO_PORT "dac[4]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dac[5]" 53;
+IO_PORT "dac[5]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dac[6]" 54;
+IO_PORT "dac[6]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dac[7]" 55;
+IO_PORT "dac[7]" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "sync" 32;
+IO_PORT "sync" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-Synthesis, place-and-route and the bitstream went through with the 3 steps for the 20K (8-25) (see "Verification by simulation" below). Programming the 20K and the R-2R output have not been checked.
+- Pin 52 (27 MHz) and pin 4 (button) are the same as 12-4. Pin 18 is the line from the board's USB serial (BL702) to the FPGA, the same number as in the Sipeed example (`uart` of TangNano-9K-example)
+- The results of synthesis (Yosys 0.33), place-and-route and the bitstream for the 9K are in "Verification by simulation" below. Programming is `openFPGALoader -b tangnano9k` (not run)
+
+</details>
 
 ## Verilog
 
@@ -553,7 +623,9 @@ endmodule
 - If a newline comes before 8 digits are complete, nothing happens (a typo does not make the frequency jump)
 - A character that is not hex discards the digits so far
 
-### top.v — the top level on the Tang Nano 9K
+### top.v — the top level
+
+The pin numbers in the comments of `top` are left as those of the 9K. On the 20K it is wrapped by `top20k` below.
 
 ```verilog
 // Top level on the Tang Nano 9K. Runs the DDS at 27 MHz and sends 8 pins to the R-2R
@@ -589,37 +661,58 @@ module top (
 endmodule
 ```
 
-### Pin assignment (`dds.cst`)
+### top20k — the wrapper that puts it on the Tang Nano 20K
+
+`top.v` is not changed; it goes inside a wrapper that inverts the button (`top20k`, `sim/05-dds-20k.v`; the same form as 11-12). The 20K button is 1 when pressed, so it is inverted into `btn_n`.
+
+```verilog
+// Wrapper that puts the top of 12-5 on the Tang Nano 20K. The 20K button is 1 when pressed, so invert it into btn_n
+module top20k (
+    input        clk,      // pin 4. 27 MHz
+    input        btn,      // pin 88. S1 (1 when pressed)
+    input        rxd,      // pin 70. From the board's USB serial (BL616) to the FPGA
+    output [7:0] dac,      // header pins 1-5, 8-10 (FPGA pins 73, 74, 75, 85, 77, 27, 28, 25)
+    output       sync      // header pin 21 (FPGA pin 52)
+);
+    top u (.clk(clk), .btn_n(~btn), .rxd(rxd), .dac(dac), .sync(sync));
+endmodule
+```
+
+### Pin assignment (`dds-20k.cst`)
+
+The whole file is `sim/05-dds-20k.cst`.
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "btn_n" 4;
-IO_PORT "btn_n" PULL_MODE=UP;
-IO_LOC "rxd" 18;
+IO_LOC "btn" 88;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "rxd" 70;
 IO_PORT "rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "dac[0]" 40;
+IO_LOC "dac[0]" 73;
 IO_PORT "dac[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[1]" 35;
+IO_LOC "dac[1]" 74;
 IO_PORT "dac[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[2]" 41;
+IO_LOC "dac[2]" 75;
 IO_PORT "dac[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[3]" 42;
+IO_LOC "dac[3]" 85;
 IO_PORT "dac[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[4]" 51;
+IO_LOC "dac[4]" 77;
 IO_PORT "dac[4]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[5]" 53;
+IO_LOC "dac[5]" 27;
 IO_PORT "dac[5]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[6]" 54;
+IO_LOC "dac[6]" 28;
 IO_PORT "dac[6]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[7]" 55;
+IO_LOC "dac[7]" 25;
 IO_PORT "dac[7]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "sync" 32;
+IO_LOC "sync" 52;
 IO_PORT "sync" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- Pin 52 (27 MHz) and pin 4 (button) are the same as 12-4. Pin 18 is the line from the board's USB serial (BL702) to the FPGA, the same number as in the Sipeed example (`uart` of TangNano-9K-example)
-- The 8 `dac` pins and `sync` are `DRIVE=8` (8 mA). The current into the R-2R is about 0.11 mA, so this is plenty
+- Pin 4 (27 MHz) and pin 88 (button, 1 when pressed) are wired on the board (8-25). The button gets `PULL_MODE=DOWN` (to read 0 while not pressed). Pin 70 is the line from the board's USB serial (BL616) to the FPGA (8-25)
+- The 8 `dac` pins and `sync` are `DRIVE=8` (8 mA). The current into the R-2R is about 0.11 mA, so this is more than enough
+- Synthesis is `synth_gowin -family gw2a -top top20k`; how to change the device names is in 8-25. `-family` went through with Yosys 0.70+16 (OSS CAD Suite). Yosys 0.33 does not know this option, so it cannot be used to synthesize for the 20K.
+  Synthesis, place-and-route and the bitstream went through with the 3 steps for the 20K (8-25) (see "Verification by simulation" below). Programming the 20K and the R-2R output have not been checked
 
 ## Run it
 
@@ -903,12 +996,12 @@ PASS
 
 | Instrument | Setting |
 | --- | --- |
-| Scope | Connect 1 to the R-2R output (the node at column 32 for the 9K, column 33 for the 20K) and 2 to `sync` (column 22). 1− and 2− to GND. Both 1 V/div, trigger on the rising edge of 2 at 1.65 V |
+| Scope | Connect 1 to the R-2R output (the node at column 33) and 2 to `sync` (column 29) (columns 32 and 22 on the 9K). 1− and 2− to GND. Both 1 V/div, trigger on the rising edge of 2 at 1.65 V |
 | Viewing 100 kHz | Press the button twice to get 100 kHz (it is 1 kHz right after power-up). Time base 2 µs/div |
 | Spectrum | Watch 1. 0–10 MHz, 8192 FFT points (resolution 3.125 kHz), Flat Top window, unit dBm |
 | Frequency for the spectrum | Send `097B0000` and a newline from the PC over UART (0.999893 MHz, the same `ftw` as the simulation) |
 
-From the PC, set the USB serial port of the Tang Nano 9K (on Linux, one of the two that appear; often `/dev/ttyUSB1`; not checked) to 9600 bps and send.
+From the PC, set the USB serial port of the Tang Nano 20K to 9600 bps and send. The name it gets on Linux has not been checked. Below it is written as `/dev/ttyUSB1` (with the BL702 of the 9K it is one of the two that appear, often `/dev/ttyUSB1`; this has not been checked either).
 
 ```bash
 # bash on WSL2
@@ -925,7 +1018,7 @@ python3 -c "print(f'{round(440 * 2**32 / 27e6):08X}')"     # ftw for 440 Hz → 
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
-title: Fig. 5 100 kHz sine lags sync by about 10 degrees
+title: Fig. 4 100 kHz sine lags sync by about 10 degrees
 time: 2us/div
 trigger: ch2 rising 1.65V at -5div
 ch1: {wave: sine 100kHz 1.64V offset 1.64V | delay 37ns | rc 300ns, range: 1V/div, position: -2div}
@@ -948,7 +1041,7 @@ measure: [vpp, avg, freq]
 
 ```spectrum
 # Spectrum analyzer screen (tommie-fence spectrum fence)
-title: Fig. 6 0.999893 MHz line and truncation spurs (estimate)
+title: Fig. 5 0.999893 MHz line and truncation spurs (estimate)
 device: ad3
 sweep: 0-10MHz
 samples: 8192
@@ -996,12 +1089,12 @@ Simulated and calculated values. Not measured on hardware.
 | Phase-truncation spur (SFDR) | −60.19 dBc (rough guide −60.2 dBc) | FFT and calculation |
 | SFDR with a 4096-word table | 67.94 dBc | FFT |
 | R-2R bandwidth | f<sub>c</sub> = 531 kHz (30 pF estimate) | calculation |
-| Vpp at 100 kHz | 3.22 V (Fig. 5) | ideal wave of the scope figure |
-| Height of the 0.999893 MHz line | 7.71 dBm (Fig. 6, estimate) | calculation |
+| Vpp at 100 kHz | 3.22 V (Fig. 4) | ideal wave of the scope figure |
+| Height of the 0.999893 MHz line | 7.71 dBm (Fig. 5, estimate) | calculation |
 | Max DNL of the R-2R (output resistance 25–50 Ω) | 0.10–0.21 LSB | calculation solving the node equations |
 
 Numbers to check on hardware: the output Vpp and lag (100 kHz, 1 MHz), the line heights and spurs on Spectrum, and the AD3 floor.
-Put the measured CSV next to the exercise file and overlay it on Fig. 5 and Fig. 6 with `data:`.
+Put the measured CSV next to the exercise file and overlay it on Fig. 4 and Fig. 5 with `data:`.
 
 ## Verification by simulation (including items out of scope)
 
@@ -1017,21 +1110,22 @@ To run them, rename the copies to the original names (`dds.v`, `sine.hex` and so
 | Test (`tb_dds`) | all 16 lines ok, PASS | all 16 lines ok, PASS (7.5 seconds) | Agrees |
 | FFT (0.999893 MHz, 100.113 kHz) | SINAD 48.79 dB, SFDR 60.19 dBc | same, PASS | Agrees |
 | 4096-word table | SINAD 49.91 dB, SFDR 67.94 dBc | same (run in another directory with `AW` set to 12) | Agrees |
-| Synthesis (Yosys 0.33) | (table below) | LUT 134 (26 + 30 + 30 + 48), FF 170 (DFF 4 + DFFE 4 + DFFR 62 + DFFRE 85 + DFFS 4 + DFFSE 11), ALU 123, SPX9 1, IBUF 3, OBUF 9 | Supplementary |
-| Synthesis, 4096 words (Yosys 0.33) | 2 block RAMs | SP × 2 (other counts the same) | Agrees |
-| Place-and-route (`--freq 27`) | (not in the text) | `Max frequency` 96.46–103.95 MHz (4 runs: `--seed` 1, 2, 3 and unspecified; 99.03 MHz unspecified), all PASS at 27.00 MHz. LUT4 341, ALU 148, DFF 170, BSRAM 1 / 26, IOB 12 | Supplementary |
-| `gowin_pack` | a bitstream is produced (programming not done) | `.fs` produced | Agrees |
+| 9K synthesis (Yosys 0.33) | (table below) | LUT 134 (26 + 30 + 30 + 48), FF 170 (DFF 4 + DFFE 4 + DFFR 62 + DFFRE 85 + DFFS 4 + DFFSE 11), ALU 123, SPX9 1, IBUF 3, OBUF 9 | Supplementary |
+| 9K synthesis, 4096 words (Yosys 0.33) | 2 block RAMs | SP × 2 (other counts the same) | Agrees |
+| 9K place-and-route (`--freq 27`) | (not in the text) | `Max frequency` 96.46–103.95 MHz (4 runs: `--seed` 1, 2, 3 and unspecified; 99.03 MHz unspecified), all PASS at 27.00 MHz. LUT4 341, ALU 148, DFF 170, BSRAM 1 / 26, IOB 12 | Supplementary |
+| 9K `gowin_pack` | a bitstream is produced (programming not done) | `.fs` produced | Agrees |
 | 20K synthesis, place-and-route, `.fs` (the `sim/05-dds-20k.v` wrapper and `sim/05-dds-20k.cst`, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) | goes through | LUT4 393, DFF 170, BSRAM 1 / 46, IOB 12, max frequency 185.15 MHz (PASS at 27 MHz, one run with `--seed` unspecified) | Agrees |
 | R-2R DNL | 0.10, 0.21 LSB with 10 kΩ; 1.02, 2.03 LSB with 1 kΩ | the node equations of 8 nodes solved with numpy | calculation |
-| Heights in Fig. 6 | 7.71, −53.22, −61.55 dBm | 14.32 dBm + dBc + low-pass + sinc | calculation |
+| Heights in Fig. 5 | 7.71, −53.22, −61.55 dBm | 14.32 dBm + dBc + low-pass + sinc | calculation |
 
-The GW1NR-9 has 8640 LUTs and 6480 flip-flops, so both stay within 2–4 %.
-Numbers not checked: the hardware output, the pin output resistance (25–50 Ω), the input capacitance (30 pF), the AD3 measurements of Fig. 5 and Fig. 6, and programming and output on the 20K.
+The GW1NR-9 has 8640 LUTs and 6480 flip-flops, so both stay within 2–4 %. On the 20K (GW2AR-18) it is LUT4 393 / 20 736 and DFF 170 / 15 552, both under 2 %.
+Numbers not checked: the hardware output, the pin output resistance (25–50 Ω), the input capacitance (30 pF), the AD3 measurements of Fig. 4 and Fig. 5, and programming and output on the 20K.
 
 ## Sources
 
 Original work.
 
+- Clock (pin 4), button (pin 88, 1 when pressed) and USB serial receive (pin 70) of the Tang Nano 20K: the constraint files of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (8-25)
 - Clock (pin 52), button (pin 4) and USB serial receive (pin 18) of the Tang Nano 9K: `led/src/9K_LED_project.cst` and `uart/src/top.cst` of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
 - AD3 input (1 MΩ ‖ 24 pF): Digilent's Analog Discovery 3 specification
 - Rough size of the DDS phase-truncation spur (−6.02 dB × number of table address bits): Analog Devices, "A Technical Tutorial on Digital Signal Synthesis" (1999)
