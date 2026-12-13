@@ -4,5 +4,5 @@ IO_LOC "a_out" 73;
 IO_PORT "a_out" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "y_raw" 74;
 IO_PORT "y_raw" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "y_reg" 75;
+IO_LOC "y_reg" 77;
 IO_PORT "y_reg" IO_TYPE=LVCMOS33 DRIVE=8;

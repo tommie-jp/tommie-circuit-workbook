@@ -57,7 +57,7 @@ rectangle "LUT × M\n(遅れる経路)" as D #FFF8E1
 rectangle "XOR\n(a ^ 遅れた a)" as X #E6F4EA
 rectangle "y_raw\n(IO74)" as Y #F3E5F5
 rectangle "FF\n(27 MHz)" as F #FFF8E1
-rectangle "y_reg\n(IO75)" as R #F3E5F5
+rectangle "y_reg\n(IO77)" as R #F3E5F5
 
 A --> D
 A --> X : そのまま
@@ -122,7 +122,7 @@ module top_glitch #(
     input  wire clk,           // 4 番ピン。ボードの 27 MHz
     output wire a_out,         // 73 番ピン。a (27 MHz / 16 = 1.6875 MHz)
     output wire y_raw,         // 74 番ピン。組み合わせの出力をそのまま出す
-    output reg  y_reg          // 75 番ピン。同じ出力を FF で受けて出す
+    output reg  y_reg          // 77 番ピン。同じ出力を FF で受けて出す
 );
     reg [3:0] cnt;
     initial cnt = 4'd0;
@@ -151,7 +151,7 @@ IO_LOC "a_out" 73;
 IO_PORT "a_out" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "y_raw" 74;
 IO_PORT "y_raw" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "y_reg" 75;
+IO_LOC "y_reg" 77;
 IO_PORT "y_reg" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -310,14 +310,15 @@ gowin_pack -d GW2A-18C -o g.fs pg.json
 
 - 合成した結果は DFF 5 個 (cnt の 4 個と `y_reg`)・ALU 4 個・LUT1 17 個 (遅れる経路 16 個 + 1 個)・LUT2 1 個 (XOR)。
   置いた 16 個の LUT は消えなかった。nextpnr の使った量は LUT4 24・ALU 6・DFF 5・IOB 4
-- **nextpnr の `Max frequency` は、M を 4・16・64・1024 にすると 648.93 MHz、256 で 620.73 MHz だった。M に比例して下がりはしない。**
+- **nextpnr の `Max frequency` は、M を 16・256・1024 にすると 648.93 MHz、4 で 664.01 MHz、64 で 679.81 MHz だった。M に比例して下がりはしない。**
   遅れる経路の長さは見積りに反映されていない。報告の最も遅い経路は `cnt` の足し算 (ALU の桁上げ) で、遅れる経路ではなかった
   (道具が遅れる経路を数えない理由は確かめていない)。この遅れは道具の数を当てにせず測る
 - 遅れる経路の LUT が 16 個のとき、実物の遅れは **測って書く**
 
 ## 回路図
 
-AD3 の DIO0・DIO1・DIO2 を Logic の入力にして、IO73 (`a_out`)・IO74 (`y_raw`)・IO75 (`y_reg`) を読む。
+AD3 の DIO0・DIO1・DIO2 を Logic の入力にして、IO73 (`a_out`)・IO74 (`y_raw`)・IO77 (`y_reg`、ヘッダ 5 番) を読む。
+ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/05-glitch-1.svg)
 
@@ -339,7 +340,8 @@ parts:
 wires:
   - AD.DIO0 -- U1.IO73
   - AD.DIO1 -- U1.IO74
-  - AD.DIO2 -- U1.IO75
+  - AD.DIO2 -| 6,4.75
+  - U1.IO77 -- 6,4.75
   - AD.GND -| 5.5,5.2
   - U1.GND39 -| 10.5,5
 ```
@@ -355,7 +357,7 @@ wires:
 | — | ジャンパ線 | 9 本 | GND の 3 本、DIO の 3 本、電池の + の 3 本 |
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源 (8-3) |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
-| AD | Analog Discovery 3 | 1 | Logic で IO73・IO74・IO75 を読む |
+| AD | Analog Discovery 3 | 1 | Logic で IO73・IO74・IO77 を読む |
 
 電源は既定の 5 V ではなく **3.3 V** (FPGA のピン)。5 V を入れると壊れるため (0-3)。
 AD3 の DIO は **3.3 V** にそろえる (0-4)。
@@ -368,7 +370,7 @@ AD3 の DIO は **3.3 V** にそろえる (0-4)。
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図4 配線は 8-3 のまま、DIO2 (i12) を足す。IO73〜IO75 を DIO0〜DIO2 へ
+title: 図4 8-3 に DIO2 (i14) を足す。IO73・IO74・IO77 を DIO0〜DIO2 へ
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -396,7 +398,7 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
   - AD.DIO1 -- i11 yellow
-  - AD.DIO2 -- i12 blue
+  - AD.DIO2 -- i14 blue
 ```
 
 </details>
@@ -487,7 +489,7 @@ wires:
 | `clk` (ボードの 27 MHz) | 4 | 52 (8-25) |
 | `a_out` (DIO0) | ヘッダ 1 番 = IO73 | ヘッダ 1 番 = IO38 |
 | `y_raw` (DIO1) | ヘッダ 2 番 = IO74 | ヘッダ 2 番 = IO37 |
-| `y_reg` (DIO2) | ヘッダ 3 番 = IO75 | ヘッダ 3 番 = IO36 |
+| `y_reg` (DIO2) | ヘッダ 5 番 = IO77 | ヘッダ 3 番 = IO36 |
 
 制約ファイルで替わるのは `IO_LOC` の 4 行だけ。置き場は `sim/05-glitch.cst`。
 
@@ -509,7 +511,7 @@ gowin_pack -d GW1N-9C -o g.fs pg.json
 ```
 
 - 合成した結果は 20K と同じ DFF 5・ALU 4・LUT1 17・LUT2 1
-- nextpnr の `Max frequency` は、M を 4・16・64・256・1024 のどれにしても 334.45 MHz のまま動かなかった (20K は 620.73〜648.93 MHz)
+- nextpnr の `Max frequency` は、M を 4・16・64・256・1024 のどれにしても 334.45 MHz のまま動かなかった (20K は 648.93〜679.81 MHz)
 - 9K は FPGA が別の品種 (GW1NR-9) なので、**パルスの幅 (遅れる経路の LUT 16 個の遅れ) は 20K と同じとは限らない**。測って書く
 - 9K の `5V` は 31 番 (18 列)、`GND` は 26 番 (23 列) で、20K と場所が違う (8-3)
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この題の線には使わない (0-3)。IO36〜IO38 は 3.3 V
@@ -585,7 +587,7 @@ Logic で見えない幅なら、AD3 の Scope で `y_raw` を読む (帯域と�
 | 9K の合成の部品 (Yosys 0.70+16) | 同上 | DFF 5・ALU 4・LUT1 17・LUT2 1 | 合った (0.69 と同じ) |
 | 20K の合成の部品 (Yosys 0.70+16、`-family gw2a`、M = 4・16・64・256・1024) | M = 16 で DFF 5・ALU 4・LUT1 17・LUT2 1 | 同じ (LUT1 は M + 1 個) | 合った |
 | 20K の nextpnr (M = 16、`--freq 27`) | LUT4 24・ALU 6・DFF 5・IOB 4、648.93 MHz | 同じ (PASS at 27.00 MHz) | 合った |
-| 20K の M = 4・16・64・256・1024 の `Max frequency` | 648.93・648.93・648.93・620.73・648.93 MHz | 同じ。M = 256 は 2 回走らせて 2 回とも 620.73 MHz。最も遅い経路は 5 つとも `cnt` の ALU | 合った |
+| 20K の M = 4・16・64・256・1024 の `Max frequency` | 664.01・648.93・679.81・648.93・648.93 MHz | 同じ。M = 4・64 は 2 回走らせて 2 回とも同じ値。最も遅い経路は 5 つとも `cnt` の ALU | 合った |
 | 20K の `gowin_pack -d GW2A-18C` | ビットストリームができる (書き込みは未実行) | `.fs` ができた (M = 16、4,618,782 バイト) | 合った |
 | 9K の nextpnr の `Max frequency` (M = 16、`--freq 27`) | 334.45 MHz | 334.45 MHz (PASS at 27.00 MHz) | 合った |
 | 9K の M = 4・16・64・256・1024 の `Max frequency` | どれも 334.45 MHz で動かない | 5 つとも 334.45 MHz (LUT1 は M + 1 個) | 合った |

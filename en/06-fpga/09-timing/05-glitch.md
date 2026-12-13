@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: e5cb125fcda9daa4c594a5041fdb31ede5272e28
+ja: 2c27b8bac6b9aa7bcbeb666e12e2a262376bd482
 ---
 
 # 9-5 Glitches — narrow pulses on a combinational output
@@ -58,7 +58,7 @@ rectangle "LUT × M\n(delayed path)" as D #FFF8E1
 rectangle "XOR\n(a ^ delayed a)" as X #E6F4EA
 rectangle "y_raw\n(IO74)" as Y #F3E5F5
 rectangle "FF\n(27 MHz)" as F #FFF8E1
-rectangle "y_reg\n(IO75)" as R #F3E5F5
+rectangle "y_reg\n(IO77)" as R #F3E5F5
 
 A --> D
 A --> X : direct
@@ -123,7 +123,7 @@ module top_glitch #(
     input  wire clk,           // pin 4. The board's 27 MHz
     output wire a_out,         // pin 73. a (27 MHz / 16 = 1.6875 MHz)
     output wire y_raw,         // pin 74. The combinational output as it is
-    output reg  y_reg          // pin 75. The same output received by an FF
+    output reg  y_reg          // pin 77. The same output received by an FF
 );
     reg [3:0] cnt;
     initial cnt = 4'd0;
@@ -152,7 +152,7 @@ IO_LOC "a_out" 73;
 IO_PORT "a_out" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "y_raw" 74;
 IO_PORT "y_raw" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "y_reg" 75;
+IO_LOC "y_reg" 77;
 IO_PORT "y_reg" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -311,14 +311,15 @@ gowin_pack -d GW2A-18C -o g.fs pg.json
 
 - Synthesis gave 5 DFFs (4 for cnt and `y_reg`), 4 ALUs, 17 LUT1 (16 on the delayed path + 1) and 1 LUT2 (the XOR).
   The 16 LUTs placed directly were not removed. nextpnr used 24 LUT4, 6 ALU, 5 DFF and 4 IOB
-- **The nextpnr `Max frequency` was 648.93 MHz with M = 4, 16, 64 and 1024, and 620.73 MHz with 256. It does not fall in proportion to M.**
+- **The nextpnr `Max frequency` was 648.93 MHz with M = 16, 256 and 1024, 664.01 MHz with 4, and 679.81 MHz with 64. It does not fall in proportion to M.**
   The length of the delayed path is not reflected in the estimate. The slowest path in the report was the addition of `cnt` (the ALU carry), not the delayed path
   (why the tool does not count the delayed path has not been checked). Measure this delay instead of trusting the tool's number
 - With 16 LUTs on the delayed path, the real delay is **to be measured and written here**
 
 ## Schematic
 
-DIO0, DIO1 and DIO2 of the AD3 are Logic inputs that read IO73 (`a_out`), IO74 (`y_raw`) and IO75 (`y_reg`).
+DIO0, DIO1 and DIO2 of the AD3 are Logic inputs that read IO73 (`a_out`), IO74 (`y_raw`) and IO77 (`y_reg`, header pin 5).
+Header pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/05-glitch-1.svg)
 
@@ -340,7 +341,8 @@ parts:
 wires:
   - AD.DIO0 -- U1.IO73
   - AD.DIO1 -- U1.IO74
-  - AD.DIO2 -- U1.IO75
+  - AD.DIO2 -| 6,4.75
+  - U1.IO77 -- 6,4.75
   - AD.GND -| 5.5,5.2
   - U1.GND39 -| 10.5,5
 ```
@@ -356,7 +358,7 @@ wires:
 | — | Jumper wire | 9 | 3 for GND, 3 for DIO, 3 for the battery + |
 | BAT | 3 AA batteries and battery box (4.5 V) | 1 | Power supply for running away from the PC (8-3) |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries |
-| AD | Analog Discovery 3 | 1 | Logic reads IO73, IO74 and IO75 |
+| AD | Analog Discovery 3 | 1 | Logic reads IO73, IO74 and IO77 |
 
 The supply is **3.3 V** (the FPGA pins), not the default 5 V. 5 V would destroy them (0-3).
 Set the AD3 DIO to **3.3 V** (0-4).
@@ -369,7 +371,7 @@ Set the AD3 DIO to **3.3 V** (0-4).
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 8-3 plus DIO2 (i12), IO73-IO75 to DIO0-DIO2
+title: Fig. 4 8-3 plus DIO2 (i14), IO73, IO74, IO77 to DIO0-DIO2
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -397,7 +399,7 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
   - AD.DIO1 -- i11 yellow
-  - AD.DIO2 -- i12 blue
+  - AD.DIO2 -- i14 blue
 ```
 
 </details>
@@ -488,7 +490,7 @@ wires:
 | `clk` (the board's 27 MHz) | 4 | 52 (8-25) |
 | `a_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
 | `y_raw` (DIO1) | header pin 2 = IO74 | header pin 2 = IO37 |
-| `y_reg` (DIO2) | header pin 3 = IO75 | header pin 3 = IO36 |
+| `y_reg` (DIO2) | header pin 5 = IO77 | header pin 3 = IO36 |
 
 Only the 4 `IO_LOC` lines of the constraints file change. The file is `sim/05-glitch.cst`.
 
@@ -510,7 +512,7 @@ gowin_pack -d GW1N-9C -o g.fs pg.json
 ```
 
 - Synthesis gave DFF 5, ALU 4, LUT1 17 and LUT2 1, the same as on the 20K
-- The nextpnr `Max frequency` stayed at 334.45 MHz whether M was 4, 16, 64, 256 or 1024 (620.73–648.93 MHz on the 20K)
+- The nextpnr `Max frequency` stayed at 334.45 MHz whether M was 4, 16, 64, 256 or 1024 (648.93–679.81 MHz on the 20K)
 - The 9K has a different FPGA family (GW1NR-9), so **the pulse width (the delay of the 16 LUTs on the delayed path) is not necessarily the same as on the 20K**. Measure it and write it here
 - On the 9K, `5V` is pin 31 (column 18) and `GND` is pin 26 (column 23), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO38 are 3.3 V
@@ -586,7 +588,7 @@ The 4 files in the text were run again with Verilator 5.042 and Yosys 0.33. They
 | 9K synthesized cells (Yosys 0.70+16) | same as above | DFF 5, ALU 4, LUT1 17, LUT2 1 | Agrees (same as 0.69) |
 | 20K synthesized cells (Yosys 0.70+16, `-family gw2a`, M = 4, 16, 64, 256, 1024) | DFF 5, ALU 4, LUT1 17, LUT2 1 at M = 16 | same (M + 1 LUT1) | Agrees |
 | 20K nextpnr (M = 16, `--freq 27`) | LUT4 24, ALU 6, DFF 5, IOB 4, 648.93 MHz | same (PASS at 27.00 MHz) | Agrees |
-| 20K `Max frequency` for M = 4, 16, 64, 256, 1024 | 648.93, 648.93, 648.93, 620.73, 648.93 MHz | same. M = 256 was run twice, 620.73 MHz both times. The slowest path was the `cnt` ALU in all 5 | Agrees |
+| 20K `Max frequency` for M = 4, 16, 64, 256, 1024 | 664.01, 648.93, 679.81, 648.93, 648.93 MHz | same. M = 4 and 64 were run twice, with the same value both times. The slowest path was the `cnt` ALU in all 5 | Agrees |
 | 20K `gowin_pack -d GW2A-18C` | a bitstream is made (not programmed) | the `.fs` was made (M = 16, 4,618,782 bytes) | Agrees |
 | 9K nextpnr `Max frequency` (M = 16, `--freq 27`) | 334.45 MHz | 334.45 MHz (PASS at 27.00 MHz) | Agrees |
 | 9K `Max frequency` for M = 4, 16, 64, 256, 1024 | stays at 334.45 MHz for all | 334.45 MHz for all 5 (M + 1 LUT1) | Agrees |
