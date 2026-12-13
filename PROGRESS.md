@@ -1556,11 +1556,11 @@
 | 15-10 | [20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る](06-fpga/15-tang-nano/10-i2s-audio.md) | ✓ | [ ] | — | — |
 | 15-11 | RISC-V を 20K に載せ、SDRAM を主記憶にする | | | | |
 
-### 第 16 章 10BASE-T を FPGA で — 番外 第 5 章の回路を Tang Nano 9K に移し、UDP まで回路で
+### 第 16 章 10BASE-T を FPGA で — 番外 第 5 章の回路を Tang Nano 20K に移し、UDP まで回路で
 
 | # | 題 | 作成 | 目で確認 | Fable で確認 | 実測 |
 | --- | --- | --- | --- | --- | --- |
-| 16-1 | [60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の回路の Pico 2 を Tang Nano 9K に替える](06-fpga/16-ethernet-10base-t/01-link-pulse.md) | ✓ | [ ] | — | — |
+| 16-1 | [60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の回路の Pico 2 を Tang Nano 20K に替える](06-fpga/16-ethernet-10base-t/01-link-pulse.md) | ✓ | [ ] | — | — |
 | 16-2 | [フレームを 1 個送る — マンチェスターと CRC-32 を回路で作り、FCS をシミュレーションで確かめる](06-fpga/16-ethernet-10base-t/02-tx-frame.md) | ✓ | [ ] | — | — |
 | 16-3 | [受信 — 60 MHz で 6 倍に標本化してマンチェスターを復号し、送信を戻す試験で確かめる](06-fpga/16-ethernet-10base-t/03-rx-manchester.md) | ✓ | [ ] | — | — |
 | 16-4 | [フレームを読み下す — 宛先の MAC と CRC を回路で調べ、ヘッダを USB シリアルに出す](06-fpga/16-ethernet-10base-t/04-rx-header.md) | ✓ | [ ] | — | — |
