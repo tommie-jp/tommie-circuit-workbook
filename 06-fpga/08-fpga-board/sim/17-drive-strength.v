@@ -1,9 +1,9 @@
 // 同じ 50 kHz の方形波を 2 本のピンに出す。2 本の違いは制約ファイルの DRIVE (駆動の強さ) だけ
 module top_drive (
-    input  clk,        // 52 番ピン。ボードの 27 MHz
-    input  rst_n,      // 4 番ピン。ボードの押しボタン (押すと 0)
-    output sq_4ma,     // IO38。DRIVE=4
-    output sq_24ma     // IO57。DRIVE=24
+    input  clk,        // ボードの 27 MHz (20K は 4 番、9K は 52 番ピン)
+    input  rst_n,      // 0 でリセット (20K は最上位でボタンを反転して渡す)
+    output sq_4ma,     // DRIVE=4 のピン (20K は IO73、9K は IO38)
+    output sq_24ma     // DRIVE=24 のピン (20K は IO31、9K は IO57)
 );
     localparam [8:0] HALF = 9'd270;   // 270 クロックごとに反転 → 27 MHz ÷ 540 = 50 kHz
 
