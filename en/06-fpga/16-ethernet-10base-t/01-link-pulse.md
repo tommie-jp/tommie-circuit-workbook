@@ -7,7 +7,7 @@ tier: 300
 source: 回路は番外 5-2 (kingyoPiyo の Pico-10BASE-T の方式) と同じ。Verilog は自作
 board: PF
 device: FPGA
-ja: 60bf40214277ded3f2176eacd6d315f2fb0594b7
+ja: dcc92a41a1eb71fa99c20691a6b2438d9746a204
 ---
 
 # 16-1 Making 60 MHz and sending link pulses so a router links up — the circuit of 05-etc 5-2 with the Pico 2 replaced by a Tang Nano 20K
@@ -130,7 +130,7 @@ notes:
 - At idle both pins are L and the differential voltage is 0 V. A link pulse sets only TX+ H for 100 ns
 - **The pins were chosen among those with nothing on the board.** In Sipeed's 20K schematic (v3921), IO71, IO72, IO41 and IO42 go only to the header (and the LCD connector).
   The neighbouring IO52 and IO53 are the HDMI DDC lines, with 2.2 kΩ pull-ups and a level-shifting FET on the board.
-  Elsewhere, IO79 goes to the WS2812, IO49 to the LCD backlight supply, IO76 and IO86 to the USB chip (BL616), and IO51 and IO54–IO56 to the audio amplifier
+  Elsewhere, IO79 goes to the WS2812, IO49 to the LCD backlight supply, IO75, IO76 and IO86 to the USB chip (BL616; IO75 = header pin 3 is its boot select), and IO51 and IO54–IO56 to the audio amplifier
 - **Do not connect it to PoE (a switch that adds power to the line).** There is no pulse transformer, so 48 V would reach the FPGA pins.
   Use the "router you no longer use" from 5-1 as the partner, and do not connect to your home LAN (adding a transformer is 05-etc 5-6)
 
@@ -710,7 +710,7 @@ The circuit carries over from 05-etc 5-2 the method of [kingyoPiyo/Pico-10BASE-T
 - [10BASE-T FPGA interface on fpga4fun.com](https://www.fpga4fun.com/10BASE-T.html) — an earlier example of sending 10BASE-T from two FPGA pins. It makes the link pulse with a 20 MHz clock and a counter. This exercise reworks it from 60 MHz to suit the 27 MHz board
 - [GW2AR series of FPGA Products Data Sheet (DS226)](https://cdn.gowinsemi.com.cn/DS226E.pdf) — the PLL ranges of the 20K (PFD 3–500 MHz, VCO 500–1250 MHz, 8-10) and the LVCMOS33 output drive strengths (4, 8, 12, 16, 24 mA, 8-17)
 - [GW1NR series of FPGA Products Data Sheet (DS117)](http://cdn.gowinsemi.com.cn/DS117E.pdf) — the PLL ranges of the 9K (PFD 3–400 MHz, VCO 400–1200 MHz, CLKOUT 3.125–600 MHz) and the LVCMOS33 output drive strengths (4, 8, 12, 16, 24 mA)
-- [Sipeed's Tang Nano 20K schematic (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic) — what the header pins connect to on the board (the DDC pull-ups on IO52 and IO53, the WS2812 on IO79, the LCD backlight on IO49, the BL616 on IO76 and IO86, the audio on IO51 and IO54–IO56).
+- [Sipeed's Tang Nano 20K schematic (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic) — what the header pins connect to on the board (the DDC pull-ups on IO52 and IO53, the WS2812 on IO79, the LCD backlight on IO49, the BL616 on IO75, IO76 and IO86, the audio on IO51 and IO54–IO56).
   The 20K clock (pin 4) and LEDs (pins 15–20) come from the constraint files of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (8-25)
 - `gowin_pll` of [Apicula](https://github.com/YosysHQ/apicula) — the PLL settings. It holds a table with the same ranges as the datasheet
 - [UNH-IOL 10BASE-T MAU test suite (v5.1)](https://www.iol.unh.edu/sites/default/files/testsuites/ethernet/CL14_MAU/MAU_Test_Suite_v5.1.pdf) — link pulse interval (16 ms ± 8 ms), transmit swing (2.2–2.8 V), and the swing a receiver accepts (585 mV–3.1 V). A test document quoting the values of clause 14 of IEEE 802.3; the standard itself was not read

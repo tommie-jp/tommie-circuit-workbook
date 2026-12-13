@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 78de222eafd482e33be323a5aceca0e84d4f3198
+ja: a301c2121ea57b31ea69c1220d23e3a37a9de80b
 ---
 
 # 8-5 Pin assignment — the constraints file
@@ -69,6 +69,7 @@ It is not the header number of the board (`01`–`40`). The fences of this book 
 
 The numbers of the pins not on the header (4, 87, 88, 15–20) were taken from the constraints files of the Sipeed example (8-25).
 The board has 6 LEDs, on pins 15–20. Every header pin of the 20K is 3.3 V. There are no 1.8 V pins like those of the 9K (8-2).
+However, header pin 3 (IO75) is the BL616's boot select (BOOT), and pins 28 (IO86) and 38 (IO76) also go to the BL616, so this book does not use them (8-2).
 
 ## Moving from IO73 to IO74
 

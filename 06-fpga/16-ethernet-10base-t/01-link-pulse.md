@@ -129,7 +129,7 @@ notes:
 - アイドルのときは 2 本とも L で、差動は 0 V。リンクパルスは TX+ だけを 100 ns の間 H にする
 - **ピンはボードの上で何もつながっていない物を選んだ。** Sipeed の 20K の回路図 (v3921) では、IO71・IO72・IO41・IO42 はヘッダ (と LCD の口) にしか行かない。
   隣の IO52・IO53 は HDMI の DDC の線で、ボードの上に 2.2 kΩ のプルアップとレベル変換の FET がある。
-  ほかにも IO79 は WS2812、IO49 は LCD のバックライトの電源、IO76・IO86 は USB の石 (BL616)、IO51・IO54〜IO56 は音声のアンプにつながる
+  ほかにも IO79 は WS2812、IO49 は LCD のバックライトの電源、IO75・IO76・IO86 は USB の石 (BL616。IO75 = ヘッダの 3 番はその起動の切り替え)、IO51・IO54〜IO56 は音声のアンプにつながる
 - **PoE (電源を重畳するスイッチ) にはつながない。** パルストランスが無いので、48 V が FPGA のピンに入る。
   相手は 5-1 で使った「使わなくなったルータ」にし、家の LAN にはつながない (トランスを足すのは番外 5-6)
 
@@ -709,7 +709,7 @@ Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Api
 - [fpga4fun.com の 10BASE-T FPGA interface](https://www.fpga4fun.com/10BASE-T.html) — FPGA の 2 本のピンで 10BASE-T を送る先行例。20 MHz のクロックとカウンタでリンクパルスを作る。この題は 27 MHz のボードに合わせて 60 MHz から作り直した
 - [GW2AR series of FPGA Products Data Sheet (DS226)](https://cdn.gowinsemi.com.cn/DS226E.pdf) — 20K の PLL の範囲 (PFD 3〜500 MHz・VCO 500〜1250 MHz。8-10) と、LVCMOS33 の出力の強さ (4・8・12・16・24 mA。8-17)
 - [GW1NR series of FPGA Products Data Sheet (DS117)](http://cdn.gowinsemi.com.cn/DS117E.pdf) — 9K の PLL の範囲 (PFD 3〜400 MHz・VCO 400〜1200 MHz・CLKOUT 3.125〜600 MHz) と、LVCMOS33 の出力の強さ (4・8・12・16・24 mA)
-- [Sipeed の Tang Nano 20K の回路図 (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic) — ヘッダのピンがボードの上で何につながるか (IO52・IO53 の DDC のプルアップ、IO79 の WS2812、IO49 の LCD のバックライト、IO76・IO86 の BL616、IO51・IO54〜IO56 の音声)。
+- [Sipeed の Tang Nano 20K の回路図 (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic) — ヘッダのピンがボードの上で何につながるか (IO52・IO53 の DDC のプルアップ、IO79 の WS2812、IO49 の LCD のバックライト、IO75・IO76・IO86 の BL616、IO51・IO54〜IO56 の音声)。
   20K のクロック (4 番) と LED (15〜20 番) は Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の制約ファイル (8-25)
 - [Apicula](https://github.com/YosysHQ/apicula) の `gowin_pll` — PLL の設定値。データシートと同じ範囲の表を持つ
 - [UNH-IOL の 10BASE-T MAU の試験仕様 (v5.1)](https://www.iol.unh.edu/sites/default/files/testsuites/ethernet/CL14_MAU/MAU_Test_Suite_v5.1.pdf) — リンクパルスの間隔 (16 ms ± 8 ms)、送信の振幅 (2.2〜2.8 V)、受信が受ける振幅 (585 mV〜3.1 V)。IEEE 802.3 の 14 節の値を引いた試験の文書で、規格の本文は読んでいない
