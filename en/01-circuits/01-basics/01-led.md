@@ -6,14 +6,12 @@ title: Lighting an LED — a resistor sets the current
 tier: 50
 source: 自作
 board: BB
-ja: 3c664a514327d681c2a17e5d3371233e6c1d35b7
+ja: 6a762ae979be6b0c6fdc096d233f771f4be1e9b2
 ---
 
 # 1-1 Lighting an LED — a resistor sets the current
 
-An LED's brightness is set by the **current** through it. Connected straight to a supply, too much current flows and
-the LED is destroyed. A series resistor sets the current. This exercise applies the method of this book to the
-smallest possible circuit: calculate the resistor, build the circuit, and check it with a multimeter.
+Connected straight to a supply, an LED passes too much current and is destroyed. One resistor in series sets the current.
 
 ## Schematic
 
@@ -35,11 +33,21 @@ wires:
 
 </details>
 
-While an LED is lit, a nearly constant voltage stays across it. This is the **forward voltage** V<sub>F</sub>, about
-2.0 V for a red LED. The rest of the supply voltage (V − V<sub>F</sub>) falls across the resistor, so choose the resistor by **R = (V − V<sub>F</sub>) / I**.
+Of the 5 V, about 2.0 V stays across the LED and the remaining 3.0 V falls across the resistor.
+The current is 3.0 V ÷ 330 Ω ≈ **9.1 mA**.
 
-- With a 5 V supply, V<sub>F</sub> ≈ 2.0 V and a desired current of 10 mA, R = (5 − 2.0) / 10 mA = 300 Ω
-- Here we use 330 Ω, an easy-to-buy value (E12 series; see 0-4). The current is (5 − 2.0) / 330 ≈ **9.1 mA**
+## What this exercise checks
+
+- About 3.0 V across the resistor and about 2.0 V across the LED
+- With the resistor changed to 1 kΩ, the current drops to about 3 mA and the LED gets dimmer
+
+## Parts
+
+| Symbol | Part | Value |
+| --- | --- | --- |
+| R1 | Resistor (1/4 W) | 330 Ω (and 1 kΩ for the check) |
+| D1 | LED (red, 5 mm) | V<sub>F</sub> ≈ 2.0 V |
+| — | Power supply | V+ of the Analog Discovery 3 (5 V). Three AA batteries (4.5 V) also work; the current is then about 7.6 mA |
 
 ## Wiring diagram
 
@@ -69,28 +77,23 @@ wires:
 
 </details>
 
-The 5 V supply is V+ of Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on. It is the box at the top of Fig. 2. Connect V+ to the top + rail and GND to the top − rail. The total current is about 9 mA, within the limits of the breadboard and of the AD3 supply (the book's guide on USB power is 1 W for both rails, 200 mA at 5 V).
+- The power comes from Supplies on the Analog Discovery 3 (AD3). In WaveForms, set V+ to 5 V and turn the output on.
+  Connect V+ to the top red rail and GND to the top blue rail
+- The longer pin of an LED is the anode (A). Put the anode on the resistor side.
+  Reversed, it does not light (at 5 V it is not damaged; see 1-4)
 
-- Holes a–e in the same column are connected inside (0-2). The right pin of the resistor (column 10) and the
-  anode of the LED are joined in column 10
-- The **longer pin of an LED is the anode (A)** and the shorter one is the cathode (K). Put the anode on the resistor
-  side. Reversed, it does not light (at 5 V it is not damaged; see 1-4)
+<details><summary>Wiring details</summary>
 
-## Parts
+- Holes a–e in the same column are connected inside (0-2). The right pin of the resistor and the anode of the LED are joined in column 10
+- The total current is about 9 mA, within the limits of the breadboard and of the AD3 supply rough guide (200 mA at 5 V on USB power)
+- No oscilloscope figure is given. This exercise looks only at DC voltage and current, so the multimeter readings are enough (the oscilloscope appears in 0-3)
 
-| Symbol | Part | Value |
-| --- | --- | --- |
-| R1 | Resistor (1/4 W) | 330 Ω |
-| D1 | LED (red, 5 mm) | V<sub>F</sub> ≈ 2.0 V |
-| — | Power supply | V+ of the Analog Discovery 3 (5 V). Three AA batteries (4.5 V) also work; the current is then about 7.6 mA |
-
-No oscilloscope figure is given. This exercise looks only at DC voltage and current, so the multimeter readings are
-enough (the oscilloscope appears in 0-3).
+</details>
 
 ## Values to check
 
-Set the multimeter to a DC voltage range and measure across the resistor and across the LED (0-1). Divide the
-voltage across the resistor by 330 Ω to get the current.
+Set the multimeter to a DC voltage range and measure across the resistor and across the LED (0-1).
+Divide the voltage across the resistor by 330 Ω to get the current.
 
 | Measure | Expected value | What it tells you |
 | --- | --- | --- |
@@ -98,11 +101,24 @@ voltage across the resistor by 330 Ω to get the current.
 | Voltage across the LED | about 2.0 V | Barely changes when the current changes (a property of diodes) |
 | Voltage across the resistor when it is replaced by 1 kΩ | about 3.0 V | The current drops to about 3 mA and the LED is dimmer |
 
+## In detail — choosing the resistor
+
+While an LED is lit, a nearly constant voltage stays across it. This is the **forward voltage** V<sub>F</sub>.
+For a red LED it is about 2.0 V. The rest of the voltage (V − V<sub>F</sub>) falls across the resistor, so the resistor is chosen by this equation.
+
+R = (V − V<sub>F</sub>) / I
+
+With a 5 V supply, V<sub>F</sub> ≈ 2.0 V and 10 mA wanted, R = (5 − 2.0) / 10 mA = 300 Ω.
+300 Ω is not sold, so use 330 Ω, a close and easy-to-buy value (E12 series; see 0-4).
+The current is (5 − 2.0) / 330 ≈ 9.1 mA.
+
 ## Verification with LTspice
 
-`sim/01-led.cir` solves Fig. 1. The LED uses the same assumed model as 02-transistors (V<sub>F</sub> about 2.0 V at 9 mA; not measured).
+`sim/01-led.cir` solves Fig. 1. Every number in the text agrees.
 
 <details><summary>Results table</summary>
+
+The LED uses the same assumed model as 02-transistors (V<sub>F</sub> about 2.0 V at 9 mA; not measured).
 
 | Item | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |

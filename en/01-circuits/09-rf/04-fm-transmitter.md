@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 era: 古
-ja: 7b75e9a77661ff04f924d7999a7f904454065ecf
+ja: c58952d50e98f2395cae7099262508abecc69ce3
 ---
 
 # 9-4 FM Transmitter (1 Transistor)
@@ -25,7 +25,7 @@ With a little over 10 parts you can try a transmitting circuit.
 > **extending the antenna or adding a transistor to amplify is illegal without a license**.
 > Run the experiment indoors for a short time and do not leave it transmitting.
 
-The reasons for choosing the 2SC3355 for Q1 and building on a copper-clad board, and the estimate of why the oscillation frequency drops below the calculation, are in 9-27;
+The reasons for choosing the 2SC3355 for Q1 and building on a copper-clad board (a board with copper over its whole face, sold in shops as a "blank PCB"), and the estimate of why the oscillation frequency drops below the calculation, are in 9-27;
 the procedure for seeing the carrier and harmonics with the tinySA is in 9-28; and the procedure for modulating with the AD signal generator (1 kHz) in place of the microphone and looking at the sidebands is split out into 9-18.
 
 The circuit works at 80 MHz (the FM broadcast band), above 3 MHz, but it is placed in the Introductory tier because its subject is the FM broadcast band and it is built on a copper-clad board.

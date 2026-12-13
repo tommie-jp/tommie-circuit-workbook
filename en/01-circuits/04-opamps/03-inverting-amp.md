@@ -6,15 +6,12 @@ title: Inverting amplifier
 tier: 50
 source: 自作
 board: BB
-ja: aef043f6725ee2eb5d0d345ae3067385f54c4c19
+ja: 40d2104a7c6b5dfcea185eccf5ffa4d2bf4c5157
 ---
 
 # 4-3 Inverting amplifier
 
-The signal enters the − input through a resistor (Rin), and a second resistor (Rf) feeds the output back to the same
-− input. The non-inverting input (+ input) is tied directly to GND. The gain is −Rf/Rin, so the **sign is inverted**.
-This is the third basic op amp circuit. In this exercise you feed in a 1 kHz sine wave and check that the output is 10 times
-as large and in the opposite direction.
+An op amp circuit that multiplies the input by 10 and puts it out **in the opposite direction**. Feed in a 1 kHz sine wave to check it.
 
 ## Schematic
 
@@ -53,15 +50,25 @@ style:
 
 </details>
 
-- VP and VN on the left are the ±5 V supply for the op amp. They are made with V+ and V− of the AD3 Supplies, as in 4-1
-- **Tying the + input directly to GND** is the mark of an inverting amplifier. The op amp moves its output until the
-  two inputs (+ and −) are at the same voltage, so the − input stays at 0 V even though it is not connected to GND.
-  This is called a **virtual ground**
-- Rin (10 kΩ) sets the input impedance and Rf (100 kΩ) is the feedback.
-  **Gain = −Rf/Rin = −10**
-- The − input is at 0 V, so the current through Rin is the input voltage ÷ Rin. No current flows into the op amp
-  input, so this same current goes through Rf to the output. The voltage across Rf is current × Rf, so
-  output = −input × Rf/Rin
+- **The + input tied directly to GND** is the mark of an inverting amplifier
+- The gain is −Rf/Rin = −100 kΩ / 10 kΩ = **−10**. The minus sign means the direction is reversed
+- VP and VN on the left are the ±5 V supply for the op amp, made with V+ and V− of the AD3 Supplies
+
+## What this exercise checks
+
+- An input of 0.1 V (amplitude) becomes an output of 1.0 V (10 times)
+- When the input rises, the output falls (the phase is shifted by 180°)
+
+## Parts
+
+| Symbol | Part | Value |
+| --- | --- | --- |
+| U1 | Op amp (one of two in the package) | LM358 |
+| Rin | Resistor (input) | 10 kΩ |
+| Rf | Resistor (feedback) | 100 kΩ |
+| — | Signal source | 1 kHz, amplitude 0.1 V |
+| — | Power supply | ±5 V (AD3 Supplies; V+ = +5 V, V− = −5 V) |
+| — | Instrument | AD3 W1 (signal source) and Scope 1+/2+ (input and output) |
 
 ## Wiring diagram
 
@@ -109,20 +116,22 @@ notes:
 
 </details>
 
-- In Fig. 2, the AD3 Supplies (V+, V−) correspond to VP and VN in Fig. 1, and W1 corresponds to V1 (the signal generator).
-  The rails are split as in 4-1 (the bottom blue rail is −5 V, not GND)
-- **IN+ (pin 3, column 12) is tied directly to GND.** Three black wires, `h12--h15`, the wire across the gap, and
-  `a15--(-t15)`, take it to the top blue rail. No voltage divider is needed
-- **Both Rin and Rf meet at IN− (pin 2, column 11).** The W1 signal crosses the gap at column 6 to the lower block
-  and enters through Rin (columns 6 to 11). Rf goes from here back to the output (pin 1, column 10)
-- The Scope is drawn as a separate box (AD3 Scope) below the breadboard. 1+ (orange) goes to column 6 (`j6`), the input,
-  and 2+ (green) goes to column 10 (`j10`), the output. 1− and 2− (black) go to column 15 (`j15`, `i15`), which is connected to GND
-- There is no capacitor (DC block). The signal generator (W1) swings around 0 V, so a direct connection is fine
+- The top rails are +5 V (red) and GND (blue). **The bottom blue rail is −5 V, not GND**
+- IN+ (PIN 3) goes to GND. IN− (PIN 2) takes both Rin and Rf
+- Put Scope 1+ (orange) on the input and 2+ (green) on the output. 1− and 2− (black) go to GND
+
+<details><summary>Wiring details</summary>
+
+- In Fig. 2, the AD3 Supplies (V+, V−) correspond to VP and VN in Fig. 1, and W1 corresponds to V1 (the signal generator)
+- IN+ (PIN 3, column 12) goes to the top blue rail through three black wires: `h12--h15`, the wire across the gap, and `a15--(-t15)`
+- The W1 signal crosses the gap at column 6 to the lower block and enters IN− (column 11) through Rin (columns 6 to 11).
+  Rf goes from column 11 back to the output (PIN 1, column 10)
+- Scope 1+ goes to column 6 (`j6`), the input, 2+ to column 10 (`j10`), the output, and 1− and 2− to column 15 (`j15`, `i15`), which is connected to GND
+- There is no capacitor to block DC. The signal generator (W1) swings around 0 V, so a direct connection is fine
+
+</details>
 
 ## Instrument settings
-
-Use the AD3 Scope as the oscilloscope. This exercise looks at the amplitude and the direction (inversion) of a 1 kHz sine wave, far lower than 10 MHz.
-W1 is the same as in 4-2: 1 kHz, amplitude 0.1 V, offset 0 V. Scope CH1 reads the input (column 6) and CH2 reads the output (column 10).
 
 | Setting | Value |
 | --- | --- |
@@ -149,22 +158,11 @@ measure: [vpp, freq, phase]
 </details>
 
 Both traces in Fig. 3 are at 500 mV/div. CH1 (input) is 0.2 Vpp and CH2 (output) is 2.0 Vpp, ten times as tall.
-When the input rises, the output falls, so peaks and troughs are swapped (phase 180°).
-
-## Parts
-
-| Symbol | Part | Value |
-| --- | --- | --- |
-| U1 | Op amp (one of two in the package) | LM358 |
-| Rin | Resistor (input) | 10 kΩ |
-| Rf | Resistor (feedback) | 100 kΩ |
-| — | Signal source | 1 kHz, amplitude 0.1 V |
-| — | Power supply | ±5 V (AD3 Supplies; V+ = +5 V, V− = −5 V) |
-| — | Instrument | AD3 W1 (signal source) and Scope 1+/2+ (input and output) |
+Peaks and troughs are swapped (phase 180°).
 
 ## Values to check
 
-Measure as in 4-2 (the signal generator is the AD3 W1, Scope CH1 on the input at column 6, CH2 on the output at column 10; Fig. 3). The values in the table are calculated. Gain A = −Rf/Rin.
+The values in the table are calculated.
 
 | Measure | Expected value | What it shows |
 | --- | --- | --- |
@@ -176,17 +174,28 @@ Measure as in 4-2 (the signal generator is the AD3 W1, Scope CH1 on the input at
 **The input impedance is fixed by Rin.** This is the weak point of the inverting amplifier.
 For a signal source that needs a high impedance, use the non-inverting amplifier of 4-2.
 
+## In detail — why the gain is −Rf/Rin
+
+The op amp moves its output until the + input and the − input are at the same voltage. The + input is at GND, so
+the − input is held at 0 V even though it is not connected to GND. This is called a **virtual ground**.
+
+The − input is at 0 V, so the current through Rin is input ÷ Rin. No current flows into the op amp input, so
+this same current goes through Rf to the output. The voltage across Rf is current × Rf, and
+the − input end is at 0 V, so output = −input × Rf/Rin.
+
 ## Verification with LTspice
 
-`sim/03-inverting-amp.cir` runs Fig. 1 as a transient analysis (1 kHz, 0.1 V). The op amp is a simple one-pole model
-(GBW 1 MHz, SR 0.3 V/µs, the output tops out at V+ − 1.5 V and V− + 0.1 V). It is an **assumption** modeled on the LM358, not a measurement.
+`sim/03-inverting-amp.cir` runs Fig. 1 as a transient analysis (1 kHz, 0.1 V). Every number in the text agrees.
 
 <details><summary>Results table</summary>
+
+The op amp is a simple one-pole model
+(GBW 1 MHz, SR 0.3 V/µs, the output tops out at V+ − 1.5 V and V− + 0.1 V). It is an **assumption** modeled on the LM358, not a measurement.
 
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
 | Output amplitude | 1.0 V | 1.000 V (2.00 Vpp) | Match |
-| Phase | 180° | inverted (the output zero crossing is only 1.7 µs late, a phase lag of 0.6° at 1 kHz) | Match |
+| Phase | shifted by 180° | inverted (the output zero crossing is only 1.7 µs late, a phase lag of 0.6° at 1 kHz) | Match |
 | − input (virtual ground) | held at 0 V | ±1.0 mV | Match |
 | Input impedance | 10 kΩ | (Rin itself; arithmetic) | As in the text |
 

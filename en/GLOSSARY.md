@@ -50,6 +50,10 @@ The first heading is `# <id> <title>`.
 | Pico 2 のピンの割り当て | Pico 2 pin assignment |
 | ブレッドボードの限度の確認 | Checking the limits of the breadboard |
 | 確かめていないこと | What has not been checked |
+| この題で確かめること | What this exercise checks |
+| 詳しく — <話題> | In detail — <topic> |
+
+Folded `<details>` summaries: 図の元 (<fence> フェンス) = "Figure source (<fence> fence)", 結果の表 = "Results table", 配線の細かいこと = "Wiring details".
 
 Alerts keep their kind (`> [!WARNING]`, `> [!NOTE]`). "実機で動かしていない" is "not yet tested on hardware".
 
