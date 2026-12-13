@@ -7,7 +7,7 @@ tier: 300
 source: 受信回路は 16-3 (番外 5-3) を、トランス入りの RJ45 に合わせて直した。SoC は LiteX と LiteEth の LiteEthPHY10BASET で組んだ。台本は自作
 board: PF
 device: FPGA
-ja: c7d5a29ddbc5b8bec736310615af6d2a8b8c4b86
+ja: 5297ae590401acc54598cb0ef76ba07a3d3fdeb2
 ---
 
 # 16-8 LiteEth on the 20K — isolation with a transformer RJ45, ping, Etherbone and TFTP boot
@@ -149,18 +149,19 @@ wires:
   - J1.GREEN-A -- 3.25,3.5
   - 3.25,3.5 -- 3.25,1.5
   - 3.25,1.5 -- 6,1.5
-  - 8,1.5 -- 16.25,1.5
-  - U1.IO73 -| 16.25,1.5
+  - 8,1.5 -- 19.5,1.5
+  - U1.IO42 -| 19.5,1.5
   - J1.GREEN-C -- 3.75,3.75
   - 3.75,3.75 -- 3.75,2.25
   - 3.75,2.25 -- 5,2.25
   - J1.TD+ -- 4.25,4
   - 4.25,4 -- 4.25,3
   - 4.25,3 -- 6,3
-  - 8,3 -- 15.75,3
-  - U1.IO74 -| 15.75,3
+  - 8,3 -- 16.25,3
+  - U1.IO73 -| 16.25,3
   - J1.TD- -- 9,4.25
-  - 11,4.25 -- U1.IO75
+  - 11,4.25 -- 15.75,4.25
+  - U1.IO74 -| 15.75,4.25
   - J1.RD+ -- 6.5,4.5
   - J1.RD- -- 5.5,4.75
   - 5.5,4.75 -- 5.5,6
@@ -188,7 +189,7 @@ notes:
 
 | Part | Value | Notes |
 | --- | --- | --- |
-| U1 | Tang Nano 20K | IO74 = `td_p`, IO75 = `td_n` (`DRIVE=24`), IO77 = `rx`, IO73 = `link_up`. All 4 are 3.3 V pins (8-25) |
+| U1 | Tang Nano 20K | IO73 = `td_p`, IO74 = `td_n` (`DRIVE=24`), IO77 = `rx`, IO42 = `link_up`. All 4 are 3.3 V pins (8-25). Header pin 3 (IO75) is the BL616's boot select, so it is not used (8-2) |
 | J1, J2 | Akizuki pulse-transformer modular jack DIP kit ([109374](https://akizukidenshi.com/catalog/g/g109374/)) | contains an RJLD-260YC1. J1 is CN1, J2 is CN2 (terminals on the two sides of the same board) |
 | R1, R2 | 47 Ω | transmit series resistors. Same as 16-1 |
 | R3 | 100 Ω | receive termination. The midpoint is taken from the transformer's RD-TCT, so the 51 Ω × 2 of 16-3 became one resistor |
@@ -227,7 +228,7 @@ parts:
   J2: sip6 g24 r90 109374-CN2 blue
   R6: resistor s23 v23 330
   R2: resistor p22 s22 47
-  R1: resistor u21 u17 47
+  R1: resistor v21 v17 47
   R3: resistor p19 s19 100
   U2: dip14 k16 74HC14
   C2: capacitor/ceramic h14 h12 100n
@@ -235,21 +236,24 @@ parts:
   R5: resistor c19 c22 1k
   C1: capacitor/ceramic e20 e22 100n
 wires:
-  # Link LED: GREEN-A -> R6 -> IO73. GREEN-C goes from row 25 down the right edge to GND39 (u3)
+  # Link LED: GREEN-A -> R6 -> IO42 (r3), down column x and left along row 1. GREEN-C goes from row 25 down the right edge to GND39 (u3)
   - o23 -- s23 green
-  - v23 -- v11 green
+  - v23 -- x23 green
+  - x23 -- x1 green
+  - x1 -- r1 green
+  - r1 -- r3 green
   - o24 -- p24 black
   - p24 -- p25 black
   - p25 -- y25 black
   - y25 -- y2 black
   - y2 -- u2 black
   - u2 -- u3 black
-  # Transmit: TD- -> R2 -> IO75, TD+ -> R1 -> IO74 (TD+ crosses the TD- wire on row 21; R1 stands in column u)
+  # Transmit: TD- -> R2 -> IO74, TD+ -> R1 -> IO73 (TD+ crosses the TD- wire on row 21; R1 stands in column v)
   - o22 -- p22 white
-  - s22 -- t22 white
-  - t22 -- t11 white
-  - o21 -- u21 orange
-  - u17 -- u11 orange
+  - s22 -- u22 white
+  - u22 -- u11 white
+  - o21 -- v21 orange
+  - v17 -- v11 orange
   # Receive: R3 between RD+ and RD-. RD- goes along row 18 to 4A (pin 9) of U2
   - o19 -- p19 yellow
   - o20 -- s20 blue
@@ -300,10 +304,10 @@ notes:
   - mark p21 orange
   - mark p22 white
   - mark r14 purple
-  - mark v15 green
+  - mark x15 green
   - mark f12 black
   - text l-1 black: Orange dot (P21) scope 1+ (TD+), white (P22) 1- (TD-), J1 side of R1, R2
-  - text l-2 black: Purple dot (R14) logic DIO0 (IO77), green (V15) DIO1 (IO73), black (F12) GND
+  - text l-2 black: Purple dot (R14) logic DIO0 (IO77), green (X15) DIO1 (IO42), black (F12) GND
 unused: [J2.YELLOW-C, J2.YELLOW-A, J2.GND2, U2.1Y, U2.2Y, U2.3Y, U2.5Y, U2.6Y]
 ```
 
@@ -314,9 +318,10 @@ unused: [J2.YELLOW-C, J2.YELLOW-A, J2.GND2, U2.1Y, U2.2Y, U2.3Y, U2.5Y, U2.6Y]
 - **Insert the kit (J1, J2) with its socket facing the top edge of the board.** CN1 (J1) goes in column o and CN2 (J2) in column g, 8 holes to the left, both with pin 1 at the top.
   The kit's board (22.1 × 22.1 mm, 1.3 mm thick, DIP12; values of Akizuki's [109375](https://akizukidenshi.com/catalog/g/g109375/)) overhangs from CN1 toward CN2, and the jack's socket is at the pin 1 end.
   **The spacing between the rows (8 holes, about 20.3 mm) and the offset of the board center (about 2.5 mm) are rough guides from photos**; they are not given in Akizuki's documents or the jack's datasheet. Before inserting, hold the kit against the board and check that the CN2 row falls on column g
-- The black wire along the right edge (from GREEN-C to GND39, column y) is partly hidden under the USB cable in the figure. The cable floats above the board, so this does not get in the way of building.
-  The cathode of the green LED is at the top edge of the kit, and the only way to GND is around the side of U1's USB port (more straightforward than crossing another wire)
-- Wires cross in 2 places (the TD+ wire crosses the TD− wire on row 21, and the GND wire crosses the 3.3 V wire on row 13). Both are bridged with insulated wire
+- The black wire along the right edge (from GREEN-C to GND39, column y) and the green wire (from R6 to IO42, column x) are partly hidden under the USB cable in the figure. The cable floats above the board, so this does not get in the way of building.
+  The green LED is at the top edge of the kit, and the only way to the pins of U1's lower row (GND39, IO42) is around the side of U1's USB port (more straightforward than crossing another wire).
+  IO42 is pin 36 in U1's lower row; the green wire goes left along row 1 and enters r3
+- Wires cross in 3 places (the TD+ wire crosses the TD− wire on row 21, the GND wire crosses the 3.3 V wire on row 13, and the green wire crosses the black wire on row 2). All are bridged with insulated wire
 - The unused inputs of the 74HC14 (1A, 2A, 3A) are tied to GND on row 12, and (5A, 6A) to 3.3 V on row 17. Left floating, an input wobbles at an intermediate voltage and the current rises
 - The signal is 10 MHz, so it is built on a perfboard rather than a breadboard (the same reason as 16-1). The wires from R1 and R2 to J1 are short, and the two are kept matched
 
@@ -357,7 +362,7 @@ SYS_CLK_FREQ = 60e6  # 27 MHz x 20 / 9: exact. A multiple of 20 MHz for the PHY.
 
 - The whole SoC runs at 60 MHz, and the PHY with it (`refclk_cd="sys"`). One PLL is enough. The litex-boards default is 48 MHz
 - With `with_ethmac=True`, one PHY is shared by Etherbone (logic, 192.168.1.50) and the CPU's MAC (BIOS, 192.168.1.51). The TFTP server is fixed at 192.168.1.100
-- The 2 transmit pins are `DRIVE=24` (the same reason as 16-1). `link_up` goes from IO73 to the kit's green LED
+- The 2 transmit pins are `DRIVE=24` (the same reason as 16-1). `link_up` goes from IO42 to the kit's green LED
 
 ```bash
 # bash on WSL2 (in the folder holding the script, 06-fpga/16-ethernet-10base-t/sim)
@@ -365,12 +370,12 @@ python3 08-liteeth-soc.py --toolchain=apicula --build
 python3 08-liteeth-soc.py --toolchain=apicula --load
 ```
 
-On the local PC the build took 4 minutes 47 seconds. The results are in the table below.
+On the local PC the build took 7 minutes 1 second (run at the same time as another build). The results are in the table below.
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | LUT4 13,729 / 20,736 (66 %), DFF 8,347 / 15,552 (53 %), BSRAM 37 / 46 (80 %), rPLL 1 / 2, IOB 36 / 384 |
-| maximum frequency estimate for 60 MHz | 83.79 MHz (PASS at 60.00 MHz) |
+| resources used (nextpnr) | LUT4 13,537 / 20,736 (65 %), DFF 8,347 / 15,552 (53 %), BSRAM 37 / 46 (80 %), rPLL 1 / 2, IOB 36 / 384 |
+| maximum frequency estimate for 60 MHz | 81.71 MHz (PASS at 60.00 MHz) |
 | BIOS | 35.88 KiB (28 % of the ROM) |
 
 - **No record has yet been found of a whole SoC built with open tools running on the 20K.** There is a report that "the UART did not appear" ([litex-boards#618](https://github.com/litex-hub/litex-boards/issues/618)).
@@ -455,7 +460,7 @@ The instrument is the Analog Discovery 3.
 | What is looked at | Instrument | Where to probe |
 | --- | --- | --- |
 | the restored receive line | Logic DIO0 (3.3 V) | IO77 of U1 (pin 8 of U2; the purple dot in Fig. 2) |
-| link | Logic DIO1 | IO73 of U1 (`link_up`; the green dot in Fig. 2) |
+| link | Logic DIO1 | IO42 of U1 (`link_up`; the green dot in Fig. 2) |
 | transmit differential | Scope 1+, 1− | the J1 side of R1 and R2 (the orange and white dots in Fig. 2; the chip side. The cable side cannot be reached inside the kit) |
 
 **No oscilloscope or logic analyzer screen figures are included.** The shapes on the line, both link pulses and frames, are the same as in 16-1 and 16-3, and
@@ -468,8 +473,8 @@ Calculated values and values from the tools. Not measured on hardware.
 | What | Value | Basis |
 | --- | --- | --- |
 | PHY clock | 60.000 MHz (27 MHz × 20 ÷ 9) | the PLL settings in synthesis |
-| place-and-route margin | PASS at 60 MHz with an estimate of 83.79 MHz | nextpnr |
-| circuit size | LUT4 66 %, BSRAM 80 % | nextpnr |
+| place-and-route margin | PASS at 60 MHz with an estimate of 81.71 MHz | nextpnr |
+| circuit size | LUT4 65 %, BSRAM 80 % | nextpnr |
 | IP that answers ping | 192.168.1.50 (logic). 192.168.1.51 (BIOS) only while the BIOS is handling the network | the script and the BIOS source |
 | Etherbone port | UDP 1234 | LiteX default |
 | `link_up` | 1 at the first link pulse (every 16 ± 8 ms), 0 after 150 ms without them | the PHY source (`LiteEthPHY10BASETLinkMonitor`) |
@@ -483,7 +488,7 @@ Check one block at a time.
 
 1. **Does the BIOS terminal appear?** — If not, the problem is before the network. See 8-27 and litex-boards#618 (the open-tools issue)
 2. **Does the green LED (`link_up`) light?** — If not, it is the receive side. Check with Logic that the H of a link pulse (about 100 ns) arrives every 16 ms at the 74HC14 output (IO77). If not, check R3–R5 and the RD-TCT wiring
-3. **Does the LED of the router's port light?** — If not, it is the transmit side. IO74, IO75 and R1, R2, and C1 on TD-TCT
+3. **Does the LED of the router's port light?** — If not, it is the transmit side. IO73, IO74 and R1, R2, and C1 on TD-TCT
 4. **Does ping come back?** — If not, the IP settings. Is the PC on 192.168.1.0/24?
 5. **Does netboot fetch `boot.bin`?** — If not, the PC's IP (192.168.1.100), the TFTP server, and the PC's firewall (UDP 69)
 
@@ -506,8 +511,8 @@ The PHY tests that come with LiteEth (`test/test_10baset.py`) were run with `pyt
 | receive jitter | ±5 ns at 60 MHz, ±10 ns at 100 MHz | ok | Agrees |
 | receive polarity inversion | RD+ and RD− swapped | ok | Agrees |
 | loopback through the MAC | transmit looped back to receive, through the MAC | ok | Agrees |
-| place-and-route of this exercise's SoC | meets 60 MHz | 83.79 MHz (PASS at 60.00 MHz) | Agrees |
-| resources used | fits in the 20K | LUT4 66 %, BSRAM 80 % | Agrees |
+| place-and-route of this exercise's SoC | meets 60 MHz | 81.71 MHz (PASS at 60.00 MHz) | Agrees |
+| resources used | fits in the 20K | LUT4 65 %, BSRAM 80 % | Agrees |
 | constraints file | the 2 transmit pins are `DRIVE=24` | `IO_PORT "baset_td_p" IO_TYPE=LVCMOS33 DRIVE=24;` and so on | Agrees |
 | rebuilding `main.c` of 8-27 | builds with this SoC's `csr.h` | `myapp.bin` 3,808 bytes | Agrees |
 | BIOS IP constants | 192.168.1.51 and 192.168.1.100 | `LOCALIP` and `REMOTEIP` in `soc.h` | Agrees |

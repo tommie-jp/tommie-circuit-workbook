@@ -148,18 +148,19 @@ wires:
   - J1.GREEN-A -- 3.25,3.5
   - 3.25,3.5 -- 3.25,1.5
   - 3.25,1.5 -- 6,1.5
-  - 8,1.5 -- 16.25,1.5
-  - U1.IO73 -| 16.25,1.5
+  - 8,1.5 -- 19.5,1.5
+  - U1.IO42 -| 19.5,1.5
   - J1.GREEN-C -- 3.75,3.75
   - 3.75,3.75 -- 3.75,2.25
   - 3.75,2.25 -- 5,2.25
   - J1.TD+ -- 4.25,4
   - 4.25,4 -- 4.25,3
   - 4.25,3 -- 6,3
-  - 8,3 -- 15.75,3
-  - U1.IO74 -| 15.75,3
+  - 8,3 -- 16.25,3
+  - U1.IO73 -| 16.25,3
   - J1.TD- -- 9,4.25
-  - 11,4.25 -- U1.IO75
+  - 11,4.25 -- 15.75,4.25
+  - U1.IO74 -| 15.75,4.25
   - J1.RD+ -- 6.5,4.5
   - J1.RD- -- 5.5,4.75
   - 5.5,4.75 -- 5.5,6
@@ -187,7 +188,7 @@ notes:
 
 | 部品 | 値 | 備考 |
 | --- | --- | --- |
-| U1 | Tang Nano 20K | IO74 = `td_p`、IO75 = `td_n` (`DRIVE=24`)、IO77 = `rx`、IO73 = `link_up`。4 本とも 3.3 V のピン (8-25) |
+| U1 | Tang Nano 20K | IO73 = `td_p`、IO74 = `td_n` (`DRIVE=24`)、IO77 = `rx`、IO42 = `link_up`。4 本とも 3.3 V のピン (8-25)。ヘッダの 3 番 (IO75) は BL616 の起動の切り替えなので使わない (8-2) |
 | J1・J2 | 秋月 パルストランス内蔵モジュラージャックDIP化キット ([109374](https://akizukidenshi.com/catalog/g/g109374/)) | 中は RJLD-260YC1。J1 は CN1、J2 は CN2 (同じ基板の両側の端子) |
 | R1・R2 | 47 Ω | 送信の直列抵抗。16-1 と同じ |
 | R3 | 100 Ω | 受信の終端。中点はトランスの RD-TCT から取るので、16-3 の 51 Ω × 2 を 1 本にした |
@@ -226,7 +227,7 @@ parts:
   J2: sip6 g24 r90 109374-CN2 blue
   R6: resistor s23 v23 330
   R2: resistor p22 s22 47
-  R1: resistor u21 u17 47
+  R1: resistor v21 v17 47
   R3: resistor p19 s19 100
   U2: dip14 k16 74HC14
   C2: capacitor/ceramic h14 h12 100n
@@ -234,21 +235,24 @@ parts:
   R5: resistor c19 c22 1k
   C1: capacitor/ceramic e20 e22 100n
 wires:
-  # リンクの LED: GREEN-A → R6 → IO73。GREEN-C は 25 行から右の端を下りて GND39 (u3) へ
+  # リンクの LED: GREEN-A → R6 → IO42 (r3)。x 列を下りて 1 行を左へ。GREEN-C は 25 行から右の端を下りて GND39 (u3) へ
   - o23 -- s23 green
-  - v23 -- v11 green
+  - v23 -- x23 green
+  - x23 -- x1 green
+  - x1 -- r1 green
+  - r1 -- r3 green
   - o24 -- p24 black
   - p24 -- p25 black
   - p25 -- y25 black
   - y25 -- y2 black
   - y2 -- u2 black
   - u2 -- u3 black
-  # 送信: TD- → R2 → IO75、TD+ → R1 → IO74 (TD+ は 21 行で TD- の線を跨ぎ、R1 は u 列に立てる)
+  # 送信: TD- → R2 → IO74、TD+ → R1 → IO73 (TD+ は 21 行で TD- の線を跨ぎ、R1 は v 列に立てる)
   - o22 -- p22 white
-  - s22 -- t22 white
-  - t22 -- t11 white
-  - o21 -- u21 orange
-  - u17 -- u11 orange
+  - s22 -- u22 white
+  - u22 -- u11 white
+  - o21 -- v21 orange
+  - v17 -- v11 orange
   # 受信: RD+ と RD- の間に R3。RD- は 18 行を通って U2 の 4A (9 番) へ
   - o19 -- p19 yellow
   - o20 -- s20 blue
@@ -299,10 +303,10 @@ notes:
   - mark p21 orange
   - mark p22 white
   - mark r14 purple
-  - mark v15 green
+  - mark x15 green
   - mark f12 black
   - text l-1 black: 橙の丸 (P21) はオシロの 1+ (TD+)、白の丸 (P22) は 1- (TD-)。どちらも R1・R2 の J1 の側
-  - text l-2 black: 紫の丸 (R14) はロジアナの DIO0 (IO77)、緑の丸 (V15) は DIO1 (IO73)、黒の丸 (F12) は GND
+  - text l-2 black: 紫の丸 (R14) はロジアナの DIO0 (IO77)、緑の丸 (X15) は DIO1 (IO42)、黒の丸 (F12) は GND
 unused: [J2.YELLOW-C, J2.YELLOW-A, J2.GND2, U2.1Y, U2.2Y, U2.3Y, U2.5Y, U2.6Y]
 ```
 
@@ -313,9 +317,10 @@ unused: [J2.YELLOW-C, J2.YELLOW-A, J2.GND2, U2.1Y, U2.2Y, U2.3Y, U2.5Y, U2.6Y]
 - **キット (J1・J2) は口を基板の上の縁へ向けて挿す。** CN1 (J1) を o 列に、CN2 (J2) を 8 穴左の g 列に、どちらも 1 番を上にそろえる。
   キットの基板 (22.1 × 22.1 mm、厚み 1.3 mm、DIP12。秋月の [109375](https://akizukidenshi.com/catalog/g/g109375/) の値) は CN1 から CN2 の側へ張り出し、ジャックの口は 1 番の端にある。
   **列の間 (8 穴、約 20.3 mm) と基板の中心のずれ (約 2.5 mm) は写真からの目安**で、秋月の資料にもジャックのデータシートにも書かれていない。挿す前にキットを基板に当てて、CN2 の列が g 列に来るかを確かめる
-- 右の端の黒い線 (GREEN-C から GND39 へ、y 列) は、図では USB ケーブルの下に隠れる所がある。ケーブルは基板から浮いているので、組むのに差し支えない。
-  緑の LED の陰極はキットの上の端にあり、GND へ行く道は U1 の USB の口の側を回るほかに無いため (別の線を跨ぐより素直)
-- 線が交わるのは 2 か所 (TD+ の線が 21 行で TD− の線を、GND の線が 13 行で 3.3 V の線を跨ぐ)。どちらも被覆線で上を渡す
+- 右の端の黒い線 (GREEN-C から GND39 へ、y 列) と緑の線 (R6 から IO42 へ、x 列) は、図では USB ケーブルの下に隠れる所がある。ケーブルは基板から浮いているので、組むのに差し支えない。
+  緑の LED はキットの上の端にあり、U1 の下の列のピン (GND39・IO42) へ行く道は U1 の USB の口の側を回るほかに無いため (別の線を跨ぐより素直)。
+  IO42 は U1 の下の列の 36 番で、緑の線は 1 行を左へ回って r3 に入る
+- 線が交わるのは 3 か所 (TD+ の線が 21 行で TD− の線を、GND の線が 13 行で 3.3 V の線を、緑の線が 2 行で黒の線を跨ぐ)。どれも被覆線で上を渡す
 - 74HC14 の使わない入力 (1A・2A・3A) は 12 行の GND に、(5A・6A) は 17 行の 3.3 V に落とす。浮かせると入力が中途の電位で揺れ、電流が増える
 - 信号は 10 MHz なので、ブレッドボードでなくユニバーサル基板に組む (16-1 と同じ理由)。送信の R1・R2 から J1 までの線は短く、2 本をそろえる
 
@@ -356,7 +361,7 @@ SYS_CLK_FREQ = 60e6  # 27 MHz x 20 / 9: exact. A multiple of 20 MHz for the PHY.
 
 - SoC 全体のクロックを 60 MHz にして、PHY もそれで動かす (`refclk_cd="sys"`)。PLL を 1 つで済ませた。litex-boards の既定は 48 MHz
 - `with_ethmac=True` で、1 つの PHY を Etherbone (回路、192.168.1.50) と CPU の MAC (BIOS、192.168.1.51) が分け合う。TFTP のサーバは 192.168.1.100 と決めてある
-- 送信の 2 本は `DRIVE=24` (16-1 と同じ理由)。`link_up` は IO73 からキットの緑の LED へ
+- 送信の 2 本は `DRIVE=24` (16-1 と同じ理由)。`link_up` は IO42 からキットの緑の LED へ
 
 ```bash
 # WSL2 の bash (台本を置いたフォルダ 06-fpga/16-ethernet-10base-t/sim で)
@@ -364,12 +369,12 @@ python3 08-liteeth-soc.py --toolchain=apicula --build
 python3 08-liteeth-soc.py --toolchain=apicula --load
 ```
 
-手元の PC では、ビルドに 4 分 47 秒かかった。結果は下の表。
+手元の PC では、ビルドに 7 分 1 秒かかった (もう 1 本のビルドと同時に回した)。結果は下の表。
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | LUT4 13,729 / 20,736 (66 %)・DFF 8,347 / 15,552 (53 %)・BSRAM 37 / 46 (80 %)・rPLL 1 / 2・IOB 36 / 384 |
-| 60 MHz の最高の周波数の見積り | 83.79 MHz (PASS at 60.00 MHz) |
+| nextpnr の使った量 | LUT4 13,537 / 20,736 (65 %)・DFF 8,347 / 15,552 (53 %)・BSRAM 37 / 46 (80 %)・rPLL 1 / 2・IOB 36 / 384 |
+| 60 MHz の最高の周波数の見積り | 81.71 MHz (PASS at 60.00 MHz) |
 | BIOS | 35.88 KiB (ROM の 28 %) |
 
 - **開いた道具で 20K に SoC 全体を載せて動いた記録は、まだ見当たらない。** 「UART が出なかった」という報告がある ([litex-boards#618](https://github.com/litex-hub/litex-boards/issues/618))。
@@ -454,7 +459,7 @@ Booting from boot.bin...
 | 見る物 | 計器 | 当てる所 |
 | --- | --- | --- |
 | 受信を戻した線 | Logic DIO0 (3.3 V) | U1 の IO77 (U2 の 8 番。図2 の紫の丸) |
-| リンク | Logic DIO1 | U1 の IO73 (`link_up`。図2 の緑の丸) |
+| リンク | Logic DIO1 | U1 の IO42 (`link_up`。図2 の緑の丸) |
 | 送信の差動 | Scope 1+・1− | R1 と R2 の J1 の側 (図2 の橙と白の丸。チップの側。ケーブルの側はキットの中で触れない) |
 
 **オシロとロジアナの画面の図は載せない。** 線の上の形はリンクパルスもフレームも 16-1・16-3 と同じで、
@@ -467,8 +472,8 @@ Booting from boot.bin...
 | 何を | 値 | 根拠 |
 | --- | --- | --- |
 | PHY のクロック | 60.000 MHz (27 MHz × 20 ÷ 9) | 合成の PLL の設定 |
-| 配置配線の余裕 | 83.79 MHz の見積りで 60 MHz に PASS | nextpnr |
-| 回路の大きさ | LUT4 66 %・BSRAM 80 % | nextpnr |
+| 配置配線の余裕 | 81.71 MHz の見積りで 60 MHz に PASS | nextpnr |
+| 回路の大きさ | LUT4 65 %・BSRAM 80 % | nextpnr |
 | ping に答える IP | 192.168.1.50 (回路)。192.168.1.51 (BIOS) は BIOS がネットワークを扱っている間だけ | 台本と BIOS のソース |
 | Etherbone の口 | UDP の 1234 番 | LiteX の既定 |
 | `link_up` | 最初のリンクパルス (16 ± 8 ms ごと) で 1、来なくなって 150 ms で 0 | PHY のソース (`LiteEthPHY10BASETLinkMonitor`) |
@@ -482,7 +487,7 @@ Booting from boot.bin...
 
 1. **BIOS の端末が出るか** — 出なければネットワークより前。8-27 と litex-boards#618 (開いた道具の件) を見る
 2. **緑の LED (`link_up`) が点くか** — 点かなければ受信。74HC14 の出力 (IO77) にリンクパルスの H (100 ns ほど) が 16 ms ごとに来るかを Logic で見る。来なければ R3〜R5 と RD-TCT の配線
-3. **ルータのポートの LED が点くか** — 点かなければ送信。IO74・IO75 と R1・R2、TD-TCT の C1
+3. **ルータのポートの LED が点くか** — 点かなければ送信。IO73・IO74 と R1・R2、TD-TCT の C1
 4. **ping が返るか** — 返らなければ IP の組。PC が 192.168.1.0/24 にいるか
 5. **netboot で `boot.bin` が取れるか** — 取れなければ PC の IP (192.168.1.100) と TFTP のサーバ、PC のファイアウォール (UDP 69 番)
 
@@ -505,8 +510,8 @@ LiteEth に付いている PHY の試験 (`test/test_10baset.py`) を `python3 -
 | 受信の揺れ | 60 MHz で ±5 ns、100 MHz で ±10 ns | ok | 合った |
 | 受信の極性の反転 | RD+ と RD− が逆 | ok | 合った |
 | MAC を通した折り返し | 送信を受信に戻して MAC まで通す | ok | 合った |
-| この題の SoC の配置配線 | 60 MHz を満たす | 83.79 MHz (PASS at 60.00 MHz) | 合った |
-| 使った量 | 20K に入る | LUT4 66 %・BSRAM 80 % | 合った |
+| この題の SoC の配置配線 | 60 MHz を満たす | 81.71 MHz (PASS at 60.00 MHz) | 合った |
+| 使った量 | 20K に入る | LUT4 65 %・BSRAM 80 % | 合った |
 | 制約ファイル | 送信の 2 本が `DRIVE=24` | `IO_PORT "baset_td_p" IO_TYPE=LVCMOS33 DRIVE=24;` など | 合った |
 | 8-27 の `main.c` の作り直し | この SoC の `csr.h` で通る | `myapp.bin` 3,808 バイト | 合った |
 | BIOS の IP の定数 | 192.168.1.51 と 192.168.1.100 | `soc.h` の `LOCALIP` `REMOTEIP` | 合った |
