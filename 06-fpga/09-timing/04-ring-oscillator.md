@@ -53,7 +53,7 @@ skinparam rectangle {
 }
 title 図1 インバータの輪 (N 段) を 1/1024 に割って、IO73 から AD3 へ
 
-rectangle "en\n(IO75)" as EN #E8F0FE
+rectangle "en\n(IO77)" as EN #E8F0FE
 rectangle "リング N 段\nNAND 1 + インバータ N-1" as RING #FFF8E1
 rectangle "FF × 10\n(1/2 ずつ割る)" as DIV #E6F4EA
 rectangle "div_out\n(IO73)" as OUT #F3E5F5
@@ -144,7 +144,7 @@ module top_ring #(
     parameter N = 5,           // リングの段数 (奇数)
     parameter K = 10           // 分周の段数 (出力は リングの周波数 / 2^K)
 ) (
-    input  wire en,            // 75 番ピン。1 の間だけ発振する (AD3 の DIO1)
+    input  wire en,            // 77 番ピン。1 の間だけ発振する (AD3 の DIO1)
     output wire div_out        // 73 番ピン。AD3 の DIO0 で読む
 );
     wire y;
@@ -167,7 +167,7 @@ endmodule
 制約ファイル `ring.cst`。書き方は 8-5。
 
 ```text
-IO_LOC "en" 75;
+IO_LOC "en" 77;
 IO_PORT "en" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "div_out" 73;
 IO_PORT "div_out" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -218,7 +218,8 @@ gowin_pack -d GW2A-18C -o r5.fs pr5.json
 
 ## 回路図
 
-AD3 の DIO0 (Logic) で IO73 の `div_out` を読み、DIO1 (Static IO の出力) から IO75 の `en` を 1 にする。
+AD3 の DIO0 (Logic) で IO73 の `div_out` を読み、DIO1 (Static IO の出力) から IO77 (ヘッダ 5 番) の `en` を 1 にする。
+ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/04-ring-oscillator-1.svg)
 
@@ -226,7 +227,7 @@ AD3 の DIO0 (Logic) で IO73 の `div_out` を読み、DIO1 (Static IO の出�
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図2 DIO0 で div_out (IO73) を読み、DIO1 から en (IO75) を 1 にする
+title: 図2 DIO0 で div_out (IO73) を読み、DIO1 から en (IO77) を 1 にする
 parts:
   AD:
     type: device
@@ -240,7 +241,8 @@ parts:
 wires:
   - AD.DIO0 -| 5,3.75
   - U1.IO73 -- 5,3.75
-  - AD.DIO1 -- U1.IO75
+  - AD.DIO1 -| 6,4.75
+  - U1.IO77 -- 6,4.75
   - AD.GND -| 5.5,5.2
   - U1.GND39 -| 10.5,5
 ```
@@ -269,7 +271,7 @@ AD3 の DIO は **3.3 V** にそろえる (0-4)。
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 DIO0 (i10) で div_out を読み、DIO1 (i12) から en を 1 にする
+title: 図3 DIO0 (i10) で div_out を読み、DIO1 (i14) から en を 1 にする
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -296,12 +298,12 @@ wires:
   - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
-  - AD.DIO1 -- i12 blue
+  - AD.DIO1 -- i14 blue
 ```
 
 </details>
 
-- 置き方と GND の線は 8-3 と同じ。IO73 は 1 番ピン (i10)、IO75 は 3 番ピン (i12)
+- 置き方と GND の線は 8-3 と同じ。IO73 は 1 番ピン (i10)、IO77 は 5 番ピン (i14)
 - 輪の信号 (数十〜数百 MHz のはず) は FPGA の中だけ。ブレッドボードに出るのは 1/1024 の `div_out` だけで、3 MHz 以下
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
   **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
@@ -311,7 +313,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル (図5・図6)</summary>
 
-9K (8-2) では、8-3 の図4 と同じ置き方 (full のブレッドボードの `@ b1`。右の 28〜32 列に電池とダイオード) で、DIO0 を 1 番ピン (j1)、DIO1 を 3 番ピン (j3) へつなぐ。20K と同じヘッダの番号を使う。
+9K (8-2) では、8-3 の図4 と同じ置き方 (full のブレッドボードの `@ b1`。右の 28〜32 列に電池とダイオード) で、DIO0 を 1 番ピン (j1)、DIO1 を 3 番ピン (j3) へつなぐ。DIO1 のヘッダの番号は 20K (5 番) と違う。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/04-ring-oscillator-2.svg)
 
@@ -382,7 +384,7 @@ wires:
 | 信号 | 20K のピン | 9K のピン |
 | --- | --- | --- |
 | `div_out` (DIO0) | ヘッダ 1 番 = IO73 | ヘッダ 1 番 = IO38 |
-| `en` (DIO1) | ヘッダ 3 番 = IO75 | ヘッダ 3 番 = IO36 |
+| `en` (DIO1) | ヘッダ 5 番 = IO77 | ヘッダ 3 番 = IO36 |
 
 制約ファイルで替わるのは `IO_LOC` の 2 行だけ。この回路はボードのクロック・ボタン・LED を使わない。置き場は `sim/04-ring-oscillator.cst`。
 

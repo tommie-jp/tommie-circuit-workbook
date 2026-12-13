@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: e36ff3966bb7c8a8cbf0fbcbe6c28ab20a0b3f48
+ja: b940f20b3c5bdc3f42fd99573822588f9aba713f
 ---
 
 # 9-4 Measuring propagation delay — a ring oscillator of inverters
@@ -54,7 +54,7 @@ skinparam rectangle {
 }
 title Fig. 1 A ring of N inverters divided to 1/1024, from IO73 to the AD3
 
-rectangle "en\n(IO75)" as EN #E8F0FE
+rectangle "en\n(IO77)" as EN #E8F0FE
 rectangle "ring of N stages\n1 NAND + N-1 inverters" as RING #FFF8E1
 rectangle "10 FFs\n(each divides by 2)" as DIV #E6F4EA
 rectangle "div_out\n(IO73)" as OUT #F3E5F5
@@ -145,7 +145,7 @@ module top_ring #(
     parameter N = 5,           // number of ring stages (odd)
     parameter K = 10           // number of divider stages (output is ring frequency / 2^K)
 ) (
-    input  wire en,            // pin 75. Oscillates only while 1 (DIO1 of the AD3)
+    input  wire en,            // pin 77. Oscillates only while 1 (DIO1 of the AD3)
     output wire div_out        // pin 73. Read with DIO0 of the AD3
 );
     wire y;
@@ -168,7 +168,7 @@ endmodule
 The constraints file `ring.cst`. How to write it is in 8-5.
 
 ```text
-IO_LOC "en" 75;
+IO_LOC "en" 77;
 IO_PORT "en" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "div_out" 73;
 IO_PORT "div_out" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -219,7 +219,8 @@ Keeping the boundaries added input and output buffers for each module, so this e
 
 ## Schematic
 
-DIO0 (Logic) of the AD3 reads `div_out` on IO73, and DIO1 (Static IO output) sets `en` on IO75 to 1.
+DIO0 (Logic) of the AD3 reads `div_out` on IO73, and DIO1 (Static IO output) sets `en` on IO77 (header pin 5) to 1.
+Header pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/04-ring-oscillator-1.svg)
 
@@ -227,7 +228,7 @@ DIO0 (Logic) of the AD3 reads `div_out` on IO73, and DIO1 (Static IO output) set
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 2 DIO0 reads div_out (IO73), DIO1 sets en (IO75) to 1
+title: Fig. 2 DIO0 reads div_out (IO73), DIO1 sets en (IO77) to 1
 parts:
   AD:
     type: device
@@ -241,7 +242,8 @@ parts:
 wires:
   - AD.DIO0 -| 5,3.75
   - U1.IO73 -- 5,3.75
-  - AD.DIO1 -- U1.IO75
+  - AD.DIO1 -| 6,4.75
+  - U1.IO77 -- 6,4.75
   - AD.GND -| 5.5,5.2
   - U1.GND39 -| 10.5,5
 ```
@@ -270,7 +272,7 @@ Set the AD3 DIO to **3.3 V** (0-4).
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 DIO0 (i10) reads div_out, DIO1 (i12) sets en to 1
+title: Fig. 3 DIO0 (i10) reads div_out, DIO1 (i14) sets en to 1
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -297,12 +299,12 @@ wires:
   - -t30 -- -b30 black
   - AD.GND -- -b27 black
   - AD.DIO0 -- i10 green
-  - AD.DIO1 -- i12 blue
+  - AD.DIO1 -- i14 blue
 ```
 
 </details>
 
-- The placement and the GND wires are the same as 8-3. IO73 is header pin 1 (i10) and IO75 is pin 3 (i12)
+- The placement and the GND wires are the same as 8-3. IO73 is header pin 1 (i10) and IO77 is pin 5 (i14)
 - The ring signal (tens to hundreds of MHz, presumably) stays inside the FPGA. Only the 1/1024 `div_out` comes out to the breadboard, at 3 MHz or less
 - The battery wiring is the same as 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
   **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs the USB-C cable
@@ -312,7 +314,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin map and constraints file for the 9K (Fig. 5, Fig. 6)</summary>
 
-On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b1` on a full breadboard, with the batteries and diode in columns 28–32 on the right), and connect DIO0 to header pin 1 (j1) and DIO1 to pin 3 (j3). Use the same header numbers as on the 20K.
+On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b1` on a full breadboard, with the batteries and diode in columns 28–32 on the right), and connect DIO0 to header pin 1 (j1) and DIO1 to pin 3 (j3). The header number for DIO1 differs from the 20K (pin 5).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/04-ring-oscillator-2.svg)
 
@@ -383,7 +385,7 @@ wires:
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
 | `div_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
-| `en` (DIO1) | header pin 3 = IO75 | header pin 3 = IO36 |
+| `en` (DIO1) | header pin 5 = IO77 | header pin 3 = IO36 |
 
 Only the 2 `IO_LOC` lines change in the constraints file. This circuit does not use the board's clock, buttons or LEDs. The file is `sim/04-ring-oscillator.cst`.
 
