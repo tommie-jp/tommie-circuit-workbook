@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: a6682d064509aeefa97b93aa207d44e37a8d135d
+ja: d81419950009c3c456f90895f4310ffb37b269f7
 ---
 
 # 10-7 FIR filter
@@ -27,6 +27,7 @@ and that the fastest oscillation (255 and 0 alternating) disappears. Then 10 000
 
 The second half puts it on the Tang Nano 20K. The voltage read by the A/D converter MCP3008 goes through `fir5`, an R-2R resistor network turns it back into a voltage,
 and the Network Analyzer of the Analog Discovery 3 (AD3) draws the frequency response of the gain (frequency on the horizontal axis, gain on the vertical axis).
+`fir5` uses no multipliers (ALU 22, DFF 48), so it also fits the Tang Nano 9K. To build it on the 9K, open "Building on the Tang Nano 9K" in the second half (8-2).
 **It has not been built on hardware yet.** The numbers in the figures are calculations and values from a simulation with an ADC model attached.
 
 ## Overview
@@ -306,7 +307,7 @@ From here on, `fir5` goes onto a real FPGA: a voltage goes in, a voltage comes o
 
 ### Schematic
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/07-fir.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/07-fir-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
@@ -435,7 +436,7 @@ Running the MCP3008 at 3.3 V too makes the H level of DOUT 3.3 V, so it can go s
 
 ### Wiring diagram
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/breadboard/07-fir.svg)
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/breadboard/07-fir-1.svg)
 
 <details><summary>Figure source (bread fence)</summary>
 
@@ -623,6 +624,271 @@ The model freezes the input voltage as 10 bits on the 13th falling edge of CLK a
 It changes the frequency of the input sine over 23 points from 100 Hz to 19.5 kHz, treats `dac` as the voltage 3.3 V × `dac` ÷ 256, and takes the component at the input frequency on every 27 MHz clock (the same quantity the Network Analyzer measures).
 The results are written to `07-fir-sweep.csv` and overlaid as ○ in Fig. 5. lint gave 0 warnings, and place-and-route passed at 27 MHz (maximum 151.5 MHz).
 
+### Building on the Tang Nano 9K
+
+<details><summary>9K schematic, wiring diagram, pin table, top level and constraints, and synthesis results (Fig. 6, Fig. 7)</summary>
+
+The 9K (8-2) is inserted across the gap in rows b and i (`@ b1`). Its board reaches about column 28, so the MCP3008 and the R-2R sit 3 columns to the right of Fig. 4 of the 20K (the MCP3008 in columns 29–36, the R-2R in columns 39–63).
+The way of building, the wire colors and the AD3 connections are the same as the 20K; only the wires from the FPGA and the 2 power wires differ.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/07-fir-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 6 On the Tang Nano 9K, MCP3008 in, fir5, R-2R out
+parts:
+  IN: port 2.25,9
+  U2: dip16 4,8 MCP3008
+  VCC: vcc 6,6.5 3.3V
+  C1: capacitor 7.25,6.75 7.25,7.75 0.1u
+  G1: ground 7.25,9.5
+  CLK: port 5.5,8
+  DOUT: port 5.5,8.25
+  DIN: port 5.5,8.5
+  CS: port 5.5,8.75
+  U1: tang-nano-9k 12,8.5 mirror
+  VCC: vcc 9.25,11.25 3.3V
+  G2: ground 10.75,11.24 r90
+  CS: port 10.5,10.24
+  DIN: port 10.5,10.49
+  DOUT: port 10.5,10.74
+  CLK: port 10.5,10.99
+  RT: resistor 14,4 14,6 20k
+  GT: ground 14,6
+  R0: resistor 16,4 16,6 20k
+  R1: resistor 18,4 18,6 20k
+  R2: resistor 20,4 20,6 20k
+  R3: resistor 22,4 22,6 20k
+  R4: resistor 24,4 24,6 20k
+  R5: resistor 26,4 26,6 20k
+  R6: resistor 28,4 28,6 20k
+  R7: resistor 30,4 30,6 20k
+  R8: resistor 16,4 18,4 10k
+  R9: resistor 18,4 20,4 10k
+  R10: resistor 20,4 22,4 10k
+  R11: resistor 22,4 24,4 10k
+  R12: resistor 24,4 26,4 10k
+  R13: resistor 26,4 28,4 10k
+  R14: resistor 28,4 30,4 10k
+  AD:
+    type: device
+    at: 33,4.5
+    label: AD3
+    pins: [2+, W1, 1+, 1-, 2-, GND]
+  IN: port 31,6
+  G3: ground 32.25,5.5
+wires:
+  - U2.CH7 -- 2.25,9
+  - U2.VDD -- 6,7.25
+  - U2.VREF -- 6,7.5
+  - 6,7.5 -- 6,7.25 -- 6,6.75 -- 6,6.5
+  - 6,6.75 -- 7.25,6.75
+  - U2.AGND -- 7.25,7.75
+  - U2.DGND -- 7.25,9
+  - 7.25,7.75 -- 7.25,9 -- 7.25,9.5
+  - U2.CLK -- 5.5,8
+  - U2.DOUT -- 5.5,8.25
+  - U2.DIN -- 5.5,8.5
+  - U2.CS/SHDN -- 5.5,8.75
+  - U1.3V3 -| 9.25,11.25
+  - U1.GND |- 10.75,11.24
+  - U1.IO48 |- 10.5,10.24
+  - U1.IO49 |- 10.5,10.49
+  - U1.IO31 |- 10.5,10.74
+  - U1.IO32 |- 10.5,10.99
+  - 14,4 -- 16,4
+  - U1.IO40 -| 16,6
+  - U1.IO35 -| 18,6
+  - U1.IO41 -| 20,6
+  - U1.IO42 -| 22,6
+  - U1.IO51 -| 24,6
+  - U1.IO53 -| 26,6
+  - U1.IO54 -| 28,6
+  - U1.IO55 -| 30,6
+  - 30,4 -- AD.2+
+  - AD.W1 -- 31.75,4.25
+  - AD.1+ -- 31.75,4.5
+  - 31.75,4.25 -- 31.75,6 -- 31,6
+  - AD.1- -- 32.25,4.75
+  - AD.2- -- 32.25,5
+  - AD.GND -- 32.25,5.25
+  - 32.25,4.75 -- 32.25,5.5
+```
+
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/breadboard/07-fir-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 7 On the Tang Nano 9K, MCP3008 and R-2R on one board
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  U2: dip16 @ e29 MCP3008
+  C1: capacitor b29 b31 0.1u
+  R7: resistor e39 f39 20k
+  R6: resistor e42 f42 20k
+  R5: resistor e45 f45 20k
+  R4: resistor e48 f48 20k
+  R3: resistor e51 f51 20k
+  R2: resistor e54 f54 20k
+  R1: resistor e57 f57 20k
+  R0: resistor e60 f60 20k
+  RT: resistor d60 d63 20k
+  R14: resistor c39 c42 10k
+  R13: resistor b42 b45 10k
+  R12: resistor c45 c48 10k
+  R11: resistor b48 b51 10k
+  R10: resistor c51 c54 10k
+  R9: resistor b54 b57 10k
+  R8: resistor c57 c60 10k
+  AD:
+    type: device
+    at: top
+    label: Analog Discovery 3
+    pins: [W1, 1+, 2+, 1-, 2-, GND]
+wires:
+  - a24 -- +t24 red
+  - a23 -- -t23 black
+  - +t29 -- a29 red
+  - +t30 -- a30 red
+  - -t31 -- a31 black
+  - -t36 -- a36 black
+  - a22 -- a32 yellow [h10, v-110, h190]
+  - a21 -- a33 green [h10, v-120, h230]
+  - a20 -- a34 blue [h10, v-130, h270]
+  - a19 -- a35 orange [h10, v-140, h310]
+  - j20 -- j39 purple [h10, v12, h370]
+  - j19 -- j42 blue [h10, v19, h450]
+  - j18 -- j45 green [h10, v26, h530]
+  - j17 -- j48 yellow [h10, v33, h610]
+  - j16 -- j51 orange [h10, v40, h690]
+  - j15 -- j54 brown [h10, v47, h770]
+  - j14 -- j57 gray [h10, v54, h850]
+  - j13 -- j60 white [h10, v61, h930]
+  - a63 -- -t63 black
+  - AD.W1 -- i36 pink
+  - AD.1+ -- j36 pink
+  - AD.2+ -- a39 green
+  - AD.1- -- -t46 black
+  - AD.2- -- -t47 black
+  - AD.GND -- -t48 black
+```
+
+</details>
+
+| Signal | 20K pin | 20K header | 9K pin | 9K header (hole) |
+| --- | --- | --- | --- | --- |
+| `adc_sclk` (CLK of the MCP3008) | IO52 | pin 21 | IO32 | pin 27, `a22` |
+| `adc_dout` (DOUT) | IO53 | pin 22 | IO31 | pin 28, `a21` |
+| `adc_din` (DIN) | IO71 | pin 23 | IO49 | pin 29, `a20` |
+| `adc_cs_n` (CS/SHDN) | IO72 | pin 24 | IO48 | pin 30, `a19` |
+| `dac[0]` – `dac[3]` | IO75, IO27, IO28, IO25 | pins 3, 8–10 | IO40, IO35, IO41, IO42 | pins 13–16, `j13`–`j16` |
+| `dac[4]` – `dac[7]` | IO26, IO29, IO30, IO31 | pins 11–14 | IO51, IO53, IO54, IO55 | pins 17–20, `j17`–`j20` |
+| 3.3 V | 3V3 | pin 25 | 3V3 | pin 25, `a24` |
+| GND | GND | pin 26 | GND | pin 26, `a23` |
+| Reset | 88 (S1, 1 when pressed) | on the board | 4 (**0 when pressed**) | on the board |
+| Clock (27 MHz) | 4 | on the board | 52 | on the board |
+
+- **`IO79`–`IO86` (BANK3, header pins 40–47) in the right row of the 9K are 1.8 V** (0-3). The 3.3 V DOUT of the MCP3008 could damage them, and the R-2R output would not reach 3.3 V, so they are not used. The 4 SPI wires use pins 27–30 next to 3V3 and GND, and the 8 R-2R wires use pins 13–20; all are in the 3.3 V rows
+- Pins 1–4 of the lower row (IO38, IO37, IO36, IO39) also go to the TF card of the board (Sipeed's wiki pinout), so they were avoided. The R-2R pins are the same as the 9K in 12-5
+- As on the 20K, the 4 SPI wires go from the board pins (`a19`–`a22`) around above the board, nested, into `a32`–`a35` of the MCP3008. The inner one (yellow, CLK) is lowest and the outer one (orange, CS) highest. 3V3 (`a24`) and GND (`a23`) are to the right of the SPI pins, but they drop straight and short to the rails, so they do not cross the SPI wires running above
+- Of the 8 R-2R wires, `dac[7]` (pin 20, `j20`) goes to R<sub>7</sub> in column 39 and `dac[0]` (pin 13, `j13`) to R<sub>0</sub> in column 60. The inner ones (purple) are shallow and the outer ones (white) run deeper along the lower edge of the breadboard
+- R<sub>T</sub> runs from the node of column 60 to column 63 (the right end), and column 63 drops to the GND rail. The input is W1 at `i36` and 1+ at `j36` in the column of CH7 (`f36`); the output goes from `a39` at the node of column 39 to 2+
+- The MCP3008 takes VDD and VREF (`a29`, `a30`) from 3V3 (pin 25) through the top + rail, and AGND and DGND (`a31`, `a36`) from the − rail
+
+The top level of the 9K wraps `fir_top` and only fixes the direction of the button (`sim/07-fir-top-9k.v`). The button of the 9K reads 0 when pressed, so it is inverted into `rst`.
+The `fir_top` of the 20K takes the button (1 when pressed) into `rst` as it is, so the 20K needs no wrapper and the 9K does (the opposite of 12-5 and others).
+
+```verilog
+// 07-fir-top-9k.v  Wrapper that puts fir_top of 10-7 on the Tang Nano 9K. The button of the 9K reads 0 when pressed, so it is inverted into rst
+module fir_top_9k (
+    input  wire       clk,         // pin 52. The 27 MHz of the board
+    input  wire       rst_n,       // pin 4. Push button of the board (0 when pressed)
+    output wire       adc_cs_n,    // CS/SHDN of the MCP3008 (pin 10). Header pin 30 (IO48)
+    output wire       adc_sclk,    // CLK of the MCP3008 (pin 13). Header pin 27 (IO32)
+    output wire       adc_din,     // DIN of the MCP3008 (pin 11). Header pin 29 (IO49)
+    input  wire       adc_dout,    // DOUT of the MCP3008 (pin 12). Header pin 28 (IO31)
+    output wire [7:0] dac          // to the R-2R. Header pins 13–20 (dac[0] on pin 13)
+);
+    fir_top u (.clk(clk), .rst(~rst_n), .adc_cs_n(adc_cs_n), .adc_sclk(adc_sclk),
+               .adc_din(adc_din), .adc_dout(adc_dout), .dac(dac));
+endmodule
+```
+
+Constraint file `07-fir-top-9k.cst`:
+
+```text
+// 07-fir-top-9k.cst  Constraints of the Tang Nano 9K. The numbers are FPGA pin numbers (the numbers printed on the board)
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+// To the MCP3008. Header pins 27–30 (3.3 V row)
+IO_LOC "adc_sclk" 32;
+IO_PORT "adc_sclk" IO_TYPE=LVCMOS33;
+IO_LOC "adc_dout" 31;
+IO_PORT "adc_dout" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "adc_din" 49;
+IO_PORT "adc_din" IO_TYPE=LVCMOS33;
+IO_LOC "adc_cs_n" 48;
+IO_PORT "adc_cs_n" IO_TYPE=LVCMOS33;
+// To the R-2R. Header pins 13–20 (the same pins as the 9K in 12-5)
+IO_LOC "dac[7]" 55;
+IO_LOC "dac[6]" 54;
+IO_LOC "dac[5]" 53;
+IO_LOC "dac[4]" 51;
+IO_LOC "dac[3]" 42;
+IO_LOC "dac[2]" 41;
+IO_LOC "dac[1]" 35;
+IO_LOC "dac[0]" 40;
+IO_PORT "dac[7]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[6]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[5]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[4]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[3]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[2]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[1]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[0]" IO_TYPE=LVCMOS33;
+```
+
+The steps are the same as for the 9K in 8-4 (programming not done; yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack).
+
+```bash
+# bash on WSL2
+verilator --lint-only -Wall --top-module fir_top_9k fir_top_9k.v fir_top.v fir5.v
+verilator --binary --timing --top-module tb_fir_sweep_9k tb_fir_sweep_9k.v fir_top_9k.v fir_top.v fir5.v
+./obj_dir/Vtb_fir_sweep_9k
+yosys -p "read_verilog fir_top_9k.v fir_top.v fir5.v; synth_gowin -top fir_top_9k -json top9k.json; stat"
+nextpnr-himbaechel --json top9k.json --write pnr9k.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
+    --vopt cst=fir_top_9k.cst --freq 27
+gowin_pack -d GW1N-9C -o fir_top_9k.fs pnr9k.json
+openFPGALoader -b tangnano9k fir_top_9k.fs
+```
+
+| What to look at | yosys 0.33 | yosys 0.70+16 |
+| --- | --- | --- |
+| LUT (LUT1–LUT4) | 215 (86 + 18 + 15 + 96) | 157 (11 + 23 + 14 + 109) |
+| MUX2_LUT | 76 (MUX2_LUT5 53, MUX2_LUT6 18, MUX2_LUT7 5) | 88 (MUX2_LUT5 56, MUX2_LUT6 20, MUX2_LUT7 8, MUX2_LUT8 4) |
+| ALU | 45 | 35 |
+| FF (DFFR, DFFRE, DFFSE) | 78 (6 + 71 + 1) | 78 (6 + 71 + 1) |
+| IBUF, OBUF | 3, 11 | 3, 11 |
+| nextpnr LUT4 (LUT + ALU) | — | 199 / 8 640 |
+| nextpnr ALU, DFF, IOB | — | 42, 78 / 6 480, 14 / 276 |
+| nextpnr maximum frequency estimate | — | 99.63–104.69 MHz (PASS at 27 MHz) |
+
+- lint gives 0 warnings (Verilator 5.053). `tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) is `tb_fir_sweep` with `fir_top` replaced by `fir_top_9k`; it gives PASS (10 483 samples), and the gains of the 23 points are the same values as `07-fir-sweep.csv` (5 kHz −2.94 dB, 10 kHz −12.77 dB, 15 kHz −35.94 dB)
+- There are 0 multipliers (MULT9X9 and others) on the 9K too. It uses about 2 % of the 8 640 LUT4s of the GW1NR-9, and fits easily, like the 20K (LUT4 189 / 20 736)
+- The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (104.52 MHz without a seed). `fir_top_9k.fs` is 2 069 320 bytes. Programming has **not been done**
+
+</details>
+
 ### Instrument settings
 
 | Instrument | Setting |
@@ -681,6 +947,8 @@ notes:
 ## Verification by simulation
 
 `sim/07-fir.v` (`fir5`), `sim/07-fir-tb.v` (`tb_fir`), `sim/07-fir-top.v` (`fir_top`), `sim/07-fir-top.cst` and `sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) were run with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The wrapper, constraints and sweep of the 9K are `sim/07-fir-top-9k.v` (`fir_top_9k`), `sim/07-fir-top-9k.cst` and `sim/07-fir-sweep-9k-tb.v` (`tb_fir_sweep_9k`), run with Verilator 5.053.
+In `sim/` of this exercise the 20K came first, so `07-fir-top` without a mark is the 20K and `-9k` is the 9K (the opposite of `-20k` in the exercises of Chapter 12).
 After `ce` was added to `fir5`, all the items of the first half were run again.
 
 | Item | Value in the text | Run result | Verdict |
@@ -699,9 +967,15 @@ After `ce` was added to `fir5`, all the items of the first half were run again.
 | sweep gain (○ in Fig. 5) | calculated (FIR and hold) 5 kHz −2.98 dB, 10 kHz −13.0 dB, 15 kHz −35.5 dB | −2.94, −12.8, −35.9 dB | Agrees (the difference is the rounding to 8 bits) |
 | place-and-route (20K, 27 MHz) | passes | maximum 151.5 MHz. LUT4 189, ALU 60, DFF 78, IOB 14 | Agrees |
 | connections of Fig. 3 and Fig. 4 | the same | same netlist (`npm run parity`) | Agrees |
+| lint of the 9K (`-Wall`, `fir_top_9k` as top level) | 0 warnings | 0 | Agrees |
+| sweep of the 9K (`tb_fir_sweep_9k`) | PASS, the 23 points the same as `07-fir-sweep.csv` | the same (10 483 samples, no difference with `diff`) | Agrees |
+| synthesis of the 9K (0.33 / 0.70+16) | LUT 215 / 157, ALU 45 / 35, FF 78 / 78, 0 multipliers | the same | Agrees |
+| place-and-route of the 9K (27 MHz) | 99.63–104.69 MHz. LUT4 199, ALU 42, DFF 78, IOB 14 | the same (`--seed` 1, 2, 3 gave 99.63, 101.07, 104.69 MHz, no seed 104.52 MHz) | Agrees |
+| `gowin_pack` of the 9K | 2 069 320 bytes | the same | Agrees |
+| connections of Fig. 6 and Fig. 7 | the same | same netlist (`npm run parity`) | Agrees |
 
 The gain table (cos<sup>4</sup>) was worked out by arithmetic, and 23 points were checked by the sweep with the MCP3008 model attached (Fig. 5). The model imitates only the CLK counting and the way B9 to B0 come out; it has no ADC error, noise or input capacitance.
-There is no hardware, so programming the board, the pin positions and the numbers hardware would give have not been checked.
+There is no hardware, so programming the board, the pin positions and the numbers hardware would give have not been checked (for both the 20K and the 9K).
 
 ## Sources
 
@@ -712,3 +986,4 @@ See also: [FIR フィルタ (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki
 - MCP3008 speed (75 ksps and CLK 1.35 MHz at 2.7 V), t<sub>DO</sub>, t<sub>CSH</sub>: Microchip's [MCP3004/3008 datasheet](https://cdn-shop.adafruit.com/datasheets/MCP3008.pdf)
 - 20K header pins shared with parts on the board: the constraint files of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (the `.cst` of `led/blink_leds`, `audio`, `ws2812`, `rgb_lcd`, `nestang`)
 - Pin order and voltage of the 20K: Sipeed's [Tang Nano 20K page](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+- Pin order of the 9K, the 1.8 V BANK3 (IO79–IO86), the reset button (pin 4) and the clock (pin 52): Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html) and the constraint files of [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)

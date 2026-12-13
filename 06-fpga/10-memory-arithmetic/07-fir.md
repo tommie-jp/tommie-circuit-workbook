@@ -26,6 +26,7 @@ f<sub>s</sub> = 40 kHz で動かすと、利得が −3 dB に下がるのは約
 
 後半は Tang Nano 20K に載せる。A/D 変換器 MCP3008 で読んだ電圧を `fir5` に通し、R-2R の抵抗網で電圧に戻して、
 Analog Discovery 3 (AD3) の Network Analyzer で利得の周波数特性 (横軸が周波数、縦軸が利得) を描く。
+`fir5` は乗算器を使わない (ALU 22・DFF 48) ので、Tang Nano 9K にも収まる。9K で組むときは、後半の「Tang Nano 9K で組むとき」を開く (8-2)。
 **実機ではまだ組んでいない。** 図の数は計算と、ADC の模型をつないだシミュレーションの値である。
 
 ## 説明
@@ -305,7 +306,7 @@ yosys -p "read_verilog fir5.v; synth_gowin -top fir5 -json f.json; stat"
 
 ### 回路図
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/07-fir.svg)
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/07-fir-1.svg)
 
 <details><summary>図の元 (circuit フェンス)</summary>
 
@@ -434,7 +435,7 @@ MCP3008 も 3.3 V で動かすと、DOUT の H が 3.3 V になり、FPGA のピ
 
 ### 実体配線図
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/07-fir.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/07-fir-1.svg)
 
 <details><summary>図の元 (bread フェンス)</summary>
 
@@ -622,6 +623,271 @@ openFPGALoader -b tangnano20k fir_top.fs
 入力の正弦の周波数を 100 Hz〜19.5 kHz の 23 点で変え、`dac` を 3.3 V × `dac` ÷ 256 の電圧と見て、27 MHz の毎クロックで入力と同じ周波数の成分を取る (Network Analyzer と同じ量)。
 結果は `07-fir-sweep.csv` に書き、図5 に ○ で重ねた。lint は警告 0 件、配置配線は 27 MHz で通った (最大 151.5 MHz)。
 
+### Tang Nano 9K で組むとき
+
+<details><summary>9K の回路図・実体配線図・ピンの表・最上位と制約・合成の結果 (図6・図7)</summary>
+
+9K (8-2) は溝をまたいで b 行と i 行に挿す (`@ b1`)。ボードの基板が 28 列あたりまで来るので、MCP3008 と R-2R は 20K の図4 より 3 列右 (MCP3008 が 29〜36 列、R-2R が 39〜63 列) に組む。
+組み方・線の色・AD3 のつなぎ方は 20K と同じで、違うのは FPGA から出る線と電源の 2 本である。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/07-fir-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図6 Tang Nano 9K で組むとき。MCP3008 で読み、fir5 を通し、R-2R で電圧に戻す
+parts:
+  IN: port 2.25,9
+  U2: dip16 4,8 MCP3008
+  VCC: vcc 6,6.5 3.3V
+  C1: capacitor 7.25,6.75 7.25,7.75 0.1u
+  G1: ground 7.25,9.5
+  CLK: port 5.5,8
+  DOUT: port 5.5,8.25
+  DIN: port 5.5,8.5
+  CS: port 5.5,8.75
+  U1: tang-nano-9k 12,8.5 mirror
+  VCC: vcc 9.25,11.25 3.3V
+  G2: ground 10.75,11.24 r90
+  CS: port 10.5,10.24
+  DIN: port 10.5,10.49
+  DOUT: port 10.5,10.74
+  CLK: port 10.5,10.99
+  RT: resistor 14,4 14,6 20k
+  GT: ground 14,6
+  R0: resistor 16,4 16,6 20k
+  R1: resistor 18,4 18,6 20k
+  R2: resistor 20,4 20,6 20k
+  R3: resistor 22,4 22,6 20k
+  R4: resistor 24,4 24,6 20k
+  R5: resistor 26,4 26,6 20k
+  R6: resistor 28,4 28,6 20k
+  R7: resistor 30,4 30,6 20k
+  R8: resistor 16,4 18,4 10k
+  R9: resistor 18,4 20,4 10k
+  R10: resistor 20,4 22,4 10k
+  R11: resistor 22,4 24,4 10k
+  R12: resistor 24,4 26,4 10k
+  R13: resistor 26,4 28,4 10k
+  R14: resistor 28,4 30,4 10k
+  AD:
+    type: device
+    at: 33,4.5
+    label: AD3
+    pins: [2+, W1, 1+, 1-, 2-, GND]
+  IN: port 31,6
+  G3: ground 32.25,5.5
+wires:
+  - U2.CH7 -- 2.25,9
+  - U2.VDD -- 6,7.25
+  - U2.VREF -- 6,7.5
+  - 6,7.5 -- 6,7.25 -- 6,6.75 -- 6,6.5
+  - 6,6.75 -- 7.25,6.75
+  - U2.AGND -- 7.25,7.75
+  - U2.DGND -- 7.25,9
+  - 7.25,7.75 -- 7.25,9 -- 7.25,9.5
+  - U2.CLK -- 5.5,8
+  - U2.DOUT -- 5.5,8.25
+  - U2.DIN -- 5.5,8.5
+  - U2.CS/SHDN -- 5.5,8.75
+  - U1.3V3 -| 9.25,11.25
+  - U1.GND |- 10.75,11.24
+  - U1.IO48 |- 10.5,10.24
+  - U1.IO49 |- 10.5,10.49
+  - U1.IO31 |- 10.5,10.74
+  - U1.IO32 |- 10.5,10.99
+  - 14,4 -- 16,4
+  - U1.IO40 -| 16,6
+  - U1.IO35 -| 18,6
+  - U1.IO41 -| 20,6
+  - U1.IO42 -| 22,6
+  - U1.IO51 -| 24,6
+  - U1.IO53 -| 26,6
+  - U1.IO54 -| 28,6
+  - U1.IO55 -| 30,6
+  - 30,4 -- AD.2+
+  - AD.W1 -- 31.75,4.25
+  - AD.1+ -- 31.75,4.5
+  - 31.75,4.25 -- 31.75,6 -- 31,6
+  - AD.1- -- 32.25,4.75
+  - AD.2- -- 32.25,5
+  - AD.GND -- 32.25,5.25
+  - 32.25,4.75 -- 32.25,5.5
+```
+
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/breadboard/07-fir-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図7 Tang Nano 9K で組むとき。MCP3008・R-2R を 1 枚のブレッドボードに組む
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  U2: dip16 @ e29 MCP3008
+  C1: capacitor b29 b31 0.1u
+  R7: resistor e39 f39 20k
+  R6: resistor e42 f42 20k
+  R5: resistor e45 f45 20k
+  R4: resistor e48 f48 20k
+  R3: resistor e51 f51 20k
+  R2: resistor e54 f54 20k
+  R1: resistor e57 f57 20k
+  R0: resistor e60 f60 20k
+  RT: resistor d60 d63 20k
+  R14: resistor c39 c42 10k
+  R13: resistor b42 b45 10k
+  R12: resistor c45 c48 10k
+  R11: resistor b48 b51 10k
+  R10: resistor c51 c54 10k
+  R9: resistor b54 b57 10k
+  R8: resistor c57 c60 10k
+  AD:
+    type: device
+    at: top
+    label: Analog Discovery 3
+    pins: [W1, 1+, 2+, 1-, 2-, GND]
+wires:
+  - a24 -- +t24 red
+  - a23 -- -t23 black
+  - +t29 -- a29 red
+  - +t30 -- a30 red
+  - -t31 -- a31 black
+  - -t36 -- a36 black
+  - a22 -- a32 yellow [h10, v-110, h190]
+  - a21 -- a33 green [h10, v-120, h230]
+  - a20 -- a34 blue [h10, v-130, h270]
+  - a19 -- a35 orange [h10, v-140, h310]
+  - j20 -- j39 purple [h10, v12, h370]
+  - j19 -- j42 blue [h10, v19, h450]
+  - j18 -- j45 green [h10, v26, h530]
+  - j17 -- j48 yellow [h10, v33, h610]
+  - j16 -- j51 orange [h10, v40, h690]
+  - j15 -- j54 brown [h10, v47, h770]
+  - j14 -- j57 gray [h10, v54, h850]
+  - j13 -- j60 white [h10, v61, h930]
+  - a63 -- -t63 black
+  - AD.W1 -- i36 pink
+  - AD.1+ -- j36 pink
+  - AD.2+ -- a39 green
+  - AD.1- -- -t46 black
+  - AD.2- -- -t47 black
+  - AD.GND -- -t48 black
+```
+
+</details>
+
+| 信号 | 20K のピン | 20K のヘッダ | 9K のピン | 9K のヘッダ (穴) |
+| --- | --- | --- | --- | --- |
+| `adc_sclk` (MCP3008 の CLK) | IO52 | 21 番 | IO32 | 27 番 (`a22`) |
+| `adc_dout` (DOUT) | IO53 | 22 番 | IO31 | 28 番 (`a21`) |
+| `adc_din` (DIN) | IO71 | 23 番 | IO49 | 29 番 (`a20`) |
+| `adc_cs_n` (CS/SHDN) | IO72 | 24 番 | IO48 | 30 番 (`a19`) |
+| `dac[0]` 〜 `dac[3]` | IO75・IO27・IO28・IO25 | 3・8〜10 番 | IO40・IO35・IO41・IO42 | 13〜16 番 (`j13`〜`j16`) |
+| `dac[4]` 〜 `dac[7]` | IO26・IO29・IO30・IO31 | 11〜14 番 | IO51・IO53・IO54・IO55 | 17〜20 番 (`j17`〜`j20`) |
+| 3.3 V | 3V3 | 25 番 | 3V3 | 25 番 (`a24`) |
+| GND | GND | 26 番 | GND | 26 番 (`a23`) |
+| リセット | 88 (S1、押すと 1) | ボードの上 | 4 (**押すと 0**) | ボードの上 |
+| クロック (27 MHz) | 4 | ボードの上 | 52 | ボードの上 |
+
+- **9K の右の列の `IO79`〜`IO86` (BANK3、ヘッダの 40〜47 番) は 1.8 V** (0-3)。3.3 V の MCP3008 の DOUT を入れると壊れるおそれがあり、R-2R の出力も 3.3 V に届かないので使わない。SPI の 4 本は 3V3・GND の隣の 27〜30 番、R-2R の 8 本は 13〜20 番で、どれも 3.3 V の列
+- 下の列の 1〜4 番 (IO38・IO37・IO36・IO39) はボードの TF カードにもつながる (Sipeed の wiki のピン配置図) ので避けた。R-2R のピンは 12-5 の 9K と同じ
+- SPI の 4 本は 20K と同じく、ボードのピン (a19〜a22) から上の外を入れ子に回して MCP3008 の a32〜a35 へ入れる。内側 (黄、CLK) ほど低く、外側 (橙、CS) ほど高い。3V3 (`a24`) と GND (`a23`) は SPI の右にあるが、レールへ縦に短く下ろすので、上を回る SPI の線とは交わらない
+- R-2R の 8 本は `dac[7]` (20 番ピン、`j20`) が 39 列の R<sub>7</sub>、`dac[0]` (13 番ピン、`j13`) が 60 列の R<sub>0</sub>。内側 (紫) ほど浅く、外側 (白) ほど深く基板の下の縁へ回した
+- R<sub>T</sub> は 60 列の節から 63 列 (右端) へ、63 列を GND のレールへ落とす。入力は CH7 (`f36`) の列の `i36` に W1、`j36` に 1+、出力は 39 列の節の `a39` から 2+ へ
+- MCP3008 は 3V3 (25 番) から上の + レールを通して VDD・VREF (`a29`・`a30`) に、AGND・DGND (`a31`・`a36`) は − レールから取る
+
+9K の最上位は、`fir_top` をボタンの向きだけ合わせて包む (`sim/07-fir-top-9k.v`)。9K のボタンは押すと 0 なので反転して `rst` へ入れる。
+20K の `fir_top` はボタン (押すと 1) をそのまま `rst` に受けるので、20K では包みが要らず、9K で要る (12-5 などとは逆の向き)。
+
+```verilog
+// 07-fir-top-9k.v  10-7 の fir_top を Tang Nano 9K に載せる包み。9K のボタンは押すと 0 なので反転して rst へ
+module fir_top_9k (
+    input  wire       clk,         // 52 番ピン。ボードの 27 MHz
+    input  wire       rst_n,       // 4 番ピン。ボードの押しボタン (押すと 0)
+    output wire       adc_cs_n,    // MCP3008 の CS/SHDN (10 番)。ヘッダの 30 番 (IO48)
+    output wire       adc_sclk,    // MCP3008 の CLK (13 番)。ヘッダの 27 番 (IO32)
+    output wire       adc_din,     // MCP3008 の DIN (11 番)。ヘッダの 29 番 (IO49)
+    input  wire       adc_dout,    // MCP3008 の DOUT (12 番)。ヘッダの 28 番 (IO31)
+    output wire [7:0] dac          // R-2R へ。ヘッダの 13〜20 番 (dac[0] が 13 番)
+);
+    fir_top u (.clk(clk), .rst(~rst_n), .adc_cs_n(adc_cs_n), .adc_sclk(adc_sclk),
+               .adc_din(adc_din), .adc_dout(adc_dout), .dac(dac));
+endmodule
+```
+
+制約ファイル `07-fir-top-9k.cst`:
+
+```text
+// 07-fir-top-9k.cst  Tang Nano 9K の制約。番号は FPGA のピン番号 (ボードの印字の数)
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+// MCP3008 へ。ヘッダの 27〜30 番 (3.3 V の列)
+IO_LOC "adc_sclk" 32;
+IO_PORT "adc_sclk" IO_TYPE=LVCMOS33;
+IO_LOC "adc_dout" 31;
+IO_PORT "adc_dout" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "adc_din" 49;
+IO_PORT "adc_din" IO_TYPE=LVCMOS33;
+IO_LOC "adc_cs_n" 48;
+IO_PORT "adc_cs_n" IO_TYPE=LVCMOS33;
+// R-2R へ。ヘッダの 13〜20 番 (12-5 の 9K と同じピン)
+IO_LOC "dac[7]" 55;
+IO_LOC "dac[6]" 54;
+IO_LOC "dac[5]" 53;
+IO_LOC "dac[4]" 51;
+IO_LOC "dac[3]" 42;
+IO_LOC "dac[2]" 41;
+IO_LOC "dac[1]" 35;
+IO_LOC "dac[0]" 40;
+IO_PORT "dac[7]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[6]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[5]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[4]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[3]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[2]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[1]" IO_TYPE=LVCMOS33;
+IO_PORT "dac[0]" IO_TYPE=LVCMOS33;
+```
+
+打ち方は 8-4 の 9K と同じ (書き込みは未実行。yosys 0.70+16、nextpnr-himbaechel 0.11.1-63、gowin_pack)。
+
+```bash
+# WSL2 の bash
+verilator --lint-only -Wall --top-module fir_top_9k fir_top_9k.v fir_top.v fir5.v
+verilator --binary --timing --top-module tb_fir_sweep_9k tb_fir_sweep_9k.v fir_top_9k.v fir_top.v fir5.v
+./obj_dir/Vtb_fir_sweep_9k
+yosys -p "read_verilog fir_top_9k.v fir_top.v fir5.v; synth_gowin -top fir_top_9k -json top9k.json; stat"
+nextpnr-himbaechel --json top9k.json --write pnr9k.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C \
+    --vopt cst=fir_top_9k.cst --freq 27
+gowin_pack -d GW1N-9C -o fir_top_9k.fs pnr9k.json
+openFPGALoader -b tangnano9k fir_top_9k.fs
+```
+
+| 見る所 | yosys 0.33 | yosys 0.70+16 |
+| --- | --- | --- |
+| LUT (LUT1〜LUT4) | 215 (86 + 18 + 15 + 96) | 157 (11 + 23 + 14 + 109) |
+| MUX2_LUT | 76 (MUX2_LUT5 53・MUX2_LUT6 18・MUX2_LUT7 5) | 88 (MUX2_LUT5 56・MUX2_LUT6 20・MUX2_LUT7 8・MUX2_LUT8 4) |
+| ALU | 45 | 35 |
+| FF (DFFR・DFFRE・DFFSE) | 78 (6 + 71 + 1) | 78 (6 + 71 + 1) |
+| IBUF・OBUF | 3・11 | 3・11 |
+| nextpnr の LUT4 (LUT + ALU) | — | 199 / 8 640 |
+| nextpnr の ALU・DFF・IOB | — | 42・78 / 6 480・14 / 276 |
+| nextpnr の最高の周波数の見積り | — | 99.63〜104.69 MHz (27 MHz で PASS) |
+
+- lint は警告 0 件 (Verilator 5.053)。`tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) は `tb_fir_sweep` の `fir_top` を `fir_top_9k` に替えただけの物で、PASS (10 483 標本)、23 点の利得は `07-fir-sweep.csv` と同じ値 (5 kHz −2.94 dB・10 kHz −12.77 dB・15 kHz −35.94 dB) になった
+- 乗算器 (MULT9X9 など) は 9K でも 0 個。GW1NR-9 の LUT4 8 640 個の 2 % ほどで、20K (LUT4 189 / 20 736) と同じく十分に収まる
+- 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 104.52 MHz)。`fir_top_9k.fs` は 2 069 320 バイト。書き込みは**未実行**
+
+</details>
+
 ### 計器の設定
 
 | 計器 | 設定 |
@@ -680,6 +946,8 @@ notes:
 ## シミュレーションでの確かめ
 
 Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/07-fir.v` (`fir5`)・`sim/07-fir-tb.v` (`tb_fir`)・`sim/07-fir-top.v` (`fir_top`)・`sim/07-fir-top.cst`・`sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) を走らせた。
+9K の包みと制約と掃引は `sim/07-fir-top-9k.v` (`fir_top_9k`)・`sim/07-fir-top-9k.cst`・`sim/07-fir-sweep-9k-tb.v` (`tb_fir_sweep_9k`) で、Verilator 5.053 で走らせた。
+この題の `sim/` の名前は 20K が先にできたので、印の無い `07-fir-top` が 20K、`-9k` が 9K である (12 章の題の `-20k` と逆)。
 `fir5` に `ce` を足した後に、前半の項目を全部走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -698,9 +966,15 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 掃引の利得 (図5の ○) | 計算 (FIR と保持) 5 kHz −2.98 dB・10 kHz −13.0 dB・15 kHz −35.5 dB | −2.94・−12.8・−35.9 dB | 合った (差は 8 ビットに丸めた分) |
 | 配置配線 (20K、27 MHz) | 通る | 最大 151.5 MHz。LUT4 189・ALU 60・DFF 78・IOB 14 | 合った |
 | 図3と図4のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |
+| 9K の lint (`-Wall`、`fir_top_9k` を最上位) | 警告 0 件 | 0 件 | 合った |
+| 9K の掃引 (`tb_fir_sweep_9k`) | PASS、23 点が `07-fir-sweep.csv` と同じ | 同じ (10 483 標本、`diff` で差なし) | 合った |
+| 9K の合成 (0.33 / 0.70+16) | LUT 215 / 157・ALU 45 / 35・FF 78 / 78、乗算器 0 | 同じ | 合った |
+| 9K の配置配線 (27 MHz) | 99.63〜104.69 MHz。LUT4 199・ALU 42・DFF 78・IOB 14 | 同じ (`--seed` 1・2・3 が 99.63・101.07・104.69 MHz、指定なしが 104.52 MHz) | 合った |
+| 9K の `gowin_pack` | 2 069 320 バイト | 同じ | 合った |
+| 図6と図7のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |
 
 利得の表 (cos<sup>4</sup>) は算術で出した値で、MCP3008 の模型をつないだ掃引 (図5) で 23 点を確かめた。模型は CLK の数え方と B9〜B0 の出し方だけを真似ていて、ADC の誤差・雑音・入力の容量は入っていない。
-実機は無いので、書き込み・ピンの位置・実機で出る数は確かめていない。
+実機は無いので、書き込み・ピンの位置・実機で出る数は確かめていない (20K も 9K も)。
 
 ## 出典
 
@@ -711,3 +985,4 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 - MCP3008 の速さ (2.7 V で 75 ksps・CLK 1.35 MHz)・t<sub>DO</sub>・t<sub>CSH</sub>: Microchip の [MCP3004/3008 のデータシート](https://cdn-shop.adafruit.com/datasheets/MCP3008.pdf)
 - 20K のヘッダのピンとボードの上の部品の共用: Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) の制約ファイル (`led/blink_leds`・`audio`・`ws2812`・`rgb_lcd`・`nestang` の `.cst`)
 - 20K のピンの並びと電圧: Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+- 9K のピンの並び・1.8 V の BANK3 (IO79〜IO86)・リセットの押しボタン (4 番)・クロック (52 番): Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html) と [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の制約ファイル
