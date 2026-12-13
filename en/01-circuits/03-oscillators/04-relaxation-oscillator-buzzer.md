@@ -234,4 +234,4 @@ the LED is a 2 V model (near 8 mA), and the buzzer is 20 nF beyond R5. **All of 
 
 Original work.
 
-See also: [Relaxation oscillator (Wikipedia)](https://en.wikipedia.org/wiki/Relaxation_oscillator), [Multivibrator (Wikipedia)](https://ja.wikipedia.org/wiki/マルチバイブレータ)
+See also: [Relaxation oscillator (Wikipedia)](https://en.wikipedia.org/wiki/Relaxation_oscillator), [Multivibrator (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/マルチバイブレータ)

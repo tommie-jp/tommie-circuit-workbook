@@ -134,7 +134,7 @@ no oscilloscope waveform figure is given (nothing changes with time, and the num
 The values in the table are calculated values. Take hFE ≈ 150 (a typical value for the 2SC1815). Measure voltages on the DC voltage range of a multimeter, with the − probe on GND (the − rail).
 Get the output current by dividing the measured output voltage by 220 Ω.
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Across DZ (base voltage) | about 4.9 V | The zener voltage at 5.8 mA (a rough guide; see the check below) |
 | Output voltage (emitter, across RL) | about 4.3 V | 4.9 V − V<sub>BE</sub> (0.6 V) |
@@ -174,4 +174,4 @@ The zener current falls to 1.0 mA at 6 V, which agrees with the estimate above (
 
 Original work.
 
-See also: [Zener diode (Wikipedia)](https://ja.wikipedia.org/wiki/ツェナーダイオード), [Linear regulator (Wikipedia)](https://en.wikipedia.org/wiki/Linear_regulator), [Lessons In Electric Circuits Vol. III, Chapter 3 (Diodes and rectifiers)](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html)
+See also: [Zener diode (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ツェナーダイオード), [Linear regulator (Wikipedia)](https://en.wikipedia.org/wiki/Linear_regulator), [Lessons In Electric Circuits Vol. III, Chapter 3 (Diodes and rectifiers)](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html)

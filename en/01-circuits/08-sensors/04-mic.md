@@ -312,7 +312,7 @@ With a large h<sub>FE</sub> the input resistance of Q1 (h<sub>FE</sub> × 26 mV 
 little larger than the 30 in the table.
 Measure DC on the multimeter's DC voltage range, and view the AC on the oscilloscope as in Fig. 5.
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Base current of Q1 | about 43 µA (= (5 − 0.7) / 100 kΩ) | Set by R2 |
 | Collector current of Q1 (no sound) | about 4.3 mA | The LED faintly lit is the operating point |

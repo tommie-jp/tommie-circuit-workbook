@@ -205,4 +205,4 @@ a small step may appear where the output passes about −0.55 V (50 µA × 11 k�
 
 Original work.
 
-See also: [TI LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf), [Operational amplifier (Wikipedia)](https://ja.wikipedia.org/wiki/演算増幅器), [Lessons In Electric Circuits Vol. III, Chapter 8 (Operational amplifiers)](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_8.html)
+See also: [TI LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf), [Operational amplifier (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/演算増幅器), [Lessons In Electric Circuits Vol. III, Chapter 8 (Operational amplifiers)](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_8.html)

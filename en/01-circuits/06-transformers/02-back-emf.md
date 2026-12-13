@@ -151,7 +151,7 @@ the LED is lit for a shorter time than in the table. The forward voltage V<sub>F
 of the LED is taken as 2 V. Measure the current and voltage with a multimeter while S1 stays closed. The LED lights only
 for an instant, so it is easy to miss in a bright place. Darken the room and watch the LED at the moment S1 opens.
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Steady current while S1 is closed | 24.4 mA (= 5 V / (180 + 25) Ω) | Ordinary Ohm's law, set by R1 and the resistance of the coil |
 | Voltage of D1 while S1 is closed | about −0.6 V (= −24.4 mA × 25 Ω. Not lit) | When the current is constant, only the voltage across the winding resistance remains across L1. It is a reverse voltage for D1, so almost no current flows |

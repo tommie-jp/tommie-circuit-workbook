@@ -149,7 +149,7 @@ Calculated values. Measure with the multimeter on a DC voltage range while the L
 hard to read, so lengthen `sleep_ms(500)` in the program (`sleep(0.5)` in MicroPython) to about 5 s
 before measuring.
 
-| Where to measure | Expected value |
+| Measure | Expected value |
 | --- | --- |
 | Between GP15 (pin 20) and GND (while H) | about 3.3 V |
 | Across R1 while GP15 is H | about 1.3 V (3.3 V − 2.0 V) |

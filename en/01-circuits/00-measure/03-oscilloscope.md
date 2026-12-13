@@ -194,7 +194,7 @@ Besides changing the circuit, too much current can flow and damage parts.
 
 ## Values to check
 
-| What to measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Period of the waveform | about 208 µs (≈ 4.8 kHz) | If it matches the calculated value, the R and C values are correct |
 | High time / Low time | about 139 µs / about 69 µs | Duty ratio about 67 % (information a multimeter cannot show) |
@@ -230,4 +230,4 @@ The output High of about 3.5 V and Low of about 0.2 V are the datasheet values o
 
 Original work.
 
-See also: [Oscilloscope (Wikipedia)](https://ja.wikipedia.org/wiki/オシロスコープ), [NE555 datasheet (Texas Instruments, SLFS022K)](https://www.ti.com/lit/ds/symlink/ne555.pdf)
+See also: [Oscilloscope (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/オシロスコープ), [NE555 datasheet (Texas Instruments, SLFS022K)](https://www.ti.com/lit/ds/symlink/ne555.pdf)

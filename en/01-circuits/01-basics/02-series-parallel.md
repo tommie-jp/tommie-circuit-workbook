@@ -131,4 +131,4 @@ the original one, so the meter is in series with the circuit (0-1).
 
 Original work.
 
-See also: [Voltage divider (Wikipedia)](https://ja.wikipedia.org/wiki/分圧器), [Lessons in Electric Circuits Vol. I, Chapter 5: Series-parallel combination circuits](https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_5.html)
+See also: [Voltage divider (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/分圧器), [Lessons in Electric Circuits Vol. I, Chapter 5: Series-parallel combination circuits](https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_5.html)

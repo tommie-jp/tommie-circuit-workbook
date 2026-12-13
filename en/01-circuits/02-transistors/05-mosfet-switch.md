@@ -206,4 +206,4 @@ The gate rise time (a few tens of ns) is a value based on an assumed input capac
 
 Original work.
 
-See also: [MOSFET (Wikipedia)](https://ja.wikipedia.org/wiki/MOSFET), [2N7000 / BS170 datasheet (Vishay, 70226)](https://www.vishay.com/docs/70226/70226.pdf)
+See also: [MOSFET (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/MOSFET), [2N7000 / BS170 datasheet (Vishay, 70226)](https://www.vishay.com/docs/70226/70226.pdf)

@@ -219,4 +219,4 @@ The NE555 is a behavioral model (the same as `sim/02-555-astable.cir` in 3-2: co
 
 Original work.
 
-See also: [555 timer IC (Wikipedia)](https://ja.wikipedia.org/wiki/555), [NE555 datasheet (Texas Instruments, SLFS022K)](https://www.ti.com/lit/ds/symlink/ne555.pdf)
+See also: [555 timer IC (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/555), [NE555 datasheet (Texas Instruments, SLFS022K)](https://www.ti.com/lit/ds/symlink/ne555.pdf)

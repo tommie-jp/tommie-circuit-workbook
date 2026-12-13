@@ -312,4 +312,4 @@ put the input on CH1 and the output on CH2.
 
 Original work.
 
-See also: [Low-pass filter (Wikipedia)](https://ja.wikipedia.org/wiki/ローパスフィルタ), [High-pass filter (Wikipedia)](https://ja.wikipedia.org/wiki/ハイパスフィルタ)
+See also: [Low-pass filter (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ローパスフィルタ), [High-pass filter (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ハイパスフィルタ)

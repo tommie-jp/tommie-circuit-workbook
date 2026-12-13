@@ -227,4 +227,4 @@ Two things can be checked by arithmetic:
 
 Original work.
 
-See also: [Crystal oscillator (Wikipedia)](https://ja.wikipedia.org/wiki/水晶発振器), [Pierce oscillator (Wikipedia)](https://en.wikipedia.org/wiki/Pierce_oscillator), [TI SN74HC04 datasheet](https://www.ti.com/lit/ds/symlink/sn74hc04.pdf)
+See also: [Crystal oscillator (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/水晶発振器), [Pierce oscillator (Wikipedia)](https://en.wikipedia.org/wiki/Pierce_oscillator), [TI SN74HC04 datasheet](https://www.ti.com/lit/ds/symlink/sn74hc04.pdf)

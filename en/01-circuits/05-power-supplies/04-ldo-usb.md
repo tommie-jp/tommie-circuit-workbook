@@ -253,7 +253,7 @@ voltage and current, so no oscilloscope waveform figure is given. Set Scope to D
 
 The values in the table are calculated values. Measure voltages with the multimeter's DC voltage range, with the − probe on GND (the − rail).
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Voltage at OUT | 3.30 V | The fixed output of the AMS1117-3.3 |
 | Current in Dled | about 8.7 mA | (3.3 V − 2.0 V) ÷ 150 Ω |

@@ -125,7 +125,7 @@ the cathode of the LED (top − rail) are the same GND.
 Set the multimeter to a DC voltage range, keep it across C1, and flip the switch to see how the reading changes.
 Readings in seconds are only a rough guide because the multimeter display lags. For an accurate reading, use the oscilloscope in the second half. The capacitance of an electrolytic capacitor varies by ±20 %, so τ also shifts between 0.8 and 1.2 s.
 
-| What to measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | C1 voltage 1 s after charging starts | about 3.16 V (5 V × 0.632) | At 1τ the capacitor is charged to 63 % (calculated value) |
 | C1 voltage 5 s after charging starts | about 4.97 V (almost fully charged) | At 5τ it has almost settled |
@@ -294,7 +294,7 @@ measure: [vpp, vmax, vmin, avg]
 
 ### Values to check
 
-| What to measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | CH2 1 ms after the rising edge | about 3.16 V (5 V × 0.632, calculated value) | At 1τ the capacitor is charged to 63 % |
 | CH2 1 ms after the falling edge | about 1.83 V (4.97 V × 0.368, calculated value) | Discharge has the same τ, and falls to 37 % in 1τ |
@@ -353,4 +353,4 @@ measure: [vmax, vmin, rise]
 
 Original work.
 
-See also: [Time constant (Wikipedia)](https://ja.wikipedia.org/wiki/時定数), [RC circuit (Wikipedia)](https://ja.wikipedia.org/wiki/RC回路), [Lessons in Electric Circuits Vol. I, Chapter 16: RC and L/R time constants](https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_16.html)
+See also: [Time constant (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/時定数), [RC circuit (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/RC回路), [Lessons in Electric Circuits Vol. I, Chapter 16: RC and L/R time constants](https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_16.html)

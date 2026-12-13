@@ -236,4 +236,4 @@ The op amp is a simple one-pole model. The output High is V+ − 1.5 V = 3.5 V, 
 
 Original work.
 
-See also: [Comparator (Wikipedia)](https://ja.wikipedia.org/wiki/コンパレータ), [Photoresistor (Wikipedia)](https://ja.wikipedia.org/wiki/光導電セル), [TI LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf)
+See also: [Comparator (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/コンパレータ), [Photoresistor (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/光導電セル), [TI LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf)

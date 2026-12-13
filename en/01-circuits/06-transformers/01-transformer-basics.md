@@ -196,7 +196,7 @@ were not measured on a real part. The tolerance of the DC resistance is ±20 %, 
 rough guide. Read the voltages with the Measurements of Scope. Measure the resistance of the windings and the continuity
 between the primary and the secondary with a multimeter, after you remove all the wires of the AD3.
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Voltage of the primary (A1-A2) | amplitude 1 V (2.00 Vpp, 0.707 V RMS) | The primary is the same as W1 |
 | Voltage of the secondary (B1-B2), without R1 | amplitude 4.15 V (8.30 Vpp, 2.93 V RMS) | Stepped up 4.15x, following the turns ratio |
@@ -228,4 +228,4 @@ The core loss and the magnetizing current have no values in the catalog, so they
 
 Original work. The values of the transformer are taken from the [catalog of the SANSUI ST series transformers](https://akizukidenshi.com/goodsaffix/st.pdf) (Hashimoto Electric).
 
-See also: [Transformer (Wikipedia)](https://ja.wikipedia.org/wiki/変圧器), [Lessons In Electric Circuits Vol. II, Chapter 9 (Transformers)](https://www.ibiblio.org/kuphaldt/electricCircuits/AC/AC_9.html)
+See also: [Transformer (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/変圧器), [Lessons In Electric Circuits Vol. II, Chapter 9 (Transformers)](https://www.ibiblio.org/kuphaldt/electricCircuits/AC/AC_9.html)

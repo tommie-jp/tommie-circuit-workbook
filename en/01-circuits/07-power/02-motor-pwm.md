@@ -222,7 +222,7 @@ View the PWM waveform on the oscilloscope of the Analog Discovery (1+ on PWM, 2+
 | 75 % | 3.75 V | Turns fast |
 | 100 % (ON all the time) | 5.0 V | Full speed (the same as a direct connection, not PWM) |
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Motor current while running (100 %; put the multimeter's current range in series with the M+ wire) | Tens of mA or less (rough guide) | The datasheet no-load current is 0.018 A at 2 V. It is smaller with a light load |
 | Current with the shaft lightly stopped by a finger (100 %) | About 0.16 A (calculated) | 5 V ÷ (11.8 + 15 + 4.5) Ω. Within the 0.2 A of the 2N7000 and the 200 mA per hole. Do not leave it stopped for long |

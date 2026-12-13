@@ -253,4 +253,4 @@ Q1 and Q2 are the same 2SC1815 model as `09-rf/sim/agc.cir` (IS, VAF, IKF, RB an
 
 Original work.
 
-See also: [Multivibrator (Wikipedia)](https://ja.wikipedia.org/wiki/マルチバイブレータ), [Electronic oscillator (Wikipedia)](https://ja.wikipedia.org/wiki/発振回路)
+See also: [Multivibrator (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/マルチバイブレータ), [Electronic oscillator (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/発振回路)

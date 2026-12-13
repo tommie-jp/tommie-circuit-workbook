@@ -247,4 +247,4 @@ What it shows:
 
 Original work.
 
-See also: [Low-pass filter (Wikipedia)](https://ja.wikipedia.org/wiki/ローパスフィルタ), [High-pass filter (Wikipedia)](https://ja.wikipedia.org/wiki/ハイパスフィルタ)
+See also: [Low-pass filter (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ローパスフィルタ), [High-pass filter (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ハイパスフィルタ)

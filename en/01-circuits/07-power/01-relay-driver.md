@@ -190,7 +190,7 @@ Measure voltages on the multimeter's DC voltage range with the − probe on GND.
 the multimeter's current (mA) range in series between the + rail and `A2` of the coil.
 When the relay pulls, it clicks and the LED (D2) lights.
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Base current (IN = 5 V) | about 4.3 mA (= (5 − 0.7) / 1 kΩ) | Set by R1 |
 | Base current needed to saturate | about 1 to 4 mA (= 100 mA / h<sub>FE</sub>; h<sub>FE</sub> is 100 typical, 25 minimum) | 4.3 mA is plenty for a typical part and still enough for one with the minimum h<sub>FE</sub>. For more margin, make R1 470 Ω (about 9 mA, close to the I<sub>B</sub> = I<sub>C</sub> / 10 at which the datasheet specifies V<sub>CE(sat)</sub>) |

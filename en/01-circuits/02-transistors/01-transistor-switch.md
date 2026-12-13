@@ -158,7 +158,7 @@ Read the two end values with Max and Min in Measurements.
 
 ## Values to check
 
-| What to measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | LED current with W1 = 5 V (across R1 ÷ 330 Ω) | about 8.5 mA | If it matches the calculated value, the transistor is operating in saturation |
 | C-E voltage of Q1 with W1 = 5 V | about 0.2 V (V<sub>CE(sat)</sub>) | In saturation only a small voltage is left across C-E |
@@ -190,4 +190,4 @@ With the model's hFE lowered to 100, RB = 100 kΩ cuts I<sub>C</sub> to the 4 mA
 
 Original work.
 
-See also: [Bipolar junction transistor (Wikipedia)](https://ja.wikipedia.org/wiki/バイポーラトランジスタ), [Lessons in Electric Circuits Vol. III, Chapter 4: Bipolar junction transistors](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_4.html)
+See also: [Bipolar junction transistor (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/バイポーラトランジスタ), [Lessons in Electric Circuits Vol. III, Chapter 4: Bipolar junction transistors](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_4.html)

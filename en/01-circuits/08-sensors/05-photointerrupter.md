@@ -147,7 +147,7 @@ The values in the table are calculated values. Measure voltages with the DC volt
 Q1 also responds to visible light. In sunlight near a window or under an incandescent lamp, Q1 can conduct from the ambient light even when the light of D1 is blocked, and D2 may not light.
 In that case, shade Q1 with your hand or a box and try again.
 
-| Where to measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Current of D1 (IR LED) | About 17.3 mA (= (5 − 1.2) / 220 Ω) | Set by R1 |
 | Divider-point voltage (light passing) | About 0.2–0.4 V (Q1 saturated) | Q1 receives the light and conducts. Saturation needs at least about 0.5 mA (= 4.8 V / 10 kΩ) in R2. The PT204-6C passes 0.7–2.0 mA at 1 mW/cm² (V<sub>CE</sub> = 5 V, datasheet), so D1 1–2 cm away and facing it is enough |

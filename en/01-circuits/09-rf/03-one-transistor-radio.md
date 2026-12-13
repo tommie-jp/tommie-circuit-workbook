@@ -235,7 +235,7 @@ cursors: [250us, 750us]
 
 Calculated values.
 
-| Where to measure | Expected value |
+| Measure | Expected value |
 | --- | --- |
 | Collector voltage of Q1 (multimeter DC voltage, referenced to GND) | About 2.5 V |
 | Collector current of Q1 (measure the voltage across Rc with the multimeter and divide by 1.5 kΩ) | About 1.7 mA |

@@ -217,4 +217,4 @@ The CH2 probe (1 MΩ) is in parallel with R<sub>B</sub>, so with a 2 MΩ finger 
 
 Original work.
 
-See also: [Darlington transistor (Wikipedia)](https://ja.wikipedia.org/wiki/ダーリントン接続), [Bipolar junction transistor (Wikipedia)](https://ja.wikipedia.org/wiki/バイポーラトランジスタ)
+See also: [Darlington transistor (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ダーリントン接続), [Bipolar junction transistor (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/バイポーラトランジスタ)

@@ -272,7 +272,7 @@ measure: [vmax, vmin]
 The values in the table are calculated values. In a measurement, read the voltages with the Scope readout (Measurements)
 and the cursors. Find the currents by dividing the measured voltage by the resistance.
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Output (CH1) | 5.00 V (±4 %, 4.8 to 5.2 V). It does not move when the input changes | Nearly constant when the input is 7 V or more. This is the typical value in the 7805 datasheet: when the input changes by 2 V, the output moves only a few mV (line regulation) |
 | Input (CH2) | 7 V → 8 V → 9 V → 10 V | The difference between V+ and V− set in Supplies |
@@ -297,4 +297,4 @@ is 5 V ÷ 1 kΩ = 5 mA, that in Dled is (5 V − 2.0 V) ÷ 680 Ω ≈ 4.4 mA, an
 
 Original work.
 
-See also: [TI LM340 (7805 family) datasheet](https://www.ti.com/lit/ds/symlink/lm340.pdf), [Three-terminal regulator (Wikipedia)](https://ja.wikipedia.org/wiki/三端子レギュレータ), [Linear regulator (Wikipedia)](https://ja.wikipedia.org/wiki/リニアレギュレータ)
+See also: [TI LM340 (7805 family) datasheet](https://www.ti.com/lit/ds/symlink/lm340.pdf), [Three-terminal regulator (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/三端子レギュレータ), [Linear regulator (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/リニアレギュレータ)

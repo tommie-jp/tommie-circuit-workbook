@@ -307,7 +307,7 @@ measure: [vmax]
 
 The values are calculated. Measure voltages against GND with the multimeter on a DC range, and time with a clock.
 
-| Where to measure | Expected value |
+| Measure | Expected value |
 | --- | --- |
 | PIN 3 (OUT) of U1 just after SWtrig is pressed | Goes H and DLED lights. About 5 V |
 | Time lit | T ≈ 1137 s (about 19 minutes) |

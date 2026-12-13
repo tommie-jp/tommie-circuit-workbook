@@ -204,4 +204,4 @@ The ripple is smaller because the discharge time is shorter than the whole time 
 
 Original work.
 
-See also: [Rectifier (Wikipedia)](https://ja.wikipedia.org/wiki/整流回路), [Smoothing capacitor (Wikipedia)](https://en.wikipedia.org/wiki/Smoothing_capacitor), [Vishay 1N4001 datasheet](https://www.vishay.com/docs/88503/1n4001.pdf), [Lessons In Electric Circuits Vol. III, Chapter 3 (Diodes and rectifiers)](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html)
+See also: [Rectifier (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/整流回路), [Smoothing capacitor (Wikipedia)](https://en.wikipedia.org/wiki/Smoothing_capacitor), [Vishay 1N4001 datasheet](https://www.vishay.com/docs/88503/1n4001.pdf), [Lessons In Electric Circuits Vol. III, Chapter 3 (Diodes and rectifiers)](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html)

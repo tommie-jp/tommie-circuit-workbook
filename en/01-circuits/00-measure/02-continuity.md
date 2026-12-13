@@ -145,4 +145,4 @@ The continuity table (which holes are connected) is about wiring, not circuit va
 
 Original work.
 
-See also: [Breadboard (Wikipedia)](https://ja.wikipedia.org/wiki/ブレッドボード), [Continuity test (Wikipedia)](https://en.wikipedia.org/wiki/Continuity_test)
+See also: [Breadboard (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ブレッドボード), [Continuity test (Wikipedia)](https://en.wikipedia.org/wiki/Continuity_test)

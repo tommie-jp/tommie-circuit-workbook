@@ -109,4 +109,4 @@ The tinySA heights and the dBm of the harmonics are estimates based on assumptio
 Original work. The technical standard for very-low-power radio stations in the Radio Act (322 MHz or below, 500 µV/m at a distance of 3 m) is from
 Article 6 of the [Enforcement Regulations for the Radio Act](https://laws.e-gov.go.jp/law/325M50080000014), Ministry of Internal Affairs and Communications.
 
-See also: [Very-low-power radio station (Wikipedia, in Japanese)](https://ja.wikipedia.org/wiki/微弱無線局)
+See also: [Very-low-power radio station (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/微弱無線局)

@@ -130,7 +130,7 @@ There is no oscilloscope figure. This exercise looks only at DC voltage, current
 
 ## Values to check
 
-| What to measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Voltage across R2 | about 2.5 V | Matches the voltage divider calculation (half and half) |
 | Circuit current | about 0.25 mA | Does not change when the voltmeter is connected (a voltmeter has a very high resistance) |
@@ -155,4 +155,4 @@ The effect of the internal resistance of a real multimeter is covered in 0-4.
 
 Original work.
 
-See also: [Multimeter (Wikipedia)](https://ja.wikipedia.org/wiki/テスター), [Ohm's law (Wikipedia)](https://ja.wikipedia.org/wiki/オームの法則), [Lessons in Electric Circuits Vol. I, Chapter 8: DC metering circuits](https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_8.html)
+See also: [Multimeter (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/テスター), [Ohm's law (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/オームの法則), [Lessons in Electric Circuits Vol. I, Chapter 8: DC metering circuits](https://www.ibiblio.org/kuphaldt/electricCircuits/DC/DC_8.html)

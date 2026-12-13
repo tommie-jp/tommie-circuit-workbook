@@ -227,4 +227,4 @@ When you set it with the knob, turn it until the LED goes out.
 
 Original work.
 
-See also: [Differential amplifier (Wikipedia)](https://ja.wikipedia.org/wiki/差動増幅回路), [Amplifier (Wikipedia)](https://ja.wikipedia.org/wiki/増幅回路)
+See also: [Differential amplifier (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/差動増幅回路), [Amplifier (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/増幅回路)

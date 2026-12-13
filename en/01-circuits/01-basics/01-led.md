@@ -95,7 +95,7 @@ wires:
 Set the multimeter to a DC voltage range and measure across the resistor and across the LED (0-1).
 Divide the voltage across the resistor by 330 Ω to get the current.
 
-| Measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Voltage across the resistor | about 3.0 V | ÷ 330 Ω gives the current (about 9.1 mA) |
 | Voltage across the LED | about 2.0 V | Barely changes when the current changes (a property of diodes) |
@@ -133,4 +133,4 @@ The LED uses the same assumed model as 02-transistors (V<sub>F</sub> about 2.0 V
 
 Original work.
 
-See also: [Light-emitting diode (Wikipedia)](https://ja.wikipedia.org/wiki/発光ダイオード), [Ohm's law (Wikipedia)](https://ja.wikipedia.org/wiki/オームの法則)
+See also: [Light-emitting diode (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/発光ダイオード), [Ohm's law (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/オームの法則)

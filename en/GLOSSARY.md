@@ -52,6 +52,10 @@ The first heading is `# <id> <title>`.
 | 確かめていないこと | What has not been checked |
 | この題で確かめること | What this exercise checks |
 | 詳しく — <話題> | In detail — <topic> |
+| 動作 | How it works |
+| 市販品 | Commercial products |
+| 同調回路だけを VNA で見る | Looking at the tuned circuit alone with the VNA |
+| プログラムでの確かめ (対象外) | Verification with the program (not applicable) |
 
 Folded `<details>` summaries: 図の元 (<fence> フェンス) = "Figure source (<fence> fence)", 結果の表 = "Results table", 配線の細かいこと = "Wiring details".
 
@@ -147,6 +151,39 @@ Alerts keep their kind (`> [!WARNING]`, `> [!NOTE]`). "実機で動かしてい�
 | 方形波 / ボード線図 | square wave / Bode plot | |
 | 遮断周波数 / 利得 | cutoff frequency / gain | |
 | 電験三種 (冊の名) | Denken Level 3 | |
+| 電流を見る抵抗 / 検出抵抗 / シャント抵抗 | current-sense resistor / shunt resistor | |
+| 半固定抵抗 | trimmer potentiometer (trimmer) | "trimmer" after the first use |
+| プルアップ / プルダウン | pull-up / pull-down | |
+| オープンコレクタ / オープンドレイン / ワイヤード AND | open collector / open drain / wired AND | |
+| デューティ比 | duty cycle | |
+| デカップリング / パスコン | decoupling / bypass capacitor | |
+| 積層セラミックコンデンサ | multilayer ceramic capacitor | |
+| 振る舞いのモデル (LTspice) | behavioral model | |
+| 起電力 | EMF | |
+| 開放電圧 / 短絡電流 | open-circuit voltage / short-circuit current | |
+| テブナンの等価回路 | Thévenin equivalent | with the accent |
+| コンプライアンス電圧 | compliance voltage | |
+| オン抵抗 / ボディダイオード | on-resistance / body diode | |
+| ハイサイド / ローサイド | high side / low side | |
+| 熱暴走 / 放熱器 / 接合部の温度 | thermal runaway / heat sink / junction temperature | |
+| 保持電流 / ラッチ電流 | holding current / latching current | thyristors and triacs |
+| チャタリング / チャタリング除去 | contact bounce / debouncing | |
+| 直交 (I/Q) | quadrature | |
+| 局部発振 / 中間周波 / イメージ周波数 | local oscillator (LO) / intermediate frequency (IF) / image frequency | |
+| ミキサー / 変換利得 | mixer / conversion gain | |
+| 包絡線検波 / スロープ検波 / 超再生検波 | envelope detection / slope detection / superregenerative detection | |
+| 選択度 / バーアンテナ / 中波 | selectivity / bar antenna / medium wave (MW) | |
+| 技適 | Giteki (technical conformity certification) | |
+| 微弱無線局 | very-low-power radio station | |
+| A 級 / B 級 / AB 級 / クロスオーバー歪 | class A / class B / class AB / crossover distortion | |
+| ミラー効果 | Miller effect | |
+| 安定化電源 / CV / CC | regulated supply / CV / CC | the instrument is still "bench power supply" |
+| 負荷変動 / リモートセンス | load regulation / remote sense | |
+| 電子負荷 / 被試験物 | electronic load / device under test (DUT) | |
+| 関数発生器 (ファンクションジェネレータ) | function generator | |
+| みの虫クリップ | alligator clip | |
+| 被覆線 | insulated wire | |
+| 変換基板 / DIP 化基板 | breakout board | |
 
 Instruments and tools keep their names: Analog Discovery 3 (AD3), WaveForms (menu names Scope, Wavegen, Supplies,
 Logic, Spectrum, Network, Patterns, Protocol), LiteVNA64, NanoVNA, tinySA Ultra, LTspice, Pico 2, Pico SDK,
@@ -167,10 +204,22 @@ MicroPython, Verilator, Yosys, nextpnr.
 - Section and table headings use sentence case ("Parts list", not "Parts List").
 - Do not write `1s` / `2s` / `0s` for digits (en-check reads them as seconds): use "ones place", "twos place", "zeros and ones".
 - Title limits are by width, not only by count: a `scope`, `spectrum`, `vna`, `graph` or `copper` title is cut with "…" past
-  about 55 characters, a `breadboard` title or `notes:` past about 55–60. Shorten the title and render the figure to check.
+  about 55 characters, a `breadboard` title on a half board past about 50 and `notes:` past about 55–60. Shorten the title and render the figure to check.
 - Inside a figure `title:` and `- text:` annotation do not use a colon followed by a space, `=` or `;` — YAML breaks (the annotation
   disappears from the figure) or the fence's own check refuses it. Use a comma or a dash.
 - Cross-book references: write the book name ("10-3 of the Analog Discovery book").
+- Wikipedia links: the link text ends in "(Wikipedia)" for en.wikipedia.org and "(Wikipedia, Japanese)" for ja.wikipedia.org.
+  A link to a Japanese side note ends in "(in Japanese)".
+- Do not write a decade or a plural of a number with a bare `s` (`1960s`, `555s`): en-check reads it as seconds.
+  Spell decades out ("the nineteen-sixties"), write ranges as "3000 to 3999" and plurals as "555 ICs".
+- A unit written after "peak" (`20 V peak`) is refused: use `20 V<sub>p</sub>`. A product name that contains a unit without a
+  space (`5V ready`) goes in inline code in the link text.
+- Inside a `circuit` title the fence refuses U+2212 and the en dash: write `-5 V` and "Cockcroft-Walton" there (the prose keeps `−` and `–`).
+- Check tables of "Values to check" (測る所 / 期待する値 / 分かること): Measure / Expected value / What it shows.
+  LTspice results tables: Item / Value in the text / LTspice / Result (or Verdict, as the file already has).
+- Code is copied byte for byte. The one exception is a Japanese string inside code (a `print` label): en-check refuses
+  Japanese in a fence, so translate the string and nothing else. The Japanese file stays the source for `npm run pico:test`.
+- IC pin numbers: in prose `pin N`. Keep `PIN N` only where the Japanese chapter writes it in a breadboard figure (chapters 10 and 12).
 
 ## Style
 
@@ -199,6 +248,11 @@ Translate `title:`, annotation text and other human-readable strings. The figure
 (`readable-schematic`, `breadboard-wiring`, `perfboard-wiring`, `copper-board`, `instrument-screen`,
 `readable-graph`) still apply: after translating, render the figure to an image and look at it. English strings
 are often longer than Japanese ones, so check that labels do not overlap or run off the figure.
+To look at the SVGs as PNG, use headless Chrome (`google-chrome --headless --screenshot`). ImageMagick draws `circuit` figures
+blank (they use `currentColor`) and misplaces breadboard part icons; replace `currentColor` with `#000` in a copy if you must use it.
+A perfboard or breadboard figure with `sheets:` cannot be translated yet: the fence joins the title and the sheet name with "・"
+even in English, and `npm run render -- --en` refuses the figure (12-9 waits for that fix).
+
 The first line of a fence (`# Schematic (tommie-fence circuit fence)`) and the image line under it are written
 by `npm run figures`, not by hand.
 

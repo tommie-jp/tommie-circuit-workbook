@@ -169,7 +169,7 @@ Viewing the transmission (S21) and the input (S11) from 50 kHz to 100 MHz with a
 
 Measure the DC voltages (base, emitter, collector) with the multimeter's DC voltage range, referenced to GND, with W1 stopped.
 
-| What to measure | Expected value | What it tells you |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Base voltage (the R1/R2 divider point) | about 1.5 to 1.6 V | Matches the divider calculation |
 | Emitter voltage | about 0.83 V | One diode drop (0.6 to 0.7 V) below the base |
@@ -201,4 +201,4 @@ so read it as "about 0.8 to 0.9 V".
 
 Original work.
 
-See also: [Common collector (Wikipedia)](https://ja.wikipedia.org/wiki/エミッタフォロワ), [Lessons in Electric Circuits Vol. III, Chapter 4: Bipolar junction transistors](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_4.html)
+See also: [Common collector (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/エミッタフォロワ), [Lessons in Electric Circuits Vol. III, Chapter 4: Bipolar junction transistors](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_4.html)

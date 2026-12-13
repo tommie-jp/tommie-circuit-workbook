@@ -187,4 +187,4 @@ so LTspice does not check the output impedance in the text (300 Ω ÷ (1 + A)); 
 
 Original work.
 
-See also: [TI LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf), [Voltage follower (Wikipedia)](https://en.wikipedia.org/wiki/Voltage_follower), [Operational amplifier (Wikipedia)](https://ja.wikipedia.org/wiki/オペアンプ)
+See also: [TI LM358 datasheet](https://www.ti.com/lit/ds/symlink/lm358.pdf), [Voltage follower (Wikipedia)](https://en.wikipedia.org/wiki/Voltage_follower), [Operational amplifier (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/オペアンプ)

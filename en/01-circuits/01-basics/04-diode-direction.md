@@ -120,7 +120,7 @@ No oscilloscope figure is given. This exercise looks only at DC voltage and curr
 
 Use the DC voltage range of a multimeter to measure across each LED and each resistor. Get the current by dividing the voltage across the resistor by 330 Ω.
 
-| Where to measure | Expected value | What it shows |
+| Measure | Expected value | What it shows |
 | --- | --- | --- |
 | Across D1 (red) | about 2.0 V | V<sub>F</sub> is fixed for each color |
 | Across D2 (blue) | about 3.2 V | V<sub>F</sub> is higher than red (blue and white are usually high, red and yellow low) |
@@ -145,4 +145,4 @@ Use the DC voltage range of a multimeter to measure across each LED and each res
 
 Original work.
 
-See also: [Diode (Wikipedia)](https://ja.wikipedia.org/wiki/ダイオード), [Light-emitting diode (Wikipedia)](https://ja.wikipedia.org/wiki/発光ダイオード), [Lessons in Electric Circuits Vol. III, Chapter 3: Diodes and rectifiers](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html)
+See also: [Diode (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ダイオード), [Light-emitting diode (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/発光ダイオード), [Lessons in Electric Circuits Vol. III, Chapter 3: Diodes and rectifiers](https://www.ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html)

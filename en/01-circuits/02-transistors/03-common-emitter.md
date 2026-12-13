@@ -218,4 +218,4 @@ The differences at the emitter and collector (0.07 to 0.15 V) are within 10 % an
 
 Original work.
 
-See also: [Common emitter (Wikipedia)](https://ja.wikipedia.org/wiki/エミッタ接地回路), [Common emitter (Wikipedia)](https://en.wikipedia.org/wiki/Common_emitter)
+See also: [Common emitter (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/エミッタ接地回路), [Common emitter (Wikipedia)](https://en.wikipedia.org/wiki/Common_emitter)
