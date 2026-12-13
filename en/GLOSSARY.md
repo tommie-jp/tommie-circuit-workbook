@@ -56,6 +56,11 @@ The first heading is `# <id> <title>`.
 | 市販品 | Commercial products |
 | 同調回路だけを VNA で見る | Looking at the tuned circuit alone with the VNA |
 | プログラムでの確かめ (対象外) | Verification with the program (not applicable) |
+| 見るべき値 (実行結果) | Values to check (results of the run) |
+| シミュレーションでの確かめ (対象外) | Verification by simulation (not applicable) |
+| 動かす (シミュレーション) | Run it (simulation) |
+| 読めること | What the results show |
+| ねらい | Aim |
 
 Folded `<details>` summaries: 図の元 (<fence> フェンス) = "Figure source (<fence> fence)", 結果の表 = "Results table", 配線の細かいこと = "Wiring details".
 
@@ -212,6 +217,25 @@ Alerts keep their kind (`> [!WARNING]`, `> [!NOTE]`). "実機で動かしてい�
 | バラン / 平衡 / 不平衡 | balun / balanced / unbalanced | |
 | 島 (銅張り基板) / ベタ | island / ground plane | |
 | 〃 (表の同上) | (same) | |
+| 状態機械 / 状態遷移図 / ムーア型 / ミーリー型 | state machine (FSM) / state diagram / Moore machine / Mealy machine | 06-fpga |
+| ひげ (ハザード) / 静的ハザード | glitch (hazard) / static hazard | |
+| 跳ね (チャタリング) | bounce | same as contact bounce |
+| 替え玉 (PC 用の模型) | stand-in | |
+| 仮の目盛 | provisional scale | a time axis drawn with an assumed clock |
+| 刻み (タイマー・ボーレート) | tick | |
+| 退役した命令 (リタイア) | retired instructions | |
+| ブロック RAM / 分散 RAM | block RAM / distributed RAM | |
+| 桁上げの鎖 | carry chain | |
+| 分周器 / 分周カウンタ | clock divider / divider counter | |
+| リセットの同期化 / クロックをまたぐ | reset synchronization / crossing clocks (CDC) | |
+| 回帰試験 / 参照モデル / 反例 | regression test / reference model / counterexample | |
+| 有界モデル検査 / 即時・並行アサーション | bounded model checking / immediate, concurrent assertion | |
+| 最長系列 / 擬似乱数 | maximal-length sequence / pseudo-random numbers | |
+| 4 値 / 2 値 (シミュレータ) | four-state / two-state | |
+| ダイナミック点灯 / 7 セグ | multiplexing / 7-segment display (7-seg in a figure title) | |
+| フレームエラー / 再 START / 生成多項式 | framing error / repeated START / generator polynomial | |
+| フロントポーチ / バックポーチ / ドットクロック | front porch / back porch / dot clock | |
+| 「NNN 台」の番地 | the NNN range | no bare `s` |
 
 Instruments and tools keep their names: Analog Discovery 3 (AD3), WaveForms (menu names Scope, Wavegen, Supplies,
 Logic, Spectrum, Network, Patterns, Protocol), LiteVNA64, NanoVNA, tinySA Ultra, LTspice, Pico 2, Pico SDK,
@@ -249,8 +273,12 @@ MicroPython, Verilator, Yosys, nextpnr.
   Japanese in a fence, so translate the string and nothing else. The Japanese file stays the source for `npm run pico:test`.
 - IC pin numbers: in prose `pin N`. Keep `PIN N` only where the Japanese chapter writes it in a breadboard figure (chapters 10 and 12).
 - Measured or calculated data for a figure (`data:` → `.csv`, `.s1p`, `.s2p`): every fence refuses `/` and `..` in `data:`, so copy the
-  Japanese file byte for byte, under the same name, into the English chapter folder, and keep the `data:` line as in the Japanese fence
-  (only a legend word such as 計算 → "calculated" is translated). The copy must stay identical to the Japanese file.
+  Japanese file under the same name into the English chapter folder, and keep the `data:` line as in the Japanese fence
+  (only a legend word such as 計算 → "calculated" is translated). The rows of numbers must stay identical to the Japanese file.
+  In a `.csv` / `.txt` copy the `#` lines and the column heading line may be translated, and must be when the heading is
+  Japanese: a `graph` fence matches a column to a line by its name and unit, and shows the heading in the legend
+  ("周波数 (Hz),FIR と保持 (dB)" → "Frequency (Hz),FIR and hold (dB)"). `.s1p` / `.s2p` copies stay byte for byte.
+  en-check compares them that way.
 - Inside a `circuit` title the fence also refuses `±`, `×` and Greek letters such as `τ`: write "plus/minus 5 V", "times", "time constant".
 - Japanese reading notes for units and letters ("(キロオーム)", "µ はマイクロ") are dropped. A Greek letter used as a symbol still gets its name once.
 - A fence name in Japanese (a device pin such as 端) is translated (`end`) everywhere it appears in that fence, because en-check refuses Japanese in a fence.
@@ -260,6 +288,13 @@ MicroPython, Verilator, Yosys, nextpnr.
 - `参考:` is "See also:". Results table headings: 図の読み値 = "Figure reading", 本文の数字 = "Value in the text", 判定 = "Verdict", 合う = "Agrees".
 - A hand-drawn SVG with Japanese text gets an English copy in the English chapter folder. A photo is not copied: point to the Japanese one by a relative path.
 - A side note (`<NN>-<name>/README.md`) is not translated yet: link to the Japanese one and end the link text with "(in Japanese)".
+  A link to a Japanese page elsewhere (docs.github.com/ja, MDN in Japanese, a Japanese document in another repository) also ends in "(in Japanese)".
+- The battery box label in a breadboard figure (単3×3 4.5V) is `Batt 4.5V (3xAA)` — not wider than the Japanese label.
+- The first line of a command block that names where to type it: `# bash on WSL2`, `# PowerShell on Windows`,
+  `# PowerShell on Windows (run as administrator)`.
+- When a `logic`, `scope` or `breadboard` title has to be shortened, drop a sub-clause only if the prose already says it
+  (or put it in the sentence under the figure). "(assumed)" stands for "drawn with an assumed clock, not measured".
+- Exercise titles in the front matter are in sentence case, like the section headings.
 
 ## Style
 

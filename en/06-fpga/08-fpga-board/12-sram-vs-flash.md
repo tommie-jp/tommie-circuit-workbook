@@ -1,0 +1,280 @@
+---
+book: fpga
+chapter: 8
+id: 8-12
+title: Programming that disappears at power-off, and programming that stays
+tier: 100
+source: 自作
+board: BB
+device: FPGA
+ja: 0b70b023006b931b49cb7e5db322a06e5939024e
+---
+
+# 8-12 Programming that disappears at power-off, and programming that stays
+
+> [!WARNING]
+> **This exercise has not been built on hardware.** The form of the programming commands was read from `--help` and the documents of openFPGALoader,
+> and the bitstream sizes were counted from files made with gowin_pack. **Programming the board and the power-cycle check have not been run.**
+> The time from power-on to start in the "Values to check" is "measure and write", with no fixed number.
+
+The `openFPGALoader -b tangnano9k top.fs` of 8-4 puts the circuit on the FPGA, but **it disappears when the power goes off**.
+Unplug the USB and plug it back in, and the board returns to its state before programming.
+This exercise lays out the difference between programming that disappears and programming that stays, the form of the commands, and the steps for checking on hardware.
+
+The wiring diagram shows the wiring of "Steps for checking on hardware" below (one wire added to the wiring of 8-3). There is no `logic` figure,
+because the value to look at (the time from power-on to start) is not fixed in advance but measured and written.
+
+## Why it disappears
+
+The LUT tables, the use of the FFs and the routing switches inside the FPGA (8-1) are held in **SRAM**, a memory that loses its contents when the power goes off.
+Writing `top.fs` to SRAM makes it run at once. Its contents vanish at power-off, so at the next power-on it is empty again.
+
+To keep it, write the same contents also to a memory that keeps them without power (**flash**). At power-on, the FPGA
+reads the contents from flash and puts them into SRAM.
+
+| Where to write | Write speed | At power-off | When to use |
+| --- | --- | --- | --- |
+| SRAM | fast (rough guide. The number is "measure and write") | **disappears** | while trying and fixing |
+| Flash | slow (erase, then write. Rough guide) | **stays**. Runs by itself at power-on | when the circuit is decided |
+
+The Sipeed example page, in its explanation of the programming tool, uses SRAM as the example ("We'll use download to SRAM as an example"),
+and says that to keep it with no power you change the access mode ("If you need to store firmware with no power, just change Access mode and choose your target .fs file").
+
+## Commands
+
+The programming tool used in 8-4 is openFPGALoader. Here are the descriptions from `--help` (v1.1.1).
+
+| Option | Description in `--help` | Destination |
+| --- | --- | --- |
+| `-m` (`--write-sram`) | write bitstream in SRAM (default: true) | the FPGA's SRAM. This is the default |
+| `-f` (`--write-flash`) | write bitstream in flash (default: false) | flash |
+| `--external-flash` | select ext flash for device with internal and external storage | on an FPGA with both internal and external storage, selects the external one |
+| `--verify` | Verify write operation (SPI Flash only) | reads back after writing to check (SPI flash only) |
+| `--detect` | detect FPGA, add -f to show connected flash | reads the FPGA model number. With `-f` added, it also shows the connected flash |
+
+`-m`, `-f` and `--dump-flash` cannot be given together (`Error: --write-flash, --write-sram and --dump-flash are mutually exclusive`).
+
+### Programming the Tang Nano 9K — what the documents confirm and what they do not
+
+Reading the Gowin page of openFPGALoader (`doc/vendors/gowin.rst`) gave the following.
+
+| Topic | What it says |
+| --- | --- |
+| SRAM (`-m`) | the board names accepted by `-b` include `tangnano9k` (`openFPGALoader -m -b BOARD_NAME *.fs`) |
+| Flash (`-f`) | "Only with Trenz TEC0117, runber, brs-100-gw1nr9 and epm11". **The Tang Nano 9K is not in this list** |
+| External SPI flash | "using `--external-flash` instead of `-f` writes to an external SPI flash connected to MSPI" |
+
+- **This exercise cannot say that writing to the Tang Nano 9K with `-f` makes it stay.** Whether the `-f` mentioned in the programming section of 8-4 writes to flash on the Tang Nano 9K
+  could not be confirmed from the page above (**not verified**). Try `--detect -f` and writing to flash on hardware, and add the results to this table
+- `--external-flash`, which writes to external flash, is on the page. The external SPI flash of the Tang Nano 9K is 32 Mbit (8-2)
+- Whether the Tang Nano 9K's FPGA has "internal flash" has not been checked in this exercise (**not verified**)
+
+```bash
+# bash on WSL2
+# while trying and fixing (SRAM. Disappears at power-off)
+openFPGALoader -b tangnano9k top.fs
+
+# write to the external SPI flash (the form on the page. Whether it stays is checked on hardware)
+openFPGALoader -b tangnano9k --external-flash --verify top.fs
+```
+
+Both are **not run**.
+
+## Bitstream size
+
+Whether it fits in flash was checked from the size of the bitstreams made with gowin_pack.
+The four circuits of 8-4, 8-8, 8-9 and 8-10 (with different numbers of LUTs and FFs) were made with `-d GW1N-9C`.
+
+| Circuit | Size of `.fs` (characters) |
+| --- | --- |
+| Blinker of 8-4 (`top`) | 2,069,320 |
+| TD4 of 8-23 with ROM added | 2,069,320 |
+| Push button and 7-segment display of 8-9 | 2,069,320 |
+| PLL of 8-10 | 2,069,320 |
+
+- **Small or large, the circuit gives the same size.** One 24-bit counter of 8-4 and the TD4 of 8-8 make no difference.
+  The `.fs` lists the configuration of the whole FPGA, so it includes the settings (0 or 1) of the unused parts too
+- The `.fs` is a file of only `0` and `1` characters, 728 lines. **Without line breaks it is 2,068,592 characters (bits)**, about 258 kilobytes (calculated value)
+- The external SPI flash is 32 Mbit, so one circuit uses about 6 % (calculated value, from the value of 8-2 and the numbers above)
+- With `-c` (`--compress`) of gowin_pack, the same circuits gave 349,472 to 362,784 characters (different per circuit).
+  Whether openFPGALoader accepts a compressed `.fs` has not been checked in this exercise
+
+## Steps for checking on hardware
+
+Use the `blink` of 8-4 (blinking at 1 Hz). **Not run**.
+
+| Step | What to do | What to look at |
+| --- | --- | --- |
+| 1 | Add one wire to the wiring of 8-3, from `3V3` of the Tang Nano 9K (pin 25, column 24 of the upper row) to DIO1 of the AD3. Enable DIO0 (IO38) and DIO1 in Logic | DIO1 is H at 3.3 V |
+| 2 | Write to SRAM (`openFPGALoader -b tangnano9k top.fs`) | the board LED and DIO0 blink at 1 Hz |
+| 3 | Remove the batteries, unplug the USB and plug it back in | **the LED does not blink**. DIO0 does not move (back to the state before programming) |
+| 4 | Write to flash (`--external-flash`. This step checks whether it stays) | programming finishes and the LED blinks |
+| 5 | With the batteries still removed, unplug the USB and plug it back in | if it blinks, it stayed. If not, this way of writing does not make it stay |
+| 6 | If it ran in step 5, trigger on the rising edge of DIO1 and measure the time to the first change of DIO0 | the table below |
+
+If it did not run in step 5, the `--external-flash` form of this exercise does not match the settings inside the Tang Nano 9K.
+Add the result to this exercise together with the form of the programming command.
+
+**If the batteries are connected ("Running on batteries" in 8-3), remove them before steps 3, 5 and 6.** With them connected, the board keeps running on the batteries even with the USB unplugged,
+and the power is not really cycled.
+
+## Parts
+
+| Part | Value / part number | Qty | Role |
+| --- | --- | --- | --- |
+| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | The FPGA board. Power and programming from USB-C |
+| — | Breadboard (full, 63 columns) | 1 | as in 8-3 |
+| — | Jumper wires | 8 | 3 for GND, 2 for DIO, 3 for the battery + |
+| — | USB-C cable (one that carries data) | 1 | The PC and the board. Unplugging and plugging cycles the power |
+| BAT | 3 AA batteries and a battery box (4.5 V) | 1 | The power supply when running away from the PC (8-3). **Remove it for the power cycles of this exercise** |
+| D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries (8-3) |
+| AD | Analog Discovery 3 | 1 | Logic reads IO38 and 3V3 |
+
+## Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-1.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 1 The wiring of 8-3 plus a wire from 3V3 to DIO1
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, GND, DIO1]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t35 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+  - a24 -- AD.DIO1 yellow [v-200, h250, v530]
+```
+
+</details>
+
+- The placement is the same as in 8-3 (`@ b1`). IO38 (pin 1) goes from `j1` to DIO0, and `3V3` (pin 25) from column 24 of the upper row (`a24`) to DIO1
+- `a24` sits between GND (column 23) and the battery wire (from column 28). To cross no other wire, the yellow wire leaves `a24` straight up, goes round above the battery box, and comes down between columns 36 and 37
+- The battery − goes to the − rail at column 35 (column 29 in 8-3, moved to bring the battery box inside the yellow wire). The upper and lower − rails are joined at column 39
+- The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into the `5V` pin has not been checked
+- **In this exercise, remove the batteries before the power-cycle steps (3, 5, 6)** (pull the battery + lead out of `a28`).
+  With the batteries connected, the board keeps running on them even with the USB unplugged, and the SRAM contents do not vanish. The power is not really cycled
+- DIO1 gets 3.3 V, within the range of the AD3 DIO. Do not run a wire from the + rail (the battery's approximately 4.2 V) to a DIO
+
+### Building it with the Tang Nano 20K
+
+The placement and the battery wiring are the same as Fig. 3 of 8-3, on a full breadboard so that the DIO1 wire can go round to the right.
+The blinker is the 20K form of 8-4 (`sim/04-blink-flow-20k.v` and `.cst`), with `blink_out` on header pin 1 (IO73).
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 2 With the 20K, 3V3 is pin 25 (column 25)
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Batt 4.5V (3xAA)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, GND, DIO1]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - -t34 -- -b34 black
+  - AD.GND -- -b27 black
+  - AD.DIO0 -- i10 green
+  - a25 -- AD.DIO1 yellow [v-18, h130, v355]
+```
+
+</details>
+
+| Wire | 9K | 20K |
+| --- | --- | --- |
+| DIO0 (blink) | IO38 (pin 1, `j1`) | IO73 (pin 1, `i10`) |
+| DIO1 (power) | `3V3` (pin 25, `a24`) | `3V3_25` (pin 25, `a25`) |
+| Board `5V` / `GND` | pin 31 (`a18`) / pin 26 (`a23`) | pin 40 (`a10`) / pin 39 (`a11`) |
+
+- The 20K has two 3.3 V pins, 19 and 25. Using pin 25 in the upper row, with the batteries on the left, the yellow wire only crosses the upper band to the right and meets no other wire.
+  The 20K board covers up to column 30, so the yellow wire comes down between columns 31 and 32. The upper and lower − rails are joined at column 34
+- In the programming command, `-b tangnano9k` becomes `-b tangnano20k` (8-25).
+  **How to write the 20K's flash (`-f` or `--external-flash`) has not been checked.** The 20K's flash is 64 Mbit (8-2)
+- The 20K bitstream is larger than the 9K one. The `.fs` made from `sim/04-blink-flow-20k.v` with the commands of 8-25 is 1,358 lines, 4,618,782 characters,
+  4,617,424 bits without line breaks (about 577 kilobytes, calculated value). That is about 7 % of the 64 Mbit flash (calculated value). The 20K circuit of 8-17 gave the same size
+
+## Instrument settings
+
+The settings for checking on hardware.
+
+| Instrument | Setting |
+| --- | --- |
+| Logic | Enable DIO0 and DIO1. The DIO is 3.3 V. Share GND (0-4) |
+| Time base | start at 100 ms/div (1 s window). If the start time is outside the window, 500 ms/div (5 s window) |
+| Sampling | 1 kS/s (1 ms steps. Enough to read the start time in ms) |
+| Trigger | rising edge of DIO1 (3V3). Wait in Single mode, then plug in the USB |
+
+## Values to check
+
+| Item | Value to check | Where it comes from |
+| --- | --- | --- |
+| Blinking after writing to SRAM and replugging the USB | **none** (SRAM is lost. Rough guide) | checked in step 3 |
+| Blinking after writing to flash and replugging the USB | measure and write | checked in step 5 |
+| Time from power-on to the first change | measure and write (the first inversion of blink is 0.5 s after the reset is released. Subtract 0.5 s from the measured value to get the time to start) | step 6 |
+| Size of `.fs` | 2,069,320 characters (independent of the circuit) | gowin_pack output |
+| Number of bits in the `.fs` | 2,068,592 (without line breaks) | same |
+| Share of the external flash used | about 6 % (calculated value) | the numbers above and the 32 Mbit of 8-2 |
+
+## Verification by simulation (not applicable)
+
+This exercise is about the destinations of openFPGALoader (SRAM and flash) and the size of the `.fs`, and has no Verilog. Checking it needs openFPGALoader, gowin_pack
+and a real Tang Nano 9K. They are not in this environment, so the wording of `--help` and the size of the `.fs` have not been checked.
+
+Only the size of the 20K `.fs` was counted, by making the 20K blinker of 8-4
+(`sim/04-blink-flow-20k.v` and `.cst`) with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+
+| Item | Value in the text | Run result | Verdict |
+| --- | --- | --- | --- |
+| 20K `.fs` (`-d GW2A-18C`) | 1,358 lines, 4,618,782 characters, 4,617,424 without line breaks | same (place-and-route PASS at 27 MHz). The 20K circuit of 8-17 gives the same size | Agrees (programming not run) |
+
+## Sources
+
+Original work.
+
+- Form and descriptions of the commands (`-m` `-f` `--external-flash` `--verify` `--detect`): `--help` of openFPGALoader v1.1.1 (in OSS CAD Suite 2026-10-10)
+- Description of Gowin programming (boards supported by `-m`, `-f` only for Trenz TEC0117, runber, brs-100-gw1nr9 and epm11, `--external-flash`):
+  `doc/vendors/gowin.rst` of [openFPGALoader](https://github.com/trabucayre/openFPGALoader)
+- Using writing to SRAM as the example, and changing the access mode to keep it with no power:
+  Sipeed's [Tang Nano 9K LED example](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/examples/led.html)
+- External SPI flash of 32 Mbit: the table of 8-2 (Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html))

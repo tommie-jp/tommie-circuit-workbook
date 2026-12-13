@@ -1,0 +1,345 @@
+---
+book: fpga
+chapter: 11
+id: 11-17
+title: Putting PicoRV32 on a real FPGA — comparing the same machine code with the Soft-FPGA
+tier: 300
+source: 自作 (CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1、最上位のリセットの作りは 11-12)
+board: BB
+device: FPGA
+ja: d75efeec639f9ee59edb92e78fc4ec0295c33e9a
+---
+
+# 11-17 Putting PicoRV32 on a real FPGA — comparing the same machine code with the Soft-FPGA
+
+> [!WARNING]
+> **This exercise has not been built on hardware.** The Verilog passed Verilator's lint, the UART pin and the output pin were checked on a 27 MHz testbench,
+> and synthesis, place and route and bitstream generation were run on a PC. Programming, display over USB serial and measurement with the AD3 were not done.
+> The "Values to check" are simulation values and calculated values, not measured values.
+
+In 11-16, PicoRV32 ran on the Pico 2 Soft-FPGA, and we built a way to measure "instructions per second" from the period of an output pin.
+In this exercise **the same Verilog and the same machine code** (`blink.hex`) go onto a real FPGA (Tang Nano 9K).
+On the FPGA one clock is set by the 27 MHz crystal. The output pin toggles every 15 019 clocks, as in 11-16, so the period follows by calculation.
+Measure it with the AD3 and put it beside the Soft-FPGA value. `Hello, RISC-V!` appears on the PC terminal.
+
+The circuit uses the same breadboard as 11-12 (Tang Nano 9K, USB-serial adapter, AD3). See [Fig. 2 and Fig. 3 of 11-12](12-6502-fpga.md)
+(this exercise only changes the circuit loaded onto the board of an earlier exercise, so the schematic and wiring diagram are not repeated). Only the roles of the pins change.
+
+| Pin (role in 11-12) | Role in this exercise | AD3 |
+| --- | --- | --- |
+| IO27 (`TXD`) | `uart_tx`. To the RXD of the USB serial | DIO0 |
+| IO25 (`KBD`) | `pin0`. Output pin 0 | DIO2 |
+| IO26 (`DSP`) | `dbg_trap`. 1 when the CPU stops | DIO3 |
+| IO28 (`RXD`) | not used. **Remove the wire from the TXD of the USB serial** | (DIO1 not used) |
+
+The FPGA pins are 3.3 V (0-3). All pins used are in the 3.3 V rows; the 1.8 V `IO79`-`IO86` are not used. Use a USB-serial adapter with 3.3 V signals (11-12).
+IO28's wire is removed because this circuit does not use IO28, and how unused pins are handled is decided by the tools. With the wire removed there is no risk of fighting the USB serial output.
+The wiring for running on batteries is also as in Fig. 3 of 11-12 (from battery + through D<sub>1</sub> to the board's `5V`. As in 8-3, whether it runs when fed from `5V` has not been checked). To build on a Tang Nano 20K, use Fig. 4 of 11-12 ("Building it on the Tang Nano 20K" below).
+
+## Decisions
+
+| Item | Decision | Reason |
+| --- | --- | --- |
+| Circuit | `rv_frame.v` and `rv_cpu.v` (PicoRV32) of 11-13 as they are. Only the top level `top.v` is added | load the same `.v` as the Soft-FPGA (11-16) |
+| Clock | the board's 27 MHz as it is | the place and route estimate gives a maximum of 73.8-83.7 MHz. There is margin. No PLL or divider needed |
+| RAM | 4 KB (1024 words). Contents by `$readmemh("blink.hex")` | the synthesis tool reads `$readmemh` and makes it the initial value of block RAM (8-24). The `initial` list of 11-16 is not needed |
+| UART | 115 200 bps, 8N1 (27 MHz ÷ 234 = 115 385 bps) | same as the testbench of 11-13 |
+| Reset | the first 15 clocks after power-on, and while S1 is held | the same design as `top.v` of 11-12 |
+| Signals brought out to the breadboard | TXD (115 200 bps) and `pin0` (899 Hz) | both 3 MHz or lower (8-13). The 27 MHz clock is not brought out |
+
+## Verilog
+
+`top.v`:
+
+```verilog
+// top.v  top level that puts the frame of 11-13 (rv_frame) and PicoRV32 on the Tang Nano 9K (11-17). Runs at 27 MHz as is
+// Reset: the first 15 clocks after power-on, and while the board's S1 (0 when pressed) is held
+module top (
+    input  wire clk,        // pin 52. The board's 27 MHz
+    input  wire rst_n,      // pin 4. The board's S1
+    output wire uart_tx,    // to the RXD of the USB serial (115 200 bps)
+    output wire pin0,       // output pin 0. blink toggles it every 3004 instructions
+    output wire dbg_trap    // 1 when the CPU stops on an instruction it cannot execute
+);
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk)
+        if (por != 4'hf) por <= por + 4'd1;
+
+    reg [1:0] rst_sync;                    // the button goes through 2 stages (9-2)
+    reg       rst;                         // reset comes from a flip-flop (11-12)
+    initial rst = 1'b1;
+    always @(posedge clk) begin
+        rst_sync <= {rst_sync[0], rst_n};
+        rst      <= (por != 4'hf) || !rst_sync[1];
+    end
+
+    wire [7:0] pin;
+    /* verilator lint_off PINCONNECTEMPTY */
+    rv_frame #(.MEM_WORDS(1024), .HEX("blink.hex"), .CLK_HZ(27_000_000), .BAUD(115_200)) u (
+        .clk(clk), .rst(rst), .txd(uart_tx), .pin(pin), .halt(), .exit_code(),
+        .trap(dbg_trap), .bad_addr());
+    /* verilator lint_on PINCONNECTEMPTY */
+    assign pin0 = pin[0];
+
+    /* verilator lint_off UNUSEDSIGNAL */
+    wire [6:0] unused = pin[7:1];
+    /* verilator lint_on UNUSEDSIGNAL */
+endmodule
+```
+
+- As in `top.v` of 11-12, reset comes from a flip-flop. The button goes through 2 stages (9-2)
+- The frame's `halt`, `exit_code` and `bad_addr` are not used, so they are left open. `blink` is a program that never stops
+- `rv_frame.v` is not changed by a single character. The RAM is written in the form "readable on the clock after the address is given", so it becomes block RAM (synthesis results below)
+
+Pin assignment (`rv.cst`):
+
+```text
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "uart_tx" 27;
+IO_PORT "uart_tx" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "pin0" 25;
+IO_PORT "pin0" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "dbg_trap" 26;
+IO_PORT "dbg_trap" IO_TYPE=LVCMOS33 DRIVE=8;
+```
+
+Pin 52 (27 MHz) and pin 4 (S1) are the same as 11-12.
+
+### Building it on the Tang Nano 20K
+
+Use Fig. 4 of 11-12 (the 20K figure) for the breadboard as it is. The pins follow the 20K assignment of 11-12.
+
+| Signal | 9K header (FPGA pin) | 20K header (FPGA pin) |
+| --- | --- | --- |
+| `pin0` | pin 5 (IO25) | pin 1 (IO73) |
+| `dbg_trap` | pin 6 (IO26) | pin 2 (IO74) |
+| `uart_tx` | pin 7 (IO27) | pin 3 (IO75) |
+| not used (RXD of 11-12). Remove the wire from the TXD of the USB serial | pin 8 (IO28) | pin 4 (IO85) |
+| Clock (27 MHz) | on the board (pin 52) | on the board (pin 4) |
+| Reset button S1 | on the board (pin 4, 0 when pressed) | on the board (pin 88, **1 when pressed**) |
+
+- In 15-8 the same design was assigned to the 20K board's USB serial (pin 69) and LEDs (pins 15 and 16). In this exercise the period of `pin0` is measured with the AD3, so it goes to the header
+- Header pins 6, 7 and 15-18 of the 20K (IO15-IO20) are also connected to the board's LEDs (8-25), so they are not used
+- `top.v` is not changed; a wrapper inverts the button (the same form as the 20K version of 11-12)
+
+```verilog
+// wrapper that puts the top of 11-17 on the Tang Nano 20K. The 20K S1 is 1 when pressed, so invert it into rst_n
+module top20k (
+    input  clk,        // pin 4. 27 MHz
+    input  btn,        // pin 88. S1 (1 when pressed)
+    output uart_tx,    // header pin 3. FPGA pin 75
+    output pin0,       // header pin 1. FPGA pin 73
+    output dbg_trap    // header pin 2. FPGA pin 74
+);
+    top u (.clk(clk), .rst_n(~btn), .uart_tx(uart_tx), .pin0(pin0), .dbg_trap(dbg_trap));
+endmodule
+```
+
+The `IO_LOC` lines that change in the 20K constraint file (the whole file is `sim/17-rv-top-20k.cst`; the button is `PULL_MODE=DOWN`).
+
+```text
+IO_LOC "clk" 4;
+IO_LOC "btn" 88;
+IO_LOC "uart_tx" 75;
+IO_LOC "pin0" 73;
+IO_LOC "dbg_trap" 74;
+```
+
+Synthesis, place and route and bitstream generation passed with the 3 steps for the 20K (8-25) ("Verification by simulation" below). Programming and operation on the 20K have not been checked.
+
+## Run it (checking on a PC and synthesis)
+
+```bash
+# bash on WSL2
+cd 06-fpga/11-cpu/sim
+PICORV32=<where you cloned it>/picorv32/picorv32.v sh 17-rv-top-run.sh
+```
+
+`17-rv-top-run.sh` lays out the files under the names in the text in a working folder, then runs lint, the testbench, synthesis, place and route and bitstream generation. The 3 lines it types inside are these.
+
+```bash
+# bash on WSL2 (the 3 lines 17-rv-top-run.sh types inside)
+yosys -p "read_verilog -defer top.v rv_frame.v rv_cpu.v uart_tx.v picorv32.v; synth_gowin -top top -json rv.json; stat"
+nextpnr-himbaechel --json rv.json --write rv_pnr.json --device GW1NR-LV9QN88PC6/I5 \
+  --vopt family=GW1N-9C --vopt cst=rv.cst --freq 27
+gowin_pack -d GW1N-9C -o rv.fs rv_pnr.json
+```
+
+- Without `-defer`, yosys also tries once to elaborate `rv_frame` with the default parameter (`HEX = "hello.hex"`) and stops with "cannot open `hello.hex`".
+  `-defer` makes it wait until it elaborates with the parameter that `top` passes (`blink.hex`)
+- Put `blink.hex` where yosys is run
+
+```text
+lint top (-Wall, the inside of PicoRV32 excluded by lint.vlt): 0 warnings
+UART: "Hello, RISC-V!\n" (15 characters)
+56 clocks from releasing rst_n to the first start bit, 32844 clocks to the start bit of the last character
+2nd toggle of pin0: 15019 clocks since the previous toggle
+3rd toggle of pin0: 15019 clocks since the previous toggle
+4th toggle of pin0: 15019 clocks since the previous toggle
+5th toggle of pin0: 15019 clocks since the previous toggle
+47878 clocks from releasing rst_n to the first toggle of pin0
+pin0 period 30038 clocks = 1112.519 us, 898.86 Hz. trap = 0
+PASS
+same in Verilator and iverilog
+== Yosys 0.70+16 synth_gowin top
+ALU 368  DFF 93  DFFE 221  DFFR 69  DFFRE 232  DFFS 1  DFFSE 12  IBUF 2  LUT1 113  LUT2 140  LUT3 419  LUT4 751  MUX2_LUT5 205  MUX2_LUT6 19  MUX2_LUT7 5  MUX2_LUT8 1  OBUF 3  RAM16SDP4 32  SPX9 2
+nextpnr no --seed: 75.64 MHz (PASS at 27.00 MHz)
+nextpnr --seed 1: 73.84 MHz (PASS at 27.00 MHz)
+nextpnr --seed 2: 74.87 MHz (PASS at 27.00 MHz)
+nextpnr --seed 3: 83.65 MHz (PASS at 27.00 MHz)
+== Device utilisation of nextpnr-0.11.1-63-g44a6c739 (no --seed)
+                   IOB:       5/    276     1%
+                  LUT4:    2077/   8640    24%
+             MUX2_LUT5:     205/   4320     4%
+             MUX2_LUT6:      19/   2160     0%
+             MUX2_LUT7:       5/   1080     0%
+             MUX2_LUT8:       1/   1080     0%
+                   ALU:     398/   6480     6%
+                   DFF:     820/   6480    12%
+             RAM16SDP4:      32/    270    11%
+                 BSRAM:       2/     26     7%
+rv.fs: 3556680 bytes
+PASS (all)
+```
+
+The testbench (`sim/17-rv-top-tb.v`) runs `top` at 27 MHz, reads the characters back from the `uart_tx` pin and counts the toggles of `pin0` in clocks (read the same way as the testbench of 11-13).
+
+### Synthesis and place and route results
+
+Counted with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite (no `--seed` given).
+
+| Kind | Count | Share of the GW1NR-9 |
+| --- | --- | --- |
+| LUT (nextpnr LUT4) | 2 077 | 24 % of 8 640 |
+| Flip-flops (DFF) | 820 | 12 % of 6 480 |
+| Carry logic (ALU) | 398 | 6 % |
+| Block RAM (BSRAM) | 2 (the 4 KB RAM) | 7 % of 26 |
+| Distributed RAM (RAM16SDP4) | 32 (PicoRV32 registers x0-x31) | 11 % of 270 |
+| I/O (IOB) | 5 | 1 % |
+
+| `--seed` | Maximum frequency (after place and route) | At 27 MHz |
+| --- | --- | --- |
+| not given | 75.64 MHz | PASS |
+| 1 | 73.84 MHz | PASS |
+| 2 | 74.87 MHz | PASS |
+| 3 | 83.65 MHz | PASS |
+
+- Counted by yosys it is LUT 1 423, flip-flops 628, ALU 368 (output above). nextpnr counts including what it adds during placement, so it is more
+- The 4 KB RAM went into 2 block RAMs (`SPX9`). It was recognised as a byte-writable RAM
+- The slowest path is inside PicoRV32 (from the instruction-type signals to the state `cpu_state`), 13.2 ns
+- Compared with the 6502 of 11-12 (counted in 11-20 as LUT 1 443, maximum 33-43 MHz), it has 1.4 times the LUTs and about twice the maximum frequency. PicoRV32 is designed to split one instruction into many clocks, so there is less work within one clock
+- It got as far as `rv.fs` (3 556 680 bytes). To program it, `openFPGALoader -b tangnano9k rv.fs` (8-4). **Programming not done**
+
+## Connecting with a terminal
+
+1. Remove the IO28 wire, then program `rv.fs` into the Tang Nano 9K
+2. Open the USB serial port on the PC. 115 200 bps, 8 bits, no parity, 1 stop bit (`picocom -b 115200 /dev/ttyUSB0` or similar)
+3. Press and release S1. One line `Hello, RISC-V!` appears in the terminal. One line each time it is pressed
+4. After that, `pin0` (IO25) keeps putting out an 899 Hz square wave
+
+## Instrument settings
+
+| Instrument | Setting |
+| --- | --- |
+| Logic | connect DIO0 to `TXD` (IO27), DIO2 to `pin0` (IO25), DIO3 to `dbg_trap` (IO26). The DIO are 3.3 V. Share GND (0-4) |
+| Measure `pin0` | sampling 1 MHz, 500 µs/div (5 ms window). Trigger on the rising edge of DIO2. Put the cursors on the next 2 rising edges |
+| Read `TXD` | sampling 10 MHz, 20 µs/div. Trigger on the falling edge of DIO0 (Single). Press and release S1. Decode as UART (115 200 bps, 8N1) |
+
+## Expected Logic screen
+
+Times are the simulated clock counts × 37.037 ns (27 MHz), not measured values.
+
+![Logic analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/11-cpu/logic/17-picorv32-fpga-1.svg)
+
+<details><summary>Figure source (logic fence)</summary>
+
+```logic
+# Logic analyzer screen (tommie-fence logic fence)
+title: Fig. 1 pin0 period 30 038 clocks, 1.1125 ms at 27 MHz
+device: ad3
+time: 500us/div
+start: -500us
+sample: 1MHz
+signals:
+  PIN0: dio2 edges -500us=0 0us=1 556.259us=0 1112.519us=1 1668.778us=0 2225.037us=1 2781.296us=0 3337.556us=1 3893.815us=0 4450.074us=1
+cursors: [0us, 1112.519us]
+trigger: PIN0 rising at 0s
+```
+
+</details>
+
+- ΔX (delta X) = 1.1125 ms is 6008 instructions. **Instructions per second = 6008 ÷ ΔX = 5.4 million instructions/s**
+- From toggle to toggle is 15 019 clocks = 556.26 µs. **The number of clocks is the same** as on the Soft-FPGA of 11-16; only the length of one clock differs
+
+![Logic analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/11-cpu/logic/17-picorv32-fpga-2.svg)
+
+<details><summary>Figure source (logic fence)</summary>
+
+```logic
+# Logic analyzer screen (tommie-fence logic fence)
+title: Fig. 2 TXD after S1, H to e is 86.74 µs
+device: ad3
+time: 20us/div
+start: -10us
+sample: 10MHz
+signals:
+  TXD: dio0 edges -10us=1 0us=0 34.667us=1 43.333us=0 60.667us=1 69.333us=0 78us=1 86.741us=0 95.407us=1 104.074us=0 112.741us=1 121.407us=0 138.741us=1 156.074us=0 164.741us=1 173.481us=0
+decode:
+  UART: uart TXD baud 115385 8N1 ascii
+cursors: [0us, 86.741us]
+trigger: TXD falling at 0s
+```
+
+</details>
+
+- The interval between the start bits of `H` (0x48) and `e` (0x65) is 2342 clocks = 86.74 µs (same as Fig. 3 of 11-13)
+- From releasing S1 to the first start bit is about 55 clocks (2.0 µs). That is the 2-stage button input plus the instructions that set up the stack
+
+## Values to check
+
+Simulation values and calculated values (not measured). The Soft-FPGA column is 11-16; its times are to be filled in by measuring.
+
+| Item | Real FPGA (this exercise) | Soft-FPGA (11-16) | What it shows |
+| --- | --- | --- | --- |
+| Verilog and machine code | `rv_frame.v`, `rv_cpu.v`, `picorv32.v`, `blink.hex` | same | only the top level (`top.v` and `rv116.cpp`) and the way the RAM contents are loaded changed |
+| From toggle to toggle | 15 019 clocks, 3004 instructions | 15 019 clocks, 3004 instructions | the circuit behaves the same in units of clocks |
+| One clock | 37.037 ns (27 MHz, set by the crystal) | (fill in by measuring) µs. Estimate 8-15 µs | the FPGA runs the circuit directly; the Soft-FPGA computes it |
+| `pin0` period | 1.1125 ms (899 Hz, ΔX of Fig. 1) | (fill in by measuring). Estimate 0.23-0.46 s | can be compared by the same method |
+| Instructions per second | 5.4 million instructions/s (6008 ÷ 1.1125 ms) | (fill in by measuring). Estimate 13 000 to 26 000 instructions/s | 200 to 400 times, if the estimate is right |
+| Interval of one character | 86.74 µs (2342 clocks) | 162 clocks (because one bit was made 16 clocks) | the UART speed is set in numbers of clocks |
+| Maximum frequency (place and route estimate) | 73.8-83.7 MHz (4 runs) | — | 2.7 times 27 MHz. Room to raise it with a PLL (8-10) |
+| LUTs, flip-flops, block RAM | 2 077, 820, 2 | — (the `.uf2` is 123 392 bytes) | 24 % of the GW1NR-9 |
+
+In Verilator on a PC the same circuit ran 12 to 13 million clocks per second (the reference value of 11-16). A real FPGA at 27 MHz runs about twice as fast as that.
+
+## Verification by simulation (including items out of scope)
+
+`sim/17-rv-top-run.sh` was run with Verilator 5.042, iverilog 12, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 (OSS CAD Suite).
+PicoRV32 is `ef203c2` of YosysHQ/picorv32. The files are `sim/17-rv-top.v` (`top.v`), `sim/17-rv-top.cst` (`rv.cst`), `sim/17-rv-top-tb.v`, `sim/16-blink.hex` (`blink.hex`),
+`sim/16-rv-pico.vlt` (`lint.vlt`), and `sim/13-rv-frame.v` and `sim/13-rv-cpu-picorv32.v` of 11-13.
+
+| Item | Value in the text | Result | Verdict |
+| --- | --- | --- | --- |
+| lint (`-Wall`, `top` as the top module, the inside of PicoRV32 excluded by `lint.vlt`) | 0 warnings | 0 | Agrees |
+| UART characters (from the `uart_tx` pin) | `Hello, RISC-V!` and a new line | same (Verilator, iverilog) | Agrees |
+| `pin0` toggle interval | 15 019 clocks | 15 019 for the 2nd to 5th toggles | Agrees |
+| `pin0` period | 30 038 clocks = 1.1125 ms, 899 Hz | 1112.519 µs, 898.86 Hz | Agrees |
+| Instructions per second | 5.4 million | 27 000 000 × 3004 ÷ 15 019 = 5 400 359 | Agrees (calculation) |
+| First start bit | about 55 clocks after releasing S1 | the testbench notices at clock 56 (the falling edge is at 55) | Agrees |
+| Synthesis | LUT 1 423, flip-flops 628, ALU 368, SPX9 2 | LUT1 113 + LUT2 140 + LUT3 419 + LUT4 751; the sum of the 6 DFF kinds is 628 | Agrees |
+| Place and route | LUT4 2 077, DFF 820, BSRAM 2, maximum 73.84-83.65 MHz | as in the output of "Run it" | Agrees |
+| Bitstream | `rv.fs` is produced | 3 556 680 bytes | Agrees |
+| 20K synthesis, place and route and `.fs` (the wrapper `sim/17-rv-top-20k.v` and `sim/17-rv-top-20k.cst`) | passes | LUT4 2 111, DFF 819, BSRAM 2, IOB 5, maximum frequency 147.02 MHz (PASS at 27 MHz, one run with no `--seed`) | Agrees |
+
+Not checked: programming the hardware, the terminal display, measuring Fig. 1 and Fig. 2 with the AD3. Programming and operation on the 20K. How the unused pin (IO28) is handled was not checked (the procedure removes the wire instead).
+
+## Sources
+
+- Original work. The CPU is [PicoRV32](https://github.com/YosysHQ/picorv32) (YosysHQ, ISC license). The frame is from 11-13, the program from 11-16, the top-level reset and the breadboard from 11-12
+- Tang Nano 9K clock (pin 52) and button (pin 4): `led/src/9K_LED_project.cst` of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)
+- Numbers of LUTs, flip-flops and block RAM of the GW1NR-9: nextpnr-himbaechel's `Device utilisation` and Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
+- Synthesis and place and route tools: [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) (Yosys, nextpnr-himbaechel, gowin_pack)
