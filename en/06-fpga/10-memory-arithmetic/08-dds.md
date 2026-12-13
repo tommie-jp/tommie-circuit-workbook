@@ -7,23 +7,24 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: a55c085c1e083f23cdbc6cdde8c5f9742a877d3b
+ja: 115c5f51dc55f9dd458ef492504b8b1c439bfcc4
 ---
 
 # 10-8 DDS — making a sine wave by adding to the phase
 
 > [!WARNING]
 > **This exercise has not been built on hardware.** The Verilog was run for 27 000 000 clocks (1 second) in Verilator to check the numbers,
-> and synthesis, place-and-route and bitstream generation were run on a local PC. Programming the board and measuring with the AD3 were not done.
+> and synthesis, place-and-route and bitstream generation were run on a local PC (for the Tang Nano 20K and the 9K). Programming the board and measuring with the AD3 were not done.
 > The "Values to check" are calculated values and simulation values, not measured values.
 
 **DDS** (Direct Digital Synthesis) makes the sequence of values of a sine wave with only a counter and a table.
 Each clock the counter is increased not by 1 but by **a fixed number (FTW)**, and its value is read as "where in the wave we are" (the phase).
 Looking up a sine table with the upper digits of the phase gives the values of a sine wave whose frequency is proportional to the FTW.
 
-In this exercise a 24-bit phase runs on the 27 MHz clock of the Tang Nano 9K, its upper 4 bits look up a sine table of 16 words × 8 bits,
+In this exercise a 24-bit phase runs on the 27 MHz clock of the Tang Nano 20K, its upper 4 bits look up a sine table of 16 words × 8 bits,
 and the sequence of values at **10 kHz** goes out on 8 pins. The Logic tool of the AD3 reads the 8 pins as a bus, to check that the table values line up in the shape of a sine and that the FTW sets the frequency.
 The DACs that turn the values into a voltage are covered in 1-bit ΔΣ (10-9), PWM (10-10) and the R-2R resistor network (12-5).
+To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" after the wiring diagram (8-2).
 
 ## Overview
 
@@ -67,8 +68,8 @@ rectangle "clk\n27 MHz" as CLK
 rectangle "FTW\n6214" as FTW #E8F0FE
 rectangle "phase\n24 bits\nphase + FTW" as ACC #FFF8E1
 rectangle "sine table\n16 words × 8 bits" as ROM #E6F4EA
-rectangle "dac[7:0]\nIO38 to IO28" as DAC #F3E5F5
-rectangle "sync\nIO29" as SYNC #F3E5F5
+rectangle "dac[7:0]\nIO73 to IO25" as DAC #F3E5F5
+rectangle "sync\nIO26" as SYNC #F3E5F5
 
 CLK --> ACC
 FTW --> ACC
@@ -121,19 +122,33 @@ endmodule
 - `dac` puts the table value into a register before it goes out. Only flip-flop outputs reach the pins, and glitches from the table's combinational logic do not (8-13). In exchange, it lags `phase` by one clock
 - `FTW` is a `parameter`, so the frequency is fixed at synthesis. To change it while running, make it an input port (12-5 changes it with buttons and UART)
 
-The constraints file `dds.cst` (sim/08-dds.cst) has 11 entries: clock, reset, the 8 `dac` lines and `sync`.
-`dac[0]` to `dac[7]` are pins 1–8 of the bottom row of the Tang Nano 9K (IO38, IO37, IO36, IO39, IO25, IO26, IO27, IO28), and `sync` is pin 9 (IO29).
-All of them are in the 3.3 V row; the 1.8 V `IO79` to `IO86` are not used.
+The port comments of `dds16` keep the 9K pin numbers. On the 20K the button is 1 when pressed, so one top module is added that inverts it into `rst_n` of `dds16` (sim/08-dds-20k.v, the same idea as 8-25). The inside of `dds16` is unchanged.
+
+```verilog
+// top_dds20k.v  top module for the Tang Nano 20K. S1 is 1 when pressed, so invert it into rst_n
+module top_dds20k (
+    input        clk,    // pin 4. The board's 27 MHz
+    input        rst,    // pin 88. The board's push button S1 (1 when pressed)
+    output [7:0] dac,    // header pins 1-5, 8-10 (IO73, IO74, IO75, IO85, IO77, IO27, IO28, IO25)
+    output       sync    // header pin 11 (IO26)
+);
+    dds16 u (.clk(clk), .rst_n(~rst), .dac(dac), .sync(sync));
+endmodule
+```
+
+The constraints file `dds-20k.cst` (sim/08-dds-20k.cst) has 11 entries: clock, reset, the 8 `dac` lines and `sync`.
+`dac[0]` to `dac[4]` are pins 1–5 of the bottom row of the Tang Nano 20K (IO73, IO74, IO75, IO85, IO77), `dac[5]` to `dac[7]` are pins 8–10 (IO27, IO28, IO25), and `sync` is pin 11 (IO26).
+**Pins 6 and 7 (IO15, IO16) and 15–18 (IO17 to IO20) are numbers also connected to the on-board LEDs** (8-25), so they are not used for signals taken outside. All 20K header pins are 3.3 V (8-2).
 
 ```text
-IO_LOC "clk" 52;
+IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "rst_n" 4;
-IO_PORT "rst_n" PULL_MODE=UP;
-IO_LOC "dac[0]" 38;
+IO_LOC "rst" 88;
+IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "dac[0]" 73;
 IO_PORT "dac[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-...                       (dac[1] to dac[7] are 37, 36, 39, 25, 26, 27, 28)
-IO_LOC "sync" 29;
+...                       (dac[1] to dac[7] are 74, 75, 85, 77, 27, 28, 25)
+IO_LOC "sync" 26;
 IO_PORT "sync" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -184,32 +199,34 @@ dac step: 168-169 clocks, sync H and L: 1349-1350 clocks
 
 ## Synthesis and place-and-route
 
-The same three steps as in 8-4 were run (programming the board was not done).
+The three 20K steps of 8-25 were run (programming the board was not done). The tools are Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) from the OSS CAD Suite.
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog dds16.v; synth_gowin -top dds16 -json top.json; stat"
+yosys -p "read_verilog top_dds20k.v dds16.v; synth_gowin -family gw2a -top top_dds20k -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=dds.cst --freq 27
-gowin_pack -d GW1N-9C -o top.fs pnr.json
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=dds-20k.cst --freq 27
+gowin_pack -d GW2A-18C -o top.fs pnr.json
 ```
 
-| What to look at | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| ALU | 23 | 23 |
-| FF (DFF, DFFR, DFFS) | 29 | 29 |
-| LUT (LUT1 to LUT4) | 31 | 9 |
-| nextpnr maximum frequency estimate | 256.28 MHz (PASS at 27 MHz) | 245.52 MHz (PASS at 27 MHz) |
+| What to look at | yosys 0.70+16 |
+| --- | --- |
+| ALU | 23 |
+| FF (DFF, DFFR, DFFS) | 29 |
+| LUT (LUT1 to LUT4) | 8 |
+| nextpnr maximum frequency estimate | 453.31 MHz (PASS at 27 MHz) |
 
-- 24 of the 29 FFs are `phase`. The 8 `dac` lines were merged into 5. Some bits of the table values have the same pattern in all 16 words, such as bits 0 and 2, or bits 1 and 3, and synthesis made each pair one (D0 and D2, and D1 and D3, have the same waveform in Fig. 5)
+- 24 of the 29 FFs are `phase`. The 8 `dac` lines were merged into 5. Some bits of the table values have the same pattern in all 16 words, such as bits 0 and 2, or bits 1 and 3, and synthesis made each pair one (D0 and D2, and D1 and D3, have the same waveform in Fig. 4)
 - The 24-bit addition became a row of ALUs (dedicated carry logic)
-- Passing the 0.70+16 result through nextpnr gave 33 LUT4, 24 ALU, 29 DFF, 11 IOB, with 0 BSRAM and 0 multipliers (DSP). `gowin_pack` wrote the `.fs` without errors
+- Passing it through nextpnr gave 32 LUT4, 24 ALU, 29 DFF, 11 IOB, with 0 BSRAM and 0 multipliers (DSP). `gowin_pack` wrote the `.fs` (4 618 782 characters) without errors
+- `synth_gowin` of the local Yosys 0.33 does not know `-family`, so it cannot synthesize for the 20K. For the 9K it was compared with 0.33 ("Building it with the Tang Nano 9K")
+- Programming is `openFPGALoader -b tangnano20k top.fs` (not run)
 
 ## Schematic
 
 The 9 FPGA outputs go straight into the Logic inputs of the AD3. There are no parts.
 
-![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/08-dds.svg)
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/08-dds-1.svg)
 
 <details><summary>Figure source (circuit fence)</summary>
 
@@ -219,38 +236,39 @@ title: Fig. 2 AD3 DIO0-DIO8 read 8 dac bits and sync, common GND
 parts:
   AD:
     type: device
-    at: 1,6.25
+    at: 6,2
     label: AD3
-    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
-    turn: mirror
-  U1: tang-nano-9k 5.5,8
-  G1: ground 2.5,8
-  G2: ground 7.5,11.25
+    pins: [GND, DIO8, DIO7, DIO6, DIO5, DIO4, DIO3, DIO2, DIO1, DIO0]
+    turn: r270
+  U1: tang-nano-20k 9.5,6.5
+  G1: ground 5,3.5
+  G2: ground 8,9.75
 wires:
-  - AD.DIO0 -- U1.IO38
-  - AD.DIO1 -- U1.IO37
-  - AD.DIO2 -- U1.IO36
-  - AD.DIO3 -- U1.IO39
-  - AD.DIO4 -- U1.IO25
-  - AD.DIO5 -- U1.IO26
-  - AD.DIO6 -- U1.IO27
-  - AD.DIO7 -- U1.IO28
-  - AD.DIO8 -- U1.IO29
-  - AD.GND -| 2.5,8
-  - U1.GND -| 7.5,11.25
+  - AD.DIO0 |- U1.IO73
+  - AD.DIO1 |- U1.IO74
+  - AD.DIO2 |- U1.IO75
+  - AD.DIO3 |- U1.IO85
+  - AD.DIO4 |- U1.IO77
+  - AD.DIO5 |- U1.IO27
+  - AD.DIO6 |- U1.IO28
+  - AD.DIO7 |- U1.IO25
+  - AD.DIO8 |- U1.IO26
+  - AD.GND -- 5,3.5
+  - U1.GND20 -| 8,9.75
 ```
 
 </details>
 
 - The DIO of the AD3 can read 3.3 V signals. The FPGA pins are also 3.3 V, so nothing goes in between (0-4)
-- The 27 MHz clock (pin 52) and the reset push button (pin 4) are connected to the FPGA on the board
+- Pins 6 and 7 (IO15, IO16), shared with the board LEDs, are skipped, so DIO5 onward line up from pin 8
+- The 27 MHz clock (pin 4) and the reset push button (S1, pin 88, 1 when pressed) are connected to the FPGA on the board (8-25)
 
 ## Parts
 
 | Part | Value or part number | Qty | Role |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Power and programming through USB-C |
-| — | breadboard (full, 63 columns) | 1 | |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA board. Power and programming through USB-C |
+| — | breadboard (half, 30 columns) | 1 | the board covers columns 10–29; the batteries and D<sub>1</sub> go in columns 1–9 on the left |
 | — | jumper wires | 15 | 9 for DIO, 3 for GND, 3 for battery + |
 | BAT | three AA batteries in a battery box (4.5 V) | 1 | power supply when running away from the PC (8-3) |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | stops the USB 5 V from flowing into the batteries |
@@ -266,63 +284,7 @@ The supply is **3.3 V** (the FPGA pins), not the book's default 5 V. 5 V into an
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 j1 to j9 go to DIO0 to DIO8. GND from the bottom rail
-board: full
-parts:
-  U1: tang-nano-9k @ b1
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: Bat 4.5V (AA×3)
-    pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
-  AD:
-    type: device
-    at: bottom
-    label: AD3 Logic
-    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
-wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 orange
-  - AD.DIO3 -- j4 blue
-  - AD.DIO4 -- j5 purple
-  - AD.DIO5 -- j6 gray
-  - AD.DIO6 -- j7 white
-  - AD.DIO7 -- j8 brown [v-45, h-132]
-  - AD.DIO8 -- j9 pink [v-55, h-152]
-```
-
-</details>
-
-- The placement is the same as in 8-3 and 8-13 (`@ b1`). Pins 1–9 of the bottom row come out at j1–j9
-- Wire colors: black is GND only. From `dac[0]` upward: green, yellow, orange, blue, purple, gray, white, brown; `sync` is pink. Red is only the + from the batteries to the board's `5V`
-- Even the fastest `dac` bit changes only once per step of 6.25 µs (160 kHz). This is within the range of the breadboard (3 MHz and below)
-- The battery wiring is the same as in 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time).
-  **Whether the board runs when fed from the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
-
-### Building it with the Tang Nano 20K
-
-With the same placement as Fig. 3 of 8-3 (`@ b10`, with the batteries and diode in columns 1–9 on the left), use pins 1–5 and 8–11 of the bottom header row.
-**Pins 6 and 7 (IO15, IO16) and 15–18 (IO17 to IO20) are numbers that the 20K also connects to its on-board LEDs** (8-25), so do not use them for signals taken outside.
-
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/breadboard/08-dds-2.svg)
-
-<details><summary>Figure source (bread fence)</summary>
-
-```bread
-# Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 On the 20K, skip pins 6, 7 (LEDs), read 9 lines
+title: Fig. 3 Skip pins 6, 7 (LEDs), 9 lines to DIO0-DIO8
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -361,48 +323,141 @@ wires:
 
 </details>
 
-| Signal | 9K pin | 20K pin |
-| --- | --- | --- |
-| `clk` (the board's 27 MHz) | 52 | 4 (8-25) |
-| reset (the board's push button S1) | 4 (`rst_n`, 0 when pressed) | 88 (`rst`, **1 when pressed**, 8-25) |
-| `dac[0]` to `dac[4]` (DIO0 to DIO4) | header pins 1–5 = IO38, IO37, IO36, IO39, IO25 | header pins 1–5 = IO73, IO74, IO75, IO85, IO77 |
-| `dac[5]` to `dac[7]` (DIO5 to DIO7) | header pins 6–8 = IO26, IO27, IO28 | header pins 8–10 = IO27, IO28, IO25 |
-| `sync` (DIO8) | header pin 9 = IO29 | header pin 11 = IO26 |
+- The placement is the same as in 8-3 (`@ b10`, with the batteries and diode in columns 1–9 on the left). Pins 1–5 (j10–j14) and 8–11 (j17–j20) of the bottom header row are used
+- Wire colors: black is GND only. From `dac[0]` upward: green, yellow, orange, blue, purple, gray, white, brown; `sync` is pink. Red is only the + from the batteries to the board's `5V` (pin 40, column 10)
+- Even the fastest `dac` bit changes only once per step of 6.25 µs (160 kHz). This is within the range of the breadboard (3 MHz and below)
+- The battery wiring is the same as in 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time).
+  **Whether the board runs when fed from the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
 
-The 20K button is 1 when pressed, so it goes into `rst_n` of `dds16` inverted (the same idea as 8-25). One top module is added (sim/08-dds-20k.v).
+### Building it with the Tang Nano 9K
 
-```verilog
-// top_dds20k.v  top module for the Tang Nano 20K. S1 is 1 when pressed, so invert it into rst_n
-module top_dds20k (
-    input        clk,    // pin 4. The board's 27 MHz
-    input        rst,    // pin 88. The board's push button S1 (1 when pressed)
-    output [7:0] dac,
-    output       sync
-);
-    dds16 u (.clk(clk), .rst_n(~rst), .dac(dac), .sync(sync));
-endmodule
+<details><summary>Schematic, wiring diagram, pin mapping, constraints file and synthesis results for the 9K (Fig. 6, Fig. 7)</summary>
+
+The 9K (8-2) plugs in at `@ b1`, the same as the 9K figure of 8-3, and the batteries and diode go in columns 28–32 on the right of a full (63-column) breadboard.
+On the 9K, pins 1–9 of the bottom row can be used in a row (none is shared with an LED), so the 9 lines go to j1–j9.
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/08-dds-2.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 6 AD3 DIO0-DIO8 read 9K dac bits and sync
+parts:
+  AD:
+    type: device
+    at: 1,6.25
+    label: AD3
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
+    turn: mirror
+  U1: tang-nano-9k 5.5,8
+  G1: ground 2.5,8
+  G2: ground 7.5,11.25
+wires:
+  - AD.DIO0 -- U1.IO38
+  - AD.DIO1 -- U1.IO37
+  - AD.DIO2 -- U1.IO36
+  - AD.DIO3 -- U1.IO39
+  - AD.DIO4 -- U1.IO25
+  - AD.DIO5 -- U1.IO26
+  - AD.DIO6 -- U1.IO27
+  - AD.DIO7 -- U1.IO28
+  - AD.DIO8 -- U1.IO29
+  - AD.GND -| 2.5,8
+  - U1.GND -| 7.5,11.25
 ```
 
-The lines that change in the constraints file (sim/08-dds-20k.cst). For `rst`, `IO_PORT` also changes to `PULL_MODE=DOWN`.
+</details>
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/breadboard/08-dds-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 7 On the 9K, j1 to j9 go to DIO0 to DIO8
+board: full
+parts:
+  U1: tang-nano-9k @ b1
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: Bat 4.5V (AA×3)
+    pins: ["+", "-"]
+  D1: schottky c28 c31 1N5819 cap=below:1,0
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Logic
+    pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
+wires:
+  - BAT.+ -- a28 red
+  - BAT.- -- -t29 black
+  - a31 -- +t31 red
+  - +t18 -- a18 red
+  - a23 -- -t23 black
+  - -t32 -- -b32 black
+  - AD.GND -- -b29 black
+  - AD.DIO0 -- j1 green
+  - AD.DIO1 -- j2 yellow
+  - AD.DIO2 -- j3 orange
+  - AD.DIO3 -- j4 blue
+  - AD.DIO4 -- j5 purple
+  - AD.DIO5 -- j6 gray
+  - AD.DIO6 -- j7 white
+  - AD.DIO7 -- j8 brown [v-45, h-132]
+  - AD.DIO8 -- j9 pink [v-55, h-152]
+```
+
+</details>
+
+| Signal | 20K pin | 9K pin |
+| --- | --- | --- |
+| `clk` (the board's 27 MHz) | 4 (8-25) | 52 |
+| reset (the board's push button S1) | 88 (`rst`, 1 when pressed, 8-25) | 4 (`rst_n`, **0 when pressed**) |
+| `dac[0]` to `dac[4]` (DIO0 to DIO4) | header pins 1–5 = IO73, IO74, IO75, IO85, IO77 | header pins 1–5 = IO38, IO37, IO36, IO39, IO25 |
+| `dac[5]` to `dac[7]` (DIO5 to DIO7) | header pins 8–10 = IO27, IO28, IO25 | header pins 6–8 = IO26, IO27, IO28 |
+| `sync` (DIO8) | header pin 11 = IO26 | header pin 9 = IO29 |
+
+- The 9K button is 0 when pressed, so `dds16` itself is the top module (`top_dds20k` is not needed)
+- The 9K constraints file `dds.cst` (sim/08-dds.cst) is below. All of them are in the 3.3 V row; **on the 9K, `IO79` to `IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used (0-3)
+- The placement is the same as in 8-3 and 8-13 (`@ b1`). Pins 1–9 of the bottom row come out at j1–j9. `5V` is pin 31 (column 18) and `GND` pin 26 (column 23)
 
 ```text
-IO_LOC "clk" 4;
-IO_LOC "rst" 88;
-IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "dac[0]" 73;
-IO_LOC "dac[1]" 74;
-IO_LOC "dac[2]" 75;
-IO_LOC "dac[3]" 85;
-IO_LOC "dac[4]" 77;
-IO_LOC "dac[5]" 27;
-IO_LOC "dac[6]" 28;
-IO_LOC "dac[7]" 25;
-IO_LOC "sync" 26;
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "dac[0]" 38;
+IO_PORT "dac[0]" IO_TYPE=LVCMOS33 DRIVE=8;
+...                       (dac[1] to dac[7] are 37, 36, 39, 25, 26, 27, 28)
+IO_LOC "sync" 29;
+IO_PORT "sync" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- Synthesis and place-and-route passed with the three 20K steps of 8-25 (`synth_gowin -family gw2a -top top_dds20k`, `GW2AR-LV18QN88C8/I7`, `gowin_pack -d GW2A-18C`).
-  32 LUT4, 24 ALU, 29 DFF, 11 IOB, `Max frequency` 453.31 MHz (PASS at 27 MHz). Programming the board was not done
-- All 20K header pins are 3.3 V (8-25), so there is no 1.8 V row to avoid as on the 9K
+For the 9K, synthesis and place-and-route were run without `-family gw2a` and with the 9K part names. The board name for programming is `tangnano9k` (not run).
+
+```bash
+# bash on WSL2
+yosys -p "read_verilog dds16.v; synth_gowin -top dds16 -json top.json; stat"
+nextpnr-himbaechel --json top.json --write pnr.json \
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=dds.cst --freq 27
+gowin_pack -d GW1N-9C -o top.fs pnr.json
+```
+
+| What to look at | yosys 0.33 | yosys 0.70+16 |
+| --- | --- | --- |
+| ALU | 23 | 23 |
+| FF (DFF, DFFR, DFFS) | 29 | 29 |
+| LUT (LUT1 to LUT4) | 31 | 9 |
+| nextpnr maximum frequency estimate | 256.28 MHz (PASS at 27 MHz) | 245.52 MHz (PASS at 27 MHz) |
+
+- Passing the 0.70+16 result through nextpnr gave 33 LUT4, 24 ALU, 29 DFF, 11 IOB, with 0 BSRAM and 0 multipliers (DSP). `gowin_pack` wrote the `.fs` (2 069 320 characters) without errors
+
+</details>
 
 ## Instrument settings
 
@@ -423,7 +478,7 @@ The clock numbers printed by the simulation were converted to time at 1 clock = 
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 5 DAC up to 255, down to 0, back to 128 at 100 us
+title: Fig. 4 DAC up to 255, down to 0, back to 128 at 100 us
 device: ad3
 time: 11us/div
 sample: 10MHz
@@ -453,7 +508,7 @@ Plotting the value of the DAC bus against time gives the following staircase.
 
 ```graph
 # Graph (tommie-fence graph fence)
-title: Fig. 6 16 steps trace the sine, one step per 22.5° of phase
+title: Fig. 5 16 steps trace the sine, one step per 22.5° of phase
 x: Time µs 0..100
 y: dac value LSB 0..255
 lines:
@@ -480,31 +535,34 @@ Simulation values and calculated values. Not measured on hardware.
 | DAC sequence (one period) | 128 176 218 245 255 245 218 176 128 79 37 10 0 10 37 79 | simulation | measure and write it in |
 | length of one step | 168 or 169 clocks (6.22 µs or 6.26 µs) | simulation | measure and write it in (at 10 MS/s it can be read only in 0.1 µs steps) |
 | DAC lags SYNC | 1 clock (37 ns) | simulation | measure and write it in (not visible at 10 MS/s. At 125 MS/s it is 4.6 samples) |
-| resources used | 33 LUT4, 24 ALU, 29 DFF, 11 IOB | nextpnr (synthesis by 0.70+16) | — |
+| resources used | 32 LUT4, 24 ALU, 29 DFF, 11 IOB | nextpnr (20K, synthesis by 0.70+16) | — |
 
-At cursor X1 = 30 µs in Fig. 5, DAC = 255 (the top of the table); at X2 = 80 µs, DAC = 0 (the bottom of the table). ΔX = 50 µs is half a period (1/ΔX, 20 kHz, is not the frequency). SYNC falls at 50 µs and rises at 100 µs (the trigger T). To see one more period, set the window to 220 µs (22 µs/div) (the bus numbers become too small to read).
+At cursor X1 = 30 µs in Fig. 4, DAC = 255 (the top of the table); at X2 = 80 µs, DAC = 0 (the bottom of the table). ΔX = 50 µs is half a period (1/ΔX, 20 kHz, is not the frequency). SYNC falls at 50 µs and rises at 100 µs (the trigger T). To see one more period, set the window to 220 µs (22 µs/div) (the bus numbers become too small to read).
 
 ## Verification by simulation
 
-sim/08-dds.v (`dds16`), sim/08-dds-tb.v (`tb_dds`) and sim/08-dds.cst were run with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+sim/08-dds.v (`dds16`) and sim/08-dds-tb.v (`tb_dds`) were run with Verilator 5.042. For the 20K, sim/08-dds-20k.v, sim/08-dds.v and sim/08-dds-20k.cst were put through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3). For the 9K, sim/08-dds.v and sim/08-dds.cst were put through Yosys 0.33 and 0.70+16.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
 | lint (`-Wall`) | 0 warnings | 0 | Agrees |
 | SYNC rising edges in 1 second | 10 000 | 10000 | Agrees |
 | length of one step, H and L of SYNC | 168–169, 1 349–1 350 clocks | same | Agrees |
-| DAC sequence and times of change | Fig. 5 | made by dividing the clock numbers printed by the testbench by 27 | Agrees |
-| synthesis (0.33 / 0.70+16) | the table above | same | Agrees |
-| nextpnr | 256.28 MHz / 245.52 MHz; 33 LUT4, 24 ALU, 29 DFF, 11 IOB (0.70+16) | same | Agrees |
-| `gowin_pack` | no errors | `.fs` of 2 069 320 characters (with synthesis by either version) | Agrees |
-| 20K (sim/08-dds-20k.v, sim/08-dds-20k.cst, 0.70+16) | synthesis, place-and-route and bitstream pass | lint 0. 32 LUT4, 24 ALU, 29 DFF, 11 IOB, 453.31 MHz (PASS at 27.00 MHz), `.fs` produced | Agrees |
+| DAC sequence and times of change | Fig. 4 | made by dividing the clock numbers printed by the testbench by 27 | Agrees |
+| 20K synthesis (0.70+16) | 23 ALU, 29 FF, 8 LUT | same | Agrees |
+| 20K nextpnr | 453.31 MHz; 32 LUT4, 24 ALU, 29 DFF, 11 IOB | same | Agrees |
+| 20K `gowin_pack` | no errors | `.fs` of 4 618 782 characters | Agrees |
+| 9K synthesis (0.33 / 0.70+16) | the table in "Building it with the Tang Nano 9K" | same | Agrees |
+| 9K nextpnr | 256.28 MHz / 245.52 MHz; 33 LUT4, 24 ALU, 29 DFF, 11 IOB (0.70+16) | same | Agrees |
+| 9K `gowin_pack` | no errors | `.fs` of 2 069 320 characters (with synthesis by either version) | Agrees |
 
-The staircase and sine of Fig. 6 are arithmetic values; what the simulation checked is the values of the 16 steps and the step lengths.
+The staircase and sine of Fig. 5 are arithmetic values; what the simulation checked is the values of the 16 steps and the step lengths.
 nextpnr's `Max frequency` is the value of one run; `--seed` was not varied. There is no hardware, so numbers that would come from hardware are not verified.
 
 ## Sources
 
 Original work. The DDS method of a phase accumulator and a table is widely known and is also used in signal generator ICs (such as the AD9833 from Analog Devices).
-Clock 27 MHz (pin 52) and reset push button (pin 4): the constraints file of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example).
+Tang Nano 20K clock (pin 4) and push button (pin 88, 1 when pressed): the constraints files of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) (8-25).
+Tang Nano 9K clock 27 MHz (pin 52) and reset push button (pin 4): the constraints file of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example).
 
 See also: [Direct digital synthesis (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/ダイレクト・デジタル・シンセサイザ), [Direct digital synthesis (Wikipedia)](https://en.wikipedia.org/wiki/Direct_digital_synthesis)
