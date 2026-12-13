@@ -19,17 +19,19 @@ FPGA のピンは 3.3 V で、5 V を入れると壊れる (0-3)。けれども 
 手元には 5 V で動く物も多い。この題では、**3.3 V の出力を 5 V に上げる**向きと、**5 V の信号を 3.3 V に下げて受ける**向きの 2 つを、
 トランジスタ 1 個と抵抗 4 本で作り、AD3 の Scope で電圧の高さを見る。
 この本はふつう Logic (`logic` の図) を使うが、この題は 0 と 1 の並びではなく**電圧そのもの**が主役なので、オシロの図 (`scope`) にする。
+Tang Nano 9K で組むときは、題の終わりの「Tang Nano 9K で組むとき」を開く (8-2)。
 
 ## 何 V なら H と読むか
 
 | 読む側 | H と読む電圧 (最小) | L と読む電圧 (最大) | 入れてよい電圧 | 出典 |
 | --- | --- | --- | --- | --- |
-| FPGA (LVCMOS33) | 2.0 V | 0.8 V | 3.6 V まで | Gowin の DS117 の表 3-12 |
+| FPGA (LVCMOS33) | 2.0 V | 0.8 V | 3.6 V まで | Gowin の DS226 の表 3-11 |
 | 74HC (V<sub>CC</sub> = 4.5 V) | 3.15 V | 1.35 V | V<sub>CC</sub> まで | TI の SN74HC04 の資料 |
 | 74HC (V<sub>CC</sub> = 6 V) | 4.2 V | 1.8 V | V<sub>CC</sub> まで | 同上 |
 
 - **3.3 V を 5 V の 74HC に直に入れると、H と読まれる保証が無い。** 5 V のときの H の下限は 4.5 V と 6 V の値の間で、目安 3.5 V。3.3 V はそれより低い
 - **5 V を FPGA に直に入れると、3.6 V を超えて壊す。** 下げてから入れる
+- Tang Nano 20K のヘッダのピンは全部 3.3 V のバンクにある (8-2)。どのピンで受けても、H と読む電圧と入れてよい電圧は上の表の 1 行目である
 
 ## 2 つの向きの作り方
 
@@ -40,11 +42,11 @@ FPGA のピンは 3.3 V で、5 V を入れると壊れる (0-3)。けれども 
 
 - R<sub>B</sub> はベースに流す電流を決める。(3.3 − 0.7) V ÷ 10 kΩ ≒ 0.26 mA で、コレクタの約 5 mA の 1/19。トランジスタを確実に飽和させる目安の量である
 - R<sub>C</sub> を 1 kΩ にしたのは、分圧の 25 kΩ がつながっても 5 V の側が下がりすぎないため。5 V × 25 ÷ (1 + 25) = 4.81 V (計算値)。R<sub>C</sub> を 10 kΩ にすると 3.57 V まで下がり、分圧した先は 2.14 V と H の下限 2.0 V すれすれになる (計算値)
-- 5 V は Tang Nano 9K の **5V ピン (31 番)** から取る。USB の 5 V がそのまま出ているピンで、FPGA のピンではない。**このピンを FPGA の IO につながない**
+- 5 V は Tang Nano 20K の **5V ピン (40 番)** から取る。USB の 5 V が出ているピンで、FPGA のピンではない。**このピンを FPGA の IO につながない**
 
 ## 回路図
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/20-level-shift.svg)
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/20-level-shift-1.svg)
 
 <details><summary>図の元 (circuit フェンス)</summary>
 
@@ -52,7 +54,7 @@ FPGA のピンは 3.3 V で、5 V を入れると壊れる (0-3)。けれども 
 # 回路図 (tommie-fence の circuit フェンス)
 title: 図1 3.3 V を 2SC1815 で 5 V にし、5 V を分圧して FPGA へ戻す
 parts:
-  U1: tang-nano-9k 16,7.5
+  U1: tang-nano-20k 16,11.75
   RB: resistor 13,10 11,10 10k
   Q1: npn 9.5,10 mirror 2SC1815
   RC: resistor 9,4.5 9,6.25 1k
@@ -67,9 +69,9 @@ parts:
   G1: ground 9,11.5
   G2: ground 6,11.5
   G3: ground 3,11.5
-  G4: ground 18.5,10.8
+  G4: ground 18.5,11.5
 wires:
-  - U1.IO57 -- 13,10
+  - U1.IO75 -- 13,10
   - 11,10 -- Q1.B
   - Q1.E |- 9,11.5
   - Q1.C |- 9,7
@@ -80,29 +82,30 @@ wires:
   - 6,7 -- 9,7
   - AD.2+ -- 4,7.25 -- 4,9 -- 6,9
   - 6,9 -- 6,9.5
-  - 6,9.5 -- 7,9.5 -- 7,9.25 -- 14,9.25 -- 14,9.75 -- U1.IO56
+  - 6,9.5 -- 7,9.5 -- 7,9.25 -- 14,9.25 -- 14,9.75 -- U1.IO74
   - AD.1- -| 3,11.5
   - AD.2- -| 3,11.5
-  - U1.GND |- 18.5,10.25 -- 18.5,10.8
+  - U1.GND39 -| 18.5,11.5
 ```
 
 </details>
 
 - この題では、5 V の側の「相手の回路」は置かず、AD3 の 1+ で 5 V の側を見る。74HC などをつなぐなら、Q<sub>1</sub> のコレクタ (AD3 の 1+ の所) から入れる
-- 分圧した 3.0 V 前後の信号を IO56 で受け、FPGA の中で 2 段の FF に通す (9-2)。受けた値は IO38 (`echo`) に出し直すが、この図では IO38 につながない (Logic で見るなら DIO0 に)
+- 分圧した 3.0 V 前後の信号を IO74 (ヘッダの 2 番) で受け、FPGA の中で 2 段の FF に通す (9-2)。受けた値は IO73 (ヘッダの 1 番、`echo`) に出し直すが、この図では IO73 につながない (Logic で見るなら DIO0 に)
+- 2SC1815 のベースへは IO75 (ヘッダの 3 番) から出す。20K の `5V` (40 番) と `GND` (39 番) は、ヘッダの 1・2 番の向かいにある
 
 ## Verilog
 
-`sim/20-level-shift.v`。10 kHz の方形波 `sq` を作り、反転してから IO57 に出す。
+`sim/20-level-shift.v`。10 kHz の方形波 `sq` を作り、反転してから `drv_n` に出す。`top_level` は 9K と 20K で同じ。
 
 ```verilog
 // 5 V の回路との行き来。10 kHz の方形波を 2SC1815 で 5 V に上げ、5 V の信号を分圧して戻し、2 段で受けて 3.3 V のピンに出し直す
 module top_level (
-    input  clk,        // 52 番ピン。ボードの 27 MHz
-    input  rst_n,      // 4 番ピン。ボードの押しボタン (押すと 0)
-    output drv_n,      // IO57 (22 番ピン)。2SC1815 のベースへ。トランジスタが反転するので、ここで先に反転しておく
-    input  in5,        // IO56 (21 番ピン)。5 V の信号を 10 kΩ と 15 kΩ で分圧した物 (H は約 2.9 V)
-    output echo        // IO38 (1 番ピン)。受けた値を 3.3 V で出し直す (Logic で見るなら DIO0)
+    input  clk,        // ボードの 27 MHz (20K は 4 番、9K は 52 番ピン)
+    input  rst_n,      // 0 でリセット (20K は包みでボタンを反転して渡す)
+    output drv_n,      // 2SC1815 のベースへ (20K は IO75、9K は IO57)。トランジスタが反転するので、ここで先に反転しておく
+    input  in5,        // 5 V の信号を 10 kΩ と 15 kΩ で分圧した物 (H は約 2.9 V。20K は IO74、9K は IO56)
+    output echo        // 受けた値を 3.3 V で出し直す (20K は IO73、9K は IO38。Logic で見るなら DIO0)
 );
     localparam [11:0] HALF = 12'd1350;   // 1350 クロックごとに反転 → 27 MHz ÷ 2700 = 10 kHz
 
@@ -131,7 +134,35 @@ module top_level (
 endmodule
 ```
 
-制約ファイル `sim/20-level-shift.cst` は `drv_n` を 57 番、`in5` を 56 番、`echo` を 38 番に置く。どれも 3.3 V の LVCMOS33 で、5 V の設定は無い。
+20K のボタンは押すと 1 なので、`top_level` を包み `top20k` (`sim/20-level-shift-20k.v`) で包み、ボタンを反転して `rst_n` へ渡す (8-25)。
+
+```verilog
+// 8-20 の top_level を Tang Nano 20K に載せる包み。20K のボタンは押すと 1 なので、反転して rst_n に渡す (8-25)
+module top20k (
+    input  clk,        // 4 番ピン。ボードの 27 MHz
+    input  btn,        // 88 番ピン。ボードの押しボタン S1 (押すと 1)
+    output drv_n,      // IO75 (ヘッダの 3 番)。2SC1815 のベースへ
+    input  in5,        // IO74 (ヘッダの 2 番)。5 V の信号を分圧した物
+    output echo        // IO73 (ヘッダの 1 番)。受けた値を 3.3 V で出し直す
+);
+    top_level u (.clk(clk), .rst_n(~btn), .drv_n(drv_n), .in5(in5), .echo(echo));
+endmodule
+```
+
+制約ファイル `sim/20-level-shift-20k.cst`。`drv_n` を 75 番、`in5` を 74 番、`echo` を 73 番に置く。どれも 3.3 V の LVCMOS33 で、5 V の設定は無い。
+
+```text
+IO_LOC "clk" 4;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "btn" 88;
+IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "drv_n" 75;
+IO_PORT "drv_n" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "in5" 74;
+IO_PORT "in5" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "echo" 73;
+IO_PORT "echo" IO_TYPE=LVCMOS33 DRIVE=8;
+```
 
 ## 動かす (シミュレーション)
 
@@ -173,7 +204,7 @@ sq の立ち上がりから echo の立ち上がりまで: 58 クロック
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
-| U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から給電と書き込み。5V ピンから 5 V を取る |
+| U1 | Sipeed Tang Nano 20K (GW2AR-18) | 1 | FPGA ボード。USB-C から給電と書き込み。5V ピンから 5 V を取る |
 | Q1 | 2SC1815 (NPN) | 1 | 3.3 V → 5 V。東芝の品は製造中止で、互換品を使う |
 | RB | 10 kΩ | 1 | ベースの電流 |
 | RC | 1 kΩ | 1 | 5 V への引き上げ |
@@ -185,7 +216,7 @@ sq の立ち上がりから echo の立ち上がりまで: 58 クロック
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |
 | AD | Analog Discovery 3 | 1 | Scope の 1+ で 5 V の側、2+ で分圧の側 |
 
-電源は FPGA のピンが 3.3 V、5 V の側は Tang Nano 9K の 5V ピン (USB の 5 V)。5 V はこの題の題材で、FPGA のピンには入れない。電池で動かすと 5V ピンは約 4.2 V になる (図2 の説明)。
+電源は FPGA のピンが 3.3 V、5 V の側は Tang Nano 20K の 5V ピン (USB の 5 V)。5 V はこの題の題材で、FPGA のピンには入れない。電池で動かすと 5V ピンは約 4.2 V になる (図2 の説明)。
 
 ## 実体配線図
 
@@ -195,7 +226,120 @@ sq の立ち上がりから echo の立ち上がりまで: 58 クロック
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図2 2SC1815 は下の段、1 kΩ と分圧は上の段。5 V は Tang Nano 9K の 5V ピンから
+title: 図2 2SC1815 は下の段、1 kΩ と分圧は上の段。5 V は Tang Nano 20K の 5V ピンから
+board: full
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  BAT:
+    type: device
+    at: top
+    label: 電池 4.5V (単3×3)
+    pins: ["+", "-"]
+  D1: schottky b1 b5 1N5819 cap=above
+  RB: resistor i32 i36 10k cap=above
+  Q1: transistor h38 h37 h36 2SC1815
+  RC: resistor d37 d33 1k
+  R1: resistor c37 c39 10k
+  R2: resistor d39 d43 15k
+  AD:
+    type: device
+    at: top
+    label: AD3 Scope
+    pins: [1-, 1+, 2+, 2-]
+wires:
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t10 -- a10 red
+  - -t11 -- a11 black
+  - j12 -- j32 yellow
+  - f37 -- e37 orange
+  - f38 -- e38 black
+  - a38 -- -t38 black
+  - a33 -- +t33 red
+  - a43 -- -t43 black
+  - f39 -- e39 blue
+  - j11 -- j39 blue [v12]
+  - AD.1+ -- b37 orange
+  - AD.1- -- -t36 black
+  - AD.2+ -- b39 blue
+  - AD.2- -- -t41 black
+```
+
+</details>
+
+- Tang Nano 20K を 10 列から挿し (`@ b10`、8-3 の図2)、右の空いた 32〜43 列に組む。IO75 (ヘッダの 3 番、12 列) から j の行で 32 列へ渡し、R<sub>B</sub> でベース (36 列) へ
+- 2SC1815 は下の段 (h36〜h38。左から B・C・E)。コレクタとエミッタは溝をまたぐ短い線で上の段へ上げ、R<sub>C</sub>・R<sub>1</sub>・R<sub>2</sub> と電源のレールは上の段にまとめた
+- `5V` (40 番、上の列の 10 列) を上の + のレールへ、`GND` (39 番、11 列) を上の − のレールへ。**+ のレールは 5 V** で、FPGA のピンにはつながない
+- 分圧の 3.0 V は 39 列から、j の行の下を通る青の線で IO74 (ヘッダの 2 番、11 列) へ戻す。分圧の側が若い番号なので、青は黄の外を回る
+- AD3 は上に置き、1+ を 37 列 (コレクタ)、2+ を 39 列 (分圧) に挿す
+- 電池と D<sub>1</sub> は左の 1〜5 列に置く。配線の考えは 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
+  D<sub>1</sub> のカソード (5 列) を上の + のレールへ入れる。**この図の + のレールは 5V ピンの線でもあるので、電池の電気もそのまま 5V ピンへ届く**
+- **電池で動かすと、+ のレールは 5 V ではなく約 4.2 V になる** (4.5 V から D<sub>1</sub> の 0.3 V を引いた計算値)。
+  5 V の側の H は 4.2 × 25 ÷ 26 = 4.04 V、分圧した先は 4.04 × 0.6 = 2.42 V (計算値) で、FPGA の H の下限 2.0 V はまだ越える。
+  「見るべき値」の 4.81 V・2.88 V は USB の 5 V のときの値なので、**測るときは USB-C から給電する**
+
+### Tang Nano 9K で組むとき
+
+<details><summary>9K の回路図・実体配線図・ピンの表・制約・1.8 V のピンの注意 (図4・図5)</summary>
+
+9K (8-2) では、ボードを左に寄せて full のブレッドボードの 2 列から挿し (`@ b2`)、回路は 20K の図から左へ 4 列ずらして 28〜39 列に置く。電池と D<sub>1</sub> は右の 41〜45 列。
+9K の `5V` は 31 番ピン (上の列の 19 列)、`GND` は 26 番ピン (24 列) で、20K と場所が違う。
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/20-level-shift-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図4 3.3 V を 2SC1815 で 5 V にし、5 V を分圧して FPGA へ戻す
+parts:
+  U1: tang-nano-9k 16,7.5
+  RB: resistor 13,10 11,10 10k
+  Q1: npn 9.5,10 mirror 2SC1815
+  RC: resistor 9,4.5 9,6.25 1k
+  R1: resistor 6,7 6,9 10k
+  R2: resistor 6,9.5 6,11.5 15k
+  AD:
+    type: device
+    at: 1,7.25
+    label: AD3
+    pins: [1+, 2+, 1-, 2-]
+    turn: mirror
+  G1: ground 9,11.5
+  G2: ground 6,11.5
+  G3: ground 3,11.5
+  G4: ground 18.5,10.8
+wires:
+  - U1.IO57 -- 13,10
+  - 11,10 -- Q1.B
+  - Q1.E |- 9,11.5
+  - Q1.C |- 9,7
+  - 9,7 -- 9,6.25
+  - 9,4.5 -- 9,3.75 -- 19.5,3.75
+  - 19.5,3.75 |- U1.5V
+  - AD.1+ -- 6,7
+  - 6,7 -- 9,7
+  - AD.2+ -- 4,7.25 -- 4,9 -- 6,9
+  - 6,9 -- 6,9.5
+  - 6,9.5 -- 7,9.5 -- 7,9.25 -- 14,9.25 -- 14,9.75 -- U1.IO56
+  - AD.1- -| 3,11.5
+  - AD.2- -| 3,11.5
+  - U1.GND |- 18.5,10.25 -- 18.5,10.8
+```
+
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/20-level-shift-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図5 2SC1815 は下の段、1 kΩ と分圧は上の段。5 V は Tang Nano 9K の 5V ピンから
 board: full
 parts:
   U1: tang-nano-9k @ b2
@@ -242,96 +386,37 @@ notes:
 
 </details>
 
-- Tang Nano 9K を左に寄せ (`@ b2`)、右の空いた列に組む。IO57 (22 番ピン、23 列) から j の行で 28 列へ渡し、R<sub>B</sub> でベース (32 列) へ
-- 2SC1815 は下の段 (h32〜h34。左から B・C・E)。コレクタとエミッタは溝をまたぐ短い線で上の段へ上げ、R<sub>C</sub>・R<sub>1</sub>・R<sub>2</sub> と電源のレールは上の段にまとめた
-- 5V ピン (上の列の 19 列) を上の + のレールへ、GND (24 列) を上の − のレールへ。**+ のレールは 5 V** で、FPGA のピンにはつながない
-- 分圧の 3.0 V は 35 列から、j の行の下を通る青の線で IO56 (21 番ピン、22 列) へ戻す
-- AD3 は上に置き、1+ を 33 列 (コレクタ)、2+ を 35 列 (分圧) に挿す
-- 電池は右の空いた 41〜45 列に置く。配線の考えは 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
-  D<sub>1</sub> のカソード (45 列) を上の + のレールへ入れる。**この図の + のレールはもともと 5V ピンの線なので、電池の電気もそのまま 5V ピンへ届く**
-- **電池で動かすと、+ のレールは 5 V ではなく約 4.2 V になる** (4.5 V から D<sub>1</sub> の 0.3 V を引いた計算値)。
-  5 V の側の H は 4.2 × 25 ÷ 26 = 4.04 V、分圧した先は 4.04 × 0.6 = 2.42 V (計算値) で、FPGA の H の下限 2.0 V はまだ越える。
-  「見るべき値」の 4.81 V・2.88 V は USB の 5 V のときの値なので、**測るときは USB-C から給電する**
-
-### Tang Nano 20K で組むとき
-
-20K は 10 列から挿し (8-3 の図3)、回路は 9K の図から右へ 4 列ずらして 32〜43 列に置く。電池と D<sub>1</sub> は左の 1〜5 列。
-20K の `5V` (40 番ピン) は 10 列にあり、電池の + と同じ上の + のレールへつなぐ。
-
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/20-level-shift-2.svg)
-
-<details><summary>図の元 (bread フェンス)</summary>
-
-```bread
-# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 Tang Nano 20K で組むとき。2SC1815 へは 3 番ピン、分圧は 2 番ピンへ
-board: full
-parts:
-  U1: tang-nano-20k @ b10
-  W1:
-    type: usb-cable
-    from: U1.USB
-  BAT:
-    type: device
-    at: top
-    label: 電池 4.5V (単3×3)
-    pins: ["+", "-"]
-  D1: schottky b1 b5 1N5819 cap=above
-  RB: resistor i32 i36 10k cap=above
-  Q1: transistor h38 h37 h36 2SC1815
-  RC: resistor d37 d33 1k
-  R1: resistor c37 c39 10k
-  R2: resistor d39 d43 15k
-  AD:
-    type: device
-    at: top
-    label: AD3 Scope
-    pins: [1-, 1+, 2+, 2-]
-wires:
-  - BAT.+ -- a1 red
-  - BAT.- -- -t3 black
-  - a5 -- +t5 red
-  - +t10 -- a10 red
-  - -t11 -- a11 black
-  - j12 -- j32 yellow
-  - f37 -- e37 orange
-  - f38 -- e38 black
-  - a38 -- -t38 black
-  - a33 -- +t33 red
-  - a43 -- -t43 black
-  - f39 -- e39 blue
-  - j11 -- j39 blue [v12]
-  - AD.1+ -- b37 orange
-  - AD.1- -- -t36 black
-  - AD.2+ -- b39 blue
-  - AD.2- -- -t41 black
-```
-
-</details>
-
-| 信号 | 9K | 20K |
+| 信号 | 20K | 9K |
 | --- | --- | --- |
-| クロック `clk` (27 MHz) | 52 番 | 4 番 |
-| ボタン (S1) | 4 番 (`rst_n`、押すと 0) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) |
-| `echo` | IO38 (ヘッダの 1 番) | IO73 (ヘッダの 1 番) |
-| `drv_n` (2SC1815 のベースへ) | IO57 (ヘッダの 22 番) | IO75 (ヘッダの 3 番) |
-| `in5` (分圧した 5 V の信号) | IO56 (ヘッダの 21 番) | IO74 (ヘッダの 2 番) |
-| `5V`・`GND` | 31 番・26 番 | 40 番・39 番 |
+| クロック `clk` (27 MHz) | 4 番 | 52 番 |
+| ボタン (S1) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) | 4 番 (`rst_n`、押すと 0。`top_level` を最上位にする) |
+| `echo` | IO73 (ヘッダの 1 番) | IO38 (ヘッダの 1 番) |
+| `drv_n` (2SC1815 のベースへ) | IO75 (ヘッダの 3 番) | IO57 (ヘッダの 22 番) |
+| `in5` (分圧した 5 V の信号) | IO74 (ヘッダの 2 番) | IO56 (ヘッダの 21 番) |
+| `5V`・`GND` | 40 番・39 番 | 31 番・26 番 |
 
-20K の制約ファイル `sim/20-level-shift-20k.cst` で替わる行。`top_level` は変えず、ボタンを反転する包み `sim/20-level-shift-20k.v` (`top20k`) で包む。
+9K の制約ファイル `sim/20-level-shift.cst`。
 
 ```text
-IO_LOC "clk" 4;
-IO_LOC "btn" 88;
-IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "drv_n" 75;
-IO_LOC "in5" 74;
-IO_LOC "echo" 73;
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "rst_n" 4;
+IO_PORT "rst_n" PULL_MODE=UP;
+IO_LOC "drv_n" 57;
+IO_PORT "drv_n" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "in5" 56;
+IO_PORT "in5" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "echo" 38;
+IO_PORT "echo" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- IO75 (3 番ピン、12 列) から黄の線で 32 列の R<sub>B</sub> へ、分圧の 3.0 V は 39 列から青の線で IO74 (2 番ピン、11 列) へ戻す。9K と同じく分圧の側が若い番号で、青は黄の外を回る
-- 20K のヘッダのピンは全部 3.3 V (8-25)。5 V を入れてはいけないのは 9K と同じ
-- 合成・配置配線・ビットストリーム作りは 8-25 の 4 手の 20K の側で通した (書き込みは未実行)。LUT4 21・ALU 14・DFF 15・IOB 5、最高の周波数の見積り 430.66 MHz
+- IO57 (22 番ピン、23 列) から j の行で 28 列へ渡し、R<sub>B</sub> でベース (32 列) へ。2SC1815 は h32〜h34。分圧の 3.0 V は 35 列から青の線で IO56 (21 番ピン、22 列) へ戻す。AD3 の 1+ は 33 列、2+ は 35 列
+- 9K の FPGA (GW1NR-9) の LVCMOS33 の入力の電圧は、DS117 の表 3-12 で H 2.0 V 以上・L 0.8 V 以下・3.6 V まで。20K と同じ
+- **9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V のバンク**である (8-5)。このバンクのピンは 1.8 V の LVCMOS18 で働き、上の表の 3.3 V の値は当てはまらない。**この題の 3 本 (IO57・IO56・IO38) は 3.3 V のバンクから選ぶ**
+- 9K の合成・配置配線 (yosys 0.70+16 の `json`) は LUT4 22・ALU 14・DFF 15・IOB 5、最高の周波数の見積り 226.65 MHz。`gowin_pack -d GW1N-9C` で 2,069,320 バイト
+- ボードの名前は `tangnano9k` (`openFPGALoader -b tangnano9k`。未実行)
+
+</details>
 
 ## 計器の設定
 
@@ -351,7 +436,7 @@ IO_LOC "echo" 73;
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
-title: 図4 5 V の側 (CH1) と、分圧して FPGA に入る側 (CH2)
+title: 図3 5 V の側 (CH1) と、分圧して FPGA に入る側 (CH2)
 time: 20us/div
 trigger: ch1 rising 2.5V at -4div
 ch1: {wave: square 10kHz 2.38V offset 2.43V, range: 1V/div, position: -3div}
@@ -363,7 +448,7 @@ measure: [vmax, vmin, freq]
 
 - 図は LTspice の H と L の値 (4.81 V・0.05 V、2.88 V・0.03 V) を方形波にして描いた。20 µs/div では立ち上がりの数百 ns と遅れの 2 µs は線の太さほどで、形は見えない
 - CH2 の H 2.88 V は、FPGA の H の下限 2.0 V より 0.88 V 高く、上限 3.6 V より 0.72 V 低い。**両方に余裕があるかを、この 2 つの差で読む**
-- 遅れを見るなら、時間軸を 1 µs/div にし、IO57 (FPGA の出力) と 1+ を並べる。測ったら「見るべき値」に書く
+- 遅れを見るなら、時間軸を 1 µs/div にし、IO75 (FPGA の出力) と 1+ を並べる。測ったら「見るべき値」に書く
 
 ## 見るべき値
 
@@ -376,32 +461,34 @@ measure: [vmax, vmin, freq]
 | 周波数 | 10.00 kHz | 27 MHz ÷ 2700 (計算)。シミュレーションで H・L 2,700 クロックずつ |
 | 5 V の側が立ち上がるまでの遅れ | 2.07 µs (仮のモデルの目安)。実測は「測って書く」 | LTspice |
 | `echo` が `sq` と同じ向きで戻るか | 戻る (遅れ 58 クロック、外の遅れを 56 クロックと置いたとき) | Verilator・Icarus Verilog |
-| 使った量 | LUT4 22・ALU 14・DFF 15・IOB 5、226.65 MHz (見積り) | nextpnr |
+| 使った量 | LUT4 21・ALU 14・DFF 15・IOB 5、430.66 MHz (見積り) | nextpnr |
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Icarus Verilog 12.0・LTspice・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3。3 つとも OSS CAD Suite 2026-10-14) で、`sim/20-level-shift.v` `sim/20-level-shift-tb.v`
-`sim/20-level-shift.cst` `sim/20-level-shift.cir` を走らせ直した。
+Verilator 5.042・Icarus Verilog 12.0・LTspice・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3。3 つとも OSS CAD Suite 2026-10-14) で、`sim/20-level-shift.v` `sim/20-level-shift-20k.v` `sim/20-level-shift-tb.v`
+`sim/20-level-shift-20k.cst` `sim/20-level-shift.cir` を走らせ直した。9K の分は `sim/20-level-shift.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
-| lint (`-Wall -Wno-DECLFILENAME`) | 警告 0 件 | 0 件 | 合った |
+| lint (`-Wall -Wno-DECLFILENAME`、`top_level` と `top20k`) | 警告 0 件 | 0 件 | 合った |
 | 試験 (Verilator・Icarus Verilog) | H・L 2700 ずつ、遅れ 58 クロック | 2 つとも同じ | 合った |
-| 配置配線 (0.70+16 の `json`) | LUT4 22・ALU 14・DFF 15・IOB 5・226.65 MHz | 同じ | 合った |
-| ビットストリーム | `gowin_pack` が通る | 通った (2,069,320 バイト) | 合った |
+| 20K の配置配線 (0.70+16、`GW2AR-LV18QN88C8/I7`) | LUT4 21・ALU 14・DFF 15・IOB 5・430.66 MHz | 同じ (2026-12-14 に打ち直した) | 合った |
+| 20K のビットストリーム | `gowin_pack -d GW2A-18C` が通る | 通った (4,618,782 バイト) | 合った |
+| 9K の配置配線 (0.70+16 の `json`) | LUT4 22・ALU 14・DFF 15・IOB 5・226.65 MHz | 同じ | 合った |
+| 9K のビットストリーム | `gowin_pack` が通る | 通った (2,069,320 バイト) | 合った |
 | LTspice の電圧と電流 | 4.81・0.054・2.88・0.032 V、0.259・4.95 mA | 同じ | 合った |
 | LTspice の時間 | 168 ns・454 ns・2.07 µs・62 ns | 同じ | 合った |
-| 図4 の読み値 | 4.81 V・50.0 mV・2.89 V・30.0 mV・10.00 kHz | scope フェンスの `check` で同じ | 合った |
-| 20K (`top20k`、`sim/20-level-shift-20k.v`・`sim/20-level-shift-20k.cst`) | LUT4 21・ALU 14・DFF 15・IOB 5、430.66 MHz | 同じ。lint 0 件、`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
+| 図3 の読み値 | 4.81 V・50.0 mV・2.89 V・30.0 mV・10.00 kHz | scope フェンスの `check` で同じ | 合った |
 
-図4 の CH2 は CH1 を 0.6 倍した線で、2.886 V が 2.89 V と丸めて出る。LTspice の値 2.885 V と同じ量である。
+図3 の CH2 は CH1 を 0.6 倍した線で、2.886 V が 2.89 V と丸めて出る。LTspice の値 2.885 V と同じ量である。
 トランジスタの遅れはモデルに依る (2SC1815 の正式な SPICE のモデルは使っていない)。
 
 ## 出典
 
 自作。
 
-- FPGA の入力の電圧: Gowin の [GW1NR series of FPGA Products Data Sheet (DS117)](https://cdn.gowinsemi.com.cn/DS117E.pdf) の表 3-12 (8-17 と同じ)
+- 20K の FPGA の入力の電圧: Gowin の [GW2AR series of FPGA Products Data Sheet (DS226)](https://cdn.gowinsemi.com.cn/DS226E.pdf) (DS226-2.7E) の表 3-11
+- 9K の FPGA の入力の電圧: Gowin の [GW1NR series of FPGA Products Data Sheet (DS117)](https://cdn.gowinsemi.com.cn/DS117E.pdf) の表 3-12 (8-17 と同じ)
 - 74HC の入力の電圧: TI の [SN74HC04 の資料](https://www.ti.com/lit/ds/symlink/sn74hc04.pdf) (Recommended Operating Conditions)
 - 2SC1815 のピンの並び (E・C・B): この本の部品の表 (`datasheets.md`)
 
