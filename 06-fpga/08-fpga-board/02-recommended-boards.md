@@ -87,6 +87,22 @@ AMD (Xilinx) の Artix-7 は 6 入力の LUT6 で、LUT6 のほうが 1 個で�
 
 欠点: **BANK3 (右の列の IO79〜IO86) は 1.8 V** で、ほかのピンは 3.3 V。5 V は不可 (0-3・8-5)。
 
+## Tang Nano 9K・20K の情報源
+
+ボードのことで迷ったら、まず次のページを見る。この本の値とピンの番号もここから取った。
+
+| ボード | 公式 (Sipeed) | 秋月電子通商 |
+| --- | --- | --- |
+| Tang Nano 9K | [Sipeed Wiki の Tang Nano 9K](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)・[TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) | [Tang Nano 9K (117448)](https://akizukidenshi.com/catalog/g/g117448/) |
+| Tang Nano 20K | [Sipeed Wiki の Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)・[TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) | [Tang Nano 20K (130974)](https://akizukidenshi.com/catalog/g/g130974/) |
+
+- **Sipeed Wiki**: 仕様・ピン配置図・回路図・寸法図と、Gowin EDA の入れ方・例の手順。英語版を挙げた
+  (URL の `en` を `zh` に替えると中国語版)。ピンの電圧 (9K の 1.8 V のバンク) はここのピン配置図で確かめる
+- **TangNano-9K-example / TangNano-20K-example**: Sipeed の例のリポジトリ。制約ファイル (`.cst`) の
+  ピンの番号の手本で、8-5 の制約ファイルと 8-25 の 20K への移し替えはここから写した
+- **秋月電子通商の商品ページ**: 日本語の説明と主な仕様・税込みの価格・在庫。国内で買うときの窓口。
+  20K のページにはメーカーの Wiki とデータシートへのリンクもある
+
 ## 見るべき値
 
 買う前に確かめる。
