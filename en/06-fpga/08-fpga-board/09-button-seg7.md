@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: f21994ec46686767bc6bfa4d2b9d6147b3e05602
+ja: 03af9b8d68ece56a4606a84fbaa3ee72fe9a9047
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
@@ -48,7 +48,7 @@ rectangle "IO28\npush button (0 when pressed)" as BTN
 rectangle "debounce\nN = 27 000 000 / 50\n(taken after 20 ms)" as DB #FFF8E1
 rectangle "n (4 bits)\n+ 1 at each press" as CNT #FFF8E1
 rectangle "seg7_decoder\n(1-8)" as DEC #E6F4EA
-rectangle "7 pins\nIO77, 27, 71, 53, 52, 74, 73" as SEG
+rectangle "7 pins\nIO77, 27, 49, 72, 71, 74, 73" as SEG
 rectangle "7 × 330 Ω resistors\n→ 7-segment 5161AS" as LED
 
 BTN --> DB : btn_n
@@ -122,11 +122,11 @@ IO_LOC "seg[0]" 77;
 IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "seg[1]" 27;
 IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[2]" 71;
+IO_LOC "seg[2]" 49;
 IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[3]" 53;
+IO_LOC "seg[3]" 72;
 IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[4]" 52;
+IO_LOC "seg[4]" 71;
 IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "seg[5]" 74;
 IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -135,8 +135,8 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - All header pins of the 20K are 3.3 V (8-2). The numbers are FPGA pin numbers (8-5)
-- The 5 lines from the lower row (g, f, a, b and the button) use header pins 1, 2, 5, 8 and 9, and the 3 lines from the upper row (c, d, e) use the lowest numbers of the upper row, 21–23
-- Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). Pin 4 (IO85) is shared with the TF card slot, so it is skipped too
+- The 5 lines from the lower row (g, f, a, b and the button) use header pins 1, 2, 5, 8 and 9, and the 3 lines from the upper row (c, d, e) use pins 23, 24 and 29 of the upper row
+- Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). Pin 4 (IO85) is shared with the TF card slot, so it is skipped too. Upper-row pins 21 and 22 (IO52, IO53) are the HDMI EDID lines, pulled up on the board, and pins 25–28 are 3V3, GND, the WS2812 (IO79) and the BL616 (IO86), so they are not used (8-2)
 - Header pins 6 and 7 and 15–18 (IO15–IO20) are also connected to the board LEDs, so they are not used (8-25)
 - The reset is read with `PULL_MODE=DOWN`. It is 0 while not pressed, so no reset is applied (8-25)
 
@@ -260,7 +260,7 @@ openFPGALoader -b tangnano20k top.fs
 | FF | 35 |
 | LUT4 of nextpnr (LUT + ALU) | 71 / 20,736 |
 | IOB of nextpnr | 10 / 384 |
-| Estimated maximum frequency (nextpnr) | 383.14 MHz (PASS at 27 MHz) |
+| Estimated maximum frequency (nextpnr) | 428.45 MHz (PASS at 27 MHz) |
 
 - Of the 35 FFs, `debounce` has 24 (the 20-bit count + the two input stages + `clean_n` and `clean_d`), `n` has 4, and the remaining **7 are
   the outputs of `seg7_decoder`** (the 7 `DFF` in the synthesis table). yosys added FFs that were not written to the output of `seg7_decoder`. They only delay by one clock and cannot be seen (8-8)
@@ -284,9 +284,9 @@ parts:
   SA: port 4.5,4.75
   SB: port 4.5,5.5
   BTN: port 4.5,5.75
-  SC: port 7.5,8
-  SD: port 7.5,8.25
-  SE: port 7.5,8.5
+  SC: port 7.5,6.5
+  SD: port 7.5,7.75
+  SE: port 7.5,8
   G0: ground 7.8,4.7
   SA: port 11,1.6
   R3: resistor 11,1.6 12.5,1.6 330
@@ -328,9 +328,9 @@ wires:
   - U1.IO77 -- 4.5,4.75
   - U1.IO27 -- 4.5,5.5
   - U1.IO28 -- 4.5,5.75
+  - U1.IO49 -- 7.5,6.5
+  - U1.IO72 -- 7.5,7.75
   - U1.IO71 -- 7.5,8
-  - U1.IO53 -- 7.5,8.25
-  - U1.IO52 -- 7.5,8.5
   - U1.GND39 -| 7.8,4.7
   - 12.5,1.6 -- 16.8,1.6 -- 16.8,5.03 -| DS1.a
   - 12.5,2.3 -- 16.5,2.3 -- 16.5,5.28 -| DS1.b
@@ -355,7 +355,7 @@ wires:
 </details>
 
 - **Ports with the same name (open circle and name) are connected to each other.** `SA` on U1 connects to `SA` on the left of R3
-- Segments a–g run from IO77, IO27, IO71, IO53, IO52, IO74 and IO73 through R1–R7 to a–g of DS1
+- Segments a–g run from IO77, IO27, IO49, IO72, IO71, IO74 and IO73 through R1–R7 to a–g of DS1
 - `COM1` of DS1 (the common cathode) goes to GND. `COM2` is connected to `COM1` inside the part
 - The push button SW1 is between IO28 (`BTN`) and GND
 - The AD3 reads the button on DIO0, and g, f, a, b, e, d and c on DIO1–DIO7, on the FPGA side of the resistors
@@ -434,9 +434,9 @@ wires:
   - j14 -- j35 blue [v32]
   - j11 -- j36 blue [v42]
   - j10 -- j37 blue [v52]
-  - a29 -- a52 orange [v-63]
-  - a28 -- a54 orange [v-71]
-  - a27 -- a56 orange [v-79]
+  - a27 -- a52 orange [v-63]
+  - a26 -- a54 orange [v-71]
+  - a21 -- a56 orange [v-79]
   - a34 -- a50 yellow [v-49]
   - a35 -- a49 yellow [v-41]
   - a36 -- a47 yellow
@@ -460,7 +460,7 @@ wires:
 
 - The Tang Nano 20K is inserted at `@ b10`, as in 8-3, leaving columns 1–9 on the left for the batteries and the diode. Pins 1–20 are taken from the lower row (row j), pins 21–40 from the upper row (row a)
 - The board covers up to near column 30, so the push button starts at column 31
-- The resistors stand across the gap. R1–R4 have the wire from header pins 1, 2, 5 and 8 (blue) below and go from above to the upper pins of the 7-segment display (yellow). R5–R7 are the other way round (orange from upper-row pins 21–23, and white from below to the lower pins of the display)
+- The resistors stand across the gap. R1–R4 have the wire from header pins 1, 2, 5 and 8 (blue) below and go from above to the upper pins of the 7-segment display (yellow). R5–R7 are the other way round (orange from upper-row pins 23, 24 and 29, and white from below to the lower pins of the display)
 - Purple goes from header pin 9 (IO28, `j18`) to the push button (`j33`)
 - R1–R4 are placed in the reverse order of the upper pins of the display (g, f, a, b), so the yellow wires nest
 - The 7-segment display (DS1) also straddles the gap. Its upper pins (g, f, COM2, a, b) are taken from row a, its lower pins (e, d, COM1, c, dp) from rows g to i
@@ -639,9 +639,9 @@ wires:
 | `seg[0]` (a) | IO77 | pin 5 (`j14`) | IO36 | pin 3 |
 | `seg[1]` (b) | IO27 | pin 8 (`j17`) | IO39 | pin 4 |
 | `btn_n` | IO28 | pin 9 (`j18`) | IO25 | pin 5 |
-| `seg[4]` (e) | IO52 | pin 21 (`a29`) | IO32 | pin 27 |
-| `seg[3]` (d) | IO53 | pin 22 (`a28`) | IO31 | pin 28 |
-| `seg[2]` (c) | IO71 | pin 23 (`a27`) | IO49 | pin 29 |
+| `seg[4]` (e) | IO71 | pin 23 (`a27`) | IO32 | pin 27 |
+| `seg[3]` (d) | IO72 | pin 24 (`a26`) | IO31 | pin 28 |
+| `seg[2]` (c) | IO49 | pin 29 (`a21`) | IO49 | pin 29 |
 | `clk` | 4 | on the board (8-25) | 52 | on the board |
 | Reset | 88 (S1, 1 when pressed) | on the board (8-25) | 4 (**0 when pressed**) | on the board |
 
@@ -767,7 +767,7 @@ The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-s
 | Debounced circuit | n = 0, 1, 2, 3, seg = 0111111, 0000110, 1011011, 1001111 (3.0, 207.0, 411.0, 615.0 ms) | same | Agrees |
 | Circuit without debouncing | n = 0, 2, 4, 6 | same | Agrees |
 | Synthesis (20K, 0.70+16, `-family gw2a`) | LUT 43, MUX2_LUT 23, ALU 24, FF 35 | same (LUT1 3, LUT2 1, LUT3 13, LUT4 26, MUX2_LUT5 16, MUX2_LUT6 7, FFs DFF 7, DFFR 20, DFFRE 4, DFFS 3, DFFSE 1) | Agrees |
-| nextpnr (20K) | LUT4 71, IOB 10, 383.14 MHz | same (ALU 28, DFF 35, PASS at 27 MHz) | Agrees |
+| nextpnr (20K) | LUT4 71, IOB 10, 428.45 MHz | same (ALU 28, DFF 35, PASS at 27 MHz) | Agrees |
 | Size of `top.fs` (20K) | 4,618,782 bytes | same | Agrees |
 | Synthesis (9K, 0.33) | LUT 39, MUX 10, ALU 24, FF 35 | same (7 DFFs of the FFs are for `seg`) | Agrees |
 | Synthesis (9K, 0.70+16) | the 0.69 column (LUT 45, MUX2_LUT 24, ALU 24, FF 35) | same | Agrees |
@@ -776,6 +776,7 @@ The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-s
 | Size of `top.fs` (9K) | 2,069,320 bytes | same | Agrees |
 
 The 20K place and route was run again after moving `seg[0]` to pin 77, `seg[1]` to pin 27 and `btn_n` to pin 28. The estimated maximum frequency changed from 372.86 MHz to 383.14 MHz (the placement changed), and the other numbers stayed the same.
+After that, `seg[3]` and `seg[4]` were moved off pins 22 and 21 (IO53, IO52, the HDMI EDID lines), and `seg[2]` to `seg[4]` were rearranged onto pins 29, 24 and 23 (IO49, IO72, IO71). The run again changed 383.14 MHz to 428.45 MHz, and the other numbers stayed the same.
 
 Numbers not checked: the number of bounces of the real button.
 
