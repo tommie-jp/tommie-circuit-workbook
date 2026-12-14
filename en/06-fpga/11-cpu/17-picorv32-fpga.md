@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1、最上位のリセットの作りは 11-12)
 board: BB
 device: FPGA
-ja: d75efeec639f9ee59edb92e78fc4ec0295c33e9a
+ja: 59cc9c0272d3a296c8921695b390143dfa82f765
 ---
 
 # 11-17 Putting PicoRV32 on a real FPGA — comparing the same machine code with the Soft-FPGA
@@ -34,7 +34,7 @@ The circuit uses the same breadboard as 11-12 (Tang Nano 9K, USB-serial adapter,
 
 The FPGA pins are 3.3 V (0-3). All pins used are in the 3.3 V rows; the 1.8 V `IO79`-`IO86` are not used. Use a USB-serial adapter with 3.3 V signals (11-12).
 IO28's wire is removed because this circuit does not use IO28, and how unused pins are handled is decided by the tools. With the wire removed there is no risk of fighting the USB serial output.
-The wiring for running on batteries is also as in Fig. 3 of 11-12 (from battery + through D<sub>1</sub> to the board's `5V`. As in 8-3, whether it runs when fed from `5V` has not been checked). To build on a Tang Nano 20K, use Fig. 4 of 11-12 ("Building it on the Tang Nano 20K" below).
+The wiring for running on batteries is also as in Fig. 3 of 11-12 (from battery + through D<sub>1</sub> to the board's `5V`. As in 8-3, whether it runs when fed from `5V` has not been checked). To build on a Tang Nano 20K, use Fig. 3 of 11-12 ("Building it on the Tang Nano 20K" below).
 
 ## Decisions
 
@@ -111,19 +111,19 @@ Pin 52 (27 MHz) and pin 4 (S1) are the same as 11-12.
 
 ### Building it on the Tang Nano 20K
 
-Use Fig. 4 of 11-12 (the 20K figure) for the breadboard as it is. The pins follow the 20K assignment of 11-12.
+Use Fig. 3 of 11-12 (the 20K figure) for the breadboard as it is. The pins follow the 20K assignment of 11-12.
 
 | Signal | 9K header (FPGA pin) | 20K header (FPGA pin) |
 | --- | --- | --- |
 | `pin0` | pin 5 (IO25) | pin 1 (IO73) |
 | `dbg_trap` | pin 6 (IO26) | pin 2 (IO74) |
-| `uart_tx` | pin 7 (IO27) | pin 3 (IO75) |
+| `uart_tx` | pin 7 (IO27) | pin 5 (IO77) |
 | not used (RXD of 11-12). Remove the wire from the TXD of the USB serial | pin 8 (IO28) | pin 4 (IO85) |
 | Clock (27 MHz) | on the board (pin 52) | on the board (pin 4) |
 | Reset button S1 | on the board (pin 4, 0 when pressed) | on the board (pin 88, **1 when pressed**) |
 
 - In 15-8 the same design was assigned to the 20K board's USB serial (pin 69) and LEDs (pins 15 and 16). In this exercise the period of `pin0` is measured with the AD3, so it goes to the header
-- Header pins 6, 7 and 15-18 of the 20K (IO15-IO20) are also connected to the board's LEDs (8-25), so they are not used
+- Header pins 6, 7 and 15-18 of the 20K (IO15-IO20) are also connected to the board's LEDs (8-25), so they are not used. Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2)
 - `top.v` is not changed; a wrapper inverts the button (the same form as the 20K version of 11-12)
 
 ```verilog
@@ -131,7 +131,7 @@ Use Fig. 4 of 11-12 (the 20K figure) for the breadboard as it is. The pins follo
 module top20k (
     input  clk,        // pin 4. 27 MHz
     input  btn,        // pin 88. S1 (1 when pressed)
-    output uart_tx,    // header pin 3. FPGA pin 75
+    output uart_tx,    // header pin 5. FPGA pin 77
     output pin0,       // header pin 1. FPGA pin 73
     output dbg_trap    // header pin 2. FPGA pin 74
 );
@@ -144,7 +144,7 @@ The `IO_LOC` lines that change in the 20K constraint file (the whole file is `si
 ```text
 IO_LOC "clk" 4;
 IO_LOC "btn" 88;
-IO_LOC "uart_tx" 75;
+IO_LOC "uart_tx" 77;
 IO_LOC "pin0" 73;
 IO_LOC "dbg_trap" 74;
 ```
@@ -333,7 +333,7 @@ PicoRV32 is `ef203c2` of YosysHQ/picorv32. The files are `sim/17-rv-top.v` (`top
 | Synthesis | LUT 1 423, flip-flops 628, ALU 368, SPX9 2 | LUT1 113 + LUT2 140 + LUT3 419 + LUT4 751; the sum of the 6 DFF kinds is 628 | Agrees |
 | Place and route | LUT4 2 077, DFF 820, BSRAM 2, maximum 73.84-83.65 MHz | as in the output of "Run it" | Agrees |
 | Bitstream | `rv.fs` is produced | 3 556 680 bytes | Agrees |
-| 20K synthesis, place and route and `.fs` (the wrapper `sim/17-rv-top-20k.v` and `sim/17-rv-top-20k.cst`) | passes | LUT4 2 111, DFF 819, BSRAM 2, IOB 5, maximum frequency 147.02 MHz (PASS at 27 MHz, one run with no `--seed`) | Agrees |
+| 20K synthesis, place and route and `.fs` (the wrapper `sim/17-rv-top-20k.v` and `sim/17-rv-top-20k.cst`) | passes | LUT4 2 111, DFF 819, BSRAM 2, IOB 5, maximum frequency 150.22 MHz (PASS at 27 MHz, one run with no `--seed`) | Agrees |
 
 Not checked: programming the hardware, the terminal display, measuring Fig. 1 and Fig. 2 with the AD3. Programming and operation on the 20K. How the unused pin (IO28) is handled was not checked (the procedure removes the wire instead).
 
