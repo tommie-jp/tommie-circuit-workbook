@@ -54,7 +54,8 @@ FPGA のピンから**外の IC** へ信号を出すときは、相手の IC の
 
 8 ビットを送り終えると RCLK (12 番) を 296 ns だけ H にし、74HC595 の出力の段へ写す。
 最上位 `top_io` (`sim/13-io-delay-top.v`) は 75.9 µs (マイクロ秒) ごとに 0xA5 と 0x3C を交互に送り、読み戻した値の上 6 ビットをボードの LED に出す。
-ピンは SER が IO85、SRCLK が IO74、RCLK が IO75、QH' が IO73 (入力)。制約は `sim/13-io-delay-20k.cst`。
+ピンは SER が IO27 (ヘッダ 8 番)、SRCLK が IO74 (2 番)、RCLK が IO77 (5 番)、QH' が IO73 (1 番、入力)。制約は `sim/13-io-delay-20k.cst`。
+ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。4 番 (IO85) もボードの TF カードの差し込み口につながるので避けた。
 
 ## テストベンチ
 
@@ -90,7 +91,7 @@ vvp -n io.out
 
 8-25 の 20K の 4 手のうち 3 手 (`synth_gowin -family gw2a`・`--device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C`・`gowin_pack -d GW2A-18C`) を、
 OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 (`--freq 27`)・gowin_pack (Apicula 0.35.dev3) で通した (書き込みは未実行)。
-LUT4 69・ALU 24・DFF 40・IOB 11。`Max frequency` は 338.64 MHz (PASS at 27.00 MHz)。
+LUT4 69・ALU 24・DFF 40・IOB 11。`Max frequency` は 347.46 MHz (PASS at 27.00 MHz)。
 **この数は FPGA の中の経路だけ**で、ピンから 74HC595 までの遅れは入っていない。
 
 ## 回路図
@@ -101,7 +102,7 @@ LUT4 69・ALU 24・DFF 40・IOB 11。`Max frequency` は 338.64 MHz (PASS at 27.
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図1 IO85・IO74・IO75 から 74HC595 へ、9 番を IO73 へ戻す
+title: 図1 IO27・IO74・IO77 から 74HC595 へ、9 番を IO73 へ戻す
 parts:
   U1: tang-nano-20k 6,5.2 mirror
   QH: port 9.5,1.6
@@ -120,11 +121,11 @@ parts:
   G3: ground 9.5,15.5
 wires:
   - U1.IO73 -- 9.5,1.6
-  - U1.IO85 -- 12,2.8 -- 12,6.5
+  - U1.IO27 -- 12,4.4 -- 12,6.5
   - 12,6.5 |- U2.SER
   - U1.IO74 -- 11.5,2 -- 11.5,7
   - 11.5,7 |- U2.SRCLK
-  - U1.IO75 -- 11,2.4 -- 11,7.5
+  - U1.IO77 -- 11,3.2 -- 11,7.5
   - 11,7.5 |- U2.RCLK
   - U1.GND39 -| 3,4
   - U2.QH' |- 20,9
@@ -145,7 +146,7 @@ style:
 
 </details>
 
-- 図1の IO85 の線は、IO74・IO75 の線と交わるが、つながっていない (点が無い)。AD3 の DIO0〜DIO2 の線も同じ
+- 図1の IO27 の線は、IO74・IO77 の線と交わるが、つながっていない (点が無い)。AD3 の DIO0〜DIO2 の線も同じ
 - 74HC595 の SRCLR (10 番) は 3.3 V に固定してクリアしない。OE (13 番) は GND に固定して出力を常に出す (7-18 と同じ)
 
 ## 部品
@@ -172,7 +173,7 @@ style:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図2 Tang Nano 20K の j10〜j13 と 74HC595 をつなぎ、AD3 は j 行で読む
+title: 図2 Tang Nano 20K の j10〜j17 と 74HC595 をつなぎ、AD3 は j 行で読む
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -200,9 +201,9 @@ wires:
   - a11 -- -t11 black
   - +t63 -- +b63 red
   - -t63 -- -b63 black
-  - j13 -- g40 yellow [v12, h10, v64, h360, v-146]
+  - j17 -- g40 yellow [v12, h10, v64, h280, v-146]
   - j11 -- i37 green [v12, h10, v80, h427, v-122]
-  - j12 -- h38 orange [v12, h10, v72, h394, v-134]
+  - j14 -- h38 orange [v12, h10, v72, h354, v-134]
   - j10 -- i35 blue [v12, h10, v88, h466, v-110]
   - j42 -- +b42 red
   - j36 -- +b36 red
@@ -220,7 +221,7 @@ notes:
 
 </details>
 
-- Tang Nano 20K は 8-3 と同じ `@ b10` で挿し、左の 1〜9 列を電池とダイオードに空ける。下の列 (j 行) の 10〜13 列が IO73・IO74・IO75・IO85。上の列の 11 列が GND (39 番)、25 列が 3V3 (`3V3_25`)
+- Tang Nano 20K は 8-3 と同じ `@ b10` で挿し、左の 1〜9 列を電池とダイオードに空ける。下の列 (j 行) の 10・11・14・17 列が IO73・IO74・IO77・IO27。上の列の 11 列が GND (39 番)、25 列が 3V3 (`3V3_25`)
 - ボードが 29 列まで来るので、74HC595 は 7-18 と同じく溝をまたぎ、切り欠きを右にして `@ e35 r180`。下の列に 9 番 QH' (35 列)〜16 番 VCC (42 列)、上の列の 35 列が 8 番 GND
 - 信号の線は Tang Nano 20K の j 行からブレッドボードの下へ出て、74HC595 の側から上がる (QH' 青・SRCLK 緑・RCLK 橙・SER 黄)。
   AD3 の線も同じ色で、74HC595 の側の j 行 (35・37・38・40 列) に挿す
@@ -353,8 +354,8 @@ notes:
 | `clk` (ボードの 27 MHz) | 4 | 52 (8-25) |
 | `qh` (74HC595 の QH' から、DIO3) | ヘッダ 1 番 = IO73 | ヘッダ 1 番 = IO38 |
 | `srclk` (DIO0) | ヘッダ 2 番 = IO74 | ヘッダ 2 番 = IO37 |
-| `rclk` (DIO2) | ヘッダ 3 番 = IO75 | ヘッダ 3 番 = IO36 |
-| `ser` (DIO1) | ヘッダ 4 番 = IO85 | ヘッダ 4 番 = IO39 |
+| `rclk` (DIO2) | ヘッダ 5 番 = IO77 | ヘッダ 3 番 = IO36 |
+| `ser` (DIO1) | ヘッダ 8 番 = IO27 | ヘッダ 4 番 = IO39 |
 | `led_n[0]`〜`led_n[5]` (ボードの LED) | 15・16・17・18・19・20 (8-25) | 10・11・13・14・15・16 |
 | 3V3 (74HC595 の電源) | 25 番ピン `3V3_25` (25 列) | 25 番ピン (24 列) |
 
@@ -375,7 +376,7 @@ IO_LOC "led_n[5]" 16;
 ```
 
 - 合成・配置配線は 8-4 の 3 手 (`synth_gowin`・`GW1NR-LV9QN88PC6/I5`・`gowin_pack -d GW1N-9C`) で通した。
-  LUT4 69・ALU 24・DFF 40・IOB 11 は 20K と同じで、`Max frequency` は 168.95 MHz (20K は 338.64 MHz)。書き込みは未実行
+  LUT4 69・ALU 24・DFF 40・IOB 11 は 20K と同じで、`Max frequency` は 168.95 MHz (20K は 347.46 MHz)。書き込みは未実行
 - 9K のピンの遅れは 20K と同じとは限らない。この題の 2 ns・3 ns は決めた値で、どちらのボードでも測って書く
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この題の線には使わない (0-3)。IO36〜IO39 は 3.3 V
 - 書き込むときのボードの名前は `tangnano9k` (未実行)
@@ -442,7 +443,7 @@ trigger: SRCLK rising at 0s
 | lint (Verilator 5.042、`-Wall`、`top_io`) | 警告 0 件 | 0 件 (`-Wno-DECLFILENAME` を足した。LED に出さない `rx` の下 2 ビットと `busy` は `lint_off` で囲んだ) | 合った |
 | テストベンチ (Icarus Verilog 12.0、`-Wall`) | 本文の `text` の 4 行 | 同じ | 合った |
 | 図3 の時刻 | SRCLK・SER・RCLK・QH' の変わり目 | VCD の値から 5796.4 ns を引いた (0.1 ns に丸めた) | 合った |
-| 20K の合成と配置配線 (`sim/13-io-delay-20k.cst`) | LUT4 69・ALU 24・DFF 40・IOB 11、338.64 MHz | 同じ (PASS at 27.00 MHz。2 回走らせた) | 合った |
+| 20K の合成と配置配線 (`sim/13-io-delay-20k.cst`) | LUT4 69・ALU 24・DFF 40・IOB 11、347.46 MHz | 同じ (PASS at 27.00 MHz。2 回走らせた) | 合った |
 | 20K の `gowin_pack -d GW2A-18C` | ビットストリームができる | `.fs` ができた (4,618,782 バイト) | 合った |
 | 9K の合成と配置配線 (`sim/13-io-delay.cst`) | LUT4 69・ALU 24・DFF 40・IOB 11、168.95 MHz | 同じ | 合った |
 | 9K の `gowin_pack` | ビットストリームができる | `.fs` ができた | 合った |

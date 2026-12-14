@@ -3,9 +3,9 @@
 module top_io (
     input  wire       clk,       // 4 番ピン。ボードの 27 MHz
     input  wire       qh,        // 73 番ピン (IO73)。74HC595 の QH' (9 番) から
-    output wire       ser,       // 85 番ピン (IO85)。74HC595 の SER (14 番) へ
+    output wire       ser,       // 27 番ピン (IO27)。74HC595 の SER (14 番) へ
     output wire       srclk,     // 74 番ピン (IO74)。SRCLK (11 番) へ
-    output wire       rclk,      // 75 番ピン (IO75)。RCLK (12 番) へ
+    output wire       rclk,      // 77 番ピン (IO77)。RCLK (12 番) へ
     output wire [5:0] led_n      // 15・16・17・18・19・20 番ピン。読み戻しの上 6 ビット (0 で点く)
 );
     reg [10:0] cnt;              // 2048 クロック = 75.9 µs ごとに送る
