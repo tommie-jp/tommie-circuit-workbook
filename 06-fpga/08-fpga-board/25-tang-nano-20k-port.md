@@ -46,7 +46,7 @@ Analog Discovery 3・Logic の図は入れない (20K の `top` はヘッダへ�
 - **同じ番号が別の役になる。** 4 番ピンは 9K ではボタン、20K ではクロック。15 番・16 番は両方とも LED だが、何個目かが違う。9K の制約ファイルをそのまま使うと、配置配線は通っても動かない
 - 20K のボタンの向きは、Sipeed の例が `PULL_MODE=DOWN` で受けて `~I_rst` をリセット (0 で効く) に使っていることから読んだ。Sipeed の文書に「押すと 1」と書いた文は見つけていない
 - どちらのボードも、ピンに 5 V は入れない (0-3)
-- 20K のヘッダのピンのうち、3 番 (IO75) は BL616 の起動の切り替え (BOOT)、28 番 (IO86)・38 番 (IO76) も BL616 につながるので、この本では使わない (8-2)。9K の回路を移すときに空いたピンを選ぶなら、この 3 本を外す
+- 20K のヘッダのピンのうち、3 番 (IO75) は BL616 の起動の切り替え (BOOT)、28 番 (IO86)・38 番 (IO76) も BL616 につながるので、この本では使わない (8-2)。4 番 (IO85)・37 番 (IO80) は TF カード、21 番 (IO52)・22 番 (IO53) は HDMI の EDID の線 (ボードの上でプルアップ) にもつながるので、これらも使わない。9K の回路を移すときに空いたピンを選ぶなら、この 7 本を外す
 
 ## Verilog
 
@@ -238,5 +238,6 @@ Icarus Verilog 12.0・Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.
   `led/blink_leds/src/blink_leds.cst` (クロック・LED)、`hdmi/src/hdmi.cst` と `hdmi/src/video_top.v` (ボタン、`PULL_MODE=DOWN`、`~I_rst`)、`uart/src/top.cst` (USB シリアル)
 - ヘッダのバンクの電圧: 上のページのピン配置図 (`tang_nano_20k_pinlabel.png`) の凡例
 - ヘッダの 3 番 (IO75) が BL616 の GPIO_2 (`BL616_BOOT`。10 kΩ で GND へ、UPDATE のボタンで 10 kΩ を通して 3.3 V へ)、28 番 (IO86) と 38 番 (IO76) も BL616 につながること: [Sipeed の Tang Nano 20K の回路図 (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic)
+- 20K の 4 番 (IO85) と 37 番 (IO80) が TF カードの差し込み口の D1・D2 (`PIN85_SDIO_D1` ほか)、21 番 (IO52) と 22 番 (IO53) が HDMI の EDID の線 (`PIN52_EDID_DAT`・`PIN53_EDID_CLK`。ボードの上でプルアップ) につながること: 同じ回路図
 - 打ち方 (`-family gw2a`・`--device`・`--vopt family=GW2A-18C`・`gowin_pack -d GW2A-18C`): [Apicula](https://github.com/YosysHQ/apicula) の `examples/Makefile`
 - 書き込みのボードの名前 (`tangnano20k`): [openFPGALoader](https://github.com/trabucayre/openFPGALoader) の `doc/boards.yml`

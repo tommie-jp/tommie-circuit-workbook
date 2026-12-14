@@ -93,6 +93,7 @@ AMD (Xilinx) の Artix-7 は 6 入力の LUT6 で、LUT6 のほうが 1 個で�
 欠点: **価格**が Pico 2 の 6.3 倍で、9K の 1.7 倍。ヘッダのピンは 40 本で、9K (48 本) より少ない。
 **ボードのボタンは押すと 1** で、9K (押すと 0) と逆 (下の表)。5 V は不可 (0-3・8-5)。
 **ヘッダの 3 番 (IO75) は使わない。** ボードの上で書き込みの石 BL616 の起動の切り替え (BOOT) のピンにじかにつながり、10 kΩ で GND へ引き下げてある (Sipeed の回路図 v3921)。電源を入れるときに 3 番が H だと、BL616 が書き換えのモードで立ち上がり、USB で書き込めなくなるおそれがある (回路図から読んだことで、実機では確かめていない)。28 番 (IO86)・38 番 (IO76) も BL616 につながるので、この本の 20K の回路では 3 つとも使わない。
+4 番 (IO85)・37 番 (IO80) は TF カードの差し込み口の D1・D2 に、21 番 (IO52)・22 番 (IO53) は HDMI の EDID の線 (ボードの上でプルアップ) につながるので、これらも使わない (同じ回路図)。
 
 ### 9K で始めるとき
 
@@ -139,6 +140,7 @@ AMD (Xilinx) の Artix-7 は 6 入力の LUT6 で、LUT6 のほうが 1 個で�
 | HDMI の差動の出力 | `ELVDS_OBUF` (`LVDS25E`) | `TLVDS_OBUF` (`LVDS25`) |
 | 書き込みの石 | BL702 | BL616 |
 | 書き込みの石とつながるヘッダのピン | 調べていない | 3 番 (IO75、BL616 の BOOT)・28 番 (IO86)・38 番 (IO76)。この本では使わない |
+| ほかの物とつながるので使わないヘッダのピン | — | 4 番 (IO85)・37 番 (IO80) (TF カード)、21 番 (IO52)・22 番 (IO53) (HDMI の EDID、プルアップ) |
 
 - **ボタンの向きが逆**なので、リセットの極性を最上位で合わせ、`.cst` の `PULL_MODE` も `UP` から `DOWN` に替える (8-25)
 - **HDMI は部品の名前も替える**。ピンの設定だけでは、ビットストリーム作りで止まる (15-8)
@@ -165,6 +167,7 @@ Verilog が無い。LUT・FF の数・値段・付属品はメーカーと店の
 自作。値は次のページで読んだ。
 
 - 20K の 3 番ピン (IO75) と BL616 の BOOT のつながり: Sipeed の Tang Nano 20K の回路図 v3921 ([写し](https://iot-kmutnb.github.io/blogs/fpga/tang_nano_boards/tang_nano_20k_schematic_v1.3.pdf))
+- 20K の 4 番 (IO85) と 37 番 (IO80) が TF カードの差し込み口の D1・D2 (`PIN85_SDIO_D1` ほか)、21 番 (IO52) と 22 番 (IO53) が HDMI の EDID の線 (`PIN52_EDID_DAT`・`PIN53_EDID_CLK`。ボードの上でプルアップ) につながること: Sipeed の Tang Nano 20K の回路図 v3921
 - 価格・在庫: [秋月電子通商](https://akizukidenshi.com/) の商品ページ
   ([Tang Nano 9K](https://akizukidenshi.com/catalog/g/g117448/)・
   [Tang Nano 20K](https://akizukidenshi.com/catalog/g/g130974/)・

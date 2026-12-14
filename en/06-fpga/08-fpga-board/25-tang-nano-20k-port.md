@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 5492333eb622783541928554d5a8b863495eef8c
+ja: 85ba119509deacf6561f0a198eee8ec91dc129d3
 ---
 
 # 8-25 Moving to the Tang Nano 20K — the same Verilog, with only the device, the constraints file and the button polarity changed
@@ -47,7 +47,7 @@ The wiring diagram shows the 20K plugged into a breadboard so that it can also r
 - **The same number has a different role.** Pin 4 is a button on the 9K and the clock on the 20K. Pins 15 and 16 are LEDs on both, but different ones in the row. With the 9K constraints file as it is, place-and-route passes but the circuit does not work
 - The 20K button polarity was read from the Sipeed example, which takes it with `PULL_MODE=DOWN` and uses `~I_rst` as the reset (active at 0). No sentence in the Sipeed documents saying "1 when pressed" has been found
 - On neither board do you put 5 V on a pin (0-3)
-- Of the 20K's header pins, pin 3 (IO75) is the BL616's boot select (BOOT), and pins 28 (IO86) and 38 (IO76) also go to the BL616, so this book does not use them (8-2). When you pick free pins while moving a 9K circuit, leave these 3 out
+- Of the 20K's header pins, pin 3 (IO75) is the BL616's boot select (BOOT), and pins 28 (IO86) and 38 (IO76) also go to the BL616, so this book does not use them (8-2). Pins 4 (IO85) and 37 (IO80) also go to the TF card, and pins 21 (IO52) and 22 (IO53) to the HDMI EDID lines (pulled up on the board), so these are not used either. When you pick free pins while moving a 9K circuit, leave these 7 out
 
 ## Verilog
 
@@ -239,5 +239,6 @@ Original work. `blink` is the original in 2-7.
   `led/blink_leds/src/blink_leds.cst` (clock, LED), `hdmi/src/hdmi.cst` and `hdmi/src/video_top.v` (button, `PULL_MODE=DOWN`, `~I_rst`), `uart/src/top.cst` (USB serial)
 - Header bank voltages: the legend of the pinout diagram (`tang_nano_20k_pinlabel.png`) on the page above
 - Header pin 3 (IO75) going to the BL616's GPIO_2 (`BL616_BOOT`: 10 kΩ to GND, pulled to 3.3 V through 10 kΩ by the UPDATE button), and pins 28 (IO86) and 38 (IO76) also going to the BL616: [Sipeed's Tang Nano 20K schematic (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic)
+- Pins 4 (IO85) and 37 (IO80) of the 20K going to D1 and D2 of the TF card slot (`PIN85_SDIO_D1` and so on), and pins 21 (IO52) and 22 (IO53) going to the HDMI EDID lines (`PIN52_EDID_DAT`, `PIN53_EDID_CLK`, pulled up on the board): the same schematic
 - Commands (`-family gw2a`, `--device`, `--vopt family=GW2A-18C`, `gowin_pack -d GW2A-18C`): `examples/Makefile` in [Apicula](https://github.com/YosysHQ/apicula)
 - Board name for programming (`tangnano20k`): `doc/boards.yml` in [openFPGALoader](https://github.com/trabucayre/openFPGALoader)
