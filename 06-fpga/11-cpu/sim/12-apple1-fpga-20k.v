@@ -2,7 +2,7 @@
 module top20k (
     input  clk,        // 4 番ピン。27 MHz
     input  btn,        // 88 番ピン。S1 (押すと 1)
-    input  uart_rx,    // ヘッダの 4 番ピン。FPGA の 85 番
+    input  uart_rx,    // ヘッダの 8 番ピン。FPGA の 27 番
     output uart_tx,    // ヘッダの 5 番ピン。FPGA の 77 番
     output dbg_kbd,    // ヘッダの 1 番ピン。FPGA の 73 番
     output dbg_dsp     // ヘッダの 2 番ピン。FPGA の 74 番

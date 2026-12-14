@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1、最上位のリセットの作りは 11-12)
 board: BB
 device: FPGA
-ja: 96051116fa2b809600455b3ed462783d797e8aaf
+ja: 2f042422b919218ccbb493e57a2355719e35d02b
 ---
 
 # 11-17 Putting PicoRV32 on a real FPGA — comparing the same machine code with the Soft-FPGA
@@ -31,12 +31,12 @@ The circuit uses the same breadboard as 11-12 (Tang Nano 20K, USB-serial adapter
 | pin 5, IO77 (`TXD`) | `uart_tx`. To the RXD of the USB serial | DIO0 |
 | pin 1, IO73 (`KBD`) | `pin0`. Output pin 0 | DIO2 |
 | pin 2, IO74 (`DSP`) | `dbg_trap`. 1 when the CPU stops | DIO3 |
-| pin 4, IO85 (`RXD`) | not used. **Remove the wire from the TXD of the USB serial** | (DIO1 not used) |
+| pin 8, IO27 (`RXD`) | not used. **Remove the wire from the TXD of the USB serial** | (DIO1 not used) |
 
 All header pins of the 20K are 3.3 V (8-25). Use a USB-serial adapter with 3.3 V signals (11-12).
-Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2).
+Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pin 4 (IO85) also goes to the board's TF card slot, so it is not used from 11-12 on (8-2).
 Pins 6, 7 and 15-18 (IO15-IO20) are also connected to the board's LEDs (8-25), so they are not used for signals brought out.
-IO85's wire is removed because this circuit does not use IO85, and how unused pins are handled is decided by the tools. With the wire removed there is no risk of fighting the USB serial output.
+IO27's wire is removed because this circuit does not use IO27, and how unused pins are handled is decided by the tools. With the wire removed there is no risk of fighting the USB serial output.
 In 15-8 the same design was assigned to the 20K board's USB serial (pin 69) and LEDs (pins 15 and 16). In this exercise the period of `pin0` is measured with the AD3, so it goes to the header.
 The wiring for running on batteries is also as in Fig. 3 of 11-12 (from battery + through D<sub>1</sub> to the board's `5V` (pin 40). As in 8-3, whether it runs when fed from `5V` has not been checked).
 
@@ -210,7 +210,7 @@ Counted for the 20K (GW2AR-18) with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-
 - Counted by yosys it is LUT 1 457, flip-flops 627, ALU 368 (output above). nextpnr counts including what it adds during placement, so it is more
 - The 4 KB RAM went into 2 block RAMs (`SPX9`). It was recognised as a byte-writable RAM
 - The slowest path is from the data read out of the RAM into `reg_out` inside PicoRV32, 6.66 ns
-- Compared with the 6502 of 11-12 (LUT 1 410 on the 20K, maximum 58.41 MHz), it has 1.5 times the LUTs and 2.6 times the maximum frequency. PicoRV32 is designed to split one instruction into many clocks, so there is less work within one clock
+- Compared with the 6502 of 11-12 (LUT 1 410 on the 20K, maximum 60.47 MHz), it has 1.5 times the LUTs and 2.5 times the maximum frequency. PicoRV32 is designed to split one instruction into many clocks, so there is less work within one clock
 - It got as far as `rv20k.fs` (7 261 470 bytes). To program it, `openFPGALoader -b tangnano20k rv20k.fs` (8-25). **Programming not done**
 
 ### Building it on the Tang Nano 9K
@@ -224,7 +224,7 @@ On the 9K, use Fig. 6 and Fig. 7 of 11-12 (the 9K figures) for the breadboard as
 | `uart_tx` (TXD of 11-12) | pin 5 (IO77) | pin 7 (IO27) | DIO0 |
 | `pin0` (KBD of 11-12) | pin 1 (IO73) | pin 5 (IO25) | DIO2 |
 | `dbg_trap` (DSP of 11-12) | pin 2 (IO74) | pin 6 (IO26) | DIO3 |
-| not used (RXD of 11-12). Remove the wire from the TXD of the USB serial | pin 4 (IO85) | pin 8 (IO28) | (DIO1 not used) |
+| not used (RXD of 11-12). Remove the wire from the TXD of the USB serial | pin 8 (IO27) | pin 8 (IO28) | (DIO1 not used) |
 | Clock (27 MHz) | on the board (pin 4) | on the board (pin 52) | — |
 | Reset button S1 | on the board (pin 88, 1 when pressed) | on the board (pin 4, **0 when pressed**) | — |
 
@@ -295,7 +295,7 @@ PASS (all)
 
 ## Connecting with a terminal
 
-1. Remove the IO85 (header pin 4) wire, then program `rv20k.fs` into the Tang Nano 20K
+1. Remove the IO27 (header pin 8) wire, then program `rv20k.fs` into the Tang Nano 20K
 2. Open the USB serial port on the PC. 115 200 bps, 8 bits, no parity, 1 stop bit (`picocom -b 115200 /dev/ttyUSB0` or similar)
 3. Press and release S1. One line `Hello, RISC-V!` appears in the terminal. One line each time it is pressed
 4. After that, `pin0` (IO73) keeps putting out an 899 Hz square wave
@@ -396,7 +396,7 @@ PicoRV32 is `ef203c2` of YosysHQ/picorv32. The files are `sim/17-rv-top.v` (`top
 | Place and route (9K) | LUT4 2 077, DFF 820, BSRAM 2, maximum 73.84-83.65 MHz | as in the output in "Building it on the Tang Nano 9K" | Agrees |
 | Bitstream (9K) | `rv.fs` is produced | 3 556 680 bytes | Agrees |
 
-Not checked: programming the hardware (both 20K and 9K), the terminal display, measuring Fig. 1 and Fig. 2 with the AD3. How the unused pin (IO85 on the 20K, IO28 on the 9K) is handled was not checked (the procedure removes the wire instead).
+Not checked: programming the hardware (both 20K and 9K), the terminal display, measuring Fig. 1 and Fig. 2 with the AD3. How the unused pin (IO27 on the 20K, IO28 on the 9K) is handled was not checked (the procedure removes the wire instead).
 
 ## Sources
 

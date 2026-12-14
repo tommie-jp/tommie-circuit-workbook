@@ -4,7 +4,7 @@ IO_LOC "btn" 88;
 IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 IO_LOC "uart_tx" 77;
 IO_PORT "uart_tx" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "uart_rx" 85;
+IO_LOC "uart_rx" 27;
 IO_PORT "uart_rx" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "dbg_kbd" 73;
 IO_PORT "dbg_kbd" IO_TYPE=LVCMOS33 DRIVE=8;
