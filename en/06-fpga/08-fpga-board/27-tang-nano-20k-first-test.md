@@ -344,6 +344,9 @@ wires:
   - AD.DIO4 -- j26 purple
   - AD.DIO5 -- j27 brown
   - AD.GND -- j29 black
+expect:
+  - match: (FPGA
+    why: This circuit lights the board LEDs; the AD3 DIO only reads the same signals as inputs, so nothing conflicts
 ```
 
 </details>
