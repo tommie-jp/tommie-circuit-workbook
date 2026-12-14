@@ -1,20 +1,32 @@
-# おまけ: LiteX で SoC を自分で組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる
+---
+book: fpga
+chapter: 8
+id: 8-27
+title: LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる
+tier: 300
+source: 自作 (アプリは LiteX の手本 litex_bare_metal_demo の main.c を差し替えた)
+board: —
+device: SIM
+---
 
-[8-27 Tang Nano 20K が届いたら](../27-tang-nano-20k-first-test.md) のおまけ。題ではないので、目次と進み具合の表には出ない。
+# 8-27 LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる
 
-8-27 では、出荷時に入っている LiteX の SoC を使った。ここでは LiteX を PC に入れて SoC を自分で作り、
-ボードの要らない模擬 (`litex_sim`。中身は Verilator) の上で、BIOS を起こすところから
-8-27 の `serialboot` で自分の C を載せるところまでを通す。
-2026-12-13 に作者の PC (WSL2 の Ubuntu 24.04、LiteX 2026.08) で確かめた。
+> [!WARNING]
+> **この題は実物の 20K では組んでいない。** 手順 1〜4 は、2026-12-13 に作者の PC (WSL2 の Ubuntu 24.04、LiteX 2026.08) で、
+> ボードの要らない模擬 (`litex_sim`) の上で通した。自分で作った SoC を実物の 20K に書き込む所 (下の「実物の 20K へ」) は、まだ試していない。
 
-**自分で作った SoC を実物の 20K に書き込む所 (下の「実物の 20K へ」) は、まだ試していない。**
+8-3 では、出荷時の Tang Nano 20K に入っている LiteX の SoC (CPU・メモリ・UART を FPGA の中に並べた小さなコンピュータ) の端末を開いた。
+この題では LiteX を PC に入れて SoC を自分で作り、ボードの要らない模擬 (`litex_sim`。中身は Verilator) の上で、BIOS を起こすところから
+`serialboot` で自分の C を載せるところまでを通す。16-8 (LiteEth) は、この題の SoC にイーサネットを足す。
+
+組まない題なので、実体配線図・Analog Discovery 3・`logic` の図は入れない (PC の中の模擬だけで動く)。
 
 | 段 | すること | 使う物 |
 | --- | --- | --- |
 | 1 | LiteX を入れる | `litex_setup.py` (LiteX の入れ方の台本) |
 | 2 | SoC を作り、模擬で BIOS を起こす | `litex_sim` |
-| 3 | 自分の C を作る | `build-myapp.sh` (このフォルダ) と `main.c` |
-| 4 | `serialboot` で載せて走らせる | `litex_term` (8-27 と同じ端末) |
+| 3 | 自分の C を作る | `27-litex/` の `build-myapp.sh` と `main.c` |
+| 4 | `serialboot` で載せて走らせる | `litex_term` (8-3 で開いた端末と同じ BIOS) |
 
 ## 1. LiteX を入れる
 
@@ -60,7 +72,7 @@ SRAM: 8.0KiB
 ```
 
 - `@ 1MHz` は模擬の中の時計の値。PC の上では、実際には 1 秒に数百万クロックの見当で進んだ
-- この端末は 8-27 の出荷時の LiteX と同じ BIOS で、`help`・`mem_list`・`mem_test` が同じように使える
+- この端末は 8-3 の出荷時の LiteX と同じ BIOS で、`help`・`mem_list`・`mem_test` が同じように使える
 
 ## 3. 自分の C を作る
 
@@ -71,8 +83,8 @@ cd ~/litex-work
 sh <教科書のフォルダ>/06-fpga/08-fpga-board/27-litex/build-myapp.sh
 ```
 
-- `build-myapp.sh` は、LiteX に付いている手本のアプリ (`litex_bare_metal_demo`) を `myapp/` に写し、
-  `main.c` だけをこのフォルダの物に差し替えて `make` する。手元では `myapp/myapp.bin` (3808 バイト) ができた
+- `build-myapp.sh` (この題のフォルダ `27-litex/`) は、LiteX に付いている手本のアプリ (`litex_bare_metal_demo`) を `myapp/` に写し、
+  `main.c` だけを `27-litex/` の物に差し替えて `make` する。手元では `myapp/myapp.bin` (3808 バイト) ができた
 - 起動の決まり (`crt0`) と置き場の決まり (`linker.ld`) は手本のまま。コードは主記憶 (`main_ram`、`0x40000000` から)、変数とスタックは SRAM に置く
 - `main.c` は「Hello を出す → 1〜10000 の素数を数える → その間のクロック数を timer0 で測る」。
   `timer0_load_write()` などの関数は、手順 2 で LiteX が作ったヘッダ `csr.h` にある。番地を手で書かなくてよい
@@ -103,7 +115,7 @@ done.
 
 (転送の途中の行は一部を省いた)
 
-- `socket://localhost:1234` は、8-27 の `/dev/ttyUSB1` の代わり。模擬の UART は TCP なので、ポートの名前の所に TCP の行き先を書く。ほかは 8-27 と同じ打ち方
+- `socket://localhost:1234` は、実物の 20K の `/dev/ttyUSB1` (8-3 の手順 3) の代わり。模擬の UART は TCP なので、ポートの名前の所に TCP の行き先を書く。ほかは実物と同じ打ち方
 - **`device reported a serial frame error` が出ても待てばよい。** `litex_term` が自分で区切りを 251 バイトから小さくして送り直し、送り終える。進み具合の表示は 55〜58% のまま `Upload complete` になったが、動きは正しかった
 - 10000 以下の素数は 1229 個で、答えは合っている。数えるのに 536 万 4767 クロックかかった。
   実物の 20K の SoC (litex-boards の既定で 48 MHz) なら約 0.11 秒にあたる (計算だけ。実物では測っていない)
@@ -113,7 +125,7 @@ done.
 
 BIOS の `serialboot` は、PC で作ったプログラムを USB シリアル越しに主記憶へ送り、そこへ飛んで動かすコマンド。PC と 20K は USB-C のケーブル 1 本でつながり、その中に書き込み (JTAG) と UART の 2 本の道が通っている (図1)。
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/27-litex/plantuml/README-1.svg)
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/27-litex-soc-1.svg)
 
 <details><summary>図の元 (PlantUML)</summary>
 
@@ -162,12 +174,12 @@ CPU --> RAM : app.bin を置き、\nそこへ飛ぶ
 </details>
 
 - 図の左は PC の中の流れ。C をクロスコンパイルして `app.bin` を作り、`litex_term` が USB シリアルの 2 口め (`/dev/ttyUSB1`) へ流す
-- ケーブルの先の BL616 が USB を JTAG と UART の 2 本に分ける ([8-27](../27-tang-nano-20k-first-test.md) の手順 2 の表)。`serialboot` が使うのは UART の道だけで、JTAG の道は SoC そのものを書き込むとき (openFPGALoader) に使う
+- ケーブルの先の BL616 が USB を JTAG と UART の 2 本に分ける ([8-3](03-tang-nano-20k-first-test.md) の手順 3 の表)。`serialboot` が使うのは UART の道だけで、JTAG の道は SoC そのものを書き込むとき (openFPGALoader) に使う
 - FPGA の中では、BIOS が UART から受けた字を `MAIN_RAM` に並べ、送り終わるとそこへ飛ぶ
 
 流れは次の 4 段。
 
-1. **PC でクロスコンパイルする。** PC の `gcc` (x86 向け) ではなく、FPGA の中の CPU (RISC-V) 向けの `riscv64-unknown-elf-gcc` を使う。番地は SoC の番地の表に合わせ、主記憶 `MAIN_RAM` (`0x40000000`。出荷時の 20K の番地は[おまけ: 出荷時の LiteX の端末でボードを試す](../27-litex-bios/README.md)の `mem_list`) に置く形でリンクする。LiteX が SoC を作るときに出す C のヘッダ (`csr.h`・`mem.h`) と小さな C の文庫 (`libbase`) を使う。最後に `objcopy -O binary` で、ELF から中身だけのバイナリ (`.bin`) にする
+1. **PC でクロスコンパイルする。** PC の `gcc` (x86 向け) ではなく、FPGA の中の CPU (RISC-V) 向けの `riscv64-unknown-elf-gcc` を使う。番地は SoC の番地の表に合わせ、主記憶 `MAIN_RAM` (`0x40000000`。出荷時の 20K の番地は[8-3 のおまけ: 出荷時の LiteX の端末でボードを試す](03-litex-bios/README.md)の `mem_list`) に置く形でリンクする。LiteX が SoC を作るときに出す C のヘッダ (`csr.h`・`mem.h`) と小さな C の文庫 (`libbase`) を使う。最後に `objcopy -O binary` で、ELF から中身だけのバイナリ (`.bin`) にする
 2. **FPGA に SoC を入れておく。** `serialboot` が送るのはプログラムだけ。CPU と UART の回路 (出荷時の LiteX か、自分で作った LiteX の SoC) は先に FPGA に入っている必要がある
 3. **送る。** 受け取るのは FPGA の中の BIOS で、PC の側は LiteX に付いている端末 `litex_term`。BIOS は起動のたびと `serialboot` と打ったときに合図の文字列を UART に出し、`litex_term` が答えると、SFL (Serial Flash Loader) という CRC 付きの区切りで受け取る
 
@@ -181,7 +193,7 @@ CPU --> RAM : app.bin を置き、\nそこへ飛ぶ
 
 3 と 4 の UART の上のやり取りを、時間の順に並べると図2 になる。
 
-![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/27-litex/plantuml/README-2.svg)
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/plantuml/27-litex-soc-2.svg)
 
 <details><summary>図の元 (PlantUML)</summary>
 
@@ -219,7 +231,7 @@ RAM -> TERM : app.bin が動き、\n出力を同じ UART に出す
 
 - 「LiteX が載せる」というより、**FPGA の中の BIOS と PC の `litex_term` の組**が載せる
 - 主記憶は FPGA の包みの中の SDRAM。電源を切ると消えるので、フラッシュの出荷時の LiteX は残る
-- 115 200 bps では 1 秒に約 10 KB しか送れず、1 MB に約 100 秒かかる。大きなプログラムを送るなら、SoC の UART を **921 600 bps** にして作り直し、`litex_term` も同じ速さで開く。この値は実物を測って決めた ([おまけ: USB シリアルは何 bps まで通るか](../27-uart-limit/README.md)。Windows から送るなら 230 400 bps)
+- 115 200 bps では 1 秒に約 10 KB しか送れず、1 MB に約 100 秒かかる。大きなプログラムを送るなら、SoC の UART を **921 600 bps** にして作り直し、`litex_term` も同じ速さで開く。この値は実物を測って決めた ([8-26 のおまけ: USB シリアルは何 bps まで通るか](26-uart-limit/README.md)。Windows から送るなら 230 400 bps)
 
   ```bash
   # WSL2 の bash
@@ -236,7 +248,7 @@ RAM -> TERM : app.bin が動き、\n出力を同じ UART に出す
 ## 実物の 20K へ (未検証)
 
 手順 2 の SoC の代わりに litex-boards の 20K の定義で SoC を作れば、手順 3・4 の C はそのまま実物で動くはず。
-打ち方は 8-27 の「`serialboot` とは」の節にある。
+打ち方は上の「`serialboot` の仕組み」の 3 にある。
 
 ```bash
 # WSL2 の bash (未検証。合成の道具の既定は Gowin EDA)
@@ -267,6 +279,8 @@ LiteX の部品は、この冊で手で書いた回路と同じ物が多い。�
 
 ## 道具と置き場
 
+台本は `27-litex/` に置いた。
+
 | ファイル | 中身 |
 | --- | --- |
 | `main.c` | 自分の C (素数を数え、timer0 でクロック数を測る) |
@@ -274,6 +288,22 @@ LiteX の部品は、この冊で手で書いた回路と同じ物が多い。�
 
 - 確かめた版: LiteX 2026.08 (`litex_setup.py --tag=2026.08`)、Verilator 5.042、`gcc-riscv64-unknown-elf` 13.2.0、meson 1.12.1、Ubuntu 24.04 (WSL2)
 - LiteX の入れ物 (`~/litex`・`~/litex-src`) と作業用のフォルダ (`~/litex-work`) は、教科書のフォルダの外に置く
+
+## 見るべき値
+
+| 手順 | 項目 | 見るべき値 | 模擬 (`litex_sim`、2026-12-13) |
+| --- | --- | --- | --- |
+| 2 | BIOS の SoC の表 | `CPU: VexRiscv @ 1MHz`・`ROM: 128.0KiB`・`SRAM: 8.0KiB` | 同じ |
+| 3 | `myapp/myapp.bin` | できる | 3,808 バイト |
+| 4 | `serialboot` | `Upload complete` の後に `Liftoff!` と自分の C の出力 | 出た (途中で `serial frame error` を 3 回送り直した) |
+| 4 | 10000 以下の素数 | 1229 個 | 1229 |
+| 4 | 数えるのにかかったクロック | — | 5,364,767 (48 MHz なら約 0.11 s。計算だけ) |
+
+## シミュレーションでの確かめ
+
+LiteX 2026.08・Verilator 5.042・`gcc-riscv64-unknown-elf` 13.2.0 で、手順 1〜4 を 2026-12-13 に通した (上の表の「模擬」の欄)。
+模擬の中のクロックは 1 MHz で、PC の上の実際の速さとは別。10000 以下の素数が 1229 個なのは、数えた答えとして合っている。
+確かめていない事: 実物の 20K での SoC の合成と書き込み・921 600 bps での転送・LiteScope (模擬では字を落とした)。
 
 ## 出典
 

@@ -145,7 +145,7 @@
 - { id: 7-20, tier: 100, board: BB, device: PICO, title: ボーレートのずれを Pico 2 で作り、AD3 で読めるかを見る }
 - { id: 8-1, tier: 50, board: —, title: FPGA の中身 — LUT とフリップフロップと配線 }
 - { id: 8-2, tier: 50, board: —, device: FPGA, title: おすすめの FPGA ボード — 規模・出来ること・価格・情報の多さで比べる }
-- { id: 8-3, tier: 50, board: BB, device: FPGA, title: ボードと書き込みの道具をつなぐ }
+- { id: 8-3, tier: 50, board: BB, device: FPGA, title: Tang Nano 20K が届いたら — 道具を入れ、出荷時の動き・書き込み器・LED とボタンを確かめる }
 - { id: 8-4, tier: 50, board: BB, device: FPGA, title: LED の点滅 — 合成・配置配線・書き込みの一巡り }
 - { id: 8-5, tier: 50, board: BB, device: FPGA, title: ピンの割り当て — 制約ファイル }
 - { id: 8-6, tier: 50, board: BB, device: FPGA, title: Pico 2 で動かした同じ Verilog を FPGA で動かす }
@@ -167,9 +167,9 @@
 - { id: 8-22, tier: 100, board: BB, device: FPGA, title: TD4 を FPGA で動かす — TD4.v を変えずに、分周した 5 Hz をクロックに }
 - { id: 8-23, tier: 100, board: —, device: FPGA, title: 使われないレジスタは合成で消える — TD4 の 17 ビットが 12 個になる理由 }
 - { id: 8-24, tier: 100, board: —, device: FPGA, title: ROM の初期値を $readmemh で入れる — ブロック RAM に入れるか LUT にするか }
-- { id: 8-27, tier: 100, board: BB, device: FPGA, title: Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる }
-- { id: 8-25, tier: 100, board: BB, device: FPGA, title: Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える }
+- { id: 8-25, tier: 100, board: BB, device: FPGA, title: ボードを替える — 20K の点滅を 9K に移す。同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える }
 - { id: 8-26, tier: 100, board: BB, device: FPGA, title: ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で }
+- { id: 8-27, tier: 300, board: —, device: SIM, title: LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる }
 - { id: 9-1, tier: 50, board: —, device: SIM, title: セットアップとホールド — クロックの前後で動かしてはいけない時間 }
 - { id: 9-2, tier: 50, board: BB, device: FPGA, title: 外から来る信号はフリップフロップ 2 段で受ける }
 - { id: 9-3, tier: 100, board: —, device: FPGA, title: 最高の動作周波数 — タイミングの報告を読む }

@@ -1,4 +1,4 @@
-# 8-27 のおまけの試験: 線 1 本 (wire) のエコー。1 回の書き込みの大きさごとに、返りが何字で、どこから欠けるかを見る。使い方: python3 -I echo.py PORT BAUD
+# 8-26 のおまけの試験: 線 1 本 (wire) のエコー。1 回の書き込みの大きさごとに、返りが何字で、どこから欠けるかを見る。使い方: python3 -I echo.py PORT BAUD
 import sys, time, serial, difflib
 port, baud = sys.argv[1], int(sys.argv[2])
 s = serial.Serial(port, baud, timeout=0.3)

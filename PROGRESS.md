@@ -19,7 +19,7 @@
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 55 | 39 | 0 | 0 | 0 | — |
-| [FPGA の教科書](06-fpga/README.md) | 272 | 271 | 0 | 0 | 0 | 必須の実測 50・入門の確認 71・中級の執筆 0 |
+| [FPGA の教科書](06-fpga/README.md) | 272 | 271 | 0 | 0 | 0 | 必須の実測 50・入門の確認 70・中級の執筆 0 |
 | **計** | **1140** | **1112** | **0** | **0** | **0** | |
 
 ## 回路の教科書
@@ -1401,7 +1401,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 8-1 | [FPGA の中身 — LUT とフリップフロップと配線](06-fpga/08-fpga-board/01-lut-ff-routing.md) | ✓ | [ ] | — | — |
 | 8-2 | [おすすめの FPGA ボード — 規模・出来ること・価格・情報の多さで比べる](06-fpga/08-fpga-board/02-recommended-boards.md) | ✓ | [ ] | — | — |
-| 8-3 | [ボードと書き込みの道具をつなぐ](06-fpga/08-fpga-board/03-connect-board.md) | ✓ | [ ] | — | — |
+| 8-3 | [Tang Nano 20K が届いたら — 道具を入れ、出荷時の動き・書き込み器・LED とボタンを確かめる](06-fpga/08-fpga-board/03-tang-nano-20k-first-test.md) | ✓ | [ ] | — | — |
 | 8-4 | [LED の点滅 — 合成・配置配線・書き込みの一巡り](06-fpga/08-fpga-board/04-blink-flow.md) | ✓ | [ ] | — | — |
 | 8-5 | [ピンの割り当て — 制約ファイル](06-fpga/08-fpga-board/05-constraints.md) | ✓ | [ ] | — | — |
 | 8-6 | [Pico 2 で動かした同じ Verilog を FPGA で動かす](06-fpga/08-fpga-board/06-same-verilog-on-fpga.md) | ✓ | [ ] | — | — |
@@ -1423,9 +1423,9 @@
 | 8-22 | [TD4 を FPGA で動かす — TD4.v を変えずに、分周した 5 Hz をクロックに](06-fpga/08-fpga-board/22-td4-on-fpga.md) | ✓ | [ ] | — | — |
 | 8-23 | [使われないレジスタは合成で消える — TD4 の 17 ビットが 12 個になる理由](06-fpga/08-fpga-board/23-unused-registers.md) | ✓ | [ ] | — | — |
 | 8-24 | [ROM の初期値を $readmemh で入れる — ブロック RAM に入れるか LUT にするか](06-fpga/08-fpga-board/24-rom-readmemh.md) | ✓ | [ ] | — | — |
-| 8-25 | [Tang Nano 20K に移す — 同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える](06-fpga/08-fpga-board/25-tang-nano-20k-port.md) | ✓ | [ ] | — | — |
+| 8-25 | [ボードを替える — 20K の点滅を 9K に移す。同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える](06-fpga/08-fpga-board/25-port-to-9k.md) | ✓ | [ ] | — | — |
 | 8-26 | [ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で](06-fpga/08-fpga-board/26-usb-uart.md) | ✓ | [ ] | — | — |
-| 8-27 | [Tang Nano 20K が届いたら — 出荷時の動き・書き込み器・LED 6 個とボタン 2 個を順に確かめる](06-fpga/08-fpga-board/27-tang-nano-20k-first-test.md) | ✓ | [ ] | △ 2026-12-12 | — |
+| 8-27 | [LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる](06-fpga/08-fpga-board/27-litex-soc.md) | ✓ | [ ] | — | — |
 
 ### 第 9 章 タイミング
 

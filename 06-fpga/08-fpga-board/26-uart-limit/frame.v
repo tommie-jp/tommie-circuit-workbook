@@ -1,4 +1,4 @@
-// 8-27 のおまけの試験: serialboot の形。DIV2/2 クロックで 1 ビット。FRAME 字受けるごとに、その合計の下 8 ビットを 1 字返す
+// 8-26 のおまけの試験: serialboot の形。DIV2/2 クロックで 1 ビット。FRAME 字受けるごとに、その合計の下 8 ビットを 1 字返す
 // 線が 50 ms 休んだら数え直す (字が落ちても次の区切りでそろう)
 module top #(parameter DIV2 = 54, parameter FRAME = 251) (input clk, input btn, input rxd, output reg txd, output err_n);
     reg [7:0] por = 0; always @(posedge clk) if (!por[7]) por <= por + 1;

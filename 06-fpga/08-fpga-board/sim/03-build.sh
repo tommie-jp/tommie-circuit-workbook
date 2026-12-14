@@ -1,21 +1,21 @@
 #!/bin/sh
-# 8-27 の 3: 自己テストを合成・配置配線し、ビットストリームにして Tang Nano 20K の SRAM に書き込む
-# 使い方: sh 27-build.sh [top.v top.cst]
-#   引数を省くと、この台本の隣の 27-tang-nano-20k-first-test-top.v と 27-tang-nano-20k-first-test.cst を使う (本文と同じ中身)
-#   作った物 (top.json・pnr.json・top.fs) は OUT (既定 /tmp/build-8-27) に置く
+# 8-3 の 4: 自己テストを合成・配置配線し、ビットストリームにして Tang Nano 20K の SRAM に書き込む
+# 使い方: sh 03-build.sh [top.v top.cst]
+#   引数を省くと、この台本の隣の 03-tang-nano-20k-first-test-top.v と 03-tang-nano-20k-first-test.cst を使う (本文と同じ中身)
+#   作った物 (top.json・pnr.json・top.fs) は OUT (既定 /tmp/build-8-3) に置く
 #   NOLOAD=1 を付けると書き込まない (ボードが無くても top.fs まで作れる)
-#   OSS CAD Suite の yosys・nextpnr-himbaechel・gowin_pack・openFPGALoader が PATH に要る (0-10)
+#   OSS CAD Suite の yosys・nextpnr-himbaechel・gowin_pack・openFPGALoader が PATH に要る (8-3 の 2)
 #   SRAM に書くので、電源を入れ直すと出荷時の LiteX に戻る (8-12)
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
-TOP_V=$(realpath "${1:-$HERE/27-tang-nano-20k-first-test-top.v}")
-TOP_CST=$(realpath "${2:-$HERE/27-tang-nano-20k-first-test.cst}")
-OUT=${OUT:-${TMPDIR:-/tmp}/build-8-27}
+TOP_V=$(realpath "${1:-$HERE/03-tang-nano-20k-first-test-top.v}")
+TOP_CST=$(realpath "${2:-$HERE/03-tang-nano-20k-first-test.cst}")
+OUT=${OUT:-${TMPDIR:-/tmp}/build-8-3}
 NOLOAD=${NOLOAD:-0}
 
 for t in yosys nextpnr-himbaechel gowin_pack openFPGALoader; do
   if ! command -v "$t" >/dev/null 2>&1; then
-    echo "$t が見つからない。OSS CAD Suite の bin を PATH に足す (0-10)" >&2
+    echo "$t が見つからない。OSS CAD Suite の bin を PATH に足す (8-3 の 2)" >&2
     exit 1
   fi
 done

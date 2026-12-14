@@ -1,4 +1,4 @@
-`timescale 1ns / 1ps
+// 20K の top.v (8-25 の移す前) を 27 MHz のクロックで回し、led_n の変わり目の時刻を書く。途中でボタン (rst = 1) を 0.3 s 押す
 // 20K の top.v を 27 MHz のクロックで回し、led_n の変わり目の時刻を書く。途中でボタン (rst = 1) を 0.3 s 押す
 module tb_top;
     reg clk = 1'b0;

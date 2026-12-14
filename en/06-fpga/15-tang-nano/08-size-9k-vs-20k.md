@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: d8b32c0630500d22ae5e98ae765732b5de4c1d4f
+ja: 2c3a2b57d8edc485ab057294269c2dfb837e4ebc
 ---
 
 # 15-8 See the Size Difference in Numbers — the Same Designs Synthesized for the 9K and the 20K
@@ -248,7 +248,7 @@ From the numbers of this exercise, 3 things can be said. The difference in memor
 
 `sim/08-size-run.sh` was run with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) of OSS CAD Suite.
 The files are `sim/08-size-run.sh` (script), `sim/08-size-wrap20k.v` (the 3 wrappers), `sim/08-size-echo-20k.cst`, `sim/08-size-hdmi-20k.cst` and `sim/08-size-rv-20k.cst`.
-The original designs are read as they are from `sim/` of the original exercises (blink for the 20K is `sim/25-tang-nano-20k-port-top.v` and `.cst` of 8-25).
+The original designs are read as they are from `sim/` of the original exercises (blink for the 20K is `sim/25-port-to-9k-20k.v` and `.cst` of 8-25).
 Tests of the circuits' behavior are in the original exercises (8-4, 8-25, 8-26, 8-19, 11-17); none were added in this exercise.
 
 | Item | Value in the text | Result of the run | Verdict |

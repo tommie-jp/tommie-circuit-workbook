@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 597a1bd05e487ac19483749ecb17b739844b7a2c
+ja: 5b0b7782cee9c814769260ed4c0ea263b8a305f3
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -74,19 +74,8 @@ F --> L
 
 ## 1. Install OSS CAD Suite
 
-[OSS CAD Suite releases](https://github.com/YosysHQ/oss-cad-suite-build/releases) come out every day. This exercise was checked with the `2026-10-14` version.
-On Linux (including WSL2), the following 3 lines install it. There is also a Windows version (`oss-cad-suite-windows-x64-….tgz`) (not tried in this exercise).
-
-```bash
-# bash on WSL2
-wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-10-14/oss-cad-suite-linux-x64-20261014.tgz
-tar xzf oss-cad-suite-linux-x64-20261014.tgz
-source oss-cad-suite/environment
-```
-
-- `source oss-cad-suite/environment` puts the `bin` of OSS CAD Suite in front of `PATH` in that terminal. Type it again after reopening the terminal
-- Even with a Yosys installed by the OS's `apt` (0.33 on Ubuntu 24.04), a terminal that has read `environment` finds the OSS CAD Suite one first. Check which one was used with `yosys -V`
-- Pin the version by date. The numbers in the results change a little from daily version to daily version (in 8-4 the LUT count changed with the version)
+How to install it is step 2 of 8-3 (download the `2026-10-14` version with wget, unpack it, and add it to `PATH` with `source oss-cad-suite/environment`).
+8-3 is the exercise for readers whose board has arrived, but its step 2 can be typed without a board. After installing, print the versions to check.
 
 ```bash
 # bash on WSL2

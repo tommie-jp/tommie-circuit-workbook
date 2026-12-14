@@ -45,8 +45,8 @@ build() {
 }
 
 # blink だけは 20K の最上位が 8-25 の別のファイル (SRC20 で渡す)。ほかは 9K の最上位を 08-size-wrap20k.v で包む
-SRC20="$B/04-blink-flow-blink.v $B/25-tang-nano-20k-port-top.v"
-build blink top "$B/04-blink-flow.cst" top "$B/25-tang-nano-20k-port.cst" "" "" "$B/04-blink-flow-blink.v" "$B/04-blink-flow.v"
+SRC20="$B/04-blink-flow-blink.v $B/25-port-to-9k-20k.v"
+build blink top "$B/04-blink-flow.cst" top "$B/25-port-to-9k-20k.cst" "" "" "$B/04-blink-flow-blink.v" "$B/04-blink-flow.v"
 SRC20=""
 build echo top "$B/26-usb-uart.cst" top20k "$HERE/08-size-echo-20k.cst" WRAP_ECHO "" \
   "$B/26-usb-uart-top.v" "$S/07-echo.v" "$S/01-uart-tx.v" "$S/02-uart-rx.v"

@@ -1,8 +1,8 @@
 # おまけ: 出荷時の LiteX の端末でボードを試す — `mem_list`・`mem_test`・`mem_speed`
 
-[8-27 Tang Nano 20K が届いたら](../27-tang-nano-20k-first-test.md) のおまけ。題ではないので、目次と進み具合の表には出ない。
+[8-3 Tang Nano 20K が届いたら](../03-tang-nano-20k-first-test.md) のおまけ。題ではないので、目次と進み具合の表には出ない。
 
-端末の開き方は 8-27 の「例: VS Code の Serial Monitor で出荷時の LiteX の端末を開く」。
+端末の開き方は 8-3 の手順 3 の「例: VS Code の Serial Monitor で出荷時の LiteX の端末を開く」。
 
 出荷時の LiteX の BIOS は、メモリを書いて読み返す試験と、速さを測るコマンドを持っている。
 自分の回路を書き込む前に、FPGA・その包みの中の SDRAM・USB シリアルがそろって動くことをここで確かめておける。

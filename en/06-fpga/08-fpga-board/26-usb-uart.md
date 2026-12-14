@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: f69d4151f6c1f31d5e30fee336fcd62e80ff1939
+ja: 87a4890427b2a6c55ced9192da504291cbf69d64
 ---
 
 # 8-26 Talking to the PC over the board's USB serial — the echo of 7-7 at 27 MHz and 115 200 bps
@@ -167,10 +167,10 @@ python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ```
 
 - `miniterm` is the terminal included in Python's pyserial. It sends typed characters as they are and shows received characters on screen. Quit with Ctrl+]
-- The USB serial chip of the 20K is a BL616, which the PC sees as the 2 ports of an FT2232 (`0403:6010`). On Linux, `/dev/ttyUSB0` is programming (JTAG) and **`/dev/ttyUSB1` is the FPGA UART**, with the by-id name `usb-SIPEED_USB_Debugger_…-if01-port0` (checked on WSL2 on 2026-12-12. How to find it is in 8-27). On Windows it becomes `COM3` or similar. Whether the echo comes back has not been seen yet, because programming has not been run
+- The USB serial chip of the 20K is a BL616, which the PC sees as the 2 ports of an FT2232 (`0403:6010`). On Linux, `/dev/ttyUSB0` is programming (JTAG) and **`/dev/ttyUSB1` is the FPGA UART**, with the by-id name `usb-SIPEED_USB_Debugger_…-if01-port0` (checked on WSL2 on 2026-12-12. How to find it is in step 3 of 8-3). On Windows it becomes `COM3` or similar. Whether the echo comes back has not been seen yet, because programming has not been run
 - If the typed characters appear on screen, the round trip PC → FPGA → PC works. `miniterm` does not show typed characters itself, so the characters you see are the ones the FPGA returned
 - While push button S1 (pin 88) is held, the circuit is in reset and no characters come back
-- **The 20K's USB serial (BL616) drops characters when sending and receiving at the same time.** Even with the inside of the FPGA reduced to one wire (`txd = rxd`), sending 80 characters or more at once returned only 65 ("sending and receiving at the same time drops characters" in the [side note of 8-27 (in Japanese)](../../../06-fpga/08-fpga-board/27-uart-limit/README.md), 2026-12-12). When trying the echo, send at most 64 characters at a time
+- **The 20K's USB serial (BL616) drops characters when sending and receiving at the same time.** Even with the inside of the FPGA reduced to one wire (`txd = rxd`), sending 80 characters or more at once returned only 65 ("sending and receiving at the same time drops characters" in the [side note of this exercise (in Japanese)](../../../06-fpga/08-fpga-board/26-uart-limit/README.md), 2026-12-12). When trying the echo, send at most 64 characters at a time
 
 ## Schematic
 

@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (値は各社・各店・Sipeed・Digilent・Lattice の公開ページ。調べた日は 2026-10-05)
 board: —
 device: FPGA
-ja: 1e4db0b67d05c8078f73043b0a71118d765b77f2
+ja: 97401ef2d5640233e0342c62402d33ef3cb022c5
 ---
 
 # 8-2 Recommended FPGA boards — compared by size, features, price and amount of information
@@ -116,7 +116,7 @@ When in doubt about a board, look at these pages first. The values and pin numbe
 - **Sipeed Wiki**: specifications, pinout diagrams, schematics, dimension drawings, and how to install Gowin EDA and run the examples. The English version is listed
   (change `en` in the URL to `zh` for the Chinese version). Check the pin voltages (the 1.8 V bank of the 9K) on the pinout diagram here
 - **TangNano-9K-example / TangNano-20K-example**: Sipeed's example repositories. They are the model for the pin numbers in the constraint files (`.cst`);
-  the constraint file of 8-5 and the move to the 20K in 8-25 were copied from them
+  the constraint file of 8-5 and the moves between the 9K and the 20K in 8-25 were copied from them
 - **Akizuki Denshi product pages**: a Japanese description, the main specifications, the price with tax and the stock. The place to buy in Japan.
   The 20K page also links to the manufacturer's wiki and datasheet
 

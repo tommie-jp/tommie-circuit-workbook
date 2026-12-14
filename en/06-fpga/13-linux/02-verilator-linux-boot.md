@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (道具は tommie-jp/soft-fpga-riscv-linux、Apache-2.0。CPU の RTL・SD カードと主記憶のモデル・カーネルの像・OpenSBI の像は Munetomo Maruyama の mmRISC-2、Apache-2.0。中の Linux カーネルは GPL-2.0、OpenSBI は BSD-2-Clause。BusyBox は Debian の busybox-static、GPL-2.0。どれもこの題には写さない)
 board: —
 device: SIM
-ja: 20d7d218feea6bfe52e01306b113e0a9b12a72d6
+ja: c4d94a58d6a9add1412bb181e8ea495f2ed0dd4f
 ---
 
 # 13-2 Boot Linux on Verilator — 330 Million Clocks, About 14 Minutes, to the Shell
@@ -77,7 +77,7 @@ CARD --> SD
 </details>
 
 - **Verilator turns more than the CPU into C++**. Main memory, the UART and the SD card are models written in Verilog too, and are computed one clock at a time together with the CPU.
-  Seen from the CPU, the same registers appear at the same addresses as in the SoC of the real board (built with [LiteX](https://github.com/enjoy-digital/litex)). So the same kernel image as on the real board runs as it is (an example of building your own SoC with LiteX and running it in simulation is the [side note of 8-27 (in Japanese)](../../../06-fpga/08-fpga-board/27-litex/README.md))
+  Seen from the CPU, the same registers appear at the same addresses as in the SoC of the real board (built with [LiteX](https://github.com/enjoy-digital/litex)). So the same kernel image as on the real board runs as it is (an example of building an SoC yourself with LiteX and running it in simulation is [8-27](../08-fpga-board/27-litex-soc.md))
 - The CPU RTL is 22 100 lines (the SystemVerilog in `RTL/` of mmRISC-2). The C++ that Verilator outputs is 16 files, about 135 000 lines.
   The counter in 4-2 was a one-line addition. The difference in size becomes the difference in the weight of one clock (3-16, 5-6)
 - Main memory is 256 MB. It is an array of 64-bit words and takes most of the memory of the model process

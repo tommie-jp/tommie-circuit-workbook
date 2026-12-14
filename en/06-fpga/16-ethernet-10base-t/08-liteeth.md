@@ -7,7 +7,7 @@ tier: 300
 source: 受信回路は 16-3 (番外 5-3) を、トランス入りの RJ45 に合わせて直した。SoC は LiteX と LiteEth の LiteEthPHY10BASET で組んだ。台本は自作
 board: PF
 device: FPGA
-ja: 5297ae590401acc54598cb0ef76ba07a3d3fdeb2
+ja: 8c503ea79e03c940601988738fe06439fbdebf42
 ---
 
 # 16-8 LiteEth on the 20K — isolation with a transformer RJ45, ping, Etherbone and TFTP boot
@@ -21,7 +21,7 @@ ja: 5297ae590401acc54598cb0ef76ba07a3d3fdeb2
 In 16-1 to 16-7, everything from the 10BASE-T PHY to ARP, ping and UDP was built one piece at a time in my own Verilog.
 In this exercise the same work is handed to **LiteEth** (the Ethernet component of LiteX). LiteEth has a PHY, `LiteEthPHY10BASET`,
 that drives 10BASE-T directly from FPGA pins, and what sits between the pins and the RJ45 is the same resistors and 74HC14 as in 16-1 and 16-3.
-The board is the **Tang Nano 20K**, which has SDRAM. Main memory is needed to hold a program sent by TFTP; moving to the 20K is in 8-25, and installing LiteX is in the side note of 8-27 ([27-litex (in Japanese)](../../../06-fpga/08-fpga-board/27-litex/README.md)).
+The board is the **Tang Nano 20K**, which has SDRAM. Main memory is needed to hold a program sent by TFTP; installing LiteX is in [8-27](../08-fpga-board/27-litex-soc.md).
 
 One more thing changes. The RJ45 becomes **Akizuki's kit with a pulse transformer inside (109374)**. The RJ45 of 16-1 to 16-7 (105404) has no transformer, and
 the FPGA pins were connected directly to the LAN cable. The SoC of this exercise is connected to PCs and switches as a network device, so isolation is added here.
@@ -63,7 +63,7 @@ The BIOS becomes a TFTP client, fetches `boot.bin` from the PC's TFTP server, pl
 - The bitstream itself cannot be sent. Programming the FPGA is done over USB as before (`openFPGALoader`)
 - At power-on the BIOS tries serialboot → flash → ROM → SD card → **net** in that order. Even if you do nothing, it tries TFTP last
 - With a `boot.json`, several files can be placed at different addresses (three for Linux). Without one, it looks for `boot.bin`
-- Speed estimate: serialboot at 115 200 bps moves about 10 KB per second (the side note of 8-27). TFTP sends 1,024 bytes at a time with an acknowledgment,
+- Speed estimate: serialboot at 115 200 bps moves about 10 KB per second (8-27). TFTP sends 1,024 bytes at a time with an acknowledgment,
   and on a 10 Mb/s line one round is about 0.94 ms (a 1,082-byte data frame, a 72-byte acknowledgment frame, and the gaps between frames).
   The upper limit is about 1.1 MB/s, lowered by the BIOS's processing time (calculated, not measured)
 
@@ -328,7 +328,7 @@ unused: [J2.YELLOW-C, J2.YELLOW-A, J2.GND2, U2.1Y, U2.2Y, U2.3Y, U2.5Y, U2.6Y]
 ## Building the SoC
 
 LiteEth's 10BASE-T PHY is **not in** LiteX Release 2026.08 (it arrived in the development version of 2026-12).
-The installation of the 8-27 side note (`--tag=2026.08`) is not enough, so install without pinning the version.
+The installation of 8-27 (`--tag=2026.08`) is not enough, so install without pinning the version.
 
 ```bash
 # bash on WSL2
@@ -379,7 +379,7 @@ On the local PC the build took 7 minutes 1 second (run at the same time as anoth
 | BIOS | 35.88 KiB (28 % of the ROM) |
 
 - **No record has yet been found of a whole SoC built with open tools running on the 20K.** There is a report that "the UART did not appear" ([litex-boards#618](https://github.com/litex-hub/litex-boards/issues/618)).
-  If the BIOS terminal does not appear, drop `--toolchain=apicula` and build with Gowin EDA (the side note of 8-27)
+  If the BIOS terminal does not appear, drop `--toolchain=apicula` and build with Gowin EDA (8-27)
 - `--load` writes to SRAM, so replugging USB returns the board to the factory LiteX
 - The 80 % of BSRAM is used by the BIOS ROM (128 KiB), the SRAM, LiteEth's transmit and receive buffers (2 KB × 4), and the L2 cache in front of the SDRAM
 
@@ -422,7 +422,7 @@ litex_cli --read ctrl_scratch
 
 ### 3. Booting your own C by TFTP
 
-Rebuild the `main.c` of the 8-27 side note (counts primes and prints the time) for this SoC. The addresses in `csr.h` differ per SoC, so a rebuild is needed.
+Rebuild the `main.c` of 8-27 (counts primes and prints the time) for this SoC. The addresses in `csr.h` differ per SoC, so a rebuild is needed.
 
 ```bash
 # bash on WSL2 (in the sim folder)

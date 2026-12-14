@@ -20,7 +20,7 @@ device: FPGA
 16-1〜16-7 では、10BASE-T の PHY から ARP・ping・UDP までを、自分の Verilog で 1 つずつ作った。
 この題では同じ仕事を **LiteEth** (LiteX のイーサネットの部品) に任せる。LiteEth には、FPGA のピンで直接 10BASE-T を出す PHY
 `LiteEthPHY10BASET` があり、ピンと RJ45 の間に置く物は 16-1・16-3 と同じ抵抗と 74HC14 で済む。
-ボードは SDRAM のある **Tang Nano 20K** にする。TFTP で送ったプログラムを置く主記憶が要るためで、20K への移し方は 8-25、LiteX の入れ方は 8-27 のおまけ ([27-litex](../08-fpga-board/27-litex/README.md)) にある。
+ボードは SDRAM のある **Tang Nano 20K** にする。TFTP で送ったプログラムを置く主記憶が要るためで、LiteX の入れ方は [8-27](../08-fpga-board/27-litex-soc.md) にある。
 
 もう 1 つ変える所がある。RJ45 を、**パルストランスの入った秋月のキット (109374)** にする。16-1〜16-7 の RJ45 (105404) はトランスが無く、
 FPGA のピンが LAN のケーブルに直につながっていた。この題の SoC はネットワークの機器として PC やスイッチにつなぐので、ここで絶縁する。
@@ -62,7 +62,7 @@ BIOS が TFTP のクライアントになり、PC の TFTP サーバから `boot
 - ビットストリームそのものは送れない。FPGA への書き込みは、今までどおり USB (`openFPGALoader`)
 - 電源を入れた BIOS は、serialboot → フラッシュ → ROM → SD カード → **net** の順に試す。何もしなくても最後に TFTP を試す
 - `boot.json` を置けば、複数のファイルを別々の番地に置ける (Linux なら 3 つ)。無ければ `boot.bin` を探す
-- 速さの見積り: 115 200 bps の serialboot は 1 秒に約 10 KB (8-27 のおまけ)。TFTP は 1,024 バイトずつ確かめながら送り、
+- 速さの見積り: 115 200 bps の serialboot は 1 秒に約 10 KB (8-27)。TFTP は 1,024 バイトずつ確かめながら送り、
   10 Mb/s の線の上では 1 区切りが約 0.94 ms (データのフレーム 1,082 バイト・確かめのフレーム 72 バイト・フレームの間)。
   上限は約 1.1 MB/s で、BIOS の処理の時間のぶん下がる (計算。測っていない)
 
@@ -327,7 +327,7 @@ unused: [J2.YELLOW-C, J2.YELLOW-A, J2.GND2, U2.1Y, U2.2Y, U2.3Y, U2.5Y, U2.6Y]
 ## SoC を作る
 
 LiteEth の 10BASE-T の PHY は、LiteX の Release 2026.08 には**入っていない** (2026-12 の開発中の版で入った)。
-8-27 のおまけの入れ方 (`--tag=2026.08`) では足りないので、版を固定せずに入れる。
+8-27 の入れ方 (`--tag=2026.08`) では足りないので、版を固定せずに入れる。
 
 ```bash
 # WSL2 の bash
@@ -378,7 +378,7 @@ python3 08-liteeth-soc.py --toolchain=apicula --load
 | BIOS | 35.88 KiB (ROM の 28 %) |
 
 - **開いた道具で 20K に SoC 全体を載せて動いた記録は、まだ見当たらない。** 「UART が出なかった」という報告がある ([litex-boards#618](https://github.com/litex-hub/litex-boards/issues/618))。
-  BIOS の端末が出なければ、`--toolchain=apicula` を外して Gowin EDA で作る (8-27 のおまけ)
+  BIOS の端末が出なければ、`--toolchain=apicula` を外して Gowin EDA で作る (8-27)
 - `--load` は SRAM に書くので、USB を挿し直すと出荷時の LiteX に戻る
 - BSRAM の 80 % は、BIOS の ROM (128 KiB)・SRAM・LiteEth の送受信の場所 (2 KB × 4) と、SDRAM の手前の L2 キャッシュで使っている
 
@@ -421,7 +421,7 @@ litex_cli --read ctrl_scratch
 
 ### 3. TFTP で自分の C を起こす
 
-8-27 のおまけの `main.c` (素数を数えて時間を出す) を、この SoC 向けに作り直す。`csr.h` の番地が SoC ごとに違うので、作り直しが要る。
+8-27 の `main.c` (素数を数えて時間を出す) を、この SoC 向けに作り直す。`csr.h` の番地が SoC ごとに違うので、作り直しが要る。
 
 ```bash
 # WSL2 の bash (sim のフォルダで)

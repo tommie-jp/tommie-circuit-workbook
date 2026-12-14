@@ -26,7 +26,7 @@ export function listEntryPaths(root = ROOT) {
 }
 
 /**
- * おまけ: 章のディレクトリの下のフォルダに置いた `README.md` (例 `06-fpga/08-fpga-board/27-litex/README.md`)。
+ * おまけ: 章のディレクトリの下のフォルダに置いた `README.md` (例 `06-fpga/08-fpga-board/03-litex-bios/README.md`)。
  * 題ではない (front matter も目次の行も無い) が、図のフェンスを持つことがあるので、検査 (`check.mjs`) と
  * 図 (`figures.mjs`・`render.mjs`) は題と一緒に回す。章の目次の `README.md` は入れない。
  */

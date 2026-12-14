@@ -73,19 +73,8 @@ F --> L
 
 ## 1. OSS CAD Suite を入れる
 
-[OSS CAD Suite の Release](https://github.com/YosysHQ/oss-cad-suite-build/releases) は毎日出る。この題は `2026-10-14` の版で確かめた。
-Linux (WSL2 を含む) なら、次の 3 行で入る。Windows 用 (`oss-cad-suite-windows-x64-….tgz`) もある (この題では試していない)。
-
-```bash
-# WSL2 の bash
-wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-10-14/oss-cad-suite-linux-x64-20261014.tgz
-tar xzf oss-cad-suite-linux-x64-20261014.tgz
-source oss-cad-suite/environment
-```
-
-- `source oss-cad-suite/environment` は、その端末の `PATH` の前に OSS CAD Suite の `bin` を足す。端末を開き直したら、もう一度打つ
-- OS の `apt` で入れた Yosys (Ubuntu 24.04 なら 0.33) があっても、`environment` を読んだ端末では OSS CAD Suite の物が先に見つかる。どちらを使ったかは `yosys -V` で確かめる
-- 版は日付で固定する。毎日の版で結果の数が少しずつ変わる (8-4 で LUT の数が版で変わった)
+入れ方は 8-3 の手順 2 (`2026-10-14` の版を wget でとってほどき、`source oss-cad-suite/environment` で `PATH` に足す)。
+8-3 はボードが届いた人向けの題だが、手順 2 はボードが無くても打てる。入れたら版を出して確かめる。
 
 ```bash
 # WSL2 の bash

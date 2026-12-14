@@ -1,8 +1,8 @@
 # おまけ: Tang Nano 20K の USB シリアルは何 bps まで通るか — BL616 を実物で測る
 
-[8-27 Tang Nano 20K が届いたら](../27-tang-nano-20k-first-test.md) のおまけ。題ではないので、目次と進み具合の表には出ない。
+[8-26 ボードの USB シリアルで PC と話す](../26-usb-uart.md) のおまけ。題ではないので、目次と進み具合の表には出ない。
 
-8-27 の `serialboot` (自分の C を USB シリアルで載せる) をどこまで速くできるかは、ボードの USB シリアル (BL616) で決まる。Sipeed の資料に上限の記載が見つからなかったので、
+8-27 (LiteX で SoC を組む) の `serialboot` (自分の C を USB シリアルで載せる) をどこまで速くできるかは、ボードの USB シリアル (BL616) で決まる。Sipeed の資料に上限の記載が見つからなかったので、
 試験の回路を FPGA に書き込んで測った (2026-12-12、作者の PC。回路と台本はこのフォルダ)。
 
 | 試験 | FPGA の回路 | PC の台本 | 見ること |
@@ -81,7 +81,7 @@ USB のケーブルを抜いて挿し直すと直った。
 | `build.sh` | 合成・配置配線・ビットストリーム・SRAM への書き込み。`NOLOAD=1` で書き込まない |
 | `sink.py`・`source.py`・`frame.py`・`echo.py` | PC の側の台本 (Python 3 と pyserial)。Windows では `/dev/ttyUSB1` の所に `COM7` などを書く |
 
-- 道具は 8-27 と同じ (OSS CAD Suite 2026-10-14 の Yosys・nextpnr-himbaechel・`gowin_pack`・openFPGALoader v1.1.1)。PC の側は pyserial 3.5
+- 道具は 8-3 と同じ (OSS CAD Suite 2026-10-14 の Yosys・nextpnr-himbaechel・`gowin_pack`・openFPGALoader v1.1.1)。PC の側は pyserial 3.5
 - 回路は SRAM に書くので、USB を挿し直すと出荷時の LiteX に戻る
 - Windows で測るときは、WSL2 で書き込んでから `usbipd detach --busid <BUSID>` でボードを Windows に戻す (FPGA の中身は電源が続く限り残る)
 

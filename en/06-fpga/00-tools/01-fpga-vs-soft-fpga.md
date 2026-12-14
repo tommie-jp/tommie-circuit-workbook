@@ -6,7 +6,7 @@ title: FPGA versus Soft-FPGA — one lays out the circuit, the other imitates it
 tier: 50
 source: 自作
 board: —
-ja: c3b164c1535d41afc40ae9ac891f87a37b77709e
+ja: 4d7a449b4702c7c4aa0f2747f7199374b79e7197
 ---
 
 # 0-1 FPGA versus Soft-FPGA — one lays out the circuit, the other imitates it by computation
@@ -102,6 +102,8 @@ Faults caused by delay (timing violations) happen only on a real FPGA.
 | What you need | a browser | a Pico 2 and an AD3 | an FPGA board and an AD3 |
 
 This exercise does not fix the numbers for the length of one clock and the speed. They are measured on hardware and then written in the tables of 5-5 and Chapter 8.
+
+The FPGA board is used from chapter 8 on. If the board arrives first, you may read only 8-3 (When the Tang Nano 20K arrives) ahead and check that it is not broken.
 
 ## Values to check
 

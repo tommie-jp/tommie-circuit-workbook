@@ -1,4 +1,4 @@
-// 8-27 のおまけの試験: FPGA → PC の片道。115 200 bps で 1 字受けたら 0.5 秒待ち、DIV2/2 クロックで 1 ビットの速さで (3 + 7i) mod 251 の並びを N 字、間を空けずに送る
+// 8-26 のおまけの試験: FPGA → PC の片道。115 200 bps で 1 字受けたら 0.5 秒待ち、DIV2/2 クロックで 1 ビットの速さで (3 + 7i) mod 251 の並びを N 字、間を空けずに送る
 module top #(parameter DIV2 = 54, parameter N = 100000, parameter DLY = 13_500_000) (input clk, input btn, input rxd, output reg txd, output err_n);
     localparam RDIV = 234;
     reg [7:0] por = 0; always @(posedge clk) if (!por[7]) por <= por + 1;

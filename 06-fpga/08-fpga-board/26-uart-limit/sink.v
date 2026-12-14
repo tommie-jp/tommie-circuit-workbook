@@ -1,4 +1,4 @@
-// 8-27 のおまけの試験: PC → FPGA の片道。DIV2/2 クロックで 1 ビット。受けた字の数・合計・フレームエラーを数え、0.1 秒ごとに 115 200 bps で 7 字知らせる
+// 8-26 のおまけの試験: PC → FPGA の片道。DIV2/2 クロックで 1 ビット。受けた字の数・合計・フレームエラーを数え、0.1 秒ごとに 115 200 bps で 7 字知らせる
 // 知らせの並び: 0xA5, 数 (24 ビット、下の桁から 3 字), 合計 (16 ビット、下の桁から 2 字), フレームエラーの数
 module top #(parameter DIV2 = 54) (input clk, input btn, input rxd, output reg txd, output err_n);
     localparam TDIV = 234;
