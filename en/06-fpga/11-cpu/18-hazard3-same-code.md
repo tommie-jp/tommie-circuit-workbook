@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (走らせる機械語は 11-16 の blink。RP2350 の RISC-V のコアは Luke Wren の Hazard3)
 board: BB
 device: PICO
-ja: 4f73ff47a3823fb94a93752afdbf0631af39a212
+ja: a9bd24b59a09ad8117ffeee5b305451481ec368f
 ---
 
 # 11-18 Running the same machine code on the RISC-V inside the Pico 2 (Hazard3)
@@ -182,7 +182,7 @@ Instruction counts were counted in simulation and in picoemu. The times of Hazar
 | Clocks per toggle | 15 019 clocks | 15 019 clocks | (fill in by measuring). Number of 150 MHz cycles |
 | Output pin period | (fill in by measuring). Estimate 0.23-0.46 s | 1.1125 ms (calculated) | (fill in by measuring). Estimate 40-80 µs |
 | Instructions per second | (fill in by measuring). Estimate 13 000 to 26 000 | 5.4 million (calculated) | (fill in by measuring). Estimate 75 to 150 million |
-| What makes the CPU | the Cortex-M33 computes the circuit | 2 077 LUTs and 820 flip-flops | dedicated circuits inside the chip |
+| What makes the CPU | the Cortex-M33 computes the circuit | 2 111 LUTs and 819 flip-flops (Tang Nano 20K) | dedicated circuits inside the chip |
 
 The Hazard3 estimate **assumes** 1-2 cycles per instruction at 150 MHz (not checked). 3004 instructions are 3004-6008 cycles = 20-40 µs, and the period is twice that.
 If the estimate is right, the same 24 bytes of machine code run thousands of times faster than on the Soft-FPGA and 14 to 28 times faster than on the FPGA.

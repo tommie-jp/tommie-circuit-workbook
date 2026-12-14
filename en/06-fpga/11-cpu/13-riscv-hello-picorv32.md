@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かず、公開のリポジトリから取ってくる。uart_tx は 7-1 の物)
 board: —
 device: SIM
-ja: 53f84303f93558e40f84efe0164ef1393c7369ab
+ja: b3b90726d047d3e8aec8ef4cb16c9f1baed869da
 ---
 
 # 11-13 Turning C into RV32I machine code and printing Hello on PicoRV32 — a frame in which the CPU can be swapped
@@ -33,7 +33,7 @@ The Linux of Chapter 13 ran a large RV64GC core (mmRISC-2) as it came. Here, the
 | Bus | `mem_valid`, `mem_instr`, `mem_ready`, `mem_addr`, `mem_wdata`, `mem_wstrb`, `mem_rdata` | The names and meanings of PicoRV32's port, as they are. The CPU sets valid to 1 and waits; the frame returns ready |
 | UART | 115 200 bps, 8N1. If the next character is written while one is being sent, **ready is not returned and the CPU waits** | The program needs no "wait until the transmitter is free" code. Even the 4-instruction CPU can print Hello |
 | How to stop | Writing to 0xFFFF_FFFC sets `halt` to 1 | The testbench learns that it is finished. The return value of `main` is written |
-| Clock | 27 MHz | Same as the crystal of the Tang Nano 9K (11-17). One bit is 234 clocks |
+| Clock | 27 MHz | Same as the crystal of the Tang Nano 20K and 9K (11-17). One bit is 234 clocks |
 | How the CPU plugs in | The frame instantiates a module named `rv_cpu`. Which file's `rv_cpu` is read along with it decides the CPU | The CPU can be swapped without changing a single character of the frame file |
 
 The output pin address is used from 11-16 on. This exercise does not write to it.

@@ -32,7 +32,7 @@ C で書いた Hello を GCC で機械語にし、既製の CPU の [PicoRV32](h
 | バス | `mem_valid`・`mem_instr`・`mem_ready`・`mem_addr`・`mem_wdata`・`mem_wstrb`・`mem_rdata` | PicoRV32 の口の名前と意味をそのまま使う。CPU が valid を 1 にして待ち、枠が ready を返す |
 | UART | 115 200 bps、8N1。送っている間に次の字を書かれたら、**ready を返さず CPU を待たせる** | プログラムに「送信が空くまで待つ」処理が要らない。4 命令の CPU でも Hello が書ける |
 | 止め方 | 0xFFFF_FFFC に書くと `halt` が 1 | 試験台が終わりを知る。`main` の戻り値を書く |
-| クロック | 27 MHz | Tang Nano 9K の水晶と同じ (11-17)。1 ビットは 234 クロック |
+| クロック | 27 MHz | Tang Nano 20K・9K の水晶と同じ (11-17)。1 ビットは 234 クロック |
 | CPU の差し方 | 枠は `rv_cpu` という名前のモジュールを置く。どのファイルの `rv_cpu` を一緒に読ませるかで CPU が替わる | 枠のファイルを 1 字も替えずに CPU を替えられる |
 
 出力ピンの番地は 11-16 から使う。この題では書かない。
