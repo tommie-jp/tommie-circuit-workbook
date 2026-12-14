@@ -344,6 +344,9 @@ wires:
   - AD.DIO4 -- j26 purple
   - AD.DIO5 -- j27 brown
   - AD.GND -- j29 black
+expect:
+  - match: はボードに載った LED にもつながっています
+    why: この題はボードの LED を点ける回路で、AD3 の DIO は入力としてその同じ信号を読むだけなのでぶつからない
 ```
 
 </details>
