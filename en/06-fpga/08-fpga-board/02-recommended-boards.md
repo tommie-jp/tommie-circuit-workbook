@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (値は各社・各店・Sipeed・Digilent・Lattice の公開ページ。調べた日は 2026-10-05)
 board: —
 device: FPGA
-ja: 7de6f7b80e033682e2a923609fb1b6da3a0166aa
+ja: 99af7c21d0760040959e87aaf10e74bb84b7ceaa
 ---
 
 # 8-2 Recommended FPGA boards — compared by size, features, price and amount of information
@@ -17,8 +17,8 @@ To start cheaper, the **Tang Nano 9K** works too. Each exercise has a section "B
 Other boards work too if you change the pin assignment (8-5) and the clock frequency.
 
 > [!NOTE]
-> In 2026-12 this book changed its standard board from the 9K to the 20K. **The rewrite is not finished, and some exercises still have the 9K in the main text.**
-> In those exercises the main figures are for the 9K, and the 20K is in the section "Building it with the Tang Nano 20K".
+> In 2026-12 this book changed its standard board from the 9K to the 20K. Every exercise has the 20K in its main figures, and the 9K in a folded section at the end.
+> Only the exercises that use something found on one board alone (the PSRAM of the 9K, the SDRAM and WS2812 of the 20K, and so on) are written for that board only.
 
 It has no wiring diagram, no Analog Discovery 3 and no `logic` figure (**an exercise that is not built**. No signal is measured either).
 
