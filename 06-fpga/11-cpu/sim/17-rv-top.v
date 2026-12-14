@@ -1,8 +1,8 @@
-// top.v  11-13 の枠 (rv_frame) と PicoRV32 を Tang Nano 9K に載せる最上位 (11-17)。27 MHz でそのまま回す
-// リセットは電源を入れた直後の 15 クロックと、ボードの S1 (押すと 0) を押している間
+// top.v  11-13 の枠 (rv_frame) と PicoRV32 を載せる最上位 (11-17)。27 MHz でそのまま回す
+// リセットは電源を入れた直後の 15 クロックと、rst_n が 0 の間。Tang Nano 20K では top20k が S1 (押すと 1) を反転して入れる
 module top (
-    input  wire clk,        // 52 番ピン。ボードの 27 MHz
-    input  wire rst_n,      // 4 番ピン。ボードの S1
+    input  wire clk,        // ボードの 27 MHz (20K は 4 番ピン、9K は 52 番ピン)
+    input  wire rst_n,      // 0 でリセット。20K は top20k で反転した S1、9K は S1 (4 番ピン、押すと 0)
     output wire uart_tx,    // USB シリアルの RXD へ (115 200 bps)
     output wire pin0,       // 出力ピンの 0 番。blink が 3004 命令ごとに反転する
     output wire dbg_trap    // CPU が実行できない命令で止まったら 1
