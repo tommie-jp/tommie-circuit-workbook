@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: b34167da2da35c1cd7acbd1316e749111b83eee0
+ja: d9344489ed1d4515d376bd189579793bb83a2365
 ---
 
 # 12-6 Building a Small Logic Analyzer
@@ -136,13 +136,13 @@ parts:
 wires:
   - AD.DIO0 -- U1.IO73
   - AD.DIO1 -- U1.IO74
-  - AD.DIO2 -- 7.5,4.25 -- 7.5,4.5 -- U1.IO85
-  - AD.DIO3 -- 7.25,4.5 -- 7.25,4.75 -- U1.IO77
-  - AD.DIO4 -- 7,4.75 -- 7,5.5 -- U1.IO27
-  - AD.DIO5 -- 6.75,5 -- 6.75,5.75 -- U1.IO28
-  - AD.DIO6 -- 6.5,5.25 -- 6.5,6 -- U1.IO25
-  - AD.DIO7 -- 6.25,5.5 -- 6.25,6.25 -- U1.IO26
-  - AD.DIO8 -- 6,5.75 -- 6,6.5 -- U1.IO29
+  - AD.DIO2 -- 7.5,4.25 -- 7.5,4.75 -- U1.IO77
+  - AD.DIO3 -- 7.25,4.5 -- 7.25,5.5 -- U1.IO27
+  - AD.DIO4 -- 7,4.75 -- 7,5.75 -- U1.IO28
+  - AD.DIO5 -- 6.75,5 -- 6.75,6 -- U1.IO25
+  - AD.DIO6 -- 6.5,5.25 -- 6.5,6.25 -- U1.IO26
+  - AD.DIO7 -- 6.25,5.5 -- 6.25,6.5 -- U1.IO29
+  - AD.DIO8 -- 6,5.75 -- 6,6.75 -- U1.IO30
   - AD.GND -| 5.5,9.2
   - U1.GND20 -| 7,9.2
 notes:
@@ -152,8 +152,8 @@ notes:
 </details>
 
 - AD3 DIO0–DIO7 connect directly to the 8 inputs of the FPGA (`ch[0]`–`ch[7]`). The AD3 Patterns puts the pattern here, and the AD3 Logic reads the same lines
-- Header pin 3 (`IO75`) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pins 6 and 7 (`IO15`, `IO16`) also connect to the board's LEDs (8-25), so they are skipped. DIO2 and DIO3 are drawn with a step down to pins 4 and 5, and DIO4–DIO7 to pins 8–11
-- DIO8 goes to header pin 12 (`IO29`) and reads a copy of the UART (`txd`) that the homemade analyzer sends to the PC. The real `txd` (pin 69) is connected to the USB serial port on the board and does not come out on the header
+- Header pin 3 (`IO75`) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pin 4 (`IO85`) also goes to the board's TF card slot (8-2) and pins 6 and 7 (`IO15`, `IO16`) to the board's LEDs (8-25), so they are skipped. DIO2 is drawn with a step down to pin 5, and DIO3–DIO7 to pins 8–12
+- DIO8 goes to header pin 13 (`IO30`) and reads a copy of the UART (`txd`) that the homemade analyzer sends to the PC. The real `txd` (pin 69) is connected to the USB serial port on the board and does not come out on the header
 - Pins not in the figure: the 27 MHz clock (pin 4), the USB serial port (pins 69 and 70) and the LEDs (pins 15 and 16) are connected to the FPGA on the board (8-25)
 - No resistors in between. The 8 FPGA pins are inputs and the AD3 DIO also drives 3.3 V, so the voltages match. If the FPGA side were made an output by mistake it would fight the AD3, so check the constraint file before programming
 
@@ -206,20 +206,20 @@ wires:
   - -t30 -- -b30 black
   - AD.DIO0 -- j10 green
   - AD.DIO1 -- j11 green
-  - AD.DIO2 -- j13 green
-  - AD.DIO3 -- j14 green
-  - AD.DIO4 -- j17 purple
-  - AD.DIO5 -- j18 purple
-  - AD.DIO6 -- j19 purple
-  - AD.DIO7 -- j20 purple
-  - AD.DIO8 -- j21 yellow
+  - AD.DIO2 -- j14 green
+  - AD.DIO3 -- j17 green
+  - AD.DIO4 -- j18 purple
+  - AD.DIO5 -- j19 purple
+  - AD.DIO6 -- j20 purple
+  - AD.DIO7 -- j21 purple
+  - AD.DIO8 -- j22 yellow
   - AD.GND -- -b26 black
 ```
 
 </details>
 
-- The Tang Nano 20K straddles the gap in rows b and h, from column 10, leaving columns 1–9 on the left free for the battery and the diode (`@ b10`, the same as 8-3). Pins 1–20 are the lower row (row h), leaving 2 holes, rows i and j, outside. Pins 1–5 are j10–j14 and pins 8–12 are j17–j21
-- The AD3 wires go into j10, j11, j13, j14 and j17–j21. Pin 3 (j12) reaches the BL616 BOOT (8-2) and pins 6 and 7 (j15, j16) also connect to the board's LEDs (8-25), so they are left empty. DIO0–DIO3 are green, DIO4–DIO7 purple, and DIO8 for the `txd` copy yellow. Black is only GND. Red is only the + from the battery to `5V` of the board
+- The Tang Nano 20K straddles the gap in rows b and h, from column 10, leaving columns 1–9 on the left free for the battery and the diode (`@ b10`, the same as 8-3). Pins 1–20 are the lower row (row h), leaving 2 holes, rows i and j, outside. Pins 1–5 are j10–j14 and pins 8–13 are j17–j22
+- The AD3 wires go into j10, j11, j14 and j17–j22. Pin 3 (j12) reaches the BL616 BOOT and pin 4 (j13) the TF card (8-2), and pins 6 and 7 (j15, j16) also connect to the board's LEDs (8-25), so they are left empty. DIO0–DIO3 are green, DIO4–DIO7 purple, and DIO8 for the `txd` copy yellow. Black is only GND. Red is only the + from the battery to `5V` of the board
 - Connect the FPGA GND (pin 39, a11) to the upper GND rail and the AD3 GND to the lower rail, and join the two rails at column 30
 - The current is only the very small current into the FPGA inputs (some tens of µA through the pull-downs, estimate). Keep the signals at 3 MHz or below, within the range of the breadboard
 - The battery wiring is the same as 8-3 (from the battery + through D<sub>1</sub> (`b1` is the anode, `b5` the cathode) to the upper + rail, and from the + rail to `5V` of the board (pin 40, column 10)). D<sub>1</sub> stops reverse current when USB and the battery are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3).
@@ -314,10 +314,10 @@ wires:
 
 | Signal | 20K header (FPGA pin) | 9K header (FPGA pin) |
 | --- | --- | --- |
-| `ch[0]` to `ch[3]` | pins 1, 2, 4, 5 (IO73, IO74, IO85, IO77) | pins 13–16 (IO40, IO35, IO41, IO42) |
-| `ch[4]` | pin 8 (IO27) | pin 17 (IO51) |
-| `ch[5]` to `ch[7]` | pins 9–11 (IO28, IO25, IO26) | pins 18–20 (IO53, IO54, IO55) |
-| `txd_mon` | pin 12 (IO29) | pin 21 (IO56) |
+| `ch[0]` to `ch[3]` | pins 1, 2, 5, 8 (IO73, IO74, IO77, IO27) | pins 13–16 (IO40, IO35, IO41, IO42) |
+| `ch[4]` | pin 9 (IO28) | pin 17 (IO51) |
+| `ch[5]` to `ch[7]` | pins 10–12 (IO25, IO26, IO29) | pins 18–20 (IO53, IO54, IO55) |
+| `txd_mon` | pin 13 (IO30) | pin 21 (IO56) |
 | `txd`, `rxd` (USB serial) | on the board (pins 69 and 70) | on the board (pins 17 and 18) |
 | `led_n[0]`, `led_n[1]` (LEDs) | on the board (pins 15 and 16) | on the board (pins 10 and 11) |
 | Clock (27 MHz) | on the board (pin 4) | on the board (pin 52) |
@@ -655,17 +655,17 @@ IO_LOC "ch[0]" 73;
 IO_PORT "ch[0]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 IO_LOC "ch[1]" 74;
 IO_PORT "ch[1]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[2]" 85;
+IO_LOC "ch[2]" 77;
 IO_PORT "ch[2]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[3]" 77;
+IO_LOC "ch[3]" 27;
 IO_PORT "ch[3]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[4]" 27;
+IO_LOC "ch[4]" 28;
 IO_PORT "ch[4]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[5]" 28;
+IO_LOC "ch[5]" 25;
 IO_PORT "ch[5]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[6]" 25;
+IO_LOC "ch[6]" 26;
 IO_PORT "ch[6]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "ch[7]" 26;
+IO_LOC "ch[7]" 29;
 IO_PORT "ch[7]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 IO_LOC "rxd" 70;
 IO_PORT "rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
@@ -675,7 +675,7 @@ IO_LOC "led_n[0]" 15;
 IO_PORT "led_n[0]" PULL_MODE=UP DRIVE=8;
 IO_LOC "led_n[1]" 16;
 IO_PORT "led_n[1]" PULL_MODE=UP DRIVE=8;
-IO_LOC "txd_mon" 29;
+IO_LOC "txd_mon" 30;
 IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -1304,7 +1304,7 @@ The files are `sim/06-la-capture.v` (`capture.v`), `sim/06-la.v` (`la.v`), `sim/
 | 9K synthesis (Yosys 0.33) | (not in the text) | LUT 373 (125 + 65 + 80 + 103), FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9), ALU 135, DP 2, IBUF 10, OBUF 4 | Supplement |
 | 9K place-and-route (`--freq 27`) | 121.5–127.4 MHz | `Max frequency` 121.48–127.39 MHz (4 runs: `--seed` 1, 2, 3 and none; 127.39 MHz with none), all PASS at 27.00 MHz. LUT4 507, ALU 162, DFF 270, BSRAM 2 / 26, IOB 14 | Agrees |
 | 9K `gowin_pack` | the bitstream is made (programming not done) | the `.fs` was made | Agrees |
-| 20K synthesis, place-and-route, `.fs` (`top.v` unchanged, `sim/06-la-20k.cst`, Yosys 0.70+16) | goes through | LUT4 507, DFF 270, BSRAM 2 / 46, IOB 14, max frequency 224.06 MHz (PASS at 27 MHz, one run without `--seed`). nextpnr gave 1 warning that it could not route the `ch[3]` (pin 77) line on the dedicated path, and routed it with ordinary routing | Agrees |
+| 20K synthesis, place-and-route, `.fs` (`top.v` unchanged, `sim/06-la-20k.cst`, Yosys 0.70+16) | goes through | LUT4 507, DFF 270, BSRAM 2 / 46, IOB 14, max frequency 272.33 MHz (PASS at 27 MHz, one run without `--seed`; run again after moving the pins off pin 4 (IO85), it was 224.06 MHz before). nextpnr gave 1 warning that it could not route the `ch[2]` (pin 77) line on the dedicated path, and routed it with ordinary routing | Agrees |
 | Readings of Fig. 4 and Fig. 5 | X1 0x7F, X2 0x80, decoded 0x44, 0x80, 0x81 | same as the readings of `logic-fence check` | Agrees |
 
 </details>
