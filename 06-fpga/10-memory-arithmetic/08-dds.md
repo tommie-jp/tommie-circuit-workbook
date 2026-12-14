@@ -128,17 +128,17 @@ endmodule
 module top_dds20k (
     input        clk,    // 4 番ピン。ボードの 27 MHz
     input        rst,    // 88 番ピン。ボードの押しボタン S1 (押すと 1)
-    output [7:0] dac,    // ヘッダ 1・2・4・5・8〜11 番 (IO73・IO74・IO85・IO77・IO27・IO28・IO25・IO26)
-    output       sync    // ヘッダ 12 番 (IO29)
+    output [7:0] dac,    // ヘッダ 1・2・5・8〜12 番 (IO73・IO74・IO77・IO27・IO28・IO25・IO26・IO29)
+    output       sync    // ヘッダ 13 番 (IO30)
 );
     dds16 u (.clk(clk), .rst_n(~rst), .dac(dac), .sync(sync));
 endmodule
 ```
 
 制約ファイル `dds-20k.cst` (`sim/08-dds-20k.cst`) は、クロック・リセット・`dac` の 8 本・`sync` の 11 組。
-`dac[0]`〜`dac[3]` は Tang Nano 20K の下の列の 1・2・4・5 番ピン (IO73・IO74・IO85・IO77)、`dac[4]`〜`dac[7]` は 8〜11 番ピン (IO27・IO28・IO25・IO26)、`sync` は 12 番ピン (IO29) にした。
+`dac[0]`〜`dac[2]` は Tang Nano 20K の下の列の 1・2・5 番ピン (IO73・IO74・IO77)、`dac[3]`〜`dac[7]` は 8〜12 番ピン (IO27・IO28・IO25・IO26・IO29)、`sync` は 13 番ピン (IO30) にした。
 **6・7 番 (IO15・IO16) と 15〜18 番 (IO17〜IO20) はボードの LED にもつながる番号** (8-25) なので、外へ出す信号には使わない。
-3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。20K のヘッダは全部 3.3 V (8-2)。
+3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。4 番 (IO85) もボードの TF カードの差し込み口につながるので避けた (8-2)。20K のヘッダは全部 3.3 V (8-2)。
 
 ```text
 IO_LOC "clk" 4;
@@ -147,8 +147,8 @@ IO_LOC "rst" 88;
 IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 IO_LOC "dac[0]" 73;
 IO_PORT "dac[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-...                       (dac[1]〜dac[7] は 74・85・77・27・28・25・26)
-IO_LOC "sync" 29;
+...                       (dac[1]〜dac[7] は 74・77・27・28・25・26・29)
+IO_LOC "sync" 30;
 IO_PORT "sync" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -199,7 +199,7 @@ dac の 1 段: 168〜169 クロック、sync の H・L: 1349〜1350 クロック
 
 ## 合成・配置配線
 
-8-25 の 20K の 3 手を通した (書き込みは未実行)。道具は OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3)。
+8-25 の 20K の 3 手を通した (書き込みは未実行)。ピンを 4 番 (IO85) から外したあとにも回し直し、下の数は変わらなかった。道具は OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3)。
 
 ```bash
 # WSL2 の bash
@@ -246,13 +246,13 @@ parts:
 wires:
   - AD.DIO0 |- U1.IO73
   - AD.DIO1 |- U1.IO74
-  - AD.DIO2 |- U1.IO85
-  - AD.DIO3 |- U1.IO77
-  - AD.DIO4 |- U1.IO27
-  - AD.DIO5 |- U1.IO28
-  - AD.DIO6 |- U1.IO25
-  - AD.DIO7 |- U1.IO26
-  - AD.DIO8 |- U1.IO29
+  - AD.DIO2 |- U1.IO77
+  - AD.DIO3 |- U1.IO27
+  - AD.DIO4 |- U1.IO28
+  - AD.DIO5 |- U1.IO25
+  - AD.DIO6 |- U1.IO26
+  - AD.DIO7 |- U1.IO29
+  - AD.DIO8 |- U1.IO30
   - AD.GND -- 5,3.5
   - U1.GND20 -| 8,9.75
 ```
@@ -260,7 +260,7 @@ wires:
 </details>
 
 - AD3 の DIO は 3.3 V の信号を読める。FPGA のピンも 3.3 V なので、間に何も入れない (0-4)
-- BL616 の BOOT につながる 3 番ピン (IO75) と、ボードの LED と共用の 6・7 番ピン (IO15・IO16) を飛ばしたので、DIO2 から先は 4 番ピンから、DIO4 から先は 8 番ピンから並ぶ
+- BL616 の BOOT につながる 3 番ピン (IO75)、TF カードと共用の 4 番ピン (IO85)、ボードの LED と共用の 6・7 番ピン (IO15・IO16) を飛ばしたので、DIO2 は 5 番ピン、DIO3 から先は 8 番ピンから並ぶ
 - 27 MHz のクロック (4 番) とリセットの押しボタン (S1、88 番、押すと 1) は、ボードの上で FPGA につながっている (8-25)
 
 ## 部品
@@ -284,7 +284,7 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 BOOT の 3 番と LED と共用の 6・7 番を飛ばし、9 本を DIO0 から DIO8 へ
+title: 図3 3・4・6・7 番を飛ばし、9 本を DIO0 から DIO8 へ
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -312,18 +312,18 @@ wires:
   - AD.GND -- -b27 black
   - AD.DIO0 -- j10 green
   - AD.DIO1 -- j11 yellow
-  - AD.DIO2 -- j13 orange
-  - AD.DIO3 -- j14 blue
-  - AD.DIO4 -- j17 purple
-  - AD.DIO5 -- j18 gray
-  - AD.DIO6 -- j19 white
-  - AD.DIO7 -- j20 brown
-  - AD.DIO8 -- j21 pink
+  - AD.DIO2 -- j14 orange
+  - AD.DIO3 -- j17 blue
+  - AD.DIO4 -- j18 purple
+  - AD.DIO5 -- j19 gray
+  - AD.DIO6 -- j20 white
+  - AD.DIO7 -- j21 brown
+  - AD.DIO8 -- j22 pink
 ```
 
 </details>
 
-- 置き方は 8-3 と同じ (`@ b10`。左の 1〜9 列に電池とダイオード)。下の列のヘッダの 1・2・4・5 番 (j10・j11・j13・j14) と 8〜12 番 (j17〜j21) を使う
+- 置き方は 8-3 と同じ (`@ b10`。左の 1〜9 列に電池とダイオード)。下の列のヘッダの 1・2・5 番 (j10・j11・j14) と 8〜13 番 (j17〜j22) を使う
 - 線の色: 黒は GND だけ。`dac[0]` から順に緑・黄・橙・青・紫・灰・白・茶、`sync` が桃。赤は電池からボードの `5V` (40 番、10 列) までの + だけ
 - 出る信号は、いちばん速い `dac` のビットでも 1 段 6.25 µs (160 kHz) ごとにしか変わらない。ブレッドボードの範囲 (3 MHz 以下) に収まる
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
@@ -418,9 +418,9 @@ wires:
 | --- | --- | --- |
 | `clk` (ボードの 27 MHz) | 4 (8-25) | 52 |
 | リセット (ボードの押しボタン S1) | 88 (`rst`。押すと 1、8-25) | 4 (`rst_n`。**押すと 0**) |
-| `dac[0]`〜`dac[4]` (DIO0〜DIO4) | ヘッダ 1・2・4・5・8 番 = IO73・IO74・IO85・IO77・IO27 | ヘッダ 1〜5 番 = IO38・IO37・IO36・IO39・IO25 |
-| `dac[5]`〜`dac[7]` (DIO5〜DIO7) | ヘッダ 9〜11 番 = IO28・IO25・IO26 | ヘッダ 6〜8 番 = IO26・IO27・IO28 |
-| `sync` (DIO8) | ヘッダ 12 番 = IO29 | ヘッダ 9 番 = IO29 |
+| `dac[0]`〜`dac[4]` (DIO0〜DIO4) | ヘッダ 1・2・5・8・9 番 = IO73・IO74・IO77・IO27・IO28 | ヘッダ 1〜5 番 = IO38・IO37・IO36・IO39・IO25 |
+| `dac[5]`〜`dac[7]` (DIO5〜DIO7) | ヘッダ 10〜12 番 = IO25・IO26・IO29 | ヘッダ 6〜8 番 = IO26・IO27・IO28 |
+| `sync` (DIO8) | ヘッダ 13 番 = IO30 | ヘッダ 9 番 = IO29 |
 
 - 9K のボタンは押すと 0 なので、`dds16` をそのまま最上位にする (`top_dds20k` は要らない)
 - 9K の制約ファイル `dds.cst` (`sim/08-dds.cst`) は次のとおり。どれも 3.3 V の列で、**9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので使わない (0-3)
