@@ -123,6 +123,22 @@ export function tallySaid(stderr, said) {
   return said;
 }
 
+/**
+ * フェンスの CLI の言うことから、想定どおりの塊 (頭の行と、その下の字下げの行) を抜く。
+ * **書き手が `expect:` で承知したものは毎回読まなくてよい** — 消すのはログの表示だけで、
+ * 数は `tallySaid` が「想定どおり N 件」として数え続ける。全文は `--verbose` で出す。
+ */
+export function withoutExpected(stderr) {
+  const kept = [];
+  let dropping = false;
+  for (const line of stderr.split('\n')) {
+    const head = /^[a-z]+: (?:\d+ 行目: )?(.*)$/.exec(line);
+    if (head !== null) dropping = head[1].startsWith('[想定どおり: ');
+    if (!dropping) kept.push(line);
+  }
+  return kept.join('\n');
+}
+
 /** 図のフェンスの `data:` の行が指すファイルの名前 (.md の隣に置く)。図の控えの hash に入れる。 */
 export function dataFilesOf(text) {
   return [...text.matchAll(/^data:\s*(\S+)/gm)].map((match) => match[1]);

@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { ROOT, readEntries, readExtras } from './collect.mjs';
 import { duplicateIds } from './entry.mjs';
-import { FENCES, cliPath, fencesIn, tallySaid } from './fences.mjs';
+import { FENCES, cliPath, fencesIn, tallySaid, withoutExpected } from './fences.mjs';
 import { problemOf, runFenceCheck } from './fence-check.mjs';
 import { withFigures } from './figures.mjs';
 import { PLAN_FILE } from './plan.mjs';
@@ -64,7 +64,9 @@ function main(args) {
     const run = runCheck(fence, paths);
     if (verbose && run.stdout.trim() !== '') console.log(`--- ${fence} (${paths.length})\n${run.stdout.trimEnd()}`);
     if (run.status === 0) {
-      if (run.stderr.trim() !== '') console.error(`--- ${fence} の言うこと\n${run.stderr.trimEnd()}`);
+      // 想定どおりの塊は --verbose のときだけ出す (数は末尾の行に出る)
+      const shown = verbose ? run.stderr : withoutExpected(run.stderr);
+      if (shown.trim() !== '') console.error(`--- ${fence} の言うこと\n${shown.trimEnd()}`);
       tallySaid(run.stderr, said);
       continue;
     }

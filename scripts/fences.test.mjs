@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fencesIn, tallySaid, dataFilesOf } from './fences.mjs';
+import { fencesIn, tallySaid, dataFilesOf, withoutExpected } from './fences.mjs';
 
 test('finds the three fences a file uses', () => {
   const { found, misspelled } = fencesIn('# t\n\n```circuit\nparts:\n```\n\n```breadboard\n```\n\n```text\n```\n');
@@ -99,4 +99,22 @@ test('tallySaid counts the head lines by tier and skips the indented source line
 test('dataFilesOf lists the files named by data: lines in the figure fences', () => {
   const text = '```graph\nx: f Hz 1..2\ndata: 07-fir.csv simulation\n```\n\n```vna\ndata: 08-net.s2p\n```\n';
   assert.deepEqual(dataFilesOf(text), ['07-fir.csv', '08-net.s2p']);
+});
+
+test('withoutExpected drops expected notices with their indented source lines and keeps the rest', () => {
+  const stderr = [
+    'bread: 329 行目: [想定どおり: 入力として読むだけ] U1.IO15 はボードに載った LED にもつながっています',
+    '  U1: tang-nano-20k @ b10',
+    'perf: 66 行目: [情報] T1: 1 次 8 回で約 22.4 µH',
+    'perf: 21 行目: R1 と R2 の胴が重なっています',
+    '      R2: resistor a5 c5 470',
+    'bread: 330 行目: [想定どおり: 入力として読むだけ] U1.IO16 はボードに載った LED にもつながっています',
+    '  U1: tang-nano-20k @ b10',
+  ].join('\n');
+
+  assert.equal(withoutExpected(stderr), [
+    'perf: 66 行目: [情報] T1: 1 次 8 回で約 22.4 µH',
+    'perf: 21 行目: R1 と R2 の胴が重なっています',
+    '      R2: resistor a5 c5 470',
+  ].join('\n'));
 });
