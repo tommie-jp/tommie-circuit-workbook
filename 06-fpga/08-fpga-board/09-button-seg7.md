@@ -43,11 +43,11 @@ skinparam rectangle {
 }
 title 図1 押しボタンの跳ねを取り、押した回数を 4 ビットで数え、7 セグの a〜g に直す
 
-rectangle "IO77\n押しボタン (押すと 0)" as BTN
+rectangle "IO28\n押しボタン (押すと 0)" as BTN
 rectangle "debounce\nN = 27 000 000 / 50\n(20 ms 続いたら採る)" as DB #FFF8E1
 rectangle "n (4 ビット)\npress のたびに + 1" as CNT #FFF8E1
 rectangle "seg7_decoder\n(1-8)" as DEC #E6F4EA
-rectangle "7 本のピン\nIO75・85・71・53・52・74・73" as SEG
+rectangle "7 本のピン\nIO77・27・71・53・52・74・73" as SEG
 rectangle "抵抗 330 Ω × 7\n→ 7 セグ 5161AS" as LED
 
 BTN --> DB : btn_n
@@ -101,7 +101,7 @@ endmodule
 module top_btn_seg_20k (
     input        clk,       // 4 番ピン。ボードの 27 MHz
     input        rst,       // 88 番ピン。ボードの押しボタン S1 (押すと 1)
-    input        btn_n,     // IO77 (ヘッダの 5 番)。ブレッドボードの押しボタン (押すと 0)
+    input        btn_n,     // IO28 (ヘッダの 9 番)。ブレッドボードの押しボタン (押すと 0)
     output [6:0] seg        // {g, f, e, d, c, b, a}。1 で点灯
 );
     top_btn_seg u (.clk(clk), .rst_n(~rst), .btn_n(btn_n), .seg(seg));
@@ -115,11 +115,11 @@ IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "rst" 88;
 IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "btn_n" 77;
+IO_LOC "btn_n" 28;
 IO_PORT "btn_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "seg[0]" 75;
+IO_LOC "seg[0]" 77;
 IO_PORT "seg[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[1]" 85;
+IO_LOC "seg[1]" 27;
 IO_PORT "seg[1]" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "seg[2]" 71;
 IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -134,7 +134,8 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - 20K のヘッダのピンはすべて 3.3 V (8-2)。番号は FPGA のピンの番号 (8-5)
-- 下の列から出す 5 本 (g・f・a・b とボタン) はヘッダの 1〜5 番、上の列から出す 3 本 (c・d・e) は上の列のいちばん若い 21〜23 番に当てた
+- 下の列から出す 5 本 (g・f・a・b とボタン) はヘッダの 1・2・5・8・9 番、上の列から出す 3 本 (c・d・e) は上の列のいちばん若い 21〜23 番に当てた
+- ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。4 番 (IO85) は TF カードの差し込み口と共用なので、これも飛ばした
 - ヘッダの 6・7 番と 15〜18 番 (IO15〜IO20) は、ボードの LED にもつながっているので使わない (8-25)
 - リセットは `PULL_MODE=DOWN` で受ける。押していない間は 0 で、リセットがかからない (8-25)
 
@@ -258,7 +259,7 @@ openFPGALoader -b tangnano20k top.fs
 | FF | 35 |
 | nextpnr の LUT4 (LUT + ALU) | 71 / 20,736 |
 | nextpnr の IOB | 10 / 384 |
-| nextpnr の最高の周波数の見積り | 372.86 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 383.14 MHz (27 MHz で PASS) |
 
 - FF 35 個の内訳は、`debounce` が 24 個 (20 ビットの数え + 受けの 2 段 + `clean_n` と `clean_d`)、`n` が 4 個、残りの **7 個は
   `seg7_decoder` の出力** (合成の表の `DFF` 7 個)。書いていない FF を yosys が `seg7_decoder` の出力に付けた。1 クロック遅れるだけで見えない (8-8)
@@ -274,14 +275,14 @@ openFPGALoader -b tangnano20k top.fs
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図2 FPGA の 7 本のピンから抵抗を通して 7 セグを光らせる。押しボタンは IO77 と GND の間
+title: 図2 FPGA の 7 本のピンから抵抗を通して 7 セグを光らせる。押しボタンは IO28 と GND の間
 parts:
   U1: tang-nano-20k 6,6
   SG: port 4.5,3.75
   SF: port 4.5,4
-  SA: port 4.5,4.25
-  SB: port 4.5,4.5
-  BTN: port 4.5,4.75
+  SA: port 4.5,4.75
+  SB: port 4.5,5.5
+  BTN: port 4.5,5.75
   SC: port 7.5,8
   SD: port 7.5,8.25
   SE: port 7.5,8.5
@@ -323,9 +324,9 @@ parts:
 wires:
   - U1.IO73 -- 4.5,3.75
   - U1.IO74 -- 4.5,4
-  - U1.IO75 -- 4.5,4.25
-  - U1.IO85 -- 4.5,4.5
   - U1.IO77 -- 4.5,4.75
+  - U1.IO27 -- 4.5,5.5
+  - U1.IO28 -- 4.5,5.75
   - U1.IO71 -- 7.5,8
   - U1.IO53 -- 7.5,8.25
   - U1.IO52 -- 7.5,8.5
@@ -353,9 +354,9 @@ wires:
 </details>
 
 - **同じ名前の端子 (白丸と名前) どうしがつながっている**。U1 の `SA` は R3 の左の `SA` につながる
-- セグメント a〜g は IO75・IO85・IO71・IO53・IO52・IO74・IO73 から、R1〜R7 を通って DS1 の a〜g へ
+- セグメント a〜g は IO77・IO27・IO71・IO53・IO52・IO74・IO73 から、R1〜R7 を通って DS1 の a〜g へ
 - DS1 の `COM1` (共通のカソード) を GND に落とす。`COM2` は部品の中で `COM1` とつながる
-- 押しボタン SW1 は IO77 (`BTN`) と GND の間
+- 押しボタン SW1 は IO28 (`BTN`) と GND の間
 - AD3 は DIO0 でボタン、DIO1〜DIO7 で g・f・a・b・e・d・c を、抵抗の FPGA 側で読む
 - ボードの GND は 39 番 (`GND39`)。クロック (4 番) とリセットの押しボタン S1 (88 番) はボードの上でつながっている
 
@@ -427,9 +428,9 @@ wires:
   - -t11 -- a11 black
   - a31 -- -t31 black
   - a48 -- -t48 black
-  - j14 -- j33 purple [v12]
-  - j13 -- j34 blue [v22]
-  - j12 -- j35 blue [v32]
+  - j18 -- j33 purple [v12]
+  - j17 -- j34 blue [v22]
+  - j14 -- j35 blue [v32]
   - j11 -- j36 blue [v42]
   - j10 -- j37 blue [v52]
   - a29 -- a52 orange [v-63]
@@ -458,8 +459,8 @@ wires:
 
 - Tang Nano 20K は 8-3 と同じく `@ b10` に挿し、左の 1〜9 列を電池とダイオードに空ける。1〜20 番は下の列 (j 行)、21〜40 番は上の列 (a 行) から線を取る
 - ボードが 30 列の近くまで覆うので、押しボタンは 31 列から
-- 抵抗は溝をまたいで縦に挿す。R1〜R4 は下にヘッダの 1〜4 番からの線 (青)、上から 7 セグの上のピンへ (黄)。R5〜R7 は逆 (上の列の 21〜23 番から橙、下から 7 セグの下のピンへ白)
-- 紫はヘッダの 5 番 (IO77、`j14`) から押しボタン (`j33`) へ
+- 抵抗は溝をまたいで縦に挿す。R1〜R4 は下にヘッダの 1・2・5・8 番からの線 (青)、上から 7 セグの上のピンへ (黄)。R5〜R7 は逆 (上の列の 21〜23 番から橙、下から 7 セグの下のピンへ白)
+- 紫はヘッダの 9 番 (IO28、`j18`) から押しボタン (`j33`) へ
 - R1〜R4 は 7 セグの上のピン (g・f・a・b) と逆の順に置き、黄の線を入れ子にした
 - 7 セグ (DS1) も溝をまたぎ、上のピン (g・f・COM2・a・b) は a 行、下のピン (e・d・COM1・c・dp) は g〜i 行から取る
 - 黒は GND だけ。FPGA の GND (39 番、`a11`)・押しボタン・COM2 を上の − レールへ。赤は電池からボードの `5V` までの + だけ
@@ -634,9 +635,9 @@ wires:
 | --- | --- | --- | --- | --- |
 | `seg[6]` (g) | IO73 | 1 番 (`j10`) | IO38 | 1 番 |
 | `seg[5]` (f) | IO74 | 2 番 (`j11`) | IO37 | 2 番 |
-| `seg[0]` (a) | IO75 | 3 番 (`j12`) | IO36 | 3 番 |
-| `seg[1]` (b) | IO85 | 4 番 (`j13`) | IO39 | 4 番 |
-| `btn_n` | IO77 | 5 番 (`j14`) | IO25 | 5 番 |
+| `seg[0]` (a) | IO77 | 5 番 (`j14`) | IO36 | 3 番 |
+| `seg[1]` (b) | IO27 | 8 番 (`j17`) | IO39 | 4 番 |
+| `btn_n` | IO28 | 9 番 (`j18`) | IO25 | 5 番 |
 | `seg[4]` (e) | IO52 | 21 番 (`a29`) | IO32 | 27 番 |
 | `seg[3]` (d) | IO53 | 22 番 (`a28`) | IO31 | 28 番 |
 | `seg[2]` (c) | IO71 | 23 番 (`a27`) | IO49 | 29 番 |
@@ -765,13 +766,15 @@ Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaec
 | 跳ねを取った回路 | n = 0・1・2・3、seg = 0111111・0000110・1011011・1001111 (3.0・207.0・411.0・615.0 ms) | 同じ | 合った |
 | 跳ねを取らない回路 | n = 0・2・4・6 | 同じ | 合った |
 | 合成 (20K、0.70+16、`-family gw2a`) | LUT 43・MUX2_LUT 23・ALU 24・FF 35 | 同じ (LUT1 3・LUT2 1・LUT3 13・LUT4 26、MUX2_LUT5 16・MUX2_LUT6 7、FF は DFF 7・DFFR 20・DFFRE 4・DFFS 3・DFFSE 1) | 合った |
-| nextpnr (20K) | LUT4 71・IOB 10・372.86 MHz | 同じ (ALU 28・DFF 35、27 MHz で PASS) | 合った |
+| nextpnr (20K) | LUT4 71・IOB 10・383.14 MHz | 同じ (ALU 28・DFF 35、27 MHz で PASS) | 合った |
 | `top.fs` の大きさ (20K) | 4,618,782 バイト | 同じ | 合った |
 | 合成 (9K、0.33) | LUT 39・MUX 10・ALU 24・FF 35 | 同じ (FF の DFF 7 個が `seg` の分) | 合った |
 | 合成 (9K、0.70+16) | 0.69 の列 (LUT 45・MUX2_LUT 24・ALU 24・FF 35) | 同じ | 合った |
 | nextpnr (9K、0.33 の `json`) | LUT4 67・IOB 10・126.39 MHz | 同じ | 合った |
 | nextpnr (9K、0.70+16 の `json`) | LUT4 73・IOB 10・167.73 MHz | 同じ | 合った |
 | `top.fs` の大きさ (9K) | 2,069,320 バイト | 同じ | 合った |
+
+20K の配置配線は、`seg[0]` を 77 番、`seg[1]` を 27 番、`btn_n` を 28 番へ移したあと回し直した。最高の周波数の見積りは 372.86 MHz から 383.14 MHz に変わり (置き場所が変わるため)、ほかの数は変わらなかった。
 
 確かめていない数: 実機のボタンの跳ねの数。
 
