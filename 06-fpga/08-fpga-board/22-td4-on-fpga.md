@@ -23,7 +23,7 @@ Tang Nano 9K で組むときは、題の終わりの「Tang Nano 9K で組むと
 ## 回路図・実体配線図
 
 回路・部品は 8-6 と同じ (回路図は 8-6 の図1)。制約ファイルは `sim/22-td4-on-fpga-20k.cst`。実体配線図は 8-6 の配線に電池を足して、ここに描く (図1)。
-DIP スイッチの 4 本が TD4 の `in_port`、AD3 の DIO3〜DIO0 が `out`、DIO4 が `td4_clk` (ヘッダの 5 番、IO77) を読む。
+DIP スイッチの 4 本が TD4 の `in_port`、AD3 の DIO3〜DIO0 が `out`、DIO4 が `td4_clk` (ヘッダの 9 番、IO28) を読む。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-1.svg)
 
@@ -31,7 +31,7 @@ DIP スイッチの 4 本が TD4 の `in_port`、AD3 の DIO3〜DIO0 が `out`�
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図1 AD3 はヘッダの 1〜5 番、DIP スイッチは 8〜11 番。電池でも動かせる
+title: 図1 AD3 はヘッダの 1・2・5・8・9 番、DIP スイッチは 10〜13 番。電池でも動かせる
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -61,21 +61,22 @@ wires:
   - a34 -- -t34 black
   - a35 -- -t35 black
   - a36 -- -t36 black
-  - j17 -- j36 yellow [v24]
-  - j18 -- j35 orange [v17]
-  - j19 -- j34 yellow [v10]
-  - j20 -- j33 orange [v3]
+  - j19 -- j36 yellow [v24]
+  - j20 -- j35 orange [v17]
+  - j21 -- j34 yellow [v10]
+  - j22 -- j33 orange [v3]
   - AD.DIO3 -- j10 green
   - AD.DIO2 -- j11 green
-  - AD.DIO1 -- j12 green
-  - AD.DIO0 -- j13 green
-  - AD.DIO4 -- j14 purple
+  - AD.DIO1 -- j14 green
+  - AD.DIO0 -- j17 green
+  - AD.DIO4 -- j18 purple
   - AD.GND -- -b25 black
 ```
 
 </details>
 
-- 20K は 10 列から挿す (8-3 の図2)。AD3 へ出す 5 本は 8-6 と同じくヘッダの 1〜5 番、DIP スイッチはその先の 8〜11 番 (IO27・IO28・IO25・IO26) で、33〜36 列に挿す
+- 20K は 10 列から挿す (8-3 の図2)。AD3 へ出す 5 本は 8-6 と同じくヘッダの 1・2・5・8・9 番、DIP スイッチはその先の 10〜13 番 (IO25・IO26・IO29・IO30) で、33〜36 列に挿す
+- 20K のヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。4 番 (IO85) は TF カードの差し込み口と共用なので、これも飛ばした
 - 20K のヘッダの 6・7 番 (IO15・IO16) はボードの LED にもつながるピンなので、外へ出す信号には使わない (8-25)
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。左の 1〜9 列に置いた。
   赤は電池からボードの `5V` (10 列) までの + だけで、上の + のレールから IO のピンへ線を引かない
@@ -88,19 +89,19 @@ wires:
 IO_LOC "clk" 4;
 IO_LOC "btn" 88;
 IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "sw_n[3]" 27;
-IO_LOC "sw_n[2]" 28;
-IO_LOC "sw_n[1]" 25;
-IO_LOC "sw_n[0]" 26;
+IO_LOC "sw_n[3]" 25;
+IO_LOC "sw_n[2]" 26;
+IO_LOC "sw_n[1]" 29;
+IO_LOC "sw_n[0]" 30;
 IO_LOC "led_n[0]" 15;
 IO_LOC "led_n[1]" 16;
 IO_LOC "led_n[2]" 17;
 IO_LOC "led_n[3]" 18;
 IO_LOC "out[3]" 73;
 IO_LOC "out[2]" 74;
-IO_LOC "out[1]" 75;
-IO_LOC "out[0]" 85;
-IO_LOC "td4_clk" 77;
+IO_LOC "out[1]" 77;
+IO_LOC "out[0]" 27;
+IO_LOC "td4_clk" 28;
 ```
 
 ### Tang Nano 9K で組むとき
@@ -166,9 +167,9 @@ wires:
 | --- | --- | --- |
 | クロック `clk` (27 MHz) | 4 番 | 52 番 |
 | ボタン (S1) | 88 番 (`btn`、押すと 1。包みで反転して `rst_n` へ) | 4 番 (`rst_n`、押すと 0) |
-| `out[3]`〜`out[0]` (AD3 の DIO3〜DIO0) | IO73・IO74・IO75・IO85 (ヘッダの 1〜4 番) | IO38・IO37・IO36・IO39 (ヘッダの 1〜4 番) |
-| `td4_clk` (AD3 の DIO4) | IO77 (ヘッダの 5 番) | IO25 (ヘッダの 5 番) |
-| `sw_n[3]`〜`sw_n[0]` (DIP スイッチ) | IO27・IO28・IO25・IO26 (ヘッダの 8〜11 番) | IO51・IO53・IO54・IO55 (ヘッダの 17〜20 番) |
+| `out[3]`〜`out[0]` (AD3 の DIO3〜DIO0) | IO73・IO74・IO77・IO27 (ヘッダの 1・2・5・8 番) | IO38・IO37・IO36・IO39 (ヘッダの 1〜4 番) |
+| `td4_clk` (AD3 の DIO4) | IO28 (ヘッダの 9 番) | IO25 (ヘッダの 5 番) |
+| `sw_n[3]`〜`sw_n[0]` (DIP スイッチ) | IO25・IO26・IO29・IO30 (ヘッダの 10〜13 番) | IO51・IO53・IO54・IO55 (ヘッダの 17〜20 番) |
 | `led_n[0]`〜`led_n[3]` (ボードの LED) | 15・16・17・18 番 | 10・11・13・14 番 |
 
 - **9K の IO25 はヘッダの 5 番で、20K の IO25 (ヘッダの 10 番) とは別のピンである。** 番号が同じでも場所は違うので、表の「ヘッダの何番」で挿す
@@ -283,10 +284,10 @@ endmodule
 module top20k (
     input        clk,       // 4 番ピン。ボードの 27 MHz
     input        btn,       // 88 番ピン。ボードの押しボタン S1 (押すと 1)
-    input  [3:0] sw_n,      // DIP スイッチ。ヘッダの 8〜11 番 (IO27・IO28・IO25・IO26)。ON で 0
+    input  [3:0] sw_n,      // DIP スイッチ。ヘッダの 10〜13 番 (IO25・IO26・IO29・IO30)。ON で 0
     output [3:0] led_n,     // ボードの LED (15〜18 番ピン)。0 で点く
-    output [3:0] out,       // ヘッダの 1〜4 番 (IO73・IO74・IO75・IO85)。AD3 の DIO3〜DIO0
-    output       td4_clk    // ヘッダの 5 番 (IO77)。AD3 の DIO4
+    output [3:0] out,       // ヘッダの 1・2・5・8 番 (IO73・IO74・IO77・IO27)。AD3 の DIO3〜DIO0
+    output       td4_clk    // ヘッダの 9 番 (IO28)。AD3 の DIO4
 );
     top_td4 u (.clk(clk), .rst_n(~btn), .sw_n(sw_n), .led_n(led_n), .out(out), .td4_clk(td4_clk));
 endmodule
@@ -374,7 +375,7 @@ openFPGALoader -b tangnano20k top20k.fs
 
 | 回路 | 合成した結果 (yosys 0.70+16) | nextpnr の最高の周波数の見積り |
 | --- | --- | --- |
-| `top20k` | LUT 28 (LUT1 7・LUT2 5・LUT3 7・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29。nextpnr の数え方で LUT4 62・ALU 34・DFF 35・IOB 15 | 27 MHz のクロック 385.06 MHz、TD4 のクロック 406.67 MHz |
+| `top20k` | LUT 28 (LUT1 7・LUT2 5・LUT3 7・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29。nextpnr の数え方で LUT4 62・ALU 34・DFF 35・IOB 15 | 27 MHz のクロック 353.86 MHz、TD4 のクロック 338.29 MHz |
 
 - `top20k` の FF のうち DFFR・DFFRE の 23 個は `blink` (22 ビットのカウンタと `slow`)、DFFC・DFFCE の 12 個が TD4 の分
 - TD4 のレジスタは A・B・OUT・PC の 4 ビット × 4 と桁上げの 1 ビットで 17 ビットあるが、合成すると 12 個になった。
@@ -450,10 +451,12 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で�
 | TD4 の `out` の並び (12 クロック) | 0011 0110 1100 1000 1000 1100 0110 0011 0001 0001 0011 0110 | 同じ。pc は 1〜9、0、1、2 | 合った |
 | 図3 の 4 本の pattern | `out3`〜`out0` の 13 個ずつ | 上の並びから読み直して同じ | 合った |
 | 合成 `top20k` (0.70+16) | LUT 28 (7・5・7・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29 | 同じ | 合った |
-| nextpnr `top20k` | LUT4 62・ALU 34・DFF 35・IOB 15、385.06 MHz・406.67 MHz | 同じ (`u.clk`・`u.cpu.clock`)。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
+| nextpnr `top20k` | LUT4 62・ALU 34・DFF 35・IOB 15、353.86 MHz・338.29 MHz | 同じ (`u.clk`・`u.cpu.clock`)。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
 | 9K の合成 `top_td4` (0.33) | LUT 50 (25・8・8・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 同じ | 合った |
 | 9K の nextpnr `top_td4` (0.33 の `json`) | 27 MHz のクロック 150.74 MHz、TD4 のクロック 226.24 MHz | 同じ (`div.clk` 150.74・`slow` 226.24。使用量は LUT4 86・ALU 36・DFF 35・IOB 15) | 合った |
 | 9K の nextpnr `top_td4` (0.70+16 の `json`) | LUT 28 (8・1・5・14)・ALU 29・FF 35、LUT4 62、207.34 MHz・182.25 MHz | 同じ (`div.clk`・`cpu.clock`) | 合った |
+
+20K の配置配線は、ピンをヘッダの 3 番 (IO75)・4 番 (IO85) から外したあと (8-6 と同じ並び) 回し直した。最高の周波数の見積りは 385.06 MHz・406.67 MHz から 353.86 MHz・338.29 MHz に変わり (置き場所が変わるため)、使った量とビットストリームの大きさは変わらなかった。
 
 確かめていない数: 実機 (20K・9K) の DIP スイッチ・LED・AD3 の測定。
 

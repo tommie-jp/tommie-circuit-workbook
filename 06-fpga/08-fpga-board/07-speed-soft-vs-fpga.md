@@ -188,7 +188,7 @@ openFPGALoader -b tangnano20k top_count.fs
 
 - 合成した結果は FF (DFFR) 5 個・ALU 5 個・LUT1 1 個。8 ビットのうち、ピンに出ない上の 3 ビット (`count[7:5]`) は yosys が消した
 - 配置配線の見積りでは、このカウンタは最高 **634.52 MHz** まで回る (LUT4 7・ALU 6・DFF 5・IOB 4)。27 MHz はその 1/20 ほどで、間に合いの心配は無い
-- 8-22 の TD4 も、20K の配置配線の見積りでは TD4 のクロックが最高 406.67 MHz で回る。Soft-FPGA と違い、TD4 にしても 27 MHz のまま回せる
+- 8-22 の TD4 も、20K の配置配線の見積りでは TD4 のクロックが最高 338.29 MHz で回る。Soft-FPGA と違い、TD4 にしても 27 MHz のまま回せる
 
 ## 回路図
 
@@ -469,7 +469,7 @@ Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.33・Y
 | 図4 の `q4` の pattern | 00110011001100110 (296.3 ns/ビット) | 上の変わり目から読み直して同じ | 合った |
 | 合成 (20K、0.70+16、`-family gw2a`) | DFFR 5・ALU 5・LUT1 1 | 同じ | 合った |
 | nextpnr (20K) | 634.52 MHz (27 MHz で PASS)、LUT4 7・ALU 6・DFF 5・IOB 4 | 同じ。`.fs` は 4,618,782 バイト | 合った |
-| 8-22 の TD4 (20K) の 406.67 MHz | 406.67 MHz | 8-22 の表で同じ値を確かめた | 合った |
+| 8-22 の TD4 (20K) の 338.29 MHz | 338.29 MHz | 8-22 の表で同じ値を確かめた | 合った |
 | lint (`-Wall`、9K、Verilator 5.042) | 警告 0 件 | 0 件 | 合った |
 | `q3`・`q4` の変わり目 (9K) | 20K と同じ | 同じ (Verilator) | 合った |
 | 合成 (9K、0.33) | DFFR 5・ALU 5・LUT1 5 | 同じ | 合った |

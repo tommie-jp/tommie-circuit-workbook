@@ -119,7 +119,7 @@ endmodule
 - スイッチはプルアップで、入れると 0 になる。ボードの LED は 0 で点く (8-4)。どちらも反転してから全加算器に渡す
 - 名前の末尾の `_n` は「0 で働く」の印。この本の決まり
 
-制約ファイル `fa_top.cst` (抜粋)。スイッチは 8-6 の TD4 と同じ IO26・IO25・IO28 (ヘッダの 11・10・9 番)、LED はボードの 15・16 番。
+制約ファイル `fa_top.cst` (抜粋)。スイッチは IO26・IO25・IO28 (ヘッダの 11・10・9 番)、LED はボードの 15・16 番。
 
 ```text
 IO_LOC "sw_n[0]" 26;
@@ -421,4 +421,4 @@ FAMILY = GW1N-9C
 
 自作。道具は [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) の 2026-10-14 の版。
 打ち方 (`--device` と `--vopt family`、`gowin_pack -d`) は [Apicula](https://github.com/YosysHQ/apicula) の README と 8-4・8-25 による。
-スイッチ・LED の番号は 8-6・8-25 の制約ファイルと同じ (元は Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) と [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example))。
+LED の番号と 9K のスイッチの番号は 8-6・8-25 の制約ファイルと同じ (元は Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) と [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example))。

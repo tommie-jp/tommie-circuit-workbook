@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 149e4aced3e46f74749612d132e4dcb88ca2c187
+ja: 597a1bd05e487ac19483749ecb17b739844b7a2c
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -120,7 +120,7 @@ endmodule
 - The switches are pulled up and become 0 when on. The board LEDs light at 0 (8-4). Both are inverted before going to the full adder
 - The `_n` at the end of a name marks "active at 0". This is the rule of this book
 
-The constraints file `fa_top.cst` (excerpt). The switches are IO26, IO25 and IO28 (header pins 11, 10 and 9), the same as the TD4 of 8-6, and the LEDs are pins 15 and 16 of the board.
+The constraints file `fa_top.cst` (excerpt). The switches are IO26, IO25 and IO28 (header pins 11, 10 and 9), and the LEDs are pins 15 and 16 of the board.
 
 ```text
 IO_LOC "sw_n[0]" 26;
@@ -422,4 +422,4 @@ The logic of this full adder itself was checked for all 8 combinations in 1-6. N
 
 Original work. The tools are the 2026-10-14 version of [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build).
 The commands (`--device` and `--vopt family`, `gowin_pack -d`) follow the README of [Apicula](https://github.com/YosysHQ/apicula), 8-4 and 8-25.
-The switch and LED numbers are the same as in the constraints files of 8-6 and 8-25 (originally from Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) and [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)).
+The LED numbers and the 9K switch numbers are the same as in the constraints files of 8-6 and 8-25 (originally from Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) and [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)).

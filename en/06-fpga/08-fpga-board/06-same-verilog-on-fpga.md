@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: 82c14a746a2b3ad0df7b83a7ea94439ba05ada1e
+ja: 08f6583a75468673734e36011c7514aa43378dea
 ---
 
 # 8-6 Running the same Verilog that ran on the Pico 2 on an FPGA
@@ -66,9 +66,9 @@ endmodule
 `gates.cst`. The constraints file for TD4 (with the lines for the clock, the button, DIP positions 3 and 4 and `td4_clk` added) is covered in 8-22.
 
 ```text
-IO_LOC "sw_n[3]" 27;
+IO_LOC "sw_n[3]" 25;
 IO_PORT "sw_n[3]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "sw_n[2]" 28;
+IO_LOC "sw_n[2]" 26;
 IO_PORT "sw_n[2]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "led_n[0]" 15;
 IO_PORT "led_n[0]" PULL_MODE=UP DRIVE=8;
@@ -82,15 +82,16 @@ IO_LOC "out[3]" 73;
 IO_PORT "out[3]" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "out[2]" 74;
 IO_PORT "out[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "out[1]" 75;
+IO_LOC "out[1]" 77;
 IO_PORT "out[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "out[0]" 85;
+IO_LOC "out[0]" 27;
 IO_PORT "out[0]" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- The DIP switch is on header pins 8–11 (IO27, IO28, IO25, IO26). They are pulled up inside the FPGA; turning a position ON pulls it to GND and makes it 0. gates uses only positions 1 and 2 (IO27, IO28)
+- The DIP switch is on header pins 10–13 (IO25, IO26, IO29, IO30). They are pulled up inside the FPGA; turning a position ON pulls it to GND and makes it 0. gates uses only positions 1 and 2 (IO25, IO26)
 - The board LEDs are pins 15, 16, 17 and 18 (4 of the 6. 8-25)
-- The AD3 reads header pins 1–5 (IO73, IO74, IO75, IO85, IO77). Every header pin of the 20K is 3.3 V (8-2)
+- The AD3 reads header pins 1, 2, 5, 8 and 9 (IO73, IO74, IO77, IO27, IO28). Every header pin of the 20K is 3.3 V (8-2)
+- Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). Pin 4 (IO85) is shared with the TF card slot, so it is skipped too
 - Header pins 6 and 7 (IO15, IO16) and 15–18 (IO17, IO20, IO19, IO18) of the 20K are the same pins as the board LEDs (8-25).
   Used for outgoing signals or the DIP switch, they would light the LEDs too, so they were avoided
 
@@ -165,37 +166,40 @@ parts:
     pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
     turn: mirror
   U1: tang-nano-20k 8,6
-  SW1: dip-switch4 5.8,5.88 mirror
-  G1: ground 5,6.8
+  SW1: dip-switch4 5.8,6.38 mirror
+  G1: ground 5,7.3
   G2: ground 10.5,5
 wires:
   - AD.DIO3 -- U1.IO73
   - AD.DIO2 -- U1.IO74
-  - AD.DIO1 -- U1.IO75
-  - AD.DIO0 -- U1.IO85
-  - AD.DIO4 -- U1.IO77
-  - SW1.A1 -| 6.6,5.5
-  - U1.IO27 -- 6.6,5.5
-  - SW1.A2 -| 6.6,5.75
-  - U1.IO28 -- 6.6,5.75
-  - SW1.A3 -| 6.6,6
+  - AD.DIO1 -| 6.6,4.75
+  - U1.IO77 -- 6.6,4.75
+  - AD.DIO0 -| 6.3,5.5
+  - U1.IO27 -- 6.3,5.5
+  - AD.DIO4 -| 6,5.75
+  - U1.IO28 -- 6,5.75
+  - SW1.A1 -| 6.6,6
   - U1.IO25 -- 6.6,6
-  - SW1.A4 -| 6.6,6.25
+  - SW1.A2 -| 6.6,6.25
   - U1.IO26 -- 6.6,6.25
-  - AD.GND -| 5,6.8
-  - SW1.B1 -| 5,6.8
-  - SW1.B2 -| 5,6.8
-  - SW1.B3 -| 5,6.8
-  - SW1.B4 -| 5,6.8
+  - SW1.A3 -| 6.6,6.5
+  - U1.IO29 -- 6.6,6.5
+  - SW1.A4 -| 6.6,6.75
+  - U1.IO30 -- 6.6,6.75
+  - AD.GND -| 5,7.3
+  - SW1.B1 -| 5,7.3
+  - SW1.B2 -| 5,7.3
+  - SW1.B3 -| 5,7.3
+  - SW1.B4 -| 5,7.3
   - U1.GND39 -| 10.5,5
 ```
 
 </details>
 
 - Position k of the DIP switch is the contact between `Ak` and `Bk`. The A side goes to the FPGA pins and the B side is tied together to GND. The pull-up resistors are inside the FPGA (`PULL_MODE=UP`), so the figure has no resistors
-- The numbers on the left of U1 (`01`–`40`) are the header pin numbers. The DIP switch is on pins 8–11 and the AD3 on pins 1–5, both in the left row
+- The numbers on the left of U1 (`01`–`40`) are the header pin numbers. The DIP switch is on pins 10–13 and the AD3 on pins 1, 2, 5, 8 and 9, both in the left row
 - The AD3 GND goes to GND on the same line as the DIP switch GND. The board GND is pin 39 (`GND39`)
-- DIP positions 3 and 4 and `td4_clk` (IO77 → DIO4) are used by TD4 in 8-22. This exercise looks only at positions 1 and 2 and `out`
+- DIP positions 3 and 4 and `td4_clk` (IO28 → DIO4) are used by TD4 in 8-22. This exercise looks only at positions 1 and 2 and `out`
 - Not in the figure: the board LEDs (pins 15, 16, 17, 18), the 27 MHz clock (pin 4) and the push button (pin 88) are connected to the FPGA on the board
 
 ## Parts
@@ -221,7 +225,7 @@ Only the battery voltage (about 4.2 V, calculated value) comes to the + rail of 
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 2 DIP switch on header 8-11, AD3 on 1-5, battery OK
+title: Fig. 2 DIP on pins 10-13, AD3 on 1, 2, 5, 8, 9, battery OK
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -251,24 +255,24 @@ wires:
   - a33 -- -t33 black
   - a34 -- -t34 black
   - a35 -- -t35 black
-  - j17 -- j35 yellow [v24]
-  - j18 -- j34 orange [v17]
-  - j19 -- j33 yellow [v10]
-  - j20 -- j32 orange [v3]
+  - j19 -- j35 yellow [v24]
+  - j20 -- j34 orange [v17]
+  - j21 -- j33 yellow [v10]
+  - j22 -- j32 orange [v3]
   - AD.DIO3 -- i10 green
   - AD.DIO2 -- i11 green
-  - AD.DIO1 -- i12 green
-  - AD.DIO0 -- i13 green
-  - AD.DIO4 -- i14 purple
-  - AD.GND -- -b16 black
+  - AD.DIO1 -- i14 green
+  - AD.DIO0 -- i17 green
+  - AD.DIO4 -- i18 purple
+  - AD.GND -- -b24 black
 ```
 
 </details>
 
 - The Tang Nano 20K sits as in 8-3 (`@ b10`, batteries in columns 1–9 on the left). The DIP switch goes across the gap in columns 32–35. Positions 1–4 (the A side) are the lower row
-- Yellow and orange wires alternate from header pins 8–11 (`j17`–`j20`) to the lower row (A). The upper row (B) goes from row a down to the upper − rail
+- Yellow and orange wires alternate from header pins 10–13 (`j19`–`j22`) to the lower row (A). The upper row (B) goes from row a down to the upper − rail
 - The upper − rail connects to GND (pin 39) at a11. It is joined to the lower − rail at column 36. The AD3 GND goes to the lower − rail
-- DIO3–DIO0 and DIO4 of the AD3 connect to header pins 1–5 (`i10`–`i14`)
+- DIO3–DIO0 and DIO4 of the AD3 connect to header pins 1, 2, 5, 8 and 9 (`i10`, `i11`, `i14`, `i17`, `i18`). Pins 3 (IO75, BL616 boot select), 4 (IO85, TF card) and 6, 7 (IO15, IO16, board LEDs) are skipped
 - Wire colors: black is GND only. Yellow and orange are the DIP switch, green is DIO0–DIO3 of the AD3, purple is the TD4 clock. Red is only the + from the batteries to the board's `5V`
 - On a full 63-column breadboard whose rails are split in the middle, bridge the split with a wire (Fig. 2 uses the − rail up to column 36)
 - It does not fit on a half (30-column) breadboard. The Tang Nano 20K covers up to column 29, so the 4 columns of the DIP switch do not fit
@@ -279,7 +283,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table and constraints file for the 9K (Fig. 3, Fig. 4)</summary>
 
-The placement and battery wiring of the 9K are the same as Fig. 4 of 8-3 (`@ b1`). The AD3 connects to header pins 1–5 (`j1`–`j5`), the same as on the 20K.
+The placement and battery wiring of the 9K are the same as Fig. 4 of 8-3 (`@ b1`). The AD3 connects to header pins 1–5 (`j1`–`j5`).
 The DIP switch connects to header pins 17–20 (IO51, IO53, IO54, IO55) and goes in columns 28–31.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/06-same-verilog-on-fpga-2.svg)
@@ -392,9 +396,9 @@ wires:
 
 | Signal | 20K | 9K | Where it changes |
 | --- | --- | --- | --- |
-| `out[3]`–`out[0]` | pins 73, 74, 75, 85 (header pins 1–4) | pins 38, 37, 36, 39 (header pins 1–4) | header |
-| `td4_clk` | pin 77 (header pin 5) | pin 25 (header pin 5) | header |
-| `sw_n[3]`–`sw_n[0]` | pins 27, 28, 25, 26 (header pins 8–11) | pins 51, 53, 54, 55 (header pins 17–20) | header |
+| `out[3]`–`out[0]` | pins 73, 74, 77, 27 (header pins 1, 2, 5, 8) | pins 38, 37, 36, 39 (header pins 1–4) | header |
+| `td4_clk` | pin 28 (header pin 9) | pin 25 (header pin 5) | header |
+| `sw_n[3]`–`sw_n[0]` | pins 25, 26, 29, 30 (header pins 10–13) | pins 51, 53, 54, 55 (header pins 17–20) | header |
 | `led_n[0]`–`led_n[3]` | pins 15, 16, 17, 18 | pins 10, 11, 13, 14 | on the board |
 | `clk`, button (TD4 only) | pin 4, pin 88 (1 when pressed) | pin 52, pin 4 (**0 when pressed**) | on the board |
 
