@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 740ef75689782d552d130f35a708395de2887a6d
+ja: 75c30762d1f60a4a410f80e9412c0ba7d318a8f0
 ---
 
 # 10-9 A 1-bit ΔΣ DAC — smooth it with an RC and view the spectrum on the AD3
@@ -20,7 +20,7 @@ ja: 740ef75689782d552d130f35a708395de2887a6d
 An FPGA pin can output only 0 or 3.3 V. Still, if you vary the **fraction of ones** finely and smooth it with a resistor and a capacitor (RC), you get the voltages in between.
 One way to set that fraction is **ΔΣ (delta-sigma) modulation**: one pin, one resistor and one capacitor make a DAC.
 
-In this exercise, the 1 kHz sine (8 bits) made by the DDS of 10-8 becomes a 1-bit stream through a first-order ΔΣ, goes out of IO52 of the Tang Nano 20K,
+In this exercise, the 1 kHz sine (8 bits) made by the DDS of 10-8 becomes a 1-bit stream through a first-order ΔΣ, goes out of IO71 of the Tang Nano 20K,
 and is smoothed by an RC of 10 kΩ and 10 nF. Logic on the AD3 shows the bit pattern, and Spectrum (FFT) of Scope shows the spectrum of the smoothed voltage.
 10-10 compares what happens when the same RC smooths a PWM signal.
 To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" after the wiring diagram (8-2).
@@ -60,7 +60,7 @@ rectangle "clk 27 MHz\n÷ 9 → ce (3 MHz)" as CE
 rectangle "DDS\nphase + 5592\n256-word table" as DDS #E8F0FE
 rectangle "acc + x\n9 bits" as SUM #FFF8E1
 rectangle "acc\n(lower 8 bits)" as ACC #FFF8E1
-rectangle "out\n(9th bit)\nIO52, IO73" as OUT #F3E5F5
+rectangle "out\n(9th bit)\nIO71, IO73" as OUT #F3E5F5
 rectangle "R1 10 kΩ\nC1 10 nF" as RC #E6F4EA
 rectangle "AD3 1+" as AD
 
@@ -121,7 +121,7 @@ endmodule
 
 - The ΔΣ itself is just the one `sum` line and the two lines `acc <= sum[7:0]` and `out_rc <= sum[8]`
 - The table `sine256.hex` (`sim/09-delta-sigma-sine.hex`) holds 256 words of floor(127.5 + 127.5 × sin(2π i ÷ 256) + 0.5). It is the same formula as the 16-word table of 10-8, with more words
-- The same bit goes out on two pins, `out_rc` and `out_la`. With separate pins for the RC (IO52) and for Logic (IO73), you do not have to push two wires into one breadboard hole
+- The same bit goes out on two pins, `out_rc` and `out_la`. With separate pins for the RC (IO71) and for Logic (IO73), you do not have to push two wires into one breadboard hole
 - Only flip-flop outputs go to pins (8-13). `out_rc` and `out_la` are separate FFs with the same value, and synthesis may merge them
 
 The port comments of `dsdac` keep the 9K pin numbers. On the 20K the button gives 1 when pressed, so one top level is added that inverts it into `rst_n` of `dsdac` (`sim/09-delta-sigma-20k.v`, the same idea as 8-25). The inside of `dsdac` is unchanged.
@@ -131,7 +131,7 @@ The port comments of `dsdac` keep the 9K pin numbers. On the 20K the button give
 module top_ds20k (
     input  clk,       // pin 4. The board's 27 MHz
     input  rst,       // pin 88. The board's push button S1 (1 when pressed)
-    output out_rc,    // header pin 21 (IO52). To the RC
+    output out_rc,    // header pin 23 (IO71). To the RC
     output out_la,    // header pin 1 (IO73). To Logic DIO0
     output sync       // header pin 2 (IO74). To Logic DIO1
 );
@@ -139,14 +139,14 @@ module top_ds20k (
 endmodule
 ```
 
-The constraint file (`sim/09-delta-sigma-20k.cst`) uses the same clock (pin 4) and reset (pin 88, `PULL_MODE=DOWN`) as 8-25 and assigns `out_rc` to pin 52, `out_la` to pin 73 and `sync` to pin 74 (all 20K header pins are 3.3 V).
+The constraint file (`sim/09-delta-sigma-20k.cst`) uses the same clock (pin 4) and reset (pin 88, `PULL_MODE=DOWN`) as 8-25 and assigns `out_rc` to pin 71, `out_la` to pin 73 and `sync` to pin 74 (all 20K header pins are 3.3 V).
 
 ```text
 IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "rst" 88;
 IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "out_rc" 52;
+IO_LOC "out_rc" 71;
 IO_PORT "out_rc" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "out_la" 73;
 IO_PORT "out_la" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -200,7 +200,7 @@ fo 999.93 Hz amp 1.3916 Vp = 12.87 dBm, mean 1.6437 V
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 2 R1 and C1 smooth the IO52 bit into 1+ of the AD3
+title: Fig. 2 R1 and C1 smooth the IO71 bit into 1+ of the AD3
 parts:
   LA:
     type: device
@@ -211,24 +211,24 @@ parts:
   U1: tang-nano-20k 8,4
   G0: ground 5.5,3
   G1: ground 6.5,7.25
-  R1: resistor 10,6.5 12,6.5 10k
-  C1: capacitor 13,6.5 13,7.75 10n
-  G2: ground 13,7.75
+  R1: resistor 10,6 12,6 10k
+  C1: capacitor 13,6 13,7.25 10n
+  G2: ground 13,7.25
   SC:
     type: device
-    at: 15.5,6.5
+    at: 15.5,6
     label: AD3 Scope
     pins: [1+, 1-]
-  G3: ground 14,7.75
+  G3: ground 14,7.25
 wires:
   - LA.DIO0 -- U1.IO73
   - LA.DIO1 -- U1.IO74
   - LA.GND -| 5.5,3
   - U1.GND20 -| 6.5,7.25
-  - U1.IO52 -- 10,6.5
-  - 12,6.5 -- 13,6.5
-  - 13,6.5 -- SC.1+
-  - SC.1- -| 14,7.75
+  - U1.IO71 -- 10,6
+  - 12,6 -- 13,6
+  - 13,6 -- SC.1+
+  - SC.1- -| 14,7.25
 ```
 
 </details>
@@ -261,7 +261,7 @@ The supply is **3.3 V** (the FPGA pin), not the book's default 5 V, because 5 V 
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 RC from pin 21 (IO52), Logic on pins 1, 2
+title: Fig. 3 RC from pin 23 (IO71), Logic on pins 1, 2
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -293,7 +293,7 @@ wires:
   - +t10 -- a10 red
   - -t11 -- a11 black
   - -t45 -- -b45 black
-  - a29 -- a31 blue
+  - a27 -- a31 blue
   - a38 -- -t38 black
   - SC.1+ -- a35 green
   - SC.1- -- -t36 black
@@ -304,8 +304,8 @@ wires:
 
 </details>
 
-- The Tang Nano 20K sits as in 8-3 (`@ b10`), leaving columns 1–9 on the left for the battery and the diode. The board reaches column 29, so the RC is placed to the right from pin 21 at the right end of the upper row (IO52, column 29)
-- The only free hole in the pin-21 node is `a29` (b29 is the pin, rows c–e are under the board), so a short blue wire carries it to column 31; R<sub>1</sub> goes from `c31` to `c35` and C<sub>1</sub> from `e35` to `e38`.
+- The Tang Nano 20K sits as in 8-3 (`@ b10`), leaving columns 1–9 on the left for the battery and the diode. The board reaches column 29, so the RC is placed to the right from pin 23 of the upper row (IO71, column 27). Pins 21 and 22 at the right end (IO52, IO53) are the HDMI EDID lines, pulled up on the board, so they are not used (8-2)
+- The only free hole in the pin-23 node is `a27` (b27 is the pin, rows c–e are under the board), so a short blue wire carries it to column 31; R<sub>1</sub> goes from `c31` to `c35` and C<sub>1</sub> from `e35` to `e38`.
   The upper group of column 35 is the RC node, and Scope 1+ is taken at `a35`. Column 38 of C<sub>1</sub> drops to the upper − rail
 - The two lines Logic reads come from pins 1 and 2 of the lower row (IO73, IO74, at j10 and j11). Pins 15–18 of the lower row (IO17–IO20) also connect to the board's LEDs (8-25), and pins 19 and 20 are 3V3 and GND, so they are not used
 - Wire colors: black is GND only. Red is only the + from the battery to the board's `5V` (pin 40, column 10). The signals are 3 MHz or below, within the breadboard's range
@@ -404,7 +404,7 @@ wires:
 | --- | --- | --- |
 | `clk` (the board's 27 MHz) | 4 (8-25) | 52 |
 | Reset (the board's push button S1) | 88 (`rst`, 1 when pressed, 8-25) | 4 (`rst_n`, **0 when pressed**) |
-| `out_rc` (to R<sub>1</sub>) | header pin 21 = IO52 | header pin 24 = IO69 |
+| `out_rc` (to R<sub>1</sub>) | header pin 23 = IO71 | header pin 24 = IO69 |
 | `out_la` (DIO0) | header pin 1 = IO73 | header pin 23 = IO68 |
 | `sync` (DIO1) | header pin 2 = IO74 | header pin 22 = IO57 |
 
@@ -525,7 +525,7 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | nextpnr LUT4, ALU, DFF | 158, 38, 42 |
 | nextpnr IOB | 5 / 384 |
 | BSRAM, multipliers (DSP) | 0 / 46, 0 |
-| nextpnr estimate of the maximum frequency | 468.16 MHz (PASS at 27 MHz) |
+| nextpnr estimate of the maximum frequency | 415.28 MHz (PASS at 27 MHz) |
 
 - The 256-word table became LUTs, not block RAM (because the read address is looked up directly from `phase` after the addition, 8-24). How to write it so it goes into block RAM is in 12-5
 - `gowin_pack` wrote the `.fs` (4 618 782 characters) without errors. Programming is `openFPGALoader -b tangnano20k top.fs` (not run)
@@ -543,7 +543,7 @@ For the 20K, `sim/09-delta-sigma-20k.v`, `sim/09-delta-sigma.v` and `sim/09-delt
 | Amplitude, harmonics and SNR after the RC | table above | same as the output of `sim/09-delta-sigma-fft.py` | Agrees |
 | Transitions in Fig. 4 | from 0.37 µs in 333 ns steps | same as the testbench clock numbers (10, 19, 28 …) ÷ 27 | Agrees |
 | Fraction of ones per 60 bits | 0.517, 0.583, 0.633 | same | Agrees |
-| 20K synthesis and place-and-route (0.70+16) | LUT4 158, ALU 38, DFF 42, IOB 5, BSRAM 0, 468.16 MHz | same | Agrees |
+| 20K synthesis and place-and-route (0.70+16) | LUT4 158, ALU 38, DFF 42, IOB 5, BSRAM 0, 415.28 MHz | same (run again after moving `out_rc` from pin 21 (IO52) to pin 23 (IO71); 468.16 MHz before) | Agrees |
 | 20K bitstream | `.fs` is produced | 4 618 782 characters | Agrees |
 | 9K synthesis and place-and-route (0.33 / 0.70+16) | the table in "Building it with the Tang Nano 9K" | same | Agrees |
 

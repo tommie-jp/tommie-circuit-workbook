@@ -19,7 +19,7 @@ device: FPGA
 FPGA のピンは 0 か 3.3 V しか出せない。それでも、**1 になる割合**を細かく変えて抵抗とコンデンサ (RC) で均せば、間の電圧が作れる。
 割合を決める方法の 1 つが **ΔΣ (デルタシグマ) 変調**で、ピン 1 本と抵抗・コンデンサ 1 個ずつで DAC になる。
 
-この題では、10-8 の DDS で作った 1 kHz の正弦 (8 ビット) を、1 次の ΔΣ で 1 ビットの列にして Tang Nano 20K の IO52 から出し、
+この題では、10-8 の DDS で作った 1 kHz の正弦 (8 ビット) を、1 次の ΔΣ で 1 ビットの列にして Tang Nano 20K の IO71 から出し、
 10 kΩ (キロオーム) と 10 nF の RC で均す。AD3 の Logic でビットの並びを、Scope の Spectrum (FFT) で均した電圧のスペクトルを見る。
 同じ RC で PWM を均すとどうなるかは 10-10 で比べる。
 Tang Nano 9K で組むときは、実体配線図の後の「Tang Nano 9K で組むとき」を開く (8-2)。
@@ -59,7 +59,7 @@ rectangle "clk 27 MHz\n÷ 9 → ce (3 MHz)" as CE
 rectangle "DDS\nphase + 5592\n256 語の表" as DDS #E8F0FE
 rectangle "acc + x\n9 ビット" as SUM #FFF8E1
 rectangle "acc\n(下の 8 ビット)" as ACC #FFF8E1
-rectangle "out\n(9 ビット目)\nIO52・IO73" as OUT #F3E5F5
+rectangle "out\n(9 ビット目)\nIO71・IO73" as OUT #F3E5F5
 rectangle "R1 10 kΩ\nC1 10 nF" as RC #E6F4EA
 rectangle "AD3 1+" as AD
 
@@ -120,7 +120,7 @@ endmodule
 
 - ΔΣ の本体は `sum` の 1 行と、`acc <= sum[7:0]`・`out_rc <= sum[8]` の 2 行だけである
 - 表 `sine256.hex` (`sim/09-delta-sigma-sine.hex`) は floor(127.5 + 127.5 × sin(2π i ÷ 256) + 0.5) の 256 語。10-8 の 16 語の表と同じ式で、語を増やした
-- 同じビットを `out_rc` と `out_la` の 2 本のピンに出した。RC に出すピン (IO52) と Logic で読むピン (IO73) を分けると、ブレッドボードで 1 つの穴に 2 本を挿さずに済む
+- 同じビットを `out_rc` と `out_la` の 2 本のピンに出した。RC に出すピン (IO71) と Logic で読むピン (IO73) を分けると、ブレッドボードで 1 つの穴に 2 本を挿さずに済む
 - ピンに出すのはフリップフロップの出力だけ (8-13)。`out_rc` と `out_la` は同じ値の別々の FF で、合成でまとめられることがある
 
 `dsdac` のポートの注釈は 9K のピンの番号のままにしてある。20K ではボタンが押すと 1 なので、最上位を 1 つ足し、反転して `dsdac` の `rst_n` へ入れる (`sim/09-delta-sigma-20k.v`。8-25 と同じ考え)。`dsdac` の中は変えない。
@@ -130,7 +130,7 @@ endmodule
 module top_ds20k (
     input  clk,       // 4 番ピン。ボードの 27 MHz
     input  rst,       // 88 番ピン。ボードの押しボタン S1 (押すと 1)
-    output out_rc,    // ヘッダ 21 番 (IO52)。RC へ
+    output out_rc,    // ヘッダ 23 番 (IO71)。RC へ
     output out_la,    // ヘッダ 1 番 (IO73)。Logic の DIO0 へ
     output sync       // ヘッダ 2 番 (IO74)。Logic の DIO1 へ
 );
@@ -138,14 +138,14 @@ module top_ds20k (
 endmodule
 ```
 
-制約ファイル (`sim/09-delta-sigma-20k.cst`) は、8-25 と同じクロック (4 番)・リセット (88 番、`PULL_MODE=DOWN`) に、`out_rc` を 52 番、`out_la` を 73 番、`sync` を 74 番に割り当てた (20K のヘッダは全部 3.3 V)。
+制約ファイル (`sim/09-delta-sigma-20k.cst`) は、8-25 と同じクロック (4 番)・リセット (88 番、`PULL_MODE=DOWN`) に、`out_rc` を 71 番、`out_la` を 73 番、`sync` を 74 番に割り当てた (20K のヘッダは全部 3.3 V)。
 
 ```text
 IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "rst" 88;
 IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-IO_LOC "out_rc" 52;
+IO_LOC "out_rc" 71;
 IO_PORT "out_rc" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "out_la" 73;
 IO_PORT "out_la" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -199,7 +199,7 @@ fo 999.93 Hz amp 1.3916 Vp = 12.87 dBm, mean 1.6437 V
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図2 IO52 の 1 ビットを R1 と C1 で均して AD3 の 1+ へ
+title: 図2 IO71 の 1 ビットを R1 と C1 で均して AD3 の 1+ へ
 parts:
   LA:
     type: device
@@ -210,24 +210,24 @@ parts:
   U1: tang-nano-20k 8,4
   G0: ground 5.5,3
   G1: ground 6.5,7.25
-  R1: resistor 10,6.5 12,6.5 10k
-  C1: capacitor 13,6.5 13,7.75 10n
-  G2: ground 13,7.75
+  R1: resistor 10,6 12,6 10k
+  C1: capacitor 13,6 13,7.25 10n
+  G2: ground 13,7.25
   SC:
     type: device
-    at: 15.5,6.5
+    at: 15.5,6
     label: AD3 Scope
     pins: [1+, 1-]
-  G3: ground 14,7.75
+  G3: ground 14,7.25
 wires:
   - LA.DIO0 -- U1.IO73
   - LA.DIO1 -- U1.IO74
   - LA.GND -| 5.5,3
   - U1.GND20 -| 6.5,7.25
-  - U1.IO52 -- 10,6.5
-  - 12,6.5 -- 13,6.5
-  - 13,6.5 -- SC.1+
-  - SC.1- -| 14,7.75
+  - U1.IO71 -- 10,6
+  - 12,6 -- 13,6
+  - 13,6 -- SC.1+
+  - SC.1- -| 14,7.25
 ```
 
 </details>
@@ -260,7 +260,7 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図3 R1 と C1 を 31〜38 列に。RC は 21 番ピン (IO52) から、Logic は 1・2 番ピンへ
+title: 図3 R1 と C1 を 31〜38 列に。RC は 23 番ピン (IO71) から、Logic は 1・2 番ピンへ
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -292,7 +292,7 @@ wires:
   - +t10 -- a10 red
   - -t11 -- a11 black
   - -t45 -- -b45 black
-  - a29 -- a31 blue
+  - a27 -- a31 blue
   - a38 -- -t38 black
   - SC.1+ -- a35 green
   - SC.1- -- -t36 black
@@ -303,8 +303,8 @@ wires:
 
 </details>
 
-- Tang Nano 20K は 8-3 と同じ置き方 (`@ b10`)。左の 1〜9 列を電池とダイオードに空ける。ボードが 29 列まで来るので、RC は上の列の右端の 21 番ピン (IO52、29 列) から右へ置いた
-- 21 番ピンの節で空いている穴は `a29` だけ (b29 がピン、c〜e 行はボードの下) なので、青の短い線で 31 列へ渡し、R<sub>1</sub> を `c31` から `c35` へ、C<sub>1</sub> を `e35` から `e38` へ挿した。
+- Tang Nano 20K は 8-3 と同じ置き方 (`@ b10`)。左の 1〜9 列を電池とダイオードに空ける。ボードが 29 列まで来るので、RC は上の列の 23 番ピン (IO71、27 列) から右へ置いた。右端の 21・22 番 (IO52・IO53) は HDMI の EDID の線でボードの上でプルアップされているので使わない (8-2)
+- 23 番ピンの節で空いている穴は `a27` だけ (b27 がピン、c〜e 行はボードの下) なので、青の短い線で 31 列へ渡し、R<sub>1</sub> を `c31` から `c35` へ、C<sub>1</sub> を `e35` から `e38` へ挿した。
   35 列の上の組が RC の節で、Scope の 1+ は `a35` から取る。C<sub>1</sub> の 38 列は上の − レールへ落とす
 - Logic で読む 2 本は下の列の 1・2 番ピン (IO73・IO74、j10・j11) から取る。下の列の 15〜18 番 (IO17〜IO20) はボードの LED にもつながる番号 (8-25) で、19・20 番は 3V3 と GND なので使わない
 - 線の色: 黒は GND だけ。赤は電池からボードの `5V` (40 番、10 列) までの + だけ。信号は 3 MHz 以下で、ブレッドボードの範囲に収まる
@@ -403,7 +403,7 @@ wires:
 | --- | --- | --- |
 | `clk` (ボードの 27 MHz) | 4 (8-25) | 52 |
 | リセット (ボードの押しボタン S1) | 88 (`rst`。押すと 1、8-25) | 4 (`rst_n`。**押すと 0**) |
-| `out_rc` (R<sub>1</sub> へ) | ヘッダ 21 番 = IO52 | ヘッダ 24 番 = IO69 |
+| `out_rc` (R<sub>1</sub> へ) | ヘッダ 23 番 = IO71 | ヘッダ 24 番 = IO69 |
 | `out_la` (DIO0) | ヘッダ 1 番 = IO73 | ヘッダ 23 番 = IO68 |
 | `sync` (DIO1) | ヘッダ 2 番 = IO74 | ヘッダ 22 番 = IO57 |
 
@@ -524,7 +524,7 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | nextpnr の LUT4・ALU・DFF | 158・38・42 |
 | nextpnr の IOB | 5 / 384 |
 | BSRAM・乗算器 (DSP) | 0 / 46・0 |
-| nextpnr の最高の周波数の見積り | 468.16 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 415.28 MHz (27 MHz で PASS) |
 
 - 256 語の表は、ブロック RAM ではなく LUT になった (読み出しの番地を足し算の後の `phase` で直に引いているため。8-24)。ブロック RAM に入れる書き方は 12-5
 - `gowin_pack` はエラー無しで `.fs` (4 618 782 字) を書いた。書き込みは `openFPGALoader -b tangnano20k top.fs` (未実行)
@@ -542,7 +542,7 @@ Verilator 5.042・Python 3 (NumPy) で `sim/09-delta-sigma.v` (`dsdac`)・`sim/0
 | RC の後の振幅・高調波・SN 比 | 上の表 | `sim/09-delta-sigma-fft.py` の出力と同じ | 合った |
 | 図4の変わり目 | 0.37 µs から 333 ns 刻み | テストベンチのクロックの番号 (10・19・28 …) ÷ 27 と同じ | 合った |
 | 60 ビットごとの 1 の割合 | 0.517・0.583・0.633 | 同じ | 合った |
-| 20K の合成・配置配線 (0.70+16) | LUT4 158・ALU 38・DFF 42・IOB 5、BSRAM 0、468.16 MHz | 同じ | 合った |
+| 20K の合成・配置配線 (0.70+16) | LUT4 158・ALU 38・DFF 42・IOB 5、BSRAM 0、415.28 MHz | 同じ (`out_rc` を 21 番 (IO52) から 23 番 (IO71) へ移したあとに回し直した。前は 468.16 MHz) | 合った |
 | 20K のビットストリーム | `.fs` ができる | 4 618 782 字 | 合った |
 | 9K の合成・配置配線 (0.33 / 0.70+16) | 「Tang Nano 9K で組むとき」の表 | 同じ | 合った |
 
