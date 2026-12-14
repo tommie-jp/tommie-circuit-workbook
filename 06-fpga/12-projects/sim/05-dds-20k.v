@@ -3,8 +3,8 @@ module top20k (
     input        clk,      // 4 番ピン。27 MHz
     input        btn,      // 88 番ピン。S1 (押すと 1)
     input        rxd,      // 70 番ピン。ボードの USB シリアル (BL616) から FPGA へ
-    output [7:0] dac,      // ヘッダの 1・2・4・5・8〜11 番 (FPGA の 73・74・85・77・27・28・25・26 番)
-    output       sync      // ヘッダの 21 番 (FPGA の 52 番)
+    output [7:0] dac,      // ヘッダの 1・2・5・8〜12 番 (FPGA の 73・74・77・27・28・25・26・29 番)
+    output       sync      // ヘッダの 23 番 (FPGA の 71 番)
 );
     top u (.clk(clk), .btn_n(~btn), .rxd(rxd), .dac(dac), .sync(sync));
 endmodule

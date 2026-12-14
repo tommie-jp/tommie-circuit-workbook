@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 8569e5f6e35278943a75696bd6de472fd50faa35
+ja: 69d5c9d65ca1c35f16cc83aea614611de5f6f047
 ---
 
 # 12-5 DDS signal generator
@@ -36,7 +36,7 @@ To build it with the Tang Nano 9K, open "Building it with the Tang Nano 9K" afte
 | DAC | 8-bit R-2R. R = 10 kΩ, 2R = 20 kΩ (both E24, 1 % metal film) | The effect of the pin output resistance (tens of Ω) is small next to 20 kΩ (see "R-2R values" below) |
 | Upper limit of the output frequency | 3 MHz or below on a breadboard. With these resistors the amplitude starts to fall from about 0.5 MHz | The bandwidth is set by the R-2R output resistance (10 kΩ) and the oscilloscope input capacitance (see "R-2R values" below) |
 | Frequency setting | The button (pin 88) steps through the presets. UART (9600 bps) takes `ftw` as 8 hex digits + newline | The button needs no wiring. The UART uses `uart_rx` of 7-2 at 27 MHz, 9600 bps (−0.12 % in the table of 7-6) |
-| Sync output | `sync` = a square wave that is 1 in the first half of the phase (0 to π (pi)), on pin 52 (header pin 21) | Used as the oscilloscope trigger. It rises where the sine crosses the middle going up |
+| Sync output | `sync` = a square wave that is 1 in the first half of the phase (0 to π (pi)), on pin 71 (header pin 23) | Used as the oscilloscope trigger. It rises where the sine crosses the middle going up |
 | Power supply | From USB-C to the Tang Nano 20K. Away from the PC, 3 AA batteries to the board's `5V` (8-3) | The R-2R runs from the 3.3 V of the pins. Only the battery voltage comes to the + rail, and it is not connected to the R-2R |
 
 The FPGA pins are 3.3 V (0-3). All header pins of the 20K are 3.3 V (8-2).
@@ -86,7 +86,7 @@ rectangle "sine table\n1024 words × 8 bits\n(block RAM)" as ROM #E6F4EA
 rectangle "dac[7:0]" as DAC
 rectangle "R-2R\n10 kΩ / 20 kΩ" as R2R #E6F4EA
 rectangle "output\n0 to 3.3 V" as OUT
-rectangle "sync\n(pin 52)" as SYNC
+rectangle "sync\n(pin 71)" as SYNC
 
 CLK --> ACC
 BTN --> CMD : next preset
@@ -135,7 +135,7 @@ parts:
   R12: resistor 15,3 17,3 10k
   R13: resistor 17,3 19,3 10k
   R14: resistor 19,3 21,3 10k
-  SYNC: port 1,11
+  SYNC: port 1,10.5
   AD:
     type: device
     at: 25,3
@@ -147,13 +147,13 @@ wires:
   - 5,3 -- 7,3
   - U1.IO73 -- 7,6.25 -- 7,5
   - U1.IO74 -- 9,6.5 -- 9,5
-  - U1.IO85 -- 11,7 -- 11,5
-  - U1.IO77 -- 13,7.25 -- 13,5
-  - U1.IO27 -- 15,8 -- 15,5
-  - U1.IO28 -- 17,8.25 -- 17,5
-  - U1.IO25 -- 19,8.5 -- 19,5
-  - U1.IO26 -- 21,8.75 -- 21,5
-  - U1.IO52 -- 1,11
+  - U1.IO77 -- 11,7.25 -- 11,5
+  - U1.IO27 -- 13,8 -- 13,5
+  - U1.IO28 -- 15,8.25 -- 15,5
+  - U1.IO25 -- 17,8.5 -- 17,5
+  - U1.IO26 -- 19,8.75 -- 19,5
+  - U1.IO29 -- 21,9 -- 21,5
+  - U1.IO71 -- 1,10.5
   - U1.GND39 -| 1.5,7.3
   - 21,3 -- 22,3 |- AD.1+
   - AD.2+ -- 23,2.75
@@ -168,7 +168,7 @@ wires:
 - In the R-2R, each `dac[k]` enters a node through 20 kΩ (R<sub>k</sub>), and the nodes are joined by 10 kΩ (R<sub>8</sub>–R<sub>14</sub>). The leftmost node goes to GND through 20 kΩ (R<sub>T</sub>)
 - The voltage of the rightmost node is V<sub>out</sub> = 3.3 V × `dac` ÷ 256 (when a pin's H is exactly 3.3 V). `dac` = 255 gives 3.287 V, 128 gives 1.650 V
 - Looking left from any node gives 20 kΩ ‖ 20 kΩ = 10 kΩ, so the weight doubles at each node to the right. The resistance seen from the output (output resistance) is R = 10 kΩ
-- The pin names of U1 are the FPGA pin numbers on the Sipeed pinout diagram with `IO` in front (8-25). The figure mirrors U1 left to right so that the column of pins 1–20 faces right. Pins 6, 7 and 15–18 also connect to the board's LEDs, so they are not used. Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2)
+- The pin names of U1 are the FPGA pin numbers on the Sipeed pinout diagram with `IO` in front (8-25). The figure mirrors U1 left to right so that the column of pins 1–20 faces right. Pins 6, 7 and 15–18 also connect to the board's LEDs, so they are not used. Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pin 4 (IO85) goes to the TF card slot and pins 21 and 22 (IO52, IO53) to the HDMI EDID lines (pulled up on the board), so they are avoided too (8-2)
 - The AD3 watches the output on 1+ and `sync` on 2+. 1− and 2− are GND
 - Pins not in the figure: the 27 MHz clock (pin 4), the button (pin 88, 1 when pressed) and the USB serial receive line (pin 70) are connected to the FPGA on the board (8-25)
 
@@ -256,30 +256,30 @@ wires:
   - +t10 -- a10 red
   - -t11 -- a11 black
   - a57 -- -t57 black
-  - j20 -- j33 purple [h10, v12, h240]
-  - j19 -- j36 blue [h10, v19, h320]
-  - j18 -- j39 green [h10, v26, h400]
-  - j17 -- j42 yellow [h10, v33, h480]
-  - j14 -- j45 orange [h10, v40, h600]
-  - j13 -- j48 brown [h10, v47, h680]
+  - j21 -- j33 purple [h10, v12, h220]
+  - j20 -- j36 blue [h10, v19, h300]
+  - j19 -- j39 green [h10, v26, h380]
+  - j18 -- j42 yellow [h10, v33, h460]
+  - j17 -- j45 orange [h10, v40, h540]
+  - j14 -- j48 brown [h10, v47, h660]
   - j11 -- j51 gray [h10, v54, h780]
   - j10 -- j54 white [h10, v61, h860]
   - AD.GND -- -t22 black
   - AD.1- -- -t24 black
   - AD.2- -- -t26 black
-  - AD.2+ -- a29 pink
+  - AD.2+ -- a27 pink
   - AD.1+ -- a33 green
 ```
 
 </details>
 
 - The Tang Nano 20K straddles the gap in rows b and h, starting at column 10, leaving columns 1–9 on the left free for the batteries and diode (`@ b10`, as in 8-3). Pins 1–20 are the lower row (row h), leaving 2 holes, rows i and j, outside. Take each wire from row j
-- The 8 `dac` wires come from header pins 1, 2, 4, 5 (IO73, IO74, IO85, IO77) and 8–11 (IO27, IO28, IO25, IO26). Pin 3 (IO75) reaches the BL616 BOOT (8-2), so after pin 2 the assignment jumps to pin 4; pins 6 and 7 (IO15, IO16) and 15–18 (IO17–IO20) also connect to the board's LEDs (8-25), so after pin 5 it jumps to pin 8
-- The R-2R is laid out mirrored from the schematic. R<sub>7</sub> of `dac[7]` (pin 11, column 20) is at column 33 on the left, and R<sub>0</sub> of `dac[0]` (pin 1, column 10) at column 54 on the right. This nests the 8 wires. The inner wires (purple) run shallow and the outer wires (white) run deeper toward the lower edge of the board, so no two wires cross
+- The 8 `dac` wires come from header pins 1, 2, 5 (IO73, IO74, IO77) and 8–12 (IO27, IO28, IO25, IO26, IO29). Pin 3 (IO75) reaches the BL616 BOOT and pin 4 (IO85) the TF card (8-2), so after pin 2 the assignment jumps to pin 5; pins 6 and 7 (IO15, IO16) and 15–18 (IO17–IO20) also connect to the board's LEDs (8-25), so after pin 5 it jumps to pin 8
+- The R-2R is laid out mirrored from the schematic. R<sub>7</sub> of `dac[7]` (pin 12, column 21) is at column 33 on the left, and R<sub>0</sub> of `dac[0]` (pin 1, column 10) at column 54 on the right. This nests the 8 wires. The inner wires (purple) run shallow and the outer wires (white) run deeper toward the lower edge of the board, so no two wires cross
 - The right edge of the 20K board comes to column 29, so the R-2R is built in columns 33–57
 - The 2R resistors (R<sub>0</sub>–R<sub>7</sub>) stand vertically across the gap. The wires from the FPGA come to the lower half (f–j), and the upper half (a–e) holds the R-2R nodes. The R resistors (R<sub>8</sub>–R<sub>14</sub>) join the nodes, alternating between rows b and c
 - R<sub>T</sub> goes from the node at column 54 to column 57. Column 57 goes down to the GND rail
-- The output goes from the node at column 33 (the `dac[7]` node) to 1+ of the AD3. `sync` goes from column 29 of the upper half (pin 21, `IO52`) to 2+. The AD3 pins are ordered GND, 1−, 2−, 2+, 1+ from the left, in the order of the columns they plug into (no wires cross)
+- The output goes from the node at column 33 (the `dac[7]` node) to 1+ of the AD3. `sync` goes from column 27 of the upper half (pin 23, `IO71`) to 2+. Pins 21 and 22 (IO52, IO53) also reach the HDMI EDID lines, so they were avoided (8-2). The AD3 pins are ordered GND, 1−, 2−, 2+, 1+ from the left, in the order of the columns they plug into (no wires cross)
 - Wire colors: black is GND only. The 8 wires from the FPGA to the R-2R are, from `dac[0]`, white, gray, brown, orange, yellow, green, blue, purple. Red is only the + from the batteries to the board's `5V`
 - The current is at most about 0.11 mA per pin (3.3 V ÷ 30 kΩ). The signal is 3 MHz or below, within the range of the breadboard
 - The battery wiring is the same as 8-3. The battery + goes into column 1, through D<sub>1</sub> (`b1` is the anode, `b5` the cathode) to the upper + rail, and from the + rail to the board's `5V` (pin 40, column 10). The board's GND (pin 39, column 11) goes to the upper − rail.
@@ -416,10 +416,10 @@ wires:
 
 | Signal | 20K header (FPGA pin) | 9K header (FPGA pin) |
 | --- | --- | --- |
-| `dac[0]` to `dac[3]` | pins 1, 2, 4, 5 (IO73, IO74, IO85, IO77) | pins 13–16 (IO40, IO35, IO41, IO42) |
-| `dac[4]` | pin 8 (IO27) | pin 17 (IO51) |
-| `dac[5]` to `dac[7]` | pins 9–11 (IO28, IO25, IO26) | pins 18–20 (IO53, IO54, IO55) |
-| `sync` | pin 21 (IO52) | pin 27 (IO32) |
+| `dac[0]` to `dac[3]` | pins 1, 2, 5, 8 (IO73, IO74, IO77, IO27) | pins 13–16 (IO40, IO35, IO41, IO42) |
+| `dac[4]` | pin 9 (IO28) | pin 17 (IO51) |
+| `dac[5]` to `dac[7]` | pins 10–12 (IO25, IO26, IO29) | pins 18–20 (IO53, IO54, IO55) |
+| `sync` | pin 23 (IO71) | pin 27 (IO32) |
 | `rxd` (USB serial) | on the board (pin 70) | on the board (pin 18) |
 | Button | on the board (pin 88, 1 when pressed) | on the board (pin 4, **0 when pressed**) |
 | Clock (27 MHz) | on the board (pin 4) | on the board (pin 52) |
@@ -671,8 +671,8 @@ module top20k (
     input        clk,      // pin 4. 27 MHz
     input        btn,      // pin 88. S1 (1 when pressed)
     input        rxd,      // pin 70. From the board's USB serial (BL616) to the FPGA
-    output [7:0] dac,      // header pins 1, 2, 4, 5, 8-11 (FPGA pins 73, 74, 85, 77, 27, 28, 25, 26)
-    output       sync      // header pin 21 (FPGA pin 52)
+    output [7:0] dac,      // header pins 1, 2, 5, 8-12 (FPGA pins 73, 74, 77, 27, 28, 25, 26, 29)
+    output       sync      // header pin 23 (FPGA pin 71)
 );
     top u (.clk(clk), .btn_n(~btn), .rxd(rxd), .dac(dac), .sync(sync));
 endmodule
@@ -693,19 +693,19 @@ IO_LOC "dac[0]" 73;
 IO_PORT "dac[0]" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "dac[1]" 74;
 IO_PORT "dac[1]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[2]" 85;
+IO_LOC "dac[2]" 77;
 IO_PORT "dac[2]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[3]" 77;
+IO_LOC "dac[3]" 27;
 IO_PORT "dac[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[4]" 27;
+IO_LOC "dac[4]" 28;
 IO_PORT "dac[4]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[5]" 28;
+IO_LOC "dac[5]" 25;
 IO_PORT "dac[5]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[6]" 25;
+IO_LOC "dac[6]" 26;
 IO_PORT "dac[6]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "dac[7]" 26;
+IO_LOC "dac[7]" 29;
 IO_PORT "dac[7]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "sync" 52;
+IO_LOC "sync" 71;
 IO_PORT "sync" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -996,7 +996,7 @@ PASS
 
 | Instrument | Setting |
 | --- | --- |
-| Scope | Connect 1 to the R-2R output (the node at column 33) and 2 to `sync` (column 29) (columns 32 and 22 on the 9K). 1− and 2− to GND. Both 1 V/div, trigger on the rising edge of 2 at 1.65 V |
+| Scope | Connect 1 to the R-2R output (the node at column 33) and 2 to `sync` (column 27) (columns 32 and 22 on the 9K). 1− and 2− to GND. Both 1 V/div, trigger on the rising edge of 2 at 1.65 V |
 | Viewing 100 kHz | Press the button twice to get 100 kHz (it is 1 kHz right after power-up). Time base 2 µs/div |
 | Spectrum | Watch 1. 0–10 MHz, 8192 FFT points (resolution 3.125 kHz), Flat Top window, unit dBm |
 | Frequency for the spectrum | Send `097B0000` and a newline from the PC over UART (0.999893 MHz, the same `ftw` as the simulation) |
@@ -1114,7 +1114,7 @@ To run them, rename the copies to the original names (`dds.v`, `sine.hex` and so
 | 9K synthesis, 4096 words (Yosys 0.33) | 2 block RAMs | SP × 2 (other counts the same) | Agrees |
 | 9K place-and-route (`--freq 27`) | (not in the text) | `Max frequency` 96.46–103.95 MHz (4 runs: `--seed` 1, 2, 3 and unspecified; 99.03 MHz unspecified), all PASS at 27.00 MHz. LUT4 341, ALU 148, DFF 170, BSRAM 1 / 26, IOB 12 | Supplementary |
 | 9K `gowin_pack` | a bitstream is produced (programming not done) | `.fs` produced | Agrees |
-| 20K synthesis, place-and-route, `.fs` (the `sim/05-dds-20k.v` wrapper and `sim/05-dds-20k.cst`, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) | goes through | LUT4 393, DFF 170, BSRAM 1 / 46, IOB 12, max frequency 189.25 MHz (PASS at 27 MHz, one run with `--seed` unspecified) | Agrees |
+| 20K synthesis, place-and-route, `.fs` (the `sim/05-dds-20k.v` wrapper and `sim/05-dds-20k.cst`, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) | goes through | LUT4 393, DFF 170, BSRAM 1 / 46, IOB 12, max frequency 196.46 MHz (PASS at 27 MHz, one run with `--seed` unspecified; run again after moving the pins off pin 4 (IO85) and pin 21 (IO52), it was 189.25 MHz before) | Agrees |
 | R-2R DNL | 0.10, 0.21 LSB with 10 kΩ; 1.02, 2.03 LSB with 1 kΩ | the node equations of 8 nodes solved with numpy | calculation |
 | Heights in Fig. 5 | 7.71, −53.22, −61.55 dBm | 14.32 dBm + dBc + low-pass + sinc | calculation |
 
