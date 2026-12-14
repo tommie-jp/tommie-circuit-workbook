@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 81a2214532507ad6dd86f0f37865930277457e65
+ja: 53c1ba0886705ede1754d24863f847accd8e07f2
 ---
 
 # 10-7 FIR filter
@@ -887,7 +887,7 @@ openFPGALoader -b tangnano9k fir_top_9k.fs
 | nextpnr maximum frequency estimate | — | 99.63–104.69 MHz (PASS at 27 MHz) |
 
 - lint gives 0 warnings (Verilator 5.053). `tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) is `tb_fir_sweep` with `fir_top` replaced by `fir_top_9k`; it gives PASS (10 483 samples), and the gains of the 23 points are the same values as `07-fir-sweep.csv` (5 kHz −2.94 dB, 10 kHz −12.77 dB, 15 kHz −35.94 dB)
-- There are 0 multipliers (MULT9X9 and others) on the 9K too. It uses about 2 % of the 8 640 LUT4s of the GW1NR-9, and fits easily, like the 20K (LUT4 189 / 20 736)
+- There are 0 multipliers (MULT9X9 and others) on the 9K too. It uses about 2 % of the 8 640 LUT4s of the GW1NR-9, and fits easily, like the 20K (LUT4 182 / 20 736)
 - The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (104.52 MHz without a seed). `fir_top_9k.fs` is 2 069 320 bytes. Programming has **not been done**
 
 </details>

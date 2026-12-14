@@ -886,7 +886,7 @@ openFPGALoader -b tangnano9k fir_top_9k.fs
 | nextpnr の最高の周波数の見積り | — | 99.63〜104.69 MHz (27 MHz で PASS) |
 
 - lint は警告 0 件 (Verilator 5.053)。`tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) は `tb_fir_sweep` の `fir_top` を `fir_top_9k` に替えただけの物で、PASS (10 483 標本)、23 点の利得は `07-fir-sweep.csv` と同じ値 (5 kHz −2.94 dB・10 kHz −12.77 dB・15 kHz −35.94 dB) になった
-- 乗算器 (MULT9X9 など) は 9K でも 0 個。GW1NR-9 の LUT4 8 640 個の 2 % ほどで、20K (LUT4 189 / 20 736) と同じく十分に収まる
+- 乗算器 (MULT9X9 など) は 9K でも 0 個。GW1NR-9 の LUT4 8 640 個の 2 % ほどで、20K (LUT4 182 / 20 736) と同じく十分に収まる
 - 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 104.52 MHz)。`fir_top_9k.fs` は 2 069 320 バイト。書き込みは**未実行**
 
 </details>
