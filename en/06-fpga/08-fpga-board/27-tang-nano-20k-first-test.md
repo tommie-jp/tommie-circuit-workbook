@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 6cd10380f5d0fef28983912ffd96afd030007187
+ja: cac71b4ff19399b5dfa8cc954cd114a730b28f5e
 ---
 
 # 8-27 When the Tang Nano 20K arrives — check the factory behavior, the programmer, the 6 LEDs and the 2 buttons in turn
