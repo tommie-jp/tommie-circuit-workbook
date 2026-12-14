@@ -6,7 +6,7 @@ module top20k (
     input        sync_n,       // ヘッダの 5 番 (FPGA の 77 番)。正時の合図 (押すと 0)
     output [7:0] seg,          // a〜g・dp
     output [3:0] dig,          // DIG1〜DIG4 のトランジスタへ
-    output       sec           // ヘッダの 3 番 (FPGA の 75 番)。秒の前半だけ 1
+    output       sec           // ヘッダの 1 番 (FPGA の 73 番)。秒の前半だけ 1
 );
     top u (.clk(clk), .btn_hour_n(~btn_hour), .btn_min_n(~btn_min), .sync_n(sync_n),
            .seg(seg), .dig(dig), .sec(sec));

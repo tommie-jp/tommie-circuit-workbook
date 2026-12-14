@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: a68457dea89c8eb7ca5e687f5544a2a0a2868e5e
+ja: 180aac849fe5f29d0e67689d9921cac9f83ac5d2
 ---
 
 # 12-4 Clock — count 27 MHz, show the time on a 4-digit 7-segment display, and set it by the time signal
@@ -116,7 +116,7 @@ MUX --> OUT
 title: Fig. 2 12 FPGA pins drive 4-digit 7-seg via resistors, NPNs
 parts:
   U1: tang-nano-20k 5,6
-  SEC: port 3.5,4.25
+  SEC: port 3.5,3.75
   SYNC: port 3.5,4.75
   DRV1: port 3.5,5.5
   DRV2: port 3.5,5.75
@@ -125,7 +125,7 @@ parts:
   SA: port 3.5,6.5
   SF: port 3.5,6.75
   SB: port 3.5,7
-  SE: port 6.5,6.75
+  SE: port 6.5,6.5
   SD: port 6.5,7.75
   SDP: port 6.5,8
   SC: port 6.5,8.25
@@ -186,7 +186,7 @@ parts:
   SYNC: port 2.5,3
   G5: ground 2.5,3.6
 wires:
-  - U1.IO75 -- 3.5,4.25
+  - U1.IO73 -- 3.5,3.75
   - U1.IO77 -- 3.5,4.75
   - U1.IO27 -- 3.5,5.5
   - U1.IO28 -- 3.5,5.75
@@ -195,7 +195,7 @@ wires:
   - U1.IO29 -- 3.5,6.5
   - U1.IO30 -- 3.5,6.75
   - U1.IO31 -- 3.5,7
-  - U1.IO86 -- 6.5,6.75
+  - U1.IO49 -- 6.5,6.5
   - U1.IO72 -- 6.5,7.75
   - U1.IO71 -- 6.5,8
   - U1.IO53 -- 6.5,8.25
@@ -243,7 +243,8 @@ wires:
 - The AD3 reads `DRV1`–`DRV4` on DIO0–DIO3 and `SEC` on DIO4, and sends `SYNC` (the top-of-the-hour signal) from DIO5
 - Pins not in the figure: the 27 MHz clock (pin 4) and the push buttons S1 (pin 88) and S2 (pin 87) of the board are connected to the FPGA on the board
 - Header pins 6, 7 and 15–18 (IO15–IO20) also go to the LEDs of the board, so they are not used (8-25).
-  Pin 27 (IO79) also goes to the WS2812, pins 4 (IO85) and 37 (IO80) to the TF card, and pins 32–34 (IO51, IO54, IO56) and 30 (IO55) to the I2S amplifier, so they were avoided (10-7)
+  Pin 27 (IO79) also goes to the WS2812, pins 4 (IO85) and 37 (IO80) to the TF card, and pins 32–34 (IO51, IO54, IO56) and 30 (IO55) to the I2S amplifier, so they were avoided (10-7).
+  Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pins 28 (IO86) and 38 (IO76) also reach the BL616, so they were avoided too
 
 ## Parts
 
@@ -305,7 +306,7 @@ parts:
     type: device
     at: bottom
     label: AD3
-    pins: [GND, DIO4, DIO5, DIO2, DIO1, DIO0, DIO3]
+    pins: [DIO4, GND, DIO5, DIO2, DIO1, DIO0, DIO3]
 wires:
   - BAT.+ -- +t6 red
   - BAT.- -- -t8 black
@@ -320,7 +321,7 @@ wires:
   - a19 -- a29 brown [v-49]
   - a18 -- a30 orange [v-63]
   - a17 -- a31 brown [v-71]
-  - a13 -- a32 orange [v-79]
+  - a12 -- a32 orange [v-79]
   - a33 -- a55 yellow [v-81]
   - a34 -- a52 gray [v-57]
   - a35 -- a51 yellow [v-49]
@@ -342,7 +343,7 @@ wires:
   - j10 -- j39 blue [v52]
   - i39 -- i60 blue [v10, h420]
   - AD.GND -- -b2 black
-  - AD.DIO4 -- j3 purple
+  - AD.DIO4 -- j1 purple
   - AD.DIO5 -- j5 purple
   - AD.DIO2 -- i36 green
   - AD.DIO1 -- i40 green
@@ -358,13 +359,13 @@ wires:
 - The 7-segment display (DS1) also straddles the gap. Its body is 50 mm wide and sticks out about 7 columns to the left and right of the pin rows. The holes under the body (rows b–f) cannot be used, so take the wires of the upper pins from row a and of the lower pins from rows g–j
 - R1–R8 are inserted vertically across the gap. The upper and lower halves are different nets, so one side goes to the FPGA and the other to the 7-segment display
 - The order of the resistors reduces wire crossings. R5, R4, R8, R3, R7, which come from the pins of the upper FPGA row (e, d, dp, c, g), sit in columns 28–32 in the reverse order of the pins (R7 on the left). The orange and brown wires on top nest inside each other and run above the − rail. These 5 wires go together to the lower pins of the 7-segment display between rows f and i of the breadboard.
-  Only e (pin 28, IO86) is at column 13, away from the other 4 (columns 17–20). Columns 14–16 in between are IO79 (WS2812), GND and 3V3, so they were skipped
+  Only e (pin 29, IO49) is at column 12, away from the other 4 (columns 17–20). Columns 13–16 in between are IO86 (BL616), IO79 (WS2812), GND and 3V3, so they were skipped
 - The wires to the upper pins of the 7-segment display (yellow and gray from R2, R6, R1; white from Q3, Q2, Q1) leave in the reverse order of the pins of the display (DIG1, a, f, DIG2, DIG3, b). But R6 and R1 (f, a) are placed on the left to match the order of the lower wires coming from the FPGA, so they cross the white wires of Q3 and Q2 above (routing them through the breadboard to come out on the right would pass over the labels of the transistors).
   The 6 wires cross above the − rail at set nesting heights, and make no other crossings
 - Q3 and Q2 share the emitter column (column 38) (both are GND). The emitter columns (columns 38 and 43) are carried to the lower half by short black wires across the gap, and dropped from row j to the lower − rail. Dropping them to the upper − rail would cross the wires to the 7-segment display
 - Only Q4 is at the lower right of the 7-segment display (row g of columns 56–58), and R12 is under it (row h of columns 58–60) (DIG4 is a lower pin of the display). The blue wire from the FPGA to R12 first enters from below at column 39, between the wires of R11 and R10, following the order of the FPGA pins, and from there runs between rows i and j to column 60.
   With this, the blue, yellow and gray wires from the lower FPGA row (pins 8–14, columns 8–14; to R9, R10, R12, R11, R1, R6, R2) nest and do not cross. Pins 6 and 7 are shared with the LEDs, so the lower row is used from pin 8
-- DIO4 of the AD3 (`sec`) goes to pin 3 (IO75, `j3`) and DIO5 (`sync_n`) to pin 5 (IO77, `j5`). Pin 4 (IO85) is shared with the TF card, so it was left free
+- DIO4 of the AD3 (`sec`) goes to pin 1 (IO73, `j1`) and DIO5 (`sync_n`) to pin 5 (IO77, `j5`). Pin 3 (IO75) reaches the BL616 BOOT and pin 4 (IO85) is shared with the TF card, so they were left free. The AD3 GND sits between DIO4 and DIO5 and goes to column 2 of the lower − rail
 - DIO0 of the AD3 reads at row j of column 45, extended along row i to the right from the column of R9 (column 41), and DIO3 reads at the column of R12 (column 60). The green wires of DIO1 and DIO2 cross the blue wires from the FPGA to the resistors (the columns of R10 and R11 are inside the nest of blue wires, and no row is left in the breadboard to extend them to the right)
 - Wire colors: black is GND only. Blue and white are the transistor paths (blue FPGA → base resistor, white collector → DIG of the 7-segment display). Yellow and gray are a, f, b; orange and brown are e, d, dp, c, g. Green and purple are the AD3. Red is the battery + only
 - The GND of the FPGA goes from pin 39 (`a2`) to the top − rail. The upper and lower GND rails are joined by one wire at the right end (column 63)
@@ -598,7 +599,7 @@ wires:
 
 | Signal | 20K pin | 20K header (hole) | 9K pin | 9K header (hole) |
 | --- | --- | --- | --- | --- |
-| `sec` | IO75 | pin 3, `j3` | IO35 | pin 14, `j14` |
+| `sec` | IO73 | pin 1, `j1` | IO35 | pin 14, `j14` |
 | `sync_n` | IO77 | pin 5, `j5` | IO41 | pin 15, `j15` |
 | `dig[3]` (DRV1) | IO27 | pin 8, `j8` | IO42 | pin 16, `j16` |
 | `dig[2]` (DRV2) | IO28 | pin 9, `j9` | IO51 | pin 17, `j17` |
@@ -607,7 +608,7 @@ wires:
 | `seg[0]` (a) | IO29 | pin 12, `j12` | IO55 | pin 20, `j20` |
 | `seg[5]` (f) | IO30 | pin 13, `j13` | IO56 | pin 21, `j21` |
 | `seg[1]` (b) | IO31 | pin 14, `j14` | IO57 | pin 22, `j22` |
-| `seg[4]` (e) | IO86 | pin 28, `a13` | IO70 | pin 32, `a17` |
+| `seg[4]` (e) | IO49 | pin 29, `a12` | IO70 | pin 32, `a17` |
 | `seg[3]` (d) | IO72 | pin 24, `a17` | IO48 | pin 30, `a19` |
 | `seg[7]` (dp) | IO71 | pin 23, `a18` | IO49 | pin 29, `a20` |
 | `seg[2]` (c) | IO53 | pin 22, `a19` | IO31 | pin 28, `a21` |
@@ -940,7 +941,7 @@ module top20k (
     input        sync_n,       // header pin 5 (FPGA pin 77). Top-of-the-hour signal (0 when pressed)
     output [7:0] seg,          // a–g, dp
     output [3:0] dig,          // to the transistors of DIG1–DIG4
-    output       sec           // header pin 3 (FPGA pin 75). 1 for the first half of each second
+    output       sec           // header pin 1 (FPGA pin 73). 1 for the first half of each second
 );
     top u (.clk(clk), .btn_hour_n(~btn_hour), .btn_min_n(~btn_min), .sync_n(sync_n),
            .seg(seg), .dig(dig), .sec(sec));
@@ -968,7 +969,7 @@ IO_LOC "seg[2]" 53;
 IO_PORT "seg[2]" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "seg[3]" 72;
 IO_PORT "seg[3]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "seg[4]" 86;
+IO_LOC "seg[4]" 49;
 IO_PORT "seg[4]" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "seg[5]" 30;
 IO_PORT "seg[5]" IO_TYPE=LVCMOS33 DRIVE=8;
@@ -984,7 +985,7 @@ IO_LOC "dig[1]" 26;
 IO_PORT "dig[1]" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "dig[0]" 25;
 IO_PORT "dig[0]" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "sec" 75;
+IO_LOC "sec" 73;
 IO_PORT "sec" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
@@ -1222,10 +1223,10 @@ openFPGALoader -b tangnano20k clock.fs
 | I/O buffers (IBUF, OBUF) | 4 + 13 |
 | nextpnr LUT4 (LUT + ALU) | 220 / 20 736 |
 | nextpnr ALU, DFF, IOB | 110, 110 / 15 552, 17 / 384 |
-| nextpnr maximum frequency estimate | 248.88–264.48 MHz (PASS at 27 MHz) |
+| nextpnr maximum frequency estimate | 251.07–268.74 MHz (PASS at 27 MHz) |
 
 - The GW2AR-18 has 20 736 LUT4s and 15 552 flip-flops; both fit in about 1 %
-- The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (253.29 MHz without a seed)
+- The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (266.95 MHz without a seed)
 - `clock.fs` is 4 618 782 bytes (gowin_pack). Programming (line 4) has **not been done**
 - Yosys 0.33 (`/usr/bin/yosys`) does not know `-family gw2a`, so it cannot be used to synthesize for the 20K (12-5). The synthesis results for the 9K are in the table of "Building on the Tang Nano 9K"
 
@@ -1347,7 +1348,7 @@ The wrapper, constraints and test of the 20K are sim/04-clock-20k.v (`top20k`), 
 | direction of the 20K buttons (`tb_clock20k`) | hours and minutes 0000 → 0100 → 0101, PASS | the same (Verilator 5.053) | Agrees |
 | one-day test (Verilator 5.053) | PASS | all 11 lines the same values, PASS (16.9 seconds) | Agrees |
 | synthesis (20K, 0.70+16, `-family gw2a`) | LUT 110 (28 + 17 + 17 + 48), MUX2_LUT 23, FF 110, ALU 90, IBUF 4, OBUF 13 | the same | Agrees |
-| place-and-route (20K, `--freq 27`) | LUT4 220, ALU 110, DFF 110, IOB 17, 248.88–264.48 MHz | the same (`--seed` 1, 2, 3 gave 264.48, 251.07, 248.88 MHz, no seed 253.29 MHz; all PASS at 27.00 MHz) | Agrees |
+| place-and-route (20K, `--freq 27`) | LUT4 220, ALU 110, DFF 110, IOB 17, 251.07–268.74 MHz | the same (`--seed` 1, 2, 3 gave 251.07, 254.91, 268.74 MHz, no seed 266.95 MHz; all PASS at 27.00 MHz) | Agrees |
 | `gowin_pack` (20K) | 4 618 782 bytes | the same | Agrees |
 | synthesis (9K) LUT | 90 (19 + 13 + 9 + 49) | the same | Agrees |
 | synthesis (9K) FF | 110 (4 + 64 + 30 + 6 + 6) | the same | Agrees |
