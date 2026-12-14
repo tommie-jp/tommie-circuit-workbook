@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: d03f2d2c54e08c18fafa504806ec361c88cbe892
+ja: 81a2214532507ad6dd86f0f37865930277457e65
 ---
 
 # 10-7 FIR filter
@@ -325,12 +325,12 @@ parts:
   DIN: port 5.5,8.5
   CS: port 5.5,8.75
   U1: tang-nano-20k 12,8.5 mirror
-  VCC: vcc 10,9.25 3.3V
+  VCC: vcc 9.25,9.5 3.3V
   G2: ground 10.75,9.75 r90
-  CS: port 10.5,10.25
-  DIN: port 10.5,10.5
-  DOUT: port 10.5,10.75
-  CLK: port 10.5,11
+  CS: port 10.5,8.5
+  DIN: port 10.5,9
+  DOUT: port 10.5,10.25
+  CLK: port 10.5,10.5
   RT: resistor 14,4 14,6 20k
   GT: ground 14,6
   R0: resistor 16,4 16,6 20k
@@ -368,12 +368,12 @@ wires:
   - U2.DOUT -- 5.5,8.25
   - U2.DIN -- 5.5,8.5
   - U2.CS/SHDN -- 5.5,8.75
-  - U1.3V3_25 -| 10,9.25
+  - U1.3V3_25 -| 9.25,9.5
   - U1.GND26 -- 10.75,9.75
+  - U1.IO48 -- 10.5,8.5
+  - U1.IO49 -- 10.5,9
   - U1.IO72 -- 10.5,10.25
   - U1.IO71 -- 10.5,10.5
-  - U1.IO53 -- 10.5,10.75
-  - U1.IO52 -- 10.5,11
   - 14,4 -- 16,4
   - U1.IO77 -| 16,6
   - U1.IO27 -| 18,6
@@ -397,8 +397,8 @@ wires:
 
 - The signal goes from left to right: W1 of the AD3 (`IN` at the lower left) → CH7 of the MCP3008 → SPI → `fir5` on the 20K → 8 pins → R-2R → 2+ of the AD3. W1 and 1+ connect through the same `IN` label
 - The 4 SPI lines between the MCP3008 and the 20K (`CLK` `DOUT` `DIN` `CS`) are connected by labels with the same names.
-  Pins 21 to 24 of the 20K run IO52, IO53, IO71, IO72 from the bottom, upside down relative to CLK, DOUT, DIN, CS of the MCP3008.
-  Wired directly they would cross in 6 places, so labels are used (the wiring diagram connects them directly)
+  On the 20K side they are pins 23, 24, 29 and 31 (IO71, IO72, IO49, IO48), CLK, DOUT, DIN, CS from the bottom, upside down relative to the MCP3008.
+  Wired directly they would cross, so labels are used (the wiring diagram connects them directly)
 - VDD and VREF go to 3.3 V, AGND and DGND to GND. C<sub>1</sub> (0.1 µF) is the bypass capacitor near VDD
 - The R-2R has the same values and form as 12-5, and the voltage at the rightmost node is V<sub>out</sub> = 3.3 V × `dac` ÷ 256. The error from the output resistance of the pins is as in the table of 12-5 (DNL 0.1–0.2 LSB)
 - The resistance at the R-2R output is 10 kΩ. The first-order cutoff set by the AD3's 2+ (1 MΩ ‖ 24 pF) and the wire capacitance (about 30 pF) is the 531 kHz of 12-5 and has no effect on measurements up to 20 kHz (−0.006 dB at 20 kHz; calculated value)
@@ -413,9 +413,10 @@ Some pins of the 20K header are connected to parts on the board. They were check
 | 51, 54, 55, 56 | PA_EN, DIN, WS, BCK of the I2S amplifier (MAX98357A) (15-10) |
 | 79 | WS2812 (15-1) |
 | 80, 85 | TF card |
+| 52, 53 | HDMI EDID lines (pulled up on the board) |
 | 75, 76, 86 | The BL616 on the board (the programmer and USB serial chip). 75 is its boot strap (BOOT) |
 
-- The SPI pins 52, 53, 71, 72 are the pins Sipeed's NES example uses for an external joystick (SPI), and they sit at positions 21 to 24 of the header
+- SPI uses 71, 72, 49 and 48 (header positions 23, 24, 29, 31). Sipeed's NES example uses 52, 53, 71, 72 (positions 21 to 24) for an external joystick (SPI), but 52 and 53 also reach the HDMI EDID lines (8-2), so they were avoided
 - The 8 R-2R pins (25 to 31 and 77) are shared with the LCD terminals (40-pin FPC). This exercise does not connect an LCD, so they can be used
 - Header pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pins 28 (IO86) and 38 (IO76) also reach the BL616
 - All header pins are 3.3 V (8-25)
@@ -478,10 +479,10 @@ wires:
   - +t27 -- a27 red
   - -t28 -- a28 black
   - -t33 -- a33 black
-  - a24 -- a29 yellow [h10, v-110, h100]
-  - a23 -- a30 green [h10, v-120, h140]
-  - a22 -- a31 blue [h10, v-130, h180]
-  - a21 -- a32 orange [h10, v-140, h220]
+  - a22 -- a29 yellow [h10, v-110, h140]
+  - a21 -- a30 green [h10, v-120, h180]
+  - a16 -- a31 blue [h10, v-130, h300]
+  - a14 -- a32 orange [h10, v-140, h360]
   - j18 -- j36 purple [h10, v12, h350]
   - j17 -- j39 blue [h10, v19, h430]
   - j16 -- j42 green [h10, v26, h510]
@@ -503,7 +504,7 @@ wires:
 
 - The 20K straddles the gap in rows b and h (`@ b5`). The upper row (b) is pins 40 to 21 from the left, and the lower row (h) is pins 1 to 20 from the left. Wires are taken from row a above b and from rows i and j below h
 - The MCP3008 goes in columns 26 to 33 with its notch to the left (column 25 has to stay empty, or its body hits the 20K board). The upper row (e26 to e33) is 16 VDD, 15 VREF, 14 AGND, 13 CLK, 12 DOUT, 11 DIN, 10 CS, 9 DGND, and the lower row (f26 to f33) is CH0 to CH7
-- The 4 SPI wires go from a21 to a24 of the 20K, around the outside above the board, into a29 to a32 of the MCP3008. The inner one (yellow) runs lowest and the outer one (orange) highest, so they cross neither each other nor the short power wires (columns 26 to 28 and 33)
+- The 4 SPI wires go from a22, a21, a16 and a14 of the 20K (pins 23, 24, 29, 31), around the outside above the board, into a29 to a32 of the MCP3008. The inner one (yellow) runs lowest and the outer one (orange) highest, so they cross neither each other nor the short power wires (columns 26 to 28 and 33)
 - The input is CH7 (f33). With CH0 (f26), the AD3 wires coming from above would cross the SPI wires. W1 goes in i33 and 1+ in j33, in the CH7 column
 - The R-2R is built as in 12-5, in columns 36 to 60. `dac[7]` (pin 31, h18) goes to R<sub>7</sub> in column 36, and `dac[0]` (pin 77, h9) to R<sub>0</sub> in column 57. The 8 wires are nested: the inner one (purple) runs shallowest and the outer one (white) deepest, around the lower edge of the board
 - The output goes from a36 at the node of column 36 (the `dac[7]` node) to 2+ of the AD3. R<sub>T</sub> runs from the node of column 57 to column 60, and column 60 goes down to the GND rail
@@ -578,14 +579,14 @@ IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "rst" 88;
 IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-// to the MCP3008. Header positions 21-24 (pins Sipeed's example uses for the joystick SPI)
-IO_LOC "adc_sclk" 52;
+// to the MCP3008. Header positions 23, 24, 29, 31 (52 and 53 at positions 21, 22 are the HDMI EDID lines with pull-ups, so they are avoided)
+IO_LOC "adc_sclk" 71;
 IO_PORT "adc_sclk" IO_TYPE=LVCMOS33;
-IO_LOC "adc_dout" 53;
+IO_LOC "adc_dout" 72;
 IO_PORT "adc_dout" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC "adc_din" 71;
+IO_LOC "adc_din" 49;
 IO_PORT "adc_din" IO_TYPE=LVCMOS33;
-IO_LOC "adc_cs_n" 72;
+IO_LOC "adc_cs_n" 48;
 IO_PORT "adc_cs_n" IO_TYPE=LVCMOS33;
 // to the R-2R. Pins 25-31 and 77 are shared with the LCD terminals (no LCD connected). Pin 75 (header pin 3) reaches the BL616 BOOT, so it is not used
 IO_LOC "dac[7]" 31;
@@ -624,7 +625,7 @@ openFPGALoader -b tangnano20k fir_top.fs
 The testbench `tb_fir_sweep` (`sim/07-fir-sweep-tb.v`) connects a model that imitates the behavior of the MCP3008 to `fir_top`.
 The model freezes the input voltage as 10 bits on the 13th falling edge of CLK and puts out B9 to B0 from the 14th on.
 It changes the frequency of the input sine over 23 points from 100 Hz to 19.5 kHz, treats `dac` as the voltage 3.3 V × `dac` ÷ 256, and takes the component at the input frequency on every 27 MHz clock (the same quantity the Network Analyzer measures).
-The results are written to `07-fir-sweep.csv` and overlaid as ○ in Fig. 5. lint gave 0 warnings, and place-and-route passed at 27 MHz (maximum 154.25 MHz).
+The results are written to `07-fir-sweep.csv` and overlaid as ○ in Fig. 5. lint gave 0 warnings, and place-and-route passed at 27 MHz (maximum 149.93 MHz; run again after moving the SPI pins off positions 21 and 22 (IO52, IO53), it was 154.25 MHz before).
 
 ### Building on the Tang Nano 9K
 
@@ -786,10 +787,10 @@ wires:
 
 | Signal | 20K pin | 20K header | 9K pin | 9K header (hole) |
 | --- | --- | --- | --- | --- |
-| `adc_sclk` (CLK of the MCP3008) | IO52 | pin 21 | IO32 | pin 27, `a22` |
-| `adc_dout` (DOUT) | IO53 | pin 22 | IO31 | pin 28, `a21` |
-| `adc_din` (DIN) | IO71 | pin 23 | IO49 | pin 29, `a20` |
-| `adc_cs_n` (CS/SHDN) | IO72 | pin 24 | IO48 | pin 30, `a19` |
+| `adc_sclk` (CLK of the MCP3008) | IO71 | pin 23 | IO32 | pin 27, `a22` |
+| `adc_dout` (DOUT) | IO72 | pin 24 | IO31 | pin 28, `a21` |
+| `adc_din` (DIN) | IO49 | pin 29 | IO49 | pin 29, `a20` |
+| `adc_cs_n` (CS/SHDN) | IO48 | pin 31 | IO48 | pin 30, `a19` |
 | `dac[0]` – `dac[3]` | IO77, IO27, IO28, IO25 | pins 5, 8–10 | IO40, IO35, IO41, IO42 | pins 13–16, `j13`–`j16` |
 | `dac[4]` – `dac[7]` | IO26, IO29, IO30, IO31 | pins 11–14 | IO51, IO53, IO54, IO55 | pins 17–20, `j17`–`j20` |
 | 3.3 V | 3V3 | pin 25 | 3V3 | pin 25, `a24` |
@@ -967,7 +968,7 @@ After `ce` was added to `fir5`, all the items of the first half were run again.
 | SPI command and CLK count | 0x01 0xF0 0x00 (CH7), 24 CLKs | all 10 483 samples (PASS) | Agrees |
 | sampling frequency | 40 kHz | 10 483 samples in 262 ms (40.0 kHz) | Agrees |
 | sweep gain (○ in Fig. 5) | calculated (FIR and hold) 5 kHz −2.98 dB, 10 kHz −13.0 dB, 15 kHz −35.5 dB | −2.94, −12.8, −35.9 dB | Agrees (the difference is the rounding to 8 bits) |
-| place-and-route (20K, 27 MHz) | passes | maximum 154.25 MHz. LUT4 182, ALU 52, DFF 78, IOB 14 | Agrees |
+| place-and-route (20K, 27 MHz) | passes | maximum 149.93 MHz (after moving the SPI pins; 154.25 MHz before). LUT4 182, ALU 52, DFF 78, IOB 14 | Agrees |
 | connections of Fig. 3 and Fig. 4 | the same | same netlist (`npm run parity`) | Agrees |
 | lint of the 9K (`-Wall`, `fir_top_9k` as top level) | 0 warnings | 0 | Agrees |
 | sweep of the 9K (`tb_fir_sweep_9k`) | PASS, the 23 points the same as `07-fir-sweep.csv` | the same (10 483 samples, no difference with `diff`) | Agrees |
