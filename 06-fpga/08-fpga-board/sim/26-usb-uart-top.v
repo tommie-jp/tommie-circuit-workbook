@@ -11,8 +11,15 @@ module top (
     wire err;
     wire smp;          // 受信が線を読んだ時刻 (7-2)。この題では使わない
 
+    // 書き込んだ直後の 8 クロックは、ボタンを押さなくてもリセットする (2-18)。
+    // 無いと uart_rx の状態がどの状態でもない値から始まり、実機では 0x00 を送り続けた
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk) if (!por[3]) por <= por + 1'b1;
+    wire rst = !rst_n || !por[3];
+
     echo_top #(.CLK_HZ(27_000_000), .BAUD(115_200)) u (
-        .clk(clk), .rst(~rst_n), .rxd(rxd), .txd(txd), .smp(smp), .err(err));
+        .clk(clk), .rst(rst), .rxd(rxd), .txd(txd), .smp(smp), .err(err));
 
     assign err_n   = ~err;
     assign rxd_mon = rxd;

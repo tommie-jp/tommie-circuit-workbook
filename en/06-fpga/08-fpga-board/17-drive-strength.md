@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 096392f2bf27fd6b7351775e51417eb9574ca11b
+ja: 7366a592bd78a9312776b17db5f285feb2b805ac
 ---
 
 # 8-17 Seeing pin drive strength and rise time in the waveform
@@ -68,6 +68,9 @@ module top_drive (
 
     reg [8:0] cnt;
     reg       q;
+
+    // Values right after programming. The circuit starts here even if the reset (S1) is never pressed (2-18)
+    initial begin cnt = 9'd0; q = 1'b0; end
 
     always @(posedge clk)
         if (!rst_n) begin

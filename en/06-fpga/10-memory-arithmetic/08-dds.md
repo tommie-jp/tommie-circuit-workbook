@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: bc892af38572f5a6e848903a4663371b52b92ff7
+ja: 3fa8d81d4aca67fb41da58ea1cd7fe17d04f9783
 ---
 
 # 10-8 DDS — making a sine wave by adding to the phase
@@ -95,6 +95,8 @@ module dds16 #(
     output           sync               // 1 only in the first half of the phase (0 to pi). To IO29
 );
     reg [23:0] phase;
+    // Values right after programming. The circuit starts here even if the reset (S1) is never pressed (2-18)
+    initial phase = 24'd0;
 
     // 16-word sine table: floor(127.5 + 127.5 x sin(2 pi i / 16) + 0.5)
     function [7:0] sine16(input [3:0] i);

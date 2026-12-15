@@ -13,6 +13,9 @@ module clkdiv #(
     reg  [W-1:0] cnt;
     wire [W-1:0] nxt = (cnt == LAST) ? {W{1'b0}} : cnt + 1'b1;
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin cnt = {W{1'b0}}; out = 1'b1; end
+
     always @(posedge clk)
         if (rst) begin
             cnt <= {W{1'b0}};

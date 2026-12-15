@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: eb15361ffbff0b23c809ba3acace74146fe09cb1
+ja: 5e397fe6a495bdfb3b76fad9065eb160250db3c4
 ---
 
 # 8-20 Connecting to 5 V circuits — level shifting
@@ -112,6 +112,8 @@ module top_level (
 
     reg [11:0] cnt;
     reg        sq;
+    // Values right after programming. The circuit starts here even if the reset (S1) is never pressed (2-18)
+    initial begin cnt = 12'd0; sq = 1'b0; end
     always @(posedge clk)
         if (!rst_n) begin
             cnt <= 12'd0;

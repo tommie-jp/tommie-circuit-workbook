@@ -85,6 +85,9 @@ Sipeed の例 (TangNano-20K-example の `rgb_lcd/lcd_480_272/cross_bar/src/lcd.c
     reg [1:0] phase;            // 0 → 1 → 2 → 0。画素の中の何クロック目か
     assign tick = (phase == 2'd2);
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin phase = 2'd0; lcd_clk = 1'b0; x = 10'd0; y = 10'd0; end
+
     always @(posedge clk)
         if (rst) begin
             phase   <= 2'd0;

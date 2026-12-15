@@ -22,6 +22,11 @@ module ws2812_tx #(
     reg           in_res;      // リセットの 0 を出している
     wire [CW-1:0] th = sh[23] ? T1H[CW-1:0] : T0H[CW-1:0];
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin
+        sh = 24'd0; nbit = 5'd0; cnt = {CW{1'b0}}; in_res = 1'b0; dout = 1'b0; done = 1'b0;
+    end
+
     assign busy = (nbit != 5'd0) || in_res;
 
     always @(posedge clk)
@@ -70,6 +75,9 @@ module top_ws2812 #(
     wire         busy;
     wire [23:0]  grb = (color == 2'd0) ? 24'h00_20_00 :   // G R B
                        (color == 2'd1) ? 24'h20_00_00 : 24'h00_00_20;
+
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin tcnt = {W{1'b0}}; color = 2'd0; start = 1'b0; end
 
     /* verilator lint_off PINCONNECTEMPTY */
     ws2812_tx u_tx (.clk(clk), .rst(rst), .start(start), .grb(grb), .dout(din), .busy(busy), .done());

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: e560d0f5491704c1ae45d9232e353112c8235807
+ja: 694bdd6818bcff8a5f6ada68370798a2b4b83866
 ---
 
 # 10-9 A 1-bit ΔΣ DAC — smooth it with an RC and view the spectrum on the AD3
@@ -99,6 +99,12 @@ module dsdac #(
     wire [8:0] sum = {1'b0, acc} + {1'b0, x};
 
     initial $readmemh("sine256.hex", sine);
+
+    // Values right after programming. The circuit starts here even if the reset (S1) is never pressed (2-18)
+    initial begin
+        div = 4'd0; phase = 24'd0; x = 8'd128; acc = 8'd0;
+        out_rc = 1'b0; out_la = 1'b0;
+    end
 
     always @(posedge clk)
         if (!rst_n) begin
@@ -419,7 +425,7 @@ wires:
 | --- | --- | --- |
 | nextpnr LUT4, ALU, DFF | 245, 38, 42 | 159, 38, 42 |
 | BSRAM, multipliers (DSP) | 0 / 26, 0 | 0 / 26, 0 |
-| nextpnr estimate of the maximum frequency | 210.70 MHz (PASS at 27 MHz) | 229.78 MHz (PASS at 27 MHz) |
+| nextpnr estimate of the maximum frequency | 161.32 MHz (PASS at 27 MHz) | 229.78 MHz (PASS at 27 MHz) |
 
 - `gowin_pack` wrote the `.fs` without errors
 - Whether the 20K pin's high voltage and output resistance match the 9K has not been checked. The RC values and the expected Scope and Spectrum screens (Fig. 5) are the same

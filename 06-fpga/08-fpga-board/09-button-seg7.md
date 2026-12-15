@@ -104,7 +104,13 @@ module top_btn_seg_20k (
     input        btn_n,     // IO28 (ヘッダの 9 番)。ブレッドボードの押しボタン (押すと 0)
     output [6:0] seg        // {g, f, e, d, c, b, a}。1 で点灯
 );
-    top_btn_seg u (.clk(clk), .rst_n(~rst), .btn_n(btn_n), .seg(seg));
+    // 書き込んだ直後の 8 クロックは、S1 を押さなくてもリセットする (2-18)
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk) if (!por[3]) por <= por + 1'b1;
+    wire rst_i = rst || !por[3];
+
+    top_btn_seg u (.clk(clk), .rst_n(~rst_i), .btn_n(btn_n), .seg(seg));
 endmodule
 ```
 
@@ -253,16 +259,16 @@ openFPGALoader -b tangnano20k top.fs
 
 | 見る所 | yosys 0.70+16 (`-family gw2a`) |
 | --- | --- |
-| LUT (LUT1〜4) | 43 (LUT1 3・LUT2 1・LUT3 13・LUT4 26) |
-| MUX2_LUT | 23 (MUX2_LUT5 16・MUX2_LUT6 7) |
-| ALU | 24 |
-| FF | 35 |
-| nextpnr の LUT4 (LUT + ALU) | 71 / 20,736 |
+| LUT (LUT1〜4) | 65 (LUT1 20・LUT2 4・LUT3 7・LUT4 34) |
+| MUX2_LUT | 30 (MUX2_LUT5 22・MUX2_LUT6 7・MUX2_LUT7 1) |
+| ALU | 28 |
+| FF | 39 |
+| nextpnr の LUT4 (LUT + ALU) | 99 / 20,736 |
 | nextpnr の IOB | 10 / 384 |
-| nextpnr の最高の周波数の見積り | 428.45 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 321.13 MHz (27 MHz で PASS) |
 
-- FF 35 個の内訳は、`debounce` が 24 個 (20 ビットの数え + 受けの 2 段 + `clean_n` と `clean_d`)、`n` が 4 個、残りの **7 個は
-  `seg7_decoder` の出力** (合成の表の `DFF` 7 個)。書いていない FF を yosys が `seg7_decoder` の出力に付けた。1 クロック遅れるだけで見えない (8-8)
+- FF 39 個の内訳は、自動リセットの `por` が 4 個、`debounce` が 24 個 (20 ビットの数え + 受けの 2 段 + `clean_n` と `clean_d`)、`n` が 4 個、残りの **7 個は
+  `seg7_decoder` の出力** (合成した部品の `DFF` 8 個のうち 7 個)。書いていない FF を yosys が `seg7_decoder` の出力に付けた。1 クロック遅れるだけで見えない (8-8)
 - IOB 10 は入力 3 (`clk` `rst` `btn_n`) と出力 7 (`seg`)
 - `top.fs` は 4,618,782 バイト (gowin_pack)。8-4 と同じ大きさ
 - 書き込み (4 行目) は**未実行**
@@ -748,7 +754,7 @@ trigger: BTN falling at 0s
 | 跳ねを取らないとき | 1 回の押しで 2 つ進む (跳ね方で変わる) | `top_raw` のシミュレーション |
 | 1 セグメントの電流 | 3.9 mA (目安) | (3.3 − 2.0) V ÷ 330 Ω。Vf は目安 |
 | 抵抗の FPGA 側の H | 3.3 V 前後 (目安) | LVCMOS33 の出力 |
-| 使った量 | LUT4 71・FF 35・IOB 10 (yosys 0.70+16) | nextpnr |
+| 使った量 | LUT4 99・FF 39・IOB 10 (yosys 0.70+16) | nextpnr |
 
 実機では、10 回ほど押して DIO0 の跳ねの回数の最大と最小を書き加える。リセットの押しボタン S1 (88 番) で数字は 0 に戻る。
 
@@ -764,8 +770,8 @@ Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaec
 | lint (`-Wall`、20K の `top_btn_seg_20k` を足して) | (記載なし) | ファイル名の警告 `DECLFILENAME` (`seg7_decoder.v` の中の別の回路) だけ | 合った |
 | 跳ねを取った回路 | n = 0・1・2・3、seg = 0111111・0000110・1011011・1001111 (3.0・207.0・411.0・615.0 ms) | 同じ | 合った |
 | 跳ねを取らない回路 | n = 0・2・4・6 | 同じ | 合った |
-| 合成 (20K、0.70+16、`-family gw2a`) | LUT 43・MUX2_LUT 23・ALU 24・FF 35 | 同じ (LUT1 3・LUT2 1・LUT3 13・LUT4 26、MUX2_LUT5 16・MUX2_LUT6 7、FF は DFF 7・DFFR 20・DFFRE 4・DFFS 3・DFFSE 1) | 合った |
-| nextpnr (20K) | LUT4 71・IOB 10・428.45 MHz | 同じ (ALU 28・DFF 35、27 MHz で PASS) | 合った |
+| 合成 (20K、0.70+16、`-family gw2a`) | LUT 65・MUX2_LUT 30・ALU 28・FF 39 | 同じ (LUT1 20・LUT2 4・LUT3 7・LUT4 34、MUX2_LUT5 22・MUX2_LUT6 7・MUX2_LUT7 1、FF は DFF 8・DFFE 3・DFFR 20・DFFRE 4・DFFS 3・DFFSE 1) | 合った |
+| nextpnr (20K) | LUT4 99・IOB 10・321.13 MHz | 同じ (ALU 34・DFF 39、27 MHz で PASS) | 合った |
 | `top.fs` の大きさ (20K) | 4,618,782 バイト | 同じ | 合った |
 | 合成 (9K、0.33) | LUT 39・MUX 10・ALU 24・FF 35 | 同じ (FF の DFF 7 個が `seg` の分) | 合った |
 | 合成 (9K、0.70+16) | 0.69 の列 (LUT 45・MUX2_LUT 24・ALU 24・FF 35) | 同じ | 合った |
@@ -775,6 +781,7 @@ Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaec
 
 20K の配置配線は、`seg[0]` を 77 番、`seg[1]` を 27 番、`btn_n` を 28 番へ移したあと回し直した。最高の周波数の見積りは 372.86 MHz から 383.14 MHz に変わり (置き場所が変わるため)、ほかの数は変わらなかった。
 さらに `seg[3]`・`seg[4]` を 22・21 番 (IO53・IO52、HDMI の EDID の線) から外し、`seg[2]`〜`seg[4]` を 29・24・23 番 (IO49・IO72・IO71) に並べ直して回し直した。383.14 MHz が 428.45 MHz になり、ほかの数は変わらなかった。
+2026-12-15 に `top_btn_seg_20k` へ自動リセット (`por`) を足して回し直した。LUT4 は 71 から 99、DFF は 35 から 39 に増え、428.45 MHz が 321.13 MHz になった。
 
 確かめていない数: 実機のボタンの跳ねの数。
 

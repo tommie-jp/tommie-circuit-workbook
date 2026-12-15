@@ -132,6 +132,9 @@ module fir5 (
 );
     reg  [7:0]  d0, d1, d2, d3, d4;          // 遅延の列 (d0 が今の標本)
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin {d0, d1, d2, d3, d4} = 40'd0; y = 8'd0; end
+
     // 係数の掛け算は、ずらしと足し算で書く: 4x = x << 2、6x = (x << 2) + (x << 1)
     wire [11:0] e0 = {4'd0, d0};
     wire [11:0] e1 = {2'd0, d1, 2'd0};
@@ -536,6 +539,13 @@ module fir_top (
     reg  [7:0] x;        // fir5 に入れる標本
     reg        ce;       // 1 標本ごとに 1 クロックだけ 1
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin
+        ph = 5'd0; slot = 5'd0;
+        adc_cs_n = 1'b1; adc_sclk = 1'b0; adc_din = 1'b0;
+        got = 8'd0; x = 8'd0; ce = 1'b0;
+    end
+
     always @(posedge clk) begin
         if (rst) begin
             ph <= 5'd0; slot <= 5'd0;
@@ -624,7 +634,7 @@ openFPGALoader -b tangnano20k fir_top.fs
 テストベンチ `tb_fir_sweep` (`sim/07-fir-sweep-tb.v`) は、MCP3008 の振る舞いを真似た模型を `fir_top` につなぐ。
 模型は CLK の 13 回目の立ち下がりで入力の電圧を 10 ビットに固め、14 回目から B9〜B0 を出す。
 入力の正弦の周波数を 100 Hz〜19.5 kHz の 23 点で変え、`dac` を 3.3 V × `dac` ÷ 256 の電圧と見て、27 MHz の毎クロックで入力と同じ周波数の成分を取る (Network Analyzer と同じ量)。
-結果は `07-fir-sweep.csv` に書き、図5 に ○ で重ねた。lint は警告 0 件、配置配線は 27 MHz で通った (最大 149.93 MHz。SPI のピンを 21・22 番 (IO52・IO53) から移したあとに回し直した。前は 154.25 MHz)。
+結果は `07-fir-sweep.csv` に書き、図5 に ○ で重ねた。lint は警告 0 件、配置配線は 27 MHz で通った (最大 159.85 MHz。SPI のピンを 21・22 番 (IO52・IO53) から移し、`initial` を足したあとに回し直した値)。
 
 ### Tang Nano 9K で組むとき
 
@@ -883,11 +893,11 @@ openFPGALoader -b tangnano9k fir_top_9k.fs
 | IBUF・OBUF | 3・11 | 3・11 |
 | nextpnr の LUT4 (LUT + ALU) | — | 199 / 8 640 |
 | nextpnr の ALU・DFF・IOB | — | 42・78 / 6 480・14 / 276 |
-| nextpnr の最高の周波数の見積り | — | 99.63〜104.69 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | — | 94.82〜102.34 MHz (27 MHz で PASS) |
 
 - lint は警告 0 件 (Verilator 5.053)。`tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) は `tb_fir_sweep` の `fir_top` を `fir_top_9k` に替えただけの物で、PASS (10 483 標本)、23 点の利得は `07-fir-sweep.csv` と同じ値 (5 kHz −2.94 dB・10 kHz −12.77 dB・15 kHz −35.94 dB) になった
 - 乗算器 (MULT9X9 など) は 9K でも 0 個。GW1NR-9 の LUT4 8 640 個の 2 % ほどで、20K (LUT4 182 / 20 736) と同じく十分に収まる
-- 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 104.52 MHz)。`fir_top_9k.fs` は 2 069 320 バイト。書き込みは**未実行**
+- 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 98.41 MHz)。`fir_top_9k.fs` は 2 069 320 バイト。書き込みは**未実行**
 
 </details>
 
@@ -967,12 +977,12 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | SPI の命令と CLK の数 | 0x01 0xF0 0x00 (CH7)・CLK 24 回 | 10 483 標本とも (PASS) | 合った |
 | 標本化の周波数 | 40 kHz | 262 ms で 10 483 標本 (40.0 kHz) | 合った |
 | 掃引の利得 (図5の ○) | 計算 (FIR と保持) 5 kHz −2.98 dB・10 kHz −13.0 dB・15 kHz −35.5 dB | −2.94・−12.8・−35.9 dB | 合った (差は 8 ビットに丸めた分) |
-| 配置配線 (20K、27 MHz) | 通る | 最大 149.93 MHz (SPI のピンを移したあと。前は 154.25 MHz)。LUT4 182・ALU 52・DFF 78・IOB 14 | 合った |
+| 配置配線 (20K、27 MHz) | 通る | 最大 159.85 MHz (SPI のピンを移し、`initial` を足したあと)。LUT4 182・ALU 52・DFF 78・IOB 14 | 合った |
 | 図3と図4のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |
 | 9K の lint (`-Wall`、`fir_top_9k` を最上位) | 警告 0 件 | 0 件 | 合った |
 | 9K の掃引 (`tb_fir_sweep_9k`) | PASS、23 点が `07-fir-sweep.csv` と同じ | 同じ (10 483 標本、`diff` で差なし) | 合った |
 | 9K の合成 (0.33 / 0.70+16) | LUT 215 / 157・ALU 45 / 35・FF 78 / 78、乗算器 0 | 同じ | 合った |
-| 9K の配置配線 (27 MHz) | 99.63〜104.69 MHz。LUT4 199・ALU 42・DFF 78・IOB 14 | 同じ (`--seed` 1・2・3 が 99.63・101.07・104.69 MHz、指定なしが 104.52 MHz) | 合った |
+| 9K の配置配線 (27 MHz) | 94.82〜102.34 MHz。LUT4 199・ALU 42・DFF 78・IOB 14 | 同じ (`--seed` 1・2・3 が 98.78・94.82・102.34 MHz、指定なしが 98.41 MHz) | 合った |
 | 9K の `gowin_pack` | 2 069 320 バイト | 同じ | 合った |
 | 図6と図7のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |
 

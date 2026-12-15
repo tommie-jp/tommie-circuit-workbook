@@ -19,7 +19,7 @@ module tb_count;
     end
 
     initial begin
-        #5 rst = 0;
+        #21 rst = 0;    // top_count の中の 8 クロックの自動リセットより長くする
         #200 $finish;
     end
 endmodule

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: f864cb9136f7a2c5bd3e618967eb7800250eb028
+ja: 0042acf536f52d73536221a2231d186c4914e50e
 ---
 
 # 8-7 Comparing the speed of the Soft-FPGA and an FPGA with the AD3
@@ -90,11 +90,17 @@ module top_count (
     output q3,         // pin 73 (header pin 1). 27 MHz / 16 = 1.6875 MHz
     output q4          // pin 74 (header pin 2). 27 MHz / 32 = 0.84375 MHz
 );
+    // For the first 8 clocks after programming, reset even if S1 is not pressed (2-18)
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk) if (!por[3]) por <= por + 1'b1;
+    wire rst_i = rst || !por[3];
+
     /* verilator lint_off UNUSEDSIGNAL */    // only bits 3 and 4 go out
     wire [7:0] count;
     /* verilator lint_on UNUSEDSIGNAL */
 
-    counter #(.W(8)) u (.clk(clk), .rst(rst), .count(count));
+    counter #(.W(8)) u (.clk(clk), .rst(rst_i), .count(count));
 
     assign q3 = count[3];
     assign q4 = count[4];
@@ -149,7 +155,7 @@ module tb_count;
     end
 
     initial begin
-        #5 rst = 0;
+        #21 rst = 0;    // longer than the 8-clock automatic reset inside top_count
         #200 $finish;
     end
 endmodule
@@ -187,9 +193,9 @@ gowin_pack -d GW2A-18C -o top_count.fs pnr_count.json
 openFPGALoader -b tangnano20k top_count.fs
 ```
 
-- The synthesized result is 5 FFs (DFFR), 5 ALUs and 1 LUT1. Of the 8 bits, yosys removed the upper 3 bits (`count[7:5]`) that do not go to a pin
-- In the place-and-route estimate, this counter runs up to **634.52 MHz** (LUT4 7, ALU 6, DFF 5, IOB 4). 27 MHz is about 1/20 of that, so there is no worry about timing
-- The TD4 of 8-22 also runs, in the 20K place-and-route estimate, with its TD4 clock up to 338.29 MHz. Unlike the Soft-FPGA, even the TD4 runs at the full 27 MHz
+- The synthesized result is 9 FFs (5 DFFR, 3 DFFE, 1 DFF), 9 ALUs, 3 LUT1s and 2 LUT2s. Of the FFs, 5 are the counter and 4 are `por`, the automatic reset. Of the 8 bits of the counter, yosys removed the upper 3 bits (`count[7:5]`) that do not go to a pin
+- In the place-and-route estimate, this counter runs up to **634.52 MHz** (LUT4 17, ALU 12, DFF 9, IOB 4). 27 MHz is about 1/20 of that, so there is no worry about timing
+- The TD4 of 8-22 also runs, in the 20K place-and-route estimate, with its TD4 clock up to 390.02 MHz. Unlike the Soft-FPGA, even the TD4 runs at the full 27 MHz
 
 ## Schematic
 
@@ -385,7 +391,7 @@ openFPGALoader -b tangnano9k top_count.fs
 
 - Synthesis (yosys 0.33) gives 5 FFs (DFFR), 5 ALUs and 5 LUT1s
 - In the place-and-route estimate (nextpnr 0.11.1-54), this counter runs up to 295.60 MHz. 27 MHz is about 1/10 of that
-- The TD4 of 8-22, in the 9K place-and-route estimate, runs with its TD4 clock up to 226.24 MHz
+- The TD4 of 8-22, in the 9K place-and-route estimate, runs with its TD4 clock up to 249.88 MHz
 - Programming (`-b tangnano9k`) has not been run. `IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V, so they are not used (0-3). IO38 and IO37 are 3.3 V
 - The calculated values in the FPGA column of the comparison table (592.6 ns, 37.04 ns, 27.000 MHz) are the same on the 9K
 
@@ -468,16 +474,16 @@ The 20K files are `sim/07-speed-soft-vs-fpga-20k.v` `sim/07-speed-soft-vs-fpga-2
 | Transitions of `q3` (20K) | every 8 clocks (clock 8, 16, 24, 32) | same (Icarus Verilog) | Agrees |
 | Transitions of `q4` (20K) | every 16 clocks (clock 16, 32, 48), on the same clock as `q3` falls | same | Agrees |
 | `q4` pattern of Fig. 4 | 00110011001100110 (296.3 ns/bit) | same when read again from the transitions above | Agrees |
-| Synthesis (20K, 0.70+16, `-family gw2a`) | DFFR 5, ALU 5, LUT1 1 | same | Agrees |
-| nextpnr (20K) | 634.52 MHz (PASS at 27 MHz), LUT4 7, ALU 6, DFF 5, IOB 4 | same. `.fs` 4,618,782 bytes | Agrees |
-| 338.29 MHz of the TD4 of 8-22 (20K) | 338.29 MHz | the same value checked in the table of 8-22 | Agrees |
+| Synthesis (20K, 0.70+16, `-family gw2a`) | FF 9 (DFFR 5, DFFE 3, DFF 1), ALU 9, LUT1 3, LUT2 2 | same | Agrees |
+| nextpnr (20K) | 634.52 MHz (PASS at 27 MHz), LUT4 17, ALU 12, DFF 9, IOB 4 | same. `.fs` 4,618,782 bytes | Agrees |
+| 390.02 MHz of the TD4 of 8-22 (20K) | 390.02 MHz | the same value checked in the table of 8-22 | Agrees |
 | lint (`-Wall`, 9K, Verilator 5.042) | 0 warnings | 0 | Agrees |
 | Transitions of `q3` and `q4` (9K) | same as the 20K | same (Verilator) | Agrees |
 | Synthesis (9K, 0.33) | DFFR 5, ALU 5, LUT1 5 | same | Agrees |
 | Synthesis (9K, 0.70+16) | (not stated) | DFFR 5, ALU 5, LUT1 2 (LUT1 5 → 2 with the version) | Agrees (version difference) |
 | nextpnr maximum frequency (9K, `json` of 0.33) | 295.60 MHz | 295.60 MHz (PASS at 27 MHz. LUT4 11, ALU 6, DFF 5) | Agrees |
 | nextpnr maximum frequency (9K, `json` of 0.70+16) | (not stated) | 283.61 MHz (LUT4 8, ALU 6, DFF 5) | Close (version difference) |
-| 226.24 MHz of the TD4 of 8-22 (9K) | 226.24 MHz | the same value checked in the table of 8-22 | Agrees |
+| 249.88 MHz of the TD4 of 8-22 (9K) | 249.88 MHz | the same value checked in the table of 8-22 | Agrees |
 
 Numbers not checked: the speed ratio to the Soft-FPGA (not measured in the text either) and the AD3 measurement (they need the hardware).
 

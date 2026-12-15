@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 488def1fd729958276782865a82c3be4e58f3ed9
+ja: 56e3a60d00685e9065463ce519a4d6df23bba59b
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
@@ -105,7 +105,13 @@ module top_btn_seg_20k (
     input        btn_n,     // IO28 (header pin 9). Push button on the breadboard (0 when pressed)
     output [6:0] seg        // {g, f, e, d, c, b, a}. Lit by 1
 );
-    top_btn_seg u (.clk(clk), .rst_n(~rst), .btn_n(btn_n), .seg(seg));
+    // For the first 8 clocks after programming, reset even if S1 is not pressed (2-18)
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk) if (!por[3]) por <= por + 1'b1;
+    wire rst_i = rst || !por[3];
+
+    top_btn_seg u (.clk(clk), .rst_n(~rst_i), .btn_n(btn_n), .seg(seg));
 endmodule
 ```
 
@@ -254,16 +260,16 @@ openFPGALoader -b tangnano20k top.fs
 
 | Where to look | yosys 0.70+16 (`-family gw2a`) |
 | --- | --- |
-| LUT (LUT1–4) | 43 (LUT1 3, LUT2 1, LUT3 13, LUT4 26) |
-| MUX2_LUT | 23 (MUX2_LUT5 16, MUX2_LUT6 7) |
-| ALU | 24 |
-| FF | 35 |
-| LUT4 of nextpnr (LUT + ALU) | 71 / 20,736 |
+| LUT (LUT1–4) | 65 (LUT1 20, LUT2 4, LUT3 7, LUT4 34) |
+| MUX2_LUT | 30 (MUX2_LUT5 22, MUX2_LUT6 7, MUX2_LUT7 1) |
+| ALU | 28 |
+| FF | 39 |
+| LUT4 of nextpnr (LUT + ALU) | 99 / 20,736 |
 | IOB of nextpnr | 10 / 384 |
-| Estimated maximum frequency (nextpnr) | 428.45 MHz (PASS at 27 MHz) |
+| Estimated maximum frequency (nextpnr) | 321.13 MHz (PASS at 27 MHz) |
 
-- Of the 35 FFs, `debounce` has 24 (the 20-bit count + the two input stages + `clean_n` and `clean_d`), `n` has 4, and the remaining **7 are
-  the outputs of `seg7_decoder`** (the 7 `DFF` in the synthesis table). yosys added FFs that were not written to the output of `seg7_decoder`. They only delay by one clock and cannot be seen (8-8)
+- Of the 39 FFs, `por` (the automatic reset) has 4, `debounce` has 24 (the 20-bit count + the two input stages + `clean_n` and `clean_d`), `n` has 4, and the remaining **7 are
+  the outputs of `seg7_decoder`** (7 of the 8 `DFF` cells from synthesis). yosys added FFs that were not written to the output of `seg7_decoder`. They only delay by one clock and cannot be seen (8-8)
 - The 10 IOBs are 3 inputs (`clk` `rst` `btn_n`) and 7 outputs (`seg`)
 - `top.fs` is 4,618,782 bytes (gowin_pack), the same size as in 8-4
 - Programming (line 4) has **not been run**
@@ -749,7 +755,7 @@ Simulation values and calculated values. Not measured on hardware.
 | Without debouncing | one press advances by 2 (changes with the bounce) | simulation of `top_raw` |
 | Current of one segment | 3.9 mA (rough guide) | (3.3 − 2.0) V ÷ 330 Ω. V<sub>F</sub> is a rough guide |
 | H on the FPGA side of the resistors | around 3.3 V (rough guide) | LVCMOS33 output |
-| Amount used | LUT4 71, FF 35, IOB 10 (yosys 0.70+16) | nextpnr |
+| Amount used | LUT4 99, FF 39, IOB 10 (yosys 0.70+16) | nextpnr |
 
 On hardware, press about 10 times and add the maximum and minimum number of bounces on DIO0. The reset push button S1 (pin 88) returns the digit to 0.
 
@@ -765,8 +771,8 @@ The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-s
 | lint (`-Wall`, with the 20K `top_btn_seg_20k` added) | (not stated) | only the file-name warning `DECLFILENAME` (another module inside `seg7_decoder.v`) | Agrees |
 | Debounced circuit | n = 0, 1, 2, 3, seg = 0111111, 0000110, 1011011, 1001111 (3.0, 207.0, 411.0, 615.0 ms) | same | Agrees |
 | Circuit without debouncing | n = 0, 2, 4, 6 | same | Agrees |
-| Synthesis (20K, 0.70+16, `-family gw2a`) | LUT 43, MUX2_LUT 23, ALU 24, FF 35 | same (LUT1 3, LUT2 1, LUT3 13, LUT4 26, MUX2_LUT5 16, MUX2_LUT6 7, FFs DFF 7, DFFR 20, DFFRE 4, DFFS 3, DFFSE 1) | Agrees |
-| nextpnr (20K) | LUT4 71, IOB 10, 428.45 MHz | same (ALU 28, DFF 35, PASS at 27 MHz) | Agrees |
+| Synthesis (20K, 0.70+16, `-family gw2a`) | LUT 65, MUX2_LUT 30, ALU 28, FF 39 | same (LUT1 20, LUT2 4, LUT3 7, LUT4 34, MUX2_LUT5 22, MUX2_LUT6 7, MUX2_LUT7 1, FFs DFF 8, DFFE 3, DFFR 20, DFFRE 4, DFFS 3, DFFSE 1) | Agrees |
+| nextpnr (20K) | LUT4 99, IOB 10, 321.13 MHz | same (ALU 34, DFF 39, PASS at 27 MHz) | Agrees |
 | Size of `top.fs` (20K) | 4,618,782 bytes | same | Agrees |
 | Synthesis (9K, 0.33) | LUT 39, MUX 10, ALU 24, FF 35 | same (7 DFFs of the FFs are for `seg`) | Agrees |
 | Synthesis (9K, 0.70+16) | the 0.69 column (LUT 45, MUX2_LUT 24, ALU 24, FF 35) | same | Agrees |
@@ -776,6 +782,7 @@ The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-s
 
 The 20K place and route was run again after moving `seg[0]` to pin 77, `seg[1]` to pin 27 and `btn_n` to pin 28. The estimated maximum frequency changed from 372.86 MHz to 383.14 MHz (the placement changed), and the other numbers stayed the same.
 After that, `seg[3]` and `seg[4]` were moved off pins 22 and 21 (IO53, IO52, the HDMI EDID lines), and `seg[2]` to `seg[4]` were rearranged onto pins 29, 24 and 23 (IO49, IO72, IO71). The run again changed 383.14 MHz to 428.45 MHz, and the other numbers stayed the same.
+On 2026-12-15 the automatic reset (`por`) was added to `top_btn_seg_20k` and the run was repeated. LUT4 grew from 71 to 99 and DFF from 35 to 39, and 428.45 MHz became 321.13 MHz.
 
 Numbers not checked: the number of bounces of the real button.
 

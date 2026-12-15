@@ -101,6 +101,9 @@ module clkdiv #(
     reg  [W-1:0] cnt;
     wire [W-1:0] nxt = (cnt == LAST) ? {W{1'b0}} : cnt + 1'b1;
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin cnt = {W{1'b0}}; out = 1'b1; end
+
     always @(posedge clk)
         if (rst) begin
             cnt <= {W{1'b0}};
@@ -474,7 +477,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 | ALU | 32 | 30 |
 | FF | 21 | 21 |
 | nextpnr の LUT4 (LUT + ALU) | 98 / 8,640 | 75 / 8,640 |
-| nextpnr の最高の周波数の見積り | 151.38 MHz (27 MHz で PASS) | 222.22 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 130.11 MHz (27 MHz で PASS) | 222.22 MHz (27 MHz で PASS) |
 
 - `top_raw` (27 MHz をそのままピンへ) も 9K でエラー無しで通った (IOB 2 / 276、`.fs` は 2,069,320 文字)。9K の 1.8 V のピン (8-5) と同じで、道具は止めない
 - **右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので、この本の測る線には使わない (0-3)。IO38・IO37・IO36 は 3.3 V
@@ -555,7 +558,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 9K の `top_div` の H・L | 20K と同じ | 同じ (1200・1500、1300・1400、1350・1350) | 合った |
 | 9K の合成 (0.33) | LUT 56・MUX2_LUT 4・ALU 32・FF 21 | 同じ (DFFR 18・DFFS 3) | 合った |
 | 9K の合成 (0.70+16) | LUT 33・MUX2_LUT 12・ALU 30・FF 21 | 同じ | 合った |
-| 9K の nextpnr (0.33 の `json`) | LUT4 98・151.38 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5) | 合った |
+| 9K の nextpnr (0.33 の `json`) | LUT4 98・130.11 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5) | 合った |
 | 9K の nextpnr (0.70+16 の `json`) | LUT4 75・222.22 MHz | 同じ | 合った |
 | 9K の `top_raw` の配置配線・ビットストリーム | エラー無し・IOB 2 / 276・`.fs` 2,069,320 | 同じ (`No Fmax available`。どちらの版でも) | 合った |
 

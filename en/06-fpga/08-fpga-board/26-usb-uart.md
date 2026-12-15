@@ -7,14 +7,14 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 440bea239715ef875b9f7dd001f8e44f7b587a12
+ja: c9ba9ec181c142ca5a91f3eb19c5b4e5e78f0e55
 ---
 
 # 8-26 Talking to the PC over the board's USB serial — the echo of 7-7 at 27 MHz and 115 200 bps
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The Verilog passed Verilator lint, a simulation on a PC sent 256 characters and counted the replies,
-> and synthesis, place-and-route and bitstream generation were run on a PC. Programming, the exchange in a terminal on the PC and the measurement with the AD3 have not been done.
+> **On hardware, only the echo on the Tang Nano 20K has been checked.** On 2026-12-15 it was loaded into the SRAM of the 20K, and all 256 characters sent from the PC came back without pressing S1.
+> The measurement with the AD3 and programming the 9K have not been done.
 > The "Values to check" are simulation values and calculated values.
 
 Besides programming, the USB-C of the Tang Nano 20K also serves as a **USB serial** port. The programming chip on the board (BL616) shows the PC a serial port,
@@ -80,8 +80,15 @@ module top (
     wire err;
     wire smp;          // the time the receiver read the line (7-2). Not used in this exercise
 
+    // For the first 8 clocks after programming, reset even if the button is not pressed (2-18).
+    // Without this the state of uart_rx starts from a value that is no state, and on hardware it kept sending 0x00
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk) if (!por[3]) por <= por + 1'b1;
+    wire rst = !rst_n || !por[3];
+
     echo_top #(.CLK_HZ(27_000_000), .BAUD(115_200)) u (
-        .clk(clk), .rst(~rst_n), .rxd(rxd), .txd(txd), .smp(smp), .err(err));
+        .clk(clk), .rst(rst), .rxd(rxd), .txd(txd), .smp(smp), .err(err));
 
     assign err_n   = ~err;
     assign rxd_mon = rxd;
@@ -159,7 +166,7 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
 
-Programming (the 4th command) is **not run**. After programming, open a terminal on the PC.
+After programming (the 4th command), open a terminal on the PC.
 
 ```bash
 # bash on WSL2
@@ -167,7 +174,7 @@ python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ```
 
 - `miniterm` is the terminal included in Python's pyserial. It sends typed characters as they are and shows received characters on screen. Quit with Ctrl+]
-- The USB serial chip of the 20K is a BL616, which the PC sees as the 2 ports of an FT2232 (`0403:6010`). On Linux, `/dev/ttyUSB0` is programming (JTAG) and **`/dev/ttyUSB1` is the FPGA UART**, with the by-id name `usb-SIPEED_USB_Debugger_…-if01-port0` (checked on WSL2 on 2026-12-12. How to find it is in step 3 of 8-3). On Windows it becomes `COM3` or similar. Whether the echo comes back has not been seen yet, because programming has not been run
+- The USB serial chip of the 20K is a BL616, which the PC sees as the 2 ports of an FT2232 (`0403:6010`). On Linux, `/dev/ttyUSB0` is programming (JTAG) and **`/dev/ttyUSB1` is the FPGA UART**, with the by-id name `usb-SIPEED_USB_Debugger_…-if01-port0` (checked on WSL2 on 2026-12-12. How to find it is in step 3 of 8-3). On Windows it becomes `COM3` or similar. On 2026-12-15, 256 characters (0x00–0xFF) sent to the 20K 32 at a time all came back
 - If the typed characters appear on screen, the round trip PC → FPGA → PC works. `miniterm` does not show typed characters itself, so the characters you see are the ones the FPGA returned
 - While push button S1 (pin 88) is held, the circuit is in reset and no characters come back
 - **The 20K's USB serial (BL616) drops characters when sending and receiving at the same time.** Even with the inside of the FPGA reduced to one wire (`txd = rxd`), sending 80 characters or more at once returned only 65 ("sending and receiving at the same time drops characters" in the [side note of this exercise (in Japanese)](../../../06-fpga/08-fpga-board/26-uart-limit/README.md), 2026-12-12). When trying the echo, send at most 64 characters at a time
@@ -378,7 +385,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 openFPGALoader -b tangnano9k top.fs
 ```
 
-- The amount used is LUT4 112, ALU 32, DFF 75, IOB 7 (as nextpnr counts), and the estimated maximum clock frequency is 180.90 MHz (PASS at 27 MHz). The `.fs` is 2,069,320 bytes
+- The amount used is LUT4 120, ALU 38, DFF 79, IOB 7 (as nextpnr counts), and the estimated maximum clock frequency is 192.72 MHz (PASS at 27 MHz). The `.fs` is 2,069,320 bytes
 - The port name varies with the PC (`/dev/ttyUSB0`, `/dev/ttyUSB1`, or `COM3` and so on on Windows). The 9K also shows two ports, one for programming and one for serial, so
   if no characters come back, try the other one (**not verified**. To be added when it is connected)
 - The 9K reset is the push button on pin 4, and while it is held no characters come back
@@ -437,8 +444,8 @@ Simulation values and calculated values. Not measured on hardware. Read them wit
 | Delay of the reply (head of the character to head of the reply) | 85.03 µs | |
 | Decoding | the same character as typed comes back | |
 | Reply when 256 characters are sent with no gap | 256 characters. The LED stays off (simulation of the inside of the FPGA. Send at most 64 characters at a time over the 20K's USB serial) | |
-| Amount used | LUT4 117, ALU 32, DFF 75, IOB 7 (as nextpnr counts) | — |
-| Maximum clock frequency | 360.10 MHz (nextpnr estimate. PASS at 27 MHz) | — |
+| Amount used | LUT4 133, ALU 38, DFF 79, IOB 7 (as nextpnr counts) | — |
+| Maximum clock frequency | 369.41 MHz (nextpnr estimate. PASS at 27 MHz) | — |
 
 The exact rate of the 115 200 bps produced by the board's USB serial has **not been measured**. Measuring the length of one character (10 bits) on DIO0 with Logic will tell.
 If it is faster than 115 385 bps, sending continuously with no gap drops characters and lights the LED. Then put a FIFO between the receiver and the transmitter (7-10).
@@ -457,14 +464,19 @@ The files are `sim/26-usb-uart-top.v`, `sim/26-usb-uart-20k.v`, `sim/26-usb-uart
 | Delay of the reply | 85.03 µs | 85.03 µs | Agrees |
 | Range where all come back with a 2-bit gap | 109 000 to 118 000 bps | misreads at 108 000 and 119 000 bps, 256 characters from 109 000 to 118 000 bps (tried in 1 000 bps steps) | Agrees |
 | Upper boundary with no gap | comes back up to 115 500 bps, drops at 116 000 bps | same (tried with 256 characters. Sending longer would drop even just above 115 385 bps) | Agrees |
-| 20K nextpnr usage (`top20k`, `GW2AR-LV18QN88C8/I7`) | LUT4 117, ALU 32, DFF 75, IOB 7 | same (re-run on 2026-12-14) | Agrees |
-| 20K maximum frequency | 360.10 MHz | 360.10 MHz (481.70 MHz estimated before routing) | Agrees |
+| Starting without ever pressing S1 (`sim/26-usb-uart-20k-tb.v`, Icarus Verilog) | 0x41 comes back | it came back. Without `por`, `txd` stays x and the test says FAIL | Agrees |
+| Echo on the real 20K (S1 not pressed) | 256 characters come back | all 8 blocks of 32 characters came back (2026-12-15) | Agrees |
+| 20K nextpnr usage (`top20k`, `GW2AR-LV18QN88C8/I7`) | LUT4 133, ALU 38, DFF 79, IOB 7 | same (re-run on 2026-12-15) | Agrees |
+| 20K maximum frequency | 369.41 MHz | 369.41 MHz (341.88 MHz estimated before routing) | Agrees |
 | 20K `gowin_pack` | makes a `.fs` | 4,618,782 bytes with `-d GW2A-18C` | Agrees |
-| 9K nextpnr usage | LUT4 112, ALU 32, DFF 75, IOB 7 | same | Agrees |
-| 9K maximum frequency | 180.90 MHz | 180.90 MHz (moves by a few MHz with each placement) | Agrees |
+| 9K nextpnr usage | LUT4 120, ALU 38, DFF 79, IOB 7 | same | Agrees |
+| 9K maximum frequency | 192.72 MHz | 192.72 MHz (moves by a few MHz with each placement) | Agrees |
 | 9K `gowin_pack` | makes a `.fs` | 2,069,320 bytes | Agrees |
 
-Numbers not checked: programming (20K and 9K), the port name on the 9K PC, the actual baud rate of the USB serial, and the AD3 measurement (they need the hardware).
+With the version without `por` on the 20K, 0x00 kept arriving at the PC and no character came back as long as S1 was not pressed. yosys had turned the `state` of the receiver into one-hot form (one FF per state, with only the FF of the current state at 1).
+In this form all zeros is no state at all, and that is where it starts if it is never reset. `sim/26-usb-uart-tb.v` applies a reset first, so it does not show this.
+
+Numbers not checked: programming the 9K, the port name on the 9K PC, the actual baud rate of the USB serial, and the AD3 measurement (they need the hardware).
 
 ## Sources
 

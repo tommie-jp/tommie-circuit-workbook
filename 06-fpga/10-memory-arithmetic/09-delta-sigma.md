@@ -99,6 +99,12 @@ module dsdac #(
 
     initial $readmemh("sine256.hex", sine);
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin
+        div = 4'd0; phase = 24'd0; x = 8'd128; acc = 8'd0;
+        out_rc = 1'b0; out_la = 1'b0;
+    end
+
     always @(posedge clk)
         if (!rst_n) begin
             div <= 4'd0; phase <= 24'd0; x <= 8'd128; acc <= 8'd0;
@@ -418,7 +424,7 @@ wires:
 | --- | --- | --- |
 | nextpnr の LUT4・ALU・DFF | 245・38・42 | 159・38・42 |
 | BSRAM・乗算器 (DSP) | 0 / 26・0 | 0 / 26・0 |
-| nextpnr の最高の周波数の見積り | 210.70 MHz (27 MHz で PASS) | 229.78 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 161.32 MHz (27 MHz で PASS) | 229.78 MHz (27 MHz で PASS) |
 
 - `gowin_pack` はエラー無しで `.fs` を書いた
 - 20K のピンの H の電圧と出力抵抗が 9K と同じかは確かめていない。RC の値と、Scope・Spectrum に見えるはずの画面 (図5) は同じ

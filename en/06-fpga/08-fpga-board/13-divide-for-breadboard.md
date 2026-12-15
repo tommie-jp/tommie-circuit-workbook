@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: e5a929ff547044db46fecf5ba340765f96cbcf6f
+ja: 3e834cca01746f6992aedbe63be9e323249691f8
 ---
 
 # 8-13 Signals to the breadboard stay at 3 MHz or below — divide a fast clock before taking it out
@@ -101,6 +101,9 @@ module clkdiv #(
 
     reg  [W-1:0] cnt;
     wire [W-1:0] nxt = (cnt == LAST) ? {W{1'b0}} : cnt + 1'b1;
+
+    // Values right after programming. The circuit starts here even if the reset (S1) is never pressed (2-18)
+    initial begin cnt = {W{1'b0}}; out = 1'b1; end
 
     always @(posedge clk)
         if (rst) begin
@@ -474,7 +477,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 | ALU | 32 | 30 |
 | FF | 21 | 21 |
 | LUT4 of nextpnr (LUT + ALU) | 98 / 8,640 | 75 / 8,640 |
-| Estimated maximum frequency (nextpnr) | 151.38 MHz (PASS at 27 MHz) | 222.22 MHz (PASS at 27 MHz) |
+| Estimated maximum frequency (nextpnr) | 130.11 MHz (PASS at 27 MHz) | 222.22 MHz (PASS at 27 MHz) |
 
 - `top_raw` (27 MHz straight to a pin) also passed with no error on the 9K (IOB 2 / 276, `.fs` 2,069,320 characters). As with the 1.8 V pins of the 9K (8-5), the tools do not stop you
 - **`IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used for the lines measured in this book (0-3). IO38, IO37 and IO36 are 3.3 V
@@ -555,7 +558,7 @@ and for the 9K `sim/13-divide-for-breadboard.v` `sim/13-divide-for-breadboard.cs
 | 9K, H and L of `top_div` | same as the 20K | same (1200, 1500; 1300, 1400; 1350, 1350) | Agrees |
 | 9K synthesis (0.33) | LUT 56, MUX2_LUT 4, ALU 32, FF 21 | same (DFFR 18, DFFS 3) | Agrees |
 | 9K synthesis (0.70+16) | LUT 33, MUX2_LUT 12, ALU 30, FF 21 | same | Agrees |
-| 9K nextpnr (`json` of 0.33) | LUT4 98, 151.38 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5) | Agrees |
+| 9K nextpnr (`json` of 0.33) | LUT4 98, 130.11 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5) | Agrees |
 | 9K nextpnr (`json` of 0.70+16) | LUT4 75, 222.22 MHz | same | Agrees |
 | 9K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 276, `.fs` 2,069,320 | same (`No Fmax available` with both versions) | Agrees |
 

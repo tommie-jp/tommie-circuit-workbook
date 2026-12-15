@@ -23,6 +23,8 @@ module top_lcd (
     // 色と de は lcd_clk の立ち上がりの 1 クロック (37 ns) 前に決まっている
     reg [15:0] rgb_q;
     reg [2:0]  sync_q;
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin rgb_q = 16'd0; sync_q = 3'd0; end
     always @(posedge clk)
         if (!rst_n) begin
             rgb_q  <= 16'd0;

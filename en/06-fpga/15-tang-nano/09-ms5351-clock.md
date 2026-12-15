@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 89cfa418d7cc4ea6908aea7c88f5166d4ee4802f
+ja: 6588abd215c236f68ecf7035a7042bc11f71b8ed
 ---
 
 # 15-9 Change the Frequency with the 20K's Clock Generator IC (MS5351) and Count It inside the FPGA
@@ -567,7 +567,7 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | serial lines (window shortened to 2 ms, 3 lines) | 50 000, 100 000, 0 for 25 MHz, 50 MHz, stopped | the same | Agrees |
 | place-and-route | all 3 MS5351 clocks above 200 MHz | estimates of 353 MHz or more (LUT4 1295, ALU 444, DFF 717, IOB 12) | Agrees |
 
-The testbench sets `rst` to 1 at the start, so the fault of "never reset until S1 is pressed" did not show in simulation. It was found when no line came out on hardware, and fixed by adding `por` to `top.v`.
+The testbench sets `rst` to 1 at the start, so the fault of "never reset until S1 is pressed" did not show in simulation. It was found when no line came out on hardware, and fixed by adding `por` to `top.v`. What had stopped was the `state` of `dec_tx`: yosys had turned it into one-hot form (one FF per state), and it started from all zeros, which is no state at all (8-26).
 
 Not checked: the LED flashes by eye, measurement with the AD3, running on batteries, `-s` (saving the settings), inputs above 133 MHz.
 

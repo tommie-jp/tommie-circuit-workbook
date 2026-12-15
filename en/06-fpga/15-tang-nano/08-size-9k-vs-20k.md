@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 2c3a2b57d8edc485ab057294269c2dfb837e4ebc
+ja: d47d679ba87c1abac2b2db424fda03ac30cb0445
 ---
 
 # 15-8 See the Size Difference in Numbers — the Same Designs Synthesized for the 9K and the 20K
@@ -196,8 +196,8 @@ The numbers of nextpnr's `Device utilisation` (the run with no seed). The ( ) is
 | --- | --- | --- | --- | --- | --- | --- |
 | blink | 9K | 42 (0.5 %) | 25 (0.4 %) | 26 | 0 | 4 |
 | blink | 20K | 40 (0.2 %) | 25 (0.2 %) | 26 | 0 | 3 |
-| echo | 9K | 112 (1.3 %) | 75 (1.2 %) | 32 | 0 | 7 |
-| echo | 20K | 117 (0.6 %) | 75 (0.5 %) | 32 | 0 | 5 |
+| echo | 9K | 120 (1.4 %) | 79 (1.2 %) | 38 | 0 | 7 |
+| echo | 20K | 133 (0.6 %) | 79 (0.5 %) | 38 | 0 | 5 |
 | hdmi | 9K | 336 (3.9 %) | 55 (0.8 %) | 178 | 0 | 10 |
 | hdmi | 20K | 335 (1.6 %) | 70 (0.5 %) | 178 | 0 | 10 |
 | rv | 9K | 2,077 (24.0 %) | 820 (12.7 %) | 398 | 2 (7.7 % of 26) | 5 |
@@ -205,7 +205,7 @@ The numbers of nextpnr's `Device utilisation` (the run with no seed). The ( ) is
 | container size | 9K | 8,640 | 6,480 | 6,480 | 26 | 276 |
 | container size | 20K | 20,736 | 15,552 | 15,552 | 46 | 384 |
 
-- **The counts are almost the same, and the shares become 1/2.4.** The LUT4 difference is 1 to 5 (34 for rv, 1.6 %). The synthesis tool chooses slightly different structures for each family
+- **The counts are almost the same, and the shares become 1/2.4.** The LUT4 difference is 1 to 13 (34 for rv, 1.6 %). The synthesis tool chooses slightly different structures for each family
 - **The ALU count is the same for all 4.** The number of adder digits is decided by the Verilog
 - Only hdmi's flip-flops differ, 55 and 70, by 15. How the synthesis table (`stat`) counts was not traced, so the reason is **unknown**
 - echo and blink have fewer IOBs on the 20K because the wires to the AD3 (`rxd_mon`, `txd_mon`, `blink_out`) are not connected on the 20K
@@ -219,7 +219,7 @@ The maximum frequency is nextpnr's estimate (`Max frequency`, the value after ro
 | Design | Clock looked at | 9K | 20K | Ratio (no-seed run) |
 | --- | --- | --- | --- | --- |
 | blink | 27 MHz | 153 to 171 MHz | 276 to 303 MHz | 1.78 times |
-| echo | 27 MHz | 181 to 199 MHz | 345 to 380 MHz | 1.91 times |
+| echo | 27 MHz | 193 to 220 MHz | 343 to 394 MHz | 1.96 times |
 | hdmi | pixel 25.2 MHz | 83 to 85 MHz | 144 to 158 MHz | 1.73 times |
 | rv | 27 MHz | 74 to 84 MHz | 148 to 156 MHz | 1.97 times |
 
@@ -256,12 +256,12 @@ Tests of the circuits' behavior are in the original exercises (8-4, 8-25, 8-26, 
 | lint (`-Wall`, echo and rv wrappers) | (not stated) | 0 warnings (rv excludes the inside of PicoRV32 with `lint.vlt` of 11-16) | supplementary |
 | lint (hdmi wrapper) | (not stated) | **not run** (it needs models of the Gowin primitives; checked by synthesis passing) | — |
 | resources used (8 rows) | the table above | the same (copied from the script output) | Agrees |
-| maximum frequency (8 rows × 4 runs) | the ranges in the table above | blink 170.97, 153.44, 167.62, 167.79 / 303.49, 278.01, 283.69, 276.09; echo 180.90, 181.52, 198.81, 195.47 / 344.95, 350.14, 379.94, 356.25; hdmi 83.37, 84.21, 83.02, 84.93 / 144.15, 148.99, 151.98, 158.20; rv 75.64, 73.84, 74.87, 83.65 / 148.65, 148.26, 149.63, 156.40 MHz (9K / 20K; no seed, 1, 2, 3) | Agrees |
+| maximum frequency (8 rows × 4 runs) | the ranges in the table above | blink 170.97, 153.44, 167.62, 167.79 / 303.49, 278.01, 283.69, 276.09; echo 192.72, 219.73, 202.92, 210.66 / 378.07, 386.85, 393.70, 342.82; hdmi 83.37, 84.21, 83.02, 84.93 / 144.15, 148.99, 151.98, 158.20; rv 75.64, 73.84, 74.87, 83.65 / 148.65, 148.26, 149.63, 156.40 MHz (9K / 20K; no seed, 1, 2, 3) | Agrees |
 | `.fs` size | the table above | the same | Agrees |
 | 20K hdmi left with `ELVDS_OBUF` | `gowin_pack` stops | stopped with `cannot be placed - location is a True LVDS pin` | Agrees |
 | 20K hdmi with `TLVDS_OBUF` and `LVDS25` | passes | the `.fs` was made (the p and n pins each written with `IO_LOC`) | Agrees |
 | PLL settings | the same for both devices | `gowin_pll -d "GW1NR-9 C6/I5"` and `-d "GW2AR-18 C8/I7"` give the same 3 values for 27 MHz → 126 MHz | Agrees |
-| the 9K numbers and the original exercises | the same as 8-4, 8-26, 11-17 | blink LUT4 42, 170.97 MHz; echo LUT4 112, 180.90 MHz; rv LUT4 2,077, 75.64 MHz, the same as the tables of the original exercises | Agrees |
+| the 9K numbers and the original exercises | the same as 8-4, 8-26, 11-17 | blink LUT4 42, 170.97 MHz; echo LUT4 120, 192.72 MHz; rv LUT4 2,077, 75.64 MHz, the same as the tables of the original exercises | Agrees |
 
 Not checked: programming and operation on hardware (either board), whether the 20K HDMI shows a picture, the direction of the 20K button (8-25), the maximum frequency on hardware.
 

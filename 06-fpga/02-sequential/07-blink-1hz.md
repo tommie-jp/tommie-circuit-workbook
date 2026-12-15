@@ -97,6 +97,9 @@ module blink #(
 
     reg [W-1:0] cnt;
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin cnt = {W{1'b0}}; led = 1'b0; end
+
     always @(posedge clk)
         if (rst) begin
             cnt <= {W{1'b0}};

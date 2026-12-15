@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: a6426f4dfc528ff1d276c9d4695302214a84cdf3
+ja: e98b2f74d889640ebb9e90318f01364fadeeac6d
 ---
 
 # 15-5 Drive a 40-Pin RGB LCD — 480 × 272 with a 9 MHz Dot Clock
@@ -85,6 +85,9 @@ This exercise chose `tick`. It is the form of 8-13, "do not use a divided signal
 ```verilog
     reg [1:0] phase;            // 0 → 1 → 2 → 0. Which clock within the pixel
     assign tick = (phase == 2'd2);
+
+    // Values right after programming. The circuit starts here even if the reset (S1) is never pressed (2-18)
+    initial begin phase = 2'd0; lcd_clk = 1'b0; x = 10'd0; y = 10'd0; end
 
     always @(posedge clk)
         if (rst) begin

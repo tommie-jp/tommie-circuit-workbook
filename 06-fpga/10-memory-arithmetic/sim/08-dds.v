@@ -9,6 +9,8 @@ module dds16 #(
     output           sync               // 位相の前半 (0〜π) だけ 1。IO29 へ
 );
     reg [23:0] phase;
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial phase = 24'd0;
 
     // 16 語の正弦の表: floor(127.5 + 127.5 × sin(2π i / 16) + 0.5)
     function [7:0] sine16(input [3:0] i);

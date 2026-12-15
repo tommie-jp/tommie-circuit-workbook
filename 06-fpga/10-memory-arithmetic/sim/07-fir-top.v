@@ -20,6 +20,13 @@ module fir_top (
     reg  [7:0] x;        // fir5 に入れる標本
     reg        ce;       // 1 標本ごとに 1 クロックだけ 1
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin
+        ph = 5'd0; slot = 5'd0;
+        adc_cs_n = 1'b1; adc_sclk = 1'b0; adc_din = 1'b0;
+        got = 8'd0; x = 8'd0; ce = 1'b0;
+    end
+
     always @(posedge clk) begin
         if (rst) begin
             ph <= 5'd0; slot <= 5'd0;

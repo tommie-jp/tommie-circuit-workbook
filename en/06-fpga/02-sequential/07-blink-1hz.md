@@ -6,7 +6,7 @@ title: Dividing the clock to blink an LED at 1 Hz
 tier: 50
 source: 自作
 device: WEB
-ja: 933d4cadac5ea4ca6c7af6439183c127b1bdfb57
+ja: 67e28a8aadfe138f88cbfeb0fcf514ef09ae474e
 ---
 
 # 2-7 Dividing the clock to blink an LED at 1 Hz
@@ -97,6 +97,9 @@ module blink #(
     localparam [W-1:0] LAST = HALF[W-1:0] - 1'b1;
 
     reg [W-1:0] cnt;
+
+    // Values right after programming. The circuit starts here even if the reset (S1) is never pressed (2-18)
+    initial begin cnt = {W{1'b0}}; led = 1'b0; end
 
     always @(posedge clk)
         if (rst) begin

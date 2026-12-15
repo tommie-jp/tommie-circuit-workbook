@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 3a37ee6e7a1352a22ab0fc6e39e7e7d3844fe0cf
+ja: 41ba44b78c82b9ea2d8340b1ec0c1fe4236be8a2
 ---
 
 # 15-1 Lighting the RGB LED (WS2812) on the 20K Board — the Circuit of 7-12 at 27 MHz
@@ -83,6 +83,8 @@ module top #(
     reg  [2:0]   seg;                  // 0–5. Which two colors we are between
     reg  [4:0]   lvl;                  // 0–30. Position within the segment
     reg          start;
+    // Values right after programming. The circuit starts here even if the reset (S1) is never pressed (2-18)
+    initial begin tcnt = {W{1'b0}}; seg = 3'd0; lvl = 5'd0; start = 1'b0; end
     wire         busy;
 
     // The rising color is lvl, the falling color is 31 - lvl, a still color is 31 or 0 (brightness up to about 1/8 of 255)

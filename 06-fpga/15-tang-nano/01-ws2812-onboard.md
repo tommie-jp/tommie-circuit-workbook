@@ -82,6 +82,8 @@ module top #(
     reg  [2:0]   seg;                  // 0〜5。どの 2 色の間にいるか
     reg  [4:0]   lvl;                  // 0〜30。区間の中の位置
     reg          start;
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin tcnt = {W{1'b0}}; seg = 3'd0; lvl = 5'd0; start = 1'b0; end
     wire         busy;
 
     // 上がる色は lvl、下がる色は 31 - lvl、止まっている色は 31 か 0 (明るさは 255 の約 1/8 まで)

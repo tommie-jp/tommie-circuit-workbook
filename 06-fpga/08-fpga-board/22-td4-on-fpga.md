@@ -188,7 +188,7 @@ openFPGALoader -b tangnano9k top_td4.fs
 
 | 回路 | 合成した結果 (yosys 0.33) | nextpnr の最高の周波数の見積り |
 | --- | --- | --- |
-| `top_td4` (9K) | LUT 50 (LUT1 25・LUT2 8・LUT3 8・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 27 MHz のクロック 150.74 MHz、TD4 のクロック 226.24 MHz |
+| `top_td4` (9K) | LUT 50 (LUT1 25・LUT2 8・LUT3 8・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 27 MHz のクロック 156.94 MHz、TD4 のクロック 249.88 MHz |
 
 yosys 0.70+16 で合成すると、9K でも LUT 28 (LUT1 8・LUT2 1・LUT3 5・LUT4 14)・ALU 29・FF 35、nextpnr の LUT4 62 になる。
 最高の周波数の見積りは `div.clk` 207.34 MHz・`cpu.clock` 182.25 MHz (クロックの名前も版で変わる)。
@@ -289,7 +289,13 @@ module top20k (
     output [3:0] out,       // ヘッダの 1・2・5・8 番 (IO73・IO74・IO77・IO27)。AD3 の DIO3〜DIO0
     output       td4_clk    // ヘッダの 9 番 (IO28)。AD3 の DIO4
 );
-    top_td4 u (.clk(clk), .rst_n(~btn), .sw_n(sw_n), .led_n(led_n), .out(out), .td4_clk(td4_clk));
+    // 書き込んだ直後の 8 クロックは、S1 を押さなくてもリセットする (2-18)
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk) if (!por[3]) por <= por + 1'b1;
+    wire rst_i = btn || !por[3];
+
+    top_td4 u (.clk(clk), .rst_n(~rst_i), .sw_n(sw_n), .led_n(led_n), .out(out), .td4_clk(td4_clk));
 endmodule
 ```
 
@@ -375,9 +381,9 @@ openFPGALoader -b tangnano20k top20k.fs
 
 | 回路 | 合成した結果 (yosys 0.70+16) | nextpnr の最高の周波数の見積り |
 | --- | --- | --- |
-| `top20k` | LUT 28 (LUT1 7・LUT2 5・LUT3 7・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29。nextpnr の数え方で LUT4 62・ALU 34・DFF 35・IOB 15 | 27 MHz のクロック 353.86 MHz、TD4 のクロック 338.29 MHz |
+| `top20k` | LUT 32 (LUT1 9・LUT2 7・LUT3 7・LUT4 9)・FF 39 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1・DFF 1・DFFE 3)・ALU 33。nextpnr の数え方で LUT4 72・ALU 40・DFF 39・IOB 15 | 27 MHz のクロック 334.90 MHz、TD4 のクロック 390.02 MHz |
 
-- `top20k` の FF のうち DFFR・DFFRE の 23 個は `blink` (22 ビットのカウンタと `slow`)、DFFC・DFFCE の 12 個が TD4 の分
+- `top20k` の FF のうち DFFR・DFFRE の 23 個は `blink` (22 ビットのカウンタと `slow`)、DFFC・DFFCE の 12 個が TD4 の分、残りの DFF・DFFE の 4 個が自動リセットの `por`
 - TD4 のレジスタは A・B・OUT・PC の 4 ビット × 4 と桁上げの 1 ビットで 17 ビットあるが、合成すると 12 個になった。
   ROM の中身が決まっていて、どこにも効かないレジスタを yosys が消したと見られる。どう消えたかは 8-23 で報告を読む
 - TD4 のクロックは 5 Hz で使うので、最高の周波数の見積りより 8 千万倍以上遅い。間に合いの心配は無い
@@ -450,13 +456,14 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で�
 | lint (`top_td4.v blink.v TD4.v`、`-Wall`) | 10 件 (ASSIGNDLY 5・PROCASSINIT 2・SYNCASYNCNET 3) | 同じ 10 件。`top_td4.v` の `slow` が 1 件 | 合った |
 | TD4 の `out` の並び (12 クロック) | 0011 0110 1100 1000 1000 1100 0110 0011 0001 0001 0011 0110 | 同じ。pc は 1〜9、0、1、2 | 合った |
 | 図3 の 4 本の pattern | `out3`〜`out0` の 13 個ずつ | 上の並びから読み直して同じ | 合った |
-| 合成 `top20k` (0.70+16) | LUT 28 (7・5・7・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29 | 同じ | 合った |
-| nextpnr `top20k` | LUT4 62・ALU 34・DFF 35・IOB 15、353.86 MHz・338.29 MHz | 同じ (`u.clk`・`u.cpu.clock`)。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
+| 合成 `top20k` (0.70+16) | LUT 32 (9・7・7・9)・FF 39 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1・DFF 1・DFFE 3)・ALU 33 | 同じ | 合った |
+| nextpnr `top20k` | LUT4 72・ALU 40・DFF 39・IOB 15、334.90 MHz・390.02 MHz | 同じ (`u.clk`・`u.cpu.clock`)。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
 | 9K の合成 `top_td4` (0.33) | LUT 50 (25・8・8・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 同じ | 合った |
-| 9K の nextpnr `top_td4` (0.33 の `json`) | 27 MHz のクロック 150.74 MHz、TD4 のクロック 226.24 MHz | 同じ (`div.clk` 150.74・`slow` 226.24。使用量は LUT4 86・ALU 36・DFF 35・IOB 15) | 合った |
+| 9K の nextpnr `top_td4` (0.33 の `json`) | 27 MHz のクロック 156.94 MHz、TD4 のクロック 249.88 MHz | 同じ (`div.clk` 156.94・`slow` 249.88。使用量は LUT4 86・ALU 36・DFF 35・IOB 15) | 合った |
 | 9K の nextpnr `top_td4` (0.70+16 の `json`) | LUT 28 (8・1・5・14)・ALU 29・FF 35、LUT4 62、207.34 MHz・182.25 MHz | 同じ (`div.clk`・`cpu.clock`) | 合った |
 
 20K の配置配線は、ピンをヘッダの 3 番 (IO75)・4 番 (IO85) から外したあと (8-6 と同じ並び) 回し直した。最高の周波数の見積りは 385.06 MHz・406.67 MHz から 353.86 MHz・338.29 MHz に変わり (置き場所が変わるため)、使った量とビットストリームの大きさは変わらなかった。
+2026-12-15 に `top20k` へ自動リセット (`por`)、`blink` に `initial` を足して回し直した。20K は LUT4 が 62 から 72、DFF が 35 から 39 に増えた。9K の使った量は変わらない。
 
 確かめていない数: 実機 (20K・9K) の DIP スイッチ・LED・AD3 の測定。
 

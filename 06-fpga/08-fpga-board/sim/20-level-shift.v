@@ -10,6 +10,8 @@ module top_level (
 
     reg [11:0] cnt;
     reg        sq;
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin cnt = 12'd0; sq = 1'b0; end
     always @(posedge clk)
         if (!rst_n) begin
             cnt <= 12'd0;

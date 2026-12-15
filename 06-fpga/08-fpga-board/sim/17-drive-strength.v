@@ -10,6 +10,9 @@ module top_drive (
     reg [8:0] cnt;
     reg       q;
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin cnt = 9'd0; q = 1'b0; end
+
     always @(posedge clk)
         if (!rst_n) begin
             cnt <= 9'd0;

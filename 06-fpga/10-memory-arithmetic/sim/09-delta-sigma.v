@@ -19,6 +19,12 @@ module dsdac #(
 
     initial $readmemh("sine256.hex", sine);
 
+    // 書き込んだ直後の値。リセット (S1) を押さなくてもここから始まる (2-18)
+    initial begin
+        div = 4'd0; phase = 24'd0; x = 8'd128; acc = 8'd0;
+        out_rc = 1'b0; out_la = 1'b0;
+    end
+
     always @(posedge clk)
         if (!rst_n) begin
             div <= 4'd0; phase <= 24'd0; x <= 8'd128; acc <= 8'd0;
