@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 862510e7fab96bdfa69c1a89cb0ec1e869abeea3
+ja: 97d5ef38a64f8210c3f626287257a91e8d9c3c8e
 ---
 
 # 15-9 Change the Frequency with the 20K's Clock Generator IC (MS5351) and Count It inside the FPGA
@@ -15,13 +15,15 @@ ja: 862510e7fab96bdfa69c1a89cb0ec1e869abeea3
 > [!WARNING]
 > **This exercise has not been built on hardware.** The Verilog passed the Verilator lint; the values counted in a PC simulation were turned back from UART characters and read;
 > and synthesis, place-and-route and bitstream generation for the Tang Nano 20K passed with Yosys, nextpnr and gowin_pack.
-> Programming, setting the MS5351 and reading on the PC terminal have not been done. "Values to check" are calculated and simulated values.
+> What was checked on a real 20K is entering the BL616 terminal and showing the current settings with `pll` (2026-12-15).
+> Programming, changing a frequency and measuring with the AD3 have not been done. "Values to check" are calculated and simulated values.
 
 Besides the 27 MHz crystal, the Tang Nano 20K has 3 **clocks whose frequency can be changed from the PC**.
 They come from the clock generator IC MS5351, set by typing at the terminal of the board's programming chip (BL616). **You can change the clock going into the circuit without reprogramming the FPGA.**
 
 In this exercise one of the MS5351 outputs (CLK1, FPGA pin 11) is counted by a **frequency counter** inside the FPGA,
 and the result is sent to the PC over the board's USB serial (8-26). The reference is the 27 MHz crystal.
+Before that, divided-down waves are viewed on the oscilloscope of the Analog Discovery 3 (AD3) to check that the settings typed at the terminal take effect ("Checking with the AD3").
 
 There are 2 new principles.
 
@@ -29,15 +31,15 @@ There are 2 new principles.
    Narrow the crossing signals down to 1 bit, and read the multi-bit number after it has stopped changing (a continuation of 9-7 and 9-8)
 2. **The ±1 count error.** The edges of the one-second window and the edges of the wave being counted are not aligned. The count moves by 1
 
-There is no Analog Discovery 3 or instrument screen figure (it runs with only the wiring on the board, and what you read is the number on the PC terminal).
-The wiring diagram shows only the wiring that runs the board on batteries (Fig. 2).
+The frequency counter does not use the AD3: it runs with only the wiring on the board, and what you read is the number on the PC terminal.
 
 ## Setting the MS5351
 
-The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). **None of it has been run.**
+The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). Only steps 1 and 2 were run on a real board; the commands of step 3 have not been typed yet.
 
 1. Open the board's serial port on a PC terminal (115 200 bps; 8-26)
-2. Type `Ctrl+x`, `Ctrl+c` and press Enter. You enter the BL616 terminal
+2. Type `Ctrl+x`, `Ctrl+c` and press Enter. When `TangNano20K />` appears, you are in the BL616 terminal.
+   In the VS Code Serial Monitor, typing `^x` sends it as plain characters, so send `18`, `03`, `03` in hexadecimal (section 1 of [the side note (in Japanese)](../../../06-fpga/15-tang-nano/09-ms5351-clock/README.md))
 3. Type the following commands
 
 | Command | What it does |
@@ -45,6 +47,7 @@ The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). **None o
 | `pll_clk O1=50M` | puts out 50 MHz on CLK1 |
 | `pll_clk` | shows the current settings (`[EN]` is on, `[DIS]` is stopped) |
 | `pll_clk O1` | stops CLK1 |
+| `pll` | shows and changes the settings down to the divider ratios (section 2 of [the side note (in Japanese)](../../../06-fpga/15-tang-nano/09-ms5351-clock/README.md)) |
 | `pll_clk -s` | saves the settings (can also be written together with a setting, as `pll_clk O2=100M -s`) |
 | `choose uart` | goes back from the BL616 terminal to the state connected to the FPGA's UART |
 
@@ -54,9 +57,9 @@ The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). **None o
 | CLK1 | `O1` | 11 |
 | CLK2 | `O2` | 13 |
 
-- The pairing of CLK1 and `O1` is certain, because the wiki gives `pll_clk O1=50M` as "put 50 M on CLK1". That `O0` corresponds to CLK0 is not written in the wiki (an expectation from the numbers)
+- The pairing of CLK1 and `O1` is certain, because the wiki gives `pll_clk O1=50M` as "put 50 M on CLK1". That `O0` is CLK0 and `O2` is CLK2 is an expectation from the numbers; "Checking with the AD3" shows whether it holds
 - **The range and step of the frequencies the MS5351 can put out were not checked.** The wiki examples are 50 MHz and 100 MHz
-- A new board comes with a circuit Sipeed wrote (the LiteX terminal). The MS5351 settings on a new board were not checked
+- A new board comes with a circuit Sipeed wrote (the LiteX terminal). On the 20K at hand, `pll` showed all 3 outputs as `[DIS]` (stopped)
 
 ## Crossing between 2 clocks
 
@@ -309,7 +312,7 @@ Programming (the 4th step) has not been run.
 
 Fig. 2 is the wiring that runs the programmed Tang Nano 20K on 3 AA batteries (4.5 V). Setting the MS5351 and reading the count are done from the PC over USB, so keep the USB connected meanwhile (with D<sub>1</sub>, the batteries can stay connected too).
 
-![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/15-tang-nano/breadboard/09-ms5351-clock.svg)
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/15-tang-nano/breadboard/09-ms5351-clock-1.svg)
 
 <details><summary>Figure source (breadboard fence)</summary>
 
@@ -348,9 +351,163 @@ wires:
   If it does not run, change to 4 NiMH cells (4.8 V) or power it from USB-C
 - Only the board's current (expected around 100 mA; not measured) flows through the breadboard, within the board's limits (200 mA per hole, 500 mA in total)
 
+## Checking with the AD3
+
+The 3 outputs of the MS5351 are connected to FPGA pins but do not come out on the headers. 50 MHz is also too fast to view on a breadboard (up to 3 MHz).
+So the 3 clocks are **divided by 64** inside the FPGA, put out on IO73, IO74 and IO75 of the header, and read with the AD3 oscilloscope. **64 times the reading is the MS5351 frequency**; 50 MHz becomes 781.25 kHz.
+
+### The divider circuit
+
+The top module `top_mon` in `sim/09-ms5351-clock-mon.v` is just 3 copies of the following `div64`.
+
+```verilog
+// Divide by 64. The top bit of a 6-bit counter is a square wave with H and L of 32 clocks each
+module div64 (
+    input  clk,
+    output q
+);
+    reg [5:0] cnt;
+    initial cnt = 6'd0;
+    always @(posedge clk) cnt <= cnt + 6'd1;
+    assign q = cnt[5];
+endmodule
+```
+
+| MS5351 | FPGA input | Output divided by 64 | Breadboard hole |
+| --- | --- | --- | --- |
+| CLK0 | pin 10 | IO73 (header pin 1) | i10 |
+| CLK1 | pin 11 | IO74 (header pin 2) | i11 |
+| CLK2 | pin 13 | IO75 (header pin 3) | i12 |
+
+```bash
+# WSL2 bash (in 06-fpga/15-tang-nano/sim)
+yosys -p "read_verilog 09-ms5351-clock-mon.v; synth_gowin -family gw2a -top top_mon -json mon.json"
+nextpnr-himbaechel --json mon.json --write mon-pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=09-ms5351-clock-mon.cst --freq 200
+gowin_pack -d GW2A-18C -o mon.fs mon-pnr.json
+openFPGALoader -b tangnano20k mon.fs
+```
+
+Programming (the last line) has not been run. It writes to SRAM, so unplugging and replugging USB brings the original circuit back.
+
+### Schematic
+
+![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/15-tang-nano/circuit/09-ms5351-clock.svg)
+
+<details><summary>Figure source (circuit fence)</summary>
+
+```circuit
+# Schematic (tommie-fence circuit fence)
+title: Fig. 3 CLK0 and CLK1 divided by 64, on AD3 1+ and 2+
+parts:
+  AD:
+    type: device
+    at: 2,4.25
+    label: AD3 Scope
+    pins: [1+, 2+, 1-, 2-, GND]
+    turn: mirror
+  U1: tang-nano-20k 8,6
+  G1: ground 4,5.5
+  G2: ground 5.5,9.5
+wires:
+  - AD.1+ -- U1.IO73
+  - AD.2+ -- U1.IO74
+  - AD.1- -| 4,5.5
+  - AD.2- -| 4,5.5
+  - AD.GND -| 4,5.5
+  - U1.GND20 -| 5.5,9.5
+```
+
+</details>
+
+### Wiring diagram
+
+![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/15-tang-nano/breadboard/09-ms5351-clock-2.svg)
+
+<details><summary>Figure source (bread fence)</summary>
+
+```bread
+# Breadboard wiring diagram (tommie-fence bread fence)
+title: Fig. 4 20K IO73 and IO74 to the AD3 scope. USB power
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Scope
+    pins: [1+, 2+, 1-, 2-, GND]
+wires:
+  - j29 -- -b29 black
+  - AD.1+ -- i10 yellow
+  - AD.2+ -- i11 blue
+  - AD.1- -- -b15 black
+  - AD.2- -- -b17 black
+  - AD.GND -- -b19 black
+```
+
+</details>
+
+- The board stays connected to the PC while you use the terminal, so the 5 V of USB-C is the only supply needed. The batteries (Fig. 2) are not needed
+- The bottom − rail is GND. The board's GND (pin 20, column 29) and the AD3's 1−, 2− and GND go into it
+- To view CLK2, move the 2+ wire from i11 to i12 (IO75)
+- IO73 to IO75 are 3.3 V. Do not connect the AD3's V+
+
+### Instrument settings
+
+| Item | Value |
+| --- | --- |
+| Scope | 1+ = IO73, 2+ = IO74. Vertical 1 V/div for both |
+| Time base | 500 ns/div |
+| Trigger | rising edge of 2+, 1.65 V |
+| Measurements | Frequency and Maximum of both |
+
+![Oscilloscope screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/15-tang-nano/scope/09-ms5351-clock.svg)
+
+<details><summary>Figure source (scope fence)</summary>
+
+```scope
+# Oscilloscope screen (tommie-fence scope fence)
+title: Fig. 5 CLK0 (CH1) and CLK1 (CH2), divided by 64
+time: 500ns/div
+trigger: ch2 rising 1.65V
+ch1: {wave: square 390.625kHz 1.65V offset 1.65V, range: 1V/div, position: 0.5div}
+ch2: {wave: square 781.25kHz 1.65V offset 1.65V, range: 1V/div, position: -3.5div}
+measure: [freq, vmax]
+```
+
+</details>
+
+The figure shows ideal waveforms. The phase relation of CH1 and CH2 is not fixed (it may differ from the figure on hardware).
+
+### Type at the terminal and read with the AD3
+
+Program `mon.fs`, then open the terminal and enter the BL616 terminal. Type from the top, and read Frequency on the AD3 after each step.
+
+| Step | Command | Value to check (calculated) | Hardware (read and fill in) |
+| --- | --- | --- | --- |
+| 1 | (before typing) | no change on IO73 or IO74 (when `[DIS]`) | |
+| 2 | `pll_clk O0=25M` | IO73 is 390.6 kHz | |
+| 3 | `pll_clk O1=50M` | IO74 is 781.3 kHz | |
+| 4 | `pll` | write down the values of P, D and O | |
+| 5 | `pll P0:32,0,1`, `pll D1@P0:16,0,1`, `pll O1@D1:0,0` | IO74 stays at 781.3 kHz | |
+| 6 | `pll D1@P0:32,0,1` | IO74 halves to 390.6 kHz | |
+| 7 | `pll O1@D1:2,0` | IO74 is 97.7 kHz (a quarter) | |
+| 8 | `pll_clk O1` | IO74 stops | |
+
+- The forms in steps 5 to 7 were put together from the usage that `pll` prints; whether they are accepted has not been checked. The calculation is **reference 25 MHz × P ÷ D ÷ 2<sup>rdiv</sup> ÷ 64**.
+  If one is refused, compare it with the latest `pll` output and correct the form
+- If step 3 gives 843.8 kHz (54 MHz), the reference is 27 MHz, not 25 MHz. If step 7 gives 195.3 kHz, `rdiv` is the ratio itself, not a power of 2
+- If IO74 is the one that moves in step 2, the expected pairing of `O0` and CLK0 is wrong
+- Changing P0 in step 5 may also move CLK0 (IO73), which uses P0
+- The settings are not saved unless you add `-s`. To go back, stop the outputs with `pll_clk O0` and `pll_clk O1`
+
 ## Values to check
 
-Calculated and simulated values, not checked on hardware. One line a second appears on the PC terminal (`python3 -m serial.tools.miniterm <port> 115200`).
+From here on these are the values of the frequency counter (`top.v`): calculated and simulated values, not checked on hardware. One line a second appears on the PC terminal (`python3 -m serial.tools.miniterm <port> 115200`).
 
 | Operation | Line to look for | Hardware (read and fill in) |
 | --- | --- | --- |
@@ -360,8 +517,8 @@ Calculated and simulated values, not checked on hardware. One line a second appe
 | the board's LED (pin 15) | turns on and off every second (the sign of a report) | |
 | deviation from 50 MHz | the difference between the crystal and MS5351 errors appears (for example, a reading of 50 000 500 is +10 ppm) | |
 
-- The MS5351 output is made from the crystal connected to the MS5351. Whether that is the same as the FPGA's 27 MHz crystal or a different one was **not checked**.
-  If it is the same crystal, the errors cancel and the reading is almost the set value. If different, the difference between the 2 crystals shows
+- The MS5351 reference is taken to be 25 MHz, separate from the FPGA's 27 MHz crystal (inferred from the `pll` output; section 3 of [the side note (in Japanese)](../../../06-fpga/15-tang-nano/09-ms5351-clock/README.md)).
+  If they are separate, the difference between the 2 crystals shows in the reading. If it is the same crystal, the errors cancel and the reading is almost the set value
 - What comes out when a frequency that cannot be set is typed was not checked. Look at the current setting with `pll_clk` before comparing it with the reading
 
 ## Verification by simulation
@@ -381,7 +538,16 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | changing to pin 10 or 13 | place-and-route passes | passed | Agrees |
 | bitstream | 4,618,782 bytes | the same | Agrees |
 
-Not checked: programming, operating the BL616 terminal, the pairing of `O0` and CLK0, the MS5351's frequency range and step, its settings on a new board and its reference crystal,
+`sim/09-ms5351-clock-mon.v`, `-mon.cst` and `-mon-tb.v` of "Checking with the AD3" were run on 2026-12-15 with Verilator 5.053 and Icarus Verilog 14.0 (both development versions) and the same Yosys, nextpnr and gowin_pack as above.
+
+| Item | Value in the text | Result of the run | Verdict |
+| --- | --- | --- | --- |
+| lint (`-Wall -Wno-DECLFILENAME`, `top_mon`) | 0 warnings | 0 | Agrees |
+| 25 MHz and 50 MHz divided by 64 | 390.625 kHz, 781.25 kHz | periods 2,560 ns and 1,280 ns, H is half of each | Agrees |
+| CLK2 left stopped | no change | 0 edges | Agrees |
+| place-and-route | all 3 above 200 MHz | estimates of 620 MHz or more (LUT4 27, ALU 24, DFF 18, IOB 6) | Agrees |
+
+Not checked: programming, the commands that change a frequency, the pairing of `O0` and CLK0, the MS5351's frequency range and step and its reference crystal,
 the upper limit the input pin can take, the readings on hardware.
 
 ## Sources

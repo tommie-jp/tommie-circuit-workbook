@@ -14,13 +14,15 @@ device: FPGA
 > [!WARNING]
 > **この題は実機で組んでいない。** Verilog は Verilator の lint を通し、PC のシミュレーションで数えた値を UART の字に戻して読み、
 > Yosys・nextpnr・gowin_pack で Tang Nano 20K 向けの合成・配置配線・ビットストリーム作りまで通した。
-> 書き込みと、MS5351 の設定・PC の端末での読み取りはしていない。「見るべき値」は計算値とシミュレーションの値。
+> 手元の 20K で確かめたのは、BL616 の端末に入り、`pll` で今の設定を表示するところまで (2026-12-15)。
+> 書き込み・周波数の変更・AD3 での測定はしていない。「見るべき値」は計算値とシミュレーションの値。
 
 Tang Nano 20K には、27 MHz の水晶のほかに、**周波数を PC から変えられるクロック**が 3 本ある。
 作っているのはクロック生成 IC の MS5351 で、設定はボードの書き込みの石 (BL616) の端末から打つ。**FPGA を書き直さずに、回路へ入るクロックを変えられる。**
 
 この題では、MS5351 の出力の 1 本 (CLK1、FPGA の 11 番ピン) を FPGA の中の**周波数カウンタ**で数え、
 ボードの USB シリアル (8-26) で PC へ送る。基準は 27 MHz の水晶。
+その前に、分周した波を Analog Discovery 3 (AD3) のオシロで見て、端末で打った設定が効いているかを確かめる (「AD3 で確かめる」)。
 
 新しい原理は 2 つ。
 
@@ -28,15 +30,15 @@ Tang Nano 20K には、27 MHz の水晶のほかに、**周波数を PC から�
    またぐ信号を 1 ビットに絞り、多ビットの数は止まってから読む (9-7・9-8 の続き)
 2. **±1 カウントの誤差。** 1 秒の窓の端と、数える波の端は揃っていない。数は 1 だけ動く
 
-Analog Discovery 3・計器の画面の図は入れない (ボードの上の配線だけで動き、読むのは PC の端末に出る数)。
-実体配線図は、ボードを電池で動かす配線 (図2) だけを描く。
+周波数カウンタの側は、ボードの上の配線だけで動き、読むのは PC の端末に出る数なので、AD3 は使わない。
 
 ## MS5351 を設定する
 
-Sipeed の wiki (Tang Nano 20K の Unbox の頁) の手順。**どれも実行していない。**
+Sipeed の wiki (Tang Nano 20K の Unbox の頁) の手順。手元で実行したのは 1 と 2 だけで、3 の命令はまだ打っていない。
 
 1. PC の端末でボードのシリアルポートを開く (115 200 bps。8-26)
-2. `Ctrl+x`、`Ctrl+c` と打ち、Enter を押す。BL616 の端末に入る
+2. `Ctrl+x`、`Ctrl+c` と打ち、Enter を押す。`TangNano20K />` と出たら BL616 の端末に入っている。
+   VS Code の Serial Monitor では `^x` と打っても文字として送られるので、16 進で `18`、`03`、`03` と送る ([おまけ](09-ms5351-clock/README.md) の 1)
 3. 次の命令を打つ
 
 | 命令 | すること |
@@ -44,6 +46,7 @@ Sipeed の wiki (Tang Nano 20K の Unbox の頁) の手順。**どれも実行�
 | `pll_clk O1=50M` | CLK1 に 50 MHz を出す |
 | `pll_clk` | 今の設定を見る (`[EN]` は出ている、`[DIS]` は止めてある) |
 | `pll_clk O1` | CLK1 を止める |
+| `pll` | 分周の比まで含めた設定を見る・変える ([おまけ](09-ms5351-clock/README.md) の 2) |
 | `pll_clk -s` | 設定を保存する (`pll_clk O2=100M -s` のように、設定と一緒にも書ける) |
 | `choose uart` | BL616 の端末から、FPGA の UART とつながる状態へ戻る |
 
@@ -53,9 +56,9 @@ Sipeed の wiki (Tang Nano 20K の Unbox の頁) の手順。**どれも実行�
 | CLK1 | `O1` | 11 番 |
 | CLK2 | `O2` | 13 番 |
 
-- CLK1 と `O1` の組は、wiki が「CLK1 に 50 M を出す」として `pll_clk O1=50M` を挙げているので確か。`O0` が CLK0 に当たることは wiki に書かれていない (番号からの見込み)
+- CLK1 と `O1` の組は、wiki が「CLK1 に 50 M を出す」として `pll_clk O1=50M` を挙げているので確か。`O0` が CLK0、`O2` が CLK2 に当たることは番号からの見込みで、「AD3 で確かめる」で分かる
 - **MS5351 が出せる周波数の範囲と刻みは確かめていない。** wiki の例は 50 MHz と 100 MHz
-- 買ったときのボードには、Sipeed の書いた回路 (LiteX の端末) が入っている。MS5351 の買ったときの設定は確かめていない
+- 買ったときのボードには、Sipeed の書いた回路 (LiteX の端末) が入っている。手元の 20K では、`pll` の表示は 3 本とも `[DIS]` (止めてある) だった
 
 ## 2 つのクロックをまたぐ
 
@@ -308,7 +311,7 @@ openFPGALoader -b tangnano20k top.fs
 
 図2 は、書き込んだあとの Tang Nano 20K を単 3 電池 3 本 (4.5 V) で動かす配線。MS5351 の設定と数の読み取りは USB で PC から行うので、そのあいだは USB をつないだままにする (D<sub>1</sub> があるので電池をつないだままでもよい)。
 
-![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/09-ms5351-clock.svg)
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/09-ms5351-clock-1.svg)
 
 <details><summary>図の元 (breadboard フェンス)</summary>
 
@@ -347,9 +350,163 @@ wires:
   動かないときは、ニッケル水素電池 4 本 (4.8 V) に替えるか、USB-C から給電する
 - ブレッドボードを流れるのはボードの電流 (100 mA 前後の見込み。測っていない) だけで、板の範囲 (1 穴 200 mA・全体 500 mA) に収まる
 
+## AD3 で確かめる
+
+MS5351 の 3 本の出力は FPGA のピンにつながっているが、ヘッダには出ていない。50 MHz は、ブレッドボード (3 MHz まで) で見るには速すぎもする。
+そこで 3 本を FPGA の中で **64 分周**し、ヘッダの IO73・IO74・IO75 へ出して AD3 のオシロで読む。**読みの 64 倍が MS5351 の周波数**で、50 MHz なら 781.25 kHz になる。
+
+### 分周の回路
+
+`sim/09-ms5351-clock-mon.v` の最上位 `top_mon` は、次の `div64` を 3 本ぶん並べただけの回路。
+
+```verilog
+// 64 分周。6 ビットのカウンタの一番上のビットは、H も L も 32 クロックずつの方形波になる
+module div64 (
+    input  clk,
+    output q
+);
+    reg [5:0] cnt;
+    initial cnt = 6'd0;
+    always @(posedge clk) cnt <= cnt + 6'd1;
+    assign q = cnt[5];
+endmodule
+```
+
+| MS5351 | FPGA の入力 | 64 分周の出力 | ブレッドボードの穴 |
+| --- | --- | --- | --- |
+| CLK0 | 10 番 | IO73 (ヘッダの 1 番) | i10 |
+| CLK1 | 11 番 | IO74 (ヘッダの 2 番) | i11 |
+| CLK2 | 13 番 | IO75 (ヘッダの 3 番) | i12 |
+
+```bash
+# WSL2 の bash (06-fpga/15-tang-nano/sim で)
+yosys -p "read_verilog 09-ms5351-clock-mon.v; synth_gowin -family gw2a -top top_mon -json mon.json"
+nextpnr-himbaechel --json mon.json --write mon-pnr.json \
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=09-ms5351-clock-mon.cst --freq 200
+gowin_pack -d GW2A-18C -o mon.fs mon-pnr.json
+openFPGALoader -b tangnano20k mon.fs
+```
+
+書き込み (最後の行) は未実行。SRAM に書くので、USB を挿し直すと元の回路に戻る。
+
+### 回路図
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/circuit/09-ms5351-clock.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図3 64 分周した CLK0・CLK1 を、IO73・IO74 から AD3 の 1+・2+ で見る
+parts:
+  AD:
+    type: device
+    at: 2,4.25
+    label: AD3 Scope
+    pins: [1+, 2+, 1-, 2-, GND]
+    turn: mirror
+  U1: tang-nano-20k 8,6
+  G1: ground 4,5.5
+  G2: ground 5.5,9.5
+wires:
+  - AD.1+ -- U1.IO73
+  - AD.2+ -- U1.IO74
+  - AD.1- -| 4,5.5
+  - AD.2- -| 4,5.5
+  - AD.GND -| 4,5.5
+  - U1.GND20 -| 5.5,9.5
+```
+
+</details>
+
+### 実体配線図
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/09-ms5351-clock-2.svg)
+
+<details><summary>図の元 (bread フェンス)</summary>
+
+```bread
+# ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
+title: 図4 20K の IO73・IO74 を AD3 のオシロへ。電源は PC の USB
+board: half
+parts:
+  U1: tang-nano-20k @ b10
+  W1:
+    type: usb-cable
+    from: U1.USB
+  AD:
+    type: device
+    at: bottom
+    label: AD3 Scope
+    pins: [1+, 2+, 1-, 2-, GND]
+wires:
+  - j29 -- -b29 black
+  - AD.1+ -- i10 yellow
+  - AD.2+ -- i11 blue
+  - AD.1- -- -b15 black
+  - AD.2- -- -b17 black
+  - AD.GND -- -b19 black
+```
+
+</details>
+
+- ボードは端末を使うあいだ PC につなぐので、電源は USB-C の 5 V だけでよい。電池 (図2) は要らない
+- 下の − レールを GND にする。ボードの GND (20 番ピン、29 列) と、AD3 の 1−・2−・GND を入れる
+- CLK2 を見るときは、2+ の線を i11 から i12 (IO75) へ移す
+- IO73〜IO75 は 3.3 V。AD3 の V+ はつながない
+
+### 計器の設定
+
+| 項目 | 値 |
+| --- | --- |
+| Scope | 1+ = IO73、2+ = IO74。縦は両方 1 V/div |
+| 時間軸 | 500 ns/div |
+| トリガ | 2+ の立ち上がり、1.65 V |
+| Measurements | 両方の Frequency と Maximum |
+
+![オシロスコープの画面](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/scope/09-ms5351-clock.svg)
+
+<details><summary>図の元 (scope フェンス)</summary>
+
+```scope
+# オシロスコープの画面 (tommie-fence の scope フェンス)
+title: 図5 CLK0 = 25 MHz (CH1) と CLK1 = 50 MHz (CH2) を 64 分周した波
+time: 500ns/div
+trigger: ch2 rising 1.65V
+ch1: {wave: square 390.625kHz 1.65V offset 1.65V, range: 1V/div, position: 0.5div}
+ch2: {wave: square 781.25kHz 1.65V offset 1.65V, range: 1V/div, position: -3.5div}
+measure: [freq, vmax]
+```
+
+</details>
+
+図は理想の波形。CH1 と CH2 の位相の関係は決まっていない (実機では図と違ってよい)。
+
+### 端末で打って、AD3 で読む
+
+`mon.fs` を書き込んでから端末を開き、BL616 の端末に入る。上から順に打ち、打つたびに AD3 の Frequency を読む。
+
+| 順 | 命令 | 見るべき値 (計算値) | 実機 (読んで書く) |
+| --- | --- | --- | --- |
+| 1 | (打つ前) | IO73・IO74 とも変化なし (`[DIS]` のとき) | |
+| 2 | `pll_clk O0=25M` | IO73 が 390.6 kHz | |
+| 3 | `pll_clk O1=50M` | IO74 が 781.3 kHz | |
+| 4 | `pll` | P・D・O の値を書き留める | |
+| 5 | `pll P0:32,0,1`、`pll D1@P0:16,0,1`、`pll O1@D1:0,0` | IO74 が 781.3 kHz のまま | |
+| 6 | `pll D1@P0:32,0,1` | IO74 が半分の 390.6 kHz | |
+| 7 | `pll O1@D1:2,0` | IO74 が 97.7 kHz (4 分の 1) | |
+| 8 | `pll_clk O1` | IO74 が止まる | |
+
+- 5〜7 は `pll` の使い方の表示から組み立てた書き方で、通るかは確かめていない。計算は**基準 25 MHz × P ÷ D ÷ 2<sup>rdiv</sup> ÷ 64**。
+  断られたら、直前の `pll` の表示と見比べて書き方を直す
+- 3 で 843.8 kHz (54 MHz 相当) と出たら、基準は 25 MHz でなく 27 MHz。7 で 195.3 kHz と出たら、`rdiv` は 2 の何乗かではなく分周の比そのもの
+- 2 で IO74 のほうが動いたら、`O0` と CLK0 の組の見込みが違う
+- 5 で P0 を変えると、P0 を使う CLK0 (IO73) も動くことがある
+- `-s` を付けない限り設定は保存されない。元に戻すには `pll_clk O0`・`pll_clk O1` で止める
+
 ## 見るべき値
 
-計算値とシミュレーションの値。実機で確かめていない。PC の端末 (`python3 -m serial.tools.miniterm <ポート> 115200`) に、1 秒に 1 行出る。
+ここからは周波数カウンタ (`top.v`) の値で、計算値とシミュレーションの値。実機で確かめていない。PC の端末 (`python3 -m serial.tools.miniterm <ポート> 115200`) に、1 秒に 1 行出る。
 
 | 操作 | 見るべき行 | 実機 (読んで書く) |
 | --- | --- | --- |
@@ -359,8 +516,8 @@ wires:
 | ボードの LED (15 番) | 1 秒ごとに点いたり消えたりする (報告のしるし) | |
 | 50 MHz からのずれ | 水晶と MS5351 のずれの差が出る (例: 読みが 50 000 500 なら +10 ppm) | |
 
-- MS5351 の出力は、MS5351 につながる水晶から作られる。それが FPGA の 27 MHz の水晶と同じ物か、別の物かは**確かめていない**。
-  同じ水晶なら、ずれは打ち消し合って読みは設定の値とほぼ同じになる。別なら 2 つの水晶の差が出る
+- MS5351 の基準は 25 MHz で、FPGA の 27 MHz の水晶とは別の物と見ている (`pll` の表示からの推定。[おまけ](09-ms5351-clock/README.md) の 3)。
+  別なら 2 つの水晶の差が読みに出る。同じ水晶なら、ずれは打ち消し合って読みは設定の値とほぼ同じになる
 - 設定できない周波数を打ったとき、何が出るかは確かめていない。`pll_clk` で今の設定を見てから読みと比べる
 
 ## シミュレーションでの確かめ
@@ -380,7 +537,16 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | 10 番・13 番ピンに替えたとき | 配置配線が通る | 通った | 合った |
 | ビットストリーム | 4,618,782 バイト | 同じ | 合った |
 
-確かめていない事: 書き込み、BL616 の端末の操作、`O0` と CLK0 の組、MS5351 の周波数の範囲と刻み・買ったときの設定・基準の水晶、
+「AD3 で確かめる」の `sim/09-ms5351-clock-mon.v`・`-mon.cst`・`-mon-tb.v` は、2026-12-15 に Verilator 5.053・Icarus Verilog 14.0 (どちらも開発版) と、上と同じ Yosys・nextpnr・gowin_pack で通した。
+
+| 項目 | 本文の数字 | 実行結果 | 判定 |
+| --- | --- | --- | --- |
+| lint (`-Wall -Wno-DECLFILENAME`、`top_mon`) | 警告 0 件 | 0 件 | 合った |
+| 25 MHz・50 MHz を 64 分周 | 390.625 kHz・781.25 kHz | 周期 2,560 ns・1,280 ns、H はその半分 | 合った |
+| 止めたままの CLK2 | 変化なし | 変わり目 0 回 | 合った |
+| 配置配線 | 3 本とも 200 MHz を超える | 620 MHz 以上の見積り (LUT4 27・ALU 24・DFF 18・IOB 6) | 合った |
+
+確かめていない事: 書き込み、周波数を変える命令、`O0` と CLK0 の組、MS5351 の周波数の範囲と刻み・基準の水晶、
 入力のピンが受けられる上限、実機の読み。
 
 ## 出典
