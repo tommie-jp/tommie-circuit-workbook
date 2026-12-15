@@ -90,10 +90,14 @@ class WaveCircuitTest(unittest.TestCase):
                 f.write("\n".join(f"{b:02x}" for b in text.encode().ljust(16384, b"\0")))
             out = os.path.join(tmp, "tb")
             subprocess.run(["iverilog", "-g2012", "-s", "tb_wave", "-DHW_BUILD=0", f"-DSW={case.STIM_BITS}",
-                            f"-DPW={wave.width(case.SIGNALS)}", "-o", out,
+                            f"-DPW={wave.width(case.SIGNALS)}", f"-DAW={(self.depth(case) - 1).bit_length()}", "-o", out,
                             os.path.join(hw.ROOT, "tests/fpga-hw/rtl/hw-wave-tb.v"), *paths], check=True)
             done = subprocess.run(["vvp", "-n", out, f"+pc={tmp}/pc.hex"], check=True, capture_output=True, timeout=120)
         return [part + b"\n" for part in done.stdout.split(b"\n") if part]
+
+    @staticmethod
+    def depth(case):
+        return getattr(case, "DEPTH", wave.DEPTH)
 
     def cases(self):
         return [c for c in run.load_cases().values() if hasattr(c, "SIGNALS")]
@@ -102,20 +106,20 @@ class WaveCircuitTest(unittest.TestCase):
         self.assertTrue(self.cases())
         for case in self.cases():
             with self.subTest(case.ID):
-                load = wave.load_text(case.STIM, case.STIM_BITS)
-                golden = wave.simulate(case.VERILOG, case.STIM, case.STIM_BITS, wave.width(case.SIGNALS))
+                load = wave.load_text(case.STIM, case.STIM_BITS, self.depth(case))
+                golden = wave.simulate(case.VERILOG, case.STIM, case.STIM_BITS, wave.width(case.SIGNALS), self.depth(case))
                 ack, one, two = self.talk(case, "\n" + load + "GG")
                 wave.check_ack(ack, load)
                 for number, row in ((1, one), (2, two)):
-                    probes = wave.parse_record(row, number, len(case.STIM), wave.width(case.SIGNALS))
+                    probes = wave.parse_record(row, number, len(case.STIM), wave.width(case.SIGNALS), self.depth(case))
                     self.assertIsNone(wave.first_diff(probes, golden, case.SIGNALS))
                 _, bad = self.talk(case, load + "G", is_broken=True)
-                probes = wave.parse_record(bad, 1, len(case.STIM), wave.width(case.SIGNALS))
+                probes = wave.parse_record(bad, 1, len(case.STIM), wave.width(case.SIGNALS), self.depth(case))
                 self.assertIsNotNone(wave.first_diff(probes, golden, case.SIGNALS))
 
     def test_lost_character_shows_in_ack(self):
         case = self.cases()[0]
-        load = wave.load_text(case.STIM, case.STIM_BITS)
+        load = wave.load_text(case.STIM, case.STIM_BITS, self.depth(case))
         ack, = self.talk(case, load[:20] + load[21:])
         with self.assertRaises(hw.CannotMeasure):
             wave.check_ack(ack, load)
