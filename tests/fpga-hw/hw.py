@@ -10,6 +10,7 @@ ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RTL = "tests/fpga-hw/rtl/hw-report.v"
 PORT_GLOB = "/dev/serial/by-id/usb-SIPEED_*-if01-port0"
 BAUD = 115_200
+STALE_LINES = 3
 REPORT = re.compile(rb"@T id=(\S+) ((?:\w+=0x[0-9a-f]{8} ?)+)\r\n")
 
 
@@ -113,13 +114,20 @@ class Board:
         return rows
 
     def identify(self):
-        """書いたばかりの回路が話しているかを確かめる"""
-        try:
-            (_, row), = self.reports(1)
-        except AssertionError as e:
-            raise CannotMeasure(f"名乗りの行が来ない。BL616 の UART が止まっていれば USB を挿し直す (8-26 のおまけ)。{e}") from None
-        if (row["id"], row["build"]) != (self.case_id, self.build_mark):
-            raise CannotMeasure(f"別の回路が動いている: {row['id']} build={row['build']:08x} (書いたのは {self.build_mark:08x})")
+        """書いたばかりの回路が話しているかを確かめる。
+        書き換えたあとに、前の回路の行が届いたことがある (2026-12-16 に 1 回。再現せず、原因は不明)。
+        印の違う行は STALE_LINES 行まで読み飛ばす。印は回路の中身から作るので、合う行が来れば取り違えは無い"""
+        row = None
+        for _ in range(STALE_LINES + 1):
+            try:
+                (_, row), = self.reports(1)
+            except AssertionError as e:
+                if row:
+                    break
+                raise CannotMeasure(f"名乗りの行が来ない。BL616 の UART が止まっていれば USB を挿し直す (8-26 のおまけ)。{e}") from None
+            if (row["id"], row["build"]) == (self.case_id, self.build_mark):
+                return
+        raise CannotMeasure(f"別の回路が動いている: {row['id']} build={row['build']:08x} (書いたのは {self.build_mark:08x})")
 
     def skip_seconds(self, seconds):
         time.sleep(seconds)

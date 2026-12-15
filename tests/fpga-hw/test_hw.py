@@ -36,6 +36,14 @@ class HwTest(unittest.TestCase):
         with self.assertRaises(hw.CannotMeasure):
             board.identify()
 
+    def test_skips_lines_left_by_the_previous_circuit(self):
+        class LinePort(FakePort):
+            def read(self, size):           # 1 行ずつ届く
+                line, _, self.data = self.data.partition(b"\n")
+                return line + b"\n" if line else b""
+        old, new = b"@T id=2-7 build=0x00000001\r\n", b"@T id=2-7 build=0x0000002a\r\n"
+        hw.Board(LinePort(old + old + new), "2-7", 42).identify()
+
     def test_judges_values(self):
         board = hw.Board(None, "2-7", 0)
         board.equal("a", 1, 2)
