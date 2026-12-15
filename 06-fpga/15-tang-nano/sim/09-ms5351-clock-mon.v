@@ -1,24 +1,38 @@
-// MS5351 の 3 本の出力を、それぞれ 64 分周してヘッダのピンへ出す。AD3 のオシロで周波数を読むための回路
-module top_mon (
-    input  clk0,                       // 10 番ピン。MS5351 の CLK0
-    input  clk1,                       // 11 番ピン。MS5351 の CLK1
-    input  clk2,                       // 13 番ピン。MS5351 の CLK2
-    output mon0,                       // 73 番ピン (ヘッダの 1 番)。CLK0 ÷ 64
-    output mon1,                       // 74 番ピン (ヘッダの 2 番)。CLK1 ÷ 64
-    output mon2                        // 75 番ピン (ヘッダの 3 番)。CLK2 ÷ 64
+// MS5351 の 3 本の出力を確かめる回路。それぞれを、ヘッダのピン (64 分周。AD3 のオシロで読む) と
+// ボードの LED (2 の 25 乗で分周。目で数える) へ出す。4 個めの LED は、比べる相手にする 27 MHz の水晶
+module top_mon #(
+    parameter W = 25                   // LED の分周のビット数 (25 なら 50 MHz で 0.67 秒に 1 回点く)
+) (
+    input        clk,                  // 4 番ピン。ボードの 27 MHz の水晶
+    input        clk0,                 // 10 番ピン。MS5351 の CLK0
+    input        clk1,                 // 11 番ピン。MS5351 の CLK1
+    input        clk2,                 // 13 番ピン。MS5351 の CLK2
+    output       mon0,                 // 73 番ピン (ヘッダの 1 番)。CLK0 ÷ 64
+    output       mon1,                 // 74 番ピン (ヘッダの 2 番)。CLK1 ÷ 64
+    output       mon2,                 // 75 番ピン (ヘッダの 3 番)。CLK2 ÷ 64
+    output [3:0] led_n                 // 15〜18 番ピン。ボードの LED (0 で点く)。CLK0・CLK1・CLK2・27 MHz
 );
-    div64 u0 (.clk(clk0), .q(mon0));
-    div64 u1 (.clk(clk1), .q(mon1));
-    div64 u2 (.clk(clk2), .q(mon2));
+    wire [3:0] led;
+    wire       unused;                 // 27 MHz の 64 分周は使わない
+
+    divmon #(.W(W)) u0 (.clk(clk0), .q64(mon0),   .slow(led[0]));
+    divmon #(.W(W)) u1 (.clk(clk1), .q64(mon1),   .slow(led[1]));
+    divmon #(.W(W)) u2 (.clk(clk2), .q64(mon2),   .slow(led[2]));
+    divmon #(.W(W)) u3 (.clk(clk),  .q64(unused), .slow(led[3]));
+    assign led_n = ~led;
 endmodule
 
-// 64 分周。6 ビットのカウンタの一番上のビットは、H も L も 32 クロックずつの方形波になる
-module div64 (
+// W ビットのカウンタ。ビット 5 は 64 分周、一番上のビットは 2 の W 乗の分周で、どちらも H と L が同じ長さの方形波になる
+module divmon #(
+    parameter W = 25
+) (
     input  clk,
-    output q
+    output q64,
+    output slow
 );
-    reg [5:0] cnt;
-    initial cnt = 6'd0;
-    always @(posedge clk) cnt <= cnt + 6'd1;
-    assign q = cnt[5];
+    reg [W-1:0] cnt;
+    initial cnt = {W{1'b0}};
+    always @(posedge clk) cnt <= cnt + 1'b1;
+    assign q64  = cnt[5];
+    assign slow = cnt[W-1];
 endmodule
