@@ -1,6 +1,6 @@
 #!/bin/sh
-# 8-3 の補助: Tang Nano 20K (書き込み器 BL616 = FT2232、0403:6010) を WSL2 につなぎ続ける
-# 使い方: sh 03-usb-attach.sh [BUSID]
+# 8-3 の補助: Tang Nano 20K (書き込み器 BL616) と 9K (BL702) を WSL2 につなぎ続ける。どちらも FT2232 (0403:6010) として見える
+# 使い方: sh doUSB-attach-Tang-Nano.sh [BUSID]
 #   BUSID を省くと usbipd list の 0403:6010 の行から探す (挿す口で変わる。例: 2-4)
 #   --auto-attach なので、挿し直しても自動でつなぎ直す。止めるときは Ctrl+C
 #   前もって管理者の PowerShell で usbipd bind --busid <BUSID> を 1 度打っておく (8-3 の 3)

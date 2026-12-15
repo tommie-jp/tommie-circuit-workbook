@@ -182,7 +182,7 @@ WSL2 は Windows の USB の機器を自分からは見ない。Windows の側�
    lsusb | grep 0403:6010
    ```
 
-- **挿し直すと `attach` は外れる** (`bind` は残る)。書き込むたびに挿し直すなら、Windows の PowerShell で `usbipd attach --wsl --busid 2-11 --auto-attach` を開いたままにする。WSL2 の bash からなら `sh sim/03-usb-attach.sh` が同じことをする (BUSID は `0403:6010` の行から探す。止めるときは Ctrl+C)
+- **挿し直すと `attach` は外れる** (`bind` は残る)。書き込むたびに挿し直すなら、Windows の PowerShell で `usbipd attach --wsl --busid 2-11 --auto-attach` を開いたままにする。WSL2 の bash からなら、リポジトリのルートで打つ `sh doUSB-attach-Tang-Nano.sh` が同じことをする (BUSID は `0403:6010` の行から探す。止めるときは Ctrl+C)
 - `attach` している間は Windows の側から見えない。Windows 版の Gowin の IDE で書き込むときは、Windows の PowerShell で `usbipd detach --busid 2-11` を打って戻す
 - 2026-12-12 に、作者の PC (usbipd-win、Ubuntu 24.04 の WSL2) で 1〜4 を通し、`lsusb` に上の行が出るのを確かめた
 

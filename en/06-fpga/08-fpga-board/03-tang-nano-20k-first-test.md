@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: a60ab6b6c423b6a759e52e8eb9a8769e153c5d23
+ja: 50294cb6e96a83d3d4de4b892d396c80db042196
 ---
 
 # 8-3 When the Tang Nano 20K arrives — install the tools and check the factory behavior, the programmer, the LEDs and the buttons
@@ -183,7 +183,7 @@ WSL2 does not see Windows USB devices by itself. usbipd-win on the Windows side 
    lsusb | grep 0403:6010
    ```
 
-- **Replugging releases the `attach`** (`bind` remains). If you replug for each programming, keep `usbipd attach --wsl --busid 2-11 --auto-attach` open in PowerShell on Windows. From bash on WSL2, `sh sim/03-usb-attach.sh` does the same (it finds the BUSID from the line of `0403:6010`. Stop it with Ctrl+C)
+- **Replugging releases the `attach`** (`bind` remains). If you replug for each programming, keep `usbipd attach --wsl --busid 2-11 --auto-attach` open in PowerShell on Windows. From bash on WSL2, `sh doUSB-attach-Tang-Nano.sh` in the root of the repository does the same (it finds the BUSID from the line of `0403:6010`. Stop it with Ctrl+C)
 - While it is attached, Windows cannot see it. When programming with the Windows version of the Gowin IDE, type `usbipd detach --busid 2-11` in PowerShell on Windows to give it back
 - On 2026-12-12, steps 1 to 4 were done on the author's PC (usbipd-win, WSL2 with Ubuntu 24.04), and the line above was seen in `lsusb`
 
