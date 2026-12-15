@@ -7,7 +7,7 @@
 
 import { createHash } from 'node:crypto';
 import { parse } from 'yaml';
-import { REVIEW_MARKS } from './entry.mjs';
+import { DATE_MARKS } from './entry.mjs';
 
 /** 日本語の字 (かな・漢字・全角の記号と英数)。英語版の本文に残ってはいけない。 */
 export const CJK = /[　-ヿ㐀-鿿＀-￯]/;
@@ -31,7 +31,7 @@ export function blobHash(text) {
 export function sourceHash(text) {
   const matter = FRONT_MATTER.exec(text);
   if (matter === null) return blobHash(text);
-  const isMark = (line) => REVIEW_MARKS.some((mark) => line.startsWith(`${mark}:`));
+  const isMark = (line) => DATE_MARKS.some((mark) => line.startsWith(`${mark}:`));
   const kept = matter[1].split('\n').filter((line) => !isMark(line)).join('\n');
   return blobHash(`---\n${kept}\n---\n${text.slice(matter[0].length)}`);
 }

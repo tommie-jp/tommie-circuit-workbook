@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-16
 ---
 
 # 8-26 ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で

@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-16
 ---
 
 # 10-3 FIFO

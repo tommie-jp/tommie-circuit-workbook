@@ -6,6 +6,7 @@ title: 分周して LED を 1 Hz で点滅させる
 tier: 50
 source: 自作
 device: WEB
+hwtest: 2026-12-16
 ---
 
 # 2-7 分周して LED を 1 Hz で点滅させる

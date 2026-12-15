@@ -12,7 +12,7 @@ import { TIERS, findBook, findChapter } from './books.mjs';
 /** front matter に書ける鍵。ここに無い鍵は書き間違いとして断る。 */
 const KEYS = new Set([
   'book', 'chapter', 'id', 'title', 'tier', 'source', 'board', 'tools', 'device', 'era', 'scale',
-  'seen', 'reviewed', 'measured',
+  'seen', 'reviewed', 'measured', 'hwtest',
 ]);
 
 /**
@@ -22,6 +22,11 @@ const KEYS = new Set([
  * 冊の完成 (1.0) の条件 (CONTRIBUTING.md の「完成の基準」) もこの印で数える。
  */
 export const REVIEW_MARKS = ['seen', 'reviewed', 'measured'];
+/**
+ * 日付の印の全部。`hwtest` は自動の実機テスト (`tests/fpga-hw/`) に合格した日。FPGA の中の数と波形だけを見るので
+ * `measured` とは分け、進捗の表と 1.0 の条件には入れない。
+ */
+export const DATE_MARKS = [...REVIEW_MARKS, 'hwtest'];
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** 板の印。BB = ブレッドボード、PF = perfboard、CB = 銅張り基板、— = 板を使わない。 */
@@ -93,6 +98,7 @@ export function validateEntry({ path, text }) {
     seen: data.seen ?? null,
     reviewed: data.reviewed ?? null,
     measured: data.measured ?? null,
+    hwtest: data.hwtest ?? null,
   };
   return { entry, errors };
 }
@@ -153,7 +159,7 @@ function checkValues(data, bookSlug) {
   if (!isText(data.title)) errors.push('title を書きます');
   if (!TIERS.includes(data.tier)) errors.push(`tier は ${TIERS.join(' / ')} のどれかです`);
   if (!isText(data.source)) errors.push('source (出典。自分で起こしたなら「自作」) を書きます');
-  for (const mark of REVIEW_MARKS) {
+  for (const mark of DATE_MARKS) {
     if (data[mark] !== undefined && !isDate(data[mark])) errors.push(`${mark} は確認した日を YYYY-MM-DD で書きます`);
   }
   return [...errors, ...checkMarks(data, bookSlug)];

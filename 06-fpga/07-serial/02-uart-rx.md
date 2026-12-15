@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-16
 ---
 
 # 7-2 UART の受信 — 16 倍で刻んでビットの真ん中を読む

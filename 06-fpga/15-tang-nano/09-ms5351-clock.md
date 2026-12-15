@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-16
 ---
 
 # 15-9 20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える

@@ -61,6 +61,8 @@
 
 - 題の頭 (front matter) に `measured:` の日付がある題は、作者が実機で組んで測った題。
   **無い題の数は、計算と LTspice の値で、実測ではない**
+- `hwtest:` の日付がある FPGA の題は、作者が自動の実機テストで、FPGA の中の数か波形を確かめた題。
+  ピンの電圧や LED の光は見ていない
 - `reviewed:` は Claude (Fable) で読み直した日、`seen:` は人が目で確かめた日
 - 冊ごとの進み具合は [PROGRESS.md](PROGRESS.md)。完成の基準は [CONTRIBUTING.md](CONTRIBUTING.md#完成の基準)
 
@@ -87,3 +89,4 @@
 出典に出所を書く。借りた写真は元のライセンスのままで、作者とライセンスを写真の下に書く。
 フェンスを描く道具 (tommie-fence) は MIT で、このリポジトリは
 その Release を使うだけ。
+[tests/](tests/) の下のプログラムは [MIT](tests/LICENSE)。

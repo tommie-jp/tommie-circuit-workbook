@@ -154,6 +154,15 @@ test('accepts the review marks (seen / reviewed / measured) as dates and returns
   assert.equal(plain.measured, null);
 });
 
+test('accepts hwtest (the day the automatic hardware test passed) as a date, apart from measured', () => {
+  const marked = check('01-circuits/01-basics/01-led.md', LED.replace('board: BB', 'board: BB\nhwtest: 2026-12-16'));
+  assert.deepEqual(marked.errors, []);
+  assert.equal(marked.entry.hwtest, '2026-12-16');
+  assert.equal(marked.entry.measured, null);
+  const wrong = check('01-circuits/01-basics/01-led.md', LED.replace('board: BB', 'board: BB\nhwtest: ok'));
+  assert.ok(wrong.errors.some((error) => /hwtest/.test(error)));
+});
+
 test('rejects a review mark that is not a real YYYY-MM-DD date', () => {
   const errorsOf = (line) => check('01-circuits/01-basics/01-led.md', LED.replace('board: BB', `board: BB\n${line}`)).errors;
 

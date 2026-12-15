@@ -28,6 +28,8 @@ Claude Code で書くときの要点は [CLAUDE.md](CLAUDE.md) にもある。
 2.0 = 入門まで実測・中級を目で確認・発展を書いた。3.0 = 中級まで実測・発展を目で確認。
 発展と番外 (05-etc) は版の条件に入れない。各冊の 1.0 に足りない数は PROGRESS.md の「1.0 まで」の欄。
 `measured` の無い題の数は理論と LTspice の値で、実測ではない。測って合わなければ本文を実測に合わせ、差の理由を題に 1 行書く。
+FPGA の題の `hwtest: YYYY-MM-DD` は、自動の実機テストに合格した日。ピンの電圧も LED の光も見ていないので、`measured` と版の条件には数えない。
+題の回路 (Verilog・制約ファイル) を直したら、テストを回し直して日付を書き直す。
 
 ## 図の書き方と見方
 
@@ -65,6 +67,7 @@ scale: large            # 任意。中級・発展 (tier: 200 / 300) で、回�
 seen: 2026-11-01        # 任意。人が目で確認した日。進捗の表 (PROGRESS.md) の「目で確認」
 reviewed: 2026-11-01    # 任意。Claude (Fable) で確認した日。同「Fable で確認」
 measured: 2026-11-02    # 任意。作者が実機で組んで測った日。同「実測」。測った値を題に書いてから手で書く (上の「完成の基準」)
+hwtest: 2026-12-16      # 任意。FPGA だけ。自動の実機テスト (tests/fpga-hw) に合格した日。手で書く。`measured` の代わりにはならない
 ---
 ```
 
@@ -221,6 +224,7 @@ npm run check -- --verbose   # ネットリストも出す。意図した回路�
 | Verilog | iverilog・Verilator・Yosys・cocotb | 手元 | `## シミュレーションでの確かめ` |
 | Pico 2 のプログラム (C・MicroPython) | SDK のモック・`machine` のスタブ・PIO エミュレータ (`tests/pico/`) | `npm run pico:test` (`all`) | `## プログラムでの確かめ` |
 | 同じ C を `.uf2` にして RP2350 エミュレータ (picoemu) で動かす | Docker (`wb-pico-sdk`・`wb-picoemu`) | `npm run pico` (Pico の CI) | 同上 |
+| FPGA の中の数と、1 クロック単位の波形 | Tang Nano 20K + 中のロジックアナライザ (`tests/fpga-hw/`)。作者だけが回す | `npm run fpga:hw` (手元) | front matter の `hwtest:` |
 | 電圧・電流・実時間・外部部品 | 実機 + Analog Discovery 3 | 手 | 「測って書く」の列 |
 
 - 期待値は、題の「見るべき値」の表の数と同じ量 (周期・パルス幅・周波数・並び) で書く。レジスタの値にしない
@@ -228,4 +232,4 @@ npm run check -- --verbose   # ネットリストも出す。意図した回路�
 - `npm run audit` が、節のある題・対象外の題・未確認の題を数える (言うだけで落とさない)
 - 図の崩れは基準 `fence-check.json` に**無い件だけ**を落とす。図を直して件が消えたら `npm run fence-check -- --write` で基準から消す
   (基準は減るだけ)。わざと残す件は `fence-check-allow.json` に理由をつけて書く
-- Pico 2 のテストの足し方は [tests/pico/README.md](tests/pico/README.md)
+- Pico 2 のテストの足し方は [tests/pico/README.md](tests/pico/README.md)、FPGA の実機テストは [tests/fpga-hw/README.md](tests/fpga-hw/README.md)

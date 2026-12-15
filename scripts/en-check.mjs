@@ -22,7 +22,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BOOKS } from './books.mjs';
-import { REVIEW_MARKS } from './entry.mjs';
+import { DATE_MARKS } from './entry.mjs';
 import { FENCES, cliPath, fencesIn } from './fences.mjs';
 import { CJK, compareFence, parseBlocks, sourceHash, splitFrontMatter, unitProblems } from './en.mjs';
 
@@ -85,10 +85,10 @@ export function checkEntry(enPath, root = ROOT) {
 }
 
 function checkFrontMatter(ja, en, jaText, errors, warnings) {
-  const keys = new Set([...Object.keys(ja), 'ja', ...REVIEW_MARKS]);
+  const keys = new Set([...Object.keys(ja), 'ja', ...DATE_MARKS]);
   for (const key of Object.keys(en)) if (!keys.has(key)) errors.push(`front matter に日本語の題に無い鍵があります: ${key}`);
   for (const key of Object.keys(ja)) {
-    if (key === 'title' || REVIEW_MARKS.includes(key)) continue;
+    if (key === 'title' || DATE_MARKS.includes(key)) continue;
     if (JSON.stringify(ja[key]) !== JSON.stringify(en[key])) errors.push(`front matter の ${key} が日本語の題と違います (${JSON.stringify(ja[key])} / ${JSON.stringify(en[key])})`);
   }
   if (typeof en.title !== 'string' || en.title.trim() === '') errors.push('title (英語) を書きます');
