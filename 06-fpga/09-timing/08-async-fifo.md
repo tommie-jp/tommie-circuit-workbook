@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
+hwtest: 2026-12-16
 ---
 
 # 9-8 クロックをまたぐバス — グレイコードと非同期 FIFO

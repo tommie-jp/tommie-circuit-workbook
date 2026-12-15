@@ -177,23 +177,35 @@ def read_line(port, timeout):
     return got
 
 
-def capture(board, stim, stim_bits, bits, runs):
-    """パターンを入れて runs 回再生する。戻り値は probe の列の列"""
-    text = load_text(stim, stim_bits)
-    try:
-        board.reports(1)                  # 名乗りの行が終わった所で、改行 1 字で治具につなぎ替える
-    except AssertionError as e:
-        raise hw.CannotMeasure(f"治具につなぎ替える前に名乗りの行が止まった。{e}") from None
-    board.port.write(b"\n")
+def load(board, text):
+    """パターンを入れ、化けずに届いたかを見る。名乗りの行から治具へつなぎ替えたあとで呼ぶ"""
     time.sleep(0.05)
     board.port.reset_input_buffer()
     board.port.write(text.encode())
     check_ack(read_line(board.port, 5), text)
-    records = []
-    for n in range(1, runs + 1):
-        board.port.write(b"G")
-        records.append(parse_record(read_line(board.port, 5), n, len(stim), bits))
-    return records
+
+
+def play(board, run_no, count, bits):
+    """1 回再生して probe の列を返す。run_no は書き込んでから何回めの再生か"""
+    board.port.write(b"G")
+    return parse_record(read_line(board.port, 5), run_no, count, bits)
+
+
+def switch(board):
+    """名乗りの行が終わった所で、改行 1 字で治具につなぎ替える"""
+    try:
+        board.reports(1)
+    except AssertionError as e:
+        raise hw.CannotMeasure(f"治具につなぎ替える前に名乗りの行が止まった。{e}") from None
+    board.port.write(b"\n")
+
+
+def capture(board, stim, stim_bits, bits, runs):
+    """パターンを入れて runs 回再生する。戻り値は probe の列の列"""
+    text = load_text(stim, stim_bits)
+    switch(board)
+    load(board, text)
+    return [play(board, n, len(stim), bits) for n in range(1, runs + 1)]
 
 
 def check(board, verilog, stim, stim_bits, signals, echo, runs=3):
