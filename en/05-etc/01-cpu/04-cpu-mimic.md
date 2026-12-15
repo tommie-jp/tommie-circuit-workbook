@@ -11,7 +11,7 @@ ja: 747aee590879c6ec7eded40278d76060fb0d4a35
 
 # 1-4 A CPU-like circuit — adding an ACC and an adder to the PC and ROM to do sums
 
-The CPU-like circuit of [1-1 (in Japanese)](../../../05-etc/01-cpu/01-cpu-like.md) only moved through addresses and did no calculation.
+The CPU-like circuit of [1-1](01-cpu-like.md) only moved through addresses and did no calculation.
 This exercise takes the program counter (PC, 74HC163) and the diode ROM (74HC154) of 1-1, adds the register of
 [1-3](03-register.md) as an **ACC (accumulator, the register that holds the answer of a calculation)**, and puts
 the adder (74HC283) of [1-2](02-alu-like.md) in front of the ACC.
@@ -368,7 +368,7 @@ style:
 **Three breadboards** (one half, two full). Board 1 is the half board of Fig. 4 (board 1) of 1-1; boards 2 and 3 are full boards.
 The 3 ICs (26 columns) and 4 LEDs (12 columns) of board 3 do not fit in the free space of board 2, so one more full board is added.
 
-**Board 1** is built exactly as in [Fig. 4 of 1-1 (in Japanese)](../../../05-etc/01-cpu/01-cpu-like.md). The only addition is one wire from the free hole `c9` in the W1 column to CLK on board 3.
+**Board 1** is built exactly as in [Fig. 4 of 1-1](01-cpu-like.md). The only addition is one wire from the free hole `c9` in the W1 column to CLK on board 3.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/05-etc/01-cpu/breadboard/04-cpu-mimic-1.svg)
 
@@ -798,7 +798,7 @@ The logic of the CPU-like circuit (counter, ROM, adder, register) is outside the
 
 ## Sources
 
-Original work. The instruction table of 1-1 was extended. The function, pin arrangement and propagation delays of the 74HC163 and 74HC154 are as in the sources of [1-1 (in Japanese)](../../../05-etc/01-cpu/01-cpu-like.md).
+Original work. The instruction table of 1-1 was extended. The function, pin arrangement and propagation delays of the 74HC163 and 74HC154 are as in the sources of [1-1](01-cpu-like.md).
 The propagation delay of the 74HC283 (An, Bn → Sn at most 53 ns) is from TI's CD74HC283 datasheet (SCHS176E),
 the truth table and propagation delay (at most 25 ns) of the 74HC157 from TI's SN74HC157 datasheet (SCLS113F), and
 the asynchronous clear and setup time (20 ns) of the 74HC273 from TI's SN74HC273 datasheet (SCLS136F) (all at 25 °C, VCC = 4.5 V).

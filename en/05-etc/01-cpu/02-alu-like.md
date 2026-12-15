@@ -11,7 +11,7 @@ ja: f7d1722cdbd37d9b921528a592767c01db625206
 
 # 1-2 A 4-bit ALU-like circuit — addition and subtraction (two's complement)
 
-The CPU-like circuit of [1-1 (in Japanese)](../../../05-etc/01-cpu/01-cpu-like.md) had no part that calculates (an ALU, arithmetic logic unit).
+The CPU-like circuit of [1-1](01-cpu-like.md) had no part that calculates (an ALU, arithmetic logic unit).
 This exercise builds that part from a 4-bit adder (74HC283) and XOR gates (74HC86).
 One switch **changes between addition and subtraction**. Subtraction becomes addition when you "invert B and add 1" (two's complement),
 so one adder is enough.
@@ -642,7 +642,7 @@ The power supply is V+ of the AD3 (5 V).
 | — | breadboard | one full board | 1 |
 | — | jumper wires | red, black, assorted colors | as needed |
 
-- The availability of the part numbers has not been checked. The DIP switch and resistor network are the same as in the DIP switch memory of [1-6 (in Japanese)](../../../05-etc/01-cpu/06-dip-switch-memory.md)
+- The availability of the part numbers has not been checked. The DIP switch and resistor network are the same as in the DIP switch memory of [1-6](06-dip-switch-memory.md)
 
 ## Verification with LTspice
 
@@ -663,7 +663,7 @@ The logic of addition and subtraction (74HC283, 74HC86) is outside the scope of 
 Original work. The pin arrangement of the 74HC283 (A0–A3, B0–B3, S0–S3, CIN, COUT) and its propagation delays (An, Bn → C4 at most 49 ns, CIN → S3 at most 58 ns,
 25 °C, 4.5 V, 50 pF) are from TI's CD74HC283 datasheet (SCHS176E).
 The propagation delay of the 74HC86 (at most 20 ns, 25 °C, 4.5 V) and its output guarantee (VOL 0.26 V or less at 4 mA) are from TI's SN74HC86 datasheet (SCLS100F).
-The 74HC input threshold (H is 3.15 V or more at VCC = 4.5 V) is the value from the same TI datasheet as in [1-1 (in Japanese)](../../../05-etc/01-cpu/01-cpu-like.md).
+The 74HC input threshold (H is 3.15 V or more at VCC = 4.5 V) is the value from the same TI datasheet as in [1-1](01-cpu-like.md).
 The AD3 DIO voltage (3.3 V, tolerating up to 5 V) is from Digilent's Analog Discovery 3 specification.
 
 - [https://www.ti.com/lit/ds/symlink/cd74hc283.pdf](https://www.ti.com/lit/ds/symlink/cd74hc283.pdf)

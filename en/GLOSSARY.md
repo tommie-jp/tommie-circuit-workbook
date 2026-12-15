@@ -244,6 +244,13 @@ Alerts keep their kind (`> [!WARNING]`, `> [!NOTE]`). "実機で動かしてい�
 | 実効高 / 実効透磁率 / 反磁界係数 / 天蓋 | effective height / effective permeability / demagnetizing factor / top hat | |
 | 差動対 / カレントミラー / 変換コンダクタンス / 擬似応答 | differential pair / current mirror / conversion transconductance / spurious response | |
 | 電波法 / 無線設備規則 / 総合通信局 / 擬似空中線回路 | Radio Act / Regulations for Radio Equipment / Regional Bureau of Telecommunications / dummy antenna circuit | |
+| CPU もどき / 解読表 / 飛び先 / 語 | CPU-like circuit / decoding table / jump address / word | 05-etc |
+| 集合抵抗 / 4 連 DIP スイッチ | resistor network / 4-position DIP switch | |
+| データ保持電圧 / ブレーク・ビフォア・メイク | data retention voltage / break before make | |
+| 学習ボード / 組み立て | learning board / assembly | |
+| (裏付き) コプレーナ線路 / 開放端の延び | (grounded) coplanar waveguide (CPW, CPWG) / open-end extension | |
+| 分配器 / アイソレーション / 誘電正接 | divider / isolation / loss tangent | |
+| リード品 / チップ品 / N 枚め | leaded / chip / sheet N | |
 | 帯域外領域 / スプリアス領域 / 不要発射 / 参照帯域幅 | out-of-band domain / spurious domain / unwanted emissions / reference bandwidth | |
 
 Instruments and tools keep their names: Analog Discovery 3 (AD3), WaveForms (menu names Scope, Wavegen, Supplies,
@@ -335,8 +342,9 @@ Translate `title:`, annotation text and other human-readable strings. The figure
 are often longer than Japanese ones, so check that labels do not overlap or run off the figure.
 To look at the SVGs as PNG, use headless Chrome (`google-chrome --headless --screenshot`). ImageMagick draws `circuit` figures
 blank (they use `currentColor`) and misplaces breadboard part icons; replace `currentColor` with `#000` in a copy if you must use it.
-A perfboard, breadboard or copper figure with `sheets:` cannot be translated yet: the fence joins the title and the sheet name with "・"
-even in English, and `npm run render -- --en` refuses the figure (01-circuits 12-9 and six NanoVNA exercises wait for that fix).
+In a figure with `sheets:` the fence writes "Title: name (sheet N)". Give each sheet a short English `name:` without spaces or dots
+(`board1`, `receiver`) and use the same names in `links:`. Keep the joined title within about 58 characters on a 7x5cm perfboard.
+Keep `type: device` labels about as wide as the Japanese ones when wires have fixed routes: the label sets the width of the box.
 
 The first line of a fence (`# Schematic (tommie-fence circuit fence)`) and the image line under it are written
 by `npm run figures`, not by hand.

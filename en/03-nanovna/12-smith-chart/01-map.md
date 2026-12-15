@@ -267,7 +267,7 @@ wires:
 
 If you calibrate at the end of the cable, the wire from the cable end to the breadboard column is also included in what you measure.
 **Take the Open / Short / Load of the calibration at the breadboard columns**, and the reference plane of the calibration
-([03-nanovna/01-calibration/05-reference-plane.md](../../../03-nanovna/01-calibration/05-reference-plane.md), Japanese only) moves to the tip of the orange wire,
+([03-nanovna/01-calibration/05-reference-plane.md](../01-calibration/05-reference-plane.md)) moves to the tip of the orange wire,
 so the parasitics of the wire and the breadboard are subtracted by the calibration. **What you measure is only the load plugged into the column**.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/03-nanovna/12-smith-chart/breadboard/01-map-2.svg)

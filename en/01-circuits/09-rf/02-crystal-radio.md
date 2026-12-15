@@ -144,7 +144,7 @@ wires:
 
 </details>
 
-- **The antenna wire is 5–10 m** of insulated wire, strung outdoors or by a window. The longer it is, the more stations you can receive. How it compares with a ferrite bar and an air-core loop is in 2-12 of 05-etc ([2-12](../../05-etc/02-radio-clock/12-antenna-compare.md), Japanese only).
+- **The antenna wire is 5–10 m** of insulated wire, strung outdoors or by a window. The longer it is, the more stations you can receive. How it compares with a ferrite bar and an air-core loop is in 2-12 of 05-etc ([2-12](../../05-etc/02-radio-clock/12-antenna-compare.md)).
 - Connect the top −t rail (blue) to a **real earth ground**. Run a wire to a water pipe or a ground rod
   (this is not only the common line of the circuit; it is a path that really sends current into the earth).
 - Columns 3 and 5 are the antenna net (ANT, A of VC1, the left pin of L1a, the anode of D1, the upper pin of RS).
