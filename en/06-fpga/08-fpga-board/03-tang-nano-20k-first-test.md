@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 8ada8fec2f12dcb51869d604d643368b4f0bfd66
+ja: 304d4b7c1b3acf2ccd72dee4f5b8e0c6a6790850
 ---
 
 # 8-3 When the Tang Nano 20K arrives — install the tools and check the factory behavior, the programmer, the LEDs and the buttons
@@ -679,6 +679,8 @@ With Fig. 5 as it is, unplug the USB cable.
 - Removing the batteries too and reconnecting them erases the SRAM and returns to the factory LiteX (the same chasing as in step 1)
 - **Whether power can be fed from the `5V` pin, whether the board's internal supplies come up at about 4.2 V, and whether USB and the batteries may be connected at the same time have not been checked** (the board's schematic has not been read. Chapter 15 uses the same wiring, so check it here first).
   If it stops when USB is unplugged, change to 4 NiMH cells (4.8 V) or power it from USB-C
+
+To try the other parts (the RGB LED, HDMI, sound and so on) right away, write Sipeed's prebuilt examples ([a side note: reading Sipeed's examples](../../../06-fpga/08-fpga-board/02-tang-nano-examples/README.md), in Japanese).
 
 ## Values to check
 

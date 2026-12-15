@@ -268,6 +268,7 @@
 - { id: 15-9, tier: 200, board: BB, device: FPGA, title: 20K のクロック生成 IC (MS5351) で周波数を変え、FPGA の中で数える }
 - { id: 15-10, tier: 200, board: BB, device: FPGA, title: 20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る }
 - { id: 15-11, tier: 300, board: —, device: FPGA, title: RISC-V を 20K に載せ、SDRAM を主記憶にする }
+- { id: 15-12, tier: 200, board: BB, device: FPGA, title: 9K に 1.14 インチの SPI 液晶をつなぐ — 初期化のコマンドと 240 × 135 の色の帯 }
 - { id: 16-1, tier: 300, board: PF, device: FPGA, title: 60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の回路の Pico 2 を Tang Nano 20K に替える }
 - { id: 16-2, tier: 300, board: PF, device: FPGA, title: フレームを 1 個送る — マンチェスターと CRC-32 を回路で作り、FCS をシミュレーションで確かめる }
 - { id: 16-3, tier: 300, board: PF, device: FPGA, title: 受信 — 60 MHz で 6 倍に標本化してマンチェスターを復号し、送信を戻す試験で確かめる }
