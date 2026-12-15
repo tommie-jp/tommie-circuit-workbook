@@ -9,15 +9,21 @@ module top #(
     output txd,                        // 69 番ピン。FPGA → PC (ボードの USB シリアル)
     output led_n                       // 15 番ピン。ボードの LED (0 で点く)。報告のたびに反転
 );
+    // 書き込んだ直後の 8 クロックは、S1 を押さなくてもリセットする (無いと実機では 1 行も出なかった)
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk) if (!por[3]) por <= por + 1'b1;
+    wire rst_i = rst || !por[3];
+
     wire [31:0] value;
     wire        valid, busy;
     reg         led;
 
-    fcount #(.GATE(GATE)) u_cnt (.clk(clk), .rst(rst), .clk_x(clk_x), .value(value), .valid(valid));
-    dec_tx u_dec (.clk(clk), .rst(rst), .value(value), .start(valid), .txd(txd), .busy(busy));
+    fcount #(.GATE(GATE)) u_cnt (.clk(clk), .rst(rst_i), .clk_x(clk_x), .value(value), .valid(valid));
+    dec_tx u_dec (.clk(clk), .rst(rst_i), .value(value), .start(valid), .txd(txd), .busy(busy));
 
     always @(posedge clk)
-        if (rst)        led <= 1'b0;
+        if (rst_i)        led <= 1'b0;
         else if (valid) led <= ~led;
     assign led_n = ~led;
 

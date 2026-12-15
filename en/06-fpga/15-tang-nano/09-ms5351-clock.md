@@ -7,16 +7,14 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 1310547393f4dc140b41c65832e6c1656502380d
+ja: 89cfa418d7cc4ea6908aea7c88f5166d4ee4802f
 ---
 
 # 15-9 Change the Frequency with the 20K's Clock Generator IC (MS5351) and Count It inside the FPGA
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The Verilog passed the Verilator lint; the values counted in a PC simulation were turned back from UART characters and read;
-> and synthesis, place-and-route and bitstream generation for the Tang Nano 20K passed with Yosys, nextpnr and gowin_pack.
-> What was checked on a real 20K is entering the BL616 terminal and showing the current settings with `pll` (2026-12-15).
-> Programming, changing a frequency and checking with the LEDs and the AD3 have not been done. "Values to check" are calculated and simulated values.
+> **Only the serial readings have been checked on hardware.** On 2026-12-15 a real Tang Nano 20K was programmed, the frequencies were changed from the terminal, and the numbers on the serial port were read.
+> Counting the LED flashes by eye, measuring with the AD3 and running on batteries have not been checked yet (those values are calculated).
 
 Besides the 27 MHz crystal, the Tang Nano 20K has 3 **clocks whose frequency can be changed from the PC**.
 They come from the clock generator IC MS5351, set by typing at the terminal of the board's programming chip (BL616). **You can change the clock going into the circuit without reprogramming the FPGA.**
@@ -24,7 +22,7 @@ They come from the clock generator IC MS5351, set by typing at the terminal of t
 In this exercise one of the MS5351 outputs (CLK1, FPGA pin 11) is counted by a **frequency counter** inside the FPGA,
 and the result is sent to the PC over the board's USB serial (8-26). The reference is the 27 MHz crystal.
 Before that, the divided-down clocks blink the LEDs on the board, so you can see by eye that the settings typed at the terminal take effect.
-If you have an Analog Discovery 3 (AD3), view the waves of the same circuit on its oscilloscope and read the frequency too ("Checking with the LEDs and the AD3").
+The same circuit also sends the counted frequencies to the serial port once every 3 s. If you have an Analog Discovery 3 (AD3), view the waves on its oscilloscope ("Checking with the LEDs, the serial port and the AD3").
 
 There are 2 new principles.
 
@@ -36,7 +34,7 @@ The frequency counter does not use the AD3: it runs with only the wiring on the 
 
 ## Setting the MS5351
 
-The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). Only steps 1 and 2 were run on a real board; the commands of step 3 have not been typed yet.
+The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). All the commands except those with `-s` worked on a real 20K.
 
 1. Open the board's serial port on a PC terminal (115 200 bps; 8-26)
 2. Type `Ctrl+x`, `Ctrl+c` and press Enter. When `TangNano20K />` appears, you are in the BL616 terminal.
@@ -58,8 +56,8 @@ The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). Only ste
 | CLK1 | `O1` | 11 |
 | CLK2 | `O2` | 13 |
 
-- The pairing of CLK1 and `O1` is certain, because the wiki gives `pll_clk O1=50M` as "put 50 M on CLK1". That `O0` is CLK0 and `O2` is CLK2 is an expectation from the numbers; "Checking with the LEDs and the AD3" shows whether it holds
-- **The range and step of the frequencies the MS5351 can put out were not checked.** The wiki examples are 50 MHz and 100 MHz
+- The pairing of CLK1 and `O1` is certain, because the wiki gives `pll_clk O1=50M` as "put 50 M on CLK1". That `O0` is CLK0 and `O2` is CLK2 was checked by counting on hardware
+- `pll_clk` takes integers (such as `25M` and `12345K`). Its help says 4K to 133M, but on hardware 500K to 133M were accepted, and 100K and below and 200M were refused
 - A new board comes with a circuit Sipeed wrote (the LiteX terminal). On the 20K at hand, `pll` showed all 3 outputs as `[DIS]` (stopped)
 
 ## Crossing between 2 clocks
@@ -185,7 +183,7 @@ endmodule
 
 - The measured side has no reset, because a synchronous reset does not work while `clk_x` is stopped. The initial values are given with `initial` (2-18; on a Gowin FPGA they are the values right after programming)
 - While `clk_x` is stopped, `done_tgl` never comes. So `fresh` is checked in the middle of the gate, and 0 is reported if nothing came
-- The 1st and 2nd lines right after programming are counts of windows shorter than one second, so throw them away
+- The 1st and 2nd lines right after programming or changing the frequency are counts of windows shorter than one second, so throw them away
 
 ### dec_tx.v — turn into decimal and send
 
@@ -220,15 +218,21 @@ module top #(
     output txd,                        // pin 69. FPGA → PC (the board's USB serial)
     output led_n                       // pin 15. The board's LED (lit at 0). Toggles at each report
 );
+    // Reset for the first 8 clocks after programming, without pressing S1 (without this, no line came out on hardware)
+    reg [3:0] por;
+    initial por = 4'd0;
+    always @(posedge clk) if (!por[3]) por <= por + 1'b1;
+    wire rst_i = rst || !por[3];
+
     wire [31:0] value;
     wire        valid, busy;
     reg         led;
 
-    fcount #(.GATE(GATE)) u_cnt (.clk(clk), .rst(rst), .clk_x(clk_x), .value(value), .valid(valid));
-    dec_tx u_dec (.clk(clk), .rst(rst), .value(value), .start(valid), .txd(txd), .busy(busy));
+    fcount #(.GATE(GATE)) u_cnt (.clk(clk), .rst(rst_i), .clk_x(clk_x), .value(value), .valid(valid));
+    dec_tx u_dec (.clk(clk), .rst(rst_i), .value(value), .start(valid), .txd(txd), .busy(busy));
 
     always @(posedge clk)
-        if (rst)        led <= 1'b0;
+        if (rst_i)        led <= 1'b0;
         else if (valid) led <= ~led;
     assign led_n = ~led;
 
@@ -296,16 +300,14 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
 
-Programming (the 4th step) has not been run.
-
 | What to look at | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) |
 | --- | --- |
-| nextpnr LUT4, ALU, DFF, IOB | 518, 210, 244, 5 |
-| estimated maximum frequency (`clk`, reference side) | 289.77 MHz (PASS at 27 MHz) |
+| nextpnr LUT4, ALU, DFF, IOB | 530, 216, 248, 5 |
+| estimated maximum frequency (`clk`, reference side) | 275.63 MHz (PASS at 27 MHz) |
 | estimated maximum frequency (`clk_x`, measured side) | 396.67 MHz |
 | size of `top.fs` | 4,618,782 bytes |
 
-- The longest path on the measured side is the carry of the 32-bit `xcnt + 1` (8-15). The estimate is 396 MHz, but **whether the input pin and the MS5351 can go that far is another matter** (not verified). Check the countable upper limit on hardware
+- The longest path on the measured side is the carry of the 32-bit `xcnt + 1` (8-15). The estimate is 396 MHz, but **whether the input pin can go that far is another matter** (not verified). On hardware, counting worked up to 133 MHz, the upper limit of `pll_clk`
 - `--freq 27` only has both clocks checked at 27 MHz. If you feed 100 MHz into `clk_x`, read for yourself that the estimate exceeds 100 MHz (9-9)
 - The tools may check the paths between the 2 clocks (`gate_tgl`, `done_tgl`, `xlatch`) as if they were the same clock. Here they are protected by the 2-stage design, so do not rely on the reported numbers (9-7)
 
@@ -352,17 +354,19 @@ wires:
   If it does not run, change to 4 NiMH cells (4.8 V) or power it from USB-C
 - Only the board's current (expected around 100 mA; not measured) flows through the breadboard, within the board's limits (200 mA per hole, 500 mA in total)
 
-## Checking with the LEDs and the AD3
+## Checking with the LEDs, the serial port and the AD3
 
-The 3 outputs of the MS5351 are divided inside the FPGA and put out in 2 ways. **With the LEDs alone, you need nothing but the board and a USB cable.**
+The 3 outputs of the MS5351 are put out in 3 ways. **With the LEDs and the serial port, you need nothing but the board and a USB cable.**
 
 - **LEDs on the board**: divided by 2<sup>25</sup> (33 554 432). 50 MHz lights the LED once every 0.671 s, slow enough to count by eye. For comparison, the 27 MHz crystal is divided by the same ratio and put out on a 4th LED
+- **Serial port**: 3 copies of `fcount` count for 1 s each, and a line of the form `CLK0=0025000000 CLK1=0050000000 CLK2=0000000000` is sent once every 3 s. The numbers are in Hz
 - **IO73, IO74 and IO75 of the header**: divided by 64 and read with the AD3 oscilloscope. **64 times the reading is the MS5351 frequency**; 50 MHz becomes 781.25 kHz.
   They are divided because the MS5351 outputs do not come out on the headers, and because 50 MHz is too fast to view on a breadboard (up to 3 MHz)
 
 ### The divider circuit
 
 The top module `top_mon` in `sim/09-ms5351-clock-mon.v` is just 4 copies of the following `divmon` (the 3 MS5351 outputs and the 27 MHz crystal). The LEDs light on 0, so `slow` is inverted on the way out.
+Added to these are 3 copies of `fcount` and `mon_tx`, which turns the numbers into one line of text and sends it (`sim/09-ms5351-clock-mon-tx.v`; the conversion to decimal is the same as in `dec_tx`).
 
 ```verilog
 // A W-bit counter. Bit 5 divides by 64 and the top bit by 2 to the power W; both are square waves with equal H and L
@@ -390,42 +394,42 @@ endmodule
 
 ```bash
 # WSL2 bash (in 06-fpga/15-tang-nano/sim)
-yosys -p "read_verilog 09-ms5351-clock-mon.v; synth_gowin -family gw2a -top top_mon -json mon.json"
+yosys -p "read_verilog 09-ms5351-clock-mon.v 09-ms5351-clock-mon-tx.v 09-ms5351-clock-fcount.v ../../07-serial/sim/01-uart-tx.v; synth_gowin -family gw2a -top top_mon -json mon.json"
 nextpnr-himbaechel --json mon.json --write mon-pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=09-ms5351-clock-mon.cst --freq 200
 gowin_pack -d GW2A-18C -o mon.fs mon-pnr.json
 openFPGALoader -b tangnano20k mon.fs
 ```
 
-Programming (the last line) has not been run. It writes to SRAM, so unplugging and replugging USB brings the original circuit back.
+It writes to SRAM, so unplugging and replugging USB brings the original circuit back.
 
-### Type at the terminal and count the LEDs
+### Type at the terminal and read the serial port and the LEDs
 
-Program `mon.fs`, then open the terminal and enter the BL616 terminal. Of the 4 LEDs, the one that lights every 1.24 s before you type anything is the 27 MHz crystal (pin 18).
-Type from the top, and after each step time how long the LED takes to **light 10 times** with a stopwatch (start on a flash counted as 0, and stop on 10). If you have an AD3, read Frequency too.
+Program `mon.fs` and enter the BL616 terminal. The lines from the FPGA and the BL616 terminal share one serial port, so **after each command type `choose uart` and read the lines from the FPGA**,
+then enter the terminal again with `18`, `03`, `03` (hexadecimal) before the next command. If no line appears after programming, the port is on the terminal side; type `choose uart` then too.
 
-| Step | Command | Value to check on the LEDs (calculated) | Value to check on the AD3 (calculated) | Hardware (read and fill in) |
+For the LEDs, time how long one takes to **light 10 times** with a stopwatch (start on a flash counted as 0, and stop on 10). The one that lights every 1.24 s before you type anything is the 27 MHz crystal (pin 18).
+
+| Step | Command | Serial line (hardware, 2026-12-15) | LED (calculated) | AD3 (calculated) |
 | --- | --- | --- | --- | --- |
-| 1 | (before typing) | only pin 18 blinks, 10 times in 12.4 s (when `[DIS]`) | no change on IO73 or IO74 | |
-| 2 | `pll_clk O0=25M` | pin 15: 10 times in 13.4 s | IO73 is 390.6 kHz | |
-| 3 | `pll_clk O1=50M` | pin 16: 10 times in 6.7 s (twice as fast as pin 15) | IO74 is 781.3 kHz | |
-| 4 | `pll` | write down the values of P, D and O | the same | |
-| 5 | `pll P0:32,0,1`, `pll D1@P0:16,0,1`, `pll O1@D1:0,0` | pin 16 stays at 10 times in 6.7 s | IO74 stays at 781.3 kHz | |
-| 6 | `pll D1@P0:32,0,1` | pin 16 at half the speed, 10 times in 13.4 s | IO74 is 390.6 kHz | |
-| 7 | `pll O1@D1:2,0` | pin 16 at a quarter of that speed, 3 times in 16.1 s | IO74 is 97.7 kHz | |
-| 8 | `pll_clk O1` | pin 16 stops blinking (it may stay on or stay off) | IO74 stops | |
+| 1 | (before typing) | `0000000000` for all 3 | only pin 18 blinks, 10 times in 12.4 s | no change |
+| 2 | `pll_clk O0=25M` | `CLK0=0024999874` | pin 15: 10 times in 13.4 s | IO73 is 390.6 kHz |
+| 3 | `pll_clk O1=50M` | `CLK1=0049999748` | pin 16: 10 times in 6.7 s | IO74 is 781.3 kHz |
+| 4 | `pll D1@P0:32,0,1` | `CLK1=0000000000` | pin 16 stops | IO74 stops |
+| 5 | `pll O1@D1:0` | `CLK1=0024999874` | pin 16: 10 times in 13.4 s | IO74 is 390.6 kHz |
+| 6 | `pll O1@D1:2` | `CLK1=0006249968` | pin 16: 3 times in 16.1 s | IO74 is 97.7 kHz |
+| 7 | `pll_clk O2=100M` | `CLK2=0099999496` | pin 17: 10 times in 3.4 s | IO75 is 1.563 MHz |
+| 8 | `pll_clk O1` | `CLK1=0000000000` | pin 16 stops | IO74 stops |
 
-- **Frequency from the LED**: f [MHz] = 33.55 × number of flashes ÷ seconds. 10 flashes in 6.7 s is 50 MHz.
-  Taking the error of a hand-pressed stopwatch as 0.2 s, 10 flashes (6.7 s) give ±3 %. The more flashes you count, the finer the reading
-- The forms in steps 5 to 7 were put together from the usage that `pll` prints; whether they are accepted has not been checked. The calculation is **reference 25 MHz × P ÷ D ÷ 2<sup>rdiv</sup>**, and IO73 and IO74 are 1/64 of it.
-  If one is refused, compare it with the latest `pll` output and correct the form
-- If step 3 gives the equivalent of 54 MHz, the reference is 27 MHz, not 25 MHz. On the LED, tell them apart by the time of 30 flashes (20.1 s for 50 MHz, 18.6 s for 54 MHz). The AD3 shows 843.8 kHz
-- If step 7 gives 3 flashes in 8.1 s on pin 16 (195.3 kHz on the AD3), `rdiv` is the ratio itself, not a power of 2
-- If pin 16 (IO74) is the one that moves in step 2, the expected pairing of `O0` and CLK0 is wrong
-- Changing P0 in step 5 may also move CLK0 (pin 15, IO73), which uses P0
-- The settings are not saved unless you add `-s`. To go back, stop the outputs with `pll_clk O0` and `pll_clk O1`
+- The last digit on the serial port moves by ±1. The first line after a command may be an odd number, counted in a window during which the frequency changed
+- **Frequency from the LED**: f [MHz] = 33.55 × number of flashes ÷ seconds. Taking the error of a hand-pressed stopwatch as 0.2 s, 10 flashes (6.7 s) give ±3 %.
+  A stopped LED may stay on or stay off
+- The frequency made with `pll` is **25 MHz × P ÷ D ÷ 2<sup>rdiv</sup>**. The readings of steps 5 and 6 agree with it (25 × 32 ÷ 32 = 25 MHz, and a quarter of it is 6.25 MHz)
+- **As step 4 shows, changing D stops the output.** It is easy to miss, because `pll` still shows `[ EN]`. Writing O again restarts it at the new frequency
+- Writing as far as `,0`, as in `pll O1@D1:2,0`, prints `invalid value 'num'`, but the setting took effect. Leave it out and the message does not appear
+- The settings are not saved unless you add `-s`. To go back, stop the outputs with `pll_clk O0`, `pll_clk O1` and `pll_clk O2`
 
-If you are checking with the LEDs alone, you can go on to "Values to check" from here. From here to "Instrument settings" are the figures and settings for connecting the AD3.
+If you are not using the AD3, you can go on to "Values to check" from here. From here to "Instrument settings" are the figures and settings for connecting the AD3.
 
 ### Schematic (for reading with the AD3)
 
@@ -522,19 +526,18 @@ The figure shows ideal waveforms. The phase relation of CH1 and CH2 is not fixed
 
 ## Values to check
 
-From here on these are the values of the frequency counter (`top.v`): calculated and simulated values, not checked on hardware. One line a second appears on the PC terminal (`python3 -m serial.tools.miniterm <port> 115200`).
+From here on these are the values of the frequency counter (`top.v`). The hardware values were read on a real 20K on 2026-12-15. One line a second appears on the PC terminal (`python3 -m serial.tools.miniterm <port> 115200`).
 
-| Operation | Line to look for | Hardware (read and fill in) |
+| Operation | Line to look for | Hardware |
 | --- | --- | --- |
-| `pll_clk O1=50M`, then `choose uart` | around `0050000000`. The last digit moves by ±1 | |
-| `pll_clk O1=100M` | around `0100000000` | |
-| `pll_clk O1` (stop) | `0000000000` | |
-| the board's LED (pin 15) | turns on and off every second (the sign of a report) | |
-| deviation from 50 MHz | the difference between the crystal and MS5351 errors appears (for example, a reading of 50 000 500 is +10 ppm) | |
+| `pll_clk O1=50M`, then `choose uart` | around `0050000000`. The last digit moves by ±1 | `0049999747` and `0049999748` |
+| `pll_clk O1=100M` | around `0100000000` | `0099999491` and `0099999492` |
+| `pll_clk O1` (stop) | `0000000000` | `0000000000` |
+| the board's LED (pin 15) | turns on and off every second (the sign of a report) | not checked |
+| deviation from 50 MHz | the difference between the crystal and MS5351 errors appears (for example, a reading of 50 000 500 is +10 ppm) | −5.1 ppm |
 
-- The MS5351 reference is taken to be 25 MHz, separate from the FPGA's 27 MHz crystal (inferred from the `pll` output; section 3 of [the side note (in Japanese)](../../../06-fpga/15-tang-nano/09-ms5351-clock/README.md)).
-  If they are separate, the difference between the 2 crystals shows in the reading. If it is the same crystal, the errors cancel and the reading is almost the set value
-- What comes out when a frequency that cannot be set is typed was not checked. Look at the current setting with `pll_clk` before comparing it with the reading
+- The MS5351 reference is 25 MHz, separate from the FPGA's 27 MHz crystal (section 3 of [the side note (in Japanese)](../../../06-fpga/15-tang-nano/09-ms5351-clock/README.md)). **What the reading shows is the difference between the errors of the 2 oscillators**;
+  it was about −5 ppm at 25, 50, 100 and 133 MHz alike. This measurement cannot tell which one is off by how much
 
 ## Verification by simulation
 
@@ -549,11 +552,11 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | 12.345 679 MHz (40 lines) | 24 691 25 times, 24 692 13 times | the same (plus 0 on line 1 and 24 697 on line 2) | Agrees |
 | when stopped | 0 | 0 continues | Agrees |
 | form of a line | 10 digits and a newline | 10 digits, CR, LF | Agrees |
-| place-and-route | LUT4 518, ALU 210, DFF 244, IOB 5, 289.77 MHz and 396.67 MHz | the same (the frequencies move with each placement) | Agrees |
+| place-and-route | LUT4 530, ALU 216, DFF 248, IOB 5, 275.63 MHz and 396.67 MHz | the same (the frequencies move with each placement) | Agrees |
 | changing to pin 10 or 13 | place-and-route passes | passed | Agrees |
 | bitstream | 4,618,782 bytes | the same | Agrees |
 
-`sim/09-ms5351-clock-mon.v`, `-mon.cst` and `-mon-tb.v` of "Checking with the LEDs and the AD3" were run on 2026-12-15 with Verilator 5.053 and Icarus Verilog 14.0 (both development versions) and the same Yosys, nextpnr and gowin_pack as above.
+`sim/09-ms5351-clock-mon.v`, `-mon-tx.v`, `-mon.cst` and `-mon-tb.v` of "Checking with the LEDs, the serial port and the AD3" were run on 2026-12-15 with Verilator 5.053 and Icarus Verilog 14.0 (both development versions) and the same Yosys, nextpnr and gowin_pack as above.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -561,10 +564,12 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | 25 MHz and 50 MHz divided by 64 | 390.625 kHz, 781.25 kHz | periods 2,560 ns and 1,280 ns, H is half of each | Agrees |
 | LED periods (25 MHz, 50 MHz, 27 MHz) | 1.342 s, 0.671 s, 1.243 s | shortened to a division by 1024: 40.960 µs, 20.480 µs, 37.927 µs. Multiplied by 2<sup>15</sup>, the same | Agrees |
 | CLK2 left stopped | no change | 0 edges on both IO75 and the LED (the LED stays off) | Agrees |
-| place-and-route | all 4 above 200 MHz | estimates of 453 MHz or more (LUT4 112, ALU 104, DFF 100, IOB 11) | Agrees |
+| serial lines (window shortened to 2 ms, 3 lines) | 50 000, 100 000, 0 for 25 MHz, 50 MHz, stopped | the same | Agrees |
+| place-and-route | all 3 MS5351 clocks above 200 MHz | estimates of 353 MHz or more (LUT4 1295, ALU 444, DFF 717, IOB 12) | Agrees |
 
-Not checked: programming, the commands that change a frequency, the pairing of `O0` and CLK0, the MS5351's frequency range and step and its reference crystal,
-the upper limit the input pin can take, the readings on hardware.
+The testbench sets `rst` to 1 at the start, so the fault of "never reset until S1 is pressed" did not show in simulation. It was found when no line came out on hardware, and fixed by adding `por` to `top.v`.
+
+Not checked: the LED flashes by eye, measurement with the AD3, running on batteries, `-s` (saving the settings), inputs above 133 MHz.
 
 ## Sources
 

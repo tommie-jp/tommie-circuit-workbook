@@ -1,6 +1,7 @@
 // top_mon の試験台。27 MHz の水晶、CLK0 = 25 MHz、CLK1 = 50 MHz、CLK2 = 止めたまま。出力の周期と H の幅を測る。
-// LED の分周は W = 10 (1024 分周) に縮める。実機の W = 25 の周期は、測った周期の 2 の 15 乗倍
-`timescale 1ns / 1ps
+// LED の分周は W = 10 (1024 分周) に縮める。実機の W = 25 の周期は、測った周期の 2 の 15 乗倍。
+// 数える窓は 54 000 クロック (2 ms) に縮める。シリアルの数 × 500 が周波数 [Hz]
+`timescale 1ns / 1fs
 module tb_mon;
     localparam W = 10;
     localparam real SCALE = 2.0 ** (25 - W);
@@ -8,10 +9,11 @@ module tb_mon;
     reg clk = 1'b0, clk0 = 1'b0, clk1 = 1'b0, clk2 = 1'b0;
     wire mon0, mon1, mon2;
     wire [3:0] led_n;
-    top_mon #(.W(W)) dut (.clk(clk), .clk0(clk0), .clk1(clk1), .clk2(clk2),
-                          .mon0(mon0), .mon1(mon1), .mon2(mon2), .led_n(led_n));
+    wire txd;
+    top_mon #(.W(W), .GATE(54000)) dut (.clk(clk), .clk0(clk0), .clk1(clk1), .clk2(clk2),
+                          .mon0(mon0), .mon1(mon1), .mon2(mon2), .led_n(led_n), .txd(txd));
 
-    always #18.5185 clk = ~clk;        // 周期 37.037 ns
+    always #18.518519 clk = ~clk;      // 周期 37.037 ns
     always #20 clk0 = ~clk0;           // 周期 40 ns
     always #10 clk1 = ~clk1;           // 周期 20 ns
 
@@ -43,9 +45,28 @@ module tb_mon;
         end
     endgenerate
 
+    // txd を 115 200 bps で読み、1 行ごとに表示する
+    localparam real BIT_NS = 1.0e9 / 115200.0;
+    reg [7:0]      ch;
+    reg [8*47-1:0] line = {47{" "}};
+    integer        b, nline = 0;
+    initial forever begin
+        @(negedge txd);
+        #(BIT_NS * 1.5);
+        for (b = 0; b < 8; b = b + 1) begin
+            ch[b] = txd;
+            #(BIT_NS);
+        end
+        if (ch == 8'h0A) begin
+            nline = nline + 1;
+            $display("%0d 行め: %s (%0.1f ms)", nline, line, $realtime / 1.0e6);
+            if (nline == 3) $finish;
+        end else if (ch != 8'h0D)
+            line = {line[8*46-1:0], ch};
+    end
+
     initial begin
         #100000;
         $display("CLK2 は止めたまま: mon2 の変わり目 %0d 回、led2 の変わり目 %0d 回 (led_n[2] = %b)", edges2, ledges2, led_n[2]);
-        $finish;
     end
 endmodule
