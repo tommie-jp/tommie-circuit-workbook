@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-16
 ---
 
 # 10-2 RAM — クロックに合わせて読み書きする
