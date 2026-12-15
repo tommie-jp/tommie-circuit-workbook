@@ -113,7 +113,8 @@ AMD (Xilinx) の Artix-7 は 6 入力の LUT6 で、LUT6 のほうが 1 個で�
 | Tang Nano 20K | [Sipeed Wiki の Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)・[TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) | [Tang Nano 20K (130974)](https://akizukidenshi.com/catalog/g/g130974/) |
 
 - **Sipeed Wiki**: 仕様・ピン配置図・回路図・寸法図と、Gowin EDA の入れ方・例の手順。英語版を挙げた
-  (URL の `en` を `zh` に替えると中国語版)。ピンの電圧 (9K の 1.8 V のバンク) はここのピン配置図で確かめる
+  (URL の `en` を `zh` に替えると中国語版)。ピンの電圧 (9K の 1.8 V のバンク) はここのピン配置図で確かめる。
+  日本語版は無いので、載っている物・注意・困ったときを日本語で書き直したのが [おまけ: Sipeed の wiki を日本語で案内する](02-tang-nano-wiki/README.md)
 - **TangNano-9K-example / TangNano-20K-example**: Sipeed の例のリポジトリ。制約ファイル (`.cst`) の
   ピンの番号の手本で、8-5 の制約ファイルと 8-25 の 9K と 20K の移し替えはここから写した
 - **秋月電子通商の商品ページ**: 日本語の説明と主な仕様・税込みの価格・在庫。国内で買うときの窓口。
@@ -140,7 +141,7 @@ AMD (Xilinx) の Artix-7 は 6 入力の LUT6 で、LUT6 のほうが 1 個で�
 | HDMI の差動の出力 | `ELVDS_OBUF` (`LVDS25E`) | `TLVDS_OBUF` (`LVDS25`) |
 | 書き込みの石 | BL702 | BL616 |
 | 書き込みの石とつながるヘッダのピン | 調べていない | 3 番 (IO75、BL616 の BOOT)・28 番 (IO86)・38 番 (IO76)。この本では使わない |
-| ほかの物とつながるので使わないヘッダのピン | — | 4 番 (IO85)・37 番 (IO80) (TF カード)、21 番 (IO52)・22 番 (IO53) (HDMI の EDID、プルアップ) |
+| ほかの物とつながるので使わないヘッダのピン | 68〜75 番 (HDMI)。ほかに空きがあれば避ける | 4 番 (IO85)・37 番 (IO80) (TF カード)、21 番 (IO52)・22 番 (IO53) (HDMI の EDID、プルアップ) |
 
 - **ボタンの向きが逆**なので、リセットの極性を最上位で合わせ、`.cst` の `PULL_MODE` も `UP` から `DOWN` に替える (8-25)
 - **HDMI は部品の名前も替える**。ピンの設定だけでは、ビットストリーム作りで止まる (15-8)

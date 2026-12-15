@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (値は各社・各店・Sipeed・Digilent・Lattice の公開ページ。調べた日は 2026-10-05)
 board: —
 device: FPGA
-ja: 97401ef2d5640233e0342c62402d33ef3cb022c5
+ja: d6e379e46f7cba17788df9f24e6c0b27a60edc26
 ---
 
 # 8-2 Recommended FPGA boards — compared by size, features, price and amount of information
@@ -114,7 +114,8 @@ When in doubt about a board, look at these pages first. The values and pin numbe
 | Tang Nano 20K | [Sipeed Wiki: Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html), [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) | [Tang Nano 20K (130974)](https://akizukidenshi.com/catalog/g/g130974/) |
 
 - **Sipeed Wiki**: specifications, pinout diagrams, schematics, dimension drawings, and how to install Gowin EDA and run the examples. The English version is listed
-  (change `en` in the URL to `zh` for the Chinese version). Check the pin voltages (the 1.8 V bank of the 9K) on the pinout diagram here
+  (change `en` in the URL to `zh` for the Chinese version). Check the pin voltages (the 1.8 V bank of the 9K) on the pinout diagram here.
+  There is no Japanese version, so what is on the boards, the cautions and the troubleshooting are rewritten in Japanese in [a side note: a guide to the Sipeed wiki](../../../06-fpga/08-fpga-board/02-tang-nano-wiki/README.md) (in Japanese)
 - **TangNano-9K-example / TangNano-20K-example**: Sipeed's example repositories. They are the model for the pin numbers in the constraint files (`.cst`);
   the constraint file of 8-5 and the moves between the 9K and the 20K in 8-25 were copied from them
 - **Akizuki Denshi product pages**: a Japanese description, the main specifications, the price with tax and the stock. The place to buy in Japan.
@@ -141,7 +142,7 @@ Differences between the 9K and the 20K (the full table is in 8-25; the same desi
 | HDMI differential output | `ELVDS_OBUF` (`LVDS25E`) | `TLVDS_OBUF` (`LVDS25`) |
 | Programmer chip | BL702 | BL616 |
 | Header pins wired to the programmer chip | not checked | 3 (IO75, BOOT of the BL616), 28 (IO86), 38 (IO76). Not used in this book |
-| Header pins not used because other parts share them | — | 4 (IO85), 37 (IO80) (TF card); 21 (IO52), 22 (IO53) (HDMI EDID, pulled up) |
+| Header pins not used because other parts share them | pins 68–75 (HDMI). Avoid them when other pins are free | 4 (IO85), 37 (IO80) (TF card); 21 (IO52), 22 (IO53) (HDMI EDID, pulled up) |
 
 - **The buttons are the other way round**, so match the reset polarity in the top level, and change `PULL_MODE` in the `.cst` from `UP` to `DOWN` (8-25)
 - **For HDMI, change the names of the parts too.** The pin settings alone stop at making the bitstream (15-8)
