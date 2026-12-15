@@ -7,7 +7,7 @@ tier: 100
 source: 自作。フィルタの規格は Murata CERAFIL のカタログ (Cat.No.P50E の SFELF10M7FA00-B0、Cat.No.P05E-16 の CFULA455KE4A-B0)
 board: PF
 device: H4
-ja: c4293bb492ec2d63fe814d7939c34172161cd229
+ja: 7a8bf9decf54cf81e5252b358a5c0581bca81f5b
 ---
 
 # 6-12 Ceramic Filters 455 kHz / 10.7 MHz
@@ -182,7 +182,7 @@ wires:
 
 </details>
 
-- Take the middle pin (GND) of U1 by the shortest path to the GND strip right below it (row l)
+- Take the middle pin (GND) of U1 by the shortest path to the GND strip right below it (row 7)
 
 ## Sweep settings
 

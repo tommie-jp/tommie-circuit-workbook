@@ -6,7 +6,7 @@ title: Microcontroller version — everything after ① reception done with the 
 tier: 300
 source: 自作
 board: [BB, PF]
-ja: 7564fd1e38c755aed6aecdbdb3affbfabf80734b
+ja: 48e0764792d9c9fb2a12cf4b8f2383cc958b0f0b
 ---
 
 # 2-8 Microcontroller version — everything after ① reception done with the FFT and a program on a Raspberry Pi Pico 2

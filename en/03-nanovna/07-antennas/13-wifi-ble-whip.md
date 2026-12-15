@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: V2
-ja: 09b1d32812268c3c982c63e4060d446ab14519d6
+ja: 4633107e298c3ef72e026af1417bce7e725cbe71
 ---
 
 # 7-13 2.4 GHz Wi-Fi / BLE whip
@@ -173,7 +173,7 @@ Calculated values (equivalent circuit; R, L and C are rough guides).
 | quarter-wavelength rod | 36 − j6.7 Ω, SWR 1.44 | 36 + j0.1 Ω, SWR 1.39 | 36 + j7.0 Ω, SWR 1.44 | 2293–2595 MHz (302 MHz, 12 %) |
 | short spring antenna | 30 − j22.8 Ω, SWR 2.15 | 30 − j0.2 Ω, SWR 1.67 | 30 + j23.2 Ω, SWR 2.17 | 2409–2472 MHz (63 MHz, 2.6 %) |
 
-- **The rod has SWR 2 or less over 3.5 times the width of the band**. Even if the length is a little off (even if the resonance
+- **The rod has SWR 2 or less over 3.6 times the width of the band**. Even if the length is a little off (even if the resonance
   moves by 50 MHz from cutting too much or from the effect of a case), the whole band is usable
 - **For the spring, the width with SWR 2 or less (2.6 %) is narrower than the band (3.4 %)**. The advertising channels at 2402 MHz and 2480 MHz
   fall outside SWR 2. The loss to reflection at SWR 2.15 is 13 % (0.6 dB),

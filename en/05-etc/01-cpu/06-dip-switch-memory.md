@@ -6,7 +6,7 @@ title: Memory from DIP switches — rewriting the word at address 5 with switche
 tier: 300
 source: 自作
 board: BB
-ja: d2fe38ded38ccb9cbff3e85145e456251e150288
+ja: 47d3a3996b139b8b0bbda7e674c20ebcb616bf2e
 ---
 
 # 1-6 Memory from DIP switches — rewriting the word at address 5 with switches
@@ -145,7 +145,7 @@ style:
 **Wiring diagram (Fig. 2)**: board 1 stays as in Fig. 4 of 1-1, and the 74HC154, 2 DIP switches and the resistor network are built on board 2. The breadboards are half + full,
 the same as the diode version. In a 4-position DIP switch (DIP-8), switch n connects pin n and pin 9−n.
 These 2 pins are in **the same column** on either side of the gap, so one switch connects "the group of 5 holes above the gap" and "the group of 5 holes below the gap".
-The upper group is **the column line** (the wires from the pull-up and from UP), and the lower group is **Y5**.
+The upper group is **the column line** (the wires from the pull-up and from UQ), and the lower group is **Y5**.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/05-etc/01-cpu/breadboard/06-dip-switch-memory.svg)
 
@@ -269,11 +269,11 @@ sheets:
 - The 10 kΩ resistors are one **resistor network (SIL, 9 pins, common pin at +5 V)**. Plug the common pin (pin 1) into column 20 and the other 8 pins into the upper groups of columns 21–28 (row b), and
   run a red wire from the column of the common pin to the + rail (`a20` → `+t20`). Each hole takes one pin or wire. 6 separate resistors do the same, but
   there is no hole for a resistor in the same columns as the switches, and the resistor network needs shorter wiring
-- The wires from UP bring ENT, CLR, LDn, P0, P1 and P2 to the upper holes of columns 21–26 (`a21`–`a26`). S1 does the same job as on board 2 of Fig. 4 of 1-1:
+- The wires from UQ bring ENT, CLR, LDn, P0, P1 and P2 to the upper holes of columns 21–26 (`a21`–`a26`). S1 does the same job as on board 2 of Fig. 4 of 1-1:
   a gray wire goes from hole `d22` of the CLR column (column 22) to the upper pin of S1 in column 31, and the lower pin goes to the − rail
 
 In the netlist from `breadboard-fence check`, Y5 is `U2.Y5, SW1.1, SW1.2, SW1.3, SW1.4, SW2.1, SW2.2` and
-the CLR column is `UP.CLR, SW1.7, RN1.3, S1.1a, S1.1b`, and so on, which agrees with the schematic in Fig. 1. Pins 1–4 of a switch are on the Y5 side (the lower group), and
+the CLR column is `UQ.CLR, SW1.7, RN1.3, S1.1a, S1.1b`, and so on, which agrees with the schematic in Fig. 1. Pins 1–4 of a switch are on the Y5 side (the lower group), and
 pins 5–8 on the column side (the upper group).
 
 **Checking the limits of the breadboard (DIP switch version)**: the voltage is 5 V. The current is 3.8 mA × 4 ≈ 15 mA with all 4 LEDs lit, 0.5 mA × 6 = 3 mA with all 6 columns low, and

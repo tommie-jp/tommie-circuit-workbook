@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: 67a416d6d1383fb3a6948a4adebe354751e1f85d
+ja: c3a38c0497e14f912cb9e3e4e7a0d2639a322f06
 ---
 
 # 3-6 The Frequency Limit of a Fixture — How Far to Trust It
@@ -71,17 +71,17 @@ wires:
 </details>
 
 Fig. 2 is the thru on the same 5×7 cm perfboard as 3-3 (seen from the component side). The center conductors are
-23 holes (5.8 cm) apart, the full width of the perfboard. GND joins the recessed arms (j0–j25) right
+23 holes (5.8 cm) apart, the full width of the perfboard. GND joins the recessed arms (09–y9) right
 beside the signal wire to keep the return path short.
 
-- The longer the wire on row i from J1 to J2, the larger the parasitic inductance.
+- The longer the wire on row 10 from J1 to J2, the larger the parasitic inductance.
   Estimated with the empirical formula for a straight wire in 8-3, L (nH) ≈ 0.2 l {ln(2l/d) − 0.75} (l is the length in mm, d is the wire diameter 0.64 mm),
   the wire lengths and limits are as follows (rough guide). "About 7 nH per 1 cm of lead wire" in 4-7 is
   a rough guide for short pins; for a wire of several cm the empirical formula is closer to the real thing
 
 | Wire | Length | Wire inductance | Frequency where S11 reaches −20 dB |
 | --- | --- | --- | --- |
-| The board of Fig. 2 (i1–i24, full width) | 23 holes (5.8 cm) | about 52 nH | about 31 MHz |
+| The board of Fig. 2 (a10–x10, full width) | 23 holes (5.8 cm) | about 52 nH | about 31 MHz |
 | 12 holes | 3.0 cm | about 23 nH | about 69 MHz |
 | 6 holes | 1.5 cm | about 9.5 nH | about 170 MHz |
 | 3 holes | 7.6 mm | about 3.7 nH | about 430 MHz |

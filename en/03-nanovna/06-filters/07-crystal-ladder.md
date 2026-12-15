@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: ecee86dc0258455ad7cd1b2d2285419e73bf20e7
+ja: 1e9bbb1b7632b09133fc44283489f43ea7a33d82
 ---
 
 # 6-7 Crystal Ladder Filter
@@ -85,7 +85,7 @@ wires:
 
 ## Wiring diagram
 
-Seen from the component side. The crystals are lined up in series on row i, and C1 and C2 drop to row l (GND) below.
+Seen from the component side. The crystals are lined up in series on row 10, and C1 and C2 drop to row 7 (GND) below.
 
 ![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/03-nanovna/06-filters/perfboard/07-crystal-ladder.svg)
 

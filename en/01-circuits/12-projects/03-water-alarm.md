@@ -6,7 +6,7 @@ title: Water Leak and Water Level Alarm
 tier: 100
 source: 自作
 board: PF
-ja: 62dbfa41527f152ef2100b79537a0e85c722bb35
+ja: c509bea546a7cbcc5fbfe0f97fdb5fc4cc49723a
 ---
 
 # 12-3 Water Leak and Water Level Alarm
@@ -171,8 +171,8 @@ notes:
 - The current through the perfboard is about 37 mA, within the perfboard limits (500 mA continuous per wire or pad, 2 A for the whole perfboard)
 - Do not connect the Scope to the electrodes (P1 and P2) that touch the water. The Scope inputs are tied to GND, so connect them not to the electrode ends but
   to the base (c10) and the collector (h12) on the board. Bringing GND to an electrode increases the DC current through the water and speeds up corrosion
-- The electrode P1 off the perfboard (`-f16`) comes down to the left end of Rprobe (f17), and from the right end of Rprobe (j17)
-  row 17 goes to PWR. The other electrode, P2 (`-b16`), goes straight down column B to the top end of Rb (b10),
+- The electrode P1 off the perfboard (`f22`) comes down to the left end of Rprobe (f17), and from the right end of Rprobe (j17)
+  row 17 goes to PWR. The other electrode, P2 (`b22`), goes straight down column B to the top end of Rb (b10),
   and from there to the base of Q1 next to it (c10). The bottom end of Rb (b5) goes to GND (the same pull-down as Fig. 1).
   The correct state is that the two electrodes are not connected until they are put in water
 - The emitter of Q1 (e10) goes to the base of Q2 (g10). The collectors of Q1 and Q2 (d10, h10) are
@@ -201,7 +201,7 @@ The instrument is Scope on the AD3. Capture as a one-time change **the base of Q
 | Item | Value |
 | --- | --- |
 | Power | V+ (5 V) of Supplies on the AD3 |
-| CH1 (1+) | Base of Q1 (i3). 1 V/div, 0 V three divisions up from the bottom |
+| CH1 (1+) | Base of Q1 (c10). 1 V/div, 0 V three divisions up from the bottom |
 | CH2 (2+) | Collector row 12 (n12). Same 1 V/div and same 0 V position as CH1 |
 | 1−, 2− | GND |
 | Time range | 100 ms/div (1 s per screen) |

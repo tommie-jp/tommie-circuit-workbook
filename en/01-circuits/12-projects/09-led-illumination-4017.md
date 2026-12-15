@@ -6,7 +6,7 @@ title: LED illumination (4017)
 tier: 200
 source: 自作
 board: PF
-ja: bba25f19805e0f6ff71e91669b886e104ac2bf25
+ja: 0c15ff3a2ddc72a14ca920836351b729a76e7094
 ---
 
 # 12-9 LED illumination (4017)
@@ -283,7 +283,7 @@ links:
 - Q7 (h15) to RESET (l12), and INH (j12) to VSS (f15), are connected by wires that pass under the 4017. GND of the ULN2003A (p15) goes along row 14 under the ULN2003A and from column x on the right to GND
 - The 7 outputs of the ULN2003A go through R (150 Ω, columns q–w, every other one shifted in height) to pins 2–8 of J1. Pin 1 of J1 is 5 V; connect the anodes of all the LEDs on the decoration to it
 - Pins 2–8 of J1 are, in order, the cathodes of the LEDs for Q5, Q1, Q0, Q2, Q6, Q3 and Q4 (D5, D1, D0, D2, D6, D3, D4). If you arrange them on the decoration in the order D0 to D6, the light flows in one direction
-- The two boards are joined by 3 wires (5 V, GND, CLK) (the gray wires on the left of the figure)
+- The two boards are joined by 3 wires (5 V, GND, CLK) (the wires on the left of the figure: GND is black, 5 V and CLK are gray)
 - **The AD3 is a temporary connection, clipped on only for checking**. Clip V+ (5 V) to a3 of the main board, GND to a24 of the main board, Scope 1+ to CLK (g6) of the oscillator board, and 2+ to 5B of the ULN2003A (s15, Q0 of the 4017). 1− and 2− go to GND
 - The current drawn is about 15 mA on average (15 mA for one LED plus the ICs, LTspice). This is within the limits of Supplies on the AD3 and of the perfboard. When adding LEDs, use 5 V from USB
 

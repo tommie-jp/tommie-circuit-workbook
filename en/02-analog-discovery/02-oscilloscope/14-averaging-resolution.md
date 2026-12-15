@@ -6,7 +6,7 @@ title: Averaging and 14-bit resolution
 tier: 100
 source: 自作
 board: BB
-ja: 7ba61f844f882bc4ca344bd21dab18ed621f3a1a
+ja: e4ba07d9736b83ec22ba953b84c92e1f35ee2abe
 ---
 
 # 2-14 Averaging and 14-bit resolution
@@ -79,7 +79,7 @@ wires:
 | Supplies | V+ = 5 V, Master Enable |
 | Scope (CH1) | DC, **narrow the Range to the finest band (≤ 0.5 V/div)**, Sampling Mode Average. Compare while lowering the Sample Rate from 100 MS/s (the default system clock) → 50 MS/s → 25 MS/s or less. Also compare with Normal |
 
-This exercise has no oscilloscope waveform figure. What you look at is a DC level of about 9.1 mV that does not change with time. The difference is in how fine the quantization step is (0.336 mV → about 0.084 mV), which an ideal calculation cannot draw apart, so it is shown by the numbers in the table above.
+This exercise has no oscilloscope waveform figure. What you look at is a DC level of about 9.1 mV that does not change with time. The difference is in how fine the quantization step is (0.336 mV → about 0.084 mV), which an ideal calculation cannot draw apart, so it is shown by the numbers in the table below.
 
 ## Values to check
 

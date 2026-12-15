@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: ff48e1425909d3161c48824ac46b9a235a4de642
+ja: a6e616d7ad805f37ef806d97d3bfcc846346a38b
 ---
 
 # 3-3 Thru Fixture — S21 of the Fixture Alone
@@ -68,10 +68,10 @@ wires:
 
 </details>
 
-- Just join the center conductor of J1 to the center conductor of J2 with one wire along row i
+- Just join the center conductor of J1 to the center conductor of J2 with one wire along row 10
 - The length of this one wire becomes, as it is, **the parasitic inductance that only the fixture has**
   (measured in 3-6)
-- GND joins the recessed arms of J1 and J2 (j0–j25) into one along row j right beside the signal wire.
+- GND joins the recessed arms of J1 and J2 (09–y9) into one along row 9 right beside the signal wire.
   This keeps the return path as long as the signal wire
 
 ## Sweep settings

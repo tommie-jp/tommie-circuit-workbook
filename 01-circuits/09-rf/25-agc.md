@@ -189,7 +189,7 @@ CH2 (入力) は W1 の式、CH1 (出力) は計算した振幅の正弦波 (位
 
 ```scope
 # オシロスコープの画面 (tommie-fence の scope フェンス)
-title: 図3 弱い入力 (5 mV) — AGC は動かず、約 32 倍で出る
+title: 図3 弱い入力 (5 mV) — AGC は動かず、約 16 倍で出る
 time: 20us/div
 trigger: ch2 rising
 ch2: {wave: sine 100kHz 5mV, range: 2mV/div, position: 1.45div}

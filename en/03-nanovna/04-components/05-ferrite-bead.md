@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: de621d056ec94629e70542c1673e35a31ac1bf76
+ja: a596698cd9a1ca7bec39be7c456fc758856ea11a
 ---
 
 # 4-5 Ferrite Bead — Where R and X Cross
@@ -74,7 +74,7 @@ notes:
 </details>
 
 - Use a **ferrite bead with pins (axial)**. A surface-mount (SMD)
-  bead cannot be plugged into the holes of a perfboard. Bend the pins to a span of 4 holes (i6–i9) and plug it in
+  bead cannot be plugged into the holes of a perfboard. Bend the pins to a span of 4 holes (f10–i10) and plug it in
 - Fit an **SMA short plug** to J2. This drops the far end of the bead to GND, so that the Z of the part is read
   as a one-port (S11) seen from CH0. Do not connect it to CH1
 

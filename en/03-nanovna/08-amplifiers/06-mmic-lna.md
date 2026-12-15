@@ -7,7 +7,7 @@ tier: 100
 source: 自作。ERA-3SM+ の特性と推奨回路は Mini-Circuits のデータシート
 board: CB
 device: H4
-ja: e24615210e0599c26f0f4fb0031dfb290b6f2707
+ja: 4787e8eb3bbeb967a91b6cf735e4dbe2be9b670b
 ---
 
 # 8-6 S21 / S11 of an LNA (MMIC)
@@ -161,8 +161,8 @@ sheets:
 
 | What | Dimensions and placement |
 | --- | --- |
-| 50 Ω line | **3.06 mm wide** (calculated value 50.0 Ω, effective relative permittivity 3.3; the values of the line labels in the figure). It runs left to right across the middle of the copper-clad board |
-| Edge-mount SMA (J1, J2) | One each on the left and right edges. Solder the center pin to the end of the line and the shell pins to the edge of the front GND and the ground plane on the back |
+| 50 Ω line | **3.06 mm wide** (calculated value 50.0 Ω, effective relative permittivity 3.3; the values of the line labels in the figure). It runs left to right, 36 mm below the top edge of the copper-clad board (below the middle, because the power supply islands are above it) |
+| Edge-mount SMA (J1, J2) | One each on the left and right edges. Solder the center pin to the end of the line, and the shell pins to the ground plane on the back at the edge (there is no GND copper at the front edge) |
 | U1 (ERA-3SM+) | In the middle of the line. Cut the line between pin 1 (IN) and pin 3 (OUT) |
 | GND of U1 (pins 2 and 4) | GND islands (4 mm × 4 mm) above and below the line. **Two 0.8 mm holes per island, with a wire through each to the ground plane on the back** (in place of vias) |
 | C1, C2 (1 nF, 1608) | Cut 1 mm out of the line and place them across the gap |
@@ -170,7 +170,7 @@ sheets:
 | Cbp, Rbias | On the island after L2 (N2). Cbp goes to a GND island (through a hole to the ground plane on the back), Rbias (1/4 W axial) to the 5 V island |
 | Thru (Fig. 2 (sheet 2)) | Cut **56 mm × 20 mm** from the same double-sided FR4 as the fixture and run one line 3.06 mm wide. The length of 56 mm is the sum of Lin (27 mm) and Lout (29 mm) of the fixture. The edge-mount SMA connectors (J3, J4) are fitted in the same way as J1 and J2 |
 
-- The current in the copper-clad board is Id = 35 mA, small enough for a line 3 mm wide (within the rough guide for a copper-clad board, 500 mA or less)
+- The current in the copper-clad board is Id = 35 mA, small enough for a line 3 mm wide (the rough guide for a copper-clad board in this book is 500 mA or less)
 - The 50 Ω width was calculated with Hammerstad's approximations. A different board thickness or relative permittivity changes the width
   (3-13 and 5-15 check it by measurement)
 - **Check the fixture alone first**: before mounting U1, C1 and C2, measure the S21 and S11 of the line before it is cut (the thru).

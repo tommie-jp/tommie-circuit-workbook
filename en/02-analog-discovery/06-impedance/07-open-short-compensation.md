@@ -6,7 +6,7 @@ title: Open / Short compensation
 tier: 100
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: f0ac7aab252343222ef99cd3afd5409a006f6f53
+ja: e52661a58097c882d8832a1a8a912ef3de0380ed
 ---
 
 # 6-7 Open / Short compensation
@@ -51,8 +51,8 @@ wires:
 
 </details>
 
-- **Open**: **insert nothing** in the place of R<sub>DUT</sub> (leave c9 and c12 empty)
-- **Short**: replace R<sub>DUT</sub> with **one jumper wire** (a conductor between c9 and c12)
+- **Open**: **insert nothing** in the place of R<sub>DUT</sub> (leave the space between `9,3` and `12,3` empty)
+- **Short**: replace R<sub>DUT</sub> with **one jumper wire** (a conductor between `9,3` and `12,3`)
 - **Measured**: insert R<sub>DUT</sub> (10 kΩ)
 
 ## Wiring diagram

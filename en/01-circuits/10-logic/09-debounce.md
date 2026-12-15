@@ -5,7 +5,7 @@ id: 10-9
 title: Debouncing — RC + Schmitt Trigger
 tier: 200
 source: 自作
-ja: 2793c8832544d9d8260f2fe5303857feb9802dd9
+ja: 3a685b731ca6d259cc185087fd56f689107ac209
 ---
 
 # 10-9 Debouncing — RC + Schmitt Trigger
@@ -230,7 +230,7 @@ trigger: YRAW rising at 0s
 | — | power supply, instruments | Analog Discovery 3 |
 
 The current is 5 V ÷ 10 kΩ = 0.5 mA in R1 while the button is pressed, (5 V − 2.0 V) ÷ 330 Ω ≈ 9 mA in D1 (calculated value), and a few µA for the 74HC14.
-About 10 mA in total, which is within the breadboard limits and within Supplies of the AD3. The power in R3 is 9 mA² × 330 Ω ≈ 27 mW, less than half of 1/4 W.
+About 10 mA in total, which is within the breadboard limits and within Supplies of the AD3. The power in R3 is (9 mA)² × 330 Ω ≈ 27 mW, less than half of 1/4 W.
 
 ## Values to check
 

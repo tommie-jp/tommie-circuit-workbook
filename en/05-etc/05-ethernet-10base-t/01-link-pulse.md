@@ -6,7 +6,7 @@ title: Seeing the link pulses — the 10BASE-T pairs of a retired router on the 
 tier: 300
 source: 自作 (数値は IEEE 802.3 の Clause 14 と Clause 28)
 board: —
-ja: 65e3612494de967770660a6631f626432c4f4c37
+ja: 4f1d553e1c3e3715e476aeb292c824b9d1559d56
 ---
 
 # 5-1 Seeing the link pulses — the 10BASE-T pairs of a retired router on the oscilloscope
@@ -214,7 +214,7 @@ Pins 4, 5, 7 and 8 are not used, so they are not carried across.
 
 ```perf
 # Perfboard wiring diagram (tommie-fence perf fence)
-title: Fig. 3 2-DIP-kit breakout (7×5 cm landscape, part side)
+title: Fig. 2b 2-DIP-kit breakout (7×5 cm landscape, part side)
 board:
   size: 7x5cm
   silk: board

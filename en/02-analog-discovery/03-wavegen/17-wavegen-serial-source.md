@@ -6,7 +6,7 @@ title: Using the signal generator as a serial signal source (instead of Patterns
 tier: 200
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 36615af0d1767aeece93467eb21efb2fdc6612a9
+ja: 39ccee25fc5f277eea21a496bc0987a9ac878bca
 ---
 
 # 3-17 Using the signal generator as a serial signal source (instead of Patterns)
@@ -198,7 +198,7 @@ The 2SC1815 is the same approximate model as in other exercises, and DIO0 is 1 M
 
 </details>
 
-The decoded 'A' is checked with the reading of the logic fence (Fig. 4. Sequence 1010000010 1 → 0x41).
+The decoded 'A' is checked with the reading of the logic fence (Fig. 4. Sequence 10100000101 → 0x41).
 
 ## Sources
 

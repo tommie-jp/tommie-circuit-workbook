@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: cac6b6313e5848ba532487b9c95896f74ba73abf
+ja: 0a940a2211e9f14990d0bb362b0db2c8a579e459
 ---
 
 # 6-3 LC Band-Pass
@@ -118,7 +118,7 @@ wires:
 
 </details>
 
-- L1/C1 and L3/C3 are each joined into one wire in row k and then go down to the GND bus (row l)
+- The lower pins of L1/C1 and L3/C3 (row 8) each go down to the GND bus (row 7)
   (two elements go to ground in parallel from the same node)
 
 ## Sweep settings

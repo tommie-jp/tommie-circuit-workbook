@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: [PF, BB]
 device: H4
-ja: 9ea0e124edf8ea29294b6ffe41c0d9f98ac2771f
+ja: dcbbd2c174ac73b500d4334d0a47e81927bdea25
 ---
 
 # 4-16 Capacitance of perfboard wiring
@@ -78,11 +78,11 @@ notes:
 
 </details>
 
-- The wires on row i (CH0 side) and row g (CH1 side) run side by side for 10 holes, columns 4–13, two holes (5.08 mm) apart.
+- The wires on row 10 (CH0 side) and row 12 (CH1 side) run side by side for 10 holes, columns d–m, two holes (5.08 mm) apart.
   **The two wires are not connected anywhere**. Both are 0.5 mm tinned wire laid along the perfboard
 - First measure **the fixture without the wires (SMA connectors only)**. The leakage between the SMA connectors ("nothing
   inserted" in 3-1) is the reference, and what the wires add is the capacitance between them
-- Also measure with a spacing of one hole (2.54 mm, row h instead of row g) and compare
+- Also measure with a spacing of one hole (2.54 mm, row 11 instead of row 12) and compare
 - One end of each wire is floating. Leaving the parts unconnected is the point of this exercise, so the center
   conductors of J1 and J2 are listed in `unused:` to keep them out of the check's (ERC) "not connected" warning
 
@@ -97,7 +97,7 @@ runs about 1.5 cm alongside the strip of the next column. The facing metal is mu
 
 ```breadboard
 # Breadboard wiring diagram (tommie-fence breadboard fence)
-title: Fig. 4 CH0 and CH1 wires in adjacent columns (not connected)
+title: Fig. 3 CH0 and CH1 wires in adjacent columns (not connected)
 board: half
 parts:
   P0:
@@ -169,7 +169,7 @@ The screen you should see for 0.5 pF (0.5 pF in the series fixture).
 # NanoVNA screen (tommie-fence vna fence)
 device: h4
 sweep: 1M-300M 201
-title: Fig. 3 Leakage of 0.5 pF — S21 is −20.6 dB at 300 MHz
+title: Fig. 4 Leakage of 0.5 pF — S21 is −20.6 dB at 300 MHz
 dut:
   - series C 0.5p
 traces:
@@ -197,7 +197,7 @@ What it shows:
 
 - **Even a capacitance below 1 pF leaks up to the −20 dB range at 300 MHz.** At 300 MHz, 0.5 pF is
   only about 1 kΩ
-- The phase is still +84.6° at 300 MHz and hardly moves from near +90°. That the phase line of Fig. 3 is
+- The phase is still +84.6° at 300 MHz and hardly moves from near +90°. That the phase line of Fig. 4 is
   flat is intended: it is the sign that **the leakage path is a capacitance only** (no resistor or inductor mixed in)
 - The same leakage becomes the "turning clockwise from the right end" error in the homemade Open of 3-4, and worse isolation
   in an open switch (4-15)
@@ -215,9 +215,9 @@ This compares ideal models with each other. It is not a measurement.
 
 | Figure | Frequency | Item | Figure reading | LTspice | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| Fig. 3 | 10 MHz | S21 / S21 phase | −50.06 dB / 89.82° | −50.06 dB / 89.8° | Agrees |
-| Fig. 3 | 100 MHz | S21 / S21 phase | −30.06 dB / 88.20° | −30.06 dB / 88.2° | Agrees |
-| Fig. 3 | 300 MHz | S21 / S21 phase | −20.55 dB / 84.62° | −20.55 dB / 84.6° | Agrees |
+| Fig. 4 | 10 MHz | S21 / S21 phase | −50.06 dB / 89.82° | −50.06 dB / 89.8° | Agrees |
+| Fig. 4 | 100 MHz | S21 / S21 phase | −30.06 dB / 88.20° | −30.06 dB / 88.2° | Agrees |
+| Fig. 4 | 300 MHz | S21 / S21 phase | −20.55 dB / 84.62° | −20.55 dB / 84.6° | Agrees |
 
 </details>
 

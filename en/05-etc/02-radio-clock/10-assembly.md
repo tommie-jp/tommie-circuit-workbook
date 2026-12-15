@@ -6,7 +6,7 @@ title: Assembly — joining the perfboards of reception, detection and the state
 tier: 300
 source: 自作
 board: PF
-ja: b35831cf84c8f144242436ad99f98644179d1fee
+ja: 53f2335acfb67d3c3f114d8c37a29f748aee7971
 ---
 
 # 2-10 Assembly — joining the perfboards of reception, detection and the state machine
@@ -555,7 +555,7 @@ The "hole" is the address in the figure of each exercise. For a board drawn as a
 | PON (power-on) | clock | unit 3 | any color | Fig. 3b of 2-9, [07-clock.md](07-clock.md) |
 | OUT (on-the-hour pulse) | unit 4 | clock | any color | Fig. 4b of 2-9, [07-clock.md](07-clock.md) |
 
-The wire colors follow the convention of 2-9 — red is only +, black is only GND, yellow is CLK. The other signals only change color to be easy to follow; the colors have no meaning.
+The wire colors follow the convention of 2-9 — red is only +, black is only GND, yellow is CLK and the detector output AF. The other signals only change color to be easy to follow; the colors have no meaning.
 Use insulated wire between the boards, and put a label with the signal name (masking tape will do) on both ends. There are more than 20 wires between the 8 boards, so without labels you will mix them up.
 
 ## Order of assembly and how to check

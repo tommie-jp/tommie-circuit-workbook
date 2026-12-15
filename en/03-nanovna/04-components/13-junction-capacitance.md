@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: 6fc9621b0581248d06789813cfae0f755913e357
+ja: be330943756e188b8a08aac842633d0725dc3cf2
 ---
 
 # 4-13 Junction Capacitance of Diodes
@@ -116,8 +116,8 @@ wires:
 
 </details>
 
-- Point the stripe (cathode) of D1 to i6 (left). When you change to the 1N5819, keep the stripe on the left too
-- **Bend the pins of D1 to the width i6–i9, and keep them short**. The pin length becomes inductance, and
+- Point the stripe (cathode) of D1 to f10 (left). When you change to the 1N5819, keep the stripe on the left too
+- **Bend the pins of D1 to the width f10–i10, and keep them short**. The pin length becomes inductance, and
   with a part of large capacitance such as the 1N5819 a series resonance appears below 300 MHz (Fig. 5)
 
 | Part | Value | Reason / caution |

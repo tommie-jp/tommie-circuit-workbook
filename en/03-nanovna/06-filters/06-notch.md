@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: 77af09da0a4291e7acea4357a24205b2da883158
+ja: d4e76abcb0b5da18c37d8dba669f362866e8c11d
 ---
 
 # 6-6 Notch
@@ -50,7 +50,7 @@ wires:
 
 </details>
 
-- J1 and J2 are connected straight through (thru). The only addition is the series-resonant branch of L1 and C1, dropping from b4 to ground
+- J1 and J2 are connected straight through (thru). The only addition is the series-resonant branch of L1 and C1, dropping from 4,2 to ground
 
 ## Wiring diagram
 
@@ -85,7 +85,7 @@ wires:
 
 </details>
 
-- L1 and C1 run down from row i (the signal) two steps each (rows k, l and n) and drop to the GND bus on row p
+- L1 and C1 run down from row 10 (the signal) two steps each (rows 8, 7 and 5) and drop to the GND bus on row 3
 
 ## Sweep settings
 

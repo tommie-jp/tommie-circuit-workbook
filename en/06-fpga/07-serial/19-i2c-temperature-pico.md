@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: PICO
-ja: 28086ee48e3488a570b24c790d43508a4585163a
+ja: c51831731b349ec54ca4df11694db3af9126cd7b
 ---
 
 # 7-19 Reading the I2C Temperature Sensor with the Pico 2 — Building with the LM75 and Watching with the AD3
@@ -232,7 +232,7 @@ trigger: TXD falling at 2496us
 </details>
 
 - 39 µs after STOP (2.457 ms), from 2.496 ms, the 7 characters "1" "9" " " "8" "0" CR LF come out. One character is 2.106 ms (10 bits, 2.08 ms, + a 26 µs gap between characters, the same as 7-1)
-- The line is finished at about 17.2 ms. The next read is 0.5 s later
+- The line is finished about 17.2 ms after START (the line alone takes about 14.7 ms). The next read is 0.5 s later
 
 ## Values to check
 

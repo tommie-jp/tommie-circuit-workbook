@@ -6,7 +6,7 @@ title: Modulation depth and sidebands (paired with the FFT)
 tier: 200
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: —
-ja: e6e9ca01c2fefde042dc93aba118bf071fb7a008
+ja: 54a0ae005b80683bcb040c21d4a837a2a8034548
 ---
 
 # 3-13 Modulation depth and sidebands (paired with the FFT)

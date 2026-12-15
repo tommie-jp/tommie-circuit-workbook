@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: 8ba701636ad7321be33b9e681930511e49a22366
+ja: 72115207e1d47c7356876115f29aca5cdaf355ce
 ---
 
 # 3-8 De-embedding — Subtracting the S2P of the Fixture
@@ -35,7 +35,7 @@ the answer is not thrown off. The reason is calculated and shown after "Values t
 ## Schematic
 
 The equivalent circuit with 10 Ω plugged into the fixture. C is the capacitance at the base of the SMA, L is the inductance of the wire from the SMA to the part
-(the values are estimates). L3 is the pins of the part (3 holes, i6–i9).
+(the values are estimates). L3 is the pins of the part (3 holes, f10–i10).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/03-nanovna/03-fixtures/circuit/08-de-embedding.svg)
 
@@ -88,8 +88,8 @@ notes:
 
 ## Wiring diagram
 
-The 2x-Thru is the same 5×7 cm perfboard as 3-1, with a wire run through the 23 holes i1–i24 in place of the part.
-The perfboard is not cut. The 3 holes i6–i9 that the pins of the part go through are also wire. This way, what remains after subtracting
+The 2x-Thru is the same 5×7 cm perfboard as 3-1, with a wire run through the 23 holes a10–x10 in place of the part.
+The perfboard is not cut. The 3 holes f10–i10 that the pins of the part go through are also wire. This way, what remains after subtracting
 is the difference between "the part" and "a wire of the same length", and the pin L3 cancels with the wire's share.
 
 ![Perfboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/03-nanovna/03-fixtures/perfboard/08-de-embedding.svg)

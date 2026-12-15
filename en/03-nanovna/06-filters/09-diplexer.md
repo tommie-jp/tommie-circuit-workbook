@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: c7e05532acbc27beb15bce8ae1b81ace91348695
+ja: f339fa954652872c15dcc76bb3f194792cd9d2c3
 ---
 
 # 6-9 Diplexer
@@ -92,7 +92,7 @@ board:
   size: 7x5cm
   silk: board
   slots: on
-title: Fig. 2 Built on perfboard (row g LPF, row k HPF)
+title: Fig. 2 Built on perfboard (row 12 LPF, row 8 HPF)
 parts:
   J1: sma/female-edge a10 011 09
   L1: inductor d12 g12 220n
@@ -131,11 +131,11 @@ wires:
 
 </details>
 
-- The input J1 sits at the middle of the perfboard's height (row i), and the outputs J2 (row g) and J3 (row k) are split above and below row i.
-  GND is two strips: row d (above the LPF) and row n (below the HPF). The two join at the upper and lower tips of the
-  notch of J1 on the left; on the right, row d drops to the notch of J2 and row n to the notch of J3. So that they do not cross the signal lines,
+- The input J1 sits at the middle of the perfboard's height (row 10), and the outputs J2 (row 12) and J3 (row 8) are split above and below row 10.
+  GND is two strips: row 15 (above the LPF) and row 5 (below the HPF). The two join at the upper and lower tips of the
+  notch of J1 on the left; on the right, row 15 drops to the notch of J2 and row 5 to the notch of J3. So that they do not cross the signal lines,
   the LPF's shunt C2 drops upward and the HPF's shunt L2 drops downward
-- Keep the path from the dividing point (i3) to the input elements of the LPF and HPF short. If it is long,
+- Keep the path from the dividing point (c10) to the input elements of the LPF and HPF short. If it is long,
   the sum of the two branches goes off
 
 ## Sweep settings

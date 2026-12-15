@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: fdc6c568413bc5826f215c14ac3e6955899478b6
+ja: 90c1cbb309114089ad331e60f001a09d3f8a2798
 ---
 
 # 3-1 Series Fixture — Putting a Part Between CH0 and CH1
@@ -74,10 +74,10 @@ wires:
 - Solder the recessed arms (GND) of the edge SMA to the copper at the edge of the perfboard, and pass the center conductor through a hole of the perfboard
 - **Keep the wire from the center conductor to the part as short as possible**. A long wire becomes that much
   inductance, and the value shifts at high frequency (how far it can be trusted is measured in 3-6)
-- GND runs as one wire along row j right beside the signal wire and joins the recessed arms (j0–j25) of both SMA connectors.
+- GND runs as one wire along row 9 right beside the signal wire and joins the recessed arms (09–y9) of both SMA connectors.
   This keeps the return path as long as the signal wire
-- Because the SMA connectors sit at the two ends of a 5×7 cm perfboard, the wire is 5 holes (1.27 cm) on the left, i1–i6, and
-  15 holes (3.81 cm) on the right, i9–i24, so left and right are not symmetric. Estimated with the empirical formula of 8-3,
+- Because the SMA connectors sit at the two ends of a 5×7 cm perfboard, the wire is 5 holes (1.27 cm) on the left, a10–f10, and
+  15 holes (3.81 cm) on the right, i10–x10, so left and right are not symmetric. Estimated with the empirical formula of 8-3,
   the whole wire of 23 holes in a straight line, pins included, is about 52 nH. Split by length, the left is about 11 nH and
   the right about 34 nH, together about +j85 Ω at 300 MHz. How to subtract this, and how to handle
   the lack of symmetry, is calculated in 3-8

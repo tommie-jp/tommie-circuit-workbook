@@ -6,7 +6,7 @@ title: Twin-T notch
 tier: 100
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 3da5e9fd5b4bda15237fbba0b269d17e49c9f75f
+ja: 654a1ef16d0e31daf7aceedcc1d818dbd7a42c8d
 ---
 
 # 5-11 Twin-T notch
@@ -49,10 +49,10 @@ wires:
 </details>
 
 - **Upper tee (R, R and 2C)**: R1 and R2 (10 kΩ each) run in series from input to output, and from the midpoint
-  (a9) 2C (C3 = 20 nF) goes down to GND
+  (`9,1`) 2C (C3 = 20 nF) goes down to GND
 - **Lower tee (C, C and R/2)**: C1 and C2 (10 nF each) run in series from input to output, and from the midpoint
-  (e9) R/2 (R3 = 5 kΩ) goes down to GND. The input (column 5) and the output (column 13) are shared by the upper and lower
-  branches (the vertical wires `a5--e5` and `a13--e13`)
+  (`9,5`) R/2 (R3 = 5 kΩ) goes down to GND. The input (x = 5) and the output (x = 13) are shared by the upper and lower
+  branches (the vertical wires `5,1 -- 5,5` and `13,1 -- 13,5`)
 - Notch frequency **f₀ = 1/(2πRC) = 1/(2π × 10 kΩ × 10 nF) ≈ 1.59 kHz** (π is pi)
   (the parts were chosen to give the same f<sub>c</sub> as 5-1)
 - **The shunt elements swap kinds**: this is the key to the twin-T. The midpoint of the resistor tee

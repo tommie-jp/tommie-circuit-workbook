@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: PF
 device: H4
-ja: b0c798b2b22393c8cef884c37f9452616faaf897
+ja: 10b9f5b1621f052535efbbfb96ea224969628804
 ---
 
 # 1-16 Verifying the calibration — with another Load and an attenuator
@@ -118,10 +118,10 @@ wires:
 
 </details>
 
-- The upper group (J2) is standard B. R2 and R4 (27 Ω) are the main line on row 6, and R3 (36 Ω) is the branch down to the GND strip.
-  The black wire from the end of R4 (m6) down to the GND strip (m9) is "the short at the far end". **Keep this wire as short as possible**
+- The lower group (J2) is standard B. R2 and R4 (27 Ω) are the main line on row 6, and R3 (36 Ω) is the branch to the GND strip.
+  The black wire from the end of R4 (m6) to the GND strip (m9) is "the short at the far end". **Keep this wire as short as possible**
   (a long one adds inductance, and the Short rotates with frequency, 3-4)
-- The lower group (J1) is standard A. One row from the lower pin of R1 (51 Ω) to the GND strip
+- The upper group (J1) is standard A. One row from the lower pin of R1 (51 Ω) to the GND strip
 - Each SMA shell goes to the GND strip with its own wire. The shell pins on the unused side (05, 014) are only soldered to hold the connector
 
 ## Sweep settings

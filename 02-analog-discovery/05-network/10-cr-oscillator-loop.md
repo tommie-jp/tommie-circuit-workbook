@@ -153,7 +153,7 @@ wires:
 | 計器 | 設定 |
 | --- | --- |
 | Supplies | V+ = 5 V、V− = −5 V。Master Enable を入れる |
-| Wavegen | W1: Sine、周波数を下表のとおり変える、Amplitude 30 mV |
+| Wavegen | W1: Sine、Amplitude 30 mV (周波数は Network が掃引する) |
 | Network | Start 300 Hz、Stop 1 kHz、Log、Steps 101、Reference: Channel 1。**S1 を開けたまま**掃引する |
 
 ## 見るべき値

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: 102c7c971d9389662567084ed998a7fcf4aadea0
+ja: 48cf0f1a4f590672cb33e2b4ce759d4ea9a5ac22
 ---
 
 # 4-11 Common-Mode Choke
@@ -157,8 +157,8 @@ wires:
 
 </details>
 
-- The only differences are **whether the upper two pins (i6, i9) are joined on row h** and **which pin goes out to CH1**. Common mode goes out
-  from the lower join (row l), and differential mode from B1 (i9). GND is row m
+- The only differences are **whether the upper two pins (f10, i10) are joined on row 11** and **which pin goes out to CH1**. Common mode goes out
+  from the lower join (row 7), and differential mode from B1 (i10). GND is row 6
 - The f7–i7 wire in Fig. 4 only joins L1.2 and L1.4 and connects to nothing else. These two are
   listed in `unused:` to exclude them from the "not connected" check of the ERC
 

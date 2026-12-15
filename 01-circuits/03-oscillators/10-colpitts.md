@@ -142,8 +142,8 @@ wires:
 
 | 設定 | 値 |
 | --- | --- |
-| Scope CH1 (エミッタ、10 列) | DC、1 V/div |
-| Scope CH2 (コレクタ、11 列) | DC、2 V/div |
+| Scope CH1 (エミッタ、14 列) | DC、1 V/div |
+| Scope CH2 (コレクタ、15 列) | DC、2 V/div |
 | Time | 500 ns/div (5 µs に約 4.7 周期) |
 | Trigger | CH2、立ち上がり、5 V |
 

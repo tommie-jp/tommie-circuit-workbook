@@ -6,7 +6,7 @@ title: Colpitts
 tier: 200
 source: 自作
 era: 古
-ja: ec458a79aab5b7baae08d86b176b04a0b17adb8a
+ja: 696c9c567d7f3c3568520fadee9c6aeb6219d1d7
 ---
 
 # 3-10 Colpitts
@@ -160,8 +160,8 @@ below 10 MHz.
 
 | Setting | Value |
 | --- | --- |
-| Scope CH1 (emitter, column 10) | DC, 1 V/div |
-| Scope CH2 (collector, column 11) | DC, 2 V/div |
+| Scope CH1 (emitter, column 14) | DC, 1 V/div |
+| Scope CH2 (collector, column 15) | DC, 2 V/div |
 | Time | 500 ns/div (about 4.7 periods in 5 µs) |
 | Trigger | CH2, rising edge, 5 V |
 

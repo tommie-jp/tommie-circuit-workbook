@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: H4
-ja: e0970d23af40adb56f0cdaa8165d490e995a2e7e
+ja: 6c6cfe521479a9fa4102a46b1ea9f89c7e48a3a1
 ---
 
 # 5-4 Locating an open or a short (TDR)

@@ -6,7 +6,7 @@ title: Piezo (Knock)
 tier: 200
 source: 自作
 board: BB
-ja: 22fcc30817b5aa9ae8a8f72b747868f78e4f4f79
+ja: c490a3dac912f4fbd712846bcb7ce9eeb9966eea
 ---
 
 # 8-12 Piezo (Knock)

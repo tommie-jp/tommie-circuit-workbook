@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: LV64
-ja: 4f69cff9dbd669c7bf627555aa35fb45171d7f14
+ja: 621b4dc314d23f50cad519487de1502b7b67c9e0
 ---
 
 # 8-22 Making 50 Ω Look High with the Collector Load — Comparing the S21 Gain and Bandwidth of an LC Tuned Circuit and a Broadband Transformer (1.9 MHz Band)

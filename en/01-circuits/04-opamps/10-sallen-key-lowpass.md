@@ -6,7 +6,7 @@ title: Active low-pass filter (Sallen-Key)
 tier: 100
 board: BB
 source: 自作
-ja: dfe7c9ae40229b0682cd96354eace054410b1b64
+ja: ba0c8521295bfea3bb6a4efa73b0a91dc1567126
 ---
 
 # 4-10 Active low-pass filter (Sallen-Key)
@@ -57,8 +57,8 @@ style:
 </details>
 
 - VP and VN on the left are the ±5 V supply for the op amp. They are made with V+ and V− of the AD3 Supplies, as in 4-1
-- In Fig. 1, **R1 and R2 are in series (c3→c5→c7), C2 goes to GND after the second resistor R2**,
-  and **C1 feeds back from the first node (c5) to the output**. This is the skeleton of the Sallen-Key filter.
+- In Fig. 1, **R1 and R2 are in series (3,3 → 5,3 → 7,3), C2 goes to GND after the second resistor R2**,
+  and **C1 feeds back from the first node (5,3) to the output**. This is the skeleton of the Sallen-Key filter.
   The positive feedback returning from the output (low impedance for AC) through C1
   makes a steeper response than two ordinary RC stages
 - U1 is a **voltage follower with a gain of 1** (the output connected directly to the − input).
@@ -122,7 +122,7 @@ notes:
 - In Fig. 2, the AD3 Supplies (V+, V−) correspond to VP and VN in Fig. 1, and W1 to V1. The rails are split as in 4-2
   (the bottom blue rail is −5 V, not GND). The current is a few mA, within the rough guide for the USB-powered Supplies (1 W for both rails, 200 mA at 5 V)
 - The output (pin 1, column 10) is connected directly to the − input (pin 2, column 11) by `g10 → g11` (follower). The output is also spread to column 28 on the right by `h10 → h28`
-- The first node (c5 in Fig. 1) is **column 22**. It is at the end of R1 (10 kΩ, columns 22 to 26) in the upper block, and the orange wire `e22 → f22` takes it across the gap down to the lower block.
+- The first node (5,3 in Fig. 1) is **column 22**. It is at the end of R1 (10 kΩ, columns 22 to 26) in the upper block, and the orange wire `e22 → f22` takes it across the gap down to the lower block.
   W1 (yellow) and Scope 1+ (orange) connect to the input side of R1 (column 26)
 - R2 (10 kΩ) sits between columns 22 and 17. Column 17 is connected to the + input (pin 3, column 12) by the orange wire `g12 → g17`.
   C2 (10 nF) spans from column 12 of the + input to column 15, which goes to GND through the black wire `f15 → -t15`

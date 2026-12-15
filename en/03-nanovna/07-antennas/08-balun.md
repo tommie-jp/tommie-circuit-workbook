@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: e1d55500a63f01e4ac3dd4c72624507be3d74aaf
+ja: 833394e7632582ef18f5e2519261dac6bc666bd8
 ---
 
 # 7-8 With and without a balun
@@ -136,12 +136,12 @@ notes:
 
 </details>
 
-- T1 is the balun of two wires wound on a toroidal core (FT-37-61). **i4→i8 is the first wire (L1),
-  k4→k8 the second (L2)**. Line up the start of both windings on the same side (column 4). Reversing one
+- T1 is the balun of two wires wound on a toroidal core (FT-37-61). **d10→h10 is the first wire (L1),
+  d8→h8 the second (L2)**. Line up the start of both windings on the same side (column d). Reversing one
   stops the differential signal
-- Solder the left and right elements of the dipole directly to i12 (A) and k12 (B)
-- To measure the in-phase Z, tie i4 to k4 and i8 to k8 with short wires,
-  and connect the column-8 side to CH1 (you may also add a second SMA from J1 to CH1)
+- Solder the left and right elements of the dipole directly to l10 (A) and l8 (B)
+- To measure the in-phase Z, tie d10 to d8 and h10 to h8 with short wires,
+  and connect the column-h side to CH1 (you may also add a second SMA from J1 to CH1)
 
 ## Sweep settings
 
@@ -186,7 +186,7 @@ The in-phase Z values are calculated (the equivalent circuit of Fig. 2; R1 and C
 | Frequency | In-phase Z | \|Z\| | S21 |
 | --- | --- | --- | --- |
 | 50 MHz | 278 + j763 Ω | 812 Ω | −18.6 dB |
-| 112.5 MHz (self-resonance) | 11.1 k − j1.35 k Ω | 11.2 kΩ | −41.1 dB |
+| 112.5 MHz (self-resonance) | 11.1 k − j1.35 kΩ | 11.2 kΩ | −41.1 dB |
 | 144 MHz | 416 − j2733 Ω | 2.76 kΩ | −28.9 dB |
 | 250 MHz | 12 − j798 Ω | 798 Ω | −18.1 dB |
 
@@ -207,7 +207,7 @@ leaves an antenna, so **sweep only while measuring, and do not keep sweeping wit
   the length of the coax, so **measure your own combination and write it into the table**
 - Inserting the balun does not change the minimum SWR (1.40 at 144 MHz) — **a balun is not matching**
   (it is 1:1, so 70 Ω stays 70 Ω). Matching is done with the L network of 7-4
-- Whether the differential signal passes straight through can be seen by connecting 51 Ω to the outputs i12 and k12 and looking at S11.
+- Whether the differential signal passes straight through can be seen by connecting 51 Ω to the outputs l10 and l8 and looking at S11.
   If the SWR is nearly 1 at 144 MHz, it passes straight through (if the winding is too long, it departs from that as a transmission line)
 
 ## Verification with LTspice

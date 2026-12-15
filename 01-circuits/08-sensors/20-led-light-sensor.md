@@ -56,7 +56,7 @@ wires:
   - 11,4 -- Q1.C
   - 11,4 -- 13,4
 notes:
-  - text 2,9.5 blue left: "D2 (光源) の光を D1 (受光) に当てる。D1 は光らせない向きでベースへ"
+  - text 2,9.5 blue left: "D2 (光源) の光を D1 (受光) に当てる。D1 は電源につながない"
 style:
   grid: on
   pitch: 1.2

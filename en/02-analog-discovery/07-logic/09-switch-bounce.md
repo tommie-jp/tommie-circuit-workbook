@@ -6,7 +6,7 @@ title: Catching contact bounce
 tier: 100
 source: 自作 (計器の操作は Digilent の Using the Logic Analyzer)
 board: BB
-ja: 4568ca87db73a9c1f8c228292a19bedd9f291802
+ja: ebdb743eb24de1b3405a7d5099b2878ee9ec1d31
 ---
 
 # 7-9 Catching contact bounce
@@ -46,7 +46,7 @@ wires:
 
 - R1 (10 kΩ) is a **pull-up**. While the switch is open, R1 holds DIO0 at
   H (3.3 V)
-- Pressing SW1 pulls n3 down to GND (n5), and DIO0 goes L. **At that moment the contacts
+- Pressing SW1 pulls the DIO0 node (`5,4`) down to GND (`7,4`), and it goes L. **At that moment the contacts
   bounce many times, and the line goes back and forth between L and H many times in a short time** (contact bounce)
 - The current is small, 3.3 V / 10 kΩ = 0.33 mA (only while pressed), and puts no strain on the switch
   or on the AD

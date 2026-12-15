@@ -6,7 +6,7 @@ title: SPI
 tier: 100
 source: 自作 (計器の操作は Digilent の Using the Protocol Analyzer)
 board: BB
-ja: 2dbd4b4ac2302c07dfb48fa3205777ffbbadfb35
+ja: 152999f5570b350754ae1e406c515d879af81b08
 ---
 
 # 7-5 SPI
@@ -159,7 +159,7 @@ The cursors are at the middle of the CLK H of the 15th clock (142.5 µs) and of 
 ## Values to check
 
 Calculated values. With CH0 = 1.65 V (half of 3.3 V), VREF = 3.3 V and 10 bits (0–1023),
-code = round(1023 × 1.65 / 3.3) = 512.
+code = 1024 × 1.65 / 3.3 = 512.
 
 | Byte sent | Byte received (expected) | What it shows |
 | --- | --- | --- |

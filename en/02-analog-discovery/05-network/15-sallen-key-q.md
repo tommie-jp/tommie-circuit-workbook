@@ -6,7 +6,7 @@ title: Q of a Sallen-Key low-pass filter
 tier: 200
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 8cc9c170f8f9f109e565cab6014a27838f29ea48
+ja: 84b21cf9ad5d30cbab880c459bc481e36307cffb
 ---
 
 # 5-15 Q of a Sallen-Key low-pass filter
@@ -120,7 +120,7 @@ wires:
 | Network | Start 100 Hz, Stop 10 kHz, Log, Steps 201, Reference: Channel 1. Show the phase as well |
 | Cursor | Put a cursor on the point where the phase is −90° and read its frequency (f<sub>0</sub>) and gain |
 
-W1 is 0.2 V so that even at the K = 2.5 peak (5.19 times) the output stays within 1.04 V<sub>p</sub>, far from the output range of the LM358 (down to about 1.5 V below +5 V).
+W1 is 0.2 V so that even at the K = 2.5 peak (5.16 times) the output stays within 1.03 V<sub>p</sub>, far from the output range of the LM358 (down to about 1.5 V below +5 V).
 
 Fig. 3 is the time waveform at f<sub>0</sub> with K = 2.5 (calculated). The output is 5 times the input (K · Q = 2.5 × 2) and lags by exactly 90°.
 

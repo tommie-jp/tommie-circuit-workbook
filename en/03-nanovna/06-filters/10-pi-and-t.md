@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: 99b9eca0e76b92f9e7b2d4c6e854d93ec31cd1e8
+ja: ae56ed325b0ec5132d577d7818d8688bcac84d12
 ---
 
 # 6-10 π Type and T Type
@@ -161,7 +161,7 @@ wires:
 
 </details>
 
-- Row i is the signal path and row l is the GND strip. In both, the lower pin of each capacitor drops to row l
+- Row 10 is the signal path and row 7 is the GND strip. In both, the lower pin of each capacitor drops to row 7
 - The coils are axial parts (color coded). Both 560 nH and 270 nH are E12 values you can buy
 
 ## Sweep settings

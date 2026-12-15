@@ -6,7 +6,7 @@ title: A one-transistor mixer — turning medium wave into a 455 kHz IF with a 2
 tier: 300
 source: 自作
 board: BB
-ja: c8a9ac49ed38baec5336113f64c2c577a574e514
+ja: 6a67257097e5cf653e1b8cd4c62ec9008a4a0d6f
 ---
 
 # 3-1 A one-transistor mixer — turning medium wave into a 455 kHz IF with a 2SC1815
@@ -229,7 +229,7 @@ style:
 - Power: V+ of the AD3 (5 V from Supplies) goes in red to +b2 and GND in black to -b4. The base divider (RB1) is fed in red from +b at column 8, the L1 and C3 of the collector at columns 29 and 31, and the decoupling (C6, C7) at column 55
 - GND wires go in black from columns 6, 12, 18, 24, 36, 38, 39, 48 and 58 down to the lower blue rail (-b)
 - Q1: B (c12) → blue to f10 (base); C (c13) → brown from a13 along row a to a27, then from e27 to f27 (collector); E (c14) → purple to f15 (emitter)
-- RF (yellow): W1 to j3. R1 (51 Ω) goes from column 3 to GND at column 6. C1 goes in row f from column 3 to the base at column 10
+- RF (yellow): W1 to j3. R1 (51 Ω) goes from column 3 to GND at column 6. C1 goes in row g from column 3 to the base at column 10
 - LO (green): W2 to j21 and 2+ to j22 (the green wire g21–g22 joins the two columns). R3 (51 Ω) goes from column 21 to GND at column 24. C2 goes in row h from column 15 (emitter) to column 21
 - IF (orange): 1+ to j44. 1− and 2− (black) to -b26 and -b28
 - R8 (51 Ω) is the 50 Ω load of IF OUT (the AD3 input is 1 MΩ). It is a part on the instrument side, outside the schematic

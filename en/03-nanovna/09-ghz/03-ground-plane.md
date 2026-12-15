@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: CB
 device: V2
-ja: fd25c9dde637a7612748523089509e4ab3453b2f
+ja: e0483f0a3c0fce331656febb29176f42a2ff3726
 ---
 
 # 9-3 Ground as a plane — the difference between perfboard and copper-clad board in S21
@@ -97,7 +97,7 @@ parts:
 | edge-mount SMA (J1, J2) | one on each of the left and right edges. Solder the center pin to the end of the line, and the shield legs to the solid copper on the back at the edge of the board |
 
 - The 40 mm line is 5 times as long as the perfboard thru (7.6 mm). **Even so, it does not reflect**: that is the strength of
-  a transmission line with GND taken as a plane. On perfboard, using the long copper-clad board of 3-3 (3.8 cm, about 27 nH, 3-6)
+  a transmission line with GND taken as a plane. On perfboard, using a thru with 3.8 cm between the center conductors (about 27 nH at the 7 nH/cm of 4-7)
   drops S21 to −3 dB at 590 MHz (calculated value)
 - There are no parts, and the only current is the NanoVNA output (0 dBm or less), which is small enough for the line
 - A line width of 3.06 mm gives 50 Ω (the value on the line label in the figure, from an approximate formula for Z0; the S21 and S11 values in the text are calculated for 3.0 mm and 50.8 Ω).
@@ -199,7 +199,7 @@ Calculated values (perfboard is the 5 nH equivalent circuit, copper-clad is a lo
 | Fig. 4 | 1 GHz | same | 0.00 dB / −36.0 dB | 0.00 dB / −36.00 dB | Agrees |
 | Fig. 4 | 3 GHz | same | 0.00 dB / −36.1 dB | 0.00 dB / −36.07 dB | Agrees |
 | Fig. 4 | 2.06 GHz (half wavelength) | S11 | dip | −91.7 dB (dip) | Agrees |
-| long copper-clad board (27 nH in series) | 590 MHz | S21 | −3 dB | −3.01 dB | Agrees |
+| long perfboard thru (27 nH in series) | 590 MHz | S21 | −3 dB | −3.01 dB | Agrees |
 
 </details>
 

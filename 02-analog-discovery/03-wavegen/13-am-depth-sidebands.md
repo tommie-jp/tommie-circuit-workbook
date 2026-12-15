@@ -46,7 +46,7 @@ wires:
 | Scope | CH1: DC 結合、Range 500 mV/div、Time 200 µs/div (マイクロ秒)。トリガ CH1 立ち上がり 0 V。カーソル 2 本 (エンベロープの山と谷)。Measure に RMS |
 | Spectrum | Source CH1、Start 90 kHz・Stop 110 kHz、FFT 点数 32768、Window Flat-top、単位 dBm (4-7 と同じ) |
 
-Depth 100 % では山が 2 V になる。Wavegen の出力の範囲 ±5 V の内側で、振幅が 1.25 V を超えるので 10 Vpp のレンジで出る (仕様)。
+Depth 100 % では山が 2 V になる。Wavegen の出力の範囲 ±5 V の内側にあり、振幅が 1.25 V を超えるので 10 Vpp のレンジで出る (仕様)。
 Depth が 100 % を超える設定 (過変調) が選べるかは**未確認**。選べても、ここでは扱わない。
 
 図2 は Depth 100 % の画面。エンベロープの谷が 0 V まで落ちる。

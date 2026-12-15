@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: 5ea63c4c045a5788a153fd759a65d4585ffe1262
+ja: 0773c616423142f0ee237679890b64a8686d0122
 ---
 
 # 8-5 Stability (K Factor)
@@ -98,7 +98,7 @@ board:
   size: 7x5cm
   silk: board
   slots: on
-title: Fig. 2 RST added to the 8-4 perfboard (i19 to row m)
+title: Fig. 2 RST added to the 8-4 perfboard (s10 to row 6)
 parts:
   J1: sma/female-edge a10 09
   BAT: battery d16 a16 5
@@ -145,7 +145,7 @@ wires:
 
 </details>
 
-- Run RST by the shortest path from the exit of C2 (i19) to the GND line (row m). If it is long, an inductance appears in series
+- Run RST by the shortest path from the exit of C2 (s10) to the GND line (row 6). If it is long, an inductance appears in series
   with RST at high frequencies and it works less well
 
 ## Sweep settings
@@ -258,7 +258,7 @@ This compares ideal models with each other; it is not a measurement.
 
 | Figure | Frequency | Item | Figure reading | LTspice | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| Fig. 3 | 3 MHz | \|Z\| | 1.78 kΩ | 1.78 k Ω | Agrees |
+| Fig. 3 | 3 MHz | \|Z\| | 1.78 kΩ | 1.78 kΩ | Agrees |
 | Fig. 4 | 3 MHz | \|Z\| | 247.9 Ω | 247.9 Ω | Agrees |
 
 Both points agree with the figure readings.

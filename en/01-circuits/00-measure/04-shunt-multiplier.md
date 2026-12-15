@@ -7,7 +7,7 @@ tier: 100
 board: BB
 source: 自作
 era: 古
-ja: 037334fd2514b93464ea4fe760d884390c68e374
+ja: 568bfd343b4ce9fda3b2b33c1b38e54b9bfaa5e9
 ---
 
 # 0-4 A Homemade Meter — Shunts and Multipliers
@@ -57,7 +57,7 @@ the actual full scale is I<sub>g</sub> + I<sub>g</sub>R<sub>g</sub>/R<sub>s</sub
 This value does not depend on the supply voltage).
 
 - Internal resistance of the ammeter: R<sub>g</sub>∥R<sub>s</sub> = (100×11)/(111) ≈ **9.91 Ω**
-- Power dissipated in `R1` (510 Ω): about 9.62 mA² × 510 Ω ≈ **0.047 W**. That is about 19% of the
+- Power dissipated in `R1` (510 Ω): about (9.62 mA)² × 510 Ω ≈ **0.047 W**. That is about 19% of the
   rating of a 1/4 W resistor (0.25 W), so an ordinary 1/4 W resistor handles it with room to spare
 - Current when the meter is inserted into the test circuit (5 V, R1 = 510 Ω):
   I = 5 V / (510 + 9.91) ≈ **9.62 mA**. This is slightly less than the ideal value without the meter, 5 V/510 Ω ≈ 9.80 mA.

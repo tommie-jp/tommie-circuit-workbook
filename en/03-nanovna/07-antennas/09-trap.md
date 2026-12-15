@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: 2cd753dd0f7583025168abf532dad6dfe8f7ae15
+ja: 3deba1f6bf5445a86904e5f3a49f6db99264ad08
 ---
 
 # 7-9 Trap
@@ -106,8 +106,8 @@ wires:
 
 </details>
 
-- Put L1, C1 and C2 in parallel with the vertical wires on columns 5 and 11
-- Connect the shields of J1 and J2 with the GND wire on row n (routed around the outside of the trap)
+- Put L1, C1 and C2 in parallel with the vertical wires on columns e and k
+- Connect the shields of J1 and J2 with the GND wire on row 5 (routed around the outside of the trap)
 
 ## Sweep settings
 
@@ -150,7 +150,7 @@ Calculated values (assuming L 10 µH, C 50.3 pF and a coil Q of 50; a loss resis
 | Frequency | Z of the trap | S21 | Role |
 | --- | --- | --- | --- |
 | 3.5 MHz | 15.5 + j290 Ω | −9.9 dB | a 13.2 µH inductor (lengthens the element) |
-| 7.1 MHz | 22.3 k − j1.6 k Ω | −47.0 dB | nearly open (cuts off the outer part) |
+| 7.1 MHz | 22.3 k − j1.6 kΩ | −47.0 dB | nearly open (cuts off the outer part) |
 | 10 MHz | 9.2 − j637 Ω | −16.2 dB | a capacitor |
 
 - **Read the resonant frequency at the bottom of the dip**. It passes if it is inside the 7.0–7.2 MHz amateur radio band.
@@ -170,7 +170,7 @@ This compares ideal models with each other and is not a measurement.
 | Fig. | Frequency | Item | Figure reading | LTspice | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | Fig. 3 | 3.5 MHz | S21 / X | −9.90 dB / 290.4 Ω | −9.90 dB / 290.4 Ω | Agrees |
-| Fig. 3 | 7.1 MHz | S21 / X | −47.01 dB / −1.59 kΩ | −47.01 dB / −1.59 k Ω | Agrees |
+| Fig. 3 | 7.1 MHz | S21 / X | −47.01 dB / −1.59 kΩ | −47.01 dB / −1.59 kΩ | Agrees |
 | Fig. 3 | 10 MHz | S21 / X | −16.21 dB / −637.1 Ω | −16.21 dB / −637.1 Ω | Agrees |
 
 </details>

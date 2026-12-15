@@ -84,7 +84,7 @@ wires:
 
 ## 実体配線図
 
-部品面から見た図。水晶は i 行に直列に並べ、C1・C2 は下の l 行 (GND) へ落とす。
+部品面から見た図。水晶は 10 行に直列に並べ、C1・C2 は下の 7 行 (GND) へ落とす。
 
 ![ユニバーサル基板の実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/03-nanovna/06-filters/perfboard/07-crystal-ladder.svg)
 

@@ -6,7 +6,7 @@ title: Ripple by FFT
 tier: 50
 source: 自作 (計器の操作は Digilent の Using the Spectrum Analyzer)
 board: BB
-ja: fe1fb5f4bbe042645afc490562fef498b5e647cb
+ja: 209bcaa961163cb3abb0d7ec99bd53f3fe82e763
 ---
 
 # 10-1 Ripple by FFT
@@ -57,8 +57,8 @@ wires:
   as 60 Hz here. In 50 Hz regions, read accordingly)
 - **The supply is a 9 V AC adapter, not 5 V**. This exercise looks at the ripple of rectification and smoothing, so
   an AC supply is needed (the book's default 5 V is DC and cannot replace it)
-- D1–D4 form the bridge. For either polarity of the AC, the current flows out of DC+ (a9) into the load and
-  returns to DC− (e12)
+- D1–D4 form the bridge. For either polarity of the AC, the current flows out of DC+ (`6,4`) into the load and
+  returns to DC− (`2,4`)
 - Csmooth (470 µF (microfarads)) and Rload (1 kΩ (kilohms)) are the smoothing and the load. The AD only looks across Rload
 
 ## Wiring diagram

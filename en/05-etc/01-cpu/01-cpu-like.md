@@ -6,7 +6,7 @@ title: A 4-bit CPU-like circuit — counter, memory and instructions
 tier: 300
 source: 自作
 board: BB
-ja: cdf787a3787b77a36f4160bf588147d3ebb73fb8
+ja: 629f6879fd4f838ee1238e9f3c05ac96f19eedb1
 ---
 
 # 1-1 A 4-bit CPU-like circuit — counter, memory and instructions
@@ -563,7 +563,7 @@ trigger: CLK rising at 0s
 </details>
 
 To see the signals as analog voltages, use the Scope of the AD3. Connect 1+ to the CLK line (the same column as W1) and 2+ to pin 9 of U1 (/LD), and
-plug 1− and 2− into the − rail (GND) of board 1. Moving the DIO4 and DIO5 wires over is enough. The Scope cannot be used at the same time as Logic.
+plug 1− and 2− into the − rail (GND) of board 1. Put 1+ in place of the DIO4 wire, and add one wire for 2+. The Scope cannot be used at the same time as Logic.
 Fig. 6 is a 10 s screen with t = 0 at the left edge (a rising edge of CLK). **/LD drops low (0 V) only during the 1 second of address 5 (5–6 s, and 8–9 s the second time round)**.
 At the rising edge that follows, the PC loads 3.
 

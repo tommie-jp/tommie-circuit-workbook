@@ -32,7 +32,7 @@ PC の側は Python で書いた。人が打つ (既定) か、乱数で打つ�
 
 ```python
 #!/usr/bin/env python3
-"""12-2 PC の側: Pico 2 とリバーシ UART プロトコルで対戦する。
+"""12-8 PC の側: Pico 2 とリバーシ UART プロトコルで対戦する。
 
     python3 play.py /dev/ttyACM0            # 人が打つ (PC は白、Pico 2 は黒)
     python3 play.py /dev/ttyACM0 --cpu white --random 5   # 乱数で打つ相手を 5 局

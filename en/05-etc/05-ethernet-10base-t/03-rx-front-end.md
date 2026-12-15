@@ -6,7 +6,7 @@ title: Receiver circuit — turning the differential signal back into 3.3 V logi
 tier: 300
 source: 自作
 board: PF
-ja: 91d0e143673d2bacfafe79c0088af6be1fdc8b48
+ja: 5594d7a5d32f3680193fc1d02d796927b91ee01a
 ---
 
 # 5-3 Receiver circuit — turning the differential signal back into 3.3 V logic with a 100 Ω termination and a 74HC14, and reading it with a logic analyzer
@@ -296,7 +296,7 @@ X1 (0 ns) is the zero crossing of ch1, and X2 (40 ns) the rising edge of ch2. ch
 
 | What | Value | Basis |
 | --- | --- | --- |
-| Midpoint voltage (multimeter, blue dot) | 1.65 V | the R4, R5 divider |
+| Midpoint voltage (multimeter, `o20`) | 1.65 V | the R4, R5 divider |
 | Swing of RX+ (74HC14 input) | 1.65 ± 1.25 V = 0.4–2.9 V. The differential voltage of the pair is 5 Vpp (ch1 of Fig. 4) | the 2.5 V<sub>p</sub> amplitude of 5-1 split in 2 at the midpoint |
 | H and L of RXD (ch2 of Fig. 4) | 3.3 V / 0 V, 3.3 Vpp | output of the 74HC14 |
 | Delay (ΔX and Phase of Fig. 4) | 40 ns (−72°) | 74HC14, 2 stages × 20 ns (typical at 3.3 V) |

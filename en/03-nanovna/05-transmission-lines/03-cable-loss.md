@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: H4
-ja: 0952d10d99644d706a6872a58e2c22c3397a3847
+ja: e0fd5aef2df6399d8c3c755bb3d9bdf723e1ff0c
 ---
 
 # 5-3 Cable loss (1 m, 30 / 144 / 430 MHz)

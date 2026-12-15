@@ -6,7 +6,7 @@ title: Crosstalk, what leaks into the next row
 tier: 100
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 50c73d8c91f84bb54270220ab6eb992ff1bfe966
+ja: 58d81fe998cebc0ff83cadc28a16677bac5e3a4e
 ---
 
 # 8-5 Crosstalk, what leaks into the next row
@@ -49,8 +49,8 @@ wires:
 
 </details>
 
-- W1 drives the aggressor (c3) directly, and 1+ checks its amplitude
-- The victim (c9) is connected only through Cstray. Rterm (100 Ω) is the **countermeasure** resistor that
+- W1 drives the aggressor (`3,3`) directly, and 1+ checks its amplitude
+- The victim (`9,3`) is connected only through Cstray. Rterm (100 Ω) is the **countermeasure** resistor that
   lightly ties the victim to GND. First measure without it (the victim
   completely floating), then plug it in and measure again
 - C<sub>stray</sub>, as in 8-2, is not a part but the stray capacitance that arises because the rows are close

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: 3c7f61dc5394bf77cb846c5360f91ccea7a4fe39
+ja: 0bcba5c24bdd3ad1cc6aef7797275114c562e665
 ---
 
 # 3-5 Building a 10 dB Attenuator and Its S21 / S11
@@ -94,7 +94,7 @@ wires:
 
 </details>
 
-- R1 and R3 (27 Ω) sit on the main line along row i, and R2 (36 Ω) sits on the branch that drops from there
+- R1 and R3 (27 Ω) sit on the main line along row 10, and R2 (36 Ω) sits on the branch that drops from there
   to GND
 - **Keep the pins of the branch (R2) as short as possible too.** If they are long, inductance adds on, and
   the attenuation shifts at high frequency (3-6)

@@ -6,7 +6,7 @@ title: Integrator
 tier: 100
 board: BB
 source: 自作
-ja: 6b14ae8baf89862cfac6de82c23d422f7c59d468
+ja: c00c2149ee23fdbf0597e2ee81c9b0be7a58450d
 ---
 
 # 4-6 Integrator

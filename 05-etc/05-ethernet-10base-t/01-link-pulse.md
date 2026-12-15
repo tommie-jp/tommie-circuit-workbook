@@ -213,7 +213,7 @@ notes:
 
 ```perf
 # ユニバーサル基板の実体配線図 (tommie-fence の perf フェンス)
-title: 図3 DIP化キット 2 個のブレークアウト (7×5 cm 横置き、部品面)
+title: 図2b DIP化キット 2 個のブレークアウト (7×5 cm 横置き、部品面)
 board:
   size: 7x5cm
   silk: board

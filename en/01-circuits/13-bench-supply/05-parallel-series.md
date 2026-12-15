@@ -5,7 +5,7 @@ id: 13-5
 title: Adding current and voltage in parallel and in series
 tier: 200
 source: 自作
-ja: 18db93a502f51a0c89daa03790f8e450aee855bc
+ja: 7a0e2fed83efcdae1f50681926e3453a708b4af5
 ---
 
 # 13-5 Adding current and voltage in parallel and in series
@@ -129,7 +129,7 @@ wires:
   the two outputs are put side by side
 - After SW1 (`i9`–`i12`) comes RL (from `j12` to the bottom blue rail). The top and bottom blue rails are joined on
   column 30
-- CH1 is differential, with 1+ on `j3` and 1− on `j8`; CH2 has 2+ on `i13` and 2− on `j9`. The GND of the AD3 goes to
+- CH1 is differential, with 1+ on `j3` and 1− on `j8`; CH2 has 2+ on `j13` and 2− on `j9`. The GND of the AD3 goes to
   the bottom blue rail
 - RL dissipates 50 mA × 5 V = 0.25 W, so use a **1 W resistor** (the figure draws it at the size of a 1/2 W part). The
   current through the breadboard is 50 mA, within the range (200 mA per hole)

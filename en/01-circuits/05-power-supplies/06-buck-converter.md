@@ -7,7 +7,7 @@ tier: 100
 board: BB
 source: 自作
 era: 今
-ja: aec098b802435559d80875222fdc0335228425bc
+ja: 6eb2646127f6c749db18c82d70b6424d386e0c30
 ---
 
 # 5-6 Step-down switching (MC34063 or a module)
@@ -201,7 +201,7 @@ exchange you cannot change what is inside.
 
 The step-down module (a board carrying an MC34063) is a module with an IC and parts inside, and its internal switching has not been modeled in SPICE.
 The numbers in the text were checked by arithmetic. The current in Rload is 5.0 V ÷ 100 Ω = 50 mA, in Dled (5.0 − 2.0) V ÷ 330 Ω ≈ 9.1 mA, for a total of about 59 mA.
-The input current is (5.0 V × 0.059 A ÷ 0.75) ÷ 12 V ≈ 33 mA, which agrees with the input power of the linear method, 12 V × 59 mA ≈ 0.71 W.
+The input current is (5.0 V × 0.059 A ÷ 0.75) ÷ 12 V ≈ 33 mA, so the input power is 12 V × 33 mA ≈ 0.39 W. The linear method takes 12 V × 59 mA ≈ 0.71 W, about 1.8 times that, which agrees with the table.
 
 ## Sources
 

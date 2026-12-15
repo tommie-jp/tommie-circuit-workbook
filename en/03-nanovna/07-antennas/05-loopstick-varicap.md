@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: e4a2b8572b802be2a53cd47cf8ac531cb0f48bae
+ja: f4c7c06e548e43c3d1c8d8f3e15b1f9913bc7862
 ---
 
 # 7-5 Bar antenna + variable capacitor (medium wave)
@@ -96,7 +96,7 @@ wires:
 </details>
 
 - L1 is the loopstick coil (330 µH). The real one is wire wound on a ferrite rod, but
-  here it is shown with the symbol of an axial inductor. The symbol has two terminals, so the wire from J1 (i3)
+  here it is shown with the symbol of an axial inductor. The symbol has two terminals, so the wire from J1 (c10)
   goes to the **tap** on the real coil (see "How to make the feed" above). R1 (20 Ω) in Fig. 1 is
   the apparent resistance lowered by this tap, so it does not appear on the board
 - C1 is the variable capacitor. The real one is a variable capacitor with two terminals; turn the knob to change
@@ -111,7 +111,7 @@ The instrument is the VNA. The figures of this book are drawn with the NanoVNA-H
 | Range | 800 kHz–960 kHz (variable capacitor in the middle, around the 876 kHz resonance of 100 pF; the dip is narrow, so the span is narrowed to 160 kHz) |
 | Points | 201 |
 | Calibration | SOLT |
-| Display | S11 Log Mag, SWR |
+| Display | S11 SWR, S11 X (reactance) |
 
 The **screen you should see** with C = 100 pF (roughly the middle of the variable range).
 

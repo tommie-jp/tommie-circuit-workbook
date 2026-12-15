@@ -6,7 +6,7 @@ title: AGC — Lower the Gain Automatically So the Volume Does Not Jump on a Str
 tier: 200
 source: 自作
 board: BB
-ja: d08f024fdcdd748b1e401edb135ca0bc0160ccca
+ja: ef40c801f53e42cd49de0e9c963a63c207cd8b5d
 ---
 
 # 9-25 AGC — Lower the Gain Automatically So the Volume Does Not Jump on a Strong Station
@@ -190,7 +190,7 @@ CH2 (input) is the expression of W1, and CH1 (output) is a sine wave of the calc
 
 ```scope
 # Oscilloscope screen (tommie-fence scope fence)
-title: Fig. 3 Weak input (5 mV), no AGC action, gain about 32
+title: Fig. 3 Weak input (5 mV), no AGC action, gain about 16
 time: 20us/div
 trigger: ch2 rising
 ch2: {wave: sine 100kHz 5mV, range: 2mV/div, position: 1.45div}

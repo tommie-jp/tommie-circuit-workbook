@@ -7,7 +7,7 @@ tier: 300
 source: 自作。プロトコルは tommie-jp/reversi-uart-protocol v0.2 (CC BY 4.0)
 board: BB
 device: PICO
-ja: be4b6a8053f9e97ee312f4f13cb52d874c6501ad
+ja: ff5ec1f579cced93be46c2d6b81e52fb2b3c6ab9
 ---
 
 # 12-8 Playing Reversi from a PC — play against play.py and compare the circuit with C over 200 games
@@ -33,7 +33,7 @@ It opens the serial port with pyserial (`pip install pyserial`).
 
 ```python
 #!/usr/bin/env python3
-"""12-2 PC side: play against the Pico 2 over the Reversi UART protocol.
+"""12-8 PC side: play against the Pico 2 over the Reversi UART protocol.
 
     python3 play.py /dev/ttyACM0            # a person plays (PC is white, Pico 2 is black)
     python3 play.py /dev/ttyACM0 --cpu white --random 5   # 5 games against a random opponent

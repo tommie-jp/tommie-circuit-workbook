@@ -7,7 +7,7 @@ tier: 200
 source: Lessons in Electric Circuits Vol. VI ch.5 (Pulsed-light sensor)
 board: BB
 era: 古
-ja: 5ac637b25865278adae30b3f28ea64bc58a284c8
+ja: d6f1a83f89f86f7bb6a06c1b6e9dbf2749e1ad34
 ---
 
 # 8-20 An LED as a Light Receiver

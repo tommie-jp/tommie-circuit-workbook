@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: cbcb1046e2988be0e3a53ff09d0184fea1b9dfb5
+ja: 3e347f58a456519ff7c699b2c09aea5ecf62f5d2
 ---
 
 # 4-8 Decoupling in Parallel (0.1 µF + 10 µF)
@@ -84,8 +84,8 @@ wires:
 
 </details>
 
-Row i is the direct CH0-CH1 line and row l is the GND bus. C1 and C2 both drop
-vertically from row i to row l. The electrolytic capacitor C1 has polarity (the i6 side is +).
+Row 10 is the direct CH0-CH1 line and row 7 is the GND bus. C1 and C2 both drop
+vertically from row 10 to row 7. The electrolytic capacitor C1 has polarity (the f10 side is +).
 
 ## Sweep settings
 

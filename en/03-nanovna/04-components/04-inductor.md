@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: 2a9423dbd2881828d43d1591dc999ac9a7a738af
+ja: 34f5116ed059598e56637f9ecdc304cadb53960b
 ---
 
 # 4-4 SRF and Q of a Coil

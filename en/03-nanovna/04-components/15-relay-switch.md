@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: 2e4752764b5b9caaf209cae4863b0047687a4b52
+ja: c41efe4e01653d50ce064a66cc4ec319e1f05e7f
 ---
 
 # 4-15 S21 of a relay and a switch
@@ -126,9 +126,9 @@ wires:
 
 </details>
 
-- The incoming wire avoids the A1 (i5) pin by going around row j, and enters COM1 (i8) from below
-- In Fig. 2 the wire goes from NC1 (i10) around row j, avoiding the NO1 (i12) pin, to J2. In Fig. 3 it goes from NO1 (i12)
-  straight along row i to J2
+- The incoming wire avoids the A1 (e10) pin by going around row 9, and enters COM1 (h10) from below
+- In Fig. 2 the wire goes from NC1 (j10) around row 9, avoiding the NO1 (l10) pin, to J2. In Fig. 3 it goes from NO1 (l10)
+  straight along row 10 to J2
 - The unused pins (the coil, the second contact, and in each figure the contact on the unused side) are only pushed into
   their holes. They are listed in `unused:` to keep them out of the ERC "not connected" warning
 - Because the wires go around, the fixture's wiring is longer than in 3-1. This length also shows up as part of the

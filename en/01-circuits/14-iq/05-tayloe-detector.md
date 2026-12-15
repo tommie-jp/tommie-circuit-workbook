@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 era: 今
-ja: e82fca0daef2c70e31c68c1f07a9beaf35c72abd
+ja: 7365dcc125aff32962d53b4d55fa2dcdc872a0fb
 ---
 
 # 14-5 Tayloe Detector — Turning I/Q into Audio with a 74HC4052 (Direct Conversion)
@@ -428,7 +428,7 @@ The (S1, S0) order 00 → 01 → 11 → 10 is modeled by control that opens A0 �
 
 | What to check | Value in the text | LTspice | Verdict |
 | --- | --- | --- | --- |
-| Amplitude of I and Q (W2 = 499 kHz) | 0.434 V<sub>p</sub> (1.74 times) | 0.432 V<sub>p</sub> (1.73 times), I and Q the same | Agrees (0.4 % difference) |
+| Amplitude of I and Q (W2 = 499 kHz) | 0.434 V<sub>p</sub> (1.74 times) | 0.432 V<sub>p</sub> (1.73 times), I and Q the same | Agrees (0.5 % difference) |
 | Which leads, Q or I (499 kHz) | Q leads by 90° | Q − I = +90.0° | Agrees |
 | Which leads, Q or I (497 kHz) | Q lags by 90° | Q − I = −90.0°, same amplitude | Agrees |
 | W2 = 502 kHz (Δf 4 kHz) | 0.305 V<sub>p</sub> | 0.303 V<sub>p</sub> | Agrees |

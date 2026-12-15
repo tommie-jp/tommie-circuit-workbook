@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: 6ef9cbea9e2d320162f1be8478e9e34fc897821c
+ja: a3d2206aa91310163fcd185422f68023e2d9d08c
 ---
 
 # 8-4 S-Parameters of a Transistor with Bias Tees
@@ -153,12 +153,12 @@ wires:
 </details>
 
 - Q1 is a TO-92 on a breakout board, as in 8-1. Match the pins to the real part (1 = E, 2 = C, 3 = B).
-  **Keep the run from the emitter (j12) to the GND line (row m) short and wide**. The
+  **Keep the run from the emitter (l9) to the GND line (row 6) short and wide**. The
   inductance here lowers the gain directly
 - L1 and L2 are axial 100 µH coils. They are **630 Ω at 1 MHz** and put almost no
   load on the 50 Ω signal line
-- 5 V is on row c at the top (red), GND on row m at the bottom (black). The battery − goes to the shell of J1 (h0),
-  and the lower arm of the shell (j0) connects to row m (the two arms of J1 are the same metal piece)
+- 5 V is on row 16 at the top (red), GND on row 6 at the bottom (black). The battery − goes to the shell of J1 (011),
+  and the lower arm of the shell (09) connects to row 6 (the two arms of J1 are the same metal piece)
 
 ## Sweep settings
 
@@ -173,7 +173,7 @@ wires:
 To measure it as a small signal, keep the base swing to a few mV (near 26 mV the waveform distorts and
 S21 reads small). Lowering the CH0 output by 20 dB keeps it there. **If S21 reads the same with 10 dB more pad, the measurement is small-signal**.
 
-The **screen you should see** with **the bias tees alone** (Q1 removed, i10 and i11 joined with a wire).
+The **screen you should see** with **the bias tees alone** (Q1 removed, j10 and k10 joined with a wire).
 Each coil has a winding capacitance (assumed 3 pF) in parallel.
 
 ![NanoVNA screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/03-nanovna/08-amplifiers/vna/04-bias-tee-transistor-1.svg)

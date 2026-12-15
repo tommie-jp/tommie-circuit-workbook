@@ -7,7 +7,7 @@ tier: 100
 source: 自作。SBL-1+ のピンと特性は Mini-Circuits のデータシート
 board: PF
 device: H4
-ja: ca36ff2e449a3c718af712f9b0c3acc83497fec1
+ja: e7f8f2c52ff628edeed3d0c5a56246f1a48034d8
 ---
 
 # 8-7 Port-to-Port Isolation of a Mixer
@@ -151,10 +151,10 @@ notes:
   skipping every other hole. Seen from the part side (top), the upper row is 7, 5, 3, 1 from the left and the lower row is 8, 6, 4, 2
   (the outline drawing in the datasheet is seen from the bottom, so left and right are swapped)
 - The input J1 (LO) is on the left edge, and the outputs J2 (RF) and J3 (IF) are one above the other on the right edge.
-  The middle of the two comes to the middle of the perfboard's height (row i)
-- Pins 3 and 4 (IF) are joined on the perfboard and run along row k to J3 at the lower right. GND pins 7 and 5 go by the upper wire (row d),
-  pin 6 by the lower wire (row l), to the shell of J3 (l25), and pin 2 goes along row h to the shell of J2 (h25).
-  The upper and lower GND are joined by the shell of J1 (h0 and j0 are the same metal)
+  The middle of the two comes to the middle of the perfboard's height (row 10)
+- Pins 3 and 4 (IF) are joined on the perfboard and run along row 8 to J3 at the lower right. GND pins 7 and 5 go by the upper wire (row 15),
+  pin 6 by the lower wire (row 7), to the shell of J3 (y7), and pin 2 goes along row 11 to the shell of J2 (y11).
+  The upper and lower GND are joined by the shell of J1 (011 and 09 are the same metal)
 - Keep the path between the metal on the bottom of the can and the pins short. Mount the can directly on the perfboard and solder it
 
 ## Sweep settings

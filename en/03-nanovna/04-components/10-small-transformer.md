@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: c2bbadb79f85bcdc99ef4f011a16add92480b6db
+ja: 10127d8a1f4949ecb6d01d45317622158d95cc76
 ---
 
 # 4-10 Frequency Response of a Small Transformer
@@ -91,8 +91,8 @@ wires:
 
 </details>
 
-- i6 and k6 are the primary (A1, A2), and i11 and k11 are the secondary (B1, B2). Put the starting ends (A1, B1) on row i at the top,
-  and the finishing ends (A2, B2) on the GND of row l
+- f10 and f8 are the primary (A1, A2), and k10 and k8 are the secondary (B1, B2). Put the starting ends (A1, B1) on row 10 at the top,
+  and the finishing ends (A2, B2) on the GND of row 7
 - Lay the core flat on the perfboard and bring the 4 wires out short to their holes. The figure shows the doughnut shape of the FT37-43, and
   the holes of the 4 winding ends are the pins (the primary is f10 and f8, the secondary k10 and k8)
 

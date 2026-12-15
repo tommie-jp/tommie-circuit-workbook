@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: H4
-ja: 6044f3bad6ca34a33c884d7eec6c636c03b950c0
+ja: fc4325e97f8716563bf79575800b1ad51dd3e86f
 ---
 
 # 7-11 Effect of a hand and nearby objects
@@ -131,7 +131,7 @@ markers:
 
 </details>
 
-- The scale of the X frame is chosen automatically for each figure (the height of 0 differs between Fig. 2 and Fig. 3), so compare values with the table of readings
+- The scale of the X frame is chosen automatically for each figure (−150 to 250 Ω in both Fig. 2 and Fig. 3). Compare values with the table of readings
 - The SWR dip **moves left** from 144 MHz to 140 MHz. The point where X crosses 0 moves by the same amount
 - X at 144 MHz goes from nearly 0 in Fig. 2 to +24 Ω in Fig. 3 (inductive = the same look as "too long" in 7-2).
   **Cut it with the hand near, and it becomes an antenna that is too short once the hand is away**

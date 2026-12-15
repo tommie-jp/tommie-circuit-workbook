@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: c3ef88f71af23e851e9981f2120d6c651a257497
+ja: 738ec8a4ae708bb652bb42d4998986001bed97f9
 ---
 
 # 4-14 Comparing Toroidal Core Materials
@@ -83,7 +83,7 @@ wires:
 </details>
 
 - L1 in the figure has the shape of a coil wound on a toroidal core, an example of 10 turns on an FT37-43 (from the value `FT37-43 10t`, `check` gives a notice of the rough guide L = AL × turns² = 35 µH.
-  For the other 2 cores, change the part number). In practice, lay the core flat on the perfboard and plug the two ends of the winding into i6 and i9
+  For the other 2 cores, change the part number). In practice, lay the core flat on the perfboard and plug the two ends of the winding into f10 and i10
 - Make the lead-out length of the winding the same for the 3 cores. A difference in lead-out length becomes
   a difference in inductance directly (4-7)
 

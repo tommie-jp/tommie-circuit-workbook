@@ -6,7 +6,7 @@ title: Measuring the feedback path of a CR oscillator by breaking the loop
 tier: 100
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 128e8b00608746c9ec4a4890714180d1c7186927
+ja: f6f6145d7a9c302a44012e5fe385a76dbc309b03
 ---
 
 # 5-10 Measuring the feedback path of a CR oscillator by breaking the loop
@@ -154,7 +154,7 @@ wires:
 | Instrument | Setting |
 | --- | --- |
 | Supplies | V+ = 5 V, V− = −5 V. Turn on Master Enable |
-| Wavegen | W1: Sine, frequency changed as in the table below, Amplitude 30 mV |
+| Wavegen | W1: Sine, Amplitude 30 mV (Network sweeps the frequency) |
 | Network | Start 300 Hz, Stop 1 kHz, Log, Steps 101, Reference: Channel 1. Sweep **with S1 left open** |
 
 ## Values to check

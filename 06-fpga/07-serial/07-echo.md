@@ -66,7 +66,7 @@ TX --> TXD
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図1 AD3 の DIO0 から GP14 へ字を送り、GP15 から返る字を DIO1 で読む
+title: 図2 AD3 の DIO0 から GP14 へ字を送り、GP15 から返る字を DIO1 で読む
 parts:
   MCU: pico2 3,6 mirror
   RXD: port 6.5,9.8
@@ -107,7 +107,7 @@ style:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図2 DIO0 から GP14 へ字を送り、GP15 の返りを DIO1 で読む
+title: 図3 DIO0 から GP14 へ字を送り、GP15 の返りを DIO1 で読む
 board: half
 parts:
   MCU: pico2 @ h5
@@ -358,7 +358,7 @@ SKEW  1.04  GAP  0 クロック: 送った 256 字、返った 256 字、順番�
 
 ```logic
 # ロジックアナライザの画面 (tommie-fence の logic フェンス)
-title: 図3 "A" (0x41) を送ると、約 2.05 ms 後に同じ "A" が返る
+title: 図4 "A" (0x41) を送ると、約 2.05 ms 後に同じ "A" が返る
 device: ad3
 time: 500us/div
 start: -500us
@@ -396,7 +396,7 @@ trigger: RXD falling at 0s
 
 7-20 の続きとして、**AD3 の Protocol の UART の Rate を 4800 bps からずらして**、Pico 2 の受信が読み違える境目を測れる。
 Rate = 4807.7 ÷ (1 + ずれ) で、ずれ +5.0 % なら 4579 bps、+5.55 % なら 4555 bps、−4.0 % なら 5008 bps、−4.35 % なら 5026 bps (計算値)。
-返った字が送った字と違ったら、境目を越えている。AD3 の Rate がこの細かさで設定でき、その精度は測っていない。
+返った字が送った字と違ったら、境目を越えている。AD3 の Rate がこの細かさで設定できるかと、その精度は確かめていない。
 
 ## シミュレーションでの確かめ
 

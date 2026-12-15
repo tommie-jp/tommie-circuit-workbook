@@ -7,7 +7,7 @@ tier: 300
 scale: large
 source: 自作
 board: BB
-ja: d7471c5fb9de0a3eea3534a55064e07065e532c1
+ja: de6025a511e9dec3409cd25f3d1c1fca838c3a29
 ---
 
 # 1-7 Building the memory from SRAM — splitting the bus with a 74HC245 and writing by hand
@@ -547,7 +547,7 @@ sheets:
 - **U3 (AS6C62256) is in columns 15–28** (`@ d15`), notch on the left. The upper row (row d) runs from pin 28 (VCC, column 15) to pin 15 (DQ3, column 28), and
   the lower row (row h) from pin 1 (A14, column 15) to pin 14 (VSS, column 28). The pin numbers are at the edge of the body, with the names just inside them
 - **Power and GND are single vertical wires**: VCC goes from `a15` to the + rail (red). For GND, A13, A8, A9, A11, A10 and CE in the upper row (`a17`–`a20`, `a22`, `a23`) go to the top − rail, and
-  A14 to A4 (`j15`–`j20`) and VSS (`j28`) in the lower row go to the bottom − rail (black). This is the schematic (Fig. 1) with A4–A14 and CE tied to GND
+  A14, A12, A7, A6, A5 and A4 (`j15`–`j20`) and VSS (`j28`) in the lower row go to the bottom − rail (black). This is the schematic (Fig. 1) with A4–A14 and CE tied to GND
 - **Address**: A0–A3 of board 1 come from the bottom box to columns 24 to 21 of the lower row (`j24` to `j21`, pins 10 to 7) (purple)
 - **DQ**: DQ0–DQ2 in the lower row (columns 25–27) and DQ3–DQ7 in the upper row (columns 28 to 24) go to the B side of U4 on board 3 (orange).
   In the lower row each column has only 2 holes, `i` and `j`, so the board 1 wires (ENT in column 25, LDn in column 27, purple) and the DQ wires (orange) take one each.
@@ -678,7 +678,7 @@ While running, the address moves as in the table of "Values to check" of 1-1 (0 
 | tOHZ OE → outputs off | 20 ns or less | the SRAM outputs stop 20 ns after S3 is set to PROG (far faster than a hand) |
 | tAW address → end of write | 50 ns or more | the address is set with W1 before WRITE is pressed (several ms or more) |
 | tWP write pulse width | 45 ns or more | the time the button is held (several ms or more). Even if contact bounce produces short pulses, the data and address are the same, so the last long pulse writes the same word |
-| tDW time the data is kept | 25 ns or more | the switches are not moved (set them before pressing) |
+| tDW time the data is set before the end of the write | 25 ns or more | the switches are not moved (set them before pressing) |
 | tDH / tWR / tAS | 0 ns or more | move the switches after releasing WRITE |
 
 The upper limit of RUN is CLK → Q of U1, 41 ns (maximum of the 74HC163, 25 °C) + tAA of the SRAM, 55 ns + the time for the CLR line to return high (10 kΩ of R30 × about 45 pF ≈ 0.45 µs, and

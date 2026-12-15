@@ -6,7 +6,7 @@ title: Imitating Phase Noise (Spreading Skirts)
 tier: 200
 source: 自作 (回路は回路の教科書 3-13 と同じ)
 board: BB
-ja: a71d9b94b6d08a137c696262b9d75d6d8b228ec8
+ja: be1915ea83a68990431332467cb494382b36867b
 ---
 
 # 4-18 Imitating Phase Noise (Spreading Skirts)
@@ -218,7 +218,7 @@ What it shows:
 - **When the wobble is noise, the sidebands become continuous and form a skirt.** The Noise of W1 is an overlap of wobbles of many f<sub>m</sub>, each making sidebands at ±f<sub>m</sub>.
   The width of the skirt is set by "the frequency deviation" and "the speed of the wobble", and raising the Noise amplitude of W1 lifts the skirt (the shape is a rough guide; it depends on the bandwidth of the W1 Noise)
 - The phase noise of a real oscillator circuit arises when noise from the power supply and the components shakes what sets the frequency (for a 555, the threshold on pin 5 and the charging current of C1).
-  That is why adding a capacitor to pin 5 (Cc of 3-2, 10 nF) to quiet pin 5 makes the skirt narrower
+  That is why adding a capacitor to pin 5 (Cc of 3-2 in the Circuits book, 10 nF) to quiet pin 5 makes the skirt narrower
 - The skirt is a matter **close to the line**, so to see it make the RBW narrow (4-11) and the capture long. Here a 3.6 s capture was used to separate 20 Hz
 
 ## Verification with LTspice

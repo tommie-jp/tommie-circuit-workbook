@@ -6,7 +6,7 @@ title: Watching and driving I2C (temperature sensor)
 tier: 50
 source: 自作 (計器の操作は Digilent の Using the Protocol Analyzer)
 board: BB
-ja: 75bab8fd967bc9ed8423aea7d65c7f091aa30e21
+ja: 2c709786b67e0d0750345c831d58821ba872e42d
 ---
 
 # 7-4 Watching and driving I2C (temperature sensor)

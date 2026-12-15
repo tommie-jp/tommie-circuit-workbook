@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: b87e06b84ee2f4a6ad3161369ac868c23dae42b9
+ja: 96fc91098ffb6533378f79f331e9ae8b23128d63
 ---
 
 # 3-7 Removing the Electrical Length of a Fixture with Port Extension
@@ -80,9 +80,9 @@ wires:
 
 </details>
 
-- The wire i1–i9 (8 holes, about 2 cm) is the electrical length on the perfboard. With the pins of R1 pulled out it is
-  "the fixture open"; with a thick wire joining i9 and l9 in place of R1 it is "the fixture shorted"
-- GND is gathered on row l and connected from the recessed arm of the SMA (j0) (same as 3-1)
+- The wire a10–i10 (8 holes, about 2 cm) is the electrical length on the perfboard. With the pins of R1 pulled out it is
+  "the fixture open"; with a thick wire joining i10 and i7 in place of R1 it is "the fixture shorted"
+- GND is gathered on row 7 and connected from the recessed arm of the SMA (09) (same as 3-1)
 
 ## Sweep settings
 
@@ -182,11 +182,11 @@ on the fixture instead of the cable.
 2. Enter the round-trip delay into E-DELAY. For this model it is **0.286 ns**. On the real fixture, read the
    group delay of S11 and start from that value
 3. Change the value little by little until the Smith point **shrinks to a single point at the right end**. If the rotation speeds up, the sign is reversed
-4. Short i9 and l9 with a thick wire and confirm it shrinks to a single point at the left end. Remove the shorting wire and plug in R1
+4. Short i10 and i7 with a thick wire and confirm it shrinks to a single point at the left end. Remove the shorting wire and plug in R1
 5. If it returns to the single point of 100 Ω as in Fig. 5, the electrical length of the fixture has been removed
 
 The port extension removes **only the delay of the wire (the phase rotation)**. The wire on the perfboard is not a 50 Ω transmission line
-(it is a single wire away from the GND on row l), so that deviation and what the inductance of the wire leaves behind
+(it is a single wire away from the GND on row 7), so that deviation and what the inductance of the wire leaves behind
 are not removed. To remove these too, use de-embedding (3-8), which measures the S-parameters of the fixture and subtracts them.
 
 ## Values to check

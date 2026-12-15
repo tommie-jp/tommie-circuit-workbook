@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: f675e5ccb8d51a9d95ecd61aa90d4f02df810e52
+ja: f7323d858af87907fa42dcd043b4cbedd18cefd6
 ---
 
 # 4-7 Inductance of 1 cm of Wire
@@ -72,7 +72,7 @@ wires:
 
 </details>
 
-Bridge i6–i9 (3 holes, about 0.76 cm at a 2.54 mm pitch) with bare copper wire. This is almost the same as the pin length of R1 in 3-1,
+Bridge f10–i10 (3 holes, about 0.76 cm at a 2.54 mm pitch) with bare copper wire. This is almost the same as the pin length of R1 in 3-1,
 and it checks **"what is really added when you plug in a part"** with the part itself
 removed.
 

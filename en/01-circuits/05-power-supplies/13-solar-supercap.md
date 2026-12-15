@@ -6,7 +6,7 @@ title: Solar cell + supercapacitor
 tier: 200
 source: 自作
 era: 今
-ja: 23f9ca25a6d279e18a2cdb94d339d3c3a13f882a
+ja: d59665c9df5a1fc147f8ff4ac4e01dccc5b0c902
 ---
 
 # 5-13 Solar cell + supercapacitor
@@ -170,7 +170,7 @@ The power supply is the panel; Supplies on the AD3 is not used (charging by ligh
 | Time to reach 5.0 V | about 93 s | Above 4 V the panel current falls a little and the slope flattens (56 mA at 4 V) |
 | Full voltage (CH1) | 5.09 V | DZ stops it short of the 5.5 V rating |
 | Panel voltage (CH2, when full) | about 5.4 V | C1 + the 0.3 V forward voltage of D1 |
-| LED current right after covering | 13.5 mA ((5.09 − 2.1) ÷ 220 Ω) | C1 takes the place of a battery |
+| LED current right after covering | 13.5 mA ((5.01 − 2.03) ÷ 220 Ω, LTspice voltages 1 s later) | C1 takes the place of a battery |
 | Time to fall to 3.0 V | 229 s (after covering) | Exponential fall with a time constant of about 220 s |
 | Energy stored in C1 | ½ × 1 F × 5.09² ≈ 13 J | Far less than an AA alkaline battery (thousands of J) |
 

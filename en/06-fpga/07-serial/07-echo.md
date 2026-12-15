@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: PICO
-ja: 799c4097ae93863888a7446d6c81d84c7195c54d
+ja: 5cd7af8b41c23c8698b7b5febd29fdc881838757
 ---
 
 # 7-7 Echo Back — Return the Characters Received
@@ -67,7 +67,7 @@ TX --> TXD
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 1 AD3 DIO0 sends to GP14, echo from GP15 read on DIO1
+title: Fig. 2 AD3 DIO0 sends to GP14, echo from GP15 read on DIO1
 parts:
   MCU: pico2 3,6 mirror
   RXD: port 6.5,9.8
@@ -108,7 +108,7 @@ style:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 2 DIO0 sends to GP14, echo from GP15 read on DIO1
+title: Fig. 3 DIO0 sends to GP14, echo from GP15 read on DIO1
 board: half
 parts:
   MCU: pico2 @ h5
@@ -359,7 +359,7 @@ The edge times of the simulation are copied. One `A` (0x41) was sent. The fallin
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 3 Send "A" (0x41), the same "A" returns ~2.05 ms later
+title: Fig. 4 Send "A" (0x41), the same "A" returns ~2.05 ms later
 device: ad3
 time: 500us/div
 start: -500us
@@ -397,7 +397,7 @@ Simulation values and calculated values. Not measured on hardware. Read with the
 
 As a continuation of 7-20, you can **shift the Rate of the AD3 Protocol UART away from 4800 bps** and measure the boundary where the Pico 2 receiver misreads.
 Rate = 4807.7 ÷ (1 + error): for an error of +5.0 % it is 4579 bps, +5.55 % 4555 bps, −4.0 % 5008 bps, −4.35 % 5026 bps (calculated values).
-If the returned character differs from the one sent, the boundary has been crossed. The AD3 Rate can be set at this resolution, and its accuracy has not been measured.
+If the returned character differs from the one sent, the boundary has been crossed. Whether the AD3 Rate can be set at this resolution, and how accurate it is, have not been checked.
 
 ## Verification by simulation
 

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: b3df2f4f9ae60af3e645f263757f2009b56b3adf
+ja: 87067d5f77fabbb708ccdd5c81117f1150a9a232
 ---
 
 # 4-9 C vs Voltage of a Varicap
@@ -117,10 +117,10 @@ wires:
 
 </details>
 
-- The signal goes straight along row i. The bias comes down from above (rows e to h) through R1 and R2 to both pins of D1
-- The − of the battery (blue) is not GND. It goes to VR1 and R2 without connecting to the GND of row j
+- The signal goes straight along row 10. The bias comes down from above (rows 11 to 14) through R1 and R2 to both pins of D1
+- The − of the battery (blue) is not GND. It goes to VR1 and R2 without connecting to the GND of row 9
 - Check on the outline drawing of the datasheet which pin of the 1SV149 is the cathode before plugging it in
-- Set the voltage by measuring between the two pins of D1 (i6 and i9) with a multimeter. Do not rely on the scale of VR1
+- Set the voltage by measuring between the two pins of D1 (f10 and i10) with a multimeter. Do not rely on the scale of VR1
 - Turning VR1 all the way gives 9 V. The maximum reverse voltage of the 1SV149 is 15 V (datasheet), so 9 V is
   within range. The table goes up to 8 V to match the capacitance-ratio points of the datasheet (1 V and 8 V)
 

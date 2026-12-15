@@ -6,7 +6,7 @@ title: Differentiator
 tier: 100
 board: BB
 source: 自作
-ja: 435ccdc10ef22acdec1455e4c8fd1f0089e41bd4
+ja: 5b6f29e665267711dcc79adce1c55ee48ff63566
 ---
 
 # 4-9 Differentiator
@@ -65,7 +65,7 @@ style:
 - The corner frequency set by Rs and Cin (the frequency where the gain changes to its ceiling) is 1/(2πRsCin) (π is pi) ≈ 1.6 kHz.
   The 1 kHz signal is below it, so the circuit works as a differentiator. In time, the time constant of Rs and Cin is
   1 kΩ × 100 nF = 0.1 ms, one fifth of the stretch with a constant slope (the half period, 0.5 ms). After the slope turns around, the output
-  switches with a rounded edge in about 0.1 ms, and in the second half of the stretch it is the constant voltage of the ideal case. **Rf is
+  switches with a rounded edge in about 0.1 ms, and by the end of the stretch it is a constant voltage close to the ideal case. **Rf is
   7.5 kΩ.** With 10 kΩ the output would swing to ∓4 V, beyond the output limit of the LM358
   on a ±5 V supply (Vcc − 1.5 V ≈ +3.5 V)
 
@@ -195,8 +195,8 @@ The op amp is a simple one-pole model (GBW 1 MHz, SR 0.3 V/µs, the output tops 
 
 | Item | Value in the text | LTspice | Result |
 | --- | --- | --- | --- |
-| Output (stretch with a constant slope, R<sub>f</sub> = 7.5 kΩ) | about ∓3 V | ∓2.96 V (0.1 ms after the turnaround) | Match |
-| Middle of the stretch with a constant slope (0.4–0.7 ms after the turnaround) | about ∓3 V | +2.58 V falling, −2.58 V rising | The rounding at the turnaround (R<sub>s</sub>C<sub>in</sub> = 0.1 ms) remains until the middle of the stretch |
+| Output (stretch with a constant slope, R<sub>f</sub> = 7.5 kΩ) | about ∓3 V | ∓2.96 V (end of the stretch, just before the next turnaround) | Match |
+| Average over the middle of the stretch with a constant slope (0.15–0.45 ms after the turnaround) | about ∓3 V | +2.58 V falling, −2.58 V rising | The rounding at the turnaround (R<sub>s</sub>C<sub>in</sub> = 0.1 ms) remains until the middle of the stretch |
 | With R<sub>f</sub> = 10 kΩ | the output goes past 3.5 V and tops out | tops out at +3.5 V and −4.9 V | Match (the top is the value put in the model) |
 
 </details>

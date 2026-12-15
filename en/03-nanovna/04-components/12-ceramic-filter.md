@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: PF
 device: H4
-ja: b9aa08876a7383ff1ea1a0000fcb99f8c87d7cd7
+ja: 2c6fdf817d6aefadde5bfd5278da51b28843ace7
 ---
 
 # 4-12 Ceramic Filter / SAW (as a Part)
@@ -99,7 +99,7 @@ wires:
 
 </details>
 
-- Drop the middle pin of FL1 (i8) to the GND of row l by the shortest path. If the GND pin is long, the attenuation outside the band
+- Drop the middle pin of FL1 (h10) to the GND of row 7 by the shortest path. If the GND pin is long, the attenuation outside the band
   gets shallower (the input and output couple through the GND wire)
 - Put R1 and R2 right next to the pins of the filter. The 330 Ω that the filter sees is set at the position of these resistors
 

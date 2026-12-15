@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: PF
 device: H4
-ja: 7e15d96dc57d5ea4edbbf9b82366c9686ff22ef6
+ja: 013f054f6d77756b92835869dcb99d5614e209c4
 ---
 
 # 7-4 L network matching
@@ -98,8 +98,8 @@ wires:
 
 </details>
 
-- R1 (row i) and R2 (row k) are put in parallel by the wires in columns 11 and 13
-- The lower end of C1 (k3) and the lower end of C2 (k15) are joined by the GND bus in row l. The outer conductor of J1 also goes
+- R1 (row 10) and R2 (row 8) are put in parallel by the wires in columns k and m
+- The lower end of C1 (c8) and the lower end of C2 (o8) are joined by the GND bus in row 7. The outer conductor of J1 also goes
   to the same bus
 
 ## Sweep settings

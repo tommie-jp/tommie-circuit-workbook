@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 era: 今
 board: BB
-ja: fec9ca869394bb6d1292fdd62c30db734fcaf602
+ja: f5626d3ef622951949f22dc96031448d93a77e46
 ---
 
 # 9-17 2.4 GHz Module (nRF24) and Pico 2
@@ -718,7 +718,7 @@ The effect of the bypass capacitors (10 µF + 0.1 µF), the current jump when tr
 
 ## Verification with the program (not applicable)
 
-The MicroPython version uses the external library `nrf24l01` and a radio partner (another Pico 2), so it has not been checked with a model on a PC. There is no C version. Check it on hardware with two boards, a sending side and a receiving side.
+The MicroPython version uses the external library `nrf24l01` and a radio partner (another Pico 2), so it has not been checked with a model on a PC. The C version needs a radio partner too, so it has not been checked either. Check it on hardware with two boards, a sending side and a receiving side.
 
 ## Sources
 

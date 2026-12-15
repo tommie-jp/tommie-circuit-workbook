@@ -6,7 +6,7 @@ title: Solid-state relay (phototriac)
 tier: 200
 source: 自作
 era: 今
-ja: 908bf4e8e8fafff43e0fa58dd7f7fbf35096fc1f
+ja: e95ee7fe9b99e3d47206dcb079d240ce695ef944
 ---
 
 # 7-14 Solid-state relay (phototriac)

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: CB
 device: V2
-ja: 6f369be41c3f8bf00f4831261e71b5973394b192
+ja: 9b49a35e383e61792f16a764c37804fe35a987c4
 ---
 
 # 8-11 Wilkinson divider (microstrip, 2.4 GHz)
@@ -121,7 +121,7 @@ sheets:
 | RW (100 Ω, 3216) | Placed vertically across the bases of the two output lines (1 mm from the ends of the arms). The space between the lines is about 1 mm |
 | Thru (Fig. 2 (sheet 2)) | 3.06 mm wide and 68 mm long, the same as the center-line path from P1 to P2 (12 + 17.6 + 39 ≈ 68 mm). It is the reference for subtracting the loss of the lines |
 
-- The three outputs are joined by the same copper, so `check` says that both ends of RW are on the same copper (ERC). For a divider that is the correct form, so it is left as it is, knowingly
+- The three ports (P1 to P3) are joined by the same copper, so `check` says that both ends of RW are on the same copper (ERC). For a divider that is the correct form, so it is left as it is, knowingly
 - **Each arm bends in 3 places**. The proper way is to cut the corners at 45° (they are right angles in this figure). A right-angle corner adds extra capacitance and lowers the center frequency a little
 - A 1608 does not reach across the space between the lines, so RW is a 3216, 3.2 mm long. At 2.4 GHz the inductance of the resistor body (about 1 nH, rough guide) matters too
 
@@ -194,7 +194,9 @@ Calculated values of ideal lines (LTspice, the design values of 70.7 Ω and 90°
 | 2.8 GHz | −3.05 dB | −20.8 dB | −41.4 dB | −20.7 dB |
 
 - The S21 of a real board is around −3.5 dB (the ideal −3.01 dB and the loss of the lines). Subtract the S21 of the thru and it returns to −3.0 to −3.1 dB
-- As a rough guide, S21 and S31 differ by 0.2 dB or less, and their phases by a few degrees or less. A large difference means the length or width of the arms differs between the two sides
+- **Compare S21 and S31 after removing the difference in length of the output lines.** The line to P2 (O1) is 39 mm and the line to P3 (O2) is 19 mm, 20 mm apart, so
+  even with equal arms the phase of S31 leads that of S21 by about 105° (calculated at 2.4 GHz, effective relative permittivity 3.3), and S31 is larger by about 0.16 dB (assuming 0.08 dB/cm).
+  As a rough guide, the difference that remains is 0.2 dB or less, and a few degrees or less in phase. If it is larger, the length or width of the arms differs between the two sides
 - **The isolation dip becomes as shallow as 20–30 dB** (on a real board the parasitics of RW and the capacitance of the corners spoil the cancellation). If the dip is shifted
   below 2.4 GHz, the arms are electrically long (the relative permittivity is larger than assumed. Check it with 5-15)
 - With arms of 71.0 Ω that are 2° too long electrically (92°), S11 at 2.4 GHz is −37.7 dB and S32 is −38.1 dB (LTspice). Even 2° of error stops the dip at this depth

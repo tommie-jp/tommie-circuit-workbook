@@ -7,7 +7,7 @@ tier: 100
 source: 自作。G5V-2 のピンとコイルの定格は OMRON のデータシート
 board: PF
 device: H4
-ja: 55e6fffcee4b768718a0ca807b55bf2925731084
+ja: 88e32204a1aaed7a3a8aff192e6ecd0940f40a16
 ---
 
 # 8-8 Isolation of a Relay / PIN Switch
@@ -140,12 +140,12 @@ wires:
 </details>
 
 - The pins of K1 are those of the real G5V-2 (8 of the DIP16 positions). Pin 1 (A1) is at the lower left
-- Keep the signal wires (row i) short. Do not run J1 → COM1 and NO1 → J2 alongside other wires
+- Keep the signal wires (row 10) short. Do not run J1 → COM1 and NO1 → J2 alongside other wires
   (the capacitance between parallel wires is also leakage)
-- **When the second pole is not used**, remove the wire from NC2 to the output (the wire going down from row d to i13).
+- **When the second pole is not used**, remove the wire from NC2 to the output (the wire going down from row 15 to m10).
   Fig. 3 and Fig. 4 compare with and without this wire
-- 5 V (red) runs from SW1 to pin 1 (A1) of K1. GND (black) runs along row c at the top and row k at the bottom,
-  joined through the shells of J1 and J2
+- 5 V (red) runs from SW1 to pin 1 (A1) of K1. GND (black) runs along row 16 at the top and row 8 at the bottom,
+  joined through the shell of J2
 
 ## Sweep settings
 
