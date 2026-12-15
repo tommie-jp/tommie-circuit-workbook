@@ -7,7 +7,7 @@ tier: 100
 board: BB
 source: 自作
 era: 今
-ja: d46599c7193c075c445da48a4adb9dc85b2afbc4
+ja: 3e24bd799dd07de2e98ade19ad11f7226cf4179a
 ---
 
 # 11-5 I2C Sensor (Temperature)
@@ -33,7 +33,7 @@ brings SDA, SCL, VDD and GND out to a pin header.
 title: Fig. 1 Reading the MCP9808 on I2C0 (GP0/GP1)
 parts:
   U1: pico2 5,11 mirror
-  P3V3: vcc 2,8 3.3V
+  P3V3: vcc 2,5 3.3V
   G1: ground 7.5,9
   U2:
     type: device
@@ -41,14 +41,12 @@ parts:
     at: 14,7.4
     label: MCP9808
     pins: [VDD, SDA, SCL, GND]
-  P3V3: vcc 7,5 3.3V
-  P3V3: vcc 9,5 3.3V
   Rsda: resistor 7,5 7,6 4.7k l=$R_\mathrm{SDA}$
   Rscl: resistor 9,5 9,6 4.7k l=$R_\mathrm{SCL}$
-  P3V3: vcc 12,5 3.3V
   G2: ground 12,9
 wires:
-  - U1.3V3 -| 2,8
+  - U1.3V3 -| 2,5
+  - 2,5 -- 7,5 -- 9,5 -- 12,5
   - U1.GND3 -| 7.5,9
   - U1.GP0 -| 7,7.2
   - U2.SDA -| 7,7.2

@@ -6,7 +6,7 @@ title: SPI (Shift Register and Display)
 tier: 200
 source: 自作
 era: 今
-ja: c70e7608e62a88be2f2d20943fc0cedcfee1a782
+ja: dfbb494cf1f2f4f8742c585a443c75c472064d1e
 ---
 
 # 11-6 SPI (Shift Register and Display)
@@ -28,10 +28,9 @@ the display counts 0 to 9 every 0.5 s.
 title: Fig. 1 One byte over SPI0 to the 74HC595 lights the 7-seg
 parts:
   U1: pico2 3,5 mirror
-  P3V3: vcc 1.5,2.5 3.3V
+  P3V3: vcc 1.5,1 3.3V
   G4: ground 4.5,7.5
   U2: ic 9,5 74HC595
-  P3V3: vcc 9,1 3.3V
   C1: capacitor 7.5,1.5 7.5,2.5 100n
   G0: ground 7.5,2.5
   G1: ground 9,7.75
@@ -50,7 +49,8 @@ parts:
     pins: [e, g, f, a, b, c, d, COM]
   G3: ground 15.5,7
 wires:
-  - U1.3V3 -| 1.5,2.5
+  - U1.3V3 -| 1.5,1
+  - 1.5,1 -- 9,1
   - U1.GND18 -| 4.5,7.5
   - U2.QA -| 11,3
   - U2.QB -| 11,3.5

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: CB
 device: V2
-ja: 29afac0f90ae5bc0ef6dc1a2e48992d86d494099
+ja: 05e02f2be626c9b86bb74c0c6c210772dc6d72b6
 ---
 
 # 5-15 Microstrip Z₀ and the permittivity of FR4

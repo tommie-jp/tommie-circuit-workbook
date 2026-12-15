@@ -29,12 +29,12 @@ title: 図1 CdS の分圧を Pico 2 W の ADC0 (GP26) で読む (11-3 と同じ�
 parts:
   U1: pico2-w 3,4
   P3V3: vcc 6,1.8 3.3V
-  P3V3: vcc 5,1.8 3.3V
   CDS1: photoresistor 6,1.8 6,3.8 GL5528 l=$\mathrm{CDS1}$
   R1: resistor 6,3.8 6,5.8 10k
   G1: ground 6,5.8
 wires:
   - U1.3V3 -| 5,1.8
+  - 5,1.8 -- 6,1.8
   - U1.GP26 -| 6,3.8
 style:
   pitch: 1.2

@@ -5,7 +5,8 @@ id: 10-7
 title: Seven-Segment Display and Decoder (4511)
 tier: 100
 source: 自作
-ja: 76fdd9cda34b881ca3e35b20930c4f18c6337ac8
+board: PF
+ja: b01991e7564d974a75d43a9373c9f7abcc32125a
 ---
 
 # 10-7 Seven-Segment Display and Decoder (4511)

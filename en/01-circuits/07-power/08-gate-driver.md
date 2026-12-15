@@ -5,8 +5,9 @@ id: 7-8
 title: Gate driver IC
 tier: 200
 source: 自作
+board: BB
 era: 今
-ja: a7fb3b74d1fcfa93f50a6035ae9e46179437abb3
+ja: 9494eb1933cdc5d8b81549870d2a9ba10f7cc475
 ---
 
 # 7-8 Gate driver IC

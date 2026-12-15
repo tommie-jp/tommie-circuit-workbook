@@ -169,7 +169,7 @@ GHz 帯の作法をまとめる。
 | 5-12 | [平行 2 線 (ラダーライン)](05-transmission-lines/12-ladder-line.md) | 入門 | H4 | — |
 | 5-13 | [GHz でのケーブル損失 (2.4 GHz)](05-transmission-lines/13-cable-loss-ghz.md) | 中級 | V2 | — |
 | 5-14 | [U.FL ピグテールの損失](05-transmission-lines/14-ufl-pigtail.md) | 中級 | V2 | — |
-| 5-15 | [マイクロストリップの Zo と FR4 の誘電率](05-transmission-lines/15-microstrip-z0-er.md) | 中級 | V2 | CB |
+| 5-15 | [マイクロストリップの Z₀ と FR4 の誘電率](05-transmission-lines/15-microstrip-z0-er.md) | 中級 | V2 | CB |
 | 5-16 | [コプレーナ線路](05-transmission-lines/16-coplanar.md) | 中級 | V2 | CB |
 | 5-17 | [セミリジッドと柔らかいケーブルの位相安定性](05-transmission-lines/17-phase-stability.md) | 中級 | V2 | — |
 | 5-18 | [ケーブルを曲げると何が変わるか](05-transmission-lines/18-cable-bend.md) | 中級 | H4 | — |

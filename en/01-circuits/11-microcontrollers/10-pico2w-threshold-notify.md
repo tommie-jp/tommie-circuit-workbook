@@ -6,7 +6,7 @@ title: Threshold Notification with the Pico 2 W
 tier: 200
 source: 自作
 era: 今
-ja: bf9dbd9890b43031d280be2b0767710decd53b1e
+ja: 7ea7665d0bdcdc4bf31feb1989b0ba66dd9b1597
 ---
 
 # 11-10 Threshold Notification with the Pico 2 W
@@ -30,12 +30,12 @@ title: Fig. 1 CdS divider on ADC0 (GP26) of a Pico 2 W, as 11-3
 parts:
   U1: pico2-w 3,4
   P3V3: vcc 6,1.8 3.3V
-  P3V3: vcc 5,1.8 3.3V
   CDS1: photoresistor 6,1.8 6,3.8 GL5528 l=$\mathrm{CDS1}$
   R1: resistor 6,3.8 6,5.8 10k
   G1: ground 6,5.8
 wires:
   - U1.3V3 -| 5,1.8
+  - 5,1.8 -- 6,1.8
   - U1.GP26 -| 6,3.8
 style:
   pitch: 1.2

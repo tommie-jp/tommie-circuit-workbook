@@ -27,10 +27,9 @@ era: 今
 title: 図1 SPI0 で 74HC595 に 1 バイト送り、7 セグを点ける
 parts:
   U1: pico2 3,5 mirror
-  P3V3: vcc 1.5,2.5 3.3V
+  P3V3: vcc 1.5,1 3.3V
   G4: ground 4.5,7.5
   U2: ic 9,5 74HC595
-  P3V3: vcc 9,1 3.3V
   C1: capacitor 7.5,1.5 7.5,2.5 100n
   G0: ground 7.5,2.5
   G1: ground 9,7.75
@@ -49,7 +48,8 @@ parts:
     pins: [e, g, f, a, b, c, d, COM]
   G3: ground 15.5,7
 wires:
-  - U1.3V3 -| 1.5,2.5
+  - U1.3V3 -| 1.5,1
+  - 1.5,1 -- 9,1
   - U1.GND18 -| 4.5,7.5
   - U2.QA -| 11,3
   - U2.QB -| 11,3.5

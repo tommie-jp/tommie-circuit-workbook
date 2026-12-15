@@ -217,7 +217,7 @@
 | 7-5 | [サーボ — パルス幅で角度](07-power/05-servo-pulse-angle.md) | 入門 | 今 | BB |
 | 7-6 | [パワー LED の定電流](07-power/06-power-led-constant-current.md) | 入門 | 今 | PF |
 | 7-7 | [ハイサイドとローサイド](07-power/07-high-side-low-side.md) | 入門 | | BB |
-| 7-8 | [ゲートドライバ IC](07-power/08-gate-driver.md) | 中級 | 今 | |
+| 7-8 | [ゲートドライバ IC](07-power/08-gate-driver.md) | 中級 | 今 | BB |
 | 7-9 | [ブラシレスの原理 (3 相、簡略)](07-power/09-bldc-3phase.md) | 中級 | 今 | |
 | 7-10 | [ソレノイド](07-power/10-solenoid.md) | 中級 | | |
 | 7-11 | [電子負荷](07-power/11-electronic-load.md) | 中級 | | |
@@ -292,7 +292,7 @@
 | 10-4 | [バイナリカウンタ (4 bit、4040)](10-logic/04-binary-counter.md) | 必須 | | BB |
 | 10-5 | [D フリップフロップ (4013) と T フリップフロップ](10-logic/05-d-flip-flop.md) | 入門 | | BB |
 | 10-6 | [シフトレジスタ (74HC595)](10-logic/06-shift-register.md) | 入門 | 今 | BB |
-| 10-7 | [7 セグメントとデコーダ (4511)](10-logic/07-seven-segment.md) | 入門 | | |
+| 10-7 | [7 セグメントとデコーダ (4511)](10-logic/07-seven-segment.md) | 入門 | | PF |
 | 10-8 | [4 bit 加算器 (74HC283)](10-logic/08-four-bit-adder.md) | 入門 | | |
 | 10-9 | [チャタリング除去 — RC + シュミット](10-logic/09-debounce.md) | 中級 | | |
 | 10-10 | [ジョンソンカウンタ (4017) — LED 順送り](10-logic/10-johnson-counter.md) | 中級 | | |

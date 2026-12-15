@@ -82,7 +82,7 @@ style:
 - Period: it climbs 2.32 V at 1.7 V/s and comes down at about the same rate, so a half period is about 1.36 seconds and **the period is about 2.7 seconds** (0.37 Hz).
   As an equation, the half period is C1 × R4 × 2.32 V ÷ 1.7 V. The input bias current of the LM358 (20 nA typical, 250 nA maximum in the datasheet) is 1 to 15 % of 1.7 µA and shifts the period a little
 - **LED current**: TRI goes into the base of Q1, and the emitter goes to GND through D1 and D2 (1N4148) and R3 (68 Ω). The voltage across R3 is
-  TRI − V<sub>BE</sub> − 2 × V<sub>F</sub> ≈ TRI − 2.1 V, and the LED current is that ÷ 68 Ω. While TRI is below about 1.5 V the three PN junctions do not open and the LED is off;
+  TRI − V<sub>BE</sub> − 2 × V<sub>F</sub> ≈ TRI − 2.1 V, and the LED current is that ÷ 68 Ω. While TRI is below about 1.5 V the three PN junctions do not conduct and the LED is off;
   when it reaches 2.90 V at the top, the current is (2.90 − 2.12) V ÷ 68 Ω ≈ **11 mA**. Without the diodes, the LED stays lit for most of the triangle wave and the dark periods disappear
 - The LED is on the collector side, so differences in its V<sub>F</sub> (about 2.1 V for green) do not affect the current. The collector of Q1 is at 5 V − 2.1 V ≈ 2.9 V and the emitter at 2.2 V at most, so Q1 does not saturate
 
@@ -212,7 +212,7 @@ measure: [freq, vmax, vmin]
 </details>
 
 - CH1 is a 0.37 Hz triangle wave from 0.58 to 2.90 V. At X1 (peak), CH1 = 2.90 V and CH2 = 0.78 V (the LED carries 11 mA); at X2 (trough), CH2 = 0 V (the LED is off)
-- CH2 in the figure is drawn as a broken line, TRI − 2.12 V clipped at 0 V. In the real circuit the three PN junctions open smoothly, so the foot is rounded and the LED starts to light from around TRI = 1.5 V.
+- CH2 in the figure is drawn as a broken line, TRI − 2.12 V clipped at 0 V. In the real circuit the three PN junctions start to conduct gradually, so the foot is rounded and the LED starts to light from around TRI = 1.5 V.
   To the eye, it lights for about 1.6 seconds of each 2.7-second period, growing brighter toward the peak and dimming again
 - To see the square wave SQ (PIN 7) as well, move CH2 to i14. It jumps between 0.1 V and 3.5 V and switches at the peaks and troughs of TRI
 

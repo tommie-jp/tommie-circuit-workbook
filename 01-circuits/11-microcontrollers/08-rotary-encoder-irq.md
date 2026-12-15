@@ -33,21 +33,21 @@ parts:
     model: KY-040
     at: 12,7.25
     pins: [VCC, SW, CLK, DT, GND]
-  P3V3: vcc 10.5,5.5 3.3V
   C1: capacitor 8,7.25 8,8.25 10n
   C2: capacitor 9.5,7.5 9.5,8.25 10n
   G1: ground 8,8.25
   G2: ground 9.5,8.25
   G3: ground 10.5,8.25
-  P3V3: vcc 1,2.25 3.3V
+  P3V3: vcc 1,1.5 3.3V
   G4: ground 1.75,3.25 r90
 wires:
   - U1.GP13 -- 7,6.75 -- 7,7 -- M1.SW
   - U1.GP14 -- 8,7.25 -- M1.CLK
   - U1.GP15 -- 9.5,7.5 -- M1.DT
-  - U1.3V3 -| 1,2.25
+  - U1.3V3 -| 1,1.5
+  - 1,1.5 -- 10.5,1.5
   - U1.GND38 -- 1.75,3.25
-  - M1.VCC -| 10.5,5.5
+  - M1.VCC -| 10.5,1.5
   - M1.GND -| 10.5,8.25
 style:
   grid: on

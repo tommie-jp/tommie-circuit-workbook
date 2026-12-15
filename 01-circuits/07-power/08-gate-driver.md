@@ -5,6 +5,7 @@ id: 7-8
 title: ゲートドライバ IC
 tier: 200
 source: 自作
+board: BB
 era: 今
 ---
 

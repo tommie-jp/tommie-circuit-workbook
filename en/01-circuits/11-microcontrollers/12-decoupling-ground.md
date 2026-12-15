@@ -6,7 +6,7 @@ title: Decoupling and Ground
 tier: 200
 source: 自作
 era: 今
-ja: a0e3cf7ca697065dc2ef47195fab0046ce95b985
+ja: 42c4598374b163699cc68804dde4510fdbc9f7f2
 ---
 
 # 11-12 Decoupling and Ground
@@ -31,9 +31,8 @@ title: Fig. 1 1 MHz on GP15 drives a 74HC04, C1 beside the VCC pin
 parts:
   U1: pico2 3,5 mirror
   U2: dip14 10,7 74HC04
-  P3V3: vcc 1,2.25 3.3V
+  P3V3: vcc 1,1.5 3.3V
   G4: ground 1.75,3.25 r90
-  P3V3: vcc 11.5,5.25 3.3V
   C1: capacitor 12.25,6.25 12.25,7.25 100n
   G1: ground 12.25,7.25
   C2: capacitor 8.75,6.5 8.75,7.75 100p
@@ -41,7 +40,8 @@ parts:
   G3: ground 9,8.5
   G5: ground 11,8.5
 wires:
-  - U1.3V3 -| 1,2.25
+  - U1.3V3 -| 1,1.5
+  - 1,1.5 -- 11.5,1.5
   - U1.GND38 -- 1.75,3.25
   - U1.GP15 -- 8.5,7.5 -- 8.5,6.25 -- U2.1A
   - U2.1Y -- 8.75,6.5
@@ -50,7 +50,7 @@ wires:
   - U2.GND -- 9,7.75
   - 9,6.75 -- 9,7.25 -- 9,7.75 -- 9,8.5
   - U2.VCC -- 11.5,6.25 -- 12.25,6.25
-  - 11.5,6.25 -- 11.5,5.25
+  - 11.5,6.25 -- 11.5,1.5
   - U2.6A -- 11,6.5
   - U2.5A -- 11,7
   - U2.4A -- 11,7.5
