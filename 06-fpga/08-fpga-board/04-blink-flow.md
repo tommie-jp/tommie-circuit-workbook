@@ -244,7 +244,7 @@ wires:
 title: 図3 配線は 8-3 のまま。IO73 (i10) を DIO0 へ。電池でも動かせる
 board: half
 parts:
-  U1: tang-nano-20k @ b10
+  U1: tang-nano-20k @ b10 blink=0
   W1:
     type: usb-cable
     from: U1.USB
@@ -273,6 +273,7 @@ wires:
 
 </details>
 
+- ボードの LED のうち、点線の光の筋が付いた 0 番が点滅する LED (`led_n`、15 番ピン)。暗い 1〜5 番はこの題では使わない
 - 置き方と線の色は 8-3 と同じ。IO73 は 1 番ピンで、下の列の 10 列 (i10)
 - 電池の配線は 8-3 の「電池で動かす」と同じ。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。書き込みには USB-C が要るので、電池は書き込んだあとに PC から離して点滅させるときに使う。`5V` のピンから入れて動くかは確かめていない
 - 流れる電流は AD3 の DIO の入力へ向かうごく小さなもの。信号は 1 Hz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
@@ -281,7 +282,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・top.v と制約ファイル・打ち方と結果 (図5・図6)</summary>
 
-9K の置き方と電池の配線は 8-3 の図4 と同じ。`blink_out` は 20K の IO73 と同じ 1 番ピン (IO38、j10) に出す。
+9K の置き方と電池の配線は 8-3 の図4 と同じ。`blink_out` は 20K の IO73 と同じ 1 番ピン (IO38、j10) に出す。点滅するのは 0 番の LED (10 番ピン)。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/04-blink-flow-2.svg)
 
@@ -320,7 +321,7 @@ wires:
 title: 図6 Tang Nano 9K で組むとき。IO38 (j10) を DIO0 へ
 board: full
 parts:
-  U1: tang-nano-9k @ b10
+  U1: tang-nano-9k @ b10 blink=0
   W1:
     type: usb-cable
     from: U1.USB

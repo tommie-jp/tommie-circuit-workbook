@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 0f788ceeb36a75384e342f034e1029cdef622995
+ja: 7da4b2491f6247f19f8e504d4a5697e94242cb74
 ---
 
 # 8-4 Blinking an LED — one round of synthesis, place-and-route and programming
@@ -245,7 +245,7 @@ The supply is **3.3 V** (the FPGA pins), not the book's default 5 V, because 5 V
 title: Fig. 3 Wired as in 8-3, IO73 (i10) to DIO0, battery-ready
 board: half
 parts:
-  U1: tang-nano-20k @ b10
+  U1: tang-nano-20k @ b10 blink=0
   W1:
     type: usb-cable
     from: U1.USB
@@ -274,6 +274,7 @@ wires:
 
 </details>
 
+- Among the board LEDs, number 0 with the dotted rays is the one that blinks (`led_n`, pin 15). The dark ones, 1 to 5, are not used in this exercise
 - The placement and wire colors are the same as in 8-3. IO73 is pin 1, in column 10 of the lower row (i10)
 - The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for blinking away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
 - The only current is the very small one into the DIO input of the AD3. The signal is 1 Hz, within the range of the breadboard (3 MHz or below)
@@ -282,7 +283,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, top.v and constraints file, commands and results for the 9K (Fig. 5, Fig. 6)</summary>
 
-The placement of the 9K and the battery wiring are the same as Fig. 4 of 8-3. `blink_out` goes to pin 1 (IO38, j10), the same header pin as IO73 on the 20K.
+The placement of the 9K and the battery wiring are the same as Fig. 4 of 8-3. `blink_out` goes to pin 1 (IO38, j10), the same header pin as IO73 on the 20K. The blinking LED is number 0 (pin 10).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/04-blink-flow-2.svg)
 
@@ -321,7 +322,7 @@ wires:
 title: Fig. 6 With the Tang Nano 9K, IO38 (j10) to DIO0
 board: full
 parts:
-  U1: tang-nano-9k @ b10
+  U1: tang-nano-9k @ b10 blink=0
   W1:
     type: usb-cable
     from: U1.USB
