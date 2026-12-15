@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 3fcc1243fd4a9c414f88fdf4733a5ea77d312a2c
+ja: 8ada8fec2f12dcb51869d604d643368b4f0bfd66
 ---
 
 # 8-3 When the Tang Nano 20K arrives — install the tools and check the factory behavior, the programmer, the LEDs and the buttons
@@ -469,7 +469,7 @@ wires:
 - **`IO79`–`IO86` in the right column are 1.8 V**, so this book does not use them for measured lines (0-3). IO38 and IO37 are 3.3 V
 - The battery + goes from `a1` through D<sub>1</sub> (`c1` is the anode, `c5` the cathode) to the + rail, and from the + rail to `5V` (`a27`). The − rails are joined top and bottom at column 39
 - If the rails of your full breadboard are split in the middle, bridge the gap in the upper and lower − rails with a wire
-- In exercises with many parts on the right (8-6, 8-9 and others), the 9K figures put the board at the left end and the batteries and the diode on the right. The connections are the same as in Fig. 4; only the columns differ
+- Of the exercises that show batteries, only 12-4 inserts the board from column 1, because the parts on the right leave no room to move it to column 10. There the batteries go straight into the rails at the left end, and the diode stands vertically in the `5V` column
 - The board name is `tangnano9k` (`openFPGALoader -b tangnano9k --detect`. Not run). In the FPGA list it is the `GW1N(R)-9C` line (`0x0100481b`)
 - To build the exercises from 8-4 on with the 9K, use the 9K numbers for `IO_LOC` in the constraint file (the differences in the clock, button, LED and USB serial numbers are in the table of 8-2 and in 8-25)
 

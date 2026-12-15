@@ -282,8 +282,8 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・制約ファイル (図3・図4)</summary>
 
-9K は 1 列から挿す (`@ b1`)。電池のつなぐ相手は 8-3 の図4 と同じ。AD3 はヘッダの 1〜5 番 (`j1`〜`j5`) につなぐ。
-DIP スイッチはヘッダの 17〜20 番 (IO51・IO53・IO54・IO55) につなぎ、28〜31 列に挿す。
+9K も 10 列から挿す (`@ b10`)。電池の配線は 8-3 の図4 と同じ (左の 1〜9 列)。AD3 はヘッダの 1〜5 番 (`j10`〜`j14`) につなぐ。
+DIP スイッチはヘッダの 17〜20 番 (IO51・IO53・IO54・IO55) につなぎ、37〜40 列に挿す。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/06-same-verilog-on-fpga-2.svg)
 
@@ -352,7 +352,7 @@ wires:
 title: 図4 Tang Nano 9K で組むとき。DIP スイッチは 17〜20 番ピンへ
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -361,34 +361,34 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c34 c37 1N5819 cap=below:1,0
-  SW1: dip-switch4 @ e28 r180
+  D1: schottky c1 c5 1N5819 cap=above
+  SW1: dip-switch4 @ e37 r180
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
 wires:
-  - BAT.+ -- a34 red
-  - BAT.- -- -t39 black
-  - a37 -- +t37 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t33 -- -b33 black
-  - a28 -- -t28 black
-  - a29 -- -t29 black
-  - a30 -- -t30 black
-  - a31 -- -t31 black
-  - j17 -- j31 yellow [v24]
-  - j18 -- j30 orange [v17]
-  - j19 -- j29 yellow [v10]
-  - j20 -- j28 orange [v3]
-  - AD.DIO3 -- j1 green
-  - AD.DIO2 -- j2 green
-  - AD.DIO1 -- j3 green
-  - AD.DIO0 -- j4 green
-  - AD.DIO4 -- j5 purple
-  - AD.GND -- -b10 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t42 -- -b42 black
+  - a37 -- -t37 black
+  - a38 -- -t38 black
+  - a39 -- -t39 black
+  - a40 -- -t40 black
+  - j26 -- j40 yellow [v24]
+  - j27 -- j39 orange [v17]
+  - j28 -- j38 yellow [v10]
+  - j29 -- j37 orange [v3]
+  - AD.DIO3 -- j10 green
+  - AD.DIO2 -- j11 green
+  - AD.DIO1 -- j12 green
+  - AD.DIO0 -- j13 green
+  - AD.DIO4 -- j14 purple
+  - AD.GND -- -b19 black
 ```
 
 </details>
@@ -401,9 +401,8 @@ wires:
 | `led_n[0]`〜`led_n[3]` | 15・16・17・18 番 | 10・11・13・14 番 | ボードの上 |
 | `clk`・ボタン (TD4 だけ) | 4 番・88 番 (押すと 1) | 52 番・4 番 (**押すと 0**) | ボードの上 |
 
-- 下の列 (A) に FPGA の 17〜20 番ピン (`j17`〜`j20`) から黄と橙の線を交互に引く。上の − レールは a23 で GND (26 番) につながり、下の − レールとは 33 列でつなぐ
-- Tang Nano 9K は 26 列まで覆うので、9K でも半分 (30 列) のブレッドボードには収まらない
-- D<sub>1</sub> は DIP スイッチの右の 34〜37 列 (`c34` がアノード、`c37` がカソード) に置いた
+- 下の列 (A) に FPGA の 17〜20 番ピン (`j26`〜`j29`) から黄と橙の線を交互に引く。上の − レールは a32 で GND (26 番) につながり、下の − レールとは 42 列でつなぐ
+- Tang Nano 9K は 36 列まで覆うので、9K でも半分 (30 列) のブレッドボードには収まらない
 - ボードの LED は Sipeed の例 (TangNano-9K-example) の `led[0]`〜`led[3]` と同じ 10・11・13・14 番
 - 9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V なので使わない (0-3)。使ったピンはどれも 3.3 V
 - 書き込みは `openFPGALoader -b tangnano9k` (未実行)

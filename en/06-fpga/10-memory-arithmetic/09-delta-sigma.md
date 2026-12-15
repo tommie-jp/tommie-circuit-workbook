@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: e929e177cf33d15b0d95dd1ebe523a5e9879f0ae
+ja: e560d0f5491704c1ae45d9232e353112c8235807
 ---
 
 # 10-9 A 1-bit ΔΣ DAC — smooth it with an RC and view the spectrum on the AD3
@@ -316,7 +316,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin mapping, constraint file and synthesis results for the 9K (Fig. 6, Fig. 7)</summary>
 
-The 9K (8-2) goes in from column 1 (`@ b1`). On the 9K, pins 22, 23 and 24 at the right end of the lower row (IO57, IO68, IO69) come out at j22, j23 and j24, so both the RC and Logic are taken from there.
+The 9K (8-2) also goes in from column 10 (`@ b10`). On the 9K, pins 22, 23 and 24 at the right end of the lower row (IO57, IO68, IO69) come out at j31, j32 and j33, so both the RC and Logic are taken from there.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/09-delta-sigma-2.svg)
 
@@ -357,12 +357,12 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 7 On the 9K, R1, C1 in cols 28–31, 1+ from col 28
+title: Fig. 7 On the 9K, R1, C1 in cols 33–40, 1+ from col 37
 board: full
 parts:
-  U1: tang-nano-9k @ b1
-  R1: resistor j24 j28 10k
-  C1: capacitor i28 i31 10n
+  U1: tang-nano-9k @ b10
+  R1: resistor j33 j37 10k
+  C1: capacitor i37 i40 10n
   SC:
     type: device
     at: top
@@ -376,26 +376,26 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c38 c41 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   LA:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [GND, DIO1, DIO0]
 wires:
-  - BAT.+ -- a38 red
-  - BAT.- -- -t40 black
-  - a41 -- +t41 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t35 -- -b35 black
-  - j31 -- -b31 black
-  - f28 -- e28 green
-  - SC.1+ -- a28 green
-  - SC.1- -- -t30 black
-  - LA.GND -- -b20 black
-  - LA.DIO1 -- j22 pink
-  - LA.DIO0 -- j23 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t44 -- -b44 black
+  - j40 -- -b40 black
+  - f37 -- e37 green
+  - SC.1+ -- a37 green
+  - SC.1- -- -t39 black
+  - LA.GND -- -b29 black
+  - LA.DIO1 -- j31 pink
+  - LA.DIO0 -- j32 yellow
 ```
 
 </details>
@@ -409,10 +409,10 @@ wires:
 | `sync` (DIO1) | header pin 2 = IO74 | header pin 22 = IO57 |
 
 - The 9K button gives 0 when pressed, so `dsdac` itself is the top level (`top_ds20k` is not needed). The constraint file is `sim/09-delta-sigma.cst`; it uses the same clock and reset as 8-13 and assigns `out_rc` to pin 69, `out_la` to pin 68 and `sync` to pin 57 (all in the 3.3 V bank). **On the 9K, `IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used (0-3)
-- R<sub>1</sub> runs from j24 to j28. The lower group of column 28 is the RC node: C<sub>1</sub> goes from i28 to i31, and column 31 drops to the lower − rail
-- The AD3 Scope wires come in from the top of the breadboard (#26 of breadboard-wiring), so a short green wire (f28 → e28) carries the column-28 node across the gap to the upper group, and 1+ is taken at a28
-- The Logic wires come in from the bottom of the breadboard to j22 and j23. A black wire at column 35 joins the upper and lower − rails
-- Column 28 is used for the RC node, so D<sub>1</sub> sits on columns 38–41 (`c38` is the anode, `c41` the cathode), and the upper + rail goes down to `5V` (pin 31, `a18`)
+- R<sub>1</sub> runs from j33 to j37. The lower group of column 37 is the RC node: C<sub>1</sub> goes from i37 to i40, and column 40 drops to the lower − rail
+- The AD3 Scope wires come in from the top of the breadboard (#26 of breadboard-wiring), so a short green wire (f37 → e37) carries the column-37 node across the gap to the upper group, and 1+ is taken at a37
+- The Logic wires come in from the bottom of the breadboard to j31 and j32. A black wire at column 44 joins the upper and lower − rails
+- The battery wiring is the same as Fig. 4 of 8-3. D<sub>1</sub> sits on columns 1–5 on the left (`c1` is the anode, `c5` the cathode), and the upper + rail goes down to `5V` (pin 31, `a27`)
 - Synthesis and place-and-route went through without `-family gw2a`, with `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C` and `gowin_pack -d GW1N-9C`. The board name for programming is `tangnano9k` (not run)
 
 | What to look at | yosys 0.33 | yosys 0.70+16 |

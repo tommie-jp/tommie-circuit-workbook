@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: fae098bd9fcb66090d4b913c66cf5baf8fb1fa38
+ja: 096392f2bf27fd6b7351775e51417eb9574ca11b
 ---
 
 # 8-17 Seeing pin drive strength and rise time in the waveform
@@ -318,7 +318,7 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 5 IO38 to column 16, IO57 to 47, then 4.7 nF and AD3
+title: Fig. 5 IO38 to column 16, IO57 to 49, then 4.7 nF and AD3
 board: full
 parts:
   U1: tang-nano-9k @ b20
@@ -332,16 +332,16 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c47 c50 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Scope
     pins: [1-, 1+, 2+, 2-]
 wires:
-  - BAT.+ -- a47 red
-  - BAT.- -- -t48 black
-  - a50 -- +t50 red
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
   - +t37 -- a37 red
   - a42 -- -t42 black
   - -t54 -- -b54 black
@@ -384,7 +384,7 @@ IO_PORT "sq_24ma" IO_TYPE=LVCMOS33 DRIVE=24;
 - On the 9K, changing only the `DRIVE` of IO57 and comparing the `.fs` (728 lines), the lines that differ from DRIVE=4 are 6: 5, 8: 5, 12: 5, 16: 3, 24: 4, and 6 and 8 do not differ by a single line
 - Breadboard: short wires run from the j holes of column 20 for IO38 (pin 1) and column 41 for IO57 (pin 22) to column 16 on the left (an h hole) and column 49 on the right (an f hole).
   C<sub>1</sub> lies in row i and C<sub>2</sub> in row g, and columns 14 and 51 go to the GND rail. 1+ and 2+ of the AD3 go into columns 16 and 49
-- The batteries go on the right. D<sub>1</sub> is `c47`→`c50`, and the wire from the + rail to the board's `5V` (pin 31) comes down at column 37
+- The batteries go in columns 1–5 on the left. D<sub>1</sub> is `c1`→`c5`, and the wire from the + rail to the board's `5V` (pin 31) comes down at column 37
 - **`IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V** (8-5), so they are not used for the 2 lines of this exercise. IO38 and IO57 are 3.3 V pins
 - The 9K programming board name is `tangnano9k` (not run)
 

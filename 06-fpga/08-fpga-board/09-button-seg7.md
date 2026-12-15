@@ -474,7 +474,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・制約ファイル・合成の結果 (図5・図6)</summary>
 
-9K は 1 列から挿す (`@ b1`)。ボードが 27 列あたりまで覆うので、押しボタンは 28 列から。抵抗・7 セグ・黄と白の線は 20K の図3 と同じ穴である。
+9K も 10 列から挿し (`@ b10`)、左の 1〜9 列を電池とダイオードに空ける。ボードが 36 列まで覆うので、押しボタンは 37 列から。20K の図3 と比べて、R1〜R4 は 9 列、7 セグと R5〜R7 は 4 列だけ右へずらした。
 9K の `top_btn_seg` は、ボードのボタン (4 番ピン、押すと 0) をそのまま `rst_n` に受けるので、包み (`top_btn_seg_20k`) は要らない。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/09-button-seg7-2.svg)
@@ -570,7 +570,7 @@ wires:
 title: 図6 Tang Nano 9K で組むとき。7 セグと抵抗と AD3 を 1 枚に組む
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -579,54 +579,54 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c60 c62 1N5819 cap=below
-  SW1: button @ e28
-  R4: resistor e34 f34 330 cap=left
-  R3: resistor e35 f35 330 cap=above:0,-1
-  R2: resistor e36 f36 330 cap=above:0,-2
-  R1: resistor e37 f37 330 cap=right
-  DS1: seg7 @ b46
-  R5: resistor e52 f52 330 cap=right
-  R6: resistor e54 f54 330 cap=right
-  R7: resistor e56 f56 330 cap=below:-0.5,1
+  D1: schottky c1 c5 1N5819 cap=above
+  SW1: button @ e37
+  R4: resistor e43 f43 330 cap=left
+  R3: resistor e44 f44 330 cap=above:0,-1
+  R2: resistor e45 f45 330 cap=above:0,-2
+  R1: resistor e46 f46 330 cap=right
+  DS1: seg7 @ b50
+  R5: resistor e56 f56 330 cap=right
+  R6: resistor e58 f58 330 cap=right
+  R7: resistor e60 f60 330 cap=below:-0.5,1
   AD:
     type: device
     at: bottom
     label: AD3 Logic
-    pins: [DIO4, DIO3, DIO2, DIO1, DIO0, DIO7, DIO6, DIO5, GND]
+    pins: [DIO4, DIO3, DIO2, DIO1, DIO0, GND, DIO7, DIO6, DIO5]
 wires:
-  - BAT.+ -- a60 red
-  - BAT.- -- -t61 black
-  - a62 -- +t62 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - a28 -- -t28 black
-  - a48 -- -t48 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - a37 -- -t37 black
+  - a52 -- -t52 black
   - -t63 -- -b63 black
-  - j5 -- j30 purple [v12]
-  - j4 -- j34 blue [v22]
-  - j3 -- j35 blue [v65]
-  - j2 -- j36 blue [v73]
-  - j1 -- j37 blue [v81]
-  - a22 -- a52 orange [v-63]
-  - a21 -- a54 orange [v-71]
-  - a20 -- a56 orange [v-79]
-  - a34 -- a50 yellow [v-49]
-  - a35 -- a49 yellow [v-41]
-  - a36 -- a47 yellow
-  - a37 -- a46 yellow
-  - g52 -- g46 white
-  - h54 -- h47 white
-  - i56 -- i49 white
-  - AD.DIO4 -- i34 green [v-28, h52, v-98, h-90]
-  - AD.DIO3 -- i35 green [v-16, h32, v-130, h-90]
-  - AD.DIO2 -- h36 green [v-20, h12, v-146, h-90]
-  - AD.DIO1 -- g37 green [v-20, h-8, v-166, h-90]
-  - AD.DIO0 -- g30 green [v-20, h12, v-247, h-260, v101, h-30]
-  - AD.DIO7 -- d56 green [v-46, h226, v-216]
-  - AD.DIO6 -- c54 green [v-36, h206, v-246]
-  - AD.DIO5 -- b52 green [v-26, h186, v-276]
-  - AD.GND -- -b61 black [v-16, h196]
+  - j14 -- j39 purple [v12]
+  - j13 -- j43 blue [v22]
+  - j12 -- j44 blue [v65]
+  - j11 -- j45 blue [v73]
+  - j10 -- j46 blue [v81]
+  - a31 -- a56 orange [v-63]
+  - a30 -- a58 orange [v-71]
+  - a29 -- a60 orange [v-79]
+  - a43 -- a54 yellow [v-49]
+  - a44 -- a53 yellow [v-41]
+  - a45 -- a51 yellow
+  - a46 -- a50 yellow
+  - g56 -- g50 white
+  - h58 -- h51 white
+  - i60 -- i53 white
+  - AD.DIO4 -- i43 green [v-28, h91, v-98, h-73]
+  - AD.DIO3 -- i44 green [v-20, h62, v-126, h-64]
+  - AD.DIO2 -- h45 green [v-12, h33, v-154, h-55]
+  - AD.DIO1 -- g46 green [v-8, h4, v-178, h-46]
+  - AD.DIO0 -- g39 green [v-20, h-24, v-247, h-168, v101, h-30]
+  - AD.GND -- -b60 black [v-46, h158]
+  - AD.DIO7 -- d60 green [v-36, h137, v-226]
+  - AD.DIO6 -- c58 green [v-26, h110, v-256]
+  - AD.DIO5 -- b56 green [v-16, h83, v-286]
 ```
 
 </details>
@@ -671,10 +671,9 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 
 - 9K のピンはすべて 3.3 V (1.8 V の IO79〜IO86 (BANK3) は使わない。0-3)。HDMI の IO68〜IO77 も避けた
 - 9K の実体配線図 (図6) では、1〜24 番は下の列 (j 行)、25〜48 番は上の列 (a 行) から線を取る
-- FPGA の GND (26 番、`a23`)・押しボタン・COM2 を上の − レールへ。上下の − レールは右端の 63 列でつなぐ
-- 電池の配線は 8-3 の「電池で動かす」と同じ形で、ダイオード D<sub>1</sub> は右端の空いた列 (`c60` がアノード、`c62` がカソード) に置いた。
-  電池の + は `a60`、− は上の − レール (61 列)、D<sub>1</sub> のカソードの列 (`a62`) から上の + レールへ、+ レールから `5V` (`a18`) へ下ろす。
-  橙の線の輪の内側に置くと電池の線が橙の線をまたぐので、右端に置いた。そのため上下の − レールのつなぎを 62 列から 63 列へ、AD3 の DIO5〜DIO7 の線の回り道を 1 列ぶん左へ寄せた (挿す穴は同じ)
+- FPGA の GND (26 番、`a32`)・押しボタン・COM2 を上の − レールへ。上下の − レールは右端の 63 列でつなぐ
+- 電池の配線は 8-3 の図4 と同じ。電池の + は `a1`、− は上の − レール (3 列)、D<sub>1</sub> (`c1` がアノード、`c5` がカソード) の列 (`a5`) から上の + レールへ、+ レールから `5V` (`a27`) へ下ろす
+- AD3 の緑の線は、DIO1〜DIO4 を R1〜R4 の FPGA 側 (`i43`〜`g46`)、DIO5〜DIO7 を R5〜R7 の FPGA 側 (`b56`〜`d60`)、DIO0 (ボタン) を押しボタンの 39 列の下の段 (`g39`) へ挿す。AD3 の GND は下の − レール (60 列) へ挿す
 - AD3 の緑の線は抵抗の FPGA 側から取る。箱のピンの並びは線が交わらない順で実物と違う
 - 打ち方は 8-4 の 9K の小節と同じ (`synth_gowin -top top_btn_seg`・`GW1NR-LV9QN88PC6/I5`・`GW1N-9C`・`-b tangnano9k`)
 

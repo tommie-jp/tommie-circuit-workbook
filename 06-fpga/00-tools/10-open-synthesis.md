@@ -272,7 +272,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・制約ファイル・合成の結果 (図3・図4)</summary>
 
-9K (8-2) では、ボードを 1 列から挿す (`@ b1`)。電池のつなぐ相手は 8-3 の「Tang Nano 9K で組むとき」と同じ。DIP スイッチは 28〜31 列に挿し、ヘッダの 18〜20 番ピン (IO53・IO54・IO55) から線を引く。
+9K (8-2) でも、ボードを 10 列から挿す (`@ b10`)。電池の配線は 8-3 の「Tang Nano 9K で組むとき」と同じで、左の 1〜9 列に置く。DIP スイッチは 37〜40 列に挿し、ヘッダの 18〜20 番ピン (IO53・IO54・IO55) から線を引く。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/10-open-synthesis-2.svg)
 
@@ -310,7 +310,7 @@ wires:
 title: 図4 Tang Nano 9K で組むとき。DIP スイッチ 3 つを 55・54・53 番へ。電池でも動かせる
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -319,33 +319,32 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c34 c37 1N5819 cap=below:1,0
-  SW1: dip-switch4 @ e28 r180
+  D1: schottky c1 c5 1N5819 cap=above
+  SW1: dip-switch4 @ e37 r180
 wires:
-  - BAT.+ -- a34 red
-  - BAT.- -- -t39 black
-  - a37 -- +t37 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - a28 -- -t28 black
-  - a29 -- -t29 black
-  - a30 -- -t30 black
-  - j18 -- j30 orange [v17]
-  - j19 -- j29 yellow [v10]
-  - j20 -- j28 orange [v3]
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - a37 -- -t37 black
+  - a38 -- -t38 black
+  - a39 -- -t39 black
+  - j27 -- j39 orange [v17]
+  - j28 -- j38 yellow [v10]
+  - j29 -- j37 orange [v3]
 ```
 
 </details>
 
-- 28・29・30 列のスイッチが `sw_n[0]` (a、55 番)・`sw_n[1]` (b、54 番)・`sw_n[2]` (cin、53 番)。31 列のスイッチは使わない
-- D<sub>1</sub> は 34〜37 列に置いた (28〜31 列は DIP スイッチが使うため)
+- 37・38・39 列のスイッチが `sw_n[0]` (a、55 番)・`sw_n[1]` (b、54 番)・`sw_n[2]` (cin、53 番)。40 列のスイッチは使わない
 - 部品は 20K と同じで、U1 を Sipeed Tang Nano 9K (GW1NR-9) に替える
 
 | 信号 | 20K のピン | 9K のピン | 9K の制約ファイル |
 | --- | --- | --- | --- |
-| `sw_n[0]` (a) | IO26 (ヘッダの 11 番、20 列) | 55 番 (ヘッダの 20 番、20 列) | `IO_LOC "sw_n[0]" 55;` |
-| `sw_n[1]` (b) | IO25 (ヘッダの 10 番、19 列) | 54 番 (ヘッダの 19 番、19 列) | `IO_LOC "sw_n[1]" 54;` |
-| `sw_n[2]` (cin) | IO28 (ヘッダの 9 番、18 列) | 53 番 (ヘッダの 18 番、18 列) | `IO_LOC "sw_n[2]" 53;` |
+| `sw_n[0]` (a) | IO26 (ヘッダの 11 番、20 列) | 55 番 (ヘッダの 20 番、29 列) | `IO_LOC "sw_n[0]" 55;` |
+| `sw_n[1]` (b) | IO25 (ヘッダの 10 番、19 列) | 54 番 (ヘッダの 19 番、28 列) | `IO_LOC "sw_n[1]" 54;` |
+| `sw_n[2]` (cin) | IO28 (ヘッダの 9 番、18 列) | 53 番 (ヘッダの 18 番、27 列) | `IO_LOC "sw_n[2]" 53;` |
 | `led_n[0]` (sum) | 15 番 (ボードの LED) | 10 番 (ボードの LED) | `IO_LOC "led_n[0]" 10;` |
 | `led_n[1]` (cout) | 16 番 (ボードの LED) | 11 番 (ボードの LED) | `IO_LOC "led_n[1]" 11;` |
 

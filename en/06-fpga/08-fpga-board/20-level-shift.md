@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: d1b03297a7f064a276108c1b162ff6dc85d53851
+ja: eb15361ffbff0b23c809ba3acace74146fe09cb1
 ---
 
 # 8-20 Connecting to 5 V circuits — level shifting
@@ -287,8 +287,8 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, constraints and the 1.8 V pin caution for the 9K (Fig. 4, Fig. 5)</summary>
 
-On the 9K (8-2), the board is moved to the left and inserted from column 2 of a full breadboard (`@ b2`), and the circuit is shifted 4 columns left of the 20K figure, to columns 28–39. The batteries and D<sub>1</sub> go in columns 41–45 on the right.
-The 9K's `5V` is pin 31 (column 19 of the upper row) and `GND` is pin 26 (column 24), in different places from the 20K.
+The 9K (8-2) is also inserted from column 10 of a full breadboard (`@ b10`), with the batteries and D<sub>1</sub> in columns 1–5 on the left. The circuit is shifted 4 columns right of the 20K figure, to columns 36–47.
+The 9K's `5V` is pin 31 (column 27 of the upper row) and `GND` is pin 26 (column 32), in different places from the 20K.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/20-level-shift-2.svg)
 
@@ -343,12 +343,12 @@ wires:
 title: Fig. 5 2SC1815 below, 1 kΩ, divider above, 5 V from 5V pin
 board: full
 parts:
-  U1: tang-nano-9k @ b2
-  RB: resistor i28 i32 10k cap=above
-  Q1: transistor h34 h33 h32 2SC1815
-  RC: resistor d33 d29 1k
-  R1: resistor c33 c35 10k
-  R2: resistor d35 d39 15k
+  U1: tang-nano-9k @ b10
+  RB: resistor i36 i40 10k cap=above
+  Q1: transistor h42 h41 h40 2SC1815
+  RC: resistor d41 d37 1k
+  R1: resistor c41 c43 10k
+  R2: resistor d43 d47 15k
   AD:
     type: device
     at: top
@@ -362,25 +362,25 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c41 c45 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
 wires:
-  - BAT.+ -- a41 red
-  - BAT.- -- -t43 black
-  - a45 -- +t45 red
-  - a24 -- -t24 black
-  - a19 -- +t19 red
-  - j23 -- j28 yellow
-  - f33 -- e33 orange
-  - f34 -- e34 black
-  - a34 -- -t34 black
-  - a29 -- +t29 red
-  - a39 -- -t39 black
-  - f35 -- e35 blue
-  - j22 -- j35 blue [v12]
-  - AD.1+ -- b33 orange
-  - AD.1- -- -t32 black
-  - AD.2+ -- b35 blue
-  - AD.2- -- -t37 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - a32 -- -t32 black
+  - a27 -- +t27 red
+  - j31 -- j36 yellow
+  - f41 -- e41 orange
+  - f42 -- e42 black
+  - a42 -- -t42 black
+  - a37 -- +t37 red
+  - a47 -- -t47 black
+  - f43 -- e43 blue
+  - j30 -- j43 blue [v12]
+  - AD.1+ -- b41 orange
+  - AD.1- -- -t40 black
+  - AD.2+ -- b43 blue
+  - AD.2- -- -t45 black
 notes:
   - text: Power via USB-C or D1. + rail is 5V pin 31, not to FPGA pins
 ```
@@ -411,7 +411,7 @@ IO_LOC "echo" 38;
 IO_PORT "echo" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- Row j carries IO57 (pin 22, column 23) to column 28, and R<sub>B</sub> goes to the base (column 32). The 2SC1815 is at h32–h34. The divided 3.0 V returns from column 35 to IO56 (pin 21, column 22) by the blue wire. 1+ of the AD3 is in column 33 and 2+ in column 35
+- Row j carries IO57 (pin 22, column 31) to column 36, and R<sub>B</sub> goes to the base (column 40). The 2SC1815 is at h40–h42. The divided 3.0 V returns from column 43 to IO56 (pin 21, column 30) by the blue wire. 1+ of the AD3 is in column 41 and 2+ in column 43
 - The LVCMOS33 input voltages of the 9K's FPGA (GW1NR-9) in Table 3-12 of DS117 are H at 2.0 V or more, L at 0.8 V or less, up to 3.6 V. The same as the 20K
 - **`IO79`–`IO86` (BANK3) in the 9K's right-hand row are a 1.8 V bank** (8-5). The pins of this bank work as 1.8 V LVCMOS18, and the 3.3 V values of the table above do not apply.
   **Choose the 3 lines of this exercise (IO57, IO56, IO38) from the 3.3 V banks**

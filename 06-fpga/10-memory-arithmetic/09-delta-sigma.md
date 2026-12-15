@@ -315,7 +315,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル・合成の結果 (図6・図7)</summary>
 
-9K (8-2) は 1 列から挿す (`@ b1`)。9K では下の列の右端の 22・23・24 番ピン (IO57・IO68・IO69) が j22・j23・j24 に出るので、RC も Logic もそこから取る。
+9K (8-2) も 10 列から挿す (`@ b10`)。9K では下の列の右端の 22・23・24 番ピン (IO57・IO68・IO69) が j31・j32・j33 に出るので、RC も Logic もそこから取る。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/09-delta-sigma-2.svg)
 
@@ -356,12 +356,12 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図7 9K で組むとき。R1 と C1 を 28〜31 列に。1+ は 28 列の節を溝の上へ渡して取る
+title: 図7 9K で組むとき。R1 と C1 を 33〜40 列に。1+ は 37 列の節を溝の上へ渡して取る
 board: full
 parts:
-  U1: tang-nano-9k @ b1
-  R1: resistor j24 j28 10k
-  C1: capacitor i28 i31 10n
+  U1: tang-nano-9k @ b10
+  R1: resistor j33 j37 10k
+  C1: capacitor i37 i40 10n
   SC:
     type: device
     at: top
@@ -375,26 +375,26 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c38 c41 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   LA:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [GND, DIO1, DIO0]
 wires:
-  - BAT.+ -- a38 red
-  - BAT.- -- -t40 black
-  - a41 -- +t41 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t35 -- -b35 black
-  - j31 -- -b31 black
-  - f28 -- e28 green
-  - SC.1+ -- a28 green
-  - SC.1- -- -t30 black
-  - LA.GND -- -b20 black
-  - LA.DIO1 -- j22 pink
-  - LA.DIO0 -- j23 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t44 -- -b44 black
+  - j40 -- -b40 black
+  - f37 -- e37 green
+  - SC.1+ -- a37 green
+  - SC.1- -- -t39 black
+  - LA.GND -- -b29 black
+  - LA.DIO1 -- j31 pink
+  - LA.DIO0 -- j32 yellow
 ```
 
 </details>
@@ -408,10 +408,10 @@ wires:
 | `sync` (DIO1) | ヘッダ 2 番 = IO74 | ヘッダ 22 番 = IO57 |
 
 - 9K のボタンは押すと 0 なので、`dsdac` をそのまま最上位にする (`top_ds20k` は要らない)。制約ファイルは `sim/09-delta-sigma.cst` で、8-13 と同じクロック・リセットに、`out_rc` を 69 番、`out_la` を 68 番、`sync` を 57 番 (どれも 3.3 V の列) に割り当てた。**9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので使わない (0-3)
-- R<sub>1</sub> は j24 から j28 へ。28 列の下の組が RC の節で、C<sub>1</sub> を i28 から i31 へ挿し、31 列を下の − レールへ落とす
-- AD3 の Scope の線はブレッドボードの上から挿すので (breadboard-wiring の #26)、28 列の節を緑の短い線 (f28 → e28) で溝の上の組へ渡し、a28 から 1+ を取る
-- Logic の線はブレッドボードの下から j22・j23 へ。上下の − レールは 35 列の黒い線でつないだ
-- 28 列は RC の節に使うので、D<sub>1</sub> は 38〜41 列 (`c38` がアノード、`c41` がカソード) に置き、上の + レールから `5V` (31 番、`a18`) へ下ろした
+- R<sub>1</sub> は j33 から j37 へ。37 列の下の組が RC の節で、C<sub>1</sub> を i37 から i40 へ挿し、40 列を下の − レールへ落とす
+- AD3 の Scope の線はブレッドボードの上から挿すので (breadboard-wiring の #26)、37 列の節を緑の短い線 (f37 → e37) で溝の上の組へ渡し、a37 から 1+ を取る
+- Logic の線はブレッドボードの下から j31・j32 へ。上下の − レールは 44 列の黒い線でつないだ
+- 電池の配線は 8-3 の図4 と同じ。D<sub>1</sub> は左の 1〜5 列 (`c1` がアノード、`c5` がカソード) に置き、上の + レールから `5V` (31 番、`a27`) へ下ろした
 - 合成・配置配線は `-family gw2a` を外し、`--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C`、`gowin_pack -d GW1N-9C` で通した。書き込みのボードの名前は `tangnano9k` (未実行)
 
 | 見る所 | yosys 0.33 | yosys 0.70+16 |

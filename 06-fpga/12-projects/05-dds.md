@@ -288,8 +288,8 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル (図6・図7)</summary>
 
-9K (8-2) は溝をまたいで b 行と i 行に挿す (`@ b1`、12-4 と同じ)。左は AD3 の線で埋まるので、電池とダイオードは右端の 59〜62 列に置く。
-R-2R は 20K の図より 1 列左 (32〜56 列) に組み、`dac` には 9K のヘッダの 13〜20 番を使う。
+9K (8-2) は溝をまたいで b 行と i 行に挿す (`@ b10`、8-3 の図4 と同じ)。電池とダイオードは左の 1〜5 列に置く。
+R-2R は 20K の図より 6 列右 (39〜63 列) に組み、`dac` には 9K のヘッダの 13〜20 番を使う。
 回路図は 20K と同じく U1 を左右反転して、9K の 1〜24 番の列を右に出した。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/05-dds-2.svg)
@@ -358,7 +358,7 @@ wires:
 title: 図7 9K で組むとき。R-2R をブレッドボードの右半分に組む
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -367,48 +367,48 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c59 c62 1N5819 cap=below
-  R7: resistor e32 f32 20k
-  R6: resistor e35 f35 20k
-  R5: resistor e38 f38 20k
-  R4: resistor e41 f41 20k
-  R3: resistor e44 f44 20k
-  R2: resistor e47 f47 20k
-  R1: resistor e50 f50 20k
-  R0: resistor e53 f53 20k
-  RT: resistor d53 d56 20k
-  R14: resistor c32 c35 10k
-  R13: resistor b35 b38 10k
-  R12: resistor c38 c41 10k
-  R11: resistor b41 b44 10k
-  R10: resistor c44 c47 10k
-  R9: resistor b47 b50 10k
-  R8: resistor c50 c53 10k
+  D1: schottky c1 c5 1N5819 cap=above
+  R7: resistor e39 f39 20k
+  R6: resistor e42 f42 20k
+  R5: resistor e45 f45 20k
+  R4: resistor e48 f48 20k
+  R3: resistor e51 f51 20k
+  R2: resistor e54 f54 20k
+  R1: resistor e57 f57 20k
+  R0: resistor e60 f60 20k
+  RT: resistor d60 d63 20k
+  R14: resistor c39 c42 10k
+  R13: resistor b42 b45 10k
+  R12: resistor c45 c48 10k
+  R11: resistor b48 b51 10k
+  R10: resistor c51 c54 10k
+  R9: resistor b54 b57 10k
+  R8: resistor c57 c60 10k
   AD:
     type: device
     at: top
     label: AD3
     pins: [GND, 2+, 1-, 2-, 1+]
 wires:
-  - BAT.+ -- a59 red
-  - BAT.- -- -t61 black
-  - a62 -- +t62 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - a56 -- -t56 black
-  - j20 -- j32 purple [h10, v12, h220]
-  - j19 -- j35 blue [h10, v19, h300]
-  - j18 -- j38 green [h10, v26, h380]
-  - j17 -- j41 yellow [h10, v33, h460]
-  - j16 -- j44 orange [h10, v40, h540]
-  - j15 -- j47 brown [h10, v47, h620]
-  - j14 -- j50 gray [h10, v54, h700]
-  - j13 -- j53 white [h10, v61, h780]
-  - AD.GND -- -t20 black
-  - AD.2+ -- a22 pink
-  - AD.1+ -- a32 green
-  - AD.1- -- -t29 black
-  - AD.2- -- -t30 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - a63 -- -t63 black
+  - j29 -- j39 purple [h10, v12, h180]
+  - j28 -- j42 blue [h10, v19, h260]
+  - j27 -- j45 green [h10, v26, h340]
+  - j26 -- j48 yellow [h10, v33, h420]
+  - j25 -- j51 orange [h10, v40, h500]
+  - j24 -- j54 brown [h10, v47, h580]
+  - j23 -- j57 gray [h10, v54, h660]
+  - j22 -- j60 white [h10, v61, h740]
+  - AD.GND -- -t29 black
+  - AD.2+ -- a31 pink
+  - AD.1+ -- a39 green
+  - AD.1- -- -t36 black
+  - AD.2- -- -t37 black
 ```
 
 </details>
@@ -424,13 +424,13 @@ wires:
 | クロック (27 MHz) | ボードの上 (4 番) | ボードの上 (52 番) |
 
 - 9K では 1〜24 番が下の列で、j 行の 1 穴から線を取る
-- R-2R は回路図と左右が逆に並ぶ。`dac[7]` (20 番ピン) の R<sub>7</sub> が左の 32 列、`dac[0]` (13 番ピン) の R<sub>0</sub> が右の 53 列。こうすると 8 本の線が入れ子になる。内側の線 (紫) ほど浅く、外側の線 (白) ほど深く基板の下の縁へ回したので、線どうしは交わらない
+- R-2R は回路図と左右が逆に並ぶ。`dac[7]` (20 番ピン) の R<sub>7</sub> が左の 39 列、`dac[0]` (13 番ピン) の R<sub>0</sub> が右の 60 列。こうすると 8 本の線が入れ子になる。内側の線 (紫) ほど浅く、外側の線 (白) ほど深く基板の下の縁へ回したので、線どうしは交わらない
 - 2R (R<sub>0</sub>〜R<sub>7</sub>) は溝をまたいで縦に挿す。下の列 (f〜j) に FPGA から線が来て、上の列 (a〜e) が R-2R の節になる。節どうしを R (R<sub>8</sub>〜R<sub>14</sub>) が b 行と c 行で交互につなぐ
-- R<sub>T</sub> は 53 列の節から 56 列へ。56 列を GND のレールへ落とす
-- 出力は 32 列の節 (`dac[7]` の節) から AD3 の 1+ へ。`sync` は上の列の 22 列 (27 番ピン、`IO32`) から 2+ へ。AD3 のピンは左から GND・2+・1−・2−・1+ と、挿す列の順に並べた (線が交わらない)
-- 電池の配線は 8-3 と同じ形で、左は AD3 の線で埋まっているので右端に置いた。電池の + を 59 列へ入れ、D<sub>1</sub> (`c59` がアノード、`c62` がカソード) を通して上の + レールへ、+ レールからボードの `5V` (18 列) へ。
+- R<sub>T</sub> は 60 列の節から 63 列へ。63 列を GND のレールへ落とす
+- 出力は 39 列の節 (`dac[7]` の節) から AD3 の 1+ へ。`sync` は上の列の 31 列 (27 番ピン、`IO32`) から 2+ へ。AD3 のピンは左から GND・2+・1−・2−・1+ と、挿す列の順に並べた (線が交わらない)
+- 電池の配線は 8-3 の図4 と同じ。電池の + を 1 列へ入れ、D<sub>1</sub> (`c1` がアノード、`c5` がカソード) を通して上の + レールへ、+ レールからボードの `5V` (27 列) へ。
   D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れてボードが動くかは確かめていない (8-3)。電池だけのときは UART で周波数を決められないので、ボタンのプリセットで選ぶ
-- Scope の 1 は 32 列の節、2 は 22 列 (`sync`) につなぐ
+- Scope の 1 は 39 列の節、2 は 31 列 (`sync`) につなぐ
 - **9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので使わない (0-3)。使うピンは全部 3.3 V の列
 - 9K のボタンは押すと 0 なので、`top` をそのまま最上位にする (`top20k` は要らない)。制約ファイル `dds.cst` (`sim/05-dds.cst`) は次のとおり
 
@@ -995,7 +995,7 @@ PASS
 
 | 計器 | 設定 |
 | --- | --- |
-| Scope | 1 を R-2R の出力 (33 列の節)、2 を `sync` (27 列) につなぐ (9K は 32 列と 22 列)。1−・2− は GND。両方 1 V/div、トリガは 2 の立ち上がり 1.65 V |
+| Scope | 1 を R-2R の出力 (33 列の節)、2 を `sync` (27 列) につなぐ (9K は 39 列と 31 列)。1−・2− は GND。両方 1 V/div、トリガは 2 の立ち上がり 1.65 V |
 | 100 kHz を見る | ボタンを 2 回押して 100 kHz にする (電源を入れた直後は 1 kHz)。時間軸 2 µs/div (マイクロ秒) |
 | Spectrum | 1 を見る。0〜10 MHz、FFT の点数 8192 (分解能 3.125 kHz)、窓は Flat Top、単位 dBm |
 | スペクトルを見る周波数 | PC から UART で `097B0000` と改行を送る (0.999893 MHz。シミュレーションと同じ `ftw`) |

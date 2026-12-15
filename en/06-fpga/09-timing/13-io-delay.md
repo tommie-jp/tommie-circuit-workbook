@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 990b99e8d04a9b6667eb1ebcd43549c076098568
+ja: 8124ed94754a66c54dff28c5d5c1203bf0e24448
 ---
 
 # 9-13 Setup with an outside IC — input and output delays
@@ -236,7 +236,7 @@ notes:
 
 <details><summary>Schematic, wiring diagram, pin map and constraints file for the 9K (Fig. 4, Fig. 5)</summary>
 
-On the 9K (8-2), plug the board in at `@ b1` on a full breadboard and put the 74HC595 at `@ e32 r180`. The circuit is the same as Fig. 1; only the pin numbers differ.
+On the 9K (8-2), plug the board in at `@ b10` on a full breadboard and put the 74HC595 at `@ e41 r180`. The circuit is the same as Fig. 1; only the pin numbers differ.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/13-io-delay-2.svg)
 
@@ -294,12 +294,12 @@ style:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 5 With the 9K, Tang Nano 9K j1-j4 to the 74HC595
+title: Fig. 5 With the 9K, Tang Nano 9K j10-j13 to the 74HC595
 board: full
 parts:
-  U1: tang-nano-9k @ b1
-  U2: dip16 @ e32 r180 74HC595
-  C1: capacitor/ceramic h39 h41 100n
+  U1: tang-nano-9k @ b10
+  U2: dip16 @ e41 r180 74HC595
+  C1: capacitor/ceramic h48 h50 100n
   W1:
     type: usb-cable
     from: U1.USB
@@ -308,46 +308,46 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c31 c28 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO3, DIO0, DIO2, DIO1, GND]
 wires:
-  - BAT.+ -- a31 red
-  - BAT.- -- -t34 black
-  - a28 -- a18 red [v-60, h-200, v60]
-  - a24 -- +t24 red
-  - a23 -- -t23 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- a27 red [v-60, h440, v60]
+  - a33 -- +t33 red
+  - a32 -- -t32 black
   - +t63 -- +b63 red
   - -t63 -- -b63 black
-  - j4 -- g37 yellow [v12, h10, v64, h480, v-146]
-  - j2 -- i34 green [v12, h10, v80, h547, v-122]
-  - j3 -- h35 orange [v12, h10, v72, h514, v-134]
-  - j1 -- i32 blue [v12, h10, v88, h586, v-110]
-  - j39 -- +b39 red
-  - j33 -- +b33 red
-  - j36 -- -b36 black
-  - a32 -- -t32 black
-  - j41 -- -b41 black
-  - AD.DIO3 -- j32 blue
-  - AD.DIO0 -- j34 green
-  - AD.DIO2 -- j35 orange
-  - AD.DIO1 -- j37 yellow
-  - AD.GND -- -b43 black
+  - j13 -- g46 yellow [v12, h10, v64, h480, v-146]
+  - j11 -- i43 green [v12, h10, v80, h547, v-122]
+  - j12 -- h44 orange [v12, h10, v72, h514, v-134]
+  - j10 -- i41 blue [v12, h10, v88, h586, v-110]
+  - j48 -- +b48 red
+  - j42 -- +b42 red
+  - j45 -- -b45 black
+  - a41 -- -t41 black
+  - j50 -- -b50 black
+  - AD.DIO3 -- j41 blue
+  - AD.DIO0 -- j43 green
+  - AD.DIO2 -- j44 orange
+  - AD.DIO1 -- j46 yellow
+  - AD.GND -- -b52 black
 notes:
-  - text: + rail is 3V3 (74HC595 supply). Battery ~4.2 V goes via D1 straight to the 5V pin (a18), not the + rail
+  - text: + rail is 3V3 (74HC595 supply). Battery ~4.2 V goes via D1 straight to the 5V pin (a27), not the + rail
 ```
 
 </details>
 
-- The Tang Nano 9K is inserted from column 1 (`@ b1`); columns 1–4 of the lower row (row j) are IO38, IO37, IO36, IO39. On the upper row, column 23 is GND and column 24 is 3V3
-- The 74HC595 straddles the gap as in 7-18, notch to the right, at `@ e32 r180`. The lower row has pin 9 QH' (column 32) to pin 16 VCC (column 39); column 32 of the upper row is pin 8 GND
-- The signal wires leave row j of the Tang Nano 9K toward the bottom of the breadboard and come up at columns 28–31 to the right of the board (QH' blue, SRCLK green, RCLK orange, SER yellow).
-  The AD3 wires use the same colors and plug into row j on the 74HC595 side (columns 32, 34, 35, 37)
-- C1 sits between VCC (column 39) and column 41, which is tied to GND (h39, h41)
-- The battery + goes into column 31 (`a31`), through D<sub>1</sub> (anode at `c31`, the striped cathode at `c28`), and from `a28` straight to `5V` (pin 31, `a18`) with a red wire.
+- The Tang Nano 9K is inserted from column 10 (`@ b10`); columns 10–13 of the lower row (row j) are IO38, IO37, IO36, IO39. On the upper row, column 32 is GND and column 33 is 3V3
+- The 74HC595 straddles the gap as in 7-18, notch to the right, at `@ e41 r180`. The lower row has pin 9 QH' (column 41) to pin 16 VCC (column 48); column 41 of the upper row is pin 8 GND
+- The signal wires leave row j of the Tang Nano 9K toward the bottom of the breadboard and come up at columns 37–40 to the right of the board (QH' blue, SRCLK green, RCLK orange, SER yellow).
+  The AD3 wires use the same colors and plug into row j on the 74HC595 side (columns 41, 43, 44, 46)
+- C1 sits between VCC (column 48) and column 50, which is tied to GND (h48, h50)
+- The battery + goes into column 1 (`a1`), through D<sub>1</sub> (anode at `c1`, the striped cathode at `c5`), and from `a5` straight to `5V` (pin 31, `a27`) with a red wire.
   This wire passes over the + rail but does not plug into its holes
 
 | Signal | 20K pin | 9K pin |
@@ -358,7 +358,7 @@ notes:
 | `rclk` (DIO2) | header pin 5 = IO77 | header pin 3 = IO36 |
 | `ser` (DIO1) | header pin 8 = IO27 | header pin 4 = IO39 |
 | `led_n[0]`–`led_n[5]` (the board's LEDs) | 15, 16, 17, 18, 19, 20 (8-25) | 10, 11, 13, 14, 15, 16 |
-| 3V3 (supply of the 74HC595) | pin 25 `3V3_25` (column 25) | pin 25 (column 24) |
+| 3V3 (supply of the 74HC595) | pin 25 `3V3_25` (column 25) | pin 25 (column 33) |
 
 The 11 `IO_LOC` lines of the constraints file change. The file is `sim/13-io-delay.cst`.
 

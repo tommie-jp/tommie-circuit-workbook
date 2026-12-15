@@ -317,7 +317,7 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図5 IO38 は左の 16 列、IO57 は右の 47 列へ線を渡し、4.7 nF と AD3 を挿す
+title: 図5 IO38 は左の 16 列、IO57 は右の 49 列へ線を渡し、4.7 nF と AD3 を挿す
 board: full
 parts:
   U1: tang-nano-9k @ b20
@@ -331,16 +331,16 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c47 c50 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Scope
     pins: [1-, 1+, 2+, 2-]
 wires:
-  - BAT.+ -- a47 red
-  - BAT.- -- -t48 black
-  - a50 -- +t50 red
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
   - +t37 -- a37 red
   - a42 -- -t42 black
   - -t54 -- -b54 black
@@ -383,7 +383,7 @@ IO_PORT "sq_24ma" IO_TYPE=LVCMOS33 DRIVE=24;
 - 9K で IO57 の `DRIVE` だけを変えて `.fs` (728 行) を比べると、DRIVE=4 と違う行は 6: 5・8: 5・12: 5・16: 3・24: 4 で、6 と 8 は 1 行も違わなかった
 - ブレッドボード: IO38 (1 番ピン) は 20 列、IO57 (22 番ピン) は 41 列の j の穴から、それぞれ左の 16 列 (h の穴)・右の 49 列 (f の穴) へ短い線を渡す。
   C<sub>1</sub> は i の行、C<sub>2</sub> は g の行に寝かせ、14 列・51 列を GND のレールへ。AD3 の 1+・2+ は 16 列・49 列
-- 電池は右に置く。D<sub>1</sub> は `c47`→`c50`、+ レールからボードの `5V` (31 番ピン) へは 37 列へ下ろす
+- 電池は左の 1〜5 列に置く。D<sub>1</sub> は `c1`→`c5`、+ レールからボードの `5V` (31 番ピン) へは 37 列へ下ろす
 - **右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** (8-5) なので、この題の 2 本には使わない。IO38・IO57 は 3.3 V のピン
 - 9K の書き込みのボードの名前は `tangnano9k` (未実行)
 

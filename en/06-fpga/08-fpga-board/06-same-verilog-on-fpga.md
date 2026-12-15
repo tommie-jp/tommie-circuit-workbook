@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: 509b9a6f88a1d4fc1ee9de530a9cc9462213244c
+ja: 4bd19c0fcee34efc8c382b2f30486f3e376f4d5d
 ---
 
 # 8-6 Running the same Verilog that ran on the Pico 2 on an FPGA
@@ -283,8 +283,8 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table and constraints file for the 9K (Fig. 3, Fig. 4)</summary>
 
-Insert the 9K from column 1 (`@ b1`). The battery connections are the same as Fig. 4 of 8-3. The AD3 connects to header pins 1–5 (`j1`–`j5`).
-The DIP switch connects to header pins 17–20 (IO51, IO53, IO54, IO55) and goes in columns 28–31.
+Insert the 9K from column 10 as well (`@ b10`). The battery wiring is the same as Fig. 4 of 8-3 (columns 1–9 on the left). The AD3 connects to header pins 1–5 (`j10`–`j14`).
+The DIP switch connects to header pins 17–20 (IO51, IO53, IO54, IO55) and goes in columns 37–40.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/06-same-verilog-on-fpga-2.svg)
 
@@ -353,7 +353,7 @@ wires:
 title: Fig. 4 With the Tang Nano 9K, DIP switch to pins 17-20
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -362,34 +362,34 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c34 c37 1N5819 cap=below:1,0
-  SW1: dip-switch4 @ e28 r180
+  D1: schottky c1 c5 1N5819 cap=above
+  SW1: dip-switch4 @ e37 r180
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
 wires:
-  - BAT.+ -- a34 red
-  - BAT.- -- -t39 black
-  - a37 -- +t37 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t33 -- -b33 black
-  - a28 -- -t28 black
-  - a29 -- -t29 black
-  - a30 -- -t30 black
-  - a31 -- -t31 black
-  - j17 -- j31 yellow [v24]
-  - j18 -- j30 orange [v17]
-  - j19 -- j29 yellow [v10]
-  - j20 -- j28 orange [v3]
-  - AD.DIO3 -- j1 green
-  - AD.DIO2 -- j2 green
-  - AD.DIO1 -- j3 green
-  - AD.DIO0 -- j4 green
-  - AD.DIO4 -- j5 purple
-  - AD.GND -- -b10 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t42 -- -b42 black
+  - a37 -- -t37 black
+  - a38 -- -t38 black
+  - a39 -- -t39 black
+  - a40 -- -t40 black
+  - j26 -- j40 yellow [v24]
+  - j27 -- j39 orange [v17]
+  - j28 -- j38 yellow [v10]
+  - j29 -- j37 orange [v3]
+  - AD.DIO3 -- j10 green
+  - AD.DIO2 -- j11 green
+  - AD.DIO1 -- j12 green
+  - AD.DIO0 -- j13 green
+  - AD.DIO4 -- j14 purple
+  - AD.GND -- -b19 black
 ```
 
 </details>
@@ -402,9 +402,8 @@ wires:
 | `led_n[0]`–`led_n[3]` | pins 15, 16, 17, 18 | pins 10, 11, 13, 14 | on the board |
 | `clk`, button (TD4 only) | pin 4, pin 88 (1 when pressed) | pin 52, pin 4 (**0 when pressed**) | on the board |
 
-- Yellow and orange wires alternate from FPGA pins 17–20 (`j17`–`j20`) to the lower row (A). The upper − rail connects to GND (pin 26) at a23 and is joined to the lower − rail at column 33
-- The Tang Nano 9K covers up to column 26, so the 9K does not fit on a half (30-column) breadboard either
-- D<sub>1</sub> is to the right of the DIP switch in columns 34–37 (`c34` is the anode, `c37` the cathode)
+- Yellow and orange wires alternate from FPGA pins 17–20 (`j26`–`j29`) to the lower row (A). The upper − rail connects to GND (pin 26) at a32 and is joined to the lower − rail at column 42
+- The Tang Nano 9K covers up to column 36, so the 9K does not fit on a half (30-column) breadboard either
 - The board LEDs are pins 10, 11, 13 and 14, the same as `led[0]`–`led[3]` in Sipeed's example (TangNano-9K-example)
 - `IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V, so they are not used (0-3). All the pins used are 3.3 V
 - Programming is `openFPGALoader -b tangnano9k` (not run)

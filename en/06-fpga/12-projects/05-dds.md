@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 69d5c9d65ca1c35f16cc83aea614611de5f6f047
+ja: 8a39af808a82d37811b61f527e04cb3c7dbb264c
 ---
 
 # 12-5 DDS signal generator
@@ -289,8 +289,8 @@ wires:
 
 <details><summary>9K schematic, wiring diagram, pin mapping and constraint file (Fig. 6, Fig. 7)</summary>
 
-The 9K (8-2) straddles the gap in rows b and i (`@ b1`, as in 12-4). The left is filled with the AD3 wires, so the batteries and diode go at the right end, in columns 59–62.
-The R-2R is built 1 column to the left of the 20K figure (columns 32–56), and `dac` uses header pins 13–20 of the 9K.
+The 9K (8-2) straddles the gap in rows b and i (`@ b10`, as in Fig. 4 of 8-3). The batteries and diode go in columns 1–5 on the left.
+The R-2R is built 6 columns to the right of the 20K figure (columns 39–63), and `dac` uses header pins 13–20 of the 9K.
 As with the 20K, the schematic mirrors U1 left to right so that the column of pins 1–24 of the 9K faces right.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/05-dds-2.svg)
@@ -359,7 +359,7 @@ wires:
 title: Fig. 7 With Tang Nano 9K, R-2R on right half
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -368,48 +368,48 @@ parts:
     at: top
     label: 3x AA 4.5V
     pins: ["+", "-"]
-  D1: schottky c59 c62 1N5819 cap=below
-  R7: resistor e32 f32 20k
-  R6: resistor e35 f35 20k
-  R5: resistor e38 f38 20k
-  R4: resistor e41 f41 20k
-  R3: resistor e44 f44 20k
-  R2: resistor e47 f47 20k
-  R1: resistor e50 f50 20k
-  R0: resistor e53 f53 20k
-  RT: resistor d53 d56 20k
-  R14: resistor c32 c35 10k
-  R13: resistor b35 b38 10k
-  R12: resistor c38 c41 10k
-  R11: resistor b41 b44 10k
-  R10: resistor c44 c47 10k
-  R9: resistor b47 b50 10k
-  R8: resistor c50 c53 10k
+  D1: schottky c1 c5 1N5819 cap=above
+  R7: resistor e39 f39 20k
+  R6: resistor e42 f42 20k
+  R5: resistor e45 f45 20k
+  R4: resistor e48 f48 20k
+  R3: resistor e51 f51 20k
+  R2: resistor e54 f54 20k
+  R1: resistor e57 f57 20k
+  R0: resistor e60 f60 20k
+  RT: resistor d60 d63 20k
+  R14: resistor c39 c42 10k
+  R13: resistor b42 b45 10k
+  R12: resistor c45 c48 10k
+  R11: resistor b48 b51 10k
+  R10: resistor c51 c54 10k
+  R9: resistor b54 b57 10k
+  R8: resistor c57 c60 10k
   AD:
     type: device
     at: top
     label: AD3
     pins: [GND, 2+, 1-, 2-, 1+]
 wires:
-  - BAT.+ -- a59 red
-  - BAT.- -- -t61 black
-  - a62 -- +t62 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - a56 -- -t56 black
-  - j20 -- j32 purple [h10, v12, h220]
-  - j19 -- j35 blue [h10, v19, h300]
-  - j18 -- j38 green [h10, v26, h380]
-  - j17 -- j41 yellow [h10, v33, h460]
-  - j16 -- j44 orange [h10, v40, h540]
-  - j15 -- j47 brown [h10, v47, h620]
-  - j14 -- j50 gray [h10, v54, h700]
-  - j13 -- j53 white [h10, v61, h780]
-  - AD.GND -- -t20 black
-  - AD.2+ -- a22 pink
-  - AD.1+ -- a32 green
-  - AD.1- -- -t29 black
-  - AD.2- -- -t30 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - a63 -- -t63 black
+  - j29 -- j39 purple [h10, v12, h180]
+  - j28 -- j42 blue [h10, v19, h260]
+  - j27 -- j45 green [h10, v26, h340]
+  - j26 -- j48 yellow [h10, v33, h420]
+  - j25 -- j51 orange [h10, v40, h500]
+  - j24 -- j54 brown [h10, v47, h580]
+  - j23 -- j57 gray [h10, v54, h660]
+  - j22 -- j60 white [h10, v61, h740]
+  - AD.GND -- -t29 black
+  - AD.2+ -- a31 pink
+  - AD.1+ -- a39 green
+  - AD.1- -- -t36 black
+  - AD.2- -- -t37 black
 ```
 
 </details>
@@ -425,13 +425,13 @@ wires:
 | Clock (27 MHz) | on the board (pin 4) | on the board (pin 52) |
 
 - On the 9K, pins 1–24 are the lower row; take each wire from the one hole in row j
-- The R-2R is laid out mirrored from the schematic. R<sub>7</sub> of `dac[7]` (pin 20) is at column 32 on the left, and R<sub>0</sub> of `dac[0]` (pin 13) at column 53 on the right. This nests the 8 wires. The inner wires (purple) run shallow and the outer wires (white) run deeper toward the lower edge of the board, so no two wires cross
+- The R-2R is laid out mirrored from the schematic. R<sub>7</sub> of `dac[7]` (pin 20) is at column 39 on the left, and R<sub>0</sub> of `dac[0]` (pin 13) at column 60 on the right. This nests the 8 wires. The inner wires (purple) run shallow and the outer wires (white) run deeper toward the lower edge of the board, so no two wires cross
 - The 2R resistors (R<sub>0</sub>–R<sub>7</sub>) stand vertically across the gap. The wires from the FPGA come to the lower half (f–j), and the upper half (a–e) holds the R-2R nodes. The R resistors (R<sub>8</sub>–R<sub>14</sub>) join the nodes, alternating between rows b and c
-- R<sub>T</sub> goes from the node at column 53 to column 56. Column 56 goes down to the GND rail
-- The output goes from the node at column 32 (the `dac[7]` node) to 1+ of the AD3. `sync` goes from column 22 of the upper half (pin 27, `IO32`) to 2+. The AD3 pins are ordered GND, 2+, 1−, 2−, 1+ from the left, in the order of the columns they plug into (no wires cross)
-- The battery wiring has the same form as 8-3, placed at the right end because the left is filled with the AD3 wires. The battery + goes into column 59, through D<sub>1</sub> (`c59` is the anode, `c62` the cathode) to the upper + rail, and from the + rail to the board's `5V` (column 18).
+- R<sub>T</sub> goes from the node at column 60 to column 63. Column 63 goes down to the GND rail
+- The output goes from the node at column 39 (the `dac[7]` node) to 1+ of the AD3. `sync` goes from column 31 of the upper half (pin 27, `IO32`) to 2+. The AD3 pins are ordered GND, 2+, 1−, 2−, 1+ from the left, in the order of the columns they plug into (no wires cross)
+- The battery wiring is the same as Fig. 4 of 8-3. The battery + goes into column 1, through D<sub>1</sub> (`c1` is the anode, `c5` the cathode) to the upper + rail, and from the + rail to the board's `5V` (column 27).
   D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3). On batteries alone the frequency cannot be set by UART, so choose a preset with the button
-- Connect Scope 1 to the node at column 32 and 2 to column 22 (`sync`)
+- Connect Scope 1 to the node at column 39 and 2 to column 31 (`sync`)
 - **`IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V**, so they are not used (0-3). All the pins used are in 3.3 V banks
 - The 9K button is 0 when pressed, so `top` is used as the top level as it is (`top20k` is not needed). The constraint file `dds.cst` (`sim/05-dds.cst`) is as follows
 
@@ -996,7 +996,7 @@ PASS
 
 | Instrument | Setting |
 | --- | --- |
-| Scope | Connect 1 to the R-2R output (the node at column 33) and 2 to `sync` (column 27) (columns 32 and 22 on the 9K). 1− and 2− to GND. Both 1 V/div, trigger on the rising edge of 2 at 1.65 V |
+| Scope | Connect 1 to the R-2R output (the node at column 33) and 2 to `sync` (column 27) (columns 39 and 31 on the 9K). 1− and 2− to GND. Both 1 V/div, trigger on the rising edge of 2 at 1.65 V |
 | Viewing 100 kHz | Press the button twice to get 100 kHz (it is 1 kHz right after power-up). Time base 2 µs/div |
 | Spectrum | Watch 1. 0–10 MHz, 8192 FFT points (resolution 3.125 kHz), Flat Top window, unit dBm |
 | Frequency for the spectrum | Send `097B0000` and a newline from the PC over UART (0.999893 MHz, the same `ftw` as the simulation) |

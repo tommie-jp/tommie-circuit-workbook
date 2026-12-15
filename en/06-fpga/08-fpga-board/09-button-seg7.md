@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 90035361f76817baef16dae5c0b968e694db90fd
+ja: 488def1fd729958276782865a82c3be4e58f3ed9
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
@@ -475,7 +475,7 @@ wires:
 
 <details><summary>9K schematic, wiring diagram, pin table, constraints file and synthesis results (Fig. 5, Fig. 6)</summary>
 
-The 9K is inserted from column 1 (`@ b1`). The board covers up to about column 27, so the push button starts at column 28. The resistors, the display and the yellow and white wires use the same holes as Fig. 3 of the 20K.
+The 9K is also inserted from column 10 (`@ b10`), leaving columns 1–9 on the left for the batteries and the diode. The board covers up to column 36, so the push button starts at column 37. Compared with Fig. 3 of the 20K, R1–R4 move 9 columns to the right, and the display and R5–R7 only 4.
 On the 9K, `top_btn_seg` takes the board button (pin 4, 0 when pressed) directly as `rst_n`, so the wrapper (`top_btn_seg_20k`) is not needed.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/09-button-seg7-2.svg)
@@ -571,7 +571,7 @@ wires:
 title: Fig. 6 Tang Nano 9K. Display, resistors and AD3 on one board
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -580,54 +580,54 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c60 c62 1N5819 cap=below
-  SW1: button @ e28
-  R4: resistor e34 f34 330 cap=left
-  R3: resistor e35 f35 330 cap=above:0,-1
-  R2: resistor e36 f36 330 cap=above:0,-2
-  R1: resistor e37 f37 330 cap=right
-  DS1: seg7 @ b46
-  R5: resistor e52 f52 330 cap=right
-  R6: resistor e54 f54 330 cap=right
-  R7: resistor e56 f56 330 cap=below:-0.5,1
+  D1: schottky c1 c5 1N5819 cap=above
+  SW1: button @ e37
+  R4: resistor e43 f43 330 cap=left
+  R3: resistor e44 f44 330 cap=above:0,-1
+  R2: resistor e45 f45 330 cap=above:0,-2
+  R1: resistor e46 f46 330 cap=right
+  DS1: seg7 @ b50
+  R5: resistor e56 f56 330 cap=right
+  R6: resistor e58 f58 330 cap=right
+  R7: resistor e60 f60 330 cap=below:-0.5,1
   AD:
     type: device
     at: bottom
     label: AD3 Logic
-    pins: [DIO4, DIO3, DIO2, DIO1, DIO0, DIO7, DIO6, DIO5, GND]
+    pins: [DIO4, DIO3, DIO2, DIO1, DIO0, GND, DIO7, DIO6, DIO5]
 wires:
-  - BAT.+ -- a60 red
-  - BAT.- -- -t61 black
-  - a62 -- +t62 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - a28 -- -t28 black
-  - a48 -- -t48 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - a37 -- -t37 black
+  - a52 -- -t52 black
   - -t63 -- -b63 black
-  - j5 -- j30 purple [v12]
-  - j4 -- j34 blue [v22]
-  - j3 -- j35 blue [v65]
-  - j2 -- j36 blue [v73]
-  - j1 -- j37 blue [v81]
-  - a22 -- a52 orange [v-63]
-  - a21 -- a54 orange [v-71]
-  - a20 -- a56 orange [v-79]
-  - a34 -- a50 yellow [v-49]
-  - a35 -- a49 yellow [v-41]
-  - a36 -- a47 yellow
-  - a37 -- a46 yellow
-  - g52 -- g46 white
-  - h54 -- h47 white
-  - i56 -- i49 white
-  - AD.DIO4 -- i34 green [v-28, h52, v-98, h-90]
-  - AD.DIO3 -- i35 green [v-16, h32, v-130, h-90]
-  - AD.DIO2 -- h36 green [v-20, h12, v-146, h-90]
-  - AD.DIO1 -- g37 green [v-20, h-8, v-166, h-90]
-  - AD.DIO0 -- g30 green [v-20, h12, v-247, h-260, v101, h-30]
-  - AD.DIO7 -- d56 green [v-46, h226, v-216]
-  - AD.DIO6 -- c54 green [v-36, h206, v-246]
-  - AD.DIO5 -- b52 green [v-26, h186, v-276]
-  - AD.GND -- -b61 black [v-16, h196]
+  - j14 -- j39 purple [v12]
+  - j13 -- j43 blue [v22]
+  - j12 -- j44 blue [v65]
+  - j11 -- j45 blue [v73]
+  - j10 -- j46 blue [v81]
+  - a31 -- a56 orange [v-63]
+  - a30 -- a58 orange [v-71]
+  - a29 -- a60 orange [v-79]
+  - a43 -- a54 yellow [v-49]
+  - a44 -- a53 yellow [v-41]
+  - a45 -- a51 yellow
+  - a46 -- a50 yellow
+  - g56 -- g50 white
+  - h58 -- h51 white
+  - i60 -- i53 white
+  - AD.DIO4 -- i43 green [v-28, h91, v-98, h-73]
+  - AD.DIO3 -- i44 green [v-20, h62, v-126, h-64]
+  - AD.DIO2 -- h45 green [v-12, h33, v-154, h-55]
+  - AD.DIO1 -- g46 green [v-8, h4, v-178, h-46]
+  - AD.DIO0 -- g39 green [v-20, h-24, v-247, h-168, v101, h-30]
+  - AD.GND -- -b60 black [v-46, h158]
+  - AD.DIO7 -- d60 green [v-36, h137, v-226]
+  - AD.DIO6 -- c58 green [v-26, h110, v-256]
+  - AD.DIO5 -- b56 green [v-16, h83, v-286]
 ```
 
 </details>
@@ -672,10 +672,9 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 
 - All 9K pins used are 3.3 V (the 1.8 V IO79–IO86 (BANK3) are not used. 0-3). The HDMI pins IO68–IO77 are avoided too
 - In the 9K wiring diagram (Fig. 6), pins 1–24 are taken from the lower row (row j), pins 25–48 from the upper row (row a)
-- The FPGA GND (pin 26, `a23`), the push button and COM2 go to the upper − rail. The upper and lower − rails are joined at column 63 on the right end
-- The battery wiring has the same form as "Running on batteries" in 8-3, with the diode D<sub>1</sub> in the free columns at the right end (`c60` is the anode, `c62` the cathode).
-  The battery + goes to `a60`, the − to the upper − rail (column 61), from the cathode column of D<sub>1</sub> (`a62`) to the upper + rail, and from the + rail down to `5V` (`a18`).
-  Placed inside the loop of orange wires, the battery wires would cross the orange wires, so they are at the right end. For that, the join of the upper and lower − rails moved from column 62 to 63, and the detours of the AD3 DIO5–DIO7 wires moved one column left (the holes are the same)
+- The FPGA GND (pin 26, `a32`), the push button and COM2 go to the upper − rail. The upper and lower − rails are joined at column 63 on the right end
+- The battery wiring is the same as Fig. 4 of 8-3. The battery + goes to `a1`, the − to the upper − rail (column 3), from the cathode column (`a5`) of D<sub>1</sub> (`c1` is the anode, `c5` the cathode) to the upper + rail, and from the + rail down to `5V` (`a27`)
+- The green AD3 wires: DIO1–DIO4 go to the FPGA side of R1–R4 (`i43`–`g46`), DIO5–DIO7 to the FPGA side of R5–R7 (`b56`–`d60`), and DIO0 (the button) to the lower half of column 39 of the push button (`g39`). The AD3 GND goes to the lower − rail (column 60)
 - The green AD3 wires are taken from the FPGA side of the resistors. The pin order of the box is chosen so the wires do not cross, and differs from the real one
 - The commands are the same as in the 9K subsection of 8-4 (`synth_gowin -top top_btn_seg`, `GW1NR-LV9QN88PC6/I5`, `GW1N-9C`, `-b tangnano9k`)
 

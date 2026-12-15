@@ -286,8 +286,8 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・制約・1.8 V のピンの注意 (図4・図5)</summary>
 
-9K (8-2) では、ボードを左に寄せて full のブレッドボードの 2 列から挿し (`@ b2`)、回路は 20K の図から左へ 4 列ずらして 28〜39 列に置く。電池と D<sub>1</sub> は右の 41〜45 列。
-9K の `5V` は 31 番ピン (上の列の 19 列)、`GND` は 26 番ピン (24 列) で、20K と場所が違う。
+9K (8-2) でも、full のブレッドボードの 10 列から挿し (`@ b10`)、電池と D<sub>1</sub> は左の 1〜5 列に置く。回路は 20K の図から右へ 4 列ずらして 36〜47 列に置く。
+9K の `5V` は 31 番ピン (上の列の 27 列)、`GND` は 26 番ピン (32 列) で、20K と場所が違う。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/20-level-shift-2.svg)
 
@@ -342,12 +342,12 @@ wires:
 title: 図5 2SC1815 は下の段、1 kΩ と分圧は上の段。5 V は Tang Nano 9K の 5V ピンから
 board: full
 parts:
-  U1: tang-nano-9k @ b2
-  RB: resistor i28 i32 10k cap=above
-  Q1: transistor h34 h33 h32 2SC1815
-  RC: resistor d33 d29 1k
-  R1: resistor c33 c35 10k
-  R2: resistor d35 d39 15k
+  U1: tang-nano-9k @ b10
+  RB: resistor i36 i40 10k cap=above
+  Q1: transistor h42 h41 h40 2SC1815
+  RC: resistor d41 d37 1k
+  R1: resistor c41 c43 10k
+  R2: resistor d43 d47 15k
   AD:
     type: device
     at: top
@@ -361,25 +361,25 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c41 c45 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
 wires:
-  - BAT.+ -- a41 red
-  - BAT.- -- -t43 black
-  - a45 -- +t45 red
-  - a24 -- -t24 black
-  - a19 -- +t19 red
-  - j23 -- j28 yellow
-  - f33 -- e33 orange
-  - f34 -- e34 black
-  - a34 -- -t34 black
-  - a29 -- +t29 red
-  - a39 -- -t39 black
-  - f35 -- e35 blue
-  - j22 -- j35 blue [v12]
-  - AD.1+ -- b33 orange
-  - AD.1- -- -t32 black
-  - AD.2+ -- b35 blue
-  - AD.2- -- -t37 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - a32 -- -t32 black
+  - a27 -- +t27 red
+  - j31 -- j36 yellow
+  - f41 -- e41 orange
+  - f42 -- e42 black
+  - a42 -- -t42 black
+  - a37 -- +t37 red
+  - a47 -- -t47 black
+  - f43 -- e43 blue
+  - j30 -- j43 blue [v12]
+  - AD.1+ -- b41 orange
+  - AD.1- -- -t40 black
+  - AD.2+ -- b43 blue
+  - AD.2- -- -t45 black
 notes:
   - text: 給電は USB-C (電池のときは D1 から + のレールへ)。5V ピン (31 番) と + のレールは同じ線。FPGA のピンには + のレールをつながない
 ```
@@ -410,7 +410,7 @@ IO_LOC "echo" 38;
 IO_PORT "echo" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- IO57 (22 番ピン、23 列) から j の行で 28 列へ渡し、R<sub>B</sub> でベース (32 列) へ。2SC1815 は h32〜h34。分圧の 3.0 V は 35 列から青の線で IO56 (21 番ピン、22 列) へ戻す。AD3 の 1+ は 33 列、2+ は 35 列
+- IO57 (22 番ピン、31 列) から j の行で 36 列へ渡し、R<sub>B</sub> でベース (40 列) へ。2SC1815 は h40〜h42。分圧の 3.0 V は 43 列から青の線で IO56 (21 番ピン、30 列) へ戻す。AD3 の 1+ は 41 列、2+ は 43 列
 - 9K の FPGA (GW1NR-9) の LVCMOS33 の入力の電圧は、DS117 の表 3-12 で H 2.0 V 以上・L 0.8 V 以下・3.6 V まで。20K と同じ
 - **9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V のバンク**である (8-5)。このバンクのピンは 1.8 V の LVCMOS18 で働き、上の表の 3.3 V の値は当てはまらない。**この題の 3 本 (IO57・IO56・IO38) は 3.3 V のバンクから選ぶ**
 - 9K の合成・配置配線 (yosys 0.70+16 の `json`) は LUT4 22・ALU 14・DFF 15・IOB 5、最高の周波数の見積り 226.65 MHz。`gowin_pack -d GW1N-9C` で 2,069,320 バイト

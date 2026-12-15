@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 66718b0c6dd91e4b528b07cdf9366dd1630f6628
+ja: 1217c6385e34de64d1ef65b5faf8175dbca2b32a
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -273,7 +273,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, constraints file and synthesis results for the 9K (Fig. 3, Fig. 4)</summary>
 
-On the 9K (8-2), insert the board from column 1 (`@ b1`). The battery connections are the same as in "Building it with the Tang Nano 9K" in 8-3. The DIP switch goes in columns 28–31, and the wires come from header pins 18–20 (IO53, IO54, IO55).
+On the 9K (8-2) too, insert the board from column 10 (`@ b10`). The battery wiring is the same as in "Building it with the Tang Nano 9K" in 8-3, in columns 1–9 on the left. The DIP switch goes in columns 37–40, and the wires come from header pins 18–20 (IO53, IO54, IO55).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/00-tools/circuit/10-open-synthesis-2.svg)
 
@@ -311,7 +311,7 @@ wires:
 title: Fig. 4 With the Tang Nano 9K, DIP switch to pins 55 to 53
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -320,33 +320,32 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c34 c37 1N5819 cap=below:1,0
-  SW1: dip-switch4 @ e28 r180
+  D1: schottky c1 c5 1N5819 cap=above
+  SW1: dip-switch4 @ e37 r180
 wires:
-  - BAT.+ -- a34 red
-  - BAT.- -- -t39 black
-  - a37 -- +t37 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - a28 -- -t28 black
-  - a29 -- -t29 black
-  - a30 -- -t30 black
-  - j18 -- j30 orange [v17]
-  - j19 -- j29 yellow [v10]
-  - j20 -- j28 orange [v3]
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - a37 -- -t37 black
+  - a38 -- -t38 black
+  - a39 -- -t39 black
+  - j27 -- j39 orange [v17]
+  - j28 -- j38 yellow [v10]
+  - j29 -- j37 orange [v3]
 ```
 
 </details>
 
-- The switches in columns 28, 29 and 30 are `sw_n[0]` (a, pin 55), `sw_n[1]` (b, pin 54) and `sw_n[2]` (cin, pin 53). The switch in column 31 is not used
-- D<sub>1</sub> is placed in columns 34–37 (columns 28–31 are taken by the DIP switch)
+- The switches in columns 37, 38 and 39 are `sw_n[0]` (a, pin 55), `sw_n[1]` (b, pin 54) and `sw_n[2]` (cin, pin 53). The switch in column 40 is not used
 - The parts are the same as for the 20K, with U1 replaced by a Sipeed Tang Nano 9K (GW1NR-9)
 
 | Signal | 20K pin | 9K pin | 9K constraints file |
 | --- | --- | --- | --- |
-| `sw_n[0]` (a) | IO26 (header pin 11, column 20) | pin 55 (header pin 20, column 20) | `IO_LOC "sw_n[0]" 55;` |
-| `sw_n[1]` (b) | IO25 (header pin 10, column 19) | pin 54 (header pin 19, column 19) | `IO_LOC "sw_n[1]" 54;` |
-| `sw_n[2]` (cin) | IO28 (header pin 9, column 18) | pin 53 (header pin 18, column 18) | `IO_LOC "sw_n[2]" 53;` |
+| `sw_n[0]` (a) | IO26 (header pin 11, column 20) | pin 55 (header pin 20, column 29) | `IO_LOC "sw_n[0]" 55;` |
+| `sw_n[1]` (b) | IO25 (header pin 10, column 19) | pin 54 (header pin 19, column 28) | `IO_LOC "sw_n[1]" 54;` |
+| `sw_n[2]` (cin) | IO28 (header pin 9, column 18) | pin 53 (header pin 18, column 27) | `IO_LOC "sw_n[2]" 53;` |
 | `led_n[0]` (sum) | pin 15 (board LED) | pin 10 (board LED) | `IO_LOC "led_n[0]" 10;` |
 | `led_n[1]` (cout) | pin 16 (board LED) | pin 11 (board LED) | `IO_LOC "led_n[1]" 11;` |
 

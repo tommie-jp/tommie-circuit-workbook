@@ -235,7 +235,7 @@ notes:
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル (図4・図5)</summary>
 
-9K (8-2) では、ボードを full のブレッドボードの `@ b1` に挿し、74HC595 を `@ e32 r180` に置く。回路は図1 と同じで、つなぐピンの番号だけが違う。
+9K (8-2) では、ボードを full のブレッドボードの `@ b10` に挿し、74HC595 を `@ e41 r180` に置く。回路は図1 と同じで、つなぐピンの番号だけが違う。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/13-io-delay-2.svg)
 
@@ -293,12 +293,12 @@ style:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図5 9K で組むとき。Tang Nano 9K の j1〜j4 と 74HC595 をつなぐ
+title: 図5 9K で組むとき。Tang Nano 9K の j10〜j13 と 74HC595 をつなぐ
 board: full
 parts:
-  U1: tang-nano-9k @ b1
-  U2: dip16 @ e32 r180 74HC595
-  C1: capacitor/ceramic h39 h41 100n
+  U1: tang-nano-9k @ b10
+  U2: dip16 @ e41 r180 74HC595
+  C1: capacitor/ceramic h48 h50 100n
   W1:
     type: usb-cable
     from: U1.USB
@@ -307,46 +307,46 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c31 c28 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO3, DIO0, DIO2, DIO1, GND]
 wires:
-  - BAT.+ -- a31 red
-  - BAT.- -- -t34 black
-  - a28 -- a18 red [v-60, h-200, v60]
-  - a24 -- +t24 red
-  - a23 -- -t23 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- a27 red [v-60, h440, v60]
+  - a33 -- +t33 red
+  - a32 -- -t32 black
   - +t63 -- +b63 red
   - -t63 -- -b63 black
-  - j4 -- g37 yellow [v12, h10, v64, h480, v-146]
-  - j2 -- i34 green [v12, h10, v80, h547, v-122]
-  - j3 -- h35 orange [v12, h10, v72, h514, v-134]
-  - j1 -- i32 blue [v12, h10, v88, h586, v-110]
-  - j39 -- +b39 red
-  - j33 -- +b33 red
-  - j36 -- -b36 black
-  - a32 -- -t32 black
-  - j41 -- -b41 black
-  - AD.DIO3 -- j32 blue
-  - AD.DIO0 -- j34 green
-  - AD.DIO2 -- j35 orange
-  - AD.DIO1 -- j37 yellow
-  - AD.GND -- -b43 black
+  - j13 -- g46 yellow [v12, h10, v64, h480, v-146]
+  - j11 -- i43 green [v12, h10, v80, h547, v-122]
+  - j12 -- h44 orange [v12, h10, v72, h514, v-134]
+  - j10 -- i41 blue [v12, h10, v88, h586, v-110]
+  - j48 -- +b48 red
+  - j42 -- +b42 red
+  - j45 -- -b45 black
+  - a41 -- -t41 black
+  - j50 -- -b50 black
+  - AD.DIO3 -- j41 blue
+  - AD.DIO0 -- j43 green
+  - AD.DIO2 -- j44 orange
+  - AD.DIO1 -- j46 yellow
+  - AD.GND -- -b52 black
 notes:
-  - text: + レールは 3V3 の 3.3 V (74HC595 の電源)。電池の約 4.2 V は + レールを通さず、D1 から 5V のピン (a18) へ直に入れる
+  - text: + レールは 3V3 の 3.3 V (74HC595 の電源)。電池の約 4.2 V は + レールを通さず、D1 から 5V のピン (a27) へ直に入れる
 ```
 
 </details>
 
-- Tang Nano 9K は 1 列から挿し (`@ b1`)、下の列 (j 行) の 1〜4 列が IO38・IO37・IO36・IO39。上の列の 23 列が GND、24 列が 3V3
-- 74HC595 は 7-18 と同じく溝をまたぎ、切り欠きを右にして `@ e32 r180`。下の列に 9 番 QH' (32 列)〜16 番 VCC (39 列)、上の列の 32 列が 8 番 GND
-- 信号の線は Tang Nano 9K の j 行からブレッドボードの下へ出て、ボードの右の 28〜31 列から上がる (QH' 青・SRCLK 緑・RCLK 橙・SER 黄)。
-  AD3 の線も同じ色で、74HC595 の側の j 行 (32・34・35・37 列) に挿す
-- C1 は VCC (39 列) と GND に落とした 41 列の間 (h39・h41)
-- 電池の + は 31 列 (`a31`) へ入れ、D<sub>1</sub> (`c31` がアノード、帯の側のカソードが `c28`) を通して、`a28` から `5V` (31 番ピン、`a18`) へ赤の線で直に渡す。
+- Tang Nano 9K は 10 列から挿し (`@ b10`)、下の列 (j 行) の 10〜13 列が IO38・IO37・IO36・IO39。上の列の 32 列が GND、33 列が 3V3
+- 74HC595 は 7-18 と同じく溝をまたぎ、切り欠きを右にして `@ e41 r180`。下の列に 9 番 QH' (41 列)〜16 番 VCC (48 列)、上の列の 41 列が 8 番 GND
+- 信号の線は Tang Nano 9K の j 行からブレッドボードの下へ出て、ボードの右の 37〜40 列から上がる (QH' 青・SRCLK 緑・RCLK 橙・SER 黄)。
+  AD3 の線も同じ色で、74HC595 の側の j 行 (41・43・44・46 列) に挿す
+- C1 は VCC (48 列) と GND に落とした 50 列の間 (h48・h50)
+- 電池の + は 1 列 (`a1`) へ入れ、D<sub>1</sub> (`c1` がアノード、帯の側のカソードが `c5`) を通して、`a5` から `5V` (31 番ピン、`a27`) へ赤の線で直に渡す。
   この線は + レールの上を越えるが、レールの穴には挿さない
 
 | 信号 | 20K のピン | 9K のピン |
@@ -357,7 +357,7 @@ notes:
 | `rclk` (DIO2) | ヘッダ 5 番 = IO77 | ヘッダ 3 番 = IO36 |
 | `ser` (DIO1) | ヘッダ 8 番 = IO27 | ヘッダ 4 番 = IO39 |
 | `led_n[0]`〜`led_n[5]` (ボードの LED) | 15・16・17・18・19・20 (8-25) | 10・11・13・14・15・16 |
-| 3V3 (74HC595 の電源) | 25 番ピン `3V3_25` (25 列) | 25 番ピン (24 列) |
+| 3V3 (74HC595 の電源) | 25 番ピン `3V3_25` (25 列) | 25 番ピン (33 列) |
 
 制約ファイルで替わるのは `IO_LOC` の 11 行。置き場は `sim/13-io-delay.cst`。
 

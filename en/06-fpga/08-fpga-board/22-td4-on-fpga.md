@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: a3e826eeb1262955133664acaa24ed4c54b0f186
+ja: d7e82d4483c78466698e4c8bf23fd5483f51c904
 ---
 
 # 8-22 Running the TD4 on an FPGA — TD4.v unchanged, with a divided 5 Hz as its clock
@@ -117,10 +117,10 @@ On the 9K (8-2), the schematic is Fig. 3 of 8-6 and the constraints file is `td4
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 With the Tang Nano 9K, batteries and D1 in columns 35-39
+title: Fig. 4 With the Tang Nano 9K, batteries and D1 in columns 1-5
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -129,40 +129,40 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c35 c39 1N5819 cap=below:1,0
-  SW1: dip-switch4 @ e28 r180
+  D1: schottky c1 c5 1N5819 cap=above
+  SW1: dip-switch4 @ e37 r180
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO3, DIO2, DIO1, DIO0, DIO4, GND]
 wires:
-  - BAT.+ -- a35 red
-  - BAT.- -- -t37 black
-  - a39 -- +t39 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t33 -- -b33 black
-  - a28 -- -t28 black
-  - a29 -- -t29 black
-  - a30 -- -t30 black
-  - a31 -- -t31 black
-  - j17 -- j31 yellow [v24]
-  - j18 -- j30 orange [v17]
-  - j19 -- j29 yellow [v10]
-  - j20 -- j28 orange [v3]
-  - AD.DIO3 -- j1 green
-  - AD.DIO2 -- j2 green
-  - AD.DIO1 -- j3 green
-  - AD.DIO0 -- j4 green
-  - AD.DIO4 -- j5 purple
-  - AD.GND -- -b10 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t42 -- -b42 black
+  - a37 -- -t37 black
+  - a38 -- -t38 black
+  - a39 -- -t39 black
+  - a40 -- -t40 black
+  - j26 -- j40 yellow [v24]
+  - j27 -- j39 orange [v17]
+  - j28 -- j38 yellow [v10]
+  - j29 -- j37 orange [v3]
+  - AD.DIO3 -- j10 green
+  - AD.DIO2 -- j11 green
+  - AD.DIO1 -- j12 green
+  - AD.DIO0 -- j13 green
+  - AD.DIO4 -- j14 purple
+  - AD.GND -- -b19 black
 ```
 
 </details>
 
-- The placement and wire colors are the same as Fig. 4 of 8-6. The DIP switch is in columns 28–31, with yellow and orange wires from FPGA pins 17–20 (IO51, IO53, IO54, IO55)
-- The batteries and D<sub>1</sub> sit in columns 35–39, to the right of the DIP switch. Red is only for the + from the batteries to the board's `5V` (column 18)
+- The placement and wire colors are the same as Fig. 4 of 8-6. The DIP switch is in columns 37–40, with yellow and orange wires from FPGA pins 17–20 (IO51, IO53, IO54, IO55)
+- The batteries and D<sub>1</sub> sit in columns 1–5 on the left. Red is only for the + from the batteries to the board's `5V` (column 27)
 
 | Signal | 20K | 9K |
 | --- | --- | --- |
