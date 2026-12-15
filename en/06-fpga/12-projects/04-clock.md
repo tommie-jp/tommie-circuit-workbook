@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 420bad1de18aad83942f95ce1bbbf28fa837e605
+ja: 38aa42ccdfed82471843c497ddc5eaf40f165f94
 ---
 
 # 12-4 Clock — count 27 MHz, show the time on a 4-digit 7-segment display, and set it by the time signal
@@ -616,13 +616,13 @@ wires:
 | `seg[6]` (g) | IO71 | pin 23, `a18` | IO32 | pin 27, `a22` |
 | GND | GND39 | pin 39, `a2` | GND | pin 26, `a23` |
 | `5V` (from the battery) | `5V` | pin 40, `a1` | `5V` | pin 31, `a18` |
-| Hour button | 88 (S1, 1 when pressed) | on the board | 4 (S2, **0 when pressed**) | on the board |
-| Minute button | 87 (S2, 1 when pressed) | on the board | 3 (S1, **0 when pressed**) | on the board |
+| Hour button | 88 (S1, 1 when pressed) | on the board | 4 (S1, **0 when pressed**) | on the board |
+| Minute button | 87 (S2, 1 when pressed) | on the board | 3 (S2, **0 when pressed**) | on the board |
 | Clock (27 MHz) | 4 | on the board | 52 | on the board |
 
 - On the 9K, pins 1–24 are the lower row (row i) and pins 25–48 the upper row (row b). Take wires from the one outer hole (rows a and j). The inner holes are under the board of the module and are not used
 - The 9K board reaches about column 27, so the resistors start at column 28 (Fig. 3 of the 20K uses the same holes). The orange and brown wires on top cross over the black GND wire of the FPGA (pin 26, column 23) and run above the − rail
-- The hour button is S2 (pin 4) on the 9K and S1 (pin 88) on the 20K. Both are the button on the pin-1 side of the board, at the same place on the board (Sipeed's pinout diagrams; the names S1 and S2 are swapped between the 9K and the 20K)
+- The hour button is S1 and the minute button is S2 on both the 9K and the 20K. Only the pin numbers and the level when pressed differ (on old versions of the 9K the printed S1 and S2 may be swapped; 8-25)
 - **`IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V**, so they are not used (0-3). All the pins used are in the 3.3 V rows
 - Battery wiring: in this figure the resistors and the wires to the 7-segment display fill the right of the Tang Nano 9K (columns 28–35), so D<sub>1</sub> cannot sit in columns 28–31 as in 8-3 (column 30 is the column of R<sub>8</sub>).
   So the battery + goes to the top + rail (column 10), and D<sub>1</sub> is inserted vertically from column 18 of the + rail to the column of `5V` of the board (`a18`) (the cathode, on the striped side, at `a18`). The battery − goes to the top − rail (column 14)

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 7a50c8f2fbebf0fe2e96357f2aed5f035fb05c85
+ja: 5d3475817abbe855e9a297fbc0d71b6ee03a2157
 ---
 
 # 15-7 Reading a TF Card in SPI Mode — Initialization and One 512-Byte Block
@@ -354,7 +354,7 @@ The Tang Nano 9K (8-2) also has a TF card slot. `sd_read` and `spi_byte` do not 
 | `tf_miso` (DAT0) | 84 | 39 (header pin 4, `IO39`) |
 | `tf_cs_n` (DAT3) | 81 | 38 (header pin 1, `IO38`) |
 | `clk` (the board's 27 MHz) | 4 | 52 |
-| button that reads again | 88 (S1, `btn`; 1 when pressed) | 4 (S2, `rst_n`; 0 when pressed) |
+| button that reads again | 88 (S1, `btn`; 1 when pressed) | 4 (S1, `rst_n`; 0 when pressed) |
 | `txd` (the board's USB serial; txd in Fig. 1) | 69 | 17 |
 | LEDs for read OK and error (lit at 0) | 15, 16 | 10, 11 |
 
@@ -386,7 +386,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 openFPGALoader -b tangnano9k top.fs
 ```
 
-- Programming (line 4) has **not been run**. Open the port on the PC, then press and release button S2 (pin 4) on the board
+- Programming (line 4) has **not been run**. Open the port on the PC, then press and release button S1 (pin 4) on the board
 - The resources used are LUT4 391, ALU 94, DFF 142, IOB 9 (as nextpnr counts). That is fewer than on the 20K (LUT4 442). `sd_read` is the same, so this looks like a difference in how Yosys maps for GW1N and GW2A (the reason was not investigated)
 - The bytes that arrive, the timing and the answer of the old-card model were the same as on the 20K
 - The 9K's SCLK is also on header pin 3, so the SCK period should be measurable with the AD3 (not verified)
@@ -407,7 +407,7 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  U1: tang-nano-9k @ b10 onboard=TF,S2
+  U1: tang-nano-9k @ b10 onboard=TF,S1
   W1:
     type: usb-cable
     from: U1.USB
@@ -428,7 +428,7 @@ wires:
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on the VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, the 5 V of USB is higher, so the board takes its power from USB
 - The board is inserted from column 10, leaving columns 1–9 on the left free for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)
-- The card slot is on the **back** of the board, at the USB-C end (the dashed "TF (back)" in the figure; whether a card can be inserted and removed while the board is on the breadboard has not been checked). The button to press is S2 (pin 4)
+- The card slot is on the **back** of the board, at the USB-C end (the dashed "TF (back)" in the figure; whether a card can be inserted and removed while the board is on the breadboard has not been checked). The button to press is S1 (pin 4)
 - **Whether the board runs on power fed into the `5V` pin, and whether the power supplies on the board (3.3 V and others) come up from 4.2 V, has not been checked** (the board's schematic has not been read).
   If it does not run, change to 4 NiMH batteries (4.8 V) or feed it from USB-C
 - The only current through the breadboard is the board's current (expected around 100 mA; not measured), which is within the limits of the breadboard (200 mA per hole, 500 mA in all)
