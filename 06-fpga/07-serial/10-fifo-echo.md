@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-16
 ---
 
 # 7-10 FIFO を挟む — 受信の取りこぼしを防ぐ
