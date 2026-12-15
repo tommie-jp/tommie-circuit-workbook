@@ -20,7 +20,7 @@
     "fence-check": "node scripts/fence-check.mjs",
     "lint": "markdownlint '**/*.md' --ignore node_modules --ignore out",
     "test": "node --test scripts/*.test.mjs",
-    "all": "npm test && npm run lint && npm run check && npm run parity && npm run en:check && npm run pico:test",
+    "all": "npm test && npm run lint && npm run check && npm run parity && npm run en:check && npm run pico:test && npm run fpga:test",
     "pico:extract": "node scripts/pico-extract.mjs",
     "pico:host": "node tests/pico/host/run.mjs",
     "pico:upy": "python3 -I tests/pico/upy/run.py",
@@ -29,6 +29,8 @@
     "pico:uf2": "npm run pico:extract && sh tests/pico/uf2/build.sh",
     "pico:emu": "sh tests/pico/emu/run.sh",
     "pico": "npm run pico:uf2 && npm run pico:emu",
+    "fpga:hw": "python3 -I tests/fpga-hw/run.py",
+    "fpga:test": "python3 -I tests/fpga-hw/test_hw.py",
     "en:check": "node scripts/en-check.mjs",
     "i18n:stale": "node scripts/en-check.mjs --stale"
   },

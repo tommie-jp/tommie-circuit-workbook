@@ -1,0 +1,171 @@
+"""実機テストの部品: ビルド・書き込み・シリアルの読み取り・判定。使い方は README.md"""
+import glob
+import hashlib
+import os
+import re
+import subprocess
+import time
+
+ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
+RTL = "tests/fpga-hw/rtl/hw-report.v"
+PORT_GLOB = "/dev/serial/by-id/usb-SIPEED_*-if01-port0"
+BAUD = 115_200
+REPORT = re.compile(rb"@T id=(\S+) ((?:\w+=0x[0-9a-f]{8} ?)+)\r\n")
+
+
+class CannotMeasure(Exception):
+    """回路の良し悪し以前の失敗 (道具・配線・USB)。不合格とは分ける"""
+
+
+def parse_report(match):
+    values = dict(p.split("=") for p in match[2].decode().split())
+    return {"id": match[1].decode(), **{k: int(v, 16) for k, v in values.items()}}
+
+
+def find_port(given=None):
+    if given:
+        return given
+    ports = glob.glob(PORT_GLOB)
+    if len(ports) != 1:
+        raise CannotMeasure(f"Tang Nano の UART が 1 つに決まらない ({len(ports)} 個)。--port で指す")
+    return ports[0]
+
+
+def sh(args, cwd, log):
+    with open(os.path.join(cwd, log), "w") as out:
+        try:
+            code = subprocess.run(args, cwd=cwd, stdout=out, stderr=subprocess.STDOUT, timeout=600).returncode
+        except FileNotFoundError:
+            raise CannotMeasure(f"{args[0]} が無い。OSS CAD Suite の bin を PATH に足す (8-3 の 2)") from None
+        except subprocess.TimeoutExpired:
+            raise CannotMeasure(f"{args[0]} が 10 分で終わらない") from None
+    if code:
+        raise CannotMeasure(f"{args[0]} が失敗した (終了コード {code})。{os.path.join(cwd, log)} を見る")
+
+
+def build(case, is_broken, root=ROOT):
+    """ビットストリームを作る。中身が同じなら前の物を使う。戻り値は (.fs の場所, 印)"""
+    files = {name: open(os.path.join(root, name)).read() for name in [RTL, *case.VERILOG, *case.CST]}
+    if is_broken:
+        name, old, new = case.BREAK
+        if files[name].count(old) != 1:
+            raise CannotMeasure(f"壊す所が {name} に 1 つだけ見つからない: {old}")
+        files = {**files, name: files[name].replace(old, new)}
+    freq = str(getattr(case, "FREQ", 27))
+    digest = hashlib.sha256("\0".join([freq, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
+    out = os.path.join(ROOT, "out", "fpga-hw", "build", f"{case.ID}-{digest}")
+    fs = os.path.join(out, "top.fs")
+    if os.path.exists(fs):
+        return fs, int(digest, 16)
+    os.makedirs(out, exist_ok=True)
+    sources = [RTL, *case.VERILOG]
+    for n, name in enumerate(sources):
+        with open(os.path.join(out, f"{n}.v"), "w") as f:
+            f.write(files[name])
+    with open(os.path.join(out, "top.cst"), "w") as f:
+        f.write("\n".join(files[name] for name in case.CST))
+    reads = " ".join(f"{n}.v" for n in range(len(sources)))
+    sh(["yosys", "-p", f"read_verilog -sv -DHW_BUILD=32'h{digest} {reads}; "
+        "synth_gowin -family gw2a -top hw_top -json top.json"], out, "yosys.log")
+    sh(["nextpnr-himbaechel", "--json", "top.json", "--write", "pnr.json", "--device", "GW2AR-LV18QN88C8/I7",
+        "--vopt", "family=GW2A-18C", "--vopt", "cst=top.cst", "--freq", freq], out, "nextpnr.log")
+    sh(["gowin_pack", "-d", "GW2A-18C", "-o", "top.tmp.fs", "pnr.json"], out, "pack.log")
+    os.replace(os.path.join(out, "top.tmp.fs"), fs)
+    return fs, int(digest, 16)
+
+
+def load(fs):
+    """SRAM に書く。フラッシュには書かない (-f を付けない)"""
+    sh(["openFPGALoader", "-b", "tangnano20k", fs], os.path.dirname(fs), "load.log")
+
+
+class Board:
+    """開いたシリアルポートと、集めた判定"""
+
+    def __init__(self, port, case_id, build_mark):
+        self.port, self.case_id, self.build_mark = port, case_id, build_mark
+        self.buffer = b""
+        self.results = []
+
+    # --- 読み書き ---
+    def lines(self, pattern, count, timeout):
+        """pattern に合う物を count 個集める。足りなければ不合格にするため AssertionError"""
+        found, end = [], time.monotonic() + timeout
+        self.buffer = b""
+        self.port.reset_input_buffer()
+        while len(found) < count:
+            if time.monotonic() > end:
+                raise AssertionError(f"{timeout} 秒待っても行がそろわない ({len(found)}/{count})。"
+                                     f"届いた {len(self.buffer)} 字の終わり: {self.buffer[-60:]!r}")
+            self.buffer += self.port.read(max(1, self.port.in_waiting))
+            match = pattern.search(self.buffer)
+            if match:
+                found.append(match)
+                self.buffer = self.buffer[match.end():]
+        return found
+
+    def reports(self, count):
+        """@T の行を count 個。戻り値は (PC の時刻, 数の辞書) の列"""
+        rows = []
+        for _ in range(count):
+            row = parse_report(self.lines(REPORT, 1, timeout=4)[0])
+            rows.append((time.monotonic(), row))
+        return rows
+
+    def identify(self):
+        """書いたばかりの回路が話しているかを確かめる"""
+        try:
+            (_, row), = self.reports(1)
+        except AssertionError as e:
+            raise CannotMeasure(f"名乗りの行が来ない。BL616 の UART が止まっていれば USB を挿し直す (8-26 のおまけ)。{e}") from None
+        if (row["id"], row["build"]) != (self.case_id, self.build_mark):
+            raise CannotMeasure(f"別の回路が動いている: {row['id']} build={row['build']:08x} (書いたのは {self.build_mark:08x})")
+
+    def skip_seconds(self, seconds):
+        time.sleep(seconds)
+
+    def exchange(self, data, size, timeout=1.0):
+        self.port.reset_input_buffer()
+        self.port.write(data)
+        self.port.timeout, old = timeout, self.port.timeout
+        got = self.port.read(size)
+        self.port.timeout = old
+        return got
+
+    def handover(self, byte):
+        """名乗りをやめさせ、試験する回路の txd につなぐ。行と行の間で送る"""
+        self.reports(1)
+        return self.exchange(byte, 1)
+
+    def bl616(self, commands):
+        """BL616 の端末に入って命令を打ち、FPGA の UART へ戻る (15-9)"""
+        try:
+            for byte in (b"\x18", b"\x03", b"\x03"):  # まとめて送ると入れない (2026-12-16 に実機で確認)
+                self.port.write(byte)
+                time.sleep(0.1)
+            self._prompt()
+            for command in commands:
+                self.port.write(command.encode() + b"\r\n")
+                self._prompt()
+        finally:
+            self.port.write(b"choose uart\r\n")
+            time.sleep(0.5)
+
+    def _prompt(self):
+        got, end = b"", time.monotonic() + 3
+        while b"TangNano20K />" not in got:
+            if time.monotonic() > end:
+                raise CannotMeasure(f"BL616 の端末が答えない: {got[-60:]!r}")
+            got += self.port.read(max(1, self.port.in_waiting))
+        time.sleep(0.2)
+        self.port.reset_input_buffer()
+
+    # --- 判定 ---
+    def _add(self, name, got, want, is_ok):
+        self.results.append({"name": name, "got": got, "want": want, "ok": is_ok})
+
+    def equal(self, name, got, want):
+        self._add(name, got, want, got == want)
+
+    def near(self, name, got, want, ratio):
+        self._add(name, got, f"{want} ±{ratio:g} 倍", abs(got - want) <= want * ratio)
