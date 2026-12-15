@@ -35,6 +35,12 @@ function run(args) {
   return result;
 }
 
+/** `plantuml` の版 (`PlantUML version 1.2020.02 (…)`)。図の控えの hash に入れる。コマンドが無ければ描くときに言うので、ここでは落とさない。 */
+export function plantumlVersion() {
+  const result = run(['-version']);
+  return result.status === 0 ? result.stdout.split('\n')[0] : 'missing';
+}
+
 /** `paths` の PlantUML を全部描いてみて、読めない図の置き場を返す。 */
 export function checkPlantuml(paths) {
   const dir = mkdtempSync(join(tmpdir(), 'plantuml-check-'));

@@ -1,12 +1,12 @@
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ROOT, readEntries, readExtras } from './collect.mjs';
 import { listEnglish } from './en-check.mjs';
 import { CJK } from './en.mjs';
-import { cliPath, dataFilesOf, fencesIn } from './fences.mjs';
+import { cliPath, fencesIn } from './fences.mjs';
 import { renderPlantuml } from './plantuml.mjs';
+import { renderStale } from './render-cache.mjs';
 
 const CACHE_DIR = join('out', '.cache');
 const CACHE_FILE = join(CACHE_DIR, 'render-manifest.json');
@@ -26,10 +26,6 @@ function japaneseLeft(out) {
     .sort();
 }
 
-function hashText(text) {
-  return createHash('sha256').update(text).digest('hex');
-}
-
 function loadManifest() {
   if (!existsSync(CACHE_FILE)) return {};
   try {
@@ -44,15 +40,23 @@ function saveManifest(manifest) {
   writeFileSync(CACHE_FILE, JSON.stringify(manifest, null, 2));
 }
 
-function groupHash(items) {
-  return items.map(({ path }) => {
-    const text = readFileSync(join(ROOT, path), 'utf8');
-    // data: の CSV・Touchstone だけを書き換えても描き直すよう、その中身も hash に入れる
-    const data = dataFilesOf(text)
-      .map((name) => join(ROOT, path, '..', name))
-      .map((file) => (existsSync(file) ? hashText(readFileSync(file, 'utf8')) : 'missing'));
-    return `${path}:${hashText(text)}:${data.join(',')}`;
-  }).join('\n');
+/** 1 つの置き場の図を描く。失敗はその訳を返す (成功は null)。 */
+function draw({ out, fence, items, options }, english) {
+  if (fence === 'plantuml') {
+    const errors = items.map((item) => renderPlantuml(item.path, out)).filter((error) => error !== null);
+    return errors.length > 0 ? errors.join('\n') : null;
+  }
+
+  const run = spawnSync(
+    process.execPath,
+    [cliPath(ROOT, fence), 'render', ...items.map((item) => item.path), '--out', out, ...options],
+    { cwd: ROOT, encoding: 'utf8', env: { ...process.env, CIRCUIT_FENCE_CACHE: TEX_CACHE_DIR } },
+  );
+  if (run.status !== 0) return run.stderr.trimEnd();
+
+  // 英語版の図に日本語が残ってはいけない (フェンスが出す字は `--lang en` で英語になる)
+  const leftover = english ? japaneseLeft(out) : [];
+  return leftover.length > 0 ? `英語版の図に日本語が残っています: ${leftover.join(', ')}` : null;
 }
 
 function main(args) {
@@ -64,7 +68,6 @@ function main(args) {
     ? listEnglish().map((path) => ({ path, text: readFileSync(join(ROOT, path), 'utf8') }))
     : [...readEntries(), ...readExtras()]
   ).filter((read) => books.size === 0 || books.has(read.path.split('/')[english ? 1 : 0]));
-  const manifest = loadManifest();
 
   const groups = new Map();
   for (const read of reads) {
@@ -77,59 +80,20 @@ function main(args) {
     }
   }
 
-  let failed = 0;
-  for (const [out, items] of groups) {
-    const key = out;
-    const nextHash = hashText(groupHash(items));
-    const cached = manifest[key];
-    if (cached && cached.hash === nextHash) {
-      continue;
-    }
-
-    const { fence } = items[0];
-    if (fence === 'plantuml') {
-      for (const item of items) {
-        const error = renderPlantuml(item.path, out);
-        if (error !== null) {
-          failed += 1;
-          console.error(`--- ${out}\n${error}`);
-        }
-      }
-      manifest[key] = { hash: nextHash, updatedAt: Date.now() };
-      continue;
-    }
-
-    const run = spawnSync(
-      process.execPath,
-      [
-        cliPath(ROOT, fence), 'render', ...items.map((item) => item.path), '--out', out,
-        ...(embedFonts && fence === 'circuit' ? ['--embed-fonts'] : []),
-        ...(english && fence !== 'circuit' ? ['--lang', 'en'] : []),
-      ],
-      { cwd: ROOT, encoding: 'utf8', env: { ...process.env, CIRCUIT_FENCE_CACHE: TEX_CACHE_DIR } },
-    );
-    if (run.status !== 0) {
-      failed += 1;
-      console.error(`--- ${out}\n${run.stderr.trimEnd()}`);
-      continue;
-    }
-
-    // 英語版の図に日本語が残ってはいけない (フェンスが出す字は `--lang en` で英語になる)
-    const leftover = english ? japaneseLeft(out) : [];
-    if (leftover.length > 0) {
-      failed += 1;
-      console.error(`--- ${out}\n英語版の図に日本語が残っています: ${leftover.join(', ')}`);
-      continue;
-    }
-
-    manifest[key] = { hash: nextHash, updatedAt: Date.now() };
-  }
-
+  // 全部描くと長いので、失敗は最後にまとめず、その場で言う
+  const drawAndReport = (group) => {
+    const message = draw(group, english);
+    if (message !== null) console.error(`--- ${group.out}\n${message}`);
+    return message;
+  };
+  const { manifest, failures } = renderStale({
+    root: ROOT, groups, manifest: loadManifest(), draw: drawAndReport, embedFonts, english,
+  });
   saveManifest(manifest);
 
   const pairs = [...groups.values()].reduce((sum, items) => sum + items.length, 0);
   console.log(`${reads.length} 題 (題 × フェンスで ${pairs} 組) の図を ${groups.size} か所に書き出した (out/)`);
-  if (failed > 0) process.exit(1);
+  if (failures.length > 0) process.exit(1);
 }
 
 main(process.argv.slice(2));
