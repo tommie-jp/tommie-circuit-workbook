@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 87a4890427b2a6c55ced9192da504291cbf69d64
+ja: 440bea239715ef875b9f7dd001f8e44f7b587a12
 ---
 
 # 8-26 Talking to the PC over the board's USB serial — the echo of 7-7 at 27 MHz and 115 200 bps
@@ -269,7 +269,7 @@ The signals are 115 200 bps (the narrowest pulse is 8.7 µs (microseconds)), wit
 <details><summary>9K schematic, wiring diagram, pin table, constraints, commands and results (Fig. 5, Fig. 6)</summary>
 
 On the 9K (8-2) too, USB-C also serves as the USB serial. The programming chip is a BL702, and its other end is connected to FPGA pins 17 and 18.
-The placement is the same as in "Building it with the Tang Nano 9K" of 8-3 (`@ b1` on a full breadboard), and the two copies go to header pins 1 and 2 (IO38, IO37).
+The placement is the same as in "Building it with the Tang Nano 9K" of 8-3 (`@ b10` on a full breadboard), and the two copies go to header pins 1 and 2 (IO38, IO37).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/26-usb-uart-2.svg)
 
@@ -305,10 +305,10 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 6 With the 9K, IO38 (j1) to DIO0, IO37 (j2) to DIO1
+title: Fig. 6 With the 9K, IO38 (j10) to DIO0, IO37 (j11) to DIO1
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -317,22 +317,22 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
 ```
 
 </details>

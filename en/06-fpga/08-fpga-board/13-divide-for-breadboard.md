@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 3c32272fd55fc03f228b71dd3bf7d908560dcd22
+ja: e5a929ff547044db46fecf5ba340765f96cbcf6f
 ---
 
 # 8-13 Signals to the breadboard stay at 3 MHz or below — divide a fast clock before taking it out
@@ -342,7 +342,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, top level, constraints and synthesis results for the 9K (Fig. 5, Fig. 6)</summary>
 
-On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b1` on a full breadboard, with the batteries and the diode in columns 28–32 on the right). The three outputs go to header pins 1–3 (IO38, IO37, IO36), and DIO0–DIO2 are taken from row j.
+On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left). The three outputs go to header pins 1–3 (IO38, IO37, IO36), and DIO0–DIO2 are taken from row j.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard-2.svg)
 
@@ -380,10 +380,10 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 6 With the Tang Nano 9K, j1-j3 to DIO0-DIO2
+title: Fig. 6 With the Tang Nano 9K, j10-j12 to DIO0-DIO2
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -392,23 +392,23 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 orange
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b15 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
+  - AD.DIO2 -- j12 orange
 ```
 
 </details>

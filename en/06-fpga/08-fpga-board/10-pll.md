@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: c6368a8ecff1662d31aaa2fa871411940e107939
+ja: a46ddaffa615d4935dd4123a17fd5cb1f39638b0
 ---
 
 # 8-10 Making a clock with the PLL
@@ -349,7 +349,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, PLL settings and synthesis results for the 9K (Fig. 5, Fig. 6)</summary>
 
-On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b1` on a full breadboard, with the batteries and the diode in columns 28–32 on the right). The 2 MHz goes out on header pin 1 (IO38).
+On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left). The 2 MHz goes out on header pin 1 (IO38).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/10-pll-2.svg)
 
@@ -383,10 +383,10 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 6 Built with the Tang Nano 9K, IO38 (j1) to DIO0
+title: Fig. 6 Built with the Tang Nano 9K, IO38 (j10) to DIO0
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -395,21 +395,21 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b13 black
+  - AD.DIO0 -- j10 green
 ```
 
 </details>
@@ -417,7 +417,7 @@ wires:
 | Signal | 20K | 9K | 9K header |
 | --- | --- | --- | --- |
 | `clk` (27 MHz) | 4 | 52 | on the board (8-25) |
-| `out_2m` | 73 (IO73) | 38 (IO38) | pin 1 (column 1 of the lower rows, j1) |
+| `out_2m` | 73 (IO73) | 38 (IO38) | pin 1 (column 10 of the lower rows, j10) |
 | `led_n` | 15 | 10 | board LED (8-25. Lit at 0) |
 
 The 9K constraint file is as follows (the file is `sim/10-pll.cst`).

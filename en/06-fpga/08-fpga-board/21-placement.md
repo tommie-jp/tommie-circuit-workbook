@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: caca755f512ee40c021acf86785e6886005a461a
+ja: d06957562ec56bfa6d5b8d2e6bef1783fbd1edcf
 ---
 
 # 8-21 Seeing the placement in a figure
@@ -147,7 +147,7 @@ tile count: 3=3 1=5 k=8 *=1
 title: Fig. 1 Outputs on pins 25-27, so AD3 goes to header pins 5-7
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -156,28 +156,28 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j5 green
-  - AD.DIO1 -- j6 yellow
-  - AD.DIO2 -- j7 orange
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b19 black
+  - AD.DIO0 -- j14 green
+  - AD.DIO1 -- j15 yellow
+  - AD.DIO2 -- j16 orange
 ```
 
 </details>
 
-- Pins 25, 26 and 27 of `sim/21-placement-other-pins.cst` are FPGA pin numbers, which are header pins 5, 6 and 7 (columns 5–7 of the lower row). Starting from j1–j3 of Fig. 6 of 8-13, only the AD3 wires need to be moved
+- Pins 25, 26 and 27 of `sim/21-placement-other-pins.cst` are FPGA pin numbers, which are header pins 5, 6 and 7 (columns 14–16 of the lower row). Starting from j10–j12 of Fig. 6 of 8-13, only the AD3 wires need to be moved
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified)
 - Even with a different placement, the three frequencies should come out the same as in 8-13 (**not checked**). The speed estimate is also the same 225.58 MHz, with margin over 27 MHz
 - No figure for the Tang Nano 20K. The character figures above use the tile addresses of the 9K's FPGA (GW1NR-9) (X 0–46, Y 0–28), and the 20K's FPGA (GW2AR-18) differs even in the size of the grid. To make the same figures for the 20K, draw them again from the 20K place-and-route output

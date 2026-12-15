@@ -228,7 +228,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル (図6・図7)</summary>
 
-9K (8-2) は溝をまたいで b 行と i 行に挿す (`@ b1`、12-4 と同じ)。ボードが 24 列ぶんと長いので、電池とダイオードは右の 28〜31 列に置く。
+9K (8-2) は溝をまたいで b 行と i 行に挿す (`@ b10`、8-3 の図4 と同じ)。電池とダイオードは左の 1〜9 列に置く。
 AD3 の 9 本は、9K ではヘッダの 13〜21 番に続けて挿せる。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/12-projects/circuit/06-logic-analyzer-2.svg)
@@ -275,7 +275,7 @@ notes:
 title: 図7 9K で組むとき。AD3 の 10 本を Tang Nano 9K のピンの列にじかに挿す
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -284,29 +284,29 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3
     pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.DIO0 -- j13 green
-  - AD.DIO1 -- j14 green
-  - AD.DIO2 -- j15 green
-  - AD.DIO3 -- j16 green
-  - AD.DIO4 -- j17 purple
-  - AD.DIO5 -- j18 purple
-  - AD.DIO6 -- j19 purple
-  - AD.DIO7 -- j20 purple
-  - AD.DIO8 -- j21 yellow
-  - AD.GND -- -b28 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t41 -- -b41 black
+  - AD.DIO0 -- j22 green
+  - AD.DIO1 -- j23 green
+  - AD.DIO2 -- j24 green
+  - AD.DIO3 -- j25 green
+  - AD.DIO4 -- j26 purple
+  - AD.DIO5 -- j27 purple
+  - AD.DIO6 -- j28 purple
+  - AD.DIO7 -- j29 purple
+  - AD.DIO8 -- j30 yellow
+  - AD.GND -- -b37 black
 ```
 
 </details>
@@ -321,10 +321,10 @@ wires:
 | `led_n[0]`・`led_n[1]` (LED) | ボードの上 (15 番・16 番) | ボードの上 (10 番・11 番) |
 | クロック (27 MHz) | ボードの上 (4 番) | ボードの上 (52 番) |
 
-- 9K では 1〜24 番が下の列で、j 行の 1 穴から線を取る。13〜21 番が j13〜j21
-- AD3 の線は j13〜j21 に挿す。DIO0〜DIO3 は緑、DIO4〜DIO7 は紫、`txd` の写しの DIO8 は黄。黒は GND だけ。赤は電池からボードの `5V` までの + だけ
-- FPGA の GND (26 番ピン、a23) を上の GND のレールへ、AD3 の GND を下のレールへつなぎ、2 本のレールを 32 列でつなぐ
-- 電池の配線は 8-3 と同じ (電池の + から D<sub>1</sub> を通して上の + レールへ、+ レールからボードの `5V` (18 列) へ)。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れてボードが動くかは確かめていない (8-3)
+- 9K では 1〜24 番が下の列で、j 行の 1 穴から線を取る。13〜21 番が j22〜j30
+- AD3 の線は j22〜j30 に挿す。DIO0〜DIO3 は緑、DIO4〜DIO7 は紫、`txd` の写しの DIO8 は黄。黒は GND だけ。赤は電池からボードの `5V` までの + だけ
+- FPGA の GND (26 番ピン、a32) を上の GND のレールへ、AD3 の GND を下のレールへつなぎ、2 本のレールを 41 列でつなぐ
+- 電池の配線は 8-3 と同じ (電池の + から D<sub>1</sub> を通して上の + レールへ、+ レールからボードの `5V` (27 列) へ)。D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` のピンから入れてボードが動くかは確かめていない (8-3)
 - **9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので使わない (0-3)。使うピンは全部 3.3 V の列
 - `top.v` は 9K でもそのまま使う。制約ファイル `la.cst` (`sim/06-la.cst`) は次のとおり
 

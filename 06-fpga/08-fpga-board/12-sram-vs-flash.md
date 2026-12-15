@@ -184,7 +184,7 @@ wires:
 
 <details><summary>9K の実体配線図・ピンの表・書き込みのコマンド・ビットストリームの大きさ (図2)</summary>
 
-9K (8-2) の回路図は 8-3 の図3 に、`3V3` から DIO1 への線を足した形になる。置き方と電池の配線は 8-3 の図4 と同じ (`@ b1`)。
+9K (8-2) の回路図は 8-3 の図3 に、`3V3` から DIO1 への線を足した形になる。置き方と電池の配線は 8-3 の図4 と同じ (`@ b10`)。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-2.svg)
 
@@ -192,10 +192,10 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図2 9K で組むとき。3V3 は 25 番ピン (24 列)
+title: 図2 9K で組むとき。3V3 は 25 番ピン (33 列)
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -204,37 +204,37 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, GND, DIO1]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t35 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t39 -- -b39 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - a24 -- AD.DIO1 yellow [v-200, h250, v530]
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t41 -- -b41 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - a33 -- AD.DIO1 yellow [v-10, h90, v330]
 ```
 
 </details>
 
-- IO38 (1 番ピン) は `j1` から DIO0 へ、`3V3` (25 番ピン) は上の列の 24 列 (`a24`) から DIO1 へ
-- `a24` は GND (23 列) と電池の線 (28 列から) に挟まれている。黄の線はほかの線と交えないよう、`a24` から真上へ出て電池の箱の上を回り、36 列と 37 列の間を下りる
-- 電池の − は 35 列の − レールへ (8-3 の 9K の図は 29 列。電池の箱を黄の線の内側へ寄せるため)。上と下の − レールは 39 列でつなぐ。
-  電源を入れ直す手順の前に、電池の + のリードを `a28` から抜く
+- IO38 (1 番ピン) は `j10` から DIO0 へ、`3V3` (25 番ピン) は上の列の 33 列 (`a33`) から DIO1 へ
+- 黄の線はほかの線と交えないよう、`a33` からボードの右を回って下りる
+- 上と下の − レールは 41 列でつなぐ。
+  電源を入れ直す手順の前に、電池の + のリードを `a1` から抜く
 - 部品は 20K と同じで、U1 を Sipeed Tang Nano 9K (GW1NR-9) に替える。点滅は 8-4 の 9K の形で、`blink_out` は IO38 に出る
 
 | 線 | 20K | 9K |
 | --- | --- | --- |
-| DIO0 (点滅) | IO73 (1 番ピン、`i10`) | IO38 (1 番ピン、`j1`) |
-| DIO1 (電源) | `3V3_25` (25 番ピン、`a25`) | `3V3` (25 番ピン、`a24`) |
-| ボードの `5V` / `GND` | 40 番 (`a10`) / 39 番 (`a11`) | 31 番 (`a18`) / 26 番 (`a23`) |
+| DIO0 (点滅) | IO73 (1 番ピン、`i10`) | IO38 (1 番ピン、`j10`) |
+| DIO1 (電源) | `3V3_25` (25 番ピン、`a25`) | `3V3` (25 番ピン、`a33`) |
+| ボードの `5V` / `GND` | 40 番 (`a10`) / 39 番 (`a11`) | 31 番 (`a27`) / 26 番 (`a32`) |
 
 書き込みのコマンドは `-b tangnano20k` が `-b tangnano9k` に替わる。openFPGALoader の Gowin の頁では、`-m` の `-b` に書けるボードの名前に `tangnano9k` が入っている (`openFPGALoader -m -b BOARD_NAME *.fs`)。
 `-f` の一覧 (Trenz TEC0117・runber・brs-100-gw1nr9・epm11) に Tang Nano 9K は無く、9K でも `-f` で残るとは書けない (**未確認**)。

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 50294cb6e96a83d3d4de4b892d396c80db042196
+ja: 3fcc1243fd4a9c414f88fdf4733a5ea77d312a2c
 ---
 
 # 8-3 When the Tang Nano 20K arrives — install the tools and check the factory behavior, the programmer, the LEDs and the buttons
@@ -395,7 +395,7 @@ Programming and the UART to the PC need the USB-C cable, so the batteries are fo
 
 <details><summary>Schematic, wiring diagram and board name for the 9K (Fig. 3, Fig. 4)</summary>
 
-The 9K (8-2) fits the same way. Its header rows are 9 pitches (22.8 mm) apart, so insert it in rows b and i. The board is long (24 columns), so insert it from column 1 of a full breadboard (63 columns) and put the batteries and the diode in columns 28–32 on the right.
+The 9K (8-2) fits the same way. Its header rows are 9 pitches (22.8 mm) apart, so insert it in rows b and i. The board is long (24 columns), so use a full breadboard (63 columns). As with the 20K, insert it from column 10 and leave columns 1–9 on the left for the batteries and the diode.
 Where the 20K has IO73 and IO74 (pins 1 and 2), the 9K has IO38 and IO37.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/03-tang-nano-20k-first-test-2.svg)
@@ -435,7 +435,7 @@ wires:
 title: Fig. 4 With the Tang Nano 9K, AD3 to pins 1, 2 (IO38, IO37)
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -444,30 +444,32 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - -t32 -- a32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
 ```
 
 </details>
 
 - The rows that face each other are a↔h, b↔i and c↔j; with b↔i, 1 hole (rows a and j) is left outside. The holes of rows c to h are under the board's PCB
-- Pins 1–24 are in the lower row (row i) and pins 25–48 in the upper row (row b). `5V` is pin 31 (column 18) and `GND` is pin 26 (column 23), in other places than on the 20K
+- Pins 1–24 are in the lower row (row i) and pins 25–48 in the upper row (row b). `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in other places than on the 20K
 - **`IO79`–`IO86` in the right column are 1.8 V**, so this book does not use them for measured lines (0-3). IO38 and IO37 are 3.3 V
-- The battery + goes from `a28` through D<sub>1</sub> (`c28` is the anode, `c31` the cathode) to the + rail, and from the + rail to `5V` (`a18`). The − rails are joined top and bottom at column 32
+- The battery + goes from `a1` through D<sub>1</sub> (`c1` is the anode, `c5` the cathode) to the + rail, and from the + rail to `5V` (`a27`). The − rails are joined top and bottom at column 39
+- If the rails of your full breadboard are split in the middle, bridge the gap in the upper and lower − rails with a wire
+- In exercises with many parts on the right (8-6, 8-9 and others), the 9K figures put the board at the left end and the batteries and the diode on the right. The connections are the same as in Fig. 4; only the columns differ
 - The board name is `tangnano9k` (`openFPGALoader -b tangnano9k --detect`. Not run). In the FPGA list it is the `GW1N(R)-9C` line (`0x0100481b`)
 - To build the exercises from 8-4 on with the 9K, use the 9K numbers for `IO_LOC` in the constraint file (the differences in the clock, button, LED and USB serial numbers are in the table of 8-2 and in 8-25)
 

@@ -272,7 +272,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・制約ファイル・合成の結果 (図3・図4)</summary>
 
-9K (8-2) では、置き方と電池の配線が 8-3 の「Tang Nano 9K で組むとき」と同じになる (`@ b1`)。DIP スイッチは 28〜31 列に挿し、ヘッダの 18〜20 番ピン (IO53・IO54・IO55) から線を引く。
+9K (8-2) では、ボードを 1 列から挿す (`@ b1`)。電池のつなぐ相手は 8-3 の「Tang Nano 9K で組むとき」と同じ。DIP スイッチは 28〜31 列に挿し、ヘッダの 18〜20 番ピン (IO53・IO54・IO55) から線を引く。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/00-tools/circuit/10-open-synthesis-2.svg)
 
@@ -338,7 +338,7 @@ wires:
 </details>
 
 - 28・29・30 列のスイッチが `sw_n[0]` (a、55 番)・`sw_n[1]` (b、54 番)・`sw_n[2]` (cin、53 番)。31 列のスイッチは使わない
-- D<sub>1</sub> は 34〜37 列に置いた (8-3 の 9K の図の 26〜29 列は DIP スイッチの GND の線と重なるため)
+- D<sub>1</sub> は 34〜37 列に置いた (28〜31 列は DIP スイッチが使うため)
 - 部品は 20K と同じで、U1 を Sipeed Tang Nano 9K (GW1NR-9) に替える
 
 | 信号 | 20K のピン | 9K のピン | 9K の制約ファイル |

@@ -333,8 +333,8 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル・合成の結果 (図6・図7)</summary>
 
-9K (8-2) は 8-3 の 9K の図と同じく `@ b1` に挿し、full (63 列) のブレッドボードの右の 28〜32 列に電池とダイオードを置く。
-9K では下の列の 1〜9 番ピンが続けて使える (LED と共用のピンが無い) ので、9 本を j1〜j9 に並べる。
+9K (8-2) は 8-3 の 9K の図と同じく `@ b10` に挿し、full (63 列) のブレッドボードの左の 1〜9 列に電池とダイオードを置く。
+9K では下の列の 1〜9 番ピンが続けて使える (LED と共用のピンが無い) ので、9 本を j10〜j18 に並べる。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/08-dds-2.svg)
 
@@ -375,10 +375,10 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図7 9K で組むとき。j1 から j9 を DIO0 から DIO8 へ
+title: 図7 9K で組むとき。j10 から j18 を DIO0 から DIO8 へ
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -387,29 +387,29 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 orange
-  - AD.DIO3 -- j4 blue
-  - AD.DIO4 -- j5 purple
-  - AD.DIO5 -- j6 gray
-  - AD.DIO6 -- j7 white
-  - AD.DIO7 -- j8 brown [v-45, h-132]
-  - AD.DIO8 -- j9 pink [v-55, h-152]
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t41 -- -b41 black
+  - AD.GND -- -b22 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
+  - AD.DIO2 -- j12 orange
+  - AD.DIO3 -- j13 blue
+  - AD.DIO4 -- j14 purple
+  - AD.DIO5 -- j15 gray
+  - AD.DIO6 -- j16 white
+  - AD.DIO7 -- j17 brown
+  - AD.DIO8 -- j18 pink
 ```
 
 </details>
@@ -424,7 +424,7 @@ wires:
 
 - 9K のボタンは押すと 0 なので、`dds16` をそのまま最上位にする (`top_dds20k` は要らない)
 - 9K の制約ファイル `dds.cst` (`sim/08-dds.cst`) は次のとおり。どれも 3.3 V の列で、**9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので使わない (0-3)
-- 置き方は 8-3・8-13 と同じ (`@ b1`)。下の列の 1〜9 番ピンが j1〜j9 に出る。`5V` は 31 番 (18 列)、`GND` は 26 番 (23 列)
+- 置き方は 8-3・8-13 と同じ (`@ b10`)。下の列の 1〜9 番ピンが j10〜j18 に出る。`5V` は 31 番 (27 列)、`GND` は 26 番 (32 列)
 
 ```text
 IO_LOC "clk" 52;

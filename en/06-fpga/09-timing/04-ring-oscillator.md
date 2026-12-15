@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: b940f20b3c5bdc3f42fd99573822588f9aba713f
+ja: d7bcbda4a215e6f4d3f7b4aaf25ee09660e8682f
 ---
 
 # 9-4 Measuring propagation delay — a ring oscillator of inverters
@@ -314,7 +314,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin map and constraints file for the 9K (Fig. 5, Fig. 6)</summary>
 
-On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b1` on a full breadboard, with the batteries and diode in columns 28–32 on the right), and connect DIO0 to header pin 1 (j1) and DIO1 to pin 3 (j3). The header number for DIO1 differs from the 20K (pin 5).
+On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b10` on a full breadboard, with the batteries and diode in columns 1–9 on the left), and connect DIO0 to header pin 1 (j10) and DIO1 to pin 3 (j12). The header number for DIO1 differs from the 20K (pin 5).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/04-ring-oscillator-2.svg)
 
@@ -353,7 +353,7 @@ wires:
 title: Fig. 6 On the 9K, DIO0 to pin 1 (IO38), DIO1 to pin 3 (IO36)
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -362,22 +362,22 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic/Static IO
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j3 blue
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b15 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j12 blue
 ```
 
 </details>
@@ -407,7 +407,7 @@ gowin_pack -d GW1N-9C -o r5.fs pr5.json
 
 - The counts of LUT1, LUT2 and DFF after synthesis and the LUT4 count in nextpnr (N = 3, 5, 7, 9) were the same as on the 20K. The last line of nextpnr was the same `No Fmax available` line
 - The 9K has a different FPGA family (GW1NR-9), so **neither the delay of one stage nor the ring frequency is necessarily the same as on the 20K**. Measure and write it in
-- On the 9K, `5V` is pin 31 (column 18) and `GND` is pin 26 (column 23), in different places from the 20K (8-3)
+- On the 9K, `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36 and IO38 are 3.3 V
 - The board name for programming is `tangnano9k` (not run)
 

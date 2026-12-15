@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 2c27b8bac6b9aa7bcbeb666e12e2a262376bd482
+ja: 4fc27f95634b82b37bb0dfd3d11c996611511f9e
 ---
 
 # 9-5 Glitches — narrow pulses on a combinational output
@@ -414,7 +414,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin map and constraints file for the 9K (Fig. 6, Fig. 7)</summary>
 
-On the 9K (8-2), place it as in Fig. 4 of 8-3 (`@ b1` on a full breadboard, with the batteries and the diode in columns 28–32 on the right), and connect DIO0–DIO2 to pins 1–3 of the bottom row (j1–j3).
+On the 9K (8-2), place it as in Fig. 4 of 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left), and connect DIO0–DIO2 to pins 1–3 of the bottom row (j10–j12).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/05-glitch-2.svg)
 
@@ -455,7 +455,7 @@ wires:
 title: Fig. 7 With the 9K. DIO0-DIO2 to pins 1-3 (IO38-IO36)
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -464,23 +464,23 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 blue
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b15 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
+  - AD.DIO2 -- j12 blue
 ```
 
 </details>
@@ -514,7 +514,7 @@ gowin_pack -d GW1N-9C -o g.fs pg.json
 - Synthesis gave DFF 5, ALU 4, LUT1 17 and LUT2 1, the same as on the 20K
 - The nextpnr `Max frequency` stayed at 334.45 MHz whether M was 4, 16, 64, 256 or 1024 (648.93–679.81 MHz on the 20K)
 - The 9K has a different FPGA family (GW1NR-9), so **the pulse width (the delay of the 16 LUTs on the delayed path) is not necessarily the same as on the 20K**. Measure it and write it here
-- On the 9K, `5V` is pin 31 (column 18) and `GND` is pin 26 (column 23), in different places from the 20K (8-3)
+- On the 9K, `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO38 are 3.3 V
 - The board name for programming is `tangnano9k` (not run)
 

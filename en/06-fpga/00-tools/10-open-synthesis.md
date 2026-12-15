@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 5b0b7782cee9c814769260ed4c0ea263b8a305f3
+ja: 66718b0c6dd91e4b528b07cdf9366dd1630f6628
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -273,7 +273,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, constraints file and synthesis results for the 9K (Fig. 3, Fig. 4)</summary>
 
-On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b1`). The DIP switch goes in columns 28–31, and the wires come from header pins 18–20 (IO53, IO54, IO55).
+On the 9K (8-2), insert the board from column 1 (`@ b1`). The battery connections are the same as in "Building it with the Tang Nano 9K" in 8-3. The DIP switch goes in columns 28–31, and the wires come from header pins 18–20 (IO53, IO54, IO55).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/00-tools/circuit/10-open-synthesis-2.svg)
 
@@ -339,7 +339,7 @@ wires:
 </details>
 
 - The switches in columns 28, 29 and 30 are `sw_n[0]` (a, pin 55), `sw_n[1]` (b, pin 54) and `sw_n[2]` (cin, pin 53). The switch in column 31 is not used
-- D<sub>1</sub> is placed in columns 34–37 (columns 26–29 of the 9K figure of 8-3 overlap the GND wires of the DIP switch)
+- D<sub>1</sub> is placed in columns 34–37 (columns 28–31 are taken by the DIP switch)
 - The parts are the same as for the 20K, with U1 replaced by a Sipeed Tang Nano 9K (GW1NR-9)
 
 | Signal | 20K pin | 9K pin | 9K constraints file |

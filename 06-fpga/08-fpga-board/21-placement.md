@@ -146,7 +146,7 @@ Y28  .......P..P....................................
 title: 図1 出力を 25〜27 番にしたら、AD3 はヘッダの 5〜7 番へ
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -155,28 +155,28 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j5 green
-  - AD.DIO1 -- j6 yellow
-  - AD.DIO2 -- j7 orange
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b19 black
+  - AD.DIO0 -- j14 green
+  - AD.DIO1 -- j15 yellow
+  - AD.DIO2 -- j16 orange
 ```
 
 </details>
 
-- `sim/21-placement-other-pins.cst` の 25・26・27 番は FPGA のピンの番号で、ヘッダでは 5・6・7 番 (下の列の 5〜7 列) に当たる。8-13 の図6 の j1〜j3 から、AD3 の線を挿し替えるだけで測れる
+- `sim/21-placement-other-pins.cst` の 25・26・27 番は FPGA のピンの番号で、ヘッダでは 5・6・7 番 (下の列の 14〜16 列) に当たる。8-13 の図6 の j10〜j12 から、AD3 の線を挿し替えるだけで測れる
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)
 - 置き場所が変わっても、3 つの周波数は 8-13 と同じに出るはず (**確かめていない**)。速さの見積りも同じ 225.58 MHz で、27 MHz に対して余裕がある
 - Tang Nano 20K の図は描かない。上の字の図は 9K の FPGA (GW1NR-9) のタイルの番地 (X 0〜46・Y 0〜28) で、20K の FPGA (GW2AR-18) は升目の数から違う。20K で同じ図を作るなら、20K の配置配線の出力で描き直す

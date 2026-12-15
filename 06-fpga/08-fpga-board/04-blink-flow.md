@@ -281,7 +281,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・top.v と制約ファイル・打ち方と結果 (図5・図6)</summary>
 
-9K の置き方と電池の配線は 8-3 の図4 と同じ。`blink_out` は 20K の IO73 と同じ 1 番ピン (IO38、j1) に出す。
+9K の置き方と電池の配線は 8-3 の図4 と同じ。`blink_out` は 20K の IO73 と同じ 1 番ピン (IO38、j10) に出す。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/04-blink-flow-2.svg)
 
@@ -317,10 +317,10 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図6 Tang Nano 9K で組むとき。IO38 (j1) を DIO0 へ
+title: 図6 Tang Nano 9K で組むとき。IO38 (j10) を DIO0 へ
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -329,22 +329,22 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
 ```
 
 </details>
@@ -356,7 +356,7 @@ wires:
 | `clk` (27 MHz) | 4 番 | 52 番 | ボードの上 |
 | ボタン | 88 番 (S1、押すと 1)。入出力の名前は `rst` | 4 番 (S1、**押すと 0**)。名前は `rst_n` | ボードの上。`top.v` も替える |
 | `led_n` | 15 番 | 10 番 | ボードの上 |
-| `blink_out` | 73 番 (ヘッダの 1 番、i10) | 38 番 (ヘッダの 1 番、j1) | ヘッダ |
+| `blink_out` | 73 番 (ヘッダの 1 番、i10) | 38 番 (ヘッダの 1 番、j10) | ヘッダ |
 
 9K のボタンは押すと 0 になるので、`top.v` は NOT を通して `blink` の `rst` に合わせる。ほかの行は同じ。
 

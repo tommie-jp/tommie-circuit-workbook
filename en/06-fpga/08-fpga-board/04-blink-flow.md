@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: e1c32801513eb8c41c2532eb5dfb5bf583d61c98
+ja: 0f788ceeb36a75384e342f034e1029cdef622995
 ---
 
 # 8-4 Blinking an LED — one round of synthesis, place-and-route and programming
@@ -282,7 +282,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, top.v and constraints file, commands and results for the 9K (Fig. 5, Fig. 6)</summary>
 
-The placement of the 9K and the battery wiring are the same as Fig. 4 of 8-3. `blink_out` goes to pin 1 (IO38, j1), the same header pin as IO73 on the 20K.
+The placement of the 9K and the battery wiring are the same as Fig. 4 of 8-3. `blink_out` goes to pin 1 (IO38, j10), the same header pin as IO73 on the 20K.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/04-blink-flow-2.svg)
 
@@ -318,10 +318,10 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 6 With the Tang Nano 9K, IO38 (j1) to DIO0
+title: Fig. 6 With the Tang Nano 9K, IO38 (j10) to DIO0
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -330,22 +330,22 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
 ```
 
 </details>
@@ -357,7 +357,7 @@ The pins that change from the 20K. The numbers of the on-board items are from th
 | `clk` (27 MHz) | pin 4 | pin 52 | on the board |
 | Button | pin 88 (S1, 1 when pressed). Port name `rst` | pin 4 (S1, **0 when pressed**). Name `rst_n` | on the board. `top.v` changes too |
 | `led_n` | pin 15 | pin 10 | on the board |
-| `blink_out` | pin 73 (header pin 1, i10) | pin 38 (header pin 1, j1) | header |
+| `blink_out` | pin 73 (header pin 1, i10) | pin 38 (header pin 1, j10) | header |
 
 The 9K button gives 0 when pressed, so `top.v` sends it through a NOT to match the `rst` of `blink`. The other lines are the same.
 

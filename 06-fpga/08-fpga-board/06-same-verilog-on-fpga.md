@@ -282,7 +282,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・制約ファイル (図3・図4)</summary>
 
-9K の置き方と電池の配線は 8-3 の図4 と同じ (`@ b1`)。AD3 はヘッダの 1〜5 番 (`j1`〜`j5`) につなぐ。
+9K は 1 列から挿す (`@ b1`)。電池のつなぐ相手は 8-3 の図4 と同じ。AD3 はヘッダの 1〜5 番 (`j1`〜`j5`) につなぐ。
 DIP スイッチはヘッダの 17〜20 番 (IO51・IO53・IO54・IO55) につなぎ、28〜31 列に挿す。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/06-same-verilog-on-fpga-2.svg)

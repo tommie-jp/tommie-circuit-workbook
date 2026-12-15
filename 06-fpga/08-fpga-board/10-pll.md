@@ -348,7 +348,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・PLL の設定値・合成の結果 (図5・図6)</summary>
 
-9K (8-2) では、置き方と電池の配線が 8-3 の「Tang Nano 9K で組むとき」と同じになる (full のブレッドボードに `@ b1`、電池とダイオードは右の 28〜32 列)。2 MHz はヘッダの 1 番ピン (IO38) へ出す。
+9K (8-2) では、置き方と電池の配線が 8-3 の「Tang Nano 9K で組むとき」と同じになる (full のブレッドボードに `@ b10`、電池とダイオードは左の 1〜9 列)。2 MHz はヘッダの 1 番ピン (IO38) へ出す。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/10-pll-2.svg)
 
@@ -382,10 +382,10 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図6 Tang Nano 9K で組む。IO38 (j1) を DIO0 へ。電池でも動かせる
+title: 図6 Tang Nano 9K で組む。IO38 (j10) を DIO0 へ。電池でも動かせる
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -394,21 +394,21 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b13 black
+  - AD.DIO0 -- j10 green
 ```
 
 </details>
@@ -416,7 +416,7 @@ wires:
 | 信号 | 20K | 9K | 9K のヘッダ |
 | --- | --- | --- | --- |
 | `clk` (27 MHz) | 4 | 52 | ボードの上 (8-25) |
-| `out_2m` | 73 (IO73) | 38 (IO38) | 1 番 (下の列の 1 列、j1) |
+| `out_2m` | 73 (IO73) | 38 (IO38) | 1 番 (下の列の 10 列、j10) |
 | `led_n` | 15 | 10 | ボードの LED (8-25。0 で点く) |
 
 9K の制約ファイルは次のとおり (置き場は `sim/10-pll.cst`)。

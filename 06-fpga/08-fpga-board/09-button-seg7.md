@@ -474,7 +474,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの表・制約ファイル・合成の結果 (図5・図6)</summary>
 
-9K は 8-3 の図4 と同じく `@ b1` に挿す。ボードが 27 列あたりまで覆うので、押しボタンは 28 列から。抵抗・7 セグ・黄と白の線は 20K の図3 と同じ穴である。
+9K は 1 列から挿す (`@ b1`)。ボードが 27 列あたりまで覆うので、押しボタンは 28 列から。抵抗・7 セグ・黄と白の線は 20K の図3 と同じ穴である。
 9K の `top_btn_seg` は、ボードのボタン (4 番ピン、押すと 0) をそのまま `rst_n` に受けるので、包み (`top_btn_seg_20k`) は要らない。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/09-button-seg7-2.svg)

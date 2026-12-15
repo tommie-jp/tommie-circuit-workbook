@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: c7b81599de79c26c92aa2a005a38014a8d8539c4
+ja: 0bab4bcf3ed4a861ca136c513421098c91822db6
 ---
 
 # 8-25 Changing boards — moving the 20K blinker to the 9K. The same Verilog, with only the device, the constraints file and the button polarity changed
@@ -180,7 +180,7 @@ Info: Max frequency for clock 'u.clk': 151.26 MHz (PASS at 27.00 MHz)
 
 ## Wiring diagram
 
-The two header rows of the 9K are 9 pitches apart, so plug it into rows b and i (Fig. 4 of 8-3). The board is 24 columns long, so plug it from column 1 of a full (63-column) breadboard and put the batteries and the diode in columns 28–32 on the right.
+The two header rows of the 9K are 9 pitches apart, so plug it into rows b and i (Fig. 4 of 8-3). The board is 24 columns long, so use a full (63-column) breadboard, plug it in from column 10, and put the batteries and the diode in columns 1–9 on the left.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/25-port-to-9k.svg)
 
@@ -191,7 +191,7 @@ The two header rows of the 9K are 9 pitches apart, so plug it into rows b and i 
 title: Fig. 2 Tang Nano 9K in rows b and i, also runs on batteries
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -200,27 +200,27 @@ parts:
     at: top
     label: Battery 4.5V (3×AA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - -t32 -- a32 black
 ```
 
 </details>
 
 - The battery wiring is the same as Fig. 4 of 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Whether it runs when fed into `5V` has not been checked).
-  `5V` is pin 31 (column 18) and `GND` is pin 26 (column 23), in different places from the 20K
+  `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in different places from the 20K
+- If the rails of your breadboard are split in the middle, bridge the gap in the upper − rail with a wire
 - This exercise watches only the board LED, so nothing is connected to the header signal pins. Programming needs the USB-C cable
 
 | Part | Value / type | Qty | Role |
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA board. Programmed over USB-C. Powered by USB-C or the batteries |
 | — | Breadboard (full, 63 columns) | 1 | |
-| — | Jumper wires | 4 | 2 for battery + and 2 for GND |
+| — | Jumper wires | 3 | 2 for battery + and 1 for GND |
 | — | USB-C cable (one that carries data) | 1 | PC to board |
 | BAT | 3 AA cells and a battery box (4.5 V) | 1 | Power for running away from the PC. Its leads plug into the breadboard |
 | D<sub>1</sub> | 1N5819 (Schottky diode) | 1 | Stops the USB 5 V from flowing into the batteries |

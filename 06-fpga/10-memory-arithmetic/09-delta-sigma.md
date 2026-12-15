@@ -315,7 +315,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル・合成の結果 (図6・図7)</summary>
 
-9K (8-2) は 8-3 の 9K の図と同じく `@ b1` に挿す。9K では下の列の右端の 22・23・24 番ピン (IO57・IO68・IO69) が j22・j23・j24 に出るので、RC も Logic もそこから取る。
+9K (8-2) は 1 列から挿す (`@ b1`)。9K では下の列の右端の 22・23・24 番ピン (IO57・IO68・IO69) が j22・j23・j24 に出るので、RC も Logic もそこから取る。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/10-memory-arithmetic/circuit/09-delta-sigma-2.svg)
 

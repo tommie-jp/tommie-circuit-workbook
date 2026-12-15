@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 61db14d74db1f83ca7565d1e3806af942cc8724a
+ja: 990b99e8d04a9b6667eb1ebcd43549c076098568
 ---
 
 # 9-13 Setup with an outside IC — input and output delays
@@ -342,7 +342,7 @@ notes:
 
 </details>
 
-- The Tang Nano 9K is at `@ b1` as in 9-2; columns 1–4 of the lower row (row j) are IO38, IO37, IO36, IO39. On the upper row, column 23 is GND and column 24 is 3V3
+- The Tang Nano 9K is inserted from column 1 (`@ b1`); columns 1–4 of the lower row (row j) are IO38, IO37, IO36, IO39. On the upper row, column 23 is GND and column 24 is 3V3
 - The 74HC595 straddles the gap as in 7-18, notch to the right, at `@ e32 r180`. The lower row has pin 9 QH' (column 32) to pin 16 VCC (column 39); column 32 of the upper row is pin 8 GND
 - The signal wires leave row j of the Tang Nano 9K toward the bottom of the breadboard and come up at columns 28–31 to the right of the board (QH' blue, SRCLK green, RCLK orange, SER yellow).
   The AD3 wires use the same colors and plug into row j on the 74HC595 side (columns 32, 34, 35, 37)

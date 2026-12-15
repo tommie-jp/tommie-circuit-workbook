@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: 08f6583a75468673734e36011c7514aa43378dea
+ja: 509b9a6f88a1d4fc1ee9de530a9cc9462213244c
 ---
 
 # 8-6 Running the same Verilog that ran on the Pico 2 on an FPGA
@@ -283,7 +283,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table and constraints file for the 9K (Fig. 3, Fig. 4)</summary>
 
-The placement and battery wiring of the 9K are the same as Fig. 4 of 8-3 (`@ b1`). The AD3 connects to header pins 1–5 (`j1`–`j5`).
+Insert the 9K from column 1 (`@ b1`). The battery connections are the same as Fig. 4 of 8-3. The AD3 connects to header pins 1–5 (`j1`–`j5`).
 The DIP switch connects to header pins 17–20 (IO51, IO53, IO54, IO55) and goes in columns 28–31.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/06-same-verilog-on-fpga-2.svg)

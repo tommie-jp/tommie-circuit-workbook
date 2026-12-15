@@ -268,7 +268,7 @@ wires:
 <details><summary>9K の回路図・実体配線図・ピンの表・制約・打ち方と結果 (図5・図6)</summary>
 
 9K (8-2) でも USB-C が USB シリアルを兼ねる。書き込みの石は BL702 で、その先が FPGA の 17 番・18 番ピンにつながっている。
-置き方は 8-3 の「Tang Nano 9K で組むとき」と同じで (full のブレッドボードに `@ b1`)、写しの 2 本をヘッダの 1 番・2 番ピン (IO38・IO37) に出す。
+置き方は 8-3 の「Tang Nano 9K で組むとき」と同じで (full のブレッドボードに `@ b10`)、写しの 2 本をヘッダの 1 番・2 番ピン (IO38・IO37) に出す。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/26-usb-uart-2.svg)
 
@@ -304,10 +304,10 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図6 Tang Nano 9K で組む。IO38 (j1) を DIO0、IO37 (j2) を DIO1 へ
+title: 図6 Tang Nano 9K で組む。IO38 (j10) を DIO0、IO37 (j11) を DIO1 へ
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -316,22 +316,22 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
 ```
 
 </details>

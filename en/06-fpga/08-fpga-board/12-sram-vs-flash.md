@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 1d35405c1ec62bf2f9f0720628c3648ee152c02e
+ja: 2b4f8dc6c4faea2f93de414c51eaa8d74a3cad99
 ---
 
 # 8-12 Programming that disappears at power-off, and programming that stays
@@ -184,7 +184,7 @@ wires:
 
 <details><summary>Wiring diagram, pin table, programming commands and bitstream size for the 9K (Fig. 2)</summary>
 
-On the 9K (8-2), the schematic is Fig. 3 of 8-3 with a wire added from `3V3` to DIO1. Placement and battery wiring are the same as Fig. 4 of 8-3 (`@ b1`).
+On the 9K (8-2), the schematic is Fig. 3 of 8-3 with a wire added from `3V3` to DIO1. Placement and battery wiring are the same as Fig. 4 of 8-3 (`@ b10`).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-2.svg)
 
@@ -192,10 +192,10 @@ On the 9K (8-2), the schematic is Fig. 3 of 8-3 with a wire added from `3V3` to 
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 2 With the 9K, 3V3 is pin 25 (column 24)
+title: Fig. 2 With the 9K, 3V3 is pin 25 (column 33)
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -204,37 +204,37 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, GND, DIO1]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t35 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t39 -- -b39 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - a24 -- AD.DIO1 yellow [v-200, h250, v530]
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t41 -- -b41 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - a33 -- AD.DIO1 yellow [v-10, h90, v330]
 ```
 
 </details>
 
-- IO38 (pin 1) goes from `j1` to DIO0, and `3V3` (pin 25) goes from column 24 of the upper row (`a24`) to DIO1
-- `a24` sits between GND (column 23) and the battery wire (from column 28). To keep clear of other wires, the yellow wire leaves `a24` straight up, goes over the battery box, and comes down between columns 36 and 37
-- The battery − goes to the − rail at column 35 (column 29 in the 9K figure of 8-3, to pull the battery box inside the yellow wire). The upper and lower − rails are joined at column 39.
-  Before the power-cycle steps, pull the battery + lead out of `a28`
+- IO38 (pin 1) goes from `j10` to DIO0, and `3V3` (pin 25) goes from column 33 of the upper row (`a33`) to DIO1
+- To keep clear of other wires, the yellow wire goes from `a33` around the right end of the board and down
+- The upper and lower − rails are joined at column 41.
+  Before the power-cycle steps, pull the battery + lead out of `a1`
 - The parts are the same as for the 20K, with U1 replaced by a Sipeed Tang Nano 9K (GW1NR-9). The blinker is the 9K form of 8-4, and `blink_out` comes out on IO38
 
 | Wire | 20K | 9K |
 | --- | --- | --- |
-| DIO0 (blink) | IO73 (pin 1, `i10`) | IO38 (pin 1, `j1`) |
-| DIO1 (power) | `3V3_25` (pin 25, `a25`) | `3V3` (pin 25, `a24`) |
-| Board `5V` / `GND` | pin 40 (`a10`) / pin 39 (`a11`) | pin 31 (`a18`) / pin 26 (`a23`) |
+| DIO0 (blink) | IO73 (pin 1, `i10`) | IO38 (pin 1, `j10`) |
+| DIO1 (power) | `3V3_25` (pin 25, `a25`) | `3V3` (pin 25, `a33`) |
+| Board `5V` / `GND` | pin 40 (`a10`) / pin 39 (`a11`) | pin 31 (`a27`) / pin 26 (`a32`) |
 
 The programming command changes `-b tangnano20k` to `-b tangnano9k`. On the Gowin page of openFPGALoader, the board names accepted by `-b` with `-m` include `tangnano9k` (`openFPGALoader -m -b BOARD_NAME *.fs`).
 The Tang Nano 9K is not in the `-f` list (Trenz TEC0117, runber, brs-100-gw1nr9, epm11), so this exercise cannot say that `-f` makes it stay on the 9K either (**not verified**).

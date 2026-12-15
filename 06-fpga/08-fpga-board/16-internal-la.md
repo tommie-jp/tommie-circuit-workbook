@@ -272,7 +272,7 @@ wires:
 
 <details><summary>9K の実体配線図・ピンの表・最上位と制約・合成の結果 (図4)</summary>
 
-9K (8-2) の置き方と電池の配線は 8-3 の「Tang Nano 9K で組むとき」と同じ (full のブレッドボードに `@ b1`、電池とダイオードは右の 28〜31 列)。
+9K (8-2) の置き方と電池の配線は 8-3 の「Tang Nano 9K で組むとき」と同じ (full のブレッドボードに `@ b10`、電池とダイオードは左の 1〜9 列)。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/16-internal-la-2.svg)
 
@@ -283,7 +283,7 @@ wires:
 title: 図4 Tang Nano 9K で組むとき。USB-C と電池だけをつなぐ
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -292,19 +292,19 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
 ```
 
 </details>
 
 - 部品は 20K と同じで、U1 を Sipeed Tang Nano 9K (GW1NR-9)、ブレッドボードを full (63 列) に替える
-- ピンに出している IO38・IO37・IO36 を AD3 で見比べるときは、8-13 の図6 と同じく j1〜j3 を DIO0〜DIO2 へ、GND を − レールへつなぐ
+- ピンに出している IO38・IO37・IO36 を AD3 で見比べるときは、8-13 の図6 と同じく j10〜j12 を DIO0〜DIO2 へ、GND を − レールへつなぐ
 
 | 信号 | 20K のピン | 9K のピン |
 | --- | --- | --- |

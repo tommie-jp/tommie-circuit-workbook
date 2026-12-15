@@ -179,7 +179,7 @@ Info: Max frequency for clock 'u.clk': 151.26 MHz (PASS at 27.00 MHz)
 
 ## 実体配線図
 
-9K のヘッダの列の間は 9 ピッチなので、b 行と i 行に挿す (8-3 の図4)。ボードが 24 列ぶんと長いので full (63 列) のブレッドボードの 1 列から挿し、右の 28〜32 列に電池とダイオードを置く。
+9K のヘッダの列の間は 9 ピッチなので、b 行と i 行に挿す (8-3 の図4)。ボードが 24 列ぶんと長いので full (63 列) のブレッドボードを使い、10 列から挿して、左の 1〜9 列に電池とダイオードを置く。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/25-port-to-9k.svg)
 
@@ -190,7 +190,7 @@ Info: Max frequency for clock 'u.clk': 151.26 MHz (PASS at 27.00 MHz)
 title: 図2 Tang Nano 9K を b 行と i 行に挿し、電池でも動かせる
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -199,27 +199,27 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - -t32 -- a32 black
 ```
 
 </details>
 
 - 電池の配線は 8-3 の図4 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
-  `5V` は 31 番ピン (18 列)、`GND` は 26 番ピン (23 列) で、20K と場所が違う
+  `5V` は 31 番ピン (27 列)、`GND` は 26 番ピン (32 列) で、20K と場所が違う
+- レールが中央で切れているブレッドボードでは、上の − レールの切れ目を線でまたぐ
 - この題はボードの LED だけで見るので、ヘッダの信号のピンには何もつながない。書き込みには USB-C のケーブルが要る
 
 | 部品 | 値・型番 | 数 | 役 |
 | --- | --- | --- | --- |
 | U1 | Sipeed Tang Nano 9K (GW1NR-9) | 1 | FPGA ボード。USB-C から書き込み。給電は USB-C か電池 |
 | — | ブレッドボード (full、63 列) | 1 | |
-| — | ジャンパ線 | 4 本 | 電池の + の 2 本と GND の 2 本 |
+| — | ジャンパ線 | 3 本 | 電池の + の 2 本と GND の 1 本 |
 | — | USB-C のケーブル (データの通る物) | 1 | PC とボード |
 | BAT | 単 3 電池 3 本と電池ボックス (4.5 V) | 1 | PC から離して動かすときの電源。リード線をブレッドボードに挿す |
 | D<sub>1</sub> | 1N5819 (ショットキーダイオード) | 1 | USB の 5 V が電池へ流れ込むのを止める |

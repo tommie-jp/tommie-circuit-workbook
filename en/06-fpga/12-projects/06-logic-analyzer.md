@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: d9344489ed1d4515d376bd189579793bb83a2365
+ja: 9f2102ef60b5d1d25a74adda4575584bbf298ff3
 ---
 
 # 12-6 Building a Small Logic Analyzer
@@ -229,7 +229,7 @@ wires:
 
 <details><summary>9K schematic, wiring diagram, pin mapping and constraint file (Fig. 6, Fig. 7)</summary>
 
-The 9K (8-2) straddles the gap in rows b and i (`@ b1`, the same as 12-4). The board is 24 columns long, so the battery and the diode go on the right, in columns 28–31.
+The 9K (8-2) straddles the gap in rows b and i (`@ b10`, the same as Fig. 4 of 8-3). The battery and the diode go on the left, in columns 1–9.
 On the 9K the 9 AD3 wires go into header pins 13–21 in a row.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/12-projects/circuit/06-logic-analyzer-2.svg)
@@ -276,7 +276,7 @@ notes:
 title: Fig. 7 With Tang Nano 9K, 10 AD3 wires into the 9K pin rows
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -285,29 +285,29 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3
     pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.DIO0 -- j13 green
-  - AD.DIO1 -- j14 green
-  - AD.DIO2 -- j15 green
-  - AD.DIO3 -- j16 green
-  - AD.DIO4 -- j17 purple
-  - AD.DIO5 -- j18 purple
-  - AD.DIO6 -- j19 purple
-  - AD.DIO7 -- j20 purple
-  - AD.DIO8 -- j21 yellow
-  - AD.GND -- -b28 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t41 -- -b41 black
+  - AD.DIO0 -- j22 green
+  - AD.DIO1 -- j23 green
+  - AD.DIO2 -- j24 green
+  - AD.DIO3 -- j25 green
+  - AD.DIO4 -- j26 purple
+  - AD.DIO5 -- j27 purple
+  - AD.DIO6 -- j28 purple
+  - AD.DIO7 -- j29 purple
+  - AD.DIO8 -- j30 yellow
+  - AD.GND -- -b37 black
 ```
 
 </details>
@@ -322,10 +322,10 @@ wires:
 | `led_n[0]`, `led_n[1]` (LEDs) | on the board (pins 15 and 16) | on the board (pins 10 and 11) |
 | Clock (27 MHz) | on the board (pin 4) | on the board (pin 52) |
 
-- On the 9K, pins 1–24 are the lower row, and each wire is taken from the one hole in row j. Pins 13–21 are j13–j21
-- The AD3 wires go into j13–j21. DIO0–DIO3 are green, DIO4–DIO7 purple, and DIO8 for the `txd` copy yellow. Black is only GND. Red is only the + from the battery to `5V` of the board
-- Connect the FPGA GND (pin 26, a23) to the upper GND rail and the AD3 GND to the lower rail, and join the two rails at column 32
-- The battery wiring is the same as 8-3 (from the battery + through D<sub>1</sub> to the upper + rail, and from the + rail to `5V` of the board (column 18)). D<sub>1</sub> stops reverse current when USB and the battery are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3)
+- On the 9K, pins 1–24 are the lower row, and each wire is taken from the one hole in row j. Pins 13–21 are j22–j30
+- The AD3 wires go into j22–j30. DIO0–DIO3 are green, DIO4–DIO7 purple, and DIO8 for the `txd` copy yellow. Black is only GND. Red is only the + from the battery to `5V` of the board
+- Connect the FPGA GND (pin 26, a32) to the upper GND rail and the AD3 GND to the lower rail, and join the two rails at column 41
+- The battery wiring is the same as 8-3 (from the battery + through D<sub>1</sub> to the upper + rail, and from the + rail to `5V` of the board (column 27)). D<sub>1</sub> stops reverse current when USB and the battery are connected at the same time. Whether the board runs when fed from the `5V` pin has not been checked (8-3)
 - **`IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V**, so they are not used (0-3). All the pins used are in 3.3 V banks
 - `top.v` is used as it is on the 9K too. The constraint file `la.cst` (`sim/06-la.cst`) is as follows
 

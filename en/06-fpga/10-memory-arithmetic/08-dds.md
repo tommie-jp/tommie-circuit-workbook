@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 94c52cbaa1c64cc84128a2fdaa322c6dc64c7e5a
+ja: bc892af38572f5a6e848903a4663371b52b92ff7
 ---
 
 # 10-8 DDS — making a sine wave by adding to the phase
@@ -334,8 +334,8 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin mapping, constraints file and synthesis results for the 9K (Fig. 6, Fig. 7)</summary>
 
-The 9K (8-2) plugs in at `@ b1`, the same as the 9K figure of 8-3, and the batteries and diode go in columns 28–32 on the right of a full (63-column) breadboard.
-On the 9K, pins 1–9 of the bottom row can be used in a row (none is shared with an LED), so the 9 lines go to j1–j9.
+The 9K (8-2) plugs in at `@ b10`, the same as the 9K figure of 8-3, and the batteries and diode go in columns 1–9 on the left of a full (63-column) breadboard.
+On the 9K, pins 1–9 of the bottom row can be used in a row (none is shared with an LED), so the 9 lines go to j10–j18.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/08-dds-2.svg)
 
@@ -376,10 +376,10 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 7 On the 9K, j1 to j9 go to DIO0 to DIO8
+title: Fig. 7 On the 9K, j10 to j18 go to DIO0 to DIO8
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -388,29 +388,29 @@ parts:
     at: top
     label: Bat 4.5V (AA×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, DIO2, DIO3, DIO4, DIO5, DIO6, DIO7, DIO8, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
-  - AD.DIO2 -- j3 orange
-  - AD.DIO3 -- j4 blue
-  - AD.DIO4 -- j5 purple
-  - AD.DIO5 -- j6 gray
-  - AD.DIO6 -- j7 white
-  - AD.DIO7 -- j8 brown [v-45, h-132]
-  - AD.DIO8 -- j9 pink [v-55, h-152]
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t41 -- -b41 black
+  - AD.GND -- -b22 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
+  - AD.DIO2 -- j12 orange
+  - AD.DIO3 -- j13 blue
+  - AD.DIO4 -- j14 purple
+  - AD.DIO5 -- j15 gray
+  - AD.DIO6 -- j16 white
+  - AD.DIO7 -- j17 brown
+  - AD.DIO8 -- j18 pink
 ```
 
 </details>
@@ -425,7 +425,7 @@ wires:
 
 - The 9K button is 0 when pressed, so `dds16` itself is the top module (`top_dds20k` is not needed)
 - The 9K constraints file `dds.cst` (sim/08-dds.cst) is below. All of them are in the 3.3 V row; **on the 9K, `IO79` to `IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used (0-3)
-- The placement is the same as in 8-3 and 8-13 (`@ b1`). Pins 1–9 of the bottom row come out at j1–j9. `5V` is pin 31 (column 18) and `GND` pin 26 (column 23)
+- The placement is the same as in 8-3 and 8-13 (`@ b10`). Pins 1–9 of the bottom row come out at j10–j18. `5V` is pin 31 (column 27) and `GND` pin 26 (column 32)
 
 ```text
 IO_LOC "clk" 52;

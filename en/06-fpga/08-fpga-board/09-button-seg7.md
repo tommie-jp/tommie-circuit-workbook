@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 03af9b8d68ece56a4606a84fbaa3ee72fe9a9047
+ja: 90035361f76817baef16dae5c0b968e694db90fd
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
@@ -475,7 +475,7 @@ wires:
 
 <details><summary>9K schematic, wiring diagram, pin table, constraints file and synthesis results (Fig. 5, Fig. 6)</summary>
 
-The 9K is inserted at `@ b1`, as in Fig. 4 of 8-3. The board covers up to about column 27, so the push button starts at column 28. The resistors, the display and the yellow and white wires use the same holes as Fig. 3 of the 20K.
+The 9K is inserted from column 1 (`@ b1`). The board covers up to about column 27, so the push button starts at column 28. The resistors, the display and the yellow and white wires use the same holes as Fig. 3 of the 20K.
 On the 9K, `top_btn_seg` takes the board button (pin 4, 0 when pressed) directly as `rst_n`, so the wrapper (`top_btn_seg_20k`) is not needed.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/09-button-seg7-2.svg)

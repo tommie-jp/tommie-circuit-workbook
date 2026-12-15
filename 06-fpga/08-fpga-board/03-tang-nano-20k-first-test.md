@@ -394,7 +394,7 @@ wires:
 
 <details><summary>9K の回路図・実体配線図・ボードの名前 (図3・図4)</summary>
 
-9K (8-2) も同じ形で挿せる。ヘッダの列の間が 9 ピッチ (22.8 mm) なので b 行と i 行に挿し、ボードが 24 列ぶんと長いので full (63 列) のブレッドボードの 1 列から挿して、右の 28〜32 列に電池とダイオードを置く。
+9K (8-2) も同じ形で挿せる。ヘッダの列の間が 9 ピッチ (22.8 mm) なので b 行と i 行に挿し、ボードが 24 列ぶんと長いので full (63 列) のブレッドボードを使う。20K と同じく 10 列から挿して、左の 1〜9 列を電池とダイオードのために空ける。
 20K の IO73・IO74 (1 番・2 番ピン) の場所には、9K では IO38・IO37 が来る。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/03-tang-nano-20k-first-test-2.svg)
@@ -434,7 +434,7 @@ wires:
 title: 図4 Tang Nano 9K で組むとき。AD3 は 1 番・2 番ピン (IO38・IO37) へ
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -443,30 +443,32 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - -t32 -- a32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
 ```
 
 </details>
 
 - 向かいに挿せる組は a↔h・b↔i・c↔j の 3 つで、b↔i なら外側に 1 穴 (a 行・j 行) が残る。c〜h 行の穴はボードの基板の下になる
-- 1〜24 番のピンが下の列 (i 行)、25〜48 番が上の列 (b 行)。`5V` は 31 番 (18 列)、`GND` は 26 番 (23 列) で、20K と場所が違う
+- 1〜24 番のピンが下の列 (i 行)、25〜48 番が上の列 (b 行)。`5V` は 31 番 (27 列)、`GND` は 26 番 (32 列) で、20K と場所が違う
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この本の測る線には使わない (0-3)。IO38・IO37 は 3.3 V
-- 電池の + は `a28` から D<sub>1</sub> (`c28` がアノード、`c31` がカソード) を通して + レールへ、+ レールから `5V` (`a18`) へ。− レールは 32 列で上下をつなぐ
+- 電池の + は `a1` から D<sub>1</sub> (`c1` がアノード、`c5` がカソード) を通して + レールへ、+ レールから `5V` (`a27`) へ。− レールは 39 列で上下をつなぐ
+- full のブレッドボードで、レールが中央で切れている品は、上と下の − レールの切れ目を線でまたぐ
+- 右に部品を多く置く題 (8-6・8-9 など) の 9K の図は、ボードを左の端に寄せ、電池とダイオードを右に置く。つなぐ相手は図4 と同じで、穴の列だけが違う
 - ボードの名前は `tangnano9k` (`openFPGALoader -b tangnano9k --detect`。未実行)。FPGA の一覧では `GW1N(R)-9C` の行 (`0x0100481b`) に当たる
 - 8-4 から先の題を 9K で組むときは、制約ファイルの `IO_LOC` の番号を 9K の物にする (クロック・ボタン・LED・USB シリアルの番号の違いは 8-2 の表と 8-25)
 

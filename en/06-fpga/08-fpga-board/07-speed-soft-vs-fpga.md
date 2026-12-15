@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: cf476e056fed71c49496bf022470d3f7c709c5f9
+ja: f864cb9136f7a2c5bd3e618967eb7800250eb028
 ---
 
 # 8-7 Comparing the speed of the Soft-FPGA and an FPGA with the AD3
@@ -322,10 +322,10 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 6 With the 9K, q3 (j1) to DIO0, q4 (j2) to DIO1
+title: Fig. 6 With the 9K, q3 (j10) to DIO0, q4 (j11) to DIO1
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -334,22 +334,22 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
 ```
 
 </details>
@@ -358,8 +358,8 @@ wires:
 | --- | --- | --- | --- |
 | `clk` (27 MHz) | pin 4 | pin 52 | on the board |
 | Button | pin 88 (S1, 1 when pressed). Name `rst` | pin 4 (**0 when pressed**). Name `rst_n` | on the board. `top_count.v` changes too |
-| `q3` | pin 73 (header pin 1, i10) | pin 38 (header pin 1, j1) | header |
-| `q4` | pin 74 (header pin 2, i11) | pin 37 (header pin 2, j2) | header |
+| `q3` | pin 73 (header pin 1, i10) | pin 38 (header pin 1, j10) | header |
+| `q4` | pin 74 (header pin 2, i11) | pin 37 (header pin 2, j11) | header |
 
 The 9K `top_count.v` takes the button as `input rst_n` and passes `.rst(~rst_n)` (the same as the 9K subsection of 8-4). The other lines are the same. The constraints file `count.cst` is as follows.
 

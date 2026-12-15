@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 38aa42ccdfed82471843c497ddc5eaf40f165f94
+ja: 03564649a230d3ec8fcf0682f72cb63f6fbba034
 ---
 
 # 12-4 Clock — count 27 MHz, show the time on a 4-digit 7-segment display, and set it by the time signal
@@ -624,7 +624,7 @@ wires:
 - The 9K board reaches about column 27, so the resistors start at column 28 (Fig. 3 of the 20K uses the same holes). The orange and brown wires on top cross over the black GND wire of the FPGA (pin 26, column 23) and run above the − rail
 - The hour button is S1 and the minute button is S2 on both the 9K and the 20K. Only the pin numbers and the level when pressed differ (on old versions of the 9K the printed S1 and S2 may be swapped; 8-25)
 - **`IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V**, so they are not used (0-3). All the pins used are in the 3.3 V rows
-- Battery wiring: in this figure the resistors and the wires to the 7-segment display fill the right of the Tang Nano 9K (columns 28–35), so D<sub>1</sub> cannot sit in columns 28–31 as in 8-3 (column 30 is the column of R<sub>8</sub>).
+- Battery wiring: in this figure the Tang Nano 9K goes in from column 1, so D<sub>1</sub> cannot sit on the left as in 8-3. The right side (columns 28–35) is also filled with the resistors and the wires to the 7-segment display.
   So the battery + goes to the top + rail (column 10), and D<sub>1</sub> is inserted vertically from column 18 of the + rail to the column of `5V` of the board (`a18`) (the cathode, on the striped side, at `a18`). The battery − goes to the top − rail (column 14)
 - The constraint file of the 9K, `clock.cst` (`sim/04-clock.cst`), is below. The top level is `top`, and the buttons are named `btn_hour_n` and `btn_min_n`
 

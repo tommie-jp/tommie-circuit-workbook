@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 75c30762d1f60a4a410f80e9412c0ba7d318a8f0
+ja: e929e177cf33d15b0d95dd1ebe523a5e9879f0ae
 ---
 
 # 10-9 A 1-bit ΔΣ DAC — smooth it with an RC and view the spectrum on the AD3
@@ -316,7 +316,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin mapping, constraint file and synthesis results for the 9K (Fig. 6, Fig. 7)</summary>
 
-The 9K (8-2) goes in at `@ b1`, the same as the 9K figure of 8-3. On the 9K, pins 22, 23 and 24 at the right end of the lower row (IO57, IO68, IO69) come out at j22, j23 and j24, so both the RC and Logic are taken from there.
+The 9K (8-2) goes in from column 1 (`@ b1`). On the 9K, pins 22, 23 and 24 at the right end of the lower row (IO57, IO68, IO69) come out at j22, j23 and j24, so both the RC and Logic are taken from there.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/09-delta-sigma-2.svg)
 

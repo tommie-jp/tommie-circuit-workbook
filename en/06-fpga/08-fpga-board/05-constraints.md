@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: f1107556592c5c8eec688e0ff30d19a9c1556ead
+ja: c32ee3eab35e921b380051907c6800d711f1b455
 ---
 
 # 8-5 Pin assignment — the constraints file
@@ -201,7 +201,7 @@ wires:
 <details><summary>Schematic, wiring diagram, constraint lines, header table, commands and what the tools say for the 9K (Fig. 4, Fig. 5)</summary>
 
 The placement and the battery wiring are the same as Fig. 4 of 8-3. Starting from the 9K constraints file of 8-4 (`blink_out` on pin 38 = header pin 1),
-move `blink_out` to pin 2 (IO37, j2), the same header pin as IO74 on the 20K.
+move `blink_out` to pin 2 (IO37, j11), the same header pin as IO74 on the 20K.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/05-constraints-2.svg)
 
@@ -237,10 +237,10 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 5 With the 9K, IO37 (j2) read on DIO1
+title: Fig. 5 With the 9K, IO37 (j11) read on DIO1
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -249,22 +249,22 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
   AD:
     type: device
     at: bottom
     label: AD3 Logic
     pins: [DIO0, DIO1, GND]
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
-  - -t32 -- -b32 black
-  - AD.GND -- -b29 black
-  - AD.DIO0 -- j1 green
-  - AD.DIO1 -- j2 yellow
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
+  - -t39 -- -b39 black
+  - AD.GND -- -b14 black
+  - AD.DIO0 -- j10 green
+  - AD.DIO1 -- j11 yellow
 ```
 
 </details>
@@ -276,12 +276,12 @@ wires:
 
 The 9K `top.v` and `top.cst` are those of "Building it with the Tang Nano 9K" in 8-4 (clock on pin 52, button on pin 4 giving 0 when pressed, LED on pin 10).
 
-| Header number | Name (FPGA pin number) | Breadboard hole (with `@ b1`) | Voltage | Use in this book |
+| Header number | Name (FPGA pin number) | Breadboard hole (with `@ b10`) | Voltage | Use in this book |
 | --- | --- | --- | --- | --- |
-| 1 | IO38 | j1 | 3.3 V | `blink_out` of 8-4 |
-| 2 | IO37 | j2 | 3.3 V | where this exercise moves `blink_out` |
-| 26 | GND | a23 | — | GND |
-| 40–47 | IO79–IO86 | a2–a9 | **1.8 V** | not used |
+| 1 | IO38 | j10 | 3.3 V | `blink_out` of 8-4 |
+| 2 | IO37 | j11 | 3.3 V | where this exercise moves `blink_out` |
+| 26 | GND | a32 | — | GND |
+| 40–47 | IO79–IO86 | a11–a18 | **1.8 V** | not used |
 | — | 52 (clock), 3 and 4 (push buttons), 10, 11, 13–16 (LEDs) | on the board | — | not on the header |
 
 The header numbers are `01`–`48`. The numbers of the pins not on the header (52, 3, 4, 10–16) were taken from the constraints files of the Sipeed example (TangNano-9K-example).

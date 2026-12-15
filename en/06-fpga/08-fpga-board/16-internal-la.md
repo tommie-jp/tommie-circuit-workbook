@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 781433f9411b8ce8aee0aa2141f07e53511b6608
+ja: 0afa7e73a3c33c42bd7c96530adcee7ca34fad52
 ---
 
 # 8-16 Putting a logic analyzer inside the FPGA
@@ -273,7 +273,7 @@ wires:
 
 <details><summary>Wiring diagram, pin table, top level, constraints and synthesis results for the 9K (Fig. 4)</summary>
 
-On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b1` on a full breadboard, with the batteries and the diode in columns 28–31 on the right).
+On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/16-internal-la-2.svg)
 
@@ -284,7 +284,7 @@ On the 9K (8-2), placement and battery wiring are the same as in "Building it wi
 title: Fig. 4 With the Tang Nano 9K, only USB-C and batteries
 board: full
 parts:
-  U1: tang-nano-9k @ b1
+  U1: tang-nano-9k @ b10
   W1:
     type: usb-cable
     from: U1.USB
@@ -293,19 +293,19 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  D1: schottky c28 c31 1N5819 cap=below:1,0
+  D1: schottky c1 c5 1N5819 cap=above
 wires:
-  - BAT.+ -- a28 red
-  - BAT.- -- -t29 black
-  - a31 -- +t31 red
-  - +t18 -- a18 red
-  - a23 -- -t23 black
+  - BAT.+ -- a1 red
+  - BAT.- -- -t3 black
+  - a5 -- +t5 red
+  - +t27 -- a27 red
+  - a32 -- -t32 black
 ```
 
 </details>
 
 - The parts are the same as for the 20K, with U1 replaced by a Sipeed Tang Nano 9K (GW1NR-9) and the breadboard by a full one (63 columns)
-- To compare IO38, IO37 and IO36 on the pins with the AD3, connect j1–j3 to DIO0–DIO2 and GND to the − rail, as in Fig. 6 of 8-13
+- To compare IO38, IO37 and IO36 on the pins with the AD3, connect j10–j12 to DIO0–DIO2 and GND to the − rail, as in Fig. 6 of 8-13
 
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
