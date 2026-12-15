@@ -7,15 +7,15 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 0afa7e73a3c33c42bd7c96530adcee7ca34fad52
+ja: d7ab3ad48fd5654b4265dded427ea16112ddbb1f
 ---
 
 # 8-16 Putting a logic analyzer inside the FPGA
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The Verilog passed a self-checking test in Verilator, and yosys synthesis, nextpnr place-and-route and
-> `gowin_pack` bitstream generation were run on a PC. Programming, the exchange over USB serial and the vendor tool (GAO) have not been run.
-> The "Values to check" are simulation and synthesis values, not measured values.
+> **On a real Tang Nano 20K, only the readings of the inside logic analyzer have been checked** (2026-12-16, "Results on hardware" below).
+> The comparison with the AD3, running from batteries, a real Tang Nano 9K and the vendor tool (GAO) have not been checked.
+> Fig. 2 and the values that come from Verilator or nextpnr are simulation and synthesis/place-and-route values.
 
 The Logic of the AD3 can only see **signals taken out to pins**. Inside the FPGA there are many signals not taken out to pins:
 middle bits of a counter, the state of a state machine, a pulse that rises for one clock. Adding pins to see them means rewriting the constraints file,
@@ -168,7 +168,7 @@ PASS
 - **At 27 MS/s, one sample is read per clock.** `tick` rose by 1 per sample. 3 MHz rises once every 9 samples, and 1 MHz once every 27
 - **`p3`, which is not on a pin, is visible too.** It is 1 sample (37 ns) wide, 455 times, at the same place as the rise of `out_3m`. Taken to a pin and watched with the AD3,
   a 37 ns pulse would be outside the 3 MHz rule of the breadboard. Read inside, it can be read regardless of the rule
-- `sample[16]` = 0x8F is `tick` 8 with the lower 4 bits 1111 (`p3`, `out_100k`, `out_1m` and `out_3m` all 1). The place where the three rise together (8-13) is the trigger point
+- `sample[16]` = 0x8F is `tick` 8 (the upper 4 bits, different on every capture) with the lower 4 bits 1111 (`p3`, `out_100k`, `out_1m` and `out_3m` all 1). The place where the three rise together (8-13) is the trigger point
 - **At 1 MS/s, 3 MHz appears to stand still.** Reading every 27 clocks reads the same point every exactly 3 periods of 3 MHz (a period of 9 clocks), so all 4,096 values were the same.
   When the reading rate is slower than twice the signal, it looks like a different shape from the real one (aliasing). Inside signals are most reliably **read with the FPGA clock itself**
 
@@ -358,22 +358,43 @@ Synthesize circuits with large memories with the newer yosys of OSS CAD Suite. T
 
 1. Make `top_ila_20k.fs` with `yosys` (0.70+16), `nextpnr-himbaechel` and `gowin_pack`, and program it with `openFPGALoader -b tangnano20k` (8-4, 8-25)
 2. `python3 la.py --port <the board's USB serial> --rate 27M --trigger rise:2 --pre 16 -o in.vcd` (12-6)
-3. Open `in.vcd` in a waveform viewer and see whether it has the same layout as Fig. 2 (`p3` is 1 sample at the rise of `out_3m`). The result is "measure and write"
+3. Open `in.vcd` in a waveform viewer and see whether it has the same layout as Fig. 2 (`p3` is 1 sample at the rise of `out_3m`). The result is in "Results on hardware" below
 4. At the same time, read IO73 (`out_3m`) with the Logic of the AD3 (the wiring of 8-13) and compare whether its period matches the 3 MHz read inside. The result is "measure and write"
+
+## Results on hardware
+
+On 2026-12-16 a Tang Nano 20K was programmed as in step 1 (SRAM), and a capture was taken with `la.py` as in step 2.
+Then `capture` of `la.py` was called repeatedly from Python, and the 4,096 values were checked on the PC. They were not viewed in a waveform viewer.
+
+| Where to look | Expected | Hardware |
+| --- | --- | --- |
+| `tick` | +1 per sample | nothing missing or repeated |
+| Periods of `out_3m`, `out_1m`, `out_100k` | 9, 27, 270 samples | same |
+| `p3` | 1 sample at each rise of `out_3m` | same (455 times in 4,096 samples) |
+| Trigger point | the rise of `out_100k` | same (16, 1,024 and 4,000 samples kept before it) |
+| `out_3m` at 1 MS/s | appears to stand still | all 4,096 samples the same (0 in some captures, 1 in others) |
+
+- The check at 27 MS/s was made 48 times, and everything agreed all 48 times
+- **A circuit broken on purpose was caught.** With the divider of `out_3m` changed from 9 to 10, the period read as 10 samples and the check failed
+- **The value of `tick` differs on every capture.** The trigger sample was 0x5F, 0x3F, 0xDF and so on. `tick` repeats every 16 clocks and `out_100k` every 270,
+  so `tick` at the trigger is not fixed. Compare the lower 4 bits (F), and that `tick` goes up by 1
+- **Reception was garbled twice.** After the broken circuit was programmed for the first time, the first 2 captures did not start with `'D'`.
+  Programming was repeated 10 more times, but it did not happen again. The cause is not known. `la.py` refuses data that does not start with `'D'` and stops, so capture again
 
 ## Values to check
 
-Simulation and synthesis/place-and-route values. Not measured on hardware.
+Simulation and synthesis/place-and-route values, with the hardware readings added.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
 | Periods of `out_3m`, `out_1m`, `out_100k` at 27 MS/s | 9, 27, 270 samples | Verilator test |
 | Width and number of `p3` | 1 sample (37 ns), 455 times in 4,096 samples | same |
-| Value at the trigger point | `sample[16]` = 0x8F | same |
+| Value at the trigger point | lower 4 bits of `sample[16]` are F (0x8F in the test) | same |
 | `out_3m` at 1 MS/s | all 4,096 samples the same (appears to stand still) | same |
 | Increase | LUT4 499, ALU 168, DFF 275, BSRAM 2 | nextpnr (yosys 0.70+16) |
 | Estimated maximum frequency | 279.80 MHz | nextpnr 0.11.1-63 |
-| VCD returned on hardware | "measure and write" | the steps above |
+| VCD returned on hardware | periods of 9, 27 and 270 samples, `p3` 1 sample | hardware ("Results on hardware" above) |
+| Period of IO73 read with the AD3 | "measure and write" | step 4 above |
 
 ## Verification by simulation
 
@@ -399,7 +420,7 @@ The 9K files `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-intern
 
 The 20K place and route was run again after moving `out_100k` from pin 75 to pin 77 (as in 8-13). The estimated maximum frequency changed from 257.93 MHz to 279.80 MHz (the placement changed); the resources used and the bitstream size stayed the same.
 
-Fig. 2 is drawn from the numbers of the test (periods of 9, 27 and 270 samples, `p3` 1 sample wide). Turning it into a VCD with `la.py` was checked in the test of 12-6 (`test_la.py`) and was not run in this exercise.
+Fig. 2 is drawn from the numbers of the test (periods of 9, 27 and 270 samples, `p3` 1 sample wide). Turning it into a VCD with `la.py` was checked in the test of 12-6 (`test_la.py`) and on hardware in this exercise.
 
 ## Sources
 
