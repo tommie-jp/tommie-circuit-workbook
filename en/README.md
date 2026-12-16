@@ -12,6 +12,8 @@ Four of the five books are being translated, in this order: 01-circuits, 02-anal
 
 Figures are drawn from [tommie-fence](https://github.com/tommie-jp/tommie-fence) fences. GitHub does not draw them,
 so each figure is shown as an image first, and its fence is folded under "Figure source" below it.
+The limits of each board and the standard instruments and parts are in the
+[rules of the circuits book](01-circuits/rules.md).
 How to write and check the exercises is in [CONTRIBUTING.md](../CONTRIBUTING.md) (Japanese).
 
 [![The figures are written as tommie-fence fences: schematic, breadboard, perfboard, oscilloscope, NanoVNA](../images/social-card.png)](https://github.com/tommie-jp/tommie-fence)

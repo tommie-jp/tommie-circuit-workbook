@@ -8,7 +8,8 @@
  * 見るもの (決めは en/GLOSSARY.md):
  * - 日本語の題が同じ置き場にある。front matter の鍵と値は `title` と `ja` 以外が同じ
  * - `ja:` が日本語の題の今の blob hash と合う (違えば **警告**。落とさない)
- * - 本文の最初の見出しが `# <id> <title>`。英語の題に日本語の字が無い
+ * - 冊の直下のページ (`rules.md`) は日本語に front matter が無いので、英語の側は `title` と `ja` だけを書く
+ * - 本文の最初の見出しが `# <id> <title>` (冊の直下のページは `# <title>`)。英語の題に日本語の字が無い
  * - フェンスの並びと中身 (部品・値・番地・コード) が日本語と同じ。訳してよいのは題・注釈・コメントだけ
  * - 本文に日本語の字が残っていない (「Sources」の節は書名のために許す)
  * - 単位の書き方 (CONTRIBUTING.md の「単位の書き方」)
@@ -62,6 +63,15 @@ export function listJapanese(root = ROOT) {
     .sort();
 }
 
+/** 冊の直下のページ (`01-circuits/rules.md` など)。題ではないので、日本語の側に front matter が無い。 */
+const isBookPage = (jaPath) => jaPath.split('/').length === 2;
+
+/** 日本語の側の front matter と本文。冊の直下のページは front matter が無いまま受け付ける。 */
+function splitJapanese(jaPath, text) {
+  const parts = splitFrontMatter(text);
+  return parts === null && isBookPage(jaPath) ? { data: {}, body: text, error: null } : parts;
+}
+
 const jaPathOf = (enPath) => enPath.slice(EN.length + 1);
 
 /** 1 題の検査。`{ errors, warnings }`。 */
@@ -73,7 +83,7 @@ export function checkEntry(enPath, root = ROOT) {
 
   const jaText = readFileSync(join(root, jaPath), 'utf8');
   const enText = readFileSync(join(root, enPath), 'utf8');
-  const ja = splitFrontMatter(jaText);
+  const ja = splitJapanese(jaPath, jaText);
   const en = splitFrontMatter(enText);
   if (ja === null || ja.data === null) return { errors: ['日本語の題の front matter が読めません'], warnings };
   if (en === null) return { errors: ['front matter (--- で囲んだ YAML) が先頭にありません'], warnings };
@@ -85,7 +95,7 @@ export function checkEntry(enPath, root = ROOT) {
 }
 
 function checkFrontMatter(ja, en, jaText, errors, warnings) {
-  const keys = new Set([...Object.keys(ja), 'ja', ...DATE_MARKS]);
+  const keys = new Set([...Object.keys(ja), 'title', 'ja', ...DATE_MARKS]);
   for (const key of Object.keys(en)) if (!keys.has(key)) errors.push(`front matter に日本語の題に無い鍵があります: ${key}`);
   for (const key of Object.keys(ja)) {
     if (key === 'title' || DATE_MARKS.includes(key)) continue;
@@ -100,7 +110,7 @@ function checkFrontMatter(ja, en, jaText, errors, warnings) {
 
 function checkBody(jaBody, enBody, data, errors, root, enPath) {
   const first = enBody.split('\n').find((line) => line.trim() !== '');
-  const expected = `# ${data.id} ${data.title}`;
+  const expected = data.id === undefined ? `# ${data.title}` : `# ${data.id} ${data.title}`;
   if (first !== expected) errors.push(`本文の最初の見出しは「${expected}」にします`);
 
   const ja = parseBlocks(jaBody);

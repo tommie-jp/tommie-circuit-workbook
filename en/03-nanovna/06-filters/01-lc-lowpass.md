@@ -131,7 +131,7 @@ wires:
   Axial parts of these values (e.g. Bourns 78FR33K and 78FR56K) have a Q test frequency of 25 MHz and a minimum SRF of 335 MHz and 245 MHz,
   so they suit a 30 MHz filter. The operating frequency is at most 1/8 of the SRF, so the rise in value is at most 2 %. There is no advantage in SMD
   (a 330 nH chip has a higher SRF but an equal or lower Q, and does not fit a perfboard). The part shape for each band is in
-  the table "Part shapes and frequency ranges" in ["Usable range of each board" in the circuits book (in Japanese)](../../../01-circuits/rules.md)
+  the table "Part shapes and frequency ranges" in ["Usable range of each board" in the circuits book](../../01-circuits/rules.md#usable-range-of-each-board-limits-used-in-this-textbook)
 - To raise Q, hand-wind on a T37-2 (iron powder #2, A<sub>L</sub> 4.0 nH/turn². 4-14): 9 turns give 324 nH, 12 turns give 576 nH.
   In the fence write `T37-2 9t` for an `inductor/toroid`. The passband loss falls to about 1/3 (see "Comparison with parasitics included" below)
 - Leaded ceramic 47 pF and 100 pF capacitors, even taking the ESL of the leads and body as about 5.6 nH (2 nH from 4-2 + 3.6 nH for two holes from 4-7),

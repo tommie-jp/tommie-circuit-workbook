@@ -171,7 +171,7 @@ if you hear a 700 Hz "beep" keyed on and off, the receiver is working.
 - **CW makes both the receiver and the transmitter the simplest**. The carrier is only switched on and off, so no voice modulation or demodulation is needed. The receiver only has to "mix in a frequency just beside the signal and turn the difference into sound"
 - **On 7 MHz some part of Japan can be heard all day**. By day it reaches a few hundred km, at night much farther. There are many stations
 - **There are strong test signals just above**. 7.2–7.45 MHz is the 41 m shortwave broadcast band, full of strong AM broadcast stations. When no amateur CW can be heard, a broadcast tells you whether the receiver works
-- **It can be built on a perfboard**. 7 MHz is inside this textbook's range for perfboards (10 MHz or below, short wiring, simple circuits. ["Usable range of each board" in the rules of 01-circuits (in Japanese)](../../../01-circuits/rules.md))
+- **It can be built on a perfboard**. 7 MHz is inside this textbook's range for perfboards (10 MHz or below, short wiring, simple circuits. ["Usable range of each board" in the rules of 01-circuits](../../01-circuits/rules.md#usable-range-of-each-board-limits-used-in-this-textbook))
 
 The Japanese 7 MHz band is 7.000–7.200 MHz, and the bottom 7.000–7.030 MHz is a CW-only segment (the JARL band plan). CW may also be sent above that, but most of it gathers in these 30 kHz.
 

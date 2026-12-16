@@ -403,7 +403,7 @@ and this is what the text calls the "input loss".
 
 ## Sources
 
-Original work. The common stage and the equivalent circuit are from 8-1 and 8-20 (the tuned load from 8-22), and the A<sub>L</sub> of the T37-2 (4.0 nH/turn²) is the same value as in 4-14 and in the section "Part shapes and frequency ranges" (部品の形と周波数の範囲) of 01-circuits/rules.md.
+Original work. The common stage and the equivalent circuit are from 8-1 and 8-20 (the tuned load from 8-22), and the A<sub>L</sub> of the T37-2 (4.0 nH/turn²) is the same value as in 4-14 and in the section "Part shapes and frequency ranges" of 01-circuits/rules.md.
 The condition for maximum power at a match (reflected resistance = parallel resistance of the source) is common material in AC circuit textbooks.
 
 See also: [Impedance matching (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/インピーダンス整合), [Q factor (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/Q値), [Miller effect (Wikipedia)](https://en.wikipedia.org/wiki/Miller_effect), [Toroidal inductors and transformers (Wikipedia)](https://en.wikipedia.org/wiki/Toroidal_inductors_and_transformers)

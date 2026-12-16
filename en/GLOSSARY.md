@@ -11,6 +11,9 @@ key of the Japanese file (`book`, `chapter`, `id`, `tier`, `source`, `board`, `t
 same values. Only `title` is English. Add `ja: <hash>` (see "Staleness").
 The first heading is `# <id> <title>`.
 
+A page directly under a book (`01-circuits/rules.md`) is not an exercise and has no front matter in Japanese. Its
+English copy has only `title` and `ja`, and the first heading is `# <title>`.
+
 | Japanese section | English section |
 | --- | --- |
 | 説明 | Overview |

@@ -117,7 +117,7 @@ wires:
 
 - The board is built the same way as the series fixture of 3-1. The signal is a wire on row 10 and GND a wire on row 7, with both ends brought up through the edge holes to the arms of the SMA notches on row 9.
   C1 and C2 stand across rows 10 and 7, and the GND wire is broken at the pin holes of C1 and C2 (because wires connect only at the holes at their ends)
-- Below 10 MHz, leaded parts (ceramic capacitors, axial inductors) are fine ("Part forms and frequency ranges" in rules.md of 01-circuits). Cut the pins short
+- Below 10 MHz, leaded parts (ceramic capacitors, axial inductors) are fine ("Part shapes and frequency ranges" in rules.md of 01-circuits). Cut the pins short
 
 ## Instrument settings
 

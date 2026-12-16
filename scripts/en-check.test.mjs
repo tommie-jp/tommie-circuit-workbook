@@ -3,7 +3,8 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { dataCopyProblems } from './en-check.mjs';
+import { checkEntry, dataCopyProblems } from './en-check.mjs';
+import { sourceHash } from './en.mjs';
 
 function book(files) {
   const root = mkdtempSync(join(tmpdir(), 'en-check-'));
@@ -44,4 +45,37 @@ test('a CSV copy may translate its header and # lines but not its numbers', () =
     'en/06/10/08-dds.csv: 日本語の 06/10/08-dds.csv と数の行が違います (写し直す)',
     'en/06/10/09-net.s2p: 日本語の 06/10/09-net.s2p と中身が違います (写し直す)',
   ]);
+});
+
+const RULES = '# 決まり\n\n[目次](README.md)\n';
+
+test('a page directly under a book has no Japanese front matter and is checked by title and ja', () => {
+  const root = book({
+    '01-circuits/README.md': '# 目次\n',
+    '01-circuits/rules.md': RULES,
+    'en/01-circuits/rules.md': `---\ntitle: Rules\nja: ${sourceHash(RULES)}\n---\n\n# Rules\n\n[Contents](../../01-circuits/README.md)\n`,
+  });
+
+  assert.deepEqual(checkEntry('en/01-circuits/rules.md', root), { errors: [], warnings: [] });
+});
+
+test('a page directly under a book still reports a wrong heading, leftover Japanese and a stale hash', () => {
+  const root = book({
+    '01-circuits/rules.md': RULES,
+    'en/01-circuits/rules.md': '---\ntitle: Rules\nja: old\n---\n\n# Other\n\n決まり\n',
+  });
+
+  const { errors, warnings } = checkEntry('en/01-circuits/rules.md', root);
+
+  assert.deepEqual(errors, ['本文の最初の見出しは「# Rules」にします', '4 行目: 日本語が残っています (決まり)']);
+  assert.equal(warnings.length, 1);
+});
+
+test('an exercise without Japanese front matter is still an error', () => {
+  const root = book({
+    '01-circuits/01-basics/01-led.md': '# 題\n',
+    'en/01-circuits/01-basics/01-led.md': '---\ntitle: LED\nja: x\n---\n\n# LED\n',
+  });
+
+  assert.deepEqual(checkEntry('en/01-circuits/01-basics/01-led.md', root).errors, ['日本語の題の front matter が読めません']);
 });
