@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-ja: 08f68c5fa39f4b766ef2e121254ef53e8d6ba26f
+ja: 6c5158f832badb93e3f23037bbe3df6da76cbd53
 ---
 
 # 11-2 Button Input and a Pull-Up
@@ -19,6 +19,7 @@ If nothing is connected to a GPIO input, its potential is undefined and it wande
 inputs in 10-1). So it is pulled up to 3.3 V through a resistor (a pull-up), which keeps the GPIO at a solid H (3.3 V)
 while the button is not pressed. The Pico 2 also has built-in pull-ups (32 to 86 kΩ in the datasheet), but
 here an external resistor is used so that you can follow by eye how the resistor sets the potential.
+When to use a pull-down instead, how to choose the value and what to check when it has no effect are in the [side note](../../../01-circuits/11-microcontrollers/02-pull-up-down/README.md) (in Japanese).
 
 ## Schematic
 
@@ -176,8 +177,8 @@ int main(void) {
 
 - `gpio_set_dir(BUTTON_PIN, GPIO_IN)` sets GP16 as an input
 - `gpio_disable_pulls(BUTTON_PIN)` turns off both the built-in pull-up and pull-down. Right after reset, the RP2350 GPIO has its
-  built-in pull-down on, and `gpio_init` does not change it. Left on, R1 (10 kΩ) and the built-in pull-down (32 to 86 kΩ) form a divider,
-  and GP16 sits at 2.5 to 3.0 V instead of 3.3 V while the button is released (3.3 V × 32 / (10 + 32) ≈ 2.5 V, calculated; it still reads as H)
+  built-in pull-down on, and `gpio_init` does not change it. Left on, R1 (10 kΩ) and the built-in pull-down (36 to 113 kΩ) form a divider,
+  and GP16 sits at 2.6 to 3.0 V instead of 3.3 V while the button is released (3.3 V × 36 / (10 + 36) ≈ 2.6 V, calculated; it still reads as H)
 - `gpio_get(BUTTON_PIN)` returns the present value of GP16 (1 for H, 0 for L)
 - `stdio_init_all()` and `printf` send the value to the USB serial port (character communication over the USB cable)
 
@@ -250,5 +251,5 @@ Not checked: the actual voltage when the button is pressed; chattering
 
 ## Sources
 
-Original work. The pull-up resistance of the GPIO (32 to 86 kΩ, IOVDD=3.3 V) comes from the [RP2350 datasheet](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf)
+Original work. The pull-up resistance (32 to 86 kΩ, IOVDD=3.3 V) and the pull-down resistance (36 to 113 kΩ) of the GPIO come from the [RP2350 datasheet](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf)
 (14.9 Electrical characteristics, Digital IO).

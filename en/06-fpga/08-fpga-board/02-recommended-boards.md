@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (値は各社・各店・Sipeed・Digilent・Lattice の公開ページ。調べた日は 2026-10-05)
 board: —
 device: FPGA
-ja: d77a0dc182bc84c5c63feeace723a5a3e547bf40
+ja: 8333554c098cdb6812e6f21b1be01fc923ef2123
 ---
 
 # 8-2 Recommended FPGA boards — compared by size, features, price and amount of information
@@ -96,7 +96,7 @@ Drawbacks: the **price** is 6.3 times a Pico 2 and 1.7 times the 9K. The header 
 **"Position 03" in this book is the order counted from the end of the header** (the 01–40 printed beside the pin names in the figures; 01–48 on the 9K). It is not printed on the board and it is not an FPGA pin number, so find a pin by the name written first (`IO75`).
 **Do not use IO75 (position 03).** On the board it goes straight to the boot-select (BOOT) pin of the programmer chip BL616, pulled down to GND through 10 kΩ (Sipeed schematic v3921). If IO75 is high at power-up, the BL616 may start in its download mode and the board can no longer be programmed over USB (read from the schematic, not checked on hardware). IO86 (position 28) and 38 (IO76) also reach the BL616, so the 20K circuits in this book use none of the three.
 IO85 (position 04) and 37 (IO80) go to D1 and D2 of the TF card slot, and IO52 (position 21) and 22 (IO53) to the HDMI EDID lines (pulled up on the board), so these are not used either (same schematic).
-**Do not use IO26 (position 11) for an input that relies on a pull-up (a switch, for example).** It is shared with the hot plug detect (HPD) line of the HDMI connector and goes to GND through 5.1 kΩ on the board (R46 in schematic v3923). The FPGA's internal pull-up can lose against it, so the pin may read 0 with nothing connected (checked on hardware on 2026-12-17: 0 when IO28 in the same bank was used as an output, 1 when it was not). It can be used as an output.
+**Do not use IO26 (position 11) for an input that relies on a pull-up (a switch, for example).** It is shared with the hot plug detect (HPD) line of the HDMI connector and goes to GND through 5.1 kΩ on the board (R46 in schematic v3923). The FPGA's internal pull-up can lose against it, so the pin may read 0 with nothing connected (checked on hardware on 2026-12-17: 0 when IO28 in the same bank was used as an output, 1 when it was not). It can be used as an output. Why the pull-up loses is explained in the [side note to 11-2 of the circuits book](../../../01-circuits/11-microcontrollers/02-pull-up-down/README.md) (in Japanese).
 
 ### Starting with the 9K
 

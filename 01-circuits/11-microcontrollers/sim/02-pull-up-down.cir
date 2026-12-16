@@ -1,0 +1,30 @@
+* 11-2 のおまけ: プルアップとプルダウンの綱引き。どれも直流の電圧を読む
+* a: 内蔵プルダウンが残ったまま、外の 10k でプルアップ (Pico 2、36k と 113k)
+* b: 内蔵プルアップが残ったまま、外の抵抗でプルダウン (Pico 2、32k。外は 10k と 4.7k)
+* c: Tang Nano 20K の IO26。基板の 5.1k に、内蔵プルアップの電流 30uA と 150uA
+* d: 10k のプルアップで 100pF を充電する (10 % から 90 % まで)
+V1 vcc 0 3.3
+Ra1 vcc a1 10k
+Rb1 a1 0 36k
+Ra2 vcc a2 10k
+Rb2 a2 0 113k
+Rc1 vcc b1 32k
+Rd1 b1 0 10k
+Rc2 vcc b2 32k
+Rd2 b2 0 4.7k
+I1 0 c1 30u
+Re1 c1 0 5.1k
+I2 0 c2 150u
+Re2 c2 0 5.1k
+V2 stp 0 PULSE(0 3.3 1u 1n 1n 1m 2m)
+Rf stp d1 10k
+Cf d1 0 100p
+.tran 0 12u 0 1n
+.meas tran va1 AVG V(a1)
+.meas tran va2 AVG V(a2)
+.meas tran vb1 AVG V(b1)
+.meas tran vb2 AVG V(b2)
+.meas tran vc1 AVG V(c1)
+.meas tran vc2 AVG V(c2)
+.meas tran trise TRIG V(d1)=0.33 RISE=1 TARG V(d1)=2.97 RISE=1
+.end
