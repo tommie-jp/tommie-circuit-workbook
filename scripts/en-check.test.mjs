@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { checkEntry, dataCopyProblems } from './en-check.mjs';
+import { checkEntry, dataCopyProblems, listEnglish, staleReport } from './en-check.mjs';
 import { sourceHash } from './en.mjs';
 
 function book(files) {
@@ -78,4 +78,15 @@ test('an exercise without Japanese front matter is still an error', () => {
   });
 
   assert.deepEqual(checkEntry('en/01-circuits/01-basics/01-led.md', root).errors, ['日本語の題の front matter が読めません']);
+});
+
+test('a page directly under a book is tracked for staleness but is not listed as an exercise with figures', () => {
+  const root = book({
+    'en/README.md': '# top\n',
+    'en/01-circuits/rules.md': '# Rules\n',
+    'en/01-circuits/01-basics/01-led.md': '# LED\n',
+  });
+
+  assert.deepEqual(listEnglish(root), ['en/01-circuits/01-basics/01-led.md']);
+  assert.equal(staleReport(root).translated, 2);
 });

@@ -47,11 +47,19 @@ function walk(dir) {
   });
 }
 
+const jaPathOf = (enPath) => enPath.slice(EN.length + 1);
+
 const isEntry = (path) => path.endsWith('.md') && !/\/(README|GLOSSARY)\.md$/.test(path);
 
-/** `en/` の題のパス (リポジトリ直下から)。 */
+/** 冊の直下のページ (`01-circuits/rules.md` など)。題ではないので、日本語の側に front matter が無い。 */
+const isBookPage = (jaPath) => jaPath.split('/').length === 2;
+
+const listTranslated = (root) =>
+  walk(join(root, EN)).map((path) => relative(root, path).split(sep).join('/')).filter(isEntry).sort();
+
+/** `en/` の題のパス (リポジトリ直下から)。図 (`figures.mjs`・`render.mjs`) も使うので、冊の直下のページは入れない。 */
 export function listEnglish(root = ROOT) {
-  return walk(join(root, EN)).map((path) => relative(root, path).split(sep).join('/')).filter(isEntry).sort();
+  return listTranslated(root).filter((path) => !isBookPage(jaPathOf(path)));
 }
 
 /** 訳す対象の日本語の題のパス。 */
@@ -63,16 +71,11 @@ export function listJapanese(root = ROOT) {
     .sort();
 }
 
-/** 冊の直下のページ (`01-circuits/rules.md` など)。題ではないので、日本語の側に front matter が無い。 */
-const isBookPage = (jaPath) => jaPath.split('/').length === 2;
-
 /** 日本語の側の front matter と本文。冊の直下のページは front matter が無いまま受け付ける。 */
 function splitJapanese(jaPath, text) {
   const parts = splitFrontMatter(text);
   return parts === null && isBookPage(jaPath) ? { data: {}, body: text, error: null } : parts;
 }
-
-const jaPathOf = (enPath) => enPath.slice(EN.length + 1);
 
 /** 1 題の検査。`{ errors, warnings }`。 */
 export function checkEntry(enPath, root = ROOT) {
@@ -172,7 +175,7 @@ function dataRows(text) {
 
 /** 一覧 (--stale): 古い訳・まだの題。 */
 export function staleReport(root = ROOT) {
-  const english = new Set(listEnglish(root));
+  const english = new Set(listTranslated(root));
   const missing = listJapanese(root).filter((path) => !english.has(`${EN}/${path}`));
   const stale = [];
   for (const path of english) {
@@ -212,7 +215,7 @@ function main(args) {
     for (const [book, count] of byBook) console.log(`  まだ: ${book} ${count} 題`);
     return;
   }
-  const paths = args.length > 0 ? args : listEnglish();
+  const paths = args.length > 0 ? args : listTranslated(ROOT);
   let failed = 0;
   let warned = 0;
   for (const path of paths) {
