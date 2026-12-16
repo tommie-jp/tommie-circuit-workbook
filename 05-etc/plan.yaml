@@ -26,9 +26,9 @@
 - { id: 5-1, tier: 300, board: —, title: リンクパルスを見る — 使わなくなったルータの 10BASE-T の対をオシロで見る }
 - { id: 5-2, tier: 300, board: PF, title: 送信 — Raspberry Pi Pico 2 の PIO と抵抗だけでリンクパルスとフレームを送り、ルータにリンクさせる }
 - { id: 5-3, tier: 300, board: PF, title: 受信回路 — 100 Ω 終端と 74HC14 で差動を 3.3 V の論理に戻し、ロジアナで読む }
-- { id: 5-4, tier: 300, board: PF, title: フレームを読み下す — マンチェスターを PIO で復号し、MAC と IP のヘッダを USB シリアルに出す }
-- { id: 5-5, tier: 300, board: PF, title: ARP と ping に答える — Pico 2 に IP アドレスを持たせ、応答までの時間をオシロで測る }
-- { id: 5-6, tier: 300, board: PF, title: パルストランスを足す — トランス内蔵の RJ45 に差し替えて絶縁し、波形の違いを比べる }
+- { id: 5-4, tier: 300, board: PF, title: フレームを読み下す — マンチェスターを PIO で復号し、MAC と IP のヘッダを USB シリアルに出す, title_en: "Reading a frame — decode Manchester with the PIO and print the MAC and IP headers over USB serial" }
+- { id: 5-5, tier: 300, board: PF, title: ARP と ping に答える — Pico 2 に IP アドレスを持たせ、応答までの時間をオシロで測る, title_en: "Answering ARP and ping — give the Pico 2 an IP address and measure the response time on the oscilloscope" }
+- { id: 5-6, tier: 300, board: PF, title: パルストランスを足す — トランス内蔵の RJ45 に差し替えて絶縁し、波形の違いを比べる, title_en: "Adding a pulse transformer — change to an RJ45 with built-in transformers for isolation and compare the waveforms" }
 - { id: 6-1, tier: 300, board: —, title: 7 MHz の CW 受信機のブロック図 — 前提知識と、中波から変わること }
 - { id: 6-2, tier: 300, board: —, title: 最初のアンテナ — 室内のワイヤ 5 m とカウンターポイズを tinySA で確かめる }
 - { id: 6-3, tier: 300, board: PF, title: 入力の同調回路 — T37-2 のトロイダルコイルを NanoVNA で 7 MHz に合わせる }
@@ -40,17 +40,17 @@
 - { id: 6-9, tier: 300, board: PF, title: 水晶ラダーフィルタ — 4.9152 MHz の水晶 4 個で CW の帯域を作り NanoVNA で測る }
 - { id: 6-10, tier: 300, board: PF, title: CW 用スーパーヘテロダイン — SA612 2 個と水晶ラダーフィルタで逆サイドの混信を落とす }
 - { id: 7-1, tier: 300, board: —, title: 送信の前に — 免許・保証認定・スプリアスの決まりと、ダミーロードで実験する約束 }
-- { id: 7-2, tier: 300, board: PF, title: 50 Ω のダミーロードと、ダイオード検波の電力計 }
-- { id: 7-3, tier: 300, board: PF, title: 水晶発振 1 石の CW 送信機 — 数十 mW をダミーロードで見る }
-- { id: 7-4, tier: 300, board: PF, title: ローパスフィルタ — 5 素子で高調波を落とし、tinySA で前後を比べる }
-- { id: 7-5, tier: 300, board: PF, title: 発振と終段の 2 石 — 2N3866 で 0.3 W 前後 }
-- { id: 7-6, tier: 300, board: PF, title: キーイングの整形 — キークリックをオシロと tinySA で見る }
-- { id: 7-7, tier: 300, board: PF, title: Si5351 と BS170 の E 級終段 }
-- { id: 7-8, tier: 300, board: BB, title: Pico 2 のキーヤー — パドルの入力と速度の設定 }
+- { id: 7-2, tier: 300, board: PF, title: 50 Ω のダミーロードと、ダイオード検波の電力計, title_en: "A 50 Ω dummy load and a power meter with a diode detector" }
+- { id: 7-3, tier: 300, board: PF, title: 水晶発振 1 石の CW 送信機 — 数十 mW をダミーロードで見る, title_en: "A CW transmitter with one crystal-oscillator transistor — tens of mW into a dummy load" }
+- { id: 7-4, tier: 300, board: PF, title: ローパスフィルタ — 5 素子で高調波を落とし、tinySA で前後を比べる, title_en: "Low-pass filter — reduce the harmonics with 5 elements and compare before and after on the tinySA" }
+- { id: 7-5, tier: 300, board: PF, title: 発振と終段の 2 石 — 2N3866 で 0.3 W 前後, title_en: "Two transistors, oscillator and final stage — about 0.3 W with a 2N3866" }
+- { id: 7-6, tier: 300, board: PF, title: キーイングの整形 — キークリックをオシロと tinySA で見る, title_en: "Shaping the keying — key clicks on the oscilloscope and the tinySA" }
+- { id: 7-7, tier: 300, board: PF, title: Si5351 と BS170 の E 級終段, title_en: "A class E final stage with the Si5351 and the BS170" }
+- { id: 7-8, tier: 300, board: BB, title: Pico 2 のキーヤー — パドルの入力と速度の設定, title_en: "A keyer on the Pico 2 — paddle input and speed setting" }
 - { id: 7-9, tier: 300, board: —, title: 不要発射の測り方を練習する — 電波を出さずに、信号発生器 3 つを送信機に見立てて tinySA で測る }
-- { id: 7-10, tier: 300, board: —, title: 送信機の不要発射を測る — 搬送波・帯域外・スプリアス領域を記録表にまとめる }
-- { id: 8-1, tier: 300, board: PF, title: SWR ブリッジを作り、NanoVNA の値と比べる }
-- { id: 8-2, tier: 300, board: —, title: 半波長ダイポールと EFHW (49:1 トランス) を NanoVNA で合わせる }
-- { id: 8-3, tier: 300, board: PF, title: 送受の切り替え (セミブレークイン) とサイドトーン }
-- { id: 8-4, tier: 300, board: PF, title: 組み立て — 受信機と送信機を 1 枚にした 7 MHz の CW トランシーバ }
-- { id: 8-5, tier: 300, board: BB, title: CW を Pico 2 で読む — 音を FFT して符号を字にする }
+- { id: 7-10, tier: 300, board: —, title: 送信機の不要発射を測る — 搬送波・帯域外・スプリアス領域を記録表にまとめる, title_en: "Measuring the unwanted emissions of the transmitter — carrier, out-of-band domain and spurious domain in one record table" }
+- { id: 8-1, tier: 300, board: PF, title: SWR ブリッジを作り、NanoVNA の値と比べる, title_en: "Building an SWR bridge and comparing it with the values of a NanoVNA" }
+- { id: 8-2, tier: 300, board: —, title: 半波長ダイポールと EFHW (49:1 トランス) を NanoVNA で合わせる, title_en: "Adjusting a half-wave dipole and an EFHW (49:1 transformer) with a NanoVNA" }
+- { id: 8-3, tier: 300, board: PF, title: 送受の切り替え (セミブレークイン) とサイドトーン, title_en: "Switching between transmit and receive (semi break-in) and the sidetone" }
+- { id: 8-4, tier: 300, board: PF, title: 組み立て — 受信機と送信機を 1 枚にした 7 MHz の CW トランシーバ, title_en: "Assembly — a 7 MHz CW transceiver with the receiver and the transmitter on one board" }
+- { id: 8-5, tier: 300, board: BB, title: CW を Pico 2 で読む — 音を FFT して符号を字にする, title_en: "Reading CW with a Pico 2 — FFT of the sound, and marks turned into letters" }

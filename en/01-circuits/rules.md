@@ -5,7 +5,7 @@ ja: 35642d8592326c9b80e7b20d5f099d2568669ea4
 
 # Rules of the circuits book
 
-These are the rules that the exercises in [the circuits book (in Japanese)](../../01-circuits/README.md) follow. They are also a rough guide when you build an exercise or collect parts and instruments.
+These are the rules that the exercises in [the circuits book](README.md) follow. They are also a rough guide when you build an exercise or collect parts and instruments.
 
 - [Usable range of each board](#usable-range-of-each-board-limits-used-in-this-textbook) (voltage, current and frequency, and the frequency ranges of transistors and part shapes)
 - [Standard instruments and how to choose](#standard-instruments-and-how-to-choose-this-textbook)

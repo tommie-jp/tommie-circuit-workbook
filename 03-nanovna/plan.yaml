@@ -159,12 +159,12 @@
 - { id: 9-3, tier: 100, board: CB, device: V2, title: GND を面で取る — perfboard と銅張りの差を S21 で }
 - { id: 9-4, tier: 100, board: —, device: V2, title: ダイナミックレンジの帯域依存 — H4 (70 / 60 / 40 dB) と V2 を測る }
 - { id: 9-5, tier: 100, board: —, device: V2, title: 手・体・机の影響 — 放射する物を測るとき }
-- { id: 9-9, tier: 200, board: —, device: V2, title: ノイズと平均化 — GHz で S21 −60 dB を読む }
-- { id: 9-10, tier: 200, board: —, device: H4, title: 高調波方式のスプリアス応答 — H4 の 300 / 900 MHz の段 }
-- { id: 9-12, tier: 200, board: —, device: V2, title: Wi-Fi の混入 — 2.4 GHz を測ると周りの電波が乗る }
-- { id: 9-14, tier: 200, board: —, device: V2, title: GHz での TDR (分解能) }
-- { id: 9-15, tier: 200, board: CB, device: V2, title: マイクロストリップの放射 (開放端) }
-- { id: 9-16, tier: 200, board: —, device: V2, title: 測った S パラを回路シミュレータ (QucsStudio) で使う — GHz LNA の整合 }
+- { id: 9-9, tier: 200, board: —, device: V2, title: ノイズと平均化 — GHz で S21 −60 dB を読む, title_en: "Noise and averaging — reading an S21 of −60 dB in the GHz bands" }
+- { id: 9-10, tier: 200, board: —, device: H4, title: 高調波方式のスプリアス応答 — H4 の 300 / 900 MHz の段, title_en: "Spurious response of the harmonic method — the steps of the H4 at 300 and 900 MHz" }
+- { id: 9-12, tier: 200, board: —, device: V2, title: Wi-Fi の混入 — 2.4 GHz を測ると周りの電波が乗る, title_en: "Wi-Fi interference — radio signals around you appear when you measure 2.4 GHz" }
+- { id: 9-14, tier: 200, board: —, device: V2, title: GHz での TDR (分解能), title_en: "TDR in the GHz bands (resolution)" }
+- { id: 9-15, tier: 200, board: CB, device: V2, title: マイクロストリップの放射 (開放端), title_en: "Radiation from a microstrip (open end)" }
+- { id: 9-16, tier: 200, board: —, device: V2, title: 測った S パラを回路シミュレータ (QucsStudio) で使う — GHz LNA の整合, title_en: "Using measured S-parameters in a circuit simulator (QucsStudio) — matching a GHz LNA" }
 - { id: 10-2, tier: 200, board: —, device: H4, title: Touchstone を scikit-rf で図にする }
 # 10-3 と 10-8 は 02-analog-discovery の 11-3・11-8 と題名が同じ。AD の側を本体にし、こちらは VNA で変わる所 (Touchstone・校正・scikit-rf) だけを書いて AD の題を指す
 - { id: 10-3, tier: 200, board: PF, device: H4, title: 部品 10 個のバッチ測定 }

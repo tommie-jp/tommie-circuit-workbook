@@ -6,6 +6,7 @@
  * ずれたら、検査 (`check.mjs`) で言う — 計画が目次の元なので、直すのは計画の側。
  *
  * 1 題は `{ id, tier, title }` に印 (`board` / `device` / `era` / `tools` / `scale`) を足したもの。
+ * まだ書いていない題には `title_en` (英語版の目次に出す題名) も書ける。書いて訳したら英語の題の title が勝つ。
  * 印の決まりは題の front matter と同じ (`entry.mjs`)。
  */
 
@@ -17,7 +18,7 @@ import { checkMarks, isText } from './entry.mjs';
 
 export const PLAN_FILE = 'plan.yaml';
 
-const KEYS = new Set(['id', 'title', 'tier', 'board', 'device', 'era', 'tools', 'scale']);
+const KEYS = new Set(['id', 'title', 'title_en', 'tier', 'board', 'device', 'era', 'tools', 'scale']);
 const ID = /^(\d+)-(\d+)$/;
 
 /**
@@ -109,6 +110,7 @@ function validateItem(book, raw) {
   if (chapter === null) return { item: null, errors: [...errors, `${book.dir} に無い章です: ${chapterNumber}`] };
 
   if (!isText(raw.title)) errors.push('title を書きます');
+  if (raw.title_en !== undefined && !isText(raw.title_en)) errors.push('title_en は文字で書きます');
   if (!TIERS.includes(raw.tier)) errors.push(`tier は ${TIERS.join(' / ')} のどれかです`);
   errors.push(...checkMarks(raw, book.slug));
 
@@ -118,6 +120,7 @@ function validateItem(book, raw) {
     number: Number(id[2]),
     id: raw.id,
     title: raw.title,
+    titleEn: raw.title_en ?? null,
     tier: raw.tier,
     board: raw.board ?? null,
     tools: raw.tools ?? null,

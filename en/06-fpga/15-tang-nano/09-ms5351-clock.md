@@ -38,7 +38,7 @@ The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). All the 
 
 1. Open the board's serial port on a PC terminal (115 200 bps; 8-26)
 2. Type `Ctrl+x`, `Ctrl+c` and press Enter. When `TangNano20K />` appears, you are in the BL616 terminal.
-   In the VS Code Serial Monitor, typing `^x` sends it as plain characters, so send `18`, `03`, `03` in hexadecimal (section 1 of [the side note (in Japanese)](../../../06-fpga/15-tang-nano/09-ms5351-clock/README.md))
+   In the VS Code Serial Monitor, typing `^x` sends it as plain characters, so send `18`, `03`, `03` in hexadecimal (section 1 of [the side note](09-ms5351-clock/README.md))
 3. Type the following commands
 
 | Command | What it does |
@@ -46,7 +46,7 @@ The procedure from Sipeed's wiki (the Unbox page of the Tang Nano 20K). All the 
 | `pll_clk O1=50M` | puts out 50 MHz on CLK1 |
 | `pll_clk` | shows the current settings (`[EN]` is on, `[DIS]` is stopped) |
 | `pll_clk O1` | stops CLK1 |
-| `pll` | shows and changes the settings down to the divider ratios (section 2 of [the side note (in Japanese)](../../../06-fpga/15-tang-nano/09-ms5351-clock/README.md)) |
+| `pll` | shows and changes the settings down to the divider ratios (section 2 of [the side note](09-ms5351-clock/README.md)) |
 | `pll_clk -s` | saves the settings (can also be written together with a setting, as `pll_clk O2=100M -s`) |
 | `choose uart` | goes back from the BL616 terminal to the state connected to the FPGA's UART |
 
@@ -536,7 +536,7 @@ From here on these are the values of the frequency counter (`top.v`). The hardwa
 | the board's LED (pin 15) | turns on and off every second (the sign of a report) | not checked |
 | deviation from 50 MHz | the difference between the crystal and MS5351 errors appears (for example, a reading of 50 000 500 is +10 ppm) | −5.1 ppm |
 
-- The MS5351 reference is 25 MHz, separate from the FPGA's 27 MHz crystal (section 3 of [the side note (in Japanese)](../../../06-fpga/15-tang-nano/09-ms5351-clock/README.md)). **What the reading shows is the difference between the errors of the 2 oscillators**;
+- The MS5351 reference is 25 MHz, separate from the FPGA's 27 MHz crystal (section 3 of [the side note](09-ms5351-clock/README.md)). **What the reading shows is the difference between the errors of the 2 oscillators**;
   it was about −5 ppm at 25, 50, 100 and 133 MHz alike. This measurement cannot tell which one is off by how much
 
 ## Verification by simulation

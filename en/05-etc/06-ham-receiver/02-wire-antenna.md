@@ -133,7 +133,7 @@ This exercise looks at the size per frequency, so the instrument is the tinySA a
 
 ## An example of stringing it — upstairs in a wooden apartment
 
-String the wire as an inverted L, away from metal and noise sources (lights, chargers, power cords). Run the counterpoise along the floor to a different wall from the wire, and do not coil any surplus. An example with dimensions in a 6-tatami room is split off into [Side note: an example of stringing for 6-2 (in Japanese)](../../../05-etc/06-ham-receiver/02-room-example/README.md).
+String the wire as an inverted L, away from metal and noise sources (lights, chargers, power cords). Run the counterpoise along the floor to a different wall from the wire, and do not coil any surplus. An example with dimensions in a 6-tatami room is split off into [Side note: an example of stringing for 6-2](02-room-example/README.md).
 
 ## Instrument settings
 

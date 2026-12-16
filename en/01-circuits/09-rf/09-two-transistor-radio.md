@@ -307,7 +307,7 @@ The analog inputs of the AD3, with the BNC adapter, have a bandwidth of 30 MHz o
 
 ### Looking at the tuned circuit alone with the VNA
 
-Taking only the primary of the bar antenna in parallel with the tuning capacitance out of the circuit and measuring it with a LiteVNA64 without a broadcast signal is in a side note, [9-9 the tuned circuit on the VNA (in Japanese)](../../../01-circuits/09-rf/09-two-transistor-radio-vna/README.md). S21 shows a deep dip at f<sub>0</sub> ≈ 0.998 MHz, and the dip moves as VC1 is turned (calculated).
+Taking only the primary of the bar antenna in parallel with the tuning capacitance out of the circuit and measuring it with a LiteVNA64 without a broadcast signal is in a side note, [9-9 the tuned circuit on the VNA](09-two-transistor-radio-vna/README.md). S21 shows a deep dip at f<sub>0</sub> ≈ 0.998 MHz, and the dip moves as VC1 is turned (calculated).
 
 ## Values to check
 

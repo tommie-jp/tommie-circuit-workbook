@@ -51,7 +51,7 @@ This exercise has no wiring diagram, Analog Discovery 3 or oscilloscope figure �
 
 ## What was left out of the comparison — the diode ring (DBM)
 
-The diode ring (DBM) is a standard in receiver textbooks, but it does not fit the 5 V, medium-wave, 50 Ω specification (its conversion gain is negative and its LO is +7 dBm or more), and winding the toroids is a lot of work, so it is left out of the comparison. The detailed reasons are split off into [side note: what was left out of the comparison in 3-3 (in Japanese)](../../../05-etc/03-mixer-2sc1815/03-dbm/README.md).
+The diode ring (DBM) is a standard in receiver textbooks, but it does not fit the 5 V, medium-wave, 50 Ω specification (its conversion gain is negative and its LO is +7 dBm or more), and winding the toroids is a lot of work, so it is left out of the comparison. The detailed reasons are split off into [side note: what was left out of the comparison in 3-3](03-dbm/README.md).
 
 ## Analysis method
 

@@ -234,7 +234,7 @@ cursors: [250us, 750us]
 ## Looking at the tuned circuit alone with the VNA
 
 The procedure and the screen for removing only L1 and VC1 from the circuit and looking at them with the LiteVNA64 are in
-[side note: 9-2 the tuned circuit on the VNA (in Japanese)](../../../01-circuits/09-rf/02-crystal-radio-vna/README.md).
+[side note: 9-2 the tuned circuit on the VNA](02-crystal-radio-vna/README.md).
 
 ## Parts
 

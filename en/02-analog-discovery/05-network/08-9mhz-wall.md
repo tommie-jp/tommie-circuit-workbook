@@ -157,7 +157,7 @@ What it shows:
 
 ### Beyond the wall, measure with a VNA
 
-Measure a filter with a cutoff frequency above 10 MHz with the S21 of a LiteVNA64, not with the AD. Calibration removes the cable and the fixture, so the wall does not appear. The screen for a seventh-order 28.4 MHz low-pass filter as an example is in a side note, [side note: 5-8 beyond the wall with a VNA (in Japanese)](../../../02-analog-discovery/05-network/08-9mhz-wall-vna/README.md).
+Measure a filter with a cutoff frequency above 10 MHz with the S21 of a LiteVNA64, not with the AD. Calibration removes the cable and the fixture, so the wall does not appear. The screen for a seventh-order 28.4 MHz low-pass filter as an example is in a side note, [side note: 5-8 beyond the wall with a VNA](08-9mhz-wall-vna/README.md).
 
 ## Verification with LTspice
 

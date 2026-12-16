@@ -190,7 +190,7 @@ notes:
 
 #### (b) JFET buffer and (c) tuned loop
 
-(b) the circuit and wiring diagram that receives an untuned 6-turn loop with a JFET source follower, and (c) the circuit, construction and calibration of a tuned loop tuned with a polyvaricon and taken out through a link, are split out into [side note: receiving the loop of 11-14 with a JFET and tuning it (in Japanese)](../../../03-nanovna/11-spectrum-analyzer/14-loop-buffer-tuned/README.md). (b) receives the open-circuit voltage of 6 turns (equivalent to −91.0 dBm at 1 MHz, calculated value) with a buffer. (c) raises it by Q times (+34 dB for Q = 50, rough guide), but the AF changes with the tuning, so it needs calibration.
+(b) the circuit and wiring diagram that receives an untuned 6-turn loop with a JFET source follower, and (c) the circuit, construction and calibration of a tuned loop tuned with a polyvaricon and taken out through a link, are split out into [side note: receiving the loop of 11-14 with a JFET and tuning it](14-loop-buffer-tuned/README.md). (b) receives the open-circuit voltage of 6 turns (equivalent to −91.0 dBm at 1 MHz, calculated value) with a buffer. (c) raises it by Q times (+34 dB for Q = 50, rough guide), but the AF changes with the tuning, so it needs calibration.
 
 The 2 turns of (a) and the dipole of Part 2 receive with the antenna itself, and there is no circuit to put on a breadboard, so there is no wiring diagram. The instrument is the tinySA Ultra. The AD3 is used only for the Wavegen (calibration and S21 measurement), and the oscilloscope is not used (an exercise that looks at the frequency domain).
 

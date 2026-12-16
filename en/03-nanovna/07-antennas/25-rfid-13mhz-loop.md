@@ -210,7 +210,7 @@ Calculated values (L1 = 1.0 µH and R<sub>loss</sub> = 0.5 Ω are rough guides).
 
 ## Reading the tag resonance
 
-Placing an NFC tag over a small loop and reading the parallel resonance of the tag, through the coupling of the two coils, as a peak of R in S11 is split out into [side note: reading the tag resonance with the 7-25 loop (in Japanese)](../../../03-nanovna/07-antennas/25-rfid-tag-resonance/README.md). For an NTAG213 (input capacitance 50 pF) the resonance is about 14.2 MHz, a little above 13.56 MHz (calculated).
+Placing an NFC tag over a small loop and reading the parallel resonance of the tag, through the coupling of the two coils, as a peak of R in S11 is split out into [side note: reading the tag resonance with the 7-25 loop](25-rfid-tag-resonance/README.md). For an NTAG213 (input capacitance 50 pF) the resonance is about 14.2 MHz, a little above 13.56 MHz (calculated).
 
 ## Verification with LTspice
 

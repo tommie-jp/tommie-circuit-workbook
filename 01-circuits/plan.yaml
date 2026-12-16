@@ -182,16 +182,16 @@
 - { id: 10-8, tier: 100, title: 4 bit 加算器 (74HC283) }
 - { id: 10-9, tier: 200, title: チャタリング除去 — RC + シュミット }
 - { id: 10-10, tier: 200, title: ジョンソンカウンタ (4017) — LED 順送り }
-- { id: 10-11, tier: 200, title: 4 bit ALU もどき — 加算と減算 (2 の補数) (05-etc の 1-2 へ移した) }
-- { id: 10-12, tier: 200, title: CPU もどき — レジスタ + 加算器 + クロック (05-etc の 1-4 へ移した) }
-- { id: 10-13, tier: 200, title: メモリ — フリップフロップ 4 bit (05-etc の 1-3 へ移した) }
-- { id: 10-14, tier: 200, title: プログラムカウンタ (05-etc の 1-1 が担う) }
+- { id: 10-11, tier: 200, title: 4 bit ALU もどき — 加算と減算 (2 の補数) (05-etc の 1-2 へ移した), title_en: "4-bit ALU-like circuit — addition and subtraction with two's complement (moved to 1-2 of 05-etc)" }
+- { id: 10-12, tier: 200, title: CPU もどき — レジスタ + 加算器 + クロック (05-etc の 1-4 へ移した), title_en: "CPU-like circuit — registers, adder and clock (moved to 1-4 of 05-etc)" }
+- { id: 10-13, tier: 200, title: メモリ — フリップフロップ 4 bit (05-etc の 1-3 へ移した), title_en: "Memory — 4 bits of flip-flops (moved to 1-3 of 05-etc)" }
+- { id: 10-14, tier: 200, title: プログラムカウンタ (05-etc の 1-1 が担う), title_en: "Program counter (covered by 1-1 of 05-etc)" }
 - { id: 10-15, tier: 200, era: 古, title: トランジスタで作るゲート (RTL / DTL) }
 - { id: 10-16, tier: 200, title: オープンドレインと配線 AND、プルアップ }
 - { id: 10-17, tier: 200, era: 今, title: レベル変換 (3.3V ↔ 5V) }
 - { id: 10-18, tier: 200, era: 今, title: I2C バスの電気 — プルアップと容量 }
 - { id: 10-19, tier: 200, era: 古, title: 電子サイコロ (4017 + 555) }
-- { id: 10-20, tier: 200, board: BB, title: 4 ビット CPU のようなもの — カウンタとメモリと命令 (05-etc の 1-1 へ移した) }
+- { id: 10-20, tier: 200, board: BB, title: 4 ビット CPU のようなもの — カウンタとメモリと命令 (05-etc の 1-1 へ移した), title_en: "Something like a 4-bit CPU — counter, memory and instructions (moved to 1-1 of 05-etc)" }
 - { id: 11-1, tier: 50, board: BB, era: 今, title: Pico 2 の L チカ }
 - { id: 11-2, tier: 50, board: BB, era: 今, title: ボタン入力とプルアップ }
 - { id: 11-3, tier: 100, board: BB, era: 今, title: ADC で CdS を読む }

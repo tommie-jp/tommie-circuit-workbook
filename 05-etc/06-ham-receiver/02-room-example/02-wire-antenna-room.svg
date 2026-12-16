@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 860" width="980" height="860" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif" font-size="15">
   <rect width="980" height="860" fill="#ffffff"/>
-  <text x="20" y="32" font-size="20" font-weight="bold" fill="#000">図3 木造アパート 2 階の 6 畳での張り方の例 (未測定。寸法は目安)</text>
+  <text x="20" y="32" font-size="20" font-weight="bold" fill="#000">図1 木造アパート 2 階の 6 畳での張り方の例 (未測定。寸法は目安)</text>
 
   <!-- ===== 上から見た図 ===== -->
   <text x="20" y="70" font-size="17" font-weight="bold" fill="#000">(a) 上から見た図</text>

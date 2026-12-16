@@ -65,7 +65,7 @@ wires:
 At 1 MHz the pad may also be built on the breadboard. The stray capacitance between neighboring columns of a breadboard
 is a few pF, and even 5 pF has a reactance of about 32 kΩ at 1 MHz. That is orders of magnitude larger than the 47 Ω and 3.3 Ω of the pad,
 and the attenuation is hardly upset (at 100 MHz it falls to about 320 Ω and
-starts to matter. To use a pad at high frequencies, build it on a board with SMA connectors as in 3-5, or use a commercial one (side note, [11-3 a commercial attenuator (in Japanese)](../../../03-nanovna/11-spectrum-analyzer/03-commercial-attenuator/README.md)).
+starts to matter. To use a pad at high frequencies, build it on a board with SMA connectors as in 3-5, or use a commercial one (side note, [11-3 a commercial attenuator](03-commercial-attenuator/README.md)).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/03-nanovna/11-spectrum-analyzer/breadboard/03-noise-floor-attenuator.svg)
 
@@ -134,7 +134,7 @@ seeing small signals are RBW, averaging and the LNA**. Do not confuse these two 
 
 ## Using a commercial attenuator
 
-Instead of the home-made pad, an SMA fixed attenuator (50 Ω, 10 / 20 / 30 dB and so on) can be screwed straight onto the tinySA input. Many are flat from DC into the GHz range, and they suit protecting the input of an instrument you use again and again. Keep R1 (1 kΩ) even then (so that the W1 current stays within the 10 mA the Wavegen is rated for). A photo and a comparison with the home-made pad are in a side note, [11-3 a commercial attenuator (in Japanese)](../../../03-nanovna/11-spectrum-analyzer/03-commercial-attenuator/README.md).
+Instead of the home-made pad, an SMA fixed attenuator (50 Ω, 10 / 20 / 30 dB and so on) can be screwed straight onto the tinySA input. Many are flat from DC into the GHz range, and they suit protecting the input of an instrument you use again and again. Keep R1 (1 kΩ) even then (so that the W1 current stays within the 10 mA the Wavegen is rated for). A photo and a comparison with the home-made pad are in a side note, [11-3 a commercial attenuator](03-commercial-attenuator/README.md).
 
 ## Verification with LTspice
 

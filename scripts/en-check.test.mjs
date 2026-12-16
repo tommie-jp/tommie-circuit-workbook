@@ -90,3 +90,25 @@ test('a page directly under a book is tracked for staleness but is not listed as
   assert.deepEqual(listEnglish(root), ['en/01-circuits/01-basics/01-led.md']);
   assert.equal(staleReport(root).translated, 2);
 });
+
+test('a side note is checked like a page and is listed for figures, the contents page is not', () => {
+  const note = '# おまけ\n';
+  const root = book({
+    '01-circuits/README.md': '# 目次\n\n<!-- toc:start -->\n古い\n<!-- toc:end -->\n',
+    '01-circuits/01-basics/01-led-vna/README.md': note,
+    'en/README.md': '# top\n',
+    'en/01-circuits/README.md': '# Contents\n',
+    'en/01-circuits/01-basics/01-led-vna/README.md': `---\ntitle: Note\nja: ${sourceHash(note)}\n---\n\n# Note\n`,
+  });
+
+  assert.deepEqual(listEnglish(root), ['en/01-circuits/01-basics/01-led-vna/README.md']);
+  assert.deepEqual(checkEntry('en/01-circuits/01-basics/01-led-vna/README.md', root), { errors: [], warnings: [] });
+  assert.equal(staleReport(root).translated, 2);
+});
+
+test('the generated contents do not make a translation stale', () => {
+  const page = (contents, intro = '前書き') => `# 目次\n\n${intro}\n\n<!-- toc:start -->\n\n${contents}\n\n<!-- toc:end -->\n`;
+
+  assert.equal(sourceHash(page('1 題')), sourceHash(page('2 題')));
+  assert.notEqual(sourceHash(page('1 題')), sourceHash(page('1 題', '別の前書き')));
+});

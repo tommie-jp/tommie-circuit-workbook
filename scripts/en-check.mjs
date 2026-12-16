@@ -8,8 +8,8 @@
  * 見るもの (決めは en/GLOSSARY.md):
  * - 日本語の題が同じ置き場にある。front matter の鍵と値は `title` と `ja` 以外が同じ
  * - `ja:` が日本語の題の今の blob hash と合う (違えば **警告**。落とさない)
- * - 冊の直下のページ (`rules.md`) は日本語に front matter が無いので、英語の側は `title` と `ja` だけを書く
- * - 本文の最初の見出しが `# <id> <title>` (冊の直下のページは `# <title>`)。英語の題に日本語の字が無い
+ * - 題ではないページ (冊の `README.md`・`rules.md`、おまけの `README.md`) は日本語に front matter が無いので、英語の側は `title` と `ja` だけを書く
+ * - 本文の最初の見出しが `# <id> <title>` (題ではないページは `# <title>`)。英語の題に日本語の字が無い
  * - フェンスの並びと中身 (部品・値・番地・コード) が日本語と同じ。訳してよいのは題・注釈・コメントだけ
  * - 本文に日本語の字が残っていない (「Sources」の節は書名のために許す)
  * - 単位の書き方 (CONTRIBUTING.md の「単位の書き方」)
@@ -49,15 +49,19 @@ function walk(dir) {
 
 const jaPathOf = (enPath) => enPath.slice(EN.length + 1);
 
-const isEntry = (path) => path.endsWith('.md') && !/\/(README|GLOSSARY)\.md$/.test(path);
+/** 訳す・見張るページ。`en/` の表紙 (`en/README.md`) と用語集は訳ではないので外す。 */
+const isEntry = (path) => path.endsWith('.md') && !/^en\/(README|GLOSSARY)\.md$/.test(path);
 
-/** 冊の直下のページ (`01-circuits/rules.md` など)。題ではないので、日本語の側に front matter が無い。 */
+/** 冊の直下のページ (目次の `README.md`・決まりの `rules.md`)。章のフォルダが無く、図も持たない。 */
 const isBookPage = (jaPath) => jaPath.split('/').length === 2;
+
+/** 題ではないページ (冊の直下のページとおまけの `README.md`)。日本語の側に front matter が無い。 */
+const isPage = (jaPath) => isBookPage(jaPath) || jaPath.endsWith('/README.md');
 
 const listTranslated = (root) =>
   walk(join(root, EN)).map((path) => relative(root, path).split(sep).join('/')).filter(isEntry).sort();
 
-/** `en/` の題のパス (リポジトリ直下から)。図 (`figures.mjs`・`render.mjs`) も使うので、冊の直下のページは入れない。 */
+/** `en/` の題とおまけのパス (リポジトリ直下から)。図 (`figures.mjs`・`render.mjs`) も使うので、冊の直下のページは入れない。 */
 export function listEnglish(root = ROOT) {
   return listTranslated(root).filter((path) => !isBookPage(jaPathOf(path)));
 }
@@ -71,10 +75,10 @@ export function listJapanese(root = ROOT) {
     .sort();
 }
 
-/** 日本語の側の front matter と本文。冊の直下のページは front matter が無いまま受け付ける。 */
+/** 日本語の側の front matter と本文。題ではないページは front matter が無いまま受け付ける。 */
 function splitJapanese(jaPath, text) {
   const parts = splitFrontMatter(text);
-  return parts === null && isBookPage(jaPath) ? { data: {}, body: text, error: null } : parts;
+  return parts === null && isPage(jaPath) ? { data: {}, body: text, error: null } : parts;
 }
 
 /** 1 題の検査。`{ errors, warnings }`。 */

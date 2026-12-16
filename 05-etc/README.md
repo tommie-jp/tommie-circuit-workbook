@@ -38,7 +38,7 @@
 | ロジックを学ぶ | [2-5 発振と分周](02-radio-clock/05-oscillator.md) → [2-6 秒のカウンタ](02-radio-clock/06-seconds.md) | 74HC・CD4000 のロジックで、ユニットを 1 つずつ組んで確かめる | 発展 |
 | ロジックで時計を仕上げる | [2-7 時計](02-radio-clock/07-clock.md) | 2-5・2-6 の基板に、分・時・窓判定・同期・表示を足す (IC 31 個) | 発展 (大規模) |
 | 時計を作る | [2-8 マイコン版](02-radio-clock/08-mcu.md) | Raspberry Pi Pico 2 のプログラム (C / C++ と MicroPython) | 発展 |
-| 時計を作る (FPGA) | [06-fpga](../06-fpga/README.md) の 12-4 時計 (計画) | Verilog | 発展 |
+| 時計を作る (FPGA) | 06-fpga の [12-4 時計](../06-fpga/12-projects/04-clock.md) | Verilog | 発展 |
 
 図のうち回路図などはフェンスで書く。ブロック図は ` ```plantuml ` で書き、
 GitHub では他の図と同じく画像の行 (Pages の SVG) で見せる。

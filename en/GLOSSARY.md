@@ -11,8 +11,11 @@ key of the Japanese file (`book`, `chapter`, `id`, `tier`, `source`, `board`, `t
 same values. Only `title` is English. Add `ja: <hash>` (see "Staleness").
 The first heading is `# <id> <title>`.
 
-A page directly under a book (`01-circuits/rules.md`) is not an exercise and has no front matter in Japanese. Its
-English copy has only `title` and `ja`, and the first heading is `# <title>`.
+A page directly under a book (`01-circuits/README.md`, `01-circuits/rules.md`) and a side note (`<NN>-<name>/README.md`) are
+not exercises and have no front matter in Japanese. Their English copies have only `title` and `ja`, and the first heading is
+`# <title>`. The contents between `<!-- toc:start -->` and `<!-- toc:end -->` are written by `npm run toc`, not by hand, and do not
+count for `ja`. The English names of books and chapters are in `scripts/books-en.mjs`; a planned exercise that is not written
+yet takes its English title from `title_en` in `plan.yaml`.
 
 | Japanese section | English section |
 | --- | --- |
@@ -308,7 +311,7 @@ MicroPython, Verilator, Yosys, nextpnr.
 - `参考:` is "See also:". Results table headings: 図の読み値 = "Figure reading", 本文の数字 = "Value in the text", 判定 = "Verdict", 合う = "Agrees".
 - A hand-drawn SVG with Japanese text gets an English copy in the English chapter folder. A photo is not copied: point to the Japanese one by a relative path.
 - Links to Japanese government and club pages (laws, the ministry, JARD, JARL) end in "(in Japanese)".
-- A side note (`<NN>-<name>/README.md`) is not translated yet: link to the Japanese one and end the link text with "(in Japanese)".
+- Side notes (`<NN>-<name>/README.md`) are translated: link to the English one.
   A link to a Japanese page elsewhere (docs.github.com/ja, MDN in Japanese, a Japanese document in another repository) also ends in "(in Japanese)".
 - The battery box label in a breadboard figure (単3×3 4.5V) is `Batt 4.5V (3xAA)` — not wider than the Japanese label.
 - The first line of a command block that names where to type it: `# bash on WSL2`, `# PowerShell on Windows`,

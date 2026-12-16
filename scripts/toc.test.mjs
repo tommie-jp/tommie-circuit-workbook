@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BOOKS } from './books.mjs';
-import { bookToc, fillMarkers, rootToc } from './toc.mjs';
+import { BOOKS_EN } from './books-en.mjs';
+import { CJK } from './en.mjs';
+import { bookToc, englishRootToc, englishText, fillMarkers, rootToc } from './toc.mjs';
 
 const circuits = BOOKS.find((book) => book.slug === 'circuits');
 const nanovna = BOOKS.find((book) => book.slug === 'nanovna');
@@ -115,4 +117,32 @@ test('names the advanced tier and marks a large advanced entry', () => {
   assert.match(toc, /\| 1-1 \| 題 1-1 \| 発展 \(大規模\) \|/);
   assert.match(toc, /\| 1-2 \| 題 1-2 \| 発展 \|/);
   assert.match(toc, /\| 1 \| 基本 — 直流と受動部品 \| 0 \| 0 \| 0 \| 2 \| 0 \|/);
+});
+
+test('every chapter of a translated book has an English name', () => {
+  for (const [dir, names] of Object.entries(BOOKS_EN)) {
+    const book = BOOKS.find((candidate) => candidate.dir === dir);
+    assert.deepEqual(Object.keys(names.chapters).map(Number), book.chapters.map((chapter) => chapter.number), dir);
+  }
+});
+
+test('writes the English contents with English titles, marks and plan titles', () => {
+  const first = written(circuits, 1, 1, { era: '古/今', board: 'BB' });
+  const untranslated = written(circuits, 1, 2, { tier: 200, scale: 'large' });
+  const planned = row(circuits, 1, 3, { tier: 300, titleEn: 'A planned one' });
+  const toc = bookToc(circuits, [first, untranslated, planned], englishText(new Map([[first.path, 'An LED | lit']])));
+
+  assert.ok(toc.includes('## Chapter 1 Basics — DC and passive parts'));
+  assert.match(toc, /\| 1-1 \| \[An LED \\\| lit\]\(01-basics\/01-x\.md\) \| Essential \| Classic\/Current \| BB \|/);
+  assert.match(toc, /\| 1-2 \| \[1-2 \(in Japanese\)\]\(\.\.\/\.\.\/01-circuits\/01-basics\/02-x\.md\) \| Intermediate \(large\) \|/);
+  assert.match(toc, /\| 1-3 \| A planned one \| Advanced \|/);
+  assert.ok(!CJK.test(toc));
+});
+
+test('summarises the translated books for the English front page', () => {
+  const toc = englishRootToc(new Map([[circuits.dir, [written(circuits, 1, 1)]]]));
+
+  assert.match(toc, /\| \[The circuits book\]\(01-circuits\/README\.md\) \| .* \| 1 \| 1 \| 1 \| 1 \| 1 \|/);
+  assert.ok(!toc.includes('04-denken'));
+  assert.ok(!CJK.test(toc));
 });

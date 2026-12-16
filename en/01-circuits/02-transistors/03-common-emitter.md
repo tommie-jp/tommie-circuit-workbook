@@ -168,7 +168,7 @@ waveform looks finely disturbed, use Average.
 
 ## Frequency response on the VNA
 
-Viewing the transmission (S21) and the input (S11) from 50 kHz to 100 MHz with a 50 Ω VNA (LiteVNA64) is in a side note, [2-3 the common-emitter amplifier on the VNA (in Japanese)](../../../01-circuits/02-transistors/03-common-emitter-vna/README.md). The 50 Ω of CH1 loads the collector, so S21 stays at about +10.6 dB (far below the 79× seen on the oscilloscope) and is −3 dB at 13 MHz (calculated).
+Viewing the transmission (S21) and the input (S11) from 50 kHz to 100 MHz with a 50 Ω VNA (LiteVNA64) is in a side note, [2-3 the common-emitter amplifier on the VNA](03-common-emitter-vna/README.md). The 50 Ω of CH1 loads the collector, so S21 stays at about +10.6 dB (far below the 79× seen on the oscilloscope) and is −3 dB at 13 MHz (calculated).
 
 ## Parts
 

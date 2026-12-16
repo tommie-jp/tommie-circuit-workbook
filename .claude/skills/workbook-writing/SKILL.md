@@ -220,4 +220,4 @@ CPU に載せる OS や言語処理系) か、複数の計器の組み合わせ�
 6. **日本語を直したら**: `ja:` の hash が古くなる。`npm run i18n:stale` で一覧し、訳し直して `ja:` を更新する
    (警告で、落とさない)
 7. **進め方**: 冊ごとに「訳す → 別の目で日本語と突き合わせて見直す → `npm run en:check` と `npm run all` →
-   コミット (`docs:`)」。冊を並行しない。英語の目次 (`en/README.md`) は `npm run toc` の対象にまだ入っていない
+   コミット (`docs:`)」。冊を並行しない。英語の目次 (`en/README.md` と `en/<冊>/README.md`) も `npm run toc` が書く。冊と章の英語の名前は `scripts/books-en.mjs`。まだ書いていない題の英語の題名は `plan.yaml` の `title_en`、書いたが訳していない題は「(in Japanese)」で日本語へ向く

@@ -19,7 +19,7 @@ and how the `pixel` the circuit puts out becomes a black-and-white TV picture (N
 
 ## Pong's place in history
 
-Pong (1972) stood at the entrance to video games becoming an industry. The timeline before it (Tennis for Two, Spacewar!, Computer Space, the Odyssey) and after it (the clones, the patent lawsuit, Home Pong, the move to games with a CPU), together with the photos and links to videos, is in a side note, [12-7 Pong's place in history (in Japanese)](../../../06-fpga/12-projects/07-pong-history/README.md). The 12-3 circuit follows the 1972 way of making a game from gates alone, just before the move to CPUs.
+Pong (1972) stood at the entrance to video games becoming an industry. The timeline before it (Tennis for Two, Spacewar!, Computer Space, the Odyssey) and after it (the clones, the patent lawsuit, Home Pong, the move to games with a CPU), together with the photos and links to videos, is in a side note, [12-7 Pong's place in history](07-pong-history/README.md). The 12-3 circuit follows the 1972 way of making a game from gates alone, just before the move to CPUs.
 
 ## Size of the real Pong circuit
 

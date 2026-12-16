@@ -9,7 +9,7 @@
 ビルド・合成で確かめた範囲で、実機で測る数は「測って書く」として空けてある。題名と並びはこれから変わる。
 
 1 本の Verilog を **ブラウザ → Raspberry Pi Pico 2 → 実物の FPGA** の 3 つの所で動かし、
-同じ信号を Analog Discovery 3 の Logic で測って比べる。第 0〜15 章。
+同じ信号を Analog Discovery 3 の Logic で測って比べる。第 0〜16 章。
 
 - **Soft-FPGA** は、Verilog を [Verilator](https://veripool.org/guide/latest/) で C++ にして、
   FPGA の無い所で回路を計算で真似る方式。ブラウザで内部の信号を見る

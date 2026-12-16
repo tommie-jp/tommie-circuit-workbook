@@ -152,7 +152,7 @@ is about 16 Hz, so at 1 kHz the phase shift is only about 1°, which cannot be s
 
 ## Viewing the frequency response with a VNA
 
-Viewing the transmission (S21) and the input (S11) from 50 kHz to 100 MHz with a 50 Ω VNA (LiteVNA64) is in a side note, [2-2 the emitter follower on the VNA (in Japanese)](../../../01-circuits/02-transistors/02-emitter-follower-vna/README.md). S21 is about +1.5 dB at low frequencies (above 1 even though the voltage gain is below 1: impedance conversion) and falls from a few MHz (calculated).
+Viewing the transmission (S21) and the input (S11) from 50 kHz to 100 MHz with a 50 Ω VNA (LiteVNA64) is in a side note, [2-2 the emitter follower on the VNA](02-emitter-follower-vna/README.md). S21 is about +1.5 dB at low frequencies (above 1 even though the voltage gain is below 1: impedance conversion) and falls from a few MHz (calculated).
 
 ## Parts
 

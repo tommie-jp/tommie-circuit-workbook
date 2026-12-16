@@ -201,7 +201,7 @@ cursors: [250us, 750us]
 
 ### Looking at the tuned circuit alone with the VNA
 
-Taking the tuned circuit (L1 in parallel with VC1) out of the circuit and measuring its resonant frequency and sharpness with a LiteVNA64, without a broadcast signal, is in a side note, [9-2 the tuned circuit on the VNA (in Japanese)](../../../01-circuits/09-rf/02-crystal-radio-vna/README.md). S21 shows a deep dip at f<sub>0</sub> ≈ 1.007 MHz, and the dip moves as VC1 is turned (calculated).
+Taking the tuned circuit (L1 in parallel with VC1) out of the circuit and measuring its resonant frequency and sharpness with a LiteVNA64, without a broadcast signal, is in a side note, [9-2 the tuned circuit on the VNA](02-crystal-radio-vna/README.md). S21 shows a deep dip at f<sub>0</sub> ≈ 1.007 MHz, and the dip moves as VC1 is turned (calculated).
 
 ## Parts
 

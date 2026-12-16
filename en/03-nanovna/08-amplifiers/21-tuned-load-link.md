@@ -35,7 +35,7 @@ The common stage is the same as in 8-20 (Ic ≈ 4.3 mA, re′ ≈ 6.05 Ω). The 
 For 2, 4 and 8 turns, the reflected resistance R<sub>r</sub> is **6.6 kΩ, 1.65 kΩ and 413 Ω**.
 
 **The transistor side has a resistance too.** At 7 MHz the 2SC1815 behaves **as if a resistance of about 1.5 kΩ were connected in parallel with the collector**
-(the reason is in [side note: why the Q of 8-21 levels off at 11 (in Japanese)](../../../03-nanovna/08-amplifiers/21-q-limit/README.md)). Together with the coil loss of 15 kΩ and r<sub>o</sub> of 23 kΩ, the transistor side is about 1.3 kΩ. Two things follow from this.
+(the reason is in [side note: why the Q of 8-21 levels off at 11](21-q-limit/README.md)). Together with the coil loss of 15 kΩ and r<sub>o</sub> of 23 kΩ, the transistor side is about 1.3 kΩ. Two things follow from this.
 
 - **The gain is largest at 4 turns.** When R<sub>r</sub> equals the 1.3 kΩ of the transistor side, the power delivered to the load is largest (a match).
   The 1.65 kΩ of 4 turns is the closest. With 2 turns R<sub>r</sub> is too large and much of the current flows into the transistor side; with 8 turns it is too small and the collector voltage cannot swing
@@ -358,7 +358,7 @@ notes:
 | 8 turns | 25.8 dB | 7.03 MHz | 5.92–8.12 MHz (2.2 MHz) | 3.2 | 25.8 dB | 16.1 dB |
 
 - **The peak is highest at 4 turns**; 2 turns is 2.5 dB lower and 8 turns 1.3 dB lower. As the matching equation says, the top is where the reflected resistance (1.65 kΩ) is close to the parallel resistance on the transistor side (about 1.3 kΩ)
-- **The fewer the turns, the narrower the width** (640 kHz → 960 kHz → 2.2 MHz), but 2 turns stops at a Q<sub>L</sub> of 11. The coil's Q<sub>u</sub> of 150 cannot be put to use (the reason is in [side note: why the Q of 8-21 levels off at 11 (in Japanese)](../../../03-nanovna/08-amplifiers/21-q-limit/README.md))
+- **The fewer the turns, the narrower the width** (640 kHz → 960 kHz → 2.2 MHz), but 2 turns stops at a Q<sub>L</sub> of 11. The coil's Q<sub>u</sub> of 150 cannot be put to use (the reason is in [side note: why the Q of 8-21 levels off at 11](21-q-limit/README.md))
 - The peak drops from 7.37 MHz (the tuned circuit alone) to 7.03–7.15 MHz. This is the part that C<sub>ob</sub> (2 pF) and the Miller effect add to the 220 pF,
   plus the part of the secondary's 50 Ω reflected into the primary. The heavier the reflection (8 turns), the more it drops
 - Read at the same 7.07 MHz, the values are 24.3, 27.0 and 25.8 dB. **7–10 dB higher than the resistor load of 8-20 (17 dB at 7 MHz)**. This is what the tuned circuit gains by making 50 Ω look like 400 Ω to 7 kΩ
@@ -367,7 +367,7 @@ notes:
 
 ## Why Q levels off at 11
 
-Q<sub>L</sub> stops at 11 even when the link is reduced because the feedback through the collector-base capacitance C<sub>ob</sub> acts as if a resistance of about 1.5 kΩ were connected in parallel with the collector. The calculation is split out into [side note: why the Q of 8-21 levels off at 11 (in Japanese)](../../../03-nanovna/08-amplifiers/21-q-limit/README.md). To raise the Q, change to common base, a cascode or neutralization.
+Q<sub>L</sub> stops at 11 even when the link is reduced because the feedback through the collector-base capacitance C<sub>ob</sub> acts as if a resistance of about 1.5 kΩ were connected in parallel with the collector. The calculation is split out into [side note: why the Q of 8-21 levels off at 11](21-q-limit/README.md). To raise the Q, change to common base, a cascode or neutralization.
 
 ## Verification with LTspice
 

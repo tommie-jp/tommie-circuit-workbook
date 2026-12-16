@@ -127,7 +127,7 @@ Besides the operator's license, a station license is needed. The license is exam
 
 ### Example of the documents needed to apply for a warranty
 
-When applying in writing for a home-built transmitter, a transmitter system diagram (a block diagram with the stages in boxes) is needed besides the JARD forms, and screens of spurious-emission measurements are often requested. The list of documents, the warranty fee and an example system diagram are split off into [side note: example of the documents needed to apply for a warranty in 7-1 (in Japanese)](../../../05-etc/07-ham-transmitter/01-warranty-documents/README.md) (researched in 2026-12; the forms and fees change).
+When applying in writing for a home-built transmitter, a transmitter system diagram (a block diagram with the stages in boxes) is needed besides the JARD forms, and screens of spurious-emission measurements are often requested. The list of documents, the warranty fee and an example system diagram are split off into [side note: example of the documents needed to apply for a warranty in 7-1](01-warranty-documents/README.md) (researched in 2026-12; the forms and fees change).
 
 ## Technical standards the transmitter must meet
 

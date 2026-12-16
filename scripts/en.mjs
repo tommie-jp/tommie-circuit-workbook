@@ -12,6 +12,9 @@ import { DATE_MARKS } from './entry.mjs';
 /** 日本語の字 (かな・漢字・全角の記号と英数)。英語版の本文に残ってはいけない。 */
 export const CJK = /[　-ヿ㐀-鿿＀-￯]/;
 
+/** README の目次の印の間。`npm run toc` が書くので、訳の古さ (`ja:`) には数えない。 */
+const TOC = /(<!-- toc:start -->)[\s\S]*?(<!-- toc:end -->)/;
+
 const FRONT_MATTER = /^---\n([\s\S]*?)\n---\n/;
 
 /** 図になるフェンス。中身は YAML で、訳すのは題・注釈などの文字だけ。 */
@@ -26,9 +29,10 @@ export function blobHash(text) {
 /** front matter と本文に分ける。無ければ null。 */
 /**
  * 日本語の題の hash (`ja:` に書く物)。front matter の確認の印 (`seen:` / `reviewed:`) の行を除いて取る —
- * 印は日本語の題の進捗で、訳に関わらない。印の無い題では `git hash-object` と同じ。
+ * 印は日本語の題の進捗で、訳に関わらない。README の目次の中身も除く。どちらも無いページでは `git hash-object` と同じ。
  */
-export function sourceHash(text) {
+export function sourceHash(source) {
+  const text = source.replace(TOC, '$1\n$2');
   const matter = FRONT_MATTER.exec(text);
   if (matter === null) return blobHash(text);
   const isMark = (line) => DATE_MARKS.some((mark) => line.startsWith(`${mark}:`));

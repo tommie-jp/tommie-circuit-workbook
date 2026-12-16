@@ -177,7 +177,7 @@ python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 - The USB serial chip of the 20K is a BL616, which the PC sees as the 2 ports of an FT2232 (`0403:6010`). On Linux, `/dev/ttyUSB0` is programming (JTAG) and **`/dev/ttyUSB1` is the FPGA UART**, with the by-id name `usb-SIPEED_USB_Debugger_…-if01-port0` (checked on WSL2 on 2026-12-12. How to find it is in step 3 of 8-3). On Windows it becomes `COM3` or similar. On 2026-12-15, 256 characters (0x00–0xFF) sent to the 20K 32 at a time all came back
 - If the typed characters appear on screen, the round trip PC → FPGA → PC works. `miniterm` does not show typed characters itself, so the characters you see are the ones the FPGA returned
 - While push button S1 (pin 88) is held, the circuit is in reset and no characters come back
-- **The 20K's USB serial (BL616) drops characters when sending and receiving at the same time.** Even with the inside of the FPGA reduced to one wire (`txd = rxd`), sending 80 characters or more at once returned only 65 ("sending and receiving at the same time drops characters" in the [side note of this exercise (in Japanese)](../../../06-fpga/08-fpga-board/26-uart-limit/README.md), 2026-12-12). When trying the echo, send at most 64 characters at a time
+- **The 20K's USB serial (BL616) drops characters when sending and receiving at the same time.** Even with the inside of the FPGA reduced to one wire (`txd = rxd`), sending 80 characters or more at once returned only 65 ("sending and receiving at the same time drops characters" in the [side note of this exercise](26-uart-limit/README.md), 2026-12-12). When trying the echo, send at most 64 characters at a time
 
 ## Schematic
 

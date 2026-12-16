@@ -183,7 +183,7 @@ The 250 ns gap between the cursors is one period, which corresponds to 4 MHz. Th
 
 ### Looking at the crystal alone with a VNA
 
-Checking the resonance of the crystal itself with the S21 of a LiteVNA64 before building the oscillator is in a side note, [3-5 the crystal on the VNA (in Japanese)](../../../01-circuits/03-oscillators/05-crystal-vna/README.md). It passes at the series resonance f<sub>s</sub> (4.000 MHz) and blocks at the parallel resonance f<sub>p</sub> about 13 kHz above. The oscillation frequency falls between the two (calculated).
+Checking the resonance of the crystal itself with the S21 of a LiteVNA64 before building the oscillator is in a side note, [3-5 the crystal on the VNA](05-crystal-vna/README.md). It passes at the series resonance f<sub>s</sub> (4.000 MHz) and blocks at the parallel resonance f<sub>p</sub> about 13 kHz above. The oscillation frequency falls between the two (calculated).
 
 ## Parts
 

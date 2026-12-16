@@ -269,10 +269,10 @@ litex>
 - The list has `leds` and `buttons`, so the `leds 62` of step 1 (light only 1 LED) can be typed from this terminal. `buttons` reads the state of the 2 buttons
 - The 3 `sdram_` commands handle the SDRAM inside the package of the 20K's FPGA
 - If the list appears, the round trip PC → USB serial (`ttyUSB1`) → LiteX inside the FPGA → PC works. The echo of 8-26 uses the same port
-- If no characters come back at all, check that Port is not `ttyUSB0` and that Baud rate is 115200. A board whose flash has been rewritten has no LiteX, so nothing comes back. If it is none of these, replug USB ("When only the UART path stops" in the 8-26's [side note (in Japanese)](../../../06-fpga/08-fpga-board/26-uart-limit/README.md))
+- If no characters come back at all, check that Port is not `ttyUSB0` and that Baud rate is 115200. A board whose flash has been rewritten has no LiteX, so nothing comes back. If it is none of these, replug USB ("When only the UART path stops" in the 8-26's [side note](26-uart-limit/README.md))
 
 - `serialboot` in the list is a command that sends C built on the PC over the USB serial into main memory and runs it. How it works (with a figure) and how to type it are in "How `serialboot` works" in the [8-27 Building an SoC with LiteX](27-litex-soc.md). **On a real 20K, no C of our own has been loaded yet**
-- Memory commands such as `mem_test` can test whether the FPGA, the SDRAM in the package and the USB serial work together. The result here (`mem_test` of the 8 MiB SDRAM gave `Memtest OK`) and how to type it are in the [side note: testing the board with the factory LiteX terminal (in Japanese)](../../../06-fpga/08-fpga-board/03-litex-bios/README.md)
+- Memory commands such as `mem_test` can test whether the FPGA, the SDRAM in the package and the USB serial work together. The result here (`mem_test` of the 8 MiB SDRAM gave `Memtest OK`) and how to type it are in the [side note: testing the board with the factory LiteX terminal](03-litex-bios/README.md)
 
 ## 4. Insert it into a breadboard
 
@@ -681,7 +681,7 @@ With Fig. 5 as it is, unplug the USB cable.
 - **Whether power can be fed from the `5V` pin, whether the board's internal supplies come up at about 4.2 V, and whether USB and the batteries may be connected at the same time have not been checked** (the board's schematic has not been read. Chapter 15 uses the same wiring, so check it here first).
   If it stops when USB is unplugged, change to 4 NiMH cells (4.8 V) or power it from USB-C
 
-To try the other parts (the RGB LED, HDMI, sound and so on) right away, write Sipeed's prebuilt examples ([a side note: reading Sipeed's examples](../../../06-fpga/08-fpga-board/02-tang-nano-examples/README.md), in Japanese).
+To try the other parts (the RGB LED, HDMI, sound and so on) right away, write Sipeed's prebuilt examples ([a side note: reading Sipeed's examples](02-tang-nano-examples/README.md).
 
 ## Values to check
 

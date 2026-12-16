@@ -180,7 +180,7 @@ CPU --> RAM : places app.bin\nand jumps there
 
 The flow has four stages.
 
-1. **Cross-compile on the PC.** Use `riscv64-unknown-elf-gcc`, for the CPU inside the FPGA (RISC-V), not the PC's `gcc` (for x86). Addresses follow the SoC's address table: link the program to sit in main memory `MAIN_RAM` (`0x40000000`. For the addresses of the factory 20K, see `mem_list` in the [side note of 8-3: testing the board with the factory LiteX terminal (in Japanese)](../../../06-fpga/08-fpga-board/03-litex-bios/README.md)). Use the C headers that LiteX outputs when it builds the SoC (`csr.h`, `mem.h`) and its small C library (`libbase`). Finally, `objcopy -O binary` turns the ELF into a binary of the contents only (`.bin`)
+1. **Cross-compile on the PC.** Use `riscv64-unknown-elf-gcc`, for the CPU inside the FPGA (RISC-V), not the PC's `gcc` (for x86). Addresses follow the SoC's address table: link the program to sit in main memory `MAIN_RAM` (`0x40000000`. For the addresses of the factory 20K, see `mem_list` in the [side note of 8-3: testing the board with the factory LiteX terminal](03-litex-bios/README.md)). Use the C headers that LiteX outputs when it builds the SoC (`csr.h`, `mem.h`) and its small C library (`libbase`). Finally, `objcopy -O binary` turns the ELF into a binary of the contents only (`.bin`)
 2. **Have the SoC in the FPGA already.** `serialboot` sends only the program. The CPU and UART circuit (the factory LiteX, or a LiteX SoC you built yourself) must already be in the FPGA
 3. **Send it.** The receiver is the BIOS inside the FPGA, and the PC side is the terminal `litex_term` that comes with LiteX. The BIOS puts a signal string on the UART at every boot and when you type `serialboot`. When `litex_term` answers, the BIOS receives in frames with a CRC called SFL (Serial Flash Loader)
 
@@ -232,7 +232,7 @@ RAM -> TERM : app.bin runs and puts\nits output on the same UART
 
 - It is not so much "LiteX loads it" as **the pair of the BIOS inside the FPGA and `litex_term` on the PC** loading it
 - Main memory is the SDRAM in the FPGA package. It is lost when the power is turned off, so the factory LiteX in the flash stays
-- At 115 200 bps only about 10 KB can be sent per second, and 1 MB takes about 100 seconds. To send a large program, rebuild the SoC with the UART at **921 600 bps** and open `litex_term` at the same speed. This value was decided by measuring hardware ([side note of 8-26: how many bps the USB serial carries (in Japanese)](../../../06-fpga/08-fpga-board/26-uart-limit/README.md). From Windows, 230 400 bps)
+- At 115 200 bps only about 10 KB can be sent per second, and 1 MB takes about 100 seconds. To send a large program, rebuild the SoC with the UART at **921 600 bps** and open `litex_term` at the same speed. This value was decided by measuring hardware ([side note of 8-26: how many bps the USB serial carries](26-uart-limit/README.md). From Windows, 230 400 bps)
 
   ```bash
   # bash on WSL2

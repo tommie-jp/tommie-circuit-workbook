@@ -24,14 +24,14 @@ dut:
 traces:
   - S21 logmag
 markers:
-  - 4.0001M
-  - 4.0127M
+  - 4.0002M
+  - 4.0128M
 ```
 
 </details>
 
-f<sub>p</sub> = f<sub>s</sub>·√(1 + C<sub>m</sub>/C<sub>0</sub>) ≈ 4.0127 MHz で、f<sub>s</sub> との差は約 13 kHz。
-図の読み値は、f<sub>s</sub> (4.000 MHz) で −4.0 dB (R<sub>m</sub> = 50 Ω が 50 Ω の 2 つの間に直列に入るため 0 dB にはならない)、
-f<sub>p</sub> (4.013 MHz) で −76 dB。
+f<sub>p</sub> = f<sub>s</sub>·√(1 + C<sub>m</sub>/C<sub>0</sub>) ≈ 4.0128 MHz で、f<sub>s</sub> との差は約 13 kHz。
+図の読み値は、f<sub>s</sub> (4.000 MHz) で −3.6 dB (R<sub>m</sub> = 50 Ω が 50 Ω の 2 つの間に直列に入るため 0 dB にはならない)、
+f<sub>p</sub> (4.013 MHz) で −82 dB。
 水晶の刻印 (4.000 MHz) は、負荷容量 (ここでは C1・C2 の直列 約 11 pF) を付けた状態の周波数なので、
 単体で測る f<sub>s</sub> と f<sub>p</sub> の間に収まるのが正しい。
