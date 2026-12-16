@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: ac6b3a9051eb73eb54085d1fc263bbaf80832caa
+ja: bc956f9460322921eb85fa3eeb9eecdb6c835e79
 ---
 
 # 8-16 Putting a logic analyzer inside the FPGA
@@ -212,15 +212,15 @@ The circuit of 8-13 alone and with `la` put in were compared with yosys 0.70+16 
 
 | Where to look | 8-13 alone | With `la` | Increase |
 | --- | --- | --- | --- |
-| LUT4 (nextpnr) | 74 / 20,736 | 573 / 20,736 | 499 |
+| LUT4 (nextpnr) | 74 / 20,736 | 581 / 20,736 | 507 |
 | ALU | 42 | 210 | 168 |
 | DFF | 21 | 296 | 275 |
 | Block RAM (BSRAM) | 0 / 46 | 2 / 46 | 2 |
 | IOB | 5 | 9 | 4 (rxd, txd, 2 LEDs) |
 
 - The ring memory of 4,096 × 8 bits went into 2 block RAMs (2 `DPB` in the `stat` of yosys). **The depth of an inside logic analyzer is set by the free block RAM**
-- The estimated maximum frequency is 279.80 MHz (PASS at 27 MHz). It runs on the same clock as the watched circuit, so a slow logic analyzer lowers the limit of the whole circuit
-- The LUT4 increase is 499, more than 6 times the circuit of 8-13. Put into a small circuit, the watching tool is larger. Together they are about 3 % of the Tang Nano 20K
+- The estimated maximum frequency is 228.41 MHz (PASS at 27 MHz). It runs on the same clock as the watched circuit, so a slow logic analyzer lowers the limit of the whole circuit
+- The LUT4 increase is 507, more than 6 times the circuit of 8-13. Put into a small circuit, the watching tool is larger. Together they are about 3 % of the Tang Nano 20K
 - Synthesize with the yosys of OSS CAD Suite (0.70+16 in this exercise). The OS's yosys 0.33 has no `-family` option for `synth_gowin` (`Unknown option`) and cannot synthesize for the 20K
 
 ## Wiring diagram
@@ -338,17 +338,17 @@ What it uses on the 9K (yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, `--freq 27`
 
 | Where to look | 8-13 alone | With `la` | Increase |
 | --- | --- | --- | --- |
-| LUT4 (nextpnr) | 75 / 8,640 | 574 / 8,640 | 499 |
+| LUT4 (nextpnr) | 75 / 8,640 | 582 / 8,640 | 507 |
 | ALU | 42 | 210 | 168 |
 | DFF | 21 | 296 | 275 |
 | Block RAM (BSRAM) | 0 / 26 | 2 / 26 | 2 |
 | IOB | 5 | 9 | 4 (rxd, txd, 2 LEDs) |
 
-- The estimated maximum frequency is 146.65 MHz (PASS at 27 MHz). Together they are about 6 % of the Tang Nano 9K
+- The estimated maximum frequency is 110.50 MHz (PASS at 27 MHz). Together they are about 7 % of the Tang Nano 9K
 - The bitstream is 3,556,680 bytes. Programming is `openFPGALoader -b tangnano9k` (not run)
 
 **It does not fit with yosys 0.33.** Synthesized for the 9K with the yosys 0.33 used in 8-4 and 8-8 and with `-json`, the ring memory became not block RAM but 512 small RAMs made of LUTs (`RAM16SDP4`).
-LUT4 reached 8,772 / 8,640 (101 %), and nextpnr stopped with `Unable to place cell … RAM16SDP4`.
+LUT4 reached 8,774 / 8,640 (101 %), and nextpnr stopped with `Unable to place cell … RAM16SDP4`.
 The same 0.33 without `-json` puts it into 2 `DP`. The `synth_gowin -h` of 0.33 explains `-json` as "disables features not yet supported by nextpnr-gowin".
 Synthesize circuits with large memories with the newer yosys of OSS CAD Suite. The same goes for the circuit of 12-6.
 
@@ -381,6 +381,12 @@ Then `capture` of `la.py` was called repeatedly from Python, and the 4,096 value
 - **Reception was garbled twice.** After the broken circuit was programmed for the first time, the first 2 captures did not start with `'D'`.
   Programming was repeated 10 more times, but it did not happen again. The cause is not known. `la.py` refuses data that does not start with `'D'` and stops, so capture again
 
+**The hardware test found that stopping with `F` loses one sample** (2026-12-16). At 27 MS/s, waiting for a trigger that never happens and then stopping with `F`, everything after sample 1,024 (the trigger point) was shifted, 3 times out of 3.
+On the clock that received `F`, `capture` did not advance the address and overwrote one sample. After `capture` of 12-6 was fixed, all 4,096 samples agreed, 4 times out of 4.
+Captures stopped by the trigger lost nothing even before the fix. The table above was taken with the circuit before the fix.
+
+With the fixed circuit, 5 values of the samples kept before the trigger (0 to 4,095), 3 rates (27, 5.4 and 1 MS/s), a pattern trigger and `F` were tried one after another, and no sample differed from the expected value.
+
 ## Values to check
 
 Simulation and synthesis/place-and-route values, with the hardware readings added.
@@ -391,8 +397,8 @@ Simulation and synthesis/place-and-route values, with the hardware readings adde
 | Width and number of `p3` | 1 sample (37 ns), 455 times in 4,096 samples | same |
 | Value at the trigger point | lower 4 bits of `sample[16]` are F (0x8F in the test) | same |
 | `out_3m` at 1 MS/s | all 4,096 samples the same (appears to stand still) | same |
-| Increase | LUT4 499, ALU 168, DFF 275, BSRAM 2 | nextpnr (yosys 0.70+16) |
-| Estimated maximum frequency | 279.80 MHz | nextpnr 0.11.1-63 |
+| Increase | LUT4 507, ALU 168, DFF 275, BSRAM 2 | nextpnr (yosys 0.70+16) |
+| Estimated maximum frequency | 228.41 MHz | nextpnr 0.11.1-63 |
 | VCD returned on hardware | periods of 9, 27 and 270 samples, `p3` 1 sample | hardware ("Results on hardware" above) |
 | Period of IO73 read with the AD3 | "measure and write" | step 4 above |
 
@@ -406,19 +412,20 @@ The 9K files `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-intern
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`, `top_ila_20k`) | 0 | 0 | Agrees |
 | Test (`tb_ila_20k`) | the output above | same (`PASS`) | Agrees |
-| Synthesis (0.70+16, 20K) | `DPB` 2, ALU 171 | same (LUT 363, FF 296) | Agrees |
-| Place-and-route (20K) | LUT4 573, ALU 210, DFF 296, BSRAM 2 / 46, IOB 9, 279.80 MHz | same | Agrees |
+| Synthesis (0.70+16, 20K) | `DPB` 2, ALU 171 | same (LUT 371, FF 296) | Agrees |
+| Place-and-route (20K) | LUT4 581, ALU 210, DFF 296, BSRAM 2 / 46, IOB 9, 228.41 MHz | same | Agrees |
 | 8-13 alone (20K) | LUT4 74, ALU 42, DFF 21 | same | Agrees |
 | 0.33 for the 20K | does not pass, no `-family` | `Unknown option` | Agrees |
 | 20K bitstream | `gowin_pack` passes | passed (7,261,470 bytes) | Agrees |
 | 9K test (`tb_ila`) | the same output as the 20K | same (`PASS`) | Agrees |
-| 9K place-and-route (`json` of 0.70+16) | LUT4 574, ALU 210, DFF 296, BSRAM 2 / 26, IOB 9, 146.65 MHz | same | Agrees |
+| 9K place-and-route (`json` of 0.70+16) | LUT4 582, ALU 210, DFF 296, BSRAM 2 / 26, IOB 9, 110.50 MHz | same | Agrees |
 | 9K, 8-13 alone | LUT4 75, ALU 42, DFF 21 | same | Agrees |
 | 9K, 0.33 (with `-json`) | `RAM16SDP4` 512, LUT4 101 %, place-and-route stops | same | Agrees |
 | 9K, 0.33 (without `-json`) | `DP` 2 | same | Agrees |
 | 9K bitstream | `gowin_pack` passes | passed (3,556,680 bytes) | Agrees |
 
 The 20K place and route was run again after moving `out_100k` from pin 75 to pin 77 (as in 8-13). The estimated maximum frequency changed from 257.93 MHz to 279.80 MHz (the placement changed); the resources used and the bitstream size stayed the same.
+On 2026-12-16 it was run again after fixing `capture` of 12-6 (stopping with `F` lost one sample). LUT4 grew from 573 to 581 on the 20K and from 574 to 582 on the 9K, and the estimated maximum frequency changed from 279.80 MHz to 228.41 MHz on the 20K and from 146.65 MHz to 110.50 MHz on the 9K.
 
 Fig. 2 is drawn from the numbers of the test (periods of 9, 27 and 270 samples, `p3` 1 sample wide). Turning it into a VCD with `la.py` was checked in the test of 12-6 (`test_la.py`) and on hardware in this exercise.
 

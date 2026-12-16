@@ -446,9 +446,10 @@ module capture #(
             n         <= {AW{1'b0}};
             have_prev <= 1'b0;
             forced    <= 1'b0;
-        end else if (force_trig && waiting) begin
+        end else if (force_trig && waiting && !tick) begin
             forced    <= 1'b1;
         end else if (tick) begin
+            if (force_trig && waiting) forced <= 1'b1;    // tick と重なっても、この標本は貯める
             case (state)
                 S_PRE: begin                              // トリガの前の pre 個を先に貯める
                     wa <= wa + 1'b1;
@@ -483,6 +484,8 @@ endmodule
 - `hit_edge` は 1 つ前のサンプル `prev` が 0 で今が 1 のとき。`arm` の直後の 1 個目は `prev` が無いので、立ち上がりと見なさない
 - トリガの後ろに書く数は 4095 − `pre` で、12 ビットのビットの反転 `~pre` と同じ
 - `force_trig` は 1 クロックだけ来るので、`forced` に覚えて次の `tick` で使う (`div` が大きいと、`tick` と同じクロックに来るとは限らない)
+- `force_trig` が `tick` と同じクロックに来ても、その標本は貯める。初めの版は `forced` を立てるだけで番地を進めず、標本が 1 個抜けた
+  (27 MS/s では毎回。2026-12-16 に 8-16 の実機の試験で見つけた)
 
 ### la.v — 設定を受け、貯めた物を送る
 
@@ -1281,7 +1284,7 @@ trigger: TXD falling at 17.333us
 | PC へ送る時間 | 0.355 s (4097 バイト、115 385 bps) | 計算・図5 |
 | 送信・受信のずれ | +0.16 %・−2.34 % (7-6 の範囲 −4.35〜+5.55 % の内側) | 計算 |
 | VCD の時刻 | 1 MS/s で 1 µs ごと、トリガは 1 024 000 000 ps | `test_la.py` |
-| 配置配線の速さ | 121.5〜127.4 MHz で、27 MHz に余裕 | nextpnr |
+| 配置配線の速さ | 142.7〜148.8 MHz で、27 MHz に余裕 | nextpnr |
 
 実機で確かめる数: 自作の物と AD3 の Logic の VCD が同じ並びになるか、USB シリアルで 115 200 bps が通るか、27 MS/s で値の変わり目が ±1 サンプルに収まるか。
 
@@ -1297,14 +1300,15 @@ Verilator 5.042・Icarus Verilog 12.0・Python 3.12・Yosys 0.33・Yosys 0.70+16
 | lint (`-Wall`、`capture.v`・`la` を最上位・`top` を最上位) | 警告 0 件 | 0 件 / 0 件 / 0 件 | 合った |
 | 試験 (`tb_la`、Verilator) | 12 行とも ok、PASS | 12 行とも ok、PASS (7.5 秒) | 合った |
 | 試験 (`tb_la`、Icarus Verilog) | 12 行とも ok、PASS | 12 行とも ok、PASS (1 分 28 秒) | 合った |
+| `F` で止めたときの抜け (`sim/06-la-force-tb.v`、Icarus Verilog) | 抜けない | `div` 1・4・27 で抜け無し。直す前の `capture` は `div` 1 で毎回、4 で 4 通りのうち 1 通りで 1 個抜けた。上の試験 3 は入力が 0x55 のままなので、抜けが見えなかった | 合った |
 | `test_la.py` | 7 つとも ok | 7 つとも ok (`la_dump*.txt` 無しでは 4 つ ok・3 つ飛ばす) | 合った |
-| 9K の合成 (Yosys 0.33) | (本文に無い) | LUT 373 (125 + 65 + 80 + 103)、FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9)、ALU 135、DP 2、IBUF 10・OBUF 4 | 補足 |
-| 9K の配置配線 (`--freq 27`) | 121.5〜127.4 MHz | `Max frequency` 121.48〜127.39 MHz (`--seed` 1・2・3 と指定なしの 4 回、127.39 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 507、ALU 162、DFF 270、BSRAM 2 / 26、IOB 14 | 合った |
+| 9K の合成 (Yosys 0.33) | (本文に無い) | LUT 357 (111 + 67 + 78 + 101)、FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9)、ALU 135、DP 2、IBUF 10・OBUF 4 | 補足 |
+| 9K の配置配線 (`--freq 27`) | 142.7〜148.8 MHz | `Max frequency` 142.73〜148.83 MHz (`--seed` 1・2・3 と指定なしの 4 回、147.32 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 544、ALU 162、DFF 270、BSRAM 2 / 26、IOB 14 | 合った |
 | 9K の `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
-| 20K の合成・配置配線・`.fs` (`top.v` はそのまま、`sim/06-la-20k.cst`、Yosys 0.70+16) | 通る | LUT4 507・DFF 270・BSRAM 2 / 46・IOB 14、最高周波数 272.33 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回。ピンを IO85 (並び 04) から外したあとに回し直した。前は 224.06 MHz)。nextpnr は `ch[2]` (77 番) の線を専用の道で引けないと警告 1 件を出し、ふつうの配線で引いた | 合った |
+| 20K の合成・配置配線・`.fs` (`top.v` はそのまま、`sim/06-la-20k.cst`、Yosys 0.70+16) | 通る | LUT4 544・DFF 270・BSRAM 2 / 46・IOB 14、最高周波数 288.52 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回。2026-12-16 に `capture` を直して回し直した)。nextpnr は `ch[2]` (77 番) の線を専用の道で引けないと警告 1 件を出し、ふつうの配線で引いた | 合った |
 | 図4・図5 の読み | X1 0x7F・X2 0x80、読み下し 0x44・0x80・0x81 | `logic-fence check` の読みと同じ | 合った |
 
-GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個なので、どちらも 5 % ほどに収まる。20K (GW2AR-18) では LUT4 507 / 20 736・DFF 270 / 15 552 で、どちらも 3 % に届かない。
+GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個なので、LUT は 6 %・フリップフロップは 4 % ほどに収まる。20K (GW2AR-18) では LUT4 544 / 20 736・DFF 270 / 15 552 で、どちらも 3 % に届かない。
 確かめていない数: 実機の USB シリアル (20K の BL616・9K の BL702 が 115 200 bps を通すか)・入力のプルダウンの電流・AD3 の Logic との見比べ・20K での書き込みと動作。
 
 ## 出典

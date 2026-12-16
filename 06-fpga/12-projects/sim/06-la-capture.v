@@ -73,9 +73,10 @@ module capture #(
             n         <= {AW{1'b0}};
             have_prev <= 1'b0;
             forced    <= 1'b0;
-        end else if (force_trig && waiting) begin
+        end else if (force_trig && waiting && !tick) begin
             forced    <= 1'b1;
         end else if (tick) begin
+            if (force_trig && waiting) forced <= 1'b1;    // tick と重なっても、この標本は貯める
             case (state)
                 S_PRE: begin                              // トリガの前の pre 個を先に貯める
                     wa <= wa + 1'b1;

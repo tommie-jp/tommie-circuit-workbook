@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: fc763c67025c99f58307ebac4a17a1aaf513b52e
+ja: 955333792b48f71ccd6643792328321d10bca886
 ---
 
 # 12-6 Building a Small Logic Analyzer
@@ -447,9 +447,10 @@ module capture #(
             n         <= {AW{1'b0}};
             have_prev <= 1'b0;
             forced    <= 1'b0;
-        end else if (force_trig && waiting) begin
+        end else if (force_trig && waiting && !tick) begin
             forced    <= 1'b1;
         end else if (tick) begin
+            if (force_trig && waiting) forced <= 1'b1;    // even on a tick, this sample is still stored
             case (state)
                 S_PRE: begin                              // store the pre samples before the trigger first
                     wa <= wa + 1'b1;
@@ -484,6 +485,8 @@ endmodule
 - `hit_edge` holds when the previous sample `prev` is 0 and the present one is 1. The first sample after `arm` has no `prev`, so it is not taken as a rising edge
 - The number written after the trigger is 4095 − `pre`, which equals the 12-bit bitwise inversion `~pre`
 - `force_trig` comes for only one clock, so it is remembered in `forced` and used at the next `tick` (with a large `div` it does not necessarily come in the same clock as `tick`)
+- Even when `force_trig` comes on the same clock as `tick`, that sample is stored. The first version only set `forced` without advancing the address, and one sample was lost
+  (every time at 27 MS/s; found on 2026-12-16 by the hardware test of 8-16)
 
 ### la.v — receive the settings, send what was stored
 
@@ -1282,7 +1285,7 @@ Simulated and calculated values. Not measured on hardware.
 | Time to send to the PC | 0.355 s (4097 bytes, 115 385 bps) | calculation, Fig. 5 |
 | Transmit and receive error | +0.16 %, −2.34 % (inside the range of 7-6, −4.35 to +5.55 %) | calculation |
 | VCD times | every 1 µs at 1 MS/s, trigger at 1 024 000 000 ps | `test_la.py` |
-| Place-and-route speed | 121.5–127.4 MHz, margin over 27 MHz | nextpnr |
+| Place-and-route speed | 142.7–148.8 MHz, margin over 27 MHz | nextpnr |
 
 Values to check on hardware: whether the VCDs of the homemade analyzer and the AD3 Logic give the same sequence, whether 115 200 bps goes through the USB serial port, and whether the transitions fall within ±1 sample at 27 MS/s.
 
@@ -1300,16 +1303,17 @@ The files are `sim/06-la-capture.v` (`capture.v`), `sim/06-la.v` (`la.v`), `sim/
 | lint (`-Wall`, `capture.v`, `la` as top, `top` as top) | 0 warnings | 0 / 0 / 0 | Agrees |
 | Test (`tb_la`, Verilator) | ok on all 12 lines, PASS | ok on all 12 lines, PASS (7.5 seconds) | Agrees |
 | Test (`tb_la`, Icarus Verilog) | ok on all 12 lines, PASS | ok on all 12 lines, PASS (1 minute 28 seconds) | Agrees |
+| Samples lost when stopped with `F` (`sim/06-la-force-tb.v`, Icarus Verilog) | none | None with `div` 1, 4 and 27. The `capture` before the fix lost 1 sample every time with `div` 1, and in 1 case out of 4 with `div` 4. Test 3 above keeps the input at 0x55, so the loss could not be seen | Agrees |
 | `test_la.py` | all 7 ok | all 7 ok (without `la_dump*.txt`, 4 ok and 3 skipped) | Agrees |
-| 9K synthesis (Yosys 0.33) | (not in the text) | LUT 373 (125 + 65 + 80 + 103), FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9), ALU 135, DP 2, IBUF 10, OBUF 4 | Supplement |
-| 9K place-and-route (`--freq 27`) | 121.5–127.4 MHz | `Max frequency` 121.48–127.39 MHz (4 runs: `--seed` 1, 2, 3 and none; 127.39 MHz with none), all PASS at 27.00 MHz. LUT4 507, ALU 162, DFF 270, BSRAM 2 / 26, IOB 14 | Agrees |
+| 9K synthesis (Yosys 0.33) | (not in the text) | LUT 357 (111 + 67 + 78 + 101), FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9), ALU 135, DP 2, IBUF 10, OBUF 4 | Supplement |
+| 9K place-and-route (`--freq 27`) | 142.7–148.8 MHz | `Max frequency` 142.73–148.83 MHz (4 runs: `--seed` 1, 2, 3 and none; 147.32 MHz with none), all PASS at 27.00 MHz. LUT4 544, ALU 162, DFF 270, BSRAM 2 / 26, IOB 14 | Agrees |
 | 9K `gowin_pack` | the bitstream is made (programming not done) | the `.fs` was made | Agrees |
-| 20K synthesis, place-and-route, `.fs` (`top.v` unchanged, `sim/06-la-20k.cst`, Yosys 0.70+16) | goes through | LUT4 507, DFF 270, BSRAM 2 / 46, IOB 14, max frequency 272.33 MHz (PASS at 27 MHz, one run without `--seed`; run again after moving the pins off IO85 (position 04), it was 224.06 MHz before). nextpnr gave 1 warning that it could not route the `ch[2]` (pin 77) line on the dedicated path, and routed it with ordinary routing | Agrees |
+| 20K synthesis, place-and-route, `.fs` (`top.v` unchanged, `sim/06-la-20k.cst`, Yosys 0.70+16) | goes through | LUT4 544, DFF 270, BSRAM 2 / 46, IOB 14, max frequency 288.52 MHz (PASS at 27 MHz, one run without `--seed`; run again on 2026-12-16 after fixing `capture`). nextpnr gave 1 warning that it could not route the `ch[2]` (pin 77) line on the dedicated path, and routed it with ordinary routing | Agrees |
 | Readings of Fig. 4 and Fig. 5 | X1 0x7F, X2 0x80, decoded 0x44, 0x80, 0x81 | same as the readings of `logic-fence check` | Agrees |
 
 </details>
 
-The GW1NR-9 has 8640 LUTs and 6480 flip-flops, so both usages are about 5 %. On the 20K (GW2AR-18) it is LUT4 507 / 20 736 and DFF 270 / 15 552, both under 3 %.
+The GW1NR-9 has 8640 LUTs and 6480 flip-flops, so the usage is about 6 % of the LUTs and 4 % of the flip-flops. On the 20K (GW2AR-18) it is LUT4 544 / 20 736 and DFF 270 / 15 552, both under 3 %.
 Not verified: the USB serial port on hardware (whether the BL616 of the 20K and the BL702 of the 9K pass 115 200 bps), the current of the input pull-downs, comparison with the AD3 Logic, and programming and operation on the 20K.
 
 ## Sources
