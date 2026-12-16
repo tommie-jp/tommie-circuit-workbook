@@ -114,7 +114,7 @@ class Board:
     def drain(self, quiet=0.4, limit=10.0):
         """ポートを閉じていた間の行を捨てる。戻り値は捨てた字の数。
         閉じている間に送られた行は USB シリアルの側にたまり、開くとまとめて届く (60 秒で 54 行。2026-12-16 に実機で確認)。
-        名乗りは 1 秒に 1 行なので、quiet 秒黙ったら、たまっていた分は終わっている"""
+        回路IDとビルドIDの行は 1 秒に 1 行なので、quiet 秒黙ったら、たまっていた分は終わっている"""
         dropped, now = 0, time.monotonic()
         last, end = now, now + limit
         while now - last < quiet and now < end:
@@ -158,7 +158,7 @@ class Board:
             except AssertionError as e:
                 if row:
                     break
-                raise CannotMeasure(f"名乗りの行が来ない。BL616 の UART が止まっていれば USB を挿し直す (8-26 のおまけ)。{e}") from None
+                raise CannotMeasure(f"回路IDとビルドIDの行が来ない。BL616 の UART が止まっていれば USB を挿し直す (8-26 のおまけ)。{e}") from None
             if (row["id"], row["build"]) == (self.case_id, self.build_mark):
                 return
         raise CannotMeasure(f"別の回路が動いている: {row['id']} build={row['build']:08x} (書いたのは {self.build_mark:08x})")
@@ -175,7 +175,7 @@ class Board:
         return got
 
     def handover(self, byte):
-        """名乗りをやめさせ、試験する回路の txd につなぐ。行と行の間で送る"""
+        """回路IDとビルドIDの行を止めさせ、試験する回路の txd につなぐ。行と行の間で送る"""
         self.reports(1)
         return self.exchange(byte, 1)
 

@@ -178,7 +178,7 @@ def read_line(port, timeout):
 
 
 def load(board, text):
-    """パターンを入れ、化けずに届いたかを見る。名乗りの行から治具へつなぎ替えたあとで呼ぶ"""
+    """パターンを入れ、化けずに届いたかを見る。回路IDとビルドIDの行から治具へつなぎ替えたあとで呼ぶ"""
     time.sleep(0.05)
     board.port.reset_input_buffer()
     board.port.write(text.encode())
@@ -192,11 +192,11 @@ def play(board, run_no, count, bits, depth=DEPTH):
 
 
 def switch(board):
-    """名乗りの行が終わった所で、改行 1 字で治具につなぎ替える"""
+    """回路IDとビルドIDの行が終わった所で、改行 1 字で治具につなぎ替える"""
     try:
         board.reports(1)
     except AssertionError as e:
-        raise hw.CannotMeasure(f"治具につなぎ替える前に名乗りの行が止まった。{e}") from None
+        raise hw.CannotMeasure(f"治具につなぎ替える前に回路IDとビルドIDの行が止まった。{e}") from None
     board.port.write(b"\n")
 
 

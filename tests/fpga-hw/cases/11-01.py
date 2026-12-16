@@ -29,7 +29,7 @@ def model(state, op, inp):
 
 
 class Board(hw.Board):
-    """名乗りも測定も JTAG なので、シリアルポートは使わない。名乗りは check の頭で確かめる"""
+    """回路IDとビルドIDも測定も JTAG なので、シリアルポートは使わない。回路IDとビルドIDは check の頭で確かめる"""
 
     def identify(self):
         pass

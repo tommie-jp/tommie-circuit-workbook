@@ -5,13 +5,16 @@
  * 集め方が食い違うと「検査は通ったのに目次に無い」題が出るため、1 か所に置く。
  */
 
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BOOKS } from './books.mjs';
 import { validateEntry } from './entry.mjs';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
+
+/** 冊の外にあるが、図のフェンスを持つ道具の説明。おまけと同じ扱いで、検査と図に回す。 */
+const TOOL_READMES = ['tests/fpga-hw/README.md'];
 
 /**
  * 冊の章のディレクトリの下の .md を全部 (深さを問わず)。README.md は除く。
@@ -29,13 +32,14 @@ export function listEntryPaths(root = ROOT) {
  * おまけ: 章のディレクトリの下のフォルダに置いた `README.md` (例 `06-fpga/08-fpga-board/03-litex-bios/README.md`)。
  * 題ではない (front matter も目次の行も無い) が、図のフェンスを持つことがあるので、検査 (`check.mjs`) と
  * 図 (`figures.mjs`・`render.mjs`) は題と一緒に回す。章の目次の `README.md` は入れない。
+ * 道具の説明 (`TOOL_READMES`) も同じ扱いにする。
  */
 export function listExtraPaths(root = ROOT) {
   const inFolder = (book) => (path) => relative(join(root, book.dir), path).split(sep).length >= 3;
-  return BOOKS.flatMap((book) => walk(join(root, book.dir)).filter(inFolder(book)))
+  const extras = BOOKS.flatMap((book) => walk(join(root, book.dir)).filter(inFolder(book)))
     .filter((path) => path.endsWith(`${sep}README.md`))
-    .map((path) => relative(root, path).split(sep).join('/'))
-    .sort();
+    .map((path) => relative(root, path).split(sep).join('/'));
+  return [...extras, ...TOOL_READMES.filter((path) => existsSync(join(root, path)))].sort();
 }
 
 /** おまけを読む (front matter の検査はしない)。 */

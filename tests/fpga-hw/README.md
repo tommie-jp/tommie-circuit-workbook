@@ -22,8 +22,48 @@ npm run fpga:test                # この道具の試験 (ボード無しで回�
 | 表示 | 終了コード | 意味 |
 | --- | --- | --- |
 | 合格 | 0 | 全部の数が期待値に合った |
-| 不合格 | 1 | 名乗りは届いたが、数が合わないか、回路が答えない |
+| 不合格 | 1 | 回路IDとビルドIDは合ったが、数が合わないか、回路が答えない |
 | 測れない | 2 | ビルド・書き込み・USB の失敗か、別の回路が動いている。回路の良し悪しは分からない |
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/tests/fpga-hw/plantuml/README-1.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
+```plantuml
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam ConditionEndStyle hline
+title 図1 1 題の流れ。回路の良し悪しを言えるのは、回路IDとビルドIDが合ってから
+
+start
+:中身と nextpnr の版からビルドIDを計算;
+if (同じビルドIDの .fs がある?) then (ある)
+  :前の .fs を使う;
+else (無い)
+  :yosys → nextpnr → gowin_pack;
+endif
+:openFPGALoader で SRAM に書く;
+:回路IDとビルドIDを読む;
+if (書いた回路の ID と同じ?) then (はい)
+  :題の check\n数を読み、期待値と比べる;
+  if (道具・USB・治具は正常?) then (はい)
+    if (数が全部合う?) then (はい)
+      :<back:#C8E6C9>合格 (0)</back>;
+    else (いいえ・答えない)
+      :<back:#FFCDD2>不合格 (1)</back>;
+    endif
+  else (いいえ)
+    :<back:#FFE0B2>測れない (2)</back>;
+  endif
+else (違う・来ない)
+  :<back:#FFE0B2>測れない (2)</back>;
+endif
+stop
+@enduml
+```
+
+</details>
 
 記録は `out/fpga-hw/<id>.json`、ビルドの記録は `out/fpga-hw/build/` に残る。中身の同じ回路は作り直さない。
 
@@ -33,29 +73,95 @@ npm run fpga:test                # この道具の試験 (ボード無しで回�
 
 ## 仕組み
 
-- FPGA は 1 秒に 1 回 `@T id=2-7 build=0x… period=0x…` の行を送る (`rtl/hw-report.v`)。数は 16 進 8 桁。**FPGA は合否を言わない**
-- `build` は Verilog と制約ファイルから作る印。書いた物と違えば「測れない」にする (前の回路が残ったまま合格にしない)
-- もともと UART で話す回路は、15-9 では `hw_handover` が先に名乗りを送り、PC から 1 字届いたら回路の `txd` につなぎ替える。8-26 は JTAG で読む (次の節)
+- FPGA は 1 秒に 1 回 `@T id=2-7 build=0x… period=0x…` の行を送る (`rtl/hw-report.v`)。`id` が回路ID (題の番号)、`build` がビルドID。数は 16 進 8 桁。**FPGA は合否を言わない**
+- ビルドIDは、Verilog と制約ファイルなどの中身から作る印。書いた物と違えば「測れない」にする (前の回路が残ったまま合格にしない)
+- もともと UART で話す回路は、15-9 では `hw_handover` が先に回路IDとビルドIDを送り、PC から 1 字届いたら回路の `txd` につなぎ替える。8-26 は JTAG で読む (次の節)
 - 本文の回路は変えない。端子や監視を足すのは `rtl/` の包みの側
 
 ## JTAG の窓口 (8-26)
 
-題が UART を使うとき、名乗りと測った数は JTAG で読む。題の `rxd`・`txd` は、初めからボードの USB シリアルにつないだままにできる。
+題が UART を使うとき、回路IDとビルドIDと測った数は JTAG で読む。題の `rxd`・`txd` は、初めからボードの USB シリアルにつないだままにできる。
 USB のケーブルは 1 本で足り、書き込みの石 (BL616) が両方を受け持つ。
 
-```text
-PC ─ USB ─ BL616 ─┬─ UART ─ 題の回路 (256 字のエコー)
-                  └─ JTAG ─ GW_JTAG ─ 窓口 (build・id・線を通った数)
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/tests/fpga-hw/plantuml/README-2.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam rectangle {
+  RoundCorner 6
+}
+title 図2 USB 1 本の中に、題の UART と、数を読む JTAG が別々に通る
+
+rectangle "PC" as PC #E8F0FE {
+  rectangle "シリアルポート\n256 字を送って受ける" as SER
+  rectangle "OpenOCD\n番地を送って値を読む" as OCD
+}
+rectangle "BL616\n(USB ⇔ UART・JTAG)" as BL #F3E5F5
+rectangle "FPGA" as FPGA {
+  rectangle "題の回路\n256 字のエコー" as DUT #E6F4EA
+  rectangle "hw_line × 2\n立ち下がりの回数\n一番短い 0 の幅" as LINE #FFF8E1
+  rectangle "GW_JTAG と hw_jtag\n回路IDとビルドID\n測った数" as JTAG #FFF8E1
+}
+
+SER <--> BL : USB
+OCD <--> BL : USB
+BL <--> DUT : UART\n(rxd・txd)
+BL <--> JTAG : JTAG
+DUT --> LINE : rxd と txd を見る
+LINE --> JTAG : 数
+@enduml
 ```
+
+</details>
 
 - `rtl/hw-jtag.v` の `hw_jtag` に値を並べ、`cases/` の `JTAG` に同じ順で名前を書く。PC は OpenOCD (OSS CAD Suite に入っている) で読む
 - `hw_line` が `rxd` と `txd` の立ち下がりの回数と、一番短い 0 の幅を測る。字が返らないとき、この数で分ける:
-  FPGA に届いていないか、FPGA は送ったのに PC に届いていなければ「測れない」。届いたのに FPGA が正しく答えなければ「不合格」
+  FPGA に届いていないか、FPGA は送ったのに PC に届いていなければ「測れない」。届いたのに FPGA が正しく答えなければ「不合格」(図3)
 - FPGA からは送れない。PC が読みに行く。書き込み (openFPGALoader) と同時には使えない
 - **TCK は `BUFG` に載せ、入力は立ち下がりで受ける。** どちらかを欠いた回路は、配置によってビットが化けた。nextpnr の報告では合格だったので、合成が通っただけでは信用しない
 - OpenOCD を使うと `/dev/ttyUSB0` (JTAG 側) が消え、USB を挿し直すまで戻らない。UART の側と、openFPGALoader の書き込みには響かない
 - 書くときは IR `0x43` で {番地, 値} の 40 ビットを送る (`hw_jtag_bus`)。番地の一番上のビットが 1 なら書く。使うのは TD4 のデバッガだけ
 - `GW_JTAG` は FPGA に 1 個しか無い。Gowin のロジックアナライザ (GAO) とは一緒に使えない
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/tests/fpga-hw/plantuml/README-3.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
+```plantuml
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam ConditionEndStyle hline
+title 図3 8-26 の判定。線を通った数で、道の失敗と回路の失敗を分ける
+
+start
+if (rxd の立ち下がりが期待の回数?) then (はい)
+  if (256 字がそのまま返った?) then (はい)
+    if (txd の数・err_n なども合う?) then (はい)
+      :<back:#C8E6C9>合格</back>;
+    else (いいえ)
+      :<back:#FFCDD2>不合格</back>;
+    endif
+  else (いいえ)
+    if (txd の回数と幅は正しい?) then (はい)
+      :<back:#FFE0B2>測れない</back>\n<back:#FFE0B2>FPGA → PC の道で化けた</back>;
+    else (いいえ)
+      :<back:#FFCDD2>不合格</back>\n<back:#FFCDD2>FPGA が正しく答えていない</back>;
+    endif
+  endif
+else (いいえ)
+  :<back:#FFE0B2>測れない</back>\n<back:#FFE0B2>PC → FPGA の道で化けた</back>;
+endif
+stop
+@enduml
+```
+
+</details>
 
 2026-12-16 に手元の 20K で 4 回とも合格し、`--broken` (ボーレートが半分) では 2 回とも不合格になった。「測れない」に分ける所は、ボード無しの試験でしか確かめていない。
 
@@ -72,6 +178,49 @@ npm run fpga:td4 -- "halt; load 06-fpga/11-cpu/sim/06-td4-timer.s; break 3; run;
 npm run fpga:hw -- 11-1          # 実機テスト。でたらめなプログラムを 1 命令ずつ、Python のモデルと突き合わせる
 ```
 
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/tests/fpga-hw/plantuml/README-4.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam rectangle {
+  RoundCorner 6
+}
+title 図4 td4_core は変えず、クロック・リセット・命令・IN を外から握る
+
+rectangle "PC\ntd4dbg.py と td4.py" as PC #E8F0FE
+rectangle "FPGA" as FPGA {
+  rectangle "hw_jtag_bus\n番地つきの読み書き" as BUS #FFF8E1
+  rectangle "実行の制御\n停止・再開・n 命令\nブレークポイント" as CTL #FFF8E1
+  rectangle "プログラム\n16 番地 × 8 ビット" as PROG #FFF8E1
+  rectangle "渡す命令\nINJECT" as INJ #FFF8E1
+  rectangle "命令の切り替え" as MUX #FFF8E1
+  rectangle "IN の切り替え\nJTAG の値かピン" as INSEL #FFF8E1
+  rectangle "td4_core\n(11-1 のまま)" as CPU #E6F4EA
+}
+rectangle "DIP スイッチ" as DIP
+
+PC <--> BUS : OpenOCD\n(JTAG)
+BUS --> CTL
+BUS --> PROG
+BUS --> INJ
+BUS --> INSEL
+DIP --> INSEL
+PROG --> MUX : ふだん
+INJ --> MUX : レジスタを書くとき
+CTL --> CPU : cpu_clk と\nリセット
+MUX --> CPU : 命令
+INSEL --> CPU : IN
+CPU --> BUS : PC・A・B・OUT・桁上げ
+@enduml
+```
+
+</details>
+
 - `rtl/td4-debug.v` が回路、`td4.py` が操作、`td4dbg.py` が CLI。端子と制約ファイルは 8-22 と同じ。DIP スイッチはつながなくても動く
 - **`td4_core` は変えない。** 1 命令が 1 クロックなので、止める・1 命令進めるのは、CPU のクロックを出す数で決まる
 - レジスタを書く口は無い。止めている間に、ROM の代わりに `MOV A,Im` などの命令を渡して 1 クロック進める。
@@ -83,7 +232,7 @@ npm run fpga:hw -- 11-1          # 実機テスト。でたらめなプログラ
 
 ## 道具の版
 
-**TD4 のデバッガは、OSS CAD Suite 2026-10-14 では動かなかった。2026-12-15 を使う。** 古い版では名乗りは読めるのに CPU がリセットから出ず、「5 秒待っても止まらない」になる。
+**TD4 のデバッガは、OSS CAD Suite 2026-10-14 では動かなかった。2026-12-15 を使う。** 古い版では回路IDとビルドIDは読めるのに CPU がリセットから出ず、「5 秒待っても止まらない」になる。
 
 - 同じ合成結果 (`top.json`) を配置配線し直すと、2026-10-14 の nextpnr は 4 回とも誤動作、2026-12-15 は 3 回とも正しく動いた。合成後の回路のシミュレーションは正しく、nextpnr の時間の報告も合格だった
 - 誤動作した回路では、リセットと停止の網を、nextpnr が「is routed using segments」と言う長い線に通していた。その後の版で Apicula が GW2A の segment を減らしている ([apicula #565](https://github.com/YosysHQ/apicula/pull/565))。ただし、これが直した変更かどうかは確かめていない
@@ -93,10 +242,42 @@ npm run fpga:hw -- 11-1          # 実機テスト。でたらめなプログラ
 
 数えた値だけでは分からない、1 クロック単位のずれを見る。治具 (`rtl/hw-wave.v`) がパターンを再生しながら、同じクロックで信号を記録する。
 
-```text
-PC ─ USB シリアル ─ 治具 ─ stim (1 クロック 1 語) → 題の回路
-                      └── 記録 (1024 クロック) ← probe
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/tests/fpga-hw/plantuml/README-5.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
+```plantuml
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam sequenceMessageAlign center
+title 図5 同じ STIM を実機とシミュレーションに流し、1 クロックずつ比べる
+
+participant "iverilog\n(PC の中)" as SIM
+participant "hw_wave.py" as PC #E8F0FE
+participant "治具 hw_wave" as JIG #FFF8E1
+participant "題の回路\nwave_dut" as DUT #E6F4EA
+
+PC -> SIM : STIM
+SIM --> PC : 期待値
+PC -> JIG : 回路IDとビルドIDの行を止める (1 字)
+PC -> JIG : L 16 進の STIM E
+JIG --> PC : L 語の数と CRC
+note over PC : CRC が違えば測れない
+loop 3 回
+  PC -> JIG : G
+  JIG -> DUT : リセット 8 クロック
+  loop 記録の長さ (1024 クロック)
+    JIG -> DUT : stim を 1 語
+    DUT --> JIG : probe を記録
+  end
+  JIG --> PC : D 何回めか・語の数・記録・CRC
+end
+note over PC : 期待値と比べ、VCD を残す
+@enduml
 ```
+
+</details>
 
 1. `hw_wave.py` が `STIM` を 16 進の字で送る。FPGA は受けた語の数と CRC を返し、PC が確かめる
 2. `G` で 8 クロックのリセットのあと再生する。記録は CRC と、何回めかの番号を付けて返る
@@ -118,7 +299,7 @@ PC ─ USB シリアル ─ 治具 ─ stim (1 クロック 1 語) → 題の回
 - UART は 1 ビット 16 クロックまでしか縮められず、1024 クロックには 6 字しか入らない。7-10 は記録を 2048 クロックに延ばし、題のままの回路 (FIFO 16 字) と、
   FIFO を 2 字にして送信だけ遅くした回路を並べて、あふれて字を捨てる所まで見る。**題のままの 16 字の FIFO があふれる所は見ていない** (1296 字目で、記録に入らない)
 - 記録を延ばすには、題の `DEPTH` と、包みの `hw_wave` の `AW` (2<sup>AW</sup> クロック) をそろえて変える
-- 記録に入らない量は、名乗りの行で別に送れる。10-4 は電源を入れた直後に 8 ビット × 8 ビットの 65 536 通りを全部掛け、積を順に足した数を送る。
+- 記録に入らない量は、回路IDとビルドIDの行で別に送れる。10-4 は電源を入れた直後に 8 ビット × 8 ビットの 65 536 通りを全部掛け、積を順に足した数を送る。
   FPGA は合否を言わず、PC が自分で計算した数と比べる。掛けるのは 2 つの回路を 1 回ずつで、合計が偶然合う間違いは見逃す。
   `--broken` は `mcand` を 14 ビットにした回路で、a と b がどちらも 128 以上の組だけが違う
 
@@ -127,6 +308,48 @@ PC ─ USB シリアル ─ 治具 ─ stim (1 クロック 1 語) → 題の回
 ## クロックが 2 つの題 (9-8)
 
 読む側のクロックに MS5351 (15-9。27 MHz とは別の水晶) を使い、`rtl/hw-wave2.v` で読む側の再生と記録を足す。`hw-wave.v` は変えない。
+
+![ブロック図](https://tommie-jp.github.io/tommie-circuit-workbook/tests/fpga-hw/plantuml/README-6.svg)
+
+<details><summary>図の元 (PlantUML)</summary>
+
+```plantuml
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam sequenceMessageAlign center
+title 図6 偶数回めで試験し、次の奇数回めに読む側の記録を取り出す
+
+participant "PC" as PC #E8F0FE
+participant "hw_wave\n(27 MHz の側)" as W #FFF8E1
+participant "題の FIFO" as DUT #E6F4EA
+participant "hw_rclk_side\n(読む側の記録)" as R #FFF8E1
+
+PC -> W : L STIM E
+PC -> W : G (1 回め)
+W -> R : 読む側のパターンを控える
+W --> PC : D (使わない)
+loop 10.125 MHz と 25 MHz で 5 回ずつ
+  group 偶数回め = 試験
+    PC -> W : G
+    W -> DUT : 27 MHz で書く
+    R -> DUT : rclk で読む
+    DUT --> R : 読む側を記録
+    DUT --> W : 書く側を記録
+    W --> PC : D 書く側の記録
+  end
+  group 奇数回め = 取り出し
+    PC -> W : G
+    W -> R : 次の試験のパターンを控える
+    R --> W : 貯めた記録
+    W --> PC : D 読む側の記録
+  end
+  note over PC : 両方の記録を決まりと比べる
+end
+@enduml
+```
+
+</details>
 
 - 再生は 2 回で 1 組。偶数回めが試験で、次の奇数回めに、読む側の記録を取り出す。1 回めは読む側のパターンを控えるだけ
 - 動いている間に治具がクロックをまたがせるのは、始まりの合図 1 ビットと、グレイコードにしたクロックの番号だけ。相手の番号も一緒に記録する
@@ -189,7 +412,7 @@ PC ─ USB シリアル ─ 治具 ─ stim (1 クロック 1 語) → 題の回
 - LED の光・画面・音・ピンの電圧。FPGA の中の数しか見ない。**合格しても、題の `measured:` は付けない**。代わりに front matter に `hwtest: <合格した日>` を書く
 - 水晶のずれ。FPGA は同じ 27 MHz で自分を数える。2-7 は行の間隔を PC の時計でも見るが、2 % までの粗い確かめ
 
-## 「名乗りの行が来ない」とき
+## 「回路IDとビルドIDの行が来ない」とき
 
 壊れた回路が 0x00 を流し続けると、ボードの USB シリアル (BL616) が黙り、そのあとはどの回路を書いても字が来ない。
 2026-12-15 には、BL616 の端末も答えず、USB のバスリセットでも戻らなかった。**USB のケーブルを挿し直す。**

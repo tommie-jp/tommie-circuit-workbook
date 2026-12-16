@@ -25,3 +25,13 @@ test('lists the extras (おまけ) as README.md in a folder beside the exercises
   assert.deepEqual(listExtraPaths(root), ['06-fpga/08-fpga-board/27-litex/README.md']);
   assert.deepEqual(listEntryPaths(root), ['06-fpga/08-fpga-board/27-board.md']);
 });
+
+test('lists the README of a tool that has figures, when it exists', () => {
+  const root = mkdtempSync(join(tmpdir(), 'collect-'));
+  mkdirSync(join(root, 'tests', 'fpga-hw'), { recursive: true });
+  mkdirSync(join(root, 'tests', 'pico'), { recursive: true });
+  for (const name of ['fpga-hw/README.md', 'pico/README.md']) writeFileSync(join(root, 'tests', name), '# x\n');
+
+  assert.deepEqual(listExtraPaths(root), ['tests/fpga-hw/README.md']);
+  assert.deepEqual(listEntryPaths(root), []);
+});
