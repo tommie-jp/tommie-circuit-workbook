@@ -71,7 +71,17 @@ class HwTest(unittest.TestCase):
         cases = run.load_cases()
         self.assertEqual(run.select(cases, [], True), ["7-2", "7-10", "9-8", "10-2", "10-3", "10-4", "10-13", "16-5"])
         self.assertEqual(run.select(cases, ["2-7", "10-3"], True), ["10-3"])
-        self.assertEqual(run.select(cases, [], False), list(cases))
+        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-8-long", "15-3-wait")])
+
+    def test_slow_cases_run_only_when_named(self):
+        cases = run.load_cases()
+        self.assertNotIn("15-3-wait", run.select(cases, [], False))
+        self.assertEqual(run.select(cases, ["15-3-wait"], False), ["15-3-wait"])
+
+    def test_notes_do_not_decide_the_result(self):
+        board = hw.Board(None, "2-7", 0)
+        board.note("a", 123)
+        self.assertEqual(board.results, [{"name": "a", "got": 123, "want": "記録だけ", "ok": True}])
 
     @unittest.skipUnless(shutil.which("iverilog"), "iverilog が無い")
     def test_report_circuit_sends_lines(self):

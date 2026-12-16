@@ -264,6 +264,10 @@ class Board:
     def _add(self, name, got, want, is_ok):
         self.results.append({"name": name, "got": got, "want": want, "ok": is_ok})
 
+    def note(self, name, got):
+        """記録に残すだけの数。個体や温度で変わる物に使い、合否には入れない"""
+        self._add(name, got, "記録だけ", True)
+
     def equal(self, name, got, want):
         self._add(name, got, want, got == want)
 

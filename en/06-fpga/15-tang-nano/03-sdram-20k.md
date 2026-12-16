@@ -7,14 +7,14 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: da81f3570e560cfee4cfd6ea04fc12596f00270e
+ja: 60a588a1fc7240c27364e0fd89f5b17c3cdc1986
 ---
 
 # 15-3 Read and Write the SDRAM of the 20K — Initialization, Refresh, CAS Latency
 
 > [!WARNING]
-> **On a real Tang Nano 20K, it has been checked that every word can be written and read back** (2026-12-16, "Results on hardware" below).
-> **Whether the refresh is effective has not been checked.** The light of the result LEDs, running from batteries, and the margin when the temperature or supply changes have not been looked at either.
+> **On a real Tang Nano 20K, it has been checked that every word can be written and read back and that the refresh is effective** (2026-12-16 and 17, "Results on hardware" below).
+> The light of the result LEDs, running from batteries, and the margin when the temperature or supply changes have not been looked at.
 > Fig. 2 and the times such as the refresh interval are values of a simulation that uses a home-made SDRAM model.
 
 The FPGA of the Tang Nano 20K (GW2AR-18) holds **64 Mbit of SDRAM** inside its package. That is about 80 times the block RAM (828 kbit),
@@ -500,12 +500,33 @@ The `top` of the text was made to repeat the test of all the words. The written 
 | data taken one clock later (`RD_LAT` = 3) | `FAIL` (in the model every word mismatches) | **every word was read correctly**. Only the clocks per run grew, to 33 849 648 |
 | refresh after initialization removed | the contents fade, `FAIL` | **`PASS`** |
 
-- **`RD_LAT` = 3 probably worked because the value stays on the lines after the SDRAM lets go of them** (not checked). The model puts the released lines in the no-value state (Z) at once, hence the difference.
-  A value left on the lines cannot be relied on, so keep `RD_LAT` = 2 as in the text
-- **Without refresh the contents probably survived because only about 0.6 seconds pass between writing and reading.** 64 ms is the interval within which every bit is guaranteed to hold, not the moment at which bits fade.
-  `PASS` in this test is no proof that the refresh works
+In this test only about 0.6 seconds pass between writing and reading. `PASS` alone does not prove that the refresh and the moment of reading are right, so the following 2 were added.
 
-Not checked: the effect of the refresh, the delay of the inverted clock, the part number of the chip inside and the true waiting times, the margin when the temperature or supply changes, and the light of the LEDs.
+**Write, wait, then read** (2026-12-17, `npm run fpga:hw -- 15-3-wait`). Every word was written, and after a wait read back, counting the mismatched words. Without refresh, the range of 4 tries is given.
+
+| Wait | With refresh | Without refresh |
+| --- | --- | --- |
+| 0 to 2 s | 0 (only 0 s was tried) | 0 |
+| 4 s | — | 0 to 1 |
+| 8 s | — | 13 to 22 |
+| 16 s | — | 305 to 450 |
+| 32 s | — | 4,209 to 6,058 |
+| 64 s | **0** | **45,480 to 61,796** (2 to 3 %) |
+
+- **The refresh is effective.** When it stops, words start to fade within seconds; when it continues, not one word fades even after 64 seconds
+- 64 ms is the interval within which every bit is guaranteed to hold, not the moment at which bits fade. At room temperature most bits remain even after a minute.
+  A circuit that breaks the guarantee still works in a short test. The time until bits fade depends on the chip and the temperature
+
+**Change the moment of reading** (same test). The clock after READ on which the lines are read was changed, and every word was compared.
+
+| From READ to reading | 1 clock | 2 (the text) | 3, 4, 5 | 6, 7 |
+| --- | --- | --- | --- | --- |
+| mismatched words | all | 0 | 0 | all |
+
+- The SDRAM puts out a word for only 1 clock, yet it could be read up to the 5th. This fits **the value staying on the lines for a while after the SDRAM lets go of them** (about 110 ns, 3 clocks).
+  The model puts the released lines in the no-value state (Z) at once, hence the difference. How long it stays is not guaranteed, so keep `RD_LAT` = 2 as in the text
+
+Not checked: the delay of the inverted clock, the part number of the chip inside and the true waiting times, the margin when the temperature or supply changes, and the light of the LEDs.
 
 ## Sources
 

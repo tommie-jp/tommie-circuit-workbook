@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: 9c5f0775dc48a145550f3780654fd9c126c27885
+ja: d05493898ff1364fa6e2a658b08659eaf3e1d8f4
 ---
 
 # 9-8 A bus across clock domains — Gray code and an asynchronous FIFO
@@ -15,7 +15,7 @@ ja: 9c5f0775dc48a145550f3780654fd9c126c27885
 > [!WARNING]
 > **The numbers in the tables and figures of the text come from simulation and from place-and-route (nextpnr) on a PC.**
 > On a real Tang Nano 20K it was checked that the `async_fifo` of the text delivers in order, and how empty and full behave (2026-12-16, "Results on hardware" below).
-> The `top_afifo` below (the top level that uses the PLL) and a real Tang Nano 9K have not been run.
+> The `top_afifo` below was run with only the PLL settings changed for the 20K. A real Tang Nano 9K has not been run.
 
 9-7 carried 1 bit across. A value of many bits (a bus) **breaks even when each bit is received through 2 stages**.
 Each bit has a different wire length, so at the receiving side's rising edge some bits have finished changing and others have not.
@@ -188,7 +188,7 @@ Info: Max delay posedge rclk         -> posedge pll.clock_in: 2.46 ns
 ```
 
 - The 8 × 8-bit memory became 2 `RAM16SDP4` (small RAMs built from LUTs). Block RAM (8-11) was not used
-- After place-and-route: LUT4 95, ALU 32, DFF 59, RAM16SDP4 2, rPLL 1. `gowin_pack` produced a bitstream (`top_afifo` was not programmed)
+- After place-and-route: LUT4 95, ALU 32, DFF 59, RAM16SDP4 2, rPLL 1. `gowin_pack` produced a bitstream (this bitstream for the 9K was not programmed)
 - The two crossing paths (write position → reading side, read position → writing side) show only a delay and get no pass/fail, as in 9-7.
   `rclk` is judged at 27 MHz (really 10.125 MHz), also as in 9-7. How to write the target is in 9-9
 
@@ -208,7 +208,7 @@ The testbench crossed the positions with 2-valued logic (skew between bits was o
 
 On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 9-8`) was run on a Tang Nano 20K.
 The writing side uses the 27 MHz crystal and the reading side a clock made from **another crystal** (the MS5351 on the board, 15-9). The phase between the two is not fixed and changes on every try.
-While the write and read rates were varied, it was tried 5 times each with the reading side at 10.125 MHz and 25 MHz.
+**Clock by clock.** While the write and read rates were varied, it was tried 5 times each with the reading side at 10.125 MHz and 25 MHz.
 
 | Where to look | Expected | Hardware |
 | --- | --- | --- |
@@ -218,9 +218,23 @@ While the write and read rates were varied, it was tried 5 times each with the r
 | Broken on purpose: full is never raised | the sequences differ | the test failed |
 
 - The clock number of the other side is known only to ±1 clock, so empty and full were counted as disagreeing only when they matched no value within that width
-- **Agreeing 10 times does not prove that rare failures do not exist.** Positions are put in Gray code and received through 2 stages to prevent failures that a few tries cannot show
 
-Not checked: how often metastability (9-6) occurs, the Gray-code positions themselves (not read out of the FPGA), and the failure when Gray code is replaced by binary.
+**A long run comparing Gray code and binary** (2026-12-17, `npm run fpga:hw -- 9-8-long`). The writing side ran at 27 MHz without a pause and the reading side at 3 frequencies, 20 seconds each.
+
+| Where to look | 10.125 MHz | 25 MHz | 33 MHz |
+| --- | --- | --- | --- |
+| words through the FIFO of the text | about 200 million | about 500 million | 540 million |
+| words out of order | 0 | 0 | 0 |
+| jumps in an 8-bit count passed in **Gray code** and received through 2 stages | 0 | 0 | 0 |
+| jumps in the same count passed in **binary** | 654,963 | 1,630,528 | 2,386,344 |
+
+- **The binary value jumped even when received through 2 stages.** As explained at the start, bits that have finished changing mix with bits that have not. The number of jumps depends on the placement and differed on every rebuild
+- **8 FIFOs that pass the positions in binary were built too, but the order was never broken.** The value jumps only right after the other side has moved, and full and empty are decided only by "equal or not",
+  so at that moment there probably really is room for (or a word of) 1 more. However, the **number of words inside**, found by subtracting positions, gave impossible values above the depth of 8 about 8 million times in 60 seconds.
+  A circuit that uses "how many more fit" would go wrong. Do not take a few working tries as a reason to use binary
+- `top_afifo` read with the PLL's 10.125 MHz for about 60 seconds, and `err` stayed 0
+
+Not checked: how often metastability (9-6) occurs, the Gray-code positions inside `async_fifo` themselves (not read out of the FPGA), and operation on a Tang Nano 9K.
 
 ## Sources
 
