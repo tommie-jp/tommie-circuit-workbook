@@ -19,25 +19,30 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/pico-extract.mjs
-      # wb-pico-sdk は Pico SDK 2.2.0 と arm-none-eabi-gcc を入れた Docker (06-fpga/00-tools/02 の作り方)。
-      - name: build wb-pico-sdk
+      # wb-pico-sdk (Pico SDK 2.2.0 と arm-none-eabi-gcc) と、その上の wb-picoemu は、一度作ったら控えて使い回す。
+      # 毎回作ると Ubuntu の配布元の調子で落ちる (2026-12-17 の 404)。作り直すのは、鍵に入れたファイルが変わったときと、
+      # 控えが消えたとき (GitHub は 7 日使わない控えを消す)。手で作り直すなら `gh cache delete <鍵>` の後に回す。
+      - id: images
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ runner.temp }}/pico-images.tar.zst
+          key: pico-images-${{ hashFiles('tests/pico/uf2/Dockerfile.pico-sdk', 'tests/pico/emu/Dockerfile.picoemu', '06-fpga/05-soft-fpga-pico/sim/picoemu-m33.patch') }}
+      - name: load images
+        if: steps.images.outputs.cache-hit == 'true'
+        shell: bash # パイプの途中の失敗も拾う (pipefail)
+        run: zstd -dc "$RUNNER_TEMP/pico-images.tar.zst" | docker load
+      - name: build images
+        if: steps.images.outputs.cache-hit != 'true'
+        shell: bash
         run: |
-          docker build -t wb-pico-sdk - <<'DOCKERFILE'
-          FROM ubuntu:24.04
-          ENV DEBIAN_FRONTEND=noninteractive
-          # Ubuntu のセキュリティ更新が出た直後は、一覧には新しい版があるのに .deb がまだ無い台に当たり、apt が 404 で
-          # 止まることがある (2026-12-17 の python3.12 の更新。security.ubuntu.com でも archive.ubuntu.com でも起きた)。
-          # 取れた .deb は /var/cache/apt/archives に残るので、install だけをやり直すと足りない分だけを取りに行く。
-          RUN set -eu; apt-get update; ok=0; \
-              for i in 1 2 3 4 5 6 7 8; do \
-                if apt-get install -y --no-install-recommends \
-                     ca-certificates git cmake ninja-build build-essential python3 gcc-arm-none-eabi \
-                     libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib; then ok=1; break; fi; \
-                echo "apt-get install が失敗 ($i 回目)。20 秒待ってやり直す"; sleep 20; \
-              done; \
-              [ "$ok" = 1 ]; rm -rf /var/lib/apt/lists/*
-          RUN git clone -q --depth 1 --branch 2.2.0 https://github.com/raspberrypi/pico-sdk /opt/pico-sdk
-          ENV PICO_SDK_PATH=/opt/pico-sdk
-          DOCKERFILE
+          docker build -t wb-pico-sdk - < tests/pico/uf2/Dockerfile.pico-sdk
+          docker build -f tests/pico/emu/Dockerfile.picoemu -t wb-picoemu .
+          docker save wb-pico-sdk wb-picoemu | zstd -T0 -3 -o "$RUNNER_TEMP/pico-images.tar.zst"
+      # 下の試験が落ちても控えは残るように、作った直後にしまう。
+      - if: steps.images.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ runner.temp }}/pico-images.tar.zst
+          key: ${{ steps.images.outputs.cache-primary-key }}
       - run: sh tests/pico/uf2/build.sh
       - run: sh tests/pico/emu/run.sh

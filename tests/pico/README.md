@@ -18,6 +18,9 @@
 `npm run pico:test` が A・A'・B (Docker 不要、`npm run all` に入る)、`npm run pico` が前提と D (Docker が要る)。
 B は `pip install rp2040-pio-emulator==0.88.0` が無ければ SKIP する。
 
+Docker のイメージの元は `uf2/Dockerfile.pico-sdk` と `emu/Dockerfile.picoemu`。Pico の CI (`.github/workflows/pico.yml`) は、
+作ったイメージを GitHub のキャッシュに控えて使い回し、この 2 つか `picoemu-m33.patch` が変わったときだけ作り直す。
+
 ## 取り出し
 
 `scripts/pico-extract.mjs` が、題の本文のコードブロックを `out/pico/` に取り出す。写しをコミットしない。
