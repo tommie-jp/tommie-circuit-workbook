@@ -4,12 +4,10 @@
 """
 import argparse
 import datetime
-import fcntl
 import importlib.util
 import json
 import os
 import sys
-import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import hw  # noqa: E402
@@ -41,6 +39,12 @@ def select(cases, ids, la_only):
     return [i for i in ids or cases if not la_only or uses_la(cases[i])]
 
 
+def make_board(case, port, mark):
+    if hasattr(case, "Board"):
+        return case.Board(port, case.ID, mark)
+    return hw_jtag.JtagBoard(port, case, mark) if hasattr(case, "JTAG") else hw.Board(port, case.ID, mark)
+
+
 def run_case(case, args):
     """戻り値は記録する辞書。status は pass・fail・error (測れない)"""
     record = {"id": case.ID, "broken": args.broken, "time": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
@@ -55,7 +59,7 @@ def run_case(case, args):
         hw.load(fs)
         try:
             with serial.Serial(name, hw.BAUD, timeout=0.2, exclusive=True) as port:
-                board = hw_jtag.JtagBoard(port, case, mark) if hasattr(case, "JTAG") else hw.Board(port, case.ID, mark)
+                board = make_board(case, port, mark)
                 board.drain()
                 board.identify()
                 case.check(board)
@@ -96,13 +100,12 @@ def main():
 
     out = os.path.join(hw.ROOT, "out", "fpga-hw")
     os.makedirs(out, exist_ok=True)
-    # ボードは 1 枚。別の作業ツリーから同時に動かさない
-    with open(os.path.join(tempfile.gettempdir(), "tommie-fpga-hw.lock"), "w") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            print("別の実機テストが動いている", file=sys.stderr)
-            return 2
+    try:
+        lock = hw.lock_board()
+    except hw.CannotMeasure as e:
+        print(e, file=sys.stderr)
+        return 2
+    with lock:
         records = []
         for i in ids:
             record = run_case(cases[i], args)

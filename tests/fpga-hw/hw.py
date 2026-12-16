@@ -1,9 +1,11 @@
 """実機テストの部品: ビルド・書き込み・シリアルの読み取り・判定。使い方は README.md"""
+import fcntl
 import glob
 import hashlib
 import os
 import re
 import subprocess
+import tempfile
 import time
 
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -21,6 +23,17 @@ class CannotMeasure(Exception):
 def parse_report(match):
     values = dict(p.split("=") for p in match[2].decode().split())
     return {"id": match[1].decode(), **{k: int(v, 16) for k, v in values.items()}}
+
+
+def lock_board():
+    """ボードは 1 枚。別の作業ツリーから同時に動かさない。戻り値を閉じるまで握る"""
+    lock = open(os.path.join(tempfile.gettempdir(), "tommie-fpga-hw.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        lock.close()
+        raise CannotMeasure("別の実機テストかデバッガが、ボードを使っている") from None
+    return lock
 
 
 def find_port(given=None):
@@ -44,8 +57,17 @@ def sh(args, cwd, log):
         raise CannotMeasure(f"{args[0]} が失敗した (終了コード {code})。{os.path.join(cwd, log)} を見る")
 
 
+def router_version():
+    """配置配線の版。同じ回路でも版で結果が変わり、古い版では実機で誤動作した回路がある (README の「道具の版」)"""
+    try:
+        done = subprocess.run(["nextpnr-himbaechel", "--version"], capture_output=True, text=True, timeout=60)
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        raise CannotMeasure("nextpnr-himbaechel が動かない。OSS CAD Suite の bin を PATH に足す (8-3 の 2)") from None
+    return (done.stdout + done.stderr).strip()
+
+
 def build(case, is_broken, root=ROOT):
-    """ビットストリームを作る。中身が同じなら前の物を使う。戻り値は (.fs の場所, 印)"""
+    """ビットストリームを作る。中身と道具の版が同じなら前の物を使う。戻り値は (.fs の場所, 印)"""
     files = {name: open(os.path.join(root, name)).read() for name in [RTL, *case.VERILOG, *case.CST]}
     if is_broken:
         name, old, new = case.BREAK
@@ -53,7 +75,7 @@ def build(case, is_broken, root=ROOT):
             raise CannotMeasure(f"壊す所が {name} に 1 つだけ見つからない: {old}")
         files = {**files, name: files[name].replace(old, new)}
     freq = str(getattr(case, "FREQ", 27))
-    digest = hashlib.sha256("\0".join([freq, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
+    digest = hashlib.sha256("\0".join([router_version(), freq, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
     out = os.path.join(ROOT, "out", "fpga-hw", "build", f"{case.ID}-{digest}")
     fs = os.path.join(out, "top.fs")
     if os.path.exists(fs):

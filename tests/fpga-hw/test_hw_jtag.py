@@ -81,7 +81,7 @@ class JtagTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("iverilog"), "iverilog が無い")
     def test_circuit_answers_over_jtag(self):
-        files = [os.path.join(hw.ROOT, n) for n in ["tests/fpga-hw/rtl/hw-jtag-tb.v", *CASE.VERILOG]]
+        files = [os.path.join(hw.ROOT, n) for n in ["tests/fpga-hw/rtl/hw-jtag-model.v", "tests/fpga-hw/rtl/hw-jtag-tb.v", *CASE.VERILOG]]
         with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, "tb")
             subprocess.run(["iverilog", "-g2012", "-DHW_BUILD=32'hc0de2026", "-s", "tb_jtag", "-o", out, *files], check=True)

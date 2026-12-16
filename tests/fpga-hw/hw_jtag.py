@@ -1,6 +1,7 @@
 """JTAG の窓口 (rtl/hw-jtag.v) を OpenOCD で読む。題の UART に触らずに、名前と数を取り出せる。使い方は README.md"""
 import re
 import subprocess
+import threading
 
 import hw
 
@@ -13,6 +14,65 @@ SETUP = ["adapter driver ftdi", "ftdi vid_pid 0x0403 0x6010", 'ftdi device_desc 
          "gdb_port disabled", "tcl_port disabled", "telnet_port disabled"]
 READ = ("init; for {{set a 0}} {{$a < {count}}} {{incr a}} {{irscan gw.tap 0x43; drscan gw.tap 8 $a; irscan gw.tap 0x42; "
         "lassign [drscan gw.tap 32 0 8 0] value addr; echo \"REG $a $value $addr\"}}; shutdown")
+
+# 標準入力の 1 行 (16 進 10 桁の {番地, 値}) ごとに、書いて読み返す。rtl/td4-debug-tb.v と同じ約束
+SERVE = ("init; while {[gets stdin line] >= 0} {irscan gw.tap 0x43; "
+         "drscan gw.tap 32 0x[string range $line 2 9] 8 0x[string range $line 0 1]; irscan gw.tap 0x42; "
+         "lassign [drscan gw.tap 32 0 8 0] value addr; puts \"REG $addr$value\"; flush stdout}; shutdown")
+WRITE = 0x80          # 番地の一番上のビット
+
+
+def openocd_args(script):
+    return ["openocd"] + [a for c in [*SETUP, script] for a in ("-c", c)]
+
+
+class Link:
+    """番地つきの読み書き。相手は OpenOCD (実機) か、同じ約束で話すシミュレーション。with で使う"""
+
+    def __init__(self, args, timeout=20):
+        self.args, self.timeout = args, timeout
+
+    def __enter__(self):
+        try:
+            self.process = subprocess.Popen(self.args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                            stderr=subprocess.STDOUT, text=True, errors="replace")
+        except FileNotFoundError:
+            raise hw.CannotMeasure(f"{self.args[0]} が無い。OSS CAD Suite の bin を PATH に足す (8-3 の 2)") from None
+        return self
+
+    def __exit__(self, *_):
+        try:
+            self.process.stdin.close()
+            self.process.wait(timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            self.process.kill()
+            self.process.wait()
+        self.process.stdout.close()
+
+    def transact(self, asks):
+        """asks は (番地, 書く値か None) の列。戻り値は、その番地の値の列 (書いたときは書いた後の値)"""
+        words = [(addr | (WRITE if value is not None else 0), value or 0) for addr, value in asks]
+        timer = threading.Timer(self.timeout, self.process.kill)
+        timer.start()
+        try:
+            self.process.stdin.write("".join(f"{addr:02x}{value:08x}\n" for addr, value in words))
+            self.process.stdin.flush()
+            return [self._answer(addr) for addr, _ in words]
+        except OSError:
+            raise hw.CannotMeasure(f"{self.args[0]} が途中で終わった: {self.process.stdout.read()[-300:]}") from None
+        finally:
+            timer.cancel()
+
+    def _answer(self, addr):
+        seen = []
+        for line in self.process.stdout:
+            match = re.fullmatch(r"REG ([0-9a-fA-F]{2})([0-9a-fA-F]{8})\s*", line)
+            if match and int(match[1], 16) == addr:
+                return int(match[2], 16)
+            seen.append(line)
+            if match:
+                break
+        raise hw.CannotMeasure(f"JTAG で番地 {addr & ~WRITE} を読めない: {''.join(seen).strip()[-300:]}")
 
 
 def id_words(case_id):
@@ -42,7 +102,7 @@ class JtagBoard(hw.Board):
 
     def registers(self):
         count = HEAD + len(self.names)
-        args = ["openocd"] + [a for c in [*SETUP, READ.format(count=count)] for a in ("-c", c)]
+        args = openocd_args(READ.format(count=count))
         try:
             done = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=20)
         except FileNotFoundError:
