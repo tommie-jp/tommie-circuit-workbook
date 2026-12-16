@@ -25,9 +25,17 @@ jobs:
           docker build -t wb-pico-sdk - <<'DOCKERFILE'
           FROM ubuntu:24.04
           ENV DEBIAN_FRONTEND=noninteractive
-          RUN apt-get update && apt-get install -y --no-install-recommends \
-                ca-certificates git cmake ninja-build build-essential python3 gcc-arm-none-eabi libnewlib-arm-none-eabi \
-                libstdc++-arm-none-eabi-newlib && rm -rf /var/lib/apt/lists/*
+          # Ubuntu のセキュリティ更新が出た直後は、一覧には新しい版があるのに .deb がまだ無い台に当たり、apt が 404 で
+          # 止まることがある (2026-12-17 の python3.12 の更新。security.ubuntu.com でも archive.ubuntu.com でも起きた)。
+          # 取れた .deb は /var/cache/apt/archives に残るので、install だけをやり直すと足りない分だけを取りに行く。
+          RUN set -eu; apt-get update; ok=0; \
+              for i in 1 2 3 4 5 6 7 8; do \
+                if apt-get install -y --no-install-recommends \
+                     ca-certificates git cmake ninja-build build-essential python3 gcc-arm-none-eabi \
+                     libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib; then ok=1; break; fi; \
+                echo "apt-get install が失敗 ($i 回目)。20 秒待ってやり直す"; sleep 20; \
+              done; \
+              [ "$ok" = 1 ]; rm -rf /var/lib/apt/lists/*
           RUN git clone -q --depth 1 --branch 2.2.0 https://github.com/raspberrypi/pico-sdk /opt/pico-sdk
           ENV PICO_SDK_PATH=/opt/pico-sdk
           DOCKERFILE
