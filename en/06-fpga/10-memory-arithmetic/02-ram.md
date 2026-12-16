@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
-ja: daee27d8385d30ace8fc406018d003a78feb210c
+ja: 1dadcc3b38680fc8c613bd07dd8c9c490f7c4180
 ---
 
 # 10-2 RAM — reading and writing on the clock
@@ -267,7 +267,8 @@ The 512-word synthesis result was passed through nextpnr-himbaechel 0.11.1-179 w
 ## Results on hardware
 
 On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 10-2`) was run on a Tang Nano 20K.
-The 16-word RAM of this exercise (RAM16SDP4) ran at 27 MHz, and 1,024 clocks of waveforms were recorded.
+The 16-word RAM of this exercise (RAM16SDP4) and one with only the number of words changed to 512 (SPX9, block RAM) ran at 27 MHz, and 1,024 clocks of waveforms were recorded.
+Both RAMs gave the results in the table below (the 512 words on 2026-12-17).
 
 | Where to look | Expected | Hardware |
 | --- | --- | --- |
@@ -277,7 +278,7 @@ The 16-word RAM of this exercise (RAM16SDP4) ran at 27 MHz, and 1,024 clocks of 
 | Broken on purpose: `we` delayed by 1 clock | wrong words come out | the test failed |
 
 - **Do not rely on the contents of an address not yet written.** A reset does not clear the RAM, and words written earlier remain. The RDATA (00) at 15 and 25 µs in the table comes from the simulation starting at 0, so it was not compared on hardware
-- Block RAM, used from 512 words up, is run on hardware in 10-13
+- In the 512-word RAM only 16 addresses, 33 apart, were used. Not every address was tried
 
 ## Sources
 

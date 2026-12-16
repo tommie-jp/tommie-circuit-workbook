@@ -10,7 +10,7 @@ CST = ["tests/fpga-hw/rtl/hw-wave.cst"]
 # わざと壊す: we を 1 クロック遅らせる
 BREAK = (VERILOG[0], "wire       we    = stim[12];", "reg we; always @(posedge clk) we <= stim[12];")
 STIM_BITS = 16
-SIGNALS = [("rdata", 8), ("wdata", 8), ("addr", 4), ("we", 1), ("", 3)]
+SIGNALS = [("rdata", 8), ("wdata", 8), ("addr", 4), ("we", 1), ("", 3), ("rdata512", 8)]
 ECHO = {"wdata": 0, "addr": 8, "we": 12}     # probe に写した stim と、stim の中の一番下のビット。治具の故障を見分ける
 # 「見るべき値」の表の (we, addr, wdata)。最初の読みは、書く前の語なので実機では決まらない
 TABLE = [(1, 3, 0xA5), (1, 7, 0x3C), (0, 3, 0), (0, 7, 0), (1, 3, 0x5A), (0, 3, 0), (0, 7, 0)]
@@ -33,12 +33,12 @@ def make_stim():
 STIM = make_stim()
 
 
-def model_errors(rows):
+def model_errors(rows, name="rdata"):
     """本文の決まり「rdata は、前の立ち上がりの番地の、書く前の語」だけで書いたモデル。実機の記録だけを見る。
     戻り値は (違ったクロック, 書きながら読んで前と違う語を書いた回数)"""
     mem, want, errors, overwrites = {}, None, [], 0
     for n, r in enumerate(rows):
-        if want is not None and r["rdata"] != want:
+        if want is not None and r[name] != want:
             errors.append(n)
         want = mem.get(r["addr"])               # まだ書いていない番地は None で、比べない
         if r["we"]:
@@ -52,4 +52,5 @@ def check(hw):
     hw.equal("本文の表の RDATA", [f"{r['rdata']:02x}" for r in rows[TABLE_READ:TABLE_READ + len(TABLE_RDATA)]], TABLE_RDATA)
     errors, overwrites = model_errors(rows)
     hw.equal("RAM のモデルと違うクロックの数", len(errors), 0)
+    hw.equal("512 語 (ブロック RAM) がモデルと違うクロックの数", len(model_errors(rows, "rdata512")[0]), 0)
     hw.equal("書きながら読む所を 100 回より多く試した", overwrites > 100, True)
