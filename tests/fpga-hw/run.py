@@ -13,6 +13,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import hw  # noqa: E402
+import hw_jtag  # noqa: E402
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 WORDS = {"pass": "合格", "fail": "不合格", "error": "測れない", "built": "ビルドだけ"}
@@ -54,7 +55,7 @@ def run_case(case, args):
         hw.load(fs)
         try:
             with serial.Serial(name, hw.BAUD, timeout=0.2, exclusive=True) as port:
-                board = hw.Board(port, case.ID, mark)
+                board = hw_jtag.JtagBoard(port, case, mark) if hasattr(case, "JTAG") else hw.Board(port, case.ID, mark)
                 board.drain()
                 board.identify()
                 case.check(board)
