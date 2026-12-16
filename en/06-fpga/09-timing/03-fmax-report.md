@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: 1bc0751b0e4895f1a56b9a063a61acd65e5e0e98
+ja: c07bba6c96be5ee984d98d3414142173e4baf7e1
 ---
 
 # 9-3 Maximum operating frequency — reading the timing report
@@ -188,6 +188,23 @@ The maximum frequency was compared with `--seed` 1–5 (without the option the v
 
 The unit is MHz. With the seed alone, the same circuit changed by nearly 30 % at 8 bits and by 20 % at 32 bits. At 16 bits all 5 runs were the same. **When you write down a number, add the tool versions and the `--seed`.**
 
+### Why random numbers are used
+
+**Because the best placement cannot be worked out completely.** Even placing 100 elements in 100 locations can be done in about 10 to the power of 158 ways.
+So nextpnr gives up on the best and searches for a placement that is good enough. Random numbers are used in that search.
+
+- **Starting point**: at first the elements are scattered at random. From there nextpnr calculates positions that make the wiring shorter
+- **Choices on the way**: near each calculated position, it picks locations at random until the element fits in a free one
+
+A different starting point or different choices lead to a different placement. That is why the speed changes with the seed.
+
+**The result is reproducible even with random numbers.** They are pseudo-random numbers calculated from the seed, so the same tool version, input, settings and seed give the same result.
+Without `--seed`, nextpnr starts from a fixed seed, so every run is the same. With `-r`, every run uses a different seed.
+
+Running many times with different seeds is like drawing lots again until a good result comes up.
+**A circuit that reaches the target only with a chosen seed has no margin** (for example, 16-6 on the 9K). A small change in the Verilog can make it miss the target again.
+First make the circuit itself faster, for example by dividing the slow path with registers (9-10).
+
 ## Raising the target
 
 Given `--freq 300`, the 32-bit counter's estimate of 216.92 MHz does not reach the target.
@@ -250,6 +267,7 @@ The files are `sim/03-fmax-report.v`, `sim/03-fmax-report-counter.v` and `sim/03
 | slowest path (W = 32) | 4.61 ns (logic 4.17 ns + routing 0.44 ns, including setup 0.40 ns) | the same. 0.46 (clk-to-q), 0.43 (routing), 1.04, the run of 0.06, 0.56, 0.40 (setup), total 4.61 ns, `4.17 ns logic, 0.44 ns routing` | Agrees |
 | path for W = 8 | 3.75 ns | the same (the reciprocal of 266.45 MHz) | Agrees |
 | `--seed` table (1–5) | W = 8: 258.26, 266.45, 240.96, 240.96, 308.45; W = 16: stays 270.42; W = 32: 181.23, 190.84, 216.92, 181.23, 216.92 | all 15 the same | Agrees |
+| Reproducibility (W = 32) | same seed, same result | 2 runs without the option and 2 runs with `--seed 1`: in both cases the 2 `--write` files were identical. The 3 runs with `-r` all gave different files, at 181.23, 190.84 and 216.92 MHz | Agrees |
 | LUT4, ALU, DFF after place-and-route (nextpnr `Device utilisation`) | 12, 10, 8 / 20, 18, 16 / 36, 34, 32 | the same | Agrees |
 | right after synthesis (yosys `stat`) | (the numbers in the table of the text are nextpnr values) | ALU 8, 16, 32; DFFR 8, 16, 32; LUT1 2 | a difference in counting (Agrees) |
 | `--freq 300` (W = 32) | FAIL, exit code 1, `p300.json` is written | `ERROR: Max frequency ... 216.92 MHz (FAIL at 300.00 MHz)`, exit code 1 | Agrees |
@@ -265,4 +283,5 @@ Original work.
 
 - Form of the `Max frequency` and critical path reports: output of nextpnr-himbaechel 0.11.1-179
 - How to invoke it (`--device`, `--vopt family`): the Tang Nano 9K section of the README of [Apicula](https://github.com/YosysHQ/apicula) (8-4)
+- Where random numbers are used: `common/place/placer_heap.cc` (the default placement method) and `common/kernel/deterministic_rng.h` in the source of [nextpnr](https://github.com/YosysHQ/nextpnr)
 - Setup and hold: 9-1
