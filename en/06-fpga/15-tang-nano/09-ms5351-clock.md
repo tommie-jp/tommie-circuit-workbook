@@ -7,14 +7,14 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 22d1376af7e5c3fccf1f91380438f8202909b553
+ja: 697794af991ac67b8884a0cde16005af25d2d34f
 ---
 
 # 15-9 Change the Frequency with the 20K's Clock Generator IC (MS5351) and Count It inside the FPGA
 
 > [!WARNING]
-> **Only the serial readings and the order of the LED blink speeds have been checked on hardware.** On 2026-12-15 a real Tang Nano 20K (V3923) was programmed, the frequencies were changed from the terminal, and the numbers on the serial port were read. The LEDs were checked by eye on 2026-12-16.
-> Timing the LED flashes, measuring with the AD3 and running on batteries have not been checked yet (those values are calculated).
+> **Only the serial readings and how the LEDs blink to the eye have been checked on hardware.** On 2026-12-15 a real Tang Nano 20K (V3923) was programmed, the frequencies were changed from the terminal, and the numbers on the serial port were read. The LEDs were checked by eye on 2026-12-16.
+> Timing the LED flashes of `top_mon`, measuring with the AD3 and running on batteries have not been checked yet (those values are calculated).
 
 Besides the 27 MHz crystal, the Tang Nano 20K has 3 **clocks whose frequency can be changed from the PC**.
 They come from the clock generator IC MS5351, set by typing at the terminal of the board's programming chip (BL616). **You can change the clock going into the circuit without reprogramming the FPGA.**
@@ -538,7 +538,7 @@ From here on these are the values of the frequency counter (`top.v`). The hardwa
 | `pll_clk O1=50M`, then `choose uart` | around `0050000000`. The last digit moves by ±1 | `0049999747` and `0049999748` |
 | `pll_clk O1=100M` | around `0100000000` | `0099999491` and `0099999492` |
 | `pll_clk O1` (stop) | `0000000000` | `0000000000` |
-| the board's LED0 (pin 15) | turns on and off every second (the sign of a report) | not checked |
+| the board's LED0 (pin 15) | turns on and off every second (the sign of a report) | turned on and off every second (seen by eye on 2026-12-16) |
 | deviation from 50 MHz | the difference between the crystal and MS5351 errors appears (for example, a reading of 50 000 500 is +10 ppm) | −5.1 ppm |
 
 - The MS5351 reference is 25 MHz, separate from the FPGA's 27 MHz crystal (section 3 of [the side note](09-ms5351-clock/README.md)). **What the reading shows is the difference between the errors of the 2 oscillators**;
@@ -574,7 +574,7 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 
 The testbench sets `rst` to 1 at the start, so the fault of "never reset until S1 is pressed" did not show in simulation. It was found when no line came out on hardware, and fixed by adding `por` to `top.v`. What had stopped was the `state` of `dec_tx`: yosys had turned it into one-hot form (one FF per state), and it started from all zeros, which is no state at all (8-26).
 
-Not checked: the timing of the LED flashes (only the order of speeds and the stopped one were seen), LED0 of `top.v`, measurement with the AD3, running on batteries, `-s` (saving the settings), inputs above 133 MHz.
+Not checked: the timing of the LED flashes of `top_mon` (only the order of speeds and the stopped one were seen), measurement with the AD3, running on batteries, `-s` (saving the settings), inputs above 133 MHz.
 
 ## Sources
 
