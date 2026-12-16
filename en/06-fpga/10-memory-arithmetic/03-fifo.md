@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: 9eae93e96f5ec7e9a2f56ff81ce2005fda62890c
+ja: 5f28c9c425a6daee76beccea2b446c0a43fe820c
 ---
 
 # 10-3 FIFO
@@ -310,18 +310,19 @@ The 35 LUT4 and 12 ALU of nextpnr include the ALUs added at the entry and exit o
 
 ## Results on hardware
 
-On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 10-3`) was run on a Tang Nano 20K.
-`push`, `pop` and `clr` were put in at random at 27 MHz, and 1,024 clocks of waveforms were recorded.
+On 2026-12-17 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 10-3`) was run on a Tang Nano 20K.
+The sequence of the "Values to check" table was put in first, then `push`, `pop` and `clr` at random, at 27 MHz, and 1,024 clocks of waveforms were recorded.
 
 | Where to look | Expected | Hardware |
 | --- | --- | --- |
-| COUNT, FULL, EMPTY, and DOUT when not empty | same as a queue model run on the PC | same on every clock |
-| `push` when full (190 times) | ignored | ignored |
-| `pop` when empty (202 times) | ignored | ignored |
-| push and pop together (120 times) | COUNT does not change | it did not change |
+| COUNT and DOUT of "Values to check" from 25 to 125 µs | as in the table (A, B, C, D, 6 come out in order, E is discarded) | same |
+| with random inputs: COUNT, FULL, EMPTY, and DOUT when not empty | same as a queue model run on the PC | same on every clock |
+| `push` when full (186 times) | ignored | ignored |
+| `pop` when empty (203 times) | ignored | ignored |
+| push and pop together (119 times) | COUNT does not change | it did not change |
 | Broken on purpose: `pop` delayed by 1 clock | does not match the model | the test failed |
 
-The sequence of the "Values to check" table (A, B, C, D, E …) was not put in on hardware. The maximum frequency (estimated at about 178 MHz) was not tried on hardware either.
+The maximum frequency (estimated at about 178 MHz) was not tried on hardware.
 
 ## Sources
 

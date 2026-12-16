@@ -15,11 +15,16 @@ SIGNALS = [("dout", 4), ("full", 1), ("empty", 1), ("count", 3), ("din", 4), ("p
 ECHO = {"din": 0, "push": 4, "pop": 5, "clr": 6}     # probe に写した stim と、stim の中の一番下のビット。治具の故障を見分ける
 
 
+# 「見るべき値」の表の (push, din, pop) と、その立ち上がりの後の (COUNT, DOUT)。最後の 2 つの DOUT は意味の無い古い語なので比べない
+TABLE = [(1, 0xA, 0), (1, 0xB, 0), (1, 0xC, 0), (1, 0xD, 0), (1, 0xE, 0), (0, 0, 1), (0, 0, 1), (1, 6, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)]
+TABLE_OUT = [(1, 0xA), (2, 0xA), (3, 0xA), (4, 0xA), (4, 0xA), (3, 0xB), (2, 0xC), (2, 0xD), (1, 6), (0, None), (0, None)]
+
+
 def make_stim():
-    """64 クロックごとに、あふれる側と空になる側を入れ替える。時々 clr"""
+    """休み 1 語 → 本文の表 → でたらめ。でたらめは 64 クロックごとに、あふれる側と空になる側を入れ替える。時々 clr"""
     rnd = random.Random(1003)
-    words = []
-    for n in range(wave.DEPTH):
+    words = [0, *(push << 4 | din | pop << 5 for push, din, pop in TABLE)]
+    for n in range(wave.DEPTH - len(words)):
         push_rate = (0.8, 0.3, 0.5)[n // 64 % 3]
         words.append(rnd.randrange(16) | (rnd.random() < push_rate) << 4 | (rnd.random() < 1.1 - push_rate) << 5
                      | (rnd.random() < 0.01) << 6)
@@ -48,6 +53,8 @@ def model_errors(rows):
 
 def check(hw):
     rows = wave.check(hw, VERILOG, STIM, STIM_BITS, SIGNALS, ECHO)
+    table = [(r["count"], r["dout"] if r["count"] else None) for r in rows[2:2 + len(TABLE_OUT)]]
+    hw.equal("本文の表の COUNT と DOUT", table, TABLE_OUT)
     hw.equal("待ち行列のモデルと違うクロックの数", len(model_errors(rows)), 0)
     hw.equal("満杯のときの push と空のときの pop を試した",
              any(r["full"] and r["push"] for r in rows) and any(r["empty"] and r["pop"] for r in rows), True)
