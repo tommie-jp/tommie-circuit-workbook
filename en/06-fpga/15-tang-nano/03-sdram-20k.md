@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 60a588a1fc7240c27364e0fd89f5b17c3cdc1986
+ja: 6e78e8590c327bda933681070e0e4fc337dada5b
 ---
 
 # 15-3 Read and Write the SDRAM of the 20K — Initialization, Refresh, CAS Latency
@@ -502,17 +502,18 @@ The `top` of the text was made to repeat the test of all the words. The written 
 
 In this test only about 0.6 seconds pass between writing and reading. `PASS` alone does not prove that the refresh and the moment of reading are right, so the following 2 were added.
 
-**Write, wait, then read** (2026-12-17, `npm run fpga:hw -- 15-3-wait`). Every word was written, and after a wait read back, counting the mismatched words. Without refresh, the range of 4 tries is given.
+**Write, wait, then read** (2026-12-17, `npm run fpga:hw -- 15-3-wait`). Every word was written, and after a wait read back, counting the mismatched words. Without refresh, the range of 5 tries is given.
 
 | Wait | With refresh | Without refresh |
 | --- | --- | --- |
 | 0 to 2 s | 0 (only 0 s was tried) | 0 |
 | 4 s | — | 0 to 1 |
-| 8 s | — | 13 to 22 |
-| 16 s | — | 305 to 450 |
-| 32 s | — | 4,209 to 6,058 |
-| 64 s | **0** | **45,480 to 61,796** (2 to 3 %) |
+| 8 s | — | 13 to 31 |
+| 16 s | — | 305 to 576 |
+| 32 s | — | 4,209 to 8,107 |
+| 64 s | **0** | **45,480 to 79,246** (2 to 4 %) |
 
+- The number of faded words changes on every run. A count outside this range is not a fault. Look at whether it grows with the wait, and whether it stays 0 with refresh
 - **The refresh is effective.** When it stops, words start to fade within seconds; when it continues, not one word fades even after 64 seconds
 - 64 ms is the interval within which every bit is guaranteed to hold, not the moment at which bits fade. At room temperature most bits remain even after a minute.
   A circuit that breaks the guarantee still works in a short test. The time until bits fade depends on the chip and the temperature
