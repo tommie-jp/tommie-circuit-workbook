@@ -7,14 +7,14 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 8b2f2e13f0908fc70f86f78641c1f930254b52bd
+ja: 22d1376af7e5c3fccf1f91380438f8202909b553
 ---
 
 # 15-9 Change the Frequency with the 20K's Clock Generator IC (MS5351) and Count It inside the FPGA
 
 > [!WARNING]
-> **Only the serial readings have been checked on hardware.** On 2026-12-15 a real Tang Nano 20K was programmed, the frequencies were changed from the terminal, and the numbers on the serial port were read.
-> Counting the LED flashes by eye, measuring with the AD3 and running on batteries have not been checked yet (those values are calculated).
+> **Only the serial readings and the order of the LED blink speeds have been checked on hardware.** On 2026-12-15 a real Tang Nano 20K (V3923) was programmed, the frequencies were changed from the terminal, and the numbers on the serial port were read. The LEDs were checked by eye on 2026-12-16.
+> Timing the LED flashes, measuring with the AD3 and running on batteries have not been checked yet (those values are calculated).
 
 Besides the 27 MHz crystal, the Tang Nano 20K has 3 **clocks whose frequency can be changed from the PC**.
 They come from the clock generator IC MS5351, set by typing at the terminal of the board's programming chip (BL616). **You can change the clock going into the circuit without reprogramming the FPGA.**
@@ -387,10 +387,13 @@ endmodule
 
 | Clock | FPGA input | LED (divided by 2<sup>25</sup>) | Output divided by 64 | Breadboard hole |
 | --- | --- | --- | --- | --- |
-| MS5351 CLK0 | pin 10 | pin 15 | IO73 (header position 01) | i10 |
-| MS5351 CLK1 | pin 11 | pin 16 | IO74 (header position 02) | i11 |
-| MS5351 CLK2 | pin 13 | pin 17 | IO75 (header position 03) | i12 |
-| 27 MHz crystal | pin 4 | pin 18 | none | none |
+| MS5351 CLK0 | pin 10 | LED0 (pin 15) | IO73 (header position 01) | i10 |
+| MS5351 CLK1 | pin 11 | LED1 (pin 16) | IO74 (header position 02) | i11 |
+| MS5351 CLK2 | pin 13 | LED2 (pin 17) | IO75 (header position 03) | i12 |
+| 27 MHz crystal | pin 4 | LED3 (pin 18) | none | none |
+
+With the component side up and the USB connector on the left, LED0 to LED5 sit to the right of the S1 button at the lower left, **in number order from the left** (board version V3923; the version is printed on the back).
+Each one runs from +3.3 V through 510 Ω to its pin, so it lights when the pin is 0. LED4 (pin 19) and LED5 (pin 20) are not used.
 
 ```bash
 # WSL2 bash (in 06-fpga/15-tang-nano/sim)
@@ -408,18 +411,20 @@ It writes to SRAM, so unplugging and replugging USB brings the original circuit 
 Program `mon.fs` and enter the BL616 terminal. The lines from the FPGA and the BL616 terminal share one serial port, so **after each command type `choose uart` and read the lines from the FPGA**,
 then enter the terminal again with `18`, `03`, `03` (hexadecimal) before the next command. If no line appears after programming, the port is on the terminal side; type `choose uart` then too.
 
-For the LEDs, time how long one takes to **light 10 times** with a stopwatch (start on a flash counted as 0, and stop on 10). The one that lights every 1.24 s before you type anything is the 27 MHz crystal (pin 18).
+For the LEDs, time how long one takes to **light 10 times** with a stopwatch (start on a flash counted as 0, and stop on 10). The one that lights every 1.24 s before you type anything is the 27 MHz crystal (LED3).
+
+Even without timing, you can tell by comparing the 4 LEDs once you have typed up to step 3. **The 2nd from the left (LED1) is the fastest, and only the 3rd (LED2) does not blink.** This is what was seen on hardware on 2026-12-16.
 
 | Step | Command | Serial line (hardware, 2026-12-15) | LED (calculated) | AD3 (calculated) |
 | --- | --- | --- | --- | --- |
-| 1 | (before typing) | `0000000000` for all 3 | only pin 18 blinks, 10 times in 12.4 s | no change |
-| 2 | `pll_clk O0=25M` | `CLK0=0024999874` | pin 15: 10 times in 13.4 s | IO73 is 390.6 kHz |
-| 3 | `pll_clk O1=50M` | `CLK1=0049999748` | pin 16: 10 times in 6.7 s | IO74 is 781.3 kHz |
-| 4 | `pll D1@P0:32,0,1` | `CLK1=0000000000` | pin 16 stops | IO74 stops |
-| 5 | `pll O1@D1:0` | `CLK1=0024999874` | pin 16: 10 times in 13.4 s | IO74 is 390.6 kHz |
-| 6 | `pll O1@D1:2` | `CLK1=0006249968` | pin 16: 3 times in 16.1 s | IO74 is 97.7 kHz |
-| 7 | `pll_clk O2=100M` | `CLK2=0099999496` | pin 17: 10 times in 3.4 s | IO75 is 1.563 MHz |
-| 8 | `pll_clk O1` | `CLK1=0000000000` | pin 16 stops | IO74 stops |
+| 1 | (before typing) | `0000000000` for all 3 | only LED3 blinks, 10 times in 12.4 s | no change |
+| 2 | `pll_clk O0=25M` | `CLK0=0024999874` | LED0: 10 times in 13.4 s | IO73 is 390.6 kHz |
+| 3 | `pll_clk O1=50M` | `CLK1=0049999748` | LED1: 10 times in 6.7 s | IO74 is 781.3 kHz |
+| 4 | `pll D1@P0:32,0,1` | `CLK1=0000000000` | LED1 stops | IO74 stops |
+| 5 | `pll O1@D1:0` | `CLK1=0024999874` | LED1: 10 times in 13.4 s | IO74 is 390.6 kHz |
+| 6 | `pll O1@D1:2` | `CLK1=0006249968` | LED1: 3 times in 16.1 s | IO74 is 97.7 kHz |
+| 7 | `pll_clk O2=100M` | `CLK2=0099999496` | LED2: 10 times in 3.4 s | IO75 is 1.563 MHz |
+| 8 | `pll_clk O1` | `CLK1=0000000000` | LED1 stops | IO74 stops |
 
 - The last digit on the serial port moves by ±1. The first line after a command may be an odd number, counted in a window during which the frequency changed
 - **Frequency from the LED**: f [MHz] = 33.55 × number of flashes ÷ seconds. Taking the error of a hand-pressed stopwatch as 0.2 s, 10 flashes (6.7 s) give ±3 %.
@@ -533,7 +538,7 @@ From here on these are the values of the frequency counter (`top.v`). The hardwa
 | `pll_clk O1=50M`, then `choose uart` | around `0050000000`. The last digit moves by ±1 | `0049999747` and `0049999748` |
 | `pll_clk O1=100M` | around `0100000000` | `0099999491` and `0099999492` |
 | `pll_clk O1` (stop) | `0000000000` | `0000000000` |
-| the board's LED (pin 15) | turns on and off every second (the sign of a report) | not checked |
+| the board's LED0 (pin 15) | turns on and off every second (the sign of a report) | not checked |
 | deviation from 50 MHz | the difference between the crystal and MS5351 errors appears (for example, a reading of 50 000 500 is +10 ppm) | −5.1 ppm |
 
 - The MS5351 reference is 25 MHz, separate from the FPGA's 27 MHz crystal (section 3 of [the side note](09-ms5351-clock/README.md)). **What the reading shows is the difference between the errors of the 2 oscillators**;
@@ -569,7 +574,7 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 
 The testbench sets `rst` to 1 at the start, so the fault of "never reset until S1 is pressed" did not show in simulation. It was found when no line came out on hardware, and fixed by adding `por` to `top.v`. What had stopped was the `state` of `dec_tx`: yosys had turned it into one-hot form (one FF per state), and it started from all zeros, which is no state at all (8-26).
 
-Not checked: the LED flashes by eye, measurement with the AD3, running on batteries, `-s` (saving the settings), inputs above 133 MHz.
+Not checked: the timing of the LED flashes (only the order of speeds and the stopped one were seen), LED0 of `top.v`, measurement with the AD3, running on batteries, `-s` (saving the settings), inputs above 133 MHz.
 
 ## Sources
 
@@ -577,5 +582,6 @@ Original work. `uart_tx` is the original of 7-1.
 
 - The MS5351, the `pll_clk` and `choose` commands, CLK0 to CLK2 and pins 10, 11, 13: Sipeed's [Tang Nano 20K Unbox page](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/unbox.html)
 - Board specifications (MS5351, BL616, 27 MHz crystal): Sipeed's [Tang Nano 20K page](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
+- LED numbers, pins and the 510 Ω: page 6 of Sipeed's [Tang Nano 20K schematic (version 3923)](https://dl.sipeed.com/TANG/Nano_20K/2_Schematic/v3923/Tang_Nano_20K_3923_Schematics.pdf). The order on the board is from the [assembly drawing](https://dl.sipeed.com/TANG/Nano_20K/3_Bit_number_map/v3923/Tang_Nano_20K_3923-Assembly.pdf) of the same version
 - UART pins (69, 70): [`uart/src/top.cst`](https://github.com/sipeed/TangNano-20K-example/blob/main/uart/src/top.cst) of Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example)
 - How to build for the 20K: `examples/Makefile` of [Apicula](https://github.com/YosysHQ/apicula)
