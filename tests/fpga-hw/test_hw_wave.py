@@ -11,6 +11,7 @@ import hw  # noqa: E402
 import run  # noqa: E402
 import hw_wave as wave  # noqa: E402
 
+LONG_DEPTH = 4096
 SIGNALS = [("a", 4), ("b", 1), ("", 3)]
 
 
@@ -87,12 +88,12 @@ class WaveCircuitTest(unittest.TestCase):
                 with open(paths[-1], "w") as f:
                     f.write(body)
             with open(os.path.join(tmp, "pc.hex"), "w") as f:
-                f.write("\n".join(f"{b:02x}" for b in text.encode().ljust(16384, b"\0")))
+                f.write("\n".join(f"{b:02x}" for b in text.encode().ljust(32768, b"\0")))
             out = os.path.join(tmp, "tb")
             subprocess.run(["iverilog", "-g2012", "-s", "tb_wave", "-DHW_BUILD=0", f"-DSW={case.STIM_BITS}",
                             f"-DPW={wave.width(case.SIGNALS)}", f"-DAW={(self.depth(case) - 1).bit_length()}", "-o", out,
                             os.path.join(hw.ROOT, "tests/fpga-hw/rtl/hw-wave-tb.v"), *paths], check=True)
-            done = subprocess.run(["vvp", "-n", out, f"+pc={tmp}/pc.hex"], check=True, capture_output=True, timeout=120)
+            done = subprocess.run(["vvp", "-n", out, f"+pc={tmp}/pc.hex"], check=True, capture_output=True, timeout=300)
         return [part + b"\n" for part in done.stdout.split(b"\n") if part]
 
     @staticmethod
@@ -108,11 +109,16 @@ class WaveCircuitTest(unittest.TestCase):
             with self.subTest(case.ID):
                 load = wave.load_text(case.STIM, case.STIM_BITS, self.depth(case))
                 golden = wave.simulate(case.VERILOG, case.STIM, case.STIM_BITS, wave.width(case.SIGNALS), self.depth(case))
-                ack, one, two = self.talk(case, "\n" + load + "GG")
+                # 記録の長い題は 1 回だけ。壊した回路は題ごとの試験で見る (16-5 は test_hw_eth.py)
+                is_long = self.depth(case) > LONG_DEPTH
+                ack, *records = self.talk(case, "\n" + load + ("G" if is_long else "GG"))
                 wave.check_ack(ack, load)
-                for number, row in ((1, one), (2, two)):
+                self.assertEqual(len(records), 1 if is_long else 2)
+                for number, row in enumerate(records, 1):
                     probes = wave.parse_record(row, number, len(case.STIM), wave.width(case.SIGNALS), self.depth(case))
                     self.assertIsNone(wave.first_diff(probes, golden, case.SIGNALS))
+                if is_long:
+                    continue
                 _, bad = self.talk(case, load + "G", is_broken=True)
                 probes = wave.parse_record(bad, 1, len(case.STIM), wave.width(case.SIGNALS), self.depth(case))
                 self.assertIsNotNone(wave.first_diff(probes, golden, case.SIGNALS))

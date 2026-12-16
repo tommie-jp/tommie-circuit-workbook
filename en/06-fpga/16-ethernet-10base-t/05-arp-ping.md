@@ -7,15 +7,17 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: 87e27505b1054913e31e6cd183c0016d47f8b5ba
+hwtest: 2026-12-17
+ja: 6176fa410b58dc0f028d0920d9e0967008f62364
 ---
 
 # 16-5 Answering ARP and ping — an IP address held by a state machine alone
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The circuit that builds the replies ran in Verilator. A transmitter playing the PC sent an ARP request and a ping,
+> **The outside circuit of this exercise has not been built on hardware.** The circuit that builds the replies ran in Verilator. A transmitter playing the PC sent an ARP request and a ping,
 > and Python decoded the frames that came back and compared them with replies, FCS and checksums built from scratch (all matched).
-> Synthesis, place-and-route and bitstream generation went through on a local PC. Programming the board and checking that `ping` from a PC succeeds have not been done.
+> Synthesis, place-and-route and bitstream generation went through on a local PC.
+> The behavior inside the FPGA was checked on a Tang Nano 20K (2026-12-17, "Results on hardware" below). Whether `ping` from a PC succeeds has not been checked.
 
 The board is the one from [16-3](03-rx-manchester.md), unchanged. The schematic and wiring diagram are Fig. 1 and Fig. 2 of 16-3 and are not repeated here (only Verilog is added).
 No oscilloscope or Logic figures either. What you look at is the result of `ping` on the PC; the timing on the wire is given as numbers in the table below.
@@ -445,6 +447,24 @@ for the 20K `sim/05-arp-ping-20k.v` and `sim/05-arp-ping-20k.cst` (the PLL is `s
 
 Not checked: that `ping` from a PC gets through, the `ping` time, and behavior through the router (needs hardware).
 The test frames were made in Python; small differences in the ARP and ICMP that a real PC sends (IP options, VLAN tags) were not tried.
+
+## Results on hardware
+
+On 2026-12-17 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 16-5`) was run on a Tang Nano 20K.
+No outside circuit was connected. An `RXD` waveform made on the PC was played inside the FPGA at 60 MHz, TX+ and TX− were recorded for 16,384 clocks, and the PC decoded them.
+
+| Input | Reply from the hardware | End of receive to start of reply |
+| --- | --- | --- |
+| a `ping` with a broken FCS, then a `ping` whose checksum overflows | a correct echo reply, to the second only | 602 clocks (10.03 µs) |
+| an ARP for another IP, then an ARP for its own IP | a correct ARP reply, to the second only | 602 clocks |
+| a `ping` to another MAC, then the same `ping` as in the simulation above | a correct echo reply, to the second only | 602 clocks |
+| the same `ping` as in the simulation above, partner's clock 1 % fast | a correct echo reply | 602 clocks |
+| the same `ping`, partner's clock 1 % slow | a correct echo reply | 603 clocks |
+
+- The replies, including the FCS, do not differ by a single byte from the ones built from scratch in Python. The high and low levels of the TX+, TX− and `tx_busy` pins (71, 72 and 42) read back into the FPGA also matched the simulation
+- The "`ping` whose checksum overflows" is one that exceeds 16 bits when `0x0800` is added. **A circuit that does not add the overflowed 1 back passes with the `ping` of the simulation above.** It failed only after this `ping` was added
+- **Not checked:** the `rxd` pin (41) and the 74HC14, the pin voltages, the line and the router. The partner's waveform was also played at the same 60 MHz, so the phase drift against a partner running on another crystal was not tried either.
+  How the kinds of tests differ is in the [side note to 8-4](../08-fpga-board/04-test-levels/README.md)
 
 ## Sources
 

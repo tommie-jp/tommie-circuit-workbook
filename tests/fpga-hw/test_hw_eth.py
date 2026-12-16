@@ -1,0 +1,111 @@
+"""10BASE-T の線の波形を作る・読む部品 (hw_eth.py) をボード無しで確かめる。python3 -I tests/fpga-hw/test_hw_eth.py"""
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import hw  # noqa: E402
+import hw_eth as eth  # noqa: E402
+import hw_wave as wave  # noqa: E402
+import run  # noqa: E402
+
+BODY = bytes(range(60))
+
+
+def pins(level, start=0):
+    """受信の線の波形から、送信のピン 2 本の波形を作る。フレームの外 (線が 0 で動かない所) は両方 0"""
+    end = len(level) - level[::-1].index(1)
+    return [(0, 0) if not start <= n < end else (v, 1 - v) for n, v in enumerate(level)]
+
+
+class EthTest(unittest.TestCase):
+    def test_first_bits_on_the_wire_are_preamble(self):
+        # 0x55 は下の桁から 1・0・1・0。1 は L→H、0 は H→L で、半ビットは 3 クロック
+        self.assertEqual(eth.frame_wave(BODY)[:12], [0] * 3 + [1] * 3 + [1] * 3 + [0] * 3)
+
+    def test_wave_length(self):
+        self.assertEqual(len(eth.frame_wave(BODY)), (8 + 60 + 4) * 48 + eth.TP_IDL)
+
+    def test_round_trip(self):
+        found, pulses = eth.read_tx(pins(eth.frame_wave(BODY) + [0] * 50))
+        self.assertEqual([(f.raw, f.start, f.end) for f in found], [(eth.with_fcs(BODY), 0, 72 * 48 + eth.TP_IDL)])
+        self.assertEqual(pulses, 0)
+
+    def test_link_pulse_is_counted_apart(self):
+        self.assertEqual(eth.read_tx([(1, 0)] * 6 + [(0, 0)] * 20), ([], 1))
+
+    def test_link_pulse_of_wrong_width_is_not_a_link_pulse(self):
+        for width in (2, 5, 7, 12):
+            found, pulses = eth.read_tx([(1, 0)] * width + [(0, 0)] * 20)
+            self.assertEqual(([f.raw for f in found], pulses), ([None], 0))
+
+    def test_bad_wave_is_not_a_frame(self):
+        good = pins(eth.frame_wave(BODY) + [0] * 50)
+        for bad in ([*good[:700], (1, 1), *good[701:]],             # 両方 1
+                    good[:700] + good[701:],                        # 半ビットが 1 クロック短い
+                    good[:3000] + [(0, 0)] * 50):                   # 途中で切れた
+            self.assertIsNone(eth.read_tx(bad)[0][0].raw)
+
+    def test_fcs_can_be_damaged(self):
+        good, bad = eth.with_fcs(BODY), eth.with_fcs(BODY, is_good=False)
+        self.assertEqual((len(good), good[:-1]), (len(bad), bad[:-1]))
+        self.assertNotEqual(good, bad)
+
+    def test_speed_stretches_the_wave(self):
+        self.assertAlmostEqual(len(eth.frame_wave(BODY, 1.01)), len(eth.frame_wave(BODY)) / 1.01, delta=1)
+
+
+class Case16_5Test(unittest.TestCase):
+    """判定 (judge) が、間違った返事を見逃さないか"""
+
+    def setUp(self):
+        self.case = run.load_cases()["16-5"]
+
+    def judge(self, scenario, records):
+        board = hw.Board(None, "16-5", 0)
+        self.case.judge(board, scenario, records)
+        return all(r["ok"] for r in board.results)
+
+    def records(self, scenario, reply, gap=603):
+        """本文どおりの返事が来たときの記録を、回路を使わずに作る"""
+        wave = [(1, 0)] * 6 + [(0, 0)] * (scenario.ends[-1] + gap - 6)
+        wave += pins(eth.frame_wave(reply))
+        wave += [(0, 0)] * (self.case.DEPTH - len(wave))
+        return [{"tx_p": p, "tx_m": m} for p, m in wave]
+
+    def test_right_reply_passes_and_wrong_ones_fail(self):
+        for scenario in self.case.SCENARIOS:
+            with self.subTest(scenario.name):
+                want = scenario.reply
+                self.assertTrue(self.judge(scenario, self.records(scenario, want)))
+                self.assertFalse(self.judge(scenario, self.records(scenario, want[:40] + b"\xee" + want[41:])))
+                self.assertFalse(self.judge(scenario, self.records(scenario, want, gap=500)))
+                silent = [{"tx_p": 0, "tx_m": 0}] * self.case.DEPTH
+                self.assertFalse(self.judge(scenario, silent))
+
+    def test_article_ping_needs_no_carry_but_ours_does(self):
+        self.assertTrue(self.case.icmp_checksum(self.case.CARRY_PING) + 0x0800 > 0xFFFF)
+        self.assertFalse(self.case.icmp_checksum(self.case.frames.FRAMES["ping"]) + 0x0800 > 0xFFFF)
+
+    @unittest.skipUnless(shutil.which("iverilog"), "iverilog が無い")
+    def test_circuit_passes_and_broken_circuit_fails(self):
+        case = self.case
+        name, old, new = case.BREAK
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = os.path.join(tmp, "bad.v")
+            with open(os.path.join(hw.ROOT, name)) as f, open(bad, "w") as g:
+                g.write(f.read().replace(old, new))
+            broken = [bad if v == name else v for v in case.VERILOG]
+            for verilog, expected in ((case.VERILOG, [True] * 5), (broken, [False, True, True, True, True])):
+                got = []
+                for scene in case.SCENARIOS:
+                    rows = wave.simulate(verilog, scene.stim, case.STIM_BITS, wave.width(case.SIGNALS), case.DEPTH)
+                    self.assertFalse(any("x" in r for r in rows[4:]))
+                    got.append(self.judge(scene, wave.to_fields([int(r.replace("x", "0"), 2) for r in rows], case.SIGNALS)))
+                self.assertEqual(got, expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

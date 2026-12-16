@@ -182,13 +182,14 @@ def load(board, text):
     time.sleep(0.05)
     board.port.reset_input_buffer()
     board.port.write(text.encode())
-    check_ack(read_line(board.port, 5), text)
+    check_ack(read_line(board.port, 5 + len(text) * 10 / hw.BAUD), text)
 
 
 def play(board, run_no, count, bits, depth=DEPTH):
     """1 回再生して probe の列を返す。run_no は書き込んでから何回めの再生か"""
     board.port.write(b"G")
-    return parse_record(read_line(board.port, 5), run_no, count, bits, depth)
+    timeout = 5 + depth * (2 + bits // 4) * 10 / hw.BAUD        # 1 字は 10 ビット
+    return parse_record(read_line(board.port, timeout), run_no, count, bits, depth)
 
 
 def switch(board):
@@ -217,13 +218,22 @@ def check(board, verilog, stim, stim_bits, signals, echo, runs=3, depth=DEPTH):
     known = check_known(golden)
     records = capture(board, stim, stim_bits, bits, runs, depth)
     for n, probes in enumerate(records, 1):
-        check_echo(probes, stim, signals, echo)
-        diff = first_diff(probes, golden, signals)
-        path = os.path.join(hw.ROOT, "out", "fpga-hw", f"{board.case_id}-run{n}.vcd")
-        try:
-            write_vcd(path, probes, golden, signals)
-        except OSError as e:
-            raise hw.CannotMeasure(f"波形の記録を書けない: {e}") from e
-        got = "一致" if diff is None else f"クロック {diff[0]} の {diff[1]} が {diff[2]} (期待 {diff[3]})"
-        board.equal(f"{n} 回め、{depth} クロック {known} ビット", got, "一致")
-    return [{k: int(v, 2) for k, v in split(row, signals).items()} for row in to_rows(records[-1], signals)]
+        compare(board, f"{n} 回め、{depth} クロック {known} ビット", n, probes, golden, stim, signals, echo)
+    return to_fields(records[-1], signals)
+
+
+def to_fields(probes, signals):
+    return [{k: int(v, 2) for k, v in split(row, signals).items()} for row in to_rows(probes, signals)]
+
+
+def compare(board, name, run_no, probes, golden, stim, signals, echo, clk_hz=27_000_000):
+    """1 回ぶんの記録を期待値と比べて判定に足し、VCD を残す"""
+    check_echo(probes, stim, signals, echo)
+    diff = first_diff(probes, golden, signals)
+    path = os.path.join(hw.ROOT, "out", "fpga-hw", f"{board.case_id}-run{run_no}.vcd")
+    try:
+        write_vcd(path, probes, golden, signals, clk_hz)
+    except OSError as e:
+        raise hw.CannotMeasure(f"波形の記録を書けない: {e}") from e
+    got = "一致" if diff is None else f"クロック {diff[0]} の {diff[1]} が {diff[2]} (期待 {diff[3]})"
+    board.equal(name, got, "一致")

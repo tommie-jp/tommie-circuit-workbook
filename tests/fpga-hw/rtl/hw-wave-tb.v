@@ -15,12 +15,12 @@ module tb_wave;
         .clk(clk), .rxd(rxd), .txd(txd), .dut_rst(dut_rst), .stim(stim), .probe(seen));
     wave_dut d (.clk(clk), .rst(dut_rst), .stim(stim), .probe(probe));
 
-    reg [7:0] pc [0:16383];
+    reg [7:0] pc [0:32767];
     reg [8*256-1:0] name;
     reg [7:0] c;
     integer i, b, k, lines;
     initial begin
-        for (i = 0; i < 16384; i = i + 1) pc[i] = 8'h00;
+        for (i = 0; i < 32768; i = i + 1) pc[i] = 8'h00;
         if (!$value$plusargs("pc=%s", name)) $finish(0);
         $readmemh(name, pc);
         repeat (100) @(posedge clk);
