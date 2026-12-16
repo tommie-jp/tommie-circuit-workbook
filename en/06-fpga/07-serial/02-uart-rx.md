@@ -7,15 +7,15 @@ tier: 50
 source: 自作
 board: BB
 device: PICO
-ja: 14398a83109fa57e2e8a075980e3e506dba84e17
+ja: 0fe2b9139decc420d8946bb1411a57aaaaea12db
 ---
 
 # 7-2 UART Receiver — Tick at 16 Times and Read the Middle of Each Bit
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The Verilog passes the Verilator lint, and a PC simulation
-> received 256 characters from each of 3 senders (a sender at exactly 4800 bps, the `uart_tx` of 7-1, and 9600 bps at 27 MHz) and compared them.
-> Writing to the Pico 2 and measuring with the AD3 have not been done. The "Values to check" are simulation values and calculated values.
+> **On hardware, only the waveforms of `uart_rx` running inside a Tang Nano 20K have been checked** (2026-12-16, "Results on hardware" below).
+> **The circuit of this exercise (Pico 2 and AD3) has not been built.** Writing to the Pico 2 and measuring with the AD3 have not been done.
+> The "Values to check" are simulation values and calculated values.
 
 The receiver does not know the clock of the sender. All it knows is "when the line drops from 1 to 0, a character starts" and the baud rate agreed in advance.
 Reading the line near a bit boundary makes it easy to mix up the bit with its neighbor, so it reads **in the middle of each bit**.
@@ -528,7 +528,7 @@ trigger: RXD falling at 0s
 
 ## Values to check
 
-Simulation values and calculated values. Not measured on hardware. Send a character with Protocol, read with Logic, and add the results to the table.
+Simulation values and calculated values. Not measured with the Pico 2 and AD3. Send a character with Protocol, read with Logic, and add the results to the table.
 
 | What to look at | Simulation / calculated value | Hardware (measure and fill in) |
 | --- | --- | --- |
@@ -555,7 +555,23 @@ They are kept as `sim/02-uart-rx.v` and `sim/02-uart-rx-tb.v` (the transmitter i
 | 256 characters in 3 cases | 256 each, errors 0, PASS | same | Agrees |
 | offset of the reading time (from the middle) | +6.3, +6.0, +3.7, +3.3 µs | same, calculated from the times | Agrees |
 
-Reception when sending with Protocol on hardware needs hardware and has not been checked.
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 7-2`) was run on a Tang Nano 20K.
+The `uart_rx` of the text ran at 27 MHz with 16 clocks per bit. Line waveforms made on the PC were played into it inside the FPGA, and the outputs were recorded on every clock.
+
+| Waveform put in | Expected | Hardware |
+| --- | --- | --- |
+| characters with exactly 16 clocks per bit (0x55, 0x00) | read | read |
+| characters with bits 4 % short (0xA3) and 4 % long (0x0F) | read | read |
+| a 0 of only 4 clocks (a short glitch) | not taken as the start of a character | not taken |
+| a character with no stop bit | `frame_err` becomes 1 | it did |
+| `data`, `valid`, `frame_err`, `sample` (1,024 clocks) | same as the simulation | same on every clock |
+
+**Reading the right characters does not mean that the moment of reading is right.** A circuit with the line delayed by 1 clock on purpose still read every character correctly, and failed only in the waveform comparison.
+Because it reads in the middle of the bit, an error of 1 clock does not show in the characters. Check the moment of reading by looking at `SMP` with Logic.
+
+Not checked: operation on the Pico 2, reception when sending with the AD3's Protocol, and the LED on the board.
 
 ## Sources
 

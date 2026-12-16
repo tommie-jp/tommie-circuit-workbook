@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
-ja: 370bf1daa77d719b705d83080e1cfa8a0fd09d2c
+ja: daee27d8385d30ace8fc406018d003a78feb210c
 ---
 
 # 10-2 RAM — reading and writing on the clock
@@ -19,6 +19,7 @@ In this exercise a RAM of 16 words × 8 bits is written in Verilog. It differs f
 it has an input `we` (write enable) that decides whether to write, and reading also follows the **rising edge of the clock**.
 
 This exercise runs only in Verilator on a PC. Nothing is built, so it has no wiring diagram and no Analog Discovery 3.
+That the same circuit reads and writes the same way in an FPGA was checked on a Tang Nano 20K ("Results on hardware" below).
 
 ## Overview
 
@@ -240,7 +241,7 @@ yosys -p "read_verilog ram16x8.v; synth_gowin -top ram16x8 -json r.json; stat"
 - 16 words became 2 small RAMs built from LUTs (RAM16SDP4, 4 bits wide × 16 words). The 8 DFFs are `rdata`
 - From 512 words up, it became 1 SPX9 (Gowin's block RAM used as a single port). **The same way of writing Verilog becomes different cells depending on the number of words.**
 - The numbers in the table are "synthesis results". Passing the 512 words through nextpnr placed the SPX9 in 1 BSRAM (out of 26). The block RAM capacity of the Tang Nano 9K is not checked in this exercise (read it in 8-1 and the maker's documents)
-- Nothing was run on hardware to measure the read delay or the power consumption
+- The read delay (ns) and the power consumption were not measured on hardware
 
 ## Verification by simulation
 
@@ -262,7 +263,21 @@ They are kept as sim/02-ram.v and sim/02-ram-tb.v. The values were read from the
 
 The word counts of 512 and above were made by rewriting the width of `addr` and the range of `mem` (`mem [0:511]` and so on).
 The 512-word synthesis result was passed through nextpnr-himbaechel 0.11.1-179 with provisionally assigned pins. The SPX9 was placed in 1 BSRAM (consistent with "Gowin's block RAM" in the text).
-There is no hardware, so numbers that would come from hardware are not verified.
+
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 10-2`) was run on a Tang Nano 20K.
+The 16-word RAM of this exercise (RAM16SDP4) ran at 27 MHz, and 1,024 clocks of waveforms were recorded.
+
+| Where to look | Expected | Hardware |
+| --- | --- | --- |
+| RDATA of "Values to check" from 35 to 75 µs | A5, 3C, A5, 5A, 3C | same |
+| random reads and writes | the word before the write comes out on the clock after the address goes in | so on every clock |
+| of these, reads of the address being written | the word before the write | the word before the write all 461 times |
+| Broken on purpose: `we` delayed by 1 clock | wrong words come out | the test failed |
+
+- **Do not rely on the contents of an address not yet written.** A reset does not clear the RAM, and words written earlier remain. The RDATA (00) at 15 and 25 µs in the table comes from the simulation starting at 0, so it was not compared on hardware
+- Block RAM, used from 512 words up, is run on hardware in 10-13
 
 ## Sources
 

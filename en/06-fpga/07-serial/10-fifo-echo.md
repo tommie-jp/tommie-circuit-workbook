@@ -7,14 +7,14 @@ tier: 200
 source: 自作
 board: BB
 device: PICO
-ja: 71769cb1f5bd52381ec5f42bc931205a12d5af43
+ja: 70f0ae9623930fb615a3fd5b005c991b079edca6
 ---
 
 # 7-10 Inserting a FIFO — Preventing Dropped Characters
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The Verilog passes the Verilator lint, and a PC simulation
-> sent 256 and 2000 characters in a row and counted the characters that came back. Writing to the Pico 2 and measuring with the AD3 have not been done.
+> **On hardware, only waveforms 12 characters long have been checked, with the circuit running inside a Tang Nano 20K** (2026-12-16, "Results on hardware" below).
+> **The 16-character FIFO has not been seen overflowing on hardware.** Writing to the Pico 2 and measuring with the AD3 have not been done either.
 > The "Values to check" are simulation values and calculated values.
 
 The echo back of 7-7 dropped 3 characters when 256 characters were sent with no gaps, because the place where received characters wait held only 1 character.
@@ -134,7 +134,7 @@ If there are gaps, subtract them from the "delay per character" of the calculati
 
 ## Values to check
 
-Simulation values and calculated values. Not measured on hardware.
+Simulation values and calculated values. Not measured with the Pico 2 and AD3.
 
 | What to look at | Simulation / calculated value | Hardware (measure and fill in) |
 | --- | --- | --- |
@@ -155,7 +155,25 @@ With Verilator 5.042, `sim/10-fifo-echo.v` and `sim/10-fifo-echo-tb.v` were run 
 | 256 characters (2-character FIFO) | 254 characters, err at the 162nd | same | Agrees |
 | 2000 characters (16-character FIFO, 3 cases) | 1991, 1971, 1912 characters; 1296th, 720th, 310th | same | Agrees |
 
-The combination of a real Pico 2 and AD3 has not been checked.
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 7-10`) was run on a Tang Nano 20K.
+At 27 MHz and 16 clocks per bit, 11 correct characters and 1 with no stop bit were put in with no gaps, and 2,048 clocks of waveforms were recorded.
+The circuit of the text does not overflow with 12 characters, so a circuit with the FIFO cut to 2 characters and only the transmitter slowed to 24 clocks per bit was put beside it.
+
+| Where to look | Expected | Hardware |
+| --- | --- | --- |
+| echo of the circuit in the text (16 characters) | the 11 correct characters | all 11 came back in the same order |
+| gap between returned characters | 2 clocks | 2 clocks |
+| character with no stop bit | discarded, `err` becomes 1 | as expected |
+| characters dropped with a 2-character FIFO and a slow transmitter | the 7th and the 10th (calculated) | 2 characters were dropped. The 7th was missing from the echo |
+| `err` on overflow | becomes 1 at the end of the 7th character and stays | as expected |
+| waveforms of both circuits (2,048 clocks) | same as the simulation | same on every clock |
+
+- No character after the 10th comes back before the recording ends, so the 10th was seen from the number of characters that went into the FIFO (9 of 11)
+- The circuit with the head of the FIFO wired straight to the transmitter (`.data(fdata)`) sent the next character on hardware too, and failed
+
+Not checked: the 16-character FIFO filling up (at the 1296th character at 4800 bps), a sender 1 % fast, operation with the Pico 2 and AD3, and the light of the LED.
 
 ## Sources
 

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: 4c53d4106d3b069aa175cf9f60a976b8c32b3a2d
+ja: 9eae93e96f5ec7e9a2f56ff81ce2005fda62890c
 ---
 
 # 10-3 FIFO
@@ -23,6 +23,7 @@ when `wptr` has lapped `rptr` once, it is full (`full`).
 In this exercise a small FIFO of 4 bits × 4 words is built. The word count is small so that everything fits in the waveform; the mechanism is the same for any number of words.
 
 This exercise runs only in Verilator on a PC. Nothing is built, so it has no wiring diagram and no Analog Discovery 3.
+That the same circuit gives words out in the order they went in, in an FPGA too, was checked on a Tang Nano 20K ("Results on hardware" below).
 
 ## Overview
 
@@ -285,7 +286,7 @@ yosys -p "read_verilog fifo4x4.v; synth_gowin -top fifo4x4 -json f.json; stat"
 - `mem` (4 bits × 4 words) became 1 small RAM built from LUTs (RAM16SDP4). The same cell as in 10-2
 - Synthesis counts can change with the tool version. **When you quote a count, give the version.**
   The count alone also does not decide the speed or area on hardware
-- The numbers are synthesis results; place-and-route was not run. Nothing was run on hardware
+- The numbers are synthesis results, not numbers after place-and-route (those are in "Verification by simulation" below)
 
 ## Verification by simulation
 
@@ -306,7 +307,21 @@ They are kept as sim/03-fifo.v and sim/03-fifo-tb.v. The values were read from t
 
 The 35 LUT4 and 12 ALU of nextpnr include the ALUs added at the entry and exit of the carry chain (9-3).
 `Max frequency` is the value of one run; `--seed` was not varied (as in 9-3, the seed alone can move it by 20 to 30 %).
-There is no hardware, so numbers that would come from hardware are not verified.
+
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 10-3`) was run on a Tang Nano 20K.
+`push`, `pop` and `clr` were put in at random at 27 MHz, and 1,024 clocks of waveforms were recorded.
+
+| Where to look | Expected | Hardware |
+| --- | --- | --- |
+| COUNT, FULL, EMPTY, and DOUT when not empty | same as a queue model run on the PC | same on every clock |
+| `push` when full (190 times) | ignored | ignored |
+| `pop` when empty (202 times) | ignored | ignored |
+| push and pop together (120 times) | COUNT does not change | it did not change |
+| Broken on purpose: `pop` delayed by 1 clock | does not match the model | the test failed |
+
+The sequence of the "Values to check" table (A, B, C, D, E …) was not put in on hardware. The maximum frequency (estimated at about 178 MHz) was not tried on hardware either.
 
 ## Sources
 

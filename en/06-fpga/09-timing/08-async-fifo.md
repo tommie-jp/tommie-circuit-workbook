@@ -7,14 +7,15 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: 16314fba7b237183148f8f5f7f152474fdb5900c
+ja: 9c5f0775dc48a145550f3780654fd9c126c27885
 ---
 
 # 9-8 A bus across clock domains — Gray code and an asynchronous FIFO
 
 > [!WARNING]
-> **The numbers in this exercise come from simulation and from place-and-route (nextpnr) on a PC. Not yet tested on hardware.**
-> Synthesis, place-and-route and the bitstream were run on a local PC. Nothing was programmed.
+> **The numbers in the tables and figures of the text come from simulation and from place-and-route (nextpnr) on a PC.**
+> On a real Tang Nano 20K it was checked that the `async_fifo` of the text delivers in order, and how empty and full behave (2026-12-16, "Results on hardware" below).
+> The `top_afifo` below (the top level that uses the PLL) and a real Tang Nano 9K have not been run.
 
 9-7 carried 1 bit across. A value of many bits (a bus) **breaks even when each bit is received through 2 stages**.
 Each bit has a different wire length, so at the receiving side's rising edge some bits have finished changing and others have not.
@@ -187,7 +188,7 @@ Info: Max delay posedge rclk         -> posedge pll.clock_in: 2.46 ns
 ```
 
 - The 8 × 8-bit memory became 2 `RAM16SDP4` (small RAMs built from LUTs). Block RAM (8-11) was not used
-- After place-and-route: LUT4 95, ALU 32, DFF 59, RAM16SDP4 2, rPLL 1. `gowin_pack` produced a bitstream (not programmed)
+- After place-and-route: LUT4 95, ALU 32, DFF 59, RAM16SDP4 2, rPLL 1. `gowin_pack` produced a bitstream (`top_afifo` was not programmed)
 - The two crossing paths (write position → reading side, read position → writing side) show only a delay and get no pass/fail, as in 9-7.
   `rclk` is judged at 27 MHz (really 10.125 MHz), also as in 9-7. How to write the target is in 9-9
 
@@ -201,7 +202,25 @@ Info: Max delay posedge rclk         -> posedge pll.clock_in: 2.46 ns
 | Synthesis and place-and-route | the 6 lines in the text, LUT4 95, ALU 32, DFF 59, RAM16SDP4 2, rPLL 1 | same | Agrees |
 | `gowin_pack` | a bitstream is produced | a `.fs` was produced | Agrees |
 
-What has not been checked: operation on hardware. The testbench crossed the positions with 2-valued logic (skew between bits was only counted as "the number of values that can be read"; no model with skew was run).
+The testbench crossed the positions with 2-valued logic (skew between bits was only counted as "the number of values that can be read"; no model with skew was run).
+
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 9-8`) was run on a Tang Nano 20K.
+The writing side uses the 27 MHz crystal and the reading side a clock made from **another crystal** (the MS5351 on the board, 15-9). The phase between the two is not fixed and changes on every try.
+While the write and read rates were varied, it was tried 5 times each with the reading side at 10.125 MHz and 25 MHz.
+
+| Where to look | Expected | Hardware |
+| --- | --- | --- |
+| sequence read | same as the sequence written | same all 10 times (nothing missing, repeated or swapped) |
+| empty (`rempty`) | the value set by the write position received through 2 stages | 0 clocks disagreed |
+| full (`wfull`) | the value set by the read position received through 2 stages | 0 clocks disagreed |
+| Broken on purpose: full is never raised | the sequences differ | the test failed |
+
+- The clock number of the other side is known only to ±1 clock, so empty and full were counted as disagreeing only when they matched no value within that width
+- **Agreeing 10 times does not prove that rare failures do not exist.** Positions are put in Gray code and received through 2 stages to prevent failures that a few tries cannot show
+
+Not checked: how often metastability (9-6) occurs, the Gray-code positions themselves (not read out of the FPGA), and the failure when Gray code is replaced by binary.
 
 ## Sources
 
