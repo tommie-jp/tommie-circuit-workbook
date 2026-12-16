@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: a0ea2e64815ccdbc6a95c3c457611e1ff5dafd79
+ja: b12dcee8ebc3e64b7835843147fb84854fbb9a4d
 ---
 
 # 8-10 Making a clock with the PLL
@@ -554,12 +554,15 @@ The `top_pll` of the text and a second PLL with the same settings were put in th
 | PLL output | 108 MHz | 108,000,000 Hz |
 | `top_pll` output | 2 MHz | 2,000,000 Hz |
 | `locked` | stays high | stayed high (dropped 0 times) |
+| width of H and L of the 2 MHz (counted with the 108 MHz of the second PLL, 2026-12-17) | 27 clocks (250 ns) | always 27 clocks, both H and L, over 12 reprogrammings |
 | Broken on purpose: 4 times changed to 3 times | 81 MHz, 1.5 MHz | 81,000,000 Hz, 1,500,000 Hz (the test failed) |
 
 **The numbers come out round because the 27 MHz crystal was taken as exact.** The PLL output is a whole multiple of the same crystal, so if the crystal is off, both are off together and this way of counting cannot show it.
-What the result shows is only that the multiplication and division work as set.
+Separately, 1 second counted with the board's 27 MHz was compared with the time of a time server (NTP) for about 10 minutes (2026-12-17). The difference was within 5 ppm (the one board at hand, room temperature).
 
-Not checked: the error of the crystal, the pin waveform and the width of H (the AD3 measurement), and the light of the LED.
+The widths of H and L were counted after waiting about 1 ms from the rise of `locked`. Without the wait, waves of 23 to 28 clocks were sometimes mixed in. **Right after programming, the width of the PLL output is irregular.**
+
+Not checked: the pin waveform (the AD3 measurement), and the light of the LED.
 
 ## Sources
 
