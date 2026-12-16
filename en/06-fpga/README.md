@@ -1,6 +1,6 @@
 ---
 title: The FPGA book
-ja: 5ffac8a2dc977db666e5db041fb6372a11bd36b8
+ja: 6810f460709156645fbde7de838c3e13123fe07d
 ---
 
 # The FPGA book
@@ -46,7 +46,9 @@ the same signals are measured with Logic of the Analog Discovery 3 and compared.
   builds everything from link pulses to a UDP echo in hardware alone. The chapter lets you compare the PIO of the Pico 2 and Verilog on the same circuit. The last one, 16-7, sends FLP bursts and advertises full duplex.
   16-1 to 16-7 can also be built with the 9K (the folded subsection of each exercise). 16-8 leaves the same work to LiteEth of LiteX. It uses the SDRAM, so it is for the 20K only, and
   it tries ping, Etherbone and booting over TFTP with an RJ45 kit that contains pulse transformers (after 8-27).
-  **You can read it after Chapters 8–10**. All of its exercises go only as far as simulation and synthesis, and none has been run on hardware yet
+  **You can read it after Chapters 8–10**. The outside circuit has not been built for any of its exercises yet.
+  Only 16-5 has had the behavior inside the FPGA checked on hardware
+- **What each kind of test can and cannot tell you** is collected in tables in the [side note to 8-4](08-fpga-board/04-test-levels/README.md). It compares the simulator, hardware without the outside circuit, and hardware with it
 - **You need an FPGA board from Chapter 8 on**. 8-2 compares which one to buy, and 8-3 checks it when it arrives
   (the figures and procedures of this book are written for the Sipeed Tang Nano 20K. To build with the cheaper Tang Nano 9K, open the folded "Building it with the Tang Nano 9K" of each exercise.
   An exercise that uses something only one of the boards has is written for that board alone)

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: eb579d7d315b4b9f6f9a4e969bac1d69aca78ba3
+ja: 0c740a0c59c606ee10ed7a62f10a011c171909d6
 ---
 
 # 8-4 Blinking an LED — one round of synthesis, place-and-route and programming
@@ -33,6 +33,8 @@ There are four steps before the circuit is on the FPGA.
 
 The three steps of the title, "synthesis, place-and-route and programming", are steps 1, 2 and 4. Step 3 only turns the place-and-route result into a file.
 The tools are the OSS CAD Suite installed in 8-3. What each tool decides is summarized in [0-12](../00-tools/12-fpga-tool-roles.md).
+
+Passing in simulation and passing on hardware cover different ground. The tables of what each kind of test can and cannot tell you are in the [side note on the kinds of FPGA tests](04-test-levels/README.md).
 
 ## Logic diagram
 
