@@ -1,10 +1,13 @@
 """ボード無しで確かめる分。python3 -I tests/fpga-hw/test_hw.py (iverilog が無ければ回路の試験は飛ばす)"""
+import itertools
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import hw  # noqa: E402
@@ -118,6 +121,65 @@ class RouteTest(unittest.TestCase):
 
     def test_other_errors_are_not_retried(self):
         self.assertEqual(len(self.route(["ERROR: Max frequency"])), 2)
+
+
+class RestartTest(unittest.TestCase):
+    CASE = types.SimpleNamespace(ID="2-7")
+    ARGS = types.SimpleNamespace(port="/dev/null", broken=False)
+
+    def run_case(self, records, restart_error=None):
+        """measure が records を順に返すときの結果と、再起動した回数"""
+        left, restarts = list(records), []
+
+        def restart(name):
+            restarts.append(name)
+            if restart_error:
+                raise hw.CannotMeasure(restart_error)
+
+        with mock.patch.object(run, "measure", lambda case, args: left.pop(0)), \
+                mock.patch.object(hw, "restart_usb", restart), mock.patch("builtins.print"):
+            return run.run_case(self.CASE, self.ARGS), len(restarts)
+
+    def silent(self):
+        return {"status": "error", "message": "来ない", "silent": True}
+
+    def test_silence_restarts_once_and_is_recorded(self):
+        record, restarts = self.run_case([self.silent(), {"status": "pass", "message": None}])
+        self.assertEqual((record["status"], record["usb_restarted"], restarts), ("pass", "来ない", 1))
+
+    def test_second_silence_is_not_measured(self):
+        record, restarts = self.run_case([self.silent(), self.silent()])
+        self.assertEqual((record["status"], restarts), ("error", 1))
+        self.assertNotIn("silent", record)
+
+    def test_failures_are_not_retried(self):
+        for status in ("fail", "error", "pass"):
+            record, restarts = self.run_case([{"status": status, "message": None}])
+            self.assertEqual((record["status"], restarts), (status, 0))
+
+    def test_failed_restart_is_not_measured(self):
+        record, _ = self.run_case([self.silent()], "端末が答えない")
+        self.assertEqual(record["status"], "error")
+        self.assertIn("端末が答えない", record["message"])
+
+    def test_only_complete_silence_counts(self):
+        for data, want in ((b"", hw.SerialSilent), (b"\x00\x00", hw.CannotMeasure)):
+            with mock.patch.object(hw.time, "monotonic", side_effect=itertools.count()), \
+                    self.assertRaises(hw.CannotMeasure) as caught:
+                hw.Board(FakePort(data), "2-7", 42).identify()
+            self.assertIs(type(caught.exception), want)
+
+    def test_echo_case_tells_silence_from_garbage(self):
+        """8-26 は 回路の ID を JTAG で読むので、自分で字の有無を見分ける。(届いた字, FPGA が見た立ち下がり, 出るはずの例外)"""
+        case = run.load_cases()["8-26"]
+        falls = case.hw_jtag.uart_falls(bytes(range(256)))
+        for reply, rxd_falls, want in ((b"", 0, hw.SerialSilent), (b"", falls, hw.SerialSilent),
+                                       (b"x", 0, hw.CannotMeasure), (b"", 5, hw.CannotMeasure)):
+            rows = [{"rxd_falls": 0, "txd_falls": 0}, {"rxd_falls": rxd_falls, "txd_falls": falls, "txd_low": case.BIT, "flags": 1}]
+            board = types.SimpleNamespace(read=lambda: rows.pop(0), exchange=lambda data, size: reply)
+            with self.assertRaises(hw.CannotMeasure) as caught:
+                case.check(board)
+            self.assertIs(type(caught.exception), want)
 
 
 if __name__ == "__main__":

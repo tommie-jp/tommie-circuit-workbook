@@ -13,12 +13,18 @@ RTL = "tests/fpga-hw/rtl/hw-report.v"
 PORT_GLOB = "/dev/serial/by-id/usb-SIPEED_*-if01-port0"
 BAUD = 115_200
 STALE_LINES = 3
+RESTART_TIMEOUT = 90  # BL616 を再起動してから、ポートがまた見えるまで待つ秒数。WSL2 で約 30 秒 (2026-12-16)
+SETTLE = 2  # ポートが見えてから開くまで待つ秒数
 SEEDS = (None, 1, 2, 3)  # 配置の乱数の種。None は nextpnr の既定
 REPORT = re.compile(rb"@T id=(\S+) ((?:\w+=0x[0-9a-f]{8} ?)+)\r\n")
 
 
 class CannotMeasure(Exception):
     """回路の良し悪し以前の失敗 (道具・配線・USB)。不合格とは分ける"""
+
+
+class SerialSilent(CannotMeasure):
+    """書き込みは済んだのに、ボードから 1 字も届かない。BL616 の UART が止まったときの形なので、run.py が一度だけ再起動してやり直す"""
 
 
 def parse_report(match):
@@ -44,6 +50,34 @@ def find_port(given=None):
     if len(ports) != 1:
         raise CannotMeasure(f"Tang Nano の UART が 1 つに決まらない ({len(ports)} 個)。--port で指す")
     return ports[0]
+
+
+def wait_for(condition, timeout):
+    end = time.monotonic() + timeout
+    while not condition():
+        if time.monotonic() > end:
+            return False
+        time.sleep(0.2)
+    return True
+
+
+def restart_usb(name):
+    """BL616 (USB シリアルのチップ) だけを、端末の reboot で再起動する。FPGA も PC も再起動しない"""
+    import serial
+    try:
+        with serial.Serial(name, BAUD, timeout=0.2, exclusive=True) as port:
+            board = Board(port, None, 0)
+            board.enter_terminal()
+            port.write(b"reboot\r\n")
+            port.flush()
+            is_gone = wait_for(lambda: not os.path.exists(name), 10)
+    except (serial.SerialException, OSError) as e:
+        raise CannotMeasure(f"BL616 を再起動できない。{name}: {e}") from e
+    if not is_gone:
+        raise CannotMeasure("BL616 に reboot を送ったが、USB が切れない。USB を挿し直す")
+    if not wait_for(lambda: os.path.exists(name), RESTART_TIMEOUT):
+        raise CannotMeasure(f"BL616 を再起動したが、{RESTART_TIMEOUT} 秒待っても {name} が戻らない。WSL2 なら usbipd attach をやり直す")
+    time.sleep(SETTLE)
 
 
 def sh(args, cwd, log):
@@ -178,7 +212,8 @@ class Board:
             except AssertionError as e:
                 if row:
                     break
-                raise CannotMeasure(f"回路IDとビルドIDの行が来ない。BL616 の UART が止まっていれば USB を挿し直す (8-26 のおまけ)。{e}") from None
+                kind = CannotMeasure if self.buffer else SerialSilent
+                raise kind(f"回路IDとビルドIDの行が来ない。BL616 の UART が止まっていれば、README の「回路IDとビルドIDの行が来ない」ときの手順で戻す。{e}") from None
             if (row["id"], row["build"]) == (self.case_id, self.build_mark):
                 return
         raise CannotMeasure(f"別の回路が動いている: {row['id']} build={row['build']:08x} (書いたのは {self.build_mark:08x})")
@@ -202,16 +237,19 @@ class Board:
     def bl616(self, commands):
         """BL616 の端末に入って命令を打ち、FPGA の UART へ戻る (15-9)"""
         try:
-            for byte in (b"\x18", b"\x03", b"\x03"):  # まとめて送ると入れない (2026-12-16 に実機で確認)
-                self.port.write(byte)
-                time.sleep(0.1)
-            self._prompt()
+            self.enter_terminal()
             for command in commands:
                 self.port.write(command.encode() + b"\r\n")
                 self._prompt()
         finally:
             self.port.write(b"choose uart\r\n")
             time.sleep(0.5)
+
+    def enter_terminal(self):
+        for byte in (b"\x18", b"\x03", b"\x03"):  # まとめて送ると入れない (2026-12-16 に実機で確認)
+            self.port.write(byte)
+            time.sleep(0.1)
+        self._prompt()
 
     def _prompt(self):
         got, end = b"", time.monotonic() + 3

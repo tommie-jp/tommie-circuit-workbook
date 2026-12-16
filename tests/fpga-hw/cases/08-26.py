@@ -22,9 +22,11 @@ def check(board):
     falls = hw_jtag.uart_falls(sent)
     rxd_falls, txd_falls = (after[k] - before[k] for k in ("rxd_falls", "txd_falls"))
     if rxd_falls != falls:
-        raise hw.CannotMeasure(f"PC → FPGA の道で字が化けたか落ちた: 線の立ち下がりが {rxd_falls} 回 (期待 {falls})")
+        kind = hw.CannotMeasure if got or rxd_falls else hw.SerialSilent  # 行きも帰りも 1 字も通らない
+        raise kind(f"PC → FPGA の道で字が化けたか落ちた: 線の立ち下がりが {rxd_falls} 回 (期待 {falls})")
     if got != sent and (txd_falls, after["txd_low"]) == (falls, BIT):
-        raise hw.CannotMeasure(f"FPGA → PC の道で字が化けたか落ちた: FPGA は 256 字ぶん送り、PC に届いたのは {len(got)} 字")
+        kind = hw.CannotMeasure if got else hw.SerialSilent
+        raise kind(f"FPGA → PC の道で字が化けたか落ちた: FPGA は 256 字ぶん送り、PC に届いたのは {len(got)} 字")
     board.equal("256 字のエコー", got.hex(), sent.hex())
     board.equal("txd の立ち下がり", txd_falls, falls)
     board.equal("txd の 1 ビット (クロック)", after["txd_low"], BIT)

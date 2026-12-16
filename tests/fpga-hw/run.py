@@ -46,9 +46,25 @@ def make_board(case, port, mark):
 
 
 def run_case(case, args):
-    """戻り値は記録する辞書。status は pass・fail・error (測れない)"""
+    """1 題を測る。1 字も届かなければ、BL616 を再起動して一度だけやり直す。再起動したことは usb_restarted に残す"""
+    record = measure(case, args)
+    if not record.pop("silent", False):
+        return record
+    first = record["message"]
+    print(f"{case.ID}: ボードから字が来ない。USB シリアルのチップ (BL616) を再起動してやり直す", flush=True)
+    try:
+        hw.restart_usb(hw.find_port(args.port))
+    except hw.CannotMeasure as e:
+        return {**record, "message": f"{first}\n  自動の再起動もできなかった: {e}"}
+    again = measure(case, args)
+    again.pop("silent", None)
+    return {**again, "usb_restarted": first}
+
+
+def measure(case, args):
+    """戻り値は記録する辞書。status は pass・fail・error (測れない)。1 字も届かなかったときは silent を付ける"""
     record = {"id": case.ID, "broken": args.broken, "time": datetime.datetime.now().astimezone().isoformat(timespec="seconds")}
-    board = None
+    board, is_silent = None, False
     try:
         fs, mark = hw.build(case, args.broken)
         record["build"] = f"{mark:08x}"
@@ -68,9 +84,11 @@ def run_case(case, args):
         status, message = "pass" if all(r["ok"] for r in board.results) else "fail", None
     except hw.CannotMeasure as e:
         status, message = "error", str(e)
+        is_silent = isinstance(e, hw.SerialSilent)
     except AssertionError as e:
         status, message = "fail", str(e)
-    return {**record, "status": status, "message": message, "results": board.results if board else []}
+    return {**record, "status": status, "message": message, "results": board.results if board else [],
+            **({"silent": True} if is_silent else {})}
 
 
 def show(record):
@@ -78,6 +96,8 @@ def show(record):
     print(f"{record['id']}: {word} (build {record.get('build', '-')}{'、わざと壊した回路' if record['broken'] else ''})")
     for r in record.get("results", []):
         print(f"  {'ok' if r['ok'] else 'NG'}  {r['name']}: {str(r['got'])[:80]} (期待 {str(r['want'])[:80]})")
+    if record.get("usb_restarted"):
+        print("  USB シリアルのチップを再起動して、やり直した結果")
     if record.get("message"):
         print(f"  {record['message']}")
 
@@ -115,6 +135,9 @@ def main():
                 json.dump(record, f, ensure_ascii=False, indent=2)
     print("まとめ: " + "、".join(f"{word} {' '.join(hit)}" for status, word in WORDS.items()
                                if (hit := [r["id"] for r in records if r["status"] == status])))
+    restarted = [r["id"] for r in records if r.get("usb_restarted")]
+    if restarted:
+        print(f"USB シリアルのチップを再起動した題: {' '.join(restarted)}")
     statuses = {r["status"] for r in records}
     return 2 if "error" in statuses else 1 if "fail" in statuses else 0
 
