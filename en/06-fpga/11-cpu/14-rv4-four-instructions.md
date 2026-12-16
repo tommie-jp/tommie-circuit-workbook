@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (突き合わせる相手の CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1 の物)
 board: —
 device: SIM
-ja: 4e9f2db95a3ed52f142b0a43427e1ee37bfd78a0
+ja: e7cc5433ee699b5185a18205babade803cc0e552
 ---
 
 # 11-14 Building a 4-instruction RV32I — Hello with only ADDI, LBU, SW and BEQ
@@ -309,8 +309,6 @@ the 64-line instruction record and 18-line access record are the same as PicoRV3
 == 13-hello.hex (own 4 instructions)
 trap: stopped at an instruction it cannot execute. 1 instruction, 4 clocks, pc = 00000000
 of 200 random programs (32035 instructions executed in total), 0 differ from PicoRV32
-== yosys 0.33 synth_gowin rv_cpu (4 instructions)
-ALU 63  DFF 4  DFFR 10  DFFRE 95  LUT1 326  LUT2 95  LUT3 117  LUT4 116  MUX2_LUT5 157  MUX2_LUT6 69  MUX2_LUT7 24  MUX2_LUT8 11  RAM16SDP4 32
 == Yosys 0.70+16 synth_gowin rv_cpu (4 instructions)
 ALU 63  DFF 4  DFFR 10  DFFRE 95  LUT1 100  LUT2 48  LUT3 67  LUT4 144  MUX2_LUT5 73  MUX2_LUT6 23  MUX2_LUT7 9  MUX2_LUT8 4  RAM16SDP4 32
 PASS (all)
@@ -378,10 +376,10 @@ and the instruction trial stopped at `ABCDE!` (the changed version is not kept i
 
 Only `rv_cpu` was synthesized with yosys `synth_gowin` (without the frame RAM). PicoRV32 uses its default parameters.
 
-| Circuit | Yosys 0.70+16 (OSS CAD Suite) | yosys 0.33 (`/usr/bin/yosys`) |
-| --- | --- | --- |
-| Own 4 instructions | LUT 359, MUX2 109, ALU 63, DFF 109, RAM16SDP4 32 | LUT 654, MUX2 261, ALU 63, DFF 109, RAM16SDP4 32 |
-| PicoRV32 | LUT 1351, MUX2 285, ALU 352, DFF 573, RAM16SDP4 32 | LUT 1747, MUX2 406, ALU 424, DFF 573, RAM16SDP4 32 |
+| Circuit | Yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| Own 4 instructions | LUT 359, MUX2 109, ALU 63, DFF 109, RAM16SDP4 32 |
+| PicoRV32 | LUT 1351, MUX2 285, ALU 352, DFF 573, RAM16SDP4 32 |
 
 - The 63 ALUs are two adders (32 + 31; PC advances in multiples of 4). The 32 registers became LUT RAM (RAM16SDP4)
 - The 4-instruction CPU needs about a quarter of the LUTs of PicoRV32, because it has only 4 instructions and no shifts, magnitude comparisons or interrupts
@@ -389,7 +387,7 @@ Only `rv_cpu` was synthesized with yosys `synth_gowin` (without the frame RAM). 
 
 ## Verification by simulation
 
-`sim/14-rv4-run.sh` was run with xPack GNU RISC-V Embedded GCC 15.2.0, Python 3.12, Verilator 5.042, iverilog 12, yosys 0.33 and Yosys 0.70+16.
+`sim/14-rv4-run.sh` was run with xPack GNU RISC-V Embedded GCC 15.2.0, Python 3.12, Verilator 5.042, iverilog 12 and Yosys 0.70+16.
 PicoRV32 is `ef203c2` of YosysHQ/picorv32. The files are `sim/14-rv4-cpu.v` `sim/14-hello.S` `sim/14-ops.S` `sim/14-hello.hex` `sim/14-ops.hex` `sim/14-rv-rand.py`
 (the frame and testbench are `sim/13-rv-frame.v` and `sim/13-rv-tb.v`).
 

@@ -165,7 +165,7 @@ vectors in=1003 comb out=1003 mismatches=0, pipe out=1003 mismatches=0
 
 同じテストベンチを Icarus Verilog 12.0 (`iverilog -g2012`、3-6) でも回し、8 行とも同じ出力になった。
 
-合成は Yosys 0.33 で 2 通りに行った。段数は、LUT を 4 入力に決めた汎用の合成 (`synth -lut 4`) の後の `ltp -noff` (フリップフロップで切った、いちばん長い経路の LUT の数) で数えた。
+合成は Yosys 0.70+16 で 2 通りに行った。段数は、LUT を 4 入力に決めた汎用の合成 (`synth -lut 4`) の後の `ltp -noff` (フリップフロップで切った、いちばん長い経路の LUT の数) で数えた。
 フリップフロップと部品の数は `synth_gowin` (Tang Nano 9K の GW1NR-9 向け) の `stat` で数えた。
 
 ```bash
@@ -212,19 +212,19 @@ OUT_C と OUT_P は 2 つの回路の `out_valid` である。76 µs から IN_V
 | レイテンシ (入力が段 1 に入ってから `y` まで) | 1 クロック (15 → 25 µs)。入力からは 2 段 | 2 クロック (15 → 35 µs)。入力からは 3 段 |
 | スループット | 毎クロック 1 組 | 毎クロック 1 組 |
 | 1003 組の答え | 1003 組、合わない数 0 | 1003 組、合わない数 0 |
-| いちばん長い経路 (`synth -lut 4` の `ltp -noff`) | LUT 6 段 | LUT 4 段 |
+| いちばん長い経路 (`synth -lut 4` の `ltp -noff`) | LUT 7 段 | LUT 5 段 |
 | フリップフロップ (`synth_gowin`) | `DFF` 44 個 | `DFF` 63 個 (+19 = `s0` `s1` の 18 と `v2` の 1) |
-| ほかの部品 (`synth_gowin`) | `ALU` 10、`LUT4` 114、`LUT3` 1、`MUX2_LUT5`〜`MUX2_LUT7` 98 | `ALU` 28 |
+| ほかの部品 (`synth_gowin`) | `ALU` 10、`LUT4` 84、`LUT3` 2、`LUT2` 4、`MUX2_LUT5`〜`MUX2_LUT7` 68 | `ALU` 28 |
 
 - カーソル X1 = 30 µs では OUT_C = 1・OUT_P = 0、X2 = 40 µs では両方 1。同じ入力の答えが、パイプラインの側は 1 クロック (10 µs) 後に出た
 - 毎クロック 1 組の 1000 組でも、2 つの回路は 1 組も取りこぼさずに同じ数の答えを出した。出す速さ (スループット) は変わらず、遅れ (レイテンシ) だけが 1 クロック増える
-- いちばん長い経路は LUT 6 段から 4 段に縮んだ。半分 (3 段) にならないのは、Yosys が 2 段の加算をまとめて 1 つの多入力の加算として最適化したためで (`ltp` の出力に `maccmap` の名前がある)、切る前の経路が「加算器 2 個ぶん」ちょうどではないからである
+- いちばん長い経路は LUT 7 段から 5 段に縮んだ。半分にならないのは、Yosys が 2 段の加算をまとめて 1 つの多入力の加算として最適化したためで (合成のログの `ALUMACC` の所に、足し算 3 つを 1 つの `$macc` にまとめた行が出る)、切る前の経路が「加算器 2 個ぶん」ちょうどではないからである
 - `synth_gowin` では、`sum4_comb` の和が `ALU` (桁上げ専用の回路) に載らず、多くの LUT と MUX になった。`sum4_pipe` は加算器 3 個がそのまま `ALU` 28 個 (9 + 9 + 10 ビット) になった。どちらがクロックを上げられるかは、配置配線をして遅れを出さないと決まらない。配置配線の道具 (nextpnr・Gowin EDA) はこの環境に無いので、最高の周波数は 9-10 で測って書く
 - パイプラインの代価は、フリップフロップ 19 個と 1 クロックの遅れである。答えをすぐ次の計算に使う回路 (前の答えに足し込む累算など) は、遅れが増えると 1 クロックで回せなくなる
 
 ## シミュレーションでの確かめ
 
-道具は Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`、lint は `--lint-only -Wall` をモジュールごとに)、Icarus Verilog 12.0、Yosys 0.33。回路は `sim/19-pipeline.v`、テストベンチは `sim/19-pipeline-tb.v` に置いた。図の波形 (logic フェンスの `edges`) は、実行で書き出した VCD の変化の時刻と 1 本ずつ突き合わせた。
+道具は Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`、lint は `--lint-only -Wall` をモジュールごとに)、Icarus Verilog 12.0、Yosys 0.70+16。回路は `sim/19-pipeline.v`、テストベンチは `sim/19-pipeline-tb.v` に置いた。図の波形 (logic フェンスの `edges`) は、実行で書き出した VCD の変化の時刻と 1 本ずつ突き合わせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -232,7 +232,7 @@ OUT_C と OUT_P は 2 つの回路の `out_valid` である。76 µs から IN_V
 | 答え | 1003 組とも期待値どおり | `mismatches=0` が 2 つ (Verilator と Icarus Verilog) | 合った |
 | レイテンシ | comb は 25 µs、pipe は 35 µs に最初の `y` | VCD の `yc` `yp` の変化、テストベンチの 30 µs・40 µs (次の立ち下がりで読んだ時刻) | 合った |
 | 図 2 の波形 | IN_VALID・OUT_C・OUT_P の `edges` | VCD と一致 | 合った |
-| いちばん長い経路 | LUT 6 段と 4 段 | `Longest topological path … (length=6)` と `(length=4)` | 合った |
+| いちばん長い経路 | LUT 7 段と 5 段 | `Longest topological path … (length=7)` と `(length=5)` | 合った |
 | フリップフロップと部品 | 表のとおり | `synth_gowin` の `stat` | 合った |
 
 LUT の段数は汎用の 4 入力 LUT で数えた目安で、Tang Nano 9K での遅れ (ns) ではない。実物の FPGA では動かしていない。

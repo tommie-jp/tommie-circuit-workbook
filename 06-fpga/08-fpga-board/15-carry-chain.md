@@ -122,15 +122,15 @@ lint は警告 0 件 (ファイル名とモジュール名が違う警告 `DECLF
 
 ## 合成して比べる
 
-| 合成 | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| そのまま | ALU 9 | ALU 9 |
-| `-noalu` | LUT 35 (LUT1 8・LUT2 5・LUT3 5・LUT4 17)・MUX2_LUT 20 | LUT 38 (LUT1 2・LUT2 3・LUT3 9・LUT4 24)・MUX2_LUT 25 |
+| 合成 | 結果 (yosys 0.70+16) |
+| --- | --- |
+| そのまま | ALU 9 |
+| `-noalu` | LUT 38 (LUT1 2・LUT2 3・LUT3 9・LUT4 24)・MUX2_LUT 25 |
 
 - **そのままなら LUT は 0 個で、ALU 9 個だけ。** 8 個が桁ごとの ALU で、`COUT` が隣の `CIN` へ鎖のようにつながる。
   最下位の `CIN` は定数 0 (`GND`)。9 個目は、最上位の桁上げ (`s[8]`) を `SUM` として取り出すための ALU である (ネットリストで読んだ)
 - ネットリストの `ALU_MODE` は 2 (`ADDSUB`) で、`I3` が `VCC` につながっていた。`ADDSUB` は `I3` = 1 で足し算になる形で、上の `ADD` と同じ働きである
-- **`-noalu` では、LUT と切り替えの木で桁上げを作る。** 0.70+16 で LUT 38 個と切り替え 25 個。足し算 1 つが、8-14 の 8 入力の素数 2 つぶんより大きい
+- **`-noalu` では、LUT と切り替えの木で桁上げを作る。** LUT 38 個と切り替え 25 個。足し算 1 つが、8-14 の 8 入力の素数 2 つぶんより大きい
 
 ## 長い鎖では何が変わるか
 
@@ -176,7 +176,7 @@ for (i = 0; i < 256; i = i + 1)
 
 ```bash
 # WSL2 の bash
-iverilog -o net.out 15-carry-chain-tb.v add8_net.v /usr/share/yosys/gowin/cells_sim.v
+iverilog -o net.out 15-carry-chain-tb.v add8_net.v "$(yosys-config --datdir)/gowin/cells_sim.v"
 vvp -n net.out
 ```
 
@@ -185,7 +185,7 @@ vvp -n net.out
 ```
 
 32,640 は a + b ≥ 256 になる組の数 (255 × 256 ÷ 2 = 32,640、計算値) と合う。
-5 つ (RTL、0.33 と 0.70+16 のそれぞれ ALU あり・なし) とも同じ 1 行が出た。
+3 つ (RTL、ALU ありとなしのネットリスト) とも同じ 1 行が出た。
 
 ## 見るべき値
 
@@ -193,8 +193,8 @@ vvp -n net.out
 
 | 項目 | 見るべき値 | どこで得たか |
 | --- | --- | --- |
-| 8 ビットの足し算 | ALU 9 個・LUT 0 個 | yosys の `stat` (0.33・0.70+16) |
-| 同じ足し算を `-noalu` で | LUT 38 個・切り替え 25 個 (0.70+16) | 同上 |
+| 8 ビットの足し算 | ALU 9 個・LUT 0 個 | yosys の `stat` |
+| 同じ足し算を `-noalu` で | LUT 38 個・切り替え 25 個 | 同上 |
 | `CIN` → `COUT` の遅れ | 49〜82 ps (`I0` → `COUT` は 1,010〜1,380 ps) | `cells_sim.v` の `specify` |
 | 32 桁のカウンタの最高の周波数 | ALU あり 218.05 MHz・`-noalu` 110.51 MHz | nextpnr 0.11.1-63 の見積り |
 | 32 桁のカウンタの LUT4 | 36 と 270 | nextpnr の `Device utilisation` |
@@ -204,26 +204,26 @@ vvp -n net.out
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Icarus Verilog・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、`sim/15-carry-chain-add8.v` `sim/15-carry-chain-tb.v` と
+Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、`sim/15-carry-chain-add8.v` `sim/15-carry-chain-tb.v` と
 9-3 の `sim/03-fmax-report.v` `sim/03-fmax-report-counter.v` `sim/03-fmax-report.cst` を走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`) | 警告 0 件 | 0 件 | 合った |
-| `add8` の合成 (そのまま) | ALU 9 (0.33・0.70+16) | 同じ | 合った |
+| `add8` の合成 (そのまま) | ALU 9 | 同じ | 合った |
 | `add8` の合成 (`-noalu`) | 表の LUT と MUX2_LUT の数 | 同じ | 合った |
 | ALU のつながり | 8 個が鎖・最下位の CIN は GND・`ALU_MODE` 2・I3 は VCC・9 個目が `s[8]` | ネットリストで同じ | 合った |
-| 65,536 通りの比べ (5 つ) | s[8] = 1 が 32,640 通り・食い違い 0 | 同じ | 合った |
+| 65,536 通りの比べ (3 つ) | s[8] = 1 が 32,640 通り・食い違い 0 | 同じ | 合った |
 | W = 8・16・32 (ALU あり) | LUT4 12・20・36、ALU 10・18・34、310.75・272.18・218.05 MHz | 同じ (9-3 の表とも同じ) | 合った |
 | W = 8・16・32 (`-noalu`) | LUT4 32・76・270、ALU 0、322.06・196.54・110.51 MHz | 同じ | 合った |
 
-`specify` の遅れは yosys 0.33 の `cells_sim.v` から読んだ値で、nextpnr の遅れのモデルとは別の物である。nextpnr の鎖 1 桁の遅れ (0.06 ns) は 9-3 の報告の値。
+`specify` の遅れは yosys 0.70+16 の `cells_sim.v` から読んだ値で、nextpnr の遅れのモデルとは別の物である。nextpnr の鎖 1 桁の遅れ (0.06 ns) は 9-3 の報告の値。
 
 ## 出典
 
 自作。
 
-- `ALU` の働きと遅れ: OSS CAD Suite・yosys 0.33 に入っている `share/yosys/gowin/cells_sim.v` の `ALU` のモデル
+- `ALU` の働きと遅れ: OSS CAD Suite の yosys に入っている `share/yosys/gowin/cells_sim.v` の `ALU` のモデル
 - 合成: [Yosys](https://github.com/YosysHQ/yosys) の `synth_gowin` (`-noalu` の指定)。配置配線: [nextpnr](https://github.com/YosysHQ/nextpnr)。
   シミュレーション: [Icarus Verilog](https://steveicarus.github.io/iverilog/)
 

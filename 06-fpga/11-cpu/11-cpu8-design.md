@@ -627,9 +627,9 @@ cursors: [105us, 165us]
 yosys -p "read_verilog cpu8.v; synth_gowin -top cpu8; stat"
 ```
 
-| 回路 | Yosys 0.70+16 (OSS CAD Suite) | yosys 0.33 (`/usr/bin/yosys`) |
-| --- | --- | --- |
-| `cpu8` | LUT 149、MUX2 49、ALU 17、DFF 45 | LUT 304、MUX2 197、ALU 17、DFF 45 |
+| 回路 | Yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| `cpu8` | LUT 149、MUX2 49、ALU 17、DFF 45 |
 
 - DFF の 45 個は、PC・IR・ARG・A・OUT の 8 × 5 と、Z・C・`out_stb`・状態 2 ビット
 - ALU の 17 個は、足し算器 (9) と PC + 1 (8)。最初に書いた版は `ADD` `ADDI` `SUB` `SUBI` に別々の `+` を書いていて、
@@ -640,7 +640,7 @@ yosys -p "read_verilog cpu8.v; synth_gowin -top cpu8; stat"
 
 ## シミュレーションでの確かめ
 
-Python 3.12・Verilator 5.042・iverilog 12・yosys 0.33・Yosys 0.70+16 で `sim/11-cpu8-run.sh` を走らせた。
+Python 3.12・Verilator 5.042・iverilog 12・Yosys 0.70+16 で `sim/11-cpu8-run.sh` を走らせた。
 置き場は `sim/11-cpu8.v` `sim/11-cpu8-sys.v` `sim/11-cpu8-tb.v` と `sim/11-sum.s` `sim/11-mul.s` `sim/11-fib.s` `sim/11-ops.s`
 (アセンブラは `sim/06-asm.py`)。
 
@@ -655,7 +655,6 @@ Python 3.12・Verilator 5.042・iverilog 12・yosys 0.33・Yosys 0.70+16 で `si
 | 命令の試し | 5A 0A FA 05 00 FE FF 42 | 同じ (EE は出ない) | 合った |
 | 図2の波形 | 上の表の時刻と値 | 同じ | 合った |
 | 合成 `cpu8` (Yosys 0.70+16) | LUT 149、MUX2 49、ALU 17、DFF 45 | LUT1 35 + LUT2 20 + LUT3 35 + LUT4 59、MUX2_LUT5 35 + LUT6 9 + LUT7 4 + LUT8 1、ALU 17、DFFR 1 + DFFRE 44 | 合った |
-| 合成 `cpu8` (yosys 0.33) | LUT 304、MUX2 197 | LUT1 167 + LUT2 17 + LUT3 11 + LUT4 109、MUX2 118 + 49 + 21 + 9 | 合った |
 
 配置配線と実機での確かめはしていない (SIM の題)。
 

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: c4c6aef77deb3a67225bd13eeb1c8edcfd632bc2
+ja: 7625c145ee44f780187ba8875450dbdbbeaf87f3
 ---
 
 # 3-15 A first step into formal verification — proving a property of a counter
@@ -97,21 +97,22 @@ The wrong circuit `sim/15-formal-bad.v` goes back at 10 instead of at 9, the sam
 
 ```bash
 # bash on WSL2
-yosys -p 'read_verilog -formal dec_counter.v; prep -top dec_counter;
+yosys -p 'read_verilog -formal dec_counter.v; prep -top dec_counter; chformal -lower;
           sat -tempinduct -prove-asserts -set-init-zero -verify'
 ```
 
+- `chformal -lower` turns the `$check` cell that Yosys makes from an `assert` into `$assert`, which `sat` can read. Without it, Yosys stops with `No SAT model available for cell … ($check)`
 - `-prove-asserts` proves every `assert` in the circuit
 - `-set-init-zero` sets every register in the initial state to 0. It is the same as `q = 0` after the reset
 - With `-verify`, the Yosys exit code becomes 1 when the proof fails (usable in CI)
 
-The result of checking property A with Yosys 0.33 (excerpt) was as follows. The exit code was 0.
+The result of checking property A with Yosys 0.70+16 (excerpt) was as follows. The exit code was 0.
 
 ```text
 ** Trying induction with length 1 **
-[base case 1] Solving problem with 156 variables and 417 clauses..
+[base case 1] Solving problem with 164 variables and 437 clauses..
 Base case for induction length 1 proven.
-[induction step 1] Solving problem with 318 variables and 853 clauses..
+[induction step 1] Solving problem with 334 variables and 893 clauses..
 Induction step proven: SUCCESS!
 ```
 
@@ -145,7 +146,7 @@ A tells the induction step that "it is never at 11", so the counterexample start
 Checking property A on `sim/15-formal-bad.v`, the induction step kept failing for lengths 1 to 10, and a counterexample was found in the base case of length 11.
 
 ```text
-[base case 11] Solving problem with 2544 variables and 7253 clauses..
+[base case 11] Solving problem with 2632 variables and 7473 clauses..
 SAT temporal induction proof finished - model found for base case: FAIL!
 ```
 
@@ -201,7 +202,7 @@ Fig. 2 is the counterexample for the wrong `dec_counter`: from q = 0, q = 10 aft
 
 ## Verification by simulation
 
-`sim/15-formal.v` (no flags, `-DONLY_NOT12 -DWITH_NOT12`, `-DWITH_NOT12`) and `sim/15-formal-bad.v` were checked again with `sat` of Yosys 0.33.
+`sim/15-formal.v` (no flags, `-DONLY_NOT12 -DWITH_NOT12`, `-DWITH_NOT12`) and `sim/15-formal-bad.v` were checked again with `sat` of Yosys 0.70+16.
 The same files were also run through Verilator 5.042 lint (with and without `FORMAL`) and read by Icarus Verilog 12.0 (`-DFORMAL`).
 
 | Item | Value in the text | Result of the run | Verdict |
@@ -219,7 +220,7 @@ so the reason for this result has not been fully worked out here. The text uses 
 
 ## Sources
 
-Original work. `-tempinduct`, `-prove-asserts` and `-set-init-zero` of `sat` follow the `sat` entry of the Yosys manual.
+Original work. `-tempinduct`, `-prove-asserts` and `-set-init-zero` of `sat` follow the `sat` entry of the Yosys manual, and `-lower` of `chformal` follows the text of `yosys -p "help chformal"`.
 With SymbiYosys (`sby`), this procedure can be collected into a configuration file (not used in this exercise).
 
-See also: [Yosys manual (sat)](https://yosyshq.readthedocs.io/projects/yosys/en/0.33/cmd/sat.html), [Formal verification (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/%E5%BD%A2%E5%BC%8F%E7%9A%84%E6%A4%9C%E8%A8%BC), [Model checking (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E6%A4%9C%E6%9F%BB)
+See also: [Yosys manual (sat)](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_passes_sat.html), [Formal verification (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/%E5%BD%A2%E5%BC%8F%E7%9A%84%E6%A4%9C%E8%A8%BC), [Model checking (Wikipedia, Japanese)](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E6%A4%9C%E6%9F%BB)

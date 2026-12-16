@@ -238,7 +238,7 @@ cursors: [6.5ms]
 
 - 0x00 と 0x01 は、どちらも code8 が 0 で、valid8 だけが違う (1-10 の `valid` が要る理由と同じ)
 - seg の値は 1-8 の表と同じ。`same_seg` は 256 通りの全部で 1 だった
-- 書き直しても回路は変わらない。Yosys 0.33 の `sat` で `same_seg` と `same_pri4` が常に 1 であることを証明できた (`SAT proof finished - no model found: SUCCESS!`)。
+- 書き直しても回路は変わらない。Yosys 0.70+16 の `sat` で `same_seg` と `same_pri4` が常に 1 であることを証明できた (`SAT proof finished - no model found: SUCCESS!`)。
   試した入力だけでなく、どんな入力でも一致するという意味だ
 
 | 回路 | `synth_gowin` の LUT |
@@ -250,7 +250,7 @@ cursors: [6.5ms]
 
 ## シミュレーションでの確かめ
 
-道具は Verilator 5.042 (本文のテストベンチ `sim/18-function-localparam-tb.cpp` を `--cc --exe --build` で組んで実行)、Icarus Verilog 12.0、Yosys 0.33。
+道具は Verilator 5.042 (本文のテストベンチ `sim/18-function-localparam-tb.cpp` を `--cc --exe --build` で組んで実行)、Icarus Verilog 12.0、Yosys 0.70+16。
 回路は `sim/18-function-localparam.v` (6 つの module)、`localparam` を変えようとする例は `sim/18-function-localparam-bad.v` に置いた。
 1 ファイルに module を並べたので、lint と組み立てには `-Wno-DECLFILENAME` を足した。
 

@@ -205,7 +205,7 @@ Verilator の既定の設定で書き出した波形である。`ctr_none` は�
 - `ctr_none` は、Icarus Verilog では最後まで `x` だった。`x + 1` も `x` だからである。Verilator の既定では 0 から数えて普通に動いて見え、乱数にすると始まりの値が種ごとに変わった。3 番目の設定で回すと、最初の値に頼った書き間違いが見つかる (3-11)
 - Icarus Verilog の `ctr_init` は `x` にならなかった。4 値のシミュレータでも `initial` の値はそのまま入る
 
-### 合成の結果 (Yosys 0.33 の `synth_gowin`)
+### 合成の結果 (Yosys 0.70+16 の `synth_gowin`)
 
 | モジュール | フリップフロップ | 見たこと |
 | --- | --- | --- |
@@ -219,7 +219,7 @@ Verilator の既定の設定で書き出した波形である。`ctr_none` は�
 
 ## シミュレーションでの確かめ
 
-道具は Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`、乱数は `--x-initial unique` と `+verilator+rand+reset+2`、lint は `--lint-only -Wall` をモジュールごとに)、Icarus Verilog 12.0、Yosys 0.33。回路は `sim/18-initial-reset.v`、テストベンチは `sim/18-initial-reset-tb.v` に置いた。図の波形 (logic フェンスの `edges`) は、実行で書き出した VCD の変化の時刻と 1 本ずつ突き合わせた。
+道具は Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`、乱数は `--x-initial unique` と `+verilator+rand+reset+2`、lint は `--lint-only -Wall` をモジュールごとに)、Icarus Verilog 12.0、Yosys 0.70+16。回路は `sim/18-initial-reset.v`、テストベンチは `sim/18-initial-reset-tb.v` に置いた。図の波形 (logic フェンスの `edges`) は、実行で書き出した VCD の変化の時刻と 1 本ずつ突き合わせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 79dbd760ea1576c6c7faf8d373d19e6269873ed8
+ja: 17d822c30a97a1e462d8191e4396907375c93376
 ---
 
 # 10-5 Fixed point
@@ -247,18 +247,18 @@ cursors: [35us, 45us]
 yosys -p "read_verilog qmul.v; chparam -set W 8 -set F 4 qmul; synth_gowin -top qmul -json q.json; stat"
 ```
 
-| Circuit | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| Q4.4 (`W` = 8) | 33 ALU, 369 LUT, 227 MUX2_LUT | **1 MULT9X9**, 29 ALU, 9 LUT |
-| Q8.8 (`W` = 16) | 65 ALU, 2 206 LUT, 1 682 MUX2_LUT | **1 MULT18X18**, 57 ALU, 22 LUT, 3 MUX2_LUT |
+| Circuit | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| Q4.4 (`W` = 8) | **1 MULT9X9**, 29 ALU, 9 LUT |
+| Q8.8 (`W` = 16) | **1 MULT18X18**, 57 ALU, 22 LUT, 3 MUX2_LUT |
 
-- With the new version, the multiplication became one multiplier cell (as in 10-4). **The remaining ALUs are the adder that adds 0.5 LSB and the two comparisons that decide whether to clamp**
+- The multiplication became one multiplier cell (as in 10-4). **The remaining ALUs are the adder that adds 0.5 LSB and the two comparisons that decide whether to clamp**
 - The rounding and clamping circuits grow in proportion to the bit count. Doubling `W` for more precision also changed the multiplier to a larger cell (MULT18X18)
 - The numbers are synthesis results. Nothing was run on hardware
 
 ## Verification by simulation
 
-sim/05-fixed-point.v (`qmul`) and sim/05-fixed-point-tb.v (`tb_qmul`) were run with Verilator 5.042, Yosys 0.33 and Yosys 0.70+16.
+sim/05-fixed-point.v (`qmul`) and sim/05-fixed-point-tb.v (`tb_qmul`) were run with Verilator 5.042, Yosys 0.70+16.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -268,7 +268,7 @@ sim/05-fixed-point.v (`qmul`) and sim/05-fixed-point-tb.v (`tb_qmul`) were run w
 | the 65 536 Q4.4 combinations | 40 319 clamped, rounding −0.4375 to +0.5 LSB, truncation −0.9375 to 0 LSB | same, PASS | Agrees |
 | one million random Q8.8 values | −0.4961 to +0.5 LSB | same | Agrees |
 | transitions in Fig. 2 | 0, 10, 20, 30, 40 µs | same as the VCD (taken with `--until 49.9`) | Agrees |
-| synthesis (0.33 / 0.70+16) | the table above | same | Agrees |
+| synthesis (0.70+16) | the table above | same | Agrees |
 
 The correct product was calculated in `real` (double-precision floating point). Every Q4.4 and Q8.8 product is a multiple of 2^−16 and is represented exactly in double precision.
 There is no hardware, so numbers that would come from hardware are not verified.

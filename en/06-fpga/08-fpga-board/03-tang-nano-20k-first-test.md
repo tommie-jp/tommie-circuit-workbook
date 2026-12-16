@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 58af1ef5e987ccccd830b79cce7d766bc8d6d1eb
+ja: c3e2cdf6819f0af09ba01202c68fa9eb2e7681bc
 ---
 
 # 8-3 When the Tang Nano 20K arrives — install the tools and check the factory behavior, the programmer, the LEDs and the buttons
@@ -80,7 +80,7 @@ source oss-cad-suite/environment      # add the tools to the PATH of this termin
 - `source oss-cad-suite/environment` puts OSS CAD Suite's `bin` at the front of that terminal's `PATH`. Type it again after reopening the terminal
 - Even if a Yosys installed with the OS's `apt` (0.33 on Ubuntu 24.04) is present, the OSS CAD Suite one is found first in a terminal that has read `environment`. Check which one is used with `yosys -V`.
   0.33 has no `-family` option for `synth_gowin` and cannot synthesize for the 20K (0-10)
-- Pin the version by date. The numbers in the results change little by little between daily versions (the LUT count of 8-4 changed between versions)
+- Pin the version by date. The numbers in the results change little by little between daily versions
 
 Check that they are installed by printing their versions. The results here (2026-12-15):
 

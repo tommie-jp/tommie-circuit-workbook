@@ -323,7 +323,7 @@ trigger: CLK rising at 0s
 
 ## 見るべき値
 
-PC の Verilator (5.042) と yosys (0.33) で実際に動かして得た値。
+PC の Verilator (5.042) と yosys (0.70+16) で実際に動かして得た値。
 
 | 見る所 | 値 |
 | --- | --- |

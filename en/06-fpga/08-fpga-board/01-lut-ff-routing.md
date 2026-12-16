@@ -6,7 +6,7 @@ title: Inside an FPGA — LUTs, flip-flops and routing
 tier: 50
 source: 自作
 board: —
-ja: 1883cb5edc814392ce8b9f0db66afe5e19083cab
+ja: 39cc4e37e8a664b9e34a16c9afa85d27d16d6f4a
 ---
 
 # 8-1 Inside an FPGA — LUTs, flip-flops and routing
@@ -228,13 +228,13 @@ The settings written to the FPGA (the bitstream) fall into these three groups.
 
 A LUT4 has at most four inputs. A function of five or more inputs is made by combining two or more LUTs.
 Gowin FPGAs have a dedicated selector that picks one of two LUT outputs (`MUX2_LUT5` and others),
-and make a 5-input function from two LUT4s and this selector. Synthesizing the blink circuit of 8-4 gives six `MUX2_LUT5`s.
+and make a 5-input function from two LUT4s and this selector. Synthesizing the blink circuit of 8-4 gives four `MUX2_LUT5`s.
 
 ## Values to check
 
 This exercise is not built. Check that you get the same numbers from synthesis on your own machine.
 
-| Circuit | Synthesis result (yosys 0.33 `synth_gowin`) | What it shows |
+| Circuit | Synthesis result (yosys 0.70+16 `synth_gowin`) | What it shows |
 | --- | --- | --- |
 | majority `maj3` | LUT3 × 1 (INIT 0xE8) | five gates fit in one LUT |
 | `gates` of 1-1 | LUT2 × 2 (0x8, 0xE), LUT1 × 1 (0x1) | AND, OR and NOT differ only in `INIT` |
@@ -244,7 +244,7 @@ The number of LUTs can change with the synthesis tool and its version, even for 
 
 ## Verification by simulation
 
-`maj3.v` and `count2.v` from the text and `gates.v` of 1-1 were run again with Verilator 5.042 and Yosys 0.33 and 0.70+16.
+`maj3.v` and `count2.v` from the text and `gates.v` of 1-1 were run again with Verilator 5.042 and Yosys 0.70+16.
 They are in `sim/01-lut-ff-routing-maj3.v` and `sim/01-lut-ff-routing-count2.v` (`gates.v` is the one of 1-1).
 
 | Item | Value in the text | Result of the run | Verdict |
@@ -253,10 +253,9 @@ They are in `sim/01-lut-ff-routing-maj3.v` and `sim/01-lut-ff-routing-count2.v` 
 | synthesis of `maj3` | LUT3 × 1 (INIT 0xE8), IBUF 3, OBUF 1 | same | Agrees |
 | synthesis of `gates` | LUT2 × 2 (0x8, 0xE), LUT1 × 1 (0x1) | same | Agrees |
 | synthesis of `count2` | DFFR × 2, LUT1 × 1 (0x1), LUT2 × 1 (0x6) | same | Agrees |
-| `maj3`, `gates` and `count2` on 0.70+16 | (the numbers of 0.33) | LUT3 × 1, (LUT2 × 2 and LUT1 × 1), (DFFR × 2, LUT1 × 1 and LUT2 × 1). Same numbers as 0.33 | Agrees |
-| `MUX2_LUT5` of the blink circuit | 6 | synthesizing `top.v` of 8-4 with yosys 0.33 and running it through nextpnr 0.11.1-63 gives MUX2_LUT5 6, MUX2_LUT6 3, MUX2_LUT7 1. On yosys 0.70+16, 4, 1 and 0 | Agrees (fewer with the version) |
+| `MUX2_LUT5` of the blink circuit | 4 | synthesizing `top.v` of 8-4 and running it through nextpnr 0.11.1-63 gives MUX2_LUT5 4 and MUX2_LUT6 1 | Agrees |
 
-Of the total LUTs and FFs of the Tang Nano 9K (8,640 and 6,480) and the statement that the blink circuit gives six `MUX2_LUT5`s,
+Of the total LUTs and FFs of the Tang Nano 9K (8,640 and 6,480) and the statement that the blink circuit gives four `MUX2_LUT5`s,
 the first are the manufacturer's values and the second was checked by running `top.v` of 8-4 through nextpnr (table above. 8,640 and 6,480 were also the denominators in nextpnr's `Device utilisation`).
 
 ## Sources
@@ -264,5 +263,5 @@ the first are the manufacturer's values and the second was checked by running `t
 Original work.
 
 - LUT and flip-flop counts of the GW1NR-9: Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
-- Synthesis: `synth_gowin` of [Yosys](https://github.com/YosysHQ/yosys) (run with yosys 0.33 on my machine)
+- Synthesis: `synth_gowin` of [Yosys](https://github.com/YosysHQ/yosys) (run with yosys 0.70+16 on my machine)
 - Lint: [Verilator](https://veripool.org/guide/latest/) 5.042

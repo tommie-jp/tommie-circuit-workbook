@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (ROM の中身は Soft-FPGA-TD4 の TD4.v から)
 board: —
 device: SIM
-ja: 87c24c228c7ee9f45864fc522d326d0bfca77f68
+ja: ce45936c0cf6a6a85c689b90946945fb5c350924
 ---
 
 # 10-1 ROM — an array and $readmemh
@@ -254,7 +254,7 @@ cursors: [0.5us, 9.5us]
 
 ### What synthesis makes of it
 
-What does this ROM become on an FPGA? It was synthesized only (no further steps) with the synthesis tool Yosys 0.33 for the Tang Nano 9K family (Gowin).
+What does this ROM become on an FPGA? It was synthesized only (no further steps) with the synthesis tool Yosys 0.70+16 for the Tang Nano 9K family (Gowin).
 
 ```bash
 # bash on WSL2
@@ -264,15 +264,14 @@ yosys -p "read_verilog rom16x8.v; synth_gowin -top rom16x8; stat"
 The cell count report was as follows (excerpt).
 
 ```text
-   Number of memories:               0
-   Number of cells:                 18
-     IBUF                            4
-     LUT3                            4
-     LUT4                            2
-     OBUF                            8
+       18 cells
+        4   IBUF
+        4   LUT3
+        2   LUT4
+        8   OBUF
 ```
 
-- There are 0 memories: the ROM became 6 LUTs (cells that look logic up in a table). IBUF and OBUF are the pin input and output cells
+- There is no line for a memory: the ROM became 6 LUTs (cells that look logic up in a table). IBUF and OBUF are the pin input and output cells
 - For a small ROM with fixed contents, the synthesis tool reads `prog.hex` and turns it into logic equations.
   Three of the 8 bits (D7, D5, D4) have the same equation, and the rest also fit in a few LUTs
 - When the contents change, start again from synthesis. It is not read at run time as in simulation
@@ -280,7 +279,7 @@ The cell count report was as follows (excerpt).
 
 ## Verification by simulation
 
-`rom16x8.v`, `tb_rom.v` and `prog.hex` were taken from the text and run again with Verilator 5.042 and Yosys 0.33.
+`rom16x8.v`, `tb_rom.v` and `prog.hex` were taken from the text and run again with Verilator 5.042 and Yosys 0.70+16.
 They are kept as sim/01-rom-readmemh.v (circuit), sim/01-rom-readmemh-tb.v (testbench) and sim/01-rom-readmemh.hex (contents of `prog.hex`).
 The testbench reads `prog.hex`, so put the file under that name in the directory you run from.
 
@@ -293,10 +292,8 @@ The testbench reads `prog.hex`, so put the file under that name in the directory
 | changed to `a5` | FAIL: 2 words differ | FAIL: 2 words differ | Agrees |
 | file that ends after 10 lines | PASS (a–f are 00) | PASS | Agrees |
 | no file | one warning line, then FAIL: 10 words differ | same | Agrees |
-| synthesis (`synth_gowin`) | 0 memories, 4 LUT3, 2 LUT4, 4 IBUF, 8 OBUF | same (18 cells) | Agrees |
+| synthesis (`synth_gowin`) | no memory, 4 LUT3, 2 LUT4, 4 IBUF, 8 OBUF | same (18 cells) | Agrees |
 | Fig. 2 (D6 is 1 only at address 9, D3 is 1 at addresses 3–6) | as in the text | same when read again from the word at each address | Agrees |
-
-| Synthesis (Yosys 0.70+16) | same | 0 memories, 4 LUT3, 2 LUT4, 4 IBUF, 8 OBUF (18 cells) | Agrees |
 | Place-and-route (nextpnr-himbaechel 0.11.1-63, provisional pin numbers) | (not in the text) | 6 LUT4 (the 4 LUT3 and the 2 LUT4), 0 block RAM, ALU and DFF, `No Fmax available` (no sequential logic) | Supplement |
 
 Run again with Yosys 0.70+16 and nextpnr 0.11.1-63. The pins were assigned provisionally for this check (the text has no constraints file). There is no hardware, so numbers that would come from it are not verified.

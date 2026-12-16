@@ -307,22 +307,21 @@ yosys -p "read_verilog mul8_op.v; synth_gowin -top mul8_op -json m.json; stat"
 yosys -p "read_verilog mul8_seq.v; synth_gowin -top mul8_seq -json m.json; stat"
 ```
 
-| 回路 | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.69+274 (OSS CAD Suite) |
-| --- | --- | --- |
-| `mul8_op` (`*`) | ALU 16 個、LUT と MUX2_LUT の合計 484 個 | **MULT9X9 が 1 個** (LUT・ALU・DFF は 0) |
-| `mul8_seq` (シフトと加算) | DFF 46 個、ALU 20 個、LUT と MUX2_LUT の合計 29 個 | DFF 46 個、ALU 20 個、LUT の合計 24 個 |
+| 回路 | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| `mul8_op` (`*`) | **MULT9X9 が 1 個** (LUT・ALU・DFF は 0) |
+| `mul8_seq` (シフトと加算) | DFF 46 個、ALU 20 個、LUT の合計 24 個 |
 
-- 道具が古い (0.33) と、`*` は LUT と加算器をたくさん並べた回路になる。新しい (0.69) と、乗算器の部品 (MULT9X9) 1 個になった。
-  **同じ `*` が、道具の版で全く別の回路になる。** 乗算器の部品を使うかどうかは、使う FPGA にその部品があるかにもよる
-- シフトと加算は、DFF が 46 個 (p 16 + mcand 16 + mplier 8 + n 4 + busy + done) で、ALU は 20 個で、どちらの版でも同じ。
-  回路の大きさが版にあまり左右されない
+- `*` は、乗算器の部品 (MULT9X9) 1 個になった。LUT も ALU も使わない。
+  乗算器の部品を使うかどうかは、使う FPGA にその部品があるかと、道具がその部品に対応しているかによる。部品が無ければ、`*` は LUT と加算器をたくさん並べた回路になる
+- シフトと加算は、DFF が 46 個 (p 16 + mcand 16 + mplier 8 + n 4 + busy + done) で、ALU は 20 個
 - 乗算器の部品が Tang Nano 9K にいくつあるかは、nextpnr の `Device utilisation` で 40 個と出た (見積り。メーカーの資料とは突き合わせていない)。
   `mul8_seq` の最高の周波数は、nextpnr の見積りで 192 MHz ほどだった (9-3 の読み方と同じ。`--seed` で動く)
 - 数は合成と、nextpnr の配置配線の見積りである。実機で動かしたものではない
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 と Yosys 0.33 で、本文の `mul8_op.v` `mul8_seq.v` `tb_mul.v` を取り出して走らせ直した。
+Verilator 5.042 と Yosys 0.70+16 で、本文の `mul8_op.v` `mul8_seq.v` `tb_mul.v` を取り出して走らせ直した。
 置き場は `sim/04-multiplier-op.v` `sim/04-multiplier-seq.v` `sim/04-multiplier-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -331,8 +330,6 @@ Verilator 5.042 と Yosys 0.33 で、本文の `mul8_op.v` `mul8_seq.v` `tb_mul.
 | 13 × 11 | seq = 143、op = 143、8 クロック、PASS | 同じ | 合った |
 | `+full` | PASS: 65536 通りとも * と同じ | 同じ | 合った |
 | 25 µs〜105 µs の BUSY / P | 1 / 0x00、0x0D、0x27、0x27、0x8F … 105 µs で DONE = 1・BUSY = 0 | 同じ | 合った |
-| 合成 `mul8_op` | ALU 16、LUT と MUX2_LUT 484 | 同じ | 合った |
-| 合成 `mul8_seq` | DFF 46、ALU 20、LUT と MUX2_LUT 29 | 同じ | 合った |
 | 合成 `mul8_op` (Yosys 0.70+16) | MULT9X9 1 個 (LUT・ALU・DFF は 0) | 同じ | 合った |
 | 合成 `mul8_seq` (Yosys 0.70+16) | DFF 46、ALU 20、LUT の合計 24 | DFF 46 (DFFR 2 + DFFRE 44)、ALU 20、LUT 24 (LUT1 1 + LUT2 3 + LUT3 5 + LUT4 15) | 合った |
 | 配置配線 `mul8_op` (nextpnr-himbaechel 0.11.1-63、ピンは仮の番号) | (本文に無い) | MULT9X9 1 個 (40 個中)、LUT・ALU・DFF は 0、`No Fmax available` (組み合わせ回路だけ) | 補足 |

@@ -300,7 +300,7 @@ openFPGALoader -b tangnano9k top37.fs
 
 - 配置配線とビットストリーム作りは通った (書き込みは未実行)。`blink_out` のバッファの置き場所は 8-4 の `X30Y28/IOBB` (38 番) から `X30Y28/IOBA` (37 番) に移った。
   9K の 38 番と 37 番は、FPGA の中でも隣り合う入出力の組である
-- 道具の言うこと (nextpnr 0.11.1-54) は 20K と同じ。違うのは、2 つの出力を同じピン (10) にしたときの場所 (`ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`) だけ
+- 道具の言うこと (nextpnr 0.11.1-63) は 20K と同じ。違うのは、2 つの出力を同じピン (10) にしたときの場所 (`ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`) だけ
 - **`blink_out` を 1.8 V の 79 番に `LVCMOS33` で置いても、nextpnr は何も言わず、gowin_pack も `.fs` を作った。** IO79〜IO86 (BANK3) に 3.3 V の回路をつなぐと壊すおそれがある (0-3)。
   ピンを選ぶときは、上の表と 0-3 の表を自分で見る
 
@@ -383,4 +383,4 @@ nextpnr-himbaechel 0.11.1-63 と gowin_pack (OSS CAD Suite、yosys 0.70+16) で�
 - 20K のヘッダのピンの電圧: Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) のピン配置図
 - 9K の制約ファイルの書き方とボードの上のピンの番号: Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の制約ファイル (`led/src/9K_LED_project.cst`・`uart/src/top.cst` ほか)
 - 9K の 1.8 V のピン (BANK3 の IO79〜IO86): Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html) のピン配置図
-- 道具の言うこと: 20K は手元の nextpnr-himbaechel (nextpnr-0.11.1-63) と gowin_pack、9K は nextpnr-0.11.1-54 と gowin_pack (OSS CAD Suite 2026-10-10) で実行した
+- 道具の言うこと: 20K・9K とも、手元の nextpnr-himbaechel (nextpnr-0.11.1-63) と gowin_pack (OSS CAD Suite 2026-10-14) で実行した

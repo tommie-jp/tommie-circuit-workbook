@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: ae9321a56138928daf32f4da813a5ef04fe7b2ab
+ja: b283747ba39f4ec4f9b4ee94ddccb9e55eee8ccb
 ---
 
 # 8-4 Blinking an LED — one round of synthesis, place-and-route and programming
@@ -136,8 +136,7 @@ The circuit's cells, taken from the `stat` table (yosys 0.70+16 from OSS CAD Sui
 | MUX2_LUT5, MUX2_LUT6 | 4 + 1 | selectors that combine LUTs to make functions of more than 4 inputs (8-1) |
 | IBUF, OBUF | 2 + 2 | buffers of the input and output pins |
 
-Ubuntu's yosys 0.33 (`/usr/bin/yosys`) did not accept `-family gw2a` (`Unknown option`). Synthesis for the 20K needs a newer version.
-**The synthesis result changes with the tool version.** Synthesized for the 9K's family, the same 0.70+16 gives LUT1 8, and 0.33 differs further with LUT1 12, MUX2_LUT7 1 and so on (the 9K subsection at the end of the exercise). When you write numbers, add the version.
+**The synthesis result changes with the FPGA family and the tool version.** Synthesized for the 9K's family, LUT1 becomes 8 (the 9K subsection at the end of the exercise). When you write numbers, add the version.
 
 ## 2. Place-and-route
 
@@ -405,9 +404,8 @@ openFPGALoader -b tangnano9k top.fs
 ```
 
 - `--vopt family=GW1N-9C` passes the family separately, for parts whose model number does not include the trailing C (the command for the Tang Nano 9K in the Apicula README)
-- Synthesis cells (yosys 0.33): DFFR 24, DFFRE 1, ALU 24, LUT1 12, LUT4 8, MUX2_LUT5 6, MUX2_LUT6 3, MUX2_LUT7 1, IBUF 2, OBUF 2.
-  With yosys 0.70+16: LUT1 8, MUX2_LUT5 4, MUX2_LUT6 1 and no MUX2_LUT7 (the numbers of FFs and ALUs are the same)
-- Place-and-route (nextpnr 0.11.1-54, synthesized with 0.33): IOB 4/276, LUT4 46/8640, ALU 26/6480, DFF 25/6480, maximum frequency 150.31 MHz (PASS at 27 MHz)
+- Synthesis cells (yosys 0.70+16): DFFR 24, DFFRE 1, ALU 24, LUT1 8, LUT4 8, MUX2_LUT5 4, MUX2_LUT6 1, IBUF 2, OBUF 2
+- Place-and-route (nextpnr 0.11.1-63): IOB 4/276, LUT4 42/8640, ALU 26/6480, DFF 25/6480, maximum frequency 170.97 MHz (PASS at 27 MHz)
 - `top.fs` is 2,069,320 bytes. A warning says it is slow without `numpy`, but the result does not change
 - Programming (`-b tangnano9k`) has **not been run**. Whether `-f` works as it is on the Tang Nano 9K is also **not verified** (8-12)
 - `IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V, so they are not used for measured lines (0-3). IO38 and IO37 are 3.3 V
@@ -464,7 +462,7 @@ A 1 s period measured at 1 kS/s can only be read in 1 ms steps, so seeing the er
 
 ## Verification by simulation (including items out of scope)
 
-The `top.v` of the text and the `blink.v` of 2-7 were run again with Icarus Verilog 14.0 (devel), Verilator 5.042, Verilator 5.053, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+The `top.v` of the text and the `blink.v` of 2-7 were run again with Icarus Verilog 14.0 (devel), Verilator 5.042, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
 The 20K files are `sim/04-blink-flow-20k.v` `sim/04-blink-flow-20k.cst` `sim/04-blink-flow-20k-tb.v` (a test that runs 2.3 s at 27 MHz and prints the transitions of `blink_out`).
 The 9K files are `sim/04-blink-flow.v` `sim/04-blink-flow.cst` `sim/04-blink-flow-tb.v`. `blink.v` is `sim/04-blink-flow-blink.v` for both.
 
@@ -474,18 +472,15 @@ The 9K files are `sim/04-blink-flow.v` `sim/04-blink-flow.cst` `sim/04-blink-flo
 | Blink period (20K) | 1.000 s, width of H 0.500 s | inverts every 0.5 s (1.000026 s, from rounding the half period of the test clock to 18.5185 ns) | Agrees |
 | `led_n` (20K) | inverse of `blink_out` | inverted | Agrees |
 | Synthesis cells (20K, 0.70+16) | DFFR 24, DFFRE 1, ALU 24, LUT1 7, LUT4 8, MUX2_LUT5 4, MUX2_LUT6 1, IBUF 2, OBUF 2 | same | Agrees |
-| Synthesis (20K, 0.33) | does not accept `-family gw2a` | `Command syntax error: Unknown option` | Agrees |
 | nextpnr usage (20K) | LUT4 41, ALU 26, DFF 25, IOB 4 | same. `blink_out` at `X39Y0/IOBA` | Agrees |
 | Maximum frequency (20K) | 295.07 MHz (PASS at 27 MHz) | 295.07 MHz | Agrees |
 | Size of `top.fs` (20K) | 4,618,782 bytes | 4,618,782 bytes | Agrees |
 | lint (`-Wall`, 9K `top.v`, Verilator 5.042) | 0 warnings | 0 | Agrees |
 | Blink period (9K) | 1.000 s | 1.000026 s (as above) | Agrees |
-| Synthesis cells (9K, 0.33) | DFFR 24, DFFRE 1, ALU 24, LUT1 12, LUT4 8, MUX2_LUT5/6/7 6, 3, 1, IBUF 2, OBUF 2 | same | Agrees |
-| Synthesis cells (9K, 0.70+16) | LUT1 8, MUX2_LUT5 4, MUX2_LUT6 1, no MUX2_LUT7 (FFs and ALUs the same) | same | Agrees |
-| nextpnr usage (9K, `top.json` of 0.33) | LUT4 46, ALU 26, DFF 25, IOB 4 | same | Agrees |
-| Maximum frequency (9K, `top.json` of 0.33) | 150.31 MHz (PASS at 27 MHz) | 150.31 MHz | Agrees |
-| nextpnr usage (9K, `top.json` of 0.70+16) | (not stated) | LUT4 42, ALU 26, DFF 25, IOB 4, maximum frequency 170.97 MHz | Agrees (version difference. The placement seed also moves it by a few MHz) |
-| Size of `top.fs` (9K) | 2,069,320 bytes | 2,069,320 bytes (same with both versions) | Agrees |
+| Synthesis cells (9K, 0.70+16) | DFFR 24, DFFRE 1, ALU 24, LUT1 8, LUT4 8, MUX2_LUT5 4, MUX2_LUT6 1, IBUF 2, OBUF 2 | same | Agrees |
+| nextpnr usage (9K) | LUT4 42, ALU 26, DFF 25, IOB 4 | same | Agrees |
+| Maximum frequency (9K) | 170.97 MHz (PASS at 27 MHz) | 170.97 MHz (the placement seed also moves it by a few MHz) | Agrees |
+| Size of `top.fs` (9K) | 2,069,320 bytes | 2,069,320 bytes | Agrees |
 
 Numbers not checked: programming and the AD3 measurement (they need the hardware).
 

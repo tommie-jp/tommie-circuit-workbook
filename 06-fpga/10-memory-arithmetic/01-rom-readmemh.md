@@ -253,7 +253,7 @@ cursors: [0.5us, 9.5us]
 
 ### 合成するとどうなるか
 
-FPGA に焼くと、この ROM は何になるか。合成の道具 Yosys 0.33 で、Tang Nano 9K の品種 (Gowin) 向けに合成だけしてみた。
+FPGA に焼くと、この ROM は何になるか。合成の道具 Yosys 0.70+16 で、Tang Nano 9K の品種 (Gowin) 向けに合成だけしてみた。
 
 ```bash
 # WSL2 の bash
@@ -263,15 +263,14 @@ yosys -p "read_verilog rom16x8.v; synth_gowin -top rom16x8; stat"
 部品の数の報告は次のとおりだった (抜き出し)。
 
 ```text
-   Number of memories:               0
-   Number of cells:                 18
-     IBUF                            4
-     LUT3                            4
-     LUT4                            2
-     OBUF                            8
+       18 cells
+        4   IBUF
+        4   LUT3
+        2   LUT4
+        8   OBUF
 ```
 
-- メモリは 0 個で、ROM は 6 個の LUT (論理を表で引く部品) になった。IBUF と OBUF はピンの入出力の部品だ
+- メモリの行は無く、ROM は 6 個の LUT (論理を表で引く部品) になった。IBUF と OBUF はピンの入出力の部品だ
 - 中身が決まっている小さな ROM は、合成の道具が `prog.hex` を読んで論理の式に直してしまう。
   8 ビットのうち 3 本 (D7・D5・D4) は同じ式で、残りも少ない LUT で書ける
 - 中身を変えたら合成からやり直す。シミュレーションのように実行のときに読むのではない
@@ -279,7 +278,7 @@ yosys -p "read_verilog rom16x8.v; synth_gowin -top rom16x8; stat"
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 と Yosys 0.33 で、本文の `rom16x8.v` `tb_rom.v` と `prog.hex` を取り出して走らせ直した。
+Verilator 5.042 と Yosys 0.70+16 で、本文の `rom16x8.v` `tb_rom.v` と `prog.hex` を取り出して走らせ直した。
 置き場は `sim/01-rom-readmemh.v` (回路)、`sim/01-rom-readmemh-tb.v` (テストベンチ)、`sim/01-rom-readmemh.hex` (`prog.hex` の中身)。
 テストベンチは `prog.hex` を読むので、実行するディレクトリにこの名前で置く。
 
@@ -292,10 +291,8 @@ Verilator 5.042 と Yosys 0.33 で、本文の `rom16x8.v` `tb_rom.v` と `prog.
 | `a5` に書き換え | FAIL: 2 語が違う | FAIL: 2 語が違う | 合った |
 | 10 行で終わるファイル | PASS (a〜f は 00) | PASS | 合った |
 | ファイルが無い | 警告 1 行のあと FAIL: 10 語が違う | 同じ | 合った |
-| 合成 (`synth_gowin`) | メモリ 0・LUT3 が 4・LUT4 が 2・IBUF 4・OBUF 8 | 同じ (cells 18) | 合った |
+| 合成 (`synth_gowin`) | メモリ無し・LUT3 が 4・LUT4 が 2・IBUF 4・OBUF 8 | 同じ (cells 18) | 合った |
 | 図2 (D6 は番地 9 だけ 1、D3 は番地 3〜6 で 1) | 本文のとおり | 番地ごとの語から読み直して同じ | 合った |
-
-| 合成 (Yosys 0.70+16) | 同じ | メモリ 0・LUT3 4・LUT4 2・IBUF 4・OBUF 8 (cells 18) | 合った |
 | 配置配線 (nextpnr-himbaechel 0.11.1-63、ピンは仮の番号) | (本文に無い) | LUT4 6 (LUT3 の 4 個と LUT4 の 2 個)、ブロック RAM・ALU・DFF は 0、`No Fmax available` (順序回路が無い) | 補足 |
 
 Yosys 0.70+16 と nextpnr 0.11.1-63 で走らせ直した。ピンはこの確かめのために仮に割り振った (本文に制約ファイルは無い)。実機は無いので、そこから出る数は確かめていない。

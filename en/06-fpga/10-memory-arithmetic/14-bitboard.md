@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 2794614e12ed3a9f70d72509c7748af2661025fe
+ja: 1aba85a122f0b258f70ae85f5d6aeae971ea7c45
 ---
 
 # 10-14 Holding the board in 64 bits — bitboard operations
@@ -255,12 +255,12 @@ cursors: [5us, 35us]
 yosys -p "read_verilog bitboard.v; synth_gowin -top bitboard -json b.json; stat"
 ```
 
-| Cell | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| ALU | 21 | 20 |
-| LUT (LUT1 to LUT4) | 2 635 | 2 551 |
-| MUX2_LUT | 1 768 | 1 675 |
-| IBUF, OBUF | 128, 213 | 128, 213 |
+| Cell | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| ALU | 20 |
+| LUT (LUT1 to LUT4) | 2 551 |
+| MUX2_LUT | 1 675 |
+| IBUF, OBUF | 128, 213 |
 
 - More than two thousand LUTs. Most are the 8 directions × 7 steps of the legal moves and the three popcounts (trees of 64-bit additions). That is about 30 % of the 8 640 LUTs of the Tang Nano 9K
 - There are 341 inputs and outputs, which cannot go out to FPGA pins (the Tang Nano 9K has a few dozen usable). In practice, as in 12-1, it sits inside a CPU or other circuit, and the boards are passed in registers
@@ -268,7 +268,7 @@ yosys -p "read_verilog bitboard.v; synth_gowin -top bitboard -json b.json; stat"
 
 ## Verification by simulation
 
-sim/14-bitboard.v (`bitboard`) and sim/14-bitboard-tb.v (`tb_bb`) were run with Verilator 5.042, Yosys 0.33 and Yosys 0.70+16.
+sim/14-bitboard.v (`bitboard`) and sim/14-bitboard-tb.v (`tb_bb`) were run with Verilator 5.042, Yosys 0.70+16.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -277,7 +277,7 @@ sim/14-bitboard.v (`bitboard`) and sim/14-bitboard-tb.v (`tb_bb`) were run with 
 | east without edge handling (second board) | a2 (0000…0100) | same | Agrees |
 | 10 000 random boards | same as the reference | PASS | Agrees |
 | bus values in Fig. 2 | 2/2/4, 1/2/0, 8/8/8, 9/5/10 | same as the VCD | Agrees |
-| synthesis (0.33 / 0.70+16) | the table above | same | Agrees |
+| synthesis (0.70+16) | the table above | same | Agrees |
 
 There is no hardware, so numbers that would come from hardware are not verified.
 

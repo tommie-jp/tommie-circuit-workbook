@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: ff42647cce102e45156535742662de790e78a8bb
+ja: e53b3a994436f2698526ea45b80c039b0f972991
 ---
 
 # 8-21 Seeing the placement in a figure
@@ -219,7 +219,7 @@ There is no new Verilog. `sim/13-divide-for-breadboard.v` `sim/13-divide-for-bre
 | Placement when written with `--placed-svg` | same as seed 1 | the character figure did not differ by a single character | Agrees |
 | Bitstream with the pins changed | `gowin_pack` passes | passed | Agrees |
 
-The place-and-route numbers of 8-13 (LUT4 75, maximum frequency) are the same as the 0.69 column of the table of 8-13 (8-13 uses the default without `--seed`, 222.22 MHz).
+The place-and-route numbers of 8-13 (LUT4 75, maximum frequency) are the same as the 9K table of 8-13 (8-13 uses the default without `--seed`, 222.22 MHz).
 
 ## Sources
 

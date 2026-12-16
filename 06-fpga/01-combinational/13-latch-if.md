@@ -239,14 +239,14 @@ cursors: [2.5ms, 3.5ms]
 | `latch_two` | `$_DLATCH_P_` 4 個 + `$_MUX_` 4 個 | `b` の 4 ビットがラッチ、`a` は sel で選ぶマルチプレクサ |
 | `latch_fix` | `$_AND_` 4 個 | 図 1 の下の AND が 4 つ |
 
-- Tang Nano 9K 向けの `synth_gowin` (Yosys 0.33) は、`latch_bad` を `D latches are not supported` と言って止まった。
-  `latch_fix` は LUT2 が 4 個で通った。メーカーの道具 (Gowin EDA) でどうなるかは確かめていない
-- ラッチの警告は 3 か所で出る。lint (`LATCH`)、合成のログ (`Latch inferred for signal`)、FPGA 向けの合成の失敗。
+- Tang Nano 9K 向けの `synth_gowin` (Yosys 0.70+16) は、`latch_bad` をラッチの部品 `DL` 4 個にして、エラーを出さずに終わった。
+  `latch_fix` は LUT2 が 4 個。**合成が通っても、ラッチが無いとは限らない。**メーカーの道具 (Gowin EDA) でどうなるかは確かめていない
+- ラッチの警告は 2 か所で出る。lint (`LATCH`) と、合成のログ (`Latch inferred for signal`)。
   いちばん早く知らせるのは lint なので、0-7 のとおり `-Wall` で警告 0 にしてから先へ進む
 
 ## シミュレーションでの確かめ
 
-道具は Icarus Verilog 12.0、Verilator 5.042、Yosys 0.33。回路は `sim/13-latch-if.v` (4 つの module)、
+道具は Icarus Verilog 12.0、Verilator 5.042、Yosys 0.70+16。回路は `sim/13-latch-if.v` (4 つの module)、
 テストベンチは `sim/13-latch-if-tb.v` に置いた。sim の 1 ファイルに module を並べたので、lint は `-Wno-DECLFILENAME` を足して module ごとに掛けた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -256,7 +256,7 @@ cursors: [2.5ms, 3.5ms]
 | 実行結果 8 段 (`vvp`) | 本文の表 | 同じ | 合った |
 | 同じテストベンチを Verilator で | 本文の表 | `--binary --timing` で組んで同じ 8 行 | 合った |
 | `synth` の統計 | 4 / 4 + 4 / 4 | `$_DLATCH_P_` 4、`$_DLATCH_P_` 4 + `$_MUX_` 4、`$_AND_` 4 | 合った |
-| `synth_gowin` | `latch_bad` は止まる、`latch_fix` は LUT2 4 個 | `cannot be legalized: D latches are not supported`、LUT2 4 個 (IBUF 5・OBUF 4) | 合った |
+| `synth_gowin` | `latch_bad` は `DL` 4 個、`latch_fix` は LUT2 4 個 | DL 4 個 (IBUF 5・OBUF 4)、LUT2 4 個 (IBUF 5・OBUF 4) | 合った |
 | 図 2 のパターン | en・d・q_bad・q_fix | 実行結果から作った並びと一致 | 合った |
 
 Verilator で同じテストベンチを回すときは、`latch_bad` の `LATCH` で止まらないよう `-Wno-LATCH` を足した (わざと作ったラッチなので)。

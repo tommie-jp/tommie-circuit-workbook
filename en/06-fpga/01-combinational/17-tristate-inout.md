@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 306c8e1032047375d9a15dd723d173636774440c
+ja: 19821f62452a6f95da5da9671ec38b07d5c7ec5d
 ---
 
 # 1-17 Three-state and bidirectional pins (inout)
@@ -214,7 +214,7 @@ cursors: [0.5ms, 6.5ms]
 | 3, 4 | the outside drives (`ext_val` = 0, 1) | 0, 1 | 0, 1 |
 | 5 | both drive (0 and 1) | x | x |
 
-Synthesized for the Tang Nano 9K (`synth_gowin` of Yosys 0.33), Z remained only at the pins.
+Synthesized for the Tang Nano 9K (`synth_gowin` of Yosys 0.70+16), Z remained only at the pins.
 
 | Circuit | Synthesis result | How to read it |
 | --- | --- | --- |
@@ -227,7 +227,7 @@ Synthesized for the Tang Nano 9K (`synth_gowin` of Yosys 0.33), Z remained only 
 
 ## Verification by simulation
 
-The tools are Icarus Verilog 12.0, Verilator 5.042 and Yosys 0.33. The circuit is in `sim/17-tristate-inout.v`, the testbench in `sim/17-tristate-inout-tb.v`.
+The tools are Icarus Verilog 12.0, Verilator 5.042 and Yosys 0.70+16. The circuit is in `sim/17-tristate-inout.v`, the testbench in `sim/17-tristate-inout-tb.v`.
 The modules are side by side in one file, so the lint was run per module with `-Wno-DECLFILENAME` added.
 
 | Item | Value in the text | Result of the run | Verdict |

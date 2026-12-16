@@ -254,12 +254,12 @@ cursors: [5us, 35us]
 yosys -p "read_verilog bitboard.v; synth_gowin -top bitboard -json b.json; stat"
 ```
 
-| 部品 | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| ALU | 21 | 20 |
-| LUT (LUT1〜LUT4) | 2 635 | 2 551 |
-| MUX2_LUT | 1 768 | 1 675 |
-| IBUF・OBUF | 128・213 | 128・213 |
+| 部品 | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| ALU | 20 |
+| LUT (LUT1〜LUT4) | 2 551 |
+| MUX2_LUT | 1 675 |
+| IBUF・OBUF | 128・213 |
 
 - LUT が 2 千を超えた。大半は、合法手の 8 方向 × 7 段と、3 つの popcount (64 ビットの足し算の木) である。Tang Nano 9K の LUT 8 640 個の 3 割ほど
 - 入出力は 341 本で、FPGA のピン (Tang Nano 9K で使えるのは数十本) には出せない。実際には、12-1 のように CPU やほかの回路の中に置き、盤はレジスタで受け渡す
@@ -267,7 +267,7 @@ yosys -p "read_verilog bitboard.v; synth_gowin -top bitboard -json b.json; stat"
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/14-bitboard.v` (`bitboard`) と `sim/14-bitboard-tb.v` (`tb_bb`) を走らせた。
+Verilator 5.042・Yosys 0.70+16 で、`sim/14-bitboard.v` (`bitboard`) と `sim/14-bitboard-tb.v` (`tb_bb`) を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -276,7 +276,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/14-bitboard.v` (`bitboar
 | 東を端の始末無しで (2 面目) | a2 (0000…0100) | 同じ | 合った |
 | 乱数 10 000 面 | 参照と同じ | PASS | 合った |
 | 図2のバスの値 | 2/2/4、1/2/0、8/8/8、9/5/10 | VCD と同じ | 合った |
-| 合成 (0.33 / 0.70+16) | 上の表 | 同じ | 合った |
+| 合成 (0.70+16) | 上の表 | 同じ | 合った |
 
 実機は無いので、実機で出る数は確かめていない。
 

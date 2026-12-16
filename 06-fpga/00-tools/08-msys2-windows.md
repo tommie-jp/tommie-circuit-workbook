@@ -95,7 +95,7 @@ pacman -S --needed \
 - `--needed` は、入っている物を入れ直さない
 - MSYS2 の頁で、Verilator の依存は `perl` と `libwinpthread` だけだった。`--build` で C++ を組むには、コンパイラと `make` が別に要る。
   Python は、Linux で `--build` を回したときに Verilator が `verilator_includer` (Python のスクリプト) を呼んでいたので足した (推定。Windows では確かめていない)
-- 版は、この本の確かめに使った版 (Verilator 5.042・Icarus Verilog 12.0・Yosys 0.33) より新しい。lint の警告の数 (0-7) や合成の数 (8-8) は版で変わることがある
+- 版は、この本の確かめに使った版 (Verilator 5.042・Icarus Verilog 12.0・Yosys 0.70+16) と違う。lint の警告の数 (0-7) や合成の数 (8-8) は版で変わることがある
 
 ## 3. 確かめる
 
@@ -130,19 +130,19 @@ GTKWave は窓を開く道具なので、スクリプトでは確かめない。
 
 ## 見るべき値
 
-Linux (Verilator 5.042・Icarus Verilog 12.0・Yosys 0.33) で回した結果と、Windows で書き込む欄。
+Linux (Verilator 5.042・Icarus Verilog 12.0・Yosys 0.70+16) で回した結果と、Windows で書き込む欄。
 
 | 確かめること | Linux で出た物 | Windows (MSYS2 UCRT64) で出た物 |
 | --- | --- | --- |
-| 1 版 | `Verilator 5.042`・`Icarus Verilog version 12.0`・`Yosys 0.33` | 測って書く |
+| 1 版 | `Verilator 5.042`・`Icarus Verilog version 12.0`・`Yosys 0.70+16` | 測って書く |
 | 2 lint (0-7 の `good.v`) | 警告なし、`lint ok` | 測って書く |
 | 3 全加算器を組んで回す | 1-6 と同じ 8 行 (`1 1 1 1 1` まで) | 測って書く |
 | 4 Icarus Verilog | `sum ok 8/8` | 測って書く |
-| 5 Yosys の合成 | `Number of cells: 7`・`LUT3 2` | 測って書く (版が違うので数が変わることがある) |
+| 5 Yosys の合成 | `9 cells`・`2   LUT3` | 測って書く (版が違うので数が変わることがある) |
 | 最後 | `all ok`、終了コード 0 | 測って書く |
 
 - 3 の 8 行は、1-6 の「動かす」の表示と同じになる。`# a b cin sum cout` の見出しのあと、`0 0 0 0 0` から `1 1 1 1 1` まで
-- 5 の 7 個の内訳は、LUT3 が 2 (sum と cout) と、入力のバッファ 3・出力のバッファ 2
+- 5 の 9 個の内訳は、LUT3 が 2 (sum と cout)、入力のバッファ 3・出力のバッファ 2 と、階層の名前の印 `$scopeinfo` 2 (回路の部品ではない)
 - 落ちたら、落ちた番号の道具を入れ直す。3 だけ落ちるなら、コンパイラ・`make`・Python のどれかが足りないことが多い (推定)
 
 ## シミュレーションでの確かめ (Windows は対象外)
@@ -151,11 +151,11 @@ Linux (Verilator 5.042・Icarus Verilog 12.0・Yosys 0.33) で回した結果と
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
-| 1 版 | 5.042・12.0・0.33 | 同じ | 合った |
+| 1 版 | 5.042・12.0・0.70+16 | 同じ | 合った |
 | 2 lint | 警告なし | 警告なし | 合った |
 | 3 全加算器 | 8 行 | 1-6 の表と同じ 8 行 | 合った |
 | 4 Icarus Verilog | `sum ok 8/8` | 同じ | 合った |
-| 5 Yosys | 7 個・LUT3 2 | 同じ | 合った |
+| 5 Yosys | 9 個・LUT3 2 | 同じ | 合った |
 | 全体 | `all ok`、終了コード 0 | 同じ | 合った |
 | パッケージの名前と版 | 表のとおり | MSYS2 のパッケージの頁で 8 つとも 200 で開け、版を読んだ | 合った |
 

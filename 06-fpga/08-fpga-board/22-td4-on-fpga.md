@@ -175,7 +175,7 @@ wires:
 - **9K の IO25 はヘッダの並び 05 で、20K の IO25 (ヘッダの並び 10) とは別のピンである。** 番号が同じでも場所は違うので、表の「ヘッダの何番」で挿す
 - ボードのクロック (52 番)・押しボタン (4 番)・LED (10・11・13・14 番) は Sipeed の TangNano-9K-example の `led/src/9K_LED_project.cst` による
 
-9K の合成・配置配線は、8-4 の 9K の打ち方で通した (yosys 0.33・nextpnr 0.11.1-54・gowin_pack。書き込みは未実行)。
+9K の合成・配置配線は、8-4 の 9K の打ち方で通した (yosys 0.70+16・nextpnr 0.11.1-63・gowin_pack。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
@@ -186,12 +186,9 @@ gowin_pack -d GW1N-9C -o top_td4.fs pnr_td4.json
 openFPGALoader -b tangnano9k top_td4.fs
 ```
 
-| 回路 | 合成した結果 (yosys 0.33) | nextpnr の最高の周波数の見積り |
+| 回路 | 合成した結果 (yosys 0.70+16) | nextpnr の最高の周波数の見積り |
 | --- | --- | --- |
-| `top_td4` (9K) | LUT 50 (LUT1 25・LUT2 8・LUT3 8・LUT4 9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 27 MHz のクロック 156.94 MHz、TD4 のクロック 249.88 MHz |
-
-yosys 0.70+16 で合成すると、9K でも LUT 28 (LUT1 8・LUT2 1・LUT3 5・LUT4 14)・ALU 29・FF 35、nextpnr の LUT4 62 になる。
-最高の周波数の見積りは `div.clk` 207.34 MHz・`cpu.clock` 182.25 MHz (クロックの名前も版で変わる)。
+| `top_td4` (9K) | LUT 28 (LUT1 8・LUT2 1・LUT3 5・LUT4 14)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29。nextpnr の数え方で LUT4 62・ALU 34・DFF 35・IOB 15 | 27 MHz のクロック 207.34 MHz、TD4 のクロック 182.25 MHz |
 
 </details>
 
@@ -387,7 +384,6 @@ openFPGALoader -b tangnano20k top20k.fs
 - TD4 のレジスタは A・B・OUT・PC の 4 ビット × 4 と桁上げの 1 ビットで 17 ビットあるが、合成すると 12 個になった。
   ROM の中身が決まっていて、どこにも効かないレジスタを yosys が消したと見られる。どう消えたかは 8-23 で報告を読む
 - TD4 のクロックは 5 Hz で使うので、最高の周波数の見積りより 8 千万倍以上遅い。間に合いの心配は無い
-- OS の yosys 0.33 は `synth_gowin` に `-family` の指定が無く、20K の合成はできない (8-25)
 
 ## 計器の設定
 
@@ -446,7 +442,7 @@ trigger: td4_clk rising at 0s
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_td4.v` `tb_td4.v` と 20K の包み `sim/22-td4-on-fpga-20k.v`・`sim/22-td4-on-fpga-20k.cst` を走らせ直した。
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_td4.v` `tb_td4.v` と 20K の包み `sim/22-td4-on-fpga-20k.v`・`sim/22-td4-on-fpga-20k.cst` を走らせ直した。
 `blink.v` は 2-7、`TD4.v` は Soft-FPGA-TD4 の `verilator-TD4/TD4.v` (コミット b74bed1) を使った。
 `top_td4.v` と `tb_td4.v` の置き場は 8-6 と同じ `sim/06-same-verilog-on-fpga-td4.v` `sim/06-same-verilog-on-fpga-td4-tb.v`。
 
@@ -458,9 +454,8 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で�
 | 図3 の 4 本の pattern | `out3`〜`out0` の 13 個ずつ | 上の並びから読み直して同じ | 合った |
 | 合成 `top20k` (0.70+16) | LUT 32 (9・7・7・9)・FF 39 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1・DFF 1・DFFE 3)・ALU 33 | 同じ | 合った |
 | nextpnr `top20k` | LUT4 72・ALU 40・DFF 39・IOB 15、334.90 MHz・390.02 MHz | 同じ (`u.clk`・`u.cpu.clock`)。`gowin_pack -d GW2A-18C` で 4,618,782 バイト | 合った |
-| 9K の合成 `top_td4` (0.33) | LUT 50 (25・8・8・9)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 30 | 同じ | 合った |
-| 9K の nextpnr `top_td4` (0.33 の `json`) | 27 MHz のクロック 156.94 MHz、TD4 のクロック 249.88 MHz | 同じ (`div.clk` 156.94・`slow` 249.88。使用量は LUT4 86・ALU 36・DFF 35・IOB 15) | 合った |
-| 9K の nextpnr `top_td4` (0.70+16 の `json`) | LUT 28 (8・1・5・14)・ALU 29・FF 35、LUT4 62、207.34 MHz・182.25 MHz | 同じ (`div.clk`・`cpu.clock`) | 合った |
+| 9K の合成 `top_td4` (0.70+16) | LUT 28 (8・1・5・14)・FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1)・ALU 29 | 同じ | 合った |
+| 9K の nextpnr `top_td4` | LUT4 62・ALU 34・DFF 35・IOB 15、207.34 MHz・182.25 MHz | 同じ (`div.clk`・`cpu.clock`) | 合った |
 
 20K の配置配線は、ピンをヘッダの IO75 (並び 03)・IO85 (並び 04) から外したあと (8-6 と同じ並び) 回し直した。最高の周波数の見積りは 385.06 MHz・406.67 MHz から 353.86 MHz・338.29 MHz に変わり (置き場所が変わるため)、使った量とビットストリームの大きさは変わらなかった。
 2026-12-15 に `top20k` へ自動リセット (`por`)、`blink` に `initial` を足して回し直した。20K は LUT4 が 62 から 72、DFF が 35 から 39 に増えた。9K の使った量は変わらない。

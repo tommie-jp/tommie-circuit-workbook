@@ -174,8 +174,6 @@ trap: 実行できない命令で止まった。91 命令、32845 クロック�
 UART: "Hello, RISC-V!\n" (15 字、フレーミングの誤り 0)
 halt: exit_code = 0、95 命令、32899 クロック (待ちを除くと 543)、trap = 0、bad_addr = 0
 乱数のプログラム 200 本 (実行した命令は合わせて 28503 個) で、PicoRV32 と違ったのは 0 本
-== yosys 0.33 synth_gowin rv_cpu (8 命令)
-ALU 93  DFF 4  DFFR 10  DFFRE 96  LUT1 1363  LUT2 136  LUT3 98  LUT4 359  MUX2_LUT5 844  MUX2_LUT6 417  MUX2_LUT7 208  MUX2_LUT8 103  RAM16SDP4 32
 == Yosys 0.70+16 synth_gowin rv_cpu (8 命令)
 ALU 93  DFF 4  DFFR 10  DFFRE 96  LUT1 100  LUT2 37  LUT3 180  LUT4 169  MUX2_LUT5 111  MUX2_LUT6 28  MUX2_LUT7 10  MUX2_LUT8 4  RAM16SDP4 32
 PASS (全部)
@@ -267,20 +265,19 @@ LW・ADD・SUB・シフト・大小の比較と足していけば、RV32I の全
 
 `rv_cpu` だけを yosys の `synth_gowin` で合成した (枠の RAM は入れない)。
 
-| 回路 | Yosys 0.70+16 (OSS CAD Suite) | yosys 0.33 (`/usr/bin/yosys`) |
-| --- | --- | --- |
-| 自作の 4 命令 (11-14) | LUT 359、MUX2 109、ALU 63、DFF 109、RAM16SDP4 32 | LUT 654、MUX2 261、ALU 63、DFF 109、RAM16SDP4 32 |
-| 自作の 8 命令 | LUT 486、MUX2 153、ALU 93、DFF 110、RAM16SDP4 32 | LUT 1956、MUX2 1572、ALU 93、DFF 110、RAM16SDP4 32 |
-| PicoRV32 (11-14 で数えた) | LUT 1351、MUX2 285、ALU 352、DFF 573、RAM16SDP4 32 | LUT 1747、MUX2 406、ALU 424、DFF 573、RAM16SDP4 32 |
+| 回路 | Yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| 自作の 4 命令 (11-14) | LUT 359、MUX2 109、ALU 63、DFF 109、RAM16SDP4 32 |
+| 自作の 8 命令 | LUT 486、MUX2 153、ALU 93、DFF 110、RAM16SDP4 32 |
+| PicoRV32 (11-14 で数えた) | LUT 1351、MUX2 285、ALU 352、DFF 573、RAM16SDP4 32 |
 
 - ALU は 63 から 93 に増えた。足し算器が 1 つ増えたぶん (30 個)
-- 4 命令を足して、LUT は 359 から 486 に増えた (Yosys 0.70+16)。PicoRV32 の 3 分の 1 ほど
-- yosys 0.33 では LUT と MUX2 が 3 倍以上に増えた。レジスタに書く値の 3 択の作り方が版で違うためと見ているが、原因は確かめていない。数は道具の版で大きく変わる (8-18)
+- 4 命令を足して、LUT は 359 から 486 に増えた。PicoRV32 の 3 分の 1 ほど
 - 配置配線はしていない
 
 ## シミュレーションでの確かめ
 
-xPack GNU RISC-V Embedded GCC 15.2.0・Python 3.12・Verilator 5.042・iverilog 12・yosys 0.33・Yosys 0.70+16 で `sim/15-rv8-run.sh` を走らせた。
+xPack GNU RISC-V Embedded GCC 15.2.0・Python 3.12・Verilator 5.042・iverilog 12・Yosys 0.70+16 で `sim/15-rv8-run.sh` を走らせた。
 PicoRV32 は YosysHQ/picorv32 の `ef203c2`。置き場は `sim/15-rv8-cpu.v` `sim/15-ops.S` `sim/15-ops.hex` `sim/15-two.c` `sim/15-two.hex`
 (枠・試験台・Hello は `sim/13-rv-frame.v` `sim/13-rv-tb.v` `sim/13-hello.hex`、乱数は `sim/14-rv-rand.py`)。
 

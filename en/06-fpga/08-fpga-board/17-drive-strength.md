@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: c0166030439409134f5f9cb64fec03e80f651b3c
+ja: 066b21c5bc871fb6104afb898abdaa3eeb7d9286
 ---
 
 # 8-17 Seeing pin drive strength and rise time in the waveform
@@ -445,7 +445,7 @@ Calculated values and simulation values. Not measured on hardware.
 
 ## Verification by simulation
 
-`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength-20k.v` (a top level that uses `top_drive` as is and only inverts the button polarity) `sim/17-drive-strength-20k.cst` were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength-20k.v` (a top level that uses `top_drive` as is and only inverts the button polarity) `sim/17-drive-strength-20k.cst` were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
 The 9K file is `sim/17-drive-strength.cst`.
 
 | Item | Value in the text | Run result | Verdict |

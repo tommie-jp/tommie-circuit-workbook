@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 87cfe18f8bcd321c4184a4a11194eda5143c8e24
+ja: d36623dc4eb1f3afa0a6be23fd8f5c11c3416c5e
 ---
 
 # 1-14 Barrel shifter
@@ -195,23 +195,23 @@ For `din = 0xB5` (1011 0101 in binary).
 - The rotate at `sh = 4`, 0x5B, is 0xB5 with its upper and lower 4 bits swapped
 - In all 2048 cases the stage version, `<<` and `case` agreed, and they also agreed with the C++ calculation
 
-Synthesized size (Yosys 0.33. `synth` gives generic gates, `synth_gowin` the LUTs of the Tang Nano 9K. The 19 input and output buffers are excluded).
+Synthesized size (Yosys 0.70+16. `synth` gives generic gates, `synth_gowin` the LUTs of the Tang Nano 9K. The 19 input and output buffers are excluded).
 
 | Circuit | `synth` cells | Breakdown | `synth_gowin` |
 | --- | --- | --- | --- |
-| `barrel_shl` (stages) | 24 | 17 `$_MUX_`, 7 `$_ANDNOT_` | 24 LUT, 7 MUX2 |
-| `shl_op` (`<<`) | 24 | 17 `$_MUX_`, 7 `$_ANDNOT_` | 24 LUT, 7 MUX2 |
-| `shl_case` (8 cases) | 88 | 47 `$_ANDNOT_`, 30 `$_OR_` and others | 42 LUT, 18 MUX2 |
-| `barrel_rol` (stages) | 24 | 24 `$_MUX_` | 40 LUT, 24 MUX2 |
+| `barrel_shl` (stages) | 26 | 17 `$_MUX_`, 6 `$_AND_`, 1 `$_ANDNOT_`, 2 `$_NOT_` | 31 LUT, 12 MUX2 |
+| `shl_op` (`<<`) | 26 | 17 `$_MUX_`, 6 `$_AND_`, 1 `$_ANDNOT_`, 2 `$_NOT_` | 31 LUT, 12 MUX2 |
+| `shl_case` (8 cases) | 71 | 41 `$_NAND_`, 25 `$_AND_` and others | 56 LUT, 39 MUX2 |
+| `barrel_rol` (stages) | 24 | 24 `$_MUX_` | 88 LUT, 64 MUX2 |
 
 - The stage version of the left rotate has exactly 24 `$_MUX_` = 8 × 3 stages, just the number in Fig. 1
-- In the left shift, the 7 whose other choice is 0 shrank to `$_ANDNOT_` (passes the original bit only when `sh` is 0). 7 = 1 + 2 + 4, the total of the digits emptied in each stage
-- Even written with `<<`, the synthesis tool made the same 24-cell circuit as the stage version. The `case` listing 8 cases came out more than 3 times larger.
+- In the left shift, the 7 whose other choice is 0 shrank to 6 `$_AND_` and 1 `$_ANDNOT_` (passes the original bit only when `sh` is 0). 7 = 1 + 2 + 4, the total of the digits emptied in each stage. The other 2, `$_NOT_`, invert `sh`
+- Even written with `<<`, the synthesis tool made the same 26-cell circuit as the stage version. The `case` listing 8 cases came out 2.7 times larger, at 71 cells.
   The synthesis tool does not always rebuild it into stages by itself, so the way it is written decides the size
 
 ## Verification by simulation
 
-The tools are Verilator 5.042 (the testbench of the text, `sim/14-barrel-shifter-tb.cpp`, built with `--cc --exe --build` and run) and Yosys 0.33.
+The tools are Verilator 5.042 (the testbench of the text, `sim/14-barrel-shifter-tb.cpp`, built with `--cc --exe --build` and run) and Yosys 0.70+16.
 The circuit is `sim/14-barrel-shifter.v` with 5 modules side by side. Because they are in one file, `-Wno-DECLFILENAME` was added for the lint and the build.
 
 | Item | Value in the text | Result of the run | Verdict |
@@ -219,11 +219,11 @@ The circuit is `sim/14-barrel-shifter.v` with 5 modules side by side. Because th
 | lint (each of the 5 modules) | no warnings | no warnings | Agrees |
 | 0xB5 shifted by 0–7 | the table in the text | the same 8 lines | Agrees |
 | exhaustive | 2048 cases, 0 mismatches | 2048 cases, 0 mismatches | Agrees |
-| `synth` cells | 24, 24, 88, 24 | the same (the breakdown as in the table too) | Agrees |
-| `synth_gowin` | the LUTs and MUX2s in the table | the same (`barrel_shl` is 5 LUT1, 5 LUT2, 13 LUT3, 1 LUT4, 6 MUX2_LUT5, 1 MUX2_LUT6) | Agrees |
+| `synth` cells | 26, 26, 71, 24 | the same (the breakdown as in the table too) | Agrees |
+| `synth_gowin` | the LUTs and MUX2s in the table | the same (`barrel_shl` is 9 LUT1, 4 LUT2, 9 LUT3, 9 LUT4, 9 MUX2_LUT5, 2 MUX2_LUT6, 1 MUX2_LUT7) | Agrees |
 | pattern of Fig. 2 | r0–r7 and sh | matches the sequence made from the run | Agrees |
 
-The `synth_gowin` numbers are from before place-and-route, not numbers from running on the Tang Nano 9K (the place-and-route tool is not installed on this PC).
+The `synth_gowin` numbers are from before place-and-route, not numbers from running on the Tang Nano 9K.
 
 ## Sources
 

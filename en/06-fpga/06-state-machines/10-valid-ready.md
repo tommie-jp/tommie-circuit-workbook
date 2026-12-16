@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: a85866decd3dbc091a522dacda69ec2a0352f5f0
+ja: 07fc1990acaaf982d620a3e66ec66ce762e43f19
 ---
 
 # 6-10 Handing data over with valid and ready
@@ -181,7 +181,7 @@ trigger: CLK rising at 0s
 
 ## Values to check
 
-Values obtained by actually running Icarus Verilog (12.0), Verilator (5.042) and yosys (0.33) on a PC.
+Values obtained by actually running Icarus Verilog (12.0), Verilator (5.042) and yosys (0.70+16) on a PC.
 
 | What to look at | `pipe_half` | `pipe_full` | `pipe_skid` |
 | --- | --- | --- | --- |

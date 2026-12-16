@@ -360,7 +360,7 @@ IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - 17 番・18 番ピンはボードの USB シリアル (BL702)、10 番・11 番はボードの LED (0 で点く)。Sipeed の例 (TangNano-9K-example の `uart` と `led`) と同じ番号
-- 9K 向けの合成 (Yosys 0.33)・配置配線・ビットストリーム作りの結果は下の「シミュレーションでの確かめ」。書き込みは `openFPGALoader -b tangnano9k` (未実行)
+- 9K 向けの合成 (Yosys 0.70+16)・配置配線・ビットストリーム作りの結果は下の「シミュレーションでの確かめ」。書き込みは `openFPGALoader -b tangnano9k` (未実行)
 
 </details>
 
@@ -683,7 +683,7 @@ IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 
 - 69 番 (FPGA → PC)・70 番 (PC → FPGA) はボードの USB シリアル (BL616)、15 番・16 番はボードの LED (9K と同じく 0 で点く。8-2 の表)。Sipeed の例 (TangNano-20K-example) と同じ番号 (8-25)
 - 8 本の入力は `PULL_MODE=DOWN`。線を挿していないチャネルは 0 に読める
-- 合成は `synth_gowin -family gw2a -top top`、機種の名前の替え方は 8-25。`-family` は Yosys 0.70+16 (OSS CAD Suite) で通した。Yosys 0.33 はこの指定を知らないので、20K の合成には使えない。
+- 合成は `synth_gowin -family gw2a -top top`、機種の名前の替え方は 8-25。`-family` は Yosys 0.70+16 (OSS CAD Suite) で通した。
   合成・配置配線・ビットストリーム作りは 20K の 3 手 (8-25) で通した (下の「シミュレーションでの確かめ」)。20K への書き込みと動作は確かめていない
 
 ## 動かす
@@ -1290,7 +1290,7 @@ trigger: TXD falling at 17.333us
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Icarus Verilog 12.0・Python 3.12・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の Verilog と Python を取り出して走らせた。
+Verilator 5.042・Icarus Verilog 12.0・Python 3.12・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の Verilog と Python を取り出して走らせた。
 置き場は `sim/06-la-capture.v` (`capture.v`)・`sim/06-la.v` (`la.v`)・`sim/06-la-top.v` (`top.v`)・`sim/06-la-tb.v` (`tb_la.v`)・`sim/06-la.cst` (`la.cst`)・
 `sim/06-la.py` (`la.py`)・`sim/06-la-test.py` (`test_la.py`)。7-1 の `uart_tx.v` と 7-2 の `uart_rx.v` の写しを `sim/06-la-uart-tx.v`・`sim/06-la-uart-rx.v` に置いた (中身は元と同じ)。
 `test_la.py` は、隣に `la.py` が無ければ `06-la.py` を読むので、`sim/` の名前のままでも回る。
@@ -1302,7 +1302,7 @@ Verilator 5.042・Icarus Verilog 12.0・Python 3.12・Yosys 0.33・Yosys 0.70+16
 | 試験 (`tb_la`、Icarus Verilog) | 12 行とも ok、PASS | 12 行とも ok、PASS (1 分 28 秒) | 合った |
 | `F` で止めたときの抜け (`sim/06-la-force-tb.v`、Icarus Verilog) | 抜けない | `div` 1・4・27 で抜け無し。直す前の `capture` は `div` 1 で毎回、4 で 4 通りのうち 1 通りで 1 個抜けた。上の試験 3 は入力が 0x55 のままなので、抜けが見えなかった | 合った |
 | `test_la.py` | 7 つとも ok | 7 つとも ok (`la_dump*.txt` 無しでは 4 つ ok・3 つ飛ばす) | 合った |
-| 9K の合成 (Yosys 0.33) | (本文に無い) | LUT 357 (111 + 67 + 78 + 101)、FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9)、ALU 135、DP 2、IBUF 10・OBUF 4 | 補足 |
+| 9K の合成 | (本文に無い) | LUT 382 (102 + 67 + 61 + 152)、MUX2_LUT 162、FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9)、ALU 135、DPB 2、IBUF 10・OBUF 4 | 補足 |
 | 9K の配置配線 (`--freq 27`) | 142.7〜148.8 MHz | `Max frequency` 142.73〜148.83 MHz (`--seed` 1・2・3 と指定なしの 4 回、147.32 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 544、ALU 162、DFF 270、BSRAM 2 / 26、IOB 14 | 合った |
 | 9K の `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
 | 20K の合成・配置配線・`.fs` (`top.v` はそのまま、`sim/06-la-20k.cst`、Yosys 0.70+16) | 通る | LUT4 544・DFF 270・BSRAM 2 / 46・IOB 14、最高周波数 288.52 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回。2026-12-16 に `capture` を直して回し直した)。nextpnr は `ch[2]` (77 番) の線を専用の道で引けないと警告 1 件を出し、ふつうの配線で引いた | 合った |

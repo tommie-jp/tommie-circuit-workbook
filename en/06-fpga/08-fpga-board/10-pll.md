@@ -457,12 +457,12 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 gowin_pack -d GW1N-9C -o top.fs pnr.json
 ```
 
-| Item | 9K result (the same numbers with yosys 0.33 and 0.69+274) |
+| Item | 9K result (yosys 0.70+16, nextpnr 0.11.1-63) |
 | --- | --- |
 | cells in `stat` | the same as the 20K (rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1) |
 | nextpnr utilization | IOB 3 / 276, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, **rPLL 1 / 2** |
 | rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 4 |
-| estimated maximum frequency for 108 MHz | 216.73 MHz (result with 0.69. PASS at 108.00 MHz) |
+| estimated maximum frequency for 108 MHz | 216.73 MHz (PASS at 108.00 MHz) |
 
 - The 27 MHz input (`pll.clock_in`) was routed with dedicated clock routing only (nextpnr report)
 - **`IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used for the lines measured in this book (0-3). IO38 is 3.3 V
@@ -521,7 +521,7 @@ When it is measured on hardware, add ΔX. At 50 MS/s the step is 20 ns, so seein
 
 ## Verification by simulation (including items out of scope)
 
-The files in the text were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack and `gowin_pll`. The files are `sim/10-pll-div2m.v` `sim/10-pll.v` `sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst` `sim/10-pll-tb.v` (for the 9K, `sim/10-pll-pll108.v` `sim/10-pll.cst`).
+The files in the text were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack and `gowin_pll`. The files are `sim/10-pll-div2m.v` `sim/10-pll.v` `sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst` `sim/10-pll-tb.v` (for the 9K, `sim/10-pll-pll108.v` `sim/10-pll.cst`).
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -537,9 +537,9 @@ The files in the text were run again with Verilator 5.042, Yosys 0.33, Yosys 0.7
 | 20K maximum frequency for 108 MHz | 442.87 MHz (PASS at 108.00 MHz) | 442.87 MHz (552.79 MHz estimated before routing) | Agrees |
 | 20K size of `top.fs` | (not stated) | 1,358 lines, 4,618,782 bytes | Passed |
 | 9K `gowin_pll` table (`GW1NR-9 C6/I5`) | the 6 rows in the 9K subsection | all 6 rows the same (including 100.286, 50.143, 3.375, 594.000 MHz) | Agrees |
-| 9K synthesis and place-and-route (`GW1NR-LV9QN88PC6/I5`) | same cell counts as the 20K, IOB 3 / 276, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, rPLL 1 / 2, `ODIV_SEL` 4 | the same (with both the 0.33 and the 0.70+16 `json`) | Agrees |
+| 9K synthesis and place-and-route (`GW1NR-LV9QN88PC6/I5`) | same cell counts as the 20K, IOB 3 / 276, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, rPLL 1 / 2, `ODIV_SEL` 4 | the same | Agrees |
 | 9K routing of `pll.clock_in` | routed with dedicated clock routing only | `net was routed using global resources only` | Agrees |
-| 9K maximum frequency for 108 MHz | 216.73 MHz (PASS at 108.00 MHz) | 216.73 MHz (0.70+16 `json`). 202.88 MHz with the 0.33 `json` | Agrees (0.33 is close; a version difference) |
+| 9K maximum frequency for 108 MHz | 216.73 MHz (PASS at 108.00 MHz) | 216.73 MHz | Agrees |
 | 9K size of `top.fs` | (not stated) | 2,069,320 bytes | Agrees |
 
 Not checked: that 108 MHz actually comes out (the inside of the PLL cannot be simulated), that the `GW2AR-18 C8/I7` settings work on hardware (the `gowin_pll` list marks it "untested"), and the AD3 measurement (needs hardware).

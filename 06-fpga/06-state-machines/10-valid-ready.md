@@ -180,7 +180,7 @@ trigger: CLK rising at 0s
 
 ## 見るべき値
 
-PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.33) で実際に動かして得た値。
+PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.70+16) で実際に動かして得た値。
 
 | 見る所 | `pipe_half` | `pipe_full` | `pipe_skid` |
 | --- | --- | --- | --- |

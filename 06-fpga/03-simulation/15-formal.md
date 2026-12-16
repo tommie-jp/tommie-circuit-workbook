@@ -96,21 +96,22 @@ stop
 
 ```bash
 # WSL2 の bash
-yosys -p 'read_verilog -formal dec_counter.v; prep -top dec_counter;
+yosys -p 'read_verilog -formal dec_counter.v; prep -top dec_counter; chformal -lower;
           sat -tempinduct -prove-asserts -set-init-zero -verify'
 ```
 
+- `chformal -lower` は、Yosys が `assert` を読んで作る `$check` というセルを、`sat` が読める `$assert` に直す。付けないと `No SAT model available for cell … ($check)` と言って止まる
 - `-prove-asserts` は、回路の中の `assert` を全部証明する
 - `-set-init-zero` は、始めの状態のレジスタを全部 0 にする。リセット後の `q = 0` と同じだ
 - `-verify` を付けると、証明できなかったときに Yosys の終了コードが 1 になる (CI で使える)
 
-Yosys 0.33 で性質 A を調べた結果 (抜き出し) は次のとおりだった。終了コードは 0。
+Yosys 0.70+16 で性質 A を調べた結果 (抜き出し) は次のとおりだった。終了コードは 0。
 
 ```text
 ** Trying induction with length 1 **
-[base case 1] Solving problem with 156 variables and 417 clauses..
+[base case 1] Solving problem with 164 variables and 437 clauses..
 Base case for induction length 1 proven.
-[induction step 1] Solving problem with 318 variables and 853 clauses..
+[induction step 1] Solving problem with 334 variables and 893 clauses..
 Induction step proven: SUCCESS!
 ```
 
@@ -144,7 +145,7 @@ A が「11 には居ない」ことを帰納の段に教えるので、11 から
 `sim/15-formal-bad.v` で性質 A を調べると、帰納の段は長さ 1〜10 で破れ続け、長さ 11 の基底で反例が見つかった。
 
 ```text
-[base case 11] Solving problem with 2544 variables and 7253 clauses..
+[base case 11] Solving problem with 2632 variables and 7473 clauses..
 SAT temporal induction proof finished - model found for base case: FAIL!
 ```
 
@@ -198,7 +199,7 @@ cursors: [10.5us]
 
 ## シミュレーションでの確かめ
 
-Yosys 0.33 の `sat` で、`sim/15-formal.v` (印なし・`-DONLY_NOT12 -DWITH_NOT12`・`-DWITH_NOT12`) と `sim/15-formal-bad.v` を調べ直した。
+Yosys 0.70+16 の `sat` で、`sim/15-formal.v` (印なし・`-DONLY_NOT12 -DWITH_NOT12`・`-DWITH_NOT12`) と `sim/15-formal-bad.v` を調べ直した。
 同じファイルに Verilator 5.042 の lint (`FORMAL` あり・なし) と Icarus Verilog 12.0 の読み込み (`-DFORMAL`) を掛けた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -216,7 +217,7 @@ Yosys 0.33 の `sat` で、`sim/15-formal.v` (印なし・`-DONLY_NOT12 -DWITH_N
 
 ## 出典
 
-自作。`sat` の `-tempinduct`・`-prove-asserts`・`-set-init-zero` は Yosys のマニュアルの `sat` の項による。
+自作。`sat` の `-tempinduct`・`-prove-asserts`・`-set-init-zero` は Yosys のマニュアルの `sat` の項、`chformal` の `-lower` は `yosys -p "help chformal"` の説明による。
 SymbiYosys (`sby`) を使うと、この手順を設定ファイルにまとめられる (この題では使わない)。
 
-参考: [Yosys のマニュアル (sat)](https://yosyshq.readthedocs.io/projects/yosys/en/0.33/cmd/sat.html)、[形式的検証 (Wikipedia)](https://ja.wikipedia.org/wiki/%E5%BD%A2%E5%BC%8F%E7%9A%84%E6%A4%9C%E8%A8%BC)、[モデル検査 (Wikipedia)](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E6%A4%9C%E6%9F%BB)
+参考: [Yosys のマニュアル (sat)](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_passes_sat.html)、[形式的検証 (Wikipedia)](https://ja.wikipedia.org/wiki/%E5%BD%A2%E5%BC%8F%E7%9A%84%E6%A4%9C%E8%A8%BC)、[モデル検査 (Wikipedia)](https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%87%E3%83%AB%E6%A4%9C%E6%9F%BB)

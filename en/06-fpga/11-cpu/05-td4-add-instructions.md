@@ -7,7 +7,7 @@ tier: 200
 source: 自作。元の TD4 の命令は asfdrwe の simpleTD4 (MIT) の TD4.v (5-8) に合わせた
 board: —
 device: SIM
-ja: a9ec81429ee924c594538eed87108cc90ee6acc5
+ja: cea47a9ca73d33a97d8ecf474b881321fd71eabd
 ---
 
 # 11-5 Adding instructions to the TD4
@@ -446,19 +446,19 @@ cursors: [205us, 225us]
 yosys -p "read_verilog td4x.v; synth_gowin -top td4x; stat"
 ```
 
-| Circuit | Yosys 0.70+16 (OSS CAD Suite) | yosys 0.33 (`/usr/bin/yosys`) |
-| --- | --- | --- |
-| `td4_xrom` (original TD4) | LUT 30, MUX2 16, ALU 9, DFF 17 | LUT 78, MUX2 40, ALU 9, DFF 17 |
-| `td4x` | LUT 37, MUX2 11, ALU 9, DFF 18 | LUT 144, MUX2 100, ALU 9, DFF 18 |
+| Circuit | Yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| `td4_xrom` (original TD4) | LUT 30, MUX2 16, ALU 9, DFF 17 |
+| `td4x` | LUT 37, MUX2 11, ALU 9, DFF 18 |
 
 - The one extra DFF is the zero flag. The adder (ALU 9) did not grow. Even with more instructions, the circuit grows little if the adder is reused
-- With the new yosys the total of LUT and MUX2 grew only by 2, from 46 to 48. The old yosys counts much larger (the same tendency as 10-4)
+- The total of LUT and MUX2 grew only by 2, from 46 to 48
 - Built from ICs, it would need a selector for y (two more 74HC153) or an XOR to invert B (74HC86), plus a NOR to detect zero (74HC4002 or similar) and
   a D flip-flop for the flag (the remaining half of the 74HC74) (estimate; not built)
 
 ## Verification by simulation
 
-`sim/05-td4x-run.sh` was run with Verilator 5.042, iverilog 12, yosys 0.33 and Yosys 0.70+16.
+`sim/05-td4x-run.sh` was run with Verilator 5.042, iverilog 12 and Yosys 0.70+16.
 The files are `sim/05-td4x.v` `sim/05-td4x-tb.v` `sim/05-td4x-sum.hex` `sim/05-td4x-cmp.hex` (the reference is `sim/04-td4-xrom.v`).
 
 | Item | Value in the text | Result | Verdict |
@@ -469,7 +469,6 @@ The files are `sim/05-td4x.v` `sim/05-td4x-tb.v` `sim/05-td4x-sum.hex` `sim/05-t
 | 500 random programs of 13 instructions × 64 clocks | 0 mismatches with the TD4 | 0 clocks (both) | Agrees |
 | Waveform of Fig. 2 | times and values in the table above | same | Agrees |
 | Synthesis of `td4x` (Yosys 0.70+16) | LUT 37, MUX2 11, ALU 9, DFF 18 | LUT1 2 + LUT2 2 + LUT3 14 + LUT4 19, MUX2_LUT5 8 + LUT6 2 + LUT7 1, ALU 9, DFFC 6 + DFFCE 12 | Agrees |
-| Synthesis of `td4x` (yosys 0.33) | LUT 144, MUX2 100 | LUT1 86 + LUT2 12 + LUT3 20 + LUT4 26, MUX2 56 + 28 + 12 + 4 | Agrees |
 
 The part counts for building it from ICs are estimates and were not checked.
 

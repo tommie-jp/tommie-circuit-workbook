@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: ab844a4d3cbdefbced95b7f344592914a147251d
+ja: efd0109e78b1160b340e75cc3824b560362ab2c8
 ---
 
 # 10-9 A 1-bit ΔΣ DAC — smooth it with an RC and view the spectrum on the AD3
@@ -421,11 +421,11 @@ wires:
 - The battery wiring is the same as Fig. 4 of 8-3. D<sub>1</sub> sits on columns 1–5 on the left (`c1` is the anode, `c5` the cathode), and the upper + rail goes down to `5V` (position 31, `a27`)
 - Synthesis and place-and-route went through without `-family gw2a`, with `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C` and `gowin_pack -d GW1N-9C`. The board name for programming is `tangnano9k` (not run)
 
-| What to look at | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| nextpnr LUT4, ALU, DFF | 245, 38, 42 | 159, 38, 42 |
-| BSRAM, multipliers (DSP) | 0 / 26, 0 | 0 / 26, 0 |
-| nextpnr estimate of the maximum frequency | 161.32 MHz (PASS at 27 MHz) | 229.78 MHz (PASS at 27 MHz) |
+| What to look at | yosys 0.70+16 |
+| --- | --- |
+| nextpnr LUT4, ALU, DFF | 159, 38, 42 |
+| BSRAM, multipliers (DSP) | 0 / 26, 0 |
+| nextpnr estimate of the maximum frequency | 229.78 MHz (PASS at 27 MHz) |
 
 - `gowin_pack` wrote the `.fs` without errors
 - Whether the 20K pin's high voltage and output resistance match the 9K has not been checked. The RC values and the expected Scope and Spectrum screens (Fig. 5) are the same
@@ -535,12 +535,11 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 
 - The 256-word table became LUTs, not block RAM (because the read address is looked up directly from `phase` after the addition, 8-24). How to write it so it goes into block RAM is in 12-5
 - `gowin_pack` wrote the `.fs` (4 618 782 characters) without errors. Programming is `openFPGALoader -b tangnano20k top.fs` (not run)
-- `synth_gowin` of the local Yosys 0.33 does not know `-family`, so it cannot synthesize for the 20K. For the 9K it was compared with 0.33 ("Building it with the Tang Nano 9K")
 
 ## Verification by simulation
 
 With Verilator 5.042 and Python 3 (NumPy), `sim/09-delta-sigma.v` (`dsdac`), `sim/09-delta-sigma-tb.v` (`tb_ds`), `sim/09-delta-sigma-sine.hex` and `sim/09-delta-sigma-fft.py` were run.
-For the 20K, `sim/09-delta-sigma-20k.v`, `sim/09-delta-sigma.v` and `sim/09-delta-sigma-20k.cst` went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3). For the 9K, `sim/09-delta-sigma.v` and `sim/09-delta-sigma.cst` went through Yosys 0.33 and 0.70+16.
+For the 20K, `sim/09-delta-sigma-20k.v`, `sim/09-delta-sigma.v` and `sim/09-delta-sigma-20k.cst` went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3). For the 9K, `sim/09-delta-sigma.v` and `sim/09-delta-sigma.cst` went through Yosys 0.70+16.
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
@@ -551,7 +550,7 @@ For the 20K, `sim/09-delta-sigma-20k.v`, `sim/09-delta-sigma.v` and `sim/09-delt
 | Fraction of ones per 60 bits | 0.517, 0.583, 0.633 | same | Agrees |
 | 20K synthesis and place-and-route (0.70+16) | LUT4 158, ALU 38, DFF 42, IOB 5, BSRAM 0, 415.28 MHz | same (run again after moving `out_rc` from IO52 (position 21) to IO71 (position 23); 468.16 MHz before) | Agrees |
 | 20K bitstream | `.fs` is produced | 4 618 782 characters | Agrees |
-| 9K synthesis and place-and-route (0.33 / 0.70+16) | the table in "Building it with the Tang Nano 9K" | same | Agrees |
+| 9K synthesis and place-and-route (0.70+16) | the table in "Building it with the Tang Nano 9K" | same | Agrees |
 
 The RC is an ideal first-order model: part tolerances, the AD3 input capacitance and the pin's output resistance are not included. The nextpnr `Max frequency` is from one run, without varying `--seed`.
 There is no hardware, so the numbers hardware would give have not been checked.

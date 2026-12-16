@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 378f51043fee9b0d9b814ec559cb1e58ebe95595
+ja: 8340e40f4b62eb56b5c9a71db43601fef9d4be86
 ---
 
 # 2-18 Initial values — initial versus reset
@@ -206,7 +206,7 @@ These waveforms were written with the default Verilator settings. INIT counts on
 - In Icarus Verilog, `ctr_none` stayed `x` to the end, because `x + 1` is also `x`. With the Verilator default it counted from 0 and appeared to work normally; with randomization the starting value changed with each seed. Running with the third setting finds mistakes that rely on the first value (3-11)
 - In Icarus Verilog, `ctr_init` did not become `x`. Even in a four-state simulator, the `initial` value goes in as written
 
-### Synthesis results (`synth_gowin` of Yosys 0.33)
+### Synthesis results (`synth_gowin` of Yosys 0.70+16)
 
 | Module | Flip-flops | What was seen |
 | --- | --- | --- |
@@ -220,7 +220,7 @@ Whether a real Tang Nano 9K starts from 5 right after loading was not checked (t
 
 ## Verification by simulation
 
-The tools are Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`; randomization with `--x-initial unique` and `+verilator+rand+reset+2`; lint with `--lint-only -Wall` for each module), Icarus Verilog 12.0 and Yosys 0.33. The circuit is in `sim/18-initial-reset.v` and the testbench in `sim/18-initial-reset-tb.v`. The waveforms in the figure (the `edges` of the logic fence) were compared one signal at a time with the change times in the VCD written by the run.
+The tools are Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`; randomization with `--x-initial unique` and `+verilator+rand+reset+2`; lint with `--lint-only -Wall` for each module), Icarus Verilog 12.0 and Yosys 0.70+16. The circuit is in `sim/18-initial-reset.v` and the testbench in `sim/18-initial-reset-tb.v`. The waveforms in the figure (the `edges` of the logic fence) were compared one signal at a time with the change times in the VCD written by the run.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |

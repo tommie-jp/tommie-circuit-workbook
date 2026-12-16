@@ -230,13 +230,13 @@ cursors: [50us, 168us]
 yosys -p "read_verilog cordic.v; synth_gowin -top cordic -json c.json; stat"
 ```
 
-| 部品 | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| ALU | 106 | 106 |
-| DFF | 103 | 103 |
-| LUT (LUT1〜LUT4) | 312 | 257 |
-| MUX2_LUT | 163 | 82 |
-| 乗算器 (MULT9X9 など) | 0 | 0 |
+| 部品 | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| ALU | 106 |
+| DFF | 103 |
+| LUT (LUT1〜LUT4) | 257 |
+| MUX2_LUT | 82 |
+| 乗算器 (MULT9X9 など) | 0 |
 
 - 乗算器は使っていない。ALU 106 個は、17 ビットの加算器 3 つ (x・y・z) と、出力・数えの分
 - DFF 103 個の大半は x・y・z の 51 個と cos_o・sin_o の 32 個
@@ -245,7 +245,7 @@ yosys -p "read_verilog cordic.v; synth_gowin -top cordic -json c.json; stat"
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/11-cordic.v` (`cordic`) と `sim/11-cordic-tb.v` (`tb_cordic`) を走らせた。
+Verilator 5.042・Yosys 0.70+16 で、`sim/11-cordic.v` (`cordic`) と `sim/11-cordic-tb.v` (`tb_cordic`) を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -254,7 +254,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/11-cordic.v` (`cordic`) 
 | 30° の cos・sin | 14 191・8 189、14 クロック | 同じ | 合った |
 | 361 通りの誤差の最大 | 7 LSB (−49.5°) | 同じ | 合った |
 | 図2の DIR と I | 上の表の向き | VCD と同じ | 合った |
-| 合成 (0.33 / 0.70+16) | 上の表 | 同じ | 合った |
+| 合成 (0.70+16) | 上の表 | 同じ | 合った |
 
 atan の表・K = 9 949・1.6468 は Python の `math` で計算した値で、正しい値の列 (14 189・8 192) も同じ。実機は無いので、実機で出る数は確かめていない。
 

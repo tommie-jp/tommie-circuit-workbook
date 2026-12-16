@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: ef1abfebd6b38ef85fd0cb8a42e2918e4b393a90
+ja: 8d179f07664e3aaea06cd5c54d8a063f653f01b3
 ---
 
 # 8-22 Running the TD4 on an FPGA — TD4.v unchanged, with a divided 5 Hz as its clock
@@ -176,7 +176,7 @@ wires:
 - **IO25 of the 9K is header position 05, a different pin from IO25 of the 20K (header position 10).** The same number is in a different place, so insert by the "header pin" in the table
 - The board clock (pin 52), push button (pin 4) and LEDs (pins 10, 11, 13, 14) follow `led/src/9K_LED_project.cst` of Sipeed's TangNano-9K-example
 
-Synthesis and place-and-route on the 9K were run with the 9K commands of 8-4 (yosys 0.33, nextpnr 0.11.1-54, gowin_pack. Programming not run).
+Synthesis and place-and-route on the 9K were run with the 9K commands of 8-4 (yosys 0.70+16, nextpnr 0.11.1-63, gowin_pack. Programming not run).
 
 ```bash
 # bash on WSL2
@@ -187,12 +187,9 @@ gowin_pack -d GW1N-9C -o top_td4.fs pnr_td4.json
 openFPGALoader -b tangnano9k top_td4.fs
 ```
 
-| Circuit | Synthesis result (yosys 0.33) | Estimated maximum frequency (nextpnr) |
+| Circuit | Synthesis result (yosys 0.70+16) | Estimated maximum frequency (nextpnr) |
 | --- | --- | --- |
-| `top_td4` (9K) | LUT 50 (LUT1 25, LUT2 8, LUT3 8, LUT4 9), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 30 | 156.94 MHz for the 27 MHz clock, 249.88 MHz for the TD4 clock |
-
-Synthesized with yosys 0.70+16, the 9K also gives LUT 28 (LUT1 8, LUT2 1, LUT3 5, LUT4 14), ALU 29, FF 35, and LUT4 62 as nextpnr counts.
-The estimated maximum frequencies are 207.34 MHz for `div.clk` and 182.25 MHz for `cpu.clock` (the clock names change with the version too).
+| `top_td4` (9K) | LUT 28 (LUT1 8, LUT2 1, LUT3 5, LUT4 14), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 29. As nextpnr counts: LUT4 62, ALU 34, DFF 35, IOB 15 | 207.34 MHz for the 27 MHz clock, 182.25 MHz for the TD4 clock |
 
 </details>
 
@@ -388,7 +385,6 @@ openFPGALoader -b tangnano20k top20k.fs
 - The TD4 registers are A, B, OUT and PC at 4 bits each plus 1 carry bit, 17 bits, but synthesis gave 12.
   The ROM contents are fixed, and yosys appears to have removed registers that affect nothing. How they disappeared is read from the report in 8-23
 - The TD4 clock is used at 5 Hz, over 80 million times slower than the estimated maximum frequency. There is no worry about timing
-- The OS's yosys 0.33 has no `-family` option for `synth_gowin` and cannot synthesize for the 20K (8-25)
 
 ## Instrument settings
 
@@ -447,7 +443,7 @@ The sequence should be the same, and only the time step should differ (`sleep_ms
 
 ## Verification by simulation (including items out of scope)
 
-The `top_td4.v` and `tb_td4.v` of the text and the 20K wrapper `sim/22-td4-on-fpga-20k.v` with `sim/22-td4-on-fpga-20k.cst` were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+The `top_td4.v` and `tb_td4.v` of the text and the 20K wrapper `sim/22-td4-on-fpga-20k.v` with `sim/22-td4-on-fpga-20k.cst` were run again with Verilator 5.042, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 `blink.v` is from 2-7, and `TD4.v` is `verilator-TD4/TD4.v` of Soft-FPGA-TD4 (commit b74bed1).
 `top_td4.v` and `tb_td4.v` are in `sim/06-same-verilog-on-fpga-td4.v` `sim/06-same-verilog-on-fpga-td4-tb.v`, the same as 8-6.
 
@@ -459,9 +455,8 @@ The `top_td4.v` and `tb_td4.v` of the text and the 20K wrapper `sim/22-td4-on-fp
 | The 4 patterns of Fig. 3 | 13 each for `out3`–`out0` | same when read again from the sequence above | Agrees |
 | Synthesis of `top20k` (0.70+16) | LUT 32 (9, 7, 7, 9), FF 39 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1, DFF 1, DFFE 3), ALU 33 | same | Agrees |
 | nextpnr `top20k` | LUT4 72, ALU 40, DFF 39, IOB 15, 334.90 MHz, 390.02 MHz | same (`u.clk`, `u.cpu.clock`). 4,618,782 bytes with `gowin_pack -d GW2A-18C` | Agrees |
-| 9K synthesis of `top_td4` (0.33) | LUT 50 (25, 8, 8, 9), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 30 | same | Agrees |
-| 9K nextpnr `top_td4` (`json` of 0.33) | 156.94 MHz for the 27 MHz clock, 249.88 MHz for the TD4 clock | same (`div.clk` 156.94, `slow` 249.88. Usage LUT4 86, ALU 36, DFF 35, IOB 15) | Agrees |
-| 9K nextpnr `top_td4` (`json` of 0.70+16) | LUT 28 (8, 1, 5, 14), ALU 29, FF 35, LUT4 62, 207.34 MHz, 182.25 MHz | same (`div.clk`, `cpu.clock`) | Agrees |
+| 9K synthesis of `top_td4` (0.70+16) | LUT 28 (8, 1, 5, 14), FF 35 (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1), ALU 29 | same | Agrees |
+| 9K nextpnr `top_td4` | LUT4 62, ALU 34, DFF 35, IOB 15, 207.34 MHz, 182.25 MHz | same (`div.clk`, `cpu.clock`) | Agrees |
 
 The 20K place and route was run again after moving the pins off IO75 (position 03) and 4 (IO85) (the same layout as 8-6). The estimated maximum frequencies changed from 385.06 MHz and 406.67 MHz to 353.86 MHz and 338.29 MHz (the placement changed); the resources used and the bitstream size stayed the same.
 On 2026-12-15 the automatic reset (`por`) was added to `top20k` and `initial` to `blink`, and the run was repeated. On the 20K, LUT4 grew from 62 to 72 and DFF from 35 to 39. The resources used on the 9K did not change.

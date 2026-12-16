@@ -135,8 +135,7 @@ yosys -p "read_verilog top.v blink.v; synth_gowin -family gw2a -top top -json to
 | MUX2_LUT5・MUX2_LUT6 | 4 + 1 | 4 入力より多い関数を LUT を組み合わせて作る切り替え (8-1) |
 | IBUF・OBUF | 2 + 2 | 入出力のピンのバッファ |
 
-Ubuntu の yosys 0.33 (`/usr/bin/yosys`) は `-family gw2a` を受け付けなかった (`Unknown option`)。20K の合成には新しい版が要る。
-**合成の結果は道具の版で変わる。** 9K の系列で合成すると、同じ 0.70+16 でも LUT1 は 8 になり、0.33 では LUT1 12・MUX2_LUT7 1 などとさらに違う (題の終わりの 9K の小節)。数を書くときは版を添える。
+**合成の結果は、FPGA の系列と道具の版で変わる。** 9K の系列で合成すると、LUT1 は 8 になる (題の終わりの 9K の小節)。数を書くときは版を添える。
 
 ## 2. 配置配線
 
@@ -404,9 +403,8 @@ openFPGALoader -b tangnano9k top.fs
 ```
 
 - `--vopt family=GW1N-9C` は、型番の末尾の C が型番に入っていない品のために、系列を別に渡すもの (Apicula の README の Tang Nano 9K の打ち方)
-- 合成の部品 (yosys 0.33): DFFR 24・DFFRE 1・ALU 24・LUT1 12・LUT4 8・MUX2_LUT5 6・MUX2_LUT6 3・MUX2_LUT7 1・IBUF 2・OBUF 2。
-  yosys 0.70+16 では LUT1 8・MUX2_LUT5 4・MUX2_LUT6 1 で、MUX2_LUT7 は無い (FF と ALU の数は同じ)
-- 配置配線 (nextpnr 0.11.1-54、合成は 0.33): IOB 4/276・LUT4 46/8640・ALU 26/6480・DFF 25/6480、最高の周波数 150.31 MHz (27 MHz で PASS)
+- 合成の部品 (yosys 0.70+16): DFFR 24・DFFRE 1・ALU 24・LUT1 8・LUT4 8・MUX2_LUT5 4・MUX2_LUT6 1・IBUF 2・OBUF 2
+- 配置配線 (nextpnr 0.11.1-63): IOB 4/276・LUT4 42/8640・ALU 26/6480・DFF 25/6480、最高の周波数 170.97 MHz (27 MHz で PASS)
 - `top.fs` は 2,069,320 バイト。`numpy` が無いと遅くなる、という警告が出るが、結果は変わらない
 - 書き込み (`-b tangnano9k`) は**未実行**。Tang Nano 9K で `-f` がそのまま使えるかも**未確認** (8-12)
 - 9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V なので、測る線には使わない (0-3)。IO38・IO37 は 3.3 V
@@ -463,7 +461,7 @@ trigger: blink_out rising at 0s
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Icarus Verilog 14.0 (devel)・Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の `top.v` と 2-7 の `blink.v` を走らせ直した。
+Icarus Verilog 14.0 (devel)・Verilator 5.042・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の `top.v` と 2-7 の `blink.v` を走らせ直した。
 20K の置き場は `sim/04-blink-flow-20k.v` `sim/04-blink-flow-20k.cst` `sim/04-blink-flow-20k-tb.v` (27 MHz で 2.3 s 回して `blink_out` の変わり目を書く試験)。
 9K の置き場は `sim/04-blink-flow.v` `sim/04-blink-flow.cst` `sim/04-blink-flow-tb.v`。`blink.v` はどちらも `sim/04-blink-flow-blink.v`。
 
@@ -473,18 +471,15 @@ Icarus Verilog 14.0 (devel)・Verilator 5.042・Verilator 5.053・Yosys 0.33・Y
 | 点滅の周期 (20K) | 1.000 s、H の幅 0.500 s | 0.5 s ごとに反転 (1.000026 s。試験のクロックの半周期を 18.5185 ns と丸めたぶん) | 合った |
 | `led_n` (20K) | `blink_out` の反転 | 反転している | 合った |
 | 合成の部品 (20K、0.70+16) | DFFR 24・DFFRE 1・ALU 24・LUT1 7・LUT4 8・MUX2_LUT5 4・MUX2_LUT6 1・IBUF 2・OBUF 2 | 同じ | 合った |
-| 合成 (20K、0.33) | `-family gw2a` を受け付けない | `Command syntax error: Unknown option` | 合った |
 | nextpnr の使用量 (20K) | LUT4 41・ALU 26・DFF 25・IOB 4 | 同じ。`blink_out` は `X39Y0/IOBA` | 合った |
 | 最高の周波数 (20K) | 295.07 MHz (27 MHz で PASS) | 295.07 MHz | 合った |
 | `top.fs` の大きさ (20K) | 4,618,782 バイト | 4,618,782 バイト | 合った |
 | lint (`-Wall`、9K の `top.v`、Verilator 5.042) | 警告 0 件 | 0 件 | 合った |
 | 点滅の周期 (9K) | 1.000 s | 1.000026 s (同上) | 合った |
-| 合成の部品 (9K、0.33) | DFFR 24・DFFRE 1・ALU 24・LUT1 12・LUT4 8・MUX2_LUT5/6/7 が 6・3・1・IBUF 2・OBUF 2 | 同じ | 合った |
-| 合成の部品 (9K、0.70+16) | LUT1 8・MUX2_LUT5 4・MUX2_LUT6 1・MUX2_LUT7 なし (FF と ALU は同じ) | 同じ | 合った |
-| nextpnr の使用量 (9K、0.33 の `top.json`) | LUT4 46・ALU 26・DFF 25・IOB 4 | 同じ | 合った |
-| 最高の周波数 (9K、0.33 の `top.json`) | 150.31 MHz (27 MHz で PASS) | 150.31 MHz | 合った |
-| nextpnr の使用量 (9K、0.70+16 の `top.json`) | (記載なし) | LUT4 42・ALU 26・DFF 25・IOB 4、最高の周波数 170.97 MHz | 合った (版の差。配置のシードでも数 MHz 動く) |
-| `top.fs` の大きさ (9K) | 2,069,320 バイト | 2,069,320 バイト (どちらの版でも同じ) | 合った |
+| 合成の部品 (9K、0.70+16) | DFFR 24・DFFRE 1・ALU 24・LUT1 8・LUT4 8・MUX2_LUT5 4・MUX2_LUT6 1・IBUF 2・OBUF 2 | 同じ | 合った |
+| nextpnr の使用量 (9K) | LUT4 42・ALU 26・DFF 25・IOB 4 | 同じ | 合った |
+| 最高の周波数 (9K) | 170.97 MHz (27 MHz で PASS) | 170.97 MHz (配置のシードでも数 MHz 動く) | 合った |
+| `top.fs` の大きさ (9K) | 2,069,320 バイト | 2,069,320 バイト | 合った |
 
 確かめていない数: 書き込みと AD3 の測定 (実機が要る)。
 

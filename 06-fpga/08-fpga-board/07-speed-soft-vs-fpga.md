@@ -388,9 +388,9 @@ gowin_pack -d GW1N-9C -o top_count.fs pnr_count.json
 openFPGALoader -b tangnano9k top_count.fs
 ```
 
-- 合成 (yosys 0.33) は FF (DFFR) 5 個・ALU 5 個・LUT1 5 個
-- 配置配線 (nextpnr 0.11.1-54) の見積りでは、このカウンタは最高 295.60 MHz まで回る。27 MHz はその 1/10 ほど
-- 8-22 の TD4 は、9K の配置配線の見積りでは TD4 のクロックが最高 249.88 MHz
+- 合成 (yosys 0.70+16) は FF (DFFR) 5 個・ALU 5 個・LUT1 2 個
+- 配置配線 (nextpnr 0.11.1-63) の見積りでは、このカウンタは最高 283.61 MHz まで回る。27 MHz はその 1/10 ほど
+- 8-22 の TD4 は、9K の配置配線の見積りでは TD4 のクロックが最高 182.25 MHz
 - 書き込み (`-b tangnano9k`) は未実行。9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V なので使わない (0-3)。IO38・IO37 は 3.3 V
 - 比べる表の FPGA の列の計算値 (592.6 ns・37.04 ns・27.000 MHz) は 9K でも同じ
 
@@ -464,7 +464,7 @@ trigger: q3 rising at 0s
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_count.v` `tb_count.v` と 2-4 の `counter.v` を走らせ直した。
+Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_count.v` `tb_count.v` と 2-4 の `counter.v` を走らせ直した。
 20K の置き場は `sim/07-speed-soft-vs-fpga-20k.v` `sim/07-speed-soft-vs-fpga-20k.cst` `sim/07-speed-soft-vs-fpga-20k-tb.v`。9K の分は `sim/07-speed-soft-vs-fpga.v` `sim/07-speed-soft-vs-fpga.cst` `sim/07-speed-soft-vs-fpga-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -478,11 +478,9 @@ Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.33・Y
 | 8-22 の TD4 (20K) の 390.02 MHz | 390.02 MHz | 8-22 の表で同じ値を確かめた | 合った |
 | lint (`-Wall`、9K、Verilator 5.042) | 警告 0 件 | 0 件 | 合った |
 | `q3`・`q4` の変わり目 (9K) | 20K と同じ | 同じ (Verilator) | 合った |
-| 合成 (9K、0.33) | DFFR 5・ALU 5・LUT1 5 | 同じ | 合った |
-| 合成 (9K、0.70+16) | (記載なし) | DFFR 5・ALU 5・LUT1 2 (LUT1 は版で 5 → 2) | 合った (版の差) |
-| nextpnr の最高の周波数 (9K、0.33 の `json`) | 295.60 MHz | 295.60 MHz (27 MHz で PASS。LUT4 11・ALU 6・DFF 5) | 合った |
-| nextpnr の最高の周波数 (9K、0.70+16 の `json`) | (記載なし) | 283.61 MHz (LUT4 8・ALU 6・DFF 5) | 近い (版の差) |
-| 8-22 の TD4 (9K) の 249.88 MHz | 249.88 MHz | 8-22 の表で同じ値を確かめた | 合った |
+| 合成 (9K、0.70+16) | DFFR 5・ALU 5・LUT1 2 | 同じ | 合った |
+| nextpnr の最高の周波数 (9K) | 283.61 MHz | 283.61 MHz (27 MHz で PASS。LUT4 8・ALU 6・DFF 5) | 合った |
+| 8-22 の TD4 (9K) の 182.25 MHz | 182.25 MHz | 8-22 の表で同じ値を確かめた | 合った |
 
 確かめていない数: Soft-FPGA との速さの比 (本文でも未測定)、AD3 の測定 (実機が要る)。
 

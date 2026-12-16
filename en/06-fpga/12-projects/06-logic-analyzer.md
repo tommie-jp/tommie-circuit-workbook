@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 955333792b48f71ccd6643792328321d10bca886
+ja: 025c3e7de38396b05facfde57ef63fff44242e67
 ---
 
 # 12-6 Building a Small Logic Analyzer
@@ -361,7 +361,7 @@ IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - Pins 17 and 18 are the USB serial port of the board (BL702), and pins 10 and 11 the LEDs of the board (lit at 0). The numbers are the same as in the Sipeed examples (`uart` and `led` of TangNano-9K-example)
-- The results of synthesis (Yosys 0.33), place-and-route and the bitstream for the 9K are in "Verification by simulation" below. Programming is `openFPGALoader -b tangnano9k` (not run)
+- The results of synthesis (Yosys 0.70+16), place-and-route and the bitstream for the 9K are in "Verification by simulation" below. Programming is `openFPGALoader -b tangnano9k` (not run)
 
 </details>
 
@@ -684,7 +684,7 @@ IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 
 - Pins 69 (FPGA → PC) and 70 (PC → FPGA) are the USB serial port of the board (BL616), and pins 15 and 16 the LEDs of the board (lit by 0, as on the 9K; table in 8-2). The numbers are the same as in the Sipeed examples (TangNano-20K-example) (8-25)
 - The 8 inputs are `PULL_MODE=DOWN`. A channel with no wire reads 0
-- Synthesis is `synth_gowin -family gw2a -top top`; how to change the device names is in 8-25. `-family` went through with Yosys 0.70+16 (OSS CAD Suite). Yosys 0.33 does not know this option, so it cannot be used to synthesize for the 20K.
+- Synthesis is `synth_gowin -family gw2a -top top`; how to change the device names is in 8-25. `-family` went through with Yosys 0.70+16 (OSS CAD Suite).
   Synthesis, place-and-route and the bitstream went through with the 3 steps for the 20K (8-25) (see "Verification by simulation" below). Programming the 20K and its operation have not been checked
 
 ## Run it
@@ -1291,7 +1291,7 @@ Values to check on hardware: whether the VCDs of the homemade analyzer and the A
 
 ## Verification by simulation (including items out of scope)
 
-The Verilog and Python of the text were extracted and run with Verilator 5.042, Icarus Verilog 12.0, Python 3.12, Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+The Verilog and Python of the text were extracted and run with Verilator 5.042, Icarus Verilog 12.0, Python 3.12, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 The files are `sim/06-la-capture.v` (`capture.v`), `sim/06-la.v` (`la.v`), `sim/06-la-top.v` (`top.v`), `sim/06-la-tb.v` (`tb_la.v`), `sim/06-la.cst` (`la.cst`),
 `sim/06-la.py` (`la.py`) and `sim/06-la-test.py` (`test_la.py`). Copies of `uart_tx.v` of 7-1 and `uart_rx.v` of 7-2 are in `sim/06-la-uart-tx.v` and `sim/06-la-uart-rx.v` (same content as the originals).
 `test_la.py` reads `06-la.py` when there is no `la.py` beside it, so it also runs with the `sim/` names.
@@ -1305,7 +1305,7 @@ The files are `sim/06-la-capture.v` (`capture.v`), `sim/06-la.v` (`la.v`), `sim/
 | Test (`tb_la`, Icarus Verilog) | ok on all 12 lines, PASS | ok on all 12 lines, PASS (1 minute 28 seconds) | Agrees |
 | Samples lost when stopped with `F` (`sim/06-la-force-tb.v`, Icarus Verilog) | none | None with `div` 1, 4 and 27. The `capture` before the fix lost 1 sample every time with `div` 1, and in 1 case out of 4 with `div` 4. Test 3 above keeps the input at 0x55, so the loss could not be seen | Agrees |
 | `test_la.py` | all 7 ok | all 7 ok (without `la_dump*.txt`, 4 ok and 3 skipped) | Agrees |
-| 9K synthesis (Yosys 0.33) | (not in the text) | LUT 357 (111 + 67 + 78 + 101), FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9), ALU 135, DP 2, IBUF 10, OBUF 4 | Supplement |
+| 9K synthesis | (not in the text) | LUT 382 (102 + 67 + 61 + 152), MUX2_LUT 162, FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9), ALU 135, DPB 2, IBUF 10, OBUF 4 | Supplement |
 | 9K place-and-route (`--freq 27`) | 142.7–148.8 MHz | `Max frequency` 142.73–148.83 MHz (4 runs: `--seed` 1, 2, 3 and none; 147.32 MHz with none), all PASS at 27.00 MHz. LUT4 544, ALU 162, DFF 270, BSRAM 2 / 26, IOB 14 | Agrees |
 | 9K `gowin_pack` | the bitstream is made (programming not done) | the `.fs` was made | Agrees |
 | 20K synthesis, place-and-route, `.fs` (`top.v` unchanged, `sim/06-la-20k.cst`, Yosys 0.70+16) | goes through | LUT4 544, DFF 270, BSRAM 2 / 46, IOB 14, max frequency 288.52 MHz (PASS at 27 MHz, one run without `--seed`; run again on 2026-12-16 after fixing `capture`). nextpnr gave 1 warning that it could not route the `ch[2]` (pin 77) line on the dedicated path, and routed it with ordinary routing | Agrees |

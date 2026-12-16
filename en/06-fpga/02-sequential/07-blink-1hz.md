@@ -267,7 +267,7 @@ The only thing taken out to the breadboard is the 1 Hz signal that blinks the LE
 
 ## Verification by simulation
 
-The tool is Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`, lint with `--lint-only -Wall`). The circuit is in `sim/07-blink-1hz.v`, and the testbenches are in `sim/07-blink-1hz-tb.v` (CLK_HZ = 16) and `sim/07-blink-1hz-tb27m.v` (27 MHz). Synthesis was done with yosys 0.33. The waveforms in the figure (the `edges` of the logic fence) were compared one signal at a time with the change times in the VCD written by the run.
+The tool is Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`, lint with `--lint-only -Wall`). The circuit is in `sim/07-blink-1hz.v`, and the testbenches are in `sim/07-blink-1hz-tb.v` (CLK_HZ = 16) and `sim/07-blink-1hz-tb27m.v` (27 MHz). Synthesis was done with yosys 0.70+16. The waveforms in the figure (the `edges` of the logic fence) were compared one signal at a time with the change times in the VCD written by the run.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -275,7 +275,7 @@ The tool is Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`, li
 | Times the LED becomes 1 with `CLK_HZ=16` | 0.53125 s, 1.53125 s, 2.53125 s | Same (CLK, RST, LED and C0–C2 match the `edges` of Fig. 2) | Agrees |
 | Toggle interval at 27 MHz | 13 500 000 clocks (0.5 s) | 13 500 000 clocks, for all 4 toggles | Agrees |
 | `HALF` and `W` | 13 500 000 and 24 | `$clog2(13500000)` = 24, FFs are 24 for cnt + 1 for led | Agrees |
-| yosys `synth` | 25 flip-flops | 24 `$_SDFF_PP0_` and 1 `$_SDFFE_PP0N_`, 25 in all | Agrees |
+| yosys `synth` | 25 flip-flops | 24 `$_SDFF_PP0_` and 1 `$_SDFFE_PP0P_`, 25 in all | Agrees |
 | Division by powers of 2 (calculated) | 1.61 Hz at bit 23, 0.80 Hz at bit 24 | 27 000 000 / 2^24 = 1.609 Hz, / 2^25 = 0.805 Hz | Agrees |
 
 The browser speed and blinking on the Pico 2 and the Tang Nano 9K were not checked (out of scope; the value for `CLK_HZ` is measured where it runs).

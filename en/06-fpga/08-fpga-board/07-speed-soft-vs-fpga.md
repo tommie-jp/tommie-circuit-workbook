@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 9f49af4fdbddf6d9fae70d8f46cfdc050ee43258
+ja: ff40adcbcd685addf1b755f7bb32db4072f2b23a
 ---
 
 # 8-7 Comparing the speed of the Soft-FPGA and an FPGA with the AD3
@@ -389,9 +389,9 @@ gowin_pack -d GW1N-9C -o top_count.fs pnr_count.json
 openFPGALoader -b tangnano9k top_count.fs
 ```
 
-- Synthesis (yosys 0.33) gives 5 FFs (DFFR), 5 ALUs and 5 LUT1s
-- In the place-and-route estimate (nextpnr 0.11.1-54), this counter runs up to 295.60 MHz. 27 MHz is about 1/10 of that
-- The TD4 of 8-22, in the 9K place-and-route estimate, runs with its TD4 clock up to 249.88 MHz
+- Synthesis (yosys 0.70+16) gives 5 FFs (DFFR), 5 ALUs and 2 LUT1s
+- In the place-and-route estimate (nextpnr 0.11.1-63), this counter runs up to 283.61 MHz. 27 MHz is about 1/10 of that
+- The TD4 of 8-22, in the 9K place-and-route estimate, runs with its TD4 clock up to 182.25 MHz
 - Programming (`-b tangnano9k`) has not been run. `IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V, so they are not used (0-3). IO38 and IO37 are 3.3 V
 - The calculated values in the FPGA column of the comparison table (592.6 ns, 37.04 ns, 27.000 MHz) are the same on the 9K
 
@@ -465,7 +465,7 @@ Calculated values and tool estimates. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-The `top_count.v` and `tb_count.v` of the text and the `counter.v` of 2-4 were run again with Verilator 5.042, Verilator 5.053, Icarus Verilog 14.0 (devel), Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+The `top_count.v` and `tb_count.v` of the text and the `counter.v` of 2-4 were run again with Verilator 5.042, Verilator 5.053, Icarus Verilog 14.0 (devel), Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 The 20K files are `sim/07-speed-soft-vs-fpga-20k.v` `sim/07-speed-soft-vs-fpga-20k.cst` `sim/07-speed-soft-vs-fpga-20k-tb.v`. The 9K files are `sim/07-speed-soft-vs-fpga.v` `sim/07-speed-soft-vs-fpga.cst` `sim/07-speed-soft-vs-fpga-tb.v`.
 
 | Item | Value in the text | Run result | Verdict |
@@ -479,11 +479,9 @@ The 20K files are `sim/07-speed-soft-vs-fpga-20k.v` `sim/07-speed-soft-vs-fpga-2
 | 390.02 MHz of the TD4 of 8-22 (20K) | 390.02 MHz | the same value checked in the table of 8-22 | Agrees |
 | lint (`-Wall`, 9K, Verilator 5.042) | 0 warnings | 0 | Agrees |
 | Transitions of `q3` and `q4` (9K) | same as the 20K | same (Verilator) | Agrees |
-| Synthesis (9K, 0.33) | DFFR 5, ALU 5, LUT1 5 | same | Agrees |
-| Synthesis (9K, 0.70+16) | (not stated) | DFFR 5, ALU 5, LUT1 2 (LUT1 5 → 2 with the version) | Agrees (version difference) |
-| nextpnr maximum frequency (9K, `json` of 0.33) | 295.60 MHz | 295.60 MHz (PASS at 27 MHz. LUT4 11, ALU 6, DFF 5) | Agrees |
-| nextpnr maximum frequency (9K, `json` of 0.70+16) | (not stated) | 283.61 MHz (LUT4 8, ALU 6, DFF 5) | Close (version difference) |
-| 249.88 MHz of the TD4 of 8-22 (9K) | 249.88 MHz | the same value checked in the table of 8-22 | Agrees |
+| Synthesis (9K, 0.70+16) | DFFR 5, ALU 5, LUT1 2 | same | Agrees |
+| nextpnr maximum frequency (9K) | 283.61 MHz | 283.61 MHz (PASS at 27 MHz. LUT4 8, ALU 6, DFF 5) | Agrees |
+| 182.25 MHz of the TD4 of 8-22 (9K) | 182.25 MHz | the same value checked in the table of 8-22 | Agrees |
 
 Numbers not checked: the speed ratio to the Soft-FPGA (not measured in the text either) and the AD3 measurement (they need the hardware).
 

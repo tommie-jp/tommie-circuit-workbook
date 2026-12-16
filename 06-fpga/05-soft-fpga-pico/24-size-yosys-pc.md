@@ -22,15 +22,15 @@ device: SIM
 
 ## 回路の規模と PC の参考値
 
-規模は yosys 0.33 の `synth_gowin` (Tang Nano 9K の FPGA 向け) で数えた。PC の値は、同じ Verilog を Verilator 5.048 (`-O3`、`sfa-dev`) で C++ にし、
+規模は yosys 0.70+16 の `synth_gowin` (Tang Nano 9K の FPGA 向け) で数えた。PC の値は、同じ Verilog を Verilator 5.048 (`-O3`、`sfa-dev`) で C++ にし、
 g++ (`-O2`) で組んで PC (Intel Core Ultra 9 285K) で回した、立ち上がりと立ち下がりの `eval()` 2 回の平均。
 
 | 回路 | FF | LUT・MUX | 加算の段 (ALU) | PC で 1 クロック (参考) |
 | --- | --- | --- | --- | --- |
-| 8 ビットのカウンタ | 8 | 0 | 8 | 約 29 ns |
-| 32 ビットのカウンタ | 32 | 0 | 32 | 約 32 ns |
-| TD4 | 12 | 58 | 8 | 約 31 ns |
-| `blink` (CLK_HZ = 1000) | 10 | 7 | 9 | 約 29 ns |
+| 8 ビットのカウンタ | 8 | 1 | 8 | 約 29 ns |
+| 32 ビットのカウンタ | 32 | 1 | 32 | 約 32 ns |
+| TD4 | 12 | 16 | 8 | 約 31 ns |
+| `blink` (CLK_HZ = 1000) | 10 | 14 | 9 | 約 29 ns |
 | `many` (N = 16) | — | — | — | 約 30 ns |
 | `many` (N = 256) | 8192 (計算: 32 × 256) | — | — | 約 1290 ns |
 
@@ -52,16 +52,16 @@ Pico 2 の CPU (Cortex-M33、既定 150 MHz) は PC と速さも作りも違う�
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-yosys 0.33 (`synth_gowin`) と Verilator 5.048 (`sfa-dev`、`-O3`)・g++ (`-O2`) で確かめた。
+yosys 0.70+16 (`synth_gowin`) と Verilator 5.048 (`sfa-dev`、`-O3`)・g++ (`-O2`) で確かめた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
-| 8 ビットのカウンタ FF / LUT・MUX / ALU | 8 / 0 / 8 | DFFR 8、ALU 8、LUT 0 | 合った |
-| 32 ビットのカウンタ | 32 / 0 / 32 | DFFR 32、ALU 32、LUT 0 | 合った |
-| TD4 | 12 / 58 / 8 | FF 12 (DFFC 4 + DFFCE 8)、LUT 46 + MUX2 12 = 58、ALU 8 | 合った |
-| `blink` (CLK_HZ = 1000) | 10 / 7 / 9 | FF 10 (DFFR 9 + DFFRE 1)、LUT 6 + MUX2 1 = 7、ALU 9 | 合った |
+| 8 ビットのカウンタ FF / LUT・MUX / ALU | 8 / 1 / 8 | DFFR 8、ALU 8、LUT1 1 | 合った |
+| 32 ビットのカウンタ | 32 / 1 / 32 | DFFR 32、ALU 32、LUT1 1 | 合った |
+| TD4 | 12 / 16 / 8 | FF 12 (DFFC 4 + DFFCE 8)、LUT 16 (LUT1 2 + LUT2 2 + LUT3 7 + LUT4 5)、MUX2 0、ALU 8 | 合った |
+| `blink` (CLK_HZ = 1000) | 10 / 14 / 9 | FF 10 (DFFR 9 + DFFRE 1)、LUT 10 + MUX2 4 = 14、ALU 9 | 合った |
 | `many` (N = 256) の FF | 8192 (計算: 32 × 256) | 計算どおり (yosys では合成していない) | 計算値として合った |
-| `many` (N = 16) | 表では「—」 | 参考: FF 497、ALU 497、LUT4 431 (合成で一部が省かれる) | 参考 |
+| `many` (N = 16) | 表では「—」 | 参考: FF 497、ALU 497、LUT 177、MUX2 5 (合成で一部が省かれる) | 参考 |
 | PC で 1 クロック (3 回ずつの平均) | 約 29・32・31・29・30・1290 ns (本表の並び) | `sfa-dev` の Verilator 5.048 (`-O3`) と g++ (`-O2`) で Core Ultra 9 285K に回した値をそのまま書いた (28.7・32.4・31.6・28.8・29.6・1288 ns) | 合った |
 
 確かめられなかったもの。

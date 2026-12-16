@@ -207,16 +207,16 @@ markers: [1kHz, 2kHz, 3kHz, 11.72kHz]
 
 10-9 と同じ制約ファイルで、8-4 と同じ 3 手を通した (`BITS` = 8。書き込みは未実行)。
 
-| 見る所 | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| nextpnr の LUT4・ALU・DFF | 197・48・42 | 174・48・42 |
-| nextpnr の最高の周波数の見積り | 166.97 MHz (27 MHz で PASS) | 229.78 MHz (27 MHz で PASS) |
+| 見る所 | yosys 0.70+16 |
+| --- | --- |
+| nextpnr の LUT4・ALU・DFF | 174・48・42 |
+| nextpnr の最高の周波数の見積り | 229.78 MHz (27 MHz で PASS) |
 
-BSRAM と乗算器 (DSP) はどちらの版でも 0。`gowin_pack` はエラー無しで `.fs` を書いた。
+BSRAM と乗算器 (DSP) は 0。`gowin_pack` はエラー無しで `.fs` を書いた。
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Python 3 (NumPy)・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+Verilator 5.042・Python 3 (NumPy)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
 `sim/10-pwm-dac.v` (`pwmdac`)・`sim/10-pwm-dac-tb.v` (`tb_pwm`) と、10-9 の `sim/09-delta-sigma-sine.hex`・`sim/09-delta-sigma.cst`・`sim/09-delta-sigma-fft.py` を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

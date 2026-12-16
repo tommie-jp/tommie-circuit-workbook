@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: 97c9b938e9631eac86a490f9de5b95fad16b956b
+ja: debaccc1673f859e5c90365977719c7718ade2cc
 ---
 
 # 8-8 Reading the synthesis report — counts of LUTs and flip-flops
@@ -88,26 +88,23 @@ yosys -p "read_verilog top_td4.v blink.v TD4.v; synth_gowin -top top_td4 -json t
 yosys -p "read_verilog seg7_decoder.v; synth_gowin -top seg7_decoder; stat"
 ```
 
-The `stat` tables, grouped into LUTs, selectors, ALUs, FFs and IO buffers. The tools were run in two versions: yosys 0.33 (`/usr/bin/yosys`), as written in 8-4 and 8-22, and yosys 0.69+274 of OSS CAD Suite (2026-10-10).
+The `stat` tables, grouped into LUTs, selectors, ALUs, FFs and IO buffers. The tool is yosys 0.70+16 of OSS CAD Suite (8-3).
 
 | Circuit | LUT (total of LUT1–4) | MUX2_LUT | ALU | FF | IBUF / OBUF |
 | --- | --- | --- | --- | --- | --- |
-| `seg7_decoder` | 7 / 7 | 0 / 0 | 0 / 0 | 0 / 0 | 4 / 7 |
-| `top` (blinker of 8-4) | 20 / 16 | 10 / 5 | 24 / 24 | 25 / 25 | 2 / 2 |
-| `top_td4` (8-22) | 50 / 28 | 7 / 0 | 30 / 29 | 35 / 35 | 6 / 9 |
-
-Each cell is in the order "yosys 0.33 / yosys 0.69".
+| `seg7_decoder` | 7 | 0 | 0 | 0 | 4 / 7 |
+| `top` (blinker of 8-4) | 16 | 5 | 24 | 25 | 2 / 2 |
+| `top_td4` (8-22) | 28 | 0 | 29 | 35 | 6 / 9 |
 
 - **`seg7_decoder` has 7 LUT4s and 0 FFs.** Each of the 7 outputs depends only on the 4 inputs (`d[3:0]`), and each output becomes one LUT4.
   The 16 lines of the `case` in 1-8 are exactly the 16 rows inside the LUT (8-1)
 - **`top` has 25 FFs**: the 24 bits of `cnt` and the 1 bit of `led`. There are also 24 ALUs. One bit of `cnt + 1` is one ALU
-- **The number of FFs (the amount of memory the circuit holds) does not change with the version. The number of LUTs does.**
-  `top_td4` fell from 50 to 28, and the selectors (`MUX2_LUT`) from 7 to 0. Both results come from the same Verilog
-- **When you write numbers, add the tool version.** The numbers in 8-4, 8-7 and 8-22 of this book are from 0.33
+- **The number of FFs is the amount of memory the circuit holds, so the Verilog decides it. The number of LUTs can change with the tool version**,
+  because the same function can be packed into LUTs in different ways. **When you write numbers, add the tool version**
 
 ## Comparing with the place-and-route report
 
-Place-and-route was run with the same commands as in 8-4 (nextpnr-himbaechel 0.11.1-54), and the main lines were taken from the final `Device utilisation`.
+Place-and-route was run with the same commands as in 8-4 (nextpnr-himbaechel 0.11.1-63), and the main lines were taken from the final `Device utilisation`.
 
 ```bash
 # bash on WSL2
@@ -116,29 +113,27 @@ nextpnr-himbaechel --json top_td4.json --write pnr.json \
     --vopt cst=td4.cst --freq 27
 ```
 
-| Circuit (from which yosys version) | IOB | LUT4 | MUX2_LUT5 / 6 / 7 | ALU | DFF |
+| Circuit | IOB | LUT4 | MUX2_LUT5 / 6 / 7 | ALU | DFF |
 | --- | --- | --- | --- | --- | --- |
-| `top` (0.33) | 4 / 276 | 46 / 8,640 | 6 / 3 / 1 | 26 / 6,480 | 25 / 6,480 |
-| `top` (0.69) | 4 / 276 | 42 / 8,640 | 4 / 1 / 0 | 26 / 6,480 | 25 / 6,480 |
-| `top_td4` (0.33) | 15 / 276 | 86 / 8,640 | 5 / 2 / 0 | 36 / 6,480 | 35 / 6,480 |
-| `top_td4` (0.69) | 15 / 276 | 62 / 8,640 | 0 / 0 / 0 | 34 / 6,480 | 35 / 6,480 |
+| `top` | 4 / 276 | 42 / 8,640 | 4 / 1 / 0 | 26 / 6,480 | 25 / 6,480 |
+| `top_td4` | 15 / 276 | 62 / 8,640 | 0 / 0 / 0 | 34 / 6,480 | 35 / 6,480 |
 
-The `stat` of `top_td4` (0.33) side by side with this table.
+The `stat` of `top_td4` side by side with this table.
 
-| Where to look | stat (yosys 0.33) | Device utilisation (nextpnr) |
+| Where to look | stat (yosys) | Device utilisation (nextpnr) |
 | --- | --- | --- |
-| LUT | 50 (LUT1 25, LUT2 8, LUT3 8, LUT4 9) | 86 LUT4 |
-| ALU | 30 | 36 |
+| LUT | 28 (LUT1 8, LUT2 1, LUT3 5, LUT4 14) | 62 LUT4 |
+| ALU | 29 | 34 |
 | FF | 35 | 35 |
 | IO buffers | IBUF 6 + OBUF 9 = 15 | 15 IOB |
 
-- **The `LUT4` line is LUTs plus ALUs.** 50 + 36 = 86. In the other five results (`top` with 0.33 and 0.69, `top_td4` with 0.69, and the two variants of 8-23) too,
-  "LUTs of `stat` + ALUs of nextpnr = LUT4 of nextpnr" held (46 = 20 + 26, 42 = 16 + 26, 62 = 28 + 34, 92 = 56 + 36, 80 = 44 + 36).
+- **The `LUT4` line is LUTs plus ALUs.** 28 + 34 = 62. In `top` and in the TD4 with the changed ROM of 8-23 too,
+  "LUTs of `stat` + ALUs of nextpnr = LUT4 of nextpnr" held (42 = 16 + 26, 80 = 44 + 36).
   This addition is what "nextpnr counts differently from synthesis" in 8-4 means
 - **nextpnr counts more ALUs than `stat`.** After place-and-route, ALUs with names containing `HEAD` or `DUMMY`
   had been added for each carry chain (read from the cell names in `pnr.json`). Why they are added (the internals of Apicula) has not been checked
 - **`MUX2_LUT` (the cells that select LUT4 outputs) is not included in the `LUT4` count and is counted separately**
-- **The share used is around 1 %.** The LUT4 of `top_td4` is 86 / 8,640, 1.0 % (0.33), and 62 / 8,640, 0.7 % (0.69).
+- **The share used is below 1 %.** The LUT4 of `top_td4` is 62 / 8,640, 0.7 %.
   A small CPU like the TD4 is one hundredth of the Tang Nano 9K. This is the answer to "how much fits" in 8-2
 
 ## Steps for reading the report
@@ -150,41 +145,38 @@ The `stat` of `top_td4` (0.33) side by side with this table.
 
 ## Values to check
 
-Synthesis and place-and-route results (not measured values). The tools are yosys 0.33 and 0.69+274, and nextpnr-himbaechel 0.11.1-54.
+Synthesis and place-and-route results (not measured values). The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
 | LUT4 and FF of `seg7_decoder` | 7 and 0 | `stat` of yosys |
-| FF and ALU of `top` (8-4) | 25 and 24 (independent of the version) | same |
-| LUT of `top_td4` (8-22) | 50 (0.33), 28 (0.69) | same |
-| Amount used by `top_td4` | LUT4 86 / 8,640 (0.33), 62 / 8,640 (0.69) | `Device utilisation` of nextpnr |
-| LUT4 addition | LUTs of `stat` + ALUs of nextpnr = LUT4 of nextpnr | held in 6 results |
+| FF and ALU of `top` (8-4) | 25 and 24 | same |
+| LUT of `top_td4` (8-22) | 28 | same |
+| Amount used by `top_td4` | LUT4 62 / 8,640 | `Device utilisation` of nextpnr |
+| LUT4 addition | LUTs of `stat` + ALUs of nextpnr = LUT4 of nextpnr | held in 3 results |
 
 The numbers are tool output before programming, and do not change when the board is programmed.
 
 ## Verification by simulation
 
-The `top.v` of 8-4, the `top_td4.v` of 8-22 and the `seg7_decoder.v` of 1-8 were synthesized again with Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63. No new Verilog was written, so nothing is in `sim/`.
+The `top.v` of 8-4, the `top_td4.v` of 8-22 and the `seg7_decoder.v` of 1-8 were synthesized again with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63. No new Verilog was written, so nothing is in `sim/`.
 `TD4_b.v` is the one with 3 lines of the ROM changed in 8-23.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
 | `seg7_decoder` | LUT 7, FF 0, IBUF 4, OBUF 7 | same (LUT4 × 7) | Agrees |
-| `top` (8-4) | LUT 20, MUX 10, ALU 24, FF 25, IBUF 2, OBUF 2 | same | Agrees |
-| `top_td4` (8-22) | LUT 50, MUX 7, ALU 30, FF 35, IBUF 6, OBUF 9 | same | Agrees |
-| LUT / MUX2_LUT / ALU / FF of `stat` with yosys 0.70+16 | `seg7_decoder` 7, 0, 0, 0, `top` 16, 5, 24, 25, `top_td4` 28, 0, 29, 35 | same | Agrees |
-| nextpnr `top` | 0.33: LUT4 46, MUX 6/3/1, ALU 26, DFF 25. 0.69: 42, 4/1/0, 26, 25 | same (IOB 4) | Agrees |
-| nextpnr `top_td4` | 0.33: LUT4 86, MUX 5/2/0, ALU 36, DFF 35. 0.69: 62, 0/0/0, 34, 35 | same (IOB 15) | Agrees |
-| "LUT4 = LUTs of stat + ALUs of nextpnr" | 20 + 26 = 46, 16 + 26 = 42, 50 + 36 = 86, 28 + 34 = 62 | same. Also 56 + 36 = 92 (0.33) and 44 + 36 = 80 (0.70+16) with `TD4_b.v` | Agrees |
-
-For the 0.69 column of the tables, the 0.70+16 used here gave the same numbers as the 0.69+274 of the text.
+| `top` (8-4) | LUT 16, MUX 5, ALU 24, FF 25, IBUF 2, OBUF 2 | same | Agrees |
+| `top_td4` (8-22) | LUT 28, MUX 0, ALU 29, FF 35, IBUF 6, OBUF 9 | same | Agrees |
+| nextpnr `top` | LUT4 42, MUX 4/1/0, ALU 26, DFF 25 | same (IOB 4) | Agrees |
+| nextpnr `top_td4` | LUT4 62, MUX 0/0/0, ALU 34, DFF 35 | same (IOB 15) | Agrees |
+| "LUT4 = LUTs of stat + ALUs of nextpnr" | 16 + 26 = 42, 28 + 34 = 62, 44 + 36 = 80 (`TD4_b.v`) | same | Agrees |
 
 ## Sources
 
 Original work.
 
 - Cell names and meanings (asynchronous clear of `DFFC`, synchronous reset of `DFFR`, `ALU` and others): the models in
-  `share/yosys/gowin/cells_sim.v` of the yosys in OSS CAD Suite (2026-10-10), and the comments in it
+  `share/yosys/gowin/cells_sim.v` of the yosys in OSS CAD Suite (2026-10-14), and the comments in it
 - `TD4.v`: `verilator-TD4/TD4.v` of [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4). Originally
   [asfdrwe/simpleTD4](https://github.com/asfdrwe/simpleTD4) (MIT license)
 - Commands (`synth_gowin`, `--device` and `--vopt family` of nextpnr): the same as 8-4. The Tang Nano 9K section of the [Apicula](https://github.com/YosysHQ/apicula) README

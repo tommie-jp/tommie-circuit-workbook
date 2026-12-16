@@ -684,17 +684,17 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 - The green AD3 wires are taken from the FPGA side of the resistors. The pin order of the box is chosen so the wires do not cross, and differs from the real one
 - The commands are the same as in the 9K subsection of 8-4 (`synth_gowin -top top_btn_seg`, `GW1NR-LV9QN88PC6/I5`, `GW1N-9C`, `-b tangnano9k`)
 
-| Where to look | yosys 0.33 | yosys 0.69 |
-| --- | --- | --- |
-| LUT (LUT1–4) | 39 | 45 |
-| MUX2_LUT | 10 | 24 |
-| ALU | 24 | 24 |
-| FF | 35 | 35 |
-| LUT4 of nextpnr (LUT + ALU) | 67 / 8,640 | 73 / 8,640 |
-| IOB of nextpnr | 10 / 276 | 10 / 276 |
-| Estimated maximum frequency (nextpnr) | 126.39 MHz (PASS at 27 MHz) | 167.73 MHz (PASS at 27 MHz) |
+| Where to look | Result (yosys 0.70+16) |
+| --- | --- |
+| LUT (LUT1–4) | 45 |
+| MUX2_LUT | 24 |
+| ALU | 24 |
+| FF | 35 |
+| LUT4 of nextpnr (LUT + ALU) | 73 / 8,640 |
+| IOB of nextpnr | 10 / 276 |
+| Estimated maximum frequency (nextpnr) | 167.73 MHz (PASS at 27 MHz) |
 
-- nextpnr is 0.11.1-54. `top.fs` is 2,069,320 bytes. Programming has not been run
+- nextpnr is 0.11.1-63. `top.fs` is 2,069,320 bytes. Programming has not been run
 - The reset push button (pin 4) returns the digit to 0
 
 </details>
@@ -761,7 +761,7 @@ On hardware, press about 10 times and add the maximum and minimum number of boun
 
 ## Verification by simulation (including items out of scope)
 
-The Verilog of the text, `debounce.v` and `seg7_decoder.v` were run again with Verilator 5.042, Verilator 5.053, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+The Verilog of the text, `debounce.v` and `seg7_decoder.v` were run again with Verilator 5.042, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
 The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-seg7-tb.v` `sim/09-button-seg7-raw-tb.v`
 (`-raw-tb.v` is `tb_btn_seg` with only the circuit name changed to `top_raw`). The 20K wrapper and constraints are `sim/09-button-seg7-20k.v` `sim/09-button-seg7-20k.cst`, the 9K constraints `sim/09-button-seg7.cst`.
 
@@ -774,10 +774,8 @@ The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-s
 | Synthesis (20K, 0.70+16, `-family gw2a`) | LUT 65, MUX2_LUT 30, ALU 28, FF 39 | same (LUT1 20, LUT2 4, LUT3 7, LUT4 34, MUX2_LUT5 22, MUX2_LUT6 7, MUX2_LUT7 1, FFs DFF 8, DFFE 3, DFFR 20, DFFRE 4, DFFS 3, DFFSE 1) | Agrees |
 | nextpnr (20K) | LUT4 99, IOB 10, 321.13 MHz | same (ALU 34, DFF 39, PASS at 27 MHz) | Agrees |
 | Size of `top.fs` (20K) | 4,618,782 bytes | same | Agrees |
-| Synthesis (9K, 0.33) | LUT 39, MUX 10, ALU 24, FF 35 | same (7 DFFs of the FFs are for `seg`) | Agrees |
-| Synthesis (9K, 0.70+16) | the 0.69 column (LUT 45, MUX2_LUT 24, ALU 24, FF 35) | same | Agrees |
-| nextpnr (9K, `json` of 0.33) | LUT4 67, IOB 10, 126.39 MHz | same | Agrees |
-| nextpnr (9K, `json` of 0.70+16) | LUT4 73, IOB 10, 167.73 MHz | same | Agrees |
+| Synthesis (9K, 0.70+16) | LUT 45, MUX2_LUT 24, ALU 24, FF 35 | same (7 DFFs of the FFs are for `seg`) | Agrees |
+| nextpnr (9K) | LUT4 73, IOB 10, 167.73 MHz | same | Agrees |
 | Size of `top.fs` (9K) | 2,069,320 bytes | same | Agrees |
 
 The 20K place and route was run again after moving `seg[0]` to pin 77, `seg[1]` to pin 27 and `btn_n` to pin 28. The estimated maximum frequency changed from 372.86 MHz to 383.14 MHz (the placement changed), and the other numbers stayed the same.

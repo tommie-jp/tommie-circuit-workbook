@@ -7,7 +7,7 @@ tier: 300
 source: 自作。ビットボードの 8 方向のずらし方は tommie-jp/Soft-FPGA-Reversi (MIT) の rtl/legal_bb.v・flip_calc.v を読んで書き直した
 board: —
 device: SIM
-ja: bc8ae1968b91cd73e5603321ace882e7d5f7cd9e
+ja: ea73db81789ef9201a1363382b299bf954255f66
 ---
 
 # 12-1 Reversi accelerator — legal moves and flips in hardware
@@ -492,24 +492,23 @@ yosys -p "read_verilog reversi_accel.v legal_bb.v flip_calc.v; synth_gowin -top 
 yosys -p "read_verilog reversi_accel.v legal_bb.v flip_calc.v; synth_gowin -top reversi_accel; stat"
 ```
 
-| Circuit | LUT (LUT1–LUT4) yosys 0.33 | LUT yosys 0.70+16 | Flip-flops | ALU |
-| --- | --- | --- | --- | --- |
-| `legal_bb` | 867 | 1 246 | 0 | 0 |
-| `flip_calc` | 5 691 | 5 568 | 0 | 0 |
-| `reversi_accel` (all) | 8 887 | 5 686 | 79 | 75 |
+| Circuit | LUT (LUT1–LUT4) | Flip-flops | ALU |
+| --- | --- | --- | --- |
+| `legal_bb` | 1 246 | 0 | 0 |
+| `flip_calc` | 5 568 | 0 | 0 |
+| `reversi_accel` (all) | 5 686 | 79 | 75 |
 
 - The LUT count is LUT1–LUT4 added together (MUX2_LUT5–8 not included). The FPGA of the Tang Nano 9K (GW1NR-9) has 8 640 LUTs (12-4)
-- **Legal moves and flips are large as circuits.** `reversi_accel` takes about two thirds of the LUTs with yosys 0.70+16, and with 0.33 the count came out at enough to use up the LUTs.
-  The same circuit differing by 1.5 times between tool versions is the same as the `*` of 10-4 (a difference in the tool's optimization)
+- **Legal moves and flips are large as circuits.** `reversi_accel` takes about two thirds of the LUTs of the FPGA (yosys 0.70+16)
 - The large one is `flip_calc`, more than 4 times `legal_bb`. We think this is because the part that turns the square `move` into 64 wires (`1 << move`) and the part that selects the answers of the 8 directions are laid out 64 bits wide (the breakdown was not traced).
-  Synthesizing `flip_calc` alone, 0.70+16 gave more LUTs than `reversi_accel`, which contains two of them. It depends on whether the tool optimizes across circuit boundaries
+  `reversi_accel`, which contains both, has fewer LUTs than the sum of `legal_bb` and `flip_calc` synthesized separately (1 246 + 5 568 = 6 814), because the tool optimizes across circuit boundaries
 - Judging from these numbers, a circuit that checks the best move on all 64 squares at once (64 `flip_calc`) does not fit in the GW1NR-9. That is why one is reused and the search takes n + 1 clocks
 - The 79 flip-flops are `left` 64, `best` 6, `best_gain` 5, the 3 of `busy`, `done` and `found`, and part of `best_score` (the tool removed the rest)
 - The figures are synthesis estimates and have not been checked by place-and-route or on a real FPGA
 
 ## Verification by simulation
 
-The Verilog and the testbench in the text were extracted and run again with Verilator 5.042, iverilog 12, and Yosys 0.33 and 0.70+16.
+The Verilog and the testbench in the text were extracted and run again with Verilator 5.042, iverilog 12, and Yosys 0.70+16.
 They are in `sim/01-reversi-accel-legal.v` (`legal_bb`), `sim/01-reversi-accel-flip.v` (`flip_calc`), `sim/01-reversi-accel.v` (`reversi_accel`),
 `sim/01-reversi-accel-tb.cpp` (testbench) and `sim/01-reversi-accel-wave-tb.v` (the waveform of Fig. 2). Lint is run after copying the files to the module names
 (Verilator complains when the file name and module name differ).
@@ -521,9 +520,9 @@ They are in `sim/01-reversi-accel-legal.v` (`legal_bb`), `sim/01-reversi-accel-f
 | 1000 random games | 62 364 positions, flip 3 991 296 times, 0 differences, longest 24 clocks | same, PASS | Agrees |
 | perft 1–8 | 4, 12, 56, 244, 1 396, 8 200, 55 092, 390 216 | same in the circuit and the reference implementation. Also the same as OEIS A124004 | Agrees |
 | Waveform of Fig. 2 | `cand` 41, 42, 59, 61, 63, `best` 41→42→63, `done` at 85 µs | same table in iverilog and Verilator (`--binary --timing`), PASS: best=h8 gain=2 | Agrees |
-| Synthesis `legal_bb` (0.33 / 0.70+16) | LUT 867 / 1 246 | LUT1 437 + LUT2 55 + LUT3 40 + LUT4 335 / 492 + 223 + 208 + 323 | Agrees |
-| Synthesis `flip_calc` | LUT 5 691 / 5 568 | 4 111 + 206 + 318 + 1 056 / 3 183 + 536 + 555 + 1 294 | Agrees |
-| Synthesis `reversi_accel` | LUT 8 887 / 5 686, FF 79, ALU 75 | 4 960 + 526 + 1 015 + 2 386 / 1 443 + 747 + 1 390 + 2 106, DFFR 2 + DFFRE 77, ALU 75 (both versions) | Agrees |
+| Synthesis `legal_bb` (0.70+16) | LUT 1 246 | LUT1 492 + LUT2 223 + LUT3 208 + LUT4 323 | Agrees |
+| Synthesis `flip_calc` | LUT 5 568 | 3 183 + 536 + 555 + 1 294 | Agrees |
+| Synthesis `reversi_accel` | LUT 5 686, FF 79, ALU 75 | 1 443 + 747 + 1 390 + 2 106, DFFR 2 + DFFRE 77, ALU 75 | Agrees |
 
 Not checked: place-and-route and the maximum frequency, and behavior on a real FPGA. 12-2 runs this circuit on the Soft-FPGA of the Pico 2.
 

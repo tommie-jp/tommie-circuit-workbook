@@ -221,7 +221,6 @@ The circuit of 8-13 alone and with `la` put in were compared with yosys 0.70+16 
 - The ring memory of 4,096 × 8 bits went into 2 block RAMs (2 `DPB` in the `stat` of yosys). **The depth of an inside logic analyzer is set by the free block RAM**
 - The estimated maximum frequency is 228.41 MHz (PASS at 27 MHz). It runs on the same clock as the watched circuit, so a slow logic analyzer lowers the limit of the whole circuit
 - The LUT4 increase is 507, more than 6 times the circuit of 8-13. Put into a small circuit, the watching tool is larger. Together they are about 3 % of the Tang Nano 20K
-- Synthesize with the yosys of OSS CAD Suite (0.70+16 in this exercise). The OS's yosys 0.33 has no `-family` option for `synth_gowin` (`Unknown option`) and cannot synthesize for the 20K
 
 ## Wiring diagram
 
@@ -347,11 +346,6 @@ What it uses on the 9K (yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, `--freq 27`
 - The estimated maximum frequency is 110.50 MHz (PASS at 27 MHz). Together they are about 7 % of the Tang Nano 9K
 - The bitstream is 3,556,680 bytes. Programming is `openFPGALoader -b tangnano9k` (not run)
 
-**It does not fit with yosys 0.33.** Synthesized for the 9K with the yosys 0.33 used in 8-4 and 8-8 and with `-json`, the ring memory became not block RAM but 512 small RAMs made of LUTs (`RAM16SDP4`).
-LUT4 reached 8,774 / 8,640 (101 %), and nextpnr stopped with `Unable to place cell … RAM16SDP4`.
-The same 0.33 without `-json` puts it into 2 `DP`. The `synth_gowin -h` of 0.33 explains `-json` as "disables features not yet supported by nextpnr-gowin".
-Synthesize circuits with large memories with the newer yosys of OSS CAD Suite. The same goes for the circuit of 12-6.
-
 </details>
 
 ## Steps for checking on hardware
@@ -405,7 +399,7 @@ Simulation and synthesis/place-and-route values, with the hardware readings adde
 ## Verification by simulation
 
 `sim/16-internal-la-20k.v` `sim/16-internal-la-20k-tb.v` `sim/16-internal-la-20k.cst`, with `sim/13-divide-for-breadboard-clkdiv.v` of 8-13 and `sim/06-la.v` `sim/06-la-capture.v` `sim/06-la-uart-tx.v` `sim/06-la-uart-rx.v` of 12-6,
-were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
 The 9K files `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-internal-la.cst` were also run.
 
 | Item | Value in the text | Run result | Verdict |
@@ -415,13 +409,10 @@ The 9K files `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-intern
 | Synthesis (0.70+16, 20K) | `DPB` 2, ALU 171 | same (LUT 371, FF 296) | Agrees |
 | Place-and-route (20K) | LUT4 581, ALU 210, DFF 296, BSRAM 2 / 46, IOB 9, 228.41 MHz | same | Agrees |
 | 8-13 alone (20K) | LUT4 74, ALU 42, DFF 21 | same | Agrees |
-| 0.33 for the 20K | does not pass, no `-family` | `Unknown option` | Agrees |
 | 20K bitstream | `gowin_pack` passes | passed (7,261,470 bytes) | Agrees |
 | 9K test (`tb_ila`) | the same output as the 20K | same (`PASS`) | Agrees |
-| 9K place-and-route (`json` of 0.70+16) | LUT4 582, ALU 210, DFF 296, BSRAM 2 / 26, IOB 9, 110.50 MHz | same | Agrees |
+| 9K place-and-route | LUT4 582, ALU 210, DFF 296, BSRAM 2 / 26, IOB 9, 110.50 MHz | same | Agrees |
 | 9K, 8-13 alone | LUT4 75, ALU 42, DFF 21 | same | Agrees |
-| 9K, 0.33 (with `-json`) | `RAM16SDP4` 512, LUT4 101 %, place-and-route stops | same | Agrees |
-| 9K, 0.33 (without `-json`) | `DP` 2 | same | Agrees |
 | 9K bitstream | `gowin_pack` passes | passed (3,556,680 bytes) | Agrees |
 
 The 20K place and route was run again after moving `out_100k` from pin 75 to pin 77 (as in 8-13). The estimated maximum frequency changed from 257.93 MHz to 279.80 MHz (the placement changed); the resources used and the bitstream size stayed the same.

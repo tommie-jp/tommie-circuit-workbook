@@ -45,20 +45,20 @@ lint は警告 0 件。0・1・2・255 番地を読むと、`03` `0a` `11` `fc` 
 
 合成した結果は、**ブロック RAM でなく LUT** だった。
 
-| 書き方 | yosys 0.33 | yosys 0.69 |
-| --- | --- | --- |
-| そのまま (`reg [7:0] mem [0:255];`) | LUT 33 + MUX2_LUT 26 + DFF 8 | LUT 33 + MUX2_LUT 26 + DFF 8 |
-| `(* rom_style = "block" *)` を付ける | SPX9 × 1 | SPX9 × 1 |
+| 書き方 | 結果 (yosys 0.70+16) |
+| --- | --- |
+| そのまま (`reg [7:0] mem [0:255];`) | LUT 33 + MUX2_LUT 26 + DFF 8 |
+| `(* rom_style = "block" *)` を付ける | SPX9 × 1 |
 
 - 書き込みのポートが無い (ROM の) メモリは、yosys は LUT の表に直す。256 語では LUT が 33 個ほど
-- `(* rom_style = "block" *)` を `reg` の前に付けると、ブロック RAM 1 個になった。`(* ram_style = "block" *)` でも同じ結果だった (yosys 0.33 で確かめた)
+- `(* rom_style = "block" *)` を `reg` の前に付けると、ブロック RAM 1 個になった。`(* ram_style = "block" *)` でも同じ結果だった
 - 付けたときの SPX9 の初期値のパラメータ (`INIT_RAM_00`) の先頭の 3 語は、`rom.hex` と同じ `03` `0a` `11` だった (`top.json` の中身を読んだ)。
   ブロック RAM の初期値はビットストリームに入って、電源を入れたときから入っている
 - 小さな ROM は LUT に直すほうが、読みが速く、ブロックを使わない。大きな ROM を `block` にすると、LUT が空く
 
 ## 見るべき値
 
-すべて合成の結果で、実機で測った値ではない。道具は yosys 0.33 と 0.69+274。
+すべて合成の結果で、実機で測った値ではない。道具は yosys 0.70+16。
 
 | 項目 | 見るべき値 | どこで得たか |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ lint は警告 0 件。0・1・2・255 番地を読むと、`03` `0a` `11` `fc` 
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、本文の `rom256.v` を走らせ直した。`rom.hex` は `i × 7 + 3` の下位 8 ビットで作った。
+Verilator 5.042・Yosys 0.70+16 で、本文の `rom256.v` を走らせ直した。`rom.hex` は `i × 7 + 3` の下位 8 ビットで作った。
 置き場は 8-11 と同じ並びの `sim/11-block-ram-rom.v` `sim/11-block-ram-rom.hex` `sim/11-block-ram-rom-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -78,11 +78,10 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、本文の `rom256.v` を走�
 | ROM 0・1・2・255 番地 | 03・0a・11・fc | 同じ | 合った |
 | ROM の合成 (そのまま) | LUT 33 + MUX2_LUT 26 + DFF 8 | 同じ | 合った |
 | ROM に `rom_style` / `ram_style = "block"` | SPX9 × 1 | 同じ | 合った |
-| ROM のそのまま (0.70+16) | LUT 33 + MUX2_LUT 26 + DFF 8 | 同じ | 合った |
 
 ## 出典
 
 自作。
 
 - `rom_style` / `ram_style` の属性: yosys の `memory_libmap` が受けた (結果を `stat` で確かめた)
-- ブロック RAM の形 (`SPX9` ほか): OSS CAD Suite (2026-10-10) の yosys の `share/yosys/gowin/brams.txt` ([GitHub の原本](https://github.com/YosysHQ/yosys/blob/main/techlibs/gowin/brams.txt))
+- ブロック RAM の形 (`SPX9` ほか): OSS CAD Suite (2026-10-14) の yosys の `share/yosys/gowin/brams.txt` ([GitHub の原本](https://github.com/YosysHQ/yosys/blob/main/techlibs/gowin/brams.txt))

@@ -280,17 +280,16 @@ yosys -p "read_verilog fifo4x4.v; synth_gowin -top fifo4x4 -json f.json; stat"
 
 | Tool | RAM16SDP4 | Total LUT and MUX2_LUT | ALU |
 | --- | --- | --- | --- |
-| yosys 0.33 (`/usr/bin/yosys`) | 1 | 137 | 9 |
-| yosys 0.69+274 (OSS CAD Suite) | 1 | 18 | 9 |
+| yosys 0.70+16 (OSS CAD Suite) | 1 | 18 | 9 |
 
 - `mem` (4 bits × 4 words) became 1 small RAM built from LUTs (RAM16SDP4). The same cell as in 10-2
-- **The same Verilog gave about 7 times as much combinational logic depending on the tool version.** When you quote a count, give the version.
-  Neither is "correct", and the synthesis count does not decide the speed or area on hardware
+- Synthesis counts can change with the tool version. **When you quote a count, give the version.**
+  The count alone also does not decide the speed or area on hardware
 - The numbers are synthesis results; place-and-route was not run. Nothing was run on hardware
 
 ## Verification by simulation
 
-`fifo4x4.v` and `tb_fifo.v` were taken from the text and run again with Verilator 5.042 and Yosys 0.33.
+`fifo4x4.v` and `tb_fifo.v` were taken from the text and run again with Verilator 5.042 and Yosys 0.70+16.
 They are kept as sim/03-fifo.v and sim/03-fifo-tb.v. The values were read from the VCD 0.1 µs after each rising edge.
 
 | Item | Value in the text | Run result | Verdict |
@@ -302,7 +301,6 @@ They are kept as sim/03-fifo.v and sim/03-fifo-tb.v. The values were read from t
 | 75, 85, 95 µs | COUNT 3, 2, 2; DOUT B, C, D | same | Agrees |
 | 105, 115 µs | COUNT 1, 0; DOUT 6, B; EMPTY = 1 at 115 µs | same | Agrees |
 | 125 µs (POP while empty) | COUNT stays 0 | same | Agrees |
-| synthesis | 1 RAM16SDP4, 137 LUT and MUX2_LUT, 9 ALU | same | Agrees |
 | synthesis (Yosys 0.70+16) | 1 RAM16SDP4, 18 LUT and MUX2_LUT, 9 ALU | 1 RAM16SDP4, 15 LUT (2 LUT1 + 6 LUT2 + 2 LUT3 + 5 LUT4) + 3 MUX2_LUT = 18, 9 ALU | Agrees |
 | place-and-route (nextpnr-himbaechel 0.11.1-63, `--freq 27`, provisional pin numbers) | (not in the text) | `Max frequency` 237.59 MHz (PASS at 27.00 MHz), 35 LUT4, 12 ALU, 14 DFF, 1 RAM16SDP4 | Supplement |
 

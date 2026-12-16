@@ -221,7 +221,6 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 - FF 29 個のうち 24 個は `phase`。`dac` の 8 本は 5 個にまとめられた。表の値のビットには、0 ビット目と 2 ビット目、1 ビット目と 3 ビット目のように、16 語とも同じ並びになる物があり、合成が 1 つにした (図4 の D0 と D2、D1 と D3 は同じ波形)
 - 24 ビットの足し算は ALU (桁上げの専用の回路) を並べた形になった
 - nextpnr に通すと、LUT4 32・ALU 24・DFF 29・IOB 11 で、BSRAM と乗算器 (DSP) は 0 だった。`gowin_pack` はエラー無しで `.fs` (4 618 782 字) を書いた
-- 手元の Yosys 0.33 の `synth_gowin` は `-family` を知らず、20K 向けには合成できない。9K では 0.33 と比べた (「Tang Nano 9K で組むとき」)
 - 書き込みは `openFPGALoader -b tangnano20k top.fs` (未実行)
 
 ## 回路図
@@ -450,14 +449,14 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 gowin_pack -d GW1N-9C -o top.fs pnr.json
 ```
 
-| 見る所 | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| ALU | 23 | 23 |
-| FF (DFF・DFFR・DFFS) | 29 | 29 |
-| LUT (LUT1〜LUT4) | 31 | 9 |
-| nextpnr の最高の周波数の見積り | 256.28 MHz (27 MHz で PASS) | 245.52 MHz (27 MHz で PASS) |
+| 見る所 | yosys 0.70+16 |
+| --- | --- |
+| ALU | 23 |
+| FF (DFF・DFFR・DFFS) | 29 |
+| LUT (LUT1〜LUT4) | 9 |
+| nextpnr の最高の周波数の見積り | 245.52 MHz (27 MHz で PASS) |
 
-- 0.70+16 の結果を nextpnr に通すと、LUT4 33・ALU 24・DFF 29・IOB 11 で、BSRAM と乗算器 (DSP) は 0 だった。`gowin_pack` はエラー無しで `.fs` (2 069 320 字) を書いた
+- この結果を nextpnr に通すと、LUT4 33・ALU 24・DFF 29・IOB 11 で、BSRAM と乗算器 (DSP) は 0 だった。`gowin_pack` はエラー無しで `.fs` (2 069 320 字) を書いた
 
 </details>
 
@@ -543,7 +542,7 @@ notes:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 で `sim/08-dds.v` (`dds16`)・`sim/08-dds-tb.v` (`tb_dds`) を走らせた。20K は Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で `sim/08-dds-20k.v`・`sim/08-dds.v`・`sim/08-dds-20k.cst` を通した。9K は Yosys 0.33・0.70+16 で `sim/08-dds.v`・`sim/08-dds.cst` を通した。
+Verilator 5.042 で `sim/08-dds.v` (`dds16`)・`sim/08-dds-tb.v` (`tb_dds`) を走らせた。20K は Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で `sim/08-dds-20k.v`・`sim/08-dds.v`・`sim/08-dds-20k.cst` を通した。9K は Yosys 0.70+16 で `sim/08-dds.v`・`sim/08-dds.cst` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -554,9 +553,9 @@ Verilator 5.042 で `sim/08-dds.v` (`dds16`)・`sim/08-dds-tb.v` (`tb_dds`) を�
 | 20K の合成 (0.70+16) | ALU 23・FF 29・LUT 8 | 同じ | 合った |
 | 20K の nextpnr | 453.31 MHz、LUT4 32・ALU 24・DFF 29・IOB 11 | 同じ | 合った |
 | 20K の `gowin_pack` | エラー無し | `.fs` 4 618 782 字 | 合った |
-| 9K の合成 (0.33 / 0.70+16) | 「Tang Nano 9K で組むとき」の表 | 同じ | 合った |
-| 9K の nextpnr | 256.28 MHz / 245.52 MHz、LUT4 33・ALU 24・DFF 29・IOB 11 (0.70+16) | 同じ | 合った |
-| 9K の `gowin_pack` | エラー無し | `.fs` 2 069 320 字 (どちらの版の合成でも) | 合った |
+| 9K の合成 (0.70+16) | 「Tang Nano 9K で組むとき」の表 | 同じ | 合った |
+| 9K の nextpnr | 245.52 MHz、LUT4 33・ALU 24・DFF 29・IOB 11 | 同じ | 合った |
+| 9K の `gowin_pack` | エラー無し | `.fs` 2 069 320 字 | 合った |
 
 図5の階段と正弦は算術の値で、シミュレーションで確かめたのは 16 段の値と段の長さである。
 nextpnr の `Max frequency` は 1 回の実行の値で、`--seed` は振っていない。実機は無いので、実機で出る数は確かめていない。

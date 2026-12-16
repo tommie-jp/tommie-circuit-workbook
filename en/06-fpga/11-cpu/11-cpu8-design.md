@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: aba98cb261c7f62e76c14331a81f8a04ddf26ca2
+ja: 7a3e601776359173e598744c57f190c844d3d8bb
 ---
 
 # 11-11 Designing your own 8-bit CPU
@@ -628,9 +628,9 @@ cursors: [105us, 165us]
 yosys -p "read_verilog cpu8.v; synth_gowin -top cpu8; stat"
 ```
 
-| Circuit | Yosys 0.70+16 (OSS CAD Suite) | yosys 0.33 (`/usr/bin/yosys`) |
-| --- | --- | --- |
-| `cpu8` | LUT 149, MUX2 49, ALU 17, DFF 45 | LUT 304, MUX2 197, ALU 17, DFF 45 |
+| Circuit | Yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| `cpu8` | LUT 149, MUX2 49, ALU 17, DFF 45 |
 
 - The 45 DFFs are 8 × 5 for PC, IR, ARG, A and OUT, plus Z, C, `out_stb` and 2 state bits
 - The 17 ALUs are the adder (9) and PC + 1 (8). The first version wrote separate `+` for `ADD` `ADDI` `SUB` `SUBI`,
@@ -641,7 +641,7 @@ yosys -p "read_verilog cpu8.v; synth_gowin -top cpu8; stat"
 
 ## Verification by simulation
 
-`sim/11-cpu8-run.sh` was run with Python 3.12, Verilator 5.042, iverilog 12, yosys 0.33 and Yosys 0.70+16.
+`sim/11-cpu8-run.sh` was run with Python 3.12, Verilator 5.042, iverilog 12 and Yosys 0.70+16.
 The files are `sim/11-cpu8.v` `sim/11-cpu8-sys.v` `sim/11-cpu8-tb.v` and `sim/11-sum.s` `sim/11-mul.s` `sim/11-fib.s` `sim/11-ops.s`
 (the assembler is `sim/06-asm.py`).
 
@@ -656,7 +656,6 @@ The files are `sim/11-cpu8.v` `sim/11-cpu8-sys.v` `sim/11-cpu8-tb.v` and `sim/11
 | Instruction trial | 5A 0A FA 05 00 FE FF 42 | same (no EE) | Agrees |
 | Waveform of Fig. 2 | times and values in the table above | same | Agrees |
 | Synthesis of `cpu8` (Yosys 0.70+16) | LUT 149, MUX2 49, ALU 17, DFF 45 | LUT1 35 + LUT2 20 + LUT3 35 + LUT4 59, MUX2_LUT5 35 + LUT6 9 + LUT7 4 + LUT8 1, ALU 17, DFFR 1 + DFFRE 44 | Agrees |
-| Synthesis of `cpu8` (yosys 0.33) | LUT 304, MUX2 197 | LUT1 167 + LUT2 17 + LUT3 11 + LUT4 109, MUX2 118 + 49 + 21 + 9 | Agrees |
 
 Place and route and checking on hardware were not done (a SIM exercise).
 

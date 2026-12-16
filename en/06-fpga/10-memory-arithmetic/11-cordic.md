@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 57cb14d52e39e551fa02040bde5d8860ff932096
+ja: 12e4877a2698218b8c24d515f513b7dbfb8dd59e
 ---
 
 # 10-11 CORDIC
@@ -231,13 +231,13 @@ cursors: [50us, 168us]
 yosys -p "read_verilog cordic.v; synth_gowin -top cordic -json c.json; stat"
 ```
 
-| Cell | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| ALU | 106 | 106 |
-| DFF | 103 | 103 |
-| LUT (LUT1 to LUT4) | 312 | 257 |
-| MUX2_LUT | 163 | 82 |
-| multiplier (MULT9X9 and others) | 0 | 0 |
+| Cell | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| ALU | 106 |
+| DFF | 103 |
+| LUT (LUT1 to LUT4) | 257 |
+| MUX2_LUT | 82 |
+| multiplier (MULT9X9 and others) | 0 |
 
 - No multiplier is used. The 106 ALUs are the three 17-bit adders (x, y, z) plus the output and counting
 - Most of the 103 DFFs are the 51 of x, y and z and the 32 of cos_o and sin_o
@@ -246,7 +246,7 @@ yosys -p "read_verilog cordic.v; synth_gowin -top cordic -json c.json; stat"
 
 ## Verification by simulation
 
-sim/11-cordic.v (`cordic`) and sim/11-cordic-tb.v (`tb_cordic`) were run with Verilator 5.042, Yosys 0.33 and Yosys 0.70+16.
+sim/11-cordic.v (`cordic`) and sim/11-cordic-tb.v (`tb_cordic`) were run with Verilator 5.042, Yosys 0.70+16.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -255,7 +255,7 @@ sim/11-cordic.v (`cordic`) and sim/11-cordic-tb.v (`tb_cordic`) were run with Ve
 | cos and sin of 30° | 14 191, 8 189, 14 clocks | same | Agrees |
 | largest error over 361 angles | 7 LSB (−49.5°) | same | Agrees |
 | DIR and I in Fig. 2 | the directions in the table above | same as the VCD | Agrees |
-| synthesis (0.33 / 0.70+16) | the table above | same | Agrees |
+| synthesis (0.70+16) | the table above | same | Agrees |
 
 The atan table, K = 9 949 and 1.6468 are values calculated with Python's `math`, and so is the column of correct values (14 189, 8 192). There is no hardware, so numbers that would come from hardware are not verified.
 

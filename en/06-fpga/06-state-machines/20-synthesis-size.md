@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: 5af7c337ab8b09e8bed3971c615646accb0a57a8
+ja: eea3333ae5f4b3caa4e6cebabe2aceaf29120624
 ---
 
 # 6-20 Counting the circuit size after synthesis — state encoding, and splitting into controller and datapath
@@ -29,15 +29,15 @@ yosys -p "read_verilog -sv seq_enc.v; hierarchy -top seq_enc; chparam -set ENC 1
 
 | Style | FF | LUT | Other |
 | --- | --- | --- | --- |
-| Binary (`seq_enc`, `ENC = 0`) | 3 | 4 | |
-| Gray (`seq_enc`, `ENC = 2`) | 3 | 4 | |
-| One-hot (`seq_enc`, `ENC = 1`) | 5 | 22 | 16 MUX2 |
+| Binary (`seq_enc`, `ENC = 0`) | 3 | 5 | |
+| Gray (`seq_enc`, `ENC = 2`) | 3 | 5 | |
+| One-hot (`seq_enc`, `ENC = 1`) | 5 | 26 | 19 MUX2 |
 | Written in one-hot style (`seq_onehot`) | 5 | 5 | |
 
-(yosys 0.33, `synth_gowin`. The counts are the sums of LUT1 to LUT4 and of DFF in the `stat` of yosys.)
+(yosys 0.70+16, `synth_gowin`. The counts are the sums of LUT1 to LUT4 and of DFF in the `stat` of yosys.)
 
 - Binary and Gray are the same size. In this circuit, changing the encoding hardly changes how complex the equations are
-- Switching to one-hot while keeping the style that compares all 5 bits raised the FFs from 3 to 5 and the LUTs from 4 to 22. It does not use the advantage of one-hot
+- Switching to one-hot while keeping the style that compares all 5 bits raised the FFs from 3 to 5 and the LUTs from 5 to 26. It does not use the advantage of one-hot
 - Written in a one-hot style, the LUTs stay at 5 (FFs 5). **Rewriting the equations to suit the encoding** is part of the same step
 - yosys has an `fsm` pass that re-chooses the encoding of a state register automatically, but in this circuit it judged there was "no benefit to expect" and did nothing (the log says `Not marking seq_enc.st as FSM state register`), so the circuit was synthesized with the encoding as written
 
@@ -53,53 +53,44 @@ yosys -p "read_verilog -sv mul_top.v mul_ctl.v mul_dp.v; hierarchy -top mul_top;
 | Style | ALU | FF | LUT |
 | --- | --- | --- | --- |
 | Split (`mul_top`, `W = 8`) | 24 | 37 | 17 |
-| Unsplit (`mul_flat`, `W = 8`) | 24 | 37 | 32 |
-| Split, `W = 4` | 12 | 21 | 17 |
+| Unsplit (`mul_flat`, `W = 8`) | 24 | 37 | 33 |
+| Split, `W = 4` | 12 | 21 | 12 |
 | Split, `W = 16` | 48 | 69 | 30 |
 | Controller only (`mul_ctl`) | 0 | 5 | 5 |
 
-(yosys 0.33, `synth_gowin`. FF is the sum of DFF and DFFRE, LUT the sum of LUT1 to LUT4.)
+(yosys 0.70+16, `synth_gowin`. FF is the sum of DFF and DFFRE, LUT the sum of LUT1 to LUT4.)
 
 - There are 3 × `W` ALUs (`W` for subtracting the remaining count, `2 * W` for adding up the product) and 5 + 4 × `W` FFs. Changing the width grows only the datapath; the 5 FFs of the controller stay the same
-- The unsplit version has 15 more LUTs. The cause of the difference was not investigated. **It cannot be said that splitting makes the circuit smaller**. What this exercise gains is not a smaller circuit but separate places to fix
+- The unsplit version has 16 more LUTs. The cause of the difference was not investigated. **It cannot be said that splitting makes the circuit smaller**. What this exercise gains is not a smaller circuit but separate places to fix
 
 ## Values to check
 
-Values obtained by actually synthesizing with yosys (0.33) on a PC. There is no hardware in this exercise.
+Values obtained by actually synthesizing with yosys (0.70+16) on a PC. There is no hardware in this exercise.
 
 | Measure | Value |
 | --- | --- |
-| State encoding (FF / LUT) | binary 3 / 4, Gray 3 / 4, one-hot (same style) 5 / 22, one-hot style 5 / 5 |
-| Multiplier (ALU / FF / LUT) | split 24 / 37 / 17, unsplit 24 / 37 / 32 |
+| State encoding (FF / LUT) | binary 3 / 5, Gray 3 / 5, one-hot (same style) 5 / 26, one-hot style 5 / 5 |
+| Multiplier (ALU / FF / LUT) | split 24 / 37 / 17, unsplit 24 / 37 / 33 |
 
 ## Verification by simulation
 
-The Verilog of the text of 6-5 and 6-8 was synthesized again with yosys 0.33 using the commands of the text as they are (`synth_gowin`). The originals are `sim/05-state-encoding.v`, `sim/05-state-encoding-onehot.v` and `sim/08-datapath-multiplier.v` (`mul_top`), `-dp.v`, `-ctl.v`, `-flat.v`.
+The Verilog of the text of 6-5 and 6-8 was synthesized again with yosys 0.70+16 using the commands of the text as they are (`synth_gowin`). The originals are `sim/05-state-encoding.v`, `sim/05-state-encoding-onehot.v` and `sim/08-datapath-multiplier.v` (`mul_top`), `-dp.v`, `-ctl.v`, `-flat.v`.
 `seq_onehot` was counted with `read_verilog -sv seq_onehot.v; synth_gowin -top seq_onehot`. The syntheses with a different `W` were counted with `hierarchy -top mul_top -chparam W 4` (16) added.
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
-| Synthesis FF / LUT (binary) | 3 / 4 | DFFR 3, LUT3 1 + LUT4 3 | Agrees |
-| Synthesis FF / LUT (Gray) | 3 / 4 | same as binary | Agrees |
-| Synthesis FF / LUT (one-hot, same style) | 5 / 22, 16 MUX2 | DFFR 4 + DFFS 1, LUT1 11 + LUT3 1 + LUT4 10, MUX2_LUT5 11 + MUX2_LUT6 5 | Agrees |
-| Synthesis FF / LUT (`seq_onehot`) | 5 / 5 | DFFR 4 + DFFS 1, LUT2 2 + LUT3 1 + LUT4 2 | Agrees |
 | yosys `fsm` pass | `Not marking seq_enc.st as FSM state register` | the same line appeared | Agrees |
-| Synthesis FF / LUT (binary, Gray, Yosys 0.70+16) | 3 / 4 | DFFR 3, LUT3 1 + LUT4 4 = LUT 5 | Close (version difference; one more LUT) |
-| Synthesis FF / LUT (one-hot, same style, Yosys 0.70+16) | 5 / 22, 16 MUX2 | DFFR 4 + DFFS 1, LUT1 17 + LUT4 9 = LUT 26, MUX2_LUT5 13 + MUX2_LUT6 6 = 19 MUX2 | Close (version difference; larger in the same direction) |
-| Synthesis FF / LUT (`seq_onehot`, Yosys 0.70+16) | 5 / 5 | DFFR 4 + DFFS 1, LUT2 2 + LUT3 1 + LUT4 2 | Agrees |
+| Synthesis FF / LUT (binary, Gray) | 3 / 5 | DFFR 3, LUT3 1 + LUT4 4 = LUT 5 | Agrees |
+| Synthesis FF / LUT (one-hot, same style) | 5 / 26, 19 MUX2 | DFFR 4 + DFFS 1, LUT1 17 + LUT4 9 = LUT 26, MUX2_LUT5 13 + MUX2_LUT6 6 = 19 MUX2 | Agrees |
+| Synthesis FF / LUT (`seq_onehot`) | 5 / 5 | DFFR 4 + DFFS 1, LUT2 2 + LUT3 1 + LUT4 2 | Agrees |
 | Place-and-route `Max frequency` (binary, Gray) | (not in the text) | 366.30 MHz (PASS at 27.00 MHz). After place-and-route LUT4 5, DFF 3 | Supplement |
 | Place-and-route `Max frequency` (one-hot, same style) | (not in the text) | 213.68 MHz. LUT4 26, MUX2_LUT5 13, MUX2_LUT6 6, DFF 5 | Supplement |
 | Place-and-route `Max frequency` (`seq_onehot`) | (not in the text) | 422.48 MHz. LUT4 5, DFF 5 | Supplement |
-| Synthesis (split, `W` = 8) | 24 / 37 / 17 | ALU 24, DFF 5 + DFFRE 32, LUT2 3 + LUT3 9 + LUT4 5 | Agrees |
-| Synthesis (unsplit, `W` = 8) | 24 / 37 / 32 | ALU 24, FF 37, LUT2 18 + LUT3 9 + LUT4 5 | Agrees |
-| Synthesis (split, `W` = 4) | 12 / 21 / 17 | ALU 12, FF 21, LUT 17 (LUT1 6, LUT2 2, LUT3 6, LUT4 3) | Agrees |
-| Synthesis (split, `W` = 16) | 48 / 69 / 30 | ALU 48, FF 69, LUT 30 (LUT1 2, LUT2 4, LUT3 17, LUT4 7) | Agrees |
+| Synthesis (split, `W` = 8) | 24 / 37 / 17 | ALU 24, DFF 5 + DFFRE 32, LUT2 3 + LUT3 9 + LUT4 5 = 17 | Agrees |
+| Synthesis (unsplit, `W` = 8) | 24 / 37 / 33 | ALU 24, FF 37, LUT1 1 + LUT2 18 + LUT3 11 + LUT4 3 = 33 (plus 1 MUX2_LUT5) | Agrees |
+| Synthesis (split, `W` = 4) | 12 / 21 / 12 | ALU 12, FF 21, LUT2 3 + LUT3 7 + LUT4 2 = 12 | Agrees |
+| Synthesis (split, `W` = 16) | 48 / 69 / 30 | ALU 48, FF 69, LUT1 2 + LUT2 4 + LUT3 17 + LUT4 7 = 30 (plus 2 MUX2_LUT5) | Agrees |
 | Synthesis (`mul_ctl` only) | 0 / 5 / 5 | ALU 0, DFF 5, LUT3 4 + LUT4 1 | Agrees |
-| Synthesis (split, `W` = 8, Yosys 0.70+16) | 24 / 37 / 17 | ALU 24, DFF 5 + DFFRE 32, LUT2 3 + LUT3 9 + LUT4 5 = 17 | Agrees |
-| Synthesis (unsplit, `W` = 8, Yosys 0.70+16) | 24 / 37 / 32 | ALU 24, FF 37, LUT1 1 + LUT2 18 + LUT3 11 + LUT4 3 = 33 (plus 1 MUX2_LUT5) | Close (version difference; one more) |
-| Synthesis (split, `W` = 4, Yosys 0.70+16) | 12 / 21 / 17 | ALU 12, FF 21, LUT2 3 + LUT3 7 + LUT4 2 = 12 | Close (version difference; 5 fewer LUTs) |
-| Synthesis (split, `W` = 16, Yosys 0.70+16) | 48 / 69 / 30 | ALU 48, FF 69, LUT1 2 + LUT2 4 + LUT3 17 + LUT4 7 = 30 (plus 2 MUX2_LUT5) | Agrees |
-| Synthesis (`mul_ctl` only, Yosys 0.70+16) | 0 / 5 / 5 | ALU 0, DFF 5, LUT3 4 + LUT4 1 | Agrees |
 | Place-and-route `Max frequency` (split, `W` = 8, `--freq 27`) | (not in the text) | 233.54 MHz (PASS at 27.00 MHz). LUT4 45, ALU 28, DFF 37 | Supplement |
 | Place-and-route `Max frequency` (unsplit, `W` = 8) | (not in the text) | 422.48 MHz. LUT4 61, MUX2_LUT5 1, ALU 28, DFF 37 | Supplement |
 | Place-and-route `Max frequency` (split, `W` = 4) | (not in the text) | 295.60 MHz. LUT4 28, ALU 16, DFF 21 | Supplement |

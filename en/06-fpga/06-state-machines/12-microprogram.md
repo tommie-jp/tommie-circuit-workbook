@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 98b82c141f94a1ecd14b7728f7d7f3bcc649cd1e
+ja: 3a9c7064e878e7b09822f8538c619a02fe136ca5
 ---
 
 # 6-12 A state machine made of a ROM — microprogramming
@@ -243,13 +243,13 @@ trigger: CLK rising at 0s
 
 ## After synthesis
 
-Counted with `synth_gowin` (yosys 0.33) for the Tang Nano 9K. FF is the total of DFFR, DFFS and DFF; LUT is the total of LUT1 to LUT4.
+Counted with `synth_gowin` (yosys 0.70+16) for the Tang Nano 9K. FF is the total of DFFR, DFFS and DFF; LUT is the total of LUT1 to LUT4.
 
 | Circuit | FF | LUT | Other |
 | --- | --- | --- | --- |
 | `seq_rom` (single table) | 3 | 3 | — |
-| `seq_moore` of 6-4 (`case`) | 3 | 4 | — |
-| `mul_uctl` (microprogram) | 9 | 20 | MUX2_LUT5 6, MUX2_LUT6 3 |
+| `seq_moore` of 6-4 (`case`) | 3 | 5 | — |
+| `mul_uctl` (microprogram) | 9 | 69 | MUX2_LUT5 31, MUX2_LUT6 15, MUX2_LUT7 7, MUX2_LUT8 3 |
 | `mul_ctl` of 6-8 (`case`) | 5 | 5 | — |
 
 - `seq_rom` has 3 FFs, not 4, because the `detect` column has the same value as "the top bit of the next state". yosys merged the FFs holding the same value into one
@@ -258,7 +258,7 @@ Counted with `synth_gowin` (yosys 0.33) for the Tang Nano 9K. FF is the total of
 
 ## Values to check
 
-Values obtained by actually running Icarus Verilog (12.0), Verilator (5.042) and yosys (0.33) on a PC.
+Values obtained by actually running Icarus Verilog (12.0), Verilator (5.042) and yosys (0.70+16) on a PC.
 
 | Item | Value |
 | --- | --- |
@@ -267,7 +267,7 @@ Values obtained by actually running Icarus Verilog (12.0), Verilator (5.042) and
 | Mismatches between `mul_uctl` and `mul_ctl` (100,000 clocks) | 0 |
 | Products of all 65 536 pairs | 0 wrong, 0 pairs whose clock count is not 2b + 2 |
 | From `start` to `done` for 5 × 3 (ΔX in Fig. 2) | 8 clocks |
-| FF / LUT | `seq_rom` 3 / 3, `mul_uctl` 9 / 20 |
+| FF / LUT | `seq_rom` 3 / 3, `mul_uctl` 9 / 69 |
 
 ## Verification by simulation
 

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 69b2f8c49aead2b40b06c6f17e0cd1f940fcea8e
+ja: f038518801e3d042f0088806eb9903c213ac3bdb
 ---
 
 # 8-5 Pin assignment — the constraints file
@@ -301,7 +301,7 @@ openFPGALoader -b tangnano9k top37.fs
 
 - Place-and-route and bitstream generation passed (programming not run). The place of the `blink_out` buffer moved from `X30Y28/IOBB` (pin 38) in 8-4 to `X30Y28/IOBA` (pin 37).
   Pins 38 and 37 of the 9K are also a pair of neighboring IOs inside the FPGA
-- What the tools say (nextpnr 0.11.1-54) is the same as on the 20K. The only difference is the place when two outputs are put on the same pin (10) (`ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`)
+- What the tools say (nextpnr 0.11.1-63) is the same as on the 20K. The only difference is the place when two outputs are put on the same pin (10) (`ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`)
 - **With `blink_out` on 1.8 V pin 79 with `LVCMOS33`, nextpnr said nothing and gowin_pack also made the `.fs`.** Connecting a 3.3 V circuit to IO79–IO86 (BANK3) may destroy them (0-3).
   When you choose a pin, check the table above and the table of 0-3 yourself
 
@@ -384,4 +384,4 @@ Original work.
 - Voltage of the 20K header pins: the pinout diagram on Sipeed's [Tang Nano 20K page](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
 - How to write the 9K constraints file and the numbers of the on-board pins: the constraints files of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) (`led/src/9K_LED_project.cst`, `uart/src/top.cst` and others)
 - The 1.8 V pins of the 9K (IO79–IO86 of BANK3): the pinout diagram on Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
-- What the tools say: for the 20K, run with nextpnr-himbaechel (nextpnr-0.11.1-63) and gowin_pack on a PC; for the 9K, with nextpnr-0.11.1-54 and gowin_pack (OSS CAD Suite 2026-10-10)
+- What the tools say: for both the 20K and the 9K, run with nextpnr-himbaechel (nextpnr-0.11.1-63) and gowin_pack (OSS CAD Suite 2026-10-14) on a PC

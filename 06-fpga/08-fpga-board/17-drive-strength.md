@@ -444,7 +444,7 @@ measure: [rise, vmax]
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength-20k.v` (`top_drive` をそのまま入れ、ボタンの向きだけ反転する最上位) `sim/17-drive-strength-20k.cst` を走らせ直した。
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength-20k.v` (`top_drive` をそのまま入れ、ボタンの向きだけ反転する最上位) `sim/17-drive-strength-20k.cst` を走らせ直した。
 9K の分は `sim/17-drive-strength.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

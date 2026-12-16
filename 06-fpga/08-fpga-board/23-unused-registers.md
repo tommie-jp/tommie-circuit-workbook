@@ -50,10 +50,10 @@ yosys -p "read_verilog top_td4.v blink.v TD4_b.v; synth_gowin -top top_td4; stat
 
 lint は警告 0 件。合成の結果は次のとおり。
 
-| 回路 | FF の内訳 (yosys 0.33) | FF の合計 | LUT (0.33 / 0.69) |
+| 回路 | FF の内訳 (yosys 0.70+16) | FF の合計 | LUT |
 | --- | --- | --- | --- |
-| `top_td4` (元の ROM) | DFFC 4・DFFCE 8・DFFR 22・DFFRE 1 | 35 | 50 / 28 |
-| `top_td4` (ROM に 3 行足した) | DFFC 4・DFFCE **12**・DFFP **1**・DFFR 22・DFFRE 1 | **40** | 56 / 44 |
+| `top_td4` (元の ROM) | DFFC 4・DFFCE 8・DFFR 22・DFFRE 1 | 35 | 28 |
+| `top_td4` (ROM に 3 行足した) | DFFC 4・DFFCE **12**・DFFP **1**・DFFR 22・DFFRE 1 | **40** | 44 |
 
 - FF は 5 個増えた。`reg_b` の 4 個 (DFFCE) と、`cflag` の 1 個 (DFFP。リセットで 1 になるので、非同期プリセットの `P`)
 - **足した 3 行は実行されない。** 9 番地の `JMP 0000` で頭に戻るので、10 番地には来ない。
@@ -64,7 +64,7 @@ lint は警告 0 件。合成の結果は次のとおり。
 
 ## 見るべき値
 
-すべて合成の結果で、実機で測った値ではない。道具は yosys 0.33 と 0.69+274。
+すべて合成の結果で、実機で測った値ではない。道具は yosys 0.70+16。
 
 | 項目 | 見るべき値 | どこで得たか |
 | --- | --- | --- |
@@ -73,21 +73,20 @@ lint は警告 0 件。合成の結果は次のとおり。
 
 ## シミュレーションでの確かめ
 
-Yosys 0.33・Yosys 0.70+16 で、8-22 の `top_td4.v` を合成し直した。新しく起こした Verilog は無いので、`sim/` には置いていない。
+Yosys 0.70+16 で、8-22 の `top_td4.v` を合成し直した。新しく起こした Verilog は無いので、`sim/` には置いていない。
 TD4 を変えた `TD4_b.v` は、`TD4.v` の ROM の 10〜12 番地を `sed` で書き換えて作った (本文の 3 行)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | `top_td4` (8-22) | FF 35 (DFFC 4・DFFCE 8・DFFR 22・DFFRE 1) | 同じ | 合った |
 | `TD4_b.v` の lint | 警告 0 件 | 0 件 | 合った |
-| `top_td4` + `TD4_b.v` | FF 40 (DFFC 4・DFFCE 12・DFFP 1・DFFR 22・DFFRE 1)、LUT 56 | 同じ | 合った |
-| `top_td4` + `TD4_b.v` (0.70+16) | LUT 44 (0.69) | LUT 44・FF 40 | 合った |
+| `top_td4` + `TD4_b.v` | FF 40 (DFFC 4・DFFCE 12・DFFP 1・DFFR 22・DFFRE 1)、LUT 44 | 同じ | 合った |
 
 ## 出典
 
 自作。
 
-- 部品の名前と意味 (`DFFC` の非同期クリア、`DFFP` の非同期プリセット ほか): OSS CAD Suite (2026-10-10) に入っている yosys の
+- 部品の名前と意味 (`DFFC` の非同期クリア、`DFFP` の非同期プリセット ほか): OSS CAD Suite (2026-10-14) に入っている yosys の
   `share/yosys/gowin/cells_sim.v` のモデルと、その中のコメント
 - `TD4.v`: [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4) の `verilator-TD4/TD4.v`。元は
   [asfdrwe/simpleTD4](https://github.com/asfdrwe/simpleTD4) (MIT ライセンス)

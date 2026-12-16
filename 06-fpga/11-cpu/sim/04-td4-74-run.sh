@@ -1,6 +1,6 @@
 #!/bin/sh
 # 11-4 の確かめ: IC のモデルと TD4.v (5-8) を並べて回し、TD4 を合成・配置配線する
-# 使い方: sh 04-td4-74-run.sh   (iverilog・Verilator・yosys が要る。OSS CAD Suite があれば nextpnr も回す)
+# 使い方: sh 04-td4-74-run.sh   (iverilog・Verilator が要る。合成と配置配線は OSS CAD Suite で回す)
 set -eu
 cd "$(dirname "$0")"
 TD4=../../05-soft-fpga-pico/sim/08-td4.v
@@ -17,12 +17,6 @@ vvp -n "$OUT/t74"
 # 図の波形 (td4_74_wave.vcd は $OUT に出す)
 iverilog -g2012 -Wall -o "$OUT/w74" 04-td4-74.v 04-td4-74-wave-tb.v
 (cd "$OUT" && vvp -n w74)
-
-for top in td4_xrom TD4; do
-  src=04-td4-xrom.v; [ "$top" = TD4 ] && src=$TD4
-  echo "== yosys $(yosys -V | cut -d' ' -f2) synth_gowin $top"
-  yosys -p "read_verilog $src; synth_gowin -top $top; stat" | sed -n '/Printing statistics/,$p' | grep -E '^ +(ALU|DFF|LUT|MUX2)' | awk '!seen[$0]++' || true
-done
 
 if [ -x "$OSS/nextpnr-himbaechel" ]; then
   for top in td4_xrom TD4; do
@@ -41,5 +35,5 @@ if [ -x "$OSS/nextpnr-himbaechel" ]; then
     grep -E 'LUT4:|DFF:|IOB:' "$OUT/$top-pnr.log" | tail -3
   done
 else
-  echo "SKIP nextpnr (OSS CAD Suite が無い: $OSS)"
+  echo "SKIP 合成・配置配線 (OSS CAD Suite が無い: $OSS)"
 fi

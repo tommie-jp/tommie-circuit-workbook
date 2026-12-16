@@ -246,18 +246,18 @@ cursors: [35us, 45us]
 yosys -p "read_verilog qmul.v; chparam -set W 8 -set F 4 qmul; synth_gowin -top qmul -json q.json; stat"
 ```
 
-| 回路 | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| Q4.4 (`W` = 8) | ALU 33、LUT 369、MUX2_LUT 227 | **MULT9X9 1 個**、ALU 29、LUT 9 |
-| Q8.8 (`W` = 16) | ALU 65、LUT 2 206、MUX2_LUT 1 682 | **MULT18X18 1 個**、ALU 57、LUT 22、MUX2_LUT 3 |
+| 回路 | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| Q4.4 (`W` = 8) | **MULT9X9 1 個**、ALU 29、LUT 9 |
+| Q8.8 (`W` = 16) | **MULT18X18 1 個**、ALU 57、LUT 22、MUX2_LUT 3 |
 
-- 新しい版では、掛け算は乗算器の部品 1 個になった (10-4 と同じ)。**残った ALU は、0.5 LSB を足す加算と、張り付けるかを決める 2 つの比べ**である
+- 掛け算は乗算器の部品 1 個になった (10-4 と同じ)。**残った ALU は、0.5 LSB を足す加算と、張り付けるかを決める 2 つの比べ**である
 - 丸めと張り付けの回路は、ビット数に比例して増える。精度を上げるために `W` を倍にすると、乗算器も大きい部品 (MULT18X18) に変わった
 - 数は合成の結果である。実機で動かしたものではない
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/05-fixed-point.v` (`qmul`) と `sim/05-fixed-point-tb.v` (`tb_qmul`) を走らせた。
+Verilator 5.042・Yosys 0.70+16 で、`sim/05-fixed-point.v` (`qmul`) と `sim/05-fixed-point-tb.v` (`tb_qmul`) を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -267,7 +267,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/05-fixed-point.v` (`qmul
 | Q4.4 の 65 536 通り | 張り付き 40 319、四捨五入 −0.4375〜+0.5 LSB、切り捨て −0.9375〜0 LSB | 同じ、PASS | 合った |
 | Q8.8 の乱数 100 万通り | −0.4961〜+0.5 LSB | 同じ | 合った |
 | 図2の変わり目 | 0・10・20・30・40 µs | VCD と同じ (`--until 49.9` で取り出した) | 合った |
-| 合成 (0.33 / 0.70+16) | 上の表 | 同じ | 合った |
+| 合成 (0.70+16) | 上の表 | 同じ | 合った |
 
 正しい積は `real` (倍精度の浮動小数点) で計算した。Q4.4 と Q8.8 の積はどれも 2^−16 の倍数で、倍精度で誤差なく表せる。
 実機は無いので、実機で出る数は確かめていない。

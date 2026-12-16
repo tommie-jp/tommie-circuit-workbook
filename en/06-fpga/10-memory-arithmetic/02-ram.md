@@ -230,23 +230,21 @@ Yosys was used to see which cells the synthesis tool makes of this code. The com
 yosys -p "read_verilog ram16x8.v; synth_gowin -top ram16x8 -json r.json; stat"
 ```
 
-| Number of words (8 bits wide) | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.69+274 (OSS CAD Suite) |
-| --- | --- | --- |
-| 16 (this exercise) | 2 RAM16SDP4, 8 DFF | same |
-| 64 | 8 RAM16SDP4, 8 DFF, 60 LUT and MUX2_LUT | same counts (only the LUT type names differ) |
-| 512 | 64 RAM16SDP4, 8 DFF, 368 LUT and MUX2_LUT | 1 SPX9 |
-| 2048 | 256 RAM16SDP4, 8 DFF, 2 360 LUT and MUX2_LUT | 1 SPX9 |
+| Number of words (8 bits wide) | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| 16 (this exercise) | 2 RAM16SDP4, 8 DFF |
+| 64 | 8 RAM16SDP4, 8 DFF, 60 LUT and MUX2_LUT |
+| 512 | 1 SPX9 |
+| 2048 | 1 SPX9 |
 
 - 16 words became 2 small RAMs built from LUTs (RAM16SDP4, 4 bits wide × 16 words). The 8 DFFs are `rdata`
-- From 512 words up, 0.69 made 1 SPX9 (Gowin's block RAM used as a single port). 0.33 did not use block RAM and built it from LUTs.
-  **The same Verilog becomes different cells depending on the version of the synthesis tool.**
-- The 512- and 2048-word rows above are results of 0.33 with `-json`. Without `-json`, 0.33 made 1 SPX9 from the same Verilog (Verification by simulation). The cells change not only with the version but also with `-json`
+- From 512 words up, it became 1 SPX9 (Gowin's block RAM used as a single port). **The same way of writing Verilog becomes different cells depending on the number of words.**
 - The numbers in the table are "synthesis results". Passing the 512 words through nextpnr placed the SPX9 in 1 BSRAM (out of 26). The block RAM capacity of the Tang Nano 9K is not checked in this exercise (read it in 8-1 and the maker's documents)
 - Nothing was run on hardware to measure the read delay or the power consumption
 
 ## Verification by simulation
 
-`ram16x8.v` and `tb_ram.v` were taken from the text and run again with Verilator 5.042 and Yosys 0.33.
+`ram16x8.v` and `tb_ram.v` were taken from the text and run again with Verilator 5.042 and Yosys 0.70+16.
 They are kept as sim/02-ram.v and sim/02-ram-tb.v. The values were read from the VCD 0.1 µs after each rising edge.
 
 | Item | Value in the text | Run result | Verdict |
@@ -258,18 +256,11 @@ They are kept as sim/02-ram.v and sim/02-ram-tb.v. The values were read from the
 | after 55 µs (read while writing) | A5 | A5 | Agrees |
 | RDATA after 65 µs and 75 µs | 5A, 3C | 5A, 3C | Agrees |
 | synthesis (16 words) | 2 RAM16SDP4, 8 DFF | same | Agrees |
-| synthesis (64 words, with `-json`) | 8 RAM16SDP4, 8 DFF, 60 LUT and MUX2_LUT | same | Agrees |
-| synthesis (512 words, with `-json`) | 64 RAM16SDP4, 8 DFF, 368 LUT and MUX2_LUT | same | Agrees |
-| synthesis (2048 words, with `-json`) | 256 RAM16SDP4, 8 DFF, 2 360 LUT and MUX2_LUT | same | Agrees |
-| synthesis (512 and 2048 words, without `-json`) | (not in the text) | 1 SPX9 even with 0.33 | Note added to the text |
-| synthesis (Yosys 0.70+16, 16 words) | 2 RAM16SDP4, 8 DFF | same | Agrees |
-| synthesis (Yosys 0.70+16, 64 words) | 8 RAM16SDP4, 8 DFF, 60 LUT and MUX2_LUT | same (4 LUT3 + 32 LUT4 + 16 MUX2_LUT5 + 8 MUX2_LUT6 = 60) | Agrees |
-| synthesis (Yosys 0.70+16, 512 and 2048 words) | 1 SPX9 | 1 SPX9 (with or without `-json`) | Agrees |
+| synthesis (64 words) | 8 RAM16SDP4, 8 DFF, 60 LUT and MUX2_LUT | same (4 LUT3 + 32 LUT4 + 16 MUX2_LUT5 + 8 MUX2_LUT6 = 60) | Agrees |
+| synthesis (512 and 2048 words) | 1 SPX9 | 1 SPX9 (with or without `-json`) | Agrees |
 | place-and-route (nextpnr-himbaechel 0.11.1-63, 512 words) | (not in the text) | 1 BSRAM (out of 26), `No Fmax available` | Supplement |
 
 The word counts of 512 and above were made by rewriting the width of `addr` and the range of `mem` (`mem [0:511]` and so on).
-0.33 with `-json` gave LUTs, and without it gave SPX9. The "version difference" in the table comes, at least in part, from `-json` as well.
-The 512 and 2048 words for Yosys 0.70+16 were made by rewriting the width of `addr` and the range of `mem`.
 The 512-word synthesis result was passed through nextpnr-himbaechel 0.11.1-63 with provisionally assigned pins. The SPX9 was placed in 1 BSRAM (consistent with "Gowin's block RAM" in the text).
 There is no hardware, so numbers that would come from hardware are not verified.
 

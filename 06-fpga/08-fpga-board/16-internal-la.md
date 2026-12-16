@@ -221,7 +221,6 @@ expect:
 - 4,096 個 × 8 ビットの輪のメモリは、ブロック RAM 2 個 (yosys の `stat` では `DPB` 2 個) に入った。**中に入れるロジックアナライザの深さは、空いているブロック RAM で決まる**
 - 最高の周波数の見積りは 228.41 MHz (27 MHz で PASS)。見られる側の回路と同じクロックで動くので、ロジックアナライザが遅いと回路全体の上限を下げる
 - 増えた LUT4 は 507 個で、8-13 の回路の 6 倍を超える。小さな回路に入れると、見る道具のほうが大きい。合わせて Tang Nano 20K の 3 % ほどである
-- 合成は OSS CAD Suite の yosys (この題では 0.70+16) で行う。OS の yosys 0.33 は `synth_gowin` に `-family` の指定が無く (`Unknown option`)、20K の合成ができない
 
 ## 実体配線図
 
@@ -347,11 +346,6 @@ IO_LOC "led_n[1]" 11;
 - 最高の周波数の見積りは 110.50 MHz (27 MHz で PASS)。合わせて Tang Nano 9K の 7 % ほど
 - ビットストリームは 3,556,680 バイト。書き込みは `openFPGALoader -b tangnano9k` (未実行)
 
-**yosys 0.33 では入りきらない。** 8-4・8-8 で使った yosys 0.33 で `-json` を付けて 9K 向けに合成すると、輪のメモリがブロック RAM ではなく LUT で作る小さな RAM (`RAM16SDP4`) 512 個になった。
-LUT4 が 8,774 / 8,640 (101 %) になり、nextpnr は `Unable to place cell … RAM16SDP4` で止まった。
-同じ 0.33 でも `-json` を付けなければ `DP` 2 個に入る。0.33 の `synth_gowin -h` は `-json` を「nextpnr-gowin がまだ対応していない機能を止める」と説明している。
-メモリの大きい回路は、OSS CAD Suite の新しい yosys で合成する。12-6 の回路も同じである。
-
 </details>
 
 ## 実機で確かめる手順
@@ -404,7 +398,7 @@ LUT4 が 8,774 / 8,640 (101 %) になり、nextpnr は `Unable to place cell …
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/16-internal-la-20k.v` `sim/16-internal-la-20k-tb.v` `sim/16-internal-la-20k.cst` と、
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/16-internal-la-20k.v` `sim/16-internal-la-20k-tb.v` `sim/16-internal-la-20k.cst` と、
 8-13 の `sim/13-divide-for-breadboard-clkdiv.v`、12-6 の `sim/06-la.v` `sim/06-la-capture.v` `sim/06-la-uart-tx.v` `sim/06-la-uart-rx.v` を走らせ直した。
 9K の `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-internal-la.cst` も回した。
 
@@ -415,13 +409,10 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 合成 (0.70+16、20K) | `DPB` 2・ALU 171 | 同じ (LUT 371・FF 296) | 合った |
 | 配置配線 (20K) | LUT4 581・ALU 210・DFF 296・BSRAM 2 / 46・IOB 9・228.41 MHz | 同じ | 合った |
 | 8-13 だけ (20K) | LUT4 74・ALU 42・DFF 21 | 同じ | 合った |
-| 0.33 で 20K を合成 | `-family` が無く通らない | `Unknown option` | 合った |
 | 20K のビットストリーム | `gowin_pack` が通る | 通った (7,261,470 バイト) | 合った |
 | 9K の試験 (`tb_ila`) | 20K と同じ出力 | 同じ (`PASS`) | 合った |
-| 9K の配置配線 (0.70+16 の `json`) | LUT4 582・ALU 210・DFF 296・BSRAM 2 / 26・IOB 9・110.50 MHz | 同じ | 合った |
+| 9K の配置配線 | LUT4 582・ALU 210・DFF 296・BSRAM 2 / 26・IOB 9・110.50 MHz | 同じ | 合った |
 | 9K の 8-13 だけ | LUT4 75・ALU 42・DFF 21 | 同じ | 合った |
-| 9K の 0.33 (`-json` あり) | `RAM16SDP4` 512・LUT4 101 %・配置配線が止まる | 同じ | 合った |
-| 9K の 0.33 (`-json` なし) | `DP` 2 | 同じ | 合った |
 | 9K のビットストリーム | `gowin_pack` が通る | 通った (3,556,680 バイト) | 合った |
 
 20K の配置配線は、`out_100k` を 75 番から 77 番へ移したあと回し直した (8-13 と同じ)。最高の周波数の見積りは 257.93 MHz から 279.80 MHz に変わり (置き場所が変わるため)、使った量とビットストリームの大きさは変わらなかった。

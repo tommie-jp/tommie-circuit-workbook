@@ -79,7 +79,7 @@ source oss-cad-suite/environment      # この端末の PATH に道具を足す
 - `source oss-cad-suite/environment` は、その端末の `PATH` の前に OSS CAD Suite の `bin` を足す。端末を開き直したら、もう一度打つ
 - OS の `apt` で入れた Yosys (Ubuntu 24.04 なら 0.33) があっても、`environment` を読んだ端末では OSS CAD Suite の物が先に見つかる。どちらを使ったかは `yosys -V` で確かめる。
   0.33 は `synth_gowin` に `-family` の指定が無く、20K の合成ができない (0-10)
-- 版は日付で固定する。毎日の版で結果の数が少しずつ変わる (8-4 で LUT の数が版で変わった)
+- 版は日付で固定する。毎日の版で結果の数が少しずつ変わる
 
 入ったかどうかは、版を出して確かめる。手元の結果を並べる (2026-12-15)。
 

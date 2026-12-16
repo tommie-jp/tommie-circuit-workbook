@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 1290561a0be2df1d518a093b02b715e5642e0149
+ja: d47cd896d1c5b5af4e4def41a9e5420c5b34a4a7
 ---
 
 # 1-15 Carry-lookahead adder — comparing the number of stages with ripple
@@ -238,13 +238,14 @@ cursors: [6ns, 32ns]
 - In time too, cout is at 6 ns and 32 ns. The difference ΔX is 26 ns. The ripple sum changes to 0 one digit at a time from the bottom every 2 ns (`sum_r` in the result)
 - The `ee00` at 7 ns on the lookahead side is an intermediate value before the group carries arrive. The output of a combinational circuit passes through intermediate values until it settles (the glitch of 9-5).
   A circuit that takes it in on a clock uses only the value after it has settled
-- `synth -noabc`, used to count the stages, splits the written equations into 2-input gates as they are. With the default `synth` (rebuilt by ABC) too, the longest paths were the same, 33 and 12
+- `synth -noabc`, used to count the stages, splits the written equations into 2-input gates as they are. With the default `synth` (rebuilt by ABC), the ripple stays at 33, but `cla16` drops from 170 gates to 87 and its path grows from 12 to 31.
+  When the synthesis tool cuts the number of gates, the speed bought by the way of writing can disappear
 - A real FPGA has a dedicated carry circuit for addition. Synthesizing `a + b + cin` (16 bits) with `synth_gowin` for the Tang Nano 9K put 17 carry-only cells called `ALU` in a row.
   Using this dedicated circuit is faster than building carry lookahead from LUTs (8-15)
 
 ## Verification by simulation
 
-The tools are Verilator 5.042, Icarus Verilog 12.0 and Yosys 0.33. The circuit is `sim/15-carry-lookahead.v` (6 modules).
+The tools are Verilator 5.042, Icarus Verilog 12.0 and Yosys 0.70+16. The circuit is `sim/15-carry-lookahead.v` (6 modules).
 The testbenches are in `sim/15-carry-lookahead-tb.cpp` (Verilator), `sim/15-carry-lookahead-cla4-tb.v` (exhaustive for `cla4`) and `sim/15-carry-lookahead-delay-tb.v` (with delays).
 The modules are side by side in one file, so `-Wno-DECLFILENAME` was added for the lint and the build.
 
@@ -254,7 +255,8 @@ The modules are side by side in one file, so `-Wno-DECLFILENAME` was added for t
 | 5 examples | as shown in the text | the same | Agrees |
 | 1 million random cases | 0 mismatches | 0 | Agrees |
 | exhaustive for `cla4` | 512 cases, 0 | 512 cases, 0 | Agrees |
-| number of gates and `ltp` | 20 and 9, 36 and 6, 80 and 33, 170 and 12 | the same (the 4-bit ripple with `chparam -set N 4`) | Agrees |
+| number of gates and `ltp` | 20 and 9, 36 and 6, 80 and 33, 170 and 12 | the same (the 4-bit ripple with `chparam -set N 4`; `$scopeinfo` only keeps the hierarchy names, so it is not counted as a gate) | Agrees |
+| `ltp` of the default `synth` (with ABC) | 33 and 31, 87 gates for `cla16` | the same | Agrees |
 | with delays (`vvp`) | cout_c 6 ns, cout_r 32 ns, sum 9 ns and 31 ns | the same | Agrees |
 | `a + b + cin` with `synth_gowin` | 17 `ALU` | 17 `ALU` | Agrees |
 | Fig. 2 | the times in the text | matches the run with delays | Agrees |

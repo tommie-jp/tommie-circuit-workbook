@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: bb3ddb193e4218331866dfe7f44ee71970396b56
+ja: 2cf54e7a8f33a2f02efd2217577ca27d8b2dc6b9
 ---
 
 # 8-11 Block RAM
@@ -190,7 +190,6 @@ To reduce the pins, place-and-route was run with the RAM wrapped in a small top 
 | 32,768 words × 8 | 262,144 bits | SP × 16 + LUT 10 + DFF 1 | 16 / 26 |
 | 65,536 words × 8 | 524,288 bits | SP × 32 + LUT 36 + MUX2_LUT 24 + DFF 2 | 32 / 26 → **cannot be placed** |
 
-- With yosys 0.33 and 0.69+274, the number of RAM cells was the same (the number of LUTs changes with the version. 8-8)
 - **A small 16-word RAM does not use block RAM.** It is 2 RAMs made of LUTs (`RAM16SDP4` = 16 words × 4 bits),
   with 8 FFs on the read output. Blocks come in 18 kbit units, so a 128-bit RAM was sent to the LUTs
 - **256 words × 8 is one block.** It uses only 2,048 bits, but takes a whole block, and the remaining 16 kbit cannot be shared with other RAMs
@@ -204,21 +203,21 @@ To reduce the pins, place-and-route was run with the RAM wrapped in a small top 
 
 A RAM with the read taken out of the clock (`ramasync`), written as `assign dout = mem[addr];`, was synthesized with the same values.
 
-| Address × width | Block RAM | RAM made of LUTs (RAM16SDP4) | LUT (0.33 / 0.69) | MUX2_LUT (0.33 / 0.69) |
+| Address × width | Block RAM | RAM made of LUTs (RAM16SDP4) | LUT | MUX2_LUT |
 | --- | --- | --- | --- | --- |
-| 16 words × 8 | 0 | 2 | 0 / 0 | 0 / 0 |
-| 256 words × 8 | 0 | 32 | 180 / 148 | 120 / 56 |
-| 1,024 words × 16 | 0 | 256 | 2,064 / 2,754 | 1,312 / 2,180 |
+| 16 words × 8 | 0 | 2 | 0 | 0 |
+| 256 words × 8 | 0 | 32 | 148 | 56 |
+| 1,024 words × 16 | 0 | 256 | 2,754 | 2,180 |
 
 A form that outputs the read through combinational logic does not go into block RAM. The RAM is made of LUTs, and the read selection is built from LUTs and selectors.
-**256 words × 8 would take one block RAM and 0 LUTs with a clocked read, but became about 180 LUTs.**
-On an FPGA with 8,640 LUTs, 1,024 words × 16 takes over two thousand, 1/4 to 1/3 of the whole.
+**256 words × 8 would take one block RAM and 0 LUTs with a clocked read, but became 148 LUTs.**
+On an FPGA with 8,640 LUTs, 1,024 words × 16 takes 2,754, about 1/3 of the whole.
 
 Putting initial values into a ROM with `$readmemh` and reading whether it goes into block RAM or LUTs is split off into 8-24.
 
 ## Values to check
 
-Synthesis and place-and-route results (not measured values). The tools are yosys 0.33 and 0.69+274, and nextpnr-himbaechel 0.11.1-54.
+Synthesis and place-and-route results (not measured values). The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
@@ -227,13 +226,13 @@ Synthesis and place-and-route results (not measured values). The tools are yosys
 | 16 words × 8 | no block, 2 RAM16SDP4 | same |
 | 8,192 words × 8 | 4 SP. BSRAM 4 / 26 | same |
 | 65,536 words × 8 | BSRAM 32 / 26, cannot be placed | nextpnr error |
-| 256 words × 8 with an unclocked read | no block, 180 LUTs (0.33) | `stat` of yosys |
+| 256 words × 8 with an unclocked read | no block, 148 LUTs | `stat` of yosys |
 
 Writing the RAM on hardware, reading it back and seeing the one-clock read delay with Logic has not been done. The numbers are limited to what is known before programming.
 
 ## Verification by simulation
 
-The `ram.v` and `tb_ram.v` of the text were run again with Verilator 5.042, Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+The `ram.v` and `tb_ram.v` of the text were run again with Verilator 5.042, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 `ramasync` was written from the description in the text (`assign dout = mem[addr];`).
 The files are `sim/11-block-ram.v` `sim/11-block-ram-async.v` `sim/11-block-ram-tb.v` (the ROM part is in 8-24).
 The place-and-route wrapper is `sim/11-block-ram-wrap.v` (`ramwrap`. It shifts in the address, the write value and `we` through one shift register, and outputs the XOR of the read value on one line) and `sim/11-block-ram-wrap.cst`.
@@ -249,19 +248,12 @@ The place-and-route wrapper is `sim/11-block-ram-wrap.v` (`ramwrap`. It shifts i
 | Synthesis 32768 × 8 | SP × 16 + LUT 10 + DFF 1 | same | Agrees |
 | Synthesis 65536 × 8 | SP × 32 + LUT 36 + MUX2_LUT 24 + DFF 2 | same | Agrees |
 | Synthesis 512 × 32 | SPX9 × 1 | same | Agrees |
-| Combinational read (16 × 8, 256 × 8, 1024 × 16) | RAM16SDP4 2, 32, 256, LUT 0, 180, 2,064, MUX2_LUT 0, 120, 1,312 | same | Agrees |
-| RAM cells with yosys 0.70+16 (16×8 to 65,536×8, 512×32) | the same cell counts as the 0.33 table above | same. The accompanying LUT, DFF and MUX2_LUT counts are the same too | Agrees |
-| Combinational read (0.70+16) | LUT 148, 2,754, MUX2_LUT 56, 2,180 (256 × 8, 1,024 × 16) | same | Agrees |
-| BSRAM of nextpnr (16×8, 256×8, 1,024×16, 2,048×16, 8,192×8, 16,384×8, 32,768×8) | 0, 1, 1, 2, 4, 8, 16 / 26 | same (`json` of 0.70+16) | Agrees |
+| Combinational read (16 × 8, 256 × 8, 1024 × 16) | RAM16SDP4 2, 32, 256, LUT 0, 148, 2,754, MUX2_LUT 0, 56, 2,180 | same | Agrees |
+| BSRAM of nextpnr (16×8, 256×8, 1,024×16, 2,048×16, 8,192×8, 16,384×8, 32,768×8) | 0, 1, 1, 2, 4, 8, 16 / 26 | same | Agrees |
 | nextpnr for 65,536 × 8 | BSRAM 32 / 26, cannot be placed (`no BELs remaining to implement cell type 'SP'`) | same | Agrees |
 | nextpnr for 512 × 32 | synthesis gives one SPX9, place-and-route stops on a hold time violation | stopped with `ERROR: Hold/min time violation for clock 'posedge u.clk'` (BSRAM 1 / 26) | Agrees |
 
-This table is the result of synthesis without `-json`. In the RAM table of 10-2, 0.33 with `-json` had given LUTs
-(with or without `-json`, 512 words and more became LUTs or SPX9. See the check in 10-2).
-
-Passing the `json` of yosys 0.33 to nextpnr, 512 words and more are LUT RAMs (`RAM16SDP4`), so 1,024 × 16 and up cannot be placed
-(`Unable to place cell ... RAM16SDP4`). This is the same effect as the `-json` difference above, and the BSRAM counts in the text are results of 0.69+274.
-The 0.70+16 used here reproduced the numbers of this table.
+Synthesis gave the same numbers with and without `-json`.
 
 ## Sources
 

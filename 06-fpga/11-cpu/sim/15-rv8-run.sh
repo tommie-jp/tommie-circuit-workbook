@@ -1,7 +1,7 @@
 #!/bin/sh
 # 11-15 の確かめ: 8 命令の自作の CPU を枠 (11-13) に差し、GCC の Hello (13-hello.hex) を PicoRV32 と同じに動かせるか突き合わせる
 # 使い方: PICORV32=<picorv32.v の置き場> sh 15-rv8-run.sh
-#   Verilator 5.x・iverilog・yosys・Python 3 が要る。RISC-V の GCC が無ければ、置いてある .hex を使う
+#   Verilator 5.x・iverilog・Python 3 が要る。合成は OSS CAD Suite で回す。RISC-V の GCC が無ければ、置いてある .hex を使う
 set -eu
 cd "$(dirname "$0")"
 OUT=${OUT:-${TMPDIR:-/tmp}/rv-11-15}
@@ -81,12 +81,11 @@ echo "乱数のプログラム $NRAND 本 (実行した命令は合わせて $to
 [ "$bad" -eq 0 ] || fails=$((fails + 1))
 
 # 6. 合成して大きさを数える (CPU だけ。枠の RAM は入れない)
-echo "== yosys $(yosys -V | cut -d' ' -f2) synth_gowin rv_cpu (8 命令)"
-yosys -q -p "read_verilog 15-rv8-cpu.v; synth_gowin -top rv_cpu; tee -o $OUT/stat-033.txt stat" > /dev/null
-grep -E '^ +(ALU|DFF|LUT|MUX2|RAM)[A-Za-z0-9_]* ' "$OUT/stat-033.txt" | awk '{printf "%s %s  ", $1, $2}'; echo
 if [ -x "$OSS/yosys" ]; then
   echo "== $("$OSS/yosys" -V | cut -d' ' -f1-2) synth_gowin rv_cpu (8 命令)"
   "$OSS/yosys" -q -p "read_verilog 15-rv8-cpu.v; synth_gowin -top rv_cpu; tee -o $OUT/stat-oss.txt stat" > /dev/null
   grep -E '^ +[0-9]+ +(ALU|DFF|LUT|MUX2|RAM)' "$OUT/stat-oss.txt" | awk '{printf "%s %s  ", $2, $1}'; echo
+else
+  echo "SKIP 合成 (OSS CAD Suite が無い: $OSS)"
 fi
 if [ $fails -eq 0 ]; then echo "PASS (全部)"; else echo "FAIL: $fails 件"; exit 1; fi

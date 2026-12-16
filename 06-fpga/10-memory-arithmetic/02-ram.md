@@ -230,23 +230,21 @@ cursors: [60us, 70us]
 yosys -p "read_verilog ram16x8.v; synth_gowin -top ram16x8 -json r.json; stat"
 ```
 
-| 語の数 (8 ビット幅) | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.69+274 (OSS CAD Suite) |
-| --- | --- | --- |
-| 16 (この題のもの) | RAM16SDP4 が 2 個、DFF が 8 個 | 同じ |
-| 64 | RAM16SDP4 が 8 個、DFF が 8 個、LUT と MUX2_LUT が 60 個 | 同じ個数 (LUT の種類の名前だけ違う) |
-| 512 | RAM16SDP4 が 64 個、DFF が 8 個、LUT と MUX2_LUT が 368 個 | SPX9 が 1 個 |
-| 2048 | RAM16SDP4 が 256 個、DFF が 8 個、LUT と MUX2_LUT が 2 360 個 | SPX9 が 1 個 |
+| 語の数 (8 ビット幅) | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| 16 (この題のもの) | RAM16SDP4 が 2 個、DFF が 8 個 |
+| 64 | RAM16SDP4 が 8 個、DFF が 8 個、LUT と MUX2_LUT が 60 個 |
+| 512 | SPX9 が 1 個 |
+| 2048 | SPX9 が 1 個 |
 
 - 16 語は、LUT で作る小さな RAM (RAM16SDP4。4 ビット幅 × 16 語) が 2 個になった。8 ビットの DFF は `rdata` である
-- 512 語以上は、0.69 では SPX9 (Gowin のブロック RAM を 1 ポートで使う部品) 1 個になった。0.33 では、ブロック RAM を使わず LUT で組んだ。
-  **合成の道具の版で、同じ Verilog が別の部品になる。**
-- 上の 512・2048 語は `-json` を付けた 0.33 の結果。`-json` を付けない 0.33 では、同じ Verilog が SPX9 1 個になった (シミュレーションでの確かめ)。版だけでなく `-json` の有無でも部品が変わる
+- 512 語以上は、SPX9 (Gowin のブロック RAM を 1 ポートで使う部品) 1 個になった。**同じ書き方の Verilog が、語の数で別の部品になる。**
 - 表の数は「合成の結果」である。512 語を nextpnr に通すと、SPX9 は BSRAM 1 個 (26 個中) に置かれた。Tang Nano 9K のブロック RAM の容量は、この題では確かめていない (8-1 と、メーカーの資料で読む)
 - 実機で動かして、読み出しの遅れや消費電力を測ったものではない
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 と Yosys 0.33 で、本文の `ram16x8.v` `tb_ram.v` を取り出して走らせ直した。
+Verilator 5.042 と Yosys 0.70+16 で、本文の `ram16x8.v` `tb_ram.v` を取り出して走らせ直した。
 置き場は `sim/02-ram.v` と `sim/02-ram-tb.v`。VCD から各立ち上がりの 0.1 µs 後の値を読んだ。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -258,18 +256,11 @@ Verilator 5.042 と Yosys 0.33 で、本文の `ram16x8.v` `tb_ram.v` を取り�
 | 55 µs の後 (書きながら読む) | A5 | A5 | 合った |
 | 65 µs・75 µs の後の RDATA | 5A・3C | 5A・3C | 合った |
 | 合成 (16 語) | RAM16SDP4 が 2 個、DFF が 8 個 | 同じ | 合った |
-| 合成 (64 語、`-json` 付き) | RAM16SDP4 8、DFF 8、LUT と MUX2_LUT 60 | 同じ | 合った |
-| 合成 (512 語、`-json` 付き) | RAM16SDP4 64、DFF 8、LUT と MUX2_LUT 368 | 同じ | 合った |
-| 合成 (2048 語、`-json` 付き) | RAM16SDP4 256、DFF 8、LUT と MUX2_LUT 2 360 | 同じ | 合った |
-| 合成 (512・2048 語、`-json` 無し) | (本文に無い) | 0.33 でも SPX9 が 1 個 | 補足を本文に足した |
-| 合成 (Yosys 0.70+16、16 語) | RAM16SDP4 が 2 個、DFF が 8 個 | 同じ | 合った |
-| 合成 (Yosys 0.70+16、64 語) | RAM16SDP4 8、DFF 8、LUT と MUX2_LUT 60 | 同じ (LUT3 4 + LUT4 32 + MUX2_LUT5 16 + MUX2_LUT6 8 = 60) | 合った |
-| 合成 (Yosys 0.70+16、512 語・2048 語) | SPX9 が 1 個 | SPX9 が 1 個 (`-json` の有無によらず) | 合った |
+| 合成 (64 語) | RAM16SDP4 8、DFF 8、LUT と MUX2_LUT 60 | 同じ (LUT3 4 + LUT4 32 + MUX2_LUT5 16 + MUX2_LUT6 8 = 60) | 合った |
+| 合成 (512 語・2048 語) | SPX9 が 1 個 | SPX9 が 1 個 (`-json` の有無によらず) | 合った |
 | 配置配線 (nextpnr-himbaechel 0.11.1-63、512 語) | (本文に無い) | BSRAM 1 個 (26 個中)、`No Fmax available` | 補足 |
 
 512 語以上の表の語数は、`addr` の幅と `mem` の範囲を書き換えて作った (`mem [0:511]` など)。
-`-json` を付けた 0.33 では LUT になり、付けないと SPX9 になった。表の「版の違い」は、少なくとも一部は `-json` の有無でも起きる。
-Yosys 0.70+16 の 512・2048 語は、`addr` の幅と `mem` の範囲を書き換えて作った。
 nextpnr-himbaechel 0.11.1-63 には、512 語の合成結果をピンを仮に割り振って通した。SPX9 は BSRAM 1 個に置かれた (本文の「Gowin のブロック RAM」と合う)。
 実機は無いので、実機で出る数は確かめていない。
 

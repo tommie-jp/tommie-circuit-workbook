@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (命令の決め方は asfdrwe の simpleTD4 (MIT) の TD4.v に合わせた)
 board: —
 device: WEB
-ja: 6493a83af07ee041c2a80a9fec376db74935f577
+ja: 756278046e3a0d672d13bf38195cba7f1ca9ad48
 ---
 
 # 11-1 The structure of the TD4 — 4-bit registers, an adder and a ROM
@@ -286,20 +286,20 @@ One loop takes 4 clocks, and OUT goes up by 1 every 4 clocks (64 clocks from F b
 
 ## Size
 
-Synthesized to generic gates with Yosys 0.33 (`synth -top counter`, hierarchy kept, `stat`).
+Synthesized to generic gates with Yosys 0.70+16 (`synth -top counter`, hierarchy kept, `stat`).
 
 | Part | Flip-flops | Gates (`$_AND_` `$_MUX_` etc.) |
 | --- | --- | --- |
 | `td4_reg4` (one of them) | 4 (`$_DFFE_PN0N_`, with write enable) | 0 |
 | `td4_pc` | 4 (`$_DFF_PN0_`) | 10 (+1 and 4 `$_MUX_`) |
 | `td4_cflag` | 1 (`$_DFF_PN1_`, 1 on reset) | 1 |
-| `td4_sel4` | 0 | 15 (8 `$_MUX_` and others) |
-| `td4_add4` | 0 | 20 |
+| `td4_sel4` | 0 | 23 (16 `$_NAND_` and others) |
+| `td4_add4` | 0 | 17 |
 | `td4_decode` | 0 | 8 |
-| `td4_rom` | 0 | 15 (the program of this exercise) |
+| `td4_rom` | 0 | 6 (the program of this exercise) |
 | `counter` | 0 | 1 (inverting `rst`) |
 
-In total 4 × 3 + 4 + 1 = **17 flip-flops** and about 70 gates. Most gates are the adder and the selector (the ROM is constant, so it becomes gates).
+In total 4 × 3 + 4 + 1 = **17 flip-flops** and 66 gates. Most gates are the adder and the selector (the ROM is constant, so it becomes gates).
 
 ## Procedure
 
@@ -353,7 +353,7 @@ Loaded in place of 01-counter of soft-fpga f89a885 (2026-10-13), built with `sfa
 | TD4 in parts vs. `TD4.v` of 5-8 | 0 mismatches of PC and OUT over 100 clocks of program A | Verilator on the PC |
 | `count` in the browser (26 samples after reset) | `00 00 10 20 31 01 11 21 32 02 12 22 33 03 13 23 34 04 14 24 35 05 15 25 36 06` | Chromium |
 | clock at which OUT returns from F to 0 | clock 63 (OUT is k at clock 4 × k − 1) | harness.cpp on the PC |
-| number of flip-flops | 17 | synthesized with Yosys 0.33 |
+| number of flip-flops | 17 | synthesized with Yosys 0.70+16 |
 
 ## Verification by simulation (including items out of scope)
 
@@ -393,7 +393,7 @@ PASS count of step 1-80 matches the instruction table sequence (0 mismatches)
 | `count` sequence on the screen | `10 20 31 01 …` | 80 clocks match | Agrees |
 | `count` in the browser | same sequence | same for 26 samples in Chromium | Agrees |
 | sequence of Fig. 2 | upper and lower 4 bits of `count` | 16 clocks match | Agrees |
-| 17 flip-flops, gate count | the "Size" table | `stat` of Yosys 0.33 | Agrees |
+| 17 flip-flops, gate count | the "Size" table | `stat` of Yosys 0.70+16 | Agrees |
 
 ## Sources
 

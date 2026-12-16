@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: 28d766780b34609ea2a75bd3cda996b33b7febe5
+ja: 05b63054e04683012de06b496f182b2467fd007c
 ---
 
 # 10-13 A RAM with separate read and write ports
@@ -196,31 +196,30 @@ yosys -p "read_verilog sdpram.v; chparam -set ABITS 8 -set WIDTH 8 sdpram; synth
 
 Place-and-route was run with a wrapper on the same idea as 8-11 (`sdpwrap` in sim/13-dual-port-ram-wrap.v: address, value and `we` go in through one shift register, and the XOR of the read values comes out on one line). The constraints are in sim/13-dual-port-ram-wrap.cst.
 
-| Addresses × width | yosys 0.33 (with `-json`) | yosys 0.70+16 | nextpnr BSRAM (synthesis by 0.70+16) |
-| --- | --- | --- | --- |
-| 16 words × 8 | RAM16SDP4 × 2 + DFF × 8 | same | 0 / 26 |
-| 256 words × 8 | RAM16SDP4 × 32 + 302 LUT and MUX2_LUT | **DPX9B × 1** | 1 / 26 |
-| 1,024 words × 16 | RAM16SDP4 × 256 + 2 876 LUT and MUX2_LUT | DPX9B × 1 | 1 / 26 |
-| 4,096 words × 8 | RAM16SDP4 × 512 + 7 073 LUT and MUX2_LUT | DPB × 2 | 2 / 26 |
-| 32,768 words × 8 | — | — | 16 / 26 |
+| Addresses × width | yosys 0.70+16 | nextpnr BSRAM |
+| --- | --- | --- |
+| 16 words × 8 | RAM16SDP4 × 2 + DFF × 8 | 0 / 26 |
+| 256 words × 8 | **DPX9B × 1** | 1 / 26 |
+| 1,024 words × 16 | DPX9B × 1 | 1 / 26 |
+| 4,096 words × 8 | DPB × 2 | 2 / 26 |
+| 32,768 words × 8 | DPB × 16 + LUT 10 + DFF 1 | 16 / 26 |
 
-- With 0.70+16, 256 words and above became 1–2 **two-port block RAM cells** (DPX9B, DPB). The form with a read port separate from the write port uses one of the two block RAM ports for writing only and the other for reading only
+- 256 words and above became **two-port block RAM cells** (DPX9B, DPB). The form with a read port separate from the write port uses one of the two block RAM ports for writing only and the other for reading only
 - 16 words became a RAM built from LUTs (`RAM16SDP4`), the same as the single-port RAM of 8-11. The SDP in the name `RAM16SDP4` is simple dual port: the LUT RAM has two ports to begin with
-- With `-json`, 0.33 made even 256 words and above into a circuit of many LUT RAMs (as in 10-2). Without `-json`, 256 words became DPX9 × 1 and 4,096 words DP × 2
 - 4,096 words × 8 (the size of the logic analyzer of 12-6) needs 2. One is 18 kbit (8-11), so 32 kbit needs 2
 - nextpnr's maximum frequency estimates, wrapper included, are 582 MHz for 16 words, 412 MHz for 256 words, 321 MHz for 4,096 words and 174 MHz for 32,768 words (all PASS at 27 MHz; `--seed` was not varied)
 
 ## Verification by simulation
 
 sim/13-dual-port-ram.v (`sdpram`), sim/13-dual-port-ram-tb.v (`tb_sdp`),
-sim/13-dual-port-ram-wrap.v (`sdpwrap`) and sim/13-dual-port-ram-wrap.cst were run with Verilator 5.042, Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+sim/13-dual-port-ram-wrap.v (`sdpwrap`) and sim/13-dual-port-ram-wrap.cst were run with Verilator 5.042, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
 | lint (`-Wall`) | 0 warnings | 0 | Agrees |
 | RDATA at the five rising edges | 00, 11, 00, 33, 22, PASS | same | Agrees |
 | bus values in Fig. 2 | the table above | same as the VCD | Agrees |
-| synthesis (0.33 with and without `-json` / 0.70+16) | the table above | same | Agrees |
+| synthesis (0.70+16, with and without `-json`) | the table above | same | Agrees |
 | nextpnr BSRAM and maximum frequency | the table above | same | Agrees |
 
 For 32,768 words × 8 only the nextpnr row was checked (the synthesis cell counts are not in the table).
@@ -228,6 +227,6 @@ For 32,768 words × 8 only the nextpnr row was checked (the synthesis cell count
 
 ## Sources
 
-Original work. The cell names (RAM16SDP4, DPX9B, DPB, DPX9, DP) are the names that yosys `synth_gowin` printed, checked by running it (the table above).
+Original work. The cell names (RAM16SDP4, DPX9B, DPB) are the names that yosys `synth_gowin` printed, checked by running it (the table above).
 
 See also: [Dual-ported RAM (Wikipedia)](https://en.wikipedia.org/wiki/Dual-ported_RAM), [Yosys documentation](https://yosyshq.readthedocs.io/projects/yosys/en/latest/)

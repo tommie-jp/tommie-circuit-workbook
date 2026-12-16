@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: ec8393bdd5fab8d3a50d468d3e284895e77ac9b9
+ja: dd39a6032a7b34fd870debc4dc704ccfa9e65035
 ---
 
 # 6-11 Getting back from an undefined state
@@ -122,10 +122,9 @@ Recoding FSM `$fsm$\st$49' from module `\cycle5' using `auto' encoding:
 In the gate-level Verilog of the synthesized `cycle5` (`cycle5_syn`), the next value of the S0 bit came out like this (the yosys output as it is; `rst` is a synchronous reset).
 
 ```verilog
-  assign _05_ = rst | go;
-  assign _06_ = st[0] & ~(_05_);
-  assign _07_ = _06_ | rst;
-  assign _04_ = _07_ | st[1];
+  assign _06_ = go | ~(st[0]);
+  assign _07_ = ~(st[1] | rst);
+  assign _04_ = ~(_06_ & _07_);
   always @(posedge clk)
     st[0] <= _04_;
 ```
@@ -209,11 +208,11 @@ trigger: CLK rising at 0s
 
 - The way to write the mark differs from tool to tool. The vendors' tools, such as Gowin EDA, have a setting that keeps the circuit for getting back from undefined states. This exercise checked only the yosys attribute
 - To keep one-hot and still be safe, add a circuit that checks "exactly one bit is set" and goes back to S0 if not (the end of 6-5)
-- The marked `cycle5_keep` needs fewer FFs because it does not go one-hot. With `synth_gowin` for the Tang Nano 9K, `cycle5` took 5 FFs and 7 LUTs, and `cycle5_keep` 3 FFs and 7 LUTs
+- The marked `cycle5_keep` needs fewer FFs because it does not go one-hot. With `synth_gowin` for the Tang Nano 9K, `cycle5` took 5 FFs and 7 LUTs, and `cycle5_keep` 3 FFs and 5 LUTs
 
 ## Values to check
 
-Values obtained by actually running Icarus Verilog (12.0), Verilator (5.042) and yosys (0.33) on a PC.
+Values obtained by actually running Icarus Verilog (12.0), Verilator (5.042) and yosys (0.70+16) on a PC.
 
 | Item | Value |
 | --- | --- |
@@ -222,7 +221,7 @@ Values obtained by actually running Icarus Verilog (12.0), Verilator (5.042) and
 | Number of undefined codes | 3 in the RTL, 27 in the synthesized `cycle5_syn` |
 | Clocks to get back (`go` = 1) | `cycle5` and `cycle5_keep_syn`: 1 for all 3. `cycle5_stay`: never, for all 3. `cycle5_syn`: never, for all 27 |
 | Clocks to get back (`go` = 0, `cycle5_syn`) | 1 code in 1, 25 codes in 2 to 4, 1 code (all zero) never |
-| FF / LUT with `synth_gowin` | `cycle5` 5 / 7, `cycle5_keep` 3 / 7 |
+| FF / LUT with `synth_gowin` | `cycle5` 5 / 7, `cycle5_keep` 3 / 5 |
 
 ## Verification by simulation
 
@@ -234,7 +233,7 @@ The `cycle5` in the text is a copy of `sim/11-undefined-state.v`, and the number
 | yosys re-encoding (`yosys -s sim/11-undefined-state-syn.ys -l`) | one-hot, the 5 rows of the table | the same. `cycle5_keep` does not appear under `FSM_DETECT` | Agrees |
 | Push-in test (Icarus Verilog 12.0) | the 10 lines in the text | the same 10 lines | Agrees |
 | The 20 clocks of Fig. 2 | values of the lanes and the bus | the same on every clock | Agrees |
-| FF / LUT with `synth_gowin` | `cycle5` 5 / 7, `cycle5_keep` 3 / 7 | DFF 5, LUT2 5, LUT3 1, LUT4 1, and DFFRE 3, LUT2 2, LUT3 4, LUT4 1 | Agrees |
+| FF / LUT with `synth_gowin` | `cycle5` 5 / 7, `cycle5_keep` 3 / 5 | DFF 5, LUT2 5, LUT3 1, LUT4 1, and DFFRE 3, LUT2 2, LUT3 2, LUT4 1 | Agrees |
 
 What has not been checked:
 

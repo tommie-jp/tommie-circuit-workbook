@@ -159,7 +159,7 @@ $(TOP).fs: pnr.json
 
 - LUT3 が 2 個。sum と cout が、どちらも 3 入力 (a・b・cin) の関数だからだ。スイッチと LED の反転は LUT の表に入り、別の部品にならない
 - `$scopeinfo` は、module の階層 (`u_fa` など) の名前を残す印で、回路の部品ではない
-- OS の Yosys 0.33 は `synth_gowin` に `-family` の指定が無く (`Unknown option`)、20K の合成はできなかった。OSS CAD Suite の Yosys を使う
+- OS の `apt` で入る古い Yosys (Ubuntu 24.04 なら 0.33) は `synth_gowin` に `-family` の指定が無く (`Unknown option`)、20K の合成はできなかった。OSS CAD Suite の Yosys を使う
 
 ### 配置配線の報告 (`pnr.log`)
 
@@ -362,7 +362,6 @@ FAMILY = GW1N-9C
 | 見る所 | 9K の値 |
 | --- | --- |
 | 合成 (Yosys 0.70+16) | 10 cells (`$scopeinfo` 3・IBUF 3・LUT3 2・OBUF 2)。20K と同じ |
-| 合成 (OS の Yosys 0.33) | 7 個 (IBUF 3・LUT3 2・OBUF 2)。`$scopeinfo` は出ない |
 | 配置配線 | IOB 5 / 276・LUT4 2 / 8640・ALU 0 / 6480・DFF 0 / 6480、Fmax なし |
 | `led_n[0]` を 10 番から 13 番に書き換える | 出力の置き場所が `X0Y14/IOBA` から `X0Y20/IOBB` に移る |
 | `fa_top.fs` | 2,069,320 バイト (8-4 の点滅の回路と同じ) |
@@ -394,11 +393,10 @@ FAMILY = GW1N-9C
 | lint (Verilator 5.042) | 警告 0 件 | 0 件 | 合った |
 | `make` (20K) | 終了コード 0 | 0 | 合った |
 | 合成 (Yosys 0.70+16、20K) | 10 cells (`$scopeinfo` 3・IBUF 3・LUT3 2・OBUF 2) | 同じ | 合った |
-| 合成 (Yosys 0.33、20K) | `-family` が無く通らない | `Unknown option` | 合った |
 | 配置配線 (20K) | IOB 5 / 384・LUT4 2 / 20736・Fmax なし | 同じ | 合った |
 | 制約を 17 番に変える (20K) | 出力の置き場所が変わる | `X0Y46/IOBA` → `X0Y48/IOBA` | 合った |
 | `fa_top.fs` (20K) | 4,618,782 バイト | 同じ | 合った |
-| 9K の合成 (Yosys 0.70+16 / 0.33) | 10 cells / 7 個 | 同じ | 合った |
+| 9K の合成 (Yosys 0.70+16) | 10 cells | 同じ | 合った |
 | 9K の配置配線 | IOB 5 / 276・LUT4 2・Fmax なし | 同じ | 合った |
 | 9K で制約を 13 番に変える | 出力の置き場所が変わる | `X0Y14/IOBA` → `X0Y20/IOBB` | 合った |
 | 9K の `fa_top.fs` | 2,069,320 バイト | 同じ | 合った |

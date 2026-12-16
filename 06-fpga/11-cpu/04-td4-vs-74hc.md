@@ -495,7 +495,6 @@ nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
 | --- | --- | --- | --- |
 | 部品 | IC 10 個 (+ ROM・クロックの IC 3 個) | LUT4 42、DFF 17 (8640 と 6480 のうち) | LUT4 28、DFF 12 |
 | yosys 0.70+16 の内訳 | — | LUT 30、MUX2 16、ALU 9、DFF 17 | LUT 16、ALU 8、DFF 12 |
-| yosys 0.33 の内訳 | — | LUT 78、MUX2 40、ALU 9、DFF 17 | LUT 46、MUX2 12、ALU 8、DFF 12 |
 | 最高のクロック | 4.59 MHz (ROM の RC を入れると 2.79 MHz) | 203.87〜223.06 MHz | 191.24〜228.00 MHz |
 | 最も長い道 | 218 ns | 4.89 ns (指定なしの 1 回) | — |
 
@@ -520,7 +519,7 @@ nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
 
 ## シミュレーションでの確かめ
 
-iverilog 12、Verilator 5.042、yosys 0.33・0.70+16、nextpnr-himbaechel 0.11.1-63 で `sim/04-td4-74-run.sh` を走らせた。本文の `td4_74.v` `td4_xrom.v` は `sim/04-td4-74.v` `sim/04-td4-xrom.v`、
+iverilog 12、Verilator 5.042、yosys 0.70+16、nextpnr-himbaechel 0.11.1-63 で `sim/04-td4-74-run.sh` を走らせた。本文の `td4_74.v` `td4_xrom.v` は `sim/04-td4-74.v` `sim/04-td4-xrom.v`、
 試験台は `sim/04-td4-74-tb.v` と `sim/04-td4-74-wave-tb.v`、ピンは `sim/04-td4-xrom.cst` `sim/04-td4-full.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -533,8 +532,7 @@ iverilog 12、Verilator 5.042、yosys 0.33・0.70+16、nextpnr-himbaechel 0.11.1
 | ROM の RC 140 ns を入れた最短の周期 | 358 ns | 358 ns | 合った |
 | 図2の波形 | PC 91 ns、OP 146 ns、`s0` 166 ns、SEL 196 ns、SUM 238 ns、A 391 ns | 同じ (A = 9 で `PASS`) | 合った |
 | 合成 `td4_xrom` (Yosys 0.70+16) | LUT 30、MUX2 16、ALU 9、DFF 17 | LUT1 2 + LUT2 4 + LUT4 24、MUX2_LUT5 12 + MUX2_LUT6 4、ALU 9、DFFC 4 + DFFCE 12 + DFFP 1 | 合った |
-| 合成 `td4_xrom` (yosys 0.33) | LUT 78、MUX2 40 | LUT1 50 + LUT2 24 + LUT4 4、MUX2 24 + 12 + 4 | 合った |
-| 合成 `TD4.v` (Yosys 0.70+16 / 0.33) | DFF 12 | DFFC 4 + DFFCE 8 (両方) | 合った |
+| 合成 `TD4.v` (Yosys 0.70+16) | DFF 12 | DFFC 4 + DFFCE 8 | 合った |
 | 配置配線 `td4_xrom` | LUT4 42、DFF 17、203.87〜223.06 MHz | 204.29 (指定なし)・223.06・203.87・207.64 MHz (すべて PASS) | 合った |
 | 配置配線 `TD4.v` | LUT4 28、DFF 12、191.24〜228.00 MHz | 191.61 (指定なし)・218.67・191.24・228.00 MHz | 合った |
 

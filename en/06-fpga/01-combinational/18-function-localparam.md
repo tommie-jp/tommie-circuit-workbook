@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 0ef219d6ff53b0fd9038fba13547a6174614e86d
+ja: dcb05b4214ba8dfd156a581c5532d3d9f552f5d4
 ---
 
 # 1-18 Rewriting with function and localparam
@@ -239,7 +239,7 @@ cursors: [6.5ms]
 
 - 0x00 and 0x01 both have code8 0; only valid8 differs (the same reason `valid` is needed in 1-10)
 - The seg values are the same as the table of 1-8. `same_seg` was 1 for all 256 cases
-- Rewriting does not change the circuit. Yosys 0.33 `sat` proved that `same_seg` and `same_pri4` are always 1 (`SAT proof finished - no model found: SUCCESS!`).
+- Rewriting does not change the circuit. Yosys 0.70+16 `sat` proved that `same_seg` and `same_pri4` are always 1 (`SAT proof finished - no model found: SUCCESS!`).
   This means they agree not only for the inputs tried but for any input
 
 | Circuit | LUTs from `synth_gowin` |
@@ -251,7 +251,7 @@ cursors: [6.5ms]
 
 ## Verification by simulation
 
-The tools are Verilator 5.042 (the testbench of the text, `sim/18-function-localparam-tb.cpp`, built with `--cc --exe --build` and run), Icarus Verilog 12.0 and Yosys 0.33.
+The tools are Verilator 5.042 (the testbench of the text, `sim/18-function-localparam-tb.cpp`, built with `--cc --exe --build` and run), Icarus Verilog 12.0 and Yosys 0.70+16.
 The circuit is in `sim/18-function-localparam.v` (6 modules), and the example that tries to change a `localparam` in `sim/18-function-localparam-bad.v`.
 The modules are side by side in one file, so `-Wno-DECLFILENAME` was added for the lint and the build.
 

@@ -121,10 +121,9 @@ Recoding FSM `$fsm$\st$49' from module `\cycle5' using `auto' encoding:
 合成した `cycle5` のゲートの Verilog (`cycle5_syn`) で、S0 のビットの次の値はこうなった (yosys の出力のまま。`rst` は同期リセット)。
 
 ```verilog
-  assign _05_ = rst | go;
-  assign _06_ = st[0] & ~(_05_);
-  assign _07_ = _06_ | rst;
-  assign _04_ = _07_ | st[1];
+  assign _06_ = go | ~(st[0]);
+  assign _07_ = ~(st[1] | rst);
+  assign _04_ = ~(_06_ & _07_);
   always @(posedge clk)
     st[0] <= _04_;
 ```
@@ -208,11 +207,11 @@ trigger: CLK rising at 0s
 
 - 印の書き方は道具ごとに違う。Gowin EDA など各社の道具には、定義していない状態から戻す回路を残す設定がある。この題では yosys の属性だけを確かめた
 - ワンホットのまま安全にしたいなら、「立っているビットがちょうど 1 つ」を調べ、違えば S0 に戻す回路を足す (6-5 の終わり)
-- 印を付けた `cycle5_keep` は、ワンホットにしない分だけ FF が少ない。Tang Nano 9K 向けの `synth_gowin` では、`cycle5` が FF 5・LUT 7、`cycle5_keep` が FF 3・LUT 7 だった
+- 印を付けた `cycle5_keep` は、ワンホットにしない分だけ FF が少ない。Tang Nano 9K 向けの `synth_gowin` では、`cycle5` が FF 5・LUT 7、`cycle5_keep` が FF 3・LUT 5 だった
 
 ## 見るべき値
 
-PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.33) で実際に動かして得た値。
+PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.70+16) で実際に動かして得た値。
 
 | 見る所 | 値 |
 | --- | --- |
@@ -221,7 +220,7 @@ PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.33) で実際に動�
 | 定義していない符号の数 | RTL 3 個、合成した `cycle5_syn` 27 個 |
 | 戻るまでのクロック (`go` = 1) | `cycle5`・`cycle5_keep_syn` は 3 個とも 1。`cycle5_stay` は 3 個とも戻らない。`cycle5_syn` は 27 個とも戻らない |
 | 戻るまでのクロック (`go` = 0、`cycle5_syn`) | 1 個が 1、25 個が 2〜4、1 個 (全部 0) が戻らない |
-| `synth_gowin` の FF / LUT | `cycle5` 5 / 7、`cycle5_keep` 3 / 7 |
+| `synth_gowin` の FF / LUT | `cycle5` 5 / 7、`cycle5_keep` 3 / 5 |
 
 ## シミュレーションでの確かめ
 
@@ -233,7 +232,7 @@ PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.33) で実際に動�
 | yosys の符号の付け替え (`yosys -s sim/11-undefined-state-syn.ys -l`) | one-hot、表の 5 行 | 同じ。`cycle5_keep` は `FSM_DETECT` に出ない | 合った |
 | 押し込みの試験 (Icarus Verilog 12.0) | 本文の 10 行 | 同じ 10 行 | 合った |
 | 図2 の 20 クロック | レーンとバスの値 | 全クロックで同じ | 合った |
-| `synth_gowin` の FF / LUT | `cycle5` 5 / 7、`cycle5_keep` 3 / 7 | DFF 5・LUT2 5・LUT3 1・LUT4 1 と、DFFRE 3・LUT2 2・LUT3 4・LUT4 1 | 合った |
+| `synth_gowin` の FF / LUT | `cycle5` 5 / 7、`cycle5_keep` 3 / 5 | DFF 5・LUT2 5・LUT3 1・LUT4 1 と、DFFRE 3・LUT2 2・LUT3 2・LUT4 1 | 合った |
 
 確かめていないもの。
 

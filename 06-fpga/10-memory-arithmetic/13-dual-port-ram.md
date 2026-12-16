@@ -195,23 +195,22 @@ yosys -p "read_verilog sdpram.v; chparam -set ABITS 8 -set WIDTH 8 sdpram; synth
 
 配置配線は、8-11 と同じ考えの包み (`sim/13-dual-port-ram-wrap.v` の `sdpwrap`。番地・値・`we` を 1 本のシフトレジスタで入れ、読んだ値の排他的論理和を 1 本で出す) で通した。制約は `sim/13-dual-port-ram-wrap.cst`。
 
-| 番地 × 幅 | yosys 0.33 (`-json` 付き) | yosys 0.70+16 | nextpnr の BSRAM (0.70+16 の合成) |
-| --- | --- | --- | --- |
-| 16 語 × 8 | RAM16SDP4 × 2 + DFF × 8 | 同じ | 0 / 26 |
-| 256 語 × 8 | RAM16SDP4 × 32 + LUT と MUX2_LUT 302 | **DPX9B × 1** | 1 / 26 |
-| 1,024 語 × 16 | RAM16SDP4 × 256 + LUT と MUX2_LUT 2 876 | DPX9B × 1 | 1 / 26 |
-| 4,096 語 × 8 | RAM16SDP4 × 512 + LUT と MUX2_LUT 7 073 | DPB × 2 | 2 / 26 |
-| 32,768 語 × 8 | — | — | 16 / 26 |
+| 番地 × 幅 | yosys 0.70+16 | nextpnr の BSRAM |
+| --- | --- | --- |
+| 16 語 × 8 | RAM16SDP4 × 2 + DFF × 8 | 0 / 26 |
+| 256 語 × 8 | **DPX9B × 1** | 1 / 26 |
+| 1,024 語 × 16 | DPX9B × 1 | 1 / 26 |
+| 4,096 語 × 8 | DPB × 2 | 2 / 26 |
+| 32,768 語 × 8 | DPB × 16 + LUT 10 + DFF 1 | 16 / 26 |
 
-- 0.70+16 では、256 語以上が**ブロック RAM の 2 つの口の部品** (DPX9B・DPB) 1〜2 個になった。読み口を書き口と別に持つ形は、ブロック RAM の 2 つの口のうち 1 つを書き専用、もう 1 つを読み専用に使う
+- 256 語以上が**ブロック RAM の 2 つの口の部品** (DPX9B・DPB) になった。読み口を書き口と別に持つ形は、ブロック RAM の 2 つの口のうち 1 つを書き専用、もう 1 つを読み専用に使う
 - 16 語は、8-11 の 1 つの口の RAM と同じく LUT で作る RAM (`RAM16SDP4`) になった。`RAM16SDP4` の名前の SDP は simple dual port で、LUT の RAM ももとから口が 2 つある
-- 0.33 は `-json` を付けると、256 語以上も LUT の RAM を並べた回路になった (10-2 と同じ)。`-json` を付けないと、256 語は DPX9 × 1、4,096 語は DP × 2 だった
 - 4,096 語 × 8 (12-6 のロジックアナライザの大きさ) は 2 個。1 個 18 kbit (8-11) なので、32 kbit に 2 個要る
 - nextpnr の最高の周波数の見積りは、包みを含めて 16 語 582 MHz・256 語 412 MHz・4,096 語 321 MHz・32,768 語 174 MHz (どれも 27 MHz で PASS。`--seed` は振っていない)
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、`sim/13-dual-port-ram.v` (`sdpram`)・`sim/13-dual-port-ram-tb.v` (`tb_sdp`)・
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、`sim/13-dual-port-ram.v` (`sdpram`)・`sim/13-dual-port-ram-tb.v` (`tb_sdp`)・
 `sim/13-dual-port-ram-wrap.v` (`sdpwrap`)・`sim/13-dual-port-ram-wrap.cst` を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -219,7 +218,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で�
 | lint (`-Wall`) | 警告 0 件 | 0 件 | 合った |
 | 5 回の立ち上がりの RDATA | 00・11・00・33・22、PASS | 同じ | 合った |
 | 図2のバスの値 | 上の表 | VCD と同じ | 合った |
-| 合成 (0.33 `-json` 付き・無し / 0.70+16) | 上の表 | 同じ | 合った |
+| 合成 (0.70+16、`-json` の有無とも) | 上の表 | 同じ | 合った |
 | nextpnr の BSRAM と最高の周波数 | 上の表 | 同じ | 合った |
 
 32,768 語 × 8 は nextpnr の行だけを確かめた (合成の部品の数は表に書いていない)。
@@ -227,6 +226,6 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で�
 
 ## 出典
 
-自作。部品名 (RAM16SDP4・DPX9B・DPB・DPX9・DP) は yosys の `synth_gowin` が出した名前で、実行して確かめた (上の表)。
+自作。部品名 (RAM16SDP4・DPX9B・DPB) は yosys の `synth_gowin` が出した名前で、実行して確かめた (上の表)。
 
 参考: [Dual-ported RAM (Wikipedia)](https://en.wikipedia.org/wiki/Dual-ported_RAM)、[Yosys のドキュメント](https://yosyshq.readthedocs.io/projects/yosys/en/latest/)

@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (突き合わせる相手の CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1 の物)
 board: —
 device: SIM
-ja: 05f50b530127c8c3d8a49bfe784d1f301f4270c6
+ja: 62081cfc8228b8bb9290903228c6516e12d78be1
 ---
 
 # 11-15 Widening your own RV32I to 8 instructions — running the Hello GCC produced
@@ -175,8 +175,6 @@ trap: stopped at an instruction it cannot execute. 91 instructions, 32845 clocks
 UART: "Hello, RISC-V!\n" (15 characters, 0 framing errors)
 halt: exit_code = 0, 95 instructions, 32899 clocks (543 without waits), trap = 0, bad_addr = 0
 of 200 random programs (28503 instructions executed in total), 0 differ from PicoRV32
-== yosys 0.33 synth_gowin rv_cpu (8 instructions)
-ALU 93  DFF 4  DFFR 10  DFFRE 96  LUT1 1363  LUT2 136  LUT3 98  LUT4 359  MUX2_LUT5 844  MUX2_LUT6 417  MUX2_LUT7 208  MUX2_LUT8 103  RAM16SDP4 32
 == Yosys 0.70+16 synth_gowin rv_cpu (8 instructions)
 ALU 93  DFF 4  DFFR 10  DFFRE 96  LUT1 100  LUT2 37  LUT3 180  LUT4 169  MUX2_LUT5 111  MUX2_LUT6 28  MUX2_LUT7 10  MUX2_LUT8 4  RAM16SDP4 32
 PASS (all)
@@ -268,20 +266,19 @@ To widen your own CPU, the method is the same as in this exercise: pick out the 
 
 Only `rv_cpu` was synthesized with yosys `synth_gowin` (without the frame RAM).
 
-| Circuit | Yosys 0.70+16 (OSS CAD Suite) | yosys 0.33 (`/usr/bin/yosys`) |
-| --- | --- | --- |
-| Own 4 instructions (11-14) | LUT 359, MUX2 109, ALU 63, DFF 109, RAM16SDP4 32 | LUT 654, MUX2 261, ALU 63, DFF 109, RAM16SDP4 32 |
-| Own 8 instructions | LUT 486, MUX2 153, ALU 93, DFF 110, RAM16SDP4 32 | LUT 1956, MUX2 1572, ALU 93, DFF 110, RAM16SDP4 32 |
-| PicoRV32 (counted in 11-14) | LUT 1351, MUX2 285, ALU 352, DFF 573, RAM16SDP4 32 | LUT 1747, MUX2 406, ALU 424, DFF 573, RAM16SDP4 32 |
+| Circuit | Yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| Own 4 instructions (11-14) | LUT 359, MUX2 109, ALU 63, DFF 109, RAM16SDP4 32 |
+| Own 8 instructions | LUT 486, MUX2 153, ALU 93, DFF 110, RAM16SDP4 32 |
+| PicoRV32 (counted in 11-14) | LUT 1351, MUX2 285, ALU 352, DFF 573, RAM16SDP4 32 |
 
 - ALU grew from 63 to 93, by one more adder (30)
-- Adding 4 instructions grew the LUTs from 359 to 486 (Yosys 0.70+16). About a third of PicoRV32
-- With yosys 0.33, LUT and MUX2 grew more than 3 times. This is thought to be because the versions build the 3-way choice of the register value differently, but the cause was not checked. The numbers change a lot with the tool version (8-18)
+- Adding 4 instructions grew the LUTs from 359 to 486. About a third of PicoRV32
 - Not placed and routed
 
 ## Verification by simulation
 
-`sim/15-rv8-run.sh` was run with xPack GNU RISC-V Embedded GCC 15.2.0, Python 3.12, Verilator 5.042, iverilog 12, yosys 0.33 and Yosys 0.70+16.
+`sim/15-rv8-run.sh` was run with xPack GNU RISC-V Embedded GCC 15.2.0, Python 3.12, Verilator 5.042, iverilog 12 and Yosys 0.70+16.
 PicoRV32 is `ef203c2` of YosysHQ/picorv32. The files are `sim/15-rv8-cpu.v` `sim/15-ops.S` `sim/15-ops.hex` `sim/15-two.c` `sim/15-two.hex`
 (frame, testbench and Hello are `sim/13-rv-frame.v` `sim/13-rv-tb.v` `sim/13-hello.hex`; random programs come from `sim/14-rv-rand.py`).
 

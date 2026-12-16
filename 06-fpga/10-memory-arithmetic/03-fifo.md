@@ -280,17 +280,16 @@ yosys -p "read_verilog fifo4x4.v; synth_gowin -top fifo4x4 -json f.json; stat"
 
 | 道具 | RAM16SDP4 | LUT と MUX2_LUT の合計 | ALU |
 | --- | --- | --- | --- |
-| yosys 0.33 (`/usr/bin/yosys`) | 1 個 | 137 個 | 9 個 |
-| yosys 0.69+274 (OSS CAD Suite) | 1 個 | 18 個 | 9 個 |
+| yosys 0.70+16 (OSS CAD Suite) | 1 個 | 18 個 | 9 個 |
 
 - `mem` (4 ビット × 4 語) は、LUT で作る小さな RAM (RAM16SDP4) 1 個になった。10-2 と同じ部品
-- **同じ Verilog でも、道具の版で組み合わせ回路の数が 7 倍ほど違った。** 数を書くときは版を添える。
-  どちらが正しいという話ではなく、合成の結果の数は実機の速さや面積を決めるものではない
+- 合成の結果の数は、道具の版で変わることがある。**数を書くときは版を添える。**
+  また、この数だけで実機の速さや面積が決まるものではない
 - 数は合成の結果で、配置配線は通していない。実機で動かしたものではない
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 と Yosys 0.33 で、本文の `fifo4x4.v` `tb_fifo.v` を取り出して走らせ直した。
+Verilator 5.042 と Yosys 0.70+16 で、本文の `fifo4x4.v` `tb_fifo.v` を取り出して走らせ直した。
 置き場は `sim/03-fifo.v` と `sim/03-fifo-tb.v`。VCD から各立ち上がりの 0.1 µs 後の値を読んだ。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -302,7 +301,6 @@ Verilator 5.042 と Yosys 0.33 で、本文の `fifo4x4.v` `tb_fifo.v` を取り
 | 75・85・95 µs | COUNT 3・2・2、DOUT B・C・D | 同じ | 合った |
 | 105・115 µs | COUNT 1・0、DOUT 6・B、115 µs で EMPTY = 1 | 同じ | 合った |
 | 125 µs (空で POP) | COUNT 0 のまま | 同じ | 合った |
-| 合成 | RAM16SDP4 1、LUT と MUX2_LUT 137、ALU 9 | 同じ | 合った |
 | 合成 (Yosys 0.70+16) | RAM16SDP4 1、LUT と MUX2_LUT 18、ALU 9 | RAM16SDP4 1、LUT 15 (LUT1 2 + LUT2 6 + LUT3 2 + LUT4 5) + MUX2_LUT 3 = 18、ALU 9 | 合った |
 | 配置配線 (nextpnr-himbaechel 0.11.1-63、`--freq 27`、ピンは仮の番号) | (本文に無い) | `Max frequency` 237.59 MHz (PASS at 27.00 MHz)、LUT4 35、ALU 12、DFF 14、RAM16SDP4 1 | 補足 |
 

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 03683e826e1646388bb5462d4c290508e4ae4f0f
+ja: 882e7af4c4546442f0e3d22ebccd3e0cab35331e
 ---
 
 # 2-17 Why a divided signal is not used as a clock
@@ -194,7 +194,7 @@ The sequence of `cap` values, captured once every 2 clocks.
 - In the simulation without delays, `div_bad` took 1, 3, 5, 7. `clk_div` and `cnt` change at the same time, and the simulator happened to update `cnt` first. "It worked" in simulation guarantees nothing about which way the real hardware goes
 - In `div_good`, every flip-flop takes the value from just before the same rising edge of `clk`. There is no race of arrival order, so it takes 1, 3, 5, 7 whatever the routing delays (one clock later than `div_bad`)
 
-### Synthesis results (`synth_gowin` of Yosys 0.33)
+### Synthesis results (`synth_gowin` of Yosys 0.70+16)
 
 | Style | Flip-flops | Clock lines |
 | --- | --- | --- |
@@ -212,7 +212,7 @@ The `clk_div` of `div_bad` comes from the Q of a flip-flop, so whether it goes o
 
 ## Verification by simulation
 
-The tools are Verilator 5.042 (`--binary --timing --trace`, lint with `--lint-only -Wall --timing` for each module), Icarus Verilog 12.0 and Yosys 0.33. The circuit is in `sim/17-divided-clock.v` and the testbench in `sim/17-divided-clock-tb.v`. The waveforms in the figure (the `edges` of the logic fence) were compared one signal at a time with the change times in the VCD written by the run.
+The tools are Verilator 5.042 (`--binary --timing --trace`, lint with `--lint-only -Wall --timing` for each module), Icarus Verilog 12.0 and Yosys 0.70+16. The circuit is in `sim/17-divided-clock.v` and the testbench in `sim/17-divided-clock-tb.v`. The waveforms in the figure (the `edges` of the logic fence) were compared one signal at a time with the change times in the VCD written by the run.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |

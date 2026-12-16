@@ -667,15 +667,15 @@ IO_PORT "sec" IO_TYPE=LVCMOS33 DRIVE=8;
 - 52 番ピンはボードの 27 MHz の発振器、3 番と 4 番はボードの押しボタン (押すと 0)。どちらも Sipeed の例 (TangNano-9K-example) の制約ファイルと同じ番号。ボタンは FPGA の中でプルアップする (`PULL_MODE=UP`)
 - 合成は `synth_gowin -top top`、配置配線は `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C`、書き込みは `openFPGALoader -b tangnano9k` (8-4。未実行)
 
-| 種類 | Yosys 0.33 | Yosys 0.70+16 |
-| --- | --- | --- |
-| LUT (LUT1〜LUT4) | 90 (19 + 13 + 9 + 49) | 113 (33 + 16 + 15 + 49) |
-| MUX2_LUT | — | 30 |
-| フリップフロップ (DFFE・DFFR・DFFRE・DFFS・DFFSE) | 110 (4 + 64 + 30 + 6 + 6) | 110 (同じ) |
-| 桁上げの回路 (ALU) | 86 | 90 |
-| 入出力のバッファ (IBUF・OBUF) | 4 + 13 | 4 + 13 |
-| nextpnr の LUT4・ALU・DFF・IOB | — | 223・110・110・17 |
-| nextpnr の最高の周波数の見積り | — | 116.54〜133.12 MHz (27 MHz で PASS) |
+| 種類 | Yosys 0.70+16 |
+| --- | --- |
+| LUT (LUT1〜LUT4) | 113 (33 + 16 + 15 + 49) |
+| MUX2_LUT | 30 |
+| フリップフロップ (DFFE・DFFR・DFFRE・DFFS・DFFSE) | 110 (4 + 64 + 30 + 6 + 6) |
+| 桁上げの回路 (ALU) | 90 |
+| 入出力のバッファ (IBUF・OBUF) | 4 + 13 |
+| nextpnr の LUT4・ALU・DFF・IOB | 223・110・110・17 |
+| nextpnr の最高の周波数の見積り | 116.54〜133.12 MHz (27 MHz で PASS) |
 
 GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個 (Sipeed の Tang Nano 9K のページ) なので、どちらも 1〜2 % に収まる。
 
@@ -1228,7 +1228,7 @@ openFPGALoader -b tangnano20k clock.fs
 - GW2AR-18 の LUT4 は 20 736 個、フリップフロップは 15 552 個で、どちらも 1 % ほどに収まる
 - 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 241.84 MHz)
 - `clock.fs` は 4 618 782 バイト (gowin_pack)。書き込み (4 行目) は**未実行**
-- Yosys 0.33 (`/usr/bin/yosys`) は `-family gw2a` を知らないので、20K の合成には使えない (12-5)。9K の合成の結果は「Tang Nano 9K で組むとき」の表
+- 9K の合成の結果は「Tang Nano 9K で組むとき」の表
 
 ## 計器の設定
 
@@ -1332,7 +1332,7 @@ Tang Nano 20K の 27 MHz の発振器の ppm は、Sipeed のページでは確�
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の 10 の Verilog (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
+Verilator 5.042・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の 10 の Verilog (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
 `top20k.v` `tb_clock.v` `tb_clock27m.v` `tb_clock20k.v`) を取り出して走らせ直した。置き場は `sim/04-clock.v` (`clock.v`)・`sim/04-clock-tick.v`・
 `sim/04-clock-button.v`・`sim/04-clock-digit.v`・`sim/04-clock-seg7dec.v`・`sim/04-clock-top.v`・
 `sim/04-clock-tb.v` (`tb_clock`)・`sim/04-clock-27m-tb.v` (`tb_clock27m`)。
@@ -1350,13 +1350,10 @@ Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaec
 | 合成 (20K、0.70+16、`-family gw2a`) | LUT 110 (28 + 17 + 17 + 48)・MUX2_LUT 23・FF 110・ALU 90・IBUF 4・OBUF 13 | 同じ | 合った |
 | 配置配線 (20K、`--freq 27`) | LUT4 220・ALU 110・DFF 110・IOB 17、241.84〜266.95 MHz | 同じ (`--seed` 1・2・3 が 252.65・248.88・266.95 MHz、指定なしが 241.84 MHz。すべて PASS at 27.00 MHz) | 合った |
 | `gowin_pack` (20K) | 4 618 782 バイト | 同じ | 合った |
-| 合成 (9K) LUT | 90 (19 + 13 + 9 + 49) | 同じ | 合った |
-| 合成 (9K) FF | 110 (4 + 64 + 30 + 6 + 6) | 同じ | 合った |
-| 合成 (9K) ALU・IBUF・OBUF | 86・4・13 | 同じ | 合った |
 | 1 日のずれ | ±50 ppm で ±4.3 s、±20 ppm で ±1.7 s | 0.0864 × 50 = 4.32、0.0864 × 20 = 1.73 | 合った |
 | ベース電流 | 約 2.6 mA | (3.3 − 0.75) ÷ 1 kΩ = 2.55 mA | 合った |
-| 合成 (9K、Yosys 0.70+16) | LUT 90 (19 + 13 + 9 + 49)、FF 110、ALU 86、IBUF・OBUF 4・13 | LUT 113 (LUT1 33 + LUT2 16 + LUT3 15 + LUT4 49)、MUX2_LUT 30、FF 110 (4 + 64 + 30 + 6 + 6)、ALU 90、IBUF 4・OBUF 13 | 近い (版の差。LUT・ALU が多い。FF・IBUF・OBUF は同じ) |
-| 配置配線 (9K、nextpnr-himbaechel 0.11.1-63、`--freq 27`) | 116.54〜133.12 MHz、LUT4 223 | `Max frequency` 116.54〜133.12 MHz (`--seed` 1・2・3 と指定なしの 4 回、120.98 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 223、ALU 110、DFF 110、IOB 17 | 補足 |
+| 合成 (9K、Yosys 0.70+16) | LUT 113 (33 + 16 + 15 + 49)・MUX2_LUT 30・FF 110 (4 + 64 + 30 + 6 + 6)・ALU 90・IBUF 4・OBUF 13 | 同じ | 合った |
+| 配置配線 (9K、nextpnr-himbaechel 0.11.1-63、`--freq 27`) | 116.54〜133.12 MHz、LUT4 223 | `Max frequency` 116.54〜133.12 MHz (`--seed` 1・2・3 と指定なしの 4 回、120.98 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 223、ALU 110、DFF 110、IOB 17 | 合った |
 | `gowin_pack` (9K) | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
 
 配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた。

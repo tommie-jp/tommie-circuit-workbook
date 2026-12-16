@@ -1,7 +1,7 @@
 #!/bin/sh
 # 11-11 の確かめ: cpu8 を lint し、アセンブラ (11-6) で 4 本のプログラムを作り、
 # Verilator と iverilog で走らせる。yosys で cpu8 (メモリを除く) の大きさを数える
-# 使い方: sh 11-cpu8-run.sh   (Python 3.10 以上・Verilator 5.x・iverilog・yosys が要る)
+# 使い方: sh 11-cpu8-run.sh   (Python 3.10 以上・Verilator 5.x・iverilog が要る。合成は OSS CAD Suite で回す)
 set -eu
 cd "$(dirname "$0")"
 OUT=${OUT:-${TMPDIR:-/tmp}/cpu8-11-11}
@@ -30,12 +30,11 @@ for p in sum mul fib ops; do
   done
 done
 
-echo "== yosys $(yosys -V | cut -d' ' -f2) synth_gowin cpu8 (メモリを除く)"
-yosys -p "read_verilog 11-cpu8.v; synth_gowin -top cpu8; stat" | sed -n '/Printing statistics/,$p' \
-  | grep -E '^ +(ALU|DFF|LUT|MUX2)' | awk '!seen[$0]++' || true
 if [ -x "$OSS/yosys" ]; then
   echo "== $("$OSS/yosys" -V | cut -d' ' -f1-2) synth_gowin cpu8 (メモリを除く)"
   "$OSS/yosys" -p "read_verilog 11-cpu8.v; synth_gowin -top cpu8; stat" | sed -n '/Printing statistics/,$p' \
     | grep -E '^ +[0-9]+ +(ALU|DFF|LUT|MUX2)' | awk '!seen[$0]++' || true
+else
+  echo "SKIP 合成 (OSS CAD Suite が無い: $OSS)"
 fi
 if [ $fails -eq 0 ]; then echo "PASS (全部)"; else echo "FAIL: $fails 件"; exit 1; fi

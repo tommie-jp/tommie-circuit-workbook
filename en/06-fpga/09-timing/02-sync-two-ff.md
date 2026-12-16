@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 188e84a588450e27f8a84ee781c7e09049cc7590
+ja: 3209a577b80ac83299f0c1ab8c14bb47d2201d34
 ---
 
 # 9-2 Receive an outside signal with two flip-flops
@@ -449,7 +449,7 @@ IO_LOC "sync_out" 38;
 IO_LOC "ff1_out" 37;
 ```
 
-Synthesis and place-and-route were run with the 3 steps of 8-4 (yosys 0.69+274, nextpnr 0.11.1-54. The board was not programmed).
+Synthesis and place-and-route were run with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-63. The board was not programmed).
 
 ```bash
 # bash on WSL2
@@ -522,7 +522,7 @@ DIO0 − DIO1 is close to 37.04 ns (in 8 ns steps, a single value wanders by abo
 
 ## Verification by simulation (including items out of scope)
 
-The 3 files of the text were run again with Verilator 5.042 and Yosys 0.33. They are at `sim/02-sync-two-ff.v` `sim/02-sync-two-ff-top.v` `sim/02-sync-two-ff-tb.v`.
+The 3 files of the text were run again with Verilator 5.042 and Yosys 0.70+16. They are at `sim/02-sync-two-ff.v` `sim/02-sync-two-ff-top.v` `sim/02-sync-two-ff-tb.v`.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -535,11 +535,11 @@ The 3 files of the text were run again with Verilator 5.042 and Yosys 0.33. They
 | 20K synthesis (`synth_gowin -family gw2a`, Yosys 0.70+16) | DFF 2, IBUF 2, OBUF 2, LUT 0 | the same | Agrees |
 | 20K place-and-route (nextpnr-himbaechel 0.11.1-63, `GW2AR-LV18QN88C8/I7`, `--freq 27`) | `Max frequency` 3759.40 MHz (PASS at 27.00 MHz), DFF 2, IOB 4, LUT4 0 | the same | Agrees |
 | 20K `gowin_pack -d GW2A-18C` | a bitstream is made | the `.fs` was made (4,618,782 bytes. Not programmed) | Agrees |
-| 9K synthesis (`synth_gowin`, Yosys 0.33 and 0.70+16) | DFF 2, IBUF 2, OBUF 2, LUT 0 | the same (cells 6) | Agrees |
+| 9K synthesis (`synth_gowin`, Yosys 0.70+16) | DFF 2, IBUF 2, OBUF 2, LUT 0 | the same (cells 6) | Agrees |
 | 9K place-and-route (nextpnr-himbaechel 0.11.1-63, `--freq 27`) | `Max frequency` 1166.86 MHz (PASS at 27.00 MHz) | the same. LUT4 0, DFF 2 | Agrees |
 | 9K `gowin_pack` | a bitstream is made | the `.fs` was made (not programmed) | Agrees |
 
-The constraint files are `sim/02-sync-two-ff-20k.cst` for the 20K and `sim/02-sync-two-ff.cst` for the 9K. The 9K place-and-route was run again with the versions in the table (the steps in the 9K subsection used Yosys 0.69+274 and nextpnr 0.11.1-54).
+The constraint files are `sim/02-sync-two-ff-20k.cst` for the 20K and `sim/02-sync-two-ff.cst` for the 9K.
 Numbers not checked: the pin delay, the measurement with the AD3 and the metastability waveform (hardware is needed).
 
 ## Sources

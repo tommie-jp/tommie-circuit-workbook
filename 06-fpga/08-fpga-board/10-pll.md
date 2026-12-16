@@ -457,12 +457,12 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 gowin_pack -d GW1N-9C -o top.fs pnr.json
 ```
 
-| 見る所 | 9K の結果 (yosys 0.33 と 0.69+274 は同じ数) |
+| 見る所 | 9K の結果 (yosys 0.70+16・nextpnr 0.11.1-63) |
 | --- | --- |
 | `stat` の部品 | 20K と同じ (rPLL 1・ALU 5・DFFR 5・DFFRE 1・LUT1 7・LUT4 2・MUX2_LUT5 3・MUX2_LUT6 1) |
 | nextpnr の使った量 | IOB 3 / 276・LUT4 15 / 8,640・ALU 6 / 6,480・DFF 6 / 6,480・**rPLL 1 / 2** |
 | `pnr.json` の rPLL の設定 | `FCLKIN` 27.0・`IDIV_SEL` 0・`FBDIV_SEL` 3・`ODIV_SEL` 4 |
-| 108 MHz の最高の周波数の見積り | 216.73 MHz (0.69 の結果。PASS at 108.00 MHz) |
+| 108 MHz の最高の周波数の見積り | 216.73 MHz (PASS at 108.00 MHz) |
 
 - 27 MHz の入口 (`pll.clock_in`) は専用のクロックの配線だけで通った (nextpnr の報告)
 - **右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので、この本の測る線には使わない (0-3)。IO38 は 3.3 V
@@ -521,7 +521,7 @@ trigger: out_2m rising at 0s
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack・`gowin_pll` で、本文のファイルを走らせ直した。置き場は `sim/10-pll-div2m.v` `sim/10-pll.v` `sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst` `sim/10-pll-tb.v` (9K は `sim/10-pll-pll108.v` `sim/10-pll.cst`)。
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack・`gowin_pll` で、本文のファイルを走らせ直した。置き場は `sim/10-pll-div2m.v` `sim/10-pll.v` `sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst` `sim/10-pll-tb.v` (9K は `sim/10-pll-pll108.v` `sim/10-pll.cst`)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -537,9 +537,9 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 20K の 108 MHz の最高の周波数 | 442.87 MHz (PASS at 108.00 MHz) | 442.87 MHz (配線前の見積りは 552.79 MHz) | 合った |
 | 20K の `top.fs` の大きさ | (記載なし) | 1,358 行・4,618,782 バイト | 通った |
 | 9K の `gowin_pll` の表 (`GW1NR-9 C6/I5`) | 9K の小節の 6 行 | 6 行とも同じ (100.286・50.143・3.375・594.000 MHz を含む) | 合った |
-| 9K の合成・配置配線 (`GW1NR-LV9QN88PC6/I5`) | 部品は 20K と同じ数・IOB 3 / 276・LUT4 15 / 8,640・ALU 6 / 6,480・DFF 6 / 6,480・rPLL 1 / 2・`ODIV_SEL` 4 | 同じ (0.33 と 0.70+16 の `json` とも) | 合った |
+| 9K の合成・配置配線 (`GW1NR-LV9QN88PC6/I5`) | 部品は 20K と同じ数・IOB 3 / 276・LUT4 15 / 8,640・ALU 6 / 6,480・DFF 6 / 6,480・rPLL 1 / 2・`ODIV_SEL` 4 | 同じ | 合った |
 | 9K の `pll.clock_in` の配線 | 専用のクロックの配線だけで通る | `net was routed using global resources only` | 合った |
-| 9K の 108 MHz の最高の周波数 | 216.73 MHz (PASS at 108.00 MHz) | 216.73 MHz (0.70+16 の `json`)。0.33 の `json` では 202.88 MHz | 合った (0.33 は版の差で近い) |
+| 9K の 108 MHz の最高の周波数 | 216.73 MHz (PASS at 108.00 MHz) | 216.73 MHz | 合った |
 | 9K の `top.fs` の大きさ | (記載なし) | 2,069,320 バイト | 合った |
 
 確かめていない数: 108 MHz が実際に出ること (PLL の中身はシミュレーションできない)、`GW2AR-18 C8/I7` の設定値が実機で通ること (`gowin_pll` の一覧で「untested」)、AD3 の測定 (実機が要る)。

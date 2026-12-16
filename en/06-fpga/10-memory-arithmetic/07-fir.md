@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 7a6319ae90905f0a29bd39b0e13a2734a71a40f5
+ja: b644c805b4612b46b4cc74ab13df1597e56d9ab2
 ---
 
 # 10-7 FIR filter
@@ -280,17 +280,17 @@ cursors: [50us, 190us]
 yosys -p "read_verilog fir5.v; synth_gowin -top fir5 -json f.json; stat"
 ```
 
-| Part | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| DFF (DFFRE) | 48 | 48 |
-| ALU | 12 | 12 |
-| LUT (LUT1–LUT4) | 133 | 205 |
-| MUX2_LUT | 67 | 134 |
-| Multiplier (MULT9X9 and others) | 0 | 0 |
+| Part | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| DFF (DFFRE) | 48 |
+| ALU | 12 |
+| LUT (LUT1–LUT4) | 205 |
+| MUX2_LUT | 134 |
+| Multiplier (MULT9X9 and others) | 0 |
 
 - The 48 DFFs are the delay line, 8 bits × 5, and the 8 bits of y. `ce` goes into the enable input (CE) of the DFFs, so they become DFFRE, and the LUT and MUX counts were the same as for the form without `ce`
-- The coefficients were written as shifts and additions, so no multiplier is used. Written as constant multiplications (`12'd6 * d2`) it also used 0 multipliers (in both versions; see the verification below)
-- The sum of 5 numbers was built mostly from LUTs, not from a row of ALUs (two-input adders). The LUT count differs by about 1.5 times between the versions
+- The coefficients were written as shifts and additions, so no multiplier is used. Written as constant multiplications (`12'd6 * d2`) it also used 0 multipliers (see the verification below)
+- The sum of 5 numbers was built mostly from LUTs, not from a row of ALUs (two-input adders).
 - More taps means more numbers to multiply and add. If a coefficient cannot be written as a sum of powers of 2, use a multiplier or the iterative multiplication of 10-4
 - The numbers are synthesis results, not something run on hardware
 
@@ -885,16 +885,16 @@ gowin_pack -d GW1N-9C -o fir_top_9k.fs pnr9k.json
 openFPGALoader -b tangnano9k fir_top_9k.fs
 ```
 
-| What to look at | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| LUT (LUT1–LUT4) | 215 (86 + 18 + 15 + 96) | 157 (11 + 23 + 14 + 109) |
-| MUX2_LUT | 76 (MUX2_LUT5 53, MUX2_LUT6 18, MUX2_LUT7 5) | 88 (MUX2_LUT5 56, MUX2_LUT6 20, MUX2_LUT7 8, MUX2_LUT8 4) |
-| ALU | 45 | 35 |
-| FF (DFFR, DFFRE, DFFSE) | 78 (6 + 71 + 1) | 78 (6 + 71 + 1) |
-| IBUF, OBUF | 3, 11 | 3, 11 |
-| nextpnr LUT4 (LUT + ALU) | — | 199 / 8 640 |
-| nextpnr ALU, DFF, IOB | — | 42, 78 / 6 480, 14 / 276 |
-| nextpnr maximum frequency estimate | — | 94.82–102.34 MHz (PASS at 27 MHz) |
+| What to look at | yosys 0.70+16 |
+| --- | --- |
+| LUT (LUT1–LUT4) | 157 (11 + 23 + 14 + 109) |
+| MUX2_LUT | 88 (MUX2_LUT5 56, MUX2_LUT6 20, MUX2_LUT7 8, MUX2_LUT8 4) |
+| ALU | 35 |
+| FF (DFFR, DFFRE, DFFSE) | 78 (6 + 71 + 1) |
+| IBUF, OBUF | 3, 11 |
+| nextpnr LUT4 (LUT + ALU) | 199 / 8 640 |
+| nextpnr ALU, DFF, IOB | 42, 78 / 6 480, 14 / 276 |
+| nextpnr maximum frequency estimate | 94.82–102.34 MHz (PASS at 27 MHz) |
 
 - lint gives 0 warnings (Verilator 5.053). `tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) is `tb_fir_sweep` with `fir_top` replaced by `fir_top_9k`; it gives PASS (10 483 samples), and the gains of the 23 points are the same values as `07-fir-sweep.csv` (5 kHz −2.94 dB, 10 kHz −12.77 dB, 15 kHz −35.94 dB)
 - There are 0 multipliers (MULT9X9 and others) on the 9K too. It uses about 2 % of the 8 640 LUT4s of the GW1NR-9, and fits easily, like the 20K (LUT4 182 / 20 736)
@@ -959,7 +959,7 @@ notes:
 
 ## Verification by simulation
 
-`sim/07-fir.v` (`fir5`), `sim/07-fir-tb.v` (`tb_fir`), `sim/07-fir-top.v` (`fir_top`), `sim/07-fir-top.cst` and `sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) were run with Verilator 5.042, Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+`sim/07-fir.v` (`fir5`), `sim/07-fir-tb.v` (`tb_fir`), `sim/07-fir-top.v` (`fir_top`), `sim/07-fir-top.cst` and `sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) were run with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
 The wrapper, constraints and sweep of the 9K are `sim/07-fir-top-9k.v` (`fir_top_9k`), `sim/07-fir-top-9k.cst` and `sim/07-fir-sweep-9k-tb.v` (`tb_fir_sweep_9k`), run with Verilator 5.053.
 In `sim/` of this exercise the 20K came first, so `07-fir-top` without a mark is the 20K and `-9k` is the 9K (the opposite of `-20k` in the exercises of Chapter 12).
 After `ce` was added to `fir5`, all the items of the first half were run again.
@@ -972,8 +972,8 @@ After `ce` was added to `fir5`, all the items of the first half were run again.
 | 255 and 0 alternating | 166, 174, 162, 138, then constant 128 | same | Agrees |
 | 10 000 random samples | same as the reference model | PASS | Agrees |
 | sequence of Y in Fig. 2 | the three rows above | same as the VCD | Agrees |
-| synthesis (0.33 / 0.70+16) | the table above | same | Agrees |
-| synthesis of the form written with constant `*` (0.33 / 0.70+16) | 0 multipliers | ALU 22, DFF 48 / ALU 22, DFF 48, 0 multipliers in both (`sim/07-fir-mul.v`) | Agrees |
+| synthesis (0.70+16) | the table above | same | Agrees |
+| synthesis of the form written with constant `*` (0.70+16) | 0 multipliers | ALU 22, DFF 48, 0 multipliers (`sim/07-fir-mul.v`) | Agrees |
 | lint of the 20K circuit (`-Wall`) | 0 warnings | 0 | Agrees |
 | SPI command and CLK count | 0x01 0xF0 0x00 (CH7), 24 CLKs | all 10 483 samples (PASS) | Agrees |
 | sampling frequency | 40 kHz | 10 483 samples in 262 ms (40.0 kHz) | Agrees |
@@ -982,7 +982,7 @@ After `ce` was added to `fir5`, all the items of the first half were run again.
 | connections of Fig. 3 and Fig. 4 | the same | same netlist (`npm run parity`) | Agrees |
 | lint of the 9K (`-Wall`, `fir_top_9k` as top level) | 0 warnings | 0 | Agrees |
 | sweep of the 9K (`tb_fir_sweep_9k`) | PASS, the 23 points the same as `07-fir-sweep.csv` | the same (10 483 samples, no difference with `diff`) | Agrees |
-| synthesis of the 9K (0.33 / 0.70+16) | LUT 215 / 157, ALU 45 / 35, FF 78 / 78, 0 multipliers | the same | Agrees |
+| synthesis of the 9K (0.70+16) | LUT 157, ALU 35, FF 78, 0 multipliers | the same | Agrees |
 | place-and-route of the 9K (27 MHz) | 94.82–102.34 MHz. LUT4 199, ALU 42, DFF 78, IOB 14 | the same (`--seed` 1, 2, 3 gave 98.78, 94.82, 102.34 MHz, no seed 98.41 MHz) | Agrees |
 | `gowin_pack` of the 9K | 2 069 320 bytes | the same | Agrees |
 | connections of Fig. 6 and Fig. 7 | the same | same netlist (`npm run parity`) | Agrees |

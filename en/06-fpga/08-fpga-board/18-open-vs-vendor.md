@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 4fb00cbd79105f96847af9a77c9999c52dc07bc4
+ja: 8d4c5fb91f2b928ca0cba1f517311c86a5cce183
 ---
 
 # 8-18 Comparing the results of open tools and vendor tools
@@ -285,7 +285,7 @@ were passed with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (the
 | 9K: size of `.fs` | 2,069,320, 2,069,320, 3,556,680 | same | Agrees |
 | Gowin EDA | (not run) | — | Not applicable |
 
-The 20K resource counts of 8-4 and 8-13 were the same as 8-4 (LUT4 41) and the table of 8-16 (LUT4 74). The 9K counts of 8-4 were the same as the `top` (0.69) row of the table of 8-8.
+The 20K resource counts of 8-4 and 8-13 were the same as 8-4 (LUT4 41) and the table of 8-16 (LUT4 74). The 9K counts of 8-4 were the same as the `top` row of the table of 8-8.
 
 ## Sources
 

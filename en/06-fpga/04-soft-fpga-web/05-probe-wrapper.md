@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: WEB
-ja: a28df0dc3d52073474acbeb0c8ab384f423a625c
+ja: 1733dcde204525f9a70e078230ae06288b26319c
 ---
 
 # 4-5 Bringing a signal you want to see to the outside — a thin top-level wrapper
@@ -113,7 +113,7 @@ endmodule
 - Leaving even one original port empty (like `.o_tx_bit()`) makes `-Wall` lint warn `PINCONNECTEMPTY` (empty pin) (checked). That is another reason to pass them all through
 - Name the file `uart_probe_top.v`, the same as the module. If it differs, `-Wall` warns `DECLFILENAME`
 - Lint of the 4 files together (`verilator --lint-only -Wall uart_probe_top.v uart_top.v uart_tx.v uart_rx.v --top-module uart_probe_top`) passes with no warnings on Verilator 4.200, 5.042 and 5.048 alike (checked)
-- A hierarchical reference is **a construct for simulation**. When the synthesis tool Yosys 0.33 read the same 4 files, it took `u_core.u_tx.clk_cnt` as an unknown wire and warned that `o_tx_cnt` was "connected to nothing" (checked). Remove this wrapper when you put the design on a real FPGA (Chapter 6)
+- A hierarchical reference is **a construct for simulation**. When the synthesis tool Yosys 0.70+16 read the same 4 files, it took `u_core.u_tx.clk_cnt` as an unknown wire and warned that `o_tx_cnt` was "connected to nothing" (checked). Remove this wrapper when you put the design on a real FPGA (Chapter 6)
 
 ## Connecting it (harness, build, screen)
 
@@ -220,7 +220,7 @@ Only Verilator 5.042 is installed, so lint on 4.200 and 5.048, and the Emscripte
 | Warning with an empty port | `PINCONNECTEMPTY` | the same warning appeared | Agrees |
 | Warning with a different file name | `DECLFILENAME` | the same warning appeared | Agrees |
 | Thin wrapper (5.042) | builds. `clk_cnt=14` at step 2, 13 at 3, 0 at 16 | the same | Agrees |
-| Yosys 0.33 reading the wrapper | takes `u_core.u_tx.clk_cnt` as an unknown wire | an `implicitly declared` warning appeared at the 2 places of `clk_cnt` | Agrees |
+| Yosys 0.70+16 reading the wrapper | takes `u_core.u_tx.clk_cnt` as an unknown wire | an `implicitly declared` warning appeared at the 2 places of `clk_cnt` | Agrees |
 | `step` and `tx_cnt` of the table (15 at 1, 14 at 2, 0 at 16, 15 at 17, 15 at 33, 8 at 40) | the table of values to check | matches the `tx_cnt` sequence of Fig. 1 (0, 15, 14 … 0, 15) and the countdown 15 → 0 (33 computed as 17 + 16, 40 as 33 + 7) | Agrees |
 | Edges of `TXD` in Fig. 1 (0 at 2 ms, 1 at 18 ms) | the table of values to check | matches the run of 4-6 (`txd` is 0 at step 2 and 1 at 18) | Agrees |
 | lint on 4.200 and 5.048, `tx_cnt` display in the browser, builds other than `bench` | as in the table | needs those versions, Emscripten and a browser | Out of scope |

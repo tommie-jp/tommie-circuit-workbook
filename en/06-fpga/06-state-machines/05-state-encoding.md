@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: 834706bd57b1ebb4d6acb3ebe18b3ae4feaaec58
+ja: e31e7725cbe8cf2a11074d10aa461c8e693b504a
 ---
 
 # 6-5 State encoding — binary, one-hot, Gray
@@ -324,7 +324,7 @@ trigger: CLK rising at 0s
 
 ## Values to check
 
-Values obtained by actually running Verilator (5.042) and yosys (0.33) on a PC.
+Values obtained by actually running Verilator (5.042) and yosys (0.70+16) on a PC.
 
 | Measure | Value |
 | --- | --- |

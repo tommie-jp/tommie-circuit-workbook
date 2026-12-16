@@ -121,7 +121,7 @@ lint は警告 0 件で通った。
 
 ## 合成と配置配線
 
-道具は OSS CAD Suite の yosys 0.69+274 と nextpnr-himbaechel 0.11.1-54 (8-3)。
+道具は OSS CAD Suite の yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 (8-3)。
 桁数は yosys の `chparam` で変える。
 
 ```bash
@@ -223,7 +223,7 @@ nextpnr は終了コード 1 で止まった (`--write` のファイル `p300.js
 
 | 項目 | 見るべき値 | どこで得たか |
 | --- | --- | --- |
-| 8 桁の最高の周波数 | 310.75 MHz | nextpnr 0.11.1-54 の出力 (`--seed` 既定) |
+| 8 桁の最高の周波数 | 310.75 MHz | nextpnr 0.11.1-63 の出力 (`--seed` 既定) |
 | 16 桁の最高の周波数 | 272.18 MHz | 同上 |
 | 32 桁の最高の周波数 | 218.05 MHz | 同上 |
 | 32 桁の一番遅い経路 | 4.59 ns (論理 4.17 ns + 配線 0.41 ns) | 同上 |
@@ -233,7 +233,7 @@ nextpnr は終了コード 1 で止まった (`--write` のファイル `p300.js
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 と Yosys 0.33 で lint と合成を確かめたあと、OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で、
+Verilator 5.042 と Yosys 0.70+16 で lint と合成を確かめたあと、OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で、
 本文のコマンドのまま合成と配置配線を走らせ直した (本文の `top_fmax.v`・`fmax.cst` と 2-4 の `counter.v`)。
 置き場は `sim/03-fmax-report.v`・`sim/03-fmax-report-counter.v`・`sim/03-fmax-report.cst`。
 `--seed` は 1〜5 と、指定しない場合を走らせた。`gowin_pack` は通していない (この題は報告を読む題で、書き込まない)。
@@ -246,19 +246,18 @@ Verilator 5.042 と Yosys 0.33 で lint と合成を確かめたあと、OSS CAD
 | W = 8 の経路 | 3.22 ns | 同じ (310.75 MHz の逆数) | 合った |
 | `--seed` の表 (1〜5) | W = 8: 316.36・310.75・310.75・310.75・310.75、W = 16: 272.18 のまま、W = 32: 218.05・220.80・218.05・218.05・218.05 | 15 個とも同じ | 合った |
 | 配置配線後の LUT4・ALU・DFF (nextpnr の `Device utilisation`) | 12・10・8 / 20・18・16 / 36・34・32 | 同じ | 合った |
-| 合成直後 (yosys の `stat`) | (本文の表の数は nextpnr の値) | ALU 8・16・32、DFFR 8・16・32、LUT1 2 | 版の差ではなく数え方の差 |
+| 合成直後 (yosys の `stat`) | (本文の表の数は nextpnr の値) | ALU 8・16・32、DFFR 8・16・32、LUT1 2 | 数え方の差 (合っている) |
 | `--freq 300` (W = 32) | FAIL、終了コード 1、`p300.json` は書かれる | `ERROR: Max frequency ... 218.05 MHz (FAIL at 300.00 MHz)`、終了コード 1 | 合った |
 
 - `--freq 300` で配置の途中に出る見積り (193.27 MHz) は、最後の 218.05 MHz とは別の行である。FAIL の判定は最後の値で出る
 - nextpnr の ALU 10 は、yosys の ALU 8 に 2 個足された数である (W = 16・32 も 2 個ずつ)。LUT4 12 は、LUT1 の 2 個に ALU の 10 個を足した数 (20 = 2 + 18、36 = 2 + 34)。
   本文の表の LUT4・ALU は、nextpnr の `Device utilisation` の値と読む
-- 版の差は出なかった (Yosys 0.70+16・nextpnr 0.11.1-63 は、本文の版と同じ数を出した)
 - 実機の最高の周波数 (PLL で上げて測る) は実機が要るので確かめていない
 
 ## 出典
 
 自作。
 
-- `Max frequency`・クリティカルパスの報告の形: nextpnr-himbaechel 0.11.1-54 の出力 (0.11.1-63 でも同じ値を確かめた)
+- `Max frequency`・クリティカルパスの報告の形: nextpnr-himbaechel 0.11.1-63 の出力
 - 打ち方 (`--device`・`--vopt family`): [Apicula](https://github.com/YosysHQ/apicula) の README の Tang Nano 9K の節 (8-4)
 - セットアップとホールド: 9-1

@@ -198,7 +198,7 @@ trigger: de rising at 0s
 
 ## 合成・配置配線
 
-yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3) で、8-25 の 20K の打ち方で通した (書き込みは未実行)。8-16 と同じく新しい yosys を使う。
+yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3) で、8-25 の 20K の打ち方で通した (書き込みは未実行)。
 
 | 見る所 | 値 |
 | --- | --- |

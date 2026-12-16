@@ -242,13 +242,13 @@ trigger: CLK rising at 0s
 
 ## 合成すると
 
-Tang Nano 9K 向けの `synth_gowin` (yosys 0.33) で数えた。FF は DFFR・DFFS・DFF の合計、LUT は LUT1〜LUT4 の合計。
+Tang Nano 9K 向けの `synth_gowin` (yosys 0.70+16) で数えた。FF は DFFR・DFFS・DFF の合計、LUT は LUT1〜LUT4 の合計。
 
 | 回路 | FF | LUT | そのほか |
 | --- | --- | --- | --- |
 | `seq_rom` (表 1 枚) | 3 | 3 | — |
-| 6-4 の `seq_moore` (`case`) | 3 | 4 | — |
-| `mul_uctl` (マイクロプログラム) | 9 | 20 | MUX2_LUT5 6・MUX2_LUT6 3 |
+| 6-4 の `seq_moore` (`case`) | 3 | 5 | — |
+| `mul_uctl` (マイクロプログラム) | 9 | 69 | MUX2_LUT5 31・MUX2_LUT6 15・MUX2_LUT7 7・MUX2_LUT8 3 |
 | 6-8 の `mul_ctl` (`case`) | 5 | 5 | — |
 
 - `seq_rom` の FF が 4 でなく 3 なのは、`detect` の列が「次の状態の最上位ビット」と同じ値だから。yosys が同じ値の FF を 1 つにまとめた
@@ -257,7 +257,7 @@ Tang Nano 9K 向けの `synth_gowin` (yosys 0.33) で数えた。FF は DFFR・D
 
 ## 見るべき値
 
-PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.33) で実際に動かして得た値。
+PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.70+16) で実際に動かして得た値。
 
 | 見る所 | 値 |
 | --- | --- |
@@ -266,7 +266,7 @@ PC の Icarus Verilog (12.0)・Verilator (5.042)・yosys (0.33) で実際に動�
 | `mul_uctl` と `mul_ctl` の食い違い (10 万クロック) | 0 |
 | 全 65 536 組の積 | 誤り 0、クロック数が 2b + 2 でない組 0 |
 | 5 × 3 の `start` から `done` まで (図2 の ΔX) | 8 クロック |
-| FF / LUT | `seq_rom` 3 / 3、`mul_uctl` 9 / 20 |
+| FF / LUT | `seq_rom` 3 / 3、`mul_uctl` 9 / 69 |
 
 ## シミュレーションでの確かめ
 

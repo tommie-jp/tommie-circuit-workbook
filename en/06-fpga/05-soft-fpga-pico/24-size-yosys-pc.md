@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: adf8d1ef7a209e1d4298f5f9368f8d82c6e091cb
+ja: 48b55514501319d26d75e6b03bf845abd82e8407
 ---
 
 # 5-24 Counting circuit size — yosys synthesis and one clock run on a PC
@@ -23,15 +23,15 @@ The circuits (`counter.v` from 2-4, `blink.v` from 2-7, `TD4.v` from 5-8, `many.
 
 ## Circuit size and PC reference values
 
-The size was counted with `synth_gowin` of yosys 0.33 (for the FPGA of the Tang Nano 9K). The PC value is the same Verilog turned into C++ with Verilator 5.048 (`-O3`, `sfa-dev`),
+The size was counted with `synth_gowin` of yosys 0.70+16 (for the FPGA of the Tang Nano 9K). The PC value is the same Verilog turned into C++ with Verilator 5.048 (`-O3`, `sfa-dev`),
 built with g++ (`-O2`) and run on a PC (Intel Core Ultra 9 285K): the mean of the two `eval()` calls, on the rising and the falling edge.
 
 | Circuit | FF | LUT, MUX | Adder stages (ALU) | One clock on the PC (reference) |
 | --- | --- | --- | --- | --- |
-| 8-bit counter | 8 | 0 | 8 | about 29 ns |
-| 32-bit counter | 32 | 0 | 32 | about 32 ns |
-| TD4 | 12 | 58 | 8 | about 31 ns |
-| `blink` (CLK_HZ = 1000) | 10 | 7 | 9 | about 29 ns |
+| 8-bit counter | 8 | 1 | 8 | about 29 ns |
+| 32-bit counter | 32 | 1 | 32 | about 32 ns |
+| TD4 | 12 | 16 | 8 | about 31 ns |
+| `blink` (CLK_HZ = 1000) | 10 | 14 | 9 | about 29 ns |
 | `many` (N = 16) | — | — | — | about 30 ns |
 | `many` (N = 256) | 8192 (calculated: 32 × 256) | — | — | about 1290 ns |
 
@@ -53,16 +53,16 @@ The table above is the values to check for this exercise (the yosys counts and t
 
 ## Verification by simulation (including items out of scope)
 
-Checked with yosys 0.33 (`synth_gowin`), Verilator 5.048 (`sfa-dev`, `-O3`) and g++ (`-O2`).
+Checked with yosys 0.70+16 (`synth_gowin`), Verilator 5.048 (`sfa-dev`, `-O3`) and g++ (`-O2`).
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
-| 8-bit counter FF / LUT, MUX / ALU | 8 / 0 / 8 | DFFR 8, ALU 8, LUT 0 | Agrees |
-| 32-bit counter | 32 / 0 / 32 | DFFR 32, ALU 32, LUT 0 | Agrees |
-| TD4 | 12 / 58 / 8 | FF 12 (DFFC 4 + DFFCE 8), LUT 46 + MUX2 12 = 58, ALU 8 | Agrees |
-| `blink` (CLK_HZ = 1000) | 10 / 7 / 9 | FF 10 (DFFR 9 + DFFRE 1), LUT 6 + MUX2 1 = 7, ALU 9 | Agrees |
+| 8-bit counter FF / LUT, MUX / ALU | 8 / 1 / 8 | DFFR 8, ALU 8, LUT1 1 | Agrees |
+| 32-bit counter | 32 / 1 / 32 | DFFR 32, ALU 32, LUT1 1 | Agrees |
+| TD4 | 12 / 16 / 8 | FF 12 (DFFC 4 + DFFCE 8), LUT 16 (LUT1 2 + LUT2 2 + LUT3 7 + LUT4 5), MUX2 0, ALU 8 | Agrees |
+| `blink` (CLK_HZ = 1000) | 10 / 14 / 9 | FF 10 (DFFR 9 + DFFRE 1), LUT 10 + MUX2 4 = 14, ALU 9 | Agrees |
 | FF of `many` (N = 256) | 8192 (calculated: 32 × 256) | as calculated (not synthesized with yosys) | Agrees as a calculated value |
-| `many` (N = 16) | "—" in the table | for reference: FF 497, ALU 497, LUT4 431 (synthesis removes part of it) | For reference |
+| `many` (N = 16) | "—" in the table | for reference: FF 497, ALU 497, LUT 177, MUX2 5 (synthesis removes part of it) | For reference |
 | One clock on the PC (mean of 3 runs each) | about 29, 32, 31, 29, 30, 1290 ns (in the order of the table) | the values run on a Core Ultra 9 285K with Verilator 5.048 (`-O3`) of `sfa-dev` and g++ (`-O2`), written as they are (28.7, 32.4, 31.6, 28.8, 29.6, 1288 ns) | Agrees |
 
 What could not be checked:

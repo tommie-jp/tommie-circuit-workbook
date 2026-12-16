@@ -333,7 +333,7 @@ Tang Nano 20K に向けた包み・制約ファイルと、20K での合成・�
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042、Yosys 0.33 と 0.70+16、nextpnr-himbaechel 0.11.1-63 で、本文のファイルを走らせた。
+Verilator 5.042、Yosys 0.70+16、nextpnr-himbaechel 0.11.1-63 で、本文のファイルを走らせた。
 置き場は 11-12 の Verilog と同じ `sim/12-apple1-fpga*.v`・`sim/12-apple1-fpga.cst`・`sim/12-apple1-fpga.vlt` (`lint.vlt`)・`sim/12-apple1-fpga-tb.cpp`。
 コアは soft-fpga の f89a885 のサブモジュール `verilog/hoglet` (03951de) の `cpu_65c02.v` と `ALU.v`。
 
@@ -343,7 +343,6 @@ Verilator 5.042、Yosys 0.33 と 0.70+16、nextpnr-himbaechel 0.11.1-63 で、�
 | リセットから `\`・エコーの遅れ | 6 988 クロック、2 314 クロック (KBD +2 291、DSP +2 312) | 同じ | 合った |
 | `FOR` の 1 回 | 1 260 クロック | (2 537 270 − 1 277 284) ÷ 1000 = 1 259.99 | 合った (測り始めの位相で ±1 ビットの揺れ) |
 | 合成 (Yosys 0.70+16) | (表のとおり) | LUT1 259・LUT2 204・LUT3 372・LUT4 472、MUX2_LUT5〜8 370・146・64・28、ALU 90、FF 207、SP 8、RAM16SDP4 2 (nextpnr は FF を 219、ALU を 120 と数える) | 補足 |
-| 合成 (Yosys 0.33) | (本文に無い) | LUT 1 514 (605 + 232 + 230 + 447)、FF 207、ALU 90、SP 8、RAM16SDP4 2 | 補足 (版でブロック RAM の割り当ては同じ) |
 | 配置配線 (`--freq 27`) | 33.1〜42.8 MHz、LUT4 1 443、DFF 219、ALU 120、BSRAM 8、IOB 6 | 35.02・33.07・42.81・35.92 MHz、すべて PASS | 合った |
 | リセットを組み合わせ回路のまま出したとき | 30.0 MHz | 30.02 MHz (`--seed` 指定なし) | 合った |
 | 32 KB の RAM | BSRAM 20、32.74 MHz | 同じ | 合った |

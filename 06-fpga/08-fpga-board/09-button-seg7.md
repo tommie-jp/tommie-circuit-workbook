@@ -684,17 +684,17 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 - AD3 の緑の線は抵抗の FPGA 側から取る。箱のピンの並びは線が交わらない順で実物と違う
 - 打ち方は 8-4 の 9K の小節と同じ (`synth_gowin -top top_btn_seg`・`GW1NR-LV9QN88PC6/I5`・`GW1N-9C`・`-b tangnano9k`)
 
-| 見る所 | yosys 0.33 | yosys 0.69 |
-| --- | --- | --- |
-| LUT (LUT1〜4) | 39 | 45 |
-| MUX2_LUT | 10 | 24 |
-| ALU | 24 | 24 |
-| FF | 35 | 35 |
-| nextpnr の LUT4 (LUT + ALU) | 67 / 8,640 | 73 / 8,640 |
-| nextpnr の IOB | 10 / 276 | 10 / 276 |
-| nextpnr の最高の周波数の見積り | 126.39 MHz (27 MHz で PASS) | 167.73 MHz (27 MHz で PASS) |
+| 見る所 | 結果 (yosys 0.70+16) |
+| --- | --- |
+| LUT (LUT1〜4) | 45 |
+| MUX2_LUT | 24 |
+| ALU | 24 |
+| FF | 35 |
+| nextpnr の LUT4 (LUT + ALU) | 73 / 8,640 |
+| nextpnr の IOB | 10 / 276 |
+| nextpnr の最高の周波数の見積り | 167.73 MHz (27 MHz で PASS) |
 
-- nextpnr は 0.11.1-54。`top.fs` は 2,069,320 バイト。書き込みは未実行
+- nextpnr は 0.11.1-63。`top.fs` は 2,069,320 バイト。書き込みは未実行
 - リセットの押しボタン (4 番) で数字は 0 に戻る
 
 </details>
@@ -761,7 +761,7 @@ trigger: BTN falling at 0s
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の Verilog と `debounce.v`・`seg7_decoder.v` を走らせ直した。
+Verilator 5.042・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の Verilog と `debounce.v`・`seg7_decoder.v` を走らせ直した。
 置き場は `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-seg7-tb.v` `sim/09-button-seg7-raw-tb.v`
 (`-raw-tb.v` は `tb_btn_seg` の回路名だけを `top_raw` に替えた物)。20K の包みと制約は `sim/09-button-seg7-20k.v` `sim/09-button-seg7-20k.cst`、9K の制約は `sim/09-button-seg7.cst`。
 
@@ -774,10 +774,8 @@ Verilator 5.042・Verilator 5.053・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaec
 | 合成 (20K、0.70+16、`-family gw2a`) | LUT 65・MUX2_LUT 30・ALU 28・FF 39 | 同じ (LUT1 20・LUT2 4・LUT3 7・LUT4 34、MUX2_LUT5 22・MUX2_LUT6 7・MUX2_LUT7 1、FF は DFF 8・DFFE 3・DFFR 20・DFFRE 4・DFFS 3・DFFSE 1) | 合った |
 | nextpnr (20K) | LUT4 99・IOB 10・321.13 MHz | 同じ (ALU 34・DFF 39、27 MHz で PASS) | 合った |
 | `top.fs` の大きさ (20K) | 4,618,782 バイト | 同じ | 合った |
-| 合成 (9K、0.33) | LUT 39・MUX 10・ALU 24・FF 35 | 同じ (FF の DFF 7 個が `seg` の分) | 合った |
-| 合成 (9K、0.70+16) | 0.69 の列 (LUT 45・MUX2_LUT 24・ALU 24・FF 35) | 同じ | 合った |
-| nextpnr (9K、0.33 の `json`) | LUT4 67・IOB 10・126.39 MHz | 同じ | 合った |
-| nextpnr (9K、0.70+16 の `json`) | LUT4 73・IOB 10・167.73 MHz | 同じ | 合った |
+| 合成 (9K、0.70+16) | LUT 45・MUX2_LUT 24・ALU 24・FF 35 | 同じ (FF の DFF 7 個が `seg` の分) | 合った |
+| nextpnr (9K) | LUT4 73・IOB 10・167.73 MHz | 同じ | 合った |
 | `top.fs` の大きさ (9K) | 2,069,320 バイト | 同じ | 合った |
 
 20K の配置配線は、`seg[0]` を 77 番、`seg[1]` を 27 番、`btn_n` を 28 番へ移したあと回し直した。最高の周波数の見積りは 372.86 MHz から 383.14 MHz に変わり (置き場所が変わるため)、ほかの数は変わらなかった。

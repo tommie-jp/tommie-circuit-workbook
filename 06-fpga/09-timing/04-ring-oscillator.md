@@ -393,7 +393,7 @@ IO_LOC "en" 36;
 IO_LOC "div_out" 38;
 ```
 
-合成・配置配線は 8-4 の 3 手で通した (yosys 0.69+274・nextpnr 0.11.1-54。書き込みは未実行)。
+合成・配置配線は 8-4 の 3 手で通した (yosys 0.70+16・nextpnr 0.11.1-63。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
@@ -478,7 +478,7 @@ trigger: div_out rising at 0s
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042 と Yosys 0.33 で、本文の `ring.v` `half.v` `top_ring.v` を取り出して走らせ直した。
+Verilator 5.042 と Yosys 0.70+16 で、本文の `ring.v` `half.v` `top_ring.v` を取り出して走らせ直した。
 置き場は `sim/04-ring-oscillator.v` `sim/04-ring-oscillator-half.v` `sim/04-ring-oscillator-top.v`。モデルの確かめは 9-15。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -494,7 +494,7 @@ Verilator 5.042 と Yosys 0.33 で、本文の `ring.v` `half.v` `top_ring.v` �
 | 20K の `gowin_pack -d GW2A-18C` (N = 5) | ビットストリームができる (書き込みは未実行) | `.fs` ができた (4,618,782 バイト) | 合った |
 | 9K の `gowin_pack` (N = 5) | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
 
-配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた (9K の小節の手順は 0.69+274 と 0.11.1-54)。
+配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた。
 制約ファイルは 20K が `sim/04-ring-oscillator-20k.cst`、9K が `sim/04-ring-oscillator.cst`。「消されてしまう」の版は `ring` を `assign` と `(* keep *)` の `wire` で書き直して作った (置いていない)。
 確かめていない数: 実物の 1 段の遅れと `div_out` の周波数 (実機が要る)。
 

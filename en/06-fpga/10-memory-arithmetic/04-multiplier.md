@@ -307,22 +307,21 @@ yosys -p "read_verilog mul8_op.v; synth_gowin -top mul8_op -json m.json; stat"
 yosys -p "read_verilog mul8_seq.v; synth_gowin -top mul8_seq -json m.json; stat"
 ```
 
-| Circuit | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.69+274 (OSS CAD Suite) |
-| --- | --- | --- |
-| `mul8_op` (`*`) | 16 ALU, 484 LUT and MUX2_LUT in total | **1 MULT9X9** (0 LUT, ALU, DFF) |
-| `mul8_seq` (shift and add) | 46 DFF, 20 ALU, 29 LUT and MUX2_LUT in total | 46 DFF, 20 ALU, 24 LUT in total |
+| Circuit | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| `mul8_op` (`*`) | **1 MULT9X9** (0 LUT, ALU, DFF) |
+| `mul8_seq` (shift and add) | 46 DFF, 20 ALU, 24 LUT in total |
 
-- With the old tool (0.33), `*` becomes a circuit of many LUTs and adders. With the new one (0.69), it became 1 multiplier cell (MULT9X9).
-  **The same `*` becomes an entirely different circuit depending on the tool version.** Whether a multiplier cell is used also depends on whether the FPGA has one
-- Shift and add has 46 DFFs (p 16 + mcand 16 + mplier 8 + n 4 + busy + done) and 20 ALUs, the same in both versions.
-  Its size depends little on the version
+- `*` became 1 multiplier cell (MULT9X9). It uses no LUTs and no ALUs.
+  Whether a multiplier cell is used depends on whether the FPGA has one and whether the tool supports it. Without the cell, `*` becomes a circuit of many LUTs and adders
+- Shift and add has 46 DFFs (p 16 + mcand 16 + mplier 8 + n 4 + busy + done) and 20 ALUs
 - nextpnr's `Device utilisation` showed 40 multiplier cells on the Tang Nano 9K (an estimate, not compared with the maker's documents).
   The maximum frequency of `mul8_seq` was about 192 MHz by nextpnr's estimate (read as in 9-3; it moves with `--seed`)
 - The numbers are synthesis results and nextpnr place-and-route estimates. Nothing was run on hardware
 
 ## Verification by simulation
 
-`mul8_op.v`, `mul8_seq.v` and `tb_mul.v` were taken from the text and run again with Verilator 5.042 and Yosys 0.33.
+`mul8_op.v`, `mul8_seq.v` and `tb_mul.v` were taken from the text and run again with Verilator 5.042 and Yosys 0.70+16.
 They are kept as sim/04-multiplier-op.v, sim/04-multiplier-seq.v and sim/04-multiplier-tb.v.
 
 | Item | Value in the text | Run result | Verdict |
@@ -331,8 +330,6 @@ They are kept as sim/04-multiplier-op.v, sim/04-multiplier-seq.v and sim/04-mult
 | 13 × 11 | seq = 143, op = 143, 8 clocks, PASS | same | Agrees |
 | `+full` | PASS: all 65536 combinations match * | same | Agrees |
 | BUSY / P from 25 µs to 105 µs | 1 / 0x00, 0x0D, 0x27, 0x27, 0x8F … DONE = 1 and BUSY = 0 at 105 µs | same | Agrees |
-| synthesis `mul8_op` | 16 ALU, 484 LUT and MUX2_LUT | same | Agrees |
-| synthesis `mul8_seq` | 46 DFF, 20 ALU, 29 LUT and MUX2_LUT | same | Agrees |
 | synthesis `mul8_op` (Yosys 0.70+16) | 1 MULT9X9 (0 LUT, ALU, DFF) | same | Agrees |
 | synthesis `mul8_seq` (Yosys 0.70+16) | 46 DFF, 20 ALU, 24 LUT in total | 46 DFF (2 DFFR + 44 DFFRE), 20 ALU, 24 LUT (1 LUT1 + 3 LUT2 + 5 LUT3 + 15 LUT4) | Agrees |
 | place-and-route `mul8_op` (nextpnr-himbaechel 0.11.1-63, provisional pin numbers) | (not in the text) | 1 MULT9X9 (out of 40), 0 LUT, ALU, DFF, `No Fmax available` (combinational logic only) | Supplement |

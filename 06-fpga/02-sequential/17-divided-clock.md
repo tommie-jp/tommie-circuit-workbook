@@ -193,7 +193,7 @@ CNT0 は `cnt` の最下位、DIV_E と DIV_L は遅れを 1 ns と 3 ns にし�
 - 遅れの無いシミュレーションの `div_bad` は、1, 3, 5, 7 を取った。`clk_div` と `cnt` が同じ時刻に変わり、シミュレータが `cnt` を先に書き換えたからである。シミュレーションで「動いた」ことは、実物でどちらになるかを何も保証しない
 - `div_good` は、どのフリップフロップも同じ `clk` の立ち上がりで、その直前の値を取る。届く順の競争が無いので、配線の遅れに関わらず 1, 3, 5, 7 を取る (取る時刻は `div_bad` の 1 クロック後)
 
-### 合成の結果 (Yosys 0.33 の `synth_gowin`)
+### 合成の結果 (Yosys 0.70+16 の `synth_gowin`)
 
 | 書き方 | フリップフロップ | クロックの線 |
 | --- | --- | --- |
@@ -211,7 +211,7 @@ CNT0 は `cnt` の最下位、DIV_E と DIV_L は遅れを 1 ns と 3 ns にし�
 
 ## シミュレーションでの確かめ
 
-道具は Verilator 5.042 (`--binary --timing --trace`、lint は `--lint-only -Wall --timing` をモジュールごとに)、Icarus Verilog 12.0、Yosys 0.33。回路は `sim/17-divided-clock.v`、テストベンチは `sim/17-divided-clock-tb.v` に置いた。図の波形 (logic フェンスの `edges`) は、実行で書き出した VCD の変化の時刻と 1 本ずつ突き合わせた。
+道具は Verilator 5.042 (`--binary --timing --trace`、lint は `--lint-only -Wall --timing` をモジュールごとに)、Icarus Verilog 12.0、Yosys 0.70+16。回路は `sim/17-divided-clock.v`、テストベンチは `sim/17-divided-clock-tb.v` に置いた。図の波形 (logic フェンスの `edges`) は、実行で書き出した VCD の変化の時刻と 1 本ずつ突き合わせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |

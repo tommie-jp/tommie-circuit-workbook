@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 215451255d4ce73c77ef89733b13c49fe19ac3c8
+ja: 8bb670da6649815210d26f9ce5f1aac1376d1d64
 ---
 
 # 9-4 Measuring propagation delay — a ring oscillator of inverters
@@ -394,7 +394,7 @@ IO_LOC "en" 36;
 IO_LOC "div_out" 38;
 ```
 
-Synthesis and place-and-route went through with the 3 steps of 8-4 (yosys 0.69+274, nextpnr 0.11.1-54. Programming not done).
+Synthesis and place-and-route went through with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-63. Programming not done).
 
 ```bash
 # bash on WSL2
@@ -479,7 +479,7 @@ Measure on hardware and fill in the following table.
 
 ## Verification by simulation (including items out of scope)
 
-`ring.v` `half.v` `top_ring.v` of the text were extracted and run again with Verilator 5.042 and Yosys 0.33.
+`ring.v` `half.v` `top_ring.v` of the text were extracted and run again with Verilator 5.042 and Yosys 0.70+16.
 The files are `sim/04-ring-oscillator.v` `sim/04-ring-oscillator-half.v` `sim/04-ring-oscillator-top.v`. The model is checked in 9-15.
 
 | Item | Value in the text | Result | Verdict |
@@ -495,7 +495,7 @@ The files are `sim/04-ring-oscillator.v` `sim/04-ring-oscillator-half.v` `sim/04
 | 20K `gowin_pack -d GW2A-18C` (N = 5) | a bitstream is produced (programming not done) | the `.fs` was produced (4,618,782 bytes) | Agrees |
 | 9K `gowin_pack` (N = 5) | a bitstream is produced (programming not done) | the `.fs` was produced | Agrees |
 
-Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite (the steps in the 9K subsection use 0.69+274 and 0.11.1-54).
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite.
 The constraints files are `sim/04-ring-oscillator-20k.cst` for the 20K and `sim/04-ring-oscillator.cst` for the 9K. The "It gets removed" version was made by rewriting `ring` with `assign` and `(* keep *)` `wire`s (not kept).
 Numbers not checked: the real delay of one stage and the frequency of `div_out` (needs hardware).
 

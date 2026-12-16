@@ -279,17 +279,17 @@ cursors: [50us, 190us]
 yosys -p "read_verilog fir5.v; synth_gowin -top fir5 -json f.json; stat"
 ```
 
-| 部品 | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| DFF (DFFRE) | 48 | 48 |
-| ALU | 12 | 12 |
-| LUT (LUT1〜LUT4) | 133 | 205 |
-| MUX2_LUT | 67 | 134 |
-| 乗算器 (MULT9X9 など) | 0 | 0 |
+| 部品 | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| DFF (DFFRE) | 48 |
+| ALU | 12 |
+| LUT (LUT1〜LUT4) | 205 |
+| MUX2_LUT | 134 |
+| 乗算器 (MULT9X9 など) | 0 |
 
 - DFF 48 個は、遅延の列 8 ビット × 5 と y の 8 ビット。`ce` は DFF のイネーブルの入力 (CE) に入るので DFFRE になり、LUT と MUX の数は `ce` の無い形と同じだった
-- 係数はずらしと足し算で書いたので、乗算器は使われていない。定数の掛け算 (`12'd6 * d2`) で書いても乗算器は 0 個だった (どちらの版も。下の確かめ)
-- 5 つの数の和は、ALU (2 つの数の加算器) を並べるのではなく、大半が LUT で組まれた。版で LUT の数が 1.5 倍ほど違う
+- 係数はずらしと足し算で書いたので、乗算器は使われていない。定数の掛け算 (`12'd6 * d2`) で書いても乗算器は 0 個だった (下の確かめ)
+- 5 つの数の和は、ALU (2 つの数の加算器) を並べるのではなく、大半が LUT で組まれた
 - タップを増やすと、掛けて足す数がそのまま増える。係数が 2 の累乗の和で書けない値なら、乗算器か、10-4 の繰り返しの掛け算を使う
 - 数は合成の結果である。実機で動かしたものではない
 
@@ -884,16 +884,16 @@ gowin_pack -d GW1N-9C -o fir_top_9k.fs pnr9k.json
 openFPGALoader -b tangnano9k fir_top_9k.fs
 ```
 
-| 見る所 | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| LUT (LUT1〜LUT4) | 215 (86 + 18 + 15 + 96) | 157 (11 + 23 + 14 + 109) |
-| MUX2_LUT | 76 (MUX2_LUT5 53・MUX2_LUT6 18・MUX2_LUT7 5) | 88 (MUX2_LUT5 56・MUX2_LUT6 20・MUX2_LUT7 8・MUX2_LUT8 4) |
-| ALU | 45 | 35 |
-| FF (DFFR・DFFRE・DFFSE) | 78 (6 + 71 + 1) | 78 (6 + 71 + 1) |
-| IBUF・OBUF | 3・11 | 3・11 |
-| nextpnr の LUT4 (LUT + ALU) | — | 199 / 8 640 |
-| nextpnr の ALU・DFF・IOB | — | 42・78 / 6 480・14 / 276 |
-| nextpnr の最高の周波数の見積り | — | 94.82〜102.34 MHz (27 MHz で PASS) |
+| 見る所 | yosys 0.70+16 |
+| --- | --- |
+| LUT (LUT1〜LUT4) | 157 (11 + 23 + 14 + 109) |
+| MUX2_LUT | 88 (MUX2_LUT5 56・MUX2_LUT6 20・MUX2_LUT7 8・MUX2_LUT8 4) |
+| ALU | 35 |
+| FF (DFFR・DFFRE・DFFSE) | 78 (6 + 71 + 1) |
+| IBUF・OBUF | 3・11 |
+| nextpnr の LUT4 (LUT + ALU) | 199 / 8 640 |
+| nextpnr の ALU・DFF・IOB | 42・78 / 6 480・14 / 276 |
+| nextpnr の最高の周波数の見積り | 94.82〜102.34 MHz (27 MHz で PASS) |
 
 - lint は警告 0 件 (Verilator 5.053)。`tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) は `tb_fir_sweep` の `fir_top` を `fir_top_9k` に替えただけの物で、PASS (10 483 標本)、23 点の利得は `07-fir-sweep.csv` と同じ値 (5 kHz −2.94 dB・10 kHz −12.77 dB・15 kHz −35.94 dB) になった
 - 乗算器 (MULT9X9 など) は 9K でも 0 個。GW1NR-9 の LUT4 8 640 個の 2 % ほどで、20K (LUT4 182 / 20 736) と同じく十分に収まる
@@ -958,7 +958,7 @@ notes:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/07-fir.v` (`fir5`)・`sim/07-fir-tb.v` (`tb_fir`)・`sim/07-fir-top.v` (`fir_top`)・`sim/07-fir-top.cst`・`sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) を走らせた。
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/07-fir.v` (`fir5`)・`sim/07-fir-tb.v` (`tb_fir`)・`sim/07-fir-top.v` (`fir_top`)・`sim/07-fir-top.cst`・`sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) を走らせた。
 9K の包みと制約と掃引は `sim/07-fir-top-9k.v` (`fir_top_9k`)・`sim/07-fir-top-9k.cst`・`sim/07-fir-sweep-9k-tb.v` (`tb_fir_sweep_9k`) で、Verilator 5.053 で走らせた。
 この題の `sim/` の名前は 20K が先にできたので、印の無い `07-fir-top` が 20K、`-9k` が 9K である (12 章の題の `-20k` と逆)。
 `fir5` に `ce` を足した後に、前半の項目を全部走らせ直した。
@@ -971,8 +971,8 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 255 と 0 の交互 | 166・174・162・138 の後 128 一定 | 同じ | 合った |
 | 乱数 10 000 標本 | 参照のモデルと同じ | PASS | 合った |
 | 図2の Y の並び | 上の 3 行 | VCD と同じ | 合った |
-| 合成 (0.33 / 0.70+16) | 上の表 | 同じ | 合った |
-| 定数の `*` で書いた形の合成 (0.33 / 0.70+16) | 乗算器 0 個 | ALU 22・DFF 48 / ALU 22・DFF 48、乗算器はどちらも 0 (`sim/07-fir-mul.v`) | 合った |
+| 合成 (0.70+16) | 上の表 | 同じ | 合った |
+| 定数の `*` で書いた形の合成 (0.70+16) | 乗算器 0 個 | ALU 22・DFF 48、乗算器 0 (`sim/07-fir-mul.v`) | 合った |
 | 20K の回路の lint (`-Wall`) | 警告 0 件 | 0 件 | 合った |
 | SPI の命令と CLK の数 | 0x01 0xF0 0x00 (CH7)・CLK 24 回 | 10 483 標本とも (PASS) | 合った |
 | 標本化の周波数 | 40 kHz | 262 ms で 10 483 標本 (40.0 kHz) | 合った |
@@ -981,7 +981,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・go
 | 図3と図4のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |
 | 9K の lint (`-Wall`、`fir_top_9k` を最上位) | 警告 0 件 | 0 件 | 合った |
 | 9K の掃引 (`tb_fir_sweep_9k`) | PASS、23 点が `07-fir-sweep.csv` と同じ | 同じ (10 483 標本、`diff` で差なし) | 合った |
-| 9K の合成 (0.33 / 0.70+16) | LUT 215 / 157・ALU 45 / 35・FF 78 / 78、乗算器 0 | 同じ | 合った |
+| 9K の合成 (0.70+16) | LUT 157・ALU 35・FF 78、乗算器 0 | 同じ | 合った |
 | 9K の配置配線 (27 MHz) | 94.82〜102.34 MHz。LUT4 199・ALU 42・DFF 78・IOB 14 | 同じ (`--seed` 1・2・3 が 98.78・94.82・102.34 MHz、指定なしが 98.41 MHz) | 合った |
 | 9K の `gowin_pack` | 2 069 320 バイト | 同じ | 合った |
 | 図6と図7のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |

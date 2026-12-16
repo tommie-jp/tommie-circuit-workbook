@@ -227,13 +227,13 @@ FPGA に書き込む設定 (ビットストリーム) の中身は、次の 3 �
 
 LUT4 の入力は 4 本まで。5 本以上の入力に関わる関数は、LUT を 2 個以上組み合わせて作る。
 Gowin の FPGA には LUT の出力を 2 つから 1 つ選ぶ専用の切り替え (`MUX2_LUT5` など) があり、
-LUT4 を 2 個とこの切り替えで 5 入力の関数を作る。8-4 の点滅の回路を合成すると、`MUX2_LUT5` が 6 個出てくる。
+LUT4 を 2 個とこの切り替えで 5 入力の関数を作る。8-4 の点滅の回路を合成すると、`MUX2_LUT5` が 4 個出てくる。
 
 ## 見るべき値
 
 この題は組まない。合成して出た数を、自分の手元でも同じに出せるかを確かめる。
 
-| 回路 | 合成した結果 (yosys 0.33 の `synth_gowin`) | 読み取ること |
+| 回路 | 合成した結果 (yosys 0.70+16 の `synth_gowin`) | 読み取ること |
 | --- | --- | --- |
 | 多数決 `maj3` | LUT3 × 1 (INIT 0xE8) | ゲート 5 個が LUT 1 個に入る |
 | 1-1 の `gates` | LUT2 × 2 (0x8・0xE)、LUT1 × 1 (0x1) | AND・OR・NOT は `INIT` が違うだけ |
@@ -243,7 +243,7 @@ LUT の数は、同じ Verilog でも合成の道具と版で変わることが�
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 と Yosys 0.33・0.70+16 で、本文の `maj3.v` `count2.v` と 1-1 の `gates.v` を走らせ直した。
+Verilator 5.042 と Yosys 0.70+16 で、本文の `maj3.v` `count2.v` と 1-1 の `gates.v` を走らせ直した。
 置き場は `sim/01-lut-ff-routing-maj3.v` と `sim/01-lut-ff-routing-count2.v` (`gates.v` は 1-1 のもの)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -252,10 +252,9 @@ Verilator 5.042 と Yosys 0.33・0.70+16 で、本文の `maj3.v` `count2.v` と
 | `maj3` の合成 | LUT3 × 1 (INIT 0xE8)、IBUF 3・OBUF 1 | 同じ | 合った |
 | `gates` の合成 | LUT2 × 2 (0x8・0xE)、LUT1 × 1 (0x1) | 同じ | 合った |
 | `count2` の合成 | DFFR × 2、LUT1 × 1 (0x1)、LUT2 × 1 (0x6) | 同じ | 合った |
-| 0.70+16 での `maj3`・`gates`・`count2` | (0.33 の数) | LUT3 × 1・(LUT2 × 2 と LUT1 × 1)・(DFFR × 2 と LUT1 × 1 と LUT2 × 1)。0.33 と同じ数 | 合った |
-| 点滅の回路の `MUX2_LUT5` | 6 個 | 8-4 の `top.v` を yosys 0.33 で合成して nextpnr 0.11.1-63 に通すと MUX2_LUT5 6・MUX2_LUT6 3・MUX2_LUT7 1。yosys 0.70+16 では 4・1・0 | 合った (版で減る) |
+| 点滅の回路の `MUX2_LUT5` | 4 個 | 8-4 の `top.v` を合成して nextpnr 0.11.1-63 に通すと MUX2_LUT5 4・MUX2_LUT6 1 | 合った |
 
-Tang Nano 9K の LUT・FF の総数 (8,640・6,480) と、点滅の回路で `MUX2_LUT5` が 6 個出るという記述は、
+Tang Nano 9K の LUT・FF の総数 (8,640・6,480) と、点滅の回路で `MUX2_LUT5` が 4 個出るという記述は、
 前者はメーカーの資料の値で、後者は 8-4 の `top.v` を nextpnr に通して確かめた (上の表。8,640・6,480 は nextpnr の `Device utilisation` の分母でも同じ値だった)。
 
 ## 出典
@@ -263,5 +262,5 @@ Tang Nano 9K の LUT・FF の総数 (8,640・6,480) と、点滅の回路で `MU
 自作。
 
 - GW1NR-9 の LUT とフリップフロップの数: Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
-- 合成: [Yosys](https://github.com/YosysHQ/yosys) の `synth_gowin` (手元の yosys 0.33 で実行した)
+- 合成: [Yosys](https://github.com/YosysHQ/yosys) の `synth_gowin` (手元の yosys 0.70+16 で実行した)
 - lint: [Verilator](https://veripool.org/guide/latest/) 5.042

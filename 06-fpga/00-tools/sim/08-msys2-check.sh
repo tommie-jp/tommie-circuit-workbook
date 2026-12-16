@@ -19,6 +19,6 @@ iverilog -o "$B/a.vvp" 01-combinational/sim/06-adders.v 01-combinational/sim/06-
 vvp -n "$B/a.vvp"
 echo "== 5 Yosys で Tang Nano 9K 向けに合成 (1-6 の全加算器)"
 yosys -p "read_verilog 01-combinational/sim/06-adders.v; synth_gowin -top full_adder; tee -q -o $B/stat.txt stat" > "$B/yosys.log"
-grep -E "Number of cells|LUT" "$B/stat.txt"
+grep -E " cells|LUT" "$B/stat.txt"
 rm -rf "$B"
 echo "all ok"

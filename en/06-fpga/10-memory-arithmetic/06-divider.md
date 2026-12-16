@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: acc7f4b3c398c7405f89359a0c6dfce166f46e3d
+ja: 2eecf0316edea51e087dc6dbda6d644dd7076700
 ---
 
 # 10-6 Division
@@ -254,21 +254,20 @@ yosys -p "read_verilog div8_op.v; synth_gowin -top div8_op -json d.json; stat"
 yosys -p "read_verilog div8_seq.v; synth_gowin -top div8_seq -json d.json; stat"
 ```
 
-| Circuit | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| `div8_op` (`/` and `%`) | ALU 304, LUT 1 255, MUX2_LUT 1 014 | ALU 92, LUT 51, MUX2_LUT 13 |
-| `div8_seq` (restoring division) | DFF 31, ALU 13, LUT 64, MUX2_LUT 25 | DFF 31, ALU 13, LUT 83, MUX2_LUT 53 |
+| Circuit | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| `div8_op` (`/` and `%`) | ALU 92, LUT 51, MUX2_LUT 13 |
+| `div8_seq` (restoring division) | DFF 31, ALU 13, LUT 83, MUX2_LUT 53 |
 
-- Division has no dedicated part like the MULT9X9 for multiplication. In both versions, `/` became a circuit of ALUs (adder parts) in a row
-- In 0.33, `/` became more than two thousand parts. It seems to make `/` and `%` separate circuits and lay out the subtraction for every digit (the inside was not traced). In 0.70+16 it came down to 92 ALUs
-- Restoring division uses 13 ALUs (a 9-bit subtracter and a 4-bit counter) in both versions. The 31 DFFs are q 8, r 8, dv 8, n 4, busy, done and dz
-- **In 0.70+16, `div8_seq` has more LUTs than `div8_op`.** Spending 8 clocks on one division does not always make the circuit smaller.
-  Choosing a sequential circuit where speed is not needed has to be checked in the synthesis report, together with the tool version
+- Division has no dedicated part like the MULT9X9 for multiplication. `/` and `%` together became a circuit of 92 ALUs (adder parts) in a row
+- Restoring division uses 13 ALUs (a 9-bit subtracter and a 4-bit counter). The 31 DFFs are q 8, r 8, dv 8, n 4, busy, done and dz
+- **`div8_seq` has more LUTs than `div8_op`.** Spending 8 clocks on one division does not always make the circuit smaller.
+  Choosing a sequential circuit where speed is not needed has to be checked in the synthesis report
 - The numbers are synthesis results, not something run on hardware
 
 ## Verification by simulation
 
-`sim/06-divider-op.v` (`div8_op`), `sim/06-divider-seq.v` (`div8_seq`) and `sim/06-divider-tb.v` (`tb_div`) were run with Verilator 5.042, Yosys 0.33 and Yosys 0.70+16.
+`sim/06-divider-op.v` (`div8_op`), `sim/06-divider-seq.v` (`div8_seq`) and `sim/06-divider-tb.v` (`tb_div`) were run with Verilator 5.042, Yosys 0.70+16.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -277,7 +276,7 @@ yosys -p "read_verilog div8_seq.v; synth_gowin -top div8_seq -json d.json; stat"
 | 200 ÷ 0 | q = FF, r = 200, dz = 1 | same | Agrees |
 | `+full` | all 65 280 cases the same, each in 8 clocks | same, PASS | Agrees |
 | Q and R at 25–105 µs | C8/0, 90/1, 20/3, 40/6, 81/5, 03/4, 07/1, 0E/2, 1C/4 | same as the VCD. Also the same as the long-division table above | Agrees |
-| Synthesis (0.33 / 0.70+16) | the table above | same | Agrees |
+| Synthesis (0.70+16) | the table above | same | Agrees |
 
 There is no hardware, so the numbers hardware would give have not been checked.
 

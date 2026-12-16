@@ -500,7 +500,7 @@ IO_LOC "y_raw" 37;
 IO_LOC "y_reg" 36;
 ```
 
-合成・配置配線は 8-4 の 3 手で通した (yosys 0.69+274・nextpnr 0.11.1-54。書き込みは未実行)。
+合成・配置配線は 8-4 の 3 手で通した (yosys 0.70+16・nextpnr 0.11.1-63。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
@@ -573,7 +573,7 @@ Logic で見えない幅なら、AD3 の Scope で `y_raw` を読む (帯域と�
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-本文の 4 つのファイルを Verilator 5.042 と Yosys 0.33 で走らせ直した。置き場は `sim/05-glitch.v` `sim/05-glitch-top.v` `sim/05-glitch-model.v` `sim/05-glitch-tb.v`。
+本文の 4 つのファイルを Verilator 5.042 と Yosys 0.70+16 で走らせ直した。置き場は `sim/05-glitch.v` `sim/05-glitch-top.v` `sim/05-glitch-model.v` `sim/05-glitch-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -583,8 +583,7 @@ Logic で見えない幅なら、AD3 の Scope で `y_raw` を読む (帯域と�
 | 遅れ 2 ns のモデル | y 33 個、FF で受けた出力 0 個 | 同じ | 合った |
 | 遅れ 45 ns のモデル | y 33 個、FF で受けた出力 33 個 | 同じ | 合った |
 | 図2・見るべき値の時刻 | 277.8 ns で Y2・Y45 が 1、279.8 ns で Y2 が 0、314.8 ns で YR45 が 1、322.8 ns で Y45 が 0、351.9 ns で YR45 が 0 | 同じ (VCD) | 合った |
-| 9K の合成の部品 (Yosys 0.33) | DFF 5・ALU 4・LUT1 17・LUT2 1 | DFF 5・ALU 4・LUT1 16・LUT2 1 | LUT1 が 1 個違う (版の違い。本文は 0.69。0.33 では遅れる経路の 16 個だけ) |
-| 9K の合成の部品 (Yosys 0.70+16) | 同上 | DFF 5・ALU 4・LUT1 17・LUT2 1 | 合った (0.69 と同じ) |
+| 9K の合成の部品 (Yosys 0.70+16) | DFF 5・ALU 4・LUT1 17・LUT2 1 | DFF 5・ALU 4・LUT1 17・LUT2 1 | 合った |
 | 20K の合成の部品 (Yosys 0.70+16、`-family gw2a`、M = 4・16・64・256・1024) | M = 16 で DFF 5・ALU 4・LUT1 17・LUT2 1 | 同じ (LUT1 は M + 1 個) | 合った |
 | 20K の nextpnr (M = 16、`--freq 27`) | LUT4 24・ALU 6・DFF 5・IOB 4、648.93 MHz | 同じ (PASS at 27.00 MHz) | 合った |
 | 20K の M = 4・16・64・256・1024 の `Max frequency` | 664.01・648.93・679.81・648.93・648.93 MHz | 同じ。M = 4・64 は 2 回走らせて 2 回とも同じ値。最も遅い経路は 5 つとも `cnt` の ALU | 合った |
@@ -593,7 +592,7 @@ Logic で見えない幅なら、AD3 の Scope で `y_raw` を読む (帯域と�
 | 9K の M = 4・16・64・256・1024 の `Max frequency` | どれも 334.45 MHz で動かない | 5 つとも 334.45 MHz (LUT1 は M + 1 個) | 合った |
 | 9K の `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた (M = 16) | 合った |
 
-配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた (9K の小節の手順は 0.69+274 と 0.11.1-54)。
+配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた。
 制約ファイルは 20K が `sim/05-glitch-20k.cst`、9K が `sim/05-glitch.cst`。クロックの名前は `clk_IBUF_I_O` と報告された。
 確かめていない数: 実物のパルスの幅は実機が要る。nextpnr が M を反映しない理由は、この確かめでも調べていない。
 

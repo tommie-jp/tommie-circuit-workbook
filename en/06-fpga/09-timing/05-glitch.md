@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 8e3bb19e4b63568a90eccfb97f6d134535b0f170
+ja: 8b12e08684582d3757ab1d9b4a563bdd68e95643
 ---
 
 # 9-5 Glitches — narrow pulses on a combinational output
@@ -501,7 +501,7 @@ IO_LOC "y_raw" 37;
 IO_LOC "y_reg" 36;
 ```
 
-Synthesis and place-and-route passed with the 3 steps of 8-4 (yosys 0.69+274, nextpnr 0.11.1-54. The board was not programmed).
+Synthesis and place-and-route passed with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-63. The board was not programmed).
 
 ```bash
 # bash on WSL2
@@ -574,7 +574,7 @@ If the width is too narrow for Logic, read `y_raw` with the AD3 Scope (check fir
 
 ## Verification by simulation (including items out of scope)
 
-The 4 files in the text were run again with Verilator 5.042 and Yosys 0.33. They are `sim/05-glitch.v` `sim/05-glitch-top.v` `sim/05-glitch-model.v` `sim/05-glitch-tb.v`.
+The 4 files in the text were run again with Verilator 5.042 and Yosys 0.70+16. They are `sim/05-glitch.v` `sim/05-glitch-top.v` `sim/05-glitch-model.v` `sim/05-glitch-tb.v`.
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
@@ -584,8 +584,7 @@ The 4 files in the text were run again with Verilator 5.042 and Yosys 0.33. They
 | 2 ns model | 33 on y, 0 on the FF output | same | Agrees |
 | 45 ns model | 33 on y, 33 on the FF output | same | Agrees |
 | times in Fig. 2 and in the values to check | at 277.8 ns Y2 and Y45 go to 1, at 279.8 ns Y2 to 0, at 314.8 ns YR45 to 1, at 322.8 ns Y45 to 0, at 351.9 ns YR45 to 0 | same (VCD) | Agrees |
-| 9K synthesized cells (Yosys 0.33) | DFF 5, ALU 4, LUT1 17, LUT2 1 | DFF 5, ALU 4, LUT1 16, LUT2 1 | LUT1 differs by 1 (version difference. The text uses 0.69. With 0.33 only the 16 on the delayed path) |
-| 9K synthesized cells (Yosys 0.70+16) | same as above | DFF 5, ALU 4, LUT1 17, LUT2 1 | Agrees (same as 0.69) |
+| 9K synthesized cells (Yosys 0.70+16) | DFF 5, ALU 4, LUT1 17, LUT2 1 | DFF 5, ALU 4, LUT1 17, LUT2 1 | Agrees |
 | 20K synthesized cells (Yosys 0.70+16, `-family gw2a`, M = 4, 16, 64, 256, 1024) | DFF 5, ALU 4, LUT1 17, LUT2 1 at M = 16 | same (M + 1 LUT1) | Agrees |
 | 20K nextpnr (M = 16, `--freq 27`) | LUT4 24, ALU 6, DFF 5, IOB 4, 648.93 MHz | same (PASS at 27.00 MHz) | Agrees |
 | 20K `Max frequency` for M = 4, 16, 64, 256, 1024 | 664.01, 648.93, 679.81, 648.93, 648.93 MHz | same. M = 4 and 64 were run twice, with the same value both times. The slowest path was the `cnt` ALU in all 5 | Agrees |
@@ -594,7 +593,7 @@ The 4 files in the text were run again with Verilator 5.042 and Yosys 0.33. They
 | 9K `Max frequency` for M = 4, 16, 64, 256, 1024 | stays at 334.45 MHz for all | 334.45 MHz for all 5 (M + 1 LUT1) | Agrees |
 | 9K `gowin_pack` | a bitstream is made (not programmed) | the `.fs` was made (M = 16) | Agrees |
 
-Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite (the steps in the 9K subsection use 0.69+274 and 0.11.1-54).
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite.
 The constraints files are `sim/05-glitch-20k.cst` for the 20K and `sim/05-glitch.cst` for the 9K. The clock was reported under the name `clk_IBUF_I_O`.
 Numbers not checked: the real pulse width needs hardware. Why nextpnr does not reflect M was not investigated in this check either.
 

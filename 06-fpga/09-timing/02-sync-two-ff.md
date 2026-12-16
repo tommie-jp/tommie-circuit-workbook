@@ -448,7 +448,7 @@ IO_LOC "sync_out" 38;
 IO_LOC "ff1_out" 37;
 ```
 
-合成・配置配線は 8-4 の 3 手で通した (yosys 0.69+274・nextpnr 0.11.1-54。書き込みは未実行)。
+合成・配置配線は 8-4 の 3 手で通した (yosys 0.70+16・nextpnr 0.11.1-63。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
@@ -521,7 +521,7 @@ DIO0 − DIO1 が 37.04 ns に近いことを確かめる (8 ns 刻みなので�
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-本文の 3 つのファイルを Verilator 5.042 と Yosys 0.33 で走らせ直した。置き場は `sim/02-sync-two-ff.v` `sim/02-sync-two-ff-top.v` `sim/02-sync-two-ff-tb.v`。
+本文の 3 つのファイルを Verilator 5.042 と Yosys 0.70+16 で走らせ直した。置き場は `sim/02-sync-two-ff.v` `sim/02-sync-two-ff-top.v` `sim/02-sync-two-ff-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -534,11 +534,11 @@ DIO0 − DIO1 が 37.04 ns に近いことを確かめる (8 ns 刻みなので�
 | 20K の合成 (`synth_gowin -family gw2a`、Yosys 0.70+16) | DFF 2・IBUF 2・OBUF 2・LUT 0 | 同じ | 合った |
 | 20K の配置配線 (nextpnr-himbaechel 0.11.1-63、`GW2AR-LV18QN88C8/I7`、`--freq 27`) | `Max frequency` 3759.40 MHz (PASS at 27.00 MHz)・DFF 2・IOB 4・LUT4 0 | 同じ | 合った |
 | 20K の `gowin_pack -d GW2A-18C` | ビットストリームができる | `.fs` ができた (4,618,782 バイト。書き込みは未実行) | 合った |
-| 9K の合成 (`synth_gowin`、Yosys 0.33 と 0.70+16) | DFF 2・IBUF 2・OBUF 2・LUT 0 | 同じ (cells 6) | 合った |
+| 9K の合成 (`synth_gowin`、Yosys 0.70+16) | DFF 2・IBUF 2・OBUF 2・LUT 0 | 同じ (cells 6) | 合った |
 | 9K の配置配線 (nextpnr-himbaechel 0.11.1-63、`--freq 27`) | `Max frequency` 1166.86 MHz (PASS at 27.00 MHz) | 同じ。LUT4 0・DFF 2 | 合った |
 | 9K の `gowin_pack` | ビットストリームができる | `.fs` ができた (書き込みは未実行) | 合った |
 
-制約ファイルは 20K が `sim/02-sync-two-ff-20k.cst`、9K が `sim/02-sync-two-ff.cst`。9K の配置配線は表の版で走らせ直した (9K の小節の手順は Yosys 0.69+274・nextpnr 0.11.1-54)。
+制約ファイルは 20K が `sim/02-sync-two-ff-20k.cst`、9K が `sim/02-sync-two-ff.cst`。
 確かめていない数: ピンの遅れ・AD3 での実測・メタステーブルの波形 (実機が要る)。
 
 ## 出典

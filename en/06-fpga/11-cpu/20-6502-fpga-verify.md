@@ -7,7 +7,7 @@ tier: 200
 source: 自作 (6502 の RTL は 11-7 と同じ cpu_65c02.v で、著作権表示を残せば商用でも使ってよい。ROM の中身はこのリポジトリに置かず、soft-fpga の harness.cpp から読み出して使う)
 board: —
 device: FPGA
-ja: b7154aca8339727c4196c16c46e0ab0d9bbce7dd
+ja: fc106b9f5d6c69fac129d230769b41d239b97a23
 ---
 
 # 11-20 Checking the 6502 FPGA on a PC — a testbench on the UART pins, and synthesis
@@ -334,7 +334,7 @@ Simulation values and tool estimates. Not measured on hardware.
 
 ## Verification by simulation
 
-The files of the text were run with Verilator 5.042, Yosys 0.33 and 0.70+16, and nextpnr-himbaechel 0.11.1-63.
+The files of the text were run with Verilator 5.042, Yosys 0.70+16, and nextpnr-himbaechel 0.11.1-63.
 The files are the same as the Verilog of 11-12: `sim/12-apple1-fpga*.v`, `sim/12-apple1-fpga.cst`, `sim/12-apple1-fpga.vlt` (`lint.vlt`) and `sim/12-apple1-fpga-tb.cpp`.
 The core is `cpu_65c02.v` and `ALU.v` of the submodule `verilog/hoglet` (03951de) of soft-fpga f89a885.
 
@@ -344,7 +344,6 @@ The core is `cpu_65c02.v` and `ALU.v` of the submodule `verilog/hoglet` (03951de
 | From reset to `\`, echo delay | 6 988 clocks, 2 314 clocks (KBD +2 291, DSP +2 312) | same | Agrees |
 | One pass of `FOR` | 1 260 clocks | (2 537 270 − 1 277 284) ÷ 1000 = 1 259.99 | Agrees (±1 bit of variation from the phase at the start of timing) |
 | Synthesis (Yosys 0.70+16) | (as in the table) | LUT1 259, LUT2 204, LUT3 372, LUT4 472, MUX2_LUT5-8 370, 146, 64, 28, ALU 90, FF 207, SP 8, RAM16SDP4 2 (nextpnr counts FF as 219 and ALU as 120) | Supplement |
-| Synthesis (Yosys 0.33) | (not in the text) | LUT 1 514 (605 + 232 + 230 + 447), FF 207, ALU 90, SP 8, RAM16SDP4 2 | Supplement (the block RAM allocation is the same across versions) |
 | Place and route (`--freq 27`) | 33.1-42.8 MHz, LUT4 1 443, DFF 219, ALU 120, BSRAM 8, IOB 6 | 35.02, 33.07, 42.81, 35.92 MHz, all PASS | Agrees |
 | With reset left as combinational logic | 30.0 MHz | 30.02 MHz (no `--seed`) | Agrees |
 | 32 KB RAM | BSRAM 20, 32.74 MHz | same | Agrees |

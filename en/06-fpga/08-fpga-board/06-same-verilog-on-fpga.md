@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: 0a79a286f6df632ac8f1323d489da0d71aba6527
+ja: 4656bb701a7b580d0b6d95ac5f3cc343580cd9e9
 ---
 
 # 8-6 Running the same Verilog that ran on the Pico 2 on an FPGA
@@ -443,7 +443,7 @@ IO_LOC "td4_clk" 25;
 IO_PORT "td4_clk" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-`top_gates.v` uses neither the button nor the clock, so not a single line changes on the 9K either. Run with the 9K commands (the 9K subsection of 8-4), the result is synthesis LUT1 × 1, LUT2 × 4, FF 0 (yosys 0.33) and, as nextpnr counts, LUT4 5 and IOB 10, the same as on the 20K.
+`top_gates.v` uses neither the button nor the clock, so not a single line changes on the 9K either. Run with the 9K commands (the 9K subsection of 8-4), the result is synthesis LUT1 × 1, LUT2 × 4, FF 0 (yosys 0.70+16) and, as nextpnr counts, LUT4 5 and IOB 10, the same as on the 20K.
 
 </details>
 
@@ -467,7 +467,7 @@ Simulation values. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-`top_gates.v` and `tb_gates.v` from the text were run again with Verilator 5.042, Verilator 5.053, Icarus Verilog 14.0 (devel), Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+`top_gates.v` and `tb_gates.v` from the text were run again with Verilator 5.042, Verilator 5.053, Icarus Verilog 14.0 (devel), Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 `gates.v` was the one from 1-1. The files are `sim/06-same-verilog-on-fpga-gates.v` and `sim/06-same-verilog-on-fpga-gates-tb.v`,
 the 20K constraints `sim/06-same-verilog-on-fpga-gates-20k.cst`, and the 9K constraints the lines taken from `sim/06-same-verilog-on-fpga-td4.cst` (the TD4 part is in 8-22).
 
@@ -477,8 +477,8 @@ the 20K constraints `sim/06-same-verilog-on-fpga-gates-20k.cst`, and the 9K cons
 | 4 gate combinations | out = 0010, 0110, 0100, 1100; led_n is the inverse | same (Verilator, Icarus Verilog) | Agrees |
 | synthesis `top_gates` (20K, 0.70+16, `-family gw2a`) | LUT1 × 1, LUT2 × 4, FF 0 | same | Agrees |
 | nextpnr `top_gates` (20K) | LUT4 5, IOB 10, no clock | `No Fmax available; no interior timing paths found`. LUT4 5, IOB 10. `.fs` 4,618,782 bytes | Agrees |
-| synthesis `top_gates` (9K, 0.33) | LUT1 × 1, LUT2 × 4, FF 0 | same | Agrees |
-| nextpnr `top_gates` (9K) | LUT4 5, IOB 10, no clock | `No Fmax available`. LUT4 5, IOB 10 (with both versions) | Agrees |
+| synthesis `top_gates` (9K, 0.70+16) | LUT1 × 1, LUT2 × 4, FF 0 | same | Agrees |
+| nextpnr `top_gates` (9K) | LUT4 5, IOB 10, no clock | `No Fmax available`. LUT4 5, IOB 10 | Agrees |
 
 Not verified: measurements of the DIP switch, LEDs and AD3 on real hardware.
 

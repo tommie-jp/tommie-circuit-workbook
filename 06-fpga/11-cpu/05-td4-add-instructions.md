@@ -445,19 +445,19 @@ cursors: [205us, 225us]
 yosys -p "read_verilog td4x.v; synth_gowin -top td4x; stat"
 ```
 
-| 回路 | Yosys 0.70+16 (OSS CAD Suite) | yosys 0.33 (`/usr/bin/yosys`) |
-| --- | --- | --- |
-| `td4_xrom` (元の TD4) | LUT 30、MUX2 16、ALU 9、DFF 17 | LUT 78、MUX2 40、ALU 9、DFF 17 |
-| `td4x` | LUT 37、MUX2 11、ALU 9、DFF 18 | LUT 144、MUX2 100、ALU 9、DFF 18 |
+| 回路 | Yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| `td4_xrom` (元の TD4) | LUT 30、MUX2 16、ALU 9、DFF 17 |
+| `td4x` | LUT 37、MUX2 11、ALU 9、DFF 18 |
 
 - DFF が 1 つ増えたのはゼロフラグ。加算器 (ALU 9) は増えていない。命令が増えても、加算器を使い回せば回路はあまり増えない
-- 新しい yosys では LUT と MUX2 の合計が 46 から 48 へ 2 つ増えただけだった。古い yosys は大きく数える (10-4 と同じ傾向)
+- LUT と MUX2 の合計は、46 から 48 へ 2 つ増えただけだった
 - IC で組むなら、y を選ぶセレクタ (74HC153 をもう 2 個) か、B を反転する XOR (74HC86) と、ゼロを見る NOR (74HC4002 など) と
   フラグの D フリップフロップ (74HC74 の残りの片方) が要る (見積り。組んでいない)
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・iverilog 12・yosys 0.33・Yosys 0.70+16 で `sim/05-td4x-run.sh` を走らせた。
+Verilator 5.042・iverilog 12・Yosys 0.70+16 で `sim/05-td4x-run.sh` を走らせた。
 置き場は `sim/05-td4x.v` `sim/05-td4x-tb.v` `sim/05-td4x-sum.hex` `sim/05-td4x-cmp.hex` (比べる相手は `sim/04-td4-xrom.v`)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -468,7 +468,6 @@ Verilator 5.042・iverilog 12・yosys 0.33・Yosys 0.70+16 で `sim/05-td4x-run.
 | 13 命令の乱数 500 本 × 64 クロック | TD4 と不一致 0 | 0 クロック (両方) | 合った |
 | 図2の波形 | 上の表の時刻と値 | 同じ | 合った |
 | 合成 `td4x` (Yosys 0.70+16) | LUT 37、MUX2 11、ALU 9、DFF 18 | LUT1 2 + LUT2 2 + LUT3 14 + LUT4 19、MUX2_LUT5 8 + LUT6 2 + LUT7 1、ALU 9、DFFC 6 + DFFCE 12 | 合った |
-| 合成 `td4x` (yosys 0.33) | LUT 144、MUX2 100 | LUT1 86 + LUT2 12 + LUT3 20 + LUT4 26、MUX2 56 + 28 + 12 + 4 | 合った |
 
 IC で組むときの部品の数は見積りで、確かめていない。
 

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 51b9142a08528cfd043e29a7e4abc2bfd1da375e
+ja: a853bf21e5252e6436911a5f65c686bd13d1b77c
 ---
 
 # 1-13 Writing that makes a latch by accident — if without else
@@ -240,14 +240,14 @@ cursors: [2.5ms, 3.5ms]
 | `latch_two` | 4 `$_DLATCH_P_` + 4 `$_MUX_` | the 4 bits of `b` are latches, `a` is a multiplexer chosen by sel |
 | `latch_fix` | 4 `$_AND_` | 4 of the ANDs at the bottom of Fig. 1 |
 
-- `synth_gowin` for the Tang Nano 9K (Yosys 0.33) stopped on `latch_bad` saying `D latches are not supported`.
-  `latch_fix` passed with 4 LUT2s. What the maker's tool (Gowin EDA) does was not checked
-- The latch warning appears in 3 places: the lint (`LATCH`), the synthesis log (`Latch inferred for signal`) and the failure of synthesis for the FPGA.
+- `synth_gowin` for the Tang Nano 9K (Yosys 0.70+16) turned `latch_bad` into 4 latch cells, `DL`, and finished without an error.
+  `latch_fix` is 4 LUT2s. **Passing synthesis does not mean there is no latch.** What the maker's tool (Gowin EDA) does was not checked
+- The latch warning appears in 2 places: the lint (`LATCH`) and the synthesis log (`Latch inferred for signal`).
   The lint tells you earliest, so as in 0-7, get to 0 warnings with `-Wall` before going on
 
 ## Verification by simulation
 
-The tools are Icarus Verilog 12.0, Verilator 5.042 and Yosys 0.33. The circuit is in `sim/13-latch-if.v` (4 modules),
+The tools are Icarus Verilog 12.0, Verilator 5.042 and Yosys 0.70+16. The circuit is in `sim/13-latch-if.v` (4 modules),
 and the testbench in `sim/13-latch-if-tb.v`. The modules are side by side in one sim file, so the lint was run per module with `-Wno-DECLFILENAME` added.
 
 | Item | Value in the text | Result of the run | Verdict |
@@ -257,7 +257,7 @@ and the testbench in `sim/13-latch-if-tb.v`. The modules are side by side in one
 | 8 steps of the run (`vvp`) | the table in the text | the same | Agrees |
 | the same testbench on Verilator | the table in the text | built with `--binary --timing`, the same 8 lines | Agrees |
 | statistics of `synth` | 4 / 4 + 4 / 4 | 4 `$_DLATCH_P_`, 4 `$_DLATCH_P_` + 4 `$_MUX_`, 4 `$_AND_` | Agrees |
-| `synth_gowin` | stops on `latch_bad`, 4 LUT2s for `latch_fix` | `cannot be legalized: D latches are not supported`, 4 LUT2s (5 IBUF, 4 OBUF) | Agrees |
+| `synth_gowin` | 4 `DL` for `latch_bad`, 4 LUT2s for `latch_fix` | 4 DL (5 IBUF, 4 OBUF), 4 LUT2s (5 IBUF, 4 OBUF) | Agrees |
 | pattern of Fig. 2 | en, d, q_bad, q_fix | matches the sequence made from the run | Agrees |
 
 To run the same testbench on Verilator, `-Wno-LATCH` was added so that it does not stop at the `LATCH` of `latch_bad` (the latch is made on purpose).

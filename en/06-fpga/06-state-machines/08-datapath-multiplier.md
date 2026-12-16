@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: 7d34e36ca6fc612320ad7a1fade1a74d2794592b
+ja: 46fc43df81c088b7c4b8c14113c1fb1271b85941
 ---
 
 # 6-8 Separating the state machine from the datapath — multiplication by repeated addition
@@ -496,7 +496,7 @@ trigger: START rising at 1ms
 
 ## Values to check
 
-Values obtained by actually running Verilator (5.042) and yosys (0.33) on a PC. This exercise has no hardware.
+Values obtained by actually running Verilator (5.042) and yosys (0.70+16) on a PC. This exercise has no hardware.
 
 | Measure | Value |
 | --- | --- |

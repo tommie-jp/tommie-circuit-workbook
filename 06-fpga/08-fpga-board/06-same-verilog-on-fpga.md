@@ -442,7 +442,7 @@ IO_LOC "td4_clk" 25;
 IO_PORT "td4_clk" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-`top_gates.v` はボタンもクロックも使わないので、9K でも 1 行も変えない。9K の打ち方 (8-4 の 9K の小節) で通した結果は、合成 LUT1 × 1・LUT2 × 4・FF 0 (yosys 0.33)、nextpnr の数え方で LUT4 5・IOB 10 で、20K と同じ。
+`top_gates.v` はボタンもクロックも使わないので、9K でも 1 行も変えない。9K の打ち方 (8-4 の 9K の小節) で通した結果は、合成 LUT1 × 1・LUT2 × 4・FF 0 (yosys 0.70+16)、nextpnr の数え方で LUT4 5・IOB 10 で、20K と同じ。
 
 </details>
 
@@ -466,7 +466,7 @@ IO_PORT "td4_clk" IO_TYPE=LVCMOS33 DRIVE=8;
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.33・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_gates.v` `tb_gates.v` を走らせ直した。
+Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_gates.v` `tb_gates.v` を走らせ直した。
 `gates.v` は 1-1 のものを使った。置き場は `sim/06-same-verilog-on-fpga-gates.v` `sim/06-same-verilog-on-fpga-gates-tb.v`、
 20K の制約は `sim/06-same-verilog-on-fpga-gates-20k.cst`、9K の制約は `sim/06-same-verilog-on-fpga-td4.cst` から行を抜いた物 (TD4 の分は 8-22)。
 
@@ -476,8 +476,8 @@ Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.33・Y
 | ゲート 4 通り | out = 0010・0110・0100・1100、led_n はその反転 | 同じ (Verilator・Icarus Verilog) | 合った |
 | 合成 `top_gates` (20K、0.70+16、`-family gw2a`) | LUT1 × 1・LUT2 × 4・FF 0 | 同じ | 合った |
 | nextpnr `top_gates` (20K) | LUT4 5・IOB 10、クロックが無い | `No Fmax available; no interior timing paths found`。LUT4 5・IOB 10。`.fs` は 4,618,782 バイト | 合った |
-| 合成 `top_gates` (9K、0.33) | LUT1 × 1・LUT2 × 4・FF 0 | 同じ | 合った |
-| nextpnr `top_gates` (9K) | LUT4 5・IOB 10、クロックが無い | `No Fmax available`。LUT4 5・IOB 10 (どちらの版でも) | 合った |
+| 合成 `top_gates` (9K、0.70+16) | LUT1 × 1・LUT2 × 4・FF 0 | 同じ | 合った |
+| nextpnr `top_gates` (9K) | LUT4 5・IOB 10、クロックが無い | `No Fmax available`。LUT4 5・IOB 10 | 合った |
 
 確かめていない数: 実機の DIP スイッチ・LED・AD3 の測定。
 

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: b6cda21d9b6def7677c63ae614ff96246baf1bbb
+ja: 90feffc0c00d6e4ff3f1db074e4131af239a3cf6
 ---
 
 # 8-23 Unused registers disappear in synthesis — why the 17 bits of the TD4 become 12
@@ -51,10 +51,10 @@ yosys -p "read_verilog top_td4.v blink.v TD4_b.v; synth_gowin -top top_td4; stat
 
 Lint gives 0 warnings. The synthesis results are as follows.
 
-| Circuit | Flip-flop breakdown (yosys 0.33) | Total flip-flops | LUT (0.33 / 0.69) |
+| Circuit | Flip-flop breakdown (yosys 0.70+16) | Total flip-flops | LUT |
 | --- | --- | --- | --- |
-| `top_td4` (original ROM) | DFFC 4, DFFCE 8, DFFR 22, DFFRE 1 | 35 | 50 / 28 |
-| `top_td4` (three lines added to the ROM) | DFFC 4, DFFCE **12**, DFFP **1**, DFFR 22, DFFRE 1 | **40** | 56 / 44 |
+| `top_td4` (original ROM) | DFFC 4, DFFCE 8, DFFR 22, DFFRE 1 | 35 | 28 |
+| `top_td4` (three lines added to the ROM) | DFFC 4, DFFCE **12**, DFFP **1**, DFFR 22, DFFRE 1 | **40** | 44 |
 
 - Five more flip-flops: the 4 of `reg_b` (DFFCE) and the 1 of `cflag` (DFFP. It resets to 1, so it is `P`, asynchronous preset)
 - **The three added lines are never executed.** `JMP 0000` at address 9 goes back to the start, so address 10 is never reached.
@@ -65,7 +65,7 @@ When you read a report, compare the total of the flip-flops (`DFF…`) in `stat`
 
 ## Values to check
 
-All are synthesis results, not values measured on hardware. The tools are yosys 0.33 and 0.69+274.
+All are synthesis results, not values measured on hardware. The tool is yosys 0.70+16.
 
 | Item | Value to check | Where it came from |
 | --- | --- | --- |
@@ -74,21 +74,20 @@ All are synthesis results, not values measured on hardware. The tools are yosys 
 
 ## Verification by simulation
 
-`top_td4.v` from 8-22 was synthesized again with Yosys 0.33 and Yosys 0.70+16. No new Verilog was written, so nothing is placed in `sim/`.
+`top_td4.v` from 8-22 was synthesized again with Yosys 0.70+16. No new Verilog was written, so nothing is placed in `sim/`.
 The modified TD4, `TD4_b.v`, was made by rewriting addresses 10–12 of the ROM in `TD4.v` with `sed` (the three lines in the text).
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
 | `top_td4` (8-22) | 35 flip-flops (DFFC 4, DFFCE 8, DFFR 22, DFFRE 1) | same | Agrees |
 | Lint of `TD4_b.v` | 0 warnings | 0 | Agrees |
-| `top_td4` + `TD4_b.v` | 40 flip-flops (DFFC 4, DFFCE 12, DFFP 1, DFFR 22, DFFRE 1), LUT 56 | same | Agrees |
-| `top_td4` + `TD4_b.v` (0.70+16) | LUT 44 (0.69) | LUT 44, 40 flip-flops | Agrees |
+| `top_td4` + `TD4_b.v` | 40 flip-flops (DFFC 4, DFFCE 12, DFFP 1, DFFR 22, DFFRE 1), LUT 44 | same | Agrees |
 
 ## Sources
 
 Original work.
 
 - Names and meanings of the cells (`DFFC` asynchronous clear, `DFFP` asynchronous preset and others): the models in
-  `share/yosys/gowin/cells_sim.v` of the yosys in OSS CAD Suite (2026-10-10), and the comments in it
+  `share/yosys/gowin/cells_sim.v` of the yosys in OSS CAD Suite (2026-10-14), and the comments in it
 - `TD4.v`: `verilator-TD4/TD4.v` in [tommie-jp/Soft-FPGA-TD4](https://github.com/tommie-jp/Soft-FPGA-TD4). Originally from
   [asfdrwe/simpleTD4](https://github.com/asfdrwe/simpleTD4) (MIT License)

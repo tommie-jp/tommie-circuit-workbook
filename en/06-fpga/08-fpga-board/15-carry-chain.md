@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: 2f0e7fab533fae1752a827b38adaddeac8ea1106
+ja: daa602cf903c508d8d11f0414eca44adff656204
 ---
 
 # 8-15 The dedicated carry circuit
@@ -123,15 +123,15 @@ Lint gives 0 warnings (only `DECLFILENAME`, the warning that the file name diffe
 
 ## Synthesize and compare
 
-| Synthesis | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| as is | ALU 9 | ALU 9 |
-| `-noalu` | LUT 35 (LUT1 8, LUT2 5, LUT3 5, LUT4 17), MUX2_LUT 20 | LUT 38 (LUT1 2, LUT2 3, LUT3 9, LUT4 24), MUX2_LUT 25 |
+| Synthesis | Result (yosys 0.70+16) |
+| --- | --- |
+| as is | ALU 9 |
+| `-noalu` | LUT 38 (LUT1 2, LUT2 3, LUT3 9, LUT4 24), MUX2_LUT 25 |
 
 - **As is, there are 0 LUTs and only 9 ALUs.** Eight are the per-digit ALUs, with each `COUT` chained to the next `CIN`.
   The lowest `CIN` is the constant 0 (`GND`). The ninth is an ALU that brings out the top carry (`s[8]`) as its `SUM` (read from the netlist)
 - In the netlist `ALU_MODE` is 2 (`ADDSUB`) and `I3` is connected to `VCC`. `ADDSUB` adds when `I3` = 1, so it does the same as the `ADD` above
-- **With `-noalu`, the carry is built from a tree of LUTs and multiplexers.** In 0.70+16 that is 38 LUTs and 25 multiplexers. One addition is larger than two of the 8-input prime functions of 8-14
+- **With `-noalu`, the carry is built from a tree of LUTs and multiplexers.** That is 38 LUTs and 25 multiplexers. One addition is larger than two of the 8-input prime functions of 8-14
 
 ## What changes with a long chain
 
@@ -177,7 +177,7 @@ for (i = 0; i < 256; i = i + 1)
 
 ```bash
 # bash on WSL2
-iverilog -o net.out 15-carry-chain-tb.v add8_net.v /usr/share/yosys/gowin/cells_sim.v
+iverilog -o net.out 15-carry-chain-tb.v add8_net.v "$(yosys-config --datdir)/gowin/cells_sim.v"
 vvp -n net.out
 ```
 
@@ -186,7 +186,7 @@ s[8] = 1 in 32640 of 65536 cases, mismatches 0
 ```
 
 32,640 agrees with the number of pairs with a + b ≥ 256 (255 × 256 ÷ 2 = 32,640, calculated value).
-All five runs (the RTL, and 0.33 and 0.70+16 each with and without ALUs) printed the same line.
+All three runs (the RTL and the netlists with and without ALUs) printed the same line.
 
 ## Values to check
 
@@ -194,8 +194,8 @@ Synthesis and place-and-route results (not measured values).
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
-| 8-bit addition | 9 ALUs, 0 LUTs | yosys `stat` (0.33, 0.70+16) |
-| the same addition with `-noalu` | 38 LUTs, 25 multiplexers (0.70+16) | (same) |
+| 8-bit addition | 9 ALUs, 0 LUTs | yosys `stat` |
+| the same addition with `-noalu` | 38 LUTs, 25 multiplexers | (same) |
 | delay `CIN` → `COUT` | 49–82 ps (`I0` → `COUT` is 1,010–1,380 ps) | `specify` in `cells_sim.v` |
 | maximum frequency of the 32-digit counter | 218.05 MHz with ALUs, 110.51 MHz with `-noalu` | nextpnr 0.11.1-63 estimate |
 | LUT4s of the 32-digit counter | 36 and 270 | nextpnr `Device utilisation` |
@@ -206,25 +206,25 @@ To check this on hardware, make a clock faster than 27 MHz with the PLL of 8-10,
 ## Verification by simulation
 
 `sim/15-carry-chain-add8.v`, `sim/15-carry-chain-tb.v` and, from 9-3, `sim/03-fmax-report.v`, `sim/03-fmax-report-counter.v` and `sim/03-fmax-report.cst` were run again with
-Verilator 5.042, Icarus Verilog, Yosys 0.33, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+Verilator 5.042, Icarus Verilog, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`) | 0 warnings | 0 | Agrees |
-| synthesis of `add8` (as is) | ALU 9 (0.33, 0.70+16) | same | Agrees |
+| synthesis of `add8` (as is) | ALU 9 | same | Agrees |
 | synthesis of `add8` (`-noalu`) | the LUT and MUX2_LUT counts in the table | same | Agrees |
 | ALU connections | 8 in a chain, lowest CIN on GND, `ALU_MODE` 2, I3 on VCC, the ninth gives `s[8]` | same in the netlist | Agrees |
-| comparison over 65,536 cases (five runs) | s[8] = 1 in 32,640 cases, 0 mismatches | same | Agrees |
+| comparison over 65,536 cases (three runs) | s[8] = 1 in 32,640 cases, 0 mismatches | same | Agrees |
 | W = 8, 16, 32 (with ALUs) | LUT4 12, 20, 36; ALU 10, 18, 34; 310.75, 272.18, 218.05 MHz | same (also the same as the table of 9-3) | Agrees |
 | W = 8, 16, 32 (`-noalu`) | LUT4 32, 76, 270; ALU 0; 322.06, 196.54, 110.51 MHz | same | Agrees |
 
-The `specify` delays were read from `cells_sim.v` of yosys 0.33 and are separate from nextpnr's delay model. The nextpnr delay of one digit of the chain (0.06 ns) is the value in the report of 9-3.
+The `specify` delays were read from `cells_sim.v` of yosys 0.70+16 and are separate from nextpnr's delay model. The nextpnr delay of one digit of the chain (0.06 ns) is the value in the report of 9-3.
 
 ## Sources
 
 Original work.
 
-- What the `ALU` does and its delays: the `ALU` model in `share/yosys/gowin/cells_sim.v`, included in OSS CAD Suite and yosys 0.33
+- What the `ALU` does and its delays: the `ALU` model in `share/yosys/gowin/cells_sim.v`, included in the yosys of OSS CAD Suite
 - Synthesis: `synth_gowin` of [Yosys](https://github.com/YosysHQ/yosys) (with `-noalu`). Place-and-route: [nextpnr](https://github.com/YosysHQ/nextpnr).
   Simulation: [Icarus Verilog](https://steveicarus.github.io/iverilog/)
 

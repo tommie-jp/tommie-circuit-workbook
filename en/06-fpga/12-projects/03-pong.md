@@ -7,7 +7,7 @@ tier: 300
 source: 自作。画面とボタンの付け方は tommie-jp/soft-fpga (MIT) の examples/02-traffic-fsm に倣った
 board: —
 device: WEB
-ja: 43c6c59c20f5448a4bebdf5e740884e1233b24e7
+ja: 90cdb521cbcc1d21d37af8af962043a4f1335d98
 ---
 
 # 12-3 Pong — a game that runs on gates alone
@@ -620,16 +620,16 @@ Checked by adding 91-pong to a copy of soft-fpga at f89a885.
 yosys -p "read_verilog pong.v; synth_gowin -top pong; stat"
 ```
 
-| Part | yosys 0.33 | yosys 0.70+16 | Before adding sound (0.33 / 0.70+16) |
-| --- | --- | --- | --- |
-| LUT (LUT1–LUT4) | 758 | 342 | 536 / 310 |
-| carry circuit (ALU) | 578 | 494 | 573 / 483 |
-| flip-flop | 75 | 75 | 69 / 69 |
+| Part | yosys 0.70+16 | Before adding sound |
+| --- | --- | --- |
+| LUT (LUT1–LUT4) | 342 | 310 |
+| carry circuit (ALU) | 494 | 483 |
+| flip-flop | 75 | 69 |
 
 - The 75 flip-flops are all of the game's memory (counters `h` `v`, positions `bx` `by` `pl` `pr`, direction, score, and the 6 bits of sound). Fewer than the accelerator of 12-1 (79)
-- **The sound part** is LUT +32, ALU +11, FF +6 on 0.70+16. More than the estimate (LUT +10–20). This is because the wall detection (`wall_top` `wall_bot`) and the hit detection are compared again separately from the position update. On 0.33 the LUT count swings by a large +222 (the tool version changes how comparators and selectors are built. The true increase for this exercise is thought to be close to the 0.70+16 value, but this has not been verified)
+- **The sound part** is LUT +32, ALU +11, FF +6. More than the estimate (LUT +10–20). This is because the wall detection (`wall_top` `wall_bot`) and the hit detection are compared again separately from the position update.
 - There are many ALUs because the tool builds comparators (`<` `>=`) from subtraction carry circuits. There are about 40 places that compare
-- 4–9 % of the 8 640 LUTs of the Tang Nano 9K's FPGA (GW1NR-9). To put it on a real FPGA, a circuit that turns `pixel` into a VGA or HDMI signal (retrace and sync signals) is needed separately. This exercise does not build it
+- About 4 % of the 8 640 LUTs of the Tang Nano 9K's FPGA (GW1NR-9). To put it on a real FPGA, a circuit that turns `pixel` into a VGA or HDMI signal (retrace and sync signals) is needed separately. This exercise does not build it
 - To sound `sound` on a real FPGA, connect a **piezo buzzer** from one 3.3 V pin through a series resistor (330 Ω – 1 kΩ). Do not drive a speaker (8 Ω) directly from a pin; drive it with a transistor such as the 2SC1815, because it would exceed the pin's current limit. This exercise is not built, so there is no figure
 
 ## Verification by simulation (including items out of scope)
@@ -668,7 +668,7 @@ For the browser, `examples/91-pong` and `scripts/build-wasm-91.sh` were placed i
 | (in the version where AUTO was off at first) turn on both AUTO for 5 s | frames and score advance | 156 → 456 frames, score 0-3 → 0-5, no errors in the console (only the favicon 404) | Agrees |
 | 10 s after opening (the version with both AUTO on from the start) | they rally. No points, hits occur | score 0-0 at frame 603, hit sound 9 times (`get_snd_kind` is 1), wall/point sound 7 frames. With AUTO off the W key moved the paddle | Agrees |
 | redraw speed | about 60 frames/s | 300 frames/5 s | Agrees (value in headless Chromium) |
-| synthesis (0.33 / 0.70+16) | LUT 758 / 342, ALU 578 / 494, FF 75 | LUT1 338 + LUT2 79 + LUT3 109 + LUT4 232 / 86 + 65 + 62 + 129, DFF 14 + DFFR 8 + DFFRE 38 + DFFSE 15 (both) | Agrees |
+| synthesis (0.70+16) | LUT 342, ALU 494, FF 75 | LUT1 86 + LUT2 65 + LUT3 62 + LUT4 129, DFF 14 + DFFR 8 + DFFRE 38 + DFFSE 15 | Agrees |
 | sound frequency and length | hit 450 Hz (1 frame), wall 225 Hz (1 frame), point 225 Hz (16 frames) | the number of peaks and of clocks at 1 agree between the model and the circuit in every frame (hit 7 peaks/frame, wall and point 4 peaks/frame) | Agrees |
 | kind of sound in the browser | `get_snd_kind` becomes 1, 2, 2 for hit, wall, point | with both AUTO, 1 (hit) and 2 (wall/point) appeared frame by frame. The 2 of a point lasted 16 frames | Agrees |
 | actual sound in the browser | square waves of 450 Hz and 225 Hz | up to creating the `AudioContext` and setting the frequency of the `OscillatorNode` (no errors). **Not checked by ear** | Out of scope |

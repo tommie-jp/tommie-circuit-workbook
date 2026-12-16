@@ -308,8 +308,6 @@ PicoRV32 と、命令の記録 64 行・読み書きの記録 18 行が同じ
 == 13-hello.hex (自作の 4 命令)
 trap: 実行できない命令で止まった。1 命令、4 クロック、pc = 00000000
 乱数のプログラム 200 本 (実行した命令は合わせて 32035 個) で、PicoRV32 と違ったのは 0 本
-== yosys 0.33 synth_gowin rv_cpu (4 命令)
-ALU 63  DFF 4  DFFR 10  DFFRE 95  LUT1 326  LUT2 95  LUT3 117  LUT4 116  MUX2_LUT5 157  MUX2_LUT6 69  MUX2_LUT7 24  MUX2_LUT8 11  RAM16SDP4 32
 == Yosys 0.70+16 synth_gowin rv_cpu (4 命令)
 ALU 63  DFF 4  DFFR 10  DFFRE 95  LUT1 100  LUT2 48  LUT3 67  LUT4 144  MUX2_LUT5 73  MUX2_LUT6 23  MUX2_LUT7 9  MUX2_LUT8 4  RAM16SDP4 32
 PASS (全部)
@@ -377,10 +375,10 @@ cursors: [518.519ns, 592.593ns]
 
 `rv_cpu` だけを yosys の `synth_gowin` で合成した (枠の RAM は入れない)。PicoRV32 は既定のパラメータのまま。
 
-| 回路 | Yosys 0.70+16 (OSS CAD Suite) | yosys 0.33 (`/usr/bin/yosys`) |
-| --- | --- | --- |
-| 自作の 4 命令 | LUT 359、MUX2 109、ALU 63、DFF 109、RAM16SDP4 32 | LUT 654、MUX2 261、ALU 63、DFF 109、RAM16SDP4 32 |
-| PicoRV32 | LUT 1351、MUX2 285、ALU 352、DFF 573、RAM16SDP4 32 | LUT 1747、MUX2 406、ALU 424、DFF 573、RAM16SDP4 32 |
+| 回路 | Yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| 自作の 4 命令 | LUT 359、MUX2 109、ALU 63、DFF 109、RAM16SDP4 32 |
+| PicoRV32 | LUT 1351、MUX2 285、ALU 352、DFF 573、RAM16SDP4 32 |
 
 - ALU の 63 個は足し算器 2 つ (32 + 31。PC は 4 の倍数ずつ進む)。レジスタの 32 本は LUT の RAM (RAM16SDP4) になった
 - 4 命令の CPU は、PicoRV32 の 4 分の 1 ほどの LUT で済む。命令が 4 つしか無く、シフトも比較の大小も割り込みも持たないため
@@ -388,7 +386,7 @@ cursors: [518.519ns, 592.593ns]
 
 ## シミュレーションでの確かめ
 
-xPack GNU RISC-V Embedded GCC 15.2.0・Python 3.12・Verilator 5.042・iverilog 12・yosys 0.33・Yosys 0.70+16 で `sim/14-rv4-run.sh` を走らせた。
+xPack GNU RISC-V Embedded GCC 15.2.0・Python 3.12・Verilator 5.042・iverilog 12・Yosys 0.70+16 で `sim/14-rv4-run.sh` を走らせた。
 PicoRV32 は YosysHQ/picorv32 の `ef203c2`。置き場は `sim/14-rv4-cpu.v` `sim/14-hello.S` `sim/14-ops.S` `sim/14-hello.hex` `sim/14-ops.hex` `sim/14-rv-rand.py`
 (枠と試験台は `sim/13-rv-frame.v` `sim/13-rv-tb.v`)。
 

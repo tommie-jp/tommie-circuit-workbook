@@ -213,7 +213,7 @@ cursors: [0.5ms, 6.5ms]
 | 3・4 | 外が出す (`ext_val` = 0・1) | 0・1 | 0・1 |
 | 5 | 両方が出す (0 と 1) | x | x |
 
-Tang Nano 9K 向けに合成すると (Yosys 0.33 の `synth_gowin`)、Z が残るのはピンだけだった。
+Tang Nano 9K 向けに合成すると (Yosys 0.70+16 の `synth_gowin`)、Z が残るのはピンだけだった。
 
 | 回路 | 合成の結果 | 読み方 |
 | --- | --- | --- |
@@ -226,7 +226,7 @@ Tang Nano 9K 向けに合成すると (Yosys 0.33 の `synth_gowin`)、Z が残�
 
 ## シミュレーションでの確かめ
 
-道具は Icarus Verilog 12.0、Verilator 5.042、Yosys 0.33。回路は `sim/17-tristate-inout.v`、テストベンチは `sim/17-tristate-inout-tb.v` に置いた。
+道具は Icarus Verilog 12.0、Verilator 5.042、Yosys 0.70+16。回路は `sim/17-tristate-inout.v`、テストベンチは `sim/17-tristate-inout-tb.v` に置いた。
 1 ファイルに module を並べたので、lint は `-Wno-DECLFILENAME` を足して module ごとに掛けた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

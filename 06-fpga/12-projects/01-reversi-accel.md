@@ -491,24 +491,23 @@ yosys -p "read_verilog reversi_accel.v legal_bb.v flip_calc.v; synth_gowin -top 
 yosys -p "read_verilog reversi_accel.v legal_bb.v flip_calc.v; synth_gowin -top reversi_accel; stat"
 ```
 
-| 回路 | LUT (LUT1〜LUT4) yosys 0.33 | LUT yosys 0.70+16 | フリップフロップ | ALU |
-| --- | --- | --- | --- | --- |
-| `legal_bb` | 867 | 1 246 | 0 | 0 |
-| `flip_calc` | 5 691 | 5 568 | 0 | 0 |
-| `reversi_accel` (全部) | 8 887 | 5 686 | 79 | 75 |
+| 回路 | LUT (LUT1〜LUT4) | フリップフロップ | ALU |
+| --- | --- | --- | --- |
+| `legal_bb` | 1 246 | 0 | 0 |
+| `flip_calc` | 5 568 | 0 | 0 |
+| `reversi_accel` (全部) | 5 686 | 79 | 75 |
 
 - LUT の数は、LUT1〜LUT4 を足した数 (MUX2_LUT5〜8 は含めない)。Tang Nano 9K の FPGA (GW1NR-9) は LUT が 8 640 個 (12-4)
-- **合法手と裏返しを回路にすると大きい。** `reversi_accel` は yosys 0.70+16 で LUT の 3 分の 2 ほど、0.33 では LUT を使い切る数が出た。
-  同じ回路が道具の版で 1.5 倍違うのは、10-4 の `*` と同じ (道具の最適化の差)
+- **合法手と裏返しを回路にすると大きい。** `reversi_accel` は、FPGA の LUT の 3 分の 2 ほどを使う (yosys 0.70+16)
 - 大きいのは `flip_calc` で、`legal_bb` の 4 倍以上ある。打つマス `move` を 64 本の線に直す (`1 << move`) 所と、8 方向の答えを選ぶ所が、64 ビットぶん並ぶためと見ている (内訳は追っていない)。
-  `flip_calc` だけを合成すると、0.70+16 では 2 つを含む `reversi_accel` より LUT が多く出た。道具が回路の境目をまたいで最適化するかどうかで変わる
+  `legal_bb` と `flip_calc` を別々に合成した数の合計 (1 246 + 5 568 = 6 814) より、2 つを含む `reversi_accel` のほうが LUT が少ない。道具が、回路の境目をまたいで最適化するためである
 - 最善手を 64 マス同時に調べる回路 (`flip_calc` を 64 個並べる) は、この数から見て GW1NR-9 に入らない。1 つを使い回して n + 1 クロックかける作りにしたのはこのため
 - フリップフロップ 79 個は `left` 64、`best` 6、`best_gain` 5、`busy`・`done`・`found` の 3 と、`best_score` の一部 (残りは道具が削った)
 - 数は合成の見積りで、配置配線と実物の FPGA では確かめていない
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・iverilog 12・Yosys 0.33 と 0.70+16 で、本文の Verilog と試験台を取り出して走らせ直した。
+Verilator 5.042・iverilog 12・Yosys 0.70+16 で、本文の Verilog と試験台を取り出して走らせ直した。
 置き場は `sim/01-reversi-accel-legal.v` (`legal_bb`)・`sim/01-reversi-accel-flip.v` (`flip_calc`)・`sim/01-reversi-accel.v` (`reversi_accel`)・
 `sim/01-reversi-accel-tb.cpp` (試験台)・`sim/01-reversi-accel-wave-tb.v` (図2の波形)。lint は、ファイルをモジュールの名前に写してから打つ
 (ファイル名とモジュール名が違うと Verilator が言うため)。
@@ -520,9 +519,9 @@ Verilator 5.042・iverilog 12・Yosys 0.33 と 0.70+16 で、本文の Verilog �
 | 乱数の 1000 局 | 62 364 局面、flip 3 991 296 回、違い 0、最長 24 クロック | 同じ、PASS | 合った |
 | perft 1〜8 | 4、12、56、244、1 396、8 200、55 092、390 216 | 回路と参照実装で同じ。OEIS A124004 の数とも同じ | 合った |
 | 図2の波形 | `cand` 41・42・59・61・63、`best` 41→42→63、85 µs で `done` | iverilog と Verilator (`--binary --timing`) で同じ表、PASS: best=h8 gain=2 | 合った |
-| 合成 `legal_bb` (0.33 / 0.70+16) | LUT 867 / 1 246 | LUT1 437 + LUT2 55 + LUT3 40 + LUT4 335 / 492 + 223 + 208 + 323 | 合った |
-| 合成 `flip_calc` | LUT 5 691 / 5 568 | 4 111 + 206 + 318 + 1 056 / 3 183 + 536 + 555 + 1 294 | 合った |
-| 合成 `reversi_accel` | LUT 8 887 / 5 686、FF 79、ALU 75 | 4 960 + 526 + 1 015 + 2 386 / 1 443 + 747 + 1 390 + 2 106、DFFR 2 + DFFRE 77、ALU 75 (どちらの版も) | 合った |
+| 合成 `legal_bb` (0.70+16) | LUT 1 246 | LUT1 492 + LUT2 223 + LUT3 208 + LUT4 323 | 合った |
+| 合成 `flip_calc` | LUT 5 568 | 3 183 + 536 + 555 + 1 294 | 合った |
+| 合成 `reversi_accel` | LUT 5 686、FF 79、ALU 75 | 1 443 + 747 + 1 390 + 2 106、DFFR 2 + DFFRE 77、ALU 75 | 合った |
 
 確かめていないもの: 配置配線と最高の周波数、実物の FPGA での動き。12-2 では、この回路を Pico 2 の Soft-FPGA で動かす。
 

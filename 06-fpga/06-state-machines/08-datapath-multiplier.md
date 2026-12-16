@@ -495,7 +495,7 @@ trigger: START rising at 1ms
 
 ## 見るべき値
 
-PC の Verilator (5.042) と yosys (0.33) で実際に動かして得た値。実機はこの題に無い。
+PC の Verilator (5.042) と yosys (0.70+16) で実際に動かして得た値。実機はこの題に無い。
 
 | 見る所 | 値 |
 | --- | --- |

@@ -420,11 +420,11 @@ wires:
 - 電池の配線は 8-3 の図4 と同じ。D<sub>1</sub> は左の 1〜5 列 (`c1` がアノード、`c5` がカソード) に置き、上の + レールから `5V` (並び 31、`a27`) へ下ろした
 - 合成・配置配線は `-family gw2a` を外し、`--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C`、`gowin_pack -d GW1N-9C` で通した。書き込みのボードの名前は `tangnano9k` (未実行)
 
-| 見る所 | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| nextpnr の LUT4・ALU・DFF | 245・38・42 | 159・38・42 |
-| BSRAM・乗算器 (DSP) | 0 / 26・0 | 0 / 26・0 |
-| nextpnr の最高の周波数の見積り | 161.32 MHz (27 MHz で PASS) | 229.78 MHz (27 MHz で PASS) |
+| 見る所 | yosys 0.70+16 |
+| --- | --- |
+| nextpnr の LUT4・ALU・DFF | 159・38・42 |
+| BSRAM・乗算器 (DSP) | 0 / 26・0 |
+| nextpnr の最高の周波数の見積り | 229.78 MHz (27 MHz で PASS) |
 
 - `gowin_pack` はエラー無しで `.fs` を書いた
 - 20K のピンの H の電圧と出力抵抗が 9K と同じかは確かめていない。RC の値と、Scope・Spectrum に見えるはずの画面 (図5) は同じ
@@ -534,12 +534,11 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 
 - 256 語の表は、ブロック RAM ではなく LUT になった (読み出しの番地を足し算の後の `phase` で直に引いているため。8-24)。ブロック RAM に入れる書き方は 12-5
 - `gowin_pack` はエラー無しで `.fs` (4 618 782 字) を書いた。書き込みは `openFPGALoader -b tangnano20k top.fs` (未実行)
-- 手元の Yosys 0.33 の `synth_gowin` は `-family` を知らず、20K 向けには合成できない。9K では 0.33 と比べた (「Tang Nano 9K で組むとき」)
 
 ## シミュレーションでの確かめ
 
 Verilator 5.042・Python 3 (NumPy) で `sim/09-delta-sigma.v` (`dsdac`)・`sim/09-delta-sigma-tb.v` (`tb_ds`)・`sim/09-delta-sigma-sine.hex`・`sim/09-delta-sigma-fft.py` を走らせた。
-20K は Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で `sim/09-delta-sigma-20k.v`・`sim/09-delta-sigma.v`・`sim/09-delta-sigma-20k.cst` を通した。9K は Yosys 0.33・0.70+16 で `sim/09-delta-sigma.v`・`sim/09-delta-sigma.cst` を通した。
+20K は Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で `sim/09-delta-sigma-20k.v`・`sim/09-delta-sigma.v`・`sim/09-delta-sigma-20k.cst` を通した。9K は Yosys 0.70+16 で `sim/09-delta-sigma.v`・`sim/09-delta-sigma.cst` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -550,7 +549,7 @@ Verilator 5.042・Python 3 (NumPy) で `sim/09-delta-sigma.v` (`dsdac`)・`sim/0
 | 60 ビットごとの 1 の割合 | 0.517・0.583・0.633 | 同じ | 合った |
 | 20K の合成・配置配線 (0.70+16) | LUT4 158・ALU 38・DFF 42・IOB 5、BSRAM 0、415.28 MHz | 同じ (`out_rc` を IO52 (並び 21) から IO71 (並び 23) へ移したあとに回し直した。前は 468.16 MHz) | 合った |
 | 20K のビットストリーム | `.fs` ができる | 4 618 782 字 | 合った |
-| 9K の合成・配置配線 (0.33 / 0.70+16) | 「Tang Nano 9K で組むとき」の表 | 同じ | 合った |
+| 9K の合成・配置配線 (0.70+16) | 「Tang Nano 9K で組むとき」の表 | 同じ | 合った |
 
 RC は理想の 1 次のモデルで、部品の誤差・AD3 の入力の容量・ピンの出力抵抗は入れていない。nextpnr の `Max frequency` は 1 回の実行の値で、`--seed` は振っていない。
 実機は無いので、実機で出る数は確かめていない。

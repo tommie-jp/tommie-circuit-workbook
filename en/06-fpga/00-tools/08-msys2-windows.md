@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 824be701dc33fa7f83b1e33392a1cfe092f65a1e
+ja: cdac5fd281bf077c823c0638e3d83684cd9aff9a
 ---
 
 # 0-8 Installing the tools on Windows (MSYS2)
@@ -96,7 +96,7 @@ pacman -S --needed \
 - `--needed` does not reinstall what is already installed
 - On the MSYS2 page, the only dependencies of Verilator were `perl` and `libwinpthread`. Building C++ with `--build` needs a compiler and `make` separately.
   Python was added because, when `--build` was run on Linux, Verilator called `verilator_includer` (a Python script) (an estimate; not checked on Windows)
-- These versions are newer than the ones used to check this book (Verilator 5.042, Icarus Verilog 12.0, Yosys 0.33). The number of lint warnings (0-7) and the synthesis numbers (8-8) can change with the version
+- These versions differ from the ones used to check this book (Verilator 5.042, Icarus Verilog 12.0, Yosys 0.70+16). The number of lint warnings (0-7) and the synthesis numbers (8-8) can change with the version
 
 ## 3. Check
 
@@ -131,19 +131,19 @@ GTKWave is a tool that opens a window, so the script does not check it. Open the
 
 ## Values to check
 
-The results of running on Linux (Verilator 5.042, Icarus Verilog 12.0, Yosys 0.33), and a column to fill in on Windows.
+The results of running on Linux (Verilator 5.042, Icarus Verilog 12.0, Yosys 0.70+16), and a column to fill in on Windows.
 
 | What to check | Output on Linux | Output on Windows (MSYS2 UCRT64) |
 | --- | --- | --- |
-| 1 versions | `Verilator 5.042`, `Icarus Verilog version 12.0`, `Yosys 0.33` | measure and fill in |
+| 1 versions | `Verilator 5.042`, `Icarus Verilog version 12.0`, `Yosys 0.70+16` | measure and fill in |
 | 2 lint (`good.v` of 0-7) | no warnings, `lint ok` | measure and fill in |
 | 3 build and run the full adder | the same 8 lines as 1-6 (up to `1 1 1 1 1`) | measure and fill in |
 | 4 Icarus Verilog | `sum ok 8/8` | measure and fill in |
-| 5 Yosys synthesis | `Number of cells: 7`, `LUT3 2` | measure and fill in (the number can change because the version differs) |
+| 5 Yosys synthesis | `9 cells`, `2   LUT3` | measure and fill in (the number can change because the version differs) |
 | last | `all ok`, exit code 0 | measure and fill in |
 
 - The 8 lines of item 3 are the same as the output in "Run it" of 1-6: after the heading `# a b cin sum cout`, from `0 0 0 0 0` to `1 1 1 1 1`
-- The 7 cells of item 5 are 2 LUT3 (sum and cout), 3 input buffers and 2 output buffers
+- The 9 cells of item 5 are 2 LUT3 (sum and cout), 3 input buffers, 2 output buffers and 2 `$scopeinfo`, marks that keep the hierarchy names (not parts of the circuit)
 - If an item fails, reinstall the tool of that item. If only item 3 fails, the compiler, `make` or Python is often missing (an estimate)
 
 ## Verification by simulation (Windows not covered)
@@ -152,11 +152,11 @@ The check script is in `sim/08-msys2-check.sh`. It was run in `06-fpga` on Linux
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
-| 1 versions | 5.042, 12.0, 0.33 | the same | Agrees |
+| 1 versions | 5.042, 12.0, 0.70+16 | the same | Agrees |
 | 2 lint | no warnings | no warnings | Agrees |
 | 3 full adder | 8 lines | the same 8 lines as the table of 1-6 | Agrees |
 | 4 Icarus Verilog | `sum ok 8/8` | the same | Agrees |
-| 5 Yosys | 7 cells, LUT3 2 | the same | Agrees |
+| 5 Yosys | 9 cells, LUT3 2 | the same | Agrees |
 | overall | `all ok`, exit code 0 | the same | Agrees |
 | package names and versions | as in the table | all eight MSYS2 package pages opened with 200 and the versions were read | Agrees |
 

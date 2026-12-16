@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 15bdd7d9f47c80bf3af25f32acd539e164c04a14
+ja: 1cb4d2d126daba0b366d607b7b4ef844eff384c1
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -160,7 +160,7 @@ $(TOP).fs: pnr.json
 
 - 2 LUT3s. sum and cout are both functions of 3 inputs (a, b, cin). The inversions of the switches and LEDs go into the LUT tables and do not become separate parts
 - `$scopeinfo` is a marker that keeps the names of the module hierarchy (`u_fa` and so on), not a part of the circuit
-- The OS's Yosys 0.33 has no `-family` option for `synth_gowin` (`Unknown option`) and could not synthesize for the 20K. Use the Yosys of OSS CAD Suite
+- The old Yosys that `apt` of the OS installs (0.33 on Ubuntu 24.04) has no `-family` option for `synth_gowin` (`Unknown option`) and could not synthesize for the 20K. Use the Yosys of OSS CAD Suite
 
 ### Place-and-route report (`pnr.log`)
 
@@ -363,7 +363,6 @@ Results on the 9K:
 | What to look at | 9K value |
 | --- | --- |
 | synthesis (Yosys 0.70+16) | 10 cells (3 `$scopeinfo`, 3 IBUF, 2 LUT3, 2 OBUF), the same as the 20K |
-| synthesis (the OS's Yosys 0.33) | 7 cells (3 IBUF, 2 LUT3, 2 OBUF); no `$scopeinfo` |
 | place-and-route | IOB 5 / 276, LUT4 2 / 8640, ALU 0 / 6480, DFF 0 / 6480, no Fmax |
 | change `led_n[0]` from pin 10 to pin 13 | the output location moves from `X0Y14/IOBA` to `X0Y20/IOBB` |
 | `fa_top.fs` | 2,069,320 bytes (the same as the blinking circuit of 8-4) |
@@ -395,11 +394,10 @@ They were copied to a working folder under the names of the text (`fa_top.v` and
 | lint (Verilator 5.042) | 0 warnings | 0 | Agrees |
 | `make` (20K) | exit code 0 | 0 | Agrees |
 | synthesis (Yosys 0.70+16, 20K) | 10 cells (3 `$scopeinfo`, 3 IBUF, 2 LUT3, 2 OBUF) | the same | Agrees |
-| synthesis (Yosys 0.33, 20K) | does not pass, no `-family` | `Unknown option` | Agrees |
 | place-and-route (20K) | IOB 5 / 384, LUT4 2 / 20736, no Fmax | the same | Agrees |
 | change the constraint to pin 17 (20K) | the output location changes | `X0Y46/IOBA` → `X0Y48/IOBA` | Agrees |
 | `fa_top.fs` (20K) | 4,618,782 bytes | the same | Agrees |
-| 9K synthesis (Yosys 0.70+16 / 0.33) | 10 cells / 7 cells | the same | Agrees |
+| 9K synthesis (Yosys 0.70+16) | 10 cells | the same | Agrees |
 | 9K place-and-route | IOB 5 / 276, LUT4 2, no Fmax | the same | Agrees |
 | 9K, change the constraint to pin 13 | the output location changes | `X0Y14/IOBA` → `X0Y20/IOBB` | Agrees |
 | 9K `fa_top.fs` | 2,069,320 bytes | the same | Agrees |

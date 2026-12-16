@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 2caa0f9ba7fdf038c2375053e26ecb1d0d578757
+ja: b9288b14a2fb4b7afe6d5ae510037c04837f9942
 ---
 
 # 8-19 Putting a picture on HDMI
@@ -199,7 +199,7 @@ The cursor ΔX is one line, 31.75 µs, and 1/ΔX is 31.50 kHz (the horizontal fr
 
 ## Synthesis and place-and-route
 
-It went through yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and `gowin_pack` (Apicula 0.35.dev3) with the 20K commands of 8-25 (the board was not programmed). As in 8-16, the newer yosys is used.
+It went through yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and `gowin_pack` (Apicula 0.35.dev3) with the 20K commands of 8-25 (the board was not programmed).
 
 | What to look at | Value |
 | --- | --- |

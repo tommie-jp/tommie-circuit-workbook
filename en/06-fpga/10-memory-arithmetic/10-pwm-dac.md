@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 74577aba5408d409e054b06512a463f24db4965c
+ja: accc9f51e9749735f1e8c1171d76b1d6a9a987c2
 ---
 
 # 10-10 A PWM DAC and its distortion
@@ -208,17 +208,17 @@ To see the 46.87 kHz line with Spectrum on the AD3, widen the range to 0–100 k
 
 With the same constraints file as 10-9, the same three steps as in 8-4 were run (`BITS` = 8; programming the board was not done).
 
-| What to look at | yosys 0.33 | yosys 0.70+16 |
-| --- | --- | --- |
-| nextpnr LUT4, ALU, DFF | 197, 48, 42 | 174, 48, 42 |
-| nextpnr maximum frequency estimate | 166.97 MHz (PASS at 27 MHz) | 229.78 MHz (PASS at 27 MHz) |
+| What to look at | yosys 0.70+16 |
+| --- | --- |
+| nextpnr LUT4, ALU, DFF | 174, 48, 42 |
+| nextpnr maximum frequency estimate | 229.78 MHz (PASS at 27 MHz) |
 
-BSRAM and multipliers (DSP) are 0 in both versions. `gowin_pack` wrote the `.fs` without errors.
+BSRAM and multipliers (DSP) are 0. `gowin_pack` wrote the `.fs` without errors.
 
 ## Verification by simulation
 
 sim/10-pwm-dac.v (`pwmdac`) and sim/10-pwm-dac-tb.v (`tb_pwm`), together with sim/09-delta-sigma-sine.hex, sim/09-delta-sigma.cst and sim/09-delta-sigma-fft.py of 10-9,
-were run with Verilator 5.042, Python 3 (NumPy), Yosys 0.33, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+were run with Verilator 5.042, Python 3 (NumPy), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |

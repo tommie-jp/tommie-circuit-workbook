@@ -6,7 +6,7 @@ title: Comparing the TD4 with one built from 74-series ICs
 tier: 200
 source: 自作。TD4 は渡波郁『CPU の創りかた』(毎日コミュニケーションズ、2003) の CPU。IC の割り付けはこの題で命令表から起こした (書籍の図とは突き合わせていない)。TD4.v は asfdrwe の simpleTD4 (MIT)。遅れの値は TI のデータシート
 board: —
-ja: b93e002aedc9f3424b0299d086c3adc57a35a06b
+ja: 35c86a4af438714f26fa3795a9c074139e262119
 ---
 
 # 11-4 Comparing the TD4 with one built from 74-series ICs
@@ -496,7 +496,6 @@ nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
 | --- | --- | --- | --- |
 | Parts | 10 ICs (+ 3 ICs for ROM and clock) | 42 LUT4, 17 DFF (out of 8640 and 6480) | 28 LUT4, 12 DFF |
 | Breakdown, yosys 0.70+16 | — | LUT 30, MUX2 16, ALU 9, DFF 17 | LUT 16, ALU 8, DFF 12 |
-| Breakdown, yosys 0.33 | — | LUT 78, MUX2 40, ALU 9, DFF 17 | LUT 46, MUX2 12, ALU 8, DFF 12 |
 | Maximum clock | 4.59 MHz (2.79 MHz with the ROM RC) | 203.87–223.06 MHz | 191.24–228.00 MHz |
 | Longest path | 218 ns | 4.89 ns (one run without a seed) | — |
 
@@ -521,7 +520,7 @@ nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
 
 ## Verification by simulation
 
-`sim/04-td4-74-run.sh` was run with iverilog 12, Verilator 5.042, yosys 0.33 and 0.70+16, and nextpnr-himbaechel 0.11.1-63. The `td4_74.v` and `td4_xrom.v` of the text are `sim/04-td4-74.v` and `sim/04-td4-xrom.v`,
+`sim/04-td4-74-run.sh` was run with iverilog 12, Verilator 5.042, yosys 0.70+16, and nextpnr-himbaechel 0.11.1-63. The `td4_74.v` and `td4_xrom.v` of the text are `sim/04-td4-74.v` and `sim/04-td4-xrom.v`,
 the testbenches `sim/04-td4-74-tb.v` and `sim/04-td4-74-wave-tb.v`, and the pins `sim/04-td4-xrom.cst` and `sim/04-td4-full.cst`.
 
 | Item | Value in the text | Result | Verdict |
@@ -534,8 +533,7 @@ the testbenches `sim/04-td4-74-tb.v` and `sim/04-td4-74-wave-tb.v`, and the pins
 | Shortest period with a ROM RC of 140 ns | 358 ns | 358 ns | Agrees |
 | Waveform of Fig. 2 | PC 91 ns, OP 146 ns, `s0` 166 ns, SEL 196 ns, SUM 238 ns, A 391 ns | same (`PASS` with A = 9) | Agrees |
 | Synthesis of `td4_xrom` (Yosys 0.70+16) | LUT 30, MUX2 16, ALU 9, DFF 17 | LUT1 2 + LUT2 4 + LUT4 24, MUX2_LUT5 12 + MUX2_LUT6 4, ALU 9, DFFC 4 + DFFCE 12 + DFFP 1 | Agrees |
-| Synthesis of `td4_xrom` (yosys 0.33) | LUT 78, MUX2 40 | LUT1 50 + LUT2 24 + LUT4 4, MUX2 24 + 12 + 4 | Agrees |
-| Synthesis of `TD4.v` (Yosys 0.70+16 / 0.33) | DFF 12 | DFFC 4 + DFFCE 8 (both) | Agrees |
+| Synthesis of `TD4.v` (Yosys 0.70+16) | DFF 12 | DFFC 4 + DFFCE 8 | Agrees |
 | Place and route of `td4_xrom` | 42 LUT4, 17 DFF, 203.87–223.06 MHz | 204.29 (no seed), 223.06, 203.87, 207.64 MHz (all PASS) | Agrees |
 | Place and route of `TD4.v` | 28 LUT4, 12 DFF, 191.24–228.00 MHz | 191.61 (no seed), 218.67, 191.24, 228.00 MHz | Agrees |
 

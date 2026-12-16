@@ -112,7 +112,7 @@ endmodule
 - 元のポートを 1 本でも空けると (`.o_tx_bit()` のように)、`-Wall` の lint が `PINCONNECTEMPTY` (空のピン) の警告を出す (確かめた)。全部通すのはそのためでもある
 - ファイルの名前はモジュールの名前と同じ `uart_probe_top.v` にする。違うと `-Wall` が `DECLFILENAME` の警告を出す
 - 4 つのファイルを合わせた lint (`verilator --lint-only -Wall uart_probe_top.v uart_top.v uart_tx.v uart_rx.v --top-module uart_probe_top`) は、Verilator 4.200・5.042・5.048 のどれでも警告なしで通る (確かめた)
-- 階層の名前の参照は、**シミュレーションのための書き方**。合成ツールの Yosys 0.33 に同じ 4 ファイルを読ませると、`u_core.u_tx.clk_cnt` を知らない線とみなし、`o_tx_cnt` は「何もつながっていない」と警告した (確かめた)。実物の FPGA (第 6 章) に載せるときは、このラッパを外す
+- 階層の名前の参照は、**シミュレーションのための書き方**。合成ツールの Yosys 0.70+16 に同じ 4 ファイルを読ませると、`u_core.u_tx.clk_cnt` を知らない線とみなし、`o_tx_cnt` は「何もつながっていない」と警告した (確かめた)。実物の FPGA (第 6 章) に載せるときは、このラッパを外す
 
 ## つなぐ (ハーネス・ビルド・画面)
 
@@ -219,7 +219,7 @@ soft-fpga の ac6b663 の `examples/03-uart` の 3 ファイルに、本文の�
 | ポートを空けたときの警告 | `PINCONNECTEMPTY` | 同じ警告が出た | 合った |
 | ファイル名が違うときの警告 | `DECLFILENAME` | 同じ警告が出た | 合った |
 | 薄いラッパ (5.042) | 通る。step 2 で `clk_cnt=14`、3 で 13、16 で 0 | 同じ | 合った |
-| Yosys 0.33 にラッパを読ませる | `u_core.u_tx.clk_cnt` を知らない線とみなす | `implicitly declared` の警告が `clk_cnt` の 2 か所に出た | 合った |
+| Yosys 0.70+16 にラッパを読ませる | `u_core.u_tx.clk_cnt` を知らない線とみなす | `implicitly declared` の警告が `clk_cnt` の 2 か所に出た | 合った |
 | 表の `step` と `tx_cnt` (1 で 15、2 で 14、16 で 0、17 で 15、33 で 15、40 で 8) | 見るべき値の表 | 図 1 の `tx_cnt` の並び (0・15・14 … 0・15) と、15 → 0 の数え下がりが一致 (33 は 17 + 16、40 は 33 + 7 の計算) | 合った |
 | 図 1 の `TXD` の edges (2 ms で 0、18 ms で 1) | 見るべき値の表 | 4-6 の実行結果と一致 (`txd` が step 2 で 0、18 で 1) | 合った |
 | 4.200・5.048 の lint、ブラウザの `tx_cnt` の表示、`bench` 以外のビルド | 表のとおり | その版・Emscripten・ブラウザが要る | 対象外 |

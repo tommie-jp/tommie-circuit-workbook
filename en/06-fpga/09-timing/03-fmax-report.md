@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: cf6d26d9000d7717e7cfd9c8d8ab0ac4e5254a22
+ja: e9e0d438c867ad8275682424732b0ccf17cb5e8e
 ---
 
 # 9-3 Maximum operating frequency — reading the timing report
@@ -122,7 +122,7 @@ Lint passed with 0 warnings.
 
 ## Synthesis and place-and-route
 
-The tools are yosys 0.69+274 and nextpnr-himbaechel 0.11.1-54 from the OSS CAD Suite (8-3).
+The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite (8-3).
 The width is changed with yosys's `chparam`.
 
 ```bash
@@ -224,7 +224,7 @@ Calculated values and tool estimates. Not measured on hardware.
 
 | Item | Value to check | Where it came from |
 | --- | --- | --- |
-| Maximum frequency, 8 bits | 310.75 MHz | output of nextpnr 0.11.1-54 (default `--seed`) |
+| Maximum frequency, 8 bits | 310.75 MHz | output of nextpnr 0.11.1-63 (default `--seed`) |
 | Maximum frequency, 16 bits | 272.18 MHz | (same) |
 | Maximum frequency, 32 bits | 218.05 MHz | (same) |
 | Slowest path, 32 bits | 4.59 ns (logic 4.17 ns + routing 0.41 ns) | (same) |
@@ -234,7 +234,7 @@ Calculated values and tool estimates. Not measured on hardware.
 
 ## Verification by simulation
 
-After checking lint and synthesis with Verilator 5.042 and Yosys 0.33, synthesis and place-and-route were run again with the commands of the text, using Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite
+After checking lint and synthesis with Verilator 5.042 and Yosys 0.70+16, synthesis and place-and-route were run again with the commands of the text, using Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite
 (`top_fmax.v` and `fmax.cst` of the text and `counter.v` of 2-4).
 The files are `sim/03-fmax-report.v`, `sim/03-fmax-report-counter.v` and `sim/03-fmax-report.cst`.
 `--seed` 1–5 and the case without the option were run. `gowin_pack` was not run (this exercise reads the report and programs nothing).
@@ -247,19 +247,18 @@ The files are `sim/03-fmax-report.v`, `sim/03-fmax-report-counter.v` and `sim/03
 | path for W = 8 | 3.22 ns | the same (the reciprocal of 310.75 MHz) | Agrees |
 | `--seed` table (1–5) | W = 8: 316.36, 310.75, 310.75, 310.75, 310.75; W = 16: stays 272.18; W = 32: 218.05, 220.80, 218.05, 218.05, 218.05 | all 15 the same | Agrees |
 | LUT4, ALU, DFF after place-and-route (nextpnr `Device utilisation`) | 12, 10, 8 / 20, 18, 16 / 36, 34, 32 | the same | Agrees |
-| right after synthesis (yosys `stat`) | (the numbers in the table of the text are nextpnr values) | ALU 8, 16, 32; DFFR 8, 16, 32; LUT1 2 | a difference in counting, not in versions |
+| right after synthesis (yosys `stat`) | (the numbers in the table of the text are nextpnr values) | ALU 8, 16, 32; DFFR 8, 16, 32; LUT1 2 | a difference in counting (Agrees) |
 | `--freq 300` (W = 32) | FAIL, exit code 1, `p300.json` is written | `ERROR: Max frequency ... 218.05 MHz (FAIL at 300.00 MHz)`, exit code 1 | Agrees |
 
 - The estimate printed partway through placement with `--freq 300` (193.27 MHz) is a different line from the final 218.05 MHz. The FAIL verdict is made on the final value
 - nextpnr's ALU 10 is yosys's ALU 8 plus 2 (W = 16 and 32 also add 2 each). LUT4 12 is the 2 LUT1s plus the 10 ALUs (20 = 2 + 18, 36 = 2 + 34).
   Read the LUT4 and ALU in the table of the text as nextpnr's `Device utilisation` values
-- No version differences appeared (Yosys 0.70+16 and nextpnr 0.11.1-63 gave the same numbers as the versions in the text)
 - The maximum frequency on hardware (raised with the PLL and measured) needs hardware and was not checked
 
 ## Sources
 
 Original work.
 
-- Form of the `Max frequency` and critical path reports: output of nextpnr-himbaechel 0.11.1-54 (the same values confirmed on 0.11.1-63)
+- Form of the `Max frequency` and critical path reports: output of nextpnr-himbaechel 0.11.1-63
 - How to invoke it (`--device`, `--vopt family`): the Tang Nano 9K section of the README of [Apicula](https://github.com/YosysHQ/apicula) (8-4)
 - Setup and hold: 9-1

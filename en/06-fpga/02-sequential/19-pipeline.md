@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: 9dd9adb3b9c2546f1ff506717b9656c4d19312cc
+ja: ad85fbbfe32df6741b5543d536084367fba712af
 ---
 
 # 2-19 Pipelining — cutting long combinational logic with registers
@@ -166,7 +166,7 @@ vectors in=1003 comb out=1003 mismatches=0, pipe out=1003 mismatches=0
 
 The same testbench was also run in Icarus Verilog 12.0 (`iverilog -g2012`, 3-6), and all 8 lines of output were the same.
 
-Synthesis was done with Yosys 0.33 in two ways. The number of levels was counted with `ltp -noff` (the number of LUTs in the longest path cut at flip-flops) after generic synthesis with 4-input LUTs (`synth -lut 4`).
+Synthesis was done with Yosys 0.70+16 in two ways. The number of levels was counted with `ltp -noff` (the number of LUTs in the longest path cut at flip-flops) after generic synthesis with 4-input LUTs (`synth -lut 4`).
 The numbers of flip-flops and other cells were counted with `stat` after `synth_gowin` (for the GW1NR-9 of the Tang Nano 9K).
 
 ```bash
@@ -213,19 +213,19 @@ The times at which the answers of the first 3 sets came out (the rising edges at
 | Latency (from the input entering stage 1 to `y`) | 1 clock (15 → 25 µs). 2 stages from the input | 2 clocks (15 → 35 µs). 3 stages from the input |
 | Throughput | one set per clock | one set per clock |
 | Answers for 1003 sets | 1003 sets, 0 mismatches | 1003 sets, 0 mismatches |
-| Longest path (`ltp -noff` after `synth -lut 4`) | 6 LUT levels | 4 LUT levels |
+| Longest path (`ltp -noff` after `synth -lut 4`) | 7 LUT levels | 5 LUT levels |
 | Flip-flops (`synth_gowin`) | 44 `DFF` | 63 `DFF` (+19 = 18 for `s0` `s1` and 1 for `v2`) |
-| Other cells (`synth_gowin`) | 10 `ALU`, 114 `LUT4`, 1 `LUT3`, 98 `MUX2_LUT5` to `MUX2_LUT7` | 28 `ALU` |
+| Other cells (`synth_gowin`) | 10 `ALU`, 84 `LUT4`, 2 `LUT3`, 4 `LUT2`, 68 `MUX2_LUT5` to `MUX2_LUT7` | 28 `ALU` |
 
 - Cursor X1 = 30 µs shows OUT_C = 1, OUT_P = 0, and X2 = 40 µs shows both at 1. The answer for the same input came out one clock (10 µs) later on the pipelined side
 - Even with 1000 sets at one per clock, both circuits gave the same number of answers without dropping a single set. The output rate (throughput) does not change; only the delay (latency) grows by one clock
-- The longest path shrank from 6 LUT levels to 4. It is not halved (3 levels) because Yosys optimized the two adder levels together as one multi-input addition (the name `maccmap` appears in the output of `ltp`), so the path before the cut is not exactly "two adders" long
+- The longest path shrank from 7 LUT levels to 5. It is not halved because Yosys optimized the two adder levels together as one multi-input addition (the `ALUMACC` part of the synthesis log shows the three additions merged into one `$macc`), so the path before the cut is not exactly "two adders" long
 - With `synth_gowin`, the sum of `sum4_comb` did not map onto `ALU` (the dedicated carry logic) and became many LUTs and MUXes. In `sum4_pipe` the three adders became 28 `ALU` cells as they are (9 + 9 + 10 bits). Which one can run at a higher clock is not decided until place-and-route gives the delays. The place-and-route tools (nextpnr, Gowin EDA) are not in this environment, so the maximum frequency is measured and written in 9-10
 - The cost of the pipeline is 19 flip-flops and one clock of delay. A circuit that uses an answer right away in the next calculation (an accumulator that adds to the previous answer, for example) can no longer complete each round in one clock when the delay grows
 
 ## Verification by simulation
 
-The tools are Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`, lint with `--lint-only -Wall` for each module), Icarus Verilog 12.0 and Yosys 0.33. The circuit is in `sim/19-pipeline.v` and the testbench in `sim/19-pipeline-tb.v`. The waveforms in the figure (the `edges` of the logic fence) were compared one signal at a time with the change times in the VCD written by the run.
+The tools are Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`, lint with `--lint-only -Wall` for each module), Icarus Verilog 12.0 and Yosys 0.70+16. The circuit is in `sim/19-pipeline.v` and the testbench in `sim/19-pipeline-tb.v`. The waveforms in the figure (the `edges` of the logic fence) were compared one signal at a time with the change times in the VCD written by the run.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -233,7 +233,7 @@ The tools are Verilator 5.042 (`--timescale 1us/1ns --binary --timing --trace`, 
 | Answers | all 1003 sets as expected | `mismatches=0` twice (Verilator and Icarus Verilog) | Agrees |
 | Latency | first `y` at 25 µs for comb and 35 µs for pipe | changes of `yc` `yp` in the VCD; 30 µs and 40 µs in the testbench (the time read at the next falling edge) | Agrees |
 | Waveforms of Fig. 2 | `edges` of IN_VALID, OUT_C, OUT_P | match the VCD | Agrees |
-| Longest path | 6 and 4 LUT levels | `Longest topological path ... (length=6)` and `(length=4)` | Agrees |
+| Longest path | 7 and 5 LUT levels | `Longest topological path ... (length=7)` and `(length=5)` | Agrees |
 | Flip-flops and cells | as in the table | `stat` after `synth_gowin` | Agrees |
 
 The LUT level counts are a rough guide counted with generic 4-input LUTs, not delays (ns) on the Tang Nano 9K. It has not been run on a real FPGA.

@@ -253,21 +253,20 @@ yosys -p "read_verilog div8_op.v; synth_gowin -top div8_op -json d.json; stat"
 yosys -p "read_verilog div8_seq.v; synth_gowin -top div8_seq -json d.json; stat"
 ```
 
-| 回路 | yosys 0.33 (`/usr/bin/yosys`) | yosys 0.70+16 (OSS CAD Suite) |
-| --- | --- | --- |
-| `div8_op` (`/` と `%`) | ALU 304、LUT 1 255、MUX2_LUT 1 014 | ALU 92、LUT 51、MUX2_LUT 13 |
-| `div8_seq` (引き戻し法) | DFF 31、ALU 13、LUT 64、MUX2_LUT 25 | DFF 31、ALU 13、LUT 83、MUX2_LUT 53 |
+| 回路 | yosys 0.70+16 (OSS CAD Suite) |
+| --- | --- |
+| `div8_op` (`/` と `%`) | ALU 92、LUT 51、MUX2_LUT 13 |
+| `div8_seq` (引き戻し法) | DFF 31、ALU 13、LUT 83、MUX2_LUT 53 |
 
-- 割り算には、掛け算の MULT9X9 のような専用の部品が無い。どちらの版でも、`/` は ALU (加算器の部品) を並べた回路になった
-- 0.33 の `/` は 2 千を超える部品になった。`/` と `%` を別々の回路にしたうえ、桁ごとの引き算を全部並べたからと見られる (中は追っていない)。0.70+16 では ALU 92 個にまとまった
-- 引き戻し法は、ALU 13 個 (9 ビットの引き算と 4 ビットの数え) でどちらの版も同じ。DFF 31 個は q 8・r 8・dv 8・n 4・busy・done・dz
-- **0.70+16 では、`div8_seq` の LUT が `div8_op` より多くなった。** 1 回の割り算に 8 クロックかけて、回路が小さくなるとは限らない。
-  速さの要らない所に順序回路を使う、という選び方は、道具の版と合わせて合成の報告で確かめる
+- 割り算には、掛け算の MULT9X9 のような専用の部品が無い。`/` と `%` は、合わせて ALU (加算器の部品) 92 個を並べた回路になった
+- 引き戻し法は、ALU 13 個 (9 ビットの引き算と 4 ビットの数え) 。DFF 31 個は q 8・r 8・dv 8・n 4・busy・done・dz
+- **`div8_seq` の LUT が `div8_op` より多くなった。** 1 回の割り算に 8 クロックかけて、回路が小さくなるとは限らない。
+  速さの要らない所に順序回路を使う、という選び方は、合成の報告で確かめる
 - 数は合成の結果である。実機で動かしたものではない
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/06-divider-op.v` (`div8_op`)・`sim/06-divider-seq.v` (`div8_seq`)・`sim/06-divider-tb.v` (`tb_div`) を走らせた。
+Verilator 5.042・Yosys 0.70+16 で、`sim/06-divider-op.v` (`div8_op`)・`sim/06-divider-seq.v` (`div8_seq`)・`sim/06-divider-tb.v` (`tb_div`) を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -276,7 +275,7 @@ Verilator 5.042・Yosys 0.33・Yosys 0.70+16 で、`sim/06-divider-op.v` (`div8_
 | 200 ÷ 0 | q = FF、r = 200、dz = 1 | 同じ | 合った |
 | `+full` | 65 280 通りとも同じ、どれも 8 クロック | 同じ、PASS | 合った |
 | 25〜105 µs の Q と R | C8/0、90/1、20/3、40/6、81/5、03/4、07/1、0E/2、1C/4 | VCD と同じ。上の筆算の表とも同じ | 合った |
-| 合成 (0.33 / 0.70+16) | 上の表 | 同じ | 合った |
+| 合成 (0.70+16) | 上の表 | 同じ | 合った |
 
 実機は無いので、実機で出る数は確かめていない。
 
