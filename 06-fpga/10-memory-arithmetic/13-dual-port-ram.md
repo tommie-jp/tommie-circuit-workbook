@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
+hwtest: 2026-12-16
 ---
 
 # 10-13 読み口と書き口が別の RAM

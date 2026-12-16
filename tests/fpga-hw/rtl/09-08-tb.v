@@ -1,11 +1,12 @@
 `timescale 1ns / 1ps
-// cdc_dut を 5 回再生し (控える・試験・読み出し・試験・読み出し)、行ごとの probe を出す。判定は test_hw_cdc.py
+// cdc_dut を 5 回再生し (控える・試験・読み出し・試験・読み出し)、行ごとの probe を出す。判定は test_hw_cdc.py。
+// 10-13 にも使う。ビット数 SW・PW は題の STIM_BITS・PROBE_BITS を test_hw_cdc.py が渡す
 module tb_cdc;
     real half_r, phase;                  // 読む側のクロックの半周期と、始まりのずれ (ns)
     reg  clk = 1'b0, rclk = 1'b0, rst = 1'b1;
-    reg  [11:0] pat [0:1023];
-    reg  [11:0] stim;
-    wire [39:0] probe;
+    reg  [`SW-1:0] pat [0:1023];
+    reg  [`SW-1:0] stim;
+    wire [`PW-1:0] probe;
     reg  [8*256-1:0] name;
     integer i, k, n;
     cdc_dut u (.clk(clk), .rclk(rclk), .rst(rst), .stim(stim), .probe(probe));
