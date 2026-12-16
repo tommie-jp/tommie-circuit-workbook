@@ -90,7 +90,7 @@ module td4_debug #(
         if (ctrl && wdata[1] && halted) begin run <= 1'b1; skip <= 1'b1; at_break <= 1'b0; end
         if (we && halted) begin
             if (addr == A_STEP)   begin left <= wdata[15:0]; skip <= 1'b1; at_break <= 1'b0; end
-            if (addr == A_INJECT) begin inj <= 1'b1; inj_op <= wdata[7:0]; end
+            if (addr == A_INJECT) begin inj <= 1'b1; inj_op <= wdata[7:0]; at_break <= 1'b0; end
             if (addr[6:4] == A_PROG[6:4]) prog[8*addr[3:0] +: 8] <= wdata[7:0];
         end
         if (we && addr == A_BREAK) breaks <= wdata[15:0];

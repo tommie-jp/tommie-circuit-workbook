@@ -109,6 +109,12 @@ class CircuitTest(unittest.TestCase):
         self.assertEqual((stopped.pc, stopped.at_break), (0, True))
         self.assertIn("無し", self.execute("break clear")[0])
 
+    def test_writing_a_register_ends_the_breakpoint_stop(self):
+        self.execute("halt", "reset", "break 2", "run")
+        self.assertTrue(self.dbg.wait().at_break)
+        self.assertFalse(self.dbg.set_registers(a=3).at_break)
+        self.assertIn("[停止]", self.execute("regs")[0])
+
     def test_input_comes_from_pins_or_jtag(self):
         self.execute("halt")
         self.assertEqual(self.dbg.state().inp, 5)                       # 試験台の DIP スイッチ
