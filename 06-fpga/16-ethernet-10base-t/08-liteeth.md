@@ -369,16 +369,16 @@ python3 08-liteeth-soc.py --toolchain=apicula --build
 python3 08-liteeth-soc.py --toolchain=apicula --load
 ```
 
-手元の PC では、ビルドに 7 分 1 秒かかった (もう 1 本のビルドと同時に回した)。結果は下の表。
-表の数は OSS CAD Suite 2026-10-14 の nextpnr (0.11.1-63) の値で、この題だけは新しい版 (0.11.1-179) で測り直していない。
-前の版は小さい LUT の遅れを数えない (9-3) ので、新しい版では最高の周波数が下がり、60 MHz に届かないことがありうる。
+手元の PC では、ビルドに 5 分 6 秒かかった。結果は下の表 (道具は 8-3 の 2 の組み合わせ)。
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | LUT4 13,537 / 20,736 (65 %)・DFF 8,347 / 15,552 (53 %)・BSRAM 37 / 46 (80 %)・rPLL 1 / 2・IOB 36 / 384 |
-| 60 MHz の最高の周波数の見積り | 81.71 MHz (PASS at 60.00 MHz) |
+| nextpnr の使った量 | LUT4 13,610 / 20,736 (65 %)・DFF 8,347 / 15,552 (53 %)・BSRAM 37 / 46 (80 %)・rPLL 1 / 2・IOB 36 / 66 |
+| 60 MHz の最高の周波数の見積り | 69.78 MHz (PASS at 60.00 MHz) |
 | BIOS | 35.88 KiB (ROM の 28 %) |
 
+- **60 MHz への余裕は 1〜3 割しかない。** 同じ合成の結果を `--seed` 1〜8 で配置し直すと 67.36〜78.18 MHz だった (8 回とも PASS)。ビルドし直すだけでも LUT4 の数と周波数が少し動く。
+  LiteX は nextpnr に `--timing-allow-fail` を付けるので、**60 MHz に届かなくてもビルドは止まらない。** ビルドの出力の最後の `Max frequency` が PASS かを自分で見る
 - **開いた道具で 20K に SoC 全体を載せて動いた記録は、まだ見当たらない。** 「UART が出なかった」という報告がある ([litex-boards#618](https://github.com/litex-hub/litex-boards/issues/618))。
   BIOS の端末が出なければ、`--toolchain=apicula` を外して Gowin EDA で作る (8-27)
 - `--load` は SRAM に書くので、USB を挿し直すと出荷時の LiteX に戻る
@@ -474,7 +474,7 @@ Booting from boot.bin...
 | 何を | 値 | 根拠 |
 | --- | --- | --- |
 | PHY のクロック | 60.000 MHz (27 MHz × 20 ÷ 9) | 合成の PLL の設定 |
-| 配置配線の余裕 | 81.71 MHz の見積りで 60 MHz に PASS | nextpnr |
+| 配置配線の余裕 | 69.78 MHz の見積りで 60 MHz に PASS | nextpnr |
 | 回路の大きさ | LUT4 65 %・BSRAM 80 % | nextpnr |
 | ping に答える IP | 192.168.1.50 (回路)。192.168.1.51 (BIOS) は BIOS がネットワークを扱っている間だけ | 台本と BIOS のソース |
 | Etherbone の口 | UDP の 1234 番 | LiteX の既定 |
@@ -496,7 +496,7 @@ Booting from boot.bin...
 ## シミュレーションでの確かめ (対象外を含む)
 
 LiteX と LiteEth は開発中の版 (litex 9c11392・liteeth 2530a2e・litex-boards 1a13586e、2026-12-11 の物)、
-Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (OSS CAD Suite 2026-10-14)、Python 3 で走らせた。
+Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29)、Python 3 で走らせた (SoC のビルドは 2026-12-17 に回し直した)。
 
 LiteEth に付いている PHY の試験 (`test/test_10baset.py`) を `python3 -m unittest` で走らせ、8 件が通った (43 秒)。
 
@@ -512,7 +512,7 @@ LiteEth に付いている PHY の試験 (`test/test_10baset.py`) を `python3 -
 | 受信の揺れ | 60 MHz で ±5 ns、100 MHz で ±10 ns | ok | 合った |
 | 受信の極性の反転 | RD+ と RD− が逆 | ok | 合った |
 | MAC を通した折り返し | 送信を受信に戻して MAC まで通す | ok | 合った |
-| この題の SoC の配置配線 | 60 MHz を満たす | 81.71 MHz (PASS at 60.00 MHz) | 合った |
+| この題の SoC の配置配線 | 60 MHz を満たす | 69.78 MHz (PASS at 60.00 MHz)。`--seed` 1〜8 で 67.36〜78.18 MHz | 合った |
 | 使った量 | 20K に入る | LUT4 65 %・BSRAM 80 % | 合った |
 | 制約ファイル | 送信の 2 本が `DRIVE=24` | `IO_PORT "baset_td_p" IO_TYPE=LVCMOS33 DRIVE=24;` など | 合った |
 | 8-27 の `main.c` の作り直し | この SoC の `csr.h` で通る | `myapp.bin` 3,808 バイト | 合った |

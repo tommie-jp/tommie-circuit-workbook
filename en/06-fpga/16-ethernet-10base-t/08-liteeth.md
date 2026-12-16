@@ -7,7 +7,7 @@ tier: 300
 source: 受信回路は 16-3 (番外 5-3) を、トランス入りの RJ45 に合わせて直した。SoC は LiteX と LiteEth の LiteEthPHY10BASET で組んだ。台本は自作
 board: PF
 device: FPGA
-ja: 81c6a60c71091a5a4ab3a0a949dbbc3a22b15baa
+ja: 23a6d606a997a57e2604a18bc6ee0e355a4198ba
 ---
 
 # 16-8 LiteEth on the 20K — isolation with a transformer RJ45, ping, Etherbone and TFTP boot
@@ -370,16 +370,16 @@ python3 08-liteeth-soc.py --toolchain=apicula --build
 python3 08-liteeth-soc.py --toolchain=apicula --load
 ```
 
-On the local PC the build took 7 minutes 1 second (run at the same time as another build). The results are in the table below.
-The numbers are from nextpnr 0.11.1-63 (OSS CAD Suite 2026-10-14); this exercise alone has not been measured again with the newer version (0.11.1-179).
-The older version does not count the delay of small LUTs (9-3), so with the newer one the maximum frequency will drop and may not reach 60 MHz.
+On the local PC the build took 5 minutes 6 seconds. The results are in the table below (with the combination of tools in step 2 of 8-3).
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | LUT4 13,537 / 20,736 (65 %), DFF 8,347 / 15,552 (53 %), BSRAM 37 / 46 (80 %), rPLL 1 / 2, IOB 36 / 384 |
-| maximum frequency estimate for 60 MHz | 81.71 MHz (PASS at 60.00 MHz) |
+| resources used (nextpnr) | LUT4 13,610 / 20,736 (65 %), DFF 8,347 / 15,552 (53 %), BSRAM 37 / 46 (80 %), rPLL 1 / 2, IOB 36 / 66 |
+| maximum frequency estimate for 60 MHz | 69.78 MHz (PASS at 60.00 MHz) |
 | BIOS | 35.88 KiB (28 % of the ROM) |
 
+- **The margin over 60 MHz is only 10 to 30 %.** Placing the same synthesis result again with `--seed` 1 to 8 gave 67.36 to 78.18 MHz (all 8 PASS). Just rebuilding also moves the LUT4 count and the frequency slightly.
+  LiteX passes `--timing-allow-fail` to nextpnr, so **the build does not stop even when 60 MHz is not reached.** Check for yourself that the last `Max frequency` in the build output says PASS
 - **No record has yet been found of a whole SoC built with open tools running on the 20K.** There is a report that "the UART did not appear" ([litex-boards#618](https://github.com/litex-hub/litex-boards/issues/618)).
   If the BIOS terminal does not appear, drop `--toolchain=apicula` and build with Gowin EDA (8-27)
 - `--load` writes to SRAM, so replugging USB returns the board to the factory LiteX
@@ -475,7 +475,7 @@ Calculated values and values from the tools. Not measured on hardware.
 | What | Value | Basis |
 | --- | --- | --- |
 | PHY clock | 60.000 MHz (27 MHz × 20 ÷ 9) | the PLL settings in synthesis |
-| place-and-route margin | PASS at 60 MHz with an estimate of 81.71 MHz | nextpnr |
+| place-and-route margin | PASS at 60 MHz with an estimate of 69.78 MHz | nextpnr |
 | circuit size | LUT4 65 %, BSRAM 80 % | nextpnr |
 | IP that answers ping | 192.168.1.50 (logic). 192.168.1.51 (BIOS) only while the BIOS is handling the network | the script and the BIOS source |
 | Etherbone port | UDP 1234 | LiteX default |
@@ -497,7 +497,7 @@ Check one block at a time.
 ## Verification by simulation (including items out of scope)
 
 Run with development versions of LiteX and LiteEth (litex 9c11392, liteeth 2530a2e, litex-boards 1a13586e, as of 2026-12-11),
-Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (OSS CAD Suite 2026-10-14), and Python 3.
+Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29), and Python 3 (the SoC build was run again on 2026-12-17).
 
 The PHY tests that come with LiteEth (`test/test_10baset.py`) were run with `python3 -m unittest`, and all 8 passed (43 seconds).
 
@@ -513,7 +513,7 @@ The PHY tests that come with LiteEth (`test/test_10baset.py`) were run with `pyt
 | receive jitter | ±5 ns at 60 MHz, ±10 ns at 100 MHz | ok | Agrees |
 | receive polarity inversion | RD+ and RD− swapped | ok | Agrees |
 | loopback through the MAC | transmit looped back to receive, through the MAC | ok | Agrees |
-| place-and-route of this exercise's SoC | meets 60 MHz | 81.71 MHz (PASS at 60.00 MHz) | Agrees |
+| place-and-route of this exercise's SoC | meets 60 MHz | 69.78 MHz (PASS at 60.00 MHz); 67.36 to 78.18 MHz with `--seed` 1 to 8 | Agrees |
 | resources used | fits in the 20K | LUT4 65 %, BSRAM 80 % | Agrees |
 | constraints file | the 2 transmit pins are `DRIVE=24` | `IO_PORT "baset_td_p" IO_TYPE=LVCMOS33 DRIVE=24;` and so on | Agrees |
 | rebuilding `main.c` of 8-27 | builds with this SoC's `csr.h` | `myapp.bin` 3,808 bytes | Agrees |
