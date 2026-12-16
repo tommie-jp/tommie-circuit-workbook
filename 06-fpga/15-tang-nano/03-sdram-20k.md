@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-16
 ---
 
 # 15-3 20K の SDRAM を読み書きする — 初期化・リフレッシュ・CAS レイテンシ
