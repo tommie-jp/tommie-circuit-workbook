@@ -44,6 +44,11 @@ class HwTest(unittest.TestCase):
         old, new = b"@T id=2-7 build=0x00000001\r\n", b"@T id=2-7 build=0x0000002a\r\n"
         hw.Board(LinePort(old + old + new), "2-7", 42).identify()
 
+    def test_drains_lines_kept_while_the_port_was_closed(self):
+        port = FakePort(b"@T id=8-10 build=0x00000001\r\n" * 54)
+        self.assertEqual(hw.Board(port, "2-7", 42).drain(quiet=0.01), 54 * 29)
+        self.assertEqual(port.data, b"")
+
     def test_judges_values(self):
         board = hw.Board(None, "2-7", 0)
         board.equal("a", 1, 2)
@@ -58,6 +63,12 @@ class HwTest(unittest.TestCase):
             name, old, _ = case.BREAK
             with open(os.path.join(hw.ROOT, name)) as f:
                 self.assertEqual(f.read().count(old), 1, name)
+
+    def test_la_selects_only_waveform_cases(self):
+        cases = run.load_cases()
+        self.assertEqual(run.select(cases, [], True), ["7-2", "7-10", "9-8", "10-2", "10-3"])
+        self.assertEqual(run.select(cases, ["2-7", "10-3"], True), ["10-3"])
+        self.assertEqual(run.select(cases, [], False), list(cases))
 
     @unittest.skipUnless(shutil.which("iverilog"), "iverilog が無い")
     def test_report_circuit_sends_lines(self):

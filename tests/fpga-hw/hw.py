@@ -89,6 +89,19 @@ class Board:
         self.results = []
 
     # --- 読み書き ---
+    def drain(self, quiet=0.4, limit=10.0):
+        """ポートを閉じていた間の行を捨てる。戻り値は捨てた字の数。
+        閉じている間に送られた行は USB シリアルの側にたまり、開くとまとめて届く (60 秒で 54 行。2026-12-16 に実機で確認)。
+        名乗りは 1 秒に 1 行なので、quiet 秒黙ったら、たまっていた分は終わっている"""
+        dropped, now = 0, time.monotonic()
+        last, end = now, now + limit
+        while now - last < quiet and now < end:
+            got = self.port.read(max(1, self.port.in_waiting))
+            now = time.monotonic()
+            if got:
+                dropped, last = dropped + len(got), now
+        return dropped
+
     def lines(self, pattern, count, timeout):
         """pattern に合う物を count 個集める。足りなければ不合格にするため AssertionError"""
         found, end = [], time.monotonic() + timeout
@@ -115,8 +128,7 @@ class Board:
 
     def identify(self):
         """書いたばかりの回路が話しているかを確かめる。
-        書き換えたあとに、前の回路の行が届いたことがある (2026-12-16 に 1 回。再現せず、原因は不明)。
-        印の違う行は STALE_LINES 行まで読み飛ばす。印は回路の中身から作るので、合う行が来れば取り違えは無い"""
+        先に drain で、前の回路の行を捨てておく。それでも残った、印の違う行は STALE_LINES 行まで読み飛ばす。印は回路の中身から作るので、合う行が来れば取り違えは無い"""
         row = None
         for _ in range(STALE_LINES + 1):
             try:
