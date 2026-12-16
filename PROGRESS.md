@@ -19,8 +19,8 @@
 | [NanoVNA と tinySA の教科書](03-nanovna/README.md) | 193 | 187 | 0 | 0 | 0 | 必須の実測 50・入門の確認 61・中級の執筆 6 |
 | [電験三種の教科書](04-denken/README.md) | 184 | 184 | 0 | 0 | 0 | 必須の実測 50・入門の確認 50・中級の執筆 0 |
 | [番外の工作](05-etc/README.md) | 55 | 39 | 0 | 0 | 0 | — |
-| [FPGA の教科書](06-fpga/README.md) | 274 | 272 | 0 | 0 | 0 | 必須の実測 50・入門の確認 70・中級の執筆 1 |
-| **計** | **1142** | **1113** | **0** | **0** | **0** | |
+| [FPGA の教科書](06-fpga/README.md) | 275 | 273 | 0 | 0 | 0 | 必須の実測 50・入門の確認 71・中級の執筆 1 |
+| **計** | **1143** | **1114** | **0** | **0** | **0** | |
 
 ## 回路の教科書
 
@@ -1227,6 +1227,7 @@
 | 0-9 | [Debug Probe で Pico 2 に書き込み、UART のログを見る](06-fpga/00-tools/09-debug-probe-uart.md) | ✓ | [ ] | — | — |
 | 0-10 | [開いた道具で FPGA を合成する — Yosys と nextpnr](06-fpga/00-tools/10-open-synthesis.md) | ✓ | [ ] | — | — |
 | 0-11 | [CI で回帰を回す — GitHub Actions で Verilator の試験](06-fpga/00-tools/11-ci-regression.md) | ✓ | [ ] | — | — |
+| 0-12 | [FPGA の道具の役割 — Yosys・nextpnr・gowin_pack・openFPGALoader は何をするか](06-fpga/00-tools/12-fpga-tool-roles.md) | ✓ | [ ] | — | — |
 
 ### 第 1 章 組み合わせ回路を Verilog で書く
 

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 75218ec523345df5828365dbdd28e775d8aac7ac
+ja: acea5af357ac98d4711bc248b2f90564d2110b96
 ---
 
 # 8-3 When the Tang Nano 20K arrives — install the tools and check the factory behavior, the programmer, the LEDs and the buttons
@@ -66,6 +66,8 @@ Connect it to the PC with a USB-C cable. For a board without pin headers, this c
 - Installing LiteX on a PC, building an SoC yourself and running your own C on it is 8-27
 
 ## 2. Install the tools
+
+What Yosys, nextpnr, gowin_pack and openFPGALoader each do is summarized in [0-12](../00-tools/12-fpga-tool-roles.md).
 
 [OSS CAD Suite releases](https://github.com/YosysHQ/oss-cad-suite-build/releases) come out every day. This book was checked with **the `2026-10-14` version for Yosys and the rest, and the `2026-12-15` version for nextpnr and gowin_pack**.
 On Linux (including WSL2), the 2 stages below install it. The first stage installs the whole 2026-10-14 version. There is also a Windows version (`oss-cad-suite-windows-x64-….tgz`) (not tried in this exercise).

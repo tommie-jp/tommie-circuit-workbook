@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: c7886a46a4b1be6f17b3dae6fd7b03757451454b
+ja: ba6891c10d7bea5ddb1a20e824aa737e9e834654
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -17,7 +17,7 @@ This book uses **open tools** whose source is public: Yosys for synthesis, nextp
 The three are distributed together in one package called **OSS CAD Suite**.
 
 In this exercise OSS CAD Suite is installed, and the full adder of 1-6 is taken for the Tang Nano 20K from synthesis to the file just before writing.
-No board is needed yet. Writing and lighting the LEDs are done in 8-3 and 8-4.
+No board is needed yet. Writing and lighting the LEDs are done in 8-3 and 8-4. The role of each tool is summarized in [0-12](12-fpga-tool-roles.md).
 To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the exercise (8-2).
 
 The body of this exercise only runs tools inside the PC and needs no board. For checking by writing it after finishing 8-3 and 8-4, the schematic and the wiring diagram are placed before "Values to check".

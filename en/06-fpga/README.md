@@ -1,6 +1,6 @@
 ---
 title: The FPGA book
-ja: 44890aaffb40922be5e303c12f5e630dfcad4c79
+ja: 5ffac8a2dc977db666e5db041fb6372a11bd36b8
 ---
 
 # The FPGA book
@@ -27,6 +27,7 @@ the same signals are measured with Logic of the Analog Discovery 3 and compared.
   In Chapters 4–7 you run it with Soft-FPGA (Pico 2). Chapters 8–12 are the real FPGA and applications
 - **If the board arrives early, you can read 8-3 by itself first**. [8-3](08-fpga-board/03-tang-nano-20k-first-test.md) installs the tools and checks the factory behavior, the programmer, the LEDs and the buttons.
   It does not use anything made in Chapters 0–7
+- **If the names of the tools confuse you, see [0-12](00-tools/12-fpga-tool-roles.md)**. It puts the roles of Yosys, nextpnr, gowin_pack, openFPGALoader, Verilator and others, and which tool reported an error, into one exercise
 - **The route for the real FPGA**: 8 → 9 → 10 → 15 → 16 → the FPGA exercises of 11 (11-12, 11-17) → 12. Chapters 15 and 16 have late numbers, but you can go on to them without reading Chapters 11–14.
   To read only the Introductory part of Chapter 8, take 8-1 to 8-13 → 8-22 to 8-26 (8-14 to 8-21 are Intermediate)
 - **The device mark says where it runs**: SIM = only Verilator on a PC, WEB = soft-fpga in the browser,
@@ -76,7 +77,7 @@ A finished exercise is a link.
 
 | Chapter | Title | Essential | Introductory | Intermediate | Advanced | Written |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Tools and preparation | 5 | 7 | 11 | 11 | 11 |
+| 0 | Tools and preparation | 5 | 8 | 12 | 12 | 12 |
 | 1 | Writing combinational circuits in Verilog | 7 | 12 | 17 | 17 | 17 |
 | 2 | Sequential circuits | 7 | 11 | 19 | 19 | 19 |
 | 3 | Simulation and verification | 4 | 8 | 16 | 16 | 16 |
@@ -93,7 +94,7 @@ A finished exercise is a link.
 | 14 | Booting UNIX V6 — running PDP-11 RTL in the browser and on a PC | 0 | 0 | 0 | 13 | 13 |
 | 15 | Using the parts on the Tang Nano boards — PSRAM of the 9K, SDRAM of the 20K, LCD, TF card | 0 | 0 | 11 | 12 | 10 |
 | 16 | 10BASE-T on an FPGA — moving the circuits of Chapter 5 of the extra projects to the Tang Nano 20K, up to UDP in hardware | 0 | 0 | 0 | 8 | 8 |
-| **Total** | | **50** | **120** | **220** | **274** | **272** |
+| **Total** | | **50** | **121** | **221** | **275** | **273** |
 
 ## Chapter 0 Tools and preparation
 
@@ -110,6 +111,7 @@ A finished exercise is a link.
 | 0-9 | [Write the Pico 2 with the Debug Probe and read the UART log](00-tools/09-debug-probe-uart.md) | Intermediate | BB | PICO |
 | 0-10 | [Synthesizing for an FPGA with open tools — Yosys and nextpnr](00-tools/10-open-synthesis.md) | Intermediate | BB | FPGA |
 | 0-11 | [Running regressions in CI — Verilator tests on GitHub Actions](00-tools/11-ci-regression.md) | Intermediate | — | SIM |
+| 0-12 | [The roles of the FPGA tools — what Yosys, nextpnr, gowin_pack and openFPGALoader do](00-tools/12-fpga-tool-roles.md) | Introductory | — | |
 
 ## Chapter 1 Writing combinational circuits in Verilog
 

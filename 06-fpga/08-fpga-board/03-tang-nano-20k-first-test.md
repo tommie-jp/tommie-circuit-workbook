@@ -66,6 +66,8 @@ USB-C のケーブルで PC につなぐ。ピンヘッダの付いていない�
 
 ## 2. 道具を入れる
 
+Yosys・nextpnr・gowin_pack・openFPGALoader がそれぞれ何をする道具かは [0-12](../00-tools/12-fpga-tool-roles.md) にまとめた。
+
 [OSS CAD Suite の Release](https://github.com/YosysHQ/oss-cad-suite-build/releases) は毎日出る。この本は **Yosys などを `2026-10-14` の版、nextpnr と gowin_pack を `2026-12-15` の版**で確かめた。
 Linux (WSL2 を含む) なら、次の 2 段で入る。1 段めは 2026-10-14 の版を丸ごと入れる。Windows 用 (`oss-cad-suite-windows-x64-….tgz`) もある (この題では試していない)。
 

@@ -11,6 +11,7 @@
 - { id: 0-9, tier: 200, board: BB, device: PICO, title: Debug Probe で Pico 2 に書き込み、UART のログを見る }
 - { id: 0-10, tier: 200, board: BB, device: FPGA, title: 開いた道具で FPGA を合成する — Yosys と nextpnr }
 - { id: 0-11, tier: 200, board: —, device: SIM, title: CI で回帰を回す — GitHub Actions で Verilator の試験 }
+- { id: 0-12, tier: 100, board: —, title: FPGA の道具の役割 — Yosys・nextpnr・gowin_pack・openFPGALoader は何をするか }
 - { id: 1-1, tier: 50, board: —, device: SIM, title: assign で AND・OR・NOT — 論理図と Verilog を並べる }
 - { id: 1-2, tier: 50, board: —, device: SIM, title: module と port — 回路を箱にして呼ぶ }
 - { id: 1-3, tier: 50, board: —, device: SIM, title: ビットの束 — 幅のある信号と連結・切り出し }

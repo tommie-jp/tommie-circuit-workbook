@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 44711e555a73c9277d021e42e60d1fc8be826266
+ja: eb579d7d315b4b9f6f9a4e969bac1d69aca78ba3
 ---
 
 # 8-4 Blinking an LED — one round of synthesis, place-and-route and programming
@@ -32,7 +32,7 @@ There are four steps before the circuit is on the FPGA.
 | 4. Programming | openFPGALoader | `top.fs` | a running FPGA |
 
 The three steps of the title, "synthesis, place-and-route and programming", are steps 1, 2 and 4. Step 3 only turns the place-and-route result into a file.
-The tools are the OSS CAD Suite installed in 8-3.
+The tools are the OSS CAD Suite installed in 8-3. What each tool decides is summarized in [0-12](../00-tools/12-fpga-tool-roles.md).
 
 ## Logic diagram
 
