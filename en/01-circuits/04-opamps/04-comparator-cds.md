@@ -6,7 +6,7 @@ title: Comparator — a CdS cell sets the threshold
 tier: 50
 source: 自作
 board: BB
-ja: 8fdc6e7e8e6dc60d61adca9859e3b7a813c6d112
+ja: fd5a35710693b0cd9b415f1f2236f46e71c36e1f
 ---
 
 # 4-4 Comparator — a CdS cell sets the threshold
@@ -145,7 +145,7 @@ notes:
 - The Scope is drawn as a separate box (AD3 Scope) below the breadboard. 1+ (orange) goes to column 13 (`j13`), the − input,
   and 2+ (green) goes to column 12 (`j12`), the output. 1− and 2− (black) go around the right edge of the breadboard and return to columns 29 and 30 of the top blue rail (GND)
 - The current from the AD3 Supplies peaks as follows. On the +5 V side it is about 7 mA for the LED plus a few mA for the CdS, VR1 and the op amp. On the −5 V side
-  it is about 17 mA, sunk through R1 and DP in the light. Both are within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V)
+  it is about 17 mA, sunk through R1 and DP in the light. Even added together they are around 30 mA (about 0.15 W at 5 V), within the book's guide for the AD3 Supplies on USB power (1 W for both rails, 200 mA at 5 V)
 
 ## Instrument settings
 

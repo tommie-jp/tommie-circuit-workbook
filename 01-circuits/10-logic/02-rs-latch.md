@@ -6,7 +6,7 @@ title: RS ラッチ (NAND)
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 10-2 RS ラッチ (NAND)

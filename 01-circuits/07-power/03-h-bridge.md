@@ -6,7 +6,7 @@ title: H ブリッジ — 正転・逆転
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 7-3 H ブリッジ — 正転・逆転

@@ -6,7 +6,7 @@ title: Three-terminal regulator (7805)
 tier: 50
 source: 自作
 board: [BB, PF]
-ja: d8928d00c21be397979930af17aba4f70a0c914e
+ja: cd21461040121a9a3c5b85b45658395126d6ef77
 ---
 
 # 5-3 Three-terminal regulator (7805)
@@ -284,7 +284,7 @@ and the cursors. Find the currents by dividing the measured voltage by the resis
 
 Increasing the load current (making RL smaller) increases the heating of U1. As it approaches 1 A, a heat sink is
 needed (calculate it from the thermal resistance in the datasheet; covered in 7-12). On USB power, the guide for Supplies on the AD3 is
-1 W for both rails, so to make the load heavier than in this exercise, plug in the AUX supply or use a separate supply.
+1 W for both rails (100 mA at a 10 V input), so for a load beyond that, plug in the AUX supply or use a separate supply.
 
 ## Verification with LTspice (not applicable)
 

@@ -6,7 +6,7 @@ title: コンデンサの充放電 — RC 時定数を LED で見る
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 1-3 コンデンサの充放電 — RC 時定数を LED で見る

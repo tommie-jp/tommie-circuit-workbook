@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 era: 今
 board: BB
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 2-5 MOSFET スイッチ (2N7000、ロジックレベル)

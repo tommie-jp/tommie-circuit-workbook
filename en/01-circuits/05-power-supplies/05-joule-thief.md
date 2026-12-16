@@ -124,7 +124,7 @@ wires:
 - B1 (column 9) goes through Rb (columns 9 to 18) and a green wire connects it to the base (column 18) in the lower
   block. The emitter (column 16) goes to the lower − rail
 - The 1+ (orange) of the Analog Discovery goes to column 17 of the Q1 collector (`j17`) and 1− (black) goes to the lower
-  − rail (`-b20`). The power is the subject of this exercise, one AA battery (the average current is about 50 mA, SPICE; the peak is
+  − rail (`-b20`). Power comes from one AA battery, the subject of this exercise (the average current is about 50 mA, SPICE; the peak is
   about 90 mA). The Supplies of the AD3 is not used, only the Scope
 - Q1 (2SC1815) has pins E, C, B from the left when you look at it with the flat face toward you (the row j side). Plug
   it as it is into columns 16, 17, 18 of row g

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 3-1 非安定マルチバイブレータ — LED 交互点滅

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 古
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 3-4 弛張発振 — Tr 2 石でブザー

@@ -6,7 +6,7 @@ title: 水晶発振 — CMOS インバータ + 水晶
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 3-5 水晶発振 — CMOS インバータ + 水晶

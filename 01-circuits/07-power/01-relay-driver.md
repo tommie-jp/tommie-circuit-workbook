@@ -6,7 +6,7 @@ title: リレー駆動 — Tr + フライバックダイオード
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 7-1 リレー駆動 — Tr + フライバックダイオード

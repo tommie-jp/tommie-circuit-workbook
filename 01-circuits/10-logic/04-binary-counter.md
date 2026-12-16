@@ -6,7 +6,7 @@ title: バイナリカウンタ (4 bit、4040)
 tier: 50
 source: 自作
 board: BB
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 10-4 バイナリカウンタ (4 bit、4040)

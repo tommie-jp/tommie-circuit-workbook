@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 era: 今
-reviewed: 2026-12-05
+reviewed: 2026-12-06
 ---
 
 # 0-3 オシロスコープで波形を見る — 555 の出力を PC オシロ / AD3 で
