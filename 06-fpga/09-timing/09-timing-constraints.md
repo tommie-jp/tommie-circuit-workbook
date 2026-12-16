@@ -59,11 +59,11 @@ nextpnr-himbaechel --json t.json --write p.json \
 Info: constraining clock net 'pll.clock_in' to 27.00 MHz
 Info: constraining clock net 'clk_b' to 10.13 MHz
 ...
-Info: Max frequency for clock        'clk_b': 283.61 MHz (PASS at 10.13 MHz)
-Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock        'clk_b': 266.45 MHz (PASS at 10.13 MHz)
+Info: Max frequency for clock 'pll.clock_in': 248.69 MHz (PASS at 27.00 MHz)
 ```
 
-`clk_b` が 10.13 MHz で判定されるようになった。最高の周波数の見積り (283.61・301.75 MHz) は 9-7 と同じで、
+`clk_b` が 10.13 MHz で判定されるようになった。最高の周波数の見積り (266.45・248.69 MHz) は 9-7 と同じで、
 **制約は回路を速くも遅くもしない。合否の基準を変えるだけ**である (9-3 の `--freq` と同じ)。
 
 ## 名前を間違えると黙って外れる
@@ -77,7 +77,7 @@ create_clock -period 37.037 -name clk [get_ports {clk}]
 ```text
 Info: constraining clock net 'clk' to 27.00 MHz
 ...
-Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 12.00 MHz)
+Info: Max frequency for clock 'pll.clock_in': 248.69 MHz (PASS at 12.00 MHz)
 ```
 
 「`clk` を 27 MHz に」と受け付けたのに、判定は 12 MHz (既定) で行われた。合成した後、クロックの線の名前が
@@ -86,7 +86,7 @@ Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 12.00 MHz)
 
 ## 書けない制約
 
-nextpnr-himbaechel 0.11.1-63 に、よく使う SDC の命令を 1 行ずつ渡した結果。
+nextpnr-himbaechel 0.11.1-179 に、よく使う SDC の命令を 1 行ずつ渡した結果。
 
 | 命令 | 結果 |
 | --- | --- |
@@ -110,7 +110,7 @@ nextpnr-himbaechel 0.11.1-63 に、よく使う SDC の命令を 1 行ずつ渡�
 ```text
 Info: constraining clock net 'pll.clock_in' to 400.00 MHz
 ...
-ERROR: Max frequency for clock 'pll.clock_in': 301.75 MHz (FAIL at 400.00 MHz)
+ERROR: Max frequency for clock 'pll.clock_in': 248.69 MHz (FAIL at 400.00 MHz)
 ```
 
 終了コードは 1。9-3 の `--freq 300` と同じく、FAIL は「この目標では窓を守れない見込み」の意味である。
@@ -126,12 +126,12 @@ ERROR: Max frequency for clock 'pll.clock_in': 301.75 MHz (FAIL at 400.00 MHz)
 | 1 行目をピンの名前 `clk` で | PASS at 10.13 MHz | **PASS at 12.00 MHz** (外れた) | 0 |
 | `clk_a` を 2.5 ns に | PASS at 10.13 MHz | FAIL at 400.00 MHz | 1 |
 
-最高の周波数の見積りは、どの行も `clk_b` 283.61 MHz・`pll.clock_in` 301.75 MHz で変わらなかった。
+最高の周波数の見積りは、どの行も `clk_b` 266.45 MHz・`pll.clock_in` 248.69 MHz で変わらなかった。
 
 ## シミュレーションでの確かめ
 
 9-7 の Verilog (`sim/07-cdc-bit-top.v`・`sim/07-cdc-bit.v`・`sim/07-cdc-bit-pll10.v`) を OSS CAD Suite の Yosys 0.70+16 で合成し直し、
-nextpnr-himbaechel 0.11.1-63 に `sim/09-timing-constraints.sdc`・`-port.sdc`・`-false.sdc`・`-fail.sdc` を 1 つずつ渡して走らせた。
+nextpnr-himbaechel 0.11.1-179 に `sim/09-timing-constraints.sdc`・`-port.sdc`・`-false.sdc`・`-fail.sdc` を 1 つずつ渡して走らせた。
 命令の表の残りの行は、`create_clock` 1 行の後にその命令を 1 行足した SDC を渡した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -150,6 +150,6 @@ nextpnr-himbaechel 0.11.1-63 に `sim/09-timing-constraints.sdc`・`-port.sdc`�
 自作。
 
 - SDC の命令の名前と意味: SDC (Synopsys Design Constraints) の一般的な書き方。受け付けた・受け付けなかったの区別は、上の nextpnr の出力による
-- nextpnr の `--sdc` の選択肢: `nextpnr-himbaechel --help` (0.11.1-63)
+- nextpnr の `--sdc` の選択肢: `nextpnr-himbaechel --help` (0.11.1-179)
 
 参考: [nextpnr](https://github.com/YosysHQ/nextpnr)、[Static timing analysis (Wikipedia)](https://en.wikipedia.org/wiki/Static_timing_analysis)

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: fcdeb9ea3b4b966e665fb237337e3720e19d9246
+ja: b99f15489ccb1887a0f4cd9f289c0d4f95c29ba6
 ---
 
 # 9-10 Raising the maximum frequency with a pipeline
@@ -119,7 +119,7 @@ The same value came out of `sum8_pipe` exactly 2 clocks later. 12 times × 2 cir
 
 ## Synthesis and place-and-route
 
-Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite (`--freq 27`). `PIPE` is changed with Yosys's `chparam` (9-3).
+Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 from the OSS CAD Suite (`--freq 27`). `PIPE` is changed with Yosys's `chparam` (9-3).
 
 ```bash
 # bash on WSL2
@@ -131,15 +131,15 @@ nextpnr-himbaechel --json s1.json --write ps1.json \
 
 | Circuit | Maximum frequency | Slowest path | LUT4 | ALU | DFF | Latency |
 | --- | --- | --- | --- | --- | --- | --- |
-| `sum8` (1 clock) | 82.02 MHz | 12.19 ns (logic 7.34 + routing 4.85) | 589 | 34 | 288 | 1 clock |
-| `sum8_pipe` (3 stages) | 185.15 MHz | 5.40 ns (logic 4.12 + routing 1.28) | 251 | 238 | 480 | 3 clocks |
+| `sum8` (1 clock) | 77.15 MHz | 12.96 ns (logic 7.29 + routing 5.67) | 589 | 34 | 288 | 1 clock |
+| `sum8_pipe` (3 stages) | 147.97 MHz | 6.76 ns (logic 4.63 + routing 2.13) | 251 | 238 | 480 | 3 clocks |
 
-- The maximum frequency became 2.26 times. Even with 3 stages it does not become 3 times, because the one 32-bit addition left in each stage (the carry chain, 9-3) and the clk-to-q and setup of the FFs remain
+- The maximum frequency became 1.92 times. Even with 3 stages it does not become 3 times, because the one 32-bit addition left in each stage (the carry chain, 9-3) and the clk-to-q and setup of the FFs remain
 - DFF grew by 192 (288 → 480): exactly the 128 of `s1` and the 64 of `s2`
 - **LUT4 went down** (589 → 251). Yosys turned the one-line expression into a single addition of 8 numbers (`$macc`) and built much of it from LUTs.
   The pairwise `+` went onto the Gowin carry chain (ALU) (34 → 238). How you write it changes the elements the tool uses
-- The routing delay dropped from 4.85 ns to 1.28 ns. Small additions fit in a narrow area, and the wires get shorter
-- At 27 MHz (period 37.04 ns), either one is in time. The pipeline is needed when the target exceeds 82 MHz (when you want to turn the FAIL of 9-9 into PASS)
+- The routing delay dropped from 5.67 ns to 2.13 ns. Small additions fit in a narrow area, and the wires get shorter
+- At 27 MHz (period 37.04 ns), either one is in time. The pipeline is needed when the target exceeds 77 MHz (when you want to turn the FAIL of 9-9 into PASS)
 
 `gowin_pack` produced bitstreams for both (programming not done).
 
@@ -149,7 +149,7 @@ nextpnr-himbaechel --json s1.json --write ps1.json \
 | --- | --- | --- |
 | Times the sum matched | 24 / 24 | Icarus Verilog |
 | Delay of `sum8_pipe` | 2 clocks later than `sum8` | (same) |
-| Maximum frequency | 82.02 MHz → 185.15 MHz | nextpnr 0.11.1-63 estimate (default `--seed`) |
+| Maximum frequency | 77.15 MHz → 147.97 MHz | nextpnr 0.11.1-179 estimate (default `--seed`) |
 | Number of DFFs | 288 → 480 | (same) |
 | Maximum frequency on hardware | measure and write it in | the procedure in "To check on hardware" of 9-3 (raise with the PLL) |
 
@@ -159,11 +159,11 @@ nextpnr-himbaechel --json s1.json --write ps1.json \
 | --- | --- | --- | --- |
 | lint (Verilator 5.042, `-Wall`, `top_sum8` with `PIPE` 0 and 1) | 0 warnings | 0 (`-Wno-DECLFILENAME` added) | Agrees |
 | testbench (Icarus Verilog 12.0, `-Wall`) | the 5 lines of the `text` block in the text | the same | Agrees |
-| place-and-route (`PIPE` = 0, 1) | maximum frequency, path, LUT4, ALU, DFF of the table | the same (the final `Max frequency` line after routing. The estimates right after placement are 92.69 and 155.47 MHz) | Agrees |
+| place-and-route (`PIPE` = 0, 1) | maximum frequency, path, LUT4, ALU, DFF of the table | the same (the final `Max frequency` line after routing. The estimates right after placement are 100.39 and 130.55 MHz) | Agrees |
 | `$macc` | the one-line expression is merged into one addition | `creating $macc model` appeared for the `+` of `sum8` in Yosys's `ALUMACC` pass | Agrees |
 | `gowin_pack` | a bitstream is produced | `.fs` produced for both | Agrees |
 
-Numbers not checked: the maximum frequency on hardware. The spread with different `--seed` values (1–2 % in 9-3).
+Numbers not checked: the maximum frequency on hardware. The spread with different `--seed` values (it moved by 20–30 % in 9-3).
 
 ## Sources
 

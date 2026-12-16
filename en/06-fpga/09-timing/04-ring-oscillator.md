@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 8bb670da6649815210d26f9ce5f1aac1376d1d64
+ja: c2a3d48eeeabaa1598849767756bcf962d189d37
 ---
 
 # 9-4 Measuring propagation delay — a ring oscillator of inverters
@@ -185,14 +185,14 @@ Verilator has no delays, so this ring does not oscillate in it. Checking the for
 
 ## Synthesis and place-and-route
 
-3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-63 and gowin_pack from the OSS CAD Suite. Programming not done).
+3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-179 and gowin_pack from the OSS CAD Suite. Programming not done).
 
 ```bash
 # bash on WSL2
 yosys -p "read_verilog top_ring.v ring.v half.v; chparam -set N 5 top_ring; \
           synth_gowin -family gw2a -top top_ring -json r5.json; stat"
 nextpnr-himbaechel --json r5.json --write pr5.json \
-    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=ring.cst
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=ring.cst --ignore-loops
 gowin_pack -d GW2A-18C -o r5.fs pr5.json
 ```
 
@@ -206,8 +206,10 @@ gowin_pack -d GW2A-18C -o r5.fs pr5.json
 - The LUT1 count is (N − 1) + 10: the N − 1 inverters of the ring plus the 10 LUT1s that invert the inputs of the divider FFs
 - The one LUT2 is the NAND of the ring
 - nextpnr uses 2 IOBs (`en` and `div_out`)
-- At the end, nextpnr printed `No Fmax available; no interior timing paths found in design.`
-  **The ring is a loop of combinational logic, not a path from FF to FF**, so the tool cannot count the ring's delay. That is why it has to be measured
+- **Without `--ignore-loops`, nextpnr stops.** It lists the parts of the ring under `Found 1 combinational loops:` and ends with `ERROR: Timing analysis failed due to combinational loops.`
+  In an ordinary circuit a loop is a mistake, so the notice is welcome. In this exercise the loop is made on purpose, so the tool is told to ignore it
+- The 10 `Max frequency` lines at the end say how fast each FF of the divider can run (940.73–1030.93 MHz on the 20K), **not the frequency of the ring**.
+  The ring is a loop of combinational logic, not a path from FF to FF, so the tool gives no delay for it. That is why it has to be measured
 
 ### It gets removed
 
@@ -394,18 +396,18 @@ IO_LOC "en" 36;
 IO_LOC "div_out" 38;
 ```
 
-Synthesis and place-and-route went through with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-63. Programming not done).
+Synthesis and place-and-route went through with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-179. Programming not done).
 
 ```bash
 # bash on WSL2
 yosys -p "read_verilog top_ring.v ring.v half.v; chparam -set N 5 top_ring; \
           synth_gowin -top top_ring -json r5.json; stat"
 nextpnr-himbaechel --json r5.json --write pr5.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=ring.cst
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=ring.cst --ignore-loops
 gowin_pack -d GW1N-9C -o r5.fs pr5.json
 ```
 
-- The counts of LUT1, LUT2 and DFF after synthesis and the LUT4 count in nextpnr (N = 3, 5, 7, 9) were the same as on the 20K. The last line of nextpnr was the same `No Fmax available` line
+- The counts of LUT1, LUT2 and DFF after synthesis and the LUT4 count in nextpnr (N = 3, 5, 7, 9) were the same as on the 20K. The `Max frequency` of the divider FFs is 420.34–448.23 MHz, and here too the frequency of the ring does not appear
 - The 9K has a different FPGA family (GW1NR-9), so **neither the delay of one stage nor the ring frequency is necessarily the same as on the 20K**. Measure and write it in
 - On the 9K, `5V` is position 31 (column 27) and `GND` is position 26 (column 32), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36 and IO38 are 3.3 V
@@ -460,7 +462,7 @@ Most numbers cannot be written until measured, so the formulas and model values 
 | Delay of one stage t<sub>pd</sub> | 1 ÷ (2 × N × 1024 × frequency of `div_out`) | worked back from the measured frequency |
 | Period of the model (0.5 ns per stage, N = 5) | 5.000 ns | simulation value |
 | `div_out` of the model | 195.3 kHz (calculated value) | 200 MHz ÷ 1024 |
-| Place-and-route estimate | none (`No Fmax available`) | nextpnr output |
+| Estimate of the ring frequency | none (only those of the divider FFs appear) | nextpnr output |
 
 Measure on hardware and fill in the following table.
 
@@ -490,12 +492,13 @@ The files are `sim/04-ring-oscillator.v` `sim/04-ring-oscillator-half.v` `sim/04
 | LUT2 and DFF after synthesis | 1, 10 | 1, 10 for both | Agrees |
 | `div_out` of Fig. 4 | 200 MHz ÷ 1024 = 195.3 kHz | as calculated (model value) | Agrees |
 | LUT4 count in nextpnr (N = 3, 5, 7, 9. 20K and 9K) | 13, 15, 17, 19 | the same for both. IOB 2 on the 20K | Agrees |
-| last line of nextpnr | `No Fmax available; no interior timing paths found in design.` | the same line for all 4, on both the 20K and the 9K | Agrees |
+| nextpnr without `--ignore-loops` | stops with `ERROR: Timing analysis failed due to combinational loops.` | same (20K, N = 5) | Agrees |
+| `Max frequency` with `--ignore-loops` (N = 3, 5, 7, 9) | 10 lines for the divider FFs. 940.73–1030.93 MHz on the 20K, 420.34–448.23 MHz on the 9K | same (PASS at 12.00 MHz) | Agrees |
 | "It gets removed" (`assign w[i] = ~w[i-1];` with `(* keep *)`, K = 8. 20K with `-family gw2a`, and 9K) | the ring LUTs are only 2 LUT2s, the first divider stage is `DFFN` | LUT2 2, DFFN 1 for both (plus DFF 7, LUT1 8) | Agrees |
-| 20K `gowin_pack -d GW2A-18C` (N = 5) | a bitstream is produced (programming not done) | the `.fs` was produced (4,618,782 bytes) | Agrees |
+| 20K `gowin_pack -d GW2A-18C` (N = 5) | a bitstream is produced (programming not done) | the `.fs` was produced (4,618,824 bytes) | Agrees |
 | 9K `gowin_pack` (N = 5) | a bitstream is produced (programming not done) | the `.fs` was produced | Agrees |
 
-Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite.
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 from the OSS CAD Suite.
 The constraints files are `sim/04-ring-oscillator-20k.cst` for the 20K and `sim/04-ring-oscillator.cst` for the 9K. The "It gets removed" version was made by rewriting `ring` with `assign` and `(* keep *)` `wire`s (not kept).
 Numbers not checked: the real delay of one stage and the frequency of `div_out` (needs hardware).
 

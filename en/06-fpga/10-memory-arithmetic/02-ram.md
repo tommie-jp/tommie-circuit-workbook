@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
-ja: 01cad0637c5af19d09f796468cf848da2728332f
+ja: 370bf1daa77d719b705d83080e1cfa8a0fd09d2c
 ---
 
 # 10-2 RAM — reading and writing on the clock
@@ -258,10 +258,10 @@ They are kept as sim/02-ram.v and sim/02-ram-tb.v. The values were read from the
 | synthesis (16 words) | 2 RAM16SDP4, 8 DFF | same | Agrees |
 | synthesis (64 words) | 8 RAM16SDP4, 8 DFF, 60 LUT and MUX2_LUT | same (4 LUT3 + 32 LUT4 + 16 MUX2_LUT5 + 8 MUX2_LUT6 = 60) | Agrees |
 | synthesis (512 and 2048 words) | 1 SPX9 | 1 SPX9 (with or without `-json`) | Agrees |
-| place-and-route (nextpnr-himbaechel 0.11.1-63, 512 words) | (not in the text) | 1 BSRAM (out of 26), `No Fmax available` | Supplement |
+| place-and-route (nextpnr-himbaechel 0.11.1-179, 512 words) | (not in the text) | 1 BSRAM (out of 26), `No Fmax available` | Supplement |
 
 The word counts of 512 and above were made by rewriting the width of `addr` and the range of `mem` (`mem [0:511]` and so on).
-The 512-word synthesis result was passed through nextpnr-himbaechel 0.11.1-63 with provisionally assigned pins. The SPX9 was placed in 1 BSRAM (consistent with "Gowin's block RAM" in the text).
+The 512-word synthesis result was passed through nextpnr-himbaechel 0.11.1-179 with provisionally assigned pins. The SPX9 was placed in 1 BSRAM (consistent with "Gowin's block RAM" in the text).
 There is no hardware, so numbers that would come from hardware are not verified.
 
 ## Sources

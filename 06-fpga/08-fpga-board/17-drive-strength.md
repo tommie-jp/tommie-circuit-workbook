@@ -146,10 +146,10 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 ```
 
-yosys 0.70+16 の合成を nextpnr に通すと、LUT4 20・ALU 10・DFF 10・IOB 4、最高の周波数の見積りは 397.14 MHz (27 MHz で PASS)。
-見積りは打ち直すと変わる (2026-12-14 に打ち直すと 413.91 MHz)。
+yosys 0.70+16 の合成を nextpnr に通すと、LUT4 20・ALU 10・DFF 10・IOB 4、最高の周波数の見積りは 341.88 MHz (27 MHz で PASS)。
+見積りは、ピンや種を替えて打ち直すと変わる (9-3)。
 
-開いた道具が `DRIVE` を本当にビットストリームに入れているかを確かめるため、IO31 (`sq_24ma`) の `DRIVE` だけを変えて `gowin_pack` で作り、`.fs` (文字で書いた 1,358 行) を比べた。
+開いた道具が `DRIVE` を本当にビットストリームに入れているかを確かめるため、IO31 (`sq_24ma`) の `DRIVE` だけを変えて `gowin_pack` で作り、`.fs` (文字で書いた 1,360 行) を比べた。初めの 2 行の注釈 (`//CheckSum` など) は数えない。
 
 | IO31 の DRIVE | DRIVE=4 の `.fs` と違う行 |
 | --- | --- |
@@ -382,8 +382,8 @@ IO_PORT "sq_24ma" IO_TYPE=LVCMOS33 DRIVE=24;
 - 9K の FPGA (GW1NR-9) のデータシート (DS117) の表 2-1・表 3-12 も、LVCMOS33 の強さは 4・8・12・16・24 mA、V<sub>OL</sub> 0.4 V・V<sub>OH</sub> V<sub>CCIO</sub> − 0.4 V で、20K と同じ。
   表 3-18 は、出力の最高の周波数を負荷 30 pF で 4 mA のとき 150 MHz、それより強いと 300 MHz としている
 - 9K の合成・配置配線は `synth_gowin -top top_drive`、`--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C`、`gowin_pack -d GW1N-9C`。
-  yosys 0.70+16 の合成を nextpnr に通すと、LUT4 21・ALU 10・DFF 10、最高の周波数の見積りは 203.71 MHz (27 MHz で PASS)
-- 9K で IO57 の `DRIVE` だけを変えて `.fs` (728 行) を比べると、DRIVE=4 と違う行は 6: 5・8: 5・12: 5・16: 3・24: 4 で、6 と 8 は 1 行も違わなかった
+  yosys 0.70+16 の合成を nextpnr に通すと、LUT4 21・ALU 10・DFF 10、最高の周波数の見積りは 170.74 MHz (27 MHz で PASS)
+- 9K で IO57 の `DRIVE` だけを変えて `.fs` (730 行) を比べると、DRIVE=4 と違う行は 6: 5・8: 5・12: 5・16: 3・24: 5 で、6 と 8 は 1 行も違わなかった
 - ブレッドボード: IO38 (並び 01) は 20 列、IO57 (並び 22) は 41 列の j の穴から、それぞれ左の 16 列 (h の穴)・右の 49 列 (f の穴) へ短い線を渡す。
   C<sub>1</sub> は i の行、C<sub>2</sub> は g の行に寝かせ、14 列・51 列を GND のレールへ。AD3 の 1+・2+ は 16 列・49 列
 - 電池は左の 1〜5 列に置く。D<sub>1</sub> は `c1`→`c5`、+ レールからボードの `5V` (並び 31) へは 37 列へ下ろす
@@ -440,21 +440,21 @@ measure: [rise, vmax]
 | IO73 (4 mA) の立ち上がり | 1.03 µs 以下 (目安)。実測は「測って書く」 | 0.4 V ÷ 4 mA × 4.7 nF × 2.2 (計算) |
 | IO31 (24 mA) の立ち上がり | 172 ns 以下 (目安)。実測は「測って書く」 | 0.4 V ÷ 24 mA × 4.7 nF × 2.2 (計算) |
 | H の電圧 | 3.3 V に近い (目安)。実測は「測って書く」 | 負荷は容量だけで、直流は流れない |
-| DRIVE を変えたビットストリーム | 2〜4 行が変わる。6 は 8 と同じ | `gowin_pack` の `.fs` を比べた |
+| DRIVE を変えたビットストリーム | 2〜5 行が変わる。6 は 8 と同じ | `gowin_pack` の `.fs` を比べた |
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength-20k.v` (`top_drive` をそのまま入れ、ボタンの向きだけ反転する最上位) `sim/17-drive-strength-20k.cst` を走らせ直した。
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack で、`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength-20k.v` (`top_drive` をそのまま入れ、ボタンの向きだけ反転する最上位) `sim/17-drive-strength-20k.cst` を走らせ直した。
 9K の分は `sim/17-drive-strength.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`) | 警告 0 件 | 0 件 | 合った |
 | H・L のクロック数 (5400 クロック) | 2700・2700、2 本の違い 0 | 同じ | 合った |
-| 20K の配置配線 (0.70+16) | LUT4 20・ALU 10・DFF 10・IOB 4・397.14 MHz | 同じ。2026-12-14 に打ち直すと 413.91 MHz (27 MHz で PASS)。`.fs` は 1,358 行 | 合った (最高の周波数は打ち直しで変わる) |
-| 20K の `.fs` の違う行 (`sq_24ma` の DRIVE を 4 と比べて) | 6: 4・8: 4・12: 3・16: 2・24: 3、6 と 8 は 0 | 同じ (2026-12-14 に打ち直した) | 合った |
-| 9K の配置配線 (0.70+16 の `json`) | LUT4 21・ALU 10・DFF 10・203.71 MHz | 同じ (IOB 4) | 合った |
-| 9K の `.fs` の違う行 (DRIVE=4 と比べて) | 6: 5・8: 5・12: 5・16: 3・24: 4、6 と 8 は 0 | 同じ | 合った |
+| 20K の配置配線 (0.70+16) | LUT4 20・ALU 10・DFF 10・IOB 4・341.88 MHz | 同じ (27 MHz で PASS)。`.fs` は 1,360 行 | 合った |
+| 20K の `.fs` の違う行 (`sq_24ma` の DRIVE を 4 と比べて) | 6: 4・8: 4・12: 3・16: 2・24: 3、6 と 8 は 0 | 同じ | 合った |
+| 9K の配置配線 (0.70+16 の `json`) | LUT4 21・ALU 10・DFF 10・170.74 MHz | 同じ (IOB 4) | 合った |
+| 9K の `.fs` の違う行 (DRIVE=4 と比べて) | 6: 5・8: 5・12: 5・16: 3・24: 5、6 と 8 は 0 | 同じ | 合った |
 | 図3 の立ち上がり | 1.032 µs・171.4 ns | scope フェンスの `check` で同じ | 合った |
 | 2.2 τ の計算 | 1.03 µs・172 ns | 2.197 × 470 ns = 1.033 µs、2.197 × 78.3 ns = 172 ns | 合った |
 

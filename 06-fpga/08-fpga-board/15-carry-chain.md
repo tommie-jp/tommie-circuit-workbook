@@ -135,7 +135,7 @@ lint は警告 0 件 (ファイル名とモジュール名が違う警告 `DECLF
 ## 長い鎖では何が変わるか
 
 9-3 のカウンタ (`top_fmax`、`count + 1` の最上位ビットをピンに出す) を、桁数 W と `-noalu` を変えて合成・配置配線した。
-道具は yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`--freq 27`、`--seed` は既定。打ち方は 9-3 と同じで、合成に `-noalu` を足すだけ。
+道具は yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179、`--freq 27`、`--seed` は既定。打ち方は 9-3 と同じで、合成に `-noalu` を足すだけ。
 
 ```bash
 # WSL2 の bash
@@ -147,14 +147,15 @@ nextpnr-himbaechel --json t32n.json --write p32n.json \
 
 | W | ALU を使う: LUT4 / ALU | 最高の周波数 | `-noalu`: LUT4 | 最高の周波数 |
 | --- | --- | --- | --- | --- |
-| 8 | 12 / 10 | 310.75 MHz | 32 | 322.06 MHz |
-| 16 | 20 / 18 | 272.18 MHz | 76 | 196.54 MHz |
-| 32 | 36 / 34 | 218.05 MHz | 270 | 110.51 MHz |
+| 8 | 12 / 10 | 266.45 MHz | 32 | 195.54 MHz |
+| 16 | 20 / 18 | 270.42 MHz | 76 | 124.61 MHz |
+| 32 | 36 / 34 | 216.92 MHz | 270 | 79.38 MHz |
 
 LUT4 と ALU は nextpnr の `Device utilisation` の数 (8-8 のとおり、LUT4 の行には ALU の数も入る)。FF はどれも W 個。
 
-- **ALU を使うと、桁が 4 倍になっても LUT4 は 3 倍ほど、最高の周波数は 3 割ほど下がるだけ。** ALU を使わないと、32 桁で LUT4 が 270 個 (ALU を使ったときの 7.5 倍) になり、周波数は 110.51 MHz と半分になる
-- **8 桁では `-noalu` のほうがわずかに速かった** (322.06 MHz と 310.75 MHz)。短い足し算は LUT 数段で済み、鎖の入口の ALU の遅れ (9-3 の報告で最初の 1.04 ns) のほうが目立つ。専用の回路が効くのは**桁が長いとき**である
+- **ALU を使うと、桁が 4 倍になっても LUT4 は 3 倍ほど、最高の周波数は 2 割ほど下がるだけ。** ALU を使わないと、32 桁で LUT4 が 270 個 (ALU を使ったときの 7.5 倍) になり、周波数は 8 桁の 4 割の 79.38 MHz まで落ちる
+- **桁が長いほど差が開く。** ALU ありは `-noalu` の、8 桁で 1.4 倍、16 桁で 2.2 倍、32 桁で 2.7 倍である。`-noalu` の桁上げは LUT と線を 1 段ずつ渡るが、ALU の鎖は 1 桁 0.06 ns で進む (9-3)
+- ALU ありの 8 桁が 16 桁よりわずかに遅いのは、この回の配置の揺れである (9-3 の「毎回同じではない」)
 - `ALU` の数が桁数より 2 つ多いのは、8-8 で見た `HEAD` と `DUMMY` の付く ALU (nextpnr が鎖ごとに足す物) である
 
 27 MHz で使うかぎり、どれも間に合う (PASS)。差が効いてくるのは 8-10 の PLL で速いクロックを作ったときや、桁の長い加算・比べが多い回路である。
@@ -196,7 +197,7 @@ vvp -n net.out
 | 8 ビットの足し算 | ALU 9 個・LUT 0 個 | yosys の `stat` |
 | 同じ足し算を `-noalu` で | LUT 38 個・切り替え 25 個 | 同上 |
 | `CIN` → `COUT` の遅れ | 49〜82 ps (`I0` → `COUT` は 1,010〜1,380 ps) | `cells_sim.v` の `specify` |
-| 32 桁のカウンタの最高の周波数 | ALU あり 218.05 MHz・`-noalu` 110.51 MHz | nextpnr 0.11.1-63 の見積り |
+| 32 桁のカウンタの最高の周波数 | ALU あり 216.92 MHz・`-noalu` 79.38 MHz | nextpnr 0.11.1-179 の見積り |
 | 32 桁のカウンタの LUT4 | 36 と 270 | nextpnr の `Device utilisation` |
 | 合成した足し算の食い違い | 0 件 (65,536 通り) | Icarus Verilog |
 
@@ -204,7 +205,7 @@ vvp -n net.out
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、`sim/15-carry-chain-add8.v` `sim/15-carry-chain-tb.v` と
+Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 で、`sim/15-carry-chain-add8.v` `sim/15-carry-chain-tb.v` と
 9-3 の `sim/03-fmax-report.v` `sim/03-fmax-report-counter.v` `sim/03-fmax-report.cst` を走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -214,8 +215,8 @@ Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 
 | `add8` の合成 (`-noalu`) | 表の LUT と MUX2_LUT の数 | 同じ | 合った |
 | ALU のつながり | 8 個が鎖・最下位の CIN は GND・`ALU_MODE` 2・I3 は VCC・9 個目が `s[8]` | ネットリストで同じ | 合った |
 | 65,536 通りの比べ (3 つ) | s[8] = 1 が 32,640 通り・食い違い 0 | 同じ | 合った |
-| W = 8・16・32 (ALU あり) | LUT4 12・20・36、ALU 10・18・34、310.75・272.18・218.05 MHz | 同じ (9-3 の表とも同じ) | 合った |
-| W = 8・16・32 (`-noalu`) | LUT4 32・76・270、ALU 0、322.06・196.54・110.51 MHz | 同じ | 合った |
+| W = 8・16・32 (ALU あり) | LUT4 12・20・36、ALU 10・18・34、266.45・270.42・216.92 MHz | 同じ (9-3 の表とも同じ) | 合った |
+| W = 8・16・32 (`-noalu`) | LUT4 32・76・270、ALU 0、195.54・124.61・79.38 MHz | 同じ | 合った |
 
 `specify` の遅れは yosys 0.70+16 の `cells_sim.v` から読んだ値で、nextpnr の遅れのモデルとは別の物である。nextpnr の鎖 1 桁の遅れ (0.06 ns) は 9-3 の報告の値。
 

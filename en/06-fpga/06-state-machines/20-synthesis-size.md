@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: eea3333ae5f4b3caa4e6cebabe2aceaf29120624
+ja: 91650f07b6c15a01bb280098542e8eaf9bf54ee3
 ---
 
 # 6-20 Counting the circuit size after synthesis — state encoding, and splitting into controller and datapath
@@ -83,21 +83,21 @@ The Verilog of the text of 6-5 and 6-8 was synthesized again with yosys 0.70+16 
 | Synthesis FF / LUT (binary, Gray) | 3 / 5 | DFFR 3, LUT3 1 + LUT4 4 = LUT 5 | Agrees |
 | Synthesis FF / LUT (one-hot, same style) | 5 / 26, 19 MUX2 | DFFR 4 + DFFS 1, LUT1 17 + LUT4 9 = LUT 26, MUX2_LUT5 13 + MUX2_LUT6 6 = 19 MUX2 | Agrees |
 | Synthesis FF / LUT (`seq_onehot`) | 5 / 5 | DFFR 4 + DFFS 1, LUT2 2 + LUT3 1 + LUT4 2 | Agrees |
-| Place-and-route `Max frequency` (binary, Gray) | (not in the text) | 366.30 MHz (PASS at 27.00 MHz). After place-and-route LUT4 5, DFF 3 | Supplement |
-| Place-and-route `Max frequency` (one-hot, same style) | (not in the text) | 213.68 MHz. LUT4 26, MUX2_LUT5 13, MUX2_LUT6 6, DFF 5 | Supplement |
-| Place-and-route `Max frequency` (`seq_onehot`) | (not in the text) | 422.48 MHz. LUT4 5, DFF 5 | Supplement |
+| Place-and-route `Max frequency` (binary, Gray) | (not in the text) | 344.59 MHz (PASS at 27.00 MHz). After place-and-route LUT4 5, DFF 3 | Supplement |
+| Place-and-route `Max frequency` (one-hot, same style) | (not in the text) | 164.58 MHz. LUT4 26, MUX2_LUT5 13, MUX2_LUT6 6, DFF 5 | Supplement |
+| Place-and-route `Max frequency` (`seq_onehot`) | (not in the text) | 397.77 MHz. LUT4 5, DFF 5 | Supplement |
 | Synthesis (split, `W` = 8) | 24 / 37 / 17 | ALU 24, DFF 5 + DFFRE 32, LUT2 3 + LUT3 9 + LUT4 5 = 17 | Agrees |
 | Synthesis (unsplit, `W` = 8) | 24 / 37 / 33 | ALU 24, FF 37, LUT1 1 + LUT2 18 + LUT3 11 + LUT4 3 = 33 (plus 1 MUX2_LUT5) | Agrees |
 | Synthesis (split, `W` = 4) | 12 / 21 / 12 | ALU 12, FF 21, LUT2 3 + LUT3 7 + LUT4 2 = 12 | Agrees |
 | Synthesis (split, `W` = 16) | 48 / 69 / 30 | ALU 48, FF 69, LUT1 2 + LUT2 4 + LUT3 17 + LUT4 7 = 30 (plus 2 MUX2_LUT5) | Agrees |
 | Synthesis (`mul_ctl` only) | 0 / 5 / 5 | ALU 0, DFF 5, LUT3 4 + LUT4 1 | Agrees |
-| Place-and-route `Max frequency` (split, `W` = 8, `--freq 27`) | (not in the text) | 233.54 MHz (PASS at 27.00 MHz). LUT4 45, ALU 28, DFF 37 | Supplement |
-| Place-and-route `Max frequency` (unsplit, `W` = 8) | (not in the text) | 422.48 MHz. LUT4 61, MUX2_LUT5 1, ALU 28, DFF 37 | Supplement |
-| Place-and-route `Max frequency` (split, `W` = 4) | (not in the text) | 295.60 MHz. LUT4 28, ALU 16, DFF 21 | Supplement |
+| Place-and-route `Max frequency` (split, `W` = 8, `--freq 27`) | (not in the text) | 182.12 MHz (PASS at 27.00 MHz). LUT4 45, ALU 28, DFF 37 | Supplement |
+| Place-and-route `Max frequency` (unsplit, `W` = 8) | (not in the text) | 132.68 MHz. LUT4 61, MUX2_LUT5 1, ALU 28, DFF 37 | Supplement |
+| Place-and-route `Max frequency` (split, `W` = 4) | (not in the text) | 216.17 MHz. LUT4 28, ALU 16, DFF 21 | Supplement |
 
-Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite. For the circuits of 6-5 only `--freq 27` was passed as a constraint.
-The pins are provisional numbers and `--seed` was not varied. The `Max frequency` values come from a single run and move by a few percent, as 9-3 shows.
-The split version came out with a lower `Max frequency`. The reason was not confirmed, because the path report was not read.
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 of the OSS CAD Suite. For the circuits of 6-5 only `--freq 27` was passed as a constraint.
+The pins are provisional numbers and `--seed` was not varied. The `Max frequency` values come from a single run and move with the seed, as 9-3 shows.
+The split version came out with a higher `Max frequency`. The reason was not confirmed, because the path report was not read.
 `W` = 16 was not run, because there were not enough pins to assign provisionally.
 
 ## Sources

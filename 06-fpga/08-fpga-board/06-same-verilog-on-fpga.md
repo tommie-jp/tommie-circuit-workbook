@@ -145,7 +145,7 @@ DIP1=1 DIP2=1  out=1100 (AND OR NOT 0)  led_n=0011
 ## 合成・配置配線
 
 8-4 と同じ 3 手を 20K の打ち方 (`-family gw2a`・`GW2AR-LV18QN88C8/I7`・`GW2A-18C`) で通した
-(yosys 0.70+16・nextpnr 0.11.1-63・gowin_pack。最上位は `top_gates`、制約は `gates.cst`。書き込みは未実行)。
+(yosys 0.70+16・nextpnr 0.11.1-179・gowin_pack。最上位は `top_gates`、制約は `gates.cst`。書き込みは未実行)。
 合成すると LUT1 × 1・LUT2 × 4 で、FF は 0。nextpnr の数え方では LUT4 5・IOB 10。クロックが無いので、nextpnr の最高の周波数の見積りは出ない。
 
 ## 回路図
@@ -466,7 +466,7 @@ IO_PORT "td4_clk" IO_TYPE=LVCMOS33 DRIVE=8;
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_gates.v` `tb_gates.v` を走らせ直した。
+Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 で、本文の `top_gates.v` `tb_gates.v` を走らせ直した。
 `gates.v` は 1-1 のものを使った。置き場は `sim/06-same-verilog-on-fpga-gates.v` `sim/06-same-verilog-on-fpga-gates-tb.v`、
 20K の制約は `sim/06-same-verilog-on-fpga-gates-20k.cst`、9K の制約は `sim/06-same-verilog-on-fpga-td4.cst` から行を抜いた物 (TD4 の分は 8-22)。
 
@@ -475,7 +475,7 @@ Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.70+16�
 | lint (`top_gates.v`、`-Wall`) | 警告 0 件 | 0 件 (Verilator 5.042・5.053) | 合った |
 | ゲート 4 通り | out = 0010・0110・0100・1100、led_n はその反転 | 同じ (Verilator・Icarus Verilog) | 合った |
 | 合成 `top_gates` (20K、0.70+16、`-family gw2a`) | LUT1 × 1・LUT2 × 4・FF 0 | 同じ | 合った |
-| nextpnr `top_gates` (20K) | LUT4 5・IOB 10、クロックが無い | `No Fmax available; no interior timing paths found`。LUT4 5・IOB 10。`.fs` は 4,618,782 バイト | 合った |
+| nextpnr `top_gates` (20K) | LUT4 5・IOB 10、クロックが無い | `No Fmax available; no interior timing paths found`。LUT4 5・IOB 10。`.fs` は 4,618,824 バイト | 合った |
 | 合成 `top_gates` (9K、0.70+16) | LUT1 × 1・LUT2 × 4・FF 0 | 同じ | 合った |
 | nextpnr `top_gates` (9K) | LUT4 5・IOB 10、クロックが無い | `No Fmax available`。LUT4 5・IOB 10 | 合った |
 

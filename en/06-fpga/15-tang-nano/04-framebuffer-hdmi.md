@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 2f834bfe81316daaaaec0bc9e299fd66937e1db4
+ja: 3a7de8d2ab872b0e15b4d00db20634d41afa1489
 ---
 
 # 15-4 Frame Buffer — a 160 × 120 Picture in Block RAM, Sent to HDMI
@@ -199,7 +199,7 @@ A one-pixel shift is easy to miss by eye. A **test that compares every pixel** f
 
 ## Synthesis and place-and-route
 
-Passed with yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and `gowin_pack` (Apicula 0.35.dev3) (programming not run).
+Passed with yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and `gowin_pack` (Apicula 0.37.dev29) (programming not run).
 `fb_core`, `fb_ram` and the initial picture are the same as for the 9K, without changing a line. On the 20K only two things around the top level change (8-19, 8-25).
 
 - The pins of the 20K's HDMI port are true differential (True LVDS) pins, so `ELVDS_OBUF` in `top_fb` is rewritten to `TLVDS_OBUF` (2 places; replaced with `sed`)
@@ -225,8 +225,8 @@ gowin_pack -d GW2A-18C -o top_fb.fs pnr.json
 | **BSRAM (block RAM)** | **5 / 46** | 0 |
 | OSER10 (`IOLOGICO`), rPLL, CLKDIV | 3, 1, 1 | 3, 1, 1 |
 | IOB | 10 | 10 |
-| estimated maximum pixel clock frequency | 291.89 MHz | 144.15 MHz |
-| bitstream (`.fs`) size | 7,261,470 bytes | 4,618,782 bytes |
+| estimated maximum pixel clock frequency | 128.39 MHz | 147.41 MHz |
+| bitstream (`.fs`) size | 7,261,512 bytes | 4,618,824 bytes |
 
 (The 8-19 column is from "Building it with the Tang Nano 20K" in 8-19. Rerun with the same tools, it gave the same values)
 
@@ -305,8 +305,8 @@ gowin_pack -d GW1N-9C -o top_fb.fs pnr.json
 | **BSRAM (block RAM)** | **5 / 26** | 0 |
 | OSER10 (`IOLOGICO`), rPLL, CLKDIV | 3, 1, 1 | 3, 1, 1 |
 | IOB | 10 | 10 |
-| estimated maximum pixel clock frequency | 123.50 MHz | 83.37 MHz |
-| bitstream (`.fs`) size | 3,556,680 bytes | 2,069,320 bytes |
+| estimated maximum pixel clock frequency | 68.96 MHz | 81.17 MHz |
+| bitstream (`.fs`) size | 3,556,722 bytes | 2,069,362 bytes |
 
 - On the 9K too, `BSRAM` is 5, the same number as on the 20K. The `.fs` is about 1.5 MB larger than 8-19's
 - Programming is `openFPGALoader -b tangnano9k` (8-4; not run). The push button that returns the pen to its starting position is on pin 4 (reads 0 when pressed)
@@ -385,7 +385,7 @@ Simulation and synthesis values. The hardware column has not been measured.
 
 ## Verification by simulation
 
-Run with Verilator 5.042 (lint; 5.053 for the 20K wrapper), Icarus Verilog 12.0, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+Run with Verilator 5.042 (lint; 5.053 for the 20K wrapper), Icarus Verilog 12.0, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The files are `sim/04-framebuffer-ram.v` (`fb_ram`), `sim/04-framebuffer-core.v` (`fb_core` and `fb_pen`), `sim/04-framebuffer-top.v`, `sim/04-framebuffer.cst`,
 `sim/04-framebuffer-20k.v` (the 20K wrapper `top20k`), `sim/04-framebuffer-20k.cst`,
 `sim/04-framebuffer-tb.v`, `sim/04-framebuffer-image.py`, `sim/04-framebuffer-image.hex` and `sim/04-framebuffer-compare.py`. The scan and encoder are `sim/19-hdmi-timing.v` and `sim/19-hdmi-tmds.v` of 8-19.
@@ -400,10 +400,10 @@ The files are `sim/04-framebuffer-ram.v` (`fb_ram`), `sim/04-framebuffer-core.v`
 | mismatch with `ALIGN` = 0 | 4,944 | 4,944 (4,952 and 4,960 for screens 2 and 3) | Agrees |
 | table of the delay (row `y` = 4) | the color of `x` = 0 comes out in the clock of `x` = 1 | checked by printing one clock at a time | Agrees |
 | lint (`top20k`, `top_fb` changed to `TLVDS_OBUF`, with models of the Gowin primitives) | 0 warnings in our own Verilog | 0 (warnings only inside the models) | Agrees |
-| synthesis and place-and-route (20K) | LUT4 431, ALU 196, DFF 111, BSRAM 5, IOLOGICO 3, rPLL 1, CLKDIV 1, IOB 10, 291.89 MHz | the same (5 `DPB` in yosys's table) | Agrees |
-| bitstream (20K) | `gowin_pack -d GW2A-18C` passes | passed (7,261,470 bytes) | Agrees |
-| synthesis and place-and-route (9K) | LUT4 442, ALU 196, DFF 96, BSRAM 5, IOLOGICO 3, rPLL 1, CLKDIV 1, IOB 10, 123.50 MHz | the same (5 `DPB`, 4 bits wide, in yosys's table) | Agrees |
-| bitstream (9K) | `gowin_pack` passes | passed (3,556,680 bytes) | Agrees |
+| synthesis and place-and-route (20K) | LUT4 431, ALU 196, DFF 111, BSRAM 5, IOLOGICO 3, rPLL 1, CLKDIV 1, IOB 10, 128.39 MHz | the same (5 `DPB` in yosys's table) | Agrees |
+| bitstream (20K) | `gowin_pack -d GW2A-18C` passes | passed (7,261,512 bytes) | Agrees |
+| synthesis and place-and-route (9K) | LUT4 442, ALU 196, DFF 96, BSRAM 5, IOLOGICO 3, rPLL 1, CLKDIV 1, IOB 10, 68.96 MHz | the same (5 `DPB`, 4 bits wide, in yosys's table) | Agrees |
+| bitstream (9K) | `gowin_pack` passes | passed (3,556,722 bytes) | Agrees |
 | the same test on the synthesized netlist | — | not done (the `DPB` model that comes with yosys is an empty box) | out of scope |
 
 Numbers not checked: programming, the picture on the monitor, whether the initial contents of the block RAM match the picture on hardware (hardware needed).

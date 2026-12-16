@@ -258,10 +258,10 @@ Verilator 5.042 と Yosys 0.70+16 で、本文の `ram16x8.v` `tb_ram.v` を取�
 | 合成 (16 語) | RAM16SDP4 が 2 個、DFF が 8 個 | 同じ | 合った |
 | 合成 (64 語) | RAM16SDP4 8、DFF 8、LUT と MUX2_LUT 60 | 同じ (LUT3 4 + LUT4 32 + MUX2_LUT5 16 + MUX2_LUT6 8 = 60) | 合った |
 | 合成 (512 語・2048 語) | SPX9 が 1 個 | SPX9 が 1 個 (`-json` の有無によらず) | 合った |
-| 配置配線 (nextpnr-himbaechel 0.11.1-63、512 語) | (本文に無い) | BSRAM 1 個 (26 個中)、`No Fmax available` | 補足 |
+| 配置配線 (nextpnr-himbaechel 0.11.1-179、512 語) | (本文に無い) | BSRAM 1 個 (26 個中)、`No Fmax available` | 補足 |
 
 512 語以上の表の語数は、`addr` の幅と `mem` の範囲を書き換えて作った (`mem [0:511]` など)。
-nextpnr-himbaechel 0.11.1-63 には、512 語の合成結果をピンを仮に割り振って通した。SPX9 は BSRAM 1 個に置かれた (本文の「Gowin のブロック RAM」と合う)。
+nextpnr-himbaechel 0.11.1-179 には、512 語の合成結果をピンを仮に割り振って通した。SPX9 は BSRAM 1 個に置かれた (本文の「Gowin のブロック RAM」と合う)。
 実機は無いので、実機で出る数は確かめていない。
 
 ## 出典

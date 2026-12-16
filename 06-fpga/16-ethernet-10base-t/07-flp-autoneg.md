@@ -312,14 +312,15 @@ A が終わった: 2940009 クロックめ (49 ms)、相手の語 0000、全二�
 ## 合成・配置配線
 
 手順は 16-4 と同じ (最上位は `top_an_20k`、ファイルに 16-6 の `eth_reply.v` と `flp_an.v` を足す)。書き込みは未実行。
+yosys に渡した順は `top_an_20k.v pll60.v nlp_tx.v eth_tx.v eth_rx.v eth_hdr.v eth_reply.v flp_an.v uart_tx.v`。順を変えると LUT4 の数が少し変わる。
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 10 / 384・LUT4 1,717 / 20,736・ALU 562 / 15,552・DFF 730 / 15,552・BSRAM 1 / 46・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 186.71 MHz (PASS at 60.00 MHz) |
-| `top.fs` の大きさ | 7,261,470 バイト |
+| nextpnr の使った量 | IOB 10 / 66・LUT4 1,744 / 20,736・ALU 562 / 15,552・DFF 730 / 15,552・BSRAM 1 / 46・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 119.56 MHz (PASS at 60.00 MHz) |
+| `top.fs` の大きさ | 7,261,512 バイト |
 
-オートネゴシエーションの分は LUT4 366・DFF 156。章の全部 (16-1 から 16-7) を入れて、20K の LUT の 8 %。
+オートネゴシエーションの分は LUT4 393・DFF 156。章の全部 (16-1 から 16-7) を入れて、20K の LUT の 8 %。
 
 ### Tang Nano 9K で組むとき
 
@@ -340,10 +341,10 @@ A が終わった: 2940009 クロックめ (49 ms)、相手の語 0000、全二�
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 10 / 276・LUT4 1,717 / 8,640・ALU 562 / 6,480・DFF 730 / 6,480・BSRAM 1 / 26・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 89.57 MHz (PASS at 60.00 MHz) |
+| nextpnr の使った量 | IOB 10 / 71・LUT4 1,744 / 8,640・ALU 562 / 6,480・DFF 730 / 6,480・BSRAM 1 / 26・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 67.52 MHz (PASS at 60.00 MHz) |
 
-章の全部を入れて、9K の LUT の 20 %。見るべき値と終わらないときの手順は、LED の番号を上の表で読み替える。
+章の全部を入れて、9K の LUT の 20 %。60 MHz への余裕は小さい。`--seed` を 1〜24 まで振ると 55.40〜68.27 MHz で、21 回が PASS、3 回が FAIL だった (上の値は `--seed` 指定なし)。見るべき値と終わらないときの手順は、LED の番号を上の表で読み替える。
 
 </details>
 
@@ -369,7 +370,7 @@ ethtool <LAN の口の名前>
 | バーストの間隔 | 16.000 ms | 読み下し |
 | 送る語 | `0x0061` を 3 回以上、`0x4061` を 10 回以上 | 読み下し (相手が遅ければ回数は増える) |
 | `ping`・UDP エコー | 16-5・16-6 と同じに通る | 終わったあとは 16-6 の回路 |
-| nextpnr の使った量 | LUT4 1,717 (20K の 8 %) | 配置配線の出力 |
+| nextpnr の使った量 | LUT4 1,744 (20K の 8 %) | 配置配線の出力 |
 
 ## 終わらないとき
 
@@ -394,7 +395,7 @@ ethtool <LAN の口の名前>
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文と 9K の小節のファイルを走らせた。
+Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、本文と 9K の小節のファイルを走らせた。
 置き場は `sim/07-flp-autoneg-flp-an.v` `sim/07-flp-autoneg-tb.v` `sim/07-flp-autoneg-check.py`、
 20K は `sim/07-flp-autoneg-20k.v` `sim/07-flp-autoneg-20k.cst` (PLL は `sim/01-link-pulse-pll60-20k.v`)、9K は `sim/07-flp-autoneg.v` `sim/07-flp-autoneg.cst`。
 
@@ -407,11 +408,11 @@ Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowi
 | バーストの間隔 | 16 ms | 16.000 〜 16.000 ms | 合った |
 | クロックのパルス | 1 バーストに 17 発 | 全バーストで 17 発 (読み下しの検査) | 合った |
 | 送った語 | `0x0061`、Ack を立てて `0x4061` | `0x0061` × 3、`0x4061` × 10 | 合った |
-| 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 10・LUT4 1,717・ALU 562・DFF 730・BSRAM 1・rPLL 1 / 2 | 同じ | 合った |
-| 20K の 60 MHz の最高の周波数 | 186.71 MHz | 186.71 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
-| 20K の `top.fs` | 7,261,470 バイト | 同じ | 合った |
-| 9K の nextpnr の使用量 | IOB 10・LUT4 1,717・ALU 562・DFF 730・BSRAM 1 | LUT4 1,717 (2026-12-14 に走らせ直した。前の版の本文は LUT4 1,720) | 直した |
-| 9K の 60 MHz の最高の周波数 | 89.57 MHz | 89.57 MHz (PASS at 60.00 MHz。2 回走らせて同じ。前の版の本文は 74.70 MHz) | 直した |
+| 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 10・LUT4 1,744・ALU 562・DFF 730・BSRAM 1・rPLL 1 / 2 | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 119.56 MHz | 119.56 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
+| 20K の `top.fs` | 7,261,512 バイト | 同じ | 合った |
+| 9K の nextpnr の使用量 | IOB 10・LUT4 1,744・ALU 562・DFF 730・BSRAM 1 | 同じ | 合った |
+| 9K の 60 MHz の最高の周波数 | 67.52 MHz | 67.52 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
 
 確かめていない数: 実物のルータ・PC とネゴシエーションが終わること、`ethtool` の表示、74HC14 を通った FLP のパルスの形、終わるまでの時間 (実機が要る)。
 規格の本文との突き合わせもしていない。

@@ -7,7 +7,7 @@ tier: 200
 source: 自作 (6502 の RTL は 11-7 と同じ cpu_65c02.v で、著作権表示を残せば商用でも使ってよい。ROM の中身はこのリポジトリに置かず、soft-fpga の harness.cpp から読み出して使う)
 board: —
 device: FPGA
-ja: fc106b9f5d6c69fac129d230769b41d239b97a23
+ja: b0b8d9fc63d5ac0a2d53d77660a058d82e960c45
 ---
 
 # 11-20 Checking the 6502 FPGA on a PC — a testbench on the UART pins, and synthesis
@@ -22,7 +22,7 @@ This exercise has no wiring diagram, Analog Discovery 3 figure or logic analyzer
 In 11-12 we wrote Verilog that puts a 6502 core, RAM, ROM and a UART standing in for the PIA (`pia_uart`) into one FPGA.
 In this exercise that Verilog is checked on a PC before programming. C++ imitates the PC-side UART, and at 27 MHz and 115 200 bps as is
 it talks to wozmon and Integer BASIC one bit at a time on the pins and reports pass or fail by itself. Then synthesis and place and route are run for the FPGA of the Tang Nano 9K (GW1NR-9),
-and the size and maximum frequency estimate are read.
+and the size and maximum frequency estimate are read. To say it first, **on the 9K the estimate does not reach 27 MHz**. To build it, use the 20K.
 
 ## Test talking over the UART pins
 
@@ -291,7 +291,7 @@ gowin_pack -d GW1N-9C -o apple1.fs apple1_pnr.json
   After reading, rename the core's module with `rename`, change the instantiation inside `cpu_65c02` with `chtype`, and then synthesise
 - Put `rom.hex` where yosys is run (`top.v` reads it with `ROM_HEX("rom.hex")`)
 
-Counted with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite.
+Counted with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 of the OSS CAD Suite.
 
 | Kind | Count | Share of the GW1NR-9 |
 | --- | --- | --- |
@@ -300,17 +300,21 @@ Counted with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite
 | Carry logic (ALU) | 120 | 1 % |
 | Block RAM (BSRAM) | 8 (RAM 4, ROM 4) | 31 % of 26 |
 | Distributed RAM (RAM16SDP4) | 2 (the core's A, X, Y, S) | under 1 % |
-| I/O (IOB) | 6 | 2 % |
+| I/O (IOB) | 6 | 8 % of 71 |
 
 | `--seed` | Maximum frequency (after place and route) | At 27 MHz |
 | --- | --- | --- |
-| not given | 35.02 MHz | PASS |
-| 1 | 33.07 MHz | PASS |
-| 2 | 42.81 MHz | PASS |
-| 3 | 35.92 MHz | PASS |
+| not given | 24.52 MHz | **FAIL** |
+| 1 | 22.58 MHz | **FAIL** |
+| 2 | 23.86 MHz | **FAIL** |
+| 3 | 25.31 MHz | **FAIL** |
 
-- The slowest path runs from the reset flip-flop through the adder inside the core to the `ADD` register (28.56 ns with no `--seed`, of which routing is 12.67 ns)
-- The maximum frequency varies from 33 to 43 MHz with the placement random seed (`--seed`). Even the worst run has 20 % margin over 27 MHz. Making the 8 KB RAM 32 KB (`RAM_AW` = 15) gave 20 block RAMs and a maximum frequency of 32.74 MHz (one run with no `--seed`)
+- **None of the 4 runs reaches 27 MHz.** With `--seed` 4 to 60 every run was FAIL too, and the best was 26.57 MHz. Even if it runs when programmed into a 9K, nothing guarantees that it always will
+- The slowest path runs from the reset flip-flop through the adder inside the core to the carry register `CO` (40.78 ns with no `--seed`, of which routing is 18.42 ns). One clock at 27 MHz is 37.04 ns
+- On the 20K (a faster speed grade) the same circuit reaches 45.9 to 48.9 MHz, a margin of 70 % over 27 MHz (11-12). To run it on the 9K, make a clock slower than the estimate (20 MHz, for example) with a PLL or a divider and change the UART divider counts too (not tried in this exercise)
+- The earlier nextpnr (0.11.1-63) reported PASS at 33 to 43 MHz. It did not count the delay of small LUTs; the circuit has not changed (9-3)
+- Making the 8 KB RAM 32 KB (`RAM_AW` = 15) gave 20 block RAMs and a maximum frequency of 25.26 MHz (one run with no `--seed`, FAIL)
+- On FAIL, nextpnr prints an `ERROR` line and ends with exit code 1. `apple1_pnr.json` is still written, so you can go on to `gowin_pack`
 - The 6502 core alone uses most of the LUTs. Even so it is under 20 % of the GW1NR-9, so there is room to add other circuits (7-segment, VGA and so on) beside it
 
 To program it, `openFPGALoader -b tangnano9k apple1.fs` (8-4). This exercise checked as far as producing the `.fs`. Programming not done.
@@ -329,12 +333,12 @@ Simulation values and tool estimates. Not measured on hardware.
 | From the CR of `PRINT 2+3` to `>` | 31 017 clocks | UART test |
 | `RUN` of `FOR` 1000 times (CR to `>`) | 1 277 284 clocks = 47.3 ms | UART test |
 | The same 1000 passes on a real Apple-1 (1.023 MHz) | 1.24 s | 11-8 |
-| Maximum frequency (place and route estimate) | 33.1-42.8 MHz | nextpnr (4 runs) |
+| Maximum frequency (place and route estimate) | 22.6-25.3 MHz (does not reach 27 MHz) | nextpnr (4 runs) |
 | LUTs, FFs, block RAM | 1 443, 219, 8 | nextpnr |
 
 ## Verification by simulation
 
-The files of the text were run with Verilator 5.042, Yosys 0.70+16, and nextpnr-himbaechel 0.11.1-63.
+The files of the text were run with Verilator 5.042, Yosys 0.70+16, and nextpnr-himbaechel 0.11.1-179.
 The files are the same as the Verilog of 11-12: `sim/12-apple1-fpga*.v`, `sim/12-apple1-fpga.cst`, `sim/12-apple1-fpga.vlt` (`lint.vlt`) and `sim/12-apple1-fpga-tb.cpp`.
 The core is `cpu_65c02.v` and `ALU.v` of the submodule `verilog/hoglet` (03951de) of soft-fpga f89a885.
 
@@ -344,9 +348,9 @@ The core is `cpu_65c02.v` and `ALU.v` of the submodule `verilog/hoglet` (03951de
 | From reset to `\`, echo delay | 6 988 clocks, 2 314 clocks (KBD +2 291, DSP +2 312) | same | Agrees |
 | One pass of `FOR` | 1 260 clocks | (2 537 270 − 1 277 284) ÷ 1000 = 1 259.99 | Agrees (±1 bit of variation from the phase at the start of timing) |
 | Synthesis (Yosys 0.70+16) | (as in the table) | LUT1 259, LUT2 204, LUT3 372, LUT4 472, MUX2_LUT5-8 370, 146, 64, 28, ALU 90, FF 207, SP 8, RAM16SDP4 2 (nextpnr counts FF as 219 and ALU as 120) | Supplement |
-| Place and route (`--freq 27`) | 33.1-42.8 MHz, LUT4 1 443, DFF 219, ALU 120, BSRAM 8, IOB 6 | 35.02, 33.07, 42.81, 35.92 MHz, all PASS | Agrees |
-| With reset left as combinational logic | 30.0 MHz | 30.02 MHz (no `--seed`) | Agrees |
-| 32 KB RAM | BSRAM 20, 32.74 MHz | same | Agrees |
+| Place and route (`--freq 27`) | 22.6-25.3 MHz (FAIL), LUT4 1 443, DFF 219, ALU 120, BSRAM 8, IOB 6 | 24.52, 22.58, 23.86, 25.31 MHz, all FAIL | Agrees |
+| With reset left as combinational logic | 24.87 MHz (11-12) | 24.87 MHz (no `--seed`, FAIL) | Agrees |
+| 32 KB RAM | BSRAM 20, 25.26 MHz (FAIL) | same | Agrees |
 | `gowin_pack` | `.fs` is produced | produced (programming not done) | Agrees |
 
 Not checked: programming the hardware, interaction over USB serial, the actual delays inside the FPGA.

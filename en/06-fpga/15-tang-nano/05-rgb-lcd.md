@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 7f4176be1396b51a8db1fa21c5e3550957e1e924
+ja: 21c482162d0aba35599a77d3645ac9455b462ba4
 ---
 
 # 15-5 Drive a 40-Pin RGB LCD — 480 × 272 with a 9 MHz Dot Clock
@@ -208,7 +208,7 @@ Fig. 3 is the 16 bits the test dumped, widened to 8 bits per color and made into
 
 ## Synthesis and place-and-route
 
-Passed with yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and `gowin_pack` (Apicula 0.35.dev3) (programming not run).
+Passed with yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and `gowin_pack` (Apicula 0.37.dev29) (programming not run).
 `top_lcd` and `lcd_timing` are the same as for the 9K, without changing a line. The 20K's button reads 1 when pressed, so the design is wrapped in `top20k` (`sim/05-rgb-lcd-20k.v`), which inverts it and passes it to `rst_n` (8-25).
 The constraint file is `sim/05-rgb-lcd-20k.cst`.
 
@@ -227,7 +227,7 @@ gowin_pack -d GW2A-18C -o top_lcd.fs pnr.json
 | DFF | 42 | 70 |
 | IOB | 22 (20 LCD wires plus clock and button) | 10 |
 | rPLL, CLKDIV, OSER10 | 0 | 1, 1, 3 |
-| estimated maximum clock frequency | 317.16 MHz (PASS at 27 MHz) | 144.15 MHz |
+| estimated maximum clock frequency | 148.41 MHz (PASS at 27 MHz) | 147.41 MHz |
 
 (The 8-19 column is from "Building it with the Tang Nano 20K" in 8-19)
 
@@ -312,7 +312,7 @@ gowin_pack -d GW1N-9C -o top_lcd.fs pnr.json
 | DFF | 42 | 55 |
 | IOB | 22 (20 LCD wires plus clock and button) | 10 |
 | rPLL, CLKDIV, OSER10 | 0 | 1, 1, 3 |
-| estimated maximum clock frequency | 167.39 MHz (PASS at 27 MHz) | 83.37 MHz |
+| estimated maximum clock frequency | 87.15 MHz (PASS at 27 MHz) | 81.17 MHz |
 
 - nextpnr for the 9K also passed the `DRIVE=24` constraint
 - Programming is `openFPGALoader -b tangnano9k` (8-4; not run). `lcd_clk` is pin 35, which also comes out on the header
@@ -390,7 +390,7 @@ Simulation and synthesis values. The hardware column has not been measured.
 
 ## Verification by simulation
 
-Run with Verilator 5.042 (lint; 5.053 for the 20K wrapper), Icarus Verilog 12.0, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+Run with Verilator 5.042 (lint; 5.053 for the 20K wrapper), Icarus Verilog 12.0, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The files are `sim/05-rgb-lcd-timing.v` (`lcd_timing`), `sim/05-rgb-lcd-top.v` (`top_lcd` and `lcd_pattern`), `sim/05-rgb-lcd.cst`, `sim/05-rgb-lcd-20k.v` (the 20K wrapper `top20k`), `sim/05-rgb-lcd-20k.cst`, `sim/05-rgb-lcd-tb.v` and `sim/05-rgb-lcd-compare.py`.
 
 | Item | Value in the text | Result of the run | Verdict |
@@ -403,11 +403,11 @@ The files are `sim/05-rgb-lcd-timing.v` (`lcd_timing`), `sim/05-rgb-lcd-top.v` (
 | setup, hold | 37.04 ns, 74.07 ns | 37.04 ns, 74.08 ns | Agrees |
 | mismatch with the picture | 0 | 0 / 130,560. Steps: red 31, green 61, blue 31 | Agrees |
 | lint (`-Wall`, `top20k`) | 0 warnings | 0 (`DECLFILENAME`, file name differing from module name, turned off) | Agrees |
-| synthesis and place-and-route (20K) | LUT4 180, ALU 100, DFF 42, IOB 22, 317.16 MHz | the same | Agrees |
-| bitstream (20K) | `gowin_pack -d GW2A-18C` passes | passed (4,618,782 bytes) | Agrees |
-| synthesis and place-and-route (9K) | LUT4 285, ALU 102, DFF 42, IOB 22, 167.39 MHz | the same | Agrees |
+| synthesis and place-and-route (20K) | LUT4 180, ALU 100, DFF 42, IOB 22, 148.41 MHz | the same | Agrees |
+| bitstream (20K) | `gowin_pack -d GW2A-18C` passes | passed (4,618,824 bytes) | Agrees |
+| synthesis and place-and-route (9K) | LUT4 285, ALU 102, DFF 42, IOB 22, 87.15 MHz | the same | Agrees |
 | constraint `DRIVE=24` | nextpnr passes it on both the 20K and the 9K | passed | Agrees |
-| bitstream (9K) | `gowin_pack` passes | passed (2,069,320 bytes) | Agrees |
+| bitstream (9K) | `gowin_pack` passes | passed (2,069,362 bytes) | Agrees |
 | PLL values for 9 MHz (20K) | 2, 0, 64 (VCO 576 MHz) | the same as the output of `gowin_pll -d "GW2AR-18 C8/I7" -i 27 -o 9` (the tool says "untested"; not synthesized with these values) | Agrees |
 | PLL values for 9 MHz (9K) | 2, 0, 48 (VCO 432 MHz) | the same as the output of `gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 9` (not synthesized with these values) | Agrees |
 

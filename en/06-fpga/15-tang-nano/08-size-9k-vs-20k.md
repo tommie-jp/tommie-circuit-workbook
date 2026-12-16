@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 6dc043856480001090b0a8e6d9aa3762585c5c6f
+ja: 3beaeb14212190683c448292669fa69c657a3010
 ---
 
 # 15-8 See the Size Difference in Numbers — the Same Designs Synthesized for the 9K and the 20K
@@ -22,7 +22,7 @@ In this exercise you choose 4 designs from earlier exercises, synthesize and pla
 What you learn, first:
 
 - **The amount used (number of LUTs, flip-flops and block RAMs) is almost the same.** The same circuit needs the same number of parts. Only the size of the container (the denominator) changes
-- **The estimated maximum frequency is 1.7 to 2.0 times higher on the 20K.** The speed grades differ
+- **The estimated maximum frequency is 1.8 to 2.2 times higher on the 20K.** The speed grades differ
 - **Some primitives cannot be moved as they are.** The HDMI differential outputs have different primitive names on the 9K and the 20K
 
 There is no Analog Discovery 3 or Logic figure (this exercise compares synthesis and place-and-route reports and has no signal to measure). The wiring diagrams show only the wiring that runs the 2 boards on batteries (Fig. 1, Fig. 2).
@@ -202,8 +202,8 @@ The numbers of nextpnr's `Device utilisation` (the run with no seed). The ( ) is
 | hdmi | 20K | 335 (1.6 %) | 70 (0.5 %) | 178 | 0 | 10 |
 | rv | 9K | 2,077 (24.0 %) | 820 (12.7 %) | 398 | 2 (7.7 % of 26) | 5 |
 | rv | 20K | 2,111 (10.2 %) | 819 (5.3 %) | 398 | 2 (4.3 % of 46) | 5 |
-| container size | 9K | 8,640 | 6,480 | 6,480 | 26 | 276 |
-| container size | 20K | 20,736 | 15,552 | 15,552 | 46 | 384 |
+| container size | 9K | 8,640 | 6,480 | 6,480 | 26 | 71 |
+| container size | 20K | 20,736 | 15,552 | 15,552 | 46 | 66 |
 
 - **The counts are almost the same, and the shares become 1/2.4.** The LUT4 difference is 1 to 13 (34 for rv, 1.6 %). The synthesis tool chooses slightly different structures for each family
 - **The ALU count is the same for all 4.** The number of adder digits is decided by the Verilog
@@ -218,18 +218,18 @@ The maximum frequency is nextpnr's estimate (`Max frequency`, the value after ro
 
 | Design | Clock looked at | 9K | 20K | Ratio (no-seed run) |
 | --- | --- | --- | --- | --- |
-| blink | 27 MHz | 153 to 171 MHz | 276 to 303 MHz | 1.78 times |
-| echo | 27 MHz | 193 to 220 MHz | 343 to 394 MHz | 1.96 times |
-| hdmi | pixel 25.2 MHz | 83 to 85 MHz | 144 to 158 MHz | 1.73 times |
-| rv | 27 MHz | 74 to 84 MHz | 148 to 156 MHz | 1.97 times |
+| blink | 27 MHz | 139 to 164 MHz | 292 to 316 MHz | 2.16 times |
+| echo | 27 MHz | 132 to 140 MHz | 250 to 266 MHz | 1.79 times |
+| hdmi | pixel 25.2 MHz | 77 to 85 MHz | 147 to 158 MHz | 1.82 times |
+| rv | 27 MHz | 57 to 63 MHz | 106 to 125 MHz | 1.91 times |
 
 | | 9K | 20K |
 | --- | --- | --- |
-| `.fs` size (blink, echo, hdmi) | 2,069,320 bytes | 4,618,782 bytes |
-| `.fs` size (rv) | 3,556,680 bytes | 7,261,470 bytes |
+| `.fs` size (blink, echo, hdmi) | 2,069,362 bytes | 4,618,824 bytes |
+| `.fs` size (rv) | 3,556,722 bytes | 7,261,512 bytes |
 
-- **With the same circuit the 20K is estimated 1.7 to 2.0 times faster.** The end of the part number is the speed grade: C6/I5 for the 9K, C8/I7 for the 20K
-- Changing the seed moves the result by about 10 % even on the same board. **Do not judge which board is better, or whether a way of writing is better, from one number** (9-3)
+- **With the same circuit the 20K is estimated 1.8 to 2.2 times faster.** The end of the part number is the speed grade: C6/I5 for the 9K, C8/I7 for the 20K
+- Changing the seed moves the result by 10 to 20 % even on the same board. **Do not judge which board is better, or whether a way of writing is better, from one number** (9-3)
 - The hdmi report shows only the pixel clock; the 126 MHz clock five times faster (the fast side of OSER10) does not appear in the report
 - The `.fs` holds settings for the whole container, so the 3 small circuits are the same size. Only rv is larger, because lines for the block RAM contents (the program) are added
 - Every design meets 27 MHz (25.2 MHz for hdmi) on both boards. **For just running these 4, the 9K is enough**
@@ -242,11 +242,11 @@ From the numbers of this exercise, 3 things can be said. The difference in memor
 | --- | --- | --- |
 | running the circuits of chapters 8 to 12 of this book | 9K | even the largest, rv, uses 24 % of the LUTs. The figures and procedures are written for the 9K |
 | a CPU larger than PicoRV32, or a CPU with several peripherals | 20K | the same rv takes only 10 % of the LUTs |
-| running the same circuit at a faster clock | 20K | the estimated maximum frequency is 1.7 to 2.0 times |
+| running the same circuit at a faster clock | 20K | the estimated maximum frequency is 1.8 to 2.2 times |
 
 ## Verification by simulation
 
-`sim/08-size-run.sh` was run with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) of OSS CAD Suite.
+`sim/08-size-run.sh` was run with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29) of OSS CAD Suite.
 The files are `sim/08-size-run.sh` (script), `sim/08-size-wrap20k.v` (the 3 wrappers), `sim/08-size-echo-20k.cst`, `sim/08-size-hdmi-20k.cst` and `sim/08-size-rv-20k.cst`.
 The original designs are read as they are from `sim/` of the original exercises (blink for the 20K is `sim/25-port-to-9k-20k.v` and `.cst` of 8-25).
 Tests of the circuits' behavior are in the original exercises (8-4, 8-25, 8-26, 8-19, 11-17); none were added in this exercise.
@@ -256,12 +256,12 @@ Tests of the circuits' behavior are in the original exercises (8-4, 8-25, 8-26, 
 | lint (`-Wall`, echo and rv wrappers) | (not stated) | 0 warnings (rv excludes the inside of PicoRV32 with `lint.vlt` of 11-16) | supplementary |
 | lint (hdmi wrapper) | (not stated) | **not run** (it needs models of the Gowin primitives; checked by synthesis passing) | — |
 | resources used (8 rows) | the table above | the same (copied from the script output) | Agrees |
-| maximum frequency (8 rows × 4 runs) | the ranges in the table above | blink 170.97, 153.44, 167.62, 167.79 / 303.49, 278.01, 283.69, 276.09; echo 192.72, 219.73, 202.92, 210.66 / 378.07, 386.85, 393.70, 342.82; hdmi 83.37, 84.21, 83.02, 84.93 / 144.15, 148.99, 151.98, 158.20; rv 75.64, 73.84, 74.87, 83.65 / 148.65, 148.26, 149.63, 156.40 MHz (9K / 20K; no seed, 1, 2, 3) | Agrees |
+| maximum frequency (8 rows × 4 runs) | the ranges in the table above | blink 139.49, 147.97, 163.59, 151.03 / 301.02, 291.72, 315.66, 313.58; echo 139.90, 138.66, 135.39, 131.72 / 250.00, 250.88, 265.60, 258.26; hdmi 81.17, 80.70, 76.58, 84.75 / 147.41, 157.83, 153.07, 154.30; rv 62.23, 57.08, 62.83, 62.70 / 119.10, 124.70, 105.61, 125.03 MHz (9K / 20K; no seed, 1, 2, 3) | Agrees |
 | `.fs` size | the table above | the same | Agrees |
 | 20K hdmi left with `ELVDS_OBUF` | `gowin_pack` stops | stopped with `cannot be placed - location is a True LVDS pin` | Agrees |
 | 20K hdmi with `TLVDS_OBUF` and `LVDS25` | passes | the `.fs` was made (the p and n pins each written with `IO_LOC`) | Agrees |
 | PLL settings | the same for both devices | `gowin_pll -d "GW1NR-9 C6/I5"` and `-d "GW2AR-18 C8/I7"` give the same 3 values for 27 MHz → 126 MHz | Agrees |
-| the 9K numbers and the original exercises | the same as 8-4, 8-26, 11-17 | blink LUT4 42, 170.97 MHz; echo LUT4 120, 192.72 MHz; rv LUT4 2,077, 75.64 MHz, the same as the tables of the original exercises | Agrees |
+| the 9K numbers and the original exercises | the same as 8-4, 8-26, 11-17 | blink LUT4 42, 139.49 MHz; echo LUT4 120, 139.90 MHz; rv LUT4 2,077, 62.23 MHz, the same as the tables of the original exercises | Agrees |
 
 Not checked: programming and operation on hardware (either board), whether the 20K HDMI shows a picture, the direction of the 20K button (8-25), the maximum frequency on hardware.
 

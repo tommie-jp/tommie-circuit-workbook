@@ -21,7 +21,7 @@ device: FPGA
 11-12 では、6502 のコア・RAM・ROM・PIA の代わりの UART (`pia_uart`) を 1 つの FPGA に入れる Verilog を書いた。
 この題では、書き込む前にその Verilog を PC で確かめる。C++ で PC の側の UART を真似て、27 MHz・115 200 bps のまま
 ピンの上の 1 ビットずつで wozmon と Integer BASIC と話させ、自分で合否を言わせる。続けて Tang Nano 9K の FPGA (GW1NR-9) 向けに
-合成と配置配線を通し、規模と最高周波数の見積りを読む。
+合成と配置配線を通し、規模と最高周波数の見積りを読む。先に言うと、**9K では見積りが 27 MHz に届かない**。組むなら 20K にする。
 
 ## UART のピンで話す試験
 
@@ -290,7 +290,7 @@ gowin_pack -d GW1N-9C -o apple1.fs apple1_pnr.json
   読み込んだ後に `rename` でコアの側の名前を替え、`chtype` で `cpu_65c02` の中の呼び出しも替えてから合成する
 - `rom.hex` は yosys を走らせる所に置く (`top.v` が `ROM_HEX("rom.hex")` で読む)
 
-OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で数えた。
+OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179 で数えた。
 
 | 種類 | 数 | GW1NR-9 の中の割合 |
 | --- | --- | --- |
@@ -299,17 +299,21 @@ OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で数えた。
 | 桁上げの回路 (ALU) | 120 | 1 % |
 | ブロック RAM (BSRAM) | 8 (RAM 4・ROM 4) | 26 の 31 % |
 | 分散 RAM (RAM16SDP4) | 2 (コアの A・X・Y・S) | 1 % 未満 |
-| 入出力 (IOB) | 6 | 2 % |
+| 入出力 (IOB) | 6 | 71 の 8 % |
 
 | `--seed` | 最高周波数 (配置配線の後) | 27 MHz で |
 | --- | --- | --- |
-| 指定なし | 35.02 MHz | PASS |
-| 1 | 33.07 MHz | PASS |
-| 2 | 42.81 MHz | PASS |
-| 3 | 35.92 MHz | PASS |
+| 指定なし | 24.52 MHz | **FAIL** |
+| 1 | 22.58 MHz | **FAIL** |
+| 2 | 23.86 MHz | **FAIL** |
+| 3 | 25.31 MHz | **FAIL** |
 
-- 一番遅い道は、リセットのフリップフロップからコアの中の加算器を通って `ADD` のレジスタまで (`--seed` 指定なしで 28.56 ns、うち配線 12.67 ns)
-- 最高周波数は配置の乱数 (`--seed`) で 33〜43 MHz とばらつく。一番悪い回でも 27 MHz に 2 割の余裕がある。8 KB の RAM を 32 KB (`RAM_AW` = 15) にすると、ブロック RAM は 20 個、最高周波数は 32.74 MHz (`--seed` 指定なしの 1 回) になった
+- **4 回とも 27 MHz に届かない。** `--seed` を 4〜60 まで振っても全部 FAIL で、一番良い回が 26.57 MHz だった。9K に書き込んで動いたとしても、いつも動く保証は無い
+- 一番遅い道は、リセットのフリップフロップからコアの中の加算器を通って桁上げのレジスタ `CO` まで (`--seed` 指定なしで 40.78 ns、うち配線 18.42 ns)。27 MHz の 1 クロックは 37.04 ns
+- 20K (速度の等級が上) なら同じ回路で 45.9〜48.9 MHz になり、27 MHz に 7 割の余裕がある (11-12)。9K で動かすなら、PLL か分周で見積りより遅いクロック (例えば 20 MHz) を作り、UART の分周の数も直す (この題では試していない)
+- 前の版の nextpnr (0.11.1-63) は 33〜43 MHz で PASS と出していた。小さい LUT の遅れを数えていなかったためで、回路は変わっていない (9-3)
+- 8 KB の RAM を 32 KB (`RAM_AW` = 15) にすると、ブロック RAM は 20 個、最高周波数は 25.26 MHz (`--seed` 指定なしの 1 回、FAIL) になった
+- FAIL のとき nextpnr は `ERROR` の行を出して終了コード 1 で終わる。`apple1_pnr.json` は書かれるので、`gowin_pack` には進める
 - 6502 のコアだけで LUT の大半を使う。それでも GW1NR-9 の 2 割に満たないので、横にほかの回路 (7 セグ・VGA など) を足す余地がある
 
 書き込むには `openFPGALoader -b tangnano9k apple1.fs` (8-4)。この題では `.fs` ができるところまでを確かめた。書き込みは未実行。
@@ -328,12 +332,12 @@ Tang Nano 20K に向けた包み・制約ファイルと、20K での合成・�
 | `PRINT 2+3` の CR から `>` まで | 31 017 クロック | UART の試験 |
 | `FOR` 1000 回の `RUN` (CR から `>` まで) | 1 277 284 クロック = 47.3 ms | UART の試験 |
 | 同じ 1000 回を実物の Apple-1 (1.023 MHz) で | 1.24 s | 11-8 |
-| 最高周波数 (配置配線の見積り) | 33.1〜42.8 MHz | nextpnr (4 回) |
+| 最高周波数 (配置配線の見積り) | 22.6〜25.3 MHz (27 MHz に届かない) | nextpnr (4 回) |
 | LUT・FF・ブロック RAM | 1 443・219・8 | nextpnr |
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042、Yosys 0.70+16、nextpnr-himbaechel 0.11.1-63 で、本文のファイルを走らせた。
+Verilator 5.042、Yosys 0.70+16、nextpnr-himbaechel 0.11.1-179 で、本文のファイルを走らせた。
 置き場は 11-12 の Verilog と同じ `sim/12-apple1-fpga*.v`・`sim/12-apple1-fpga.cst`・`sim/12-apple1-fpga.vlt` (`lint.vlt`)・`sim/12-apple1-fpga-tb.cpp`。
 コアは soft-fpga の f89a885 のサブモジュール `verilog/hoglet` (03951de) の `cpu_65c02.v` と `ALU.v`。
 
@@ -343,9 +347,9 @@ Verilator 5.042、Yosys 0.70+16、nextpnr-himbaechel 0.11.1-63 で、本文の�
 | リセットから `\`・エコーの遅れ | 6 988 クロック、2 314 クロック (KBD +2 291、DSP +2 312) | 同じ | 合った |
 | `FOR` の 1 回 | 1 260 クロック | (2 537 270 − 1 277 284) ÷ 1000 = 1 259.99 | 合った (測り始めの位相で ±1 ビットの揺れ) |
 | 合成 (Yosys 0.70+16) | (表のとおり) | LUT1 259・LUT2 204・LUT3 372・LUT4 472、MUX2_LUT5〜8 370・146・64・28、ALU 90、FF 207、SP 8、RAM16SDP4 2 (nextpnr は FF を 219、ALU を 120 と数える) | 補足 |
-| 配置配線 (`--freq 27`) | 33.1〜42.8 MHz、LUT4 1 443、DFF 219、ALU 120、BSRAM 8、IOB 6 | 35.02・33.07・42.81・35.92 MHz、すべて PASS | 合った |
-| リセットを組み合わせ回路のまま出したとき | 30.0 MHz | 30.02 MHz (`--seed` 指定なし) | 合った |
-| 32 KB の RAM | BSRAM 20、32.74 MHz | 同じ | 合った |
+| 配置配線 (`--freq 27`) | 22.6〜25.3 MHz (FAIL)、LUT4 1 443、DFF 219、ALU 120、BSRAM 8、IOB 6 | 24.52・22.58・23.86・25.31 MHz、すべて FAIL | 合った |
+| リセットを組み合わせ回路のまま出したとき | 24.87 MHz (11-12) | 24.87 MHz (`--seed` 指定なし、FAIL) | 合った |
+| 32 KB の RAM | BSRAM 20、25.26 MHz (FAIL) | 同じ | 合った |
 | `gowin_pack` | `.fs` ができる | できた (書き込みは未実行) | 合った |
 
 確かめていない数: 実機への書き込み・USB シリアルでの対話・FPGA の中の実際の遅れ。

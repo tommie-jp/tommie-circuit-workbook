@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: f2f856746159e26b3487a98cf61271c9c509b3ad
+ja: 4c53d4106d3b069aa175cf9f60a976b8c32b3a2d
 ---
 
 # 10-3 FIFO
@@ -302,10 +302,10 @@ They are kept as sim/03-fifo.v and sim/03-fifo-tb.v. The values were read from t
 | 105, 115 µs | COUNT 1, 0; DOUT 6, B; EMPTY = 1 at 115 µs | same | Agrees |
 | 125 µs (POP while empty) | COUNT stays 0 | same | Agrees |
 | synthesis (Yosys 0.70+16) | 1 RAM16SDP4, 18 LUT and MUX2_LUT, 9 ALU | 1 RAM16SDP4, 15 LUT (2 LUT1 + 6 LUT2 + 2 LUT3 + 5 LUT4) + 3 MUX2_LUT = 18, 9 ALU | Agrees |
-| place-and-route (nextpnr-himbaechel 0.11.1-63, `--freq 27`, provisional pin numbers) | (not in the text) | `Max frequency` 237.59 MHz (PASS at 27.00 MHz), 35 LUT4, 12 ALU, 14 DFF, 1 RAM16SDP4 | Supplement |
+| place-and-route (nextpnr-himbaechel 0.11.1-179, `--freq 27`, provisional pin numbers) | (not in the text) | `Max frequency` 178.22 MHz (PASS at 27.00 MHz), 35 LUT4, 12 ALU, 14 DFF, 1 RAM16SDP4 | Supplement |
 
 The 35 LUT4 and 12 ALU of nextpnr include the ALUs added at the entry and exit of the carry chain (9-3).
-`Max frequency` is the value of one run; `--seed` was not varied (it moves by a few percent, as in 9-3).
+`Max frequency` is the value of one run; `--seed` was not varied (as in 9-3, the seed alone can move it by 20 to 30 %).
 There is no hardware, so numbers that would come from hardware are not verified.
 
 ## Sources

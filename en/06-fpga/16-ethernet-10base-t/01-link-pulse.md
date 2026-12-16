@@ -7,7 +7,7 @@ tier: 300
 source: 回路は番外 5-2 (kingyoPiyo の Pico-10BASE-T の方式) と同じ。Verilog は自作
 board: PF
 device: FPGA
-ja: 1bdb6337b122ca238c04dd2eed4679dd2d6dbd92
+ja: 8c1b7441977e934b859af46d2791fdbb7a2f55e1
 ---
 
 # 16-1 Making 60 MHz and sending link pulses so a router links up — the circuit of 05-etc 5-2 with the Pico 2 replaced by a Tang Nano 20K
@@ -348,10 +348,10 @@ openFPGALoader -b tangnano20k top.fs
 
 | Item | Result |
 | --- | --- |
-| Resources used (nextpnr) | IOB 6 / 384, LUT4 82 / 20,736, ALU 46 / 15,552, DFF 30 / 15,552, **rPLL 1 / 2** |
+| Resources used (nextpnr) | IOB 6 / 66, LUT4 82 / 20,736, ALU 46 / 15,552, DFF 30 / 15,552, **rPLL 1 / 2** |
 | rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 8, `FBDIV_SEL` 19, `ODIV_SEL` 16 |
-| Estimated maximum frequency of the 60 MHz clock | 346.50 MHz (PASS at 60.00 MHz) |
-| Size of `top.fs` | 4,618,782 bytes |
+| Estimated maximum frequency of the 60 MHz clock | 223.11 MHz (PASS at 60.00 MHz) |
+| Size of `top.fs` | 4,618,824 bytes |
 
 ### Building it with the Tang Nano 9K
 
@@ -553,9 +553,9 @@ openFPGALoader -b tangnano9k top.fs
 
 | Item | Result |
 | --- | --- |
-| Resources used (nextpnr) | IOB 6 / 276, LUT4 82 / 8,640, ALU 46 / 6,480, DFF 30 / 6,480, **rPLL 1 / 2** |
+| Resources used (nextpnr) | IOB 6 / 71, LUT4 82 / 8,640, ALU 46 / 6,480, DFF 30 / 6,480, **rPLL 1 / 2** |
 | rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 8, `FBDIV_SEL` 19, `ODIV_SEL` 8 |
-| Estimated maximum frequency of the 60 MHz clock | 144.68 MHz (PASS at 60.00 MHz) |
+| Estimated maximum frequency of the 60 MHz clock | 133.14 MHz (PASS at 60.00 MHz) |
 
 For the instrument settings and the values to check, read the pin and LED numbers through the table above (the logic analyzer's GND is Y11).
 
@@ -676,7 +676,7 @@ Checking from the top down narrows the cause to one place.
 
 ## Verification by simulation (including items out of scope)
 
-The files of the text and of the 9K subsection were run with Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack (Apicula 0.35.dev3) and `gowin_pll` (OSS CAD Suite).
+The files of the text and of the 9K subsection were run with Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179, gowin_pack (Apicula 0.37.dev29) and `gowin_pll` (OSS CAD Suite).
 They are in `sim/01-link-pulse-nlp.v` `sim/01-link-pulse-tb.v`; for the 20K `sim/01-link-pulse-20k.v` `sim/01-link-pulse-pll60-20k.v` `sim/01-link-pulse-20k.cst`;
 for the 9K `sim/01-link-pulse.v` `sim/01-link-pulse-pll60.v` `sim/01-link-pulse.cst`.
 
@@ -692,12 +692,12 @@ for the 9K `sim/01-link-pulse.v` `sim/01-link-pulse-pll60.v` `sim/01-link-pulse.
 | 20K synthesis (`-family gw2a`) | (not stated) | LUT1 15, LUT2 6, LUT3 1, LUT4 14, MUX2_LUT5 9, ALU 42, DFF 30 (DFFR 2, DFFRE 26, DFFS 2), rPLL 1 | Reference |
 | 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 6, LUT4 82, ALU 46, DFF 30, rPLL 1 / 2 | same | Agrees |
 | 20K rPLL settings in `pnr.json` | `IDIV_SEL` 8, `FBDIV_SEL` 19, `ODIV_SEL` 16 | same | Agrees |
-| 20K maximum frequency of the 60 MHz clock | 346.50 MHz | 346.50 MHz (PASS at 60.00 MHz; the same on two runs) | Agrees |
-| 20K `top.fs` | 4,618,782 bytes | same | Agrees |
+| 20K maximum frequency of the 60 MHz clock | 223.11 MHz | 223.11 MHz (PASS at 60.00 MHz; the same on two runs) | Agrees |
+| 20K `top.fs` | 4,618,824 bytes | same | Agrees |
 | `gowin_pll` table (GW1NR-9 C6/I5, 9K subsection) | 6 rows | all 6 rows the same | Agrees |
 | 9K resources used (nextpnr) | IOB 6, LUT4 82, ALU 46, DFF 30, rPLL 1 / 2 | same | Agrees |
 | 9K rPLL settings in `pnr.json` | `IDIV_SEL` 8, `FBDIV_SEL` 19, `ODIV_SEL` 8 | same | Agrees |
-| 9K maximum frequency of the 60 MHz clock | 144.68 MHz | 144.68 MHz (PASS at 60.00 MHz) | Agrees |
+| 9K maximum frequency of the 60 MHz clock | 133.14 MHz | 133.14 MHz (PASS at 60.00 MHz) | Agrees |
 | Differential swing on the line (zero output resistance) | 1.70 V | same circuit and values as the LTspice run of 05-etc 5-2 (1.701 V) | Checked in 5-2 |
 
 Not checked: that 60 MHz actually comes out (the inside of the PLL cannot be simulated; `gowin_pll` lists the GW2AR-18 as "untested"), the pin output resistance and the swing on the line, that the router links, and the AD3 measurements.

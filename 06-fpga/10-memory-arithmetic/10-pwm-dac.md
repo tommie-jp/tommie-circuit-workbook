@@ -210,13 +210,13 @@ markers: [1kHz, 2kHz, 3kHz, 11.72kHz]
 | 見る所 | yosys 0.70+16 |
 | --- | --- |
 | nextpnr の LUT4・ALU・DFF | 174・48・42 |
-| nextpnr の最高の周波数の見積り | 229.78 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 124.97 MHz (27 MHz で PASS) |
 
 BSRAM と乗算器 (DSP) は 0。`gowin_pack` はエラー無しで `.fs` を書いた。
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Python 3 (NumPy)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、
+Verilator 5.042・Python 3 (NumPy)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack で、
 `sim/10-pwm-dac.v` (`pwmdac`)・`sim/10-pwm-dac-tb.v` (`tb_pwm`) と、10-9 の `sim/09-delta-sigma-sine.hex`・`sim/09-delta-sigma.cst`・`sim/09-delta-sigma-fft.py` を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 72f3374ce876e5af7d45f7b04ed959c8b74c0319
+ja: 999a3a91a3b29850334934e64afdbe0bccfe08fa
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
@@ -247,7 +247,7 @@ Each press advanced it by 2. **The bounce at the start of the press is counted a
 
 ## Synthesis and place-and-route
 
-The same three steps as 8-4 were run with the 20K settings (programming not run. yosys 0.70+16, nextpnr-himbaechel 0.11.1-63).
+The same three steps as 8-4 were run with the 20K settings (programming not run. yosys 0.70+16, nextpnr-himbaechel 0.11.1-179).
 
 ```bash
 # bash on WSL2
@@ -265,13 +265,13 @@ openFPGALoader -b tangnano20k top.fs
 | ALU | 28 |
 | FF | 39 |
 | LUT4 of nextpnr (LUT + ALU) | 99 / 20,736 |
-| IOB of nextpnr | 10 / 384 |
-| Estimated maximum frequency (nextpnr) | 321.13 MHz (PASS at 27 MHz) |
+| IOB of nextpnr | 10 / 66 |
+| Estimated maximum frequency (nextpnr) | 234.80 MHz (PASS at 27 MHz) |
 
 - Of the 39 FFs, `por` (the automatic reset) has 4, `debounce` has 24 (the 20-bit count + the two input stages + `clean_n` and `clean_d`), `n` has 4, and the remaining **7 are
   the outputs of `seg7_decoder`** (7 of the 8 `DFF` cells from synthesis). yosys added FFs that were not written to the output of `seg7_decoder`. They only delay by one clock and cannot be seen (8-8)
 - The 10 IOBs are 3 inputs (`clk` `rst` `btn_n`) and 7 outputs (`seg`)
-- `top.fs` is 4,618,782 bytes (gowin_pack), the same size as in 8-4
+- `top.fs` is 4,618,824 bytes (gowin_pack), the same size as in 8-4
 - Programming (line 4) has **not been run**
 
 ## Schematic
@@ -691,10 +691,10 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 | ALU | 24 |
 | FF | 35 |
 | LUT4 of nextpnr (LUT + ALU) | 73 / 8,640 |
-| IOB of nextpnr | 10 / 276 |
-| Estimated maximum frequency (nextpnr) | 167.73 MHz (PASS at 27 MHz) |
+| IOB of nextpnr | 10 / 71 |
+| Estimated maximum frequency (nextpnr) | 119.22 MHz (PASS at 27 MHz) |
 
-- nextpnr is 0.11.1-63. `top.fs` is 2,069,320 bytes. Programming has not been run
+- nextpnr is 0.11.1-179. `top.fs` is 2,069,362 bytes. Programming has not been run
 - The reset push button (pin 4) returns the digit to 0
 
 </details>
@@ -761,7 +761,7 @@ On hardware, press about 10 times and add the maximum and minimum number of boun
 
 ## Verification by simulation (including items out of scope)
 
-The Verilog of the text, `debounce.v` and `seg7_decoder.v` were run again with Verilator 5.042, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+The Verilog of the text, `debounce.v` and `seg7_decoder.v` were run again with Verilator 5.042, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack.
 The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-seg7-tb.v` `sim/09-button-seg7-raw-tb.v`
 (`-raw-tb.v` is `tb_btn_seg` with only the circuit name changed to `top_raw`). The 20K wrapper and constraints are `sim/09-button-seg7-20k.v` `sim/09-button-seg7-20k.cst`, the 9K constraints `sim/09-button-seg7.cst`.
 
@@ -772,15 +772,15 @@ The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-s
 | Debounced circuit | n = 0, 1, 2, 3, seg = 0111111, 0000110, 1011011, 1001111 (3.0, 207.0, 411.0, 615.0 ms) | same | Agrees |
 | Circuit without debouncing | n = 0, 2, 4, 6 | same | Agrees |
 | Synthesis (20K, 0.70+16, `-family gw2a`) | LUT 65, MUX2_LUT 30, ALU 28, FF 39 | same (LUT1 20, LUT2 4, LUT3 7, LUT4 34, MUX2_LUT5 22, MUX2_LUT6 7, MUX2_LUT7 1, FFs DFF 8, DFFE 3, DFFR 20, DFFRE 4, DFFS 3, DFFSE 1) | Agrees |
-| nextpnr (20K) | LUT4 99, IOB 10, 321.13 MHz | same (ALU 34, DFF 39, PASS at 27 MHz) | Agrees |
-| Size of `top.fs` (20K) | 4,618,782 bytes | same | Agrees |
+| nextpnr (20K) | LUT4 99, IOB 10, 234.80 MHz | same (ALU 34, DFF 39, PASS at 27 MHz) | Agrees |
+| Size of `top.fs` (20K) | 4,618,824 bytes | same | Agrees |
 | Synthesis (9K, 0.70+16) | LUT 45, MUX2_LUT 24, ALU 24, FF 35 | same (7 DFFs of the FFs are for `seg`) | Agrees |
-| nextpnr (9K) | LUT4 73, IOB 10, 167.73 MHz | same | Agrees |
-| Size of `top.fs` (9K) | 2,069,320 bytes | same | Agrees |
+| nextpnr (9K) | LUT4 73, IOB 10, 119.22 MHz | same | Agrees |
+| Size of `top.fs` (9K) | 2,069,362 bytes | same | Agrees |
 
-The 20K place and route was run again after moving `seg[0]` to pin 77, `seg[1]` to pin 27 and `btn_n` to pin 28. The estimated maximum frequency changed from 372.86 MHz to 383.14 MHz (the placement changed), and the other numbers stayed the same.
+The 20K place and route was run again after moving `seg[0]` to pin 77, `seg[1]` to pin 27 and `btn_n` to pin 28. Only the estimated maximum frequency changed (because the placement changed); the other numbers stayed the same.
 After that, `seg[3]` and `seg[4]` were moved off IO53, IO52 (positions 22 and 21, the HDMI EDID lines), and `seg[2]` to `seg[4]` were rearranged onto IO49, IO72, IO71 (positions 29, 24 and 23). The run again changed 383.14 MHz to 428.45 MHz, and the other numbers stayed the same.
-On 2026-12-15 the automatic reset (`por`) was added to `top_btn_seg_20k` and the run was repeated. LUT4 grew from 71 to 99 and DFF from 35 to 39, and 428.45 MHz became 321.13 MHz.
+On 2026-12-15 the automatic reset (`por`) was added to `top_btn_seg_20k` and the run was repeated. LUT4 grew from 71 to 99 and DFF from 35 to 39.
 
 Numbers not checked: the number of bounces of the real button.
 

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 697794af991ac67b8884a0cde16005af25d2d34f
+ja: 56db4f704b025628b96aa89a0d7f21394ac31a6c
 ---
 
 # 15-9 Change the Frequency with the 20K's Clock Generator IC (MS5351) and Count It inside the FPGA
@@ -300,14 +300,14 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
 
-| What to look at | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) |
+| What to look at | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
 | nextpnr LUT4, ALU, DFF, IOB | 530, 216, 248, 5 |
-| estimated maximum frequency (`clk`, reference side) | 275.63 MHz (PASS at 27 MHz) |
-| estimated maximum frequency (`clk_x`, measured side) | 396.67 MHz |
-| size of `top.fs` | 4,618,782 bytes |
+| estimated maximum frequency (`clk`, reference side) | 195.54 MHz (PASS at 27 MHz) |
+| estimated maximum frequency (`clk_x`, measured side) | 292.57 MHz |
+| size of `top.fs` | 4,618,824 bytes |
 
-- The longest path on the measured side is the carry of the 32-bit `xcnt + 1` (8-15). The estimate is 396 MHz, but **whether the input pin can go that far is another matter** (not verified). On hardware, counting worked up to 133 MHz, the upper limit of `pll_clk`
+- The longest path on the measured side is the carry of the 32-bit `xcnt + 1` (8-15). The estimate is 292 MHz, but **whether the input pin can go that far is another matter** (not verified). On hardware, counting worked up to 133 MHz, the upper limit of `pll_clk`
 - `--freq 27` only has both clocks checked at 27 MHz. If you feed 100 MHz into `clk_x`, read for yourself that the estimate exceeds 100 MHz (9-9)
 - The tools may check the paths between the 2 clocks (`gate_tgl`, `done_tgl`, `xlatch`) as if they were the same clock. Here they are protected by the 2-stage design, so do not rely on the reported numbers (9-7)
 
@@ -399,7 +399,7 @@ Each one runs from +3.3 V through 510 Ω to its pin, so it lights when the pin i
 # WSL2 bash (in 06-fpga/15-tang-nano/sim)
 yosys -p "read_verilog 09-ms5351-clock-mon.v 09-ms5351-clock-mon-tx.v 09-ms5351-clock-fcount.v ../../07-serial/sim/01-uart-tx.v; synth_gowin -family gw2a -top top_mon -json mon.json"
 nextpnr-himbaechel --json mon.json --write mon-pnr.json \
-    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=09-ms5351-clock-mon.cst --freq 200
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=09-ms5351-clock-mon.cst --freq 133
 gowin_pack -d GW2A-18C -o mon.fs mon-pnr.json
 openFPGALoader -b tangnano20k mon.fs
 ```
@@ -546,7 +546,7 @@ From here on these are the values of the frequency counter (`top.v`). The hardwa
 
 ## Verification by simulation
 
-With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3),
+With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29),
 `sim/09-ms5351-clock-top.v`, `-fcount.v`, `-dec.v`, `.cst`, `-tb.v` and `sim/01-uart-tx.v` of 7-1 were run.
 
 | Item | Value in the text | Result of the run | Verdict |
@@ -557,9 +557,9 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | 12.345 679 MHz (40 lines) | 24 691 25 times, 24 692 13 times | the same (plus 0 on line 1 and 24 697 on line 2) | Agrees |
 | when stopped | 0 | 0 continues | Agrees |
 | form of a line | 10 digits and a newline | 10 digits, CR, LF | Agrees |
-| place-and-route | LUT4 530, ALU 216, DFF 248, IOB 5, 275.63 MHz and 396.67 MHz | the same (the frequencies move with each placement) | Agrees |
+| place-and-route | LUT4 530, ALU 216, DFF 248, IOB 5, 195.54 MHz and 292.57 MHz | the same (the frequencies move with each placement) | Agrees |
 | changing to pin 10 or 13 | place-and-route passes | passed | Agrees |
-| bitstream | 4,618,782 bytes | the same | Agrees |
+| bitstream | 4,618,824 bytes | the same | Agrees |
 
 `sim/09-ms5351-clock-mon.v`, `-mon-tx.v`, `-mon.cst` and `-mon-tb.v` of "Checking with the LEDs, the serial port and the AD3" were run on 2026-12-15 with Verilator 5.053 and Icarus Verilog 14.0 (both development versions) and the same Yosys, nextpnr and gowin_pack as above.
 
@@ -570,7 +570,7 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | LED periods (25 MHz, 50 MHz, 27 MHz) | 1.342 s, 0.671 s, 1.243 s | shortened to a division by 1024: 40.960 µs, 20.480 µs, 37.927 µs. Multiplied by 2<sup>15</sup>, the same | Agrees |
 | CLK2 left stopped | no change | 0 edges on both IO75 and the LED (the LED stays off) | Agrees |
 | serial lines (window shortened to 2 ms, 3 lines) | 50 000, 100 000, 0 for 25 MHz, 50 MHz, stopped | the same | Agrees |
-| place-and-route | all 3 MS5351 clocks above 200 MHz | estimates of 353 MHz or more (LUT4 1295, ALU 444, DFF 717, IOB 12) | Agrees |
+| place-and-route | all 3 MS5351 clocks above their 133 MHz limit | estimates of 277 MHz or more; the reference-side `clk` is 182.55 MHz (PASS with `--freq 133`; LUT4 1295, ALU 444, DFF 717, IOB 12) | Agrees |
 
 The testbench sets `rst` to 1 at the start, so the fault of "never reset until S1 is pressed" did not show in simulation. It was found when no line came out on hardware, and fixed by adding `por` to `top.v`. What had stopped was the `state` of `dec_tx`: yosys had turned it into one-hot form (one FF per state), and it started from all zeros, which is no state at all (8-26).
 

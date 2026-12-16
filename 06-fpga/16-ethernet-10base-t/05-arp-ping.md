@@ -356,9 +356,9 @@ AD3 の Logic で見るなら、DIO0 を `RXD` (16-3 の図2 の紫の丸)、DIO
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 8 / 384・LUT4 1,281 / 20,736・ALU 364 / 15,552・DFF 572 / 15,552・**BSRAM 1 / 46**・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 169.00 MHz (PASS at 60.00 MHz) |
-| `top.fs` の大きさ | 7,261,470 バイト |
+| nextpnr の使った量 | IOB 8 / 66・LUT4 1,281 / 20,736・ALU 364 / 15,552・DFF 572 / 15,552・**BSRAM 1 / 46**・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 126.23 MHz (PASS at 60.00 MHz) |
+| `top.fs` の大きさ | 7,261,512 バイト |
 
 2,048 バイトのメモリはブロック RAM 1 個になった。LUT は 20K の 6 % ほど。
 
@@ -378,11 +378,14 @@ AD3 の Logic で見るなら、DIO0 を `RXD` (16-3 の図2 の紫の丸)、DIO
 | `led_lock_n`・`led_reply_n` (ボードの LED) | 15・16 | 10・11 |
 
 9K の最上位は `top_reply` (置き場は `sim/05-arp-ping.v`)、制約は `sim/05-arp-ping.cst`。合成・配置配線は、機種の名前を替えて打つ (16-3 の 9K の小節と同じ)。
+**nextpnr には `--seed 19` を足す。** 9K では 60 MHz に余裕が無く、付けないと 59.00 MHz で FAIL になる。
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 8 / 276・LUT4 1,281 / 8,640・ALU 364 / 6,480・DFF 572 / 6,480・**BSRAM 1 / 26**・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 86.64 MHz (PASS at 60.00 MHz) |
+| nextpnr の使った量 | IOB 8 / 71・LUT4 1,281 / 8,640・ALU 364 / 6,480・DFF 572 / 6,480・**BSRAM 1 / 26**・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 69.27 MHz (`--seed 19`、PASS at 60.00 MHz) |
+
+`--seed` を 1〜24 まで振ると 59.24〜69.27 MHz で、21 回が PASS、3 回が FAIL だった。Verilog を書き換えたら、種も選び直す。
 
 LUT は 9K の 15 % ほど。見るべき値は、ピンと LED の番号を上の表で読み替える。
 
@@ -421,7 +424,7 @@ ip neigh show 192.168.1.251
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文と 9K の小節のファイルを走らせた。
+Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、本文と 9K の小節のファイルを走らせた。
 置き場は `sim/05-arp-ping-eth-reply.v` `sim/05-arp-ping-tb.v` `sim/05-arp-ping-frames.py`、
 20K は `sim/05-arp-ping-20k.v` `sim/05-arp-ping-20k.cst` (PLL は `sim/01-link-pulse-pll60-20k.v`)、9K は `sim/05-arp-ping.v` `sim/05-arp-ping.cst`。
 
@@ -434,10 +437,10 @@ Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-
 | IP・ICMP の検査和 | 足し直すと 0 | どちらも 0 | 合った |
 | 受け終わりから送り始めまで | 10.05 µs | 603 クロック | 合った |
 | 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 8・LUT4 1,281・ALU 364・DFF 572・BSRAM 1・rPLL 1 / 2 | 同じ | 合った |
-| 20K の 60 MHz の最高の周波数 | 169.00 MHz | 169.00 MHz (PASS at 60.00 MHz) | 合った |
-| 20K の `top.fs` | 7,261,470 バイト | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 126.23 MHz | 126.23 MHz (PASS at 60.00 MHz) | 合った |
+| 20K の `top.fs` | 7,261,512 バイト | 同じ | 合った |
 | 9K の nextpnr の使用量 | IOB 8・LUT4 1,281・ALU 364・DFF 572・BSRAM 1 | 同じ | 合った |
-| 9K の 60 MHz の最高の周波数 | 86.64 MHz | 86.64 MHz (PASS at 60.00 MHz) | 合った |
+| 9K の 60 MHz の最高の周波数 | 69.27 MHz (`--seed 19`) | 同じ (PASS at 60.00 MHz)。`--seed` 指定なしは 59.00 MHz (FAIL) | 合った |
 
 確かめていない数: PC の `ping` が通ること、`ping` の時間、ルータを通ったときの振る舞い (実機が要る)。
 試験のフレームは Python で作った物で、実物の PC が出す ARP・ICMP の細かい違い (IP のオプション、VLAN の札) は試していない。

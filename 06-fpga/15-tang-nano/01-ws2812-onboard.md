@@ -186,16 +186,16 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
 
-| 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63) |
+| 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
 | LUT (LUT1〜4) | 128 |
 | MUX2_LUT5〜8 | 27 |
 | ALU | 42 |
 | FF (DFFR・DFFRE) | 72 |
 | nextpnr の LUT4 | 174 / 20,736 |
-| nextpnr の IOB | 4 / 384 |
-| nextpnr の最高の周波数の見積り | 282.57 MHz (27 MHz で PASS) |
-| `top.fs` の大きさ | 4,618,782 バイト |
+| nextpnr の IOB | 4 / 66 |
+| nextpnr の最高の周波数の見積り | 215.89 MHz (27 MHz で PASS) |
+| `top.fs` の大きさ | 4,618,824 バイト |
 
 20,736 個の LUT の 1 % に満たない。最高の周波数の見積りは配置のたびに動く。
 
@@ -288,7 +288,7 @@ S1 を押している間、`ws2812_tx` は何も送らない。WS2812 は最後�
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、
+Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、
 `sim/01-ws2812-onboard-top.v`・`sim/01-ws2812-onboard.cst`・`sim/01-ws2812-onboard-tb.v` と 7-12 の `sim/12-ws2812.v` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -301,8 +301,8 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | `hold` の間 | 変わらない | 変わった回数 0 | 合った |
 | 3 色の和 | 31〜62 | 31〜62 | 合った |
 | 合成 | LUT 128・MUX 27・ALU 42・FF 72 | 同じ | 合った |
-| 配置配線 | LUT4 174・IOB 4・282.57 MHz | 同じ (周波数は配置のたびに動く) | 合った |
-| ビットストリーム | 4,618,782 バイト | 同じ | 合った |
+| 配置配線 | LUT4 174・IOB 4・215.89 MHz | 同じ (周波数は配置のたびに動く) | 合った |
+| ビットストリーム | 4,618,824 バイト | 同じ | 合った |
 
 確かめていない事: 書き込み、LED の色と明るさ、ボードの LED の型番・電源の電圧・入力の 1 の電圧、ヘッダの並び 27 (79 番ピン) で見た波形。
 1 周 3.000 s は `STEP` の既定の値からの計算値で、シミュレーションは `STEP` を縮めて回した。

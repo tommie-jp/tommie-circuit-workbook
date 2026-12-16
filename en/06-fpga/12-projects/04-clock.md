@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 7f3fc8e297e3ff7f75cc42fbbcb17c051ccfbb47
+ja: 39b2146c9ac5ff7cf4e896d718146b33042c4c99
 ---
 
 # 12-4 Clock — count 27 MHz, show the time on a 4-digit 7-segment display, and set it by the time signal
@@ -676,7 +676,7 @@ IO_PORT "sec" IO_TYPE=LVCMOS33 DRIVE=8;
 | Carry circuits (ALU) | 90 |
 | I/O buffers (IBUF, OBUF) | 4 + 13 |
 | nextpnr LUT4, ALU, DFF, IOB | 223, 110, 110, 17 |
-| nextpnr maximum frequency estimate | 116.54–133.12 MHz (PASS at 27 MHz) |
+| nextpnr maximum frequency estimate | 109.51–119.26 MHz (PASS at 27 MHz) |
 
 The GW1NR-9 has 8640 LUTs and 6480 flip-flops (Sipeed's Tang Nano 9K page), so both fit in 1–2 %.
 
@@ -1204,7 +1204,7 @@ PASS
 
 ### Synthesis and place-and-route
 
-The 3 steps were run in the 20K way of 8-25 (programming not done; yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack (Apicula 0.35.dev3)).
+The 3 steps were run in the 20K way of 8-25 (programming not done; yosys 0.70+16, nextpnr-himbaechel 0.11.1-179, gowin_pack (Apicula 0.37.dev29)).
 
 ```bash
 # bash on WSL2
@@ -1223,12 +1223,12 @@ openFPGALoader -b tangnano20k clock.fs
 | Carry circuits (ALU) | 90 |
 | I/O buffers (IBUF, OBUF) | 4 + 13 |
 | nextpnr LUT4 (LUT + ALU) | 220 / 20 736 |
-| nextpnr ALU, DFF, IOB | 110, 110 / 15 552, 17 / 384 |
-| nextpnr maximum frequency estimate | 241.84–266.95 MHz (PASS at 27 MHz) |
+| nextpnr ALU, DFF, IOB | 110, 110 / 15 552, 17 / 66 |
+| nextpnr maximum frequency estimate | 213.77–220.12 MHz (PASS at 27 MHz) |
 
 - The GW2AR-18 has 20 736 LUT4s and 15 552 flip-flops; both fit in about 1 %
-- The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (241.84 MHz without a seed)
-- `clock.fs` is 4 618 782 bytes (gowin_pack). Programming (line 4) has **not been done**
+- The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (218.34 MHz without a seed)
+- `clock.fs` is 4 618 824 bytes (gowin_pack). Programming (line 4) has **not been done**
 - The synthesis results for the 9K are in the table of "Building on the Tang Nano 9K"
 
 ## Instrument settings
@@ -1334,7 +1334,7 @@ The top-of-the-hour signal sets the seconds back to 0 every hour, so the error n
 ## Verification by simulation (including items out of scope)
 
 The 10 Verilog files of the text (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
-`top20k.v` `tb_clock.v` `tb_clock27m.v` `tb_clock20k.v`) were extracted and run again with Verilator 5.042, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack. They are in sim/04-clock.v (`clock.v`), sim/04-clock-tick.v,
+`top20k.v` `tb_clock.v` `tb_clock27m.v` `tb_clock20k.v`) were extracted and run again with Verilator 5.042, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack. They are in sim/04-clock.v (`clock.v`), sim/04-clock-tick.v,
 sim/04-clock-button.v, sim/04-clock-digit.v, sim/04-clock-seg7dec.v, sim/04-clock-top.v,
 sim/04-clock-tb.v (`tb_clock`) and sim/04-clock-27m-tb.v (`tb_clock27m`).
 The wrapper, constraints and test of the 20K are sim/04-clock-20k.v (`top20k`), sim/04-clock-20k.cst and sim/04-clock-20k-tb.v (`tb_clock20k`); the constraints of the 9K are sim/04-clock.cst.
@@ -1349,15 +1349,15 @@ The wrapper, constraints and test of the 20K are sim/04-clock-20k.v (`top20k`), 
 | direction of the 20K buttons (`tb_clock20k`) | hours and minutes 0000 → 0100 → 0101, PASS | the same (Verilator 5.053) | Agrees |
 | one-day test (Verilator 5.053) | PASS | all 11 lines the same values, PASS (16.9 seconds) | Agrees |
 | synthesis (20K, 0.70+16, `-family gw2a`) | LUT 110 (28 + 17 + 17 + 48), MUX2_LUT 23, FF 110, ALU 90, IBUF 4, OBUF 13 | the same | Agrees |
-| place-and-route (20K, `--freq 27`) | LUT4 220, ALU 110, DFF 110, IOB 17, 241.84–266.95 MHz | the same (`--seed` 1, 2, 3 gave 252.65, 248.88, 266.95 MHz, no seed 241.84 MHz; all PASS at 27.00 MHz) | Agrees |
-| `gowin_pack` (20K) | 4 618 782 bytes | the same | Agrees |
+| place-and-route (20K, `--freq 27`) | LUT4 220, ALU 110, DFF 110, IOB 17, 213.77–220.12 MHz | the same (`--seed` 1, 2, 3 gave 213.77, 220.12, 217.06 MHz, no seed 218.34 MHz; all PASS at 27.00 MHz) | Agrees |
+| `gowin_pack` (20K) | 4 618 824 bytes | the same | Agrees |
 | drift per day | ±4.3 s at ±50 ppm, ±1.7 s at ±20 ppm | 0.0864 × 50 = 4.32, 0.0864 × 20 = 1.73 | Agrees |
 | base current | about 2.6 mA | (3.3 − 0.75) ÷ 1 kΩ = 2.55 mA | Agrees |
 | synthesis (9K, Yosys 0.70+16) | LUT 113 (33 + 16 + 15 + 49), MUX2_LUT 30, FF 110 (4 + 64 + 30 + 6 + 6), ALU 90, IBUF 4, OBUF 13 | the same | Agrees |
-| place-and-route (9K, nextpnr-himbaechel 0.11.1-63, `--freq 27`) | 116.54–133.12 MHz, LUT4 223 | `Max frequency` 116.54–133.12 MHz (4 runs: `--seed` 1, 2, 3 and none; 120.98 MHz without a seed), all PASS at 27.00 MHz. LUT4 223, ALU 110, DFF 110, IOB 17 | Agrees |
+| place-and-route (9K, nextpnr-himbaechel 0.11.1-179, `--freq 27`) | 109.51–119.26 MHz, LUT4 223 | `Max frequency` 109.51–119.26 MHz (4 runs: `--seed` 1, 2, 3 and none; 110.90 MHz without a seed), all PASS at 27.00 MHz. LUT4 223, ALU 110, DFF 110, IOB 17 | Agrees |
 | `gowin_pack` (9K) | makes a bitstream (programming not done) | the `.fs` was made | Agrees |
 
-Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite.
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 of the OSS CAD Suite.
 The LUT4 223 and ALU 110 of nextpnr for the 9K read as LUT 113 plus ALU 110 (including those at the entry and exit of the carry chains).
 Values not checked: lighting on hardware, the segment current (4–6 mA), the ppm of the oscillator, the AD3 measurements of Fig. 4 and Fig. 5, and programming the 20K and 9K with the direction of the real buttons.
 

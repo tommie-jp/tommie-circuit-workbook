@@ -184,14 +184,14 @@ lint は警告 0 件で通った (Verilator 5.042)。
 
 ## 合成と配置配線
 
-8-25 の 20K の 4 手のうち 3 手を通した (OSS CAD Suite の yosys 0.70+16・nextpnr 0.11.1-63・gowin_pack。書き込みは未実行)。
+8-25 の 20K の 4 手のうち 3 手を通した (OSS CAD Suite の yosys 0.70+16・nextpnr 0.11.1-179・gowin_pack。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
 yosys -p "read_verilog top_ring.v ring.v half.v; chparam -set N 5 top_ring; \
           synth_gowin -family gw2a -top top_ring -json r5.json; stat"
 nextpnr-himbaechel --json r5.json --write pr5.json \
-    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=ring.cst
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=ring.cst --ignore-loops
 gowin_pack -d GW2A-18C -o r5.fs pr5.json
 ```
 
@@ -205,8 +205,10 @@ gowin_pack -d GW2A-18C -o r5.fs pr5.json
 - LUT1 の数は (N − 1) + 10。輪のインバータ N − 1 個と、分周の FF の入力を反転する LUT1 の 10 個の和
 - LUT2 の 1 個は、輪の NAND
 - nextpnr の IOB は 2 (`en` と `div_out`)
-- nextpnr の最後に `No Fmax available; no interior timing paths found in design.` と出た。
-  **輪は組み合わせ回路の循環で、FF から FF への経路ではない**ので、道具は輪の遅れを数えられない。測るしか無い理由
+- **`--ignore-loops` を付けないと、nextpnr は止まる。** 輪の部品を並べて `Found 1 combinational loops:` と言い、`ERROR: Timing analysis failed due to combinational loops.` で終わる。
+  ふつうの回路では輪は書き間違いなので、知らせてくれるのはありがたい。この題はわざと作った輪なので、無視させる
+- 最後に並ぶ `Max frequency` の 10 行は、分周の FF が 1 段ずつ何 MHz まで動けるか (20K で 940.73〜1030.93 MHz) で、**輪の周波数ではない**。
+  輪は組み合わせ回路の循環で、FF から FF への経路ではないので、道具は輪の遅れを出さない。測るしか無い理由
 
 ### 消されてしまう
 
@@ -393,18 +395,18 @@ IO_LOC "en" 36;
 IO_LOC "div_out" 38;
 ```
 
-合成・配置配線は 8-4 の 3 手で通した (yosys 0.70+16・nextpnr 0.11.1-63。書き込みは未実行)。
+合成・配置配線は 8-4 の 3 手で通した (yosys 0.70+16・nextpnr 0.11.1-179。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
 yosys -p "read_verilog top_ring.v ring.v half.v; chparam -set N 5 top_ring; \
           synth_gowin -top top_ring -json r5.json; stat"
 nextpnr-himbaechel --json r5.json --write pr5.json \
-    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=ring.cst
+    --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=ring.cst --ignore-loops
 gowin_pack -d GW1N-9C -o r5.fs pr5.json
 ```
 
-- 合成の LUT1・LUT2・DFF の数と nextpnr の LUT4 の数 (N = 3・5・7・9) は、20K と同じだった。nextpnr の最後も同じ `No Fmax available` の行
+- 合成の LUT1・LUT2・DFF の数と nextpnr の LUT4 の数 (N = 3・5・7・9) は、20K と同じだった。分周の FF の `Max frequency` は 420.34〜448.23 MHz で、ここでも輪の周波数は出ない
 - 9K は FPGA が別の品種 (GW1NR-9) なので、**1 段の遅れも輪の周波数も 20K と同じとは限らない**。測って書く
 - 9K の `5V` は並び 31 (27 列)、`GND` は並び 26 (32 列) で、20K と場所が違う (8-3)
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この題の線には使わない (0-3)。IO36・IO38 は 3.3 V
@@ -459,7 +461,7 @@ trigger: div_out rising at 0s
 | 1 段の遅れ t<sub>pd</sub> | 1 ÷ (2 × N × 1024 × `div_out` の周波数) | 測った周波数から逆算 |
 | モデル (1 段 0.5 ns, N = 5) の周期 | 5.000 ns | シミュレーションの値 |
 | モデルの `div_out` | 195.3 kHz (計算値) | 200 MHz ÷ 1024 |
-| 配置配線の見積り | 出ない (`No Fmax available`) | nextpnr の出力 |
+| 輪の周波数の見積り | 出ない (出るのは分周の FF の分だけ) | nextpnr の出力 |
 
 実機で測って、次の表を埋める。
 
@@ -489,12 +491,13 @@ Verilator 5.042 と Yosys 0.70+16 で、本文の `ring.v` `half.v` `top_ring.v`
 | 合成の LUT2・DFF | 1・10 | 両方とも 1・10 | 合った |
 | 図4 の `div_out` | 200 MHz ÷ 1024 = 195.3 kHz | 計算どおり (モデルの値) | 合った |
 | nextpnr の LUT4 の数 (N = 3・5・7・9。20K と 9K) | 13・15・17・19 | 両方とも同じ。20K の IOB は 2 | 合った |
-| nextpnr の最後の行 | `No Fmax available; no interior timing paths found in design.` | 20K・9K とも 4 つとも同じ行 | 合った |
+| `--ignore-loops` 無しの nextpnr | `ERROR: Timing analysis failed due to combinational loops.` で止まる | 同じ (20K、N = 5) | 合った |
+| `--ignore-loops` 付きの `Max frequency` (N = 3・5・7・9) | 分周の FF の 10 行。20K は 940.73〜1030.93 MHz、9K は 420.34〜448.23 MHz | 同じ (PASS at 12.00 MHz) | 合った |
 | 「消されてしまう」(`assign w[i] = ~w[i-1];` と `(* keep *)`、K = 8。20K の `-family gw2a` と 9K) | 輪の LUT は LUT2 の 2 個だけ、分周の 1 段目は `DFFN` | 両方とも LUT2 2・DFFN 1 (ほかに DFF 7、LUT1 8) | 合った |
-| 20K の `gowin_pack -d GW2A-18C` (N = 5) | ビットストリームができる (書き込みは未実行) | `.fs` ができた (4,618,782 バイト) | 合った |
+| 20K の `gowin_pack -d GW2A-18C` (N = 5) | ビットストリームができる (書き込みは未実行) | `.fs` ができた (4,618,824 バイト) | 合った |
 | 9K の `gowin_pack` (N = 5) | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
 
-配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた。
+配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179 で走らせた。
 制約ファイルは 20K が `sim/04-ring-oscillator-20k.cst`、9K が `sim/04-ring-oscillator.cst`。「消されてしまう」の版は `ring` を `assign` と `(* keep *)` の `wire` で書き直して作った (置いていない)。
 確かめていない数: 実物の 1 段の遅れと `div_out` の周波数 (実機が要る)。
 

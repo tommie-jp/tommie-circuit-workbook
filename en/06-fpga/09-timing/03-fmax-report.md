@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: e9e0d438c867ad8275682424732b0ccf17cb5e8e
+ja: 1bc0751b0e4895f1a56b9a063a61acd65e5e0e98
 ---
 
 # 9-3 Maximum operating frequency — reading the timing report
@@ -48,7 +48,7 @@ This exercise builds nothing, so it has no wiring diagram, no Analog Discovery 3
 
 ## Block diagram
 
-Fig. 1 is the slowest path nextpnr reported for the 8-bit counter. The numbers are copied from the report below.
+Fig. 1 is the slowest path nextpnr reported for the 16-bit counter. The numbers are copied from the report below.
 
 ![Block diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/plantuml/03-fmax-report.svg)
 
@@ -62,11 +62,11 @@ skinparam defaultFontName "Noto Sans CJK JP"
 skinparam rectangle {
   RoundCorner 6
 }
-title Fig. 1 Slowest path of the 8-bit counter. Total 3.22 ns (nextpnr estimate)
+title Fig. 1 Slowest path of the 16-bit counter. Total 3.70 ns (nextpnr estimate)
 
 rectangle "FF Q\nclk-to-q 0.46" as Q #E8F0FE
-rectangle "routing\n0.41" as W #FFF8E1
-rectangle "carry chain (ALU)\nfirst 1.04\nthen 0.06 per bit × 6" as C #E6F4EA
+rectangle "routing\n0.43" as W #FFF8E1
+rectangle "carry chain (ALU)\nfirst 1.04\nthen 0.06 per bit × 14" as C #E6F4EA
 rectangle "top SUM\n0.56" as S #E6F4EA
 rectangle "FF D\nsetup 0.40" as D #F3E5F5
 
@@ -122,7 +122,7 @@ Lint passed with 0 warnings.
 
 ## Synthesis and place-and-route
 
-The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite (8-3).
+The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 from the OSS CAD Suite (8-3).
 The width is changed with yosys's `chparam`.
 
 ```bash
@@ -138,14 +138,15 @@ The results of 3 runs with `W` at 8, 16 and 32 are listed. "Maximum frequency" i
 
 | Width W | LUT4 | ALU | DFF | Maximum frequency (place-and-route estimate) | Slowest path |
 | --- | --- | --- | --- | --- | --- |
-| 8 | 12 | 10 | 8 | 310.75 MHz | 3.22 ns |
-| 16 | 20 | 18 | 16 | 272.18 MHz | 3.67 ns |
-| 32 | 36 | 34 | 32 | 218.05 MHz | 4.59 ns |
+| 8 | 12 | 10 | 8 | 266.45 MHz | 3.75 ns |
+| 16 | 20 | 18 | 16 | 270.42 MHz | 3.70 ns |
+| 32 | 36 | 34 | 32 | 216.92 MHz | 4.61 ns |
 
 - All 3 PASSed at 27 MHz (period 37.04 ns). Even the slowest, 32 bits, has a margin of about 8 times 27 MHz
-- Each time the width doubles, the maximum frequency drops. 8 → 16 added 0.45 ns, 16 → 32 added 0.92 ns.
-  Both are about 0.06 ns per bit
-- Calculating 1 ÷ 3.22 ns = 310.6 MHz agrees with the reported value within rounding
+- Going from 16 to 32 bits added 0.91 ns, about 0.06 ns per bit
+- 8 bits came out slower than 16. The chain is shorter, but one of the sum outputs was routed through a neighbouring LUT before entering its FF, and the 0.62 ns of that LUT was added.
+  This comes from placement and routing, and another seed can be faster ("Not the same every time" below)
+- Calculating 1 ÷ 3.70 ns = 270.3 MHz agrees with the reported value within rounding
 
 ## Reading the report
 
@@ -155,44 +156,44 @@ Here is the report of the slowest path at 32 bits (lines of the same kind are om
 Info: Critical path report for clock 'u.clk' (posedge -> posedge):
 Info:       type curr  total name
 Info:   clk-to-q  0.46  0.46 Source count_DFFR_Q_31.Q
-Info:    routing  0.41  0.87 Net count[0] (23,16) -> (23,15)
-Info:      logic  1.04  1.91 Source count_DFFR_Q_30_D_ALU_SUM_CIN_ALU_COUT.COUT
-Info:      logic  0.06  1.97 Source count_DFFR_Q_30_D_ALU_SUM.COUT
-Info:      logic  0.06  2.03 Source count_DFFR_Q_29_D_ALU_SUM.COUT
+Info:    routing  0.43  0.89 Net count[0] (23,16) -> (23,15)
+Info:      logic  1.04  1.93 Source count_DFFR_Q_30_D_ALU_SUM_CIN_ALU_COUT.COUT
+Info:      logic  0.06  1.99 Source count_DFFR_Q_30_D_ALU_SUM.COUT
+Info:      logic  0.06  2.05 Source count_DFFR_Q_29_D_ALU_SUM.COUT
    ... (27 more lines of 0.06 ns)
-Info:      logic  0.06  3.62 Source count_DFFR_Q_1_D_ALU_SUM.COUT
-Info:      logic  0.56  4.19 Source count_DFFR_Q_D_ALU_SUM.SUM
-Info:      setup  0.40  4.59 Source count_DFFR_Q.D
-Info: 4.17 ns logic, 0.41 ns routing
-Info: Max frequency for clock 'u.clk': 218.05 MHz (PASS at 27.00 MHz)
+Info:      logic  0.06  3.64 Source count_DFFR_Q_1_D_ALU_SUM.COUT
+Info:      logic  0.56  4.21 Source count_DFFR_Q_D_ALU_SUM.SUM
+Info:      setup  0.40  4.61 Source count_DFFR_Q.D
+Info: 4.17 ns logic, 0.44 ns routing
+Info: Max frequency for clock 'u.clk': 216.92 MHz (PASS at 27.00 MHz)
 ```
 
-- `curr` is the delay of that section and `total` the sum from the start. The final `total`, 4.59 ns, is the delay of this path
+- `curr` is the delay of that section and `total` the sum from the start. The final `total`, 4.61 ns, is the delay of this path
 - The path runs through **the carry chain of the adder**. In `r + 1`, the carry propagates bit by bit from the least significant to the most significant bit.
   Gowin FPGAs have dedicated circuitry (ALUs) that passes this chain quickly, at 0.06 ns per bit
 - The first 1.04 ns of the path is from the input of the first ALU to its carry output. The wires along the chain (routing) come out as 0.00 ns in the nextpnr estimate
-- The 0.41 ns of routing is only the one wire from the FF output to the entrance of the chain. It was the same for all 3 circuits
+- The 0.43 ns of routing is only the one wire from the FF output to the entrance of the chain. It was the same for all 3 circuits
 - More bits make the chain longer. That is why it gets slower
 
 ## Not the same every time
 
 Place-and-route decides where to put elements by searching. Changing the random seed (`--seed`) changes the placement, and the numbers may change too.
-The maximum frequency was compared with `--seed` 1–5 (without the option the values are 310.75, 272.18 and 218.05 MHz, the same as seeds 2–5 in the table).
+The maximum frequency was compared with `--seed` 1–5 (without the option the values are 266.45, 270.42 and 216.92 MHz).
 
 | Width W | seed 1 | seed 2 | seed 3 | seed 4 | seed 5 |
 | --- | --- | --- | --- | --- | --- |
-| 8 | 316.36 | 310.75 | 310.75 | 310.75 | 310.75 |
-| 16 | 272.18 | 272.18 | 272.18 | 272.18 | 272.18 |
-| 32 | 218.05 | 220.80 | 218.05 | 218.05 | 218.05 |
+| 8 | 258.26 | 266.45 | 240.96 | 240.96 | 308.45 |
+| 16 | 270.42 | 270.42 | 270.42 | 270.42 | 270.42 |
+| 32 | 181.23 | 190.84 | 216.92 | 181.23 | 216.92 |
 
-The unit is MHz. Even the same circuit changed by about 1–2 % with the seed (a large circuit can change more). **When you write down a number, add the tool versions and the `--seed`.**
+The unit is MHz. With the seed alone, the same circuit changed by nearly 30 % at 8 bits and by 20 % at 32 bits. At 16 bits all 5 runs were the same. **When you write down a number, add the tool versions and the `--seed`.**
 
 ## Raising the target
 
-Given `--freq 300`, the 32-bit counter's estimate of 218.05 MHz does not reach the target.
+Given `--freq 300`, the 32-bit counter's estimate of 216.92 MHz does not reach the target.
 
 ```text
-ERROR: Max frequency for clock 'u.clk': 218.05 MHz (FAIL at 300.00 MHz)
+ERROR: Max frequency for clock 'u.clk': 216.92 MHz (FAIL at 300.00 MHz)
 ```
 
 nextpnr stopped with exit code 1 (the `--write` file `p300.json` was written).
@@ -203,6 +204,9 @@ Without `--freq`, the verdict is made at 12 MHz, so always pass the clock you ac
 
 - What comes out here is only the estimate for **paths from FF to FF driven by the clock `clk`**.
   It does not include the delays of signals coming in from pins or going out to pins (9-13)
+- **The estimate also changes with the tool version.** nextpnr of the 2026-10-14 version (0.11.1-63) had no delay data for LUTs smaller than 4 inputs (LUT1–LUT3) and did not count the paths through them.
+  A [fix](https://github.com/YosysHQ/nextpnr/commit/e677d5c37378daf4e3f1a28145e5cdd086cf091f) of 2026-10-16 made it count them, and the estimates of many circuits in this book went down
+  (for example, 8-13 on the 20K went from 443.07 to 180.86 MHz, and 9-5 with M = 16 from 648.93 to 81.73 MHz). Neither the circuits nor the FPGAs changed. **The numbers of the old version were too optimistic**
 - How well the nextpnr delay values match the delays of a real FPGA has not been checked in this exercise.
   They have not been compared with the report of Gowin's own tool (Gowin EDA) either
 - Temperature, voltage and chip-to-chip variation are not included in this estimate. Leave a margin
@@ -224,17 +228,17 @@ Calculated values and tool estimates. Not measured on hardware.
 
 | Item | Value to check | Where it came from |
 | --- | --- | --- |
-| Maximum frequency, 8 bits | 310.75 MHz | output of nextpnr 0.11.1-63 (default `--seed`) |
-| Maximum frequency, 16 bits | 272.18 MHz | (same) |
-| Maximum frequency, 32 bits | 218.05 MHz | (same) |
-| Slowest path, 32 bits | 4.59 ns (logic 4.17 ns + routing 0.41 ns) | (same) |
+| Maximum frequency, 8 bits | 266.45 MHz | output of nextpnr 0.11.1-179 (default `--seed`) |
+| Maximum frequency, 16 bits | 270.42 MHz | (same) |
+| Maximum frequency, 32 bits | 216.92 MHz | (same) |
+| Slowest path, 32 bits | 4.61 ns (logic 4.17 ns + routing 0.44 ns) | (same) |
 | Delay of one ALU stage | 0.06 ns | (same) |
 | Period of 27 MHz | 37.04 ns (calculated value) | 1 ÷ 27 MHz |
 | Maximum frequency on hardware | measure and write it in | the procedure above |
 
 ## Verification by simulation
 
-After checking lint and synthesis with Verilator 5.042 and Yosys 0.70+16, synthesis and place-and-route were run again with the commands of the text, using Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 from the OSS CAD Suite
+After checking lint and synthesis with Verilator 5.042 and Yosys 0.70+16, synthesis and place-and-route were run again with the commands of the text, using Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 from the OSS CAD Suite
 (`top_fmax.v` and `fmax.cst` of the text and `counter.v` of 2-4).
 The files are `sim/03-fmax-report.v`, `sim/03-fmax-report-counter.v` and `sim/03-fmax-report.cst`.
 `--seed` 1–5 and the case without the option were run. `gowin_pack` was not run (this exercise reads the report and programs nothing).
@@ -242,15 +246,15 @@ The files are `sim/03-fmax-report.v`, `sim/03-fmax-report-counter.v` and `sim/03
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
 | lint (`-Wall`) | 0 warnings | 0 | Agrees |
-| maximum frequency (W = 8, 16, 32, no `--seed`) | 310.75, 272.18, 218.05 MHz | 310.75, 272.18, 218.05 MHz | Agrees |
-| slowest path (W = 32) | 4.59 ns (logic 4.17 ns + routing 0.41 ns, including setup 0.40 ns) | the same. 0.46 (clk-to-q), 0.41 (routing), 1.04, the run of 0.06, 0.56, 0.40 (setup), total 4.59 ns, `4.17 ns logic, 0.41 ns routing` | Agrees |
-| path for W = 8 | 3.22 ns | the same (the reciprocal of 310.75 MHz) | Agrees |
-| `--seed` table (1–5) | W = 8: 316.36, 310.75, 310.75, 310.75, 310.75; W = 16: stays 272.18; W = 32: 218.05, 220.80, 218.05, 218.05, 218.05 | all 15 the same | Agrees |
+| maximum frequency (W = 8, 16, 32, no `--seed`) | 266.45, 270.42, 216.92 MHz | 266.45, 270.42, 216.92 MHz | Agrees |
+| slowest path (W = 32) | 4.61 ns (logic 4.17 ns + routing 0.44 ns, including setup 0.40 ns) | the same. 0.46 (clk-to-q), 0.43 (routing), 1.04, the run of 0.06, 0.56, 0.40 (setup), total 4.61 ns, `4.17 ns logic, 0.44 ns routing` | Agrees |
+| path for W = 8 | 3.75 ns | the same (the reciprocal of 266.45 MHz) | Agrees |
+| `--seed` table (1–5) | W = 8: 258.26, 266.45, 240.96, 240.96, 308.45; W = 16: stays 270.42; W = 32: 181.23, 190.84, 216.92, 181.23, 216.92 | all 15 the same | Agrees |
 | LUT4, ALU, DFF after place-and-route (nextpnr `Device utilisation`) | 12, 10, 8 / 20, 18, 16 / 36, 34, 32 | the same | Agrees |
 | right after synthesis (yosys `stat`) | (the numbers in the table of the text are nextpnr values) | ALU 8, 16, 32; DFFR 8, 16, 32; LUT1 2 | a difference in counting (Agrees) |
-| `--freq 300` (W = 32) | FAIL, exit code 1, `p300.json` is written | `ERROR: Max frequency ... 218.05 MHz (FAIL at 300.00 MHz)`, exit code 1 | Agrees |
+| `--freq 300` (W = 32) | FAIL, exit code 1, `p300.json` is written | `ERROR: Max frequency ... 216.92 MHz (FAIL at 300.00 MHz)`, exit code 1 | Agrees |
 
-- The estimate printed partway through placement with `--freq 300` (193.27 MHz) is a different line from the final 218.05 MHz. The FAIL verdict is made on the final value
+- The estimate printed before routing with `--freq 300` (193.27 MHz in `Estimated post-place max frequency`) is a different line from the final 216.92 MHz. The FAIL verdict is made on the final value
 - nextpnr's ALU 10 is yosys's ALU 8 plus 2 (W = 16 and 32 also add 2 each). LUT4 12 is the 2 LUT1s plus the 10 ALUs (20 = 2 + 18, 36 = 2 + 34).
   Read the LUT4 and ALU in the table of the text as nextpnr's `Device utilisation` values
 - The maximum frequency on hardware (raised with the PLL and measured) needs hardware and was not checked
@@ -259,6 +263,6 @@ The files are `sim/03-fmax-report.v`, `sim/03-fmax-report-counter.v` and `sim/03
 
 Original work.
 
-- Form of the `Max frequency` and critical path reports: output of nextpnr-himbaechel 0.11.1-63
+- Form of the `Max frequency` and critical path reports: output of nextpnr-himbaechel 0.11.1-179
 - How to invoke it (`--device`, `--vopt family`): the Tang Nano 9K section of the README of [Apicula](https://github.com/YosysHQ/apicula) (8-4)
 - Setup and hold: 9-1

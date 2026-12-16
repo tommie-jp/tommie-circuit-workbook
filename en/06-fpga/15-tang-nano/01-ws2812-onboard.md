@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 89affe43c73292d75b3d7872af49b3d9c6d9e16f
+ja: c5618c6d5dd5a0a30990a114902ddfc5ce5811b5
 ---
 
 # 15-1 Lighting the RGB LED (WS2812) on the 20K Board — the Circuit of 7-12 at 27 MHz
@@ -187,16 +187,16 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
 
-| Item | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) |
+| Item | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
 | LUT (LUT1–4) | 128 |
 | MUX2_LUT5–8 | 27 |
 | ALU | 42 |
 | FF (DFFR, DFFRE) | 72 |
 | nextpnr LUT4 | 174 / 20,736 |
-| nextpnr IOB | 4 / 384 |
-| nextpnr estimate of the maximum frequency | 282.57 MHz (PASS at 27 MHz) |
-| size of `top.fs` | 4,618,782 bytes |
+| nextpnr IOB | 4 / 66 |
+| nextpnr estimate of the maximum frequency | 215.89 MHz (PASS at 27 MHz) |
+| size of `top.fs` | 4,618,824 bytes |
 
 It uses less than 1 % of the 20,736 LUTs. The estimate of the maximum frequency moves with each placement.
 
@@ -289,7 +289,7 @@ Starting from red after release shows that the reset worked.
 
 ## Verification by simulation
 
-With Verilator 5.042 (lint), Icarus Verilog 12.0 (test), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3),
+With Verilator 5.042 (lint), Icarus Verilog 12.0 (test), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29),
 `sim/01-ws2812-onboard-top.v`, `sim/01-ws2812-onboard.cst`, `sim/01-ws2812-onboard-tb.v` and `sim/12-ws2812.v` of 7-12 were run.
 
 | Item | Value in the text | Result | Verdict |
@@ -302,8 +302,8 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (test), Yosys 0.70+16, nextpnr-
 | during `hold` | no change | changes: 0 | Agrees |
 | sum of the three colors | 31–62 | 31–62 | Agrees |
 | synthesis | LUT 128, MUX 27, ALU 42, FF 72 | same | Agrees |
-| place-and-route | LUT4 174, IOB 4, 282.57 MHz | same (the frequency moves with each placement) | Agrees |
-| bitstream | 4,618,782 bytes | same | Agrees |
+| place-and-route | LUT4 174, IOB 4, 215.89 MHz | same (the frequency moves with each placement) | Agrees |
+| bitstream | 4,618,824 bytes | same | Agrees |
 
 Not checked: programming, the color and brightness of the LED, the part number, supply voltage and input-high voltage of the LED on the board, and the waveform seen on header position 27 (pin 79).
 One cycle of 3.000 s is calculated from the default value of `STEP`; the simulation was run with `STEP` shortened.

@@ -207,11 +207,11 @@ yosys -p "read_verilog sdpram.v; chparam -set ABITS 8 -set WIDTH 8 sdpram; synth
 - 256 語以上が**ブロック RAM の 2 つの口の部品** (DPX9B・DPB) になった。読み口を書き口と別に持つ形は、ブロック RAM の 2 つの口のうち 1 つを書き専用、もう 1 つを読み専用に使う
 - 16 語は、8-11 の 1 つの口の RAM と同じく LUT で作る RAM (`RAM16SDP4`) になった。`RAM16SDP4` の名前の SDP は simple dual port で、LUT の RAM ももとから口が 2 つある
 - 4,096 語 × 8 (12-6 のロジックアナライザの大きさ) は 2 個。1 個 18 kbit (8-11) なので、32 kbit に 2 個要る
-- nextpnr の最高の周波数の見積りは、包みを含めて 16 語 582 MHz・256 語 412 MHz・4,096 語 321 MHz・32,768 語 174 MHz (どれも 27 MHz で PASS。`--seed` は振っていない)
+- nextpnr の最高の周波数の見積りは、包みを含めて 16 語 273 MHz・256 語 146 MHz・4,096 語 126 MHz・32,768 語 107 MHz (どれも 27 MHz で PASS。`--seed` は振っていない)
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、`sim/13-dual-port-ram.v` (`sdpram`)・`sim/13-dual-port-ram-tb.v` (`tb_sdp`)・
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 で、`sim/13-dual-port-ram.v` (`sdpram`)・`sim/13-dual-port-ram-tb.v` (`tb_sdp`)・
 `sim/13-dual-port-ram-wrap.v` (`sdpwrap`)・`sim/13-dual-port-ram-wrap.cst` を走らせた。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

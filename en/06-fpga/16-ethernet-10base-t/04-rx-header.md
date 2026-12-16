@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: b61c43f205db7468ce3c117ad5034c33c7316834
+ja: 2e3021c25af6e594ad2e29c0fe153184d5c6d1c3
 ---
 
 # 16-4 Reading a frame — checking the destination MAC and CRC in logic, and printing the header over USB serial
@@ -248,9 +248,9 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 8 / 384, LUT4 900 / 20,736, ALU 196 / 15,552, DFF 477 / 15,552, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 172.86 MHz (PASS at 60.00 MHz) |
-| size of `top.fs` | 4,618,782 bytes |
+| resources used (nextpnr) | IOB 8 / 66, LUT4 900 / 20,736, ALU 196 / 15,552, DFF 477 / 15,552, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 129.70 MHz (PASS at 60.00 MHz) |
+| size of `top.fs` | 4,618,824 bytes |
 
 The increase over 16-3 is 473 LUT4 and 333 DFF. Most of the DFFs are the registers that remember the first 14 bytes (112 bits) and the digits (124 bits).
 
@@ -273,8 +273,8 @@ Program with `openFPGALoader -b tangnano9k top.fs`. Run synthesis and place-and-
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 8 / 276, LUT4 900 / 8,640, ALU 196 / 6,480, DFF 477 / 6,480, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 84.18 MHz (PASS at 60.00 MHz) |
+| resources used (nextpnr) | IOB 8 / 71, LUT4 900 / 8,640, ALU 196 / 6,480, DFF 477 / 6,480, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 69.03 MHz (PASS at 60.00 MHz) |
 
 For the expected values, read the LED numbers from the table above.
 
@@ -316,7 +316,7 @@ Calculated values and values from the tools. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The files are sim/04-rx-header-eth-hdr.v and sim/04-rx-header-tb.v (transmit and receive from 16-2 and 16-3, the UART is 07-serial/sim/01-uart-tx.v),
 for the 20K sim/04-rx-header-20k.v and sim/04-rx-header-20k.cst (the PLL is sim/01-link-pulse-pll60-20k.v), and for the 9K sim/04-rx-header.v and sim/04-rx-header.cst.
 
@@ -330,11 +330,11 @@ for the 20K sim/04-rx-header-20k.v and sim/04-rx-header-20k.cst (the PLL is sim/
 | line format | `D=… S=… T=0800 L=040` | same | Agrees |
 | fixed CRC value | `0xDEBB20E3` | `DEBB20E3` from the 16-2 frame and FCS in Python | Agrees |
 | 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 8, LUT4 900, ALU 196, DFF 477, rPLL 1 / 2 | same | Agrees |
-| 20K maximum frequency for 60 MHz | 172.86 MHz | 172.86 MHz (PASS at 60.00 MHz) | Agrees |
-| 20K `top.fs` | 4,618,782 bytes | same | Agrees |
+| 20K maximum frequency for 60 MHz | 129.70 MHz | 129.70 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K `top.fs` | 4,618,824 bytes | same | Agrees |
 | LUT4 of the version written with range comparisons (20K) | 2,283 (900 for the table version) | 2,283 / 20,736 (11 %). The table version is 900 | Agrees |
 | 9K resources used (nextpnr) | IOB 8, LUT4 900, ALU 196, DFF 477 | same | Agrees |
-| 9K maximum frequency for 60 MHz | 84.18 MHz | 84.18 MHz (PASS at 60.00 MHz) | Agrees |
+| 9K maximum frequency for 60 MHz | 69.03 MHz | 69.03 MHz (PASS at 60.00 MHz) | Agrees |
 | LUT4 of the version written with range comparisons (9K) | 2,283 | 2,283 / 8,640 (26 %) | Agrees |
 
 Numbers not checked: the lines in the PC's terminal, and reading real LAN frames (hardware is needed).

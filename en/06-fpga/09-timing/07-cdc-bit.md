@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: f05de0734837507a72b48e3bef7609431323d8f4
+ja: f71fd6a8ccb244d73e1387b8d610b1afefdadb81
 ---
 
 # 9-7 One bit crossing clocks
@@ -197,23 +197,23 @@ cursors: [620ns, 1020ns]
 
 The top level `top_cdc1` (`sim/07-cdc-bit-top.v`) makes a pulse every 10 clocks at 27 MHz and receives and counts it in the 2 ways on the 10.125 MHz of the PLL (`sim/07-cdc-bit-pll10.v`,
 the output of `gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 10` as it is).
-It went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) from the OSS CAD Suite (`--freq 27`, constraints in `sim/07-cdc-bit.cst`).
+It went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29) from the OSS CAD Suite (`--freq 27`, constraints in `sim/07-cdc-bit.cst`).
 
 ```text
 (estimate right after placement)
-Info: Max frequency for clock        'clk_b': 329.49 MHz (PASS at 27.00 MHz)
-Info: Max frequency for clock 'pll.clock_in': 375.38 MHz (PASS at 27.00 MHz)
-
-Info: Max delay posedge pll.clock_in -> posedge clk_b: 0.86 ns
+Info: Estimated post-place max frequency for clock        'clk_b': 311.92 MHz (PASS at 27.00 MHz)
+Info: Estimated post-place max frequency for clock 'pll.clock_in': 375.38 MHz (PASS at 27.00 MHz)
+Info: Estimated post-place max delay posedge pll.clock_in -> posedge clk_b: 0.86 ns
 (final estimate, after routing)
-Info: Max frequency for clock        'clk_b': 283.61 MHz (PASS at 27.00 MHz)
-Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock        'clk_b': 266.45 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'pll.clock_in': 248.69 MHz (PASS at 27.00 MHz)
+Info: Max delay posedge pll.clock_in -> posedge clk_b: 1.92 ns
 ```
 
 - Both clocks were estimated. However, **`clk_b` was also judged at 27 MHz** (PASS at 27.00 MHz). nextpnr took the frequency of the PLL output
   to be the `--freq` value. How to write a target per clock is in 9-9
-- For the path crossing from A to B, the estimate right after placement shows **only a delay, `Max delay ... -> posedge clk_b: 0.86 ns`, with no pass or fail**
-  (it did not appear in the report after routing). A crossing path cannot always keep the window (it is received with 2 stages even when it does not), so the tool makes no verdict
+- For the path crossing from A to B, the report shows **only a delay, `Max delay ... -> posedge clk_b: 1.92 ns`, with no pass or fail**.
+  A crossing path cannot always keep the window (it is received with 2 stages even when it does not), so the tool makes no verdict
 - After place-and-route: LUT4 33, ALU 26, DFF 28, rPLL 1. `gowin_pack` produced a bitstream (programming not done)
 
 ## Verification by simulation
@@ -223,7 +223,7 @@ Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 27.00 MHz)
 | lint (Verilator 5.042, `-Wall`, `sim/07-cdc-bit.v`) | 0 warnings | 0 (in `sim/` the file name differs, so `-Wno-DECLFILENAME -Wno-MULTITOP` was added) | Agrees |
 | testbench (Icarus Verilog 12.0) | the 3 lines of the `text` block in the text | the same | Agrees |
 | times in Fig. 2 | transitions of PULSE_A, TOG_A, P_TOG, P_NAIVE | VCD values (1 ps steps) | Agrees |
-| synthesis and place-and-route | the 5 lines in the text, LUT4 33, ALU 26, DFF 28, rPLL 1 | the same | Agrees |
+| synthesis and place-and-route | the 6 lines in the text, LUT4 33, ALU 26, DFF 28, rPLL 1 | the same | Agrees |
 | `gowin_pack` | a bitstream is produced | the `.fs` was produced | Agrees |
 
 What has not been checked: operation on hardware. Other phases of B (the testbench uses only one, 5 ns).

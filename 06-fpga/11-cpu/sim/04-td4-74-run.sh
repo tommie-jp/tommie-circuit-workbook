@@ -6,6 +6,9 @@ cd "$(dirname "$0")"
 TD4=../../05-soft-fpga-pico/sim/08-td4.v
 OUT=${OUT:-${TMPDIR:-/tmp}/td4-11-4}
 OSS=${OSS:-$HOME/tools/oss-cad-suite/bin}
+# nextpnr と gowin_pack だけ 2026-12-15 の版を使う (8-3 の 2)。置き場は PNR で指す。無ければ OSS の物を使う
+PNR=${PNR:-$HOME/tools/nextpnr-20261215/bin}
+[ -x "$PNR/nextpnr-himbaechel" ] || PNR=$OSS
 mkdir -p "$OUT"
 
 # 本文のファイル名はモジュール名と同じ (td4_xrom.v)。ここでは題の番号を頭に付けたので DECLFILENAME を外す
@@ -18,7 +21,7 @@ vvp -n "$OUT/t74"
 iverilog -g2012 -Wall -o "$OUT/w74" 04-td4-74.v 04-td4-74-wave-tb.v
 (cd "$OUT" && vvp -n w74)
 
-if [ -x "$OSS/nextpnr-himbaechel" ]; then
+if [ -x "$PNR/nextpnr-himbaechel" ]; then
   for top in td4_xrom TD4; do
     src=04-td4-xrom.v; cst=04-td4-xrom.cst
     [ "$top" = TD4 ] && { src=$TD4; cst=04-td4-full.cst; }
@@ -27,7 +30,7 @@ if [ -x "$OSS/nextpnr-himbaechel" ]; then
     for seed in "" 1 2 3; do
       opt=""; [ -n "$seed" ] && opt="--seed $seed"
       # shellcheck disable=SC2086
-      "$OSS/nextpnr-himbaechel" --json "$OUT/$top.json" --write "$OUT/$top-pnr.json" \
+      "$PNR/nextpnr-himbaechel" --json "$OUT/$top.json" --write "$OUT/$top-pnr.json" \
         --device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C --vopt cst=$cst --freq 27 $opt \
         > "$OUT/$top-pnr.log" 2>&1
       echo "seed=${seed:-なし} $(grep 'Max frequency' "$OUT/$top-pnr.log" | tail -1 | sed 's/.*: //')"

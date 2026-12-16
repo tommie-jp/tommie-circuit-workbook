@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: debaccc1673f859e5c90365977719c7718ade2cc
+ja: f1e54ad8df2bdb4c48db56bbceaf03d3cd701283
 ---
 
 # 8-8 Reading the synthesis report — counts of LUTs and flip-flops
@@ -104,7 +104,7 @@ The `stat` tables, grouped into LUTs, selectors, ALUs, FFs and IO buffers. The t
 
 ## Comparing with the place-and-route report
 
-Place-and-route was run with the same commands as in 8-4 (nextpnr-himbaechel 0.11.1-63), and the main lines were taken from the final `Device utilisation`.
+Place-and-route was run with the same commands as in 8-4 (nextpnr-himbaechel 0.11.1-179), and the main lines were taken from the final `Device utilisation`.
 
 ```bash
 # bash on WSL2
@@ -115,8 +115,8 @@ nextpnr-himbaechel --json top_td4.json --write pnr.json \
 
 | Circuit | IOB | LUT4 | MUX2_LUT5 / 6 / 7 | ALU | DFF |
 | --- | --- | --- | --- | --- | --- |
-| `top` | 4 / 276 | 42 / 8,640 | 4 / 1 / 0 | 26 / 6,480 | 25 / 6,480 |
-| `top_td4` | 15 / 276 | 62 / 8,640 | 0 / 0 / 0 | 34 / 6,480 | 35 / 6,480 |
+| `top` | 4 / 71 | 42 / 8,640 | 4 / 1 / 0 | 26 / 6,480 | 25 / 6,480 |
+| `top_td4` | 15 / 71 | 62 / 8,640 | 0 / 0 / 0 | 34 / 6,480 | 35 / 6,480 |
 
 The `stat` of `top_td4` side by side with this table.
 
@@ -145,7 +145,7 @@ The `stat` of `top_td4` side by side with this table.
 
 ## Values to check
 
-Synthesis and place-and-route results (not measured values). The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+Synthesis and place-and-route results (not measured values). The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ The numbers are tool output before programming, and do not change when the board
 
 ## Verification by simulation
 
-The `top.v` of 8-4, the `top_td4.v` of 8-22 and the `seg7_decoder.v` of 1-8 were synthesized again with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63. No new Verilog was written, so nothing is in `sim/`.
+The `top.v` of 8-4, the `top_td4.v` of 8-22 and the `seg7_decoder.v` of 1-8 were synthesized again with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179. No new Verilog was written, so nothing is in `sim/`.
 `TD4_b.v` is the one with 3 lines of the ROM changed in 8-23.
 
 | Item | Value in the text | Run result | Verdict |

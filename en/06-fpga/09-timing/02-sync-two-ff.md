@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 3209a577b80ac83299f0c1ab8c14bb47d2201d34
+ja: 35487a52b9440259dbd9affeebc0dccebdc7d71e
 ---
 
 # 9-2 Receive an outside signal with two flip-flops
@@ -247,7 +247,7 @@ cursors: [140ns, 180ns]
 
 ## Synthesis and place-and-route
 
-3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-63 and gowin_pack of the OSS CAD Suite. The board was not programmed).
+3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-179 and gowin_pack of the OSS CAD Suite. The board was not programmed).
 
 ```bash
 # bash on WSL2
@@ -259,7 +259,8 @@ gowin_pack -d GW2A-18C -o t.fs p.json
 
 - The synthesis result is DFF 2, IBUF 2, OBUF 2, LUT 0. Both FF stages remained
 - Place-and-route used DFF 2, IOB 4, LUT4 0
-- The place-and-route estimate `Max frequency for clock` is 3759.40 MHz (PASS at 27.00 MHz). It is the value of a path with only one wire from FF to FF,
+- The place-and-route estimate `Max frequency for clock` is 1216.54 MHz (PASS at 27.00 MHz). It is the value of a path with only one wire from FF to FF
+  (nextpnr also counts 0.37 ns for passing through the LUT in front of the FF),
   and it does not mean the hardware runs that fast (9-3)
 - The path from the input pin (`async_in`) is not included in this estimate
 
@@ -449,7 +450,7 @@ IO_LOC "sync_out" 38;
 IO_LOC "ff1_out" 37;
 ```
 
-Synthesis and place-and-route were run with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-63. The board was not programmed).
+Synthesis and place-and-route were run with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-179. The board was not programmed).
 
 ```bash
 # bash on WSL2
@@ -460,7 +461,7 @@ gowin_pack -d GW1N-9C -o t.fs p.json
 ```
 
 - The synthesis result is DFF 2, IBUF 2, OBUF 2, LUT 0, the same as for the 20K
-- The place-and-route estimate `Max frequency for clock` is 1166.86 MHz (3759.40 MHz on the 20K). Both are values of a path with only one wire from FF to FF
+- The place-and-route estimate `Max frequency for clock` is 521.38 MHz (1216.54 MHz on the 20K). Both are values of a path with only one wire from FF to FF (passing through the LUT takes 0.62 ns on the 9K)
 - On the 9K, `5V` is position 31 (column 27) and `GND` is position 26 (column 32), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO38 are 3.3 V
 - The board name for programming is `tangnano9k` (not run)
@@ -533,10 +534,10 @@ The 3 files of the text were run again with Verilator 5.042 and Yosys 0.70+16. T
 | pulses at 700 and 800 ns | missed | no change in Q1 or Q | Agrees |
 | Fig. 5 | 29.6 ns and 66.7 ns read in 8 ns steps | 29.6 → 32, 66.7 → 72 | Agrees |
 | 20K synthesis (`synth_gowin -family gw2a`, Yosys 0.70+16) | DFF 2, IBUF 2, OBUF 2, LUT 0 | the same | Agrees |
-| 20K place-and-route (nextpnr-himbaechel 0.11.1-63, `GW2AR-LV18QN88C8/I7`, `--freq 27`) | `Max frequency` 3759.40 MHz (PASS at 27.00 MHz), DFF 2, IOB 4, LUT4 0 | the same | Agrees |
-| 20K `gowin_pack -d GW2A-18C` | a bitstream is made | the `.fs` was made (4,618,782 bytes. Not programmed) | Agrees |
+| 20K place-and-route (nextpnr-himbaechel 0.11.1-179, `GW2AR-LV18QN88C8/I7`, `--freq 27`) | `Max frequency` 1216.54 MHz (PASS at 27.00 MHz), DFF 2, IOB 4, LUT4 0 | the same | Agrees |
+| 20K `gowin_pack -d GW2A-18C` | a bitstream is made | the `.fs` was made (4,618,824 bytes. Not programmed) | Agrees |
 | 9K synthesis (`synth_gowin`, Yosys 0.70+16) | DFF 2, IBUF 2, OBUF 2, LUT 0 | the same (cells 6) | Agrees |
-| 9K place-and-route (nextpnr-himbaechel 0.11.1-63, `--freq 27`) | `Max frequency` 1166.86 MHz (PASS at 27.00 MHz) | the same. LUT4 0, DFF 2 | Agrees |
+| 9K place-and-route (nextpnr-himbaechel 0.11.1-179, `--freq 27`) | `Max frequency` 521.38 MHz (PASS at 27.00 MHz) | the same. LUT4 0, DFF 2 | Agrees |
 | 9K `gowin_pack` | a bitstream is made | the `.fs` was made (not programmed) | Agrees |
 
 The constraint files are `sim/02-sync-two-ff-20k.cst` for the 20K and `sim/02-sync-two-ff.cst` for the 9K.

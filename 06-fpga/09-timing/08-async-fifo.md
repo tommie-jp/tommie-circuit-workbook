@@ -172,16 +172,18 @@ cursors: [300ns, 380ns]
 ## 合成と配置配線
 
 最上位 `top_afifo` (`sim/08-async-fifo-top.v`) は、27 MHz で 0, 1, 2, … を書き、9-7 と同じ PLL の 10.125 MHz で読んで、
-順番が違えば `err` (38 番ピン) を 1 にする。OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した
+順番が違えば `err` (38 番ピン) を 1 にする。OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で通した
 (`--freq 27`、制約は `sim/08-async-fifo.cst`)。
 
 ```text
 (配置の直後の見積り)
-Info: Max delay posedge pll.clock_in -> posedge rclk        : 0.86 ns
-Info: Max delay posedge rclk         -> posedge pll.clock_in: 0.96 ns
+Info: Estimated post-place max delay posedge pll.clock_in -> posedge rclk        : 4.08 ns
+Info: Estimated post-place max delay posedge rclk         -> posedge pll.clock_in: 1.26 ns
 (配線の後の、最後の見積り)
-Info: Max frequency for clock 'pll.clock_in': 173.07 MHz (PASS at 27.00 MHz)
-Info: Max frequency for clock         'rclk': 137.70 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'pll.clock_in': 123.69 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock         'rclk': 125.33 MHz (PASS at 27.00 MHz)
+Info: Max delay posedge pll.clock_in -> posedge rclk        : 6.64 ns
+Info: Max delay posedge rclk         -> posedge pll.clock_in: 2.46 ns
 ```
 
 - 8 × 8 ビットのメモリは `RAM16SDP4` 2 個 (LUT で作る小さな RAM) になった。ブロック RAM (8-11) は使わなかった
@@ -196,7 +198,7 @@ Info: Max frequency for clock         'rclk': 137.70 MHz (PASS at 27.00 MHz)
 | lint (Verilator 5.042、`-Wall`、`sim/08-async-fifo.v`) | 警告 0 件 | 0 件 (`-Wno-DECLFILENAME` を足した) | 合った |
 | テストベンチ (Icarus Verilog 12.0) | 本文の `text` | 同じ | 合った |
 | 図2 の時刻と値 | W・R・WFULL・REMPTY | VCD の `wgray`・`rq2_wgray`・`wfull`・`rempty` (1 ps 刻み) | 合った |
-| 合成と配置配線 | 本文の 4 行、LUT4 95・ALU 32・DFF 59・RAM16SDP4 2・rPLL 1 | 同じ | 合った |
+| 合成と配置配線 | 本文の 6 行、LUT4 95・ALU 32・DFF 59・RAM16SDP4 2・rPLL 1 | 同じ | 合った |
 | `gowin_pack` | ビットストリームができる | `.fs` ができた | 合った |
 
 確かめていないこと: 実機の動作。テストベンチは 2 値のまま位置をまたがせた (ビットごとのずれは「読みうる値の数」として数えただけで、ずれを入れたモデルは動かしていない)。

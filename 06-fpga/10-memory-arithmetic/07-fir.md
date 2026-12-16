@@ -634,7 +634,7 @@ openFPGALoader -b tangnano20k fir_top.fs
 テストベンチ `tb_fir_sweep` (`sim/07-fir-sweep-tb.v`) は、MCP3008 の振る舞いを真似た模型を `fir_top` につなぐ。
 模型は CLK の 13 回目の立ち下がりで入力の電圧を 10 ビットに固め、14 回目から B9〜B0 を出す。
 入力の正弦の周波数を 100 Hz〜19.5 kHz の 23 点で変え、`dac` を 3.3 V × `dac` ÷ 256 の電圧と見て、27 MHz の毎クロックで入力と同じ周波数の成分を取る (Network Analyzer と同じ量)。
-結果は `07-fir-sweep.csv` に書き、図5 に ○ で重ねた。lint は警告 0 件、配置配線は 27 MHz で通った (最大 159.85 MHz。SPI のピンを IO52・IO53 (並び 21・22) から移し、`initial` を足したあとに回し直した値)。
+結果は `07-fir-sweep.csv` に書き、図5 に ○ で重ねた。lint は警告 0 件、配置配線は 27 MHz で通った (最大 145.03 MHz。SPI のピンを IO52・IO53 (並び 21・22) から移し、`initial` を足したあとに回し直した値)。
 
 ### Tang Nano 9K で組むとき
 
@@ -869,7 +869,7 @@ IO_PORT "dac[1]" IO_TYPE=LVCMOS33;
 IO_PORT "dac[0]" IO_TYPE=LVCMOS33;
 ```
 
-打ち方は 8-4 の 9K と同じ (書き込みは未実行。yosys 0.70+16、nextpnr-himbaechel 0.11.1-63、gowin_pack)。
+打ち方は 8-4 の 9K と同じ (書き込みは未実行。yosys 0.70+16、nextpnr-himbaechel 0.11.1-179、gowin_pack)。
 
 ```bash
 # WSL2 の bash
@@ -892,12 +892,12 @@ openFPGALoader -b tangnano9k fir_top_9k.fs
 | FF (DFFR・DFFRE・DFFSE) | 78 (6 + 71 + 1) |
 | IBUF・OBUF | 3・11 |
 | nextpnr の LUT4 (LUT + ALU) | 199 / 8 640 |
-| nextpnr の ALU・DFF・IOB | 42・78 / 6 480・14 / 276 |
-| nextpnr の最高の周波数の見積り | 94.82〜102.34 MHz (27 MHz で PASS) |
+| nextpnr の ALU・DFF・IOB | 42・78 / 6 480・14 / 71 |
+| nextpnr の最高の周波数の見積り | 77.38〜86.93 MHz (27 MHz で PASS) |
 
 - lint は警告 0 件 (Verilator 5.053)。`tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) は `tb_fir_sweep` の `fir_top` を `fir_top_9k` に替えただけの物で、PASS (10 483 標本)、23 点の利得は `07-fir-sweep.csv` と同じ値 (5 kHz −2.94 dB・10 kHz −12.77 dB・15 kHz −35.94 dB) になった
 - 乗算器 (MULT9X9 など) は 9K でも 0 個。GW1NR-9 の LUT4 8 640 個の 2 % ほどで、20K (LUT4 182 / 20 736) と同じく十分に収まる
-- 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 98.41 MHz)。`fir_top_9k.fs` は 2 069 320 バイト。書き込みは**未実行**
+- 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 86.93 MHz)。`fir_top_9k.fs` は 2 069 362 バイト。書き込みは**未実行**
 
 </details>
 
@@ -958,7 +958,7 @@ notes:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/07-fir.v` (`fir5`)・`sim/07-fir-tb.v` (`tb_fir`)・`sim/07-fir-top.v` (`fir_top`)・`sim/07-fir-top.cst`・`sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) を走らせた。
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、`sim/07-fir.v` (`fir5`)・`sim/07-fir-tb.v` (`tb_fir`)・`sim/07-fir-top.v` (`fir_top`)・`sim/07-fir-top.cst`・`sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) を走らせた。
 9K の包みと制約と掃引は `sim/07-fir-top-9k.v` (`fir_top_9k`)・`sim/07-fir-top-9k.cst`・`sim/07-fir-sweep-9k-tb.v` (`tb_fir_sweep_9k`) で、Verilator 5.053 で走らせた。
 この題の `sim/` の名前は 20K が先にできたので、印の無い `07-fir-top` が 20K、`-9k` が 9K である (12 章の題の `-20k` と逆)。
 `fir5` に `ce` を足した後に、前半の項目を全部走らせ直した。
@@ -977,13 +977,13 @@ Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Api
 | SPI の命令と CLK の数 | 0x01 0xF0 0x00 (CH7)・CLK 24 回 | 10 483 標本とも (PASS) | 合った |
 | 標本化の周波数 | 40 kHz | 262 ms で 10 483 標本 (40.0 kHz) | 合った |
 | 掃引の利得 (図5の ○) | 計算 (FIR と保持) 5 kHz −2.98 dB・10 kHz −13.0 dB・15 kHz −35.5 dB | −2.94・−12.8・−35.9 dB | 合った (差は 8 ビットに丸めた分) |
-| 配置配線 (20K、27 MHz) | 通る | 最大 159.85 MHz (SPI のピンを移し、`initial` を足したあと)。LUT4 182・ALU 52・DFF 78・IOB 14 | 合った |
+| 配置配線 (20K、27 MHz) | 通る | 最大 145.03 MHz (SPI のピンを移し、`initial` を足したあと)。LUT4 182・ALU 52・DFF 78・IOB 14 | 合った |
 | 図3と図4のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |
 | 9K の lint (`-Wall`、`fir_top_9k` を最上位) | 警告 0 件 | 0 件 | 合った |
 | 9K の掃引 (`tb_fir_sweep_9k`) | PASS、23 点が `07-fir-sweep.csv` と同じ | 同じ (10 483 標本、`diff` で差なし) | 合った |
 | 9K の合成 (0.70+16) | LUT 157・ALU 35・FF 78、乗算器 0 | 同じ | 合った |
-| 9K の配置配線 (27 MHz) | 94.82〜102.34 MHz。LUT4 199・ALU 42・DFF 78・IOB 14 | 同じ (`--seed` 1・2・3 が 98.78・94.82・102.34 MHz、指定なしが 98.41 MHz) | 合った |
-| 9K の `gowin_pack` | 2 069 320 バイト | 同じ | 合った |
+| 9K の配置配線 (27 MHz) | 77.38〜86.93 MHz。LUT4 199・ALU 42・DFF 78・IOB 14 | 同じ (`--seed` 1・2・3 が 83.18・77.38・82.99 MHz、指定なしが 86.93 MHz) | 合った |
+| 9K の `gowin_pack` | 2 069 362 バイト | 同じ | 合った |
 | 図6と図7のつながり | 同じ | ネットリストが同じ (`npm run parity`) | 合った |
 
 利得の表 (cos<sup>4</sup>) は算術で出した値で、MCP3008 の模型をつないだ掃引 (図5) で 23 点を確かめた。模型は CLK の数え方と B9〜B0 の出し方だけを真似ていて、ADC の誤差・雑音・入力の容量は入っていない。

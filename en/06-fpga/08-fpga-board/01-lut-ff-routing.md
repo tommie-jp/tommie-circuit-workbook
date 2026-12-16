@@ -6,7 +6,7 @@ title: Inside an FPGA — LUTs, flip-flops and routing
 tier: 50
 source: 自作
 board: —
-ja: 39cc4e37e8a664b9e34a16c9afa85d27d16d6f4a
+ja: 6fd1255d7e3e3a0b319324bb78549f9e77c934b6
 ---
 
 # 8-1 Inside an FPGA — LUTs, flip-flops and routing
@@ -253,7 +253,7 @@ They are in `sim/01-lut-ff-routing-maj3.v` and `sim/01-lut-ff-routing-count2.v` 
 | synthesis of `maj3` | LUT3 × 1 (INIT 0xE8), IBUF 3, OBUF 1 | same | Agrees |
 | synthesis of `gates` | LUT2 × 2 (0x8, 0xE), LUT1 × 1 (0x1) | same | Agrees |
 | synthesis of `count2` | DFFR × 2, LUT1 × 1 (0x1), LUT2 × 1 (0x6) | same | Agrees |
-| `MUX2_LUT5` of the blink circuit | 4 | synthesizing `top.v` of 8-4 and running it through nextpnr 0.11.1-63 gives MUX2_LUT5 4 and MUX2_LUT6 1 | Agrees |
+| `MUX2_LUT5` of the blink circuit | 4 | synthesizing `top.v` of 8-4 and running it through nextpnr 0.11.1-179 gives MUX2_LUT5 4 and MUX2_LUT6 1 | Agrees |
 
 Of the total LUTs and FFs of the Tang Nano 9K (8,640 and 6,480) and the statement that the blink circuit gives four `MUX2_LUT5`s,
 the first are the manufacturer's values and the second was checked by running `top.v` of 8-4 through nextpnr (table above. 8,640 and 6,480 were also the denominators in nextpnr's `Device utilisation`).

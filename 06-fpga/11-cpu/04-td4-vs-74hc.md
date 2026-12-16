@@ -495,14 +495,14 @@ nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
 | --- | --- | --- | --- |
 | 部品 | IC 10 個 (+ ROM・クロックの IC 3 個) | LUT4 42、DFF 17 (8640 と 6480 のうち) | LUT4 28、DFF 12 |
 | yosys 0.70+16 の内訳 | — | LUT 30、MUX2 16、ALU 9、DFF 17 | LUT 16、ALU 8、DFF 12 |
-| 最高のクロック | 4.59 MHz (ROM の RC を入れると 2.79 MHz) | 203.87〜223.06 MHz | 191.24〜228.00 MHz |
-| 最も長い道 | 218 ns | 4.89 ns (指定なしの 1 回) | — |
+| 最高のクロック | 4.59 MHz (ROM の RC を入れると 2.79 MHz) | 103.70〜114.26 MHz | 139.63〜160.23 MHz |
+| 最も長い道 | 218 ns | 8.75 ns (指定なしの 1 回) | — |
 
 - DFF の 17 個は、A・B・OUT・PC の 4 × 4 と桁上げの 1。IC 版の 74HC161 4 個と 74HC74 の片方と同じ数
 - `TD4.v` の 12 個は、プログラム A が B に書かず桁上げも起きないため、B と桁上げが消えた残り。
   **FPGA では ROM の中身も回路に溶け、使わないレジスタは消える**。DIP スイッチで書き換える IC 版との違い
 - 最高のクロックは nextpnr の 4 回 (`--seed` 指定なしと 1・2・3) の幅。レジスタの間の道だけで、ピンの遅れは入らない
-- FPGA の最も長い道は IC 版のおよそ 45 分の 1 (IC の間の基板の配線の代わりに、チップの中の短い配線で結ぶため)
+- FPGA の最も長い道は IC 版のおよそ 25 分の 1 (IC の間の基板の配線の代わりに、チップの中の短い配線で結ぶため)
 - TD4 は Tang Nano 9K の LUT の 0.5 % ほどに収まる
 
 ## 見るべき値
@@ -515,11 +515,11 @@ nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
 | ROM の RC を入れた IC 版 | 358 ns = 2.79 MHz (10 kΩ・20 pF の仮定) | 引き上げの ROM は遅い |
 | 図2の ΔX (Δ はデルタ) | 188 ns | PC の変化から和が落ち着くまで |
 | FPGA の DFF | 17 個 (`td4_xrom`) | IC 版のレジスタと同じ数 |
-| FPGA の最高のクロック | 191〜228 MHz (nextpnr の見積り) | IC 版のおよそ 45 倍 |
+| FPGA の最高のクロック | 140〜160 MHz (nextpnr の見積り) | IC 版の 30〜35 倍 |
 
 ## シミュレーションでの確かめ
 
-iverilog 12、Verilator 5.042、yosys 0.70+16、nextpnr-himbaechel 0.11.1-63 で `sim/04-td4-74-run.sh` を走らせた。本文の `td4_74.v` `td4_xrom.v` は `sim/04-td4-74.v` `sim/04-td4-xrom.v`、
+iverilog 12、Verilator 5.042、yosys 0.70+16、nextpnr-himbaechel 0.11.1-179 で `sim/04-td4-74-run.sh` を走らせた。本文の `td4_74.v` `td4_xrom.v` は `sim/04-td4-74.v` `sim/04-td4-xrom.v`、
 試験台は `sim/04-td4-74-tb.v` と `sim/04-td4-74-wave-tb.v`、ピンは `sim/04-td4-xrom.cst` `sim/04-td4-full.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -533,8 +533,8 @@ iverilog 12、Verilator 5.042、yosys 0.70+16、nextpnr-himbaechel 0.11.1-63 で
 | 図2の波形 | PC 91 ns、OP 146 ns、`s0` 166 ns、SEL 196 ns、SUM 238 ns、A 391 ns | 同じ (A = 9 で `PASS`) | 合った |
 | 合成 `td4_xrom` (Yosys 0.70+16) | LUT 30、MUX2 16、ALU 9、DFF 17 | LUT1 2 + LUT2 4 + LUT4 24、MUX2_LUT5 12 + MUX2_LUT6 4、ALU 9、DFFC 4 + DFFCE 12 + DFFP 1 | 合った |
 | 合成 `TD4.v` (Yosys 0.70+16) | DFF 12 | DFFC 4 + DFFCE 8 | 合った |
-| 配置配線 `td4_xrom` | LUT4 42、DFF 17、203.87〜223.06 MHz | 204.29 (指定なし)・223.06・203.87・207.64 MHz (すべて PASS) | 合った |
-| 配置配線 `TD4.v` | LUT4 28、DFF 12、191.24〜228.00 MHz | 191.61 (指定なし)・218.67・191.24・228.00 MHz | 合った |
+| 配置配線 `td4_xrom` | LUT4 42、DFF 17、103.70〜114.26 MHz | 114.26 (指定なし)・103.70・106.02・110.90 MHz (すべて PASS) | 合った |
+| 配置配線 `TD4.v` | LUT4 28、DFF 12、139.63〜160.23 MHz | 160.23 (指定なし)・141.62・139.63・143.39 MHz | 合った |
 
 確かめられなかったもの: IC 版を組んだときの最高のクロック、ROM の引き上げ抵抗と容量 (10 kΩ・20 pF は仮定)、
 解読の割り付けが原典の回路図と同じか、Tang Nano 9K での動作 (書き込んでいない。ピンは仮の番号)。

@@ -7,6 +7,9 @@ cd "$(dirname "$0")"
 HERE=$(pwd)
 OUT=${OUT:-${TMPDIR:-/tmp}/size-15-8}
 OSS=${OSS:-$HOME/tools/oss-cad-suite/bin}
+# nextpnr と gowin_pack だけ 2026-12-15 の版を使う (8-3 の 2)。置き場は PNR で指す。無ければ OSS の物を使う
+PNR=${PNR:-$HOME/tools/nextpnr-20261215/bin}
+[ -x "$PNR/nextpnr-himbaechel" ] || PNR=$OSS
 SEEDS=${SEEDS:-"1 2 3"}
 : "${PICORV32:?PICORV32 に picorv32.v の置き場を入れる}"
 B=$HERE/../../08-fpga-board/sim
@@ -31,14 +34,14 @@ build() {
     "$OSS/yosys" -q -l "$j-yosys.log" -p "read_verilog $opt ${d:+-D$d} $src; synth_gowin $fam -top $top -json $j.json; tee -o $j-stat.txt stat"
     best=0; all=""
     for s in "" $SEEDS; do
-      "$OSS/nextpnr-himbaechel" --json "$j.json" --write "$j-pnr.json" --device "$dev" \
+      "$PNR/nextpnr-himbaechel" --json "$j.json" --write "$j-pnr.json" --device "$dev" \
         --vopt family=$pfam --vopt cst="$cst" --freq 27 ${s:+--seed $s} > "$j-pnr$s.log" 2>&1
       f=$(grep 'Max frequency for clock' "$j-pnr$s.log" | tail -1 | sed 's/.*: //; s/ MHz.*//')
       all="$all $f"
     done
-    "$OSS/nextpnr-himbaechel" --json "$j.json" --write "$j-pnr.json" --device "$dev" \
+    "$PNR/nextpnr-himbaechel" --json "$j.json" --write "$j-pnr.json" --device "$dev" \
       --vopt family=$pfam --vopt cst="$cst" --freq 27 > "$j-pnr.log" 2>&1
-    "$OSS/gowin_pack" -d $pfam -o "$j.fs" "$j-pnr.json" 2> "$j-pack.log"
+    "$PNR/gowin_pack" -d $pfam -o "$j.fs" "$j-pnr.json" 2> "$j-pack.log"
     echo "== $name $board  最高の周波数 (seed なし・$SEEDS):$all MHz  .fs $(wc -c < "$j.fs") バイト"
     grep -A20 'Device utilisation' "$j-pnr.log" | grep -E ' (LUT4|DFF|ALU|BSRAM|RAM16SDP4|IOB|rPLL|IOLOGICO):' | sed 's/^Info: *//' | awk '{printf "   %s %s %s", $1, $2, $3}'; echo
   done
@@ -58,4 +61,4 @@ build hdmi top_hdmi "$B/19-hdmi.cst" top20k "$HERE/08-size-hdmi-20k.cst" WRAP_HD
 SRC20=""
 build rv top "$C/17-rv-top.cst" top20k "$HERE/08-size-rv-20k.cst" WRAP_RV "-defer" \
   "$C/17-rv-top.v" "$C/13-rv-frame.v" "$C/13-rv-cpu-picorv32.v" "$C/12-apple1-fpga-uart-tx.v" "$PICORV32"
-echo "$("$OSS/yosys" -V | cut -d' ' -f1-2) / $("$OSS/nextpnr-himbaechel" --version 2>&1 | head -1 | sed 's/.*(Version //; s/)//')"
+echo "$("$OSS/yosys" -V | cut -d' ' -f1-2) / $("$PNR/nextpnr-himbaechel" --version 2>&1 | head -1 | sed 's/.*(Version //; s/)//')"

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: 05b63054e04683012de06b496f182b2467fd007c
+ja: 6917d0c6c0bd7ea4fd2ea0e363c8c8059cf921ad
 ---
 
 # 10-13 A RAM with separate read and write ports
@@ -207,12 +207,12 @@ Place-and-route was run with a wrapper on the same idea as 8-11 (`sdpwrap` in si
 - 256 words and above became **two-port block RAM cells** (DPX9B, DPB). The form with a read port separate from the write port uses one of the two block RAM ports for writing only and the other for reading only
 - 16 words became a RAM built from LUTs (`RAM16SDP4`), the same as the single-port RAM of 8-11. The SDP in the name `RAM16SDP4` is simple dual port: the LUT RAM has two ports to begin with
 - 4,096 words × 8 (the size of the logic analyzer of 12-6) needs 2. One is 18 kbit (8-11), so 32 kbit needs 2
-- nextpnr's maximum frequency estimates, wrapper included, are 582 MHz for 16 words, 412 MHz for 256 words, 321 MHz for 4,096 words and 174 MHz for 32,768 words (all PASS at 27 MHz; `--seed` was not varied)
+- nextpnr's maximum frequency estimates, wrapper included, are 273 MHz for 16 words, 146 MHz for 256 words, 126 MHz for 4,096 words and 107 MHz for 32,768 words (all PASS at 27 MHz; `--seed` was not varied)
 
 ## Verification by simulation
 
 sim/13-dual-port-ram.v (`sdpram`), sim/13-dual-port-ram-tb.v (`tb_sdp`),
-sim/13-dual-port-ram-wrap.v (`sdpwrap`) and sim/13-dual-port-ram-wrap.cst were run with Verilator 5.042, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+sim/13-dual-port-ram-wrap.v (`sdpwrap`) and sim/13-dual-port-ram-wrap.cst were run with Verilator 5.042, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |

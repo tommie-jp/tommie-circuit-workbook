@@ -196,23 +196,23 @@ cursors: [620ns, 1020ns]
 
 最上位 `top_cdc1` (`sim/07-cdc-bit-top.v`) は、27 MHz で 10 クロックごとのパルスを作り、PLL (`sim/07-cdc-bit-pll10.v`、
 `gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 10` の出力のまま) の 10.125 MHz で 2 通りに受けて数える。
-OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した (`--freq 27`、制約は `sim/07-cdc-bit.cst`)。
+OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で通した (`--freq 27`、制約は `sim/07-cdc-bit.cst`)。
 
 ```text
 (配置の直後の見積り)
-Info: Max frequency for clock        'clk_b': 329.49 MHz (PASS at 27.00 MHz)
-Info: Max frequency for clock 'pll.clock_in': 375.38 MHz (PASS at 27.00 MHz)
-
-Info: Max delay posedge pll.clock_in -> posedge clk_b: 0.86 ns
+Info: Estimated post-place max frequency for clock        'clk_b': 311.92 MHz (PASS at 27.00 MHz)
+Info: Estimated post-place max frequency for clock 'pll.clock_in': 375.38 MHz (PASS at 27.00 MHz)
+Info: Estimated post-place max delay posedge pll.clock_in -> posedge clk_b: 0.86 ns
 (配線の後の、最後の見積り)
-Info: Max frequency for clock        'clk_b': 283.61 MHz (PASS at 27.00 MHz)
-Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock        'clk_b': 266.45 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'pll.clock_in': 248.69 MHz (PASS at 27.00 MHz)
+Info: Max delay posedge pll.clock_in -> posedge clk_b: 1.92 ns
 ```
 
 - クロックは 2 つとも見積もられた。ただし **`clk_b` も 27 MHz で判定された** (PASS at 27.00 MHz)。nextpnr は PLL の出力の周波数を
   `--freq` の値と見た。クロックごとに目標を書く方法は 9-9
-- A から B へまたぐ経路は、配置の直後の見積りに `Max delay ... -> posedge clk_b: 0.86 ns` と**遅れだけが出て、合否が付かない**
-  (配線の後の報告には出なかった)。またぐ経路は窓を守れるとは限らない (守れなくても 2 段で受ける) ので、道具は判定しない
+- A から B へまたぐ経路は、`Max delay ... -> posedge clk_b: 1.92 ns` と**遅れだけが出て、合否が付かない**。
+  またぐ経路は窓を守れるとは限らない (守れなくても 2 段で受ける) ので、道具は判定しない
 - 配置配線の後は LUT4 33・ALU 26・DFF 28・rPLL 1。`gowin_pack` でビットストリームができた (書き込みは未実行)
 
 ## シミュレーションでの確かめ
@@ -222,7 +222,7 @@ Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 27.00 MHz)
 | lint (Verilator 5.042、`-Wall`、`sim/07-cdc-bit.v`) | 警告 0 件 | 0 件 (`sim/` ではファイル名が違うので `-Wno-DECLFILENAME -Wno-MULTITOP` を足した) | 合った |
 | テストベンチ (Icarus Verilog 12.0) | 本文の `text` の 3 行 | 同じ | 合った |
 | 図2 の時刻 | PULSE_A・TOG_A・P_TOG・P_NAIVE の変わり目 | VCD の値 (1 ps 刻み) | 合った |
-| 合成と配置配線 | 本文の 5 行、LUT4 33・ALU 26・DFF 28・rPLL 1 | 同じ | 合った |
+| 合成と配置配線 | 本文の 6 行、LUT4 33・ALU 26・DFF 28・rPLL 1 | 同じ | 合った |
 | `gowin_pack` | ビットストリームができる | `.fs` ができた | 合った |
 
 確かめていないこと: 実機の動作。B の位相を変えた場合 (テストベンチは 5 ns の 1 通り)。

@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 025c3e7de38396b05facfde57ef63fff44242e67
+ja: b8113e9abf7878c53d101daf0e61dd31c11fdb96
 ---
 
 # 12-6 Building a Small Logic Analyzer
@@ -1285,13 +1285,13 @@ Simulated and calculated values. Not measured on hardware.
 | Time to send to the PC | 0.355 s (4097 bytes, 115 385 bps) | calculation, Fig. 5 |
 | Transmit and receive error | +0.16 %, −2.34 % (inside the range of 7-6, −4.35 to +5.55 %) | calculation |
 | VCD times | every 1 µs at 1 MS/s, trigger at 1 024 000 000 ps | `test_la.py` |
-| Place-and-route speed | 142.7–148.8 MHz, margin over 27 MHz | nextpnr |
+| Place-and-route speed | 74.8–78.0 MHz, margin over 27 MHz | nextpnr |
 
 Values to check on hardware: whether the VCDs of the homemade analyzer and the AD3 Logic give the same sequence, whether 115 200 bps goes through the USB serial port, and whether the transitions fall within ±1 sample at 27 MS/s.
 
 ## Verification by simulation (including items out of scope)
 
-The Verilog and Python of the text were extracted and run with Verilator 5.042, Icarus Verilog 12.0, Python 3.12, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+The Verilog and Python of the text were extracted and run with Verilator 5.042, Icarus Verilog 12.0, Python 3.12, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179.
 The files are `sim/06-la-capture.v` (`capture.v`), `sim/06-la.v` (`la.v`), `sim/06-la-top.v` (`top.v`), `sim/06-la-tb.v` (`tb_la.v`), `sim/06-la.cst` (`la.cst`),
 `sim/06-la.py` (`la.py`) and `sim/06-la-test.py` (`test_la.py`). Copies of `uart_tx.v` of 7-1 and `uart_rx.v` of 7-2 are in `sim/06-la-uart-tx.v` and `sim/06-la-uart-rx.v` (same content as the originals).
 `test_la.py` reads `06-la.py` when there is no `la.py` beside it, so it also runs with the `sim/` names.
@@ -1306,9 +1306,9 @@ The files are `sim/06-la-capture.v` (`capture.v`), `sim/06-la.v` (`la.v`), `sim/
 | Samples lost when stopped with `F` (`sim/06-la-force-tb.v`, Icarus Verilog) | none | None with `div` 1, 4 and 27. The `capture` before the fix lost 1 sample every time with `div` 1, and in 1 case out of 4 with `div` 4. Test 3 above keeps the input at 0x55, so the loss could not be seen | Agrees |
 | `test_la.py` | all 7 ok | all 7 ok (without `la_dump*.txt`, 4 ok and 3 skipped) | Agrees |
 | 9K synthesis | (not in the text) | LUT 382 (102 + 67 + 61 + 152), MUX2_LUT 162, FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9), ALU 135, DPB 2, IBUF 10, OBUF 4 | Supplement |
-| 9K place-and-route (`--freq 27`) | 142.7–148.8 MHz | `Max frequency` 142.73–148.83 MHz (4 runs: `--seed` 1, 2, 3 and none; 147.32 MHz with none), all PASS at 27.00 MHz. LUT4 544, ALU 162, DFF 270, BSRAM 2 / 26, IOB 14 | Agrees |
+| 9K place-and-route (`--freq 27`) | 74.8–78.0 MHz | `Max frequency` 74.81–78.02 MHz (4 runs: `--seed` 1, 2, 3 and none; 77.98 MHz with none), all PASS at 27.00 MHz. LUT4 544, ALU 162, DFF 270, BSRAM 2 / 26, IOB 14 | Agrees |
 | 9K `gowin_pack` | the bitstream is made (programming not done) | the `.fs` was made | Agrees |
-| 20K synthesis, place-and-route, `.fs` (`top.v` unchanged, `sim/06-la-20k.cst`, Yosys 0.70+16) | goes through | LUT4 544, DFF 270, BSRAM 2 / 46, IOB 14, max frequency 288.52 MHz (PASS at 27 MHz, one run without `--seed`; run again on 2026-12-16 after fixing `capture`). nextpnr gave 1 warning that it could not route the `ch[2]` (pin 77) line on the dedicated path, and routed it with ordinary routing | Agrees |
+| 20K synthesis, place-and-route, `.fs` (`top.v` unchanged, `sim/06-la-20k.cst`, Yosys 0.70+16) | goes through | LUT4 544, DFF 270, BSRAM 2 / 46, IOB 14, max frequency 166.69 MHz (PASS at 27 MHz, one run without `--seed`; run again on 2026-12-16 after fixing `capture`). nextpnr gave 1 warning that it could not route the `ch[2]` (pin 77) line on the dedicated path, and routed it with ordinary routing | Agrees |
 | Readings of Fig. 4 and Fig. 5 | X1 0x7F, X2 0x80, decoded 0x44, 0x80, 0x81 | same as the readings of `logic-fence check` | Agrees |
 
 </details>

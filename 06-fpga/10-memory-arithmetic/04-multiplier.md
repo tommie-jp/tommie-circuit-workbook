@@ -316,7 +316,7 @@ yosys -p "read_verilog mul8_seq.v; synth_gowin -top mul8_seq -json m.json; stat"
   乗算器の部品を使うかどうかは、使う FPGA にその部品があるかと、道具がその部品に対応しているかによる。部品が無ければ、`*` は LUT と加算器をたくさん並べた回路になる
 - シフトと加算は、DFF が 46 個 (p 16 + mcand 16 + mplier 8 + n 4 + busy + done) で、ALU は 20 個
 - 乗算器の部品が Tang Nano 9K にいくつあるかは、nextpnr の `Device utilisation` で 40 個と出た (見積り。メーカーの資料とは突き合わせていない)。
-  `mul8_seq` の最高の周波数は、nextpnr の見積りで 192 MHz ほどだった (9-3 の読み方と同じ。`--seed` で動く)
+  `mul8_seq` の最高の周波数は、nextpnr の見積りで 203 MHz ほどだった (9-3 の読み方と同じ。`--seed` で動く)
 - 数は合成と、nextpnr の配置配線の見積りである。実機で動かしたものではない
 
 ## シミュレーションでの確かめ
@@ -332,8 +332,8 @@ Verilator 5.042 と Yosys 0.70+16 で、本文の `mul8_op.v` `mul8_seq.v` `tb_m
 | 25 µs〜105 µs の BUSY / P | 1 / 0x00、0x0D、0x27、0x27、0x8F … 105 µs で DONE = 1・BUSY = 0 | 同じ | 合った |
 | 合成 `mul8_op` (Yosys 0.70+16) | MULT9X9 1 個 (LUT・ALU・DFF は 0) | 同じ | 合った |
 | 合成 `mul8_seq` (Yosys 0.70+16) | DFF 46、ALU 20、LUT の合計 24 | DFF 46 (DFFR 2 + DFFRE 44)、ALU 20、LUT 24 (LUT1 1 + LUT2 3 + LUT3 5 + LUT4 15) | 合った |
-| 配置配線 `mul8_op` (nextpnr-himbaechel 0.11.1-63、ピンは仮の番号) | (本文に無い) | MULT9X9 1 個 (40 個中)、LUT・ALU・DFF は 0、`No Fmax available` (組み合わせ回路だけ) | 補足 |
-| 配置配線 `mul8_seq` (`--freq 27`) | (本文に無い) | `Max frequency` 192.12 MHz (PASS at 27.00 MHz)、LUT4 48、ALU 24、DFF 46 | 補足 |
+| 配置配線 `mul8_op` (nextpnr-himbaechel 0.11.1-179、ピンは仮の番号) | (本文に無い) | MULT9X9 1 個 (40 個中)、LUT・ALU・DFF は 0、`No Fmax available` (組み合わせ回路だけ) | 補足 |
+| 配置配線 `mul8_seq` (`--freq 27`) | (本文に無い) | `Max frequency` 202.63 MHz (PASS at 27.00 MHz)、LUT4 48、ALU 24、DFF 46 | 補足 |
 
 nextpnr の `Max frequency` は 1 回の実行の値で、`--seed` は振っていない。ピンは仮に割り振った。
 実機は無いので、実機で出る数は確かめていない。

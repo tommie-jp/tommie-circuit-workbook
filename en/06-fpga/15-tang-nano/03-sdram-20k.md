@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: c8600cae3d16cf4ec875c78caeac0f4e4bfb9130
+ja: 97d14d6c099ba98a5d3c611fc6c6f5588418e086
 ---
 
 # 15-3 Read and Write the SDRAM of the 20K — Initialization, Refresh, CAS Latency
@@ -459,13 +459,13 @@ Simulation and calculated values. Not measured on hardware.
 | time for initialization | 305 µs | — |
 | maximum refresh interval | 15.11 µs (15.625 µs or less) | — |
 | resources used | LUT4 357, ALU 132, DFF 220 (as nextpnr counts) | — |
-| maximum clock frequency | 244.68 MHz (nextpnr's estimate; PASS at 27 MHz) | — |
+| maximum clock frequency | 230.68 MHz (nextpnr's estimate; PASS at 27 MHz) | — |
 
 If `FAIL` appears, first suspect the number of clocks from READ to taking the data (`RD_LAT`). If the inverted clock is delayed more than estimated, the moment of taking shifts.
 
 ## Verification by simulation
 
-Run with Icarus Verilog 12.0 and Verilator 5.042. Synthesis with Yosys 0.70+16, place-and-route with nextpnr-himbaechel 0.11.1-63, bitstream with gowin_pack (Apicula 0.35.dev3).
+Run with Icarus Verilog 12.0 and Verilator 5.042. Synthesis with Yosys 0.70+16, place-and-route with nextpnr-himbaechel 0.11.1-179, bitstream with gowin_pack (Apicula 0.37.dev29).
 The files are `sim/03-sdram-20k-ctrl.v`, `-test.v`, `-top.v`, `.cst`, the model `-model.v`, the testbench `-tb.v` and the place checker `-sipcheck.py` (sending uses `sim/01-uart-tx.v` of 7-1).
 
 The model reads the commands and reads and writes an array; it checks by itself the initialization order (200 µs wait, PRECHARGE, 8 REFRESH, MODE), the waiting times in the table above and the refresh interval, and counts violations.
@@ -480,9 +480,9 @@ The tests use fewer words and skip addresses so that all 4 banks are hit.
 | moment of taking the data | 1.5 clocks after READ is read | 55.56 ns (read from a dump of the command times) | Agrees |
 | deliberate break 1: take one clock later (`RD_LAT` = 3) | becomes `FAIL` | `FAIL`, all 4096 words mismatch | Agrees |
 | deliberate break 2: refresh every 430 clocks | the model reports violations | 174 (maximum interval 16.223 µs). 0 at 412 clocks (15.556 µs) | Agrees |
-| synthesis and place-and-route | pass | passed. LUT4 357, ALU 132, DFF 220, 244.68 MHz | Agrees |
+| synthesis and place-and-route | pass | passed. LUT4 357, ALU 132, DFF 220, 230.68 MHz | Agrees |
 | places of the 55 SDRAM wires | as in Apicula's table | all 55 at the places in the table (`pnr.json` compared with the table). 0 differ | Agrees |
-| `gowin_pack` | a `.fs` is made | 4,618,782 bytes | Agrees |
+| `gowin_pack` | a `.fs` is made | 4,618,824 bytes | Agrees |
 
 Not checked: programming, reads and writes on the real SDRAM, the delay of the inverted clock, the part number of the chip inside and the true waiting times.
 As far as was searched, no example was found that took the SDRAM all the way through with open tools only (Apicula's `doc/sdram.md` still says "the fixed names cannot be used with the open tools", but current nextpnr places them by name).

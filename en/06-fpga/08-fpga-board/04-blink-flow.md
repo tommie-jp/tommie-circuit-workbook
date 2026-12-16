@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: b283747ba39f4ec4f9b4ee94ddccb9e55eee8ccb
+ja: 44711e555a73c9277d021e42e60d1fc8be826266
 ---
 
 # 8-4 Blinking an LED — one round of synthesis, place-and-route and programming
@@ -150,17 +150,17 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 - `--device` is the model number of the Tang Nano 20K's FPGA. `--vopt family=GW2A-18C` passes the family separately (the command for the Tang Nano 20K in Apicula's `examples/Makefile`)
 - `--freq 27` makes it check that the logic is fast enough for a 27 MHz clock. Without it, it checks at 12 MHz
 
-Near the end of the output come the amounts used and the estimate of the maximum clock frequency. An excerpt of the result here (nextpnr 0.11.1-63, synthesized with yosys 0.70+16).
+Near the end of the output come the amounts used and the estimate of the maximum clock frequency. An excerpt of the result here (nextpnr 0.11.1-179, synthesized with yosys 0.70+16).
 
 ```text
-Info:                   IOB:       4/    384     1%
+Info:                   IOB:       4/     66     6%
 Info:                  LUT4:      41/  20736     0%
 Info:                   ALU:      26/  15552     0%
 Info:                   DFF:      25/  15552     0%
-Info: Max frequency for clock 'u.clk': 295.07 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'u.clk': 322.68 MHz (PASS at 27.00 MHz)
 ```
 
-- `PASS at 27.00 MHz` means that at 27 MHz the signals arrive within one clock. It is an estimate after routing, with a maximum of about 295 MHz
+- `PASS at 27.00 MHz` means that at 27 MHz the signals arrive within one clock. It is an estimate after routing, with a maximum of about 323 MHz
 - The 41 LUT4s are more than in the synthesis table (LUT1 + LUT4 = 15). nextpnr counts differently from synthesis. Which ones are used for what is read in 8-8
 - Place-and-route does not always give the same result. The estimate of the maximum frequency can change when you run it again
 
@@ -171,9 +171,9 @@ Info: Max frequency for clock 'u.clk': 295.07 MHz (PASS at 27.00 MHz)
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 ```
 
-This makes `top.fs`. Here it was a text file of 4,618,782 bytes (a string of `0` and `1`).
+This makes `top.fs`. Here it was a text file of 4,618,824 bytes (a string of `0` and `1`).
 All three settings of 8-1 (the LUT tables, how the FFs are used and the routing switches) are in it.
-`.fs` holds the whole configuration of the FPGA, so its size is set by the size of the FPGA, not by the circuit (2,069,320 bytes on the 9K. 8-25).
+`.fs` holds the whole configuration of the FPGA, so its size is set by the size of the FPGA, not by the circuit (2,069,362 bytes on the 9K. 8-25).
 
 ## 4. Programming
 
@@ -405,8 +405,8 @@ openFPGALoader -b tangnano9k top.fs
 
 - `--vopt family=GW1N-9C` passes the family separately, for parts whose model number does not include the trailing C (the command for the Tang Nano 9K in the Apicula README)
 - Synthesis cells (yosys 0.70+16): DFFR 24, DFFRE 1, ALU 24, LUT1 8, LUT4 8, MUX2_LUT5 4, MUX2_LUT6 1, IBUF 2, OBUF 2
-- Place-and-route (nextpnr 0.11.1-63): IOB 4/276, LUT4 42/8640, ALU 26/6480, DFF 25/6480, maximum frequency 170.97 MHz (PASS at 27 MHz)
-- `top.fs` is 2,069,320 bytes. A warning says it is slow without `numpy`, but the result does not change
+- Place-and-route (nextpnr 0.11.1-179): IOB 4/71, LUT4 42/8640, ALU 26/6480, DFF 25/6480, maximum frequency 139.49 MHz (PASS at 27 MHz)
+- `top.fs` is 2,069,362 bytes. A warning says it is slow without `numpy`, but the result does not change
 - Programming (`-b tangnano9k`) has **not been run**. Whether `-f` works as it is on the Tang Nano 9K is also **not verified** (8-12)
 - `IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V, so they are not used for measured lines (0-3). IO38 and IO37 are 3.3 V
 
@@ -453,16 +453,16 @@ Calculated values and tool estimates. Not measured on hardware.
 | Blink period (ΔX) | 1.000 s (calculated value) | `HALF` = 13 500 000 clocks × 2 ÷ 27 MHz (2-7) |
 | Blink frequency (1/ΔX) | 1.000 Hz (calculated value) | same |
 | Width of H | 0.500 s (calculated value) | same |
-| Maximum clock frequency | 295.07 MHz (nextpnr estimate) | place-and-route output |
+| Maximum clock frequency | 322.68 MHz (nextpnr estimate) | place-and-route output |
 | Amount used | LUT4 41, ALU 26, DFF 25, IOB 4 (as nextpnr counts) | place-and-route output |
-| Size of `top.fs` | 4,618,782 bytes | gowin_pack output |
+| Size of `top.fs` | 4,618,824 bytes | gowin_pack output |
 
 Measure the period once with Logic and add ΔX. Any departure from 1.000 s is the error (ppm) of the board's 27 MHz oscillator.
 A 1 s period measured at 1 kS/s can only be read in 1 ms steps, so seeing the error in ppm needs the long measurements of 5-12 and 12-4.
 
 ## Verification by simulation (including items out of scope)
 
-The `top.v` of the text and the `blink.v` of 2-7 were run again with Icarus Verilog 14.0 (devel), Verilator 5.042, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+The `top.v` of the text and the `blink.v` of 2-7 were run again with Icarus Verilog 14.0 (devel), Verilator 5.042, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack.
 The 20K files are `sim/04-blink-flow-20k.v` `sim/04-blink-flow-20k.cst` `sim/04-blink-flow-20k-tb.v` (a test that runs 2.3 s at 27 MHz and prints the transitions of `blink_out`).
 The 9K files are `sim/04-blink-flow.v` `sim/04-blink-flow.cst` `sim/04-blink-flow-tb.v`. `blink.v` is `sim/04-blink-flow-blink.v` for both.
 
@@ -473,14 +473,14 @@ The 9K files are `sim/04-blink-flow.v` `sim/04-blink-flow.cst` `sim/04-blink-flo
 | `led_n` (20K) | inverse of `blink_out` | inverted | Agrees |
 | Synthesis cells (20K, 0.70+16) | DFFR 24, DFFRE 1, ALU 24, LUT1 7, LUT4 8, MUX2_LUT5 4, MUX2_LUT6 1, IBUF 2, OBUF 2 | same | Agrees |
 | nextpnr usage (20K) | LUT4 41, ALU 26, DFF 25, IOB 4 | same. `blink_out` at `X39Y0/IOBA` | Agrees |
-| Maximum frequency (20K) | 295.07 MHz (PASS at 27 MHz) | 295.07 MHz | Agrees |
-| Size of `top.fs` (20K) | 4,618,782 bytes | 4,618,782 bytes | Agrees |
+| Maximum frequency (20K) | 322.68 MHz (PASS at 27 MHz) | 322.68 MHz | Agrees |
+| Size of `top.fs` (20K) | 4,618,824 bytes | 4,618,824 bytes | Agrees |
 | lint (`-Wall`, 9K `top.v`, Verilator 5.042) | 0 warnings | 0 | Agrees |
 | Blink period (9K) | 1.000 s | 1.000026 s (as above) | Agrees |
 | Synthesis cells (9K, 0.70+16) | DFFR 24, DFFRE 1, ALU 24, LUT1 8, LUT4 8, MUX2_LUT5 4, MUX2_LUT6 1, IBUF 2, OBUF 2 | same | Agrees |
 | nextpnr usage (9K) | LUT4 42, ALU 26, DFF 25, IOB 4 | same | Agrees |
-| Maximum frequency (9K) | 170.97 MHz (PASS at 27 MHz) | 170.97 MHz (the placement seed also moves it by a few MHz) | Agrees |
-| Size of `top.fs` (9K) | 2,069,320 bytes | 2,069,320 bytes | Agrees |
+| Maximum frequency (9K) | 139.49 MHz (PASS at 27 MHz) | 139.49 MHz (the placement seed moves it between 139 and 164 MHz) | Agrees |
+| Size of `top.fs` (9K) | 2,069,362 bytes | 2,069,362 bytes | Agrees |
 
 Numbers not checked: programming and the AD3 measurement (they need the hardware).
 

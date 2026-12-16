@@ -198,7 +198,7 @@ ALIGN = 1: 1 画面 (420000 クロック) の中の de 307200 クロック、hsy
 
 ## 合成・配置配線
 
-yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3) で通した (書き込みは未実行)。
+yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179、`gowin_pack` (Apicula 0.37.dev29) で通した (書き込みは未実行)。
 `fb_core`・`fb_ram`・初めの絵は 9K と同じ物を 1 行も変えずに使う。20K で替えるのは最上位のまわりの 2 つだけ (8-19・8-25)。
 
 - 20K の HDMI の口のピンは本物の差動 (True LVDS) のピンなので、`top_fb` の `ELVDS_OBUF` を `TLVDS_OBUF` に書き替える (2 か所。`sed` で替える)
@@ -224,8 +224,8 @@ gowin_pack -d GW2A-18C -o top_fb.fs pnr.json
 | **BSRAM (ブロック RAM)** | **5 / 46** | 0 |
 | OSER10 (`IOLOGICO`)・rPLL・CLKDIV | 3・1・1 | 3・1・1 |
 | IOB | 10 | 10 |
-| 画素のクロックの最高の周波数の見積り | 291.89 MHz | 144.15 MHz |
-| ビットストリーム (`.fs`) の大きさ | 7,261,470 バイト | 4,618,782 バイト |
+| 画素のクロックの最高の周波数の見積り | 128.39 MHz | 147.41 MHz |
+| ビットストリーム (`.fs`) の大きさ | 7,261,512 バイト | 4,618,824 バイト |
 
 (8-19 の列は 8-19 の「Tang Nano 20K で組むとき」の値。同じ道具で打ち直して同じだった)
 
@@ -304,8 +304,8 @@ gowin_pack -d GW1N-9C -o top_fb.fs pnr.json
 | **BSRAM (ブロック RAM)** | **5 / 26** | 0 |
 | OSER10 (`IOLOGICO`)・rPLL・CLKDIV | 3・1・1 | 3・1・1 |
 | IOB | 10 | 10 |
-| 画素のクロックの最高の周波数の見積り | 123.50 MHz | 83.37 MHz |
-| ビットストリーム (`.fs`) の大きさ | 3,556,680 バイト | 2,069,320 バイト |
+| 画素のクロックの最高の周波数の見積り | 68.96 MHz | 81.17 MHz |
+| ビットストリーム (`.fs`) の大きさ | 3,556,722 バイト | 2,069,362 バイト |
 
 - 9K でも `BSRAM` は 5 個で、20K と同じ数だった。`.fs` は 8-19 より 1.5 MB ほど大きい
 - 書き込みは `openFPGALoader -b tangnano9k` (8-4。未実行)。ペンを初めの位置へ戻す押しボタンは 4 番ピン (押すと 0)
@@ -384,7 +384,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint。20K の包みは 5.053)・Icarus Verilog 12.0・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
+Verilator 5.042 (lint。20K の包みは 5.053)・Icarus Verilog 12.0・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で走らせた。
 置き場は `sim/04-framebuffer-ram.v` (`fb_ram`)・`sim/04-framebuffer-core.v` (`fb_core` と `fb_pen`)・`sim/04-framebuffer-top.v`・`sim/04-framebuffer.cst`・
 `sim/04-framebuffer-20k.v` (20K の包み `top20k`)・`sim/04-framebuffer-20k.cst`・
 `sim/04-framebuffer-tb.v`・`sim/04-framebuffer-image.py`・`sim/04-framebuffer-image.hex`・`sim/04-framebuffer-compare.py`。走査と符号器は 8-19 の `sim/19-hdmi-timing.v`・`sim/19-hdmi-tmds.v`。
@@ -399,10 +399,10 @@ Verilator 5.042 (lint。20K の包みは 5.053)・Icarus Verilog 12.0・Yosys 0.
 | `ALIGN` = 0 の食い違い | 4,944 | 4,944 (2・3 枚めは 4,952・4,960) | 合った |
 | 遅れの表 (`y` = 4 の行) | `x` = 1 のクロックに `x` = 0 の色が出る | 1 クロックずつ出して確かめた | 合った |
 | lint (`top20k`、`TLVDS_OBUF` に替えた `top_fb`、Gowin の部品のモデルと一緒に) | 自作の Verilog の警告 0 件 | 0 件 (警告はモデルの中だけ) | 合った |
-| 合成と配置配線 (20K) | LUT4 431・ALU 196・DFF 111・BSRAM 5・IOLOGICO 3・rPLL 1・CLKDIV 1・IOB 10・291.89 MHz | 同じ (yosys の表では `DPB` 5 個) | 合った |
-| ビットストリーム (20K) | `gowin_pack -d GW2A-18C` が通る | 通った (7,261,470 バイト) | 合った |
-| 合成と配置配線 (9K) | LUT4 442・ALU 196・DFF 96・BSRAM 5・IOLOGICO 3・rPLL 1・CLKDIV 1・IOB 10・123.50 MHz | 同じ (yosys の表では `DPB` 5 個、4 ビット幅) | 合った |
-| ビットストリーム (9K) | `gowin_pack` が通る | 通った (3,556,680 バイト) | 合った |
+| 合成と配置配線 (20K) | LUT4 431・ALU 196・DFF 111・BSRAM 5・IOLOGICO 3・rPLL 1・CLKDIV 1・IOB 10・128.39 MHz | 同じ (yosys の表では `DPB` 5 個) | 合った |
+| ビットストリーム (20K) | `gowin_pack -d GW2A-18C` が通る | 通った (7,261,512 バイト) | 合った |
+| 合成と配置配線 (9K) | LUT4 442・ALU 196・DFF 96・BSRAM 5・IOLOGICO 3・rPLL 1・CLKDIV 1・IOB 10・68.96 MHz | 同じ (yosys の表では `DPB` 5 個、4 ビット幅) | 合った |
+| ビットストリーム (9K) | `gowin_pack` が通る | 通った (3,556,722 バイト) | 合った |
 | 合成したあとのネットリストでの同じ試験 | — | していない (yosys に付いてくる `DPB` のモデルは中身の無い箱) | 対象外 |
 
 確かめていない数: 書き込み、モニタの絵、ブロック RAM の初めの中身が実機で絵のとおりか (実機が要る)。

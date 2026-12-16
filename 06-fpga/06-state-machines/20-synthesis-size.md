@@ -82,21 +82,21 @@ yosys 0.70+16 で、6-5・6-8 の本文の Verilog を本文のコマンドの�
 | 合成 FF / LUT (2 進・グレイ) | 3 / 5 | DFFR 3、LUT3 1 + LUT4 4 = LUT 5 | 合った |
 | 合成 FF / LUT (ワンホット、同じ書き方) | 5 / 26、MUX2 19 個 | DFFR 4 + DFFS 1、LUT1 17 + LUT4 9 = LUT 26、MUX2_LUT5 13 + MUX2_LUT6 6 = MUX2 19 個 | 合った |
 | 合成 FF / LUT (`seq_onehot`) | 5 / 5 | DFFR 4 + DFFS 1、LUT2 2 + LUT3 1 + LUT4 2 | 合った |
-| 配置配線の `Max frequency` (2 進・グレイ) | (本文に無い) | 366.30 MHz (PASS at 27.00 MHz)。配置配線後の LUT4 5、DFF 3 | 補足 |
-| 配置配線の `Max frequency` (ワンホット、同じ書き方) | (本文に無い) | 213.68 MHz。LUT4 26、MUX2_LUT5 13、MUX2_LUT6 6、DFF 5 | 補足 |
-| 配置配線の `Max frequency` (`seq_onehot`) | (本文に無い) | 422.48 MHz。LUT4 5、DFF 5 | 補足 |
+| 配置配線の `Max frequency` (2 進・グレイ) | (本文に無い) | 344.59 MHz (PASS at 27.00 MHz)。配置配線後の LUT4 5、DFF 3 | 補足 |
+| 配置配線の `Max frequency` (ワンホット、同じ書き方) | (本文に無い) | 164.58 MHz。LUT4 26、MUX2_LUT5 13、MUX2_LUT6 6、DFF 5 | 補足 |
+| 配置配線の `Max frequency` (`seq_onehot`) | (本文に無い) | 397.77 MHz。LUT4 5、DFF 5 | 補足 |
 | 合成 (分けた、`W` = 8) | 24 / 37 / 17 | ALU 24、DFF 5 + DFFRE 32、LUT2 3 + LUT3 9 + LUT4 5 = 17 | 合った |
 | 合成 (分けない、`W` = 8) | 24 / 37 / 33 | ALU 24、FF 37、LUT1 1 + LUT2 18 + LUT3 11 + LUT4 3 = 33 (ほかに MUX2_LUT5 1) | 合った |
 | 合成 (分けた、`W` = 4) | 12 / 21 / 12 | ALU 12、FF 21、LUT2 3 + LUT3 7 + LUT4 2 = 12 | 合った |
 | 合成 (分けた、`W` = 16) | 48 / 69 / 30 | ALU 48、FF 69、LUT1 2 + LUT2 4 + LUT3 17 + LUT4 7 = 30 (ほかに MUX2_LUT5 2) | 合った |
 | 合成 (`mul_ctl` だけ) | 0 / 5 / 5 | ALU 0、DFF 5、LUT3 4 + LUT4 1 | 合った |
-| 配置配線の `Max frequency` (分けた、`W` = 8、`--freq 27`) | (本文に無い) | 233.54 MHz (PASS at 27.00 MHz)。LUT4 45、ALU 28、DFF 37 | 補足 |
-| 配置配線の `Max frequency` (分けない、`W` = 8) | (本文に無い) | 422.48 MHz。LUT4 61、MUX2_LUT5 1、ALU 28、DFF 37 | 補足 |
-| 配置配線の `Max frequency` (分けた、`W` = 4) | (本文に無い) | 295.60 MHz。LUT4 28、ALU 16、DFF 21 | 補足 |
+| 配置配線の `Max frequency` (分けた、`W` = 8、`--freq 27`) | (本文に無い) | 182.12 MHz (PASS at 27.00 MHz)。LUT4 45、ALU 28、DFF 37 | 補足 |
+| 配置配線の `Max frequency` (分けない、`W` = 8) | (本文に無い) | 132.68 MHz。LUT4 61、MUX2_LUT5 1、ALU 28、DFF 37 | 補足 |
+| 配置配線の `Max frequency` (分けた、`W` = 4) | (本文に無い) | 216.17 MHz。LUT4 28、ALU 16、DFF 21 | 補足 |
 
-配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた。6-5 の回路は制約に `--freq 27` だけを渡した。
-ピンは仮の番号で、`--seed` は振っていない。`Max frequency` の値は 1 回の実行のもので、9-3 のとおり数 % 動く。
-分けた版の方が `Max frequency` は低く出た。理由は経路の報告まで読んでいないので確かめていない。
+配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179 で走らせた。6-5 の回路は制約に `--freq 27` だけを渡した。
+ピンは仮の番号で、`--seed` は振っていない。`Max frequency` の値は 1 回の実行のもので、9-3 のとおり種で動く。
+分けた版の方が `Max frequency` は高く出た。理由は経路の報告まで読んでいないので確かめていない。
 `W` = 16 は、仮に割り振るピンの数が足りず走らせていない。
 
 ## 出典

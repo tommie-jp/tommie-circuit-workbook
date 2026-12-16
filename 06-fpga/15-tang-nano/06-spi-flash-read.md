@@ -436,8 +436,8 @@ openFPGALoader -b tangnano9k top.fs
 
 - GW1NR-9 は FPGA の中にもフラッシュを持つ (Gowin のデータシート DS117)。openFPGALoader のボードの表も Tang Nano 9K を「Flash: IF/EF」(内蔵と外付け) と書く。
   ビットストリームを内蔵の側に置けば、外付けの 32 Mbit はまるごとデータに使えるはずだが、どちらに書かれるかは 8-12 のとおり**未確認**
-- 9K でも `--mspi_as_gpio` を付けなくても `.fs` はでき、付けた物と付けない物は同じ大きさ (2,069,320 バイト) で、中身が 8 バイト違った
-- 使った量は 20K と同じ LUT4 226・ALU 62・DFF 101・IOB 8 (nextpnr の数え方)。最高の周波数は 131.46 MHz (27 MHz で PASS)
+- 9K でも `--mspi_as_gpio` を付けなくても `.fs` はでき、付けた物と付けない物は同じ大きさ (2,069,362 バイト) で、中身が 8 バイト違った
+- 使った量は 20K と同じ LUT4 226・ALU 62・DFF 101・IOB 8 (nextpnr の数え方)。最高の周波数は 110.12 MHz (27 MHz で PASS)
 - データは `printf 'Hello, Tang 9K!\n' > data.bin` を `openFPGALoader -b tangnano9k --external-flash -o 0x100000 data.bin` で書く (**未実行**)。
   9K のビットストリーム (約 258 キロバイト、8-12) とも重ならない
 - 9K の ID の命令の答えは、モデルでは 0x85 = 1000 0101 (図2 の MISO の形が 20K と違う)
@@ -506,7 +506,7 @@ ID の 3 バイト目が 0x17 でなければ、容量が 64 Mbit でない石�
 
 ## シミュレーションでの確かめ
 
-Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula 0.35.dev3)。
+Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-179、ビットストリームは gowin_pack (Apicula 0.37.dev29)。
 置き場は `sim/06-spi-flash-read-spi-byte.v`・`sim/06-spi-flash-read.v` と、20K の `sim/06-spi-flash-read-top-20k.v`・`sim/06-spi-flash-read-20k.cst`、
 9K の `sim/06-spi-flash-read-top.v`・`sim/06-spi-flash-read.cst`。試験は `sim/06-spi-flash-read-model.v` (0xAB で起き、0x9F と 0x03 に答える自作のフラッシュのモデル。ID と中身は `parameter`) と、
 `sim/06-spi-flash-read-20k-tb.v`・`sim/06-spi-flash-read-tb.v` (UART を PC の代わりに受けて期待の 19 バイトと比べる。20K と 9K)。
@@ -523,14 +523,14 @@ Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+1
 | 送り終えるまで | 2.81 ms | 2.81 ms (20K・9K) | 合った |
 | 図2 の MISO の変わり目 | 1852 ns・2000 ns・2593 ns | 20K の試験の VCD から写した | 合った |
 | 20K の合成 (`-family gw2a`) | (記載なし) | LUT 164・MUX2_LUT 54・ALU 50・DFF 101 (DFF 9・DFFE 4・DFFR 3・DFFRE 74・DFFSE 11) | — |
-| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 226・ALU 62・DFF 101・IOB 8 | 同じ (LUT4 226 / 20,736、IOB 8 / 384) | 合った |
-| 20K の最高の周波数 | (記載なし) | 255.69 MHz (27 MHz で PASS。配置のたびに動く) | — |
-| 20K の `gowin_pack --mspi_as_gpio` | `.fs` ができ、付けない物と 14 バイト違う | 4,618,782 バイト、違い 14 バイト | 合った |
+| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 226・ALU 62・DFF 101・IOB 8 | 同じ (LUT4 226 / 20,736、IOB 8 / 66) | 合った |
+| 20K の最高の周波数 | (記載なし) | 234.96 MHz (27 MHz で PASS。配置のたびに動く) | — |
+| 20K の `gowin_pack --mspi_as_gpio` | `.fs` ができ、付けない物と 14 バイト違う | 4,618,824 バイト、違い 14 バイト | 合った |
 | 9K の届くバイト | 19 バイト。85 60 16 と `Hello, Tang 9K!\n` | 19 バイト、違い 0 | 合った |
 | 9K のモデルが受けた命令 | 0xAB・0x9F・0x03 を 1 回ずつ | 1 回ずつ、ほかの命令 0 回 | 合った |
 | 9K の nextpnr の使用量 | LUT4 226・ALU 62・DFF 101・IOB 8 | 同じ | 合った |
-| 9K の最高の周波数 | 131.46 MHz | 131.46 MHz (27 MHz で PASS。配置のたびに動く) | 合った |
-| 9K の `gowin_pack --mspi_as_gpio` | `.fs` ができ、付けない物と 8 バイト違う | 2,069,320 バイト、違い 8 バイト | 合った |
+| 9K の最高の周波数 | 110.12 MHz | 110.12 MHz (27 MHz で PASS。配置のたびに動く) | 合った |
+| 9K の `gowin_pack --mspi_as_gpio` | `.fs` ができ、付けない物と 8 バイト違う | 2,069,362 バイト、違い 8 バイト | 合った |
 
 モデルは自作で、実物のフラッシュの時間の決まり (CS を上げておく最短の時間、SCK の上限、出力の遅れ) は見ていない。
 確かめていない数: 書き込み、実物の ID と 20K の石の型番、フラッシュへデータを書く打ち方、`--mspi_as_gpio` のあとの書き込み (どれも実機が要る)。

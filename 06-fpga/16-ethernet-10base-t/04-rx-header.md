@@ -247,9 +247,9 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 8 / 384・LUT4 900 / 20,736・ALU 196 / 15,552・DFF 477 / 15,552・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 172.86 MHz (PASS at 60.00 MHz) |
-| `top.fs` の大きさ | 4,618,782 バイト |
+| nextpnr の使った量 | IOB 8 / 66・LUT4 900 / 20,736・ALU 196 / 15,552・DFF 477 / 15,552・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 129.70 MHz (PASS at 60.00 MHz) |
+| `top.fs` の大きさ | 4,618,824 バイト |
 
 16-3 から増えたのは LUT4 473・DFF 333。DFF の多くは、先頭の 14 バイト (112 ビット) と桁 (124 ビット) を覚えるレジスタ。
 
@@ -272,8 +272,8 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 8 / 276・LUT4 900 / 8,640・ALU 196 / 6,480・DFF 477 / 6,480・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 84.18 MHz (PASS at 60.00 MHz) |
+| nextpnr の使った量 | IOB 8 / 71・LUT4 900 / 8,640・ALU 196 / 6,480・DFF 477 / 6,480・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 69.03 MHz (PASS at 60.00 MHz) |
 
 見るべき値は、LED の番号を上の表で読み替える。
 
@@ -315,7 +315,7 @@ ping -c 3 192.168.1.250
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文と 9K の小節のファイルを走らせた。
+Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、本文と 9K の小節のファイルを走らせた。
 置き場は `sim/04-rx-header-eth-hdr.v` `sim/04-rx-header-tb.v` (送受信は 16-2・16-3、UART は `07-serial/sim/01-uart-tx.v`)、
 20K は `sim/04-rx-header-20k.v` `sim/04-rx-header-20k.cst` (PLL は `sim/01-link-pulse-pll60-20k.v`)、9K は `sim/04-rx-header.v` `sim/04-rx-header.cst`。
 
@@ -329,11 +329,11 @@ Verilator 5.053・Python 3・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowi
 | 行の形 | `D=… S=… T=0800 L=040` | 同じ | 合った |
 | CRC の決まった値 | `0xDEBB20E3` | Python で 16-2 のフレームと FCS を通して `DEBB20E3` | 合った |
 | 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 8・LUT4 900・ALU 196・DFF 477・rPLL 1 / 2 | 同じ | 合った |
-| 20K の 60 MHz の最高の周波数 | 172.86 MHz | 172.86 MHz (PASS at 60.00 MHz) | 合った |
-| 20K の `top.fs` | 4,618,782 バイト | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 129.70 MHz | 129.70 MHz (PASS at 60.00 MHz) | 合った |
+| 20K の `top.fs` | 4,618,824 バイト | 同じ | 合った |
 | 範囲の比較で書いた版の LUT4 (20K) | 2,283 (表にした版は 900) | 2,283 / 20,736 (11 %)。表にした版は 900 | 合った |
 | 9K の nextpnr の使用量 | IOB 8・LUT4 900・ALU 196・DFF 477 | 同じ | 合った |
-| 9K の 60 MHz の最高の周波数 | 84.18 MHz | 84.18 MHz (PASS at 60.00 MHz) | 合った |
+| 9K の 60 MHz の最高の周波数 | 69.03 MHz | 69.03 MHz (PASS at 60.00 MHz) | 合った |
 | 範囲の比較で書いた版の LUT4 (9K) | 2,283 | 2,283 / 8,640 (26 %) | 合った |
 
 確かめていない数: PC の端末に出る行、実物の LAN のフレームを読めること (実機が要る)。

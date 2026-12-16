@@ -246,7 +246,7 @@ cursors: [140ns, 180ns]
 
 ## 合成と配置配線
 
-8-25 の 20K の 4 手のうち 3 手を通した (OSS CAD Suite の yosys 0.70+16・nextpnr 0.11.1-63・gowin_pack。書き込みは未実行)。
+8-25 の 20K の 4 手のうち 3 手を通した (OSS CAD Suite の yosys 0.70+16・nextpnr 0.11.1-179・gowin_pack。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
@@ -258,7 +258,8 @@ gowin_pack -d GW2A-18C -o t.fs p.json
 
 - 合成した結果は DFF 2・IBUF 2・OBUF 2・LUT 0。FF が 2 段とも残った
 - 配置配線の使った量は DFF 2・IOB 4・LUT4 0
-- 配置配線の見積りの `Max frequency for clock` は 3759.40 MHz (PASS at 27.00 MHz)。FF から FF へ線が 1 本あるだけの経路の値で、
+- 配置配線の見積りの `Max frequency for clock` は 1216.54 MHz (PASS at 27.00 MHz)。FF から FF へ線が 1 本あるだけの経路の値で
+  (nextpnr は FF の手前の LUT を素通りする遅れ 0.37 ns も数える)、
   実機でここまで回るという意味ではない (9-3)
 - 入力のピン (`async_in`) からの経路は、この見積りに含まれない
 
@@ -448,7 +449,7 @@ IO_LOC "sync_out" 38;
 IO_LOC "ff1_out" 37;
 ```
 
-合成・配置配線は 8-4 の 3 手で通した (yosys 0.70+16・nextpnr 0.11.1-63。書き込みは未実行)。
+合成・配置配線は 8-4 の 3 手で通した (yosys 0.70+16・nextpnr 0.11.1-179。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
@@ -459,7 +460,7 @@ gowin_pack -d GW1N-9C -o t.fs p.json
 ```
 
 - 合成した結果は 20K と同じ DFF 2・IBUF 2・OBUF 2・LUT 0
-- 配置配線の見積りの `Max frequency for clock` は 1166.86 MHz (20K は 3759.40 MHz)。どちらも FF から FF へ線が 1 本あるだけの経路の値である
+- 配置配線の見積りの `Max frequency for clock` は 521.38 MHz (20K は 1216.54 MHz)。どちらも FF から FF へ線が 1 本あるだけの経路の値である (9K で LUT を素通りする遅れは 0.62 ns)
 - 9K の `5V` は並び 31 (27 列)、`GND` は並び 26 (32 列) で、20K と場所が違う (8-3)
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この題の線には使わない (0-3)。IO36〜IO38 は 3.3 V
 - 書き込むときのボードの名前は `tangnano9k` (未実行)
@@ -532,10 +533,10 @@ DIO0 − DIO1 が 37.04 ns に近いことを確かめる (8 ns 刻みなので�
 | 700・800 ns のパルス | 取りこぼし | Q1・Q に変化なし | 合った |
 | 図5 | 29.6 ns・66.7 ns を 8 ns 刻みで読む | 29.6 → 32、66.7 → 72 | 合った |
 | 20K の合成 (`synth_gowin -family gw2a`、Yosys 0.70+16) | DFF 2・IBUF 2・OBUF 2・LUT 0 | 同じ | 合った |
-| 20K の配置配線 (nextpnr-himbaechel 0.11.1-63、`GW2AR-LV18QN88C8/I7`、`--freq 27`) | `Max frequency` 3759.40 MHz (PASS at 27.00 MHz)・DFF 2・IOB 4・LUT4 0 | 同じ | 合った |
-| 20K の `gowin_pack -d GW2A-18C` | ビットストリームができる | `.fs` ができた (4,618,782 バイト。書き込みは未実行) | 合った |
+| 20K の配置配線 (nextpnr-himbaechel 0.11.1-179、`GW2AR-LV18QN88C8/I7`、`--freq 27`) | `Max frequency` 1216.54 MHz (PASS at 27.00 MHz)・DFF 2・IOB 4・LUT4 0 | 同じ | 合った |
+| 20K の `gowin_pack -d GW2A-18C` | ビットストリームができる | `.fs` ができた (4,618,824 バイト。書き込みは未実行) | 合った |
 | 9K の合成 (`synth_gowin`、Yosys 0.70+16) | DFF 2・IBUF 2・OBUF 2・LUT 0 | 同じ (cells 6) | 合った |
-| 9K の配置配線 (nextpnr-himbaechel 0.11.1-63、`--freq 27`) | `Max frequency` 1166.86 MHz (PASS at 27.00 MHz) | 同じ。LUT4 0・DFF 2 | 合った |
+| 9K の配置配線 (nextpnr-himbaechel 0.11.1-179、`--freq 27`) | `Max frequency` 521.38 MHz (PASS at 27.00 MHz) | 同じ。LUT4 0・DFF 2 | 合った |
 | 9K の `gowin_pack` | ビットストリームができる | `.fs` ができた (書き込みは未実行) | 合った |
 
 制約ファイルは 20K が `sim/02-sync-two-ff-20k.cst`、9K が `sim/02-sync-two-ff.cst`。

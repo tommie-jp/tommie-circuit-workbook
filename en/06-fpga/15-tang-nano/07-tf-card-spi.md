@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 120affb752f82ab46eceb7cd70e519bdce554cb4
+ja: 664fceefcb703a6d6c974c5abfd9e6dd4adf136c
 ---
 
 # 15-7 Reading a TF Card in SPI Mode — Initialization and One 512-Byte Block
@@ -466,7 +466,7 @@ How many tries a real card needs for ACMD41 differs by card (the source document
 
 ## Verification by simulation
 
-Run with Icarus Verilog 12.0 and Verilator 5.042. Synthesis with Yosys 0.70+16, place-and-route with nextpnr-himbaechel 0.11.1-63, bitstream with gowin_pack (Apicula 0.35.dev3).
+Run with Icarus Verilog 12.0 and Verilator 5.042. Synthesis with Yosys 0.70+16, place-and-route with nextpnr-himbaechel 0.11.1-179, bitstream with gowin_pack (Apicula 0.37.dev29).
 The files are `sim/07-tf-card-spi.v`, for the 20K `sim/07-tf-card-spi-top-20k.v` and `sim/07-tf-card-spi-20k.cst`, for the 9K `sim/07-tf-card-spi-top.v` and `sim/07-tf-card-spi.cst`.
 The test uses `sim/07-tf-card-spi-model.v` and `sim/07-tf-card-spi-20k-tb.v` / `sim/07-tf-card-spi-tb.v` (20K and 9K).
 `spi_byte` is the original of 15-6 (`sim/06-spi-flash-read-spi-byte.v`), and `uart_tx` is the original of 7-1.
@@ -486,12 +486,12 @@ ACMD41 advances only when HCS in the argument is 1, and returns 00 on the 3rd tr
 | until reading ends | 16.46 ms | 16.46 ms (20K and 9K) | Agrees |
 | old-card model (`V1` = 1) | `01 05 FF FF FF FF` with `err` = 1 | same (run again on the 20K) | Agrees |
 | 20K synthesis (`-family gw2a`) | (not stated) | LUT 348, MUX2_LUT 137, ALU 76, DFF 142 (DFF 21, DFFE 4, DFFR 3, DFFRE 95, DFFSE 19) | — |
-| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 442, ALU 94, DFF 142, IOB 9 | same (LUT4 442 / 20,736, IOB 9 / 384) | Agrees |
-| 20K maximum frequency | (not stated) | 238.95 MHz (PASS at 27 MHz; changes with each placement) | — |
-| 20K `gowin_pack` | a `.fs` is made | 4,618,782 bytes | Agrees |
+| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 442, ALU 94, DFF 142, IOB 9 | same (LUT4 442 / 20,736, IOB 9 / 66) | Agrees |
+| 20K maximum frequency | (not stated) | 184.43 MHz (PASS at 27 MHz; changes with each placement) | — |
+| 20K `gowin_pack` | a `.fs` is made | 4,618,824 bytes | Agrees |
 | 9K nextpnr resources | LUT4 391, ALU 94, DFF 142, IOB 9 | same | Agrees |
-| 9K maximum frequency | (not stated) | 130.99 MHz (PASS at 27 MHz; changes with each placement) | — |
-| 9K `gowin_pack` | a `.fs` is made | 2,069,320 bytes | Agrees |
+| 9K maximum frequency | (not stated) | 89.73 MHz (PASS at 27 MHz; changes with each placement) | — |
+| 9K `gowin_pack` | a `.fs` is made | 2,069,362 bytes | Agrees |
 
 The model and the circuit were written by the same person from the same document, so **this test cannot find a misreading of the document.** Until it is checked with a real card, the initialization order is only "written as the document says".
 Values not checked: programming the board, and the answers and timing of a real card (both need hardware).

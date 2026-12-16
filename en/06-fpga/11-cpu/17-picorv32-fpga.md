@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1、最上位のリセットの作りは 11-12)
 board: BB
 device: FPGA
-ja: 617c4913418eab5d14338d470d8b7817e70f1efc
+ja: a2d9ba5f53d8ee7ad7d88e756c047cb831301451
 ---
 
 # 11-17 Putting PicoRV32 on a real FPGA — comparing the same machine code with the Soft-FPGA
@@ -45,7 +45,7 @@ The wiring for running on batteries is also as in Fig. 3 of 11-12 (from battery 
 | Item | Decision | Reason |
 | --- | --- | --- |
 | Circuit | `rv_frame.v` and `rv_cpu.v` (PicoRV32) of 11-13 as they are. Only the top level `top.v` is added | load the same `.v` as the Soft-FPGA (11-16) |
-| Clock | the board's 27 MHz as it is | the 20K place and route estimate gives a maximum of 150.2-156.3 MHz (73.8-83.7 MHz on the 9K). There is margin. No PLL or divider needed |
+| Clock | the board's 27 MHz as it is | the 20K place and route estimate gives a maximum of 118.2-122.6 MHz (57.1-62.8 MHz on the 9K). There is margin. No PLL or divider needed |
 | RAM | 4 KB (1024 words). Contents by `$readmemh("blink.hex")` | the synthesis tool reads `$readmemh` and makes it the initial value of block RAM (8-24). The `initial` list of 11-16 is not needed |
 | UART | 115 200 bps, 8N1 (27 MHz ÷ 234 = 115 385 bps) | same as the testbench of 11-13 |
 | Reset | the first 15 clocks after power-on, and while S1 is held | the same design as `top.v` of 11-12. The 20K S1 is 1 when pressed, so a wrapper (`top20k`) inverts it |
@@ -165,12 +165,12 @@ PASS
 same in Verilator and iverilog
 == Yosys 0.70+16 synth_gowin -family gw2a top20k
 ALU 368  DFF 93  DFFE 221  DFFR 69  DFFRE 231  DFFS 1  DFFSE 12  IBUF 2  LUT1 98  LUT2 174  LUT3 475  LUT4 710  MUX2_LUT5 243  MUX2_LUT6 22  MUX2_LUT7 6  MUX2_LUT8 1  OBUF 3  RAM16SDP4 32  SPX9 2
-20K nextpnr no --seed: 150.22 MHz (PASS at 27.00 MHz)
-20K nextpnr --seed 1: 150.15 MHz (PASS at 27.00 MHz)
-20K nextpnr --seed 2: 153.70 MHz (PASS at 27.00 MHz)
-20K nextpnr --seed 3: 156.30 MHz (PASS at 27.00 MHz)
+20K nextpnr no --seed: 119.89 MHz (PASS at 27.00 MHz)
+20K nextpnr --seed 1: 122.55 MHz (PASS at 27.00 MHz)
+20K nextpnr --seed 2: 121.94 MHz (PASS at 27.00 MHz)
+20K nextpnr --seed 3: 118.19 MHz (PASS at 27.00 MHz)
 == Device utilisation of the 20K (no --seed)
-                   IOB:       5/    384     1%
+                   IOB:       5/     66     7%
                   LUT4:    2111/  20736    10%
              MUX2_LUT5:     243/  10368     2%
              MUX2_LUT6:      22/   5184     0%
@@ -180,7 +180,7 @@ ALU 368  DFF 93  DFFE 221  DFFR 69  DFFRE 231  DFFS 1  DFFSE 12  IBUF 2  LUT1 98
                    DFF:     819/  15552     5%
              RAM16SDP4:      32/    648     4%
                  BSRAM:       2/     46     4%
-rv20k.fs: 7261470 bytes
+rv20k.fs: 7261512 bytes
 ```
 
 The output of the 9K synthesis, place and route and bitstream generation follows, and `PASS (all)` comes last. The 9K part of the output is in "Building it on the Tang Nano 9K" below.
@@ -189,7 +189,7 @@ The testbench (`sim/17-rv-top-tb.v`) runs `top` at 27 MHz, reads the characters 
 
 ### Synthesis and place and route results
 
-Counted for the 20K (GW2AR-18) with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite (no `--seed` given).
+Counted for the 20K (GW2AR-18) with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 of the OSS CAD Suite (no `--seed` given).
 
 | Kind | Count | Share of the GW2AR-18 |
 | --- | --- | --- |
@@ -198,20 +198,20 @@ Counted for the 20K (GW2AR-18) with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-
 | Carry logic (ALU) | 398 | 2 % |
 | Block RAM (BSRAM) | 2 (the 4 KB RAM) | 4 % of 46 |
 | Distributed RAM (RAM16SDP4) | 32 (PicoRV32 registers x0-x31) | 4 % of 648 |
-| I/O (IOB) | 5 | 1 % |
+| I/O (IOB) | 5 | 7 % |
 
 | `--seed` | Maximum frequency (after place and route) | At 27 MHz |
 | --- | --- | --- |
-| not given | 150.22 MHz | PASS |
-| 1 | 150.15 MHz | PASS |
-| 2 | 153.70 MHz | PASS |
-| 3 | 156.30 MHz | PASS |
+| not given | 119.89 MHz | PASS |
+| 1 | 122.55 MHz | PASS |
+| 2 | 121.94 MHz | PASS |
+| 3 | 118.19 MHz | PASS |
 
 - Counted by yosys it is LUT 1 457, flip-flops 627, ALU 368 (output above). nextpnr counts including what it adds during placement, so it is more
 - The 4 KB RAM went into 2 block RAMs (`SPX9`). It was recognised as a byte-writable RAM
-- The slowest path is from the data read out of the RAM into `reg_out` inside PicoRV32, 6.66 ns
-- Compared with the 6502 of 11-12 (LUT 1 410 on the 20K, maximum 60.47 MHz), it has 1.5 times the LUTs and 2.5 times the maximum frequency. PicoRV32 is designed to split one instruction into many clocks, so there is less work within one clock
-- It got as far as `rv20k.fs` (7 261 470 bytes). To program it, `openFPGALoader -b tangnano20k rv20k.fs` (8-25). **Programming not done**
+- The slowest path is from the data read out of the RAM into `reg_out` inside PicoRV32, 8.34 ns
+- Compared with the 6502 of 11-12 (LUT 1 410 on the 20K, maximum 46.28 MHz), it has 1.5 times the LUTs and 2.6 times the maximum frequency. PicoRV32 is designed to split one instruction into many clocks, so there is less work within one clock
+- It got as far as `rv20k.fs` (7 261 512 bytes). To program it, `openFPGALoader -b tangnano20k rv20k.fs` (8-25). **Programming not done**
 
 ### Building it on the Tang Nano 9K
 
@@ -259,12 +259,12 @@ gowin_pack -d GW1N-9C -o rv.fs rv_pnr.json
 ```text
 == Yosys 0.70+16 synth_gowin top
 ALU 368  DFF 93  DFFE 221  DFFR 69  DFFRE 232  DFFS 1  DFFSE 12  IBUF 2  LUT1 113  LUT2 140  LUT3 419  LUT4 751  MUX2_LUT5 205  MUX2_LUT6 19  MUX2_LUT7 5  MUX2_LUT8 1  OBUF 3  RAM16SDP4 32  SPX9 2
-nextpnr no --seed: 75.64 MHz (PASS at 27.00 MHz)
-nextpnr --seed 1: 73.84 MHz (PASS at 27.00 MHz)
-nextpnr --seed 2: 74.87 MHz (PASS at 27.00 MHz)
-nextpnr --seed 3: 83.65 MHz (PASS at 27.00 MHz)
-== Device utilisation of nextpnr-0.11.1-63-g44a6c739 (no --seed)
-                   IOB:       5/    276     1%
+nextpnr no --seed: 62.23 MHz (PASS at 27.00 MHz)
+nextpnr --seed 1: 57.08 MHz (PASS at 27.00 MHz)
+nextpnr --seed 2: 62.83 MHz (PASS at 27.00 MHz)
+nextpnr --seed 3: 62.70 MHz (PASS at 27.00 MHz)
+== Device utilisation of nextpnr-0.11.1-179-g2747fb63 (no --seed)
+                   IOB:       5/     71     7%
                   LUT4:    2077/   8640    24%
              MUX2_LUT5:     205/   4320     4%
              MUX2_LUT6:      19/   2160     0%
@@ -274,7 +274,7 @@ nextpnr --seed 3: 83.65 MHz (PASS at 27.00 MHz)
                    DFF:     820/   6480    12%
              RAM16SDP4:      32/    270    11%
                  BSRAM:       2/     26     7%
-rv.fs: 3556680 bytes
+rv.fs: 3556722 bytes
 PASS (all)
 ```
 
@@ -285,11 +285,11 @@ PASS (all)
 | Carry logic (ALU) | 398 | 6 % |
 | Block RAM (BSRAM) | 2 (the 4 KB RAM) | 7 % of 26 |
 | Distributed RAM (RAM16SDP4) | 32 (PicoRV32 registers x0-x31) | 11 % of 270 |
-| I/O (IOB) | 5 | 1 % |
+| I/O (IOB) | 5 | 7 % |
 
-- The maximum frequency is 73.84-83.65 MHz (4 runs: no `--seed`, 1, 2, 3). All PASS at 27 MHz
-- Counted by yosys it is LUT 1 423, flip-flops 628, ALU 368. The slowest path is inside PicoRV32 (from the instruction-type signals to the state `cpu_state`), 13.2 ns
-- Compared with the 6502 of 11-12 on the 9K (counted in 11-20 as LUT 1 443, maximum 33-43 MHz), it has 1.4 times the LUTs and about twice the maximum frequency
+- The maximum frequency is 57.08-62.83 MHz (4 runs: no `--seed`, 1, 2, 3). All PASS at 27 MHz
+- Counted by yosys it is LUT 1 423, flip-flops 628, ALU 368. The slowest path is inside PicoRV32 (from the operand `pcpi_rs1` through the comparison to the result `alu_out_q`), 16.07 ns
+- Compared with the 6502 of 11-12 on the 9K (counted in 11-20 as LUT 1 443, maximum 22.6-25.3 MHz, short of 27 MHz), it has 1.4 times the LUTs and about 2.5 times the maximum frequency
 
 </details>
 
@@ -370,14 +370,14 @@ Simulation values and calculated values (not measured). The Soft-FPGA column is 
 | `pin0` period | 1.1125 ms (899 Hz, ΔX of Fig. 1) | (fill in by measuring). Estimate 0.23-0.46 s | can be compared by the same method |
 | Instructions per second | 5.4 million instructions/s (6008 ÷ 1.1125 ms) | (fill in by measuring). Estimate 13 000 to 26 000 instructions/s | 200 to 400 times, if the estimate is right |
 | Interval of one character | 86.74 µs (2342 clocks) | 162 clocks (because one bit was made 16 clocks) | the UART speed is set in numbers of clocks |
-| Maximum frequency (place and route estimate) | 150.2-156.3 MHz (4 runs) | — | 5.6 times 27 MHz. Room to raise it with a PLL (8-10) |
+| Maximum frequency (place and route estimate) | 118.2-122.6 MHz (4 runs) | — | 4.4 times 27 MHz. Room to raise it with a PLL (8-10) |
 | LUTs, flip-flops, block RAM | 2 111, 819, 2 | — (the `.uf2` is 123 392 bytes) | 10 % of the GW2AR-18 |
 
 In Verilator on a PC the same circuit ran 12 to 13 million clocks per second (the reference value of 11-16). A real FPGA at 27 MHz runs about twice as fast as that.
 
 ## Verification by simulation (including items out of scope)
 
-`sim/17-rv-top-run.sh` was run with Verilator 5.042, iverilog 12, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 (OSS CAD Suite).
+`sim/17-rv-top-run.sh` was run with Verilator 5.042, iverilog 12, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 (OSS CAD Suite).
 PicoRV32 is `ef203c2` of YosysHQ/picorv32. The files are `sim/17-rv-top.v` (`top.v`), `sim/17-rv-top-20k.v` (`top20k.v`), `sim/17-rv-top-20k.cst` (`rv-20k.cst`), `sim/17-rv-top.cst` (`rv.cst`), `sim/17-rv-top-tb.v`, `sim/16-blink.hex` (`blink.hex`),
 `sim/16-rv-pico.vlt` (`lint.vlt`), and `sim/13-rv-frame.v` and `sim/13-rv-cpu-picorv32.v` of 11-13.
 
@@ -390,11 +390,11 @@ PicoRV32 is `ef203c2` of YosysHQ/picorv32. The files are `sim/17-rv-top.v` (`top
 | Instructions per second | 5.4 million | 27 000 000 × 3004 ÷ 15 019 = 5 400 359 | Agrees (calculation) |
 | First start bit | about 55 clocks after releasing S1 | the testbench notices at clock 56 (the falling edge is at 55) | Agrees |
 | Synthesis (20K, `-family gw2a`, `top20k` as the top module) | LUT 1 457, flip-flops 627, ALU 368, SPX9 2 | LUT1 98 + LUT2 174 + LUT3 475 + LUT4 710; the sum of the 6 DFF kinds is 627 | Agrees |
-| Place and route (20K) | LUT4 2 111, DFF 819, BSRAM 2, maximum 150.15-156.30 MHz | as in the output of "Run it" | Agrees |
-| Bitstream (20K) | `rv20k.fs` is produced | 7 261 470 bytes | Agrees |
+| Place and route (20K) | LUT4 2 111, DFF 819, BSRAM 2, maximum 118.19-122.55 MHz | as in the output of "Run it" | Agrees |
+| Bitstream (20K) | `rv20k.fs` is produced | 7 261 512 bytes | Agrees |
 | Synthesis (9K) | LUT 1 423, flip-flops 628, ALU 368, SPX9 2 | LUT1 113 + LUT2 140 + LUT3 419 + LUT4 751; the sum of the 6 DFF kinds is 628 | Agrees |
-| Place and route (9K) | LUT4 2 077, DFF 820, BSRAM 2, maximum 73.84-83.65 MHz | as in the output in "Building it on the Tang Nano 9K" | Agrees |
-| Bitstream (9K) | `rv.fs` is produced | 3 556 680 bytes | Agrees |
+| Place and route (9K) | LUT4 2 077, DFF 820, BSRAM 2, maximum 57.08-62.83 MHz | as in the output in "Building it on the Tang Nano 9K" | Agrees |
+| Bitstream (9K) | `rv.fs` is produced | 3 556 722 bytes | Agrees |
 
 Not checked: programming the hardware (both 20K and 9K), the terminal display, measuring Fig. 1 and Fig. 2 with the AD3. How the unused pin (IO27 on the 20K, IO28 on the 9K) is handled was not checked (the procedure removes the wire instead).
 

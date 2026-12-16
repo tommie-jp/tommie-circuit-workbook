@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 57220c7da0024c7bdf03f40f431f4868ddfea886
+ja: 3e74b411ffd04a867ed2ea476604552350dc6bb7
 ---
 
 # 15-10 Make Sound with the 20K's I2S Amplifier — a Sine Table Sent at 46.875 kHz (about 48 kHz)
@@ -339,12 +339,12 @@ openFPGALoader -b tangnano20k top.fs
 
 Programming (the 4th step) has not been run.
 
-| What to look at | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) |
+| What to look at | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
 | nextpnr LUT4, ALU, DFF, IOB | 353, 44, 83, 7 |
 | block RAM | 0 / 46 (the sine table went into LUTs; 8-24) |
-| estimated maximum frequency | 241.96 MHz (PASS at 27 MHz) |
-| size of `top.fs` | 4,618,782 bytes |
+| estimated maximum frequency | 225.48 MHz (PASS at 27 MHz) |
+| size of `top.fs` | 4,618,824 bytes |
 
 ## The waveform you should see
 
@@ -393,7 +393,7 @@ If it does not play, 46 875 Hz may not be accepted by the IC. Try bringing BCLK 
 
 ## Verification by simulation
 
-With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3),
+With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29),
 `sim/10-i2s-audio-top.v`, `sim/10-i2s-audio-i2s.v`, `sim/10-i2s-audio.cst` and `sim/10-i2s-audio-tb.v` were run.
 
 | Item | Value in the text | Result of the run | Verdict |
@@ -408,8 +408,8 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | S1 frequency | 439.9996 Hz (calculated value) | 439.93 Hz (mean of 20 periods) | close (same reason) |
 | while released | sends 0, PA_EN = 0 | 0 frames with a non-zero sample or PA_EN = 1 | Agrees |
 | transitions of Fig. 2 | the 0x062E frame | the DIN transition times are the same | Agrees |
-| place-and-route | LUT4 353, ALU 44, DFF 83, IOB 7, 241.96 MHz | the same (the frequency moves with each placement) | Agrees |
-| bitstream | 4,618,782 bytes | the same | Agrees |
+| place-and-route | LUT4 353, ALU 44, DFF 83, IOB 7, 225.48 MHz | the same (the frequency moves with each placement) | Agrees |
+| bitstream | 4,618,824 bytes | the same | Agrees |
 
 Not checked: programming, the sound, whether the MAX98357A accepts 46 875 Hz, the connection of PA_EN and SD_MODE, the board's gain setting.
 The positions of the speaker holes and pins 54 to 56 were checked in Sipeed's pin diagram (the schematic PDF was not looked at).

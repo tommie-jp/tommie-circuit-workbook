@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: 4656bb701a7b580d0b6d95ac5f3cc343580cd9e9
+ja: a3b8508448920c27ac1b35859adc87ad18b3b98d
 ---
 
 # 8-6 Running the same Verilog that ran on the Pico 2 on an FPGA
@@ -146,7 +146,7 @@ This is the same as the truth table of 1-1 (the NOT in `out[1]` looks only at DI
 ## Synthesis and place-and-route
 
 The same 3 steps as 8-4 were run with the 20K commands (`-family gw2a`, `GW2AR-LV18QN88C8/I7`, `GW2A-18C`)
-(yosys 0.70+16, nextpnr 0.11.1-63, gowin_pack. The top level is `top_gates` and the constraints are `gates.cst`. The board was not programmed).
+(yosys 0.70+16, nextpnr 0.11.1-179, gowin_pack. The top level is `top_gates` and the constraints are `gates.cst`. The board was not programmed).
 Synthesis gives LUT1 × 1 and LUT2 × 4, with 0 FFs. As nextpnr counts, LUT4 5 and IOB 10. There is no clock, so nextpnr gives no estimate of the maximum frequency.
 
 ## Schematic
@@ -467,7 +467,7 @@ Simulation values. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-`top_gates.v` and `tb_gates.v` from the text were run again with Verilator 5.042, Verilator 5.053, Icarus Verilog 14.0 (devel), Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+`top_gates.v` and `tb_gates.v` from the text were run again with Verilator 5.042, Verilator 5.053, Icarus Verilog 14.0 (devel), Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179.
 `gates.v` was the one from 1-1. The files are `sim/06-same-verilog-on-fpga-gates.v` and `sim/06-same-verilog-on-fpga-gates-tb.v`,
 the 20K constraints `sim/06-same-verilog-on-fpga-gates-20k.cst`, and the 9K constraints the lines taken from `sim/06-same-verilog-on-fpga-td4.cst` (the TD4 part is in 8-22).
 
@@ -476,7 +476,7 @@ the 20K constraints `sim/06-same-verilog-on-fpga-gates-20k.cst`, and the 9K cons
 | lint (`top_gates.v`, `-Wall`) | 0 warnings | 0 (Verilator 5.042, 5.053) | Agrees |
 | 4 gate combinations | out = 0010, 0110, 0100, 1100; led_n is the inverse | same (Verilator, Icarus Verilog) | Agrees |
 | synthesis `top_gates` (20K, 0.70+16, `-family gw2a`) | LUT1 × 1, LUT2 × 4, FF 0 | same | Agrees |
-| nextpnr `top_gates` (20K) | LUT4 5, IOB 10, no clock | `No Fmax available; no interior timing paths found`. LUT4 5, IOB 10. `.fs` 4,618,782 bytes | Agrees |
+| nextpnr `top_gates` (20K) | LUT4 5, IOB 10, no clock | `No Fmax available; no interior timing paths found`. LUT4 5, IOB 10. `.fs` 4,618,824 bytes | Agrees |
 | synthesis `top_gates` (9K, 0.70+16) | LUT1 × 1, LUT2 × 4, FF 0 | same | Agrees |
 | nextpnr `top_gates` (9K) | LUT4 5, IOB 10, no clock | `No Fmax available`. LUT4 5, IOB 10 | Agrees |
 

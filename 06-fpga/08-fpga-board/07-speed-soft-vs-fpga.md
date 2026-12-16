@@ -181,7 +181,7 @@ q4=1 at clock 48 (16 clocks)
 
 ### 合成・配置配線
 
-8-4 と同じ 3 手を通した (yosys 0.70+16・nextpnr 0.11.1-63・gowin_pack。書き込みは未実行)。
+8-4 と同じ 3 手を通した (yosys 0.70+16・nextpnr 0.11.1-179・gowin_pack。書き込みは未実行)。
 
 ```bash
 # WSL2 の bash
@@ -193,8 +193,8 @@ openFPGALoader -b tangnano20k top_count.fs
 ```
 
 - 合成した結果は FF 9 個 (DFFR 5・DFFE 3・DFF 1)・ALU 9 個・LUT1 3 個・LUT2 2 個。FF の 5 個がカウンタ、4 個が自動リセットの `por`。カウンタの 8 ビットのうち、ピンに出ない上の 3 ビット (`count[7:5]`) は yosys が消した
-- 配置配線の見積りでは、このカウンタは最高 **634.52 MHz** まで回る (LUT4 17・ALU 12・DFF 9・IOB 4)。27 MHz はその 1/20 ほどで、間に合いの心配は無い
-- 8-22 の TD4 も、20K の配置配線の見積りでは TD4 のクロックが最高 390.02 MHz で回る。Soft-FPGA と違い、TD4 にしても 27 MHz のまま回せる
+- 配置配線の見積りでは、このカウンタは最高 **433.84 MHz** まで回る (LUT4 17・ALU 12・DFF 9・IOB 4)。27 MHz はその 1/16 ほどで、間に合いの心配は無い
+- 8-22 の TD4 も、20K の配置配線の見積りでは TD4 のクロックが最高 219.11 MHz で回る。Soft-FPGA と違い、TD4 にしても 27 MHz のまま回せる
 
 ## 回路図
 
@@ -389,8 +389,8 @@ openFPGALoader -b tangnano9k top_count.fs
 ```
 
 - 合成 (yosys 0.70+16) は FF (DFFR) 5 個・ALU 5 個・LUT1 2 個
-- 配置配線 (nextpnr 0.11.1-63) の見積りでは、このカウンタは最高 283.61 MHz まで回る。27 MHz はその 1/10 ほど
-- 8-22 の TD4 は、9K の配置配線の見積りでは TD4 のクロックが最高 182.25 MHz
+- 配置配線 (nextpnr 0.11.1-179) の見積りでは、このカウンタは最高 221.14 MHz まで回る。27 MHz はその 1/8 ほど
+- 8-22 の TD4 は、9K の配置配線の見積りでは TD4 のクロックが最高 113.52 MHz
 - 書き込み (`-b tangnano9k`) は未実行。9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V なので使わない (0-3)。IO38・IO37 は 3.3 V
 - 比べる表の FPGA の列の計算値 (592.6 ns・37.04 ns・27.000 MHz) は 9K でも同じ
 
@@ -459,12 +459,12 @@ trigger: q3 rising at 0s
 | `q3` の周波数 (1/ΔX) | 1.6875 MHz (計算値) | 27 MHz ÷ 16 |
 | FPGA のクロック | 27.000 MHz (計算値) | 1/ΔX × 16 |
 | `q4` の周期 | 1185.2 ns (計算値) | 32 クロック ÷ 27 MHz |
-| このカウンタの最高の周波数 | 634.52 MHz (nextpnr の見積り) | 配置配線の出力 |
+| このカウンタの最高の周波数 | 433.84 MHz (nextpnr の見積り) | 配置配線の出力 |
 | Soft-FPGA と比べて何倍か | 測ってから書く | 上の「比べる」の表 |
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `top_count.v` `tb_count.v` と 2-4 の `counter.v` を走らせ直した。
+Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 で、本文の `top_count.v` `tb_count.v` と 2-4 の `counter.v` を走らせ直した。
 20K の置き場は `sim/07-speed-soft-vs-fpga-20k.v` `sim/07-speed-soft-vs-fpga-20k.cst` `sim/07-speed-soft-vs-fpga-20k-tb.v`。9K の分は `sim/07-speed-soft-vs-fpga.v` `sim/07-speed-soft-vs-fpga.cst` `sim/07-speed-soft-vs-fpga-tb.v`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -474,13 +474,13 @@ Verilator 5.042・Verilator 5.053・Icarus Verilog 14.0 (devel)・Yosys 0.70+16�
 | `q4` の変わり目 (20K) | 16 クロックごと (clock 16・32・48)、`q3` が下がるのと同じクロック | 同じ | 合った |
 | 図4 の `q4` の pattern | 00110011001100110 (296.3 ns/ビット) | 上の変わり目から読み直して同じ | 合った |
 | 合成 (20K、0.70+16、`-family gw2a`) | FF 9 (DFFR 5・DFFE 3・DFF 1)・ALU 9・LUT1 3・LUT2 2 | 同じ | 合った |
-| nextpnr (20K) | 634.52 MHz (27 MHz で PASS)、LUT4 17・ALU 12・DFF 9・IOB 4 | 同じ。`.fs` は 4,618,782 バイト | 合った |
-| 8-22 の TD4 (20K) の 390.02 MHz | 390.02 MHz | 8-22 の表で同じ値を確かめた | 合った |
+| nextpnr (20K) | 433.84 MHz (27 MHz で PASS)、LUT4 17・ALU 12・DFF 9・IOB 4 | 同じ。`.fs` は 4,618,824 バイト | 合った |
+| 8-22 の TD4 (20K) の 219.11 MHz | 219.11 MHz | 8-22 の表で同じ値を確かめた | 合った |
 | lint (`-Wall`、9K、Verilator 5.042) | 警告 0 件 | 0 件 | 合った |
 | `q3`・`q4` の変わり目 (9K) | 20K と同じ | 同じ (Verilator) | 合った |
 | 合成 (9K、0.70+16) | DFFR 5・ALU 5・LUT1 2 | 同じ | 合った |
-| nextpnr の最高の周波数 (9K) | 283.61 MHz | 283.61 MHz (27 MHz で PASS。LUT4 8・ALU 6・DFF 5) | 合った |
-| 8-22 の TD4 (9K) の 182.25 MHz | 182.25 MHz | 8-22 の表で同じ値を確かめた | 合った |
+| nextpnr の最高の周波数 (9K) | 221.14 MHz | 221.14 MHz (27 MHz で PASS。LUT4 8・ALU 6・DFF 5) | 合った |
+| 8-22 の TD4 (9K) の 113.52 MHz | 113.52 MHz | 8-22 の表で同じ値を確かめた | 合った |
 
 確かめていない数: Soft-FPGA との速さの比 (本文でも未測定)、AD3 の測定 (実機が要る)。
 

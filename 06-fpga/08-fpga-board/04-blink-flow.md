@@ -149,17 +149,17 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 - `--device` は Tang Nano 20K の FPGA の型番。`--vopt family=GW2A-18C` は、系列を別に渡すもの (Apicula の `examples/Makefile` の Tang Nano 20K の打ち方)
 - `--freq 27` は、クロックが 27 MHz で間に合うかを確かめさせる指定。書かないと 12 MHz で確かめる
 
-出力の最後の方に、使った量と、クロックの最高の周波数の見積りが出る。手元の結果 (nextpnr 0.11.1-63、合成は yosys 0.70+16) を抜き出す。
+出力の最後の方に、使った量と、クロックの最高の周波数の見積りが出る。手元の結果 (nextpnr 0.11.1-179、合成は yosys 0.70+16) を抜き出す。
 
 ```text
-Info:                   IOB:       4/    384     1%
+Info:                   IOB:       4/     66     6%
 Info:                  LUT4:      41/  20736     0%
 Info:                   ALU:      26/  15552     0%
 Info:                   DFF:      25/  15552     0%
-Info: Max frequency for clock 'u.clk': 295.07 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'u.clk': 322.68 MHz (PASS at 27.00 MHz)
 ```
 
-- `PASS at 27.00 MHz` は、27 MHz なら信号が 1 クロックの間に間に合う、という意味。配線を引いたあとの見積りで、最高 295 MHz ほど
+- `PASS at 27.00 MHz` は、27 MHz なら信号が 1 クロックの間に間に合う、という意味。配線を引いたあとの見積りで、最高 323 MHz ほど
 - LUT4 の 41 は合成の表 (LUT1 + LUT4 = 15) より多い。nextpnr は合成と別の数え方をしている。どれが何に使われたかは 8-8 で読む
 - 配置配線は毎回同じ結果になるとは限らない。最高の周波数の見積りは打ち直すと変わることがある
 
@@ -170,9 +170,9 @@ Info: Max frequency for clock 'u.clk': 295.07 MHz (PASS at 27.00 MHz)
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 ```
 
-`top.fs` ができる。手元では 4,618,782 バイトの文字のファイルだった (`0` と `1` の並び)。
+`top.fs` ができる。手元では 4,618,824 バイトの文字のファイルだった (`0` と `1` の並び)。
 8-1 の 3 つの設定 (LUT の表・FF の使い方・配線のスイッチ) が、この中に全部入っている。
-`.fs` は FPGA の全部の設定を書くので、大きさは回路ではなく FPGA の大きさで決まる (9K では 2,069,320 バイト。8-25)。
+`.fs` は FPGA の全部の設定を書くので、大きさは回路ではなく FPGA の大きさで決まる (9K では 2,069,362 バイト。8-25)。
 
 ## 4. 書き込む
 
@@ -404,8 +404,8 @@ openFPGALoader -b tangnano9k top.fs
 
 - `--vopt family=GW1N-9C` は、型番の末尾の C が型番に入っていない品のために、系列を別に渡すもの (Apicula の README の Tang Nano 9K の打ち方)
 - 合成の部品 (yosys 0.70+16): DFFR 24・DFFRE 1・ALU 24・LUT1 8・LUT4 8・MUX2_LUT5 4・MUX2_LUT6 1・IBUF 2・OBUF 2
-- 配置配線 (nextpnr 0.11.1-63): IOB 4/276・LUT4 42/8640・ALU 26/6480・DFF 25/6480、最高の周波数 170.97 MHz (27 MHz で PASS)
-- `top.fs` は 2,069,320 バイト。`numpy` が無いと遅くなる、という警告が出るが、結果は変わらない
+- 配置配線 (nextpnr 0.11.1-179): IOB 4/71・LUT4 42/8640・ALU 26/6480・DFF 25/6480、最高の周波数 139.49 MHz (27 MHz で PASS)
+- `top.fs` は 2,069,362 バイト。`numpy` が無いと遅くなる、という警告が出るが、結果は変わらない
 - 書き込み (`-b tangnano9k`) は**未実行**。Tang Nano 9K で `-f` がそのまま使えるかも**未確認** (8-12)
 - 9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V なので、測る線には使わない (0-3)。IO38・IO37 は 3.3 V
 
@@ -452,16 +452,16 @@ trigger: blink_out rising at 0s
 | 点滅の周期 (ΔX) | 1.000 s (計算値) | `HALF` = 13 500 000 クロック × 2 ÷ 27 MHz (2-7) |
 | 点滅の周波数 (1/ΔX) | 1.000 Hz (計算値) | 同上 |
 | H の幅 | 0.500 s (計算値) | 同上 |
-| クロックの最高の周波数 | 295.07 MHz (nextpnr の見積り) | 配置配線の出力 |
+| クロックの最高の周波数 | 322.68 MHz (nextpnr の見積り) | 配置配線の出力 |
 | 使った量 | LUT4 41・ALU 26・DFF 25・IOB 4 (nextpnr の数え方) | 配置配線の出力 |
-| `top.fs` の大きさ | 4,618,782 バイト | gowin_pack の出力 |
+| `top.fs` の大きさ | 4,618,824 バイト | gowin_pack の出力 |
 
 周期は Logic で 1 回測って ΔX を書き加える。1.000 s から外れる分は、ボードの 27 MHz の発振器のずれ (ppm) である。
 1 秒の周期を 1 kS/s で測ると 1 ms 刻みでしか読めないので、ずれを ppm で見るには 5-12・12-4 の長い測り方が要る。
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Icarus Verilog 14.0 (devel)・Verilator 5.042・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の `top.v` と 2-7 の `blink.v` を走らせ直した。
+Icarus Verilog 14.0 (devel)・Verilator 5.042・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack で、本文の `top.v` と 2-7 の `blink.v` を走らせ直した。
 20K の置き場は `sim/04-blink-flow-20k.v` `sim/04-blink-flow-20k.cst` `sim/04-blink-flow-20k-tb.v` (27 MHz で 2.3 s 回して `blink_out` の変わり目を書く試験)。
 9K の置き場は `sim/04-blink-flow.v` `sim/04-blink-flow.cst` `sim/04-blink-flow-tb.v`。`blink.v` はどちらも `sim/04-blink-flow-blink.v`。
 
@@ -472,14 +472,14 @@ Icarus Verilog 14.0 (devel)・Verilator 5.042・Verilator 5.053・Yosys 0.70+16�
 | `led_n` (20K) | `blink_out` の反転 | 反転している | 合った |
 | 合成の部品 (20K、0.70+16) | DFFR 24・DFFRE 1・ALU 24・LUT1 7・LUT4 8・MUX2_LUT5 4・MUX2_LUT6 1・IBUF 2・OBUF 2 | 同じ | 合った |
 | nextpnr の使用量 (20K) | LUT4 41・ALU 26・DFF 25・IOB 4 | 同じ。`blink_out` は `X39Y0/IOBA` | 合った |
-| 最高の周波数 (20K) | 295.07 MHz (27 MHz で PASS) | 295.07 MHz | 合った |
-| `top.fs` の大きさ (20K) | 4,618,782 バイト | 4,618,782 バイト | 合った |
+| 最高の周波数 (20K) | 322.68 MHz (27 MHz で PASS) | 322.68 MHz | 合った |
+| `top.fs` の大きさ (20K) | 4,618,824 バイト | 4,618,824 バイト | 合った |
 | lint (`-Wall`、9K の `top.v`、Verilator 5.042) | 警告 0 件 | 0 件 | 合った |
 | 点滅の周期 (9K) | 1.000 s | 1.000026 s (同上) | 合った |
 | 合成の部品 (9K、0.70+16) | DFFR 24・DFFRE 1・ALU 24・LUT1 8・LUT4 8・MUX2_LUT5 4・MUX2_LUT6 1・IBUF 2・OBUF 2 | 同じ | 合った |
 | nextpnr の使用量 (9K) | LUT4 42・ALU 26・DFF 25・IOB 4 | 同じ | 合った |
-| 最高の周波数 (9K) | 170.97 MHz (27 MHz で PASS) | 170.97 MHz (配置のシードでも数 MHz 動く) | 合った |
-| `top.fs` の大きさ (9K) | 2,069,320 バイト | 2,069,320 バイト | 合った |
+| 最高の周波数 (9K) | 139.49 MHz (27 MHz で PASS) | 139.49 MHz (配置のシードでも 139〜164 MHz に動く) | 合った |
+| `top.fs` の大きさ (9K) | 2,069,362 バイト | 2,069,362 バイト | 合った |
 
 確かめていない数: 書き込みと AD3 の測定 (実機が要る)。
 

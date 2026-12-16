@@ -145,11 +145,12 @@ python3 -I 05-arp-ping-frames.py check dump.txt arp ping udp udpbig
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 8 / 384・LUT4 1,351 / 20,736・ALU 364 / 15,552・DFF 574 / 15,552・BSRAM 1 / 46・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 166.31 MHz (PASS at 60.00 MHz) |
-| `top.fs` の大きさ | 7,261,470 バイト |
+| nextpnr の使った量 | IOB 8 / 66・LUT4 1,351 / 20,736・ALU 364 / 15,552・DFF 574 / 15,552・BSRAM 1 / 46・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 126.29 MHz (PASS at 60.00 MHz) |
+| `top.fs` の大きさ | 7,261,512 バイト |
 
-Tang Nano 9K (16-5 の 9K の最上位と制約) では、LUT4・ALU・DFF・BSRAM の数は同じで、最高の周波数の見積りは 92.93 MHz (PASS at 60.00 MHz)。
+Tang Nano 9K (16-5 の 9K の最上位と制約) では、LUT4・ALU・DFF・BSRAM の数は同じで、最高の周波数の見積りは `--seed 20` で 66.00 MHz (PASS at 60.00 MHz)。
+**9K で組むときは nextpnr に `--seed 20` を足す。** 付けないと 59.34 MHz で FAIL になる。`--seed` を 1〜24 まで振ると 52.40〜66.00 MHz で、PASS は 10 回だけだった。余裕が要るなら 20K で組む。
 
 この章で足してきた回路の大きさを並べる (Tang Nano 20K、nextpnr の数。9K でも同じ数になった)。
 
@@ -214,7 +215,7 @@ hello
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
+Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で走らせた。
 置き場は `sim/06-udp-echo-eth-reply.v` `sim/06-udp-echo-tb.v` (フレームを作る道具は 16-5 の `sim/05-arp-ping-frames.py`、最上位と制約ファイルも 16-5 の物。20K は `-20k` の付いた方)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -226,10 +227,10 @@ Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-
 | UDP の返事 (1,514 バイト) | 同じ | 同じ。FCS `ffd8149b` も一致 | 合った |
 | IP・UDP の検査和 | 足し直すと 0 | どちらのフレームも 0 | 合った |
 | 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 8・LUT4 1,351・ALU 364・DFF 574・BSRAM 1・rPLL 1 / 2 | 同じ | 合った |
-| 20K の 60 MHz の最高の周波数 | 166.31 MHz | 166.31 MHz (PASS at 60.00 MHz) | 合った |
-| 20K の `top.fs` | 7,261,470 バイト | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 126.29 MHz | 126.29 MHz (PASS at 60.00 MHz) | 合った |
+| 20K の `top.fs` | 7,261,512 バイト | 同じ | 合った |
 | 9K の nextpnr の使用量 | IOB 8・LUT4 1,351・ALU 364・DFF 574・BSRAM 1 | 同じ | 合った |
-| 9K の 60 MHz の最高の周波数 | 92.93 MHz | 92.93 MHz (PASS at 60.00 MHz) | 合った |
+| 9K の 60 MHz の最高の周波数 | 66.00 MHz (`--seed 20`) | 同じ (PASS at 60.00 MHz)。`--seed` 指定なしは 59.34 MHz (FAIL) | 合った |
 | ここまでの大きさの表 | 6 行 | 16-1〜16-5 の各題の 20K の配置配線の数と同じ (9K の数とも同じ) | 合った |
 
 確かめていない数: PC の `nc` に返ること、続けて送ったときに落ちる割合、ルータを通ったときの振る舞い (実機が要る)。

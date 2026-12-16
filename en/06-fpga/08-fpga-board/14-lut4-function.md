@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: 94d91f559737080f2571da6530e9857c16349a39
+ja: b055a3247578310de14af4dc5afc47e2a2d22895
 ---
 
 # 8-14 What fits in one LUT — functions of 4 inputs
@@ -192,7 +192,7 @@ Synthesis results (not measured values).
 
 ## Verification by simulation
 
-`sim/14-lut4-function.v`, `sim/14-lut4-function-tb.v` and `sim/14-lut4-function-prime8.cst` were run again with Verilator 5.042, Icarus Verilog, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (OSS CAD Suite).
+`sim/14-lut4-function.v`, `sim/14-lut4-function-tb.v` and `sim/14-lut4-function-prime8.cst` were run again with Verilator 5.042, Icarus Verilog, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (OSS CAD Suite).
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -205,7 +205,7 @@ Synthesis results (not measured values).
 | netlist simulation | (same) | same | Agrees |
 | place-and-route of `prime8` | LUT4 16, MUX2_LUT5 to 8 at 8, 4, 2, 1, IOB 9 | same | Agrees |
 
-Only `prime8` was put through place-and-route, with nextpnr-himbaechel 0.11.1-63 from OSS CAD Suite (constraint file `sim/14-lut4-function-prime8.cst`: n[7:0] on the same eight pins as 12-6, y on pin 38).
+Only `prime8` was put through place-and-route, with nextpnr-himbaechel 0.11.1-179 from OSS CAD Suite (constraint file `sim/14-lut4-function-prime8.cst`: n[7:0] on the same eight pins as 12-6, y on pin 38).
 `Device utilisation` was LUT4 16, MUX2_LUT5 8, MUX2_LUT6 4, MUX2_LUT7 2, MUX2_LUT8 1, ALU 0, IOB 9, the same as the synthesis counts (there is no ALU, so the addition seen in 8-8 does not happen).
 `gowin_pack` also passed. The circuit has no clock, so no maximum frequency is reported.
 

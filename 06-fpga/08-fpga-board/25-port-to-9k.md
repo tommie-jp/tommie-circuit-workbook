@@ -166,15 +166,15 @@ openFPGALoader -b tangnano9k top.fs
 - `synth_gowin` は `-family` を書かないと 9K の系列 (GW1N) の部品の表で合成する。20K のときに書いた `-family gw2a` を外す
 - 書き込み (4 行目) は**未実行**。`openFPGALoader --list-boards` に `tangnano9k` があることは確かめた (v1.1.1)
 
-配置配線の出力 (nextpnr-himbaechel 0.11.1-63、合成は Yosys 0.70+16)。
+配置配線の出力 (nextpnr-himbaechel 0.11.1-179、合成は Yosys 0.70+16)。
 
 ```text
-Info:                   IOB:       3/    276     1%
+Info:                   IOB:       3/     71     4%
 Info:                  LUT4:      41/   8640     0%
 Info:                   ALU:      26/   6480     0%
 Info:                   DFF:      25/   6480     0%
 Info:                 BSRAM:       0/     26     0%
-Info: Max frequency for clock 'u.clk': 151.26 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'u.clk': 147.41 MHz (PASS at 27.00 MHz)
 ```
 
 ## 実体配線図
@@ -234,9 +234,9 @@ wires:
 | ボタン S1 を押している間 | LED は消えたまま (`rst` = 1 で `led` = 0) | 同じ (向きを `top.v` で合わせたので) |
 | 合成の部品 (FF・ALU) | DFFR 24・DFFRE 1・ALU 24 | 同じ |
 | 使った量 (nextpnr) | LUT4 40・ALU 26・DFF 25・IOB 3 | LUT4 41・ALU 26・DFF 25・IOB 3 |
-| 器の大きさ (分母) | LUT4 20,736・DFF 15,552・IOB 384 | LUT4 8,640・DFF 6,480・IOB 276 |
-| クロックの最高の周波数 (見積り) | 303.49 MHz | 151.26 MHz |
-| `top.fs` の大きさ | 4,618,782 バイト | 2,069,320 バイト |
+| 器の大きさ (分母) | LUT4 20,736・DFF 15,552・IOB 66 | LUT4 8,640・DFF 6,480・IOB 71 |
+| クロックの最高の周波数 (見積り) | 301.02 MHz | 147.41 MHz |
+| `top.fs` の大きさ | 4,618,824 バイト | 2,069,362 バイト |
 
 - **回路は同じなので、FF と ALU の数は同じ。** LUT4 が 1 つ多いのは、9K でボタンを反転する NOT のぶん
 - **最高の周波数の見積りは 9K が 20K の半分ほど。** 型番の末尾の速度の等級が違う (20K は C8/I7、9K は C6/I5)。同じ Verilog でも、載せる FPGA で速さは変わる。27 MHz にはどちらも十分に間に合う
@@ -246,7 +246,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Icarus Verilog 14.0・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文の 2 つの `top.v` と 2-7 の `blink.v` を走らせた (2026-12-15)。
+Icarus Verilog 14.0・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、本文の 2 つの `top.v` と 2-7 の `blink.v` を走らせた (2026-12-15)。
 置き場は 9K が `sim/25-port-to-9k.v`・`sim/25-port-to-9k.cst`・`sim/25-port-to-9k-tb.v`、20K が `sim/25-port-to-9k-20k.v`・`sim/25-port-to-9k-20k.cst`・`sim/25-port-to-9k-20k-tb.v`
 (27 MHz で 3.2 s 回し、1.7 s から 0.3 s の間ボタンを押す試験)。`blink.v` は `sim/04-blink-flow-blink.v`。
 
@@ -257,9 +257,9 @@ Icarus Verilog 14.0・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.
 | ボタンを押している間 (9K) | LED は消えたまま | 1.7 s で `led_n` = 1 (消える) になり、離した 2.0 s の 0.5 s 後に点く | 合った |
 | 合成の部品 (9K) | DFFR 24・DFFRE 1・ALU 24 | 同じ (ほかに LUT1 6・LUT2 1・LUT4 8・MUX2_LUT5 3・IBUF 2・OBUF 1) | 合った |
 | nextpnr の使用量 (9K) | LUT4 41・ALU 26・DFF 25・IOB 3・BSRAM 0 | 同じ | 合った |
-| 最高の周波数 (9K) | 151.26 MHz (27 MHz で PASS) | 151.26 MHz (配置のたびに動く) | 合った |
-| `gowin_pack` (9K) | 2,069,320 バイト | 2,069,320 バイト | 合った |
-| 20K の使用量・周波数・`.fs` | LUT4 40・IOB 3・303.49 MHz・4,618,782 バイト | 同じ | 合った |
+| 最高の周波数 (9K) | 147.41 MHz (27 MHz で PASS) | 147.41 MHz (配置のたびに動く) | 合った |
+| `gowin_pack` (9K) | 2,069,362 バイト | 2,069,362 バイト | 合った |
+| 20K の使用量・周波数・`.fs` | LUT4 40・IOB 3・301.02 MHz・4,618,824 バイト | 同じ | 合った |
 
 確かめていない事: 書き込み、LED の点滅、ボタンの向き (実機が要る)。実機でボタンの向きが逆なら、`top.v` の NOT を外す (20K なら足す)。
 

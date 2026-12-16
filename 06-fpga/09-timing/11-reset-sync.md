@@ -165,10 +165,10 @@ cursors: [1080ns, 1150ns]
 
 ## 合成と配置配線
 
-OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で通した (`--freq 27`、制約は `sim/11-reset-sync.cst`)。
+OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で通した (`--freq 27`、制約は `sim/11-reset-sync.cst`)。
 
 - 合成すると、リセット付きの FF は Gowin の `DFFC` (0 に消す)・`DFFCE`・`DFFPE` (1 にする。リングの `q[0]`) になった
-- 配置配線の後は LUT4 42・ALU 26・DFF 30。`Max frequency` は 168.83 MHz (PASS at 27.00 MHz)。`gowin_pack` でビットストリームができた (書き込みは未実行)
+- 配置配線の後は LUT4 42・ALU 26・DFF 30。`Max frequency` は 95.11 MHz (PASS at 27.00 MHz)。`gowin_pack` でビットストリームができた (書き込みは未実行)
 - **`rst_n` から FF の消す入力 (CLEAR) への線は、報告に出なかった。** `--report` と `--detailed-timing-report` で書き出した表の 15 本の線に、
   リセットの線は 1 本も無かった。この道具はリセット用の窓を調べていない (と、この報告からは読める)。
   `rst_sync` で解く時刻を立ち上がりの直後にそろえておけば、1 周期の余裕がある
@@ -180,7 +180,7 @@ OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Api
 | lint (Verilator 5.042、`-Wall`、`top_rst`) | 警告 0 件 | 0 件 (`-Wno-DECLFILENAME` を足した) | 合った |
 | テストベンチ (Icarus Verilog 12.0、`-Wall`) | 本文の `text` の 10 行 | 同じ | 合った |
 | 図2 の時刻 | ARST_N・RST1・QR・RSTS・QS の変わり目 | VCD の値 (1 ps 刻み) | 合った |
-| 合成と配置配線 | DFFC・DFFCE・DFFPE、LUT4 42・ALU 26・DFF 30、168.83 MHz | 同じ | 合った |
+| 合成と配置配線 | DFFC・DFFCE・DFFPE、LUT4 42・ALU 26・DFF 30、95.11 MHz | 同じ | 合った |
 | リセットの線の報告 | 表に出ない | `detailed_net_timings` の 15 本に `rst` を含む名前が無い | 合った |
 | `gowin_pack` | ビットストリームができる | `.fs` ができた | 合った |
 

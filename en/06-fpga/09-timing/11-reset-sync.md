@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: d0fc8d4d94d71ca01011d459cf3ada7fff728b65
+ja: c91fc88d00a67495590224f03e72e78edef33190
 ---
 
 # 9-11 Releasing reset in step with the clock
@@ -166,10 +166,10 @@ cursors: [1080ns, 1150ns]
 
 ## Synthesis and place-and-route
 
-It went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) from the OSS CAD Suite (`--freq 27`, constraints in `sim/11-reset-sync.cst`).
+It went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29) from the OSS CAD Suite (`--freq 27`, constraints in `sim/11-reset-sync.cst`).
 
 - After synthesis, the FFs with reset became Gowin `DFFC` (clear to 0), `DFFCE`, and `DFFPE` (preset to 1, the `q[0]` of the ring)
-- After place-and-route: LUT4 42, ALU 26, DFF 30. `Max frequency` is 168.83 MHz (PASS at 27.00 MHz). `gowin_pack` produced a bitstream (programming not done)
+- After place-and-route: LUT4 42, ALU 26, DFF 30. `Max frequency` is 95.11 MHz (PASS at 27.00 MHz). `gowin_pack` produced a bitstream (programming not done)
 - **The wires from `rst_n` to the clear inputs (CLEAR) of the FFs did not appear in the report.** In the table of 15 nets written out with `--report` and `--detailed-timing-report`,
   there was not a single reset wire. This tool does not check the window for reset (as far as this report shows).
   If `rst_sync` aligns the release to just after a rising edge, there is one period of margin
@@ -181,7 +181,7 @@ It went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apic
 | lint (Verilator 5.042, `-Wall`, `top_rst`) | 0 warnings | 0 (`-Wno-DECLFILENAME` added) | Agrees |
 | testbench (Icarus Verilog 12.0, `-Wall`) | the 10 lines of the `text` block in the text | the same | Agrees |
 | times in Fig. 2 | transitions of ARST_N, RST1, QR, RSTS, QS | VCD values (1 ps steps) | Agrees |
-| synthesis and place-and-route | DFFC, DFFCE, DFFPE; LUT4 42, ALU 26, DFF 30; 168.83 MHz | the same | Agrees |
+| synthesis and place-and-route | DFFC, DFFCE, DFFPE; LUT4 42, ALU 26, DFF 30; 95.11 MHz | the same | Agrees |
 | report of the reset wires | not in the table | none of the 15 in `detailed_net_timings` has a name containing `rst` | Agrees |
 | `gowin_pack` | a bitstream is produced | the `.fs` was produced | Agrees |
 

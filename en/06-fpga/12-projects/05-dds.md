@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 47b5570b09820e4815aed08b6895f3b99f61b9f9
+ja: 500b961360b2957a15d7dec59a4cd2e1e4f086d9
 ---
 
 # 12-5 DDS signal generator
@@ -1098,7 +1098,7 @@ Put the measured CSV next to the exercise file and overlay it on Fig. 4 and Fig.
 
 ## Verification by simulation (including items out of scope)
 
-The Verilog and Python of the text were extracted and run with Verilator 5.042, Python 3.12 (numpy 1.26), Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+The Verilog and Python of the text were extracted and run with Verilator 5.042, Python 3.12 (numpy 1.26), Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179.
 They are kept as `sim/05-dds.v` (`dds.v`), `sim/05-dds-ftw-cmd.v` (`ftw_cmd.v`), `sim/05-dds-top.v` (`top.v`), `sim/05-dds-tb.v` (`tb_dds.v`),
 `sim/05-dds-sine.py` (`sine.py`), `sim/05-dds-sine.hex` (`sine.hex`), `sim/05-dds-fft.py` (`fft.py`), `sim/05-dds.cst` (`dds.cst`).
 Copies of `tick.v` and `button.v` of 12-4 and `uart_rx.v` of 7-2 are kept as `sim/05-dds-tick.v`, `sim/05-dds-button.v` and `sim/05-dds-uart-rx.v` (same contents as the originals).
@@ -1112,9 +1112,9 @@ To run them, rename the copies to the original names (`dds.v`, `sine.hex` and so
 | 4096-word table | SINAD 49.91 dB, SFDR 67.94 dBc | same (run in another directory with `AW` set to 12) | Agrees |
 | 9K synthesis | (not in the text) | LUT 192 (64 + 40 + 44 + 44), MUX2_LUT 92, FF 170 (DFF 4 + DFFE 4 + DFFR 62 + DFFRE 85 + DFFS 4 + DFFSE 11), ALU 120, SPX9 1, IBUF 3, OBUF 9 | Supplementary |
 | 9K synthesis, 4096 words | 2 block RAMs | SP × 2 (176 LUTs. FF and ALU the same) | Agrees |
-| 9K place-and-route (`--freq 27`) | (not in the text) | `Max frequency` 102.44–106.69 MHz (4 runs: `--seed` 1, 2, 3 and unspecified; 102.44 MHz unspecified), all PASS at 27.00 MHz. LUT4 340, ALU 148, DFF 170, BSRAM 1 / 26, IOB 12 | Supplementary |
+| 9K place-and-route (`--freq 27`) | (not in the text) | `Max frequency` 95.98–96.37 MHz (4 runs: `--seed` 1, 2, 3 and unspecified; 95.98 MHz unspecified), all PASS at 27.00 MHz. LUT4 340, ALU 148, DFF 170, BSRAM 1 / 26, IOB 12 | Supplementary |
 | 9K `gowin_pack` | a bitstream is produced (programming not done) | `.fs` produced | Agrees |
-| 20K synthesis, place-and-route, `.fs` (the `sim/05-dds-20k.v` wrapper and `sim/05-dds-20k.cst`, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) | goes through | LUT4 393, DFF 170, BSRAM 1 / 46, IOB 12, max frequency 196.46 MHz (PASS at 27 MHz, one run with `--seed` unspecified; run again after moving the pins off IO85 (position 04) and IO52 (position 21), it was 189.25 MHz before) | Agrees |
+| 20K synthesis, place-and-route, `.fs` (the `sim/05-dds-20k.v` wrapper and `sim/05-dds-20k.cst`, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179) | goes through | LUT4 393, DFF 170, BSRAM 1 / 46, IOB 12, max frequency 171.64 MHz (PASS at 27 MHz, one run with `--seed` unspecified) | Agrees |
 | R-2R DNL | 0.10, 0.21 LSB with 10 kΩ; 1.02, 2.03 LSB with 1 kΩ | the node equations of 8 nodes solved with numpy | calculation |
 | Heights in Fig. 5 | 7.71, −53.22, −61.55 dBm | 14.32 dBm + dBc + low-pass + sinc | calculation |
 

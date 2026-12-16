@@ -7,7 +7,7 @@ tier: 300
 source: 自作。手順は UNH-IOL の Clause 28 の解説から
 board: PF
 device: FPGA
-ja: 6c99dc0efa2b7ea2f7a5f3e3381914ad19f78b46
+ja: 58c987bfe43782f755897eee9c0d4e08d4fe7649
 ---
 
 # 16-7 Announcing full duplex with FLP bursts — auto-negotiation up to the Ack
@@ -313,14 +313,15 @@ deviation of position interval from 62.5 us: max 0.000 us
 ## Synthesis and place-and-route
 
 The steps are the same as in 16-4 (the top module is `top_an_20k`, and `eth_reply.v` of 16-6 and `flp_an.v` are added to the files). Programming the board was not done.
+The files were given to yosys in the order `top_an_20k.v pll60.v nlp_tx.v eth_tx.v eth_rx.v eth_hdr.v eth_reply.v flp_an.v uart_tx.v`. Changing the order changes the LUT4 count slightly.
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 10 / 384, LUT4 1,717 / 20,736, ALU 562 / 15,552, DFF 730 / 15,552, BSRAM 1 / 46, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 186.71 MHz (PASS at 60.00 MHz) |
-| size of `top.fs` | 7,261,470 bytes |
+| resources used (nextpnr) | IOB 10 / 66, LUT4 1,744 / 20,736, ALU 562 / 15,552, DFF 730 / 15,552, BSRAM 1 / 46, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 119.56 MHz (PASS at 60.00 MHz) |
+| size of `top.fs` | 7,261,512 bytes |
 
-The auto-negotiation part is 366 LUT4 and 156 DFF. With the whole chapter (16-1 to 16-7) included, it is 8 % of the LUTs of the 20K.
+The auto-negotiation part is 393 LUT4 and 156 DFF. With the whole chapter (16-1 to 16-7) included, it is 8 % of the LUTs of the 20K.
 
 ### Building it with the Tang Nano 9K
 
@@ -341,10 +342,10 @@ The 9K top module is `top_an` (in sim/07-flp-autoneg.v), with the constraints in
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 10 / 276, LUT4 1,717 / 8,640, ALU 562 / 6,480, DFF 730 / 6,480, BSRAM 1 / 26, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 89.57 MHz (PASS at 60.00 MHz) |
+| resources used (nextpnr) | IOB 10 / 71, LUT4 1,744 / 8,640, ALU 562 / 6,480, DFF 730 / 6,480, BSRAM 1 / 26, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 67.52 MHz (PASS at 60.00 MHz) |
 
-With the whole chapter included, it is 20 % of the LUTs of the 9K. For the expected values and the steps when it does not finish, read the LED numbers from the table above.
+With the whole chapter included, it is 20 % of the LUTs of the 9K. The margin over 60 MHz is small: with `--seed` 1 to 24 it was 55.40 to 68.27 MHz, 21 PASS and 3 FAIL (the value above is with no `--seed`). For the expected values and the steps when it does not finish, read the LED numbers from the table above.
 
 </details>
 
@@ -370,7 +371,7 @@ Calculated values and values from the tools. Not measured on hardware.
 | burst interval | 16.000 ms | the decoder |
 | words sent | `0x0061` 3 or more times, `0x4061` 10 or more times | the decoder (more if the partner is slow) |
 | `ping` and UDP echo | work as in 16-5 and 16-6 | after finishing, it is the circuit of 16-6 |
-| resources used (nextpnr) | 1,717 LUT4 (8 % of the 20K) | place-and-route output |
+| resources used (nextpnr) | 1,744 LUT4 (8 % of the 20K) | place-and-route output |
 
 ## When it does not finish
 
@@ -395,7 +396,7 @@ Communication with retransmission (TCP) has many states and becomes large in log
 
 ## Verification by simulation (including items out of scope)
 
-The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The files are sim/07-flp-autoneg-flp-an.v, sim/07-flp-autoneg-tb.v and sim/07-flp-autoneg-check.py,
 for the 20K sim/07-flp-autoneg-20k.v and sim/07-flp-autoneg-20k.cst (the PLL is sim/01-link-pulse-pll60-20k.v), and for the 9K sim/07-flp-autoneg.v and sim/07-flp-autoneg.cst.
 
@@ -408,11 +409,11 @@ for the 20K sim/07-flp-autoneg-20k.v and sim/07-flp-autoneg-20k.cst (the PLL is 
 | burst interval | 16 ms | 16.000 to 16.000 ms | Agrees |
 | clock pulses | 17 per burst | 17 in every burst (checked by the decoder) | Agrees |
 | words sent | `0x0061`, then `0x4061` with Ack set | `0x0061` × 3, `0x4061` × 10 | Agrees |
-| 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 10, LUT4 1,717, ALU 562, DFF 730, BSRAM 1, rPLL 1 / 2 | same | Agrees |
-| 20K maximum frequency for 60 MHz | 186.71 MHz | 186.71 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
-| 20K `top.fs` | 7,261,470 bytes | same | Agrees |
-| 9K resources used (nextpnr) | IOB 10, LUT4 1,717, ALU 562, DFF 730, BSRAM 1 | LUT4 1,717 (rerun on 2026-12-14; the earlier text had LUT4 1,720) | Fixed |
-| 9K maximum frequency for 60 MHz | 89.57 MHz | 89.57 MHz (PASS at 60.00 MHz; same on 2 runs; the earlier text had 74.70 MHz) | Fixed |
+| 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 10, LUT4 1,744, ALU 562, DFF 730, BSRAM 1, rPLL 1 / 2 | same | Agrees |
+| 20K maximum frequency for 60 MHz | 119.56 MHz | 119.56 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
+| 20K `top.fs` | 7,261,512 bytes | same | Agrees |
+| 9K resources used (nextpnr) | IOB 10, LUT4 1,744, ALU 562, DFF 730, BSRAM 1 | same | Agrees |
+| 9K maximum frequency for 60 MHz | 67.52 MHz | 67.52 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
 
 Numbers not checked: negotiation finishing with a real router or PC, the `ethtool` output, the shape of FLP pulses after the 74HC14, and the time to finish (hardware is needed).
 No comparison with the text of the standard was made either.

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: dd987be5003ef5e16f5e67d9845a192d760c85ed
+ja: d9b8560e4b6ed2ec6a34ef0527426a2b5b8174a1
 ---
 
 # 10-4 Multiplication — the operator, and repeated shift and add
@@ -316,7 +316,7 @@ yosys -p "read_verilog mul8_seq.v; synth_gowin -top mul8_seq -json m.json; stat"
   Whether a multiplier cell is used depends on whether the FPGA has one and whether the tool supports it. Without the cell, `*` becomes a circuit of many LUTs and adders
 - Shift and add has 46 DFFs (p 16 + mcand 16 + mplier 8 + n 4 + busy + done) and 20 ALUs
 - nextpnr's `Device utilisation` showed 40 multiplier cells on the Tang Nano 9K (an estimate, not compared with the maker's documents).
-  The maximum frequency of `mul8_seq` was about 192 MHz by nextpnr's estimate (read as in 9-3; it moves with `--seed`)
+  The maximum frequency of `mul8_seq` was about 203 MHz by nextpnr's estimate (read as in 9-3; it moves with `--seed`)
 - The numbers are synthesis results and nextpnr place-and-route estimates. Nothing was run on hardware
 
 ## Verification by simulation
@@ -332,8 +332,8 @@ They are kept as sim/04-multiplier-op.v, sim/04-multiplier-seq.v and sim/04-mult
 | BUSY / P from 25 µs to 105 µs | 1 / 0x00, 0x0D, 0x27, 0x27, 0x8F … DONE = 1 and BUSY = 0 at 105 µs | same | Agrees |
 | synthesis `mul8_op` (Yosys 0.70+16) | 1 MULT9X9 (0 LUT, ALU, DFF) | same | Agrees |
 | synthesis `mul8_seq` (Yosys 0.70+16) | 46 DFF, 20 ALU, 24 LUT in total | 46 DFF (2 DFFR + 44 DFFRE), 20 ALU, 24 LUT (1 LUT1 + 3 LUT2 + 5 LUT3 + 15 LUT4) | Agrees |
-| place-and-route `mul8_op` (nextpnr-himbaechel 0.11.1-63, provisional pin numbers) | (not in the text) | 1 MULT9X9 (out of 40), 0 LUT, ALU, DFF, `No Fmax available` (combinational logic only) | Supplement |
-| place-and-route `mul8_seq` (`--freq 27`) | (not in the text) | `Max frequency` 192.12 MHz (PASS at 27.00 MHz), 48 LUT4, 24 ALU, 46 DFF | Supplement |
+| place-and-route `mul8_op` (nextpnr-himbaechel 0.11.1-179, provisional pin numbers) | (not in the text) | 1 MULT9X9 (out of 40), 0 LUT, ALU, DFF, `No Fmax available` (combinational logic only) | Supplement |
+| place-and-route `mul8_seq` (`--freq 27`) | (not in the text) | `Max frequency` 202.63 MHz (PASS at 27.00 MHz), 48 LUT4, 24 ALU, 46 DFF | Supplement |
 
 nextpnr's `Max frequency` is the value of one run; `--seed` was not varied. The pins were assigned provisionally.
 There is no hardware, so numbers that would come from hardware are not verified.

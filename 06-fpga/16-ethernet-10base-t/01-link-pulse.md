@@ -347,10 +347,10 @@ openFPGALoader -b tangnano20k top.fs
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 6 / 384・LUT4 82 / 20,736・ALU 46 / 15,552・DFF 30 / 15,552・**rPLL 1 / 2** |
+| nextpnr の使った量 | IOB 6 / 66・LUT4 82 / 20,736・ALU 46 / 15,552・DFF 30 / 15,552・**rPLL 1 / 2** |
 | `pnr.json` の rPLL の設定 | `FCLKIN` 27.0・`IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 16 |
-| 60 MHz の最高の周波数の見積り | 346.50 MHz (PASS at 60.00 MHz) |
-| `top.fs` の大きさ | 4,618,782 バイト |
+| 60 MHz の最高の周波数の見積り | 223.11 MHz (PASS at 60.00 MHz) |
+| `top.fs` の大きさ | 4,618,824 バイト |
 
 ### Tang Nano 9K で組むとき
 
@@ -552,9 +552,9 @@ openFPGALoader -b tangnano9k top.fs
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 6 / 276・LUT4 82 / 8,640・ALU 46 / 6,480・DFF 30 / 6,480・**rPLL 1 / 2** |
+| nextpnr の使った量 | IOB 6 / 71・LUT4 82 / 8,640・ALU 46 / 6,480・DFF 30 / 6,480・**rPLL 1 / 2** |
 | `pnr.json` の rPLL の設定 | `FCLKIN` 27.0・`IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 8 |
-| 60 MHz の最高の周波数の見積り | 144.68 MHz (PASS at 60.00 MHz) |
+| 60 MHz の最高の周波数の見積り | 133.14 MHz (PASS at 60.00 MHz) |
 
 計器の設定と見るべき値は、ピンと LED の番号を上の表で読み替える (ロジアナの GND は Y11)。
 
@@ -675,7 +675,7 @@ measure: [vmax, vmin]
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3)・`gowin_pll` (OSS CAD Suite) で、本文と 9K の小節のファイルを走らせた。
+Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29)・`gowin_pll` (OSS CAD Suite) で、本文と 9K の小節のファイルを走らせた。
 置き場は `sim/01-link-pulse-nlp.v` `sim/01-link-pulse-tb.v`、20K は `sim/01-link-pulse-20k.v` `sim/01-link-pulse-pll60-20k.v` `sim/01-link-pulse-20k.cst`、
 9K は `sim/01-link-pulse.v` `sim/01-link-pulse-pll60.v` `sim/01-link-pulse.cst`。
 
@@ -691,12 +691,12 @@ Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Api
 | 20K の合成 (`-family gw2a`) | (記載なし) | LUT1 15・LUT2 6・LUT3 1・LUT4 14・MUX2_LUT5 9・ALU 42・DFF 30 (DFFR 2・DFFRE 26・DFFS 2)・rPLL 1 | 参考 |
 | 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 6・LUT4 82・ALU 46・DFF 30・rPLL 1 / 2 | 同じ | 合った |
 | 20K の `pnr.json` の rPLL の設定 | `IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 16 | 同じ | 合った |
-| 20K の 60 MHz の最高の周波数 | 346.50 MHz | 346.50 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
-| 20K の `top.fs` | 4,618,782 バイト | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 223.11 MHz | 223.11 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
+| 20K の `top.fs` | 4,618,824 バイト | 同じ | 合った |
 | `gowin_pll` の表 (GW1NR-9 C6/I5、9K の小節) | 6 行 | 6 行とも同じ | 合った |
 | 9K の nextpnr の使用量 | IOB 6・LUT4 82・ALU 46・DFF 30・rPLL 1 / 2 | 同じ | 合った |
 | 9K の `pnr.json` の rPLL の設定 | `IDIV_SEL` 8・`FBDIV_SEL` 19・`ODIV_SEL` 8 | 同じ | 合った |
-| 9K の 60 MHz の最高の周波数 | 144.68 MHz | 144.68 MHz (PASS at 60.00 MHz) | 合った |
+| 9K の 60 MHz の最高の周波数 | 133.14 MHz | 133.14 MHz (PASS at 60.00 MHz) | 合った |
 | 線路の差動の振幅 (内部抵抗 0) | 1.70 V | 番外 5-2 の LTspice (1.701 V) と同じ回路・同じ値 | 5-2 で確かめ済み |
 
 確かめていない数: 60 MHz が実際に出ること (PLL の中身はシミュレーションできない。`gowin_pll` の一覧では GW2AR-18 は「untested」)、ピンの出力の抵抗と線路の振幅、ルータがリンクすること、AD3 の測定。

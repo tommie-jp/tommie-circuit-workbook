@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 1c08c30083379838f06afc40d8177b905a4c57e0
+ja: 47a1069f476bd83be79390148b55560150f354c3
 ---
 
 # 8-12 Programming that disappears at power-off, and programming that stays
@@ -87,15 +87,15 @@ The three 20K circuits of 8-4, 8-9 and 8-17 (with different numbers of LUTs and 
 
 | Circuit | Size of `.fs` (characters) |
 | --- | --- |
-| Blinker of 8-4 (`top`, `sim/04-blink-flow-20k.v`) | 4,618,782 |
-| Push button and 7-segment display of 8-9 (`top_btn_seg_20k`) | 4,618,782 |
-| Drive strength of 8-17 (`top_drive20k`) | 4,618,782 |
+| Blinker of 8-4 (`top`, `sim/04-blink-flow-20k.v`) | 4,618,824 |
+| Push button and 7-segment display of 8-9 (`top_btn_seg_20k`) | 4,618,824 |
+| Drive strength of 8-17 (`top_drive20k`) | 4,618,824 |
 
 - **Small or large, the circuit gives the same size.** One 24-bit counter of 8-4 and the push button and 7-segment display of 8-9 make no difference.
   The `.fs` lists the configuration of the whole FPGA, so it includes the settings (0 or 1) of the unused parts too
-- The `.fs` is a file of only `0` and `1` characters, 1,358 lines. **Without line breaks it is 4,617,424 characters (bits)**, about 577 kilobytes (calculated value)
+- The `.fs` is a text file of 1,360 lines. The first 2 lines are comments (`//CheckSum` and `//UserCode`), and the other 1,358 lines are only `0` and `1`. **Without the comments and line breaks it is 4,617,424 characters (bits)**, about 577 kilobytes (calculated value)
 - The flash of the 20K is 64 Mbit, so one circuit uses about 7 % (calculated value, from the value of 8-2 and the numbers above)
-- With `-c` (`--compress`) of gowin_pack, the same circuits gave 704,070 to 716,782 characters (different per circuit).
+- With `-c` (`--compress`) of gowin_pack, the same circuits gave 730,656 to 771,952 characters (different per circuit).
   Whether openFPGALoader accepts a compressed `.fs` has not been checked in this exercise
 
 ## Steps for checking on hardware
@@ -252,10 +252,10 @@ The 9K bitstreams were made from the four circuits of 8-4, 8-23, 8-9 and 8-10 wi
 
 | Circuit | Size of `.fs` (characters) |
 | --- | --- |
-| Blinker of 8-4 (`top`) | 2,069,320 |
-| TD4 of 8-23 with ROM added | 2,069,320 |
-| Push button and 7-segment display of 8-9 | 2,069,320 |
-| PLL of 8-10 | 2,069,320 |
+| Blinker of 8-4 (`top`) | 2,069,362 |
+| TD4 of 8-23 with ROM added | 2,069,362 |
+| Push button and 7-segment display of 8-9 | 2,069,362 |
+| PLL of 8-10 | 2,069,362 |
 
 - On the 9K too, the size is the same for every circuit. 728 lines; **without line breaks 2,068,592 characters (bits)**, about 258 kilobytes (calculated value)
 - About 6 % of the 32 Mbit external flash (calculated value)
@@ -281,8 +281,8 @@ The settings for checking on hardware.
 | Blinking after writing to SRAM and replugging the USB | **none** (SRAM is lost. Rough guide) | checked in step 3 |
 | Blinking after writing to flash and replugging the USB | measure and write | checked in step 5 |
 | Time from power-on to the first change | measure and write (the first inversion of blink is 0.5 s after the reset is released. Subtract 0.5 s from the measured value to get the time to start) | step 6 |
-| Size of `.fs` | 4,618,782 characters (independent of the circuit) | gowin_pack output |
-| Number of bits in the `.fs` | 4,617,424 (without line breaks) | same |
+| Size of `.fs` | 4,618,824 characters (independent of the circuit) | gowin_pack output |
+| Number of bits in the `.fs` | 4,617,424 (without the comments and line breaks) | same |
 | Share of the flash used | about 7 % (calculated value) | the numbers above and the 64 Mbit of 8-2 |
 
 ## Verification by simulation (not applicable)
@@ -290,13 +290,13 @@ The settings for checking on hardware.
 This exercise is about the destinations of openFPGALoader (SRAM and flash) and the size of the `.fs`, and has no Verilog to run in a testbench. Checking the programming needs openFPGALoader
 and a real Tang Nano 20K. Nothing was programmed in this environment, so the wording of `--help` has not been checked.
 
-The size of the `.fs` was counted by making three 20K circuits with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+The size of the `.fs` was counted by making three 20K circuits with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
-| `.fs` of the 20K blinker of 8-4 (`-d GW2A-18C`) | 1,358 lines, 4,618,782 characters, 4,617,424 without line breaks | same (place-and-route PASS at 27 MHz) | Agrees (programming not run) |
-| `.fs` of the 20K circuits of 8-9 and 8-17 | 4,618,782 characters | same | Agrees |
-| `.fs` compressed with `-c` | 704,070 to 716,782 characters | 704,070 for 8-17, 708,598 for 8-4, 716,782 for 8-9 | Agrees |
+| `.fs` of the 20K blinker of 8-4 (`-d GW2A-18C`) | 1,360 lines, 4,618,824 characters, 4,617,424 without the comments and line breaks | same (place-and-route PASS at 27 MHz) | Agrees (programming not run) |
+| `.fs` of the 20K circuits of 8-9 and 8-17 | 4,618,824 characters | same | Agrees |
+| `.fs` compressed with `-c` | 730,656 to 771,952 characters | 730,656 for 8-17, 737,840 for 8-4, 771,952 for 8-9 | Agrees |
 
 ## Sources
 

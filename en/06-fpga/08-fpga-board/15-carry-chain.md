@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: daa602cf903c508d8d11f0414eca44adff656204
+ja: 1bca50d34e60f1da5271b3e94bd8a9bda0bfe3e5
 ---
 
 # 8-15 The dedicated carry circuit
@@ -136,7 +136,7 @@ Lint gives 0 warnings (only `DECLFILENAME`, the warning that the file name diffe
 ## What changes with a long chain
 
 The counter of 9-3 (`top_fmax`, which brings the top bit of `count + 1` out to a pin) was synthesized and placed-and-routed with the width W and `-noalu` varied.
-Tools: yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63, `--freq 27`, default `--seed`. The commands are the same as in 9-3, with only `-noalu` added to synthesis.
+Tools: yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179, `--freq 27`, default `--seed`. The commands are the same as in 9-3, with only `-noalu` added to synthesis.
 
 ```bash
 # bash on WSL2
@@ -148,14 +148,15 @@ nextpnr-himbaechel --json t32n.json --write p32n.json \
 
 | W | With ALU: LUT4 / ALU | Maximum frequency | `-noalu`: LUT4 | Maximum frequency |
 | --- | --- | --- | --- | --- |
-| 8 | 12 / 10 | 310.75 MHz | 32 | 322.06 MHz |
-| 16 | 20 / 18 | 272.18 MHz | 76 | 196.54 MHz |
-| 32 | 36 / 34 | 218.05 MHz | 270 | 110.51 MHz |
+| 8 | 12 / 10 | 266.45 MHz | 32 | 195.54 MHz |
+| 16 | 20 / 18 | 270.42 MHz | 76 | 124.61 MHz |
+| 32 | 36 / 34 | 216.92 MHz | 270 | 79.38 MHz |
 
 LUT4 and ALU are the counts from nextpnr's `Device utilisation` (as in 8-8, the LUT4 line includes the ALUs). There are W FFs in every case.
 
-- **With ALUs, four times the digits takes only about three times the LUT4s, and the maximum frequency drops by only about 30 %.** Without ALUs, 32 digits take 270 LUT4s (7.5 times as many as with ALUs) and the frequency halves to 110.51 MHz
-- **At 8 digits `-noalu` was slightly faster** (322.06 MHz against 310.75 MHz). A short addition takes only a few levels of LUTs, and the delay of the ALU at the entry of the chain (the first 1.04 ns in the report of 9-3) stands out more. The dedicated circuit pays off **when the number of digits is large**
+- **With ALUs, four times the digits takes only about three times the LUT4s, and the maximum frequency drops by only about 20 %.** Without ALUs, 32 digits take 270 LUT4s (7.5 times as many as with ALUs) and the frequency falls to 79.38 MHz, 40 % of that at 8 digits
+- **The longer the number, the wider the gap.** With ALUs it is 1.4 times as fast as `-noalu` at 8 digits, 2.2 times at 16 and 2.7 times at 32. The carry of `-noalu` crosses LUTs and wires one level at a time, while the ALU chain advances at 0.06 ns per digit (9-3)
+- With ALUs, 8 digits came out slightly slower than 16 because of the variation of this placement ("Not the same every time" in 9-3)
 - There are two more `ALU`s than digits because of the ALUs marked `HEAD` and `DUMMY` seen in 8-8 (nextpnr adds them to each chain)
 
 As long as the clock is 27 MHz, every one of them meets timing (PASS). The difference starts to matter when the PLL of 8-10 makes a fast clock, or in circuits with many long additions and comparisons.
@@ -197,7 +198,7 @@ Synthesis and place-and-route results (not measured values).
 | 8-bit addition | 9 ALUs, 0 LUTs | yosys `stat` |
 | the same addition with `-noalu` | 38 LUTs, 25 multiplexers | (same) |
 | delay `CIN` → `COUT` | 49–82 ps (`I0` → `COUT` is 1,010–1,380 ps) | `specify` in `cells_sim.v` |
-| maximum frequency of the 32-digit counter | 218.05 MHz with ALUs, 110.51 MHz with `-noalu` | nextpnr 0.11.1-63 estimate |
+| maximum frequency of the 32-digit counter | 216.92 MHz with ALUs, 79.38 MHz with `-noalu` | nextpnr 0.11.1-179 estimate |
 | LUT4s of the 32-digit counter | 36 and 270 | nextpnr `Device utilisation` |
 | mismatches of the synthesized addition | 0 (65,536 cases) | Icarus Verilog |
 
@@ -206,7 +207,7 @@ To check this on hardware, make a clock faster than 27 MHz with the PLL of 8-10,
 ## Verification by simulation
 
 `sim/15-carry-chain-add8.v`, `sim/15-carry-chain-tb.v` and, from 9-3, `sim/03-fmax-report.v`, `sim/03-fmax-report-counter.v` and `sim/03-fmax-report.cst` were run again with
-Verilator 5.042, Icarus Verilog, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+Verilator 5.042, Icarus Verilog, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -215,8 +216,8 @@ Verilator 5.042, Icarus Verilog, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
 | synthesis of `add8` (`-noalu`) | the LUT and MUX2_LUT counts in the table | same | Agrees |
 | ALU connections | 8 in a chain, lowest CIN on GND, `ALU_MODE` 2, I3 on VCC, the ninth gives `s[8]` | same in the netlist | Agrees |
 | comparison over 65,536 cases (three runs) | s[8] = 1 in 32,640 cases, 0 mismatches | same | Agrees |
-| W = 8, 16, 32 (with ALUs) | LUT4 12, 20, 36; ALU 10, 18, 34; 310.75, 272.18, 218.05 MHz | same (also the same as the table of 9-3) | Agrees |
-| W = 8, 16, 32 (`-noalu`) | LUT4 32, 76, 270; ALU 0; 322.06, 196.54, 110.51 MHz | same | Agrees |
+| W = 8, 16, 32 (with ALUs) | LUT4 12, 20, 36; ALU 10, 18, 34; 266.45, 270.42, 216.92 MHz | same (also the same as the table of 9-3) | Agrees |
+| W = 8, 16, 32 (`-noalu`) | LUT4 32, 76, 270; ALU 0; 195.54, 124.61, 79.38 MHz | same | Agrees |
 
 The `specify` delays were read from `cells_sim.v` of yosys 0.70+16 and are separate from nextpnr's delay model. The nextpnr delay of one digit of the chain (0.06 ns) is the value in the report of 9-3.
 

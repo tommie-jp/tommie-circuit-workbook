@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: b9288b14a2fb4b7afe6d5ae510037c04837f9942
+ja: 221afac79381d10d52737398491b2ccda213a166
 ---
 
 # 8-19 Putting a picture on HDMI
@@ -199,7 +199,7 @@ The cursor ΔX is one line, 31.75 µs, and 1/ΔX is 31.50 kHz (the horizontal fr
 
 ## Synthesis and place-and-route
 
-It went through yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and `gowin_pack` (Apicula 0.35.dev3) with the 20K commands of 8-25 (the board was not programmed).
+It went through yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and `gowin_pack` (Apicula 0.37.dev29) with the 20K commands of 8-25 (the board was not programmed).
 
 | What to look at | Value |
 | --- | --- |
@@ -209,7 +209,7 @@ It went through yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and `gowin_pack` (Ap
 | OSER10 (`IOLOGICO` in nextpnr) | 3 |
 | rPLL, CLKDIV | 1 / 2, 1 / 8 |
 | IOB | 10 (8 for the 4 differential pairs, 2 for the clock and the button) |
-| Estimated maximum frequency of the pixel clock | 144.15 MHz (about 5 times 25.2 MHz) |
+| Estimated maximum frequency of the pixel clock | 147.41 MHz (nearly 6 times 25.2 MHz) |
 
 nextpnr reports PASS against `--freq 27`. The frequency actually used is 25.2 MHz, and the estimate is well above it. The 126 MHz side is used only inside `OSER10`.
 
@@ -328,7 +328,7 @@ The constraint file of Sipeed's 9K example writes it on one line, `IO_LOC "tmds_
 **given this form, nextpnr stopped with `Unconstrained IO` on the `n` side**. Writing `n` on its own line made it stop again, this time trying to place a separate buffer at the same site as `p`,
 and it passed only after `IO_TYPE=LVDS25E` was added (the same way as `tangnano9k.cst` in Apicula's examples).
 
-Synthesis and place-and-route on the 9K (yosys 0.70+16, nextpnr-himbaechel 0.11.1-63):
+Synthesis and place-and-route on the 9K (yosys 0.70+16, nextpnr-himbaechel 0.11.1-179):
 
 | What to look at | Value |
 | --- | --- |
@@ -338,9 +338,9 @@ Synthesis and place-and-route on the 9K (yosys 0.70+16, nextpnr-himbaechel 0.11.
 | OSER10 (`IOLOGICO` in nextpnr) | 3 |
 | rPLL, CLKDIV | 1 / 2, 1 / 8 |
 | IOB | 10 |
-| Estimated maximum frequency of the pixel clock | 83.37 MHz |
+| Estimated maximum frequency of the pixel clock | 81.17 MHz |
 
-- The PLL values (2, 13, 4) are the same on the 9K (`gowin_pll -d "GW1NR-9 C6/I5"`). The bitstream is 2,069,320 bytes
+- The PLL values (2, 13, 4) are the same on the 9K (`gowin_pll -d "GW1NR-9 C6/I5"`). The bitstream is 2,069,362 bytes
 - Programming is `openFPGALoader -b tangnano9k` (not run)
 
 </details>
@@ -369,19 +369,19 @@ Simulation and synthesis values. The hardware row has not been measured.
 ## Verification by simulation
 
 `sim/19-hdmi-timing.v` `sim/19-hdmi-tmds.v` `sim/19-hdmi-video.v`
-`sim/19-hdmi-top.v` `sim/19-hdmi-tb.v` `sim/19-hdmi-20k.v` `sim/19-hdmi-20k.cst` `sim/19-hdmi.cst` were run again with Verilator 5.042, Icarus Verilog, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+`sim/19-hdmi-top.v` `sim/19-hdmi-tb.v` `sim/19-hdmi-20k.v` `sim/19-hdmi-20k.cst` `sim/19-hdmi.cst` were run again with Verilator 5.042, Icarus Verilog, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
 | lint (`video_core`, `top_hdmi`) | 0 | 0 | Agrees |
 | Tests (Verilator, Icarus Verilog) | the 6 lines above | the same from both | Agrees |
-| 20K synthesis and place-and-route (`top20k`, `top_hdmi` changed to `TLVDS_OBUF`) | LUT4 335, ALU 178, DFF 70, IOLOGICO 3, rPLL 1, CLKDIV 1, IOB 10, 144.15 MHz | the same | Agrees |
-| 20K bitstream | `gowin_pack -d GW2A-18C` passes | passed (4,618,782 bytes) | Agrees |
+| 20K synthesis and place-and-route (`top20k`, `top_hdmi` changed to `TLVDS_OBUF`) | LUT4 335, ALU 178, DFF 70, IOLOGICO 3, rPLL 1, CLKDIV 1, IOB 10, 147.41 MHz | the same | Agrees |
+| 20K bitstream | `gowin_pack -d GW2A-18C` passes | passed (4,618,824 bytes) | Agrees |
 | PLL values | 2, 13, 4 for 126 MHz | the same as the output of `gowin_pll -d "GW2AR-18 C8/I7" -i 27 -o 126` and of `-d "GW1NR-9 C6/I5"` (VCO 504 MHz). Also the same as the PLL values in Sipeed's example | Agrees |
 | Behavior of `OSER10` and the differential outputs | — | not simulated (the PLL and `CLKDIV` models do not produce clocks) | Not applicable |
-| 9K synthesis and place-and-route | LUT4 336, ALU 178, DFF 55, IOLOGICO 3, rPLL 1, CLKDIV 1, IOB 10, 83.37 MHz | the same | Agrees |
+| 9K synthesis and place-and-route | LUT4 336, ALU 178, DFF 55, IOLOGICO 3, rPLL 1, CLKDIV 1, IOB 10, 81.17 MHz | the same | Agrees |
 | 3 ways of writing the 9K constraint file | one line `71,70` gives `Unconstrained IO`, adding only `n` gives a site conflict, `LVDS25E` passes | the same (all 3 run locally. Only the passing form is in `sim/`) | Agrees |
-| 9K bitstream | `gowin_pack` passes | passed (2,069,320 bytes) | Agrees |
+| 9K bitstream | `gowin_pack` passes | passed (2,069,362 bytes) | Agrees |
 
 ## Sources
 

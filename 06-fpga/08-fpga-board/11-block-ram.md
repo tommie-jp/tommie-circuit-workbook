@@ -193,10 +193,10 @@ yosys -p "read_verilog ram.v; chparam -set ABITS 8 -set WIDTH 8 ram; synth_gowin
   読みの出力に FF が 8 個付く。ブロックは 18 kbit 単位なので、128 ビットの RAM は LUT のほうに回された
 - **256 語 × 8 は 1 ブロック。** 2,048 ビットしか使わないが、ブロックは 1 個丸ごと使い、残りの 16 kbit はほかの RAM と共有できない
 - 容量が大きくなると、ブロックの数は容量 ÷ 16,384 に近い数で増える (8 ビット幅の 65,536 ビットで 4 個)
-- **65,536 語 × 8 (512 kbit) は FPGA に入らない。** 合成は通るが、配置配線が `Unable to place cell ... no BELs remaining to implement cell type 'SP'` と言って止まった。
+- **65,536 語 × 8 (512 kbit) は FPGA に入らない。** 合成は通るが、配置配線が `Attempting to place 32 cells of category 'BSRAM', but only 26 available in device.` と言って止まった。
   ブロックが 26 個しか無い。8-2 の 468 kbit の中に入る RAM を設計する
-- 512 語 × 32 ビットは、合成は SPX9 1 個で通ったが、配置配線 (上の包みを付けた形) が hold 時間の違反で止まった。
-  原因 (包みの作りか) は調べていない
+- 512 語 × 32 ビットは SPX9 1 個で、配置配線も通った (BSRAM 1 / 26)。2026-10-14 の版の nextpnr (0.11.1-63) では、同じ回路が hold 時間の違反で止まった。
+  版で変わった理由は調べていない
 
 ### 読みをクロックに合わせないと
 
@@ -216,7 +216,7 @@ ROM に `$readmemh` で初期値を入れ、ブロック RAM に入るか LUT �
 
 ## 見るべき値
 
-合成と配置配線の結果 (測った値ではない)。道具は yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63。
+合成と配置配線の結果 (測った値ではない)。道具は yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179。
 
 | 項目 | 見るべき値 | どこで得たか |
 | --- | --- | --- |
@@ -231,7 +231,7 @@ ROM に `$readmemh` で初期値を入れ、ブロック RAM に入るか LUT �
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `ram.v` `tb_ram.v` を走らせ直した。
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 で、本文の `ram.v` `tb_ram.v` を走らせ直した。
 `ramasync` は本文の記述 (`assign dout = mem[addr];`) から書いた。
 置き場は `sim/11-block-ram.v` `sim/11-block-ram-async.v` `sim/11-block-ram-tb.v` (ROM の分は 8-24)。
 配置配線の包みは `sim/11-block-ram-wrap.v` (`ramwrap`。番地・書く値・`we` を 1 本のシフトレジスタで入れ、読んだ値の排他的論理和を 1 本で出す) と `sim/11-block-ram-wrap.cst`。
@@ -249,8 +249,8 @@ Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の `
 | 合成 512 × 32 | SPX9 × 1 | 同じ | 合った |
 | 読みを組み合わせにした (16 × 8・256 × 8・1024 × 16) | RAM16SDP4 が 2・32・256、LUT 0・148・2,754、MUX2_LUT 0・56・2,180 | 同じ | 合った |
 | nextpnr の BSRAM (16×8・256×8・1,024×16・2,048×16・8,192×8・16,384×8・32,768×8) | 0・1・1・2・4・8・16 / 26 | 同じ | 合った |
-| nextpnr の 65,536 × 8 | BSRAM 32 / 26 で置けない (`no BELs remaining to implement cell type 'SP'`) | 同じ | 合った |
-| nextpnr の 512 × 32 | 合成は SPX9 1 個、配置配線は hold 時間の違反で止まる | `ERROR: Hold/min time violation for clock 'posedge u.clk'` (BSRAM 1 / 26) で止まった | 合った |
+| nextpnr の 65,536 × 8 | BSRAM 32 / 26 で置けない (`but only 26 available in device`) | 同じ | 合った |
+| nextpnr の 512 × 32 | 合成は SPX9 1 個、配置配線は BSRAM 1 / 26 で通る | 同じ (`--seed` 1〜6 でも通った) | 合った |
 
 合成は `-json` の有無のどちらでも同じ数だった。
 

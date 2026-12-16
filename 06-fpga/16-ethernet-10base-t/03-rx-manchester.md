@@ -383,9 +383,9 @@ gowin_pack -d GW2A-18C -o rx.fs pnr.json
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 7 / 384・LUT4 427 / 20,736・ALU 124 / 15,552・DFF 144 / 15,552・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 230.31 MHz (PASS at 60.00 MHz) |
-| `rx.fs` の大きさ | 4,618,782 バイト |
+| nextpnr の使った量 | IOB 7 / 66・LUT4 427 / 20,736・ALU 124 / 15,552・DFF 144 / 15,552・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 199.40 MHz (PASS at 60.00 MHz) |
+| `rx.fs` の大きさ | 4,618,824 バイト |
 
 16-2 から増えたのは LUT4 60・DFF 18。受信は送信よりずっと小さい (この題では受けたバイトをまだ使っていないので、使う回路の分は 16-4 で増える)。
 
@@ -604,8 +604,8 @@ IO_PORT "led_rx_n" PULL_MODE=UP DRIVE=8;
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 7 / 276・LUT4 427 / 8,640・ALU 124 / 6,480・DFF 144 / 6,480・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 124.27 MHz (PASS at 60.00 MHz) |
+| nextpnr の使った量 | IOB 7 / 71・LUT4 427 / 8,640・ALU 124 / 6,480・DFF 144 / 6,480・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 102.92 MHz (PASS at 60.00 MHz) |
 
 計器の設定と見るべき値は、ピンと LED の番号を上の表で読み替える (ロジアナの紫の丸は S12、黒の丸は AA13)。
 
@@ -677,7 +677,7 @@ trigger: rx_active rising at 6.4us
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文と 9K の小節のファイルを走らせた。
+Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、本文と 9K の小節のファイルを走らせた。
 置き場は `sim/03-rx-manchester-eth-rx.v` `sim/03-rx-manchester-tb.v` (送信は 16-2 の `sim/02-tx-frame-eth-tx.v`)、
 20K は `sim/03-rx-manchester-20k.v` `sim/03-rx-manchester-20k.cst` (PLL は `sim/01-link-pulse-pll60-20k.v`)、9K は `sim/03-rx-manchester.v` `sim/03-rx-manchester.cst`。
 
@@ -689,10 +689,10 @@ Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Api
 | 11 % 速い・9.4 % 遅い (7,500・9,200 ps) | 2 個・違い 0 | 2 個・違い 0 | 合った |
 | リンクパルスをフレームと数えない | 数えない | リンクパルス 3 発、フレーム 2 個 | 合った |
 | 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 7・LUT4 427・ALU 124・DFF 144・rPLL 1 / 2 | 同じ | 合った |
-| 20K の 60 MHz の最高の周波数 | 230.31 MHz | 230.31 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
-| 20K の `rx.fs` | 4,618,782 バイト | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 199.40 MHz | 199.40 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
+| 20K の `rx.fs` | 4,618,824 バイト | 同じ | 合った |
 | 9K の nextpnr の使用量 | IOB 7・LUT4 427・ALU 124・DFF 144 | 同じ | 合った |
-| 9K の 60 MHz の最高の周波数 | 124.27 MHz | 124.27 MHz (PASS at 60.00 MHz) | 合った |
+| 9K の 60 MHz の最高の周波数 | 102.92 MHz | 102.92 MHz (PASS at 60.00 MHz) | 合った |
 
 確かめていない数: 74HC14 の出す `RXD` の実際の形 (遅れ・立ち上がりと立ち下がりの差)、ルータの信号を読めること、図3 の時刻 (実機が要る)。
 試験台の受信回路のモデルは理想 (遅れ 0・しきい値の差なし) で、実物の 74HC14 のなまりは入っていない。

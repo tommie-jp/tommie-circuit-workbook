@@ -7,7 +7,7 @@ tier: 300
 source: 受信回路は番外 5-3 (終端・中点のバイアス・74HC14)。Verilog は自作
 board: PF
 device: FPGA
-ja: 4ccec41bed7241b27f280f2f8bdffa969ac4af4c
+ja: 0411f73907f9e6b4151b02649830517931e86658
 ---
 
 # 16-3 Receiving — decoding Manchester by sampling 6 times at 60 MHz, checked by looping back the transmitter
@@ -384,9 +384,9 @@ gowin_pack -d GW2A-18C -o rx.fs pnr.json
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 7 / 384, LUT4 427 / 20,736, ALU 124 / 15,552, DFF 144 / 15,552, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 230.31 MHz (PASS at 60.00 MHz) |
-| size of `rx.fs` | 4,618,782 bytes |
+| resources used (nextpnr) | IOB 7 / 66, LUT4 427 / 20,736, ALU 124 / 15,552, DFF 144 / 15,552, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 199.40 MHz (PASS at 60.00 MHz) |
+| size of `rx.fs` | 4,618,824 bytes |
 
 The increase over 16-2 is 60 LUT4 and 18 DFF. The receiver is much smaller than the transmitter (this exercise does not yet use the received bytes; the circuits that use them add more in 16-4).
 
@@ -605,8 +605,8 @@ For the 9K, run synthesis and place-and-route with the device names changed (dro
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 7 / 276, LUT4 427 / 8,640, ALU 124 / 6,480, DFF 144 / 6,480, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 124.27 MHz (PASS at 60.00 MHz) |
+| resources used (nextpnr) | IOB 7 / 71, LUT4 427 / 8,640, ALU 124 / 6,480, DFF 144 / 6,480, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 102.92 MHz (PASS at 60.00 MHz) |
 
 For the instrument settings and expected values, read the pin and LED numbers from the table above (the purple logic-analyzer dot is S12, the black dot AA13).
 
@@ -678,7 +678,7 @@ Calculated values and values from the tools. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-The files of the main text and of the 9K subsection were run with Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The files are sim/03-rx-manchester-eth-rx.v and sim/03-rx-manchester-tb.v (the transmitter is sim/02-tx-frame-eth-tx.v of 16-2),
 for the 20K sim/03-rx-manchester-20k.v and sim/03-rx-manchester-20k.cst (the PLL is sim/01-link-pulse-pll60-20k.v), and for the 9K sim/03-rx-manchester.v and sim/03-rx-manchester.cst.
 
@@ -690,10 +690,10 @@ for the 20K sim/03-rx-manchester-20k.v and sim/03-rx-manchester-20k.cst (the PLL
 | 11 % fast and 9.4 % slow (7,500 and 9,200 ps) | 2 frames, 0 wrong | 2 frames, 0 wrong | Agrees |
 | link pulses not counted as frames | not counted | 3 link pulses, 2 frames | Agrees |
 | 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 7, LUT4 427, ALU 124, DFF 144, rPLL 1 / 2 | same | Agrees |
-| 20K maximum frequency for 60 MHz | 230.31 MHz | 230.31 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
-| 20K `rx.fs` | 4,618,782 bytes | same | Agrees |
+| 20K maximum frequency for 60 MHz | 199.40 MHz | 199.40 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
+| 20K `rx.fs` | 4,618,824 bytes | same | Agrees |
 | 9K resources used (nextpnr) | IOB 7, LUT4 427, ALU 124, DFF 144 | same | Agrees |
-| 9K maximum frequency for 60 MHz | 124.27 MHz | 124.27 MHz (PASS at 60.00 MHz) | Agrees |
+| 9K maximum frequency for 60 MHz | 102.92 MHz | 102.92 MHz (PASS at 60.00 MHz) | Agrees |
 
 Numbers not checked: the actual shape of `RXD` from the 74HC14 (delay, difference between rising and falling), reading the router's signal, and the times in Fig. 3 (hardware is needed).
 The receive-circuit model in the testbench is ideal (zero delay, no threshold difference); the rounding of a real 74HC14 is not included.

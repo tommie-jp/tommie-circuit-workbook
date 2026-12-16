@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: efd0109e78b1160b340e75cc3824b560362ab2c8
+ja: 1faa51c0b5bb87cc4dd34ef7c3213b486965ca60
 ---
 
 # 10-9 A 1-bit ΔΣ DAC — smooth it with an RC and view the spectrum on the AD3
@@ -425,7 +425,7 @@ wires:
 | --- | --- |
 | nextpnr LUT4, ALU, DFF | 159, 38, 42 |
 | BSRAM, multipliers (DSP) | 0 / 26, 0 |
-| nextpnr estimate of the maximum frequency | 229.78 MHz (PASS at 27 MHz) |
+| nextpnr estimate of the maximum frequency | 124.97 MHz (PASS at 27 MHz) |
 
 - `gowin_pack` wrote the `.fs` without errors
 - Whether the 20K pin's high voltage and output resistance match the 9K has not been checked. The RC values and the expected Scope and Spectrum screens (Fig. 5) are the same
@@ -516,7 +516,7 @@ Values from simulation and calculation. Not measured on hardware.
 
 ## Synthesis and place-and-route
 
-The three 20K steps of 8-25 went through (programming has not been done). The tools are Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) from the OSS CAD Suite. Put the table `sine256.hex` in the directory where you synthesize.
+The three 20K steps of 8-25 went through (programming has not been done). The tools are Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29) from the OSS CAD Suite. Put the table `sine256.hex` in the directory where you synthesize.
 
 ```bash
 # bash on WSL2
@@ -529,17 +529,17 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | What to look at | yosys 0.70+16 |
 | --- | --- |
 | nextpnr LUT4, ALU, DFF | 158, 38, 42 |
-| nextpnr IOB | 5 / 384 |
+| nextpnr IOB | 5 / 66 |
 | BSRAM, multipliers (DSP) | 0 / 46, 0 |
-| nextpnr estimate of the maximum frequency | 415.28 MHz (PASS at 27 MHz) |
+| nextpnr estimate of the maximum frequency | 243.43 MHz (PASS at 27 MHz) |
 
 - The 256-word table became LUTs, not block RAM (because the read address is looked up directly from `phase` after the addition, 8-24). How to write it so it goes into block RAM is in 12-5
-- `gowin_pack` wrote the `.fs` (4 618 782 characters) without errors. Programming is `openFPGALoader -b tangnano20k top.fs` (not run)
+- `gowin_pack` wrote the `.fs` (4 618 824 characters) without errors. Programming is `openFPGALoader -b tangnano20k top.fs` (not run)
 
 ## Verification by simulation
 
 With Verilator 5.042 and Python 3 (NumPy), `sim/09-delta-sigma.v` (`dsdac`), `sim/09-delta-sigma-tb.v` (`tb_ds`), `sim/09-delta-sigma-sine.hex` and `sim/09-delta-sigma-fft.py` were run.
-For the 20K, `sim/09-delta-sigma-20k.v`, `sim/09-delta-sigma.v` and `sim/09-delta-sigma-20k.cst` went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3). For the 9K, `sim/09-delta-sigma.v` and `sim/09-delta-sigma.cst` went through Yosys 0.70+16.
+For the 20K, `sim/09-delta-sigma-20k.v`, `sim/09-delta-sigma.v` and `sim/09-delta-sigma-20k.cst` went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29). For the 9K, `sim/09-delta-sigma.v` and `sim/09-delta-sigma.cst` went through Yosys 0.70+16.
 
 | Item | Value in the text | Result | Verdict |
 | --- | --- | --- | --- |
@@ -548,8 +548,8 @@ For the 20K, `sim/09-delta-sigma-20k.v`, `sim/09-delta-sigma.v` and `sim/09-delt
 | Amplitude, harmonics and SNR after the RC | table above | same as the output of `sim/09-delta-sigma-fft.py` | Agrees |
 | Transitions in Fig. 4 | from 0.37 µs in 333 ns steps | same as the testbench clock numbers (10, 19, 28 …) ÷ 27 | Agrees |
 | Fraction of ones per 60 bits | 0.517, 0.583, 0.633 | same | Agrees |
-| 20K synthesis and place-and-route (0.70+16) | LUT4 158, ALU 38, DFF 42, IOB 5, BSRAM 0, 415.28 MHz | same (run again after moving `out_rc` from IO52 (position 21) to IO71 (position 23); 468.16 MHz before) | Agrees |
-| 20K bitstream | `.fs` is produced | 4 618 782 characters | Agrees |
+| 20K synthesis and place-and-route (0.70+16) | LUT4 158, ALU 38, DFF 42, IOB 5, BSRAM 0, 243.43 MHz | same | Agrees |
+| 20K bitstream | `.fs` is produced | 4 618 824 characters | Agrees |
 | 9K synthesis and place-and-route (0.70+16) | the table in "Building it with the Tang Nano 9K" | same | Agrees |
 
 The RC is an ideal first-order model: part tolerances, the AD3 input capacitance and the pin's output resistance are not included. The nextpnr `Max frequency` is from one run, without varying `--seed`.

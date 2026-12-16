@@ -1284,13 +1284,13 @@ trigger: TXD falling at 17.333us
 | PC へ送る時間 | 0.355 s (4097 バイト、115 385 bps) | 計算・図5 |
 | 送信・受信のずれ | +0.16 %・−2.34 % (7-6 の範囲 −4.35〜+5.55 % の内側) | 計算 |
 | VCD の時刻 | 1 MS/s で 1 µs ごと、トリガは 1 024 000 000 ps | `test_la.py` |
-| 配置配線の速さ | 142.7〜148.8 MHz で、27 MHz に余裕 | nextpnr |
+| 配置配線の速さ | 74.8〜78.0 MHz で、27 MHz に余裕 | nextpnr |
 
 実機で確かめる数: 自作の物と AD3 の Logic の VCD が同じ並びになるか、USB シリアルで 115 200 bps が通るか、27 MS/s で値の変わり目が ±1 サンプルに収まるか。
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Icarus Verilog 12.0・Python 3.12・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の Verilog と Python を取り出して走らせた。
+Verilator 5.042・Icarus Verilog 12.0・Python 3.12・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 で、本文の Verilog と Python を取り出して走らせた。
 置き場は `sim/06-la-capture.v` (`capture.v`)・`sim/06-la.v` (`la.v`)・`sim/06-la-top.v` (`top.v`)・`sim/06-la-tb.v` (`tb_la.v`)・`sim/06-la.cst` (`la.cst`)・
 `sim/06-la.py` (`la.py`)・`sim/06-la-test.py` (`test_la.py`)。7-1 の `uart_tx.v` と 7-2 の `uart_rx.v` の写しを `sim/06-la-uart-tx.v`・`sim/06-la-uart-rx.v` に置いた (中身は元と同じ)。
 `test_la.py` は、隣に `la.py` が無ければ `06-la.py` を読むので、`sim/` の名前のままでも回る。
@@ -1303,9 +1303,9 @@ Verilator 5.042・Icarus Verilog 12.0・Python 3.12・Yosys 0.70+16・nextpnr-hi
 | `F` で止めたときの抜け (`sim/06-la-force-tb.v`、Icarus Verilog) | 抜けない | `div` 1・4・27 で抜け無し。直す前の `capture` は `div` 1 で毎回、4 で 4 通りのうち 1 通りで 1 個抜けた。上の試験 3 は入力が 0x55 のままなので、抜けが見えなかった | 合った |
 | `test_la.py` | 7 つとも ok | 7 つとも ok (`la_dump*.txt` 無しでは 4 つ ok・3 つ飛ばす) | 合った |
 | 9K の合成 | (本文に無い) | LUT 382 (102 + 67 + 61 + 152)、MUX2_LUT 162、FF 270 (DFF 70 + DFFE 4 + DFFR 9 + DFFRE 176 + DFFS 2 + DFFSE 9)、ALU 135、DPB 2、IBUF 10・OBUF 4 | 補足 |
-| 9K の配置配線 (`--freq 27`) | 142.7〜148.8 MHz | `Max frequency` 142.73〜148.83 MHz (`--seed` 1・2・3 と指定なしの 4 回、147.32 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 544、ALU 162、DFF 270、BSRAM 2 / 26、IOB 14 | 合った |
+| 9K の配置配線 (`--freq 27`) | 74.8〜78.0 MHz | `Max frequency` 74.81〜78.02 MHz (`--seed` 1・2・3 と指定なしの 4 回、77.98 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 544、ALU 162、DFF 270、BSRAM 2 / 26、IOB 14 | 合った |
 | 9K の `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
-| 20K の合成・配置配線・`.fs` (`top.v` はそのまま、`sim/06-la-20k.cst`、Yosys 0.70+16) | 通る | LUT4 544・DFF 270・BSRAM 2 / 46・IOB 14、最高周波数 288.52 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回。2026-12-16 に `capture` を直して回し直した)。nextpnr は `ch[2]` (77 番) の線を専用の道で引けないと警告 1 件を出し、ふつうの配線で引いた | 合った |
+| 20K の合成・配置配線・`.fs` (`top.v` はそのまま、`sim/06-la-20k.cst`、Yosys 0.70+16) | 通る | LUT4 544・DFF 270・BSRAM 2 / 46・IOB 14、最高周波数 166.69 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回。2026-12-16 に `capture` を直して回し直した)。nextpnr は `ch[2]` (77 番) の線を専用の道で引けないと警告 1 件を出し、ふつうの配線で引いた | 合った |
 | 図4・図5 の読み | X1 0x7F・X2 0x80、読み下し 0x44・0x80・0x81 | `logic-fence check` の読みと同じ | 合った |
 
 GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個なので、LUT は 6 %・フリップフロップは 4 % ほどに収まる。20K (GW2AR-18) では LUT4 544 / 20 736・DFF 270 / 15 552 で、どちらも 3 % に届かない。

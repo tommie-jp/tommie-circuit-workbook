@@ -675,7 +675,7 @@ IO_PORT "sec" IO_TYPE=LVCMOS33 DRIVE=8;
 | 桁上げの回路 (ALU) | 90 |
 | 入出力のバッファ (IBUF・OBUF) | 4 + 13 |
 | nextpnr の LUT4・ALU・DFF・IOB | 223・110・110・17 |
-| nextpnr の最高の周波数の見積り | 116.54〜133.12 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 109.51〜119.26 MHz (27 MHz で PASS) |
 
 GW1NR-9 の LUT は 8640 個、フリップフロップは 6480 個 (Sipeed の Tang Nano 9K のページ) なので、どちらも 1〜2 % に収まる。
 
@@ -1203,7 +1203,7 @@ PASS
 
 ### 合成・配置配線
 
-8-25 の 20K の打ち方で 3 手を通した (書き込みは未実行。yosys 0.70+16、nextpnr-himbaechel 0.11.1-63、gowin_pack (Apicula 0.35.dev3))。
+8-25 の 20K の打ち方で 3 手を通した (書き込みは未実行。yosys 0.70+16、nextpnr-himbaechel 0.11.1-179、gowin_pack (Apicula 0.37.dev29))。
 
 ```bash
 # WSL2 の bash
@@ -1222,12 +1222,12 @@ openFPGALoader -b tangnano20k clock.fs
 | 桁上げの回路 (ALU) | 90 |
 | 入出力のバッファ (IBUF・OBUF) | 4 + 13 |
 | nextpnr の LUT4 (LUT + ALU) | 220 / 20 736 |
-| nextpnr の ALU・DFF・IOB | 110・110 / 15 552・17 / 384 |
-| nextpnr の最高の周波数の見積り | 241.84〜266.95 MHz (27 MHz で PASS) |
+| nextpnr の ALU・DFF・IOB | 110・110 / 15 552・17 / 66 |
+| nextpnr の最高の周波数の見積り | 213.77〜220.12 MHz (27 MHz で PASS) |
 
 - GW2AR-18 の LUT4 は 20 736 個、フリップフロップは 15 552 個で、どちらも 1 % ほどに収まる
-- 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 241.84 MHz)
-- `clock.fs` は 4 618 782 バイト (gowin_pack)。書き込み (4 行目) は**未実行**
+- 最高の周波数は `--seed` 1・2・3 と指定なしの 4 回の幅 (指定なしは 218.34 MHz)
+- `clock.fs` は 4 618 824 バイト (gowin_pack)。書き込み (4 行目) は**未実行**
 - 9K の合成の結果は「Tang Nano 9K で組むとき」の表
 
 ## 計器の設定
@@ -1332,7 +1332,7 @@ Tang Nano 20K の 27 MHz の発振器の ppm は、Sipeed のページでは確�
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文の 10 の Verilog (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
+Verilator 5.042・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack で、本文の 10 の Verilog (`tick.v` `button.v` `digit.v` `seg7dec.v` `clock.v` `top.v`
 `top20k.v` `tb_clock.v` `tb_clock27m.v` `tb_clock20k.v`) を取り出して走らせ直した。置き場は `sim/04-clock.v` (`clock.v`)・`sim/04-clock-tick.v`・
 `sim/04-clock-button.v`・`sim/04-clock-digit.v`・`sim/04-clock-seg7dec.v`・`sim/04-clock-top.v`・
 `sim/04-clock-tb.v` (`tb_clock`)・`sim/04-clock-27m-tb.v` (`tb_clock27m`)。
@@ -1348,15 +1348,15 @@ Verilator 5.042・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63
 | 20K のボタンの向き (`tb_clock20k`) | `hhmm` (時分) 0000 → 0100 → 0101、PASS | 同じ (Verilator 5.053) | 合った |
 | 1 日の試験 (Verilator 5.053) | PASS | 11 行とも同じ値、PASS (16.9 秒) | 合った |
 | 合成 (20K、0.70+16、`-family gw2a`) | LUT 110 (28 + 17 + 17 + 48)・MUX2_LUT 23・FF 110・ALU 90・IBUF 4・OBUF 13 | 同じ | 合った |
-| 配置配線 (20K、`--freq 27`) | LUT4 220・ALU 110・DFF 110・IOB 17、241.84〜266.95 MHz | 同じ (`--seed` 1・2・3 が 252.65・248.88・266.95 MHz、指定なしが 241.84 MHz。すべて PASS at 27.00 MHz) | 合った |
-| `gowin_pack` (20K) | 4 618 782 バイト | 同じ | 合った |
+| 配置配線 (20K、`--freq 27`) | LUT4 220・ALU 110・DFF 110・IOB 17、213.77〜220.12 MHz | 同じ (`--seed` 1・2・3 が 213.77・220.12・217.06 MHz、指定なしが 218.34 MHz。すべて PASS at 27.00 MHz) | 合った |
+| `gowin_pack` (20K) | 4 618 824 バイト | 同じ | 合った |
 | 1 日のずれ | ±50 ppm で ±4.3 s、±20 ppm で ±1.7 s | 0.0864 × 50 = 4.32、0.0864 × 20 = 1.73 | 合った |
 | ベース電流 | 約 2.6 mA | (3.3 − 0.75) ÷ 1 kΩ = 2.55 mA | 合った |
 | 合成 (9K、Yosys 0.70+16) | LUT 113 (33 + 16 + 15 + 49)・MUX2_LUT 30・FF 110 (4 + 64 + 30 + 6 + 6)・ALU 90・IBUF 4・OBUF 13 | 同じ | 合った |
-| 配置配線 (9K、nextpnr-himbaechel 0.11.1-63、`--freq 27`) | 116.54〜133.12 MHz、LUT4 223 | `Max frequency` 116.54〜133.12 MHz (`--seed` 1・2・3 と指定なしの 4 回、120.98 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 223、ALU 110、DFF 110、IOB 17 | 合った |
+| 配置配線 (9K、nextpnr-himbaechel 0.11.1-179、`--freq 27`) | 109.51〜119.26 MHz、LUT4 223 | `Max frequency` 109.51〜119.26 MHz (`--seed` 1・2・3 と指定なしの 4 回、110.90 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 223、ALU 110、DFF 110、IOB 17 | 合った |
 | `gowin_pack` (9K) | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
 
-配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で走らせた。
+配置配線は OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179 で走らせた。
 9K の nextpnr の LUT4 223 と ALU 110 は、LUT 113 に ALU 110 (桁上げの入口・出口の分を含む) を足した数と読める。
 確かめていない数: 実機の点灯・セグメントの電流 (4〜6 mA)・発振器の ppm・図4・図5 の AD3 の測定・20K と 9K への書き込みと実物のボタンの向き。
 

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: cbfadd3697c17416aa8286ad5762e0c2ee104b20
+ja: a366e9663e90d54b8518f63f2b1405e988614a47
 ---
 
 # 15-2 Reading and Writing the PSRAM of the 9K — 64 Mbit of Memory inside the Package
@@ -375,11 +375,11 @@ Simulation values and calculated values. Not measured on hardware.
 | time CS# is held low | 1.52 µs (4 µs or less) | — |
 | time for initialization | 305 µs | — |
 | resources used | LUT4 441, ALU 134, DFF 226 (as nextpnr counts) | — |
-| maximum clock frequency | 131.79 MHz (nextpnr estimate; PASS at 27 MHz) | — |
+| maximum clock frequency | 96.08 MHz (nextpnr estimate; PASS at 27 MHz) | — |
 
 ## Verification by simulation
 
-Run with Icarus Verilog 12.0 and Verilator 5.042. Synthesis with Yosys 0.70+16, place-and-route with nextpnr-himbaechel 0.11.1-63, the bitstream with gowin_pack (Apicula 0.35.dev3).
+Run with Icarus Verilog 12.0 and Verilator 5.042. Synthesis with Yosys 0.70+16, place-and-route with nextpnr-himbaechel 0.11.1-179, the bitstream with gowin_pack (Apicula 0.37.dev29).
 The files are `sim/02-psram-9k-ctrl.v`, `-test.v`, `-top.v`, `.cst`, the model `-model.v` and the test bench `-tb.v` (the transmitter is `sim/01-uart-tx.v` of 7-1; the location check is `sim/03-sdram-20k-sipcheck.py` of 15-3).
 
 The model reads the command and address on both edges and imitates configuration register 0, writes (with the RWDS mask) and reads. It checks the wait (150 µs), the CS# time (4 µs), the times before and after the data (0.6 ns) and whether CK# is the inverse of CK, and counts the violations.
@@ -396,9 +396,9 @@ The model reads the command and address on both edges and imitates configuration
 | deliberate break 2: count the latency one short (`LAT` = 5) | becomes `FAIL` | `FAIL`, all 1024 words differ | Agrees |
 | deliberate break 3: count one too many (`LAT` = 7) | becomes `FAIL` | `FAIL` with addresses in sequence (1023 words). **With addresses 2049 apart it shows `PASS` and misses it** | Conditional |
 | setting without doubling (`CR0` = `0x8FE7`, `LAT` = 3) | `PASS` | `PASS`, 70 clocks per word | Agrees |
-| synthesis, place-and-route | goes through | went through. LUT4 441, ALU 134, DFF 226, 131.79 MHz | Agrees |
+| synthesis, place-and-route | goes through | went through. LUT4 441, ALU 134, DFF 226, 96.08 MHz | Agrees |
 | locations of the 26 PSRAM wires | as in the Apicula table | all 26 at the locations in the table (`pnr.json` compared with the table). 0 differ | Agrees |
-| `gowin_pack` | a `.fs` is made | 2,069,320 bytes | Agrees |
+| `gowin_pack` | a `.fs` is made | 2,069,362 bytes | Agrees |
 
 Why "deliberate break 3" misses it: writing one CK late puts the data into the neighboring address (continuing CK advances to the next word). Reading one late reads the neighboring address, so if the addresses are far apart the results still agree.
 With addresses in sequence, the next write destroys the neighboring word, so it is found. The top level put on the board runs the addresses in sequence (`STEP` = 1).

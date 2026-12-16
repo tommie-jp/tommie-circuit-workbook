@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 8535efa99c577e936f50d67028812d54b4815762
+ja: c9f3813c2c4c5e5b30eff97b956a8c80198bc37d
 ---
 
 # 8-13 Signals to the breadboard stay at 3 MHz or below — divide a fast clock before taking it out
@@ -231,7 +231,7 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | ALU | 30 |
 | FF | 21 (DFFR 18, DFFS 3) |
 | LUT4 of nextpnr (LUT + ALU) | 74 / 20,736 |
-| Estimated maximum frequency (nextpnr) | 443.07 MHz (PASS at 27 MHz) |
+| Estimated maximum frequency (nextpnr) | 180.86 MHz (PASS at 27 MHz) |
 
 There are 21 FFs: the counters of 4 + 5 + 9 bits and the 3 output FFs (4 + 5 + 9 + 3 = 21).
 
@@ -241,7 +241,7 @@ The tools also passed a circuit with only `assign out_raw = clk;` (`top_raw`). T
 
 | Circuit | Result |
 | --- | --- |
-| `top_raw` (27 MHz straight to a pin) | synthesis, place-and-route and bitstream generation all **passed with no error** (IOB 2 / 384, `.fs` 4,618,782 bytes) |
+| `top_raw` (27 MHz straight to a pin) | synthesis, place-and-route and bitstream generation all **passed with no error** (IOB 2 / 66, `.fs` 4,618,824 bytes) |
 
 **The tools do not stop you from taking a signal that is too fast to the breadboard.** You watch it yourself.
 Before taking a signal to a pin, check in `top.v` that the signal sent out by `assign` is not the 27 MHz clock itself.
@@ -476,9 +476,9 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 | ALU | 30 |
 | FF | 21 |
 | LUT4 of nextpnr (LUT + ALU) | 75 / 8,640 |
-| Estimated maximum frequency (nextpnr) | 222.22 MHz (PASS at 27 MHz) |
+| Estimated maximum frequency (nextpnr) | 102.38 MHz (PASS at 27 MHz) |
 
-- `top_raw` (27 MHz straight to a pin) also passed with no error on the 9K (IOB 2 / 276, `.fs` 2,069,320 characters). As with the 1.8 V pins of the 9K (8-5), the tools do not stop you
+- `top_raw` (27 MHz straight to a pin) also passed with no error on the 9K (IOB 2 / 71, `.fs` 2,069,362 characters). As with the 1.8 V pins of the 9K (8-5), the tools do not stop you
 - **`IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used for the lines measured in this book (0-3). IO38, IO37 and IO36 are 3.3 V
 - The board name is `tangnano9k` (`openFPGALoader -b tangnano9k`. Not run)
 
@@ -539,7 +539,7 @@ Taking 27 MHz (or 108 MHz) to a pin and measuring it is outside the scope of thi
 
 ## Verification by simulation
 
-The files of the text and of the 9K subsection were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+The files of the text and of the 9K subsection were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack.
 The files are `sim/13-divide-for-breadboard-clkdiv.v` `sim/13-divide-for-breadboard-20k.v` `sim/13-divide-for-breadboard-20k.cst`
 `sim/13-divide-for-breadboard-20k-tb.v` `sim/13-divide-for-breadboard-raw.v` (`top_raw`) `sim/13-divide-for-breadboard-raw-20k.cst`,
 and for the 9K `sim/13-divide-for-breadboard.v` `sim/13-divide-for-breadboard.cst` `sim/13-divide-for-breadboard-tb.v`.
@@ -551,14 +551,14 @@ and for the 9K `sim/13-divide-for-breadboard.v` `sim/13-divide-for-breadboard.cs
 | 20K, H and L of `out_1m` | 1300, 1400 | same | Agrees |
 | 20K, H and L of `out_100k` | 1350, 1350 | same | Agrees |
 | 20K synthesis (0.70+16, `-family gw2a`) | LUT 32, MUX2_LUT 12, ALU 30, FF 21 | same (LUT1 11, LUT2 5, LUT3 7, LUT4 9, DFFR 18, DFFS 3) | Agrees |
-| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74, 443.07 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5 / 384. `.fs` 4,618,782 bytes) | Agrees |
-| 20K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 384, `.fs` 4,618,782 bytes | same (`No Fmax available`) | Agrees |
+| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74, 180.86 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5 / 66. `.fs` 4,618,824 bytes) | Agrees |
+| 20K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 66, `.fs` 4,618,824 bytes | same (`No Fmax available`) | Agrees |
 | 9K, H and L of `top_div` | same as the 20K | same (1200, 1500; 1300, 1400; 1350, 1350) | Agrees |
 | 9K synthesis (0.70+16) | LUT 33, MUX2_LUT 12, ALU 30, FF 21 | same (DFFR 18, DFFS 3) | Agrees |
-| 9K nextpnr | LUT4 75, 222.22 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5) | Agrees |
-| 9K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 276, `.fs` 2,069,320 | same (`No Fmax available`) | Agrees |
+| 9K nextpnr | LUT4 75, 102.38 MHz (PASS at 27 MHz) | same (ALU 42, DFF 21, IOB 5) | Agrees |
+| 9K place-and-route and bitstream of `top_raw` | no error, IOB 2 / 71, `.fs` 2,069,362 | same (`No Fmax available`) | Agrees |
 
-The 20K place and route was run again after moving `out_100k` from pin 75 to pin 77. The estimated maximum frequency changed from 416.84 MHz to 443.07 MHz (the placement changed), and the other numbers stayed the same.
+The 20K place and route was run again after moving `out_100k` from pin 75 to pin 77. Only the estimated maximum frequency changed (because the placement changed); the other numbers stayed the same.
 No numbers are left unchecked (programming and measurement have not been run).
 
 ## Sources

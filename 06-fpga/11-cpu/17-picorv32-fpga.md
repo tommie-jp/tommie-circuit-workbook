@@ -44,7 +44,7 @@ IO27 の線を外すのは、この題の回路が IO27 を使わず、使わな
 | 項目 | 決め | 理由 |
 | --- | --- | --- |
 | 回路 | 11-13 の `rv_frame.v`・`rv_cpu.v` (PicoRV32) をそのまま。足すのは最上位の `top.v` だけ | Soft-FPGA (11-16) と同じ `.v` を載せる |
-| クロック | ボードの 27 MHz をそのまま | 20K の配置配線の見積りで最高 150.2〜156.3 MHz (9K は 73.8〜83.7 MHz)。余裕がある。PLL も分周も要らない |
+| クロック | ボードの 27 MHz をそのまま | 20K の配置配線の見積りで最高 118.2〜122.6 MHz (9K は 57.1〜62.8 MHz)。余裕がある。PLL も分周も要らない |
 | RAM | 4 KB (1024 語)。中身は `$readmemh("blink.hex")` | 合成の道具は `$readmemh` を読んで、ブロック RAM の初めの値にする (8-24)。11-16 の `initial` の並びは要らない |
 | UART | 115 200 bps、8N1 (27 MHz ÷ 234 = 115 385 bps) | 11-13 の試験台と同じ |
 | リセット | 電源を入れた直後の 15 クロックと、S1 を押している間 | 11-12 の `top.v` と同じ作り。20K の S1 は押すと 1 なので、包み (`top20k`) で反転する |
@@ -164,12 +164,12 @@ PASS
 Verilator と iverilog で同じ
 == Yosys 0.70+16 synth_gowin -family gw2a top20k
 ALU 368  DFF 93  DFFE 221  DFFR 69  DFFRE 231  DFFS 1  DFFSE 12  IBUF 2  LUT1 98  LUT2 174  LUT3 475  LUT4 710  MUX2_LUT5 243  MUX2_LUT6 22  MUX2_LUT7 6  MUX2_LUT8 1  OBUF 3  RAM16SDP4 32  SPX9 2
-20K nextpnr --seed なし: 150.22 MHz (PASS at 27.00 MHz)
-20K nextpnr --seed 1: 150.15 MHz (PASS at 27.00 MHz)
-20K nextpnr --seed 2: 153.70 MHz (PASS at 27.00 MHz)
-20K nextpnr --seed 3: 156.30 MHz (PASS at 27.00 MHz)
+20K nextpnr --seed なし: 119.89 MHz (PASS at 27.00 MHz)
+20K nextpnr --seed 1: 122.55 MHz (PASS at 27.00 MHz)
+20K nextpnr --seed 2: 121.94 MHz (PASS at 27.00 MHz)
+20K nextpnr --seed 3: 118.19 MHz (PASS at 27.00 MHz)
 == 20K の Device utilisation (--seed なし)
-                   IOB:       5/    384     1%
+                   IOB:       5/     66     7%
                   LUT4:    2111/  20736    10%
              MUX2_LUT5:     243/  10368     2%
              MUX2_LUT6:      22/   5184     0%
@@ -179,7 +179,7 @@ ALU 368  DFF 93  DFFE 221  DFFR 69  DFFRE 231  DFFS 1  DFFSE 12  IBUF 2  LUT1 98
                    DFF:     819/  15552     5%
              RAM16SDP4:      32/    648     4%
                  BSRAM:       2/     46     4%
-rv20k.fs: 7261470 バイト
+rv20k.fs: 7261512 バイト
 ```
 
 この後に 9K の合成・配置配線・ビットストリーム作りの出力が続き、最後に `PASS (全部)` と出る。9K の分の出力は下の「Tang Nano 9K で組むとき」に置いた。
@@ -188,7 +188,7 @@ rv20k.fs: 7261470 バイト
 
 ### 合成と配置配線の結果
 
-OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で、20K (GW2AR-18) に向けて数えた (`--seed` 指定なし)。
+OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179 で、20K (GW2AR-18) に向けて数えた (`--seed` 指定なし)。
 
 | 種類 | 数 | GW2AR-18 の中の割合 |
 | --- | --- | --- |
@@ -197,20 +197,20 @@ OSS CAD Suite の Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で、20K (GW2A
 | 桁上げの回路 (ALU) | 398 | 2 % |
 | ブロック RAM (BSRAM) | 2 (4 KB の RAM) | 46 の 4 % |
 | 分散 RAM (RAM16SDP4) | 32 (PicoRV32 のレジスタ x0〜x31) | 648 の 4 % |
-| 入出力 (IOB) | 5 | 1 % |
+| 入出力 (IOB) | 5 | 7 % |
 
 | `--seed` | 最高周波数 (配置配線の後) | 27 MHz で |
 | --- | --- | --- |
-| 指定なし | 150.22 MHz | PASS |
-| 1 | 150.15 MHz | PASS |
-| 2 | 153.70 MHz | PASS |
-| 3 | 156.30 MHz | PASS |
+| 指定なし | 119.89 MHz | PASS |
+| 1 | 122.55 MHz | PASS |
+| 2 | 121.94 MHz | PASS |
+| 3 | 118.19 MHz | PASS |
 
 - yosys の数え方では LUT 1 457・フリップフロップ 627・ALU 368 (上の出力)。nextpnr は配置のときに足す分を含めて数えるので多くなる
 - 4 KB の RAM はブロック RAM 2 個 (`SPX9`) に入った。バイトごとに書ける RAM として読み取られている
-- 一番遅い道は、RAM から読んだデータが PicoRV32 の中の `reg_out` に入るまでで、6.66 ns
-- 11-12 の 6502 (20K で LUT 1 410、最高 60.47 MHz) と比べると、LUT は 1.5 倍で、最高周波数は 2.5 倍。PicoRV32 は 1 命令を何クロックにも分ける作りなので、1 クロックの中の仕事が少ない
-- `rv20k.fs` (7 261 470 バイト) までできた。書き込むには `openFPGALoader -b tangnano20k rv20k.fs` (8-25)。**書き込みは未実行**
+- 一番遅い道は、RAM から読んだデータが PicoRV32 の中の `reg_out` に入るまでで、8.34 ns
+- 11-12 の 6502 (20K で LUT 1 410、最高 46.28 MHz) と比べると、LUT は 1.5 倍で、最高周波数は 2.6 倍。PicoRV32 は 1 命令を何クロックにも分ける作りなので、1 クロックの中の仕事が少ない
+- `rv20k.fs` (7 261 512 バイト) までできた。書き込むには `openFPGALoader -b tangnano20k rv20k.fs` (8-25)。**書き込みは未実行**
 
 ### Tang Nano 9K で組むとき
 
@@ -258,12 +258,12 @@ gowin_pack -d GW1N-9C -o rv.fs rv_pnr.json
 ```text
 == Yosys 0.70+16 synth_gowin top
 ALU 368  DFF 93  DFFE 221  DFFR 69  DFFRE 232  DFFS 1  DFFSE 12  IBUF 2  LUT1 113  LUT2 140  LUT3 419  LUT4 751  MUX2_LUT5 205  MUX2_LUT6 19  MUX2_LUT7 5  MUX2_LUT8 1  OBUF 3  RAM16SDP4 32  SPX9 2
-nextpnr --seed なし: 75.64 MHz (PASS at 27.00 MHz)
-nextpnr --seed 1: 73.84 MHz (PASS at 27.00 MHz)
-nextpnr --seed 2: 74.87 MHz (PASS at 27.00 MHz)
-nextpnr --seed 3: 83.65 MHz (PASS at 27.00 MHz)
-== nextpnr-0.11.1-63-g44a6c739 の Device utilisation (--seed なし)
-                   IOB:       5/    276     1%
+nextpnr --seed なし: 62.23 MHz (PASS at 27.00 MHz)
+nextpnr --seed 1: 57.08 MHz (PASS at 27.00 MHz)
+nextpnr --seed 2: 62.83 MHz (PASS at 27.00 MHz)
+nextpnr --seed 3: 62.70 MHz (PASS at 27.00 MHz)
+== nextpnr-0.11.1-179-g2747fb63 の Device utilisation (--seed なし)
+                   IOB:       5/     71     7%
                   LUT4:    2077/   8640    24%
              MUX2_LUT5:     205/   4320     4%
              MUX2_LUT6:      19/   2160     0%
@@ -273,7 +273,7 @@ nextpnr --seed 3: 83.65 MHz (PASS at 27.00 MHz)
                    DFF:     820/   6480    12%
              RAM16SDP4:      32/    270    11%
                  BSRAM:       2/     26     7%
-rv.fs: 3556680 バイト
+rv.fs: 3556722 バイト
 PASS (全部)
 ```
 
@@ -284,11 +284,11 @@ PASS (全部)
 | 桁上げの回路 (ALU) | 398 | 6 % |
 | ブロック RAM (BSRAM) | 2 (4 KB の RAM) | 26 の 7 % |
 | 分散 RAM (RAM16SDP4) | 32 (PicoRV32 のレジスタ x0〜x31) | 270 の 11 % |
-| 入出力 (IOB) | 5 | 1 % |
+| 入出力 (IOB) | 5 | 7 % |
 
-- 最高周波数は 73.84〜83.65 MHz (`--seed` 指定なし・1・2・3 の 4 回)。どれも 27 MHz で PASS
-- yosys の数え方では LUT 1 423・フリップフロップ 628・ALU 368。一番遅い道は PicoRV32 の中 (命令の種類の信号から状態 `cpu_state` まで) で、13.2 ns
-- 11-12 の 6502 の 9K (11-20 で数えて LUT 1 443、最高 33〜43 MHz) と比べると、LUT は 1.4 倍で、最高周波数は 2 倍ほど
+- 最高周波数は 57.08〜62.83 MHz (`--seed` 指定なし・1・2・3 の 4 回)。どれも 27 MHz で PASS
+- yosys の数え方では LUT 1 423・フリップフロップ 628・ALU 368。一番遅い道は PicoRV32 の中 (演算の入力 `pcpi_rs1` から大小の比較を通って結果の `alu_out_q` まで) で、16.07 ns
+- 11-12 の 6502 の 9K (11-20 で数えて LUT 1 443、最高 22.6〜25.3 MHz で 27 MHz に届かない) と比べると、LUT は 1.4 倍で、最高周波数は 2.5 倍ほど
 
 </details>
 
@@ -369,14 +369,14 @@ trigger: TXD falling at 0s
 | `pin0` の周期 | 1.1125 ms (899 Hz、図1 の ΔX) | (測って書く)。見積りは 0.23〜0.46 s | 同じ測り方で比べられる |
 | 1 秒の命令の数 | 540 万命令/s (6008 ÷ 1.1125 ms) | (測って書く)。見積りは 1.3 万〜2.6 万命令/s | 見積りが合っていれば 200〜400 倍 |
 | 1 字の間隔 | 86.74 µs (2342 クロック) | 162 クロック (1 ビット 16 クロックにしたため) | UART の速さは、クロックの数で決めている |
-| 最高周波数 (配置配線の見積り) | 150.2〜156.3 MHz (4 回) | — | 27 MHz の 5.6 倍。PLL (8-10) で上げる余地がある |
+| 最高周波数 (配置配線の見積り) | 118.2〜122.6 MHz (4 回) | — | 27 MHz の 4.4 倍。PLL (8-10) で上げる余地がある |
 | LUT・フリップフロップ・ブロック RAM | 2 111・819・2 | — (`.uf2` は 123 392 バイト) | GW2AR-18 の 10 % |
 
 PC の Verilator では、同じ回路が 1 秒に 1200〜1300 万クロック回った (11-16 の参考の値)。27 MHz の実物の FPGA は、その 2 倍ほどの速さで動くことになる。
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・iverilog 12・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 (OSS CAD Suite) で `sim/17-rv-top-run.sh` を走らせた。
+Verilator 5.042・iverilog 12・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 (OSS CAD Suite) で `sim/17-rv-top-run.sh` を走らせた。
 PicoRV32 は YosysHQ/picorv32 の `ef203c2`。置き場は `sim/17-rv-top.v` (`top.v`)・`sim/17-rv-top-20k.v` (`top20k.v`)・`sim/17-rv-top-20k.cst` (`rv-20k.cst`)・`sim/17-rv-top.cst` (`rv.cst`)・`sim/17-rv-top-tb.v`・`sim/16-blink.hex` (`blink.hex`)・
 `sim/16-rv-pico.vlt` (`lint.vlt`) と、11-13 の `sim/13-rv-frame.v`・`sim/13-rv-cpu-picorv32.v`。
 
@@ -389,11 +389,11 @@ PicoRV32 は YosysHQ/picorv32 の `ef203c2`。置き場は `sim/17-rv-top.v` (`t
 | 1 秒の命令の数 | 540 万 | 27 000 000 × 3004 ÷ 15 019 = 5 400 359 | 合った (計算) |
 | 最初のスタートビット | S1 を離して 55 クロックほど | 試験台は 56 クロックめで気づく (立ち下がりは 55) | 合った |
 | 合成 (20K、`-family gw2a`、`top20k` を最上位) | LUT 1 457・フリップフロップ 627・ALU 368・SPX9 2 | LUT1 98 + LUT2 174 + LUT3 475 + LUT4 710、DFF の 6 種の和 627 | 合った |
-| 配置配線 (20K) | LUT4 2 111・DFF 819・BSRAM 2、最高 150.15〜156.30 MHz | 「動かす」の出力のとおり | 合った |
-| ビットストリーム (20K) | `rv20k.fs` ができる | 7 261 470 バイト | 合った |
+| 配置配線 (20K) | LUT4 2 111・DFF 819・BSRAM 2、最高 118.19〜122.55 MHz | 「動かす」の出力のとおり | 合った |
+| ビットストリーム (20K) | `rv20k.fs` ができる | 7 261 512 バイト | 合った |
 | 合成 (9K) | LUT 1 423・フリップフロップ 628・ALU 368・SPX9 2 | LUT1 113 + LUT2 140 + LUT3 419 + LUT4 751、DFF の 6 種の和 628 | 合った |
-| 配置配線 (9K) | LUT4 2 077・DFF 820・BSRAM 2、最高 73.84〜83.65 MHz | 「Tang Nano 9K で組むとき」の出力のとおり | 合った |
-| ビットストリーム (9K) | `rv.fs` ができる | 3 556 680 バイト | 合った |
+| 配置配線 (9K) | LUT4 2 077・DFF 820・BSRAM 2、最高 57.08〜62.83 MHz | 「Tang Nano 9K で組むとき」の出力のとおり | 合った |
+| ビットストリーム (9K) | `rv.fs` ができる | 3 556 722 バイト | 合った |
 
 確かめていない数: 実機 (20K・9K とも) への書き込み・端末の表示・図1 と図2 の AD3 での測定。使わないピン (20K の IO27、9K の IO28) の扱いは確かめていない (線を外す手順にした)。
 

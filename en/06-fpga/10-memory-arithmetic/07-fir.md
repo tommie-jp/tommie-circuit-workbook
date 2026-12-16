@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: b644c805b4612b46b4cc74ab13df1597e56d9ab2
+ja: 80ad6f1c33cfefcac06d9a527aeddc35cb072429
 ---
 
 # 10-7 FIR filter
@@ -635,7 +635,7 @@ openFPGALoader -b tangnano20k fir_top.fs
 The testbench `tb_fir_sweep` (`sim/07-fir-sweep-tb.v`) connects a model that imitates the behavior of the MCP3008 to `fir_top`.
 The model freezes the input voltage as 10 bits on the 13th falling edge of CLK and puts out B9 to B0 from the 14th on.
 It changes the frequency of the input sine over 23 points from 100 Hz to 19.5 kHz, treats `dac` as the voltage 3.3 V × `dac` ÷ 256, and takes the component at the input frequency on every 27 MHz clock (the same quantity the Network Analyzer measures).
-The results are written to `07-fir-sweep.csv` and overlaid as ○ in Fig. 5. lint gave 0 warnings, and place-and-route passed at 27 MHz (maximum 159.85 MHz; run again after moving the SPI pins off positions 21 and 22 (IO52, IO53) and adding `initial`).
+The results are written to `07-fir-sweep.csv` and overlaid as ○ in Fig. 5. lint gave 0 warnings, and place-and-route passed at 27 MHz (maximum 145.03 MHz; run again after moving the SPI pins off positions 21 and 22 (IO52, IO53) and adding `initial`).
 
 ### Building on the Tang Nano 9K
 
@@ -870,7 +870,7 @@ IO_PORT "dac[1]" IO_TYPE=LVCMOS33;
 IO_PORT "dac[0]" IO_TYPE=LVCMOS33;
 ```
 
-The steps are the same as for the 9K in 8-4 (programming not done; yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack).
+The steps are the same as for the 9K in 8-4 (programming not done; yosys 0.70+16, nextpnr-himbaechel 0.11.1-179, gowin_pack).
 
 ```bash
 # bash on WSL2
@@ -893,12 +893,12 @@ openFPGALoader -b tangnano9k fir_top_9k.fs
 | FF (DFFR, DFFRE, DFFSE) | 78 (6 + 71 + 1) |
 | IBUF, OBUF | 3, 11 |
 | nextpnr LUT4 (LUT + ALU) | 199 / 8 640 |
-| nextpnr ALU, DFF, IOB | 42, 78 / 6 480, 14 / 276 |
-| nextpnr maximum frequency estimate | 94.82–102.34 MHz (PASS at 27 MHz) |
+| nextpnr ALU, DFF, IOB | 42, 78 / 6 480, 14 / 71 |
+| nextpnr maximum frequency estimate | 77.38–86.93 MHz (PASS at 27 MHz) |
 
 - lint gives 0 warnings (Verilator 5.053). `tb_fir_sweep_9k` (`sim/07-fir-sweep-9k-tb.v`) is `tb_fir_sweep` with `fir_top` replaced by `fir_top_9k`; it gives PASS (10 483 samples), and the gains of the 23 points are the same values as `07-fir-sweep.csv` (5 kHz −2.94 dB, 10 kHz −12.77 dB, 15 kHz −35.94 dB)
 - There are 0 multipliers (MULT9X9 and others) on the 9K too. It uses about 2 % of the 8 640 LUT4s of the GW1NR-9, and fits easily, like the 20K (LUT4 182 / 20 736)
-- The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (98.41 MHz without a seed). `fir_top_9k.fs` is 2 069 320 bytes. Programming has **not been done**
+- The maximum frequency is the range over 4 runs, `--seed` 1, 2, 3 and none (86.93 MHz without a seed). `fir_top_9k.fs` is 2 069 362 bytes. Programming has **not been done**
 
 </details>
 
@@ -959,7 +959,7 @@ notes:
 
 ## Verification by simulation
 
-`sim/07-fir.v` (`fir5`), `sim/07-fir-tb.v` (`tb_fir`), `sim/07-fir-top.v` (`fir_top`), `sim/07-fir-top.cst` and `sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) were run with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+`sim/07-fir.v` (`fir5`), `sim/07-fir-tb.v` (`tb_fir`), `sim/07-fir-top.v` (`fir_top`), `sim/07-fir-top.cst` and `sim/07-fir-sweep-tb.v` (`tb_fir_sweep`) were run with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The wrapper, constraints and sweep of the 9K are `sim/07-fir-top-9k.v` (`fir_top_9k`), `sim/07-fir-top-9k.cst` and `sim/07-fir-sweep-9k-tb.v` (`tb_fir_sweep_9k`), run with Verilator 5.053.
 In `sim/` of this exercise the 20K came first, so `07-fir-top` without a mark is the 20K and `-9k` is the 9K (the opposite of `-20k` in the exercises of Chapter 12).
 After `ce` was added to `fir5`, all the items of the first half were run again.
@@ -978,13 +978,13 @@ After `ce` was added to `fir5`, all the items of the first half were run again.
 | SPI command and CLK count | 0x01 0xF0 0x00 (CH7), 24 CLKs | all 10 483 samples (PASS) | Agrees |
 | sampling frequency | 40 kHz | 10 483 samples in 262 ms (40.0 kHz) | Agrees |
 | sweep gain (○ in Fig. 5) | calculated (FIR and hold) 5 kHz −2.98 dB, 10 kHz −13.0 dB, 15 kHz −35.5 dB | −2.94, −12.8, −35.9 dB | Agrees (the difference is the rounding to 8 bits) |
-| place-and-route (20K, 27 MHz) | passes | maximum 159.85 MHz (after moving the SPI pins and adding `initial`). LUT4 182, ALU 52, DFF 78, IOB 14 | Agrees |
+| place-and-route (20K, 27 MHz) | passes | maximum 145.03 MHz (after moving the SPI pins and adding `initial`). LUT4 182, ALU 52, DFF 78, IOB 14 | Agrees |
 | connections of Fig. 3 and Fig. 4 | the same | same netlist (`npm run parity`) | Agrees |
 | lint of the 9K (`-Wall`, `fir_top_9k` as top level) | 0 warnings | 0 | Agrees |
 | sweep of the 9K (`tb_fir_sweep_9k`) | PASS, the 23 points the same as `07-fir-sweep.csv` | the same (10 483 samples, no difference with `diff`) | Agrees |
 | synthesis of the 9K (0.70+16) | LUT 157, ALU 35, FF 78, 0 multipliers | the same | Agrees |
-| place-and-route of the 9K (27 MHz) | 94.82–102.34 MHz. LUT4 199, ALU 42, DFF 78, IOB 14 | the same (`--seed` 1, 2, 3 gave 98.78, 94.82, 102.34 MHz, no seed 98.41 MHz) | Agrees |
-| `gowin_pack` of the 9K | 2 069 320 bytes | the same | Agrees |
+| place-and-route of the 9K (27 MHz) | 77.38–86.93 MHz. LUT4 199, ALU 42, DFF 78, IOB 14 | the same (`--seed` 1, 2, 3 gave 83.18, 77.38, 82.99 MHz, no seed 86.93 MHz) | Agrees |
+| `gowin_pack` of the 9K | 2 069 362 bytes | the same | Agrees |
 | connections of Fig. 6 and Fig. 7 | the same | same netlist (`npm run parity`) | Agrees |
 
 The gain table (cos<sup>4</sup>) was worked out by arithmetic, and 23 points were checked by the sweep with the MCP3008 model attached (Fig. 5). The model imitates only the CLK counting and the way B9 to B0 come out; it has no ADC error, noise or input capacitance.

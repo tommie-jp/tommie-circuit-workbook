@@ -465,7 +465,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63、ビットストリームは gowin_pack (Apicula 0.35.dev3)。
+Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-179、ビットストリームは gowin_pack (Apicula 0.37.dev29)。
 置き場は `sim/07-tf-card-spi.v` と、20K の `sim/07-tf-card-spi-top-20k.v`・`sim/07-tf-card-spi-20k.cst`、9K の `sim/07-tf-card-spi-top.v`・`sim/07-tf-card-spi.cst`。
 試験は `sim/07-tf-card-spi-model.v` と、`sim/07-tf-card-spi-20k-tb.v`・`sim/07-tf-card-spi-tb.v` (20K と 9K)。
 `spi_byte` は 15-6 の原本 (`sim/06-spi-flash-read-spi-byte.v`)、`uart_tx` は 7-1 の原本。
@@ -485,12 +485,12 @@ ACMD41 は引数の HCS が 1 のときだけ進み、3 回めで 00 を返す�
 | 読み終えるまで | 16.46 ms | 16.46 ms (20K・9K) | 合った |
 | 古いカードのモデル (`V1` = 1) | `01 05 FF FF FF FF` で `err` = 1 | 同じ (20K で回し直した) | 合った |
 | 20K の合成 (`-family gw2a`) | (記載なし) | LUT 348・MUX2_LUT 137・ALU 76・DFF 142 (DFF 21・DFFE 4・DFFR 3・DFFRE 95・DFFSE 19) | — |
-| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 442・ALU 94・DFF 142・IOB 9 | 同じ (LUT4 442 / 20,736、IOB 9 / 384) | 合った |
-| 20K の最高の周波数 | (記載なし) | 238.95 MHz (27 MHz で PASS。配置のたびに動く) | — |
-| 20K の `gowin_pack` | `.fs` ができる | 4,618,782 バイト | 合った |
+| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 442・ALU 94・DFF 142・IOB 9 | 同じ (LUT4 442 / 20,736、IOB 9 / 66) | 合った |
+| 20K の最高の周波数 | (記載なし) | 184.43 MHz (27 MHz で PASS。配置のたびに動く) | — |
+| 20K の `gowin_pack` | `.fs` ができる | 4,618,824 バイト | 合った |
 | 9K の nextpnr の使用量 | LUT4 391・ALU 94・DFF 142・IOB 9 | 同じ | 合った |
-| 9K の最高の周波数 | (記載なし) | 130.99 MHz (27 MHz で PASS。配置のたびに動く) | — |
-| 9K の `gowin_pack` | `.fs` ができる | 2,069,320 バイト | 合った |
+| 9K の最高の周波数 | (記載なし) | 89.73 MHz (27 MHz で PASS。配置のたびに動く) | — |
+| 9K の `gowin_pack` | `.fs` ができる | 2,069,362 バイト | 合った |
 
 モデルと回路は同じ資料を読んで同じ人が書いたので、**資料の読み違いはこの試験では見つからない。** 実物のカードで確かめるまで、初期化の順は「資料のとおりに書いた」にとどまる。
 確かめていない数: 書き込み、実物のカードの答えと時間 (どれも実機が要る)。

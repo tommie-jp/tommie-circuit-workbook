@@ -90,8 +90,8 @@ vvp -n io.out
 ## 合成と配置配線
 
 8-25 の 20K の 4 手のうち 3 手 (`synth_gowin -family gw2a`・`--device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C`・`gowin_pack -d GW2A-18C`) を、
-OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 (`--freq 27`)・gowin_pack (Apicula 0.35.dev3) で通した (書き込みは未実行)。
-LUT4 69・ALU 24・DFF 40・IOB 11。`Max frequency` は 347.46 MHz (PASS at 27.00 MHz)。
+OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 (`--freq 27`)・gowin_pack (Apicula 0.37.dev29) で通した (書き込みは未実行)。
+LUT4 69・ALU 24・DFF 40・IOB 11。`Max frequency` は 323.00 MHz (PASS at 27.00 MHz)。
 **この数は FPGA の中の経路だけ**で、ピンから 74HC595 までの遅れは入っていない。
 
 ## 回路図
@@ -376,7 +376,7 @@ IO_LOC "led_n[5]" 16;
 ```
 
 - 合成・配置配線は 8-4 の 3 手 (`synth_gowin`・`GW1NR-LV9QN88PC6/I5`・`gowin_pack -d GW1N-9C`) で通した。
-  LUT4 69・ALU 24・DFF 40・IOB 11 は 20K と同じで、`Max frequency` は 168.95 MHz (20K は 347.46 MHz)。書き込みは未実行
+  LUT4 69・ALU 24・DFF 40・IOB 11 は 20K と同じで、`Max frequency` は 145.07 MHz (20K は 323.00 MHz)。書き込みは未実行
 - 9K のピンの遅れは 20K と同じとは限らない。この題の 2 ns・3 ns は決めた値で、どちらのボードでも測って書く
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この題の線には使わない (0-3)。IO36〜IO39 は 3.3 V
 - 書き込むときのボードの名前は `tangnano9k` (未実行)
@@ -443,9 +443,9 @@ trigger: SRCLK rising at 0s
 | lint (Verilator 5.042、`-Wall`、`top_io`) | 警告 0 件 | 0 件 (`-Wno-DECLFILENAME` を足した。LED に出さない `rx` の下 2 ビットと `busy` は `lint_off` で囲んだ) | 合った |
 | テストベンチ (Icarus Verilog 12.0、`-Wall`) | 本文の `text` の 4 行 | 同じ | 合った |
 | 図3 の時刻 | SRCLK・SER・RCLK・QH' の変わり目 | VCD の値から 5796.4 ns を引いた (0.1 ns に丸めた) | 合った |
-| 20K の合成と配置配線 (`sim/13-io-delay-20k.cst`) | LUT4 69・ALU 24・DFF 40・IOB 11、347.46 MHz | 同じ (PASS at 27.00 MHz。2 回走らせた) | 合った |
-| 20K の `gowin_pack -d GW2A-18C` | ビットストリームができる | `.fs` ができた (4,618,782 バイト) | 合った |
-| 9K の合成と配置配線 (`sim/13-io-delay.cst`) | LUT4 69・ALU 24・DFF 40・IOB 11、168.95 MHz | 同じ | 合った |
+| 20K の合成と配置配線 (`sim/13-io-delay-20k.cst`) | LUT4 69・ALU 24・DFF 40・IOB 11、323.00 MHz | 同じ (PASS at 27.00 MHz。2 回走らせた) | 合った |
+| 20K の `gowin_pack -d GW2A-18C` | ビットストリームができる | `.fs` ができた (4,618,824 バイト) | 合った |
+| 9K の合成と配置配線 (`sim/13-io-delay.cst`) | LUT4 69・ALU 24・DFF 40・IOB 11、145.07 MHz | 同じ | 合った |
 | 9K の `gowin_pack` | ビットストリームができる | `.fs` ができた | 合った |
 | データシートの数 | 表のとおり | SCLS041J の 6.6 Timing Requirements と 6.7 の表を読んだ | 合った |
 

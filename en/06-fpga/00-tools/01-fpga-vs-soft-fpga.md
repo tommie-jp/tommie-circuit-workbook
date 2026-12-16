@@ -6,7 +6,7 @@ title: FPGA versus Soft-FPGA — one lays out the circuit, the other imitates it
 tier: 50
 source: 自作
 board: —
-ja: 4d7a449b4702c7c4aa0f2747f7199374b79e7197
+ja: dcb9018247233b29065e9242f11d2b67952c5a2d
 ---
 
 # 0-1 FPGA versus Soft-FPGA — one lays out the circuit, the other imitates it by computation
@@ -121,7 +121,7 @@ The tools are Icarus Verilog 12.0 and Verilator 5.042. `sim/01-fpga-vs-soft-fpga
 | --- | --- | --- | --- |
 | Behavior of `q <= y` | q becomes y (= a & b) on the rising edge of the clock | after the rising edge with a = b = 1, q = 1; with b = 0, after the next rising edge q = 0 | Agrees |
 | lint | (not stated) | `verilator --lint-only -Wall` gives no warnings | Agrees |
-| How it is placed on an FPGA | the AND's LUT and the FF are built in separate places | synthesis with yosys 0.70+16 gives LUT2 × 1 and DFF × 1. Place-and-route with nextpnr-himbaechel 0.11.1-63 put the 1 LUT4 and the 1 DFF in separate places | Agrees |
+| How it is placed on an FPGA | the AND's LUT and the FF are built in separate places | synthesis with yosys 0.70+16 gives LUT2 × 1 and DFF × 1. Place-and-route with nextpnr-himbaechel 0.11.1-179 put the 1 LUT4 and the 1 DFF in separate places | Agrees |
 | Number for the delay | the delay until y settles really exists (no number given) | nextpnr gives no maximum frequency for a path from an input pin to an FF (`No Fmax available`). No number for the delay was obtained | Out of scope |
 
 Not verified: the number for the FPGA delay (this circuit has only 1 stage from the input to the FF, and nextpnr gives no maximum frequency), the speed of Soft-FPGA and the table comparing the 3 places. The last 2 need hardware, the browser and a Pico 2.

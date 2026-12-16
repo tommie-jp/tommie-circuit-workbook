@@ -24,8 +24,12 @@ done
 echo "== 道具の版"
 yosys --version
 nextpnr-himbaechel --version 2>&1 | head -n 1
+# gowin_pack が 8-3 の 2 段目で作った「呼ぶだけのスクリプト」なら、exec の先の本物を探す
+GP=$(command -v gowin_pack)
+REAL=$(sed -n 's/^exec "\(.*\/gowin_pack\)" .*/\1/p' "$GP" | head -n 1)
+[ -x "$REAL" ] && GP=$REAL
 # gowin_pack は OSS CAD Suite の中の Python で動く。版はその site-packages の apycula-<版>.dist-info の名前から読む
-APICULA=$(find "$(dirname "$(command -v gowin_pack)")/../lib" -maxdepth 3 -type d -name 'apycula-*.dist-info' 2>/dev/null \
+APICULA=$(find "$(dirname "$GP")/../lib" -maxdepth 3 -type d -name 'apycula-*.dist-info' 2>/dev/null \
   | sed -n 's/.*apycula-\(.*\)\.dist-info$/\1/p' | head -n 1)
 echo "gowin_pack (Apicula ${APICULA:-版が分からない})"
 openFPGALoader --Version 2>&1 | head -n 1

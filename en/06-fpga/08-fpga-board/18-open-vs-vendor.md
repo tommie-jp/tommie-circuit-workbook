@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 8d4c5fb91f2b928ca0cba1f517311c86a5cce183
+ja: 354b1fed83314df04497d562166262d4f4f1736c
 ---
 
 # 8-18 Comparing the results of open tools and vendor tools
@@ -91,7 +91,7 @@ Before talking about a difference between tools, know the size of the variation 
 ## Running the open-tool side
 
 The 20K versions of the three circuits of this chapter (the `top_…_20k` and `-20k.cst` of 8-4, 8-13 and 8-16) were passed with the same commands (8-4).
-The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63, with `--freq 27`. nextpnr was run 3 times with `--seed` 1, 2 and 3.
+The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179, with `--freq 27`. nextpnr was run 3 times with `--seed` 1, 2 and 3.
 
 ```bash
 # bash on WSL2
@@ -105,14 +105,14 @@ gowin_pack -d GW2A-18C -o div.fs div-p1.json
 
 | Circuit | LUT4 | ALU | DFF | BSRAM | Maximum frequency (seed 1 / 2 / 3) |
 | --- | --- | --- | --- | --- | --- |
-| Blinker of 8-4 (`top`) | 41 | 26 | 25 | 0 | 310.37 / 297.27 / 328.41 MHz |
-| Divider of 8-13 (`top_div_20k`) | 74 | 42 | 21 | 0 | 429.74 / 429.74 / 436.30 MHz |
-| Inside logic analyzer of 8-16 (`top_ila_20k`) | 573 | 210 | 296 | 2 | 268.89 / 290.95 / 273.52 MHz |
+| Blinker of 8-4 (`top`) | 41 | 26 | 25 | 0 | 286.20 / 284.09 / 350.75 MHz |
+| Divider of 8-13 (`top_div_20k`) | 74 | 42 | 21 | 0 | 189.11 / 192.90 / 204.42 MHz |
+| Inside logic analyzer of 8-16 (`top_ila_20k`) | 581 | 210 | 296 | 2 | 170.88 / 165.84 / 176.80 MHz |
 
 - The resource counts did not change with the seed (the same all 3 times). What changes is the placement and the maximum frequency that follows from it
-- **The maximum frequency varied by 2–10 % from the seed alone** (8-4 from 297.27 to 328.41 MHz, 8-13 from 429.74 to 436.30 MHz, 8-16 from 268.89 to 290.95 MHz). A difference between tools smaller than this cannot be called a difference
-- nextpnr prints `Max frequency` twice: the estimate before routing and the value after routing. The table uses **the later (last) line**
-- The `.fs` size is 4,618,782 bytes for 8-4 and 8-13, and 7,261,470 bytes for 8-16, which uses block RAM. How the contents are packed is up to the tool, so the vendor tool's `.fs` is not necessarily the same size
+- **The maximum frequency varied by 7–23 % from the seed alone** (8-4 from 284.09 to 350.75 MHz, 8-13 from 189.11 to 204.42 MHz, 8-16 from 165.84 to 176.80 MHz). A difference between tools smaller than this cannot be called a difference
+- nextpnr prints the frequency twice: `Estimated post-place max frequency` before routing and `Max frequency` after routing. The table uses **the later line**
+- The `.fs` size is 4,618,824 bytes for 8-4 and 8-13, and 7,261,512 bytes for 8-16, which uses block RAM. How the contents are packed is up to the tool, so the vendor tool's `.fs` is not necessarily the same size
 - On this PC, each took under 1 second for synthesis, under 8 seconds for 3 place-and-route runs, and under 1 second for `gowin_pack` (rough guide. Varies with the PC)
 
 ## The vendor-tool side — steps only
@@ -137,7 +137,7 @@ Points to watch when reading:
 - **The number of FFs should be the same.** If not, one of them removed unused registers (8-23) or duplicated FFs. Follow the names in the report
 - **The numbers of LUTs may differ.** The counting differs too: the `LUT4` of nextpnr includes the ALUs (8-8). Read first how the vendor tool's table counts
 - **The maximum frequencies cannot be compared as they are, because the delay models differ.** Both are estimates. The real value is only known on hardware (the ring oscillator of 9-4 measures the delay of the FPGA)
-- At 27 MHz, the three circuits above should have margin with either tool (over 9 times in the open-tool estimate). The difference matters when a fast clock from the PLL is used (8-10)
+- At 27 MHz, the three circuits above should have margin with either tool (over 6 times in the open-tool estimate). The difference matters when a fast clock from the PLL is used (8-10)
 
 ### Wiring for measuring the two `.fs` files
 
@@ -202,14 +202,14 @@ gowin_pack -d GW1N-9C -o div.fs div-p1.json
 
 | Circuit | LUT4 | ALU | DFF | BSRAM | Maximum frequency (seed 1 / 2 / 3) |
 | --- | --- | --- | --- | --- | --- |
-| Blinker of 8-4 (`top`) | 42 | 26 | 25 | 0 | 153.44 / 167.62 / 167.79 MHz |
-| Divider of 8-13 (`top_div`) | 75 | 42 | 21 | 0 | 225.58 / 212.22 / 225.07 MHz |
-| Inside logic analyzer of 8-16 (`top_ila`) | 574 | 210 | 296 | 2 | 140.77 / 131.39 / 137.06 MHz |
+| Blinker of 8-4 (`top`) | 42 | 26 | 25 | 0 | 147.97 / 163.59 / 151.03 MHz |
+| Divider of 8-13 (`top_div`) | 75 | 42 | 21 | 0 | 105.33 / 110.83 / 101.61 MHz |
+| Inside logic analyzer of 8-16 (`top_ila`) | 582 | 210 | 296 | 2 | 86.93 / 82.91 / 82.24 MHz |
 
 - The resource counts are almost the same as on the 20K (only one more LUT4), and the estimated maximum frequency is about half that of the 20K. The 9K and the 20K are compared in 15-8
-- The variation with the seed is 6–10 %. The `.fs` size is 2,069,320 bytes for 8-4 and 8-13, and 3,556,680 bytes for 8-16
+- The variation with the seed is 6–11 %. The `.fs` size is 2,069,362 bytes for 8-4 and 8-13, and 3,556,722 bytes for 8-16
 - In Gowin EDA, set the FPGA to `GW1NR-LV9QN88PC6/I5`. The table in Sipeed's guide gives the Tang Nano 9K as this model number and `GW1NR-9C`, and lists it among the Education edition's boards
-- The margin over 27 MHz is over 4 times in the open-tool estimate
+- The margin over 27 MHz is over 3 times in the open-tool estimate
 
 The wiring is Fig. 6 of "Building it with the Tang Nano 9K" in 8-13, with the battery wiring of 8-3 added.
 
@@ -260,9 +260,9 @@ The open-tool side is tool output (not measured values). The vendor-tool side is
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
-| LUT4, ALU, DFF and BSRAM of the three circuits | the table above (unchanged by the seed) | nextpnr 0.11.1-63 |
-| Variation of the maximum frequency with the seed | 2–10 % (relative to the lowest value) | same (seeds 1–3) |
-| Size of `.fs` | 4,618,782 bytes (8-4, 8-13), 7,261,470 bytes (8-16) | gowin_pack |
+| LUT4, ALU, DFF and BSRAM of the three circuits | the table above (unchanged by the seed) | nextpnr 0.11.1-179 |
+| Variation of the maximum frequency with the seed | 7–23 % (20K), 6–11 % (9K) (relative to the lowest value) | same (seeds 1–3) |
+| Size of `.fs` | 4,618,824 bytes (8-4, 8-13), 7,261,512 bytes (8-16) | gowin_pack |
 | Resource counts and maximum frequency of Gowin EDA | "measure and write" | the steps above |
 | Frequencies of 8-13 when the two `.fs` files are programmed | "measure and write" | AD3 (the wiring of 8-13) |
 
@@ -271,18 +271,18 @@ The open-tool side is tool output (not measured values). The vendor-tool side is
 There is no new Verilog. For the 20K, `sim/04-blink-flow-20k.v` `sim/04-blink-flow-blink.v` `sim/04-blink-flow-20k.cst` of 8-4,
 `sim/13-divide-for-breadboard-20k.v` `sim/13-divide-for-breadboard-clkdiv.v` `sim/13-divide-for-breadboard-20k.cst` of 8-13,
 and `sim/16-internal-la-20k.v` `sim/16-internal-la-20k.cst` of 8-16 (with the `la` set of 12-6), and for the 9K the files of the same exercises without a suffix,
-were passed with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (the 20K on 2026-12-15).
+were passed with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (2026-12-16).
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
-| 20K: resources of 8-4 and seeds 1–3 | LUT4 41, ALU 26, DFF 25, 310.37, 297.27, 328.41 MHz | same (IOB 4) | Agrees |
-| 20K: resources of 8-13 and seeds 1–3 | LUT4 74, ALU 42, DFF 21, 429.74, 429.74, 436.30 MHz | same (IOB 5) | Agrees |
-| 20K: resources of 8-16 and seeds 1–3 | LUT4 573, ALU 210, DFF 296, BSRAM 2, 268.89, 290.95, 273.52 MHz | same (IOB 9) | Agrees |
-| 20K: size of `.fs` | 4,618,782, 4,618,782, 7,261,470 | same | Agrees |
-| 9K: resources of 8-4 and seeds 1–3 | LUT4 42, ALU 26, DFF 25, 153.44, 167.62, 167.79 MHz | same (IOB 4) | Agrees |
-| 9K: resources of 8-13 and seeds 1–3 | LUT4 75, ALU 42, DFF 21, 225.58, 212.22, 225.07 MHz | same (IOB 5) | Agrees |
-| 9K: resources of 8-16 and seeds 1–3 | LUT4 574, ALU 210, DFF 296, BSRAM 2, 140.77, 131.39, 137.06 MHz | same (IOB 9) | Agrees |
-| 9K: size of `.fs` | 2,069,320, 2,069,320, 3,556,680 | same | Agrees |
+| 20K: resources of 8-4 and seeds 1–3 | LUT4 41, ALU 26, DFF 25, 286.20, 284.09, 350.75 MHz | same (IOB 4) | Agrees |
+| 20K: resources of 8-13 and seeds 1–3 | LUT4 74, ALU 42, DFF 21, 189.11, 192.90, 204.42 MHz | same (IOB 5) | Agrees |
+| 20K: resources of 8-16 and seeds 1–3 | LUT4 581, ALU 210, DFF 296, BSRAM 2, 170.88, 165.84, 176.80 MHz | same (IOB 9) | Agrees |
+| 20K: size of `.fs` | 4,618,824, 4,618,824, 7,261,512 | same | Agrees |
+| 9K: resources of 8-4 and seeds 1–3 | LUT4 42, ALU 26, DFF 25, 147.97, 163.59, 151.03 MHz | same (IOB 4) | Agrees |
+| 9K: resources of 8-13 and seeds 1–3 | LUT4 75, ALU 42, DFF 21, 105.33, 110.83, 101.61 MHz | same (IOB 5) | Agrees |
+| 9K: resources of 8-16 and seeds 1–3 | LUT4 582, ALU 210, DFF 296, BSRAM 2, 86.93, 82.91, 82.24 MHz | same (IOB 9) | Agrees |
+| 9K: size of `.fs` | 2,069,362, 2,069,362, 3,556,722 | same | Agrees |
 | Gowin EDA | (not run) | — | Not applicable |
 
 The 20K resource counts of 8-4 and 8-13 were the same as 8-4 (LUT4 41) and the table of 8-16 (LUT4 74). The 9K counts of 8-4 were the same as the `top` row of the table of 8-8.

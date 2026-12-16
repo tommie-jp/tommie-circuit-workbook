@@ -338,12 +338,12 @@ openFPGALoader -b tangnano20k top.fs
 
 書き込み (4 行目) は未実行。
 
-| 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63) |
+| 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
 | nextpnr の LUT4・ALU・DFF・IOB | 353・44・83・7 |
 | ブロック RAM | 0 / 46 (正弦の表は LUT に入った。8-24) |
-| 最高の周波数の見積り | 241.96 MHz (27 MHz で PASS) |
-| `top.fs` の大きさ | 4,618,782 バイト |
+| 最高の周波数の見積り | 225.48 MHz (27 MHz で PASS) |
+| `top.fs` の大きさ | 4,618,824 バイト |
 
 ## 見えるはずの波形
 
@@ -392,7 +392,7 @@ trigger: LRCLK falling at 0s
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、
+Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、
 `sim/10-i2s-audio-top.v`・`sim/10-i2s-audio-i2s.v`・`sim/10-i2s-audio.cst`・`sim/10-i2s-audio-tb.v` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -407,8 +407,8 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | S1 の周波数 | 439.9996 Hz (計算値) | 439.93 Hz (20 周期の平均) | 近い (同上) |
 | 離している間 | 0 を送り、PA_EN = 0 | 0 でない標本・PA_EN = 1 のフレームは 0 | 合った |
 | 図2 の変わり目 | 0x062E のフレーム | DIN の変わり目の時刻が同じ | 合った |
-| 配置配線 | LUT4 353・ALU 44・DFF 83・IOB 7、241.96 MHz | 同じ (周波数は配置のたびに動く) | 合った |
-| ビットストリーム | 4,618,782 バイト | 同じ | 合った |
+| 配置配線 | LUT4 353・ALU 44・DFF 83・IOB 7、225.48 MHz | 同じ (周波数は配置のたびに動く) | 合った |
+| ビットストリーム | 4,618,824 バイト | 同じ | 合った |
 
 確かめていない事: 書き込み、音、46 875 Hz を MAX98357A が受け付けるか、PA_EN と SD_MODE のつながり、ボードのゲインの設定。
 スピーカーの穴と 54〜56 番ピンの位置は、Sipeed のピンの図で確かめた (回路図の PDF は見ていない)。

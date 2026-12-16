@@ -385,7 +385,7 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 openFPGALoader -b tangnano9k top.fs
 ```
 
-- 使った量は LUT4 120・ALU 38・DFF 79・IOB 7 (nextpnr の数え方)、クロックの最高の周波数の見積りは 192.72 MHz (27 MHz で PASS)。`.fs` は 2,069,320 バイト
+- 使った量は LUT4 120・ALU 38・DFF 79・IOB 7 (nextpnr の数え方)、クロックの最高の周波数の見積りは 139.90 MHz (27 MHz で PASS)。`.fs` は 2,069,362 バイト
 - ポートの名前は PC で変わる (`/dev/ttyUSB0`・`/dev/ttyUSB1`、Windows なら `COM3` など)。9K も書き込み用とシリアル用の 2 つを見せるので、
   字が返らなければもう片方を試す (**未確認**。つないだときに書き加える)
 - 9K のリセットは 4 番ピンの押しボタンで、押している間は字が返らない
@@ -445,7 +445,7 @@ trigger: RXD falling at 0s
 | 読み下し | 打った字と同じ字が返る | |
 | 字の間をあけずに 256 字送ったときの返り | 256 字。LED は消えたまま (FPGA の中のシミュレーション。20K の USB シリアルは 1 回に 64 字までにする) | |
 | 使った量 | LUT4 133・ALU 38・DFF 79・IOB 7 (nextpnr の数え方) | — |
-| クロックの最高の周波数 | 369.41 MHz (nextpnr の見積り。27 MHz で PASS) | — |
+| クロックの最高の周波数 | 264.20 MHz (nextpnr の見積り。27 MHz で PASS) | — |
 
 ボードの USB シリアルが出す 115 200 bps が正確にいくつかは**測っていない**。DIO0 の 1 字 (10 ビット) の長さを Logic で測れば分かる。
 115 385 bps より速ければ、字をあけずに送り続けると取りこぼして LED が点く。そのときは受信と送信の間に FIFO を入れる (7-10)。
@@ -454,7 +454,7 @@ trigger: RXD falling at 0s
 
 Icarus Verilog 12.0 と Verilator 5.042 で、本文の `top.v` を 7-7・7-1・7-2 の原本と合わせて走らせた。
 置き場は `sim/26-usb-uart-top.v`・`sim/26-usb-uart-20k.v`・`sim/26-usb-uart-20k.cst`・`sim/26-usb-uart-tb.v` (27 MHz のクロックで、PC の代わりに 0x00〜0xFF を送って返りを数える試験。
-`BAUD_PC` で PC の側のボーレート、`GAP_BITS` で字の間を変える)。9K は `sim/26-usb-uart.cst`。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-63。
+`BAUD_PC` で PC の側のボーレート、`GAP_BITS` で字の間を変える)。9K は `sim/26-usb-uart.cst`。合成は Yosys 0.70+16、配置配線は nextpnr-himbaechel 0.11.1-179。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -467,11 +467,11 @@ Icarus Verilog 12.0 と Verilator 5.042 で、本文の `top.v` を 7-7・7-1・
 | S1 を 1 度も押さない始まり方 (`sim/26-usb-uart-20k-tb.v`、Icarus Verilog) | 0x41 が返る | 返った。`por` を外すと `txd` が x のままで FAIL | 合った |
 | 実機の 20K のエコー (S1 を押さない) | 256 字が返る | 32 字 × 8 回が全部返った (2026-12-15) | 合った |
 | 20K の nextpnr の使用量 (`top20k`、`GW2AR-LV18QN88C8/I7`) | LUT4 133・ALU 38・DFF 79・IOB 7 | 同じ (2026-12-15 に打ち直した) | 合った |
-| 20K の最高の周波数 | 369.41 MHz | 369.41 MHz (配線前の見積りは 341.88 MHz) | 合った |
-| 20K の `gowin_pack` | `.fs` ができる | `-d GW2A-18C` で 4,618,782 バイト | 合った |
+| 20K の最高の周波数 | 264.20 MHz | 264.20 MHz (配線前の見積りは 281.45 MHz) | 合った |
+| 20K の `gowin_pack` | `.fs` ができる | `-d GW2A-18C` で 4,618,824 バイト | 合った |
 | 9K の nextpnr の使用量 | LUT4 120・ALU 38・DFF 79・IOB 7 | 同じ | 合った |
-| 9K の最高の周波数 | 192.72 MHz | 192.72 MHz (配置のたびに数 MHz 動く) | 合った |
-| 9K の `gowin_pack` | `.fs` ができる | 2,069,320 バイト | 合った |
+| 9K の最高の周波数 | 139.90 MHz | 139.90 MHz (配置の種で動く) | 合った |
+| 9K の `gowin_pack` | `.fs` ができる | 2,069,362 バイト | 合った |
 
 `por` の無い版を 20K に書き込み、S1 を押さずにいると、PC に 0x00 が届き続け、字は返らなかった。受信の `state` を、yosys が one-hot (状態ごとに FF を 1 個あて、今の状態の 1 個だけを 1 にする形) に置き換えていた。
 この形では全部 0 がどの状態でもなく、1 度もリセットしないとそこから始まる。`sim/26-usb-uart-tb.v` は最初にリセットを掛けるので、これが見えない。

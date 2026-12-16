@@ -7,7 +7,7 @@ tier: 300
 source: 受信回路は 16-3 (番外 5-3) を、トランス入りの RJ45 に合わせて直した。SoC は LiteX と LiteEth の LiteEthPHY10BASET で組んだ。台本は自作
 board: PF
 device: FPGA
-ja: cc10816fb48b5f21ce6e773290817a8098813a32
+ja: 81c6a60c71091a5a4ab3a0a949dbbc3a22b15baa
 ---
 
 # 16-8 LiteEth on the 20K — isolation with a transformer RJ45, ping, Etherbone and TFTP boot
@@ -371,6 +371,8 @@ python3 08-liteeth-soc.py --toolchain=apicula --load
 ```
 
 On the local PC the build took 7 minutes 1 second (run at the same time as another build). The results are in the table below.
+The numbers are from nextpnr 0.11.1-63 (OSS CAD Suite 2026-10-14); this exercise alone has not been measured again with the newer version (0.11.1-179).
+The older version does not count the delay of small LUTs (9-3), so with the newer one the maximum frequency will drop and may not reach 60 MHz.
 
 | What to look at | Result |
 | --- | --- |
@@ -495,7 +497,7 @@ Check one block at a time.
 ## Verification by simulation (including items out of scope)
 
 Run with development versions of LiteX and LiteEth (litex 9c11392, liteeth 2530a2e, litex-boards 1a13586e, as of 2026-12-11),
-Yosys 0.70+16, nextpnr-himbaechel and gowin_pack (oss-cad-suite), and Python 3.
+Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (OSS CAD Suite 2026-10-14), and Python 3.
 
 The PHY tests that come with LiteEth (`test/test_10baset.py`) were run with `python3 -m unittest`, and all 8 passed (43 seconds).
 

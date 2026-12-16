@@ -207,7 +207,7 @@ trigger: lcd_de rising at 0s
 
 ## 合成・配置配線
 
-yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3) で通した (書き込みは未実行)。
+yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179、`gowin_pack` (Apicula 0.37.dev29) で通した (書き込みは未実行)。
 `top_lcd`・`lcd_timing` は 9K と同じ物を 1 行も変えずに使う。20K のボタンは押すと 1 なので、反転して `rst_n` に渡す包み `top20k` (`sim/05-rgb-lcd-20k.v`) で包む (8-25)。
 制約ファイルは `sim/05-rgb-lcd-20k.cst`。
 
@@ -226,7 +226,7 @@ gowin_pack -d GW2A-18C -o top_lcd.fs pnr.json
 | DFF | 42 | 70 |
 | IOB | 22 (液晶 20 本とクロック・ボタン) | 10 |
 | rPLL・CLKDIV・OSER10 | 0 | 1・1・3 |
-| クロックの最高の周波数の見積り | 317.16 MHz (27 MHz で PASS) | 144.15 MHz |
+| クロックの最高の周波数の見積り | 148.41 MHz (27 MHz で PASS) | 147.41 MHz |
 
 (8-19 の列は 8-19 の「Tang Nano 20K で組むとき」の値)
 
@@ -311,7 +311,7 @@ gowin_pack -d GW1N-9C -o top_lcd.fs pnr.json
 | DFF | 42 | 55 |
 | IOB | 22 (液晶 20 本とクロック・ボタン) | 10 |
 | rPLL・CLKDIV・OSER10 | 0 | 1・1・3 |
-| クロックの最高の周波数の見積り | 167.39 MHz (27 MHz で PASS) | 83.37 MHz |
+| クロックの最高の周波数の見積り | 87.15 MHz (27 MHz で PASS) | 81.17 MHz |
 
 - `DRIVE=24` の制約も、9K の nextpnr は通した
 - 書き込みは `openFPGALoader -b tangnano9k` (8-4。未実行)。`lcd_clk` は 35 番で、ヘッダにも出ている
@@ -389,7 +389,7 @@ wires:
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint。20K の包みは 5.053)・Icarus Verilog 12.0・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で走らせた。
+Verilator 5.042 (lint。20K の包みは 5.053)・Icarus Verilog 12.0・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で走らせた。
 置き場は `sim/05-rgb-lcd-timing.v` (`lcd_timing`)・`sim/05-rgb-lcd-top.v` (`top_lcd` と `lcd_pattern`)・`sim/05-rgb-lcd.cst`・
 `sim/05-rgb-lcd-20k.v` (20K の包み `top20k`)・`sim/05-rgb-lcd-20k.cst`・`sim/05-rgb-lcd-tb.v`・`sim/05-rgb-lcd-compare.py`。
 
@@ -403,11 +403,11 @@ Verilator 5.042 (lint。20K の包みは 5.053)・Icarus Verilog 12.0・Yosys 0.
 | セットアップ・ホールド | 37.04 ns・74.07 ns | 37.04 ns・74.08 ns | 合った |
 | 絵との食い違い | 0 | 0 / 130,560。段は赤 31・緑 61・青 31 | 合った |
 | lint (`-Wall`、`top20k`) | 警告 0 件 | 0 件 (ファイル名と部品の名前が違う `DECLFILENAME` は外した) | 合った |
-| 合成と配置配線 (20K) | LUT4 180・ALU 100・DFF 42・IOB 22・317.16 MHz | 同じ | 合った |
-| ビットストリーム (20K) | `gowin_pack -d GW2A-18C` が通る | 通った (4,618,782 バイト) | 合った |
-| 合成と配置配線 (9K) | LUT4 285・ALU 102・DFF 42・IOB 22・167.39 MHz | 同じ | 合った |
+| 合成と配置配線 (20K) | LUT4 180・ALU 100・DFF 42・IOB 22・148.41 MHz | 同じ | 合った |
+| ビットストリーム (20K) | `gowin_pack -d GW2A-18C` が通る | 通った (4,618,824 バイト) | 合った |
+| 合成と配置配線 (9K) | LUT4 285・ALU 102・DFF 42・IOB 22・87.15 MHz | 同じ | 合った |
 | `DRIVE=24` の制約 | 20K・9K とも nextpnr が通す | 通った | 合った |
-| ビットストリーム (9K) | `gowin_pack` が通る | 通った (2,069,320 バイト) | 合った |
+| ビットストリーム (9K) | `gowin_pack` が通る | 通った (2,069,362 バイト) | 合った |
 | 9 MHz の PLL の値 (20K) | 2・0・64 (VCO 576 MHz) | `gowin_pll -d "GW2AR-18 C8/I7" -i 27 -o 9` の出力と同じ (道具は「untested」と言う。この値で合成はしていない) | 合った |
 | 9 MHz の PLL の値 (9K) | 2・0・48 (VCO 432 MHz) | `gowin_pll -d "GW1NR-9 C6/I5" -i 27 -o 9` の出力と同じ (この値で合成はしていない) | 合った |
 

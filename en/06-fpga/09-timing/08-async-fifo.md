@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: ea8fceaf6a172ff94950a324f3d744925295813f
+ja: 16314fba7b237183148f8f5f7f152474fdb5900c
 ---
 
 # 9-8 A bus across clock domains — Gray code and an asynchronous FIFO
@@ -172,16 +172,18 @@ cursors: [300ns, 380ns]
 ## Synthesis and place-and-route
 
 The top level `top_afifo` (`sim/08-async-fifo-top.v`) writes 0, 1, 2, … at 27 MHz, reads at 10.125 MHz from the same PLL as 9-7,
-and sets `err` (pin 38) to 1 if the order is wrong. It went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) of the OSS CAD Suite
+and sets `err` (pin 38) to 1 if the order is wrong. It went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29) of the OSS CAD Suite
 (`--freq 27`, constraints in `sim/08-async-fifo.cst`).
 
 ```text
 (estimate right after placement)
-Info: Max delay posedge pll.clock_in -> posedge rclk        : 0.86 ns
-Info: Max delay posedge rclk         -> posedge pll.clock_in: 0.96 ns
+Info: Estimated post-place max delay posedge pll.clock_in -> posedge rclk        : 4.08 ns
+Info: Estimated post-place max delay posedge rclk         -> posedge pll.clock_in: 1.26 ns
 (final estimate after routing)
-Info: Max frequency for clock 'pll.clock_in': 173.07 MHz (PASS at 27.00 MHz)
-Info: Max frequency for clock         'rclk': 137.70 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'pll.clock_in': 123.69 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock         'rclk': 125.33 MHz (PASS at 27.00 MHz)
+Info: Max delay posedge pll.clock_in -> posedge rclk        : 6.64 ns
+Info: Max delay posedge rclk         -> posedge pll.clock_in: 2.46 ns
 ```
 
 - The 8 × 8-bit memory became 2 `RAM16SDP4` (small RAMs built from LUTs). Block RAM (8-11) was not used
@@ -196,7 +198,7 @@ Info: Max frequency for clock         'rclk': 137.70 MHz (PASS at 27.00 MHz)
 | lint (Verilator 5.042, `-Wall`, `sim/08-async-fifo.v`) | 0 warnings | 0 (with `-Wno-DECLFILENAME` added) | Agrees |
 | Testbench (Icarus Verilog 12.0) | the `text` in the text | same | Agrees |
 | Times and values in Fig. 2 | W, R, WFULL, REMPTY | `wgray`, `rq2_wgray`, `wfull`, `rempty` in the VCD (1 ps steps) | Agrees |
-| Synthesis and place-and-route | the 4 lines in the text, LUT4 95, ALU 32, DFF 59, RAM16SDP4 2, rPLL 1 | same | Agrees |
+| Synthesis and place-and-route | the 6 lines in the text, LUT4 95, ALU 32, DFF 59, RAM16SDP4 2, rPLL 1 | same | Agrees |
 | `gowin_pack` | a bitstream is produced | a `.fs` was produced | Agrees |
 
 What has not been checked: operation on hardware. The testbench crossed the positions with 2-valued logic (skew between bits was only counted as "the number of values that can be read"; no model with skew was run).

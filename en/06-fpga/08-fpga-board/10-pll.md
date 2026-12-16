@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 4a6cadec6090b1dc15b5dc055f0405e57c3f00cc
+ja: 6a784597b05aaedf030a53d0b1a39f7166f5731c
 ---
 
 # 8-10 Making a clock with the PLL
@@ -245,12 +245,12 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 ```
 
-| Item | Result (yosys 0.70+16, nextpnr-himbaechel 0.11.1-63) |
+| Item | Result (yosys 0.70+16, nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
 | cells in `stat` | rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1 |
-| nextpnr utilization | IOB 3 / 384, LUT4 15 / 20,736, ALU 6 / 15,552, DFF 6 / 15,552, **rPLL 1 / 2** |
+| nextpnr utilization | IOB 3 / 66, LUT4 15 / 20,736, ALU 6 / 15,552, DFF 6 / 15,552, **rPLL 1 / 2** |
 | rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 8 |
-| estimated maximum frequency for 108 MHz | 442.87 MHz (PASS at 108.00 MHz) |
+| estimated maximum frequency for 108 MHz | 569.15 MHz (PASS at 108.00 MHz) |
 
 - The rPLL in `pnr.json` held the 3 settings from `gowin_pll` as they were
 - The cell counts are the same as on the 9K. What differs is `ODIV_SEL` (4 on the 9K) and the size of the FPGA (the denominators of the utilization)
@@ -457,12 +457,12 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 gowin_pack -d GW1N-9C -o top.fs pnr.json
 ```
 
-| Item | 9K result (yosys 0.70+16, nextpnr 0.11.1-63) |
+| Item | 9K result (yosys 0.70+16, nextpnr 0.11.1-179) |
 | --- | --- |
 | cells in `stat` | the same as the 20K (rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1) |
-| nextpnr utilization | IOB 3 / 276, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, **rPLL 1 / 2** |
+| nextpnr utilization | IOB 3 / 71, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, **rPLL 1 / 2** |
 | rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 4 |
-| estimated maximum frequency for 108 MHz | 216.73 MHz (PASS at 108.00 MHz) |
+| estimated maximum frequency for 108 MHz | 245.88 MHz (PASS at 108.00 MHz) |
 
 - The 27 MHz input (`pll.clock_in`) was routed with dedicated clock routing only (nextpnr report)
 - **`IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used for the lines measured in this book (0-3). IO38 is 3.3 V
@@ -521,7 +521,7 @@ When it is measured on hardware, add ΔX. At 50 MS/s the step is 20 ns, so seein
 
 ## Verification by simulation (including items out of scope)
 
-The files in the text were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack and `gowin_pll`. The files are `sim/10-pll-div2m.v` `sim/10-pll.v` `sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst` `sim/10-pll-tb.v` (for the 9K, `sim/10-pll-pll108.v` `sim/10-pll.cst`).
+The files in the text were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179, gowin_pack and `gowin_pll`. The files are `sim/10-pll-div2m.v` `sim/10-pll.v` `sim/10-pll-pll108-20k.v` `sim/10-pll-20k.cst` `sim/10-pll-tb.v` (for the 9K, `sim/10-pll-pll108.v` `sim/10-pll.cst`).
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
@@ -531,16 +531,16 @@ The files in the text were run again with Verilator 5.042, Yosys 0.70+16, nextpn
 | PLL settings (27 MHz × 4 = 108 MHz, VCO 864 MHz) | IDIV 0, FBDIV 3, ODIV 8 | checked with the equation (27 × (3 + 1) ÷ (0 + 1) = 108, 108 × 8 = 864) | Agrees |
 | `gowin_pll` table (`GW2AR-18 C8/I7`, 54, 108, 100, 50, 2, 600 MHz) | frequency made and IDIV, FBDIV, ODIV, VCO | all 6 rows the same (including 100.286, 50.143, 4.500, 594.000 MHz. 2026-12-14) | Agrees |
 | 20K synthesis (`-family gw2a`) | rPLL 1, ALU 5, DFFR 5, DFFRE 1, LUT1 7, LUT4 2, MUX2_LUT5 3, MUX2_LUT6 1 | the same (0.70+16) | Agrees |
-| 20K nextpnr utilization (`GW2AR-LV18QN88C8/I7`) | IOB 3 / 384, LUT4 15 / 20,736, ALU 6 / 15,552, DFF 6 / 15,552, rPLL 1 / 2 | the same | Agrees |
+| 20K nextpnr utilization (`GW2AR-LV18QN88C8/I7`) | IOB 3 / 66, LUT4 15 / 20,736, ALU 6 / 15,552, DFF 6 / 15,552, rPLL 1 / 2 | the same | Agrees |
 | 20K rPLL settings in `pnr.json` | `FCLKIN` 27.0, `IDIV_SEL` 0, `FBDIV_SEL` 3, `ODIV_SEL` 8 | the same | Agrees |
 | 20K routing of `pll.clock_in` | `net was routed` | `'pll.clock_in' net was routed.` | Agrees |
-| 20K maximum frequency for 108 MHz | 442.87 MHz (PASS at 108.00 MHz) | 442.87 MHz (552.79 MHz estimated before routing) | Agrees |
-| 20K size of `top.fs` | (not stated) | 1,358 lines, 4,618,782 bytes | Passed |
+| 20K maximum frequency for 108 MHz | 569.15 MHz (PASS at 108.00 MHz) | 569.15 MHz (621.50 MHz estimated before routing) | Agrees |
+| 20K size of `top.fs` | (not stated) | 1,360 lines, 4,618,824 bytes | Passed |
 | 9K `gowin_pll` table (`GW1NR-9 C6/I5`) | the 6 rows in the 9K subsection | all 6 rows the same (including 100.286, 50.143, 3.375, 594.000 MHz) | Agrees |
-| 9K synthesis and place-and-route (`GW1NR-LV9QN88PC6/I5`) | same cell counts as the 20K, IOB 3 / 276, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, rPLL 1 / 2, `ODIV_SEL` 4 | the same | Agrees |
+| 9K synthesis and place-and-route (`GW1NR-LV9QN88PC6/I5`) | same cell counts as the 20K, IOB 3 / 71, LUT4 15 / 8,640, ALU 6 / 6,480, DFF 6 / 6,480, rPLL 1 / 2, `ODIV_SEL` 4 | the same | Agrees |
 | 9K routing of `pll.clock_in` | routed with dedicated clock routing only | `net was routed using global resources only` | Agrees |
-| 9K maximum frequency for 108 MHz | 216.73 MHz (PASS at 108.00 MHz) | 216.73 MHz | Agrees |
-| 9K size of `top.fs` | (not stated) | 2,069,320 bytes | Agrees |
+| 9K maximum frequency for 108 MHz | 245.88 MHz (PASS at 108.00 MHz) | 245.88 MHz | Agrees |
+| 9K size of `top.fs` | (not stated) | 2,069,362 bytes | Agrees |
 
 Not checked: that 108 MHz actually comes out (the inside of the PLL cannot be simulated), that the `GW2AR-18 C8/I7` settings work on hardware (the `gowin_pll` list marks it "untested"), and the AD3 measurement (needs hardware).
 

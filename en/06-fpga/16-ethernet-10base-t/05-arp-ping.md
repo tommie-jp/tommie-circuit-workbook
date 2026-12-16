@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: c6ef155e1e688c187e2e14931997d28a6fc94ca7
+ja: 87e27505b1054913e31e6cd183c0016d47f8b5ba
 ---
 
 # 16-5 Answering ARP and ping — an IP address held by a state machine alone
@@ -357,9 +357,9 @@ The procedure is the same as 16-4 (the top level is `top_reply_20k`, and `eth_re
 
 | What it looks at | Result |
 | --- | --- |
-| resources used by nextpnr | IOB 8 / 384, LUT4 1,281 / 20,736, ALU 364 / 15,552, DFF 572 / 15,552, **BSRAM 1 / 46**, rPLL 1 / 2 |
-| estimated maximum frequency at 60 MHz | 169.00 MHz (PASS at 60.00 MHz) |
-| size of `top.fs` | 7,261,470 bytes |
+| resources used by nextpnr | IOB 8 / 66, LUT4 1,281 / 20,736, ALU 364 / 15,552, DFF 572 / 15,552, **BSRAM 1 / 46**, rPLL 1 / 2 |
+| estimated maximum frequency at 60 MHz | 126.23 MHz (PASS at 60.00 MHz) |
+| size of `top.fs` | 7,261,512 bytes |
 
 The 2,048 bytes of memory became one block RAM. LUTs are about 6 % of the 20K.
 
@@ -379,11 +379,14 @@ On the 9K (8-2) the 9K board of 16-3 (Fig. 4 and Fig. 5 of 16-3) is used as it i
 | `led_lock_n`, `led_reply_n` (board LEDs) | 15, 16 | 10, 11 |
 
 The 9K top level is `top_reply` (in `sim/05-arp-ping.v`), with the constraints in `sim/05-arp-ping.cst`. Run synthesis and place-and-route with the device names changed (as in the 9K subsection of 16-3).
+**Add `--seed 19` to nextpnr.** On the 9K there is no margin at 60 MHz, and without it the result is 59.00 MHz, a FAIL.
 
 | What it looks at | Result |
 | --- | --- |
-| resources used by nextpnr | IOB 8 / 276, LUT4 1,281 / 8,640, ALU 364 / 6,480, DFF 572 / 6,480, **BSRAM 1 / 26**, rPLL 1 / 2 |
-| estimated maximum frequency at 60 MHz | 86.64 MHz (PASS at 60.00 MHz) |
+| resources used by nextpnr | IOB 8 / 71, LUT4 1,281 / 8,640, ALU 364 / 6,480, DFF 572 / 6,480, **BSRAM 1 / 26**, rPLL 1 / 2 |
+| estimated maximum frequency at 60 MHz | 69.27 MHz (`--seed 19`, PASS at 60.00 MHz) |
+
+With `--seed` 1 to 24 the result was 59.24 to 69.27 MHz: 21 PASS and 3 FAIL. If you change the Verilog, choose the seed again.
 
 LUTs are about 15 % of the 9K. For the expected values, read the pin and LED numbers from the table above.
 
@@ -422,7 +425,7 @@ Calculated values and tool values. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The files are `sim/05-arp-ping-eth-reply.v`, `sim/05-arp-ping-tb.v` and `sim/05-arp-ping-frames.py`,
 for the 20K `sim/05-arp-ping-20k.v` and `sim/05-arp-ping-20k.cst` (the PLL is `sim/01-link-pulse-pll60-20k.v`), and for the 9K `sim/05-arp-ping.v` and `sim/05-arp-ping.cst`.
 
@@ -435,10 +438,10 @@ for the 20K `sim/05-arp-ping-20k.v` and `sim/05-arp-ping-20k.cst` (the PLL is `s
 | IP and ICMP checksums | 0 when re-added | both 0 | Agrees |
 | end of receive to start of send | 10.05 µs | 603 clocks | Agrees |
 | 20K resources used by nextpnr (`GW2AR-LV18QN88C8/I7`) | IOB 8, LUT4 1,281, ALU 364, DFF 572, BSRAM 1, rPLL 1 / 2 | same | Agrees |
-| 20K maximum frequency at 60 MHz | 169.00 MHz | 169.00 MHz (PASS at 60.00 MHz) | Agrees |
-| 20K `top.fs` | 7,261,470 bytes | same | Agrees |
+| 20K maximum frequency at 60 MHz | 126.23 MHz | 126.23 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K `top.fs` | 7,261,512 bytes | same | Agrees |
 | 9K resources used by nextpnr | IOB 8, LUT4 1,281, ALU 364, DFF 572, BSRAM 1 | same | Agrees |
-| 9K maximum frequency at 60 MHz | 86.64 MHz | 86.64 MHz (PASS at 60.00 MHz) | Agrees |
+| 9K maximum frequency at 60 MHz | 69.27 MHz (`--seed 19`) | same (PASS at 60.00 MHz); 59.00 MHz (FAIL) with no `--seed` | Agrees |
 
 Not checked: that `ping` from a PC gets through, the `ping` time, and behavior through the router (needs hardware).
 The test frames were made in Python; small differences in the ARP and ICMP that a real PC sends (IP options, VLAN tags) were not tried.

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 066b21c5bc871fb6104afb898abdaa3eeb7d9286
+ja: 242cb13c11378b063aed005eae419f442b98e2c1
 ---
 
 # 8-17 Seeing pin drive strength and rise time in the waveform
@@ -147,10 +147,10 @@ nextpnr-himbaechel --json top.json --write pnr.json \
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 ```
 
-The yosys 0.70+16 synthesis passed through nextpnr gives LUT4 20, ALU 10, DFF 10, IOB 4, and an estimated maximum frequency of 397.14 MHz (PASS at 27 MHz).
-The estimate changes when the run is repeated (413.91 MHz when run again on 2026-12-14).
+The yosys 0.70+16 synthesis passed through nextpnr gives LUT4 20, ALU 10, DFF 10, IOB 4, and an estimated maximum frequency of 341.88 MHz (PASS at 27 MHz).
+The estimate changes when the pins or the seed change (9-3).
 
-To check that the open tools really put `DRIVE` into the bitstream, only the `DRIVE` of IO31 (`sq_24ma`) was changed, files were made with `gowin_pack`, and the `.fs` files (1,358 lines of text) were compared.
+To check that the open tools really put `DRIVE` into the bitstream, only the `DRIVE` of IO31 (`sq_24ma`) was changed, files were made with `gowin_pack`, and the `.fs` files (1,360 lines of text) were compared. The comments in the first 2 lines (`//CheckSum` and so on) are not counted.
 
 | DRIVE of IO31 | Lines that differ from the `.fs` of DRIVE=4 |
 | --- | --- |
@@ -383,8 +383,8 @@ IO_PORT "sq_24ma" IO_TYPE=LVCMOS33 DRIVE=24;
 - Tables 2-1 and 3-12 of the datasheet (DS117) of the 9K's FPGA (GW1NR-9) also give LVCMOS33 strengths of 4, 8, 12, 16 and 24 mA, with V<sub>OL</sub> 0.4 V and V<sub>OH</sub> V<sub>CCIO</sub> − 0.4 V, the same as the 20K.
   Table 3-18 gives the maximum output frequency with a 30 pF load as 150 MHz at 4 mA and 300 MHz when stronger
 - 9K synthesis and place-and-route use `synth_gowin -top top_drive`, `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C` and `gowin_pack -d GW1N-9C`.
-  The yosys 0.70+16 synthesis passed through nextpnr gives LUT4 21, ALU 10, DFF 10, and an estimated maximum frequency of 203.71 MHz (PASS at 27 MHz)
-- On the 9K, changing only the `DRIVE` of IO57 and comparing the `.fs` (728 lines), the lines that differ from DRIVE=4 are 6: 5, 8: 5, 12: 5, 16: 3, 24: 4, and 6 and 8 do not differ by a single line
+  The yosys 0.70+16 synthesis passed through nextpnr gives LUT4 21, ALU 10, DFF 10, and an estimated maximum frequency of 170.74 MHz (PASS at 27 MHz)
+- On the 9K, changing only the `DRIVE` of IO57 and comparing the `.fs` (730 lines), the lines that differ from DRIVE=4 are 6: 5, 8: 5, 12: 5, 16: 3, 24: 5, and 6 and 8 do not differ by a single line
 - Breadboard: short wires run from the j holes of column 20 for IO38 (position 01) and column 41 for IO57 (position 22) to column 16 on the left (an h hole) and column 49 on the right (an f hole).
   C<sub>1</sub> lies in row i and C<sub>2</sub> in row g, and columns 14 and 51 go to the GND rail. 1+ and 2+ of the AD3 go into columns 16 and 49
 - The batteries go in columns 1–5 on the left. D<sub>1</sub> is `c1`→`c5`, and the wire from the + rail to the board's `5V` (position 31) comes down at column 37
@@ -441,21 +441,21 @@ Calculated values and simulation values. Not measured on hardware.
 | Rise of IO73 (4 mA) | 1.03 µs or less (rough guide). Measured value is "measure and write" | 0.4 V ÷ 4 mA × 4.7 nF × 2.2 (calculated) |
 | Rise of IO31 (24 mA) | 172 ns or less (rough guide). Measured value is "measure and write" | 0.4 V ÷ 24 mA × 4.7 nF × 2.2 (calculated) |
 | Voltage of H | close to 3.3 V (rough guide). Measured value is "measure and write" | the load is only a capacitance, so no DC flows |
-| Bitstream with DRIVE changed | 2–4 lines change. 6 is the same as 8 | compared the `.fs` of `gowin_pack` |
+| Bitstream with DRIVE changed | 2–5 lines change. 6 is the same as 8 | compared the `.fs` of `gowin_pack` |
 
 ## Verification by simulation
 
-`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength-20k.v` (a top level that uses `top_drive` as is and only inverts the button polarity) `sim/17-drive-strength-20k.cst` were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack.
+`sim/17-drive-strength.v` `sim/17-drive-strength-tb.v` `sim/17-drive-strength-20k.v` (a top level that uses `top_drive` as is and only inverts the button polarity) `sim/17-drive-strength-20k.cst` were run again with Verilator 5.042, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack.
 The 9K file is `sim/17-drive-strength.cst`.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`) | 0 warnings | 0 | Agrees |
 | Clocks of H and L (5400 clocks) | 2700, 2700, difference between the 2 lines 0 | same | Agrees |
-| 20K place-and-route (0.70+16) | LUT4 20, ALU 10, DFF 10, IOB 4, 397.14 MHz | same. Run again on 2026-12-14: 413.91 MHz (PASS at 27 MHz). The `.fs` is 1,358 lines | Agrees (the maximum frequency changes from run to run) |
-| Lines of the 20K `.fs` that differ (DRIVE of `sq_24ma` compared with 4) | 6: 4, 8: 4, 12: 3, 16: 2, 24: 3, 6 and 8 differ by 0 | same (run again on 2026-12-14) | Agrees |
-| 9K place-and-route (`json` of 0.70+16) | LUT4 21, ALU 10, DFF 10, 203.71 MHz | same (IOB 4) | Agrees |
-| Lines of the 9K `.fs` that differ (compared with DRIVE=4) | 6: 5, 8: 5, 12: 5, 16: 3, 24: 4, 6 and 8 differ by 0 | same | Agrees |
+| 20K place-and-route (0.70+16) | LUT4 20, ALU 10, DFF 10, IOB 4, 341.88 MHz | same (PASS at 27 MHz). The `.fs` is 1,360 lines | Agrees |
+| Lines of the 20K `.fs` that differ (DRIVE of `sq_24ma` compared with 4) | 6: 4, 8: 4, 12: 3, 16: 2, 24: 3, 6 and 8 differ by 0 | same | Agrees |
+| 9K place-and-route (`json` of 0.70+16) | LUT4 21, ALU 10, DFF 10, 170.74 MHz | same (IOB 4) | Agrees |
+| Lines of the 9K `.fs` that differ (compared with DRIVE=4) | 6: 5, 8: 5, 12: 5, 16: 3, 24: 5, 6 and 8 differ by 0 | same | Agrees |
 | Rise times in Fig. 3 | 1.032 µs, 171.4 ns | same in the `check` of the scope fence | Agrees |
 | Calculation of 2.2 τ | 1.03 µs, 172 ns | 2.197 × 470 ns = 1.033 µs, 2.197 × 78.3 ns = 172 ns | Agrees |
 

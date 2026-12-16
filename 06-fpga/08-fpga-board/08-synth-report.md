@@ -103,7 +103,7 @@ yosys -p "read_verilog seg7_decoder.v; synth_gowin -top seg7_decoder; stat"
 
 ## 配置配線の報告と突き合わせる
 
-8-4 と同じ打ち方で配置配線を通し (nextpnr-himbaechel 0.11.1-63)、最後の `Device utilisation` から主な行を抜く。
+8-4 と同じ打ち方で配置配線を通し (nextpnr-himbaechel 0.11.1-179)、最後の `Device utilisation` から主な行を抜く。
 
 ```bash
 # WSL2 の bash
@@ -114,8 +114,8 @@ nextpnr-himbaechel --json top_td4.json --write pnr.json \
 
 | 回路 | IOB | LUT4 | MUX2_LUT5 / 6 / 7 | ALU | DFF |
 | --- | --- | --- | --- | --- | --- |
-| `top` | 4 / 276 | 42 / 8,640 | 4 / 1 / 0 | 26 / 6,480 | 25 / 6,480 |
-| `top_td4` | 15 / 276 | 62 / 8,640 | 0 / 0 / 0 | 34 / 6,480 | 35 / 6,480 |
+| `top` | 4 / 71 | 42 / 8,640 | 4 / 1 / 0 | 26 / 6,480 | 25 / 6,480 |
+| `top_td4` | 15 / 71 | 62 / 8,640 | 0 / 0 / 0 | 34 / 6,480 | 35 / 6,480 |
 
 `top_td4` の `stat` とこの表を並べる。
 
@@ -144,7 +144,7 @@ nextpnr-himbaechel --json top_td4.json --write pnr.json \
 
 ## 見るべき値
 
-合成と配置配線の結果 (測った値ではない)。道具は yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63。
+合成と配置配線の結果 (測った値ではない)。道具は yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179。
 
 | 項目 | 見るべき値 | どこで得たか |
 | --- | --- | --- |
@@ -158,7 +158,7 @@ nextpnr-himbaechel --json top_td4.json --write pnr.json \
 
 ## シミュレーションでの確かめ
 
-Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 で、8-4 の `top.v`・8-22 の `top_td4.v`・1-8 の `seg7_decoder.v` を合成し直した。新しく起こした Verilog は無いので、`sim/` には置いていない。
+Yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179 で、8-4 の `top.v`・8-22 の `top_td4.v`・1-8 の `seg7_decoder.v` を合成し直した。新しく起こした Verilog は無いので、`sim/` には置いていない。
 `TD4_b.v` は 8-23 で ROM の 3 行を替えた物。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |

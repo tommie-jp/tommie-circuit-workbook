@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 7b3ad60e0b331f1215569bf819240ae59a73b8ad
+ja: 05a5153ff2ebdc632c3769213158c9d1552ea27d
 ---
 
 # 8-20 Connecting to 5 V circuits — level shifting
@@ -417,7 +417,7 @@ IO_PORT "echo" IO_TYPE=LVCMOS33 DRIVE=8;
 - The LVCMOS33 input voltages of the 9K's FPGA (GW1NR-9) in Table 3-12 of DS117 are H at 2.0 V or more, L at 0.8 V or less, up to 3.6 V. The same as the 20K
 - **`IO79`–`IO86` (BANK3) in the 9K's right-hand row are a 1.8 V bank** (8-5). The pins of this bank work as 1.8 V LVCMOS18, and the 3.3 V values of the table above do not apply.
   **Choose the 3 lines of this exercise (IO57, IO56, IO38) from the 3.3 V banks**
-- 9K synthesis and place-and-route (`json` of yosys 0.70+16) give LUT4 22, ALU 14, DFF 15, IOB 5 and an estimated maximum frequency of 226.65 MHz. `gowin_pack -d GW1N-9C` gives 2,069,320 bytes
+- 9K synthesis and place-and-route (`json` of yosys 0.70+16) give LUT4 22, ALU 14, DFF 15, IOB 5 and an estimated maximum frequency of 203.92 MHz. `gowin_pack -d GW1N-9C` gives 2,069,362 bytes
 - The board name is `tangnano9k` (`openFPGALoader -b tangnano9k`. Not run)
 
 </details>
@@ -465,21 +465,21 @@ Calculated values and simulation values. Not measured on hardware.
 | Frequency | 10.00 kHz | 27 MHz ÷ 2700 (calculated). H and L 2,700 clocks each in simulation |
 | Delay until the 5 V side rises | 2.07 µs (rough guide from the provisional model). Measured value is "measure and write" | LTspice |
 | Does `echo` come back with the same sense as `sq`? | yes (delay 58 clocks, with the outside delay set to 56 clocks) | Verilator, Icarus Verilog |
-| Amount used | LUT4 21, ALU 14, DFF 15, IOB 5, 445.04 MHz (estimate) | nextpnr |
+| Amount used | LUT4 21, ALU 14, DFF 15, IOB 5, 448.63 MHz (estimate) | nextpnr |
 
 ## Verification by simulation
 
-`sim/20-level-shift.v` `sim/20-level-shift-20k.v` `sim/20-level-shift-tb.v` `sim/20-level-shift-20k.cst` `sim/20-level-shift.cir` were run again with Verilator 5.042, Icarus Verilog 12.0, LTspice, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63
-and gowin_pack (Apicula 0.35.dev3. The last three all from OSS CAD Suite 2026-10-14). The 9K file is `sim/20-level-shift.cst`.
+`sim/20-level-shift.v` `sim/20-level-shift-20k.v` `sim/20-level-shift-tb.v` `sim/20-level-shift-20k.cst` `sim/20-level-shift.cir` were run again with Verilator 5.042, Icarus Verilog 12.0, LTspice, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179
+and gowin_pack (Apicula 0.37.dev29. Yosys is from OSS CAD Suite 2026-10-14, the other two from 2026-12-15). The 9K file is `sim/20-level-shift.cst`.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`, `top_level` and `top20k`) | 0 warnings | 0 | Agrees |
 | Test (Verilator, Icarus Verilog) | H and L 2700 each, delay 58 clocks | same in both | Agrees |
-| 20K place-and-route (0.70+16, `GW2AR-LV18QN88C8/I7`) | LUT4 21, ALU 14, DFF 15, IOB 5, 445.04 MHz | same (run again on 2026-12-14 after moving `drv_n` from pin 75 to pin 77; the estimate changed from 430.66 MHz) | Agrees |
-| 20K bitstream | `gowin_pack -d GW2A-18C` passes | passed (4,618,782 bytes) | Agrees |
-| 9K place-and-route (`json` of 0.70+16) | LUT4 22, ALU 14, DFF 15, IOB 5, 226.65 MHz | same | Agrees |
-| 9K bitstream | `gowin_pack` passes | passed (2,069,320 bytes) | Agrees |
+| 20K place-and-route (0.70+16, `GW2AR-LV18QN88C8/I7`) | LUT4 21, ALU 14, DFF 15, IOB 5, 448.63 MHz | same (`drv_n` on pin 77) | Agrees |
+| 20K bitstream | `gowin_pack -d GW2A-18C` passes | passed (4,618,824 bytes) | Agrees |
+| 9K place-and-route (`json` of 0.70+16) | LUT4 22, ALU 14, DFF 15, IOB 5, 203.92 MHz | same | Agrees |
+| 9K bitstream | `gowin_pack` passes | passed (2,069,362 bytes) | Agrees |
 | LTspice voltages and currents | 4.81, 0.054, 2.88, 0.032 V, 0.259, 4.95 mA | same | Agrees |
 | LTspice times | 168 ns, 454 ns, 2.07 µs, 62 ns | same | Agrees |
 | Readings of Fig. 3 | 4.81 V, 50.0 mV, 2.89 V, 30.0 mV, 10.00 kHz | same in the `check` of the scope fence | Agrees |

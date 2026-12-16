@@ -283,9 +283,9 @@ gowin_pack -d GW2A-18C -o tx.fs pnr.json
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 6 / 384・LUT4 367 / 20,736・ALU 112 / 15,552・DFF 126 / 15,552・BSRAM 0 / 46・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 210.35 MHz (PASS at 60.00 MHz) |
-| `tx.fs` の大きさ | 4,618,782 バイト |
+| nextpnr の使った量 | IOB 6 / 66・LUT4 367 / 20,736・ALU 112 / 15,552・DFF 126 / 15,552・BSRAM 0 / 46・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 174.83 MHz (PASS at 60.00 MHz) |
+| `tx.fs` の大きさ | 4,618,824 バイト |
 
 60 バイトの表はブロック RAM にならず、LUT で組まれた (BSRAM 0)。使った LUT は 20K の 2 % ほど。
 
@@ -323,8 +323,8 @@ IO_PORT "led_tx_n" PULL_MODE=UP DRIVE=8;
 
 | 見る所 | 結果 |
 | --- | --- |
-| nextpnr の使った量 | IOB 6 / 276・LUT4 367 / 8,640・ALU 112 / 6,480・DFF 126 / 6,480・BSRAM 0 / 26・rPLL 1 / 2 |
-| 60 MHz の最高の周波数の見積り | 106.73 MHz (PASS at 60.00 MHz) |
+| nextpnr の使った量 | IOB 6 / 71・LUT4 367 / 8,640・ALU 112 / 6,480・DFF 126 / 6,480・BSRAM 0 / 26・rPLL 1 / 2 |
+| 60 MHz の最高の周波数の見積り | 100.52 MHz (PASS at 60.00 MHz) |
 
 計器の設定と見るべき値は、ピンと LED の番号を上の表で読み替える (ロジアナの GND は Y11)。
 
@@ -423,7 +423,7 @@ nc -ul 1234
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、本文と 9K の小節のファイルを走らせた。
+Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、本文と 9K の小節のファイルを走らせた。
 置き場は `sim/02-tx-frame-eth-tx.v` `sim/02-tx-frame-tb.v` `sim/02-tx-frame-frame.py` `sim/02-tx-frame-frame.hex`、
 20K は `sim/02-tx-frame-20k.v` `sim/02-tx-frame-20k.cst` (PLL は `sim/01-link-pulse-pll60-20k.v`)、9K は `sim/02-tx-frame.v` `sim/02-tx-frame.cst`。
 
@@ -438,10 +438,10 @@ Verilator 5.053・Python 3 (`zlib`)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-
 | FCS | `zlib.crc32` と同じ | `83fb6662` で一致 | 合った |
 | IP ヘッダの検査和 | 足し直すと 0 | 0 | 合った |
 | 20K の nextpnr の使用量 (`GW2AR-LV18QN88C8/I7`) | IOB 6・LUT4 367・ALU 112・DFF 126・BSRAM 0・rPLL 1 / 2 | 同じ | 合った |
-| 20K の 60 MHz の最高の周波数 | 210.35 MHz | 210.35 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
-| 20K の `tx.fs` | 4,618,782 バイト | 同じ | 合った |
+| 20K の 60 MHz の最高の周波数 | 174.83 MHz | 174.83 MHz (PASS at 60.00 MHz。2 回走らせて同じ) | 合った |
+| 20K の `tx.fs` | 4,618,824 バイト | 同じ | 合った |
 | 9K の nextpnr の使用量 | IOB 6・LUT4 367・ALU 112・DFF 126・BSRAM 0 | 同じ | 合った |
-| 9K の 60 MHz の最高の周波数 | 106.73 MHz | 106.73 MHz (PASS at 60.00 MHz) | 合った |
+| 9K の 60 MHz の最高の周波数 | 100.52 MHz | 100.52 MHz (PASS at 60.00 MHz) | 合った |
 
 確かめていない数: 線路の波形、ルータが受けて PC へ配ること、PC の `nc` に出ること (実機が要る)。
 

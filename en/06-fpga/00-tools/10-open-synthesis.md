@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 1cb4d2d126daba0b366d607b7b4ef844eff384c1
+ja: 5338b7c5fc984bef23de16cbe2cb1a8966b95577
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -74,7 +74,7 @@ F --> L
 
 ## 1. Install OSS CAD Suite
 
-How to install it is step 2 of 8-3 (download the `2026-10-14` version with wget, unpack it, and add it to `PATH` with `source oss-cad-suite/environment`).
+How to install it is step 2 of 8-3 (unpack the `2026-10-14` version and add it to `PATH`, and use the `2026-12-15` version only for nextpnr and gowin_pack).
 8-3 is the exercise for readers whose board has arrived, but its step 2 can be typed without a board. After installing, print the versions to check.
 
 ```bash
@@ -83,7 +83,7 @@ yosys -V
 nextpnr-himbaechel --version
 ```
 
-The versions checked are Yosys `0.70+16`, nextpnr `nextpnr-0.11.1-63-g44a6c739` and Apicula `0.35.dev3` (read from the package name).
+The versions checked are Yosys `0.70+16`, nextpnr `nextpnr-0.11.1-179-g2747fb63` and Apicula `0.37.dev29` (read from the package name).
 
 ## Verilog
 
@@ -165,7 +165,7 @@ $(TOP).fs: pnr.json
 ### Place-and-route report (`pnr.log`)
 
 ```text
-Info:                  IOB:       5/    384     1%
+Info:                  IOB:       5/     66     7%
 Info:                 LUT4:       2/  20736     0%
 Info:                  ALU:       0/  15552     0%
 Info:                  DFF:       0/  15552     0%
@@ -178,7 +178,7 @@ Info: No Fmax available; no interior timing paths found in design.
 
 ### Bitstream
 
-`fa_top.fs` was 4,618,782 bytes, the same size as the blinking circuit of 8-25. The bitstream lists the whole configuration of the FPGA, so its size does not change even if the circuit is small.
+`fa_top.fs` was 4,618,824 bytes, the same size as the blinking circuit of 8-25. The bitstream lists the whole configuration of the FPGA, so its size does not change even if the circuit is small.
 `gowin_pack` prints warnings such as `Numpy is not available`, but they only make it slower and do not change the result (8-4).
 
 ## Schematic and wiring diagram (for checking by writing it)
@@ -363,9 +363,9 @@ Results on the 9K:
 | What to look at | 9K value |
 | --- | --- |
 | synthesis (Yosys 0.70+16) | 10 cells (3 `$scopeinfo`, 3 IBUF, 2 LUT3, 2 OBUF), the same as the 20K |
-| place-and-route | IOB 5 / 276, LUT4 2 / 8640, ALU 0 / 6480, DFF 0 / 6480, no Fmax |
+| place-and-route | IOB 5 / 71, LUT4 2 / 8640, ALU 0 / 6480, DFF 0 / 6480, no Fmax |
 | change `led_n[0]` from pin 10 to pin 13 | the output location moves from `X0Y14/IOBA` to `X0Y20/IOBB` |
-| `fa_top.fs` | 2,069,320 bytes (the same as the blinking circuit of 8-4) |
+| `fa_top.fs` | 2,069,362 bytes (the same as the blinking circuit of 8-4) |
 | board name | `tangnano9k` (`openFPGALoader -b tangnano9k`; not run) |
 
 </details>
@@ -374,11 +374,11 @@ Results on the 9K:
 
 | What to check | Value |
 | --- | --- |
-| tool versions | Yosys 0.70+16, nextpnr 0.11.1-63, Apicula 0.35.dev3 (OSS CAD Suite 2026-10-14) |
+| tool versions | Yosys 0.70+16, nextpnr 0.11.1-179, Apicula 0.37.dev29 (Yosys from OSS CAD Suite 2026-10-14, the others from 2026-12-15) |
 | exit code of `make` | 0 |
 | synthesis | 3 IBUF, 2 LUT3, 2 OBUF (and 3 `$scopeinfo`) |
 | place-and-route | 5 IOB, 2 LUT4, 0 ALU, 0 DFF, no Fmax |
-| `fa_top.fs` | 4,618,782 bytes |
+| `fa_top.fs` | 4,618,824 bytes |
 | after writing, do the switches light the LEDs | measure and write it in (write it with the steps of 8-4) |
 
 After writing, see whether the LEDs light according to the truth table of 1-6 for the 8 switch combinations (sum is LED0, cout is LED1; lit is 1).
@@ -394,13 +394,13 @@ They were copied to a working folder under the names of the text (`fa_top.v` and
 | lint (Verilator 5.042) | 0 warnings | 0 | Agrees |
 | `make` (20K) | exit code 0 | 0 | Agrees |
 | synthesis (Yosys 0.70+16, 20K) | 10 cells (3 `$scopeinfo`, 3 IBUF, 2 LUT3, 2 OBUF) | the same | Agrees |
-| place-and-route (20K) | IOB 5 / 384, LUT4 2 / 20736, no Fmax | the same | Agrees |
+| place-and-route (20K) | IOB 5 / 66, LUT4 2 / 20736, no Fmax | the same | Agrees |
 | change the constraint to pin 17 (20K) | the output location changes | `X0Y46/IOBA` → `X0Y48/IOBA` | Agrees |
-| `fa_top.fs` (20K) | 4,618,782 bytes | the same | Agrees |
+| `fa_top.fs` (20K) | 4,618,824 bytes | the same | Agrees |
 | 9K synthesis (Yosys 0.70+16) | 10 cells | the same | Agrees |
-| 9K place-and-route | IOB 5 / 276, LUT4 2, no Fmax | the same | Agrees |
+| 9K place-and-route | IOB 5 / 71, LUT4 2, no Fmax | the same | Agrees |
 | 9K, change the constraint to pin 13 | the output location changes | `X0Y14/IOBA` → `X0Y20/IOBB` | Agrees |
-| 9K `fa_top.fs` | 2,069,320 bytes | the same | Agrees |
+| 9K `fa_top.fs` | 2,069,362 bytes | the same | Agrees |
 
 The logic of this full adder itself was checked for all 8 combinations in 1-6. No simulation after place-and-route was done in this exercise.
 

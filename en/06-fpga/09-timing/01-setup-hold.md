@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
-ja: a184b97a86a7e15e6e0a8ed9d41aa28f65cc6472
+ja: 9994cd8fc5e83b969020bb1ca546938a2761579b
 ---
 
 # 9-1 Setup and hold — the time around the clock edge when D must not move
@@ -240,7 +240,7 @@ They are at `sim/01-setup-hold.v` and `sim/01-setup-hold-tb.v`. The times of the
 | `dff.v` with `$setuphold` added | 0 lint warnings, 0 violations shown | 0 lint warnings. Running the testbench without the check prints nothing | Agrees |
 
 The real t<sub>su</sub> and t<sub>h</sub> are not produced in this exercise either (hardware is needed).
-The maximum frequency was checked in 9-3 by running nextpnr 0.11.1-63 (Yosys 0.70+16).
+The maximum frequency was checked in 9-3 by running nextpnr 0.11.1-179 (Yosys 0.70+16).
 
 ## Sources
 

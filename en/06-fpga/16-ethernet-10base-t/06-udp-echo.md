@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: 3bef6bd1d2aafba22d8aa7394d402a3cc736d8cc
+ja: 6637b6a365779d9b3fc007165d492e20ec985d89
 ---
 
 # 16-6 UDP echo — sending a received datagram back unchanged
@@ -146,11 +146,12 @@ The procedure is the same as 16-5. Programming has not been done.
 
 | What it looks at | Result |
 | --- | --- |
-| resources used by nextpnr | IOB 8 / 384, LUT4 1,351 / 20,736, ALU 364 / 15,552, DFF 574 / 15,552, BSRAM 1 / 46, rPLL 1 / 2 |
-| estimated maximum frequency at 60 MHz | 166.31 MHz (PASS at 60.00 MHz) |
-| size of `top.fs` | 7,261,470 bytes |
+| resources used by nextpnr | IOB 8 / 66, LUT4 1,351 / 20,736, ALU 364 / 15,552, DFF 574 / 15,552, BSRAM 1 / 46, rPLL 1 / 2 |
+| estimated maximum frequency at 60 MHz | 126.29 MHz (PASS at 60.00 MHz) |
+| size of `top.fs` | 7,261,512 bytes |
 
-On the Tang Nano 9K (with the 9K top level and constraints of 16-5) the LUT4, ALU, DFF and BSRAM counts are the same, and the estimated maximum frequency is 92.93 MHz (PASS at 60.00 MHz).
+On the Tang Nano 9K (with the 9K top level and constraints of 16-5) the LUT4, ALU, DFF and BSRAM counts are the same, and the estimated maximum frequency is 66.00 MHz with `--seed 20` (PASS at 60.00 MHz).
+**On the 9K, add `--seed 20` to nextpnr.** Without it the result is 59.34 MHz, a FAIL. With `--seed` 1 to 24 it was 52.40 to 66.00 MHz and only 10 runs were PASS. If you want margin, build it on the 20K.
 
 The sizes of the circuits added in this chapter (Tang Nano 20K, nextpnr figures; the 9K gave the same numbers):
 
@@ -215,7 +216,7 @@ Calculated values and tool values. Not measured on hardware.
 
 ## Verification by simulation (including items out of scope)
 
-Run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+Run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The files are `sim/06-udp-echo-eth-reply.v` and `sim/06-udp-echo-tb.v` (the frame-making tool is `sim/05-arp-ping-frames.py` of 16-5, and the top level and constraint file are also those of 16-5; for the 20K the ones with `-20k`).
 
 | Item | Value in the text | Result | Verdict |
@@ -227,10 +228,10 @@ The files are `sim/06-udp-echo-eth-reply.v` and `sim/06-udp-echo-tb.v` (the fram
 | UDP reply (1,514 bytes) | same | same. FCS `ffd8149b` also matches | Agrees |
 | IP and UDP checksums | 0 when re-added | 0 for both frames | Agrees |
 | 20K resources used by nextpnr (`GW2AR-LV18QN88C8/I7`) | IOB 8, LUT4 1,351, ALU 364, DFF 574, BSRAM 1, rPLL 1 / 2 | same | Agrees |
-| 20K maximum frequency at 60 MHz | 166.31 MHz | 166.31 MHz (PASS at 60.00 MHz) | Agrees |
-| 20K `top.fs` | 7,261,470 bytes | same | Agrees |
+| 20K maximum frequency at 60 MHz | 126.29 MHz | 126.29 MHz (PASS at 60.00 MHz) | Agrees |
+| 20K `top.fs` | 7,261,512 bytes | same | Agrees |
 | 9K resources used by nextpnr | IOB 8, LUT4 1,351, ALU 364, DFF 574, BSRAM 1 | same | Agrees |
-| 9K maximum frequency at 60 MHz | 92.93 MHz | 92.93 MHz (PASS at 60.00 MHz) | Agrees |
+| 9K maximum frequency at 60 MHz | 66.00 MHz (`--seed 20`) | same (PASS at 60.00 MHz); 59.34 MHz (FAIL) with no `--seed` | Agrees |
 | table of sizes so far | 6 rows | same as the 20K place-and-route figures of each of 16-1 to 16-5 (also the same as the 9K figures) | Agrees |
 
 Not checked: that characters come back to `nc` on a PC, the rate of drops when sending continuously, and behavior through the router (needs hardware).

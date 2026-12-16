@@ -198,7 +198,7 @@ trigger: de rising at 0s
 
 ## 合成・配置配線
 
-yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3) で、8-25 の 20K の打ち方で通した (書き込みは未実行)。
+yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179、`gowin_pack` (Apicula 0.37.dev29) で、8-25 の 20K の打ち方で通した (書き込みは未実行)。
 
 | 見る所 | 値 |
 | --- | --- |
@@ -208,7 +208,7 @@ yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63、`gowin_pack` (Apicula 0.35.dev3
 | OSER10 (nextpnr の `IOLOGICO`) | 3 |
 | rPLL・CLKDIV | 1 / 2・1 / 8 |
 | IOB | 10 (差動の 4 組で 8 本、クロックとボタンで 2 本) |
-| 画素のクロックの最高の周波数の見積り | 144.15 MHz (25.2 MHz の 5 倍ほど) |
+| 画素のクロックの最高の周波数の見積り | 147.41 MHz (25.2 MHz の 6 倍近く) |
 
 nextpnr の判定は `--freq 27` に対して PASS と出る。本当に使うのは 25.2 MHz で、見積りはそれより十分速い。126 MHz の側は `OSER10` の中だけで使う。
 
@@ -327,7 +327,7 @@ Sipeed の 9K の例の制約ファイルは `IO_LOC "tmds_d_p[0]" 71,70;` と 1
 **この形を nextpnr に渡すと `n` の側が `Unconstrained IO` で止まった**。`n` を別の行に書くと、こんどは `p` と同じ場所に別のバッファを置こうとして止まり、
 `IO_TYPE=LVDS25E` を足して初めて通った (Apicula の例の `tangnano9k.cst` と同じ書き方)。
 
-9K の合成・配置配線 (yosys 0.70+16・nextpnr-himbaechel 0.11.1-63):
+9K の合成・配置配線 (yosys 0.70+16・nextpnr-himbaechel 0.11.1-179):
 
 | 見る所 | 値 |
 | --- | --- |
@@ -337,9 +337,9 @@ Sipeed の 9K の例の制約ファイルは `IO_LOC "tmds_d_p[0]" 71,70;` と 1
 | OSER10 (nextpnr の `IOLOGICO`) | 3 |
 | rPLL・CLKDIV | 1 / 2・1 / 8 |
 | IOB | 10 |
-| 画素のクロックの最高の周波数の見積り | 83.37 MHz |
+| 画素のクロックの最高の周波数の見積り | 81.17 MHz |
 
-- PLL の値 (2・13・4) は 9K でも同じ (`gowin_pll -d "GW1NR-9 C6/I5"`)。ビットストリームは 2,069,320 バイト
+- PLL の値 (2・13・4) は 9K でも同じ (`gowin_pll -d "GW1NR-9 C6/I5"`)。ビットストリームは 2,069,362 バイト
 - 書き込みは `openFPGALoader -b tangnano9k` (未実行)
 
 </details>
@@ -367,20 +367,20 @@ Sipeed の 9K の例の制約ファイルは `IO_LOC "tmds_d_p[0]" 71,70;` と 1
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/19-hdmi-timing.v` `sim/19-hdmi-tmds.v` `sim/19-hdmi-video.v`
+Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、`sim/19-hdmi-timing.v` `sim/19-hdmi-tmds.v` `sim/19-hdmi-video.v`
 `sim/19-hdmi-top.v` `sim/19-hdmi-tb.v` `sim/19-hdmi-20k.v` `sim/19-hdmi-20k.cst` `sim/19-hdmi.cst` を走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (`video_core`・`top_hdmi`) | 0 件 | 0 件 | 合った |
 | 試験 (Verilator・Icarus Verilog) | 上の 6 行 | 2 つとも同じ | 合った |
-| 20K の合成と配置配線 (`top20k`、`TLVDS_OBUF` に替えた `top_hdmi`) | LUT4 335・ALU 178・DFF 70・IOLOGICO 3・rPLL 1・CLKDIV 1・IOB 10・144.15 MHz | 同じ | 合った |
-| 20K のビットストリーム | `gowin_pack -d GW2A-18C` が通る | 通った (4,618,782 バイト) | 合った |
+| 20K の合成と配置配線 (`top20k`、`TLVDS_OBUF` に替えた `top_hdmi`) | LUT4 335・ALU 178・DFF 70・IOLOGICO 3・rPLL 1・CLKDIV 1・IOB 10・147.41 MHz | 同じ | 合った |
+| 20K のビットストリーム | `gowin_pack -d GW2A-18C` が通る | 通った (4,618,824 バイト) | 合った |
 | PLL の値 | 2・13・4 で 126 MHz | `gowin_pll -d "GW2AR-18 C8/I7" -i 27 -o 126` と `-d "GW1NR-9 C6/I5"` の出力と同じ (VCO 504 MHz)。Sipeed の例の PLL の値とも同じ | 合った |
 | `OSER10` と差動の出力の動き | — | シミュレーションしていない (PLL と `CLKDIV` のモデルがクロックを作らない) | 対象外 |
-| 9K の合成と配置配線 | LUT4 336・ALU 178・DFF 55・IOLOGICO 3・rPLL 1・CLKDIV 1・IOB 10・83.37 MHz | 同じ | 合った |
+| 9K の合成と配置配線 | LUT4 336・ALU 178・DFF 55・IOLOGICO 3・rPLL 1・CLKDIV 1・IOB 10・81.17 MHz | 同じ | 合った |
 | 9K の制約ファイルの 3 つの書き方 | `71,70` の 1 行は `Unconstrained IO`、`n` を足すだけでは場所の取り合い、`LVDS25E` で通る | 同じ (手元で 3 通りを回した。`sim/` には通る形だけを置いた) | 合った |
-| 9K のビットストリーム | `gowin_pack` が通る | 通った (2,069,320 バイト) | 合った |
+| 9K のビットストリーム | `gowin_pack` が通る | 通った (2,069,362 バイト) | 合った |
 
 ## 出典
 

@@ -424,7 +424,7 @@ wires:
 | --- | --- |
 | nextpnr の LUT4・ALU・DFF | 159・38・42 |
 | BSRAM・乗算器 (DSP) | 0 / 26・0 |
-| nextpnr の最高の周波数の見積り | 229.78 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 124.97 MHz (27 MHz で PASS) |
 
 - `gowin_pack` はエラー無しで `.fs` を書いた
 - 20K のピンの H の電圧と出力抵抗が 9K と同じかは確かめていない。RC の値と、Scope・Spectrum に見えるはずの画面 (図5) は同じ
@@ -515,7 +515,7 @@ markers: [1kHz, 3kHz, 5kHz, 8.29kHz]
 
 ## 合成・配置配線
 
-8-25 の 20K の 3 手を通した (書き込みは未実行)。道具は OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3)。表 `sine256.hex` は合成するディレクトリに置く。
+8-25 の 20K の 3 手を通した (書き込みは未実行)。道具は OSS CAD Suite の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29)。表 `sine256.hex` は合成するディレクトリに置く。
 
 ```bash
 # WSL2 の bash
@@ -528,17 +528,17 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | 見る所 | yosys 0.70+16 |
 | --- | --- |
 | nextpnr の LUT4・ALU・DFF | 158・38・42 |
-| nextpnr の IOB | 5 / 384 |
+| nextpnr の IOB | 5 / 66 |
 | BSRAM・乗算器 (DSP) | 0 / 46・0 |
-| nextpnr の最高の周波数の見積り | 415.28 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 243.43 MHz (27 MHz で PASS) |
 
 - 256 語の表は、ブロック RAM ではなく LUT になった (読み出しの番地を足し算の後の `phase` で直に引いているため。8-24)。ブロック RAM に入れる書き方は 12-5
-- `gowin_pack` はエラー無しで `.fs` (4 618 782 字) を書いた。書き込みは `openFPGALoader -b tangnano20k top.fs` (未実行)
+- `gowin_pack` はエラー無しで `.fs` (4 618 824 字) を書いた。書き込みは `openFPGALoader -b tangnano20k top.fs` (未実行)
 
 ## シミュレーションでの確かめ
 
 Verilator 5.042・Python 3 (NumPy) で `sim/09-delta-sigma.v` (`dsdac`)・`sim/09-delta-sigma-tb.v` (`tb_ds`)・`sim/09-delta-sigma-sine.hex`・`sim/09-delta-sigma-fft.py` を走らせた。
-20K は Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で `sim/09-delta-sigma-20k.v`・`sim/09-delta-sigma.v`・`sim/09-delta-sigma-20k.cst` を通した。9K は Yosys 0.70+16 で `sim/09-delta-sigma.v`・`sim/09-delta-sigma.cst` を通した。
+20K は Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で `sim/09-delta-sigma-20k.v`・`sim/09-delta-sigma.v`・`sim/09-delta-sigma-20k.cst` を通した。9K は Yosys 0.70+16 で `sim/09-delta-sigma.v`・`sim/09-delta-sigma.cst` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -547,8 +547,8 @@ Verilator 5.042・Python 3 (NumPy) で `sim/09-delta-sigma.v` (`dsdac`)・`sim/0
 | RC の後の振幅・高調波・SN 比 | 上の表 | `sim/09-delta-sigma-fft.py` の出力と同じ | 合った |
 | 図4の変わり目 | 0.37 µs から 333 ns 刻み | テストベンチのクロックの番号 (10・19・28 …) ÷ 27 と同じ | 合った |
 | 60 ビットごとの 1 の割合 | 0.517・0.583・0.633 | 同じ | 合った |
-| 20K の合成・配置配線 (0.70+16) | LUT4 158・ALU 38・DFF 42・IOB 5、BSRAM 0、415.28 MHz | 同じ (`out_rc` を IO52 (並び 21) から IO71 (並び 23) へ移したあとに回し直した。前は 468.16 MHz) | 合った |
-| 20K のビットストリーム | `.fs` ができる | 4 618 782 字 | 合った |
+| 20K の合成・配置配線 (0.70+16) | LUT4 158・ALU 38・DFF 42・IOB 5、BSRAM 0、243.43 MHz | 同じ | 合った |
+| 20K のビットストリーム | `.fs` ができる | 4 618 824 字 | 合った |
 | 9K の合成・配置配線 (0.70+16) | 「Tang Nano 9K で組むとき」の表 | 同じ | 合った |
 
 RC は理想の 1 次のモデルで、部品の誤差・AD3 の入力の容量・ピンの出力抵抗は入れていない。nextpnr の `Max frequency` は 1 回の実行の値で、`--seed` は振っていない。

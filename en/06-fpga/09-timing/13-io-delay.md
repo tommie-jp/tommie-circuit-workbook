@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: f7e7014b63d63ce75f372e18b1a3c64d1ce5299c
+ja: 3a34f55bc9aab882f5881550f815ea0558039583
 ---
 
 # 9-13 Setup with an outside IC — input and output delays
@@ -91,8 +91,8 @@ correct side, minimum from SER to the SRCLK rising edge 295.3 ns
 ## Synthesis and place-and-route
 
 3 of the 4 steps for the 20K in 8-25 (`synth_gowin -family gw2a`, `--device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C`, `gowin_pack -d GW2A-18C`)
-went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 (`--freq 27`) and gowin_pack (Apicula 0.35.dev3) from the OSS CAD Suite (programming not done).
-LUT4 69, ALU 24, DFF 40, IOB 11. `Max frequency` is 347.46 MHz (PASS at 27.00 MHz).
+went through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 (`--freq 27`) and gowin_pack (Apicula 0.37.dev29) from the OSS CAD Suite (programming not done).
+LUT4 69, ALU 24, DFF 40, IOB 11. `Max frequency` is 323.00 MHz (PASS at 27.00 MHz).
 **This number covers only paths inside the FPGA**; the delay from the pins to the 74HC595 is not included.
 
 ## Schematic
@@ -377,7 +377,7 @@ IO_LOC "led_n[5]" 16;
 ```
 
 - Synthesis and place-and-route went through with the 3 steps of 8-4 (`synth_gowin`, `GW1NR-LV9QN88PC6/I5`, `gowin_pack -d GW1N-9C`).
-  LUT4 69, ALU 24, DFF 40, IOB 11 are the same as on the 20K, and `Max frequency` is 168.95 MHz (347.46 MHz on the 20K). Programming not done
+  LUT4 69, ALU 24, DFF 40, IOB 11 are the same as on the 20K, and `Max frequency` is 145.07 MHz (323.00 MHz on the 20K). Programming not done
 - The pin delays of the 9K are not necessarily the same as the 20K. The 2 ns and 3 ns of this exercise are chosen values; measure and write them in for either board
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO39 are 3.3 V
 - The board name for programming is `tangnano9k` (not run)
@@ -444,9 +444,9 @@ However, signals brought out to the breadboard must be 3 MHz or less (README). I
 | lint (Verilator 5.042, `-Wall`, `top_io`) | 0 warnings | 0 (`-Wno-DECLFILENAME` added; the low 2 bits of `rx` and `busy`, which do not go to the LEDs, are wrapped in `lint_off`) | Agrees |
 | testbench (Icarus Verilog 12.0, `-Wall`) | the 4 lines of the `text` block in the text | the same | Agrees |
 | times in Fig. 3 | transitions of SRCLK, SER, RCLK, QH' | VCD values minus 5796.4 ns (rounded to 0.1 ns) | Agrees |
-| 20K synthesis and place-and-route (`sim/13-io-delay-20k.cst`) | LUT4 69, ALU 24, DFF 40, IOB 11, 347.46 MHz | the same (PASS at 27.00 MHz. Run twice) | Agrees |
-| 20K `gowin_pack -d GW2A-18C` | a bitstream is produced | the `.fs` was produced (4,618,782 bytes) | Agrees |
-| 9K synthesis and place-and-route (`sim/13-io-delay.cst`) | LUT4 69, ALU 24, DFF 40, IOB 11, 168.95 MHz | the same | Agrees |
+| 20K synthesis and place-and-route (`sim/13-io-delay-20k.cst`) | LUT4 69, ALU 24, DFF 40, IOB 11, 323.00 MHz | the same (PASS at 27.00 MHz. Run twice) | Agrees |
+| 20K `gowin_pack -d GW2A-18C` | a bitstream is produced | the `.fs` was produced (4,618,824 bytes) | Agrees |
+| 9K synthesis and place-and-route (`sim/13-io-delay.cst`) | LUT4 69, ALU 24, DFF 40, IOB 11, 145.07 MHz | the same | Agrees |
 | 9K `gowin_pack` | a bitstream is produced | the `.fs` was produced | Agrees |
 | data sheet numbers | as in the table | read the tables in 6.6 Timing Requirements and 6.7 of SCLS041J | Agrees |
 

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: b6e24f316e1c4aae75b5f5d28d40cd1d3bbad290
+ja: 48dc1f70847a07fe4e34fcd7bedfea3cdace093f
 ---
 
 # 10-8 DDS — making a sine wave by adding to the phase
@@ -202,7 +202,7 @@ dac step: 168-169 clocks, sync H and L: 1349-1350 clocks
 
 ## Synthesis and place-and-route
 
-The three 20K steps of 8-25 were run (programming the board was not done). They were run again after moving the pins off IO85 (position 04), and the numbers below did not change. The tools are Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) from the OSS CAD Suite.
+The three 20K steps of 8-25 were run (programming the board was not done). They were run again after moving the pins off IO85 (position 04), and the numbers below did not change. The tools are Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29) from the OSS CAD Suite.
 
 ```bash
 # bash on WSL2
@@ -217,11 +217,11 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | ALU | 23 |
 | FF (DFF, DFFR, DFFS) | 29 |
 | LUT (LUT1 to LUT4) | 8 |
-| nextpnr maximum frequency estimate | 453.31 MHz (PASS at 27 MHz) |
+| nextpnr maximum frequency estimate | 449.44 MHz (PASS at 27 MHz) |
 
 - 24 of the 29 FFs are `phase`. The 8 `dac` lines were merged into 5. Some bits of the table values have the same pattern in all 16 words, such as bits 0 and 2, or bits 1 and 3, and synthesis made each pair one (D0 and D2, and D1 and D3, have the same waveform in Fig. 4)
 - The 24-bit addition became a row of ALUs (dedicated carry logic)
-- Passing it through nextpnr gave 32 LUT4, 24 ALU, 29 DFF, 11 IOB, with 0 BSRAM and 0 multipliers (DSP). `gowin_pack` wrote the `.fs` (4 618 782 characters) without errors
+- Passing it through nextpnr gave 32 LUT4, 24 ALU, 29 DFF, 11 IOB, with 0 BSRAM and 0 multipliers (DSP). `gowin_pack` wrote the `.fs` (4 618 824 characters) without errors
 - Programming is `openFPGALoader -b tangnano20k top.fs` (not run)
 
 ## Schematic
@@ -455,9 +455,9 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 | ALU | 23 |
 | FF (DFF, DFFR, DFFS) | 29 |
 | LUT (LUT1 to LUT4) | 9 |
-| nextpnr maximum frequency estimate | 245.52 MHz (PASS at 27 MHz) |
+| nextpnr maximum frequency estimate | 193.16 MHz (PASS at 27 MHz) |
 
-- Passing this result through nextpnr gave 33 LUT4, 24 ALU, 29 DFF, 11 IOB, with 0 BSRAM and 0 multipliers (DSP). `gowin_pack` wrote the `.fs` (2 069 320 characters) without errors
+- Passing this result through nextpnr gave 33 LUT4, 24 ALU, 29 DFF, 11 IOB, with 0 BSRAM and 0 multipliers (DSP). `gowin_pack` wrote the `.fs` (2 069 362 characters) without errors
 
 </details>
 
@@ -543,7 +543,7 @@ At cursor X1 = 30 µs in Fig. 4, DAC = 255 (the top of the table); at X2 = 80 µ
 
 ## Verification by simulation
 
-sim/08-dds.v (`dds16`) and sim/08-dds-tb.v (`tb_dds`) were run with Verilator 5.042. For the 20K, sim/08-dds-20k.v, sim/08-dds.v and sim/08-dds-20k.cst were put through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3). For the 9K, sim/08-dds.v and sim/08-dds.cst were put through Yosys 0.70+16.
+sim/08-dds.v (`dds16`) and sim/08-dds-tb.v (`tb_dds`) were run with Verilator 5.042. For the 20K, sim/08-dds-20k.v, sim/08-dds.v and sim/08-dds-20k.cst were put through Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29). For the 9K, sim/08-dds.v and sim/08-dds.cst were put through Yosys 0.70+16.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
@@ -552,11 +552,11 @@ sim/08-dds.v (`dds16`) and sim/08-dds-tb.v (`tb_dds`) were run with Verilator 5.
 | length of one step, H and L of SYNC | 168–169, 1 349–1 350 clocks | same | Agrees |
 | DAC sequence and times of change | Fig. 4 | made by dividing the clock numbers printed by the testbench by 27 | Agrees |
 | 20K synthesis (0.70+16) | 23 ALU, 29 FF, 8 LUT | same | Agrees |
-| 20K nextpnr | 453.31 MHz; 32 LUT4, 24 ALU, 29 DFF, 11 IOB | same | Agrees |
-| 20K `gowin_pack` | no errors | `.fs` of 4 618 782 characters | Agrees |
+| 20K nextpnr | 449.44 MHz; 32 LUT4, 24 ALU, 29 DFF, 11 IOB | same | Agrees |
+| 20K `gowin_pack` | no errors | `.fs` of 4 618 824 characters | Agrees |
 | 9K synthesis (0.70+16) | the table in "Building it with the Tang Nano 9K" | same | Agrees |
-| 9K nextpnr | 245.52 MHz; 33 LUT4, 24 ALU, 29 DFF, 11 IOB | same | Agrees |
-| 9K `gowin_pack` | no errors | `.fs` of 2 069 320 characters | Agrees |
+| 9K nextpnr | 193.16 MHz; 33 LUT4, 24 ALU, 29 DFF, 11 IOB | same | Agrees |
+| 9K `gowin_pack` | no errors | `.fs` of 2 069 362 characters | Agrees |
 
 The staircase and sine of Fig. 5 are arithmetic values; what the simulation checked is the values of the 16 steps and the step lengths.
 nextpnr's `Max frequency` is the value of one run; `--seed` was not varied. There is no hardware, so numbers that would come from hardware are not verified.

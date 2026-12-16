@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: e6b9dfa80ccd012c9e66c4e581045b047ecc1f2f
+ja: ce7483e0a18dc281096a916ca9e79558928d6862
 ---
 
 # 9-6 Seeing metastability
@@ -44,7 +44,7 @@ MTBF = e^(t/τ) ÷ (W × f_clk × f_data)
   f_data number of input changes per second (2 × 10^6 for a 1 MHz square wave)
 ```
 
-- The waiting time t is 1 clock minus the delay of the path from the first stage to the second. The place-and-route estimate below gave 36.10 ns
+- The waiting time t is 1 clock minus the delay of the path from the first stage to the second. The place-and-route estimate below gave 33.91 ns, even taken short
 - Neither breadboard wires nor an oscilloscope can see ps events. **Only the count can be seen**, so an FF counts the disagreements and stretches each one to a length the AD3 can read (2.43 ms)
 
 ## Logic diagram
@@ -139,7 +139,7 @@ The constraints are `sim/06-metastable-20k.cst` (`sim/02-sync-two-ff-20k.cst` of
 
 ## Synthesis and place-and-route
 
-The 3 20K steps of 8-25 were run with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3) of the OSS CAD Suite (the board was not programmed).
+The 3 20K steps of 8-25 were run with Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29) of the OSS CAD Suite (the board was not programmed).
 
 ```bash
 # bash on WSL2
@@ -150,9 +150,9 @@ gowin_pack -d GW2A-18C -o m.fs pm.json
 ```
 
 - Synthesis gave DFF 20 and DFFE 1 (`r1`, `ra`, `rb`, `err`, the 16 of `hold`, `seen`). **Both `ra` and `rb` remained**. The Gowin `DFF` in `dff1` can also be placed on the 20K family (GW2A)
-- `Max frequency` is 1068.38 MHz (slowest path 0.94 ns). Every FF-to-FF path is 0.94 ns or less, so
-  the paths from `r1` to `ra` and `rb` are also 0.94 ns or less. The minimum slack was reported as 36.10 ns
-- The time the first stage can wait to settle is at least 37.04 − 0.94 ≈ 36.10 ns
+- `Max frequency` is 319.80 MHz (slowest path 3.13 ns, the subtraction of `hold`). Every FF-to-FF path is 3.13 ns or less, so
+  the paths from `r1` to `ra` and `rb` are also 3.13 ns or less
+- The time the first stage can wait to settle is at least 37.04 − 3.13 = 33.91 ns
 
 ## Looking at it with the model
 
@@ -186,7 +186,7 @@ MTBF rough guide (W = 100 ps, τ = 50 ps, f_clk = 27 MHz, f_data = 2e6 /s)
   waiting time to settle   0.50 ns: log10(MTBF/s) =    0.61
   waiting time to settle   1.00 ns: log10(MTBF/s) =    4.95
   waiting time to settle   2.00 ns: log10(MTBF/s) =   13.64
-  waiting time to settle  36.10 ns: log10(MTBF/s) =  309.83
+  waiting time to settle  33.91 ns: log10(MTBF/s) =  290.81
 ```
 
 ## Simulated waveforms
@@ -237,7 +237,7 @@ Rough guide to the MTBF (from the model's assumed values W = 100 ps, τ = 50 ps)
 | 0.5 ns | 0.61 | about 4 seconds |
 | 1 ns | 4.95 | about 25 hours |
 | 2 ns | 13.64 | about 1.4 million years |
-| 36.10 ns (the second stage in this exercise) | 309.83 | 10<sup>309</sup> seconds (the age of the universe is of the order of 10<sup>17</sup> seconds) |
+| 33.91 ns (the second stage in this exercise) | 290.81 | 10<sup>290</sup> seconds (the age of the universe is of the order of 10<sup>17</sup> seconds) |
 
 Each 0.5 ns added to the waiting time multiplies the MTBF by e<sup>10</sup> ≈ 20 000. That is why a synchronizer that waits 1 clock until the second stage works.
 Conversely, if a faster clock cuts the waiting time below 1 ns, disagreements start to appear often enough for the monitor circuit to count them (rough guide).
@@ -367,8 +367,8 @@ gowin_pack -d GW1N-9C -o m.fs pm.json
 ```
 
 - Synthesis gives DFF 20 and DFFE 1, the same as the 20K. Both `ra` and `rb` remained
-- `Max frequency` is 1209.19 MHz (slowest path 0.83 ns). The minimum slack is 36.21 ns, so the first stage can wait at least 37.04 − 0.83 = 36.21 ns to settle
-- With a waiting time of 36.21 ns, the MTBF guide is log10(MTBF / s) = 310.78 (with the model's assumed values W = 100 ps, τ = 50 ps). The difference from the 36.10 ns of the 20K is 0.11 ns, and the MTBF differs only by e<sup>2.2</sup> ≈ 9 times
+- `Max frequency` is 142.65 MHz (slowest path 7.01 ns), so the first stage can wait at least 37.04 − 7.01 = 30.03 ns to settle
+- With a waiting time of 30.03 ns, the MTBF guide is log10(MTBF / s) = 257.10 (with the model's assumed values W = 100 ps, τ = 50 ps). Only 3.88 ns shorter than the 33.91 ns of the 20K, it makes the MTBF guide less than 1/10<sup>33</sup>. That is still far longer than the age of the universe (of the order of 10<sup>17</sup> seconds)
 - The 9K and the 20K use different FPGA families, so τ and the window width (the assumed values of this exercise) are not necessarily the same either
 
 </details>
@@ -404,7 +404,7 @@ The supply is **3.3 V** (the FPGA pins), not the book's default 5 V. 5 V on an F
 
 ```logic
 # Logic analyzer screen (tommie-fence logic fence)
-title: Fig. 4 err_out never goes to 1 in 3 s (MTBF guide 10^309 s)
+title: Fig. 4 err_out never goes to 1 in 3 s (MTBF guide 10^290 s)
 device: ad3
 time: 300ms/div
 sample: 10kHz
@@ -421,8 +421,8 @@ Calculated values and values from the tools. Not measured on hardware.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
-| Time the first stage can wait | 36.10 ns or more | 37.04 ns − 0.94 ns (nextpnr estimate) |
-| Number of disagreements | 0 (MTBF guide 10<sup>309</sup> seconds) | calculated value (τ and W are assumed values) |
+| Time the first stage can wait | 33.91 ns or more | 37.04 ns − 3.13 ns (nextpnr estimate) |
+| Number of disagreements | 0 (MTBF guide 10<sup>290</sup> seconds) | calculated value (τ and W are assumed values) |
 | Number of disagreements (hardware, 1 hour) | to be measured | check that the on-board LED does not light and that `err_out` never shows a 1 |
 | Delay of `sync_out` | 37.04–74.07 ns (as in 9-2) | calculated value |
 
@@ -440,12 +440,12 @@ The files are `sim/06-metastable.v`, `sim/06-metastable-top.v`, `sim/06-metastab
 | model (Icarus Verilog 12.0, `-Wall`) | the `text` in the text | the same lines came out | Agrees |
 | times in Fig. 2 | edges of D, Q1 and Q | VCD values (in 1 fs steps) rounded to 1 ps | Agrees |
 | synthesis (Yosys 0.70+16, 20K) | DFF 20, DFFE 1 | same | Agrees |
-| place-and-route (20K, nextpnr-himbaechel 0.11.1-63, `--freq 27`) | 1068.38 MHz, minimum slack 36.10 ns | same (PASS at 27.00 MHz, minimum slack 36,101 ps). LUT4 43, ALU 18, DFF 21, IOB 5 | Agrees |
-| model MTBF (waiting time 36.10 ns) | log10 = 309.83 | same (Icarus Verilog 14.0 devel) | Agrees |
+| place-and-route (20K, nextpnr-himbaechel 0.11.1-179, `--freq 27`) | 319.80 MHz, slowest path 3.13 ns | same (PASS at 27.00 MHz). LUT4 43, ALU 18, DFF 21, IOB 5 | Agrees |
+| model MTBF (waiting time 33.91 ns) | log10 = 290.81 | same (Icarus Verilog 14.0 devel) | Agrees |
 | `gowin_pack` (20K) | a bitstream is made | the `.fs` was made (not programmed) | Agrees |
 | 9K synthesis (Yosys 0.70+16) | DFF 20, DFFE 1 | same. With `ra` and `rb` as plain `reg` with `(* keep *)`, 18 FFs (DFF 2, DFFE 16) and `rb`, `err`, `seen` disappeared | Agrees |
-| 9K place-and-route | 1209.19 MHz, minimum slack 36.21 ns | same (PASS at 27.00 MHz). LUT4 43, ALU 18, DFF 21 | Agrees |
-| 9K model MTBF (waiting time 36.21 ns) | log10 = 310.78 | same (output of the version whose testbench value was 36.21) | Agrees |
+| 9K place-and-route | 142.65 MHz, slowest path 7.01 ns | same (PASS at 27.00 MHz). LUT4 43, ALU 18, DFF 21 | Agrees |
+| 9K model MTBF (waiting time 30.03 ns) | log10 = 257.10 | same (run with the testbench value changed to 30.03) | Agrees |
 
 Numbers not checked: the real τ and window width of the GW2AR-18 and the GW1NR-9 (not in the datasheets; measuring them means raising the clock and counting disagreements), and the number of disagreements on hardware.
 

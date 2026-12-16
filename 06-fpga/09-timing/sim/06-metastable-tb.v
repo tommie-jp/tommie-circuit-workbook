@@ -64,7 +64,7 @@ module tb_meta;
         // MTBF の目安 = exp(tr / τ) / (W × f_clk × f_data)。f_data は 1 秒あたりの変化の数
         $display("MTBF の目安 (W = 100 ps・τ = 50 ps・f_clk = 27 MHz・f_data = 2e6 回/s)");
         for (i = 0; i < 4; i = i + 1) begin
-            tr = (i == 0) ? 0.5 : (i == 1) ? 1.0 : (i == 2) ? 2.0 : 36.10;   // 36.10 は 20K の見積り (9K は 36.21)
+            tr = (i == 0) ? 0.5 : (i == 1) ? 1.0 : (i == 2) ? 2.0 : 33.91;   // 33.91 は 20K の見積り (9K は 30.03)
             $display("  決まるのを待てる時間 %6.2f ns: log10(MTBF/s) = %7.2f", tr,
                      (tr / TAU) / $ln(10.0) - $log10(W * 1.0e-9 * 27.0e6 * 2.0e6));
         end

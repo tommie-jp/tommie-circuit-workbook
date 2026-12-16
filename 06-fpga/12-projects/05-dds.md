@@ -1097,7 +1097,7 @@ markers: [999.893kHz, 1.109482MHz, 3.109268MHz]
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-Verilator 5.042・Python 3.12 (numpy 1.26)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63 で、本文の Verilog と Python を取り出して走らせた。
+Verilator 5.042・Python 3.12 (numpy 1.26)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 で、本文の Verilog と Python を取り出して走らせた。
 置き場は `sim/05-dds.v` (`dds.v`)・`sim/05-dds-ftw-cmd.v` (`ftw_cmd.v`)・`sim/05-dds-top.v` (`top.v`)・`sim/05-dds-tb.v` (`tb_dds.v`)・
 `sim/05-dds-sine.py` (`sine.py`)・`sim/05-dds-sine.hex` (`sine.hex`)・`sim/05-dds-fft.py` (`fft.py`)・`sim/05-dds.cst` (`dds.cst`)。
 12-4 の `tick.v`・`button.v` と 7-2 の `uart_rx.v` の写しを `sim/05-dds-tick.v`・`sim/05-dds-button.v`・`sim/05-dds-uart-rx.v` に置いた (中身は元と同じ)。
@@ -1111,9 +1111,9 @@ Verilator 5.042・Python 3.12 (numpy 1.26)・Yosys 0.70+16・nextpnr-himbaechel 
 | 表 4096 語 | SINAD 49.91 dB、SFDR 67.94 dBc | 同じ (別のディレクトリで `AW` を 12 にして回した) | 合った |
 | 9K の合成 | (本文に無い) | LUT 192 (64 + 40 + 44 + 44)、MUX2_LUT 92、FF 170 (DFF 4 + DFFE 4 + DFFR 62 + DFFRE 85 + DFFS 4 + DFFSE 11)、ALU 120、SPX9 1、IBUF 3・OBUF 9 | 補足 |
 | 9K の合成 4096 語 | ブロック RAM 2 個 | SP × 2 (LUT は 176 個。FF と ALU は同じ) | 合った |
-| 9K の配置配線 (`--freq 27`) | (本文に無い) | `Max frequency` 102.44〜106.69 MHz (`--seed` 1・2・3 と指定なしの 4 回、102.44 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 340、ALU 148、DFF 170、BSRAM 1 / 26、IOB 12 | 補足 |
+| 9K の配置配線 (`--freq 27`) | (本文に無い) | `Max frequency` 95.98〜96.37 MHz (`--seed` 1・2・3 と指定なしの 4 回、95.98 MHz が指定なし)、すべて PASS at 27.00 MHz。LUT4 340、ALU 148、DFF 170、BSRAM 1 / 26、IOB 12 | 補足 |
 | 9K の `gowin_pack` | ビットストリームができる (書き込みは未実行) | `.fs` ができた | 合った |
-| 20K の合成・配置配線・`.fs` (`sim/05-dds-20k.v` の包みと `sim/05-dds-20k.cst`、Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63) | 通る | LUT4 393・DFF 170・BSRAM 1 / 46・IOB 12、最高周波数 196.46 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回。ピンを IO85 (並び 04) と IO52 (並び 21) から外したあとに回し直した。前は 189.25 MHz) | 合った |
+| 20K の合成・配置配線・`.fs` (`sim/05-dds-20k.v` の包みと `sim/05-dds-20k.cst`、Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179) | 通る | LUT4 393・DFF 170・BSRAM 1 / 46・IOB 12、最高周波数 171.64 MHz (27 MHz で PASS、`--seed` 指定なしの 1 回) | 合った |
 | R-2R の DNL | 10 kΩ で 0.10・0.21 LSB、1 kΩ で 1.02・2.03 LSB | 8 節の節点方程式を numpy で解いた | 計算 |
 | 図5 の高さ | 7.71・−53.22・−61.55 dBm | 14.32 dBm + dBc + 低域 + sinc | 計算 |
 

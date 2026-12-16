@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: 2cf54e7a8f33a2f02efd2217577ca27d8b2dc6b9
+ja: 6414d1793722b6b4562e91b007d3dbe0983ff93f
 ---
 
 # 8-11 Block RAM
@@ -194,10 +194,10 @@ To reduce the pins, place-and-route was run with the RAM wrapped in a small top 
   with 8 FFs on the read output. Blocks come in 18 kbit units, so a 128-bit RAM was sent to the LUTs
 - **256 words × 8 is one block.** It uses only 2,048 bits, but takes a whole block, and the remaining 16 kbit cannot be shared with other RAMs
 - As the capacity grows, the number of blocks grows close to capacity ÷ 16,384 (4 for 65,536 bits at 8 bits wide)
-- **65,536 words × 8 (512 kbit) does not fit in the FPGA.** Synthesis passes, but place-and-route stopped with `Unable to place cell ... no BELs remaining to implement cell type 'SP'`.
+- **65,536 words × 8 (512 kbit) does not fit in the FPGA.** Synthesis passes, but place-and-route stopped with `Attempting to place 32 cells of category 'BSRAM', but only 26 available in device.`
   There are only 26 blocks. Design RAMs that fit in the 468 kbit of 8-2
-- 512 words × 32 bits passed synthesis as one SPX9, but place-and-route (in the wrapped form above) stopped on a hold time violation.
-  The cause (the way the wrapper is built?) has not been investigated
+- 512 words × 32 bits is one SPX9, and place-and-route passed too (BSRAM 1 / 26). With nextpnr of the 2026-10-14 version (0.11.1-63), the same circuit stopped on a hold time violation.
+  Why the version makes a difference has not been investigated
 
 ### When the read does not follow the clock
 
@@ -217,7 +217,7 @@ Putting initial values into a ROM with `$readmemh` and reading whether it goes i
 
 ## Values to check
 
-Synthesis and place-and-route results (not measured values). The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+Synthesis and place-and-route results (not measured values). The tools are yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
@@ -232,7 +232,7 @@ Writing the RAM on hardware, reading it back and seeing the one-clock read delay
 
 ## Verification by simulation
 
-The `ram.v` and `tb_ram.v` of the text were run again with Verilator 5.042, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63.
+The `ram.v` and `tb_ram.v` of the text were run again with Verilator 5.042, Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179.
 `ramasync` was written from the description in the text (`assign dout = mem[addr];`).
 The files are `sim/11-block-ram.v` `sim/11-block-ram-async.v` `sim/11-block-ram-tb.v` (the ROM part is in 8-24).
 The place-and-route wrapper is `sim/11-block-ram-wrap.v` (`ramwrap`. It shifts in the address, the write value and `we` through one shift register, and outputs the XOR of the read value on one line) and `sim/11-block-ram-wrap.cst`.
@@ -250,8 +250,8 @@ The place-and-route wrapper is `sim/11-block-ram-wrap.v` (`ramwrap`. It shifts i
 | Synthesis 512 × 32 | SPX9 × 1 | same | Agrees |
 | Combinational read (16 × 8, 256 × 8, 1024 × 16) | RAM16SDP4 2, 32, 256, LUT 0, 148, 2,754, MUX2_LUT 0, 56, 2,180 | same | Agrees |
 | BSRAM of nextpnr (16×8, 256×8, 1,024×16, 2,048×16, 8,192×8, 16,384×8, 32,768×8) | 0, 1, 1, 2, 4, 8, 16 / 26 | same | Agrees |
-| nextpnr for 65,536 × 8 | BSRAM 32 / 26, cannot be placed (`no BELs remaining to implement cell type 'SP'`) | same | Agrees |
-| nextpnr for 512 × 32 | synthesis gives one SPX9, place-and-route stops on a hold time violation | stopped with `ERROR: Hold/min time violation for clock 'posedge u.clk'` (BSRAM 1 / 26) | Agrees |
+| nextpnr for 65,536 × 8 | BSRAM 32 / 26, cannot be placed (`but only 26 available in device`) | same | Agrees |
+| nextpnr for 512 × 32 | synthesis gives one SPX9, place-and-route passes with BSRAM 1 / 26 | same (`--seed` 1–6 passed too) | Agrees |
 
 Synthesis gave the same numbers with and without `-json`.
 

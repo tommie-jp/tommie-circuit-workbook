@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: c3e2cdf6819f0af09ba01202c68fa9eb2e7681bc
+ja: 75218ec523345df5828365dbdd28e775d8aac7ac
 ---
 
 # 8-3 When the Tang Nano 20K arrives — install the tools and check the factory behavior, the programmer, the LEDs and the buttons
@@ -67,8 +67,8 @@ Connect it to the PC with a USB-C cable. For a board without pin headers, this c
 
 ## 2. Install the tools
 
-[OSS CAD Suite releases](https://github.com/YosysHQ/oss-cad-suite-build/releases) come out every day. This exercise was checked with the `2026-10-14` version.
-On Linux (including WSL2), these 3 lines install it. There is also a Windows version (`oss-cad-suite-windows-x64-….tgz`) (not tried in this exercise).
+[OSS CAD Suite releases](https://github.com/YosysHQ/oss-cad-suite-build/releases) come out every day. This book was checked with **the `2026-10-14` version for Yosys and the rest, and the `2026-12-15` version for nextpnr and gowin_pack**.
+On Linux (including WSL2), the 2 stages below install it. The first stage installs the whole 2026-10-14 version. There is also a Windows version (`oss-cad-suite-windows-x64-….tgz`) (not tried in this exercise).
 
 ```bash
 # bash on WSL2
@@ -77,12 +77,28 @@ tar xzf oss-cad-suite-linux-x64-20261014.tgz
 source oss-cad-suite/environment      # add the tools to the PATH of this terminal
 ```
 
-- `source oss-cad-suite/environment` puts OSS CAD Suite's `bin` at the front of that terminal's `PATH`. Type it again after reopening the terminal
+The second stage makes small scripts that call only `nextpnr-himbaechel` and `gowin_pack` of the 2026-12-15 version, and puts them at the front of `PATH`.
+
+```bash
+# bash on WSL2 (in the same folder as above)
+wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-15/oss-cad-suite-linux-x64-20261215.tgz
+mkdir oss-20261215 pnr-20261215
+tar xzf oss-cad-suite-linux-x64-20261215.tgz -C oss-20261215
+for t in nextpnr-himbaechel gowin_pack; do
+  printf '#!/bin/sh\nexec "%s/oss-20261215/oss-cad-suite/bin/%s" "$@"\n' "$PWD" "$t" > pnr-20261215/$t
+  chmod +x pnr-20261215/$t
+done
+export PATH="$PWD/pnr-20261215:$PATH"   # type this after environment
+```
+
+- `source oss-cad-suite/environment` puts OSS CAD Suite's `bin` at the front of that terminal's `PATH`. After reopening the terminal, type the `source` line and the last `export` line again
+- **Why the 2 versions are mixed**: some circuits built with nextpnr and gowin_pack of 2026-10-14 misbehaved only on the real board (11-22), and their timing estimates did not count paths through small LUTs (9-3).
+  On the other hand, Yosys of 2026-12-15 (0.72+2) stops partway through the synthesis of 15-7 ([yosys #6676](https://github.com/YosysHQ/yosys/issues/6676)). Keep nextpnr and gowin_pack at the same version
 - Even if a Yosys installed with the OS's `apt` (0.33 on Ubuntu 24.04) is present, the OSS CAD Suite one is found first in a terminal that has read `environment`. Check which one is used with `yosys -V`.
   0.33 has no `-family` option for `synth_gowin` and cannot synthesize for the 20K (0-10)
 - Pin the version by date. The numbers in the results change little by little between daily versions
 
-Check that they are installed by printing their versions. The results here (2026-12-15):
+Check that they are installed by printing their versions. The results here (2026-12-16):
 
 ```bash
 # bash on WSL2
@@ -93,7 +109,7 @@ openFPGALoader --Version
 
 ```text
 Yosys 0.70+16 (git sha1 3bb533450, Release, Clang /usr/bin/clang++ 21.1.8)
-"nextpnr-himbaechel" -- Next Generation Place and Route (Version nextpnr-0.11.1-63-g44a6c739)
+"nextpnr-himbaechel" -- Next Generation Place and Route (Version nextpnr-0.11.1-179-g2747fb63)
 openFPGALoader v1.1.1
 ```
 
@@ -564,13 +580,13 @@ openFPGALoader -b tangnano20k top.fs
 ```
 
 On 2026-12-12, this was run through the last line on the author's PC (WSL2, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63, gowin_pack (Apicula 0.35.dev3) of OSS CAD Suite 2026-10-14, openFPGALoader v1.1.1), and `Done` appeared after `Load SRAM ... 100.00%`. The script `sim/03-build.sh` also got through programming on the same day. This writes to the SRAM inside the FPGA (8-12). **The flash is not rewritten, so turning the power off and on returns to the factory LiteX.**
-The place-and-route result was LUT4 58 / 20,736, DFF 27, IOB 9, the estimated maximum frequency 292.57 MHz, and `top.fs` 4,618,782 bytes.
+Run again with nextpnr (0.11.1-179) and gowin_pack of the 2026-12-15 version, the place-and-route result was LUT4 58 / 20,736, DFF 27, IOB 9, the estimated maximum frequency 317.76 MHz, and `top.fs` 4,618,824 bytes.
 
 The following lines appear along the way, but neither is an error.
 
 - 55 lines from `Info: Cell O_sdram_clk not found` to `IO_sdram_dq[31]`: the package of the 20K's FPGA contains SDRAM, and nextpnr tries to apply the fixed placement of its pins. This circuit does not use the SDRAM, so it only reports that there is no part with that name (`Info` lines)
-- `UserWarning: Numpy is not available` from `gowin_pack` (also `Msgspec` and `fastcrc`): a notice that the Python inside OSS CAD Suite lacks the parts that make it faster. The contents of `top.fs` do not change (the same 4,618,782 bytes).
-  To silence it, install the 3 into the Python (3.11) inside OSS CAD Suite. `pip3` is in `py3bin`, not `bin` (it is not found with the `PATH` that adds `bin`).
+- `UserWarning: Numpy is not available` from `gowin_pack` (also `Msgspec` and `fastcrc`): a notice that the Python inside OSS CAD Suite lacks the parts that make it faster. The contents of `top.fs` do not change (the same 4,618,824 bytes).
+  To silence it, install the 3 into the Python (3.11) inside the 2026-12-15 version (`oss-20261215/oss-cad-suite`). `pip3` is in `py3bin`, not `bin` (it is not found with the `PATH` that adds `bin`).
   After replacing OSS CAD Suite with a newer dated version, install them again
 
   ```bash
@@ -691,7 +707,7 @@ Calculated values and values from the documentation. The hardware column is what
 | --- | --- | --- | --- |
 | 1 | Right after connecting USB | The LEDs chase (Sipeed's unboxing page) | |
 | 1 | Open `/dev/ttyUSB1` at 115 200 bps and send `help` | The `litex>` prompt and the list of BIOS commands | Appeared (2026-12-12) |
-| 2 | `yosys -V` and the other 2 | The versions are printed | Printed (Yosys 0.70+16, nextpnr-0.11.1-63, openFPGALoader v1.1.1. 2026-12-15) |
+| 2 | `yosys -V` and the other 2 | The versions are printed | Printed (Yosys 0.70+16, nextpnr-0.11.1-179, openFPGALoader v1.1.1. 2026-12-16) |
 | 3 | `lsusb` | A `0403:6010` line appears | Appeared (2026-12-12) |
 | 3 | `--detect` | `GW2A(R)-18(C)` (IDCODE `0x0000081b`) | `GW2A(R)-18(C)`, `idcode 0x81b` (2026-12-12) |
 | 4 | GND wire | Continuity between the AD3's GND and a11 on a tester | |
@@ -707,8 +723,8 @@ Calculated values and values from the documentation. The hardware column is what
 
 ## Verification by simulation
 
-With Verilator 5.053 (lint), Icarus Verilog 14.0 (test), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3),
-`sim/03-tang-nano-20k-first-test-top.v`, `sim/03-tang-nano-20k-first-test.cst` and `sim/03-tang-nano-20k-first-test-tb.v` of step 5 were run. The place-and-route and `gowin_pack` lines were rerun on 2026-12-12 with `NOLOAD=1 sh sim/03-build.sh` (then named `27-build.sh`) and gave the same numbers
+With Verilator 5.053 (lint), Icarus Verilog 14.0 (test), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29),
+`sim/03-tang-nano-20k-first-test-top.v`, `sim/03-tang-nano-20k-first-test.cst` and `sim/03-tang-nano-20k-first-test-tb.v` of step 5 were run. The place-and-route and `gowin_pack` lines are the numbers of a rerun on 2026-12-16 with `NOLOAD=1 sh sim/03-build.sh`
 (a test that runs 4.6 s at 27 MHz and holds S1 from 3.2 s and S2 from 3.7 s for 0.2 s each).
 
 | Item | Number in the text | Result | Verdict |
@@ -718,8 +734,8 @@ With Verilator 5.053 (lint), Icarus Verilog 14.0 (test), Yosys 0.70+16, nextpnr-
 | Time per LED, per cycle | 0.500 s, 3.000 s | Every 0.500013 s, 3.000078 s (the rounding of the test clock's half period) | Matched |
 | While S1 is held | All 6 light | 000000 from 3.2 to 3.4 s | Matched |
 | While S2 is held | All 6 go out | 111111 from 3.7 to 3.9 s | Matched |
-| Place-and-route | LUT4 58, DFF 27, IOB 9, 292.57 MHz | Same (the frequency changes with the tool version) | Matched |
-| `gowin_pack` | 4,618,782 bytes | 4,618,782 bytes | Matched |
+| Place-and-route | LUT4 58, DFF 27, IOB 9, 317.76 MHz | Same (the frequency changes with the tool version) | Matched |
+| `gowin_pack` | 4,618,824 bytes | 4,618,824 bytes | Matched |
 
 The numbers and names in step 3 were read from the tables of openFPGALoader v1.1.1. Installing the tools, finding the board and inserting it into the breadboard (steps 1 to 4) have no Verilog, so they are outside simulation.
 Not checked: the LED chasing in step 1, the wiring of step 4, the measurement with Logic in step 5, and step 6 (batteries).

@@ -208,7 +208,7 @@ expect:
 
 ## 入れると何を使うか
 
-8-13 の回路だけのときと、`la` を入れたときを、yosys 0.70+16 と nextpnr-himbaechel 0.11.1-63 (`--freq 27`) で比べた。
+8-13 の回路だけのときと、`la` を入れたときを、yosys 0.70+16 と nextpnr-himbaechel 0.11.1-179 (`--freq 27`) で比べた。
 
 | 見る所 | 8-13 だけ | `la` を入れた | 増えた分 |
 | --- | --- | --- | --- |
@@ -219,7 +219,7 @@ expect:
 | IOB | 5 | 9 | 4 (rxd・txd・LED 2) |
 
 - 4,096 個 × 8 ビットの輪のメモリは、ブロック RAM 2 個 (yosys の `stat` では `DPB` 2 個) に入った。**中に入れるロジックアナライザの深さは、空いているブロック RAM で決まる**
-- 最高の周波数の見積りは 228.41 MHz (27 MHz で PASS)。見られる側の回路と同じクロックで動くので、ロジックアナライザが遅いと回路全体の上限を下げる
+- 最高の周波数の見積りは 169.75 MHz (27 MHz で PASS)。見られる側の回路と同じクロックで動くので、ロジックアナライザが遅いと回路全体の上限を下げる
 - 増えた LUT4 は 507 個で、8-13 の回路の 6 倍を超える。小さな回路に入れると、見る道具のほうが大きい。合わせて Tang Nano 20K の 3 % ほどである
 
 ## 実体配線図
@@ -333,7 +333,7 @@ IO_LOC "led_n[0]" 10;
 IO_LOC "led_n[1]" 11;
 ```
 
-9K で使う量 (yosys 0.70+16、nextpnr-himbaechel 0.11.1-63、`--freq 27`):
+9K で使う量 (yosys 0.70+16、nextpnr-himbaechel 0.11.1-179、`--freq 27`):
 
 | 見る所 | 8-13 だけ | `la` を入れた | 増えた分 |
 | --- | --- | --- | --- |
@@ -343,8 +343,8 @@ IO_LOC "led_n[1]" 11;
 | ブロック RAM (BSRAM) | 0 / 26 | 2 / 26 | 2 |
 | IOB | 5 | 9 | 4 (rxd・txd・LED 2) |
 
-- 最高の周波数の見積りは 110.50 MHz (27 MHz で PASS)。合わせて Tang Nano 9K の 7 % ほど
-- ビットストリームは 3,556,680 バイト。書き込みは `openFPGALoader -b tangnano9k` (未実行)
+- 最高の周波数の見積りは 83.19 MHz (27 MHz で PASS)。合わせて Tang Nano 9K の 7 % ほど
+- ビットストリームは 3,556,722 バイト。書き込みは `openFPGALoader -b tangnano9k` (未実行)
 
 </details>
 
@@ -392,13 +392,13 @@ IO_LOC "led_n[1]" 11;
 | トリガの所の値 | `sample[16]` の下の 4 ビットが F (試験では 0x8F) | 同上 |
 | 1 MS/s での `out_3m` | 4,096 個とも同じ値 (止まって見える) | 同上 |
 | 増えた量 | LUT4 507・ALU 168・DFF 275・BSRAM 2 | nextpnr (yosys 0.70+16) |
-| 最高の周波数の見積り | 228.41 MHz | nextpnr 0.11.1-63 |
+| 最高の周波数の見積り | 169.75 MHz | nextpnr 0.11.1-179 |
 | 実機で返る VCD | 周期 9・27・270 個、`p3` は 1 個 | 実機 (上の「実機での結果」) |
 | AD3 で読んだ IO73 の周期 | 「測って書く」 | 上の手順 4 |
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、`sim/16-internal-la-20k.v` `sim/16-internal-la-20k-tb.v` `sim/16-internal-la-20k.cst` と、
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、`sim/16-internal-la-20k.v` `sim/16-internal-la-20k-tb.v` `sim/16-internal-la-20k.cst` と、
 8-13 の `sim/13-divide-for-breadboard-clkdiv.v`、12-6 の `sim/06-la.v` `sim/06-la-capture.v` `sim/06-la-uart-tx.v` `sim/06-la-uart-rx.v` を走らせ直した。
 9K の `sim/16-internal-la-top.v` `sim/16-internal-la-tb.v` `sim/16-internal-la.cst` も回した。
 
@@ -407,17 +407,16 @@ Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Api
 | lint (`-Wall -Wno-DECLFILENAME`、`top_ila_20k`) | 0 件 | 0 件 | 合った |
 | 試験 (`tb_ila_20k`) | 上の出力 | 同じ (`PASS`) | 合った |
 | 合成 (0.70+16、20K) | `DPB` 2・ALU 171 | 同じ (LUT 371・FF 296) | 合った |
-| 配置配線 (20K) | LUT4 581・ALU 210・DFF 296・BSRAM 2 / 46・IOB 9・228.41 MHz | 同じ | 合った |
+| 配置配線 (20K) | LUT4 581・ALU 210・DFF 296・BSRAM 2 / 46・IOB 9・169.75 MHz | 同じ | 合った |
 | 8-13 だけ (20K) | LUT4 74・ALU 42・DFF 21 | 同じ | 合った |
-| 20K のビットストリーム | `gowin_pack` が通る | 通った (7,261,470 バイト) | 合った |
+| 20K のビットストリーム | `gowin_pack` が通る | 通った (7,261,512 バイト) | 合った |
 | 9K の試験 (`tb_ila`) | 20K と同じ出力 | 同じ (`PASS`) | 合った |
-| 9K の配置配線 | LUT4 582・ALU 210・DFF 296・BSRAM 2 / 26・IOB 9・110.50 MHz | 同じ | 合った |
+| 9K の配置配線 | LUT4 582・ALU 210・DFF 296・BSRAM 2 / 26・IOB 9・83.19 MHz | 同じ | 合った |
 | 9K の 8-13 だけ | LUT4 75・ALU 42・DFF 21 | 同じ | 合った |
-| 9K のビットストリーム | `gowin_pack` が通る | 通った (3,556,680 バイト) | 合った |
+| 9K のビットストリーム | `gowin_pack` が通る | 通った (3,556,722 バイト) | 合った |
 
-20K の配置配線は、`out_100k` を 75 番から 77 番へ移したあと回し直した (8-13 と同じ)。最高の周波数の見積りは 257.93 MHz から 279.80 MHz に変わり (置き場所が変わるため)、使った量とビットストリームの大きさは変わらなかった。
-2026-12-16 に 12-6 の `capture` を直して (`F` で止めると標本が 1 個抜けた) 回し直した。LUT4 は 20K で 573 から 581、9K で 574 から 582 に増え、
-最高の周波数の見積りは 20K で 279.80 MHz から 228.41 MHz、9K で 146.65 MHz から 110.50 MHz に変わった。
+20K の配置配線は、`out_100k` を 75 番から 77 番へ移したあと回し直した (8-13 と同じ)。使った量とビットストリームの大きさは変わらなかった。
+2026-12-16 に 12-6 の `capture` を直して (`F` で止めると標本が 1 個抜けた) 回し直した。LUT4 は 20K で 573 から 581、9K で 574 から 582 に増えた。
 
 図2 は試験の数 (周期 9・27・270 個、`p3` の幅 1 個) から描いた。`la.py` で VCD にする所は 12-6 の試験 (`test_la.py`) と、この題の実機で確かめた。
 

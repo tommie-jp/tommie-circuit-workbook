@@ -95,7 +95,7 @@ nextpnr が `blink_out` の出力のバッファを置いた場所を `pnr74.jso
 
 ## 間違えたときに道具が言うこと
 
-制約ファイルを書き間違えたときに nextpnr (0.11.1-63) が何と言うかを、わざと間違えて確かめた。
+制約ファイルを書き間違えたときに nextpnr (0.11.1-179) が何と言うかを、わざと間違えて確かめた。
 
 | 間違い | nextpnr の言うこと | 止まるか |
 | --- | --- | --- |
@@ -300,7 +300,7 @@ openFPGALoader -b tangnano9k top37.fs
 
 - 配置配線とビットストリーム作りは通った (書き込みは未実行)。`blink_out` のバッファの置き場所は 8-4 の `X30Y28/IOBB` (38 番) から `X30Y28/IOBA` (37 番) に移った。
   9K の 38 番と 37 番は、FPGA の中でも隣り合う入出力の組である
-- 道具の言うこと (nextpnr 0.11.1-63) は 20K と同じ。違うのは、2 つの出力を同じピン (10) にしたときの場所 (`ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`) だけ
+- 道具の言うこと (nextpnr 0.11.1-179) は 20K と同じ。違うのは、2 つの出力を同じピン (10) にしたときの場所 (`ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`) だけ
 - **`blink_out` を 1.8 V の 79 番に `LVCMOS33` で置いても、nextpnr は何も言わず、gowin_pack も `.fs` を作った。** IO79〜IO86 (BANK3) に 3.3 V の回路をつなぐと壊すおそれがある (0-3)。
   ピンを選ぶときは、上の表と 0-3 の表を自分で見る
 
@@ -355,13 +355,13 @@ IO73 (DIO0) は、書き換えたあとは回路から外れる。外れたピ�
 
 ## シミュレーションでの確かめ
 
-nextpnr-himbaechel 0.11.1-63 と gowin_pack (OSS CAD Suite、yosys 0.70+16) で、8-4 の `top.v` と `top.cst` を書き換えて通し直した。
+nextpnr-himbaechel 0.11.1-179 と gowin_pack (OSS CAD Suite、yosys 0.70+16) で、8-4 の `top.v` と `top.cst` を書き換えて通し直した。
 20K は `sim/04-blink-flow-20k.v` と `sim/05-constraints-20k.cst` (73 番 → 74 番)、9K は `sim/04-blink-flow.v` と `sim/04-blink-flow.cst`。
 制約ファイルの書き換えは配置配線から先にしか効かない (本文のとおり) ので、合成は 1 回だけ行った。実機には書き込んでいない。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
-| 20K: `blink_out` のバッファの置き場所 (73 番 → 74 番) | `X39Y0/IOBA` → `X33Y0/IOBB` | `pnr.json` の `NEXTPNR_BEL` が同じ。最高の周波数 297.27 MHz (27 MHz で PASS)、`.fs` は 4,618,782 バイト | 合った |
+| 20K: `blink_out` のバッファの置き場所 (73 番 → 74 番) | `X39Y0/IOBA` → `X33Y0/IOBB` | `pnr.json` の `NEXTPNR_BEL` が同じ。最高の周波数 312.89 MHz (27 MHz で PASS)、`.fs` は 4,618,824 バイト | 合った |
 | 20K: `blink_out` の行を消した | `ERROR: Unconstrained IO:blink_out_OBUF_O`・止まる | 同じ | 合った |
 | 20K: 無い番号 (200) | `ERROR: Pin 200 not found (pin# style)`・止まる | 同じ (続けて `failed to parse CST file` も出る) | 合った |
 | 20K: 2 つの出力を同じピン (15) | `ERROR: Can't place blink_out_OBUF_O at X0Y46/IOBA because it's already taken by led_n_OBUF_O`・止まる | 同じ | 合った |
@@ -383,4 +383,4 @@ nextpnr-himbaechel 0.11.1-63 と gowin_pack (OSS CAD Suite、yosys 0.70+16) で�
 - 20K のヘッダのピンの電圧: Sipeed の [Tang Nano 20K のページ](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) のピン配置図
 - 9K の制約ファイルの書き方とボードの上のピンの番号: Sipeed の [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) の制約ファイル (`led/src/9K_LED_project.cst`・`uart/src/top.cst` ほか)
 - 9K の 1.8 V のピン (BANK3 の IO79〜IO86): Sipeed の [Tang Nano 9K のページ](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html) のピン配置図
-- 道具の言うこと: 20K・9K とも、手元の nextpnr-himbaechel (nextpnr-0.11.1-63) と gowin_pack (OSS CAD Suite 2026-10-14) で実行した
+- 道具の言うこと: 20K・9K とも、手元の nextpnr-himbaechel (nextpnr-0.11.1-179) と gowin_pack (OSS CAD Suite 2026-12-15) で実行した

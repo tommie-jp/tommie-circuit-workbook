@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (ROM の中身は Soft-FPGA-TD4 の TD4.v から)
 board: —
 device: SIM
-ja: ce45936c0cf6a6a85c689b90946945fb5c350924
+ja: 3f06bcd22532c3fa3f4e1c4dad63733e8ac6cc89
 ---
 
 # 10-1 ROM — an array and $readmemh
@@ -294,9 +294,9 @@ The testbench reads `prog.hex`, so put the file under that name in the directory
 | no file | one warning line, then FAIL: 10 words differ | same | Agrees |
 | synthesis (`synth_gowin`) | no memory, 4 LUT3, 2 LUT4, 4 IBUF, 8 OBUF | same (18 cells) | Agrees |
 | Fig. 2 (D6 is 1 only at address 9, D3 is 1 at addresses 3–6) | as in the text | same when read again from the word at each address | Agrees |
-| Place-and-route (nextpnr-himbaechel 0.11.1-63, provisional pin numbers) | (not in the text) | 6 LUT4 (the 4 LUT3 and the 2 LUT4), 0 block RAM, ALU and DFF, `No Fmax available` (no sequential logic) | Supplement |
+| Place-and-route (nextpnr-himbaechel 0.11.1-179, provisional pin numbers) | (not in the text) | 6 LUT4 (the 4 LUT3 and the 2 LUT4), 0 block RAM, ALU and DFF, `No Fmax available` (no sequential logic) | Supplement |
 
-Run again with Yosys 0.70+16 and nextpnr 0.11.1-63. The pins were assigned provisionally for this check (the text has no constraints file). There is no hardware, so numbers that would come from it are not verified.
+Run again with Yosys 0.70+16 and nextpnr 0.11.1-179. The pins were assigned provisionally for this check (the text has no constraints file). There is no hardware, so numbers that would come from it are not verified.
 
 ## Sources
 

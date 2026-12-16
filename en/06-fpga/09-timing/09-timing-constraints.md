@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: d40961482a5a9a5977f29657b209bc97a8976c7f
+ja: 4fe21ab129de30ec69fa9dcb6531311053042fcf
 ---
 
 # 9-9 Writing timing constraints
@@ -60,11 +60,11 @@ Do not give `--freq`. A clock with no constraint is judged at the `--freq` value
 Info: constraining clock net 'pll.clock_in' to 27.00 MHz
 Info: constraining clock net 'clk_b' to 10.13 MHz
 ...
-Info: Max frequency for clock        'clk_b': 283.61 MHz (PASS at 10.13 MHz)
-Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock        'clk_b': 266.45 MHz (PASS at 10.13 MHz)
+Info: Max frequency for clock 'pll.clock_in': 248.69 MHz (PASS at 27.00 MHz)
 ```
 
-`clk_b` is now judged at 10.13 MHz. The estimated maximum frequencies (283.61 and 301.75 MHz) are the same as in 9-7:
+`clk_b` is now judged at 10.13 MHz. The estimated maximum frequencies (266.45 and 248.69 MHz) are the same as in 9-7:
 **constraints make the circuit neither faster nor slower. They only change the pass/fail criterion** (the same as `--freq` in 9-3).
 
 ## A wrong name silently drops out
@@ -78,7 +78,7 @@ create_clock -period 37.037 -name clk [get_ports {clk}]
 ```text
 Info: constraining clock net 'clk' to 27.00 MHz
 ...
-Info: Max frequency for clock 'pll.clock_in': 301.75 MHz (PASS at 12.00 MHz)
+Info: Max frequency for clock 'pll.clock_in': 248.69 MHz (PASS at 12.00 MHz)
 ```
 
 The tool accepted "`clk` at 27 MHz", yet judged at 12 MHz (the default). After synthesis the clock net is named
@@ -87,7 +87,7 @@ constraints, check every time that the frequency in `PASS at …` of the report 
 
 ## Constraints that cannot be written
 
-The result of passing common SDC commands, one line at a time, to nextpnr-himbaechel 0.11.1-63.
+The result of passing common SDC commands, one line at a time, to nextpnr-himbaechel 0.11.1-179.
 
 | Command | Result |
 | --- | --- |
@@ -111,7 +111,7 @@ The result of passing common SDC commands, one line at a time, to nextpnr-himbae
 ```text
 Info: constraining clock net 'pll.clock_in' to 400.00 MHz
 ...
-ERROR: Max frequency for clock 'pll.clock_in': 301.75 MHz (FAIL at 400.00 MHz)
+ERROR: Max frequency for clock 'pll.clock_in': 248.69 MHz (FAIL at 400.00 MHz)
 ```
 
 The exit code is 1. As with `--freq 300` in 9-3, FAIL means "with this target, the window is not expected to hold".
@@ -127,12 +127,12 @@ To reach it, change the circuit (the pipeline of 9-10).
 | first line with the pin name `clk` | PASS at 10.13 MHz | **PASS at 12.00 MHz** (dropped out) | 0 |
 | `clk_a` at 2.5 ns | PASS at 10.13 MHz | FAIL at 400.00 MHz | 1 |
 
-The estimated maximum frequencies did not change in any row: `clk_b` 283.61 MHz, `pll.clock_in` 301.75 MHz.
+The estimated maximum frequencies did not change in any row: `clk_b` 266.45 MHz, `pll.clock_in` 248.69 MHz.
 
 ## Verification by simulation
 
 The Verilog of 9-7 (`sim/07-cdc-bit-top.v`, `sim/07-cdc-bit.v`, `sim/07-cdc-bit-pll10.v`) was synthesized again with Yosys 0.70+16 of the OSS CAD Suite,
-and nextpnr-himbaechel 0.11.1-63 was run with `sim/09-timing-constraints.sdc`, `-port.sdc`, `-false.sdc` and `-fail.sdc`, one at a time.
+and nextpnr-himbaechel 0.11.1-179 was run with `sim/09-timing-constraints.sdc`, `-port.sdc`, `-false.sdc` and `-fail.sdc`, one at a time.
 For the remaining rows of the command table, an SDC with that one command added after one `create_clock` line was passed.
 
 | Item | Value in the text | Result | Verdict |
@@ -151,6 +151,6 @@ This exercise has no new Verilog, so no simulation was run (it was run in 9-7).
 Original work.
 
 - Names and meanings of the SDC commands: the general syntax of SDC (Synopsys Design Constraints). Which were accepted and which were not comes from the nextpnr output above
-- The `--sdc` option of nextpnr: `nextpnr-himbaechel --help` (0.11.1-63)
+- The `--sdc` option of nextpnr: `nextpnr-himbaechel --help` (0.11.1-179)
 
 See also: [nextpnr](https://github.com/YosysHQ/nextpnr), [Static timing analysis (Wikipedia)](https://en.wikipedia.org/wiki/Static_timing_analysis)

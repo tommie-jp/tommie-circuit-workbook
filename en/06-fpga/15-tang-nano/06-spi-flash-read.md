@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 83051aafc60a87083ebe0e123591447ed552a30f
+ja: f16186361bc56592bd8e16b7bd2556d32def3c9a
 ---
 
 # 15-6 Reading Data from the SPI Flash — Reading the Configuration Flash from Your Own Circuit
@@ -437,8 +437,8 @@ openFPGALoader -b tangnano9k top.fs
 
 - The GW1NR-9 also has a flash inside the FPGA (Gowin's datasheet DS117). The board table of openFPGALoader also lists the Tang Nano 9K as "Flash: IF/EF" (internal and external).
   If the bitstream goes to the internal one, the whole external 32 Mbit should be usable for data, but which one gets written is **not verified**, as in 8-12
-- On the 9K too, the `.fs` was made without `--mspi_as_gpio`; the files with and without it have the same size (2,069,320 bytes) and differ in 8 bytes
-- The resources used are the same as on the 20K: LUT4 226, ALU 62, DFF 101, IOB 8 (as nextpnr counts). The maximum frequency is 131.46 MHz (PASS at 27 MHz)
+- On the 9K too, the `.fs` was made without `--mspi_as_gpio`; the files with and without it have the same size (2,069,362 bytes) and differ in 8 bytes
+- The resources used are the same as on the 20K: LUT4 226, ALU 62, DFF 101, IOB 8 (as nextpnr counts). The maximum frequency is 110.12 MHz (PASS at 27 MHz)
 - Write the data with `printf 'Hello, Tang 9K!\n' > data.bin` and `openFPGALoader -b tangnano9k --external-flash -o 0x100000 data.bin` (**not run**).
   It does not overlap the 9K's bitstream (about 258 kB, 8-12) either
 - The answer to the 9K's ID command is 0x85 = 1000 0101 in the model (the shape of MISO in Fig. 2 differs from the 20K)
@@ -507,7 +507,7 @@ The ID you read is a clue to the part number of the 20K's chip.
 
 ## Verification by simulation
 
-Run with Icarus Verilog 12.0 and Verilator 5.042. Synthesis with Yosys 0.70+16, place-and-route with nextpnr-himbaechel 0.11.1-63, bitstream with gowin_pack (Apicula 0.35.dev3).
+Run with Icarus Verilog 12.0 and Verilator 5.042. Synthesis with Yosys 0.70+16, place-and-route with nextpnr-himbaechel 0.11.1-179, bitstream with gowin_pack (Apicula 0.37.dev29).
 The files are `sim/06-spi-flash-read-spi-byte.v` and `sim/06-spi-flash-read.v`, for the 20K `sim/06-spi-flash-read-top-20k.v` and `sim/06-spi-flash-read-20k.cst`,
 for the 9K `sim/06-spi-flash-read-top.v` and `sim/06-spi-flash-read.cst`. The test uses `sim/06-spi-flash-read-model.v` (a homemade flash model that wakes on 0xAB and answers 0x9F and 0x03; the ID and the content are `parameter`s) and
 `sim/06-spi-flash-read-20k-tb.v` and `sim/06-spi-flash-read-tb.v` (receive the UART in place of the PC and compare with the expected 19 bytes; 20K and 9K).
@@ -524,14 +524,14 @@ for the 9K `sim/06-spi-flash-read-top.v` and `sim/06-spi-flash-read.cst`. The te
 | until sending ends | 2.81 ms | 2.81 ms (20K and 9K) | Agrees |
 | MISO transitions in Fig. 2 | 1852 ns, 2000 ns, 2593 ns | copied from the VCD of the 20K test | Agrees |
 | 20K synthesis (`-family gw2a`) | (not stated) | LUT 164, MUX2_LUT 54, ALU 50, DFF 101 (DFF 9, DFFE 4, DFFR 3, DFFRE 74, DFFSE 11) | — |
-| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 226, ALU 62, DFF 101, IOB 8 | same (LUT4 226 / 20,736, IOB 8 / 384) | Agrees |
-| 20K maximum frequency | (not stated) | 255.69 MHz (PASS at 27 MHz; changes with each placement) | — |
-| 20K `gowin_pack --mspi_as_gpio` | a `.fs` is made, 14 bytes differ from the one without | 4,618,782 bytes, 14 bytes differ | Agrees |
+| 20K nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 226, ALU 62, DFF 101, IOB 8 | same (LUT4 226 / 20,736, IOB 8 / 66) | Agrees |
+| 20K maximum frequency | (not stated) | 234.96 MHz (PASS at 27 MHz; changes with each placement) | — |
+| 20K `gowin_pack --mspi_as_gpio` | a `.fs` is made, 14 bytes differ from the one without | 4,618,824 bytes, 14 bytes differ | Agrees |
 | bytes that arrive on the 9K | 19 bytes: 85 60 16 and `Hello, Tang 9K!\n` | 19 bytes, 0 differences | Agrees |
 | commands the 9K model received | 0xAB, 0x9F, 0x03 once each | once each, 0 other commands | Agrees |
 | 9K nextpnr resources | LUT4 226, ALU 62, DFF 101, IOB 8 | same | Agrees |
-| 9K maximum frequency | 131.46 MHz | 131.46 MHz (PASS at 27 MHz; changes with each placement) | Agrees |
-| 9K `gowin_pack --mspi_as_gpio` | a `.fs` is made, 8 bytes differ from the one without | 2,069,320 bytes, 8 bytes differ | Agrees |
+| 9K maximum frequency | 110.12 MHz | 110.12 MHz (PASS at 27 MHz; changes with each placement) | Agrees |
+| 9K `gowin_pack --mspi_as_gpio` | a `.fs` is made, 8 bytes differ from the one without | 2,069,362 bytes, 8 bytes differ | Agrees |
 
 The model is homemade and does not look at the timing rules of the real flash (minimum time CS stays high, SCK upper limit, output delay).
 Values not checked: programming the board, the real ID and the part number of the 20K's chip, the command for writing data to the flash, and programming after `--mspi_as_gpio` (all need hardware).

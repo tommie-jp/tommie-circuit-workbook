@@ -300,14 +300,14 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
 
-| 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63) |
+| 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
 | nextpnr の LUT4・ALU・DFF・IOB | 530・216・248・5 |
-| 最高の周波数の見積り (`clk`、基準の側) | 275.63 MHz (27 MHz で PASS) |
-| 最高の周波数の見積り (`clk_x`、測る側) | 396.67 MHz |
-| `top.fs` の大きさ | 4,618,782 バイト |
+| 最高の周波数の見積り (`clk`、基準の側) | 195.54 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り (`clk_x`、測る側) | 292.57 MHz |
+| `top.fs` の大きさ | 4,618,824 バイト |
 
-- 測る側で一番長い道は、32 ビットの `xcnt + 1` の桁上げ (8-15)。見積りは 396 MHz だが、**入力のピンがそこまで受けられるかは別の話** (未確認)。実機では、`pll_clk` の上限の 133 MHz まで数えられた
+- 測る側で一番長い道は、32 ビットの `xcnt + 1` の桁上げ (8-15)。見積りは 292 MHz だが、**入力のピンがそこまで受けられるかは別の話** (未確認)。実機では、`pll_clk` の上限の 133 MHz まで数えられた
 - `--freq 27` は両方のクロックを 27 MHz で確かめさせるだけ。`clk_x` に 100 MHz を入れるなら、見積りが 100 MHz を超えていることを自分で読む (9-9)
 - 2 つのクロックの間の道 (`gate_tgl`・`done_tgl`・`xlatch`) は、道具が同じクロックと見なして確かめることがある。ここは 2 段で受ける作りで守っていて、報告の数は当てにしない (9-7)
 
@@ -399,7 +399,7 @@ LED0〜LED5 は、部品面を上、USB 端子を左にして見ると、左下�
 # WSL2 の bash (06-fpga/15-tang-nano/sim で)
 yosys -p "read_verilog 09-ms5351-clock-mon.v 09-ms5351-clock-mon-tx.v 09-ms5351-clock-fcount.v ../../07-serial/sim/01-uart-tx.v; synth_gowin -family gw2a -top top_mon -json mon.json"
 nextpnr-himbaechel --json mon.json --write mon-pnr.json \
-    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=09-ms5351-clock-mon.cst --freq 200
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=09-ms5351-clock-mon.cst --freq 133
 gowin_pack -d GW2A-18C -o mon.fs mon-pnr.json
 openFPGALoader -b tangnano20k mon.fs
 ```
@@ -546,7 +546,7 @@ measure: [freq, vmax]
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3) で、
+Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、
 `sim/09-ms5351-clock-top.v`・`-fcount.v`・`-dec.v`・`.cst`・`-tb.v` と 7-1 の `sim/01-uart-tx.v` を通した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -557,9 +557,9 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | 12.345 679 MHz (40 行) | 24 691 が 25 回、24 692 が 13 回 | 同じ (ほかに 1 行めの 0 と 2 行めの 24 697) | 合った |
 | 止めたとき | 0 | 0 が続く | 合った |
 | 行の形 | 10 桁と改行 | 10 桁・CR・LF | 合った |
-| 配置配線 | LUT4 530・ALU 216・DFF 248・IOB 5、275.63 MHz と 396.67 MHz | 同じ (周波数は配置のたびに動く) | 合った |
+| 配置配線 | LUT4 530・ALU 216・DFF 248・IOB 5、195.54 MHz と 292.57 MHz | 同じ (周波数は配置のたびに動く) | 合った |
 | 10 番・13 番ピンに替えたとき | 配置配線が通る | 通った | 合った |
-| ビットストリーム | 4,618,782 バイト | 同じ | 合った |
+| ビットストリーム | 4,618,824 バイト | 同じ | 合った |
 
 「LED・シリアル・AD3 で確かめる」の `sim/09-ms5351-clock-mon.v`・`-mon-tx.v`・`-mon.cst`・`-mon-tb.v` は、2026-12-15 に Verilator 5.053・Icarus Verilog 14.0 (どちらも開発版) と、上と同じ Yosys・nextpnr・gowin_pack で通した。
 
@@ -570,7 +570,7 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | LED の周期 (25 MHz・50 MHz・27 MHz) | 1.342 秒・0.671 秒・1.243 秒 | 1024 分周に縮めて 40.960 µs・20.480 µs・37.927 µs。2<sup>15</sup> 倍すると同じ | 合った |
 | 止めたままの CLK2 | 変化なし | IO75・LED とも変わり目 0 回 (LED は消えたまま) | 合った |
 | シリアルの行 (2 ms の窓に縮めて 3 行) | 25 MHz・50 MHz・停止で 50 000・100 000・0 | 同じ | 合った |
-| 配置配線 | MS5351 の 3 本とも 200 MHz を超える | 353 MHz 以上の見積り (LUT4 1295・ALU 444・DFF 717・IOB 12) | 合った |
+| 配置配線 | MS5351 の 3 本とも上限の 133 MHz を超える | 277 MHz 以上の見積り、基準の側の `clk` は 182.55 MHz (`--freq 133` で PASS。LUT4 1295・ALU 444・DFF 717・IOB 12) | 合った |
 
 試験台は最初に `rst` を 1 にするので、「S1 を押すまで 1 度もリセットされない」不具合はシミュレーションでは出なかった。実機で 1 行も出ずに見つかり、`top.v` に `por` を足して直した。止まっていたのは `dec_tx` の `state` で、yosys が one-hot (状態ごとに FF を 1 個あてる形) に置き換え、どの状態でもない全部 0 から始まっていた (8-26)。
 

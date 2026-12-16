@@ -6,7 +6,7 @@ title: Why put a CPU on an FPGA — is it just a slow microcontroller, the stand
 tier: 300
 source: 自作 (速さと規模の数は 8-2・11-17・11-18・15-8 の値。コアの特徴は各リポジトリの README、2026-12-12 に読んだ)
 board: —
-ja: 1c4c15cc79201e19a6edbe2a0e311087d7c883a8
+ja: 186b772b054151bae37b94221fc6a9001f9c307f
 ---
 
 # 11-21 Why put a CPU on an FPGA — is it just a slow microcontroller, the standard cores, and uses without a CPU
@@ -27,15 +27,15 @@ A Tang Nano 20K with PicoRV32 and a Pico 2, side by side with the numbers in thi
 | | Tang Nano 20K + PicoRV32 | Pico 2 | Source of the numbers |
 | --- | --- | --- | --- |
 | Price | 6,280 yen | 990 yen | 8-2 (prices of 2026-10-05) |
-| Clock | the board's 27 MHz. The place and route estimate gives a maximum of 148-156 MHz | 150 MHz | 15-8, 11-18 |
+| Clock | the board's 27 MHz. The place and route estimate gives a maximum of 106-125 MHz | 150 MHz | 15-8, 11-18 |
 | Clocks per instruction | 4-7 (5.0 on average for blink) | assumed 1-2 (not checked) | 11-16, 11-18 |
 | Instructions per second | 5.4 million (calculated at 27 MHz) | 75 to 150 million (estimate, not measured) | 11-17, 11-18 |
 | Peripherals | only what you write (11-17 has UART transmit and one output pin) | UART, SPI, I2C, ADC, PWM, PIO and USB built in | — |
 | Number of CPUs | as many as fit. PicoRV32 is 10 % of the LUTs | 2 Cortex-M33 and 2 Hazard3 (2 usable at once) | 15-8 |
 
 - 6.3 times the price, and 1/14 to 1/28 of the speed (estimate)
-- Even with the clock raised to 148 MHz by a PLL, 148 MHz ÷ 5.0 = about 30 million instructions/s, still 1/2.5 to 1/5 of the Pico 2 estimate
-  (148 MHz is nextpnr's estimate; it has not been run and checked at that speed)
+- Even with the clock raised to 106 MHz by a PLL, 106 MHz ÷ 5.0 = about 21 million instructions/s, still 1/3.5 to 1/7 of the Pico 2 estimate
+  (106 MHz is nextpnr's estimate; it has not been run and checked at that speed)
 - There are 2 reasons it is slow: FPGA routing passes through LUTs and switches, so it is slower than a dedicated IC, and PicoRV32 is designed to split one instruction into many clocks (11-13)
 
 If the only goal is to run the same machine code fast, there is no reason to put a CPU on an FPGA.

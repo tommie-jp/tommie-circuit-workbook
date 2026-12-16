@@ -191,7 +191,7 @@ RTL (`14-lut4-function.v`) でも、合成したネットリストでも、同�
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (OSS CAD Suite) で、`sim/14-lut4-function.v` `sim/14-lut4-function-tb.v` `sim/14-lut4-function-prime8.cst` を走らせ直した。
+Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (OSS CAD Suite) で、`sim/14-lut4-function.v` `sim/14-lut4-function-tb.v` `sim/14-lut4-function-prime8.cst` を走らせ直した。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
@@ -204,7 +204,7 @@ Verilator 5.042・Icarus Verilog・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63�
 | ネットリストのシミュレーション | 同上 | 同じ | 合った |
 | `prime8` の配置配線 | LUT4 16・MUX2_LUT5〜8 が 8・4・2・1・IOB 9 | 同じ | 合った |
 
-配置配線は `prime8` だけ、OSS CAD Suite の nextpnr-himbaechel 0.11.1-63 で通した (制約ファイル `sim/14-lut4-function-prime8.cst`。n[7:0] を 12-6 と同じ 8 本のピンに、y を 38 番に置いた)。
+配置配線は `prime8` だけ、OSS CAD Suite の nextpnr-himbaechel 0.11.1-179 で通した (制約ファイル `sim/14-lut4-function-prime8.cst`。n[7:0] を 12-6 と同じ 8 本のピンに、y を 38 番に置いた)。
 `Device utilisation` は LUT4 16・MUX2_LUT5 8・MUX2_LUT6 4・MUX2_LUT7 2・MUX2_LUT8 1・ALU 0・IOB 9 で、合成の数と同じだった (ALU が無いので 8-8 の足し算は起きない)。
 `gowin_pack` も通った。クロックの無い回路なので、最高の周波数は出ない。
 

@@ -415,7 +415,7 @@ IO_PORT "echo" IO_TYPE=LVCMOS33 DRIVE=8;
 - IO57 (並び 22、31 列) から j の行で 36 列へ渡し、R<sub>B</sub> でベース (40 列) へ。2SC1815 は h40〜h42。分圧の 3.0 V は 43 列から青の線で IO56 (並び 21、30 列) へ戻す。AD3 の 1+ は 41 列、2+ は 43 列
 - 9K の FPGA (GW1NR-9) の LVCMOS33 の入力の電圧は、DS117 の表 3-12 で H 2.0 V 以上・L 0.8 V 以下・3.6 V まで。20K と同じ
 - **9K の右の列の `IO79`〜`IO86` (BANK3) は 1.8 V のバンク**である (8-5)。このバンクのピンは 1.8 V の LVCMOS18 で働き、上の表の 3.3 V の値は当てはまらない。**この題の 3 本 (IO57・IO56・IO38) は 3.3 V のバンクから選ぶ**
-- 9K の合成・配置配線 (yosys 0.70+16 の `json`) は LUT4 22・ALU 14・DFF 15・IOB 5、最高の周波数の見積り 226.65 MHz。`gowin_pack -d GW1N-9C` で 2,069,320 バイト
+- 9K の合成・配置配線 (yosys 0.70+16 の `json`) は LUT4 22・ALU 14・DFF 15・IOB 5、最高の周波数の見積り 203.92 MHz。`gowin_pack -d GW1N-9C` で 2,069,362 バイト
 - ボードの名前は `tangnano9k` (`openFPGALoader -b tangnano9k`。未実行)
 
 </details>
@@ -463,21 +463,21 @@ measure: [vmax, vmin, freq]
 | 周波数 | 10.00 kHz | 27 MHz ÷ 2700 (計算)。シミュレーションで H・L 2,700 クロックずつ |
 | 5 V の側が立ち上がるまでの遅れ | 2.07 µs (仮のモデルの目安)。実測は「測って書く」 | LTspice |
 | `echo` が `sq` と同じ向きで戻るか | 戻る (遅れ 58 クロック、外の遅れを 56 クロックと置いたとき) | Verilator・Icarus Verilog |
-| 使った量 | LUT4 21・ALU 14・DFF 15・IOB 5、445.04 MHz (見積り) | nextpnr |
+| 使った量 | LUT4 21・ALU 14・DFF 15・IOB 5、448.63 MHz (見積り) | nextpnr |
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Icarus Verilog 12.0・LTspice・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3。3 つとも OSS CAD Suite 2026-10-14) で、`sim/20-level-shift.v` `sim/20-level-shift-20k.v` `sim/20-level-shift-tb.v`
+Verilator 5.042・Icarus Verilog 12.0・LTspice・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29。Yosys は OSS CAD Suite 2026-10-14、ほかの 2 つは 2026-12-15) で、`sim/20-level-shift.v` `sim/20-level-shift-20k.v` `sim/20-level-shift-tb.v`
 `sim/20-level-shift-20k.cst` `sim/20-level-shift.cir` を走らせ直した。9K の分は `sim/20-level-shift.cst`。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (`-Wall -Wno-DECLFILENAME`、`top_level` と `top20k`) | 警告 0 件 | 0 件 | 合った |
 | 試験 (Verilator・Icarus Verilog) | H・L 2700 ずつ、遅れ 58 クロック | 2 つとも同じ | 合った |
-| 20K の配置配線 (0.70+16、`GW2AR-LV18QN88C8/I7`) | LUT4 21・ALU 14・DFF 15・IOB 5・445.04 MHz | 同じ (2026-12-14、`drv_n` を 75 番から 77 番に移して打ち直した。見積りは 430.66 MHz から変わった) | 合った |
-| 20K のビットストリーム | `gowin_pack -d GW2A-18C` が通る | 通った (4,618,782 バイト) | 合った |
-| 9K の配置配線 (0.70+16 の `json`) | LUT4 22・ALU 14・DFF 15・IOB 5・226.65 MHz | 同じ | 合った |
-| 9K のビットストリーム | `gowin_pack` が通る | 通った (2,069,320 バイト) | 合った |
+| 20K の配置配線 (0.70+16、`GW2AR-LV18QN88C8/I7`) | LUT4 21・ALU 14・DFF 15・IOB 5・448.63 MHz | 同じ (`drv_n` は 77 番) | 合った |
+| 20K のビットストリーム | `gowin_pack -d GW2A-18C` が通る | 通った (4,618,824 バイト) | 合った |
+| 9K の配置配線 (0.70+16 の `json`) | LUT4 22・ALU 14・DFF 15・IOB 5・203.92 MHz | 同じ | 合った |
+| 9K のビットストリーム | `gowin_pack` が通る | 通った (2,069,362 バイト) | 合った |
 | LTspice の電圧と電流 | 4.81・0.054・2.88・0.032 V、0.259・4.95 mA | 同じ | 合った |
 | LTspice の時間 | 168 ns・454 ns・2.07 µs・62 ns | 同じ | 合った |
 | 図3 の読み値 | 4.81 V・50.0 mV・2.89 V・30.0 mV・10.00 kHz | scope フェンスの `check` で同じ | 合った |

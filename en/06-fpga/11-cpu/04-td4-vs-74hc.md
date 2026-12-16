@@ -6,7 +6,7 @@ title: Comparing the TD4 with one built from 74-series ICs
 tier: 200
 source: 自作。TD4 は渡波郁『CPU の創りかた』(毎日コミュニケーションズ、2003) の CPU。IC の割り付けはこの題で命令表から起こした (書籍の図とは突き合わせていない)。TD4.v は asfdrwe の simpleTD4 (MIT)。遅れの値は TI のデータシート
 board: —
-ja: 35c86a4af438714f26fa3795a9c074139e262119
+ja: 6f6d5f94ac090c749633a3776eb37aee578b75f1
 ---
 
 # 11-4 Comparing the TD4 with one built from 74-series ICs
@@ -496,14 +496,14 @@ nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
 | --- | --- | --- | --- |
 | Parts | 10 ICs (+ 3 ICs for ROM and clock) | 42 LUT4, 17 DFF (out of 8640 and 6480) | 28 LUT4, 12 DFF |
 | Breakdown, yosys 0.70+16 | — | LUT 30, MUX2 16, ALU 9, DFF 17 | LUT 16, ALU 8, DFF 12 |
-| Maximum clock | 4.59 MHz (2.79 MHz with the ROM RC) | 203.87–223.06 MHz | 191.24–228.00 MHz |
-| Longest path | 218 ns | 4.89 ns (one run without a seed) | — |
+| Maximum clock | 4.59 MHz (2.79 MHz with the ROM RC) | 103.70–114.26 MHz | 139.63–160.23 MHz |
+| Longest path | 218 ns | 8.75 ns (one run without a seed) | — |
 
 - The 17 DFFs are 4 × 4 for A, B, OUT and PC plus 1 for the carry. That is the same number as the four 74HC161 and one half of the 74HC74 of the IC version
 - The 12 of `TD4.v` are what remains after B and the carry disappeared, because program A never writes B and never produces a carry.
   **On an FPGA the ROM contents also melt into the circuit and unused registers disappear.** This is the difference from the IC version, which you rewrite with DIP switches
 - The maximum clock is the range of 4 nextpnr runs (no `--seed`, and 1, 2, 3). It covers only paths between registers, without pin delays
-- The longest FPGA path is about 1/45 of the IC version (short wiring inside the chip replaces the board wiring between ICs)
+- The longest FPGA path is about 1/25 of the IC version (short wiring inside the chip replaces the board wiring between ICs)
 - The TD4 fits in about 0.5 % of the LUTs of the Tang Nano 9K
 
 ## Values to check
@@ -516,11 +516,11 @@ nextpnr-himbaechel --json x.json --write p.json --device GW1NR-LV9QN88PC6/I5 \
 | IC version with the ROM RC | 358 ns = 2.79 MHz (assuming 10 kΩ, 20 pF) | a pull-up ROM is slow |
 | ΔX (delta X) of Fig. 2 | 188 ns | from the PC change until the sum settles |
 | DFFs on the FPGA | 17 (`td4_xrom`) | the same number as the registers of the IC version |
-| Maximum clock on the FPGA | 191–228 MHz (nextpnr estimate) | about 45 times the IC version |
+| Maximum clock on the FPGA | 140–160 MHz (nextpnr estimate) | 30 to 35 times the IC version |
 
 ## Verification by simulation
 
-`sim/04-td4-74-run.sh` was run with iverilog 12, Verilator 5.042, yosys 0.70+16, and nextpnr-himbaechel 0.11.1-63. The `td4_74.v` and `td4_xrom.v` of the text are `sim/04-td4-74.v` and `sim/04-td4-xrom.v`,
+`sim/04-td4-74-run.sh` was run with iverilog 12, Verilator 5.042, yosys 0.70+16, and nextpnr-himbaechel 0.11.1-179. The `td4_74.v` and `td4_xrom.v` of the text are `sim/04-td4-74.v` and `sim/04-td4-xrom.v`,
 the testbenches `sim/04-td4-74-tb.v` and `sim/04-td4-74-wave-tb.v`, and the pins `sim/04-td4-xrom.cst` and `sim/04-td4-full.cst`.
 
 | Item | Value in the text | Result | Verdict |
@@ -534,8 +534,8 @@ the testbenches `sim/04-td4-74-tb.v` and `sim/04-td4-74-wave-tb.v`, and the pins
 | Waveform of Fig. 2 | PC 91 ns, OP 146 ns, `s0` 166 ns, SEL 196 ns, SUM 238 ns, A 391 ns | same (`PASS` with A = 9) | Agrees |
 | Synthesis of `td4_xrom` (Yosys 0.70+16) | LUT 30, MUX2 16, ALU 9, DFF 17 | LUT1 2 + LUT2 4 + LUT4 24, MUX2_LUT5 12 + MUX2_LUT6 4, ALU 9, DFFC 4 + DFFCE 12 + DFFP 1 | Agrees |
 | Synthesis of `TD4.v` (Yosys 0.70+16) | DFF 12 | DFFC 4 + DFFCE 8 | Agrees |
-| Place and route of `td4_xrom` | 42 LUT4, 17 DFF, 203.87–223.06 MHz | 204.29 (no seed), 223.06, 203.87, 207.64 MHz (all PASS) | Agrees |
-| Place and route of `TD4.v` | 28 LUT4, 12 DFF, 191.24–228.00 MHz | 191.61 (no seed), 218.67, 191.24, 228.00 MHz | Agrees |
+| Place and route of `td4_xrom` | 42 LUT4, 17 DFF, 103.70–114.26 MHz | 114.26 (no seed), 103.70, 106.02, 110.90 MHz (all PASS) | Agrees |
+| Place and route of `TD4.v` | 28 LUT4, 12 DFF, 139.63–160.23 MHz | 160.23 (no seed), 141.62, 139.63, 143.39 MHz | Agrees |
 
 What could not be checked: the maximum clock of a built IC version, the pull-up resistor and capacitance of the ROM (10 kΩ and 20 pF are assumptions),
 whether the decoder mapping is the same as in the original schematic, and operation on the Tang Nano 9K (not programmed; the pins are placeholder numbers).

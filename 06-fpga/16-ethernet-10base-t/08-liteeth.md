@@ -370,6 +370,8 @@ python3 08-liteeth-soc.py --toolchain=apicula --load
 ```
 
 手元の PC では、ビルドに 7 分 1 秒かかった (もう 1 本のビルドと同時に回した)。結果は下の表。
+表の数は OSS CAD Suite 2026-10-14 の nextpnr (0.11.1-63) の値で、この題だけは新しい版 (0.11.1-179) で測り直していない。
+前の版は小さい LUT の遅れを数えない (9-3) ので、新しい版では最高の周波数が下がり、60 MHz に届かないことがありうる。
 
 | 見る所 | 結果 |
 | --- | --- |
@@ -494,7 +496,7 @@ Booting from boot.bin...
 ## シミュレーションでの確かめ (対象外を含む)
 
 LiteX と LiteEth は開発中の版 (litex 9c11392・liteeth 2530a2e・litex-boards 1a13586e、2026-12-11 の物)、
-Yosys 0.70+16・nextpnr-himbaechel・gowin_pack (oss-cad-suite)、Python 3 で走らせた。
+Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (OSS CAD Suite 2026-10-14)、Python 3 で走らせた。
 
 LiteEth に付いている PHY の試験 (`test/test_10baset.py`) を `python3 -m unittest` で走らせ、8 件が通った (43 秒)。
 

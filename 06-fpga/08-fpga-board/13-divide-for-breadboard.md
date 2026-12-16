@@ -231,7 +231,7 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 | ALU | 30 |
 | FF | 21 (DFFR 18・DFFS 3) |
 | nextpnr の LUT4 (LUT + ALU) | 74 / 20,736 |
-| nextpnr の最高の周波数の見積り | 443.07 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 180.86 MHz (27 MHz で PASS) |
 
 FF は 21 個で、カウンタ 4 + 5 + 9 ビットと、出力の FF 3 個 (4 + 5 + 9 + 3 = 21)。
 
@@ -241,7 +241,7 @@ FF は 21 個で、カウンタ 4 + 5 + 9 ビットと、出力の FF 3 個 (4 +
 
 | 回路 | 結果 |
 | --- | --- |
-| `top_raw` (27 MHz をそのままピンへ) | 合成・配置配線・ビットストリーム作りとも**エラー無しで通った** (IOB 2 / 384、`.fs` は 4,618,782 バイト) |
+| `top_raw` (27 MHz をそのままピンへ) | 合成・配置配線・ビットストリーム作りとも**エラー無しで通った** (IOB 2 / 66、`.fs` は 4,618,824 バイト) |
 
 **道具は、速すぎる信号をブレッドボードへ出すことを止めない。** 自分で見張る。
 ピンに出す前に、`assign` で出す信号が 27 MHz のクロックそのものでないかを `top.v` で確かめる。
@@ -476,9 +476,9 @@ gowin_pack -d GW1N-9C -o top.fs pnr.json
 | ALU | 30 |
 | FF | 21 |
 | nextpnr の LUT4 (LUT + ALU) | 75 / 8,640 |
-| nextpnr の最高の周波数の見積り | 222.22 MHz (27 MHz で PASS) |
+| nextpnr の最高の周波数の見積り | 102.38 MHz (27 MHz で PASS) |
 
-- `top_raw` (27 MHz をそのままピンへ) も 9K でエラー無しで通った (IOB 2 / 276、`.fs` は 2,069,320 文字)。9K の 1.8 V のピン (8-5) と同じで、道具は止めない
+- `top_raw` (27 MHz をそのままピンへ) も 9K でエラー無しで通った (IOB 2 / 71、`.fs` は 2,069,362 文字)。9K の 1.8 V のピン (8-5) と同じで、道具は止めない
 - **右の列の `IO79`〜`IO86` (BANK3) は 1.8 V** なので、この本の測る線には使わない (0-3)。IO38・IO37・IO36 は 3.3 V
 - ボードの名前は `tangnano9k` (`openFPGALoader -b tangnano9k`。未実行)
 
@@ -539,7 +539,7 @@ trigger: out_3m rising at 0s
 
 ## シミュレーションでの確かめ
 
-Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で、本文と 9K の小節のファイルを走らせ直した。
+Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack で、本文と 9K の小節のファイルを走らせ直した。
 置き場は `sim/13-divide-for-breadboard-clkdiv.v` `sim/13-divide-for-breadboard-20k.v` `sim/13-divide-for-breadboard-20k.cst`
 `sim/13-divide-for-breadboard-20k-tb.v` `sim/13-divide-for-breadboard-raw.v` (`top_raw`) `sim/13-divide-for-breadboard-raw-20k.cst`、
 9K は `sim/13-divide-for-breadboard.v` `sim/13-divide-for-breadboard.cst` `sim/13-divide-for-breadboard-tb.v`。
@@ -551,14 +551,14 @@ Verilator 5.042・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack で�
 | 20K の `out_1m` の H・L | 1300・1400 | 同じ | 合った |
 | 20K の `out_100k` の H・L | 1350・1350 | 同じ | 合った |
 | 20K の合成 (0.70+16、`-family gw2a`) | LUT 32・MUX2_LUT 12・ALU 30・FF 21 | 同じ (LUT1 11・LUT2 5・LUT3 7・LUT4 9、DFFR 18・DFFS 3) | 合った |
-| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74・443.07 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5 / 384。`.fs` は 4,618,782 バイト) | 合った |
-| 20K の `top_raw` の配置配線・ビットストリーム | エラー無し・IOB 2 / 384・`.fs` 4,618,782 バイト | 同じ (`No Fmax available`) | 合った |
+| 20K の nextpnr (`GW2AR-LV18QN88C8/I7`) | LUT4 74・180.86 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5 / 66。`.fs` は 4,618,824 バイト) | 合った |
+| 20K の `top_raw` の配置配線・ビットストリーム | エラー無し・IOB 2 / 66・`.fs` 4,618,824 バイト | 同じ (`No Fmax available`) | 合った |
 | 9K の `top_div` の H・L | 20K と同じ | 同じ (1200・1500、1300・1400、1350・1350) | 合った |
 | 9K の合成 (0.70+16) | LUT 33・MUX2_LUT 12・ALU 30・FF 21 | 同じ (DFFR 18・DFFS 3) | 合った |
-| 9K の nextpnr | LUT4 75・222.22 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5) | 合った |
-| 9K の `top_raw` の配置配線・ビットストリーム | エラー無し・IOB 2 / 276・`.fs` 2,069,320 | 同じ (`No Fmax available`) | 合った |
+| 9K の nextpnr | LUT4 75・102.38 MHz (27 MHz で PASS) | 同じ (ALU 42・DFF 21・IOB 5) | 合った |
+| 9K の `top_raw` の配置配線・ビットストリーム | エラー無し・IOB 2 / 71・`.fs` 2,069,362 | 同じ (`No Fmax available`) | 合った |
 
-20K の配置配線は、`out_100k` を 75 番から 77 番へ移したあと回し直した。最高の周波数の見積りは 416.84 MHz から 443.07 MHz に変わり (置き場所が変わるため)、ほかの数は変わらなかった。
+20K の配置配線は、`out_100k` を 75 番から 77 番へ移したあと回し直した。変わったのは最高の周波数の見積りだけで (置き場所が変わるため)、ほかの数は変わらなかった。
 確かめていない数は無い (書き込みと測定は実行していない)。
 
 ## 出典

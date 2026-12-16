@@ -7,7 +7,7 @@ tier: 300
 source: 自作。フレームの中身は番外 5-2 と同じ形
 board: PF
 device: FPGA
-ja: 8dc8bcf338f0b2e29d7cbc9cf8ac8dbde7e87328
+ja: e60e108ff8f0f9f9214512d11f3a3130d101c163
 ---
 
 # 16-2 Sending one frame — Manchester coding and CRC-32 in logic, the FCS checked in simulation
@@ -284,9 +284,9 @@ gowin_pack -d GW2A-18C -o tx.fs pnr.json
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 6 / 384, LUT4 367 / 20,736, ALU 112 / 15,552, DFF 126 / 15,552, BSRAM 0 / 46, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 210.35 MHz (PASS at 60.00 MHz) |
-| size of `tx.fs` | 4,618,782 bytes |
+| resources used (nextpnr) | IOB 6 / 66, LUT4 367 / 20,736, ALU 112 / 15,552, DFF 126 / 15,552, BSRAM 0 / 46, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 174.83 MHz (PASS at 60.00 MHz) |
+| size of `tx.fs` | 4,618,824 bytes |
 
 The 60-byte table did not become block RAM; it was built from LUTs (BSRAM 0). The LUTs used are about 2 % of the 20K.
 
@@ -324,8 +324,8 @@ For the 9K, run synthesis and place-and-route with the device names changed (dro
 
 | What to look at | Result |
 | --- | --- |
-| resources used (nextpnr) | IOB 6 / 276, LUT4 367 / 8,640, ALU 112 / 6,480, DFF 126 / 6,480, BSRAM 0 / 26, rPLL 1 / 2 |
-| maximum frequency estimate for 60 MHz | 106.73 MHz (PASS at 60.00 MHz) |
+| resources used (nextpnr) | IOB 6 / 71, LUT4 367 / 8,640, ALU 112 / 6,480, DFF 126 / 6,480, BSRAM 0 / 26, rPLL 1 / 2 |
+| maximum frequency estimate for 60 MHz | 100.52 MHz (PASS at 60.00 MHz) |
 
 For the instrument settings and expected values, read the pin and LED numbers from the table above (the logic-analyzer GND is Y11).
 
@@ -424,7 +424,7 @@ nc -ul 1234
 
 ## Verification by simulation (including items out of scope)
 
-The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3).
+The files of the main text and of the 9K subsection were run with Verilator 5.053, Python 3 (`zlib`), Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29).
 The files are sim/02-tx-frame-eth-tx.v, sim/02-tx-frame-tb.v, sim/02-tx-frame-frame.py and sim/02-tx-frame-frame.hex,
 for the 20K sim/02-tx-frame-20k.v and sim/02-tx-frame-20k.cst (the PLL is sim/01-link-pulse-pll60-20k.v), and for the 9K sim/02-tx-frame.v and sim/02-tx-frame.cst.
 
@@ -439,10 +439,10 @@ for the 20K sim/02-tx-frame-20k.v and sim/02-tx-frame-20k.cst (the PLL is sim/01
 | FCS | same as `zlib.crc32` | agrees at `83fb6662` | Agrees |
 | IP header checksum | 0 when summed again | 0 | Agrees |
 | 20K resources used (nextpnr, `GW2AR-LV18QN88C8/I7`) | IOB 6, LUT4 367, ALU 112, DFF 126, BSRAM 0, rPLL 1 / 2 | same | Agrees |
-| 20K maximum frequency for 60 MHz | 210.35 MHz | 210.35 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
-| 20K `tx.fs` | 4,618,782 bytes | same | Agrees |
+| 20K maximum frequency for 60 MHz | 174.83 MHz | 174.83 MHz (PASS at 60.00 MHz; same on 2 runs) | Agrees |
+| 20K `tx.fs` | 4,618,824 bytes | same | Agrees |
 | 9K resources used (nextpnr) | IOB 6, LUT4 367, ALU 112, DFF 126, BSRAM 0 | same | Agrees |
-| 9K maximum frequency for 60 MHz | 106.73 MHz | 106.73 MHz (PASS at 60.00 MHz) | Agrees |
+| 9K maximum frequency for 60 MHz | 100.52 MHz | 100.52 MHz (PASS at 60.00 MHz) | Agrees |
 
 Numbers not checked: the waveform on the line, the router receiving it and passing it to the PC, and its appearing in `nc` on the PC (hardware is needed).
 

@@ -73,7 +73,7 @@ F --> L
 
 ## 1. OSS CAD Suite を入れる
 
-入れ方は 8-3 の手順 2 (`2026-10-14` の版を wget でとってほどき、`source oss-cad-suite/environment` で `PATH` に足す)。
+入れ方は 8-3 の手順 2 (`2026-10-14` の版をほどいて `PATH` に足し、nextpnr と gowin_pack だけ `2026-12-15` の版を使う)。
 8-3 はボードが届いた人向けの題だが、手順 2 はボードが無くても打てる。入れたら版を出して確かめる。
 
 ```bash
@@ -82,7 +82,7 @@ yosys -V
 nextpnr-himbaechel --version
 ```
 
-確かめた版は、Yosys `0.70+16`、nextpnr `nextpnr-0.11.1-63-g44a6c739`、Apicula `0.35.dev3` (パッケージの名前から読んだ)。
+確かめた版は、Yosys `0.70+16`、nextpnr `nextpnr-0.11.1-179-g2747fb63`、Apicula `0.37.dev29` (パッケージの名前から読んだ)。
 
 ## Verilog
 
@@ -164,7 +164,7 @@ $(TOP).fs: pnr.json
 ### 配置配線の報告 (`pnr.log`)
 
 ```text
-Info:                  IOB:       5/    384     1%
+Info:                  IOB:       5/     66     7%
 Info:                 LUT4:       2/  20736     0%
 Info:                  ALU:       0/  15552     0%
 Info:                  DFF:       0/  15552     0%
@@ -177,7 +177,7 @@ Info: No Fmax available; no interior timing paths found in design.
 
 ### ビットストリーム
 
-`fa_top.fs` は 4,618,782 バイトだった。8-25 の点滅の回路と同じ大きさだ。ビットストリームは FPGA の全部の設定を並べたもので、回路が小さくても大きさは変わらない。
+`fa_top.fs` は 4,618,824 バイトだった。8-25 の点滅の回路と同じ大きさだ。ビットストリームは FPGA の全部の設定を並べたもので、回路が小さくても大きさは変わらない。
 `gowin_pack` は `Numpy is not available` などの警告を出すが、遅くなるだけで結果は変わらない (8-4)。
 
 ## 回路図と実体配線図 (書き込んで確かめるとき)
@@ -362,9 +362,9 @@ FAMILY = GW1N-9C
 | 見る所 | 9K の値 |
 | --- | --- |
 | 合成 (Yosys 0.70+16) | 10 cells (`$scopeinfo` 3・IBUF 3・LUT3 2・OBUF 2)。20K と同じ |
-| 配置配線 | IOB 5 / 276・LUT4 2 / 8640・ALU 0 / 6480・DFF 0 / 6480、Fmax なし |
+| 配置配線 | IOB 5 / 71・LUT4 2 / 8640・ALU 0 / 6480・DFF 0 / 6480、Fmax なし |
 | `led_n[0]` を 10 番から 13 番に書き換える | 出力の置き場所が `X0Y14/IOBA` から `X0Y20/IOBB` に移る |
-| `fa_top.fs` | 2,069,320 バイト (8-4 の点滅の回路と同じ) |
+| `fa_top.fs` | 2,069,362 バイト (8-4 の点滅の回路と同じ) |
 | ボードの名前 | `tangnano9k` (`openFPGALoader -b tangnano9k`。未実行) |
 
 </details>
@@ -373,11 +373,11 @@ FAMILY = GW1N-9C
 
 | 確かめること | 値 |
 | --- | --- |
-| 道具の版 | Yosys 0.70+16、nextpnr 0.11.1-63、Apicula 0.35.dev3 (OSS CAD Suite 2026-10-14) |
+| 道具の版 | Yosys 0.70+16、nextpnr 0.11.1-179、Apicula 0.37.dev29 (Yosys は OSS CAD Suite 2026-10-14、ほかは 2026-12-15) |
 | `make` の終了コード | 0 |
 | 合成 | IBUF 3・LUT3 2・OBUF 2 (と `$scopeinfo` 3) |
 | 配置配線 | IOB 5・LUT4 2・ALU 0・DFF 0、Fmax なし |
-| `fa_top.fs` | 4,618,782 バイト |
+| `fa_top.fs` | 4,618,824 バイト |
 | 書き込んで、スイッチで LED が点くか | 測って書く (8-4 の手順で書き込む) |
 
 書き込んだら、スイッチの 8 通りで LED が 1-6 の真理値表のとおりに点くかを見る (sum が LED0、cout が LED1。点いているのが 1)。
@@ -393,13 +393,13 @@ FAMILY = GW1N-9C
 | lint (Verilator 5.042) | 警告 0 件 | 0 件 | 合った |
 | `make` (20K) | 終了コード 0 | 0 | 合った |
 | 合成 (Yosys 0.70+16、20K) | 10 cells (`$scopeinfo` 3・IBUF 3・LUT3 2・OBUF 2) | 同じ | 合った |
-| 配置配線 (20K) | IOB 5 / 384・LUT4 2 / 20736・Fmax なし | 同じ | 合った |
+| 配置配線 (20K) | IOB 5 / 66・LUT4 2 / 20736・Fmax なし | 同じ | 合った |
 | 制約を 17 番に変える (20K) | 出力の置き場所が変わる | `X0Y46/IOBA` → `X0Y48/IOBA` | 合った |
-| `fa_top.fs` (20K) | 4,618,782 バイト | 同じ | 合った |
+| `fa_top.fs` (20K) | 4,618,824 バイト | 同じ | 合った |
 | 9K の合成 (Yosys 0.70+16) | 10 cells | 同じ | 合った |
-| 9K の配置配線 | IOB 5 / 276・LUT4 2・Fmax なし | 同じ | 合った |
+| 9K の配置配線 | IOB 5 / 71・LUT4 2・Fmax なし | 同じ | 合った |
 | 9K で制約を 13 番に変える | 出力の置き場所が変わる | `X0Y14/IOBA` → `X0Y20/IOBB` | 合った |
-| 9K の `fa_top.fs` | 2,069,320 バイト | 同じ | 合った |
+| 9K の `fa_top.fs` | 2,069,362 バイト | 同じ | 合った |
 
 この全加算器の論理そのものは、1-6 で 8 通りを確かめてある。この題では配置配線の後のシミュレーションはしていない。
 

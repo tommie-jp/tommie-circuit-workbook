@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 8b12e08684582d3757ab1d9b4a563bdd68e95643
+ja: 2bc2213ba5362ca63afea40f6883e16d72ce4677
 ---
 
 # 9-5 Glitches — narrow pulses on a combinational output
@@ -299,7 +299,7 @@ cursors: [279ns, 318ns]
 
 ## Synthesis and place-and-route
 
-3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-63 and gowin_pack of the OSS CAD Suite. The board was not programmed).
+3 of the 4 steps for the 20K in 8-25 were run (yosys 0.70+16, nextpnr 0.11.1-179 and gowin_pack of the OSS CAD Suite. The board was not programmed).
 
 ```bash
 # bash on WSL2
@@ -311,9 +311,19 @@ gowin_pack -d GW2A-18C -o g.fs pg.json
 
 - Synthesis gave 5 DFFs (4 for cnt and `y_reg`), 4 ALUs, 17 LUT1 (16 on the delayed path + 1) and 1 LUT2 (the XOR).
   The 16 LUTs placed directly were not removed. nextpnr used 24 LUT4, 6 ALU, 5 DFF and 4 IOB
-- **The nextpnr `Max frequency` was 648.93 MHz with M = 16, 256 and 1024, 664.01 MHz with 4, and 679.81 MHz with 64. It does not fall in proportion to M.**
-  The length of the delayed path is not reflected in the estimate. The slowest path in the report was the addition of `cnt` (the ALU carry), not the delayed path
-  (why the tool does not count the delayed path has not been checked). Measure this delay instead of trusting the tool's number
+- **The nextpnr `Max frequency` falls nearly in inverse proportion to M.** The slowest path goes from an FF of `cnt` through all the LUTs in the row into `y_reg`.
+  Dividing 1 ÷ frequency by M gives, where M is large, about 0.7 ns per stage on the 20K and 1.4 ns on the 9K (LUT plus wire)
+
+  | M | 20K | 9K |
+  | --- | --- | --- |
+  | 4 | 267.45 MHz | 145.58 MHz |
+  | 16 | 81.73 MHz | 40.49 MHz |
+  | 64 | 21.93 MHz | 11.39 MHz |
+  | 256 | 5.61 MHz | 2.81 MHz |
+  | 1024 | 1.41 MHz | 0.72 MHz |
+
+- With M of 64 or more, it does not reach 27 MHz: nextpnr prints `FAIL at 27.00 MHz` and stops with exit code 1. It is telling you that the delayed path is longer than 1 clock (37 ns),
+  the 45 ns case of the model above. **The tool warns in advance about a circuit whose glitch does not go away even when received in `y_reg`**
 - With 16 LUTs on the delayed path, the real delay is **to be measured and written here**
 
 ## Schematic
@@ -501,7 +511,7 @@ IO_LOC "y_raw" 37;
 IO_LOC "y_reg" 36;
 ```
 
-Synthesis and place-and-route passed with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-63. The board was not programmed).
+Synthesis and place-and-route passed with the 3 steps of 8-4 (yosys 0.70+16, nextpnr 0.11.1-179. The board was not programmed).
 
 ```bash
 # bash on WSL2
@@ -512,7 +522,7 @@ gowin_pack -d GW1N-9C -o g.fs pg.json
 ```
 
 - Synthesis gave DFF 5, ALU 4, LUT1 17 and LUT2 1, the same as on the 20K
-- The nextpnr `Max frequency` stayed at 334.45 MHz whether M was 4, 16, 64, 256 or 1024 (648.93–679.81 MHz on the 20K)
+- The nextpnr `Max frequency` is 40.49 MHz with M = 16 (81.73 MHz on the 20K). It falls as M grows, as on the 20K (table above)
 - The 9K has a different FPGA family (GW1NR-9), so **the pulse width (the delay of the 16 LUTs on the delayed path) is not necessarily the same as on the 20K**. Measure it and write it here
 - On the 9K, `5V` is position 31 (column 27) and `GND` is position 26 (column 32), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO38 are 3.3 V
@@ -586,14 +596,14 @@ The 4 files in the text were run again with Verilator 5.042 and Yosys 0.70+16. T
 | times in Fig. 2 and in the values to check | at 277.8 ns Y2 and Y45 go to 1, at 279.8 ns Y2 to 0, at 314.8 ns YR45 to 1, at 322.8 ns Y45 to 0, at 351.9 ns YR45 to 0 | same (VCD) | Agrees |
 | 9K synthesized cells (Yosys 0.70+16) | DFF 5, ALU 4, LUT1 17, LUT2 1 | DFF 5, ALU 4, LUT1 17, LUT2 1 | Agrees |
 | 20K synthesized cells (Yosys 0.70+16, `-family gw2a`, M = 4, 16, 64, 256, 1024) | DFF 5, ALU 4, LUT1 17, LUT2 1 at M = 16 | same (M + 1 LUT1) | Agrees |
-| 20K nextpnr (M = 16, `--freq 27`) | LUT4 24, ALU 6, DFF 5, IOB 4, 648.93 MHz | same (PASS at 27.00 MHz) | Agrees |
-| 20K `Max frequency` for M = 4, 16, 64, 256, 1024 | 664.01, 648.93, 679.81, 648.93, 648.93 MHz | same. M = 4 and 64 were run twice, with the same value both times. The slowest path was the `cnt` ALU in all 5 | Agrees |
-| 20K `gowin_pack -d GW2A-18C` | a bitstream is made (not programmed) | the `.fs` was made (M = 16, 4,618,782 bytes) | Agrees |
-| 9K nextpnr `Max frequency` (M = 16, `--freq 27`) | 334.45 MHz | 334.45 MHz (PASS at 27.00 MHz) | Agrees |
-| 9K `Max frequency` for M = 4, 16, 64, 256, 1024 | stays at 334.45 MHz for all | 334.45 MHz for all 5 (M + 1 LUT1) | Agrees |
+| 20K nextpnr (M = 16, `--freq 27`) | LUT4 24, ALU 6, DFF 5, IOB 4, 81.73 MHz | same (PASS at 27.00 MHz) | Agrees |
+| 20K `Max frequency` for M = 4, 16, 64, 256, 1024 | 267.45, 81.73, 21.93, 5.61, 1.41 MHz | same. With M = 64 or more, FAIL at 27.00 MHz (exit code 1) | Agrees |
+| 20K `gowin_pack -d GW2A-18C` | a bitstream is made (not programmed) | the `.fs` was made (M = 16, 4,618,824 bytes) | Agrees |
+| 9K nextpnr `Max frequency` (M = 16, `--freq 27`) | 40.49 MHz | 40.49 MHz (PASS at 27.00 MHz) | Agrees |
+| 9K `Max frequency` for M = 4, 16, 64, 256, 1024 | 145.58, 40.49, 11.39, 2.81, 0.72 MHz | same (M + 1 LUT1) | Agrees |
 | 9K `gowin_pack` | a bitstream is made (not programmed) | the `.fs` was made (M = 16) | Agrees |
 
-Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-63 of the OSS CAD Suite.
+Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 of the OSS CAD Suite.
 The constraints files are `sim/05-glitch-20k.cst` for the 20K and `sim/05-glitch.cst` for the 9K. The clock was reported under the name `clk_IBUF_I_O`.
 Numbers not checked: the real pulse width needs hardware. Why nextpnr does not reflect M was not investigated in this check either.
 

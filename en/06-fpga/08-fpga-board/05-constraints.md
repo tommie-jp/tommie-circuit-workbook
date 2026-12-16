@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: f038518801e3d042f0088806eb9903c213ac3bdb
+ja: 897e782267629e4aeeaf42312f023ef55926c48c
 ---
 
 # 8-5 Pin assignment — the constraints file
@@ -96,7 +96,7 @@ After programming, the blinking disappears from DIO0 (IO73) and moves to DIO1 (I
 
 ## What the tools say on mistakes
 
-What nextpnr (0.11.1-63) says when the constraints file is wrong was checked by making mistakes on purpose.
+What nextpnr (0.11.1-179) says when the constraints file is wrong was checked by making mistakes on purpose.
 
 | Mistake | What nextpnr says | Does it stop? |
 | --- | --- | --- |
@@ -301,7 +301,7 @@ openFPGALoader -b tangnano9k top37.fs
 
 - Place-and-route and bitstream generation passed (programming not run). The place of the `blink_out` buffer moved from `X30Y28/IOBB` (pin 38) in 8-4 to `X30Y28/IOBA` (pin 37).
   Pins 38 and 37 of the 9K are also a pair of neighboring IOs inside the FPGA
-- What the tools say (nextpnr 0.11.1-63) is the same as on the 20K. The only difference is the place when two outputs are put on the same pin (10) (`ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`)
+- What the tools say (nextpnr 0.11.1-179) is the same as on the 20K. The only difference is the place when two outputs are put on the same pin (10) (`ERROR: Can't place blink_out_OBUF_O at X0Y14/IOBA because it's already taken by led_n_OBUF_O`)
 - **With `blink_out` on 1.8 V pin 79 with `LVCMOS33`, nextpnr said nothing and gowin_pack also made the `.fs`.** Connecting a 3.3 V circuit to IO79–IO86 (BANK3) may destroy them (0-3).
   When you choose a pin, check the table above and the table of 0-3 yourself
 
@@ -356,13 +356,13 @@ When it is programmed on hardware, enable both DIO0 and DIO1 and check that the 
 
 ## Verification by simulation
 
-The `top.v` and `top.cst` of 8-4 were rewritten and run again with nextpnr-himbaechel 0.11.1-63 and gowin_pack (OSS CAD Suite, yosys 0.70+16).
+The `top.v` and `top.cst` of 8-4 were rewritten and run again with nextpnr-himbaechel 0.11.1-179 and gowin_pack (OSS CAD Suite, yosys 0.70+16).
 The 20K files are `sim/04-blink-flow-20k.v` and `sim/05-constraints-20k.cst` (pin 73 → pin 74). The 9K files are `sim/04-blink-flow.v` and `sim/04-blink-flow.cst`.
 A change of the constraints file only affects place-and-route and later (as in the text), so synthesis was run only once. Nothing was written to hardware.
 
 | Item | Value in the text | Run result | Verdict |
 | --- | --- | --- | --- |
-| 20K: place of the `blink_out` buffer (pin 73 → pin 74) | `X39Y0/IOBA` → `X33Y0/IOBB` | `NEXTPNR_BEL` in `pnr.json` is the same. Maximum frequency 297.27 MHz (PASS at 27 MHz), `.fs` 4,618,782 bytes | Agrees |
+| 20K: place of the `blink_out` buffer (pin 73 → pin 74) | `X39Y0/IOBA` → `X33Y0/IOBB` | `NEXTPNR_BEL` in `pnr.json` is the same. Maximum frequency 312.89 MHz (PASS at 27 MHz), `.fs` 4,618,824 bytes | Agrees |
 | 20K: deleted the `blink_out` line | `ERROR: Unconstrained IO:blink_out_OBUF_O`, stops | same | Agrees |
 | 20K: number that does not exist (200) | `ERROR: Pin 200 not found (pin# style)`, stops | same (followed by `failed to parse CST file`) | Agrees |
 | 20K: two outputs on the same pin (15) | `ERROR: Can't place blink_out_OBUF_O at X0Y46/IOBA because it's already taken by led_n_OBUF_O`, stops | same | Agrees |
@@ -384,4 +384,4 @@ Original work.
 - Voltage of the 20K header pins: the pinout diagram on Sipeed's [Tang Nano 20K page](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)
 - How to write the 9K constraints file and the numbers of the on-board pins: the constraints files of Sipeed's [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example) (`led/src/9K_LED_project.cst`, `uart/src/top.cst` and others)
 - The 1.8 V pins of the 9K (IO79–IO86 of BANK3): the pinout diagram on Sipeed's [Tang Nano 9K page](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)
-- What the tools say: for both the 20K and the 9K, run with nextpnr-himbaechel (nextpnr-0.11.1-63) and gowin_pack (OSS CAD Suite 2026-10-14) on a PC
+- What the tools say: for both the 20K and the 9K, run with nextpnr-himbaechel (nextpnr-0.11.1-179) and gowin_pack (OSS CAD Suite 2026-12-15) on a PC

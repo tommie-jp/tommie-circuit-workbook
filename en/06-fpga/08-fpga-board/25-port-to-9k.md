@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 9667dab75dbeea742f859ec7f3f04f9a5521f27e
+ja: 6eccef3b696612562fb98980ddac061075ba7cd8
 ---
 
 # 8-25 Changing boards — moving the 20K blinker to the 9K. The same Verilog, with only the device, the constraints file and the button polarity changed
@@ -167,15 +167,15 @@ openFPGALoader -b tangnano9k top.fs
 - Without `-family`, `synth_gowin` synthesizes with the cell table of the 9K family (GW1N). Remove the `-family gw2a` that was written for the 20K
 - Programming (line 4) has **not been run**. It was checked that `openFPGALoader --list-boards` has `tangnano9k` (v1.1.1)
 
-Place-and-route output (nextpnr-himbaechel 0.11.1-63, synthesis with Yosys 0.70+16).
+Place-and-route output (nextpnr-himbaechel 0.11.1-179, synthesis with Yosys 0.70+16).
 
 ```text
-Info:                   IOB:       3/    276     1%
+Info:                   IOB:       3/     71     4%
 Info:                  LUT4:      41/   8640     0%
 Info:                   ALU:      26/   6480     0%
 Info:                   DFF:      25/   6480     0%
 Info:                 BSRAM:       0/     26     0%
-Info: Max frequency for clock 'u.clk': 151.26 MHz (PASS at 27.00 MHz)
+Info: Max frequency for clock 'u.clk': 147.41 MHz (PASS at 27.00 MHz)
 ```
 
 ## Wiring diagram
@@ -235,9 +235,9 @@ Calculated values and tool estimates, not measured on hardware. The left column 
 | While button S1 is held | The LED stays off (`rst` = 1 gives `led` = 0) | Same (the polarity is matched in `top.v`) |
 | Synthesized cells (FF, ALU) | DFFR 24, DFFRE 1, ALU 24 | Same |
 | Used (nextpnr) | LUT4 40, ALU 26, DFF 25, IOB 3 | LUT4 41, ALU 26, DFF 25, IOB 3 |
-| Capacity (denominator) | LUT4 20,736, DFF 15,552, IOB 384 | LUT4 8,640, DFF 6,480, IOB 276 |
-| Maximum clock frequency (estimate) | 303.49 MHz | 151.26 MHz |
-| Size of `top.fs` | 4,618,782 bytes | 2,069,320 bytes |
+| Capacity (denominator) | LUT4 20,736, DFF 15,552, IOB 66 | LUT4 8,640, DFF 6,480, IOB 71 |
+| Maximum clock frequency (estimate) | 301.02 MHz | 147.41 MHz |
+| Size of `top.fs` | 4,618,824 bytes | 2,069,362 bytes |
 
 - **The circuit is the same, so the FF and ALU counts are the same.** The one extra LUT4 is the NOT that inverts the button on the 9K
 - **The estimated maximum frequency of the 9K is about half that of the 20K.** The speed grade at the end of the part number differs (C8/I7 for the 20K, C6/I5 for the 9K). The same Verilog runs at different speeds on different FPGAs. Both are well above 27 MHz
@@ -247,7 +247,7 @@ Once programmed, the board LED (the one on pin 10) blinks once a second and stay
 
 ## Verification by simulation
 
-With Icarus Verilog 14.0, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-63 and gowin_pack (Apicula 0.35.dev3), the two `top.v` files of the text and the `blink.v` of 2-7 were run (2026-12-15).
+With Icarus Verilog 14.0, Verilator 5.053, Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179 and gowin_pack (Apicula 0.37.dev29), the two `top.v` files of the text and the `blink.v` of 2-7 were run (2026-12-15).
 The files are `sim/25-port-to-9k.v`, `sim/25-port-to-9k.cst` and `sim/25-port-to-9k-tb.v` for the 9K, and `sim/25-port-to-9k-20k.v`, `sim/25-port-to-9k-20k.cst` and `sim/25-port-to-9k-20k-tb.v` for the 20K
 (a test that runs 3.2 s at 27 MHz and holds the button for 0.3 s from 1.7 s). `blink.v` is `sim/04-blink-flow-blink.v`.
 
@@ -258,9 +258,9 @@ The files are `sim/25-port-to-9k.v`, `sim/25-port-to-9k.cst` and `sim/25-port-to
 | While the button is held (9K) | The LED stays off | `led_n` = 1 (off) at 1.7 s, and it lights 0.5 s after release at 2.0 s | Matched |
 | Synthesized cells (9K) | DFFR 24, DFFRE 1, ALU 24 | Same (plus LUT1 6, LUT2 1, LUT4 8, MUX2_LUT5 3, IBUF 2, OBUF 1) | Matched |
 | nextpnr usage (9K) | LUT4 41, ALU 26, DFF 25, IOB 3, BSRAM 0 | Same | Matched |
-| Maximum frequency (9K) | 151.26 MHz (PASS at 27 MHz) | 151.26 MHz (moves with each placement) | Matched |
-| `gowin_pack` (9K) | 2,069,320 bytes | 2,069,320 bytes | Matched |
-| 20K usage, frequency, `.fs` | LUT4 40, IOB 3, 303.49 MHz, 4,618,782 bytes | Same | Matched |
+| Maximum frequency (9K) | 147.41 MHz (PASS at 27 MHz) | 147.41 MHz (moves with each placement) | Matched |
+| `gowin_pack` (9K) | 2,069,362 bytes | 2,069,362 bytes | Matched |
+| 20K usage, frequency, `.fs` | LUT4 40, IOB 3, 301.02 MHz, 4,618,824 bytes | Same | Matched |
 
 Not checked: programming, the LED blinking, the button polarity (hardware needed). If the button polarity is reversed on hardware, remove the NOT from `top.v` (add one on the 20K).
 
