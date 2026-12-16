@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: d5687caa663af2d212c46a70794f9e37377b6f96
+ja: 1445dd282194eacf94c0b4b3253e15df9f130e5e
 ---
 
 # 8-22 Running the TD4 on an FPGA — TD4.v unchanged, with a divided 5 Hz as its clock
@@ -34,7 +34,7 @@ The 4 lines of the DIP switch are `in_port` of the TD4, DIO3–DIO0 of the AD3 r
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 1 AD3 on header 01, 02, 05, 08, 09, DIP on 10-13
+title: Fig. 1 AD3 on header 01, 02, 05, 08, 09, DIP on 10, 12-14
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -65,9 +65,9 @@ wires:
   - a35 -- -t35 black
   - a36 -- -t36 black
   - j19 -- j36 yellow [v24]
-  - j20 -- j35 orange [v17]
-  - j21 -- j34 yellow [v10]
-  - j22 -- j33 orange [v3]
+  - j21 -- j35 orange [v17]
+  - j22 -- j34 yellow [v10]
+  - j23 -- j33 orange [v3]
   - AD.DIO3 -- j10 green
   - AD.DIO2 -- j11 green
   - AD.DIO1 -- j14 green
@@ -78,7 +78,7 @@ wires:
 
 </details>
 
-- The 20K is inserted from column 10 (Fig. 2 of 8-3). The 5 lines to the AD3 are on header positions 01, 02, 05, 08 and 09, as in 8-6, and the DIP switch is further on, on IO25, IO26, IO29, IO30 (positions 10–13), in columns 33–36
+- The 20K is inserted from column 10 (Fig. 2 of 8-3). The 5 lines to the AD3 are on header positions 01, 02, 05, 08 and 09, as in 8-6, and the DIP switch is further on, on IO25, IO29, IO30, IO31 (positions 10 and 12–14), in columns 33–36. IO26 (position 11) is skipped: it goes to GND through 5.1 kΩ on the board and the pull-up loses against it (8-6)
 - IO75 (position 03) of the 20K is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). IO85 (position 04) is shared with the TF card slot, so it is skipped too
 - Header positions 06 and 07 of the 20K (IO15, IO16) are also connected to the board LEDs, so they are not used for signals going outside (8-25)
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified). It sits in columns 1–9 on the left.
@@ -93,9 +93,9 @@ IO_LOC "clk" 4;
 IO_LOC "btn" 88;
 IO_PORT "btn" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
 IO_LOC "sw_n[3]" 25;
-IO_LOC "sw_n[2]" 26;
-IO_LOC "sw_n[1]" 29;
-IO_LOC "sw_n[0]" 30;
+IO_LOC "sw_n[2]" 29;
+IO_LOC "sw_n[1]" 30;
+IO_LOC "sw_n[0]" 31;
 IO_LOC "led_n[0]" 15;
 IO_LOC "led_n[1]" 16;
 IO_LOC "led_n[2]" 17;
@@ -172,7 +172,7 @@ wires:
 | Button (S1) | pin 88 (`btn`, 1 when pressed. Inverted by the wrapper and passed to `rst_n`) | pin 4 (`rst_n`, 0 when pressed) |
 | `out[3]`–`out[0]` (DIO3–DIO0 of the AD3) | IO73, IO74, IO77, IO27 (header positions 01, 02, 05, 08) | IO38, IO37, IO36, IO39 (header positions 01–04) |
 | `td4_clk` (DIO4 of the AD3) | IO28 (header position 09) | IO25 (header position 05) |
-| `sw_n[3]`–`sw_n[0]` (DIP switch) | IO25, IO26, IO29, IO30 (header positions 10–13) | IO51, IO53, IO54, IO55 (header positions 17–20) |
+| `sw_n[3]`–`sw_n[0]` (DIP switch) | IO25, IO29, IO30, IO31 (header positions 10 and 12–14) | IO51, IO53, IO54, IO55 (header positions 17–20) |
 | `led_n[0]`–`led_n[3]` (board LEDs) | pins 15, 16, 17, 18 | pins 10, 11, 13, 14 |
 
 - **IO25 of the 9K is header position 05, a different pin from IO25 of the 20K (header position 10).** The same number is in a different place, so insert by the "header pin" in the table
@@ -284,7 +284,7 @@ At 5 Hz there is no worry about timing, but in a fast circuit rewrite it with a 
 module top20k (
     input        clk,       // pin 4. The board's 27 MHz
     input        btn,       // pin 88. Board push button S1 (1 when pressed)
-    input  [3:0] sw_n,      // DIP switch. IO25, IO26, IO29, IO30 (positions 10-13). 0 when ON
+    input  [3:0] sw_n,      // DIP switch. IO25, IO29, IO30, IO31 (positions 10, 12-14). 0 when ON
     output [3:0] led_n,     // board LEDs (pins 15-18). Lit by 0
     output [3:0] out,       // IO73, IO74, IO77, IO27 (positions 01, 02, 05, 08). DIO3-DIO0 of the AD3
     output       td4_clk    // IO28 (position 09). DIO4 of the AD3

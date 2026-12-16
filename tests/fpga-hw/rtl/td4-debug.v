@@ -114,7 +114,7 @@ module td4_debug #(
     end
 endmodule
 
-// 8-22 と同じ端子の最上位。制約ファイルは 8-22 の物をそのまま使う。DIP スイッチが無くても動く (IN は 0)
+// 8-22 と同じ端子の最上位。制約ファイルは 8-22 の物をそのまま使う。DIP スイッチが無くても動く (プルアップで IN は 0)
 module hw_top #(parameter [31:0] HALF = 2_700_000) (
     input        clk, btn,
     input  [3:0] sw_n,

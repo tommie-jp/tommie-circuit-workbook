@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (値は各社・各店・Sipeed・Digilent・Lattice の公開ページ。調べた日は 2026-10-05)
 board: —
 device: FPGA
-ja: 9ca89d8c93e279143b6b91d9a0b415f5827ba3f5
+ja: d77a0dc182bc84c5c63feeace723a5a3e547bf40
 ---
 
 # 8-2 Recommended FPGA boards — compared by size, features, price and amount of information
@@ -96,6 +96,7 @@ Drawbacks: the **price** is 6.3 times a Pico 2 and 1.7 times the 9K. The header 
 **"Position 03" in this book is the order counted from the end of the header** (the 01–40 printed beside the pin names in the figures; 01–48 on the 9K). It is not printed on the board and it is not an FPGA pin number, so find a pin by the name written first (`IO75`).
 **Do not use IO75 (position 03).** On the board it goes straight to the boot-select (BOOT) pin of the programmer chip BL616, pulled down to GND through 10 kΩ (Sipeed schematic v3921). If IO75 is high at power-up, the BL616 may start in its download mode and the board can no longer be programmed over USB (read from the schematic, not checked on hardware). IO86 (position 28) and 38 (IO76) also reach the BL616, so the 20K circuits in this book use none of the three.
 IO85 (position 04) and 37 (IO80) go to D1 and D2 of the TF card slot, and IO52 (position 21) and 22 (IO53) to the HDMI EDID lines (pulled up on the board), so these are not used either (same schematic).
+**Do not use IO26 (position 11) for an input that relies on a pull-up (a switch, for example).** It is shared with the hot plug detect (HPD) line of the HDMI connector and goes to GND through 5.1 kΩ on the board (R46 in schematic v3923). The FPGA's internal pull-up can lose against it, so the pin may read 0 with nothing connected (checked on hardware on 2026-12-17: 0 when IO28 in the same bank was used as an output, 1 when it was not). It can be used as an output.
 
 ### Starting with the 9K
 
@@ -145,6 +146,7 @@ Differences between the 9K and the 20K (the full table is in 8-25; the same desi
 | Programmer chip | BL702 | BL616 |
 | Header pins wired to the programmer chip | not checked | IO75 (position 03, BOOT of the BL616), IO86 (position 28), IO76 (position 38). Not used in this book |
 | Header pins not used because other parts share them | pins 68–75 (HDMI). Avoid them when other pins are free | 4 (IO85), 37 (IO80) (TF card); 21 (IO52), 22 (IO53) (HDMI EDID, pulled up) |
+| Header pins not used for pull-up inputs | not checked | IO26 (position 11, shared with the HDMI HPD; 5.1 kΩ to GND on the board) |
 
 - **The buttons are the other way round**, so match the reset polarity in the top level, and change `PULL_MODE` in the `.cst` from `UP` to `DOWN` (8-25)
 - **For HDMI, change the names of the parts too.** The pin settings alone stop at making the bitstream (15-8)
@@ -172,6 +174,7 @@ Original work. The values were read on the following pages.
 
 - IO75 (position 03) of the 20K and the BOOT of the BL616: Sipeed Tang Nano 20K schematic v3921 ([copy](https://iot-kmutnb.github.io/blogs/fpga/tang_nano_boards/tang_nano_20k_schematic_v1.3.pdf))
 - IO85 (position 04) and 37 (IO80) of the 20K going to D1 and D2 of the TF card slot (`PIN85_SDIO_D1` and so on), and IO52 (position 21) and 22 (IO53) going to the HDMI EDID lines (`PIN52_EDID_DAT`, `PIN53_EDID_CLK`, pulled up on the board): Sipeed Tang Nano 20K schematic v3921
+- IO26 (position 11) of the 20K going to the HDMI HPD through 2.2 kΩ (R47) and to GND through 5.1 kΩ (R46): page 4 of Sipeed's [Tang Nano 20K schematic v3923](https://dl.sipeed.com/TANG/Nano_20K/2_Schematic/v3923/Tang_Nano_20K_3923_Schematics.pdf)
 - Prices and stock: product pages of [Akizuki Denshi Tsusho](https://akizukidenshi.com/)
   ([Tang Nano 9K](https://akizukidenshi.com/catalog/g/g117448/),
   [Tang Nano 20K](https://akizukidenshi.com/catalog/g/g130974/),

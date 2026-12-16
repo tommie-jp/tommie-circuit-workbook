@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 5338b7c5fc984bef23de16cbe2cb1a8966b95577
+ja: c7886a46a4b1be6f17b3dae6fd7b03757451454b
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -109,16 +109,16 @@ endmodule
 - The switches are pulled up and become 0 when on. The board LEDs light at 0 (8-4). Both are inverted before going to the full adder
 - The `_n` at the end of a name marks "active at 0". This is the rule of this book
 
-The constraints file `fa_top.cst` (excerpt). The switches are IO26, IO25 and IO28 (header positions 11, 10 and 09), and the LEDs are pins 15 and 16 of the board.
+The constraints file `fa_top.cst` (excerpt). The switches are IO29, IO25 and IO28 (header positions 12, 10 and 09), and the LEDs are pins 15 and 16 of the board.
 
 ```text
-IO_LOC "sw_n[0]" 26;
+IO_LOC "sw_n[0]" 29;
 IO_PORT "sw_n[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "led_n[0]" 15;
 IO_PORT "led_n[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
 ```
 
-All header pins of the 20K are 3.3 V (8-2). IO15–IO20 are shared with the board LEDs, so they are not used for switches (8-25).
+All header pins of the 20K are 3.3 V (8-2). IO15–IO20 are shared with the board LEDs, so they are not used for switches (8-25). IO26 (position 11) in between is skipped: it goes to GND through 5.1 kΩ on the board and the pull-up loses against it (8-2).
 
 ## Run it
 
@@ -191,7 +191,7 @@ The wiring for checking by writing it with the steps of 8-4. The placement of th
 
 ```circuit
 # Schematic (tommie-fence circuit fence)
-title: Fig. 1 3 DIP switches pull IO26, IO25, IO28 to GND
+title: Fig. 1 3 DIP switches pull IO29, IO25, IO28 to GND
 parts:
   U1: tang-nano-20k 8,6
   SW1: dip-switch4 5.8,5.88 mirror
@@ -202,8 +202,8 @@ wires:
   - U1.IO28 -- 6.6,5.75
   - SW1.A3 -| 6.6,6
   - U1.IO25 -- 6.6,6
-  - SW1.A4 -| 6.6,6.25
-  - U1.IO26 -- 6.6,6.25
+  - SW1.A4 -| 6.6,6.5
+  - U1.IO29 -- 6.6,6.5
   - SW1.B2 -| 5,6.8
   - SW1.B3 -| 5,6.8
   - SW1.B4 -| 5,6.8
@@ -213,7 +213,7 @@ wires:
 </details>
 
 - Contact k of the DIP switch is between `Ak` and `Bk`. The A side goes to the FPGA pin, and the B sides are tied together to GND. The pull-up resistor is inside the FPGA (`PULL_MODE=UP`), so the figure has no resistor
-- Switches 4, 3 and 2 are `sw_n[0]` (a, IO26), `sw_n[1]` (b, IO25) and `sw_n[2]` (cin, IO28). Switch 1 is not used
+- Switches 4, 3 and 2 are `sw_n[0]` (a, IO29), `sw_n[1]` (b, IO25) and `sw_n[2]` (cin, IO28). Switch 1 is not used
 - Not in the figure: the board LEDs for sum and cout (pins 15 and 16) are connected to the FPGA on the board. No instrument is connected
 
 | Part | Value or part number | Qty | Role |
@@ -231,7 +231,7 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 2 3 DIP switches to header 09 to 11, battery also works
+title: Fig. 2 3 DIP switches to header 09, 10, 12, battery also works
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -256,14 +256,14 @@ wires:
   - a34 -- -t34 black
   - j18 -- j34 orange [v17]
   - j19 -- j33 yellow [v10]
-  - j20 -- j32 orange [v3]
+  - j21 -- j32 orange [v3]
 ```
 
 </details>
 
-- Plug the DIP switch across the gap in columns 32–35 (as in 8-6). Run orange and yellow wires to the lower columns (row j) from IO28, IO25, IO26 (positions 09–11, columns 18–20),
+- Plug the DIP switch across the gap in columns 32–35 (as in 8-6). Run orange and yellow wires to the lower columns (row j) from IO28, IO25, IO29 (positions 09, 10 and 12, columns 18, 19 and 21),
   and take the upper columns from row a down to the top − rail (GND). Turning a switch ON makes the pin 0 (the pull-up inside the FPGA, `PULL_MODE=UP`). The switch in column 35 is not used
-- The switches in columns 32, 33 and 34 are `sw_n[0]` (a, IO26), `sw_n[1]` (b, IO25) and `sw_n[2]` (cin, IO28)
+- The switches in columns 32, 33 and 34 are `sw_n[0]` (a, IO29), `sw_n[1]` (b, IO25) and `sw_n[2]` (cin, IO28)
 - sum and cout come out on the board LEDs (pins 15 and 16), so no LED is needed on the breadboard
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops backflow when USB and the batteries are connected at the same time; whether it runs when fed from `5V` is not verified).
   Red is only the + from the batteries to `5V` and does not go to any IO
@@ -343,7 +343,7 @@ wires:
 
 | Signal | 20K pin | 9K pin | 9K constraints file |
 | --- | --- | --- | --- |
-| `sw_n[0]` (a) | IO26 (header position 11, column 20) | pin 55 (header position 20, column 29) | `IO_LOC "sw_n[0]" 55;` |
+| `sw_n[0]` (a) | IO29 (header position 12, column 21) | pin 55 (header position 20, column 29) | `IO_LOC "sw_n[0]" 55;` |
 | `sw_n[1]` (b) | IO25 (header position 10, column 19) | pin 54 (header position 19, column 28) | `IO_LOC "sw_n[1]" 54;` |
 | `sw_n[2]` (cin) | IO28 (header position 09, column 18) | pin 53 (header position 18, column 27) | `IO_LOC "sw_n[2]" 53;` |
 | `led_n[0]` (sum) | pin 15 (board LED) | pin 10 (board LED) | `IO_LOC "led_n[0]" 10;` |

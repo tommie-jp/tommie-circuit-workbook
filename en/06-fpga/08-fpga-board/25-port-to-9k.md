@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 6eccef3b696612562fb98980ddac061075ba7cd8
+ja: 355e817102fc490ce9381e3ad40a2d91e1cbb162
 ---
 
 # 8-25 Changing boards — moving the 20K blinker to the 9K. The same Verilog, with only the device, the constraints file and the button polarity changed
@@ -50,7 +50,7 @@ The wiring diagram shows the 9K plugged into a breadboard so that it can also ru
 - **On old versions of the 9K, the printed S1 and S2 may be swapped.** The revision table of the Sipeed schematic says "2022/10/23 Fixed the silkscreen of S1 and S2". If pressing S1 does nothing, try S2
 - The right-hand header row of the 9K (`IO79`–`IO86`) is 1.8 V. Do not move pins that drove 3.3 V circuits on the 20K to these 8 (0-3)
 - On neither board do you put 5 V on a pin (0-3)
-- When you pick free pins while moving a 9K circuit to the 20K, leave out 7 pins of the 20K. IO75 (position 03) is the BL616's boot select (BOOT), and IO86 (position 28) and 38 (IO76) also go to the BL616. IO85 (position 04) and 37 (IO80) also go to the TF card, and IO52 (position 21) and 22 (IO53) to the HDMI EDID lines (pulled up on the board) (8-2)
+- When you pick free pins while moving a 9K circuit to the 20K, leave out 7 pins of the 20K. IO75 (position 03) is the BL616's boot select (BOOT), and IO86 (position 28) and 38 (IO76) also go to the BL616. IO85 (position 04) and 37 (IO80) also go to the TF card, and IO52 (position 21) and 22 (IO53) to the HDMI EDID lines (pulled up on the board) (8-2). IO26 (position 11) goes to GND through 5.1 kΩ on the board, so do not pick it for a pull-up input (8-2)
 
 ## Verilog
 

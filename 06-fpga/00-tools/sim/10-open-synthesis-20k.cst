@@ -1,4 +1,4 @@
-IO_LOC "sw_n[0]" 26;
+IO_LOC "sw_n[0]" 29;
 IO_PORT "sw_n[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "sw_n[1]" 25;
 IO_PORT "sw_n[1]" IO_TYPE=LVCMOS33 PULL_MODE=UP;

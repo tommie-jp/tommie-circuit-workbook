@@ -3,7 +3,7 @@
 module top20k (
     input        clk,       // 4 番ピン。ボードの 27 MHz
     input        btn,       // 88 番ピン。ボードの押しボタン S1 (押すと 1)
-    input  [3:0] sw_n,      // DIP スイッチ。ヘッダの IO25・IO26・IO29・IO30 (並び 10〜13)。ON で 0
+    input  [3:0] sw_n,      // DIP スイッチ。ヘッダの IO25・IO29・IO30・IO31 (並び 10・12〜14)。ON で 0
     output [3:0] led_n,     // ボードの LED (15〜18 番ピン)。0 で点く
     output [3:0] out,       // ヘッダの IO73・IO74・IO77・IO27 (並び 01・02・05・08)。AD3 の DIO3〜DIO0
     output       td4_clk    // ヘッダの IO28 (並び 09)。AD3 の DIO4

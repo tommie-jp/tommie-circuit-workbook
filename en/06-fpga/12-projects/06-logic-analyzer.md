@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: b8113e9abf7878c53d101daf0e61dd31c11fdb96
+ja: 03a7b7ab26800f0936d7e57b07f0a39648198ac9
 ---
 
 # 12-6 Building a Small Logic Analyzer
@@ -684,6 +684,7 @@ IO_PORT "txd_mon" IO_TYPE=LVCMOS33 DRIVE=8;
 
 - Pins 69 (FPGA → PC) and 70 (PC → FPGA) are the USB serial port of the board (BL616), and pins 15 and 16 the LEDs of the board (lit by 0, as on the 9K; table in 8-2). The numbers are the same as in the Sipeed examples (TangNano-20K-example) (8-25)
 - The 8 inputs are `PULL_MODE=DOWN`. A channel with no wire reads 0
+- Only ch6 (`IO26`, position 11) also goes to GND through 5.1 kΩ on the board (8-2). A pin driving 3.3 V into it supplies 0.65 mA (calculated value). An ordinary logic output can be read, but a line that is 1 only through a pull-up resistor (I2C, for example) loses H level, so watch it on another channel
 - Synthesis is `synth_gowin -family gw2a -top top`; how to change the device names is in 8-25. `-family` went through with Yosys 0.70+16 (OSS CAD Suite).
   Synthesis, place-and-route and the bitstream went through with the 3 steps for the 20K (8-25) (see "Verification by simulation" below). Programming the 20K and its operation have not been checked
 
