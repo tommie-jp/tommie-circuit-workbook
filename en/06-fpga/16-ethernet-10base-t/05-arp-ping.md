@@ -8,7 +8,7 @@ source: 自作
 board: PF
 device: FPGA
 hwtest: 2026-12-17
-ja: 6176fa410b58dc0f028d0920d9e0967008f62364
+ja: 4fc88a8e664d6b0e6a774bf3722be014704bbeaa
 ---
 
 # 16-5 Answering ARP and ping — an IP address held by a state machine alone
@@ -463,7 +463,28 @@ No outside circuit was connected. An `RXD` waveform made on the PC was played in
 
 - The replies, including the FCS, do not differ by a single byte from the ones built from scratch in Python. The high and low levels of the TX+, TX− and `tx_busy` pins (71, 72 and 42) read back into the FPGA also matched the simulation
 - The "`ping` whose checksum overflows" is one that exceeds 16 bits when `0x0800` is added. **A circuit that does not add the overflowed 1 back passes with the `ping` of the simulation above.** It failed only after this `ping` was added
-- **Not checked:** the `rxd` pin (41) and the 74HC14, the pin voltages, the line and the router. The partner's waveform was also played at the same 60 MHz, so the phase drift against a partner running on another crystal was not tried either.
+
+### A partner on another crystal, sending without a break
+
+The test above played the partner's waveform at the same 60 MHz as the circuit. A real PC or router runs on another crystal, so `RXD` changes at times unrelated to the circuit's clock.
+So a "partner" running on the MS5351, the clock generator IC on the board ([15-9](../15-tang-nano/09-ms5351-clock.md)), was built inside the FPGA, and it kept sending a `ping` every 160 µs
+(`npm run fpga:hw -- 16-5-clk`, 2026-12-17). One in four is a `ping` with a broken FCS, and the right thing is not to answer it. Every clock of every reply was compared with the expected value and counted.
+The last column is the result of **a receiver broken so that it uses `rxd` as it is, without taking it in through the `sync` flip-flops**; these numbers change a little from run to run.
+
+| Partner's clock | Good `ping`s sent (20 s) | Circuit of the text: missing or wrong replies | Broken receiver: missing replies |
+| --- | --- | --- | --- |
+| 60 MHz | 93,750 | 0 | 14,632 (16 %) |
+| 100 ppm slow | 93,740 | 0 | 47,022 (50 %) |
+| 100 ppm fast | 93,759 | 0 | 44,412 (47 %) |
+| 1 % slow | 92,813 | 0 | all (no correct reply) |
+| 1 % fast | 94,687 | 0 | all (no correct reply) |
+
+- The time from the end of receive to the start of the reply was 599 to 603 clocks and moved with the phase. All of them are longer than 9.6 µs (576 clocks)
+- Even when "60 MHz" was requested, the two crystals were 5 ppm (300 clocks per second) apart. The phase keeps moving without changing the requested frequency
+- **The broken receiver did not lose a single reply in simulation, and it also passed the hardware test above with the partner on the same 60 MHz.** It failed only with the partner on another crystal.
+  When `rxd` is used directly, the many flip-flops of `gap` and `shift` take in its value at slightly different times, so one flip-flop sees "changed" and another sees "not yet". This is why it goes through the `sync` flip-flops (9-6)
+
+- **Not checked:** the `rxd` pin (41) and the 74HC14, the pin voltages, the line and the router. The partner is also inside the FPGA, so the shift of the edges (jitter) when the line distorts the waveform was not tried.
   How the kinds of tests differ is in the [side note to 8-4](../08-fpga-board/04-test-levels/README.md)
 
 ## Sources

@@ -1,6 +1,6 @@
 ---
 title: "Side note: kinds of FPGA tests — how far each one tells you, and what it cannot"
-ja: 9a325bde986128a983ce57a67cef8e114905d530
+ja: 9316044854d4c6637fd6455499f3ac000a05744f
 ---
 
 # Side note: kinds of FPGA tests — how far each one tells you, and what it cannot
@@ -40,7 +40,7 @@ This book has no example of 6 yet.
 | not fast enough | × | ○ estimate | △ only for that one board at that temperature | △ | △ |
 | errors of the synthesis and place-and-route tools | × | × | ○ | ○ | ○ |
 | PLL settings | × | △ only the set values | ○ count it with another clock | ○ | ○ |
-| clock domain crossing | △ only mistakes in the order of events | × | △ it happens rarely | △ | △ |
+| clock domain crossing | △ only mistakes in the order of events | × | △ keep it running on a clock from another crystal. Rare events can still be missed | △ | △ |
 | pin numbers | × | × | × | △ found if you use a wire | ○ |
 | voltage, edges, noise | × | × | × | × | ○ |
 | values and wiring of outside parts | △ as far as the model of the part goes | × | × | × | ○ |
@@ -55,6 +55,7 @@ Kind 3, the Soft-FPGA, is left out of the table. It finds logic mistakes and pro
 | [8-26](../26-usb-uart.md), [15-9](../../15-tang-nano/09-ms5351-clock.md) | simulation | hardware | the testbench applies a reset first, which hid the fault that the circuit was never reset |
 | [10-13](../../10-memory-arithmetic/13-dual-port-ram.md) | simulation | hardware, no outside circuit | when a write and a read overlapped on different clocks, a word with mixed bits was read. 2 times in 130 test runs |
 | [16-5](../../16-ethernet-10base-t/05-arp-ping.md) | a test with the single `ping` of the text | a test with an added `ping` whose checksum overflows | a circuit broken on purpose passed with the `ping` of the text. **What was missing was not hardware but the input signals** |
+| [16-5](../../16-ethernet-10base-t/05-arp-ping.md) | simulation, and a hardware test whose partner runs on the same clock | a hardware test that keeps sending from a partner on another crystal, no outside circuit | a circuit that uses the received signal without flip-flops lost replies only with the partner on another crystal |
 
 Even if the same test runs both in simulation and on hardware, a mistake that the input signals do not touch is not found.
 

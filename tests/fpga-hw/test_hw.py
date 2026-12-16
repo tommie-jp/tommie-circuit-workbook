@@ -71,7 +71,7 @@ class HwTest(unittest.TestCase):
         cases = run.load_cases()
         self.assertEqual(run.select(cases, [], True), ["7-2", "7-10", "9-8", "10-2", "10-3", "10-4", "10-13", "16-5"])
         self.assertEqual(run.select(cases, ["2-7", "10-3"], True), ["10-3"])
-        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-8-long", "15-3-wait")])
+        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-8-long", "15-3-wait", "16-5-clk")])
 
     def test_slow_cases_run_only_when_named(self):
         cases = run.load_cases()

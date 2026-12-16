@@ -1,9 +1,14 @@
 """10BASE-T の線の波形を作る・読む部品 (hw_eth.py) をボード無しで確かめる。python3 -I tests/fpga-hw/test_hw_eth.py"""
+import contextlib
+import io
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import hw  # noqa: E402
@@ -105,6 +110,110 @@ class Case16_5Test(unittest.TestCase):
                     self.assertFalse(any("x" in r for r in rows[4:]))
                     got.append(self.judge(scene, wave.to_fields([int(r.replace("x", "0"), 2) for r in rows], case.SIGNALS)))
                 self.assertEqual(got, expected)
+
+
+class Case16_5ClkTest(unittest.TestCase):
+    """別の水晶の相手 (16-5-clk)。回路の中の期待値・数え方・判定をボード無しで見る"""
+    SIM_HALF_NS = (8.333, 8.3322, 8.251, 8.418)          # 相手の半周期。同じ・100 ppm 速い・1 % 速い・1 % 遅い
+
+    def setUp(self):
+        cases = run.load_cases()
+        self.case, self.base = cases["16-5-clk"], cases["16-5"]
+
+    def test_words_in_the_circuit_are_the_frames_built_in_python(self):
+        with open(os.path.join(hw.ROOT, self.case.VERILOG[0])) as f:
+            words = dict(re.findall(r"assign (p\wng_\w) = 688'h([0-9a-f]+);", f.read()))
+        base = self.base
+        frames = {"ping_a": base.PING, "ping_b": base.CARRY_PING, "pong_a": base.PONG,
+                  "pong_b": base.ping(0, base.frames.PING_DATA, base.CARRY_SEQ)}
+        self.assertEqual({k: int(v, 16).to_bytes(86, "little") for k, v in words.items()},
+                         {k: eth.PREAMBLE + eth.with_fcs(v) for k, v in frames.items()})
+
+    def rows(self, **changes):
+        """60 MHz より 5 ppm 遅い相手が 20 秒送り、全部が正しかったときの、最初と最後の行"""
+        good = {"ok": 93750, "silent": 0, "ignored": 31250, "wrong": 0, "stamp": 1_200_006_000, "odd": 9}
+        first = {**dict.fromkeys(good, 2**32 - 5), "gapmin": 600, "gapmax": 603}         # 数は 32 ビットで一周する
+        last = {**first, **{k: (first[k] + v) % 2**32 for k, v in good.items()}}
+        return [first, {**last, **{k: (last[k] + v if k in good else v) for k, v in changes.items()}}]
+
+    def passes(self, rows, khz=60_000):
+        board = hw.Board(None, "16-5-clk", 0)
+        self.case.judge(board, khz, rows)
+        return all(r["ok"] for r in board.results)
+
+    def test_one_lost_or_wrong_reply_fails(self):
+        self.assertTrue(self.passes(self.rows()))
+        for changes in ({"ok": -1, "silent": 1}, {"ok": -1, "wrong": 1}, {"ignored": -2, "wrong": 2},
+                        {"gapmin": 500}, {"gapmax": 700}, {"odd": -9}):
+            with self.subTest(changes):
+                self.assertFalse(self.passes(self.rows(**changes)))
+
+    def test_stopped_or_wrong_peer_clock_is_not_measured(self):
+        first, last = self.rows()
+        with self.assertRaisesRegex(hw.CannotMeasure, "1 個も数えられていない"):
+            self.passes([first, first])
+        with self.assertRaisesRegex(hw.CannotMeasure, "60600 kHz でない"):
+            self.passes([first, last], 60_600)
+
+    def test_unset_frequency_or_still_phase_is_not_measured(self):
+        for khz in (59_994, 60_006):                    # 100 ppm の設定が効かず、60 MHz のまま
+            with self.assertRaisesRegex(hw.CannotMeasure, "でない"):
+                self.passes(self.rows(), khz)
+        with self.assertRaisesRegex(hw.CannotMeasure, "近過ぎ"):
+            self.passes(self.rows(stamp=-6000))
+
+    def test_failure_is_not_hidden_by_a_later_unmeasurable_clock(self):
+        class FakeBoard(hw.Board):
+            def bl616(self, commands):
+                pass
+
+            def skip_seconds(self, seconds):
+                pass
+
+            def reports(self, count):
+                return [(0, row) for row in rows.pop(0)]
+        bad, dead = self.rows(ok=-1, silent=1), self.rows()[:1] * 2
+        for rows, is_raised in (([bad, dead], False), ([self.rows(), dead], True)):
+            board = FakeBoard(mock.Mock(), "16-5-clk", 0)
+            with contextlib.redirect_stderr(io.StringIO()):
+                if is_raised:
+                    self.assertRaises(hw.CannotMeasure, self.case.check, board)
+                else:
+                    self.case.check(board)
+                    self.assertFalse(all(r["ok"] for r in board.results))
+
+    def simulate(self, change=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for n, name in enumerate(["tests/fpga-hw/rtl/16-05-clk-tb.v", hw.RTL, *self.case.VERILOG]):
+                if "pll60" in name:
+                    continue                            # 試験台が 60 MHz を入れる
+                with open(os.path.join(hw.ROOT, name)) as f:
+                    body = f.read()
+                if change and name == change[0]:
+                    self.assertEqual(body.count(change[1]), 1)
+                    body = body.replace(*change[1:])
+                paths.append(os.path.join(tmp, f"{n}.v"))
+                with open(paths[-1], "w") as f:
+                    f.write(body)
+            out = os.path.join(tmp, "tb")
+            subprocess.run(["iverilog", "-g2012", "-s", "tb_clk", "-DHW_BUILD=32'h0", "-o", out, *paths], check=True)
+            for half in self.SIM_HALF_NS:
+                text = subprocess.run(["vvp", "-n", out, f"+half={half}", "+phase=3.1"],
+                                      check=True, capture_output=True, text=True, timeout=120).stdout
+                yield {k: int(v) for k, v in (pair.split("=") for pair in text.split())}
+
+    @unittest.skipUnless(shutil.which("iverilog"), "iverilog が無い")
+    def test_simulation_finds_logic_faults_but_not_the_missing_synchronizer(self):
+        rx = self.case.BREAK[0]
+        for change, replies in ((None, [12, 12, 12, 12]),
+                                (self.case.BREAK, [12, 12, 12, 12]),          # シミュレーションでは見つからない。実機でだけ落ちる
+                                ((rx, "MID_MIN = 4'd5", "MID_MIN = 4'd4"), [12, 12, 12, 0]),
+                                ((self.case.VERILOG[1], "fixed = cksum_new[7:0]", "fixed = 8'h00"), [0] * 4)):
+            got = list(self.simulate(change))
+            self.assertEqual([g["ok"] for g in got], replies, change)
+            for g in got:
+                self.assertEqual((g["ok"] + g["silent"] + g["wrong"], g["ignored"]), (12, 4))
 
 
 if __name__ == "__main__":

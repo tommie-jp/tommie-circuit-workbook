@@ -106,7 +106,7 @@ def show(record):
 def main():
     cases = load_cases()
     parser = argparse.ArgumentParser(description="Tang Nano 20K の実機テスト")
-    parser.add_argument("ids", nargs="*", help=f"題の id。省くと、-wait や 9-8-long のように長い物を除いた全部 ({' '.join(cases)})")
+    parser.add_argument("ids", nargs="*", help=f"題の id。省くと、長い物 (-long・-wait・16-5-clk) を除いた全部 ({' '.join(cases)})")
     parser.add_argument("--la", action="store_true", help="中のロジックアナライザで波形を照合する題だけ")
     parser.add_argument("--broken", action="store_true", help="わざと壊した回路を書く (不合格になるのが正しい)")
     parser.add_argument("--build-only", action="store_true", help="ビットストリームを作るだけで、書き込まない")
