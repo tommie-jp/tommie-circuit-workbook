@@ -83,5 +83,42 @@ class HwTest(unittest.TestCase):
         self.assertIn("before 1\nafter 0\ncut 1\n", text)
 
 
+class RouteTest(unittest.TestCase):
+    def route(self, errors):
+        """errors の順に nextpnr を失敗させる。None は成功。戻り値は呼ばれた引数の列"""
+        calls, left = [], list(errors)
+
+        def fake_sh(args, cwd, log):
+            calls.append(args)
+            error = left.pop(0)
+            with open(os.path.join(cwd, log), "w") as f:
+                f.write(error or "")
+            if error:
+                raise hw.CannotMeasure(log)
+
+        original, hw.sh = hw.sh, fake_sh
+        try:
+            with tempfile.TemporaryDirectory() as out:
+                hw.route(out, "27")
+        except hw.CannotMeasure:
+            calls.append("測れない")
+        finally:
+            hw.sh = original
+        return calls
+
+    def test_hold_violation_tries_next_seed(self):
+        calls = self.route(["ERROR: Hold/min time violation for clock 'x':", None])
+        self.assertEqual(len(calls), 2)
+        self.assertNotIn("--seed", calls[0])
+        self.assertEqual(calls[1][-2:], ["--seed", "1"])
+
+    def test_hold_violation_on_every_seed_is_not_measured(self):
+        calls = self.route(["ERROR: Hold/min time violation"] * len(hw.SEEDS))
+        self.assertEqual((len(calls), calls[-1]), (len(hw.SEEDS) + 1, "測れない"))
+
+    def test_other_errors_are_not_retried(self):
+        self.assertEqual(len(self.route(["ERROR: Max frequency"])), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

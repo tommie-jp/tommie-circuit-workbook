@@ -13,6 +13,7 @@ RTL = "tests/fpga-hw/rtl/hw-report.v"
 PORT_GLOB = "/dev/serial/by-id/usb-SIPEED_*-if01-port0"
 BAUD = 115_200
 STALE_LINES = 3
+SEEDS = (None, 1, 2, 3)  # 配置の乱数の種。None は nextpnr の既定
 REPORT = re.compile(rb"@T id=(\S+) ((?:\w+=0x[0-9a-f]{8} ?)+)\r\n")
 
 
@@ -57,13 +58,33 @@ def sh(args, cwd, log):
         raise CannotMeasure(f"{args[0]} が失敗した (終了コード {code})。{os.path.join(cwd, log)} を見る")
 
 
-def router_version():
-    """配置配線の版。同じ回路でも版で結果が変わり、古い版では実機で誤動作した回路がある (README の「道具の版」)"""
-    try:
-        done = subprocess.run(["nextpnr-himbaechel", "--version"], capture_output=True, text=True, timeout=60)
-    except (FileNotFoundError, subprocess.TimeoutExpired):
-        raise CannotMeasure("nextpnr-himbaechel が動かない。OSS CAD Suite の bin を PATH に足す (8-3 の 2)") from None
-    return (done.stdout + done.stderr).strip()
+def tool_versions():
+    """合成と配置配線の版。同じ回路でも版で結果が変わり、古い版では実機で誤動作した回路がある (README の「道具の版」)"""
+    texts = []
+    for tool in ("yosys", "nextpnr-himbaechel"):
+        try:
+            done = subprocess.run([tool, "--version"], capture_output=True, text=True, timeout=60)
+        except (FileNotFoundError, subprocess.TimeoutExpired):
+            raise CannotMeasure(f"{tool} が動かない。OSS CAD Suite の bin を PATH に足す (8-3 の 2)") from None
+        texts = [*texts, (done.stdout + done.stderr).strip()]
+    return "\n".join(texts)
+
+
+def route(out, freq):
+    """配置配線。hold 違反で止まったときだけ、配置の種を変えてやり直す。時間を満たさない回路は使わない。
+    2026-12-15 の nextpnr は、既定の種だと 8-10 で hold 違反になる。分周で作ったクロックの中の道が 0.1 ns ほど足りない (2026-12-16)"""
+    for seed in SEEDS:
+        log = "nextpnr.log" if seed is None else f"nextpnr-seed{seed}.log"
+        try:
+            sh(["nextpnr-himbaechel", "--json", "top.json", "--write", "pnr.json", "--device", "GW2AR-LV18QN88C8/I7",
+                "--vopt", "family=GW2A-18C", "--vopt", "cst=top.cst", "--freq", freq,
+                *([] if seed is None else ["--seed", str(seed)])], out, log)
+            return
+        except CannotMeasure:
+            with open(os.path.join(out, log)) as f:
+                is_hold = "ERROR: Hold/min time violation" in f.read()
+            if not is_hold or seed == SEEDS[-1]:
+                raise
 
 
 def build(case, is_broken, root=ROOT):
@@ -75,7 +96,7 @@ def build(case, is_broken, root=ROOT):
             raise CannotMeasure(f"壊す所が {name} に 1 つだけ見つからない: {old}")
         files = {**files, name: files[name].replace(old, new)}
     freq = str(getattr(case, "FREQ", 27))
-    digest = hashlib.sha256("\0".join([router_version(), freq, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
+    digest = hashlib.sha256("\0".join([tool_versions(), freq, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
     out = os.path.join(ROOT, "out", "fpga-hw", "build", f"{case.ID}-{digest}")
     fs = os.path.join(out, "top.fs")
     if os.path.exists(fs):
@@ -90,8 +111,7 @@ def build(case, is_broken, root=ROOT):
     reads = " ".join(f"{n}.v" for n in range(len(sources)))
     sh(["yosys", "-p", f"read_verilog -sv -DHW_BUILD=32'h{digest} {reads}; "
         "synth_gowin -family gw2a -top hw_top -json top.json"], out, "yosys.log")
-    sh(["nextpnr-himbaechel", "--json", "top.json", "--write", "pnr.json", "--device", "GW2AR-LV18QN88C8/I7",
-        "--vopt", "family=GW2A-18C", "--vopt", "cst=top.cst", "--freq", freq], out, "nextpnr.log")
+    route(out, freq)
     sh(["gowin_pack", "-d", "GW2A-18C", "-o", "top.tmp.fs", "pnr.json"], out, "pack.log")
     os.replace(os.path.join(out, "top.tmp.fs"), fs)
     return fs, int(digest, 16)

@@ -8,7 +8,7 @@ VERILOG = [f"{SIM}-mon.v", f"{SIM}-mon-tx.v", f"{SIM}-fcount.v", "06-fpga/07-ser
 CST = [f"{SIM}-mon.cst", "tests/fpga-hw/rtl/15-09-rxd.cst"]
 # わざと壊す: 測る側を 2 つずつ数える
 BREAK = (VERILOG[2], "xcnt <= xcnt + 32'd1;", "xcnt <= xcnt + 32'd2;")
-FREQ = 200  # 27 MHz のほかに 100 MHz まで入る (本文と同じ --freq)
+FREQ = 133  # 全部のクロックに掛かる。MS5351 の上限 (pll_clk が受ける一番速い値)。200 だと 27 MHz の側が届かず、2026-12-15 の nextpnr は止まる
 PPM = 100e-6  # 2 つの水晶のずれの見込み。実測は約 5 ppm (2026-12-15)
 LINE = re.compile(rb"CLK0=(\d{10}) CLK1=(\d{10}) CLK2=(\d{10})\r\n")
 
