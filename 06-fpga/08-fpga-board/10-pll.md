@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-16
 ---
 
 # 8-10 PLL でクロックを作る
