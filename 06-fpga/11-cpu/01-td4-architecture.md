@@ -7,6 +7,7 @@ tier: 100
 source: 自作 (命令の決め方は asfdrwe の simpleTD4 (MIT) の TD4.v に合わせた)
 board: —
 device: WEB
+hwtest: 2026-12-16
 ---
 
 # 11-1 TD4 の構成 — 4 ビットのレジスタ・加算器・ROM
@@ -19,6 +20,9 @@ device: WEB
 
 組み上がった TD4 は [soft-fpga の 10-td4](https://tommie-jp.github.io/soft-fpga/10-td4/?lang=jp) でも動かせる (部品の分け方は同じ)。
 プログラムを画面の表で書き換えられ、命令ごとに選ばれた入力と書く先がデータパスの図で光る。
+
+この題の `td4_core` を変えずに Tang Nano 20K に載せ、PC から JTAG で止めて 1 命令ずつ進める道具は [11-22](22-td4-jtag-debugger.md)。
+front matter の `hwtest` は、そこの自動の実機テスト (でたらめなプログラム 8 本 × 40 命令を、別に書いたモデルと突き合わせる) に `td4_core` が合格した日で、ブラウザの画面を確かめた日ではない。
 
 ## 構成
 

@@ -87,13 +87,13 @@ A finished exercise is a link.
 | 8 | A real FPGA | 7 | 18 | 26 | 27 | 27 |
 | 9 | Timing | 2 | 6 | 14 | 14 | 14 |
 | 10 | Memory and arithmetic | 2 | 4 | 13 | 13 | 13 |
-| 11 | Building a CPU | 0 | 3 | 12 | 21 | 21 |
+| 11 | Building a CPU | 0 | 3 | 13 | 22 | 22 |
 | 12 | Projects | 0 | 0 | 0 | 10 | 10 |
 | 13 | Booting Linux — running RISC-V RTL on a PC and in the browser | 0 | 0 | 0 | 12 | 12 |
 | 14 | Booting UNIX V6 — running PDP-11 RTL in the browser and on a PC | 0 | 0 | 0 | 13 | 13 |
 | 15 | Using the parts on the Tang Nano boards — PSRAM of the 9K, SDRAM of the 20K, LCD, TF card | 0 | 0 | 11 | 12 | 10 |
 | 16 | 10BASE-T on an FPGA — moving the circuits of Chapter 5 of the extra projects to the Tang Nano 20K, up to UDP in hardware | 0 | 0 | 0 | 8 | 8 |
-| **Total** | | **50** | **120** | **219** | **273** | **271** |
+| **Total** | | **50** | **120** | **220** | **274** | **272** |
 
 ## Chapter 0 Tools and preparation
 
@@ -372,6 +372,7 @@ A finished exercise is a link.
 | 11-19 | [Showing the inside of TD4 on the browser screen — adding lanes to the harness](11-cpu/19-td4-browser-lanes.md) | Introductory | — | WEB |
 | 11-20 | [Checking the 6502 FPGA on a PC — a testbench on the UART pins, and synthesis](11-cpu/20-6502-fpga-verify.md) | Intermediate | — | FPGA |
 | 11-21 | [Why put a CPU on an FPGA — is it just a slow microcontroller, the standard cores, and uses without a CPU](11-cpu/21-why-cpu-on-fpga.md) | Advanced | — | |
+| 11-22 | [11-22 (in Japanese)](../../06-fpga/11-cpu/22-td4-jtag-debugger.md) | Intermediate | — | FPGA |
 
 ## Chapter 12 Projects
 

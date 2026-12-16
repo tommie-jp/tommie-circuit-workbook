@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (命令の決め方は asfdrwe の simpleTD4 (MIT) の TD4.v に合わせた)
 board: —
 device: WEB
-ja: 756278046e3a0d672d13bf38195cba7f1ca9ad48
+ja: c63534c0869ae137d7413dc728f40a4178a4e599
 ---
 
 # 11-1 The structure of the TD4 — 4-bit registers, an adder and a ROM
@@ -20,6 +20,9 @@ Verilator checks with 4000 random programs that it does the same as the `TD4.v` 
 
 The finished TD4 also runs in [10-td4 of soft-fpga](https://tommie-jp.github.io/soft-fpga/10-td4/?lang=jp) (with the same division into parts).
 The program can be edited in a table on the screen, and for each instruction the selected input and the destination light up in a data path diagram.
+
+The tool that puts the `td4_core` of this exercise unchanged on the Tang Nano 20K, stops it from a PC over JTAG and steps it one instruction at a time is in [11-22](../../../06-fpga/11-cpu/22-td4-jtag-debugger.md) (in Japanese).
+The `hwtest` in the front matter is the day `td4_core` passed the automatic hardware test there (8 random programs × 40 instructions, compared against a separately written model), not a day the browser screen was checked.
 
 ## Architecture
 

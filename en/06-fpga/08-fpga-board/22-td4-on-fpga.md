@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: 8d179f07664e3aaea06cd5c54d8a063f653f01b3
+ja: 741726181ddfdaccdf4b16cc70d0db4dcc6439af
 ---
 
 # 8-22 Running the TD4 on an FPGA — TD4.v unchanged, with a divided 5 Hz as its clock
@@ -20,6 +20,8 @@ ja: 8d179f07664e3aaea06cd5c54d8a063f653f01b3
 8-6 put the gates of 1-1 on the Tang Nano 20K without changing the Verilog. This exercise puts the 4-bit CPU TD4 of 5-8 on it
 **without changing a single line of `TD4.v`**. The top level and the constraints file take over the role of the Pico 2 main loop (clock, reset, pins), as in the table of 8-6.
 To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the exercise (8-2).
+
+With the same pins and constraints file, a circuit that stops the TD4 from a PC over JTAG, steps it one instruction at a time and rewrites its registers and program is in [11-22](../../../06-fpga/11-cpu/22-td4-jtag-debugger.md) (in Japanese; it uses the TD4 of 11-1, 20K only).
 
 ## Schematic and wiring diagram
 
