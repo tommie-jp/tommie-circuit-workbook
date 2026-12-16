@@ -7,7 +7,7 @@ tier: 300
 source: 受信回路は 16-3 (番外 5-3) を、トランス入りの RJ45 に合わせて直した。SoC は LiteX と LiteEth の LiteEthPHY10BASET で組んだ。台本は自作
 board: PF
 device: FPGA
-ja: 8c503ea79e03c940601988738fe06439fbdebf42
+ja: cc10816fb48b5f21ce6e773290817a8098813a32
 ---
 
 # 16-8 LiteEth on the 20K — isolation with a transformer RJ45, ping, Etherbone and TFTP boot
@@ -179,7 +179,7 @@ notes:
   - text 9,1.25 small: Link LED (green on the kit)
   - text 9,2.75 small: Transmit (U1 via R1, R2 to J1)
   - text 8.5,5.75 small: Receive
-  - text 1,10.75 small left: +3.3V from U1 3V3 (pin 19)
+  - text 1,10.75 small left: +3.3V from U1 3V3 (position 19)
   - text 1,11.25 small left: U2 pin 14 to 3.3 V, pin 7 to GND, C2 100 nF nearby (Fig. 2)
   - text 1,11.75 small left: Unused inputs 1A, 2A, 3A to GND, 5A, 6A to 3.3 V
   - text 1,12.25 small left: J1, J2 are two sides of one kit, J2 GND (shield) to GND
@@ -189,7 +189,7 @@ notes:
 
 | Part | Value | Notes |
 | --- | --- | --- |
-| U1 | Tang Nano 20K | IO73 = `td_p`, IO74 = `td_n` (`DRIVE=24`), IO77 = `rx`, IO42 = `link_up`. All 4 are 3.3 V pins (8-25). Header pin 3 (IO75) is the BL616's boot select, so it is not used (8-2) |
+| U1 | Tang Nano 20K | IO73 = `td_p`, IO74 = `td_n` (`DRIVE=24`), IO77 = `rx`, IO42 = `link_up`. All 4 are 3.3 V pins (8-25). IO75 (position 03) is the BL616's boot select, so it is not used (8-2) |
 | J1, J2 | Akizuki pulse-transformer modular jack DIP kit ([109374](https://akizukidenshi.com/catalog/g/g109374/)) | contains an RJLD-260YC1. J1 is CN1, J2 is CN2 (terminals on the two sides of the same board) |
 | R1, R2 | 47 Ω | transmit series resistors. Same as 16-1 |
 | R3 | 100 Ω | receive termination. The midpoint is taken from the transformer's RD-TCT, so the 51 Ω × 2 of 16-3 became one resistor |
@@ -281,7 +281,7 @@ wires:
   - c12 -- b12 black
   - b12 -- b13 black
   - b13 -- b22 black
-  # 3.3 V: from 3V3 (pin 19, d11) along row 14 to pin 14 of U2 and the unused 5A, 6A. From d15 to R4
+  # 3.3 V: from 3V3 (position 19, d11) along row 14 to pin 14 of U2 and the unused 5A, 6A. From d15 to R4
   - d11 -- d14 red
   - d14 -- h14 red
   - h14 -- h16 red
@@ -313,14 +313,14 @@ unused: [J2.YELLOW-C, J2.YELLOW-A, J2.GND2, U2.1Y, U2.2Y, U2.3Y, U2.5Y, U2.6Y]
 
 </details>
 
-- **Power comes from the PC's USB.** Plug the USB cable on the right of the figure into U1's port; 3.3 V is taken from U1's 3V3 (pin 19, d11) by the red wire, and GND from GND20 (c11) by the black wire.
+- **Power comes from the PC's USB.** Plug the USB cable on the right of the figure into U1's port; 3.3 V is taken from U1's 3V3 (position 19, d11) by the red wire, and GND from GND20 (c11) by the black wire.
   Only the cathode of the kit's green LED (GREEN-C) goes down the right edge to U1's GND39 (u3)
 - **Insert the kit (J1, J2) with its socket facing the top edge of the board.** CN1 (J1) goes in column o and CN2 (J2) in column g, 8 holes to the left, both with pin 1 at the top.
   The kit's board (22.1 × 22.1 mm, 1.3 mm thick, DIP12; values of Akizuki's [109375](https://akizukidenshi.com/catalog/g/g109375/)) overhangs from CN1 toward CN2, and the jack's socket is at the pin 1 end.
   **The spacing between the rows (8 holes, about 20.3 mm) and the offset of the board center (about 2.5 mm) are rough guides from photos**; they are not given in Akizuki's documents or the jack's datasheet. Before inserting, hold the kit against the board and check that the CN2 row falls on column g
 - The black wire along the right edge (from GREEN-C to GND39, column y) and the green wire (from R6 to IO42, column x) are partly hidden under the USB cable in the figure. The cable floats above the board, so this does not get in the way of building.
   The green LED is at the top edge of the kit, and the only way to the pins of U1's lower row (GND39, IO42) is around the side of U1's USB port (more straightforward than crossing another wire).
-  IO42 is pin 36 in U1's lower row; the green wire goes left along row 1 and enters r3
+  IO42 is position 36 in U1's lower row; the green wire goes left along row 1 and enters r3
 - Wires cross in 3 places (the TD+ wire crosses the TD− wire on row 21, the GND wire crosses the 3.3 V wire on row 13, and the green wire crosses the black wire on row 2). All are bridged with insulated wire
 - The unused inputs of the 74HC14 (1A, 2A, 3A) are tied to GND on row 12, and (5A, 6A) to 3.3 V on row 17. Left floating, an input wobbles at an intermediate voltage and the current rises
 - The signal is 10 MHz, so it is built on a perfboard rather than a breadboard (the same reason as 16-1). The wires from R1 and R2 to J1 are short, and the two are kept matched

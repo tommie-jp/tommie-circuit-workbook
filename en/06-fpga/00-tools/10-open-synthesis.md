@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 1217c6385e34de64d1ef65b5faf8175dbca2b32a
+ja: 15bdd7d9f47c80bf3af25f32acd539e164c04a14
 ---
 
 # 0-10 Synthesizing for an FPGA with open tools — Yosys and nextpnr
@@ -109,7 +109,7 @@ endmodule
 - The switches are pulled up and become 0 when on. The board LEDs light at 0 (8-4). Both are inverted before going to the full adder
 - The `_n` at the end of a name marks "active at 0". This is the rule of this book
 
-The constraints file `fa_top.cst` (excerpt). The switches are IO26, IO25 and IO28 (header pins 11, 10 and 9), and the LEDs are pins 15 and 16 of the board.
+The constraints file `fa_top.cst` (excerpt). The switches are IO26, IO25 and IO28 (header positions 11, 10 and 09), and the LEDs are pins 15 and 16 of the board.
 
 ```text
 IO_LOC "sw_n[0]" 26;
@@ -231,7 +231,7 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 2 3 DIP switches to pins 9 to 11, battery also works
+title: Fig. 2 3 DIP switches to header 09 to 11, battery also works
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -261,7 +261,7 @@ wires:
 
 </details>
 
-- Plug the DIP switch across the gap in columns 32–35 (as in 8-6). Run orange and yellow wires to the lower columns (row j) from header pins 9–11 (IO28, IO25, IO26, columns 18–20),
+- Plug the DIP switch across the gap in columns 32–35 (as in 8-6). Run orange and yellow wires to the lower columns (row j) from IO28, IO25, IO26 (positions 09–11, columns 18–20),
   and take the upper columns from row a down to the top − rail (GND). Turning a switch ON makes the pin 0 (the pull-up inside the FPGA, `PULL_MODE=UP`). The switch in column 35 is not used
 - The switches in columns 32, 33 and 34 are `sw_n[0]` (a, IO26), `sw_n[1]` (b, IO25) and `sw_n[2]` (cin, IO28)
 - sum and cout come out on the board LEDs (pins 15 and 16), so no LED is needed on the breadboard
@@ -273,7 +273,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, constraints file and synthesis results for the 9K (Fig. 3, Fig. 4)</summary>
 
-On the 9K (8-2) too, insert the board from column 10 (`@ b10`). The battery wiring is the same as in "Building it with the Tang Nano 9K" in 8-3, in columns 1–9 on the left. The DIP switch goes in columns 37–40, and the wires come from header pins 18–20 (IO53, IO54, IO55).
+On the 9K (8-2) too, insert the board from column 10 (`@ b10`). The battery wiring is the same as in "Building it with the Tang Nano 9K" in 8-3, in columns 1–9 on the left. The DIP switch goes in columns 37–40, and the wires come from IO53, IO54, IO55 (positions 18–20).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/00-tools/circuit/10-open-synthesis-2.svg)
 
@@ -343,9 +343,9 @@ wires:
 
 | Signal | 20K pin | 9K pin | 9K constraints file |
 | --- | --- | --- | --- |
-| `sw_n[0]` (a) | IO26 (header pin 11, column 20) | pin 55 (header pin 20, column 29) | `IO_LOC "sw_n[0]" 55;` |
-| `sw_n[1]` (b) | IO25 (header pin 10, column 19) | pin 54 (header pin 19, column 28) | `IO_LOC "sw_n[1]" 54;` |
-| `sw_n[2]` (cin) | IO28 (header pin 9, column 18) | pin 53 (header pin 18, column 27) | `IO_LOC "sw_n[2]" 53;` |
+| `sw_n[0]` (a) | IO26 (header position 11, column 20) | pin 55 (header position 20, column 29) | `IO_LOC "sw_n[0]" 55;` |
+| `sw_n[1]` (b) | IO25 (header position 10, column 19) | pin 54 (header position 19, column 28) | `IO_LOC "sw_n[1]" 54;` |
+| `sw_n[2]` (cin) | IO28 (header position 09, column 18) | pin 53 (header position 18, column 27) | `IO_LOC "sw_n[2]" 53;` |
 | `led_n[0]` (sum) | pin 15 (board LED) | pin 10 (board LED) | `IO_LOC "led_n[0]" 10;` |
 | `led_n[1]` (cout) | pin 16 (board LED) | pin 11 (board LED) | `IO_LOC "led_n[1]" 11;` |
 

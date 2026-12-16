@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 56e3a60d00685e9065463ce519a4d6df23bba59b
+ja: 11786400af5165ccbb83e309ce046ea352480499
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
@@ -102,7 +102,7 @@ The push button S1 on the 20K board gives 1 when pressed, so `top_btn_seg` is us
 module top_btn_seg_20k (
     input        clk,       // pin 4. The board's 27 MHz
     input        rst,       // pin 88. Board push button S1 (1 when pressed)
-    input        btn_n,     // IO28 (header pin 9). Push button on the breadboard (0 when pressed)
+    input        btn_n,     // IO28 (header position 09). Push button on the breadboard (0 when pressed)
     output [6:0] seg        // {g, f, e, d, c, b, a}. Lit by 1
 );
     // For the first 8 clocks after programming, reset even if S1 is not pressed (2-18)
@@ -141,9 +141,9 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - All header pins of the 20K are 3.3 V (8-2). The numbers are FPGA pin numbers (8-5)
-- The 5 lines from the lower row (g, f, a, b and the button) use header pins 1, 2, 5, 8 and 9, and the 3 lines from the upper row (c, d, e) use pins 23, 24 and 29 of the upper row
-- Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). Pin 4 (IO85) is shared with the TF card slot, so it is skipped too. Upper-row pins 21 and 22 (IO52, IO53) are the HDMI EDID lines, pulled up on the board, and pins 25–28 are 3V3, GND, the WS2812 (IO79) and the BL616 (IO86), so they are not used (8-2)
-- Header pins 6 and 7 and 15–18 (IO15–IO20) are also connected to the board LEDs, so they are not used (8-25)
+- The 5 lines from the lower row (g, f, a, b and the button) use header positions 01, 02, 05, 08 and 09, and the 3 lines from the upper row (c, d, e) use positions 23, 24 and 29 of the upper row
+- IO75 (position 03) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). IO85 (position 04) is shared with the TF card slot, so it is skipped too. Upper-row IO52, IO53 (positions 21 and 22) are the HDMI EDID lines, pulled up on the board, and positions 25–28 are 3V3, GND, the WS2812 (IO79) and the BL616 (IO86), so they are not used (8-2)
+- Header positions 06 and 07 and 15–18 (IO15–IO20) are also connected to the board LEDs, so they are not used (8-25)
 - The reset is read with `PULL_MODE=DOWN`. It is 0 while not pressed, so no reset is applied (8-25)
 
 ```bash
@@ -365,7 +365,7 @@ wires:
 - `COM1` of DS1 (the common cathode) goes to GND. `COM2` is connected to `COM1` inside the part
 - The push button SW1 is between IO28 (`BTN`) and GND
 - The AD3 reads the button on DIO0, and g, f, a, b, e, d and c on DIO1–DIO7, on the FPGA side of the resistors
-- The board GND is pin 39 (`GND39`). The clock (pin 4) and the reset push button S1 (pin 88) are connected on the board
+- The board GND is `GND39` (position 39). The clock (pin 4) and the reset push button S1 (pin 88) are connected on the board
 
 ## Parts
 
@@ -464,13 +464,13 @@ wires:
 
 </details>
 
-- The Tang Nano 20K is inserted at `@ b10`, as in 8-3, leaving columns 1–9 on the left for the batteries and the diode. Pins 1–20 are taken from the lower row (row j), pins 21–40 from the upper row (row a)
+- The Tang Nano 20K is inserted at `@ b10`, as in 8-3, leaving columns 1–9 on the left for the batteries and the diode. Positions 01–20 are taken from the lower row (row j), positions 21–40 from the upper row (row a)
 - The board covers up to near column 30, so the push button starts at column 31
-- The resistors stand across the gap. R1–R4 have the wire from header pins 1, 2, 5 and 8 (blue) below and go from above to the upper pins of the 7-segment display (yellow). R5–R7 are the other way round (orange from upper-row pins 23, 24 and 29, and white from below to the lower pins of the display)
-- Purple goes from header pin 9 (IO28, `j18`) to the push button (`j33`)
+- The resistors stand across the gap. R1–R4 have the wire from header positions 01, 02, 05 and 08 (blue) below and go from above to the upper pins of the 7-segment display (yellow). R5–R7 are the other way round (orange from upper-row positions 23, 24 and 29, and white from below to the lower pins of the display)
+- Purple goes from IO28 (position 09, `j18`) to the push button (`j33`)
 - R1–R4 are placed in the reverse order of the upper pins of the display (g, f, a, b), so the yellow wires nest
 - The 7-segment display (DS1) also straddles the gap. Its upper pins (g, f, COM2, a, b) are taken from row a, its lower pins (e, d, COM1, c, dp) from rows g to i
-- Black only for GND. The FPGA GND (pin 39, `a11`), the push button and COM2 go to the upper − rail. Red only for the + from the batteries to the board's `5V`
+- Black only for GND. The FPGA GND (position 39, `a11`), the push button and COM2 go to the upper − rail. Red only for the + from the batteries to the board's `5V`
 - The battery wiring is the same as "Running on batteries" in 8-3. The battery + goes to `a1`, the − to the upper − rail (column 3), from the cathode column (`a5`) of D<sub>1</sub> (`b1`–`b5`) to the upper + rail, and from the + rail down to `5V` (`a10`). D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for counting away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
 - **Do not run a wire from the + rail (about 4.2 V) to an FPGA IO, a resistor or the display** (the IO is 3.3 V. 0-3)
 - The green wires of the AD3 go to the FPGA side of the resistors: DIO1–DIO4 to R1–R4 (`i34`–`g37`, lower part), DIO5–DIO7 to R5–R7 (`b52`–`d56`, upper part), and DIO0 (the button) to the lower part of column 33 of the push button (`g33`). The AD3 GND goes to the lower − rail, and the upper and lower − rails are joined at column 63. The DIO0 wire crosses the bundle of blue wires (there is no other way through)
@@ -640,14 +640,14 @@ wires:
 
 | Signal | 20K pin | 20K header (hole) | 9K pin | 9K header |
 | --- | --- | --- | --- | --- |
-| `seg[6]` (g) | IO73 | pin 1 (`j10`) | IO38 | pin 1 |
-| `seg[5]` (f) | IO74 | pin 2 (`j11`) | IO37 | pin 2 |
-| `seg[0]` (a) | IO77 | pin 5 (`j14`) | IO36 | pin 3 |
-| `seg[1]` (b) | IO27 | pin 8 (`j17`) | IO39 | pin 4 |
-| `btn_n` | IO28 | pin 9 (`j18`) | IO25 | pin 5 |
-| `seg[4]` (e) | IO71 | pin 23 (`a27`) | IO32 | pin 27 |
-| `seg[3]` (d) | IO72 | pin 24 (`a26`) | IO31 | pin 28 |
-| `seg[2]` (c) | IO49 | pin 29 (`a21`) | IO49 | pin 29 |
+| `seg[6]` (g) | IO73 | position 01 (`j10`) | IO38 | position 01 |
+| `seg[5]` (f) | IO74 | position 02 (`j11`) | IO37 | position 02 |
+| `seg[0]` (a) | IO77 | position 05 (`j14`) | IO36 | position 03 |
+| `seg[1]` (b) | IO27 | position 08 (`j17`) | IO39 | position 04 |
+| `btn_n` | IO28 | position 09 (`j18`) | IO25 | position 05 |
+| `seg[4]` (e) | IO71 | position 23 (`a27`) | IO32 | position 27 |
+| `seg[3]` (d) | IO72 | position 24 (`a26`) | IO31 | position 28 |
+| `seg[2]` (c) | IO49 | position 29 (`a21`) | IO49 | position 29 |
 | `clk` | 4 | on the board (8-25) | 52 | on the board |
 | Reset | 88 (S1, 1 when pressed) | on the board (8-25) | 4 (**0 when pressed**) | on the board |
 
@@ -677,8 +677,8 @@ IO_PORT "seg[6]" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - All 9K pins used are 3.3 V (the 1.8 V IO79–IO86 (BANK3) are not used. 0-3). The HDMI pins IO68–IO77 are avoided too
-- In the 9K wiring diagram (Fig. 6), pins 1–24 are taken from the lower row (row j), pins 25–48 from the upper row (row a)
-- The FPGA GND (pin 26, `a32`), the push button and COM2 go to the upper − rail. The upper and lower − rails are joined at column 63 on the right end
+- In the 9K wiring diagram (Fig. 6), positions 01–24 are taken from the lower row (row j), positions 25–48 from the upper row (row a)
+- The FPGA GND (position 26, `a32`), the push button and COM2 go to the upper − rail. The upper and lower − rails are joined at column 63 on the right end
 - The battery wiring is the same as Fig. 4 of 8-3. The battery + goes to `a1`, the − to the upper − rail (column 3), from the cathode column (`a5`) of D<sub>1</sub> (`c1` is the anode, `c5` the cathode) to the upper + rail, and from the + rail down to `5V` (`a27`)
 - The green AD3 wires: DIO1–DIO4 go to the FPGA side of R1–R4 (`i43`–`g46`), DIO5–DIO7 to the FPGA side of R5–R7 (`b56`–`d60`), and DIO0 (the button) to the lower half of column 39 of the push button (`g39`). The AD3 GND goes to the lower − rail (column 60)
 - The green AD3 wires are taken from the FPGA side of the resistors. The pin order of the box is chosen so the wires do not cross, and differs from the real one
@@ -781,7 +781,7 @@ The files are `sim/09-button-seg7.v` `sim/09-button-seg7-raw.v` `sim/09-button-s
 | Size of `top.fs` (9K) | 2,069,320 bytes | same | Agrees |
 
 The 20K place and route was run again after moving `seg[0]` to pin 77, `seg[1]` to pin 27 and `btn_n` to pin 28. The estimated maximum frequency changed from 372.86 MHz to 383.14 MHz (the placement changed), and the other numbers stayed the same.
-After that, `seg[3]` and `seg[4]` were moved off pins 22 and 21 (IO53, IO52, the HDMI EDID lines), and `seg[2]` to `seg[4]` were rearranged onto pins 29, 24 and 23 (IO49, IO72, IO71). The run again changed 383.14 MHz to 428.45 MHz, and the other numbers stayed the same.
+After that, `seg[3]` and `seg[4]` were moved off IO53, IO52 (positions 22 and 21, the HDMI EDID lines), and `seg[2]` to `seg[4]` were rearranged onto IO49, IO72, IO71 (positions 29, 24 and 23). The run again changed 383.14 MHz to 428.45 MHz, and the other numbers stayed the same.
 On 2026-12-15 the automatic reset (`por`) was added to `top_btn_seg_20k` and the run was repeated. LUT4 grew from 71 to 99 and DFF from 35 to 39, and 428.45 MHz became 321.13 MHz.
 
 Numbers not checked: the number of bounces of the real button.

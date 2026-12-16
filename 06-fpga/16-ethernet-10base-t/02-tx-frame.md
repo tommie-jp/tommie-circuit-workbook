@@ -297,8 +297,8 @@ gowin_pack -d GW2A-18C -o tx.fs pnr.json
 
 | 信号 | 20K のピン (ヘッダの番号) | 9K のピン (ヘッダの番号) |
 | --- | --- | --- |
-| `tx_p`・`tx_m` | IO71・IO72 (23・24 番) | IO32・IO31 (27・28 番) |
-| `tx_busy` | IO42 (36 番) | IO48 (30 番) |
+| `tx_p`・`tx_m` | IO71・IO72 (並び 23・24) | IO32・IO31 (並び 27・28) |
+| `tx_busy` | IO42 (並び 36) | IO48 (並び 30) |
 | `clk` (ボードの 27 MHz) | 4 | 52 |
 | `led_lock_n`・`led_tx_n` (ボードの LED) | 15・16 | 10・11 |
 
@@ -336,7 +336,7 @@ IO_PORT "led_tx_n" PULL_MODE=UP DRIVE=8;
 
 | 項目 | 設定 |
 | --- | --- |
-| Logic | DIO2 = IO42 (`tx_busy`)、DIO1 = IO71 (`tx_p`)、DIO0 = IO72 (`tx_m`)、GND = Tang Nano 20K の GND (26 番) |
+| Logic | DIO2 = IO42 (`tx_busy`)、DIO1 = IO71 (`tx_p`)、DIO0 = IO72 (`tx_m`)、GND = Tang Nano 20K の GND (並び 26) |
 | 標本化 | 125 MS/s (8 ns)。1 シンボル 50 ns に 6 標本 |
 | トリガ | DIO2 の立ち上がり。フレームは 1 秒ごとに来る |
 | 時間軸 | フレーム全体は 10 µs/div (図1)、プリアンブルの頭は 100 ns/div (図2) |

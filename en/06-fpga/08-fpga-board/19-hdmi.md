@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: e4f526f34078130407c47bd1fcbd045addae586f
+ja: 2caa0f9ba7fdf038c2375053e26ecb1d0d578757
 ---
 
 # 8-19 Putting a picture on HDMI
@@ -261,7 +261,7 @@ wires:
 </details>
 
 - Placement and battery wiring are the same as Fig. 2 of 8-3 (`@ b10`, batteries and D<sub>1</sub> in columns 1–9 on the left). The HDMI port is at the end opposite the USB-C, and W<sub>2</sub> extends to the right of the figure
-- The idea of the battery wiring is the same as in 8-3 (D<sub>1</sub> stops backflow when USB and the batteries are connected at the same time; whether it runs when fed from `5V` is not verified). `5V` (pin 40) is in column 10 and `GND` (pin 39) in column 11
+- The idea of the battery wiring is the same as in 8-3 (D<sub>1</sub> stops backflow when USB and the batteries are connected at the same time; whether it runs when fed from `5V` is not verified). `5V` (position 40) is in column 10 and `GND` (position 39) in column 11
 - Nothing connects to the signal pins of the header. The HDMI pins of the 20K (33 to 40) are not brought out to the header
 
 ### Building it with the Tang Nano 9K
@@ -302,8 +302,8 @@ wires:
 
 </details>
 
-- `5V` (pin 31) is in column 27 and `GND` (pin 26) in column 32. The parts are the same as for the 20K, with U1 replaced by a Sipeed Tang Nano 9K (GW1NR-9) and the breadboard by a full one (63 columns)
-- **Header pins 23 and 24 of the 9K (IO68, IO69) are the same pins as the HDMI lines.** When you use HDMI, connect nothing to these 2 header pins
+- `5V` (position 31) is in column 27 and `GND` (position 26) in column 32. The parts are the same as for the 20K, with U1 replaced by a Sipeed Tang Nano 9K (GW1NR-9) and the breadboard by a full one (63 columns)
+- **Header positions 23 and 24 of the 9K (IO68, IO69) are the same pins as the HDMI lines.** When you use HDMI, connect nothing to these 2 header pins
 
 The HDMI port of the 9K connects to other FPGA pins, and **the name of the differential output primitive changes too** (15-8). The port pins of the 9K are driven by `ELVDS_OBUF`, which imitates differential output with resistors.
 

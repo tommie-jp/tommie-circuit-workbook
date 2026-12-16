@@ -58,7 +58,7 @@ E --> MON : rxd と txd の写し
 
 </details>
 
-- 69 番・70 番ピンはボードの上で USB シリアルにつながっていて、ヘッダには出ていない。そこで同じ信号の**写し**を IO73・IO74 (ヘッダの 1 番・2 番) に出し、AD3 で読む
+- 69 番・70 番ピンはボードの上で USB シリアルにつながっていて、ヘッダには出ていない。そこで同じ信号の**写し**を IO73・IO74 (ヘッダの並び 01・02) に出し、AD3 で読む
 - 向きは FPGA から見て書く。`rxd` (70 番) が PC から来る線、`txd` (69 番) が PC へ行く線
 
 ## Verilog
@@ -108,8 +108,8 @@ module top20k (
     input  rxd,        // 70 番ピン。PC → FPGA (ボードの USB シリアル)
     output txd,        // 69 番ピン。FPGA → PC
     output err_n,      // 15 番ピン。ボードの LED (0 で点く)
-    output rxd_mon,    // 73 番ピン (ヘッダの 1 番)。rxd の写し
-    output txd_mon     // 74 番ピン (ヘッダの 2 番)。txd の写し
+    output rxd_mon,    // 73 番ピン (ヘッダの並び 01)。rxd の写し
+    output txd_mon     // 74 番ピン (ヘッダの並び 02)。txd の写し
 );
     top u (.clk(clk), .rst_n(~btn), .rxd(rxd), .txd(txd), .err_n(err_n),
            .rxd_mon(rxd_mon), .txd_mon(txd_mon));
@@ -265,7 +265,7 @@ wires:
 
 </details>
 
-- 置き方と線の色は 8-3 の図2 と同じ (`@ b10`)。写しの 2 本はヘッダの 1 番・2 番ピン (IO73・IO74。下の列の 10・11 列)
+- 置き方と線の色は 8-3 の図2 と同じ (`@ b10`)。写しの 2 本はヘッダの並び 01・02 (IO73・IO74。下の列の 10・11 列)
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
   **この題は USB-C で PC と字をやり取りするので、USB-C のケーブルは外さない。** 電池は、書き込んだエコーを PC から離して置くときだけの物で、そのときは字のやり取りもできない
 
@@ -276,7 +276,7 @@ wires:
 <details><summary>9K の回路図・実体配線図・ピンの表・制約・打ち方と結果 (図5・図6)</summary>
 
 9K (8-2) でも USB-C が USB シリアルを兼ねる。書き込みの石は BL702 で、その先が FPGA の 17 番・18 番ピンにつながっている。
-置き方は 8-3 の「Tang Nano 9K で組むとき」と同じで (full のブレッドボードに `@ b10`)、写しの 2 本をヘッダの 1 番・2 番ピン (IO38・IO37) に出す。
+置き方は 8-3 の「Tang Nano 9K で組むとき」と同じで (full のブレッドボードに `@ b10`)、写しの 2 本をヘッダの IO38・IO37 (並び 01・02) に出す。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/circuit/26-usb-uart-2.svg)
 
@@ -351,8 +351,8 @@ wires:
 | `rxd` (PC → FPGA) | 70 番 | 18 番 |
 | `txd` (FPGA → PC) | 69 番 | 17 番 |
 | `err_n` (ボードの LED) | 15 番 | 10 番 |
-| `rxd_mon` (DIO0 へ) | 73 番 (ヘッダの 1 番) | 38 番 (ヘッダの 1 番) |
-| `txd_mon` (DIO1 へ) | 74 番 (ヘッダの 2 番) | 37 番 (ヘッダの 2 番) |
+| `rxd_mon` (DIO0 へ) | 73 番 (ヘッダの並び 01) | 38 番 (ヘッダの並び 01) |
+| `txd_mon` (DIO1 へ) | 74 番 (ヘッダの並び 02) | 37 番 (ヘッダの並び 02) |
 
 9K の制約ファイル `sim/26-usb-uart.cst`。17 番・18 番は、Sipeed の例 (TangNano-9K-example の `uart/src/top.cst`) と同じ番号。
 

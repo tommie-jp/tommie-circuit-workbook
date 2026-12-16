@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 517bc05f4881f78b84209da1f6bf82da395d99a4
+ja: 4fb00cbd79105f96847af9a77c9999c52dc07bc4
 ---
 
 # 8-18 Comparing the results of open tools and vendor tools
@@ -180,7 +180,7 @@ wires:
 
 </details>
 
-- The same wiring as Fig. 3 of 8-13 (`@ b10`). IO73, IO74 and IO77 are pins 1, 2 and 5 of the header, in columns 10, 11 and 14 of the lower row
+- The same wiring as Fig. 3 of 8-13 (`@ b10`). IO73, IO74 and IO77 are header positions 01, 02 and 05, in columns 10, 11 and 14 of the lower row
 - D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time (8-3). Whether it runs on power fed into `5V` is not verified
 - Both `.fs` files are measured with the same wiring. Each programming needs the USB-C cable
 

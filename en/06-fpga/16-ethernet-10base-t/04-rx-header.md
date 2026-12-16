@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: a1ab60c52cbea814ec4779971ba5a6281a13ee0d
+ja: b61c43f205db7468ce3c117ad5034c33c7316834
 ---
 
 # 16-4 Reading a frame — checking the destination MAC and CRC in logic, and printing the header over USB serial

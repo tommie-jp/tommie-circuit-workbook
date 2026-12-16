@@ -3,7 +3,7 @@ IO_LOC "clk" 4;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "rst" 88;
 IO_PORT "rst" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
-// MCP3008 へ。ヘッダの 23・24・29・31 番 (21・22 番の 52・53 は HDMI の EDID の線でプルアップされているので避けた)
+// MCP3008 へ。ヘッダの並び 23・24・29・31 (並び 21・22 の IO52・IO53 は HDMI の EDID の線でプルアップされているので避けた)
 IO_LOC "adc_sclk" 71;
 IO_PORT "adc_sclk" IO_TYPE=LVCMOS33;
 IO_LOC "adc_dout" 72;
@@ -12,7 +12,7 @@ IO_LOC "adc_din" 49;
 IO_PORT "adc_din" IO_TYPE=LVCMOS33;
 IO_LOC "adc_cs_n" 48;
 IO_PORT "adc_cs_n" IO_TYPE=LVCMOS33;
-// R-2R へ。25〜31・77 番は液晶の端子と共用 (液晶はつながない)。75 番 (ヘッダの 3 番) は BL616 の BOOT につながるので使わない
+// R-2R へ。25〜31・77 番は液晶の端子と共用 (液晶はつながない)。75 番 (ヘッダの並び 03) は BL616 の BOOT につながるので使わない
 IO_LOC "dac[7]" 31;
 IO_LOC "dac[6]" 30;
 IO_LOC "dac[5]" 29;

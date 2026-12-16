@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 41ba44b78c82b9ea2d8340b1ec0c1fe4236be8a2
+ja: 89affe43c73292d75b3d7872af49b3d9c6d9e16f
 ---
 
 # 15-1 Lighting the RGB LED (WS2812) on the 20K Board — the Circuit of 7-12 at 27 MHz
@@ -203,7 +203,7 @@ It uses less than 1 % of the 20,736 LUTs. The estimate of the maximum frequency 
 ## Expected waveform
 
 The transitions of the first frame of the simulation (red: G 0x00, R 0x1f, B 0x00) are copied. The first rising edge is 0 s.
-**This is not a measurement screen.** Pin 79 also appears on header pin 27 (`2812_DIN` in the Sipeed pinout), but it has not been measured on hardware, so there is no figure that connects the AD3.
+**This is not a measurement screen.** Pin 79 also appears on header position 27 (`2812_DIN` in the Sipeed pinout), but it has not been measured on hardware, so there is no figure that connects the AD3.
 The frame of the figure matches the Logic settings of 7-12 (4 µs/div, 100 MS/s).
 
 ![Logic analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/15-tang-nano/logic/01-ws2812-onboard.svg)
@@ -262,8 +262,8 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`), then through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`)
-  to the top + rail (from `a5`). A red wire runs down from the + rail to `5V` of the board (pin 40, column 10).
-  The battery − goes to the top − rail, and `GND` of the board (pin 39, column 11) also goes to the − rail
+  to the top + rail (from `a5`). A red wire runs down from the + rail to `5V` of the board (position 40, column 10).
+  The battery − goes to the top − rail, and `GND` of the board (position 39, column 11) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on the VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V in D<sub>1</sub>, and about 4.2 V reaches `5V` (calculated value). With USB connected, the 5 V of USB is higher, so the board takes its power from USB
 - The board is inserted from column 10, leaving columns 1–9 on the left free for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)
@@ -305,7 +305,7 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (test), Yosys 0.70+16, nextpnr-
 | place-and-route | LUT4 174, IOB 4, 282.57 MHz | same (the frequency moves with each placement) | Agrees |
 | bitstream | 4,618,782 bytes | same | Agrees |
 
-Not checked: programming, the color and brightness of the LED, the part number, supply voltage and input-high voltage of the LED on the board, and the waveform seen on header pin 27 (pin 79).
+Not checked: programming, the color and brightness of the LED, the part number, supply voltage and input-high voltage of the LED on the board, and the waveform seen on header position 27 (pin 79).
 One cycle of 3.000 s is calculated from the default value of `STEP`; the simulation was run with `STEP` shortened.
 
 ## Sources

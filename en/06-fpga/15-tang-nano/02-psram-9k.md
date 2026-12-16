@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 72e7a4f12fba7faf924c86a1b895190fc8d0dcef
+ja: cbfadd3697c17416aa8286ad5762e0c2ee104b20
 ---
 
 # 15-2 Reading and Writing the PSRAM of the 9K — 64 Mbit of Memory inside the Package
@@ -353,8 +353,8 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`), then through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`)
-  to the top + rail (from `a5`). A red wire runs down from the + rail to `5V` of the board (pin 31, column 27).
-  The battery − goes to the top − rail, and `GND` of the board (pin 26, column 32) also goes to the − rail
+  to the top + rail (from `a5`). A red wire runs down from the + rail to `5V` of the board (position 31, column 27).
+  The battery − goes to the top − rail, and `GND` of the board (position 26, column 32) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on the VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V in D<sub>1</sub>, and about 4.2 V reaches `5V` (calculated value). With USB connected, the 5 V of USB is higher, so the board takes its power from USB
 - The board is inserted from column 10, leaving columns 1–9 on the left free for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)

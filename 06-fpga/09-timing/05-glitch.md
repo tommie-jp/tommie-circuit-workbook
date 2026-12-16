@@ -317,8 +317,8 @@ gowin_pack -d GW2A-18C -o g.fs pg.json
 
 ## 回路図
 
-AD3 の DIO0・DIO1・DIO2 を Logic の入力にして、IO73 (`a_out`)・IO74 (`y_raw`)・IO77 (`y_reg`、ヘッダ 5 番) を読む。
-ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
+AD3 の DIO0・DIO1・DIO2 を Logic の入力にして、IO73 (`a_out`)・IO74 (`y_raw`)・IO77 (`y_reg`、並び 05) を読む。
+ヘッダの IO75 (並び 03) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/05-glitch-1.svg)
 
@@ -407,13 +407,13 @@ wires:
   **ブレッドボードの線の寄生容量が ns のパルスをなまらせる**ことがある。見えなくなったら線を短くする
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
   **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
-- 20K の `5V` は 40 番 (10 列)、`GND` は 39 番 (11 列)
+- 20K の `5V` は並び 40 (10 列)、`GND` は並び 39 (11 列)
 
 ### Tang Nano 9K で組むとき
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル (図6・図7)</summary>
 
-9K (8-2) では、8-3 の図4 と同じ置き方 (full のブレッドボードの `@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0〜DIO2 を下の列の 1〜3 番ピン (j10〜j12) へつなぐ。
+9K (8-2) では、8-3 の図4 と同じ置き方 (full のブレッドボードの `@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0〜DIO2 を下の列の並び 01〜03 (j10〜j12) へつなぐ。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/05-glitch-2.svg)
 
@@ -451,7 +451,7 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図7 9K で組むとき。DIO0〜DIO2 は 1〜3 番ピン (IO38〜IO36) へ
+title: 図7 9K で組むとき。DIO0〜DIO2 は IO38〜IO36 (並び 01〜03) へ
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -487,9 +487,9 @@ wires:
 | 信号 | 20K のピン | 9K のピン |
 | --- | --- | --- |
 | `clk` (ボードの 27 MHz) | 4 | 52 (8-25) |
-| `a_out` (DIO0) | ヘッダ 1 番 = IO73 | ヘッダ 1 番 = IO38 |
-| `y_raw` (DIO1) | ヘッダ 2 番 = IO74 | ヘッダ 2 番 = IO37 |
-| `y_reg` (DIO2) | ヘッダ 5 番 = IO77 | ヘッダ 3 番 = IO36 |
+| `a_out` (DIO0) | IO73 (並び 01) | IO38 (並び 01) |
+| `y_raw` (DIO1) | IO74 (並び 02) | IO37 (並び 02) |
+| `y_reg` (DIO2) | IO77 (並び 05) | IO36 (並び 03) |
 
 制約ファイルで替わるのは `IO_LOC` の 4 行だけ。置き場は `sim/05-glitch.cst`。
 
@@ -513,7 +513,7 @@ gowin_pack -d GW1N-9C -o g.fs pg.json
 - 合成した結果は 20K と同じ DFF 5・ALU 4・LUT1 17・LUT2 1
 - nextpnr の `Max frequency` は、M を 4・16・64・256・1024 のどれにしても 334.45 MHz のまま動かなかった (20K は 648.93〜679.81 MHz)
 - 9K は FPGA が別の品種 (GW1NR-9) なので、**パルスの幅 (遅れる経路の LUT 16 個の遅れ) は 20K と同じとは限らない**。測って書く
-- 9K の `5V` は 31 番 (27 列)、`GND` は 26 番 (32 列) で、20K と場所が違う (8-3)
+- 9K の `5V` は並び 31 (27 列)、`GND` は並び 26 (32 列) で、20K と場所が違う (8-3)
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この題の線には使わない (0-3)。IO36〜IO38 は 3.3 V
 - 書き込むときのボードの名前は `tangnano9k` (未実行)
 

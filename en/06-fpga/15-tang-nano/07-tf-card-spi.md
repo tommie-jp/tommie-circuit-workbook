@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 5d3475817abbe855e9a297fbc0d71b6ee03a2157
+ja: 120affb752f82ab46eceb7cd70e519bdce554cb4
 ---
 
 # 15-7 Reading a TF Card in SPI Mode — Initialization and One 512-Byte Block
@@ -25,7 +25,7 @@ To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the 
 Nothing is written to the card. It only reads, so a card with data on it is not damaged (still, do not use a card whose contents you cannot afford to lose).
 
 The Analog Discovery 3 is not used. The lines of the slot are connected to the FPGA on the board, and **the 4 used in SPI mode (CLK, CMD, DAT0, DAT3) are not brought out to the headers.**
-Only DAT1 (`IO85`, header pin 4) and DAT2 (`IO80`, pin 37), which SPI mode does not use, reach the headers, so there is nothing to wire for the card.
+Only DAT1 (`IO85`, header position 04) and DAT2 (`IO80`, position 37), which SPI mode does not use, reach the headers, so there is nothing to wire for the card.
 There is no schematic either (no parts connect to the headers). While a card is inserted, do not use `IO85` and `IO80` for other wiring (the card's lines would move with them).
 The wiring diagram shows only the wiring that runs the board from batteries (Fig. 3).
 The screen figure is drawn from the transition times of the simulation (Fig. 2). Sending and receiving one byte uses the `spi_byte` of 15-6 as it is.
@@ -38,8 +38,8 @@ The screen figure is drawn from the transition times of the simulation (Fig. 2).
 | 82 | MOSI | CMD | FPGA → card |
 | 84 | MISO | DAT0 | card → FPGA. Needs a pull-up |
 | 81 | CS | DAT3 | FPGA → card |
-| 85 (header pin 4) | — | DAT1 | not used in SPI mode |
-| 80 (header pin 37) | — | DAT2 | not used in SPI mode |
+| 85 (header position 04) | — | DAT1 | not used in SPI mode |
+| 80 (header position 37) | — | DAT2 | not used in SPI mode |
 
 - The pin numbers were the same in Sipeed's 20K example (`sd_clk`, `sd_cmd`, `sd_dat0`–`sd_dat3` in `nestang/src/nestang.cst` of TangNano-20K-example) and
   in LiteX's 20K settings (`spisdcard` and `sdcard`)
@@ -329,13 +329,13 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`) and, through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`), to
-  the top + rail (from `a5`). A red wire runs down from the + rail to the board's `5V` (pin 40, column 10).
-  The battery − goes to the top − rail, and the board's `GND` (pin 39, column 11) also goes to the − rail
+  the top + rail (from `a5`). A red wire runs down from the + rail to the board's `5V` (position 40, column 10).
+  The battery − goes to the top − rail, and the board's `GND` (position 39, column 11) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on the VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, the 5 V of USB is higher, so the board takes its power from USB
 - The board is inserted from column 10, leaving columns 1–9 on the left free for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)
 - The card slot is on the **back** of the board, at the USB-C end (the dashed "TF (back)" in the figure; whether a card can be inserted and removed while the board is on the breadboard has not been checked). The button to press is S1
-- There are no wires for the card. Header pin 4 (`IO85`, lower row of column 13) and pin 37 (`IO80`, upper row of column 13) carry the card's DAT1 and DAT2, so plug nothing into them
+- There are no wires for the card. `IO85` (position 04, lower row of column 13) and `IO80` (position 37, upper row of column 13) carry the card's DAT1 and DAT2, so plug nothing into them
 - **Whether the board runs on power fed into the `5V` pin, and whether the power supplies on the board (3.3 V and others) come up from 4.2 V, has not been checked** (8-3).
   If it does not run, change to 4 NiMH batteries (4.8 V) or feed it from USB-C
 - The only current through the breadboard is the board's current (expected around 100 mA; not measured), which is within the limits of the breadboard (200 mA per hole, 500 mA in all)
@@ -349,16 +349,16 @@ The Tang Nano 9K (8-2) also has a TF card slot. `sd_read` and `spi_byte` do not 
 
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
-| `tf_sclk` (CLK) | 83 | 36 (header pin 3, `IO36`) |
-| `tf_mosi` (CMD) | 82 | 37 (header pin 2, `IO37`) |
-| `tf_miso` (DAT0) | 84 | 39 (header pin 4, `IO39`) |
-| `tf_cs_n` (DAT3) | 81 | 38 (header pin 1, `IO38`) |
+| `tf_sclk` (CLK) | 83 | 36 (header position 03, `IO36`) |
+| `tf_mosi` (CMD) | 82 | 37 (header position 02, `IO37`) |
+| `tf_miso` (DAT0) | 84 | 39 (header position 04, `IO39`) |
+| `tf_cs_n` (DAT3) | 81 | 38 (header position 01, `IO38`) |
 | `clk` (the board's 27 MHz) | 4 | 52 |
 | button that reads again | 88 (S1, `btn`; 1 when pressed) | 4 (S1, `rst_n`; 0 when pressed) |
 | `txd` (the board's USB serial; txd in Fig. 1) | 69 | 17 |
 | LEDs for read OK and error (lit at 0) | 15, 16 | 10, 11 |
 
-- **On the 9K all 4 lines of the slot are also brought out to header pins 1–4** (Sipeed's pinout diagram). While a card is inserted, do not use these 4 pins for other wiring
+- **On the 9K all 4 lines of the slot are also brought out to header positions 01–04** (Sipeed's pinout diagram). While a card is inserted, do not use these 4 pins for other wiring
 - The 9K top level makes the reset `(por != 4'd15) || !rst_n` (because its button gives 0 when pressed). Everything else is the same as `top_20k`
 
 The 4 card lines in the 9K constraints file are as follows (clock 52, button 4, `txd` 17 and LEDs 10 and 11 are as in the table).
@@ -389,7 +389,7 @@ openFPGALoader -b tangnano9k top.fs
 - Programming (line 4) has **not been run**. Open the port on the PC, then press and release button S1 (pin 4) on the board
 - The resources used are LUT4 391, ALU 94, DFF 142, IOB 9 (as nextpnr counts). That is fewer than on the 20K (LUT4 442). `sd_read` is the same, so this looks like a difference in how Yosys maps for GW1N and GW2A (the reason was not investigated)
 - The bytes that arrive, the timing and the answer of the old-card model were the same as on the 20K
-- The 9K's SCLK is also on header pin 3, so the SCK period should be measurable with the AD3 (not verified)
+- The 9K's SCLK is also on header position 03, so the SCK period should be measurable with the AD3 (not verified)
 
 Fig. 4 is the wiring that runs the 9K from batteries.
 
@@ -423,8 +423,8 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`) and, through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`), to
-  the top + rail (from `a5`). A red wire runs down from the + rail to the board's `5V` (pin 31, column 27).
-  The battery − goes to the top − rail, and the board's `GND` (pin 26, column 32) also goes to the − rail
+  the top + rail (from `a5`). A red wire runs down from the + rail to the board's `5V` (position 31, column 27).
+  The battery − goes to the top − rail, and the board's `GND` (position 26, column 32) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on the VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, the 5 V of USB is higher, so the board takes its power from USB
 - The board is inserted from column 10, leaving columns 1–9 on the left free for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)

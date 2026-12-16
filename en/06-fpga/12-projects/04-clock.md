@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
-ja: 722095bfe2151e3024cc6c51c2e76e7d4b34baab
+ja: 2480e68fffa0af34ee147ad6bb277a66fba7032d
 ---
 
 # 12-4 Clock — count 27 MHz, show the time on a 4-digit 7-segment display, and set it by the time signal
@@ -242,9 +242,9 @@ wires:
 - `DRV1`–`DRV4` are `dig[3]`–`dig[0]` of the FPGA. The transistor of a digit set to 1 turns on, and the cathode of that digit goes to GND
 - The AD3 reads `DRV1`–`DRV4` on DIO0–DIO3 and `SEC` on DIO4, and sends `SYNC` (the top-of-the-hour signal) from DIO5
 - Pins not in the figure: the 27 MHz clock (pin 4) and the push buttons S1 (pin 88) and S2 (pin 87) of the board are connected to the FPGA on the board
-- Header pins 6, 7 and 15–18 (IO15–IO20) also go to the LEDs of the board, so they are not used (8-25).
-  Pin 27 (IO79) also goes to the WS2812, pins 4 (IO85) and 37 (IO80) to the TF card, and pins 32–34 (IO51, IO54, IO56) and 30 (IO55) to the I2S amplifier, so they were avoided (10-7).
-  Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pins 28 (IO86) and 38 (IO76) also reach the BL616, so they were avoided too
+- Header positions 06, 07 and 15–18 (IO15–IO20) also go to the LEDs of the board, so they are not used (8-25).
+  IO79 (position 27) also goes to the WS2812, IO85 (position 04) and 37 (IO80) to the TF card, and IO51, IO54, IO56 (positions 32–34) and 30 (IO55) to the I2S amplifier, so they were avoided (10-7).
+  IO75 (position 03) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). IO86 (position 28) and 38 (IO76) also reach the BL616, so they were avoided too
 
 ## Parts
 
@@ -354,23 +354,23 @@ wires:
 
 </details>
 
-- The Tang Nano 20K is inserted across the gap in rows b and h (`@ b1`). Pins 1–20 are the lower row (row h) and pins 21–40 the upper row (row b, right to left). Take wires of the upper row from row a and of the lower row from row j.
+- The Tang Nano 20K is inserted across the gap in rows b and h (`@ b1`). Positions 01–20 are the lower row (row h) and positions 21–40 the upper row (row b, right to left). Take wires of the upper row from row a and of the lower row from row j.
   The board of the module reaches about column 21, shorter than the 9K (about column 27). From the resistors rightward everything is in the same holes as the 9K figure (Fig. 7), so columns 22–27 stay empty
 - The 7-segment display (DS1) also straddles the gap. Its body is 50 mm wide and sticks out about 7 columns to the left and right of the pin rows. The holes under the body (rows b–f) cannot be used, so take the wires of the upper pins from row a and of the lower pins from rows g–j
 - R1–R8 are inserted vertically across the gap. The upper and lower halves are different nets, so one side goes to the FPGA and the other to the 7-segment display
 - The order of the resistors reduces wire crossings. R5, R4, R8, R3, R7, which come from the pins of the upper FPGA row (e, d, dp, c, g), sit in columns 28–32 in the reverse order of the pins (R7 on the left). The orange and brown wires on top nest inside each other and run above the − rail. These 5 wires go together to the lower pins of the 7-segment display between rows f and i of the breadboard.
-  After g and c (pins 23 and 24, columns 18 and 17), dp (pin 29, IO49), d (pin 31, IO48) and e (pin 35, IO41) jump to columns 12, 10 and 6. Columns 13–16 in between are IO86 (BL616), IO79 (WS2812), GND and 3V3, and column 11 and columns 7–9 are lines of the I2S amplifier, so they were skipped.
-  Columns 19 and 20 (pins 22 and 21, IO53 and IO52) are pulled up on the board as the HDMI EDID lines, so they are not used
+  After g and c (positions 23 and 24, columns 18 and 17), dp (position 29, IO49), d (position 31, IO48) and e (position 35, IO41) jump to columns 12, 10 and 6. Columns 13–16 in between are IO86 (BL616), IO79 (WS2812), GND and 3V3, and column 11 and columns 7–9 are lines of the I2S amplifier, so they were skipped.
+  Columns 19 and 20 (positions 22 and 21, IO53 and IO52) are pulled up on the board as the HDMI EDID lines, so they are not used
 - The wires to the upper pins of the 7-segment display (yellow and gray from R2, R6, R1; white from Q3, Q2, Q1) leave in the reverse order of the pins of the display (DIG1, a, f, DIG2, DIG3, b). But R6 and R1 (f, a) are placed on the left to match the order of the lower wires coming from the FPGA, so they cross the white wires of Q3 and Q2 above (routing them through the breadboard to come out on the right would pass over the labels of the transistors).
   The 6 wires cross above the − rail at set nesting heights, and make no other crossings
 - Q3 and Q2 share the emitter column (column 38) (both are GND). The emitter columns (columns 38 and 43) are carried to the lower half by short black wires across the gap, and dropped from row j to the lower − rail. Dropping them to the upper − rail would cross the wires to the 7-segment display
 - Only Q4 is at the lower right of the 7-segment display (row g of columns 56–58), and R12 is under it (row h of columns 58–60) (DIG4 is a lower pin of the display). The blue wire from the FPGA to R12 first enters from below at column 39, between the wires of R11 and R10, following the order of the FPGA pins, and from there runs between rows i and j to column 60.
-  With this, the blue, yellow and gray wires from the lower FPGA row (pins 8–14, columns 8–14; to R9, R10, R12, R11, R1, R6, R2) nest and do not cross. Pins 6 and 7 are shared with the LEDs, so the lower row is used from pin 8
-- DIO4 of the AD3 (`sec`) goes to pin 1 (IO73, `j1`) and DIO5 (`sync_n`) to pin 5 (IO77, `j5`). Pin 3 (IO75) reaches the BL616 BOOT and pin 4 (IO85) is shared with the TF card, so they were left free. The AD3 GND sits between DIO4 and DIO5 and goes to column 2 of the lower − rail
+  With this, the blue, yellow and gray wires from the lower FPGA row (positions 08–14, columns 8–14; to R9, R10, R12, R11, R1, R6, R2) nest and do not cross. Pins 6 and 7 are shared with the LEDs, so the lower row is used from pin 8
+- DIO4 of the AD3 (`sec`) goes to IO73 (position 01, `j1`) and DIO5 (`sync_n`) to IO77 (position 05, `j5`). IO75 (position 03) reaches the BL616 BOOT and IO85 (position 04) is shared with the TF card, so they were left free. The AD3 GND sits between DIO4 and DIO5 and goes to column 2 of the lower − rail
 - DIO0 of the AD3 reads at row j of column 45, extended along row i to the right from the column of R9 (column 41), and DIO3 reads at the column of R12 (column 60). The green wires of DIO1 and DIO2 cross the blue wires from the FPGA to the resistors (the columns of R10 and R11 are inside the nest of blue wires, and no row is left in the breadboard to extend them to the right)
 - Wire colors: black is GND only. Blue and white are the transistor paths (blue FPGA → base resistor, white collector → DIG of the 7-segment display). Yellow and gray are a, f, b; orange and brown are e, d, dp, c, g. Green and purple are the AD3. Red is the battery + only
-- The GND of the FPGA goes from pin 39 (`a2`) to the top − rail. The upper and lower GND rails are joined by one wire at the right end (column 63)
-- The battery wiring differs in shape from 8-3. With `@ b1`, `5V` of the board (pin 40) comes to column 1 (`a1`), so D<sub>1</sub> is inserted vertically from column 1 of the top + rail to `a1` (the cathode, on the striped side, at `a1`). The battery + goes to the top + rail (column 4) and − to the top − rail (column 5) (moved to the left so that they do not cross the wire of e leaving column 6).
+- The GND of the FPGA goes from position 39 (`a2`) to the top − rail. The upper and lower GND rails are joined by one wire at the right end (column 63)
+- The battery wiring differs in shape from 8-3. With `@ b1`, `5V` of the board (position 40) comes to column 1 (`a1`), so D<sub>1</sub> is inserted vertically from column 1 of the top + rail to `a1` (the cathode, on the striped side, at `a1`). The battery + goes to the top + rail (column 4) and − to the top − rail (column 5) (moved to the left so that they do not cross the wire of e leaving column 6).
   The top + rail carries the 4.5 V of the batteries, but nothing else is connected to it. D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time; about 4.2 V reaches `5V` (calculated value). Whether the board runs when fed from the `5V` pin has not been checked (8-3)
 - The current is at most about 50 mA in one wire (a transistor collector), and under 0.1 A for the whole breadboard (estimate). The signals are 1 kHz or less, within the range of the breadboard (3 MHz or less)
 
@@ -600,28 +600,28 @@ wires:
 
 | Signal | 20K pin | 20K header (hole) | 9K pin | 9K header (hole) |
 | --- | --- | --- | --- | --- |
-| `sec` | IO73 | pin 1, `j1` | IO35 | pin 14, `j14` |
-| `sync_n` | IO77 | pin 5, `j5` | IO41 | pin 15, `j15` |
-| `dig[3]` (DRV1) | IO27 | pin 8, `j8` | IO42 | pin 16, `j16` |
-| `dig[2]` (DRV2) | IO28 | pin 9, `j9` | IO51 | pin 17, `j17` |
-| `dig[0]` (DRV4) | IO25 | pin 10, `j10` | IO53 | pin 18, `j18` |
-| `dig[1]` (DRV3) | IO26 | pin 11, `j11` | IO54 | pin 19, `j19` |
-| `seg[0]` (a) | IO29 | pin 12, `j12` | IO55 | pin 20, `j20` |
-| `seg[5]` (f) | IO30 | pin 13, `j13` | IO56 | pin 21, `j21` |
-| `seg[1]` (b) | IO31 | pin 14, `j14` | IO57 | pin 22, `j22` |
-| `seg[4]` (e) | IO41 | pin 35, `a6` | IO70 | pin 32, `a17` |
-| `seg[3]` (d) | IO48 | pin 31, `a10` | IO48 | pin 30, `a19` |
-| `seg[7]` (dp) | IO49 | pin 29, `a12` | IO49 | pin 29, `a20` |
-| `seg[2]` (c) | IO72 | pin 24, `a17` | IO31 | pin 28, `a21` |
-| `seg[6]` (g) | IO71 | pin 23, `a18` | IO32 | pin 27, `a22` |
-| GND | GND39 | pin 39, `a2` | GND | pin 26, `a23` |
-| `5V` (from the battery) | `5V` | pin 40, `a1` | `5V` | pin 31, `a18` |
+| `sec` | IO73 | position 01, `j1` | IO35 | position 14, `j14` |
+| `sync_n` | IO77 | position 05, `j5` | IO41 | position 15, `j15` |
+| `dig[3]` (DRV1) | IO27 | position 08, `j8` | IO42 | position 16, `j16` |
+| `dig[2]` (DRV2) | IO28 | position 09, `j9` | IO51 | position 17, `j17` |
+| `dig[0]` (DRV4) | IO25 | position 10, `j10` | IO53 | position 18, `j18` |
+| `dig[1]` (DRV3) | IO26 | position 11, `j11` | IO54 | position 19, `j19` |
+| `seg[0]` (a) | IO29 | position 12, `j12` | IO55 | position 20, `j20` |
+| `seg[5]` (f) | IO30 | position 13, `j13` | IO56 | position 21, `j21` |
+| `seg[1]` (b) | IO31 | position 14, `j14` | IO57 | position 22, `j22` |
+| `seg[4]` (e) | IO41 | position 35, `a6` | IO70 | position 32, `a17` |
+| `seg[3]` (d) | IO48 | position 31, `a10` | IO48 | position 30, `a19` |
+| `seg[7]` (dp) | IO49 | position 29, `a12` | IO49 | position 29, `a20` |
+| `seg[2]` (c) | IO72 | position 24, `a17` | IO31 | position 28, `a21` |
+| `seg[6]` (g) | IO71 | position 23, `a18` | IO32 | position 27, `a22` |
+| GND | GND39 | position 39, `a2` | GND | position 26, `a23` |
+| `5V` (from the battery) | `5V` | position 40, `a1` | `5V` | position 31, `a18` |
 | Hour button | 88 (S1, 1 when pressed) | on the board | 4 (S1, **0 when pressed**) | on the board |
 | Minute button | 87 (S2, 1 when pressed) | on the board | 3 (S2, **0 when pressed**) | on the board |
 | Clock (27 MHz) | 4 | on the board | 52 | on the board |
 
-- On the 9K, pins 1–24 are the lower row (row i) and pins 25–48 the upper row (row b). Take wires from the one outer hole (rows a and j). The inner holes are under the board of the module and are not used
-- The 9K board reaches about column 27, so the resistors start at column 28 (Fig. 3 of the 20K uses the same holes). The orange and brown wires on top cross over the black GND wire of the FPGA (pin 26, column 23) and run above the − rail
+- On the 9K, positions 01–24 are the lower row (row i) and positions 25–48 the upper row (row b). Take wires from the one outer hole (rows a and j). The inner holes are under the board of the module and are not used
+- The 9K board reaches about column 27, so the resistors start at column 28 (Fig. 3 of the 20K uses the same holes). The orange and brown wires on top cross over the black GND wire of the FPGA (position 26, column 23) and run above the − rail
 - The hour button is S1 and the minute button is S2 on both the 9K and the 20K. Only the pin numbers and the level when pressed differ (on old versions of the 9K the printed S1 and S2 may be swapped; 8-25)
 - **`IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V**, so they are not used (0-3). All the pins used are in the 3.3 V rows
 - Battery wiring: in this figure the Tang Nano 9K goes in from column 1, so D<sub>1</sub> cannot sit on the left as in 8-3. The right side (columns 28–35) is also filled with the resistors and the wires to the 7-segment display.
@@ -939,10 +939,10 @@ module top20k (
     input        clk,          // pin 4. The 27 MHz of the board
     input        btn_hour,     // pin 88. Push button S1 of the board (1 when pressed). Advances the hour by 1
     input        btn_min,      // pin 87. Push button S2 of the board (1 when pressed). Advances the minute by 1
-    input        sync_n,       // header pin 5 (FPGA pin 77). Top-of-the-hour signal (0 when pressed)
+    input        sync_n,       // header position 05 (FPGA pin 77). Top-of-the-hour signal (0 when pressed)
     output [7:0] seg,          // a–g, dp
     output [3:0] dig,          // to the transistors of DIG1–DIG4
-    output       sec           // header pin 1 (FPGA pin 73). 1 for the first half of each second
+    output       sec           // header position 01 (FPGA pin 73). 1 for the first half of each second
 );
     top u (.clk(clk), .btn_hour_n(~btn_hour), .btn_min_n(~btn_min), .sync_n(sync_n),
            .seg(seg), .dig(dig), .sec(sec));

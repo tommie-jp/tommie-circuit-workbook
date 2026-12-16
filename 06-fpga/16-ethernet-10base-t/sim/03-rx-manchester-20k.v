@@ -1,10 +1,10 @@
 // Tang Nano 20K で 16-3 を動かす最上位。top_rx と違うのはピンの番号だけ
 module top_rx_20k (
     input  clk,        // 4 番ピン。ボードの 27 MHz
-    input  rxd,        // IO41 (ヘッダの 35 番)。74HC14 の出力 (RXD)
-    output tx_p,       // IO71 (ヘッダの 23 番)。R2 (47 Ω) を通って RJ45 のピン 1
-    output tx_m,       // IO72 (ヘッダの 24 番)。R1 (47 Ω) を通って RJ45 のピン 2
-    output rx_active,  // IO42 (ヘッダの 36 番)。SFD を見つけてからフレームの終わりまで 1。AD3 で見る
+    input  rxd,        // IO41 (ヘッダの並び 35)。74HC14 の出力 (RXD)
+    output tx_p,       // IO71 (ヘッダの並び 23)。R2 (47 Ω) を通って RJ45 のピン 1
+    output tx_m,       // IO72 (ヘッダの並び 24)。R1 (47 Ω) を通って RJ45 のピン 2
+    output rx_active,  // IO42 (ヘッダの並び 36)。SFD を見つけてからフレームの終わりまで 1。AD3 で見る
     output led_lock_n, // 15 番ピン。ボードの LED。PLL が locked したら点く
     output led_rx_n    // 16 番ピン。ボードの LED。フレームを 1 個受けるたびに点いたり消えたりする
 );

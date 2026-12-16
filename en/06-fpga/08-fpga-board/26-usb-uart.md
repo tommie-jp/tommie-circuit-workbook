@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: c9ba9ec181c142ca5a91f3eb19c5b4e5e78f0e55
+ja: f721f6c6b804a0034ae2e7a741511cd2c1748ad9
 ---
 
 # 8-26 Talking to the PC over the board's USB serial — the echo of 7-7 at 27 MHz and 115 200 bps
@@ -58,7 +58,7 @@ E --> MON : copies of rxd and txd
 
 </details>
 
-- Pins 69 and 70 are connected to the USB serial on the board and do not appear on the header. So **copies** of the same signals go to IO73 and IO74 (header pins 1 and 2), where the AD3 reads them
+- Pins 69 and 70 are connected to the USB serial on the board and do not appear on the header. So **copies** of the same signals go to IO73 and IO74 (header positions 01 and 02), where the AD3 reads them
 - Directions are written as seen from the FPGA. `rxd` (pin 70) is the line from the PC, and `txd` (pin 69) the line to the PC
 
 ## Verilog
@@ -108,8 +108,8 @@ module top20k (
     input  rxd,        // pin 70. PC → FPGA (the board's USB serial)
     output txd,        // pin 69. FPGA → PC
     output err_n,      // pin 15. Board LED (lit by 0)
-    output rxd_mon,    // pin 73 (header pin 1). Copy of rxd
-    output txd_mon     // pin 74 (header pin 2). Copy of txd
+    output rxd_mon,    // pin 73 (header position 01). Copy of rxd
+    output txd_mon     // pin 74 (header position 02). Copy of txd
 );
     top u (.clk(clk), .rst_n(~btn), .rxd(rxd), .txd(txd), .err_n(err_n),
            .rxd_mon(rxd_mon), .txd_mon(txd_mon));
@@ -265,7 +265,7 @@ wires:
 
 </details>
 
-- The placement and the wire colors are the same as Fig. 2 of 8-3 (`@ b10`). The two copies go to header pins 1 and 2 (IO73, IO74. Columns 10 and 11 of the lower row)
+- The placement and the wire colors are the same as Fig. 2 of 8-3 (`@ b10`). The two copies go to header positions 01 and 02 (IO73, IO74. Columns 10 and 11 of the lower row)
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified).
   **This exercise exchanges characters with the PC over USB-C, so do not disconnect the USB-C cable.** The batteries are only for placing the programmed echo away from the PC, and then no characters can be exchanged
 
@@ -276,7 +276,7 @@ The signals are 115 200 bps (the narrowest pulse is 8.7 µs (microseconds)), wit
 <details><summary>9K schematic, wiring diagram, pin table, constraints, commands and results (Fig. 5, Fig. 6)</summary>
 
 On the 9K (8-2) too, USB-C also serves as the USB serial. The programming chip is a BL702, and its other end is connected to FPGA pins 17 and 18.
-The placement is the same as in "Building it with the Tang Nano 9K" of 8-3 (`@ b10` on a full breadboard), and the two copies go to header pins 1 and 2 (IO38, IO37).
+The placement is the same as in "Building it with the Tang Nano 9K" of 8-3 (`@ b10` on a full breadboard), and the two copies go to IO38, IO37 (positions 01 and 02).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/26-usb-uart-2.svg)
 
@@ -351,8 +351,8 @@ wires:
 | `rxd` (PC → FPGA) | pin 70 | pin 18 |
 | `txd` (FPGA → PC) | pin 69 | pin 17 |
 | `err_n` (board LED) | pin 15 | pin 10 |
-| `rxd_mon` (to DIO0) | pin 73 (header pin 1) | pin 38 (header pin 1) |
-| `txd_mon` (to DIO1) | pin 74 (header pin 2) | pin 37 (header pin 2) |
+| `rxd_mon` (to DIO0) | pin 73 (header position 01) | pin 38 (header position 01) |
+| `txd_mon` (to DIO1) | pin 74 (header position 02) | pin 37 (header position 02) |
 
 The 9K constraints file `sim/26-usb-uart.cst`. Pins 17 and 18 are the same numbers as in the Sipeed example (`uart/src/top.cst` of TangNano-9K-example).
 

@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 581c53039eee43e4c5c9133bc1f521b2fa497184
+ja: 7a6319ae90905f0a29bd39b0e13a2734a71a40f5
 ---
 
 # 10-7 FIR filter
@@ -400,7 +400,7 @@ wires:
 
 - The signal goes from left to right: W1 of the AD3 (`IN` at the lower left) → CH7 of the MCP3008 → SPI → `fir5` on the 20K → 8 pins → R-2R → 2+ of the AD3. W1 and 1+ connect through the same `IN` label
 - The 4 SPI lines between the MCP3008 and the 20K (`CLK` `DOUT` `DIN` `CS`) are connected by labels with the same names.
-  On the 20K side they are pins 23, 24, 29 and 31 (IO71, IO72, IO49, IO48), CLK, DOUT, DIN, CS from the bottom, upside down relative to the MCP3008.
+  On the 20K side they are IO71, IO72, IO49, IO48 (positions 23, 24, 29 and 31), CLK, DOUT, DIN, CS from the bottom, upside down relative to the MCP3008.
   Wired directly they would cross, so labels are used (the wiring diagram connects them directly)
 - VDD and VREF go to 3.3 V, AGND and DGND to GND. C<sub>1</sub> (0.1 µF) is the bypass capacitor near VDD
 - The R-2R has the same values and form as 12-5, and the voltage at the rightmost node is V<sub>out</sub> = 3.3 V × `dac` ÷ 256. The error from the output resistance of the pins is as in the table of 12-5 (DNL 0.1–0.2 LSB)
@@ -421,7 +421,7 @@ Some pins of the 20K header are connected to parts on the board. They were check
 
 - SPI uses 71, 72, 49 and 48 (header positions 23, 24, 29, 31). Sipeed's NES example uses 52, 53, 71, 72 (positions 21 to 24) for an external joystick (SPI), but 52 and 53 also reach the HDMI EDID lines (8-2), so they were avoided
 - The 8 R-2R pins (25 to 31 and 77) are shared with the LCD terminals (40-pin FPC). This exercise does not connect an LCD, so they can be used
-- Header pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pins 28 (IO86) and 38 (IO76) also reach the BL616
+- IO75 (position 03) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). IO86 (position 28) and 38 (IO76) also reach the BL616
 - All header pins are 3.3 V (8-25)
 
 ### Parts
@@ -505,13 +505,13 @@ wires:
 
 </details>
 
-- The 20K straddles the gap in rows b and h (`@ b5`). The upper row (b) is pins 40 to 21 from the left, and the lower row (h) is pins 1 to 20 from the left. Wires are taken from row a above b and from rows i and j below h
+- The 20K straddles the gap in rows b and h (`@ b5`). The upper row (b) is positions 40 to 21 from the left, and the lower row (h) is positions 01 to 20 from the left. Wires are taken from row a above b and from rows i and j below h
 - The MCP3008 goes in columns 26 to 33 with its notch to the left (column 25 has to stay empty, or its body hits the 20K board). The upper row (e26 to e33) is 16 VDD, 15 VREF, 14 AGND, 13 CLK, 12 DOUT, 11 DIN, 10 CS, 9 DGND, and the lower row (f26 to f33) is CH0 to CH7
-- The 4 SPI wires go from a22, a21, a16 and a14 of the 20K (pins 23, 24, 29, 31), around the outside above the board, into a29 to a32 of the MCP3008. The inner one (yellow) runs lowest and the outer one (orange) highest, so they cross neither each other nor the short power wires (columns 26 to 28 and 33)
+- The 4 SPI wires go from a22, a21, a16 and a14 of the 20K (positions 23, 24, 29, 31), around the outside above the board, into a29 to a32 of the MCP3008. The inner one (yellow) runs lowest and the outer one (orange) highest, so they cross neither each other nor the short power wires (columns 26 to 28 and 33)
 - The input is CH7 (f33). With CH0 (f26), the AD3 wires coming from above would cross the SPI wires. W1 goes in i33 and 1+ in j33, in the CH7 column
 - The R-2R is built as in 12-5, in columns 36 to 60. `dac[7]` (pin 31, h18) goes to R<sub>7</sub> in column 36, and `dac[0]` (pin 77, h9) to R<sub>0</sub> in column 57. The 8 wires are nested: the inner one (purple) runs shallowest and the outer one (white) deepest, around the lower edge of the board
 - The output goes from a36 at the node of column 36 (the `dac[7]` node) to 2+ of the AD3. R<sub>T</sub> runs from the node of column 57 to column 60, and column 60 goes down to the GND rail
-- Power: 3V3 of the 20K (pin 25, a20) goes to the top + rail, GND (pin 26, a19) to the − rail. VDD and VREF of the MCP3008 (a26, a27) come from the + rail, AGND and DGND (a28, a33) from the − rail
+- Power: 3V3 of the 20K (position 25, a20) goes to the top + rail, GND (position 26, a19) to the − rail. VDD and VREF of the MCP3008 (a26, a27) come from the + rail, AGND and DGND (a28, a33) from the − rail
 - Wire colors: red only for 3.3 V, black only for GND. The 8 wires to the R-2R are white, gray, brown, orange, yellow, green, blue, purple from `dac[0]` up (as in 12-5)
 - The signals are at 1 MHz (the SPI CLK) or below, within the range of a breadboard (3 MHz or below)
 
@@ -598,7 +598,7 @@ IO_LOC "adc_din" 49;
 IO_PORT "adc_din" IO_TYPE=LVCMOS33;
 IO_LOC "adc_cs_n" 48;
 IO_PORT "adc_cs_n" IO_TYPE=LVCMOS33;
-// to the R-2R. Pins 25-31 and 77 are shared with the LCD terminals (no LCD connected). Pin 75 (header pin 3) reaches the BL616 BOOT, so it is not used
+// to the R-2R. Pins 25-31 and 77 are shared with the LCD terminals (no LCD connected). Pin 75 (header position 03) reaches the BL616 BOOT, so it is not used
 IO_LOC "dac[7]" 31;
 IO_LOC "dac[6]" 30;
 IO_LOC "dac[5]" 29;
@@ -797,23 +797,23 @@ wires:
 
 | Signal | 20K pin | 20K header | 9K pin | 9K header (hole) |
 | --- | --- | --- | --- | --- |
-| `adc_sclk` (CLK of the MCP3008) | IO71 | pin 23 | IO32 | pin 27, `a22` |
-| `adc_dout` (DOUT) | IO72 | pin 24 | IO31 | pin 28, `a21` |
-| `adc_din` (DIN) | IO49 | pin 29 | IO49 | pin 29, `a20` |
-| `adc_cs_n` (CS/SHDN) | IO48 | pin 31 | IO48 | pin 30, `a19` |
-| `dac[0]` – `dac[3]` | IO77, IO27, IO28, IO25 | pins 5, 8–10 | IO40, IO35, IO41, IO42 | pins 13–16, `j13`–`j16` |
-| `dac[4]` – `dac[7]` | IO26, IO29, IO30, IO31 | pins 11–14 | IO51, IO53, IO54, IO55 | pins 17–20, `j17`–`j20` |
-| 3.3 V | 3V3 | pin 25 | 3V3 | pin 25, `a24` |
-| GND | GND | pin 26 | GND | pin 26, `a23` |
+| `adc_sclk` (CLK of the MCP3008) | IO71 | position 23 | IO32 | position 27, `a22` |
+| `adc_dout` (DOUT) | IO72 | position 24 | IO31 | position 28, `a21` |
+| `adc_din` (DIN) | IO49 | position 29 | IO49 | position 29, `a20` |
+| `adc_cs_n` (CS/SHDN) | IO48 | position 31 | IO48 | position 30, `a19` |
+| `dac[0]` – `dac[3]` | IO77, IO27, IO28, IO25 | positions 05, 08–10 | IO40, IO35, IO41, IO42 | positions 13–16, `j13`–`j16` |
+| `dac[4]` – `dac[7]` | IO26, IO29, IO30, IO31 | positions 11–14 | IO51, IO53, IO54, IO55 | positions 17–20, `j17`–`j20` |
+| 3.3 V | 3V3 | position 25 | 3V3 | position 25, `a24` |
+| GND | GND | position 26 | GND | position 26, `a23` |
 | Reset | 88 (S1, 1 when pressed) | on the board | 4 (**0 when pressed**) | on the board |
 | Clock (27 MHz) | 4 | on the board | 52 | on the board |
 
-- **`IO79`–`IO86` (BANK3, header pins 40–47) in the right row of the 9K are 1.8 V** (0-3). The 3.3 V DOUT of the MCP3008 could damage them, and the R-2R output would not reach 3.3 V, so they are not used. The 4 SPI wires use pins 27–30 next to 3V3 and GND, and the 8 R-2R wires use pins 13–20; all are in the 3.3 V rows
-- Pins 1–4 of the lower row (IO38, IO37, IO36, IO39) also go to the TF card of the board (Sipeed's wiki pinout), so they were avoided. The R-2R pins are the same as the 9K in 12-5
+- **`IO79`–`IO86` (BANK3, header positions 40–47) in the right row of the 9K are 1.8 V** (0-3). The 3.3 V DOUT of the MCP3008 could damage them, and the R-2R output would not reach 3.3 V, so they are not used. The 4 SPI wires use positions 27–30 next to 3V3 and GND, and the 8 R-2R wires use positions 13–20; all are in the 3.3 V rows
+- Positions 01–04 of the lower row (IO38, IO37, IO36, IO39) also go to the TF card of the board (Sipeed's wiki pinout), so they were avoided. The R-2R pins are the same as the 9K in 12-5
 - As on the 20K, the 4 SPI wires go from the board pins (`a19`–`a22`) around above the board, nested, into `a32`–`a35` of the MCP3008. The inner one (yellow, CLK) is lowest and the outer one (orange, CS) highest. 3V3 (`a24`) and GND (`a23`) are to the right of the SPI pins, but they drop straight and short to the rails, so they do not cross the SPI wires running above
-- Of the 8 R-2R wires, `dac[7]` (pin 20, `j20`) goes to R<sub>7</sub> in column 39 and `dac[0]` (pin 13, `j13`) to R<sub>0</sub> in column 60. The inner ones (purple) are shallow and the outer ones (white) run deeper along the lower edge of the breadboard
+- Of the 8 R-2R wires, `dac[7]` (position 20, `j20`) goes to R<sub>7</sub> in column 39 and `dac[0]` (position 13, `j13`) to R<sub>0</sub> in column 60. The inner ones (purple) are shallow and the outer ones (white) run deeper along the lower edge of the breadboard
 - R<sub>T</sub> runs from the node of column 60 to column 63 (the right end), and column 63 drops to the GND rail. The input is W1 at `i36` and 1+ at `j36` in the column of CH7 (`f36`); the output goes from `a39` at the node of column 39 to 2+
-- The MCP3008 takes VDD and VREF (`a29`, `a30`) from 3V3 (pin 25) through the top + rail, and AGND and DGND (`a31`, `a36`) from the − rail
+- The MCP3008 takes VDD and VREF (`a29`, `a30`) from 3V3 (position 25) through the top + rail, and AGND and DGND (`a31`, `a36`) from the − rail
 
 The top level of the 9K wraps `fir_top` and only fixes the direction of the button (`sim/07-fir-top-9k.v`). The button of the 9K reads 0 when pressed, so it is inverted into `rst`.
 The `fir_top` of the 20K takes the button (1 when pressed) into `rst` as it is, so the 20K needs no wrapper and the 9K does (the opposite of 12-5 and others).
@@ -823,11 +823,11 @@ The `fir_top` of the 20K takes the button (1 when pressed) into `rst` as it is, 
 module fir_top_9k (
     input  wire       clk,         // pin 52. The 27 MHz of the board
     input  wire       rst_n,       // pin 4. Push button of the board (0 when pressed)
-    output wire       adc_cs_n,    // CS/SHDN of the MCP3008 (pin 10). Header pin 30 (IO48)
-    output wire       adc_sclk,    // CLK of the MCP3008 (pin 13). Header pin 27 (IO32)
-    output wire       adc_din,     // DIN of the MCP3008 (pin 11). Header pin 29 (IO49)
-    input  wire       adc_dout,    // DOUT of the MCP3008 (pin 12). Header pin 28 (IO31)
-    output wire [7:0] dac          // to the R-2R. Header pins 13–20 (dac[0] on pin 13)
+    output wire       adc_cs_n,    // CS/SHDN of the MCP3008 (pin 10). IO48 (position 30)
+    output wire       adc_sclk,    // CLK of the MCP3008 (pin 13). IO32 (position 27)
+    output wire       adc_din,     // DIN of the MCP3008 (pin 11). IO49 (position 29)
+    input  wire       adc_dout,    // DOUT of the MCP3008 (pin 12). IO31 (position 28)
+    output wire [7:0] dac          // to the R-2R. Header positions 13–20 (dac[0] at position 13)
 );
     fir_top u (.clk(clk), .rst(~rst_n), .adc_cs_n(adc_cs_n), .adc_sclk(adc_sclk),
                .adc_din(adc_din), .adc_dout(adc_dout), .dac(dac));
@@ -842,7 +842,7 @@ IO_LOC "clk" 52;
 IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC "rst_n" 4;
 IO_PORT "rst_n" PULL_MODE=UP;
-// To the MCP3008. Header pins 27–30 (3.3 V row)
+// To the MCP3008. Header positions 27–30 (3.3 V row)
 IO_LOC "adc_sclk" 32;
 IO_PORT "adc_sclk" IO_TYPE=LVCMOS33;
 IO_LOC "adc_dout" 31;
@@ -851,7 +851,7 @@ IO_LOC "adc_din" 49;
 IO_PORT "adc_din" IO_TYPE=LVCMOS33;
 IO_LOC "adc_cs_n" 48;
 IO_PORT "adc_cs_n" IO_TYPE=LVCMOS33;
-// To the R-2R. Header pins 13–20 (the same pins as the 9K in 12-5)
+// To the R-2R. Header positions 13–20 (the same pins as the 9K in 12-5)
 IO_LOC "dac[7]" 55;
 IO_LOC "dac[6]" 54;
 IO_LOC "dac[5]" 53;

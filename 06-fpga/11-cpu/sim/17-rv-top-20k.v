@@ -3,9 +3,9 @@
 module top20k (
     input  clk,        // 4 番ピン。27 MHz
     input  btn,        // 88 番ピン。S1 (押すと 1)
-    output uart_tx,    // ヘッダの 5 番ピン。FPGA の 77 番
-    output pin0,       // ヘッダの 1 番ピン。FPGA の 73 番
-    output dbg_trap    // ヘッダの 2 番ピン。FPGA の 74 番
+    output uart_tx,    // ヘッダの並び 05。FPGA の 77 番
+    output pin0,       // ヘッダの並び 01。FPGA の 73 番
+    output dbg_trap    // ヘッダの並び 02。FPGA の 74 番
 );
     top u (.clk(clk), .rst_n(~btn), .uart_tx(uart_tx), .pin0(pin0), .dbg_trap(dbg_trap));
 endmodule

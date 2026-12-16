@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 4fc27f95634b82b37bb0dfd3d11c996611511f9e
+ja: 8e3bb19e4b63568a90eccfb97f6d134535b0f170
 ---
 
 # 9-5 Glitches — narrow pulses on a combinational output
@@ -318,8 +318,8 @@ gowin_pack -d GW2A-18C -o g.fs pg.json
 
 ## Schematic
 
-DIO0, DIO1 and DIO2 of the AD3 are Logic inputs that read IO73 (`a_out`), IO74 (`y_raw`) and IO77 (`y_reg`, header pin 5).
-Header pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
+DIO0, DIO1 and DIO2 of the AD3 are Logic inputs that read IO73 (`a_out`), IO74 (`y_raw`) and IO77 (`y_reg`, header position 05).
+IO75 (position 03) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/05-glitch-1.svg)
 
@@ -408,13 +408,13 @@ wires:
   **The parasitic capacitance of the breadboard wires can round off an ns pulse.** If it disappears, shorten the wires
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
   **Whether the board runs when powered from the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
-- On the 20K, `5V` is pin 40 (column 10) and `GND` is pin 39 (column 11)
+- On the 20K, `5V` is position 40 (column 10) and `GND` is position 39 (column 11)
 
 ### Building it with the Tang Nano 9K
 
 <details><summary>Schematic, wiring diagram, pin map and constraints file for the 9K (Fig. 6, Fig. 7)</summary>
 
-On the 9K (8-2), place it as in Fig. 4 of 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left), and connect DIO0–DIO2 to pins 1–3 of the bottom row (j10–j12).
+On the 9K (8-2), place it as in Fig. 4 of 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left), and connect DIO0–DIO2 to positions 01–03 of the bottom row (j10–j12).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/05-glitch-2.svg)
 
@@ -452,7 +452,7 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 7 With the 9K. DIO0-DIO2 to pins 1-3 (IO38-IO36)
+title: Fig. 7 With the 9K. DIO0-DIO2 to header 01-03 (IO38-IO36)
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -488,9 +488,9 @@ wires:
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
 | `clk` (the board's 27 MHz) | 4 | 52 (8-25) |
-| `a_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
-| `y_raw` (DIO1) | header pin 2 = IO74 | header pin 2 = IO37 |
-| `y_reg` (DIO2) | header pin 5 = IO77 | header pin 3 = IO36 |
+| `a_out` (DIO0) | IO73 (position 01) | IO38 (position 01) |
+| `y_raw` (DIO1) | IO74 (position 02) | IO37 (position 02) |
+| `y_reg` (DIO2) | IO77 (position 05) | IO36 (position 03) |
 
 Only the 4 `IO_LOC` lines of the constraints file change. The file is `sim/05-glitch.cst`.
 
@@ -514,7 +514,7 @@ gowin_pack -d GW1N-9C -o g.fs pg.json
 - Synthesis gave DFF 5, ALU 4, LUT1 17 and LUT2 1, the same as on the 20K
 - The nextpnr `Max frequency` stayed at 334.45 MHz whether M was 4, 16, 64, 256 or 1024 (648.93–679.81 MHz on the 20K)
 - The 9K has a different FPGA family (GW1NR-9), so **the pulse width (the delay of the 16 LUTs on the delayed path) is not necessarily the same as on the 20K**. Measure it and write it here
-- On the 9K, `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in different places from the 20K (8-3)
+- On the 9K, `5V` is position 31 (column 27) and `GND` is position 26 (column 32), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO38 are 3.3 V
 - The board name for programming is `tangnano9k` (not run)
 

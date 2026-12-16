@@ -138,6 +138,7 @@ Alerts keep their kind (`> [!WARNING]`, `> [!NOTE]`). "実機で動かしてい�
 | ブレッドボード中央の溝 | center gap ("the gap", "across the gap") | not "trench" |
 | 電源 1 系統 (AD3 の Supplies の 1 つ) | supply channel | not "rail". "rail" is only a power rail of the breadboard |
 | テスターの棒 / リード線 | lead (meter lead, clip lead) | a part's terminal is a pin, never a lead |
+| ヘッダの並び 03 (Tang Nano) | header position 03; `IO75 (position 03)` | the order counted from the end of the header, not printed on the board. Never "pin 3": pin numbers are the FPGA's |
 | IC のピン番号 (10・12 章、ブレッドボード図) | PIN N | uppercase, as in the Japanese. Pico 2 pins are `pin N` |
 | 触れる板 (金属板、2-4) | touch plate | |
 | 弛張発振 | relaxation oscillation | |

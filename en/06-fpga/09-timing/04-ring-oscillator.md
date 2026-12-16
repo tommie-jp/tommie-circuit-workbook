@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: d7bcbda4a215e6f4d3f7b4aaf25ee09660e8682f
+ja: 215451255d4ce73c77ef89733b13c49fe19ac3c8
 ---
 
 # 9-4 Measuring propagation delay — a ring oscillator of inverters
@@ -219,8 +219,8 @@ Keeping the boundaries added input and output buffers for each module, so this e
 
 ## Schematic
 
-DIO0 (Logic) of the AD3 reads `div_out` on IO73, and DIO1 (Static IO output) sets `en` on IO77 (header pin 5) to 1.
-Header pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
+DIO0 (Logic) of the AD3 reads `div_out` on IO73, and DIO1 (Static IO output) sets `en` on IO77 (header position 05) to 1.
+IO75 (position 03) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/04-ring-oscillator-1.svg)
 
@@ -304,17 +304,17 @@ wires:
 
 </details>
 
-- The placement and the GND wires are the same as 8-3. IO73 is header pin 1 (i10) and IO77 is pin 5 (i14)
+- The placement and the GND wires are the same as 8-3. IO73 is header position 01 (i10) and IO77 is position 05 (i14)
 - The ring signal (tens to hundreds of MHz, presumably) stays inside the FPGA. Only the 1/1024 `div_out` comes out to the breadboard, at 3 MHz or less
 - The battery wiring is the same as 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
   **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs the USB-C cable
-- On the 20K, `5V` is pin 40 (column 10) and `GND` is pin 39 (column 11)
+- On the 20K, `5V` is position 40 (column 10) and `GND` is position 39 (column 11)
 
 ### Building it with the Tang Nano 9K
 
 <details><summary>Schematic, wiring diagram, pin map and constraints file for the 9K (Fig. 5, Fig. 6)</summary>
 
-On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b10` on a full breadboard, with the batteries and diode in columns 1–9 on the left), and connect DIO0 to header pin 1 (j10) and DIO1 to pin 3 (j12). The header number for DIO1 differs from the 20K (pin 5).
+On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b10` on a full breadboard, with the batteries and diode in columns 1–9 on the left), and connect DIO0 to header position 01 (j10) and DIO1 to position 03 (j12). The header position for DIO1 differs from the 20K (05).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/04-ring-oscillator-2.svg)
 
@@ -350,7 +350,7 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 6 On the 9K, DIO0 to pin 1 (IO38), DIO1 to pin 3 (IO36)
+title: Fig. 6 On the 9K, DIO0 to IO38 (position 01), DIO1 to IO36 (position 03)
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -384,8 +384,8 @@ wires:
 
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
-| `div_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
-| `en` (DIO1) | header pin 5 = IO77 | header pin 3 = IO36 |
+| `div_out` (DIO0) | IO73 (position 01) | IO38 (position 01) |
+| `en` (DIO1) | IO77 (position 05) | IO36 (position 03) |
 
 Only the 2 `IO_LOC` lines change in the constraints file. This circuit does not use the board's clock, buttons or LEDs. The file is `sim/04-ring-oscillator.cst`.
 
@@ -407,7 +407,7 @@ gowin_pack -d GW1N-9C -o r5.fs pr5.json
 
 - The counts of LUT1, LUT2 and DFF after synthesis and the LUT4 count in nextpnr (N = 3, 5, 7, 9) were the same as on the 20K. The last line of nextpnr was the same `No Fmax available` line
 - The 9K has a different FPGA family (GW1NR-9), so **neither the delay of one stage nor the ring frequency is necessarily the same as on the 20K**. Measure and write it in
-- On the 9K, `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in different places from the 20K (8-3)
+- On the 9K, `5V` is position 31 (column 27) and `GND` is position 26 (column 32), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36 and IO38 are 3.3 V
 - The board name for programming is `tangnano9k` (not run)
 

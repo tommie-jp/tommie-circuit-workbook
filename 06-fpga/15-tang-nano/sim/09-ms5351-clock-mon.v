@@ -10,9 +10,9 @@ module top_mon #(
     input        clk0,                 // 10 番ピン。MS5351 の CLK0
     input        clk1,                 // 11 番ピン。MS5351 の CLK1
     input        clk2,                 // 13 番ピン。MS5351 の CLK2
-    output       mon0,                 // 73 番ピン (ヘッダの 1 番)。CLK0 ÷ 64
-    output       mon1,                 // 74 番ピン (ヘッダの 2 番)。CLK1 ÷ 64
-    output       mon2,                 // 75 番ピン (ヘッダの 3 番)。CLK2 ÷ 64
+    output       mon0,                 // 73 番ピン (ヘッダの並び 01)。CLK0 ÷ 64
+    output       mon1,                 // 74 番ピン (ヘッダの並び 02)。CLK1 ÷ 64
+    output       mon2,                 // 75 番ピン (ヘッダの並び 03)。CLK2 ÷ 64
     output [3:0] led_n,                // 15〜18 番ピン。ボードの LED (0 で点く)。CLK0・CLK1・CLK2・27 MHz
     output       txd                   // 69 番ピン。FPGA → PC (ボードの USB シリアル)
 );

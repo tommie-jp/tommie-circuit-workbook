@@ -1,10 +1,10 @@
 // Tang Nano 20K で 16-5 (と 16-6) を動かす最上位。top_reply と違うのはピンの番号だけ
 module top_reply_20k (
     input  clk,        // 4 番ピン。ボードの 27 MHz
-    input  rxd,        // IO41 (ヘッダの 35 番)。74HC14 の出力 (RXD)
-    output tx_p,       // IO71 (ヘッダの 23 番)
-    output tx_m,       // IO72 (ヘッダの 24 番)
-    output tx_busy,    // IO42 (ヘッダの 36 番)。返事を送っている間 1。AD3 で応答までの時間を見る
+    input  rxd,        // IO41 (ヘッダの並び 35)。74HC14 の出力 (RXD)
+    output tx_p,       // IO71 (ヘッダの並び 23)
+    output tx_m,       // IO72 (ヘッダの並び 24)
+    output tx_busy,    // IO42 (ヘッダの並び 36)。返事を送っている間 1。AD3 で応答までの時間を見る
     output uart_txd,   // 69 番ピン。ボードの USB シリアル。受けたフレームのヘッダ (16-4)
     output led_lock_n, // 15 番ピン。ボードの LED。PLL が locked したら点く
     output led_reply_n // 16 番ピン。ボードの LED。返事を 1 個送るたびに点いたり消えたりする

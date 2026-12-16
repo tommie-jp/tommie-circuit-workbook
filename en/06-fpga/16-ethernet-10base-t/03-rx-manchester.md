@@ -7,7 +7,7 @@ tier: 300
 source: 受信回路は番外 5-3 (終端・中点のバイアス・74HC14)。Verilog は自作
 board: PF
 device: FPGA
-ja: c79ae14143cd77d7ee4e0014a523256b4aa3e5f3
+ja: 4ccec41bed7241b27f280f2f8bdffa969ac4af4c
 ---
 
 # 16-3 Receiving — decoding Manchester by sampling 6 times at 60 MHz, checked by looping back the transmitter
@@ -188,7 +188,7 @@ wires:
   - n20 -- p20 orange
   - p20 -- s20 orange
   - s20 -- s18 orange
-  # 3.3 V: from pin 25 (t11) up column T, then on row 17 to C1, R4 and U2 VCC, 4A, 5A, 6A
+  # 3.3 V: from position 25 (t11) up column T, then on row 17 to C1, R4 and U2 VCC, 4A, 5A, 6A
   - t11 -- t17 red
   - t17 -- r17 red
   - r17 -- r16 red
@@ -201,7 +201,7 @@ wires:
   - k17 -- k16 red
   - k17 -- j17 red
   - j17 -- j16 red
-  # GND: from pin 26 (s11) left along row 12, to pin 7 of U2, unused 2A and 3A, C1 and R5
+  # GND: from position 26 (s11) left along row 12, to pin 7 of U2, unused 2A and 3A, C1 and R5
   - s11 -- s12 black
   - s12 -- s13 black
   - s13 -- s14 black
@@ -240,7 +240,7 @@ unused: [J1.P4, J1.P5, J1.P7, J1.P8, U2.4, U2.6, U2.8, U2.10, U2.12]
 </details>
 
 - The receive circuit sits inside the area enclosed by the two transmit wires (rows 24 and 23, columns U and V). It is close to pins 3 and 6 of the RJ45, and `RXD` goes from 1Y (K13) one hole left along row 12 and down column J into IO41 (J11)
-- **On the 20K, no wire crosses the two transmit wires.** The 3V3 (pin 25, column T) and GND (pin 26, column S) pins are inside the transmit pins (columns U and V), so
+- **On the 20K, no wire crosses the two transmit wires.** The 3V3 (position 25, column T) and GND (position 26, column S) pins are inside the transmit pins (columns U and V), so
   3.3 V goes up column T to row 17 and GND up column S to row 12, straight into the inside. The battery wires also stay at the left of the board, as in 16-1
 - U2 is on row 16 (PIN 14–8) and row 13 (PIN 1–7) of columns J–P. The RX− wire goes down column I and enters 1A (J13) on row 13.
   The blue wire in column I passes over the P7 and P8 labels of the RJ45 header but does not connect to those holes (P7 and P8 are unused)
@@ -519,7 +519,7 @@ wires:
   - n20 -- p20 orange
   - p20 -- s20 orange
   - s20 -- s18 orange
-  # 3.3 V: from pin 25 (z11), cross the two transmit wires on row 15, then on row 17 to U2 VCC and 4A, 5A, 6A
+  # 3.3 V: from position 25 (z11), cross the two transmit wires on row 15, then on row 17 to U2 VCC and 4A, 5A, 6A
   - z11 -- z15 red
   - z15 -- u15 red
   - u15 -- u17 red
@@ -532,7 +532,7 @@ wires:
   - m17 -- m16 red
   - m17 -- l17 red
   - l17 -- l16 red
-  # GND: from pin 26 (y11), cross the two transmit wires on row 13, to pin 7 of U2 and R5
+  # GND: from position 26 (y11), cross the two transmit wires on row 13, to pin 7 of U2 and R5
   - y11 -- y13 black
   - y13 -- u13 black
   - u13 -- s13 black
@@ -542,7 +542,7 @@ wires:
   - q13 -- q12 purple
   - q12 -- v12 purple
   - v12 -- v11 purple
-  # Battery (same as 16-1): + through D1 to 5V (pin 31, t11). - to GND at y13
+  # Battery (same as 16-1): + through D1 to 5V (position 31, t11). - to GND at y13
   - BAT.+ -- ab22 red
   - ab18 -- t18 red
   - t18 -- t11 red
@@ -562,16 +562,16 @@ unused: [J1.P4, J1.P5, J1.P7, J1.P8, U2.2, U2.4, U2.8, U2.10, U2.12]
 
 | Signal | 20K pin (header number) | 9K pin (header number) |
 | --- | --- | --- |
-| `rxd` (74HC14 output) | IO41 (pin 35) | IO49 (pin 29) |
-| `rx_active` | IO42 (pin 36) | IO48 (pin 30) |
-| `tx_p`, `tx_m` | IO71, IO72 (pins 23, 24) | IO32, IO31 (pins 27, 28) |
+| `rxd` (74HC14 output) | IO41 (position 35) | IO49 (position 29) |
+| `rx_active` | IO42 (position 36) | IO48 (position 30) |
+| `tx_p`, `tx_m` | IO71, IO72 (positions 23, 24) | IO32, IO31 (positions 27, 28) |
 | `clk` (27 MHz on the board) | 4 | 52 |
 | `led_lock_n`, `led_rx_n` (board LEDs) | 15, 16 | 10, 11 |
 | 74HC14 gate used | 1st (PIN 1 → 2) | 3rd (PIN 5 → 6) |
 
 - Fig. 4 for the 9K uses the 3rd gate of the 74HC14 (PIN 5 → 6); the unused inputs 1A and 2A go to RX−, and 4A–6A to 3.3 V
 - The receive circuit sits inside the area enclosed by the two transmit wires (rows 24 and 23, columns W and X). It is close to pins 3 and 6 of the RJ45, and `RXD` drops straight to IO49 (column V) on the inside
-- **Only the two supply wires cross the two transmit wires.** 3.3 V (pin 25, column Z) and GND (pin 26, column Y) are outside the transmit pins, so
+- **Only the two supply wires cross the two transmit wires.** 3.3 V (position 25, column Z) and GND (position 26, column Y) are outside the transmit pins, so
   they cross the wires in columns W and X on rows 15 and 13 to come inside (four semicircular crossings in the figure). **Make these two wires insulated wire**
 - R5 (column S, rows 18–14) has the 3.3 V wire of row 17 passing under its body. Mount the resistor slightly raised (the part bridges over it)
 - U2 is on row 16 (PIN 14–8) and row 13 (PIN 1–7) of columns L–R. The RX− wire goes down column K and is distributed on row 12 to 1A (column L), 2A (column N) and 3A (column P).

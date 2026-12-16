@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: d2b91b648d9c3d4f7e72b654a6a40db6e7c72413
+ja: ef1abfebd6b38ef85fd0cb8a42e2918e4b393a90
 ---
 
 # 8-22 Running the TD4 on an FPGA — TD4.v unchanged, with a divided 5 Hz as its clock
@@ -24,7 +24,7 @@ To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the 
 ## Schematic and wiring diagram
 
 The circuit and the parts are the same as in 8-6 (the schematic is Fig. 1 of 8-6). The constraints file is `sim/22-td4-on-fpga-20k.cst`. The wiring diagram, the wiring of 8-6 with batteries added, is drawn here (Fig. 1).
-The 4 lines of the DIP switch are `in_port` of the TD4, DIO3–DIO0 of the AD3 read `out`, and DIO4 reads `td4_clk` (header pin 9, IO28).
+The 4 lines of the DIP switch are `in_port` of the TD4, DIO3–DIO0 of the AD3 read `out`, and DIO4 reads `td4_clk` (header position 09, IO28).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/22-td4-on-fpga-1.svg)
 
@@ -32,7 +32,7 @@ The 4 lines of the DIP switch are `in_port` of the TD4, DIO3–DIO0 of the AD3 r
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 1 AD3 on pins 1, 2, 5, 8, 9, DIP on 10-13, battery OK
+title: Fig. 1 AD3 on header 01, 02, 05, 08, 09, DIP on 10-13
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -76,9 +76,9 @@ wires:
 
 </details>
 
-- The 20K is inserted from column 10 (Fig. 2 of 8-3). The 5 lines to the AD3 are on header pins 1, 2, 5, 8 and 9, as in 8-6, and the DIP switch is further on, on pins 10–13 (IO25, IO26, IO29, IO30), in columns 33–36
-- Header pin 3 (IO75) of the 20K is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). Pin 4 (IO85) is shared with the TF card slot, so it is skipped too
-- Header pins 6 and 7 of the 20K (IO15, IO16) are also connected to the board LEDs, so they are not used for signals going outside (8-25)
+- The 20K is inserted from column 10 (Fig. 2 of 8-3). The 5 lines to the AD3 are on header positions 01, 02, 05, 08 and 09, as in 8-6, and the DIP switch is further on, on IO25, IO26, IO29, IO30 (positions 10–13), in columns 33–36
+- IO75 (position 03) of the 20K is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). IO85 (position 04) is shared with the TF card slot, so it is skipped too
+- Header positions 06 and 07 of the 20K (IO15, IO16) are also connected to the board LEDs, so they are not used for signals going outside (8-25)
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified). It sits in columns 1–9 on the left.
   Red is only for the + from the batteries to the board's `5V` (column 10). Do not run a wire from the upper + rail to an IO pin
 - The 5 Hz TD4 also runs on batteries away from the PC. Only programming uses the USB-C cable
@@ -161,19 +161,19 @@ wires:
 
 </details>
 
-- The placement and wire colors are the same as Fig. 4 of 8-6. The DIP switch is in columns 37–40, with yellow and orange wires from FPGA pins 17–20 (IO51, IO53, IO54, IO55)
+- The placement and wire colors are the same as Fig. 4 of 8-6. The DIP switch is in columns 37–40, with yellow and orange wires from FPGA IO51, IO53, IO54, IO55 (positions 17–20)
 - The batteries and D<sub>1</sub> sit in columns 1–5 on the left. Red is only for the + from the batteries to the board's `5V` (column 27)
 
 | Signal | 20K | 9K |
 | --- | --- | --- |
 | Clock `clk` (27 MHz) | pin 4 | pin 52 |
 | Button (S1) | pin 88 (`btn`, 1 when pressed. Inverted by the wrapper and passed to `rst_n`) | pin 4 (`rst_n`, 0 when pressed) |
-| `out[3]`–`out[0]` (DIO3–DIO0 of the AD3) | IO73, IO74, IO77, IO27 (header pins 1, 2, 5, 8) | IO38, IO37, IO36, IO39 (header pins 1–4) |
-| `td4_clk` (DIO4 of the AD3) | IO28 (header pin 9) | IO25 (header pin 5) |
-| `sw_n[3]`–`sw_n[0]` (DIP switch) | IO25, IO26, IO29, IO30 (header pins 10–13) | IO51, IO53, IO54, IO55 (header pins 17–20) |
+| `out[3]`–`out[0]` (DIO3–DIO0 of the AD3) | IO73, IO74, IO77, IO27 (header positions 01, 02, 05, 08) | IO38, IO37, IO36, IO39 (header positions 01–04) |
+| `td4_clk` (DIO4 of the AD3) | IO28 (header position 09) | IO25 (header position 05) |
+| `sw_n[3]`–`sw_n[0]` (DIP switch) | IO25, IO26, IO29, IO30 (header positions 10–13) | IO51, IO53, IO54, IO55 (header positions 17–20) |
 | `led_n[0]`–`led_n[3]` (board LEDs) | pins 15, 16, 17, 18 | pins 10, 11, 13, 14 |
 
-- **IO25 of the 9K is header pin 5, a different pin from IO25 of the 20K (header pin 10).** The same number is in a different place, so insert by the "header pin" in the table
+- **IO25 of the 9K is header position 05, a different pin from IO25 of the 20K (header position 10).** The same number is in a different place, so insert by the "header pin" in the table
 - The board clock (pin 52), push button (pin 4) and LEDs (pins 10, 11, 13, 14) follow `led/src/9K_LED_project.cst` of Sipeed's TangNano-9K-example
 
 Synthesis and place-and-route on the 9K were run with the 9K commands of 8-4 (yosys 0.33, nextpnr 0.11.1-54, gowin_pack. Programming not run).
@@ -285,10 +285,10 @@ At 5 Hz there is no worry about timing, but in a fast circuit rewrite it with a 
 module top20k (
     input        clk,       // pin 4. The board's 27 MHz
     input        btn,       // pin 88. Board push button S1 (1 when pressed)
-    input  [3:0] sw_n,      // DIP switch. Header pins 10-13 (IO25, IO26, IO29, IO30). 0 when ON
+    input  [3:0] sw_n,      // DIP switch. IO25, IO26, IO29, IO30 (positions 10-13). 0 when ON
     output [3:0] led_n,     // board LEDs (pins 15-18). Lit by 0
-    output [3:0] out,       // header pins 1, 2, 5, 8 (IO73, IO74, IO77, IO27). DIO3-DIO0 of the AD3
-    output       td4_clk    // header pin 9 (IO28). DIO4 of the AD3
+    output [3:0] out,       // IO73, IO74, IO77, IO27 (positions 01, 02, 05, 08). DIO3-DIO0 of the AD3
+    output       td4_clk    // IO28 (position 09). DIO4 of the AD3
 );
     // For the first 8 clocks after programming, reset even if S1 is not pressed (2-18)
     reg [3:0] por;
@@ -463,7 +463,7 @@ The `top_td4.v` and `tb_td4.v` of the text and the 20K wrapper `sim/22-td4-on-fp
 | 9K nextpnr `top_td4` (`json` of 0.33) | 156.94 MHz for the 27 MHz clock, 249.88 MHz for the TD4 clock | same (`div.clk` 156.94, `slow` 249.88. Usage LUT4 86, ALU 36, DFF 35, IOB 15) | Agrees |
 | 9K nextpnr `top_td4` (`json` of 0.70+16) | LUT 28 (8, 1, 5, 14), ALU 29, FF 35, LUT4 62, 207.34 MHz, 182.25 MHz | same (`div.clk`, `cpu.clock`) | Agrees |
 
-The 20K place and route was run again after moving the pins off header pins 3 (IO75) and 4 (IO85) (the same layout as 8-6). The estimated maximum frequencies changed from 385.06 MHz and 406.67 MHz to 353.86 MHz and 338.29 MHz (the placement changed); the resources used and the bitstream size stayed the same.
+The 20K place and route was run again after moving the pins off IO75 (position 03) and 4 (IO85) (the same layout as 8-6). The estimated maximum frequencies changed from 385.06 MHz and 406.67 MHz to 353.86 MHz and 338.29 MHz (the placement changed); the resources used and the bitstream size stayed the same.
 On 2026-12-15 the automatic reset (`por`) was added to `top20k` and `initial` to `blink`, and the run was repeated. On the 20K, LUT4 grew from 62 to 72 and DFF from 35 to 39. The resources used on the 9K did not change.
 
 Numbers not checked: the measurements with the DIP switch, the LEDs and the AD3 on hardware (20K and 9K).

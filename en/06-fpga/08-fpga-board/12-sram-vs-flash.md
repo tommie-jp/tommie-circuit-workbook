@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 2b4f8dc6c4faea2f93de414c51eaa8d74a3cad99
+ja: 1c08c30083379838f06afc40d8177b905a4c57e0
 ---
 
 # 8-12 Programming that disappears at power-off, and programming that stays
@@ -100,11 +100,11 @@ The three 20K circuits of 8-4, 8-9 and 8-17 (with different numbers of LUTs and 
 
 ## Steps for checking on hardware
 
-Use the `blink` of 8-4 (blinking at 1 Hz) in its 20K form (`sim/04-blink-flow-20k.v` and `.cst`). `blink_out` comes out on header pin 1 (IO73). **Not run**.
+Use the `blink` of 8-4 (blinking at 1 Hz) in its 20K form (`sim/04-blink-flow-20k.v` and `.cst`). `blink_out` comes out on IO73 (position 01). **Not run**.
 
 | Step | What to do | What to look at |
 | --- | --- | --- |
-| 1 | Add one wire to the wiring of 8-3, from `3V3_25` of the Tang Nano 20K (pin 25, column 25 of the upper row) to DIO1 of the AD3. Enable DIO0 (IO73) and DIO1 in Logic | DIO1 is H at 3.3 V |
+| 1 | Add one wire to the wiring of 8-3, from `3V3_25` of the Tang Nano 20K (position 25, column 25 of the upper row) to DIO1 of the AD3. Enable DIO0 (IO73) and DIO1 in Logic | DIO1 is H at 3.3 V |
 | 2 | Write to SRAM (`openFPGALoader -b tangnano20k top.fs`) | the board LED and DIO0 blink at 1 Hz |
 | 3 | Remove the batteries, unplug the USB and plug it back in | **the LED does not blink**. DIO0 does not move (back to the state before programming) |
 | 4 | Write to flash (`--external-flash`. This step checks whether it stays) | programming finishes and the LED blinks |
@@ -132,7 +132,7 @@ and the power is not really cycled.
 ## Wiring diagram
 
 The schematic is Fig. 1 of 8-3 (IO73 and IO74 of the 20K read by DIO0 and DIO1 of the AD3) with a wire added from `3V3_25` to DIO1.
-In this exercise DIO1 goes to `3V3_25` (pin 25) instead of IO74. Placement and battery wiring are the same as Fig. 2 of 8-3, and a full breadboard is used so that the DIO1 wire can go around to the right.
+In this exercise DIO1 goes to `3V3_25` (position 25) instead of IO74. Placement and battery wiring are the same as Fig. 2 of 8-3, and a full breadboard is used so that the DIO1 wire can go around to the right.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/12-sram-vs-flash-1.svg)
 
@@ -140,7 +140,7 @@ In this exercise DIO1 goes to `3V3_25` (pin 25) instead of IO74. Placement and b
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 1 8-3 wiring plus a wire from 3V3 (pin 25) to DIO1
+title: Fig. 1 8-3 wiring plus a wire from 3V3 (position 25) to DIO1
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -172,8 +172,8 @@ wires:
 
 </details>
 
-- The placement is the same as in 8-3 (`@ b10`). IO73 (pin 1) goes from `i10` to DIO0, and `3V3_25` (pin 25) goes from column 25 of the upper row (`a25`) to DIO1
-- The 20K has two 3.3 V pins, 19 and 25. Using pin 25 in the upper row, with the batteries on the left, the yellow wire only crosses the upper strip to the right and meets no other wire.
+- The placement is the same as in 8-3 (`@ b10`). IO73 (position 01) goes from `i10` to DIO0, and `3V3_25` (position 25) goes from column 25 of the upper row (`a25`) to DIO1
+- The 20K has two 3.3 V pins, at positions 19 and 25. Using position 25 in the upper row, with the batteries on the left, the yellow wire only crosses the upper strip to the right and meets no other wire.
   The 20K board covers up to column 30, so the yellow wire comes down between columns 31 and 32. The upper and lower − rails are joined at column 34
 - The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops backflow when USB and the batteries are connected at the same time. Whether it runs when fed from the `5V` pin has not been checked
 - **In this exercise, remove the batteries before the power-cycle steps (3, 5, 6)** (pull the battery + lead out of `a1`).
@@ -192,7 +192,7 @@ On the 9K (8-2), the schematic is Fig. 3 of 8-3 with a wire added from `3V3` to 
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 2 With the 9K, 3V3 is pin 25 (column 33)
+title: Fig. 2 With the 9K, 3V3 is position 25 (column 33)
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -224,7 +224,7 @@ wires:
 
 </details>
 
-- IO38 (pin 1) goes from `j10` to DIO0, and `3V3` (pin 25) goes from column 33 of the upper row (`a33`) to DIO1
+- IO38 (position 01) goes from `j10` to DIO0, and `3V3` (position 25) goes from column 33 of the upper row (`a33`) to DIO1
 - To keep clear of other wires, the yellow wire goes from `a33` around the right end of the board and down
 - The upper and lower − rails are joined at column 41.
   Before the power-cycle steps, pull the battery + lead out of `a1`
@@ -232,9 +232,9 @@ wires:
 
 | Wire | 20K | 9K |
 | --- | --- | --- |
-| DIO0 (blink) | IO73 (pin 1, `i10`) | IO38 (pin 1, `j10`) |
-| DIO1 (power) | `3V3_25` (pin 25, `a25`) | `3V3` (pin 25, `a33`) |
-| Board `5V` / `GND` | pin 40 (`a10`) / pin 39 (`a11`) | pin 31 (`a27`) / pin 26 (`a32`) |
+| DIO0 (blink) | IO73 (position 01, `i10`) | IO38 (position 01, `j10`) |
+| DIO1 (power) | `3V3_25` (position 25, `a25`) | `3V3` (position 25, `a33`) |
+| Board `5V` / `GND` | position 40 (`a10`) / position 39 (`a11`) | position 31 (`a27`) / position 26 (`a32`) |
 
 The programming command changes `-b tangnano20k` to `-b tangnano9k`. On the Gowin page of openFPGALoader, the board names accepted by `-b` with `-m` include `tangnano9k` (`openFPGALoader -m -b BOARD_NAME *.fs`).
 The Tang Nano 9K is not in the `-f` list (Trenz TEC0117, runber, brs-100-gw1nr9, epm11), so this exercise cannot say that `-f` makes it stay on the 9K either (**not verified**).

@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 0bab4bcf3ed4a861ca136c513421098c91822db6
+ja: 9667dab75dbeea742f859ec7f3f04f9a5521f27e
 ---
 
 # 8-25 Changing boards — moving the 20K blinker to the 9K. The same Verilog, with only the device, the constraints file and the button polarity changed
@@ -50,7 +50,7 @@ The wiring diagram shows the 9K plugged into a breadboard so that it can also ru
 - **On old versions of the 9K, the printed S1 and S2 may be swapped.** The revision table of the Sipeed schematic says "2022/10/23 Fixed the silkscreen of S1 and S2". If pressing S1 does nothing, try S2
 - The right-hand header row of the 9K (`IO79`–`IO86`) is 1.8 V. Do not move pins that drove 3.3 V circuits on the 20K to these 8 (0-3)
 - On neither board do you put 5 V on a pin (0-3)
-- When you pick free pins while moving a 9K circuit to the 20K, leave out 7 pins of the 20K. Pin 3 (IO75) is the BL616's boot select (BOOT), and pins 28 (IO86) and 38 (IO76) also go to the BL616. Pins 4 (IO85) and 37 (IO80) also go to the TF card, and pins 21 (IO52) and 22 (IO53) to the HDMI EDID lines (pulled up on the board) (8-2)
+- When you pick free pins while moving a 9K circuit to the 20K, leave out 7 pins of the 20K. IO75 (position 03) is the BL616's boot select (BOOT), and IO86 (position 28) and 38 (IO76) also go to the BL616. IO85 (position 04) and 37 (IO80) also go to the TF card, and IO52 (position 21) and 22 (IO53) to the HDMI EDID lines (pulled up on the board) (8-2)
 
 ## Verilog
 
@@ -212,7 +212,7 @@ wires:
 </details>
 
 - The battery wiring is the same as Fig. 4 of 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Whether it runs when fed into `5V` has not been checked).
-  `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in different places from the 20K
+  `5V` is position 31 (column 27) and `GND` is position 26 (column 32), in different places from the 20K
 - If the rails of your breadboard are split in the middle, bridge the gap in the upper − rail with a wire
 - This exercise watches only the board LED, so nothing is connected to the header signal pins. Programming needs the USB-C cable
 
@@ -274,6 +274,6 @@ Original work. `blink` is the original in 2-7.
   `led/blink_leds/src/blink_leds.cst` (clock, LED), `hdmi/src/hdmi.cst` and `hdmi/src/video_top.v` (button, `PULL_MODE=DOWN`, `~I_rst`), `uart/src/top.cst` (USB serial). The 9K pin numbers are from the 9K section of 8-4 and the table of 8-2
 - The 9K button connections (S1 = pin 4, S2 = pin 3) and the record of the silkscreen fix: pages 1 and 2 of the [Sipeed schematic of the Tang Nano 9K (3674)](https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_nano_9K_3674_schematics.pdf). The net names (such as `PIN3_IOT2A_BUTTON_S1_1V8`) keep the old labels, so S1 and S2 look swapped there. A report of the same connections on a current board: [nanopynq issue #59](https://github.com/fabricgate/nanopynq/issues/59)
 - Header bank voltages: the legends of the pinout diagrams on the two pages above
-- 20K header pin 3 (IO75) going to the BL616's GPIO_2 (`BL616_BOOT`), pins 28 (IO86) and 38 (IO76) also going to the BL616, pins 4 (IO85) and 37 (IO80) going to the TF card, and pins 21 (IO52) and 22 (IO53) going to the HDMI EDID lines: [Sipeed's Tang Nano 20K schematic (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic)
+- 20K IO75 (position 03) going to the BL616's GPIO_2 (`BL616_BOOT`), IO86 (position 28) and 38 (IO76) also going to the BL616, IO85 (position 04) and 37 (IO80) going to the TF card, and IO52 (position 21) and 22 (IO53) going to the HDMI EDID lines: [Sipeed's Tang Nano 20K schematic (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic)
 - Commands (`-family gw2a`, `--device`, `--vopt family=…`, `gowin_pack -d …`): `examples/Makefile` in [Apicula](https://github.com/YosysHQ/apicula)
 - Board names for programming (`tangnano9k`, `tangnano20k`): `doc/boards.yml` in [openFPGALoader](https://github.com/trabucayre/openFPGALoader)

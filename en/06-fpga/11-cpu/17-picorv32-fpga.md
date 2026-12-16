@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1、最上位のリセットの作りは 11-12)
 board: BB
 device: FPGA
-ja: 2f042422b919218ccbb493e57a2355719e35d02b
+ja: 617c4913418eab5d14338d470d8b7817e70f1efc
 ---
 
 # 11-17 Putting PicoRV32 on a real FPGA — comparing the same machine code with the Soft-FPGA
@@ -28,17 +28,17 @@ The circuit uses the same breadboard as 11-12 (Tang Nano 20K, USB-serial adapter
 
 | Header pin (role in 11-12) | Role in this exercise | AD3 |
 | --- | --- | --- |
-| pin 5, IO77 (`TXD`) | `uart_tx`. To the RXD of the USB serial | DIO0 |
-| pin 1, IO73 (`KBD`) | `pin0`. Output pin 0 | DIO2 |
-| pin 2, IO74 (`DSP`) | `dbg_trap`. 1 when the CPU stops | DIO3 |
-| pin 8, IO27 (`RXD`) | not used. **Remove the wire from the TXD of the USB serial** | (DIO1 not used) |
+| IO77 (position 05, `TXD`) | `uart_tx`. To the RXD of the USB serial | DIO0 |
+| IO73 (position 01, `KBD`) | `pin0`. Output pin 0 | DIO2 |
+| IO74 (position 02, `DSP`) | `dbg_trap`. 1 when the CPU stops | DIO3 |
+| IO27 (position 08, `RXD`) | not used. **Remove the wire from the TXD of the USB serial** | (DIO1 not used) |
 
 All header pins of the 20K are 3.3 V (8-25). Use a USB-serial adapter with 3.3 V signals (11-12).
-Pin 3 (IO75) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). Pin 4 (IO85) also goes to the board's TF card slot, so it is not used from 11-12 on (8-2).
-Pins 6, 7 and 15-18 (IO15-IO20) are also connected to the board's LEDs (8-25), so they are not used for signals brought out.
+IO75 (position 03) is wired on the board to the BL616's boot strap (BOOT), so it is not used (8-2). IO85 (position 04) also goes to the board's TF card slot, so it is not used from 11-12 on (8-2).
+Header positions 06, 07 and 15-18 (IO15-IO20) are also connected to the board's LEDs (8-25), so they are not used for signals brought out.
 IO27's wire is removed because this circuit does not use IO27, and how unused pins are handled is decided by the tools. With the wire removed there is no risk of fighting the USB serial output.
 In 15-8 the same design was assigned to the 20K board's USB serial (pin 69) and LEDs (pins 15 and 16). In this exercise the period of `pin0` is measured with the AD3, so it goes to the header.
-The wiring for running on batteries is also as in Fig. 3 of 11-12 (from battery + through D<sub>1</sub> to the board's `5V` (pin 40). As in 8-3, whether it runs when fed from `5V` has not been checked).
+The wiring for running on batteries is also as in Fig. 3 of 11-12 (from battery + through D<sub>1</sub> to the board's `5V` (position 40). As in 8-3, whether it runs when fed from `5V` has not been checked).
 
 ## Decisions
 
@@ -103,9 +103,9 @@ endmodule
 module top20k (
     input  clk,        // pin 4. 27 MHz
     input  btn,        // pin 88. S1 (1 when pressed)
-    output uart_tx,    // header pin 5. FPGA pin 77
-    output pin0,       // header pin 1. FPGA pin 73
-    output dbg_trap    // header pin 2. FPGA pin 74
+    output uart_tx,    // header position 05. FPGA pin 77
+    output pin0,       // header position 01. FPGA pin 73
+    output dbg_trap    // header position 02. FPGA pin 74
 );
     top u (.clk(clk), .rst_n(~btn), .uart_tx(uart_tx), .pin0(pin0), .dbg_trap(dbg_trap));
 endmodule
@@ -221,10 +221,10 @@ On the 9K, use Fig. 6 and Fig. 7 of 11-12 (the 9K figures) for the breadboard as
 
 | Signal | 20K header (FPGA pin) | 9K header (FPGA pin) | AD3 |
 | --- | --- | --- | --- |
-| `uart_tx` (TXD of 11-12) | pin 5 (IO77) | pin 7 (IO27) | DIO0 |
-| `pin0` (KBD of 11-12) | pin 1 (IO73) | pin 5 (IO25) | DIO2 |
-| `dbg_trap` (DSP of 11-12) | pin 2 (IO74) | pin 6 (IO26) | DIO3 |
-| not used (RXD of 11-12). Remove the wire from the TXD of the USB serial | pin 8 (IO27) | pin 8 (IO28) | (DIO1 not used) |
+| `uart_tx` (TXD of 11-12) | IO77 (position 05) | IO27 (position 07) | DIO0 |
+| `pin0` (KBD of 11-12) | IO73 (position 01) | IO25 (position 05) | DIO2 |
+| `dbg_trap` (DSP of 11-12) | IO74 (position 02) | IO26 (position 06) | DIO3 |
+| not used (RXD of 11-12). Remove the wire from the TXD of the USB serial | IO27 (position 08) | IO28 (position 08) | (DIO1 not used) |
 | Clock (27 MHz) | on the board (pin 4) | on the board (pin 52) | — |
 | Reset button S1 | on the board (pin 88, 1 when pressed) | on the board (pin 4, **0 when pressed**) | — |
 
@@ -295,7 +295,7 @@ PASS (all)
 
 ## Connecting with a terminal
 
-1. Remove the IO27 (header pin 8) wire, then program `rv20k.fs` into the Tang Nano 20K
+1. Remove the IO27 (header position 08) wire, then program `rv20k.fs` into the Tang Nano 20K
 2. Open the USB serial port on the PC. 115 200 bps, 8 bits, no parity, 1 stop bit (`picocom -b 115200 /dev/ttyUSB0` or similar)
 3. Press and release S1. One line `Hello, RISC-V!` appears in the terminal. One line each time it is pressed
 4. After that, `pin0` (IO73) keeps putting out an 899 Hz square wave

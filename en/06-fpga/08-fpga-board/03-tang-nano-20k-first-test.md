@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 304d4b7c1b3acf2ccd72dee4f5b8e0c6a6790850
+ja: 58af1ef5e987ccccd830b79cce7d766bc8d6d1eb
 ---
 
 # 8-3 When the Tang Nano 20K arrives — install the tools and check the factory behavior, the programmer, the LEDs and the buttons
@@ -311,7 +311,7 @@ wires:
 - The pin names of U1 are the FPGA pin numbers of the Sipeed pinout diagram with `IO` in front (`IO73` is FPGA pin 73).
   The number on the left (`01`–`40`) is the header pin number, which is not the FPGA pin number
 - IO73 and IO74 are 3.3 V pins. Every header pin of the 20K is 3.3 V (8-2)
-- `5V` (pin 40) and `3V3_19`, `3V3_25` (pins 19 and 25) are power pins. In this exercise nothing is connected to them
+- `5V` (position 40) and `3V3_19`, `3V3_25` (positions 19 and 25) are power pins. In this exercise nothing is connected to them
 
 ### Parts
 
@@ -370,9 +370,10 @@ wires:
 
 - The two header rows of the Tang Nano 20K are 8 pitches (20.32 mm) apart. Insert it across the gap of the breadboard, in rows b and h (`@ b10`).
   Outside it, 1 hole (row a) is left above and 2 holes (rows i and j) below
-- Pins 1–20 are in the lower row (row h) and pins 21–40 in the upper row (row b). The USB-C is on the pin 1 side (left). The board covers columns 10–29
+- A "position" is the number beside a pin name in the figures (the order counted from the end of the header). It is not printed on the board and is not an FPGA pin number (8-2)
+- Positions 01–20 are in the lower row (row h) and positions 21–40 in the upper row (row b). The USB-C is on the position 01 side (left). The board covers columns 10–29
 - Take the wires from the outer holes. The holes of rows c to g are under the board's PCB and are not used
-- GND (pin 39) is in column 11 of the upper row. Run it from a11 up to the upper − rail, and join the upper and lower − rails at column 30
+- GND (position 39) is in column 11 of the upper row. Run it from a11 up to the upper − rail, and join the upper and lower − rails at column 30
 - Wire colors: black only for GND. Green and yellow for the DIO of the AD3. Red only for the + from the batteries to the board's `5V`
 - If your board has no pin headers, solder the headers on first. If a header is bent, the two rows do not go in at the same time
 
@@ -382,7 +383,7 @@ After programming, the board can run away from the PC on 3 AA batteries (4.5 V).
 Programming and the UART to the PC need the USB-C cable, so the batteries are for running a programmed circuit away from the PC.
 
 - Put the battery + into column 1 (`a1`), through the Schottky diode D<sub>1</sub> (1N5819. `b1` is the anode, and the cathode on the striped side is `b5`),
-  to the upper + rail (from `a5`). From the + rail, run a red wire down to the board's `5V` (pin 40, column 10). The battery − goes to the upper − rail.
+  to the upper + rail (from `a5`). From the + rail, run a red wire down to the board's `5V` (position 40, column 10). The battery − goes to the upper − rail.
   D<sub>1</sub> is in row b to keep clear of the drawing of the USB-C cable
 - **D<sub>1</sub> stops the USB 5 V from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V across D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated). With USB connected, the USB 5 V is higher, so the board takes its power from USB
@@ -396,7 +397,7 @@ Programming and the UART to the PC need the USB-C cable, so the batteries are fo
 <details><summary>Schematic, wiring diagram and board name for the 9K (Fig. 3, Fig. 4)</summary>
 
 The 9K (8-2) fits the same way. Its header rows are 9 pitches (22.8 mm) apart, so insert it in rows b and i. The board is long (24 columns), so use a full breadboard (63 columns). As with the 20K, insert it from column 10 and leave columns 1–9 on the left for the batteries and the diode.
-Where the 20K has IO73 and IO74 (pins 1 and 2), the 9K has IO38 and IO37.
+Where the 20K has IO73 and IO74 (positions 01 and 02), the 9K has IO38 and IO37.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/03-tang-nano-20k-first-test-2.svg)
 
@@ -432,7 +433,7 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 With the Tang Nano 9K, AD3 to pins 1, 2 (IO38, IO37)
+title: Fig. 4 With the Tang Nano 9K, AD3 to IO38, IO37 (positions 01, 02)
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -465,7 +466,7 @@ wires:
 </details>
 
 - The rows that face each other are a↔h, b↔i and c↔j; with b↔i, 1 hole (rows a and j) is left outside. The holes of rows c to h are under the board's PCB
-- Pins 1–24 are in the lower row (row i) and pins 25–48 in the upper row (row b). `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in other places than on the 20K
+- Positions 01–24 are in the lower row (row i) and positions 25–48 in the upper row (row b). `5V` is position 31 (column 27) and `GND` is position 26 (column 32), in other places than on the 20K
 - **`IO79`–`IO86` in the right column are 1.8 V**, so this book does not use them for measured lines (0-3). IO38 and IO37 are 3.3 V
 - The battery + goes from `a1` through D<sub>1</sub> (`c1` is the anode, `c5` the cathode) to the + rail, and from the + rail to `5V` (`a27`). The − rails are joined top and bottom at column 39
 - If the rails of your full breadboard are split in the middle, bridge the gap in the upper and lower − rails with a wire

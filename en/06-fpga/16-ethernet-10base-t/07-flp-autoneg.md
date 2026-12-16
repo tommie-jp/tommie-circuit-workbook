@@ -7,7 +7,7 @@ tier: 300
 source: 自作。手順は UNH-IOL の Clause 28 の解説から
 board: PF
 device: FPGA
-ja: fa60d2f724e3ee25faeb9d5f3a202f06f4cac418
+ja: 6c99dc0efa2b7ea2f7a5f3e3381914ad19f78b46
 ---
 
 # 16-7 Announcing full duplex with FLP bursts — auto-negotiation up to the Ack

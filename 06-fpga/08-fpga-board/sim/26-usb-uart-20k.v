@@ -5,8 +5,8 @@ module top20k (
     input  rxd,        // 70 番ピン。PC → FPGA (ボードの USB シリアル)
     output txd,        // 69 番ピン。FPGA → PC
     output err_n,      // 15 番ピン。ボードの LED (0 で点く)
-    output rxd_mon,    // 73 番ピン (ヘッダの 1 番)。rxd の写し
-    output txd_mon     // 74 番ピン (ヘッダの 2 番)。txd の写し
+    output rxd_mon,    // 73 番ピン (ヘッダの並び 01)。rxd の写し
+    output txd_mon     // 74 番ピン (ヘッダの並び 02)。txd の写し
 );
     top u (.clk(clk), .rst_n(~btn), .rxd(rxd), .txd(txd), .err_n(err_n),
            .rxd_mon(rxd_mon), .txd_mon(txd_mon));

@@ -3,7 +3,7 @@ module top (
     input  clk,        // 4 番ピン。ボードの 27 MHz
     input  rst,        // 88 番ピン。ボードの押しボタン S1 (押すと 1)
     output led_n,      // 15 番ピン。ボードの LED (0 で点く)
-    output blink_out   // 73 番ピン (ヘッダの 1 番)。ブレッドボードへ出して AD3 で測る
+    output blink_out   // 73 番ピン (ヘッダの並び 01)。ブレッドボードへ出して AD3 で測る
 );
     wire led;
 

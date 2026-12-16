@@ -8,7 +8,7 @@
 #   - Etherbone (hardware UDP/IP, answers ARP and ping) at 192.168.1.50, sharing the PHY with
 #     the CPU's Ethernet MAC (BIOS netboot over TFTP) at 192.168.1.51, TFTP server 192.168.1.100
 #   - link_up on IO42 (the RJ45 kit's green LED)
-#   Header pin 3 (IO75) is the BL616's boot strap, so it is left alone.
+#   IO75 (header position 3, not an FPGA pin number) is the BL616's boot strap, so it is left alone.
 #
 # Needs a LiteX/LiteEth newer than the 2026.08 release (liteeth/phy/serial/baset.py).
 #

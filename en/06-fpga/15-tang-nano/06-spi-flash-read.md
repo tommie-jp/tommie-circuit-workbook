@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: be17c21087e8b3477cdac8cbeff560f53c848f84
+ja: 83051aafc60a87083ebe0e123591447ed552a30f
 ---
 
 # 15-6 Reading Data from the SPI Flash — Reading the Configuration Flash from Your Own Circuit
@@ -370,8 +370,8 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`) and, through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`), to
-  the top + rail (from `a5`). A red wire runs down from the + rail to the board's `5V` (pin 40, column 10).
-  The battery − goes to the top − rail, and the board's `GND` (pin 39, column 11) also goes to the − rail
+  the top + rail (from `a5`). A red wire runs down from the + rail to the board's `5V` (position 40, column 10).
+  The battery − goes to the top − rail, and the board's `GND` (position 39, column 11) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on the VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, the 5 V of USB is higher, so the board takes its power from USB
 - The board is inserted from column 10, leaving columns 1–9 on the left free for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)
@@ -475,8 +475,8 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`) and, through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`), to
-  the top + rail (from `a5`). A red wire runs down from the + rail to the board's `5V` (pin 31, column 27).
-  The battery − goes to the top − rail, and the board's `GND` (pin 26, column 32) also goes to the − rail
+  the top + rail (from `a5`). A red wire runs down from the + rail to the board's `5V` (position 31, column 27).
+  The battery − goes to the top − rail, and the board's `GND` (position 26, column 32) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as on the VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops by about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, the 5 V of USB is higher, so the board takes its power from USB
 - The board is inserted from column 10, leaving columns 1–9 on the left free for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)

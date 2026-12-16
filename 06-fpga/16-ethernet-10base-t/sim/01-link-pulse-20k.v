@@ -1,9 +1,9 @@
 // Tang Nano 20K で 16-1 のリンクパルスを出す最上位。top_nlp と違うのはピンの番号だけ
 module top_nlp_20k (
     input  clk,        // 4 番ピン。ボードの 27 MHz
-    output tx_p,       // IO71 (ヘッダの 23 番)。R2 (47 Ω) を通って RJ45 のピン 1
-    output tx_m,       // IO72 (ヘッダの 24 番)。R1 (47 Ω) を通って RJ45 のピン 2
-    output beat,       // IO42 (ヘッダの 36 番)。リンクパルス 32 発ごとに反転する。間隔を測る線
+    output tx_p,       // IO71 (ヘッダの並び 23)。R2 (47 Ω) を通って RJ45 のピン 1
+    output tx_m,       // IO72 (ヘッダの並び 24)。R1 (47 Ω) を通って RJ45 のピン 2
+    output beat,       // IO42 (ヘッダの並び 36)。リンクパルス 32 発ごとに反転する。間隔を測る線
     output led_lock_n, // 15 番ピン。ボードの LED。PLL が locked したら点く
     output led_beat_n  // 16 番ピン。ボードの LED。beat と同じ動きを見る
 );

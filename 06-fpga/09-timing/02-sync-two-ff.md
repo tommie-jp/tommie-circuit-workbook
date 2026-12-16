@@ -264,8 +264,8 @@ gowin_pack -d GW2A-18C -o t.fs p.json
 
 ## 回路図
 
-8-3 の接続に、AD3 の DIO2 (Patterns の出力) から IO77 (ヘッダ 5 番) への線を足した。DIO0・DIO1 (Logic) で IO73・IO74 を読む。
-ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
+8-3 の接続に、AD3 の DIO2 (Patterns の出力) から IO77 (並び 05) への線を足した。DIO0・DIO1 (Logic) で IO73・IO74 を読む。
+ヘッダの IO75 (並び 03) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/02-sync-two-ff-1.svg)
 
@@ -317,7 +317,7 @@ AD3 の DIO は **3.3 V** にそろえる (0-4)。
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図4 配線は 8-3 のまま、DIO2 (i14) を足す。IO77 は下の列の 5 番ピン
+title: 図4 配線は 8-3 のまま、DIO2 (i14) を足す。IO77 は下の列の並び 05
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -354,13 +354,13 @@ wires:
 - 信号は 1 MHz 以下で、ブレッドボードの範囲 (3 MHz 以下) に収まる。27 MHz のクロックはボードの上だけを通る
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
   **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
-- 20K の `5V` は 40 番 (10 列)、`GND` は 39 番 (11 列)
+- 20K の `5V` は並び 40 (10 列)、`GND` は並び 39 (11 列)
 
 ### Tang Nano 9K で組むとき
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル (図6・図7)</summary>
 
-9K (8-2) では、8-3 の図4 と同じ置き方 (full のブレッドボードの `@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0〜DIO2 を下の列の 1〜3 番ピンへつなぐ。
+9K (8-2) では、8-3 の図4 と同じ置き方 (full のブレッドボードの `@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0〜DIO2 を下の列の並び 01〜03 へつなぐ。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/02-sync-two-ff-2.svg)
 
@@ -398,7 +398,7 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図7 9K で組むとき。DIO0〜DIO2 は 1〜3 番ピン (IO38〜IO36) へ
+title: 図7 9K で組むとき。DIO0〜DIO2 は IO38〜IO36 (並び 01〜03) へ
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -434,9 +434,9 @@ wires:
 | 信号 | 20K のピン | 9K のピン |
 | --- | --- | --- |
 | `clk` (ボードの 27 MHz) | 4 | 52 (8-25) |
-| `sync_out` (DIO0) | ヘッダ 1 番 = IO73 | ヘッダ 1 番 = IO38 |
-| `ff1_out` (DIO1) | ヘッダ 2 番 = IO74 | ヘッダ 2 番 = IO37 |
-| `async_in` (DIO2) | ヘッダ 5 番 = IO77 | ヘッダ 3 番 = IO36 |
+| `sync_out` (DIO0) | IO73 (並び 01) | IO38 (並び 01) |
+| `ff1_out` (DIO1) | IO74 (並び 02) | IO37 (並び 02) |
+| `async_in` (DIO2) | IO77 (並び 05) | IO36 (並び 03) |
 
 制約ファイルで替わるのは `IO_LOC` の 4 行だけ (`IO_PORT` の行は 20K と同じ)。置き場は `sim/02-sync-two-ff.cst`。
 最上位の `top_sync2.v` は同じ物を使う (ピンの番号は注釈が違うだけ)。
@@ -460,7 +460,7 @@ gowin_pack -d GW1N-9C -o t.fs p.json
 
 - 合成した結果は 20K と同じ DFF 2・IBUF 2・OBUF 2・LUT 0
 - 配置配線の見積りの `Max frequency for clock` は 1166.86 MHz (20K は 3759.40 MHz)。どちらも FF から FF へ線が 1 本あるだけの経路の値である
-- 9K の `5V` は 31 番 (27 列)、`GND` は 26 番 (32 列) で、20K と場所が違う (8-3)
+- 9K の `5V` は並び 31 (27 列)、`GND` は並び 26 (32 列) で、20K と場所が違う (8-3)
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この題の線には使わない (0-3)。IO36〜IO38 は 3.3 V
 - 書き込むときのボードの名前は `tangnano9k` (未実行)
 

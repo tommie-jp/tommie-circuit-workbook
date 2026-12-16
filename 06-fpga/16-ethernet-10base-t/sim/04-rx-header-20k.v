@@ -1,10 +1,10 @@
 // Tang Nano 20K で 16-4 を動かす最上位。top_hdr と違うのはピンの番号だけ
 module top_hdr_20k (
     input  clk,        // 4 番ピン。ボードの 27 MHz
-    input  rxd,        // IO41 (ヘッダの 35 番)。74HC14 の出力 (RXD)
-    output tx_p,       // IO71 (ヘッダの 23 番)
-    output tx_m,       // IO72 (ヘッダの 24 番)
-    output rx_active,  // IO42 (ヘッダの 36 番)。AD3 で見る
+    input  rxd,        // IO41 (ヘッダの並び 35)。74HC14 の出力 (RXD)
+    output tx_p,       // IO71 (ヘッダの並び 23)
+    output tx_m,       // IO72 (ヘッダの並び 24)
+    output rx_active,  // IO42 (ヘッダの並び 36)。AD3 で見る
     output uart_txd,   // 69 番ピン。ボードの USB シリアルの FPGA → PC (8-26)
     output led_lock_n, // 15 番ピン。ボードの LED。PLL が locked したら点く
     output led_good_n  // 16 番ピン。ボードの LED。自分宛てで CRC の合ったフレームを受けるたびに点いたり消えたりする

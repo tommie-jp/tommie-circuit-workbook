@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: de91d2cb2cb5e5e4a547df54ed514ac3875806fc
+ja: 188e84a588450e27f8a84ee781c7e09049cc7590
 ---
 
 # 9-2 Receive an outside signal with two flip-flops
@@ -265,8 +265,8 @@ gowin_pack -d GW2A-18C -o t.fs p.json
 
 ## Schematic
 
-A wire from DIO2 of the AD3 (the Patterns output) to IO77 (header pin 5) is added to the connections of 8-3. DIO0 and DIO1 (Logic) read IO73 and IO74.
-Header pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
+A wire from DIO2 of the AD3 (the Patterns output) to IO77 (header position 05) is added to the connections of 8-3. DIO0 and DIO1 (Logic) read IO73 and IO74.
+IO75 (position 03) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/02-sync-two-ff-1.svg)
 
@@ -318,7 +318,7 @@ Set the DIO of the AD3 to **3.3 V** (0-4).
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 Wiring as in 8-3 plus DIO2 (i14). IO77 is lower pin 5
+title: Fig. 4 Wiring as in 8-3 plus DIO2 (i14). IO77 is lower-row position 05
 board: half
 parts:
   U1: tang-nano-20k @ b10
@@ -355,13 +355,13 @@ wires:
 - The signals are 1 MHz or less, within the range of the breadboard (3 MHz or less). The 27 MHz clock stays on the board
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time).
   **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs a USB-C cable
-- On the 20K, `5V` is pin 40 (column 10) and `GND` is pin 39 (column 11)
+- On the 20K, `5V` is position 40 (column 10) and `GND` is position 39 (column 11)
 
 ### Building it with the Tang Nano 9K
 
 <details><summary>Schematic, wiring diagram, pin map and constraint file for the 9K (Fig. 6, Fig. 7)</summary>
 
-On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left), and connect DIO0–DIO2 to pins 1–3 of the lower row.
+On the 9K (8-2), use the same placement as Fig. 4 of 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left), and connect DIO0–DIO2 to positions 01–03 of the lower row.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/circuit/02-sync-two-ff-2.svg)
 
@@ -399,7 +399,7 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 7 With the 9K. DIO0-DIO2 to pins 1-3 (IO38-IO36)
+title: Fig. 7 With the 9K. DIO0-DIO2 to header 01-03 (IO38-IO36)
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -435,9 +435,9 @@ wires:
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
 | `clk` (the board's 27 MHz) | 4 | 52 (8-25) |
-| `sync_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
-| `ff1_out` (DIO1) | header pin 2 = IO74 | header pin 2 = IO37 |
-| `async_in` (DIO2) | header pin 5 = IO77 | header pin 3 = IO36 |
+| `sync_out` (DIO0) | IO73 (position 01) | IO38 (position 01) |
+| `ff1_out` (DIO1) | IO74 (position 02) | IO37 (position 02) |
+| `async_in` (DIO2) | IO77 (position 05) | IO36 (position 03) |
 
 Only the 4 `IO_LOC` lines of the constraint file change (the `IO_PORT` lines are the same as for the 20K). The file is `sim/02-sync-two-ff.cst`.
 The top level `top_sync2.v` is the same (only the pin numbers in the comments differ).
@@ -461,7 +461,7 @@ gowin_pack -d GW1N-9C -o t.fs p.json
 
 - The synthesis result is DFF 2, IBUF 2, OBUF 2, LUT 0, the same as for the 20K
 - The place-and-route estimate `Max frequency for clock` is 1166.86 MHz (3759.40 MHz on the 20K). Both are values of a path with only one wire from FF to FF
-- On the 9K, `5V` is pin 31 (column 27) and `GND` is pin 26 (column 32), in different places from the 20K (8-3)
+- On the 9K, `5V` is position 31 (column 27) and `GND` is position 26 (column 32), in different places from the 20K (8-3)
 - **`IO79`–`IO86` in the right row are 1.8 V**, so they are not used for the wires of this exercise (0-3). IO36–IO38 are 3.3 V
 - The board name for programming is `tangnano9k` (not run)
 

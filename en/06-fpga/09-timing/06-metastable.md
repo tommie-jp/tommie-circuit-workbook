@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 21ffebcb2f57371691b0681b23cd53b935778ca7
+ja: e6b9dfa80ccd012c9e66c4e581045b047ecc1f2f
 ---
 
 # 9-6 Seeing metastability
@@ -134,7 +134,7 @@ FFa is drawn upside down (the CLK pin on top). The CLK wire crosses the IN wire 
 - The top level `top_meta` (`sim/06-metastable-top.v`) sets a 16-bit counter to 0xFFFF when `err` becomes 1, and
   holds `err_out` at 1 while it counts down to 0 (65535 clocks = 2.43 ms). The on-board LED (pin 15) stays lit once any disagreement has occurred
 
-The pins are the same as in 9-2. IO77 (header pin 5) is the input (from DIO2 of the AD3), IO74 is `sync_out` (to DIO1), IO73 is `err_out` (to DIO0).
+The pins are the same as in 9-2. IO77 (header position 05) is the input (from DIO2 of the AD3), IO74 is `sync_out` (to DIO1), IO73 is `err_out` (to DIO0).
 The constraints are `sim/06-metastable-20k.cst` (`sim/02-sync-two-ff-20k.cst` of 9-2 with pin 15 for `led_n` added).
 
 ## Synthesis and place-and-route
@@ -286,7 +286,7 @@ wires:
 
 </details>
 
-- Placement is the same as Fig. 2 of 8-3 (`@ b10`). DIO0 and DIO1 go to pins 1 and 2 of the bottom row (IO73, IO74, `i10`, `i11`), and DIO2 to pin 5 (IO77, `i14`). Pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2)
+- Placement is the same as Fig. 2 of 8-3 (`@ b10`). DIO0 and DIO1 go to positions 01 and 02 of the bottom row (IO73, IO74, `i10`, `i11`), and DIO2 to IO77 (position 05, `i14`). IO75 (position 03) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2)
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time).
   **Whether the board runs when fed from the `5V` pin has not been checked** (8-3). Programming needs the USB-C cable
 - The on-board LED (pin 15) is on the board itself and needs no wiring
@@ -341,9 +341,9 @@ wires:
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
 | `clk` (the board's 27 MHz) | 4 (8-25) | 52 |
-| `err_out` (DIO0) | header pin 1 = IO73 | header pin 1 = IO38 |
-| `sync_out` (DIO1) | header pin 2 = IO74 | header pin 2 = IO37 |
-| `async_in` (DIO2) | header pin 5 = IO77 | header pin 3 = IO36 |
+| `err_out` (DIO0) | IO73 (position 01) | IO38 (position 01) |
+| `sync_out` (DIO1) | IO74 (position 02) | IO37 (position 02) |
+| `async_in` (DIO2) | IO77 (position 05) | IO36 (position 03) |
 | `led_n` (on-board LED, lit at 0) | 15 (8-25) | 10 |
 
 Only the 5 `IO_LOC` lines change in the constraints file. The file is `sim/06-metastable.cst` (`sync2.cst` of 9-2 with pin 10 for `led_n` added).

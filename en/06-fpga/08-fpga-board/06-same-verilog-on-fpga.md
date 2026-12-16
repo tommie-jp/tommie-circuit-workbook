@@ -7,7 +7,7 @@ tier: 50
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
-ja: 4bd19c0fcee34efc8c382b2f30486f3e376f4d5d
+ja: 0a79a286f6df632ac8f1323d489da0d71aba6527
 ---
 
 # 8-6 Running the same Verilog that ran on the Pico 2 on an FPGA
@@ -88,11 +88,11 @@ IO_LOC "out[0]" 27;
 IO_PORT "out[0]" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- The DIP switch is on header pins 10–13 (IO25, IO26, IO29, IO30). They are pulled up inside the FPGA; turning a position ON pulls it to GND and makes it 0. gates uses only positions 1 and 2 (IO25, IO26)
+- The DIP switch is on IO25, IO26, IO29, IO30 (positions 10–13). They are pulled up inside the FPGA; turning a position ON pulls it to GND and makes it 0. gates uses only positions 1 and 2 (IO25, IO26)
 - The board LEDs are pins 15, 16, 17 and 18 (4 of the 6. 8-25)
-- The AD3 reads header pins 1, 2, 5, 8 and 9 (IO73, IO74, IO77, IO27, IO28). Every header pin of the 20K is 3.3 V (8-2)
-- Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). Pin 4 (IO85) is shared with the TF card slot, so it is skipped too
-- Header pins 6 and 7 (IO15, IO16) and 15–18 (IO17, IO20, IO19, IO18) of the 20K are the same pins as the board LEDs (8-25).
+- The AD3 reads IO73, IO74, IO77, IO27, IO28 (positions 01, 02, 05, 08 and 09). Every header pin of the 20K is 3.3 V (8-2)
+- IO75 (position 03) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). IO85 (position 04) is shared with the TF card slot, so it is skipped too
+- IO15, IO16 (positions 06 and 07) and 15–18 (IO17, IO20, IO19, IO18) of the 20K are the same pins as the board LEDs (8-25).
   Used for outgoing signals or the DIP switch, they would light the LEDs too, so they were avoided
 
 ### lint
@@ -197,8 +197,8 @@ wires:
 </details>
 
 - Position k of the DIP switch is the contact between `Ak` and `Bk`. The A side goes to the FPGA pins and the B side is tied together to GND. The pull-up resistors are inside the FPGA (`PULL_MODE=UP`), so the figure has no resistors
-- The numbers on the left of U1 (`01`–`40`) are the header pin numbers. The DIP switch is on pins 10–13 and the AD3 on pins 1, 2, 5, 8 and 9, both in the left row
-- The AD3 GND goes to GND on the same line as the DIP switch GND. The board GND is pin 39 (`GND39`)
+- The numbers on the left of U1 (`01`–`40`) are the header positions (counted from the end). The DIP switch is on positions 10–13 and the AD3 on positions 01, 02, 05, 08 and 09, both in the left row
+- The AD3 GND goes to GND on the same line as the DIP switch GND. The board GND is `GND39` (position 39)
 - DIP positions 3 and 4 and `td4_clk` (IO28 → DIO4) are used by TD4 in 8-22. This exercise looks only at positions 1 and 2 and `out`
 - Not in the figure: the board LEDs (pins 15, 16, 17, 18), the 27 MHz clock (pin 4) and the push button (pin 88) are connected to the FPGA on the board
 
@@ -225,7 +225,7 @@ Only the battery voltage (about 4.2 V, calculated value) comes to the + rail of 
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 2 DIP on pins 10-13, AD3 on 1, 2, 5, 8, 9, battery OK
+title: Fig. 2 DIP on header 10-13, AD3 on 01, 02, 05, 08, 09
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -270,9 +270,9 @@ wires:
 </details>
 
 - The Tang Nano 20K sits as in 8-3 (`@ b10`, batteries in columns 1–9 on the left). The DIP switch goes across the gap in columns 32–35. Positions 1–4 (the A side) are the lower row
-- Yellow and orange wires alternate from header pins 10–13 (`j19`–`j22`) to the lower row (A). The upper row (B) goes from row a down to the upper − rail
-- The upper − rail connects to GND (pin 39) at a11. It is joined to the lower − rail at column 36. The AD3 GND goes to the lower − rail
-- DIO3–DIO0 and DIO4 of the AD3 connect to header pins 1, 2, 5, 8 and 9 (`i10`, `i11`, `i14`, `i17`, `i18`). Pins 3 (IO75, BL616 boot select), 4 (IO85, TF card) and 6, 7 (IO15, IO16, board LEDs) are skipped
+- Yellow and orange wires alternate from header positions 10–13 (`j19`–`j22`) to the lower row (A). The upper row (B) goes from row a down to the upper − rail
+- The upper − rail connects to GND (position 39) at a11. It is joined to the lower − rail at column 36. The AD3 GND goes to the lower − rail
+- DIO3–DIO0 and DIO4 of the AD3 connect to header positions 01, 02, 05, 08 and 09 (`i10`, `i11`, `i14`, `i17`, `i18`). IO75 (position 03, BL616 boot select), 4 (IO85, TF card) and 6, 7 (IO15, IO16, board LEDs) are skipped
 - Wire colors: black is GND only. Yellow and orange are the DIP switch, green is DIO0–DIO3 of the AD3, purple is the TD4 clock. Red is only the + from the batteries to the board's `5V`
 - On a full 63-column breadboard whose rails are split in the middle, bridge the split with a wire (Fig. 2 uses the − rail up to column 36)
 - It does not fit on a half (30-column) breadboard. The Tang Nano 20K covers up to column 29, so the 4 columns of the DIP switch do not fit
@@ -283,8 +283,8 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table and constraints file for the 9K (Fig. 3, Fig. 4)</summary>
 
-Insert the 9K from column 10 as well (`@ b10`). The battery wiring is the same as Fig. 4 of 8-3 (columns 1–9 on the left). The AD3 connects to header pins 1–5 (`j10`–`j14`).
-The DIP switch connects to header pins 17–20 (IO51, IO53, IO54, IO55) and goes in columns 37–40.
+Insert the 9K from column 10 as well (`@ b10`). The battery wiring is the same as Fig. 4 of 8-3 (columns 1–9 on the left). The AD3 connects to header positions 01–05 (`j10`–`j14`).
+The DIP switch connects to IO51, IO53, IO54, IO55 (positions 17–20) and goes in columns 37–40.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/06-same-verilog-on-fpga-2.svg)
 
@@ -342,7 +342,7 @@ wires:
 
 </details>
 
-- Instead of being joined by lines, **terminals with the same name (an open circle and a name) are connected to each other**. `DIP1` on pin 17 (IO51) of U1 connects to `DIP1` on A1 of SW1
+- Instead of being joined by lines, **terminals with the same name (an open circle and a name) are connected to each other**. `DIP1` on IO51 (position 17) of U1 connects to `DIP1` on A1 of SW1
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/breadboard/06-same-verilog-on-fpga-2.svg)
 
@@ -350,7 +350,7 @@ wires:
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 4 With the Tang Nano 9K, DIP switch to pins 17-20
+title: Fig. 4 With the Tang Nano 9K, DIP switch to header 17-20
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -396,13 +396,13 @@ wires:
 
 | Signal | 20K | 9K | Where it changes |
 | --- | --- | --- | --- |
-| `out[3]`–`out[0]` | pins 73, 74, 77, 27 (header pins 1, 2, 5, 8) | pins 38, 37, 36, 39 (header pins 1–4) | header |
-| `td4_clk` | pin 28 (header pin 9) | pin 25 (header pin 5) | header |
-| `sw_n[3]`–`sw_n[0]` | pins 25, 26, 29, 30 (header pins 10–13) | pins 51, 53, 54, 55 (header pins 17–20) | header |
+| `out[3]`–`out[0]` | pins 73, 74, 77, 27 (header positions 01, 02, 05, 08) | pins 38, 37, 36, 39 (header positions 01–04) | header |
+| `td4_clk` | pin 28 (header position 09) | pin 25 (header position 05) | header |
+| `sw_n[3]`–`sw_n[0]` | pins 25, 26, 29, 30 (header positions 10–13) | pins 51, 53, 54, 55 (header positions 17–20) | header |
 | `led_n[0]`–`led_n[3]` | pins 15, 16, 17, 18 | pins 10, 11, 13, 14 | on the board |
 | `clk`, button (TD4 only) | pin 4, pin 88 (1 when pressed) | pin 52, pin 4 (**0 when pressed**) | on the board |
 
-- Yellow and orange wires alternate from FPGA pins 17–20 (`j26`–`j29`) to the lower row (A). The upper − rail connects to GND (pin 26) at a32 and is joined to the lower − rail at column 42
+- Yellow and orange wires alternate from header positions 17–20 (`j26`–`j29`) to the lower row (A). The upper − rail connects to GND (position 26) at a32 and is joined to the lower − rail at column 42
 - The Tang Nano 9K covers up to column 36, so the 9K does not fit on a half (30-column) breadboard either
 - The board LEDs are pins 10, 11, 13 and 14, the same as `led[0]`–`led[3]` in Sipeed's example (TangNano-9K-example)
 - `IO79`–`IO86` (BANK3) in the right row of the 9K are 1.8 V, so they are not used (0-3). All the pins used are 3.3 V

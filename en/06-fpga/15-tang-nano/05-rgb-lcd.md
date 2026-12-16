@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: e98b2f74d889640ebb9e90318f01364fadeeac6d
+ja: 7f4176be1396b51a8db1fa21c5e3550957e1e924
 ---
 
 # 15-5 Drive a 40-Pin RGB LCD — 480 × 272 with a 9 MHz Dot Clock
@@ -269,8 +269,8 @@ wires:
 </details>
 
 - Placement and battery wiring are the same as "Running on batteries" in 8-3 (`@ b10`). The battery + goes into column 1 (`a1`), through the Schottky diode D<sub>1</sub> (1N5819; `b1` is the anode, the cathode on the striped side is `b5`) to
-  the top + rail (from `a5`). From the + rail a red wire goes down to the board's `5V` (pin 40, column 10).
-  The battery − goes to the top − rail, and the board's `GND` (pin 39, column 11) also goes to the − rail
+  the top + rail (from `a5`). From the + rail a red wire goes down to the board's `5V` (position 40, column 10).
+  The battery − goes to the top − rail, and the board's `GND` (position 39, column 11) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as putting one in VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, its 5 V is higher, so the board takes power from USB
 - **Whether the board runs on power fed into the `5V` pin, and whether the board's internal supplies (3.3 V and others) come up from 4.2 V, has not been checked**.
@@ -349,7 +349,7 @@ wires:
 </details>
 
 - The 9K is long (24 columns), so a full breadboard is used. The board is inserted from column 10, leaving columns 1 to 9 on the left for the batteries and D<sub>1</sub>. D<sub>1</sub> is at `c1` (anode) and `c5` (cathode)
-- The red wire goes down from the + rail to the board's `5V` (pin 31, column 27), and the board's `GND` (pin 26, column 32) goes to the − rail. `5V` and `GND` are in different places from the 20K
+- The red wire goes down from the + rail to the board's `5V` (position 31, column 27), and the board's `GND` (position 26, column 32) goes to the − rail. `5V` and `GND` are in different places from the 20K
 - The role of D<sub>1</sub>, and the fact that running from the `5V` pin and whether batteries are enough for the backlight have not been checked, are the same as for the 20K
 
 </details>
@@ -370,7 +370,7 @@ How the board's socket supplies power to the LCD and its backlight, and whether 
 
 1. Unplug the HDMI cable. Plug the LCD's flat cable into the socket (check the direction with the photo on Sipeed's page)
 2. Program `top_lcd.fs` with `openFPGALoader -b tangnano20k` (8-4). See whether the 4 bands and the white border of Fig. 3 appear. The result is "measure and fill in"
-3. If nothing appears, check in this order: whether the backlight is lit (the LCD side), whether `lcd_clk` is coming out (pin 77 also comes out on header pin 5. **Do not take 9 MHz onto the breadboard**; put the oscilloscope probe directly on the pin)
+3. If nothing appears, check in this order: whether the backlight is lit (the LCD side), whether `lcd_clk` is coming out (pin 77 also comes out on header position 05. **Do not take 9 MHz onto the breadboard**; put the oscilloscope probe directly on the pin)
 4. If the picture is shifted sideways or rolls, suspect the scan counts; if the colors are wrong, suspect the pins using the stripe reading of "Making the picture". If the screen flickers, try changing which edge of `lcd_clk` is used
 
 ## Values to check

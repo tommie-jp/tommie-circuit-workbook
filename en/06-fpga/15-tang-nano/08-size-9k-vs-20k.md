@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: d47d679ba87c1abac2b2db424fda03ac30cb0445
+ja: 6dc043856480001090b0a8e6d9aa3762585c5c6f
 ---
 
 # 15-8 See the Size Difference in Numbers — the Same Designs Synthesized for the 9K and the 20K
@@ -179,8 +179,8 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`), through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`) to
-  the top + rail (from `a5`). From the + rail a red wire goes down to the board's `5V` (column 27 for pin 31 on the 9K, column 10 for pin 40 on the 20K).
-  The battery − goes to the top − rail, and the board's `GND` also goes to the − rail (column 32 for pin 26 on the 9K, column 11 for pin 39 on the 20K)
+  the top + rail (from `a5`). From the + rail a red wire goes down to the board's `5V` (column 27 for position 31 on the 9K, column 10 for position 40 on the 20K).
+  The battery − goes to the top − rail, and the board's `GND` also goes to the − rail (column 32 for position 26 on the 9K, column 11 for position 39 on the 20K)
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as putting one in VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, its 5 V is higher, so the board takes power from USB
 - The USB-C cable is needed only for programming (left of the figure)

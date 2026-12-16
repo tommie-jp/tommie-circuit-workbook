@@ -7,7 +7,7 @@ tier: 300
 source: 自作。フレームの中身は番外 5-2 と同じ形
 board: PF
 device: FPGA
-ja: 07aff79438992bfed02fda1aefbd3b0fc0e1f26b
+ja: 8dc8bcf338f0b2e29d7cbc9cf8ac8dbde7e87328
 ---
 
 # 16-2 Sending one frame — Manchester coding and CRC-32 in logic, the FCS checked in simulation
@@ -337,7 +337,7 @@ The instrument is Logic on the Analog Discovery 3 (3.3 V, 125 MS/s). The connect
 
 | Item | Setting |
 | --- | --- |
-| Logic | DIO2 = IO42 (`tx_busy`), DIO1 = IO71 (`tx_p`), DIO0 = IO72 (`tx_m`), GND = GND of the Tang Nano 20K (pin 26) |
+| Logic | DIO2 = IO42 (`tx_busy`), DIO1 = IO71 (`tx_p`), DIO0 = IO72 (`tx_m`), GND = GND of the Tang Nano 20K (position 26) |
 | Sampling | 125 MS/s (8 ns). 6 samples per 50 ns symbol |
 | Trigger | rising edge of DIO2. A frame comes once a second |
 | Time base | 10 µs/div for the whole frame (Fig. 1), 100 ns/div for the start of the preamble (Fig. 2) |

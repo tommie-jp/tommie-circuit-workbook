@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: a46ddaffa615d4935dd4123a17fd5cb1f39638b0
+ja: 69ff822c09fe6d31cb57bc715f3af96281d9e859
 ---
 
 # 8-10 Making a clock with the PLL
@@ -341,7 +341,7 @@ wires:
 
 </details>
 
-- Placement and wire colors are the same as in Fig. 2 of 8-3 (`@ b10`). IO73 is header pin 1 (column 10 of the lower rows, i10)
+- Placement and wire colors are the same as in Fig. 2 of 8-3 (`@ b10`). IO73 is header position 01 (column 10 of the lower rows, i10)
 - The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> blocks reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for running the board away from the PC after programming. Whether it runs when powered through the `5V` pin has not been checked
 - 108 MHz exceeds the range (3 MHz or lower), so it is not put out on a pin (8-13)
 
@@ -349,7 +349,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, PLL settings and synthesis results for the 9K (Fig. 5, Fig. 6)</summary>
 
-On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left). The 2 MHz goes out on header pin 1 (IO38).
+On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left). The 2 MHz goes out on IO38 (position 01).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/10-pll-2.svg)
 
@@ -417,7 +417,7 @@ wires:
 | Signal | 20K | 9K | 9K header |
 | --- | --- | --- | --- |
 | `clk` (27 MHz) | 4 | 52 | on the board (8-25) |
-| `out_2m` | 73 (IO73) | 38 (IO38) | pin 1 (column 10 of the lower rows, j10) |
+| `out_2m` | 73 (IO73) | 38 (IO38) | position 01 (column 10 of the lower rows, j10) |
 | `led_n` | 15 | 10 | board LED (8-25. Lit at 0) |
 
 The 9K constraint file is as follows (the file is `sim/10-pll.cst`).

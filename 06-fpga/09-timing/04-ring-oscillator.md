@@ -218,8 +218,8 @@ gowin_pack -d GW2A-18C -o r5.fs pr5.json
 
 ## 回路図
 
-AD3 の DIO0 (Logic) で IO73 の `div_out` を読み、DIO1 (Static IO の出力) から IO77 (ヘッダ 5 番) の `en` を 1 にする。
-ヘッダの 3 番 (IO75) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
+AD3 の DIO0 (Logic) で IO73 の `div_out` を読み、DIO1 (Static IO の出力) から IO77 (並び 05) の `en` を 1 にする。
+ヘッダの IO75 (並び 03) はボードの上で BL616 の起動の切り替え (BOOT) につながるので使わない (8-2)。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/04-ring-oscillator-1.svg)
 
@@ -303,17 +303,17 @@ wires:
 
 </details>
 
-- 置き方と GND の線は 8-3 と同じ。IO73 は 1 番ピン (i10)、IO77 は 5 番ピン (i14)
+- 置き方と GND の線は 8-3 と同じ。IO73 は並び 01 (i10)、IO77 は並び 05 (i14)
 - 輪の信号 (数十〜数百 MHz のはず) は FPGA の中だけ。ブレッドボードに出るのは 1/1024 の `div_out` だけで、3 MHz 以下
 - 電池の配線は 8-3 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め)。
   **`5V` のピンから入れてボードが動くかは確かめていない** (8-3)。書き込みには USB-C のケーブルが要る
-- 20K の `5V` は 40 番 (10 列)、`GND` は 39 番 (11 列)
+- 20K の `5V` は並び 40 (10 列)、`GND` は並び 39 (11 列)
 
 ### Tang Nano 9K で組むとき
 
 <details><summary>9K の回路図・実体配線図・ピンの対応・制約ファイル (図5・図6)</summary>
 
-9K (8-2) では、8-3 の図4 と同じ置き方 (full のブレッドボードの `@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0 を 1 番ピン (j10)、DIO1 を 3 番ピン (j12) へつなぐ。DIO1 のヘッダの番号は 20K (5 番) と違う。
+9K (8-2) では、8-3 の図4 と同じ置き方 (full のブレッドボードの `@ b10`。左の 1〜9 列に電池とダイオード) で、DIO0 を並び 01 (j10)、DIO1 を並び 03 (j12) へつなぐ。DIO1 のヘッダの並びは 20K (05) と違う。
 
 ![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/09-timing/circuit/04-ring-oscillator-2.svg)
 
@@ -349,7 +349,7 @@ wires:
 
 ```bread
 # ブレッドボードの実体配線図 (tommie-fence の bread フェンス)
-title: 図6 9K で組むとき。DIO0 は 1 番 (IO38)、DIO1 は 3 番 (IO36) へ
+title: 図6 9K で組むとき。DIO0 は IO38 (並び 01)、DIO1 は IO36 (並び 03) へ
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -383,8 +383,8 @@ wires:
 
 | 信号 | 20K のピン | 9K のピン |
 | --- | --- | --- |
-| `div_out` (DIO0) | ヘッダ 1 番 = IO73 | ヘッダ 1 番 = IO38 |
-| `en` (DIO1) | ヘッダ 5 番 = IO77 | ヘッダ 3 番 = IO36 |
+| `div_out` (DIO0) | IO73 (並び 01) | IO38 (並び 01) |
+| `en` (DIO1) | IO77 (並び 05) | IO36 (並び 03) |
 
 制約ファイルで替わるのは `IO_LOC` の 2 行だけ。この回路はボードのクロック・ボタン・LED を使わない。置き場は `sim/04-ring-oscillator.cst`。
 
@@ -406,7 +406,7 @@ gowin_pack -d GW1N-9C -o r5.fs pr5.json
 
 - 合成の LUT1・LUT2・DFF の数と nextpnr の LUT4 の数 (N = 3・5・7・9) は、20K と同じだった。nextpnr の最後も同じ `No Fmax available` の行
 - 9K は FPGA が別の品種 (GW1NR-9) なので、**1 段の遅れも輪の周波数も 20K と同じとは限らない**。測って書く
-- 9K の `5V` は 31 番 (27 列)、`GND` は 26 番 (32 列) で、20K と場所が違う (8-3)
+- 9K の `5V` は並び 31 (27 列)、`GND` は並び 26 (32 列) で、20K と場所が違う (8-3)
 - **右の列の `IO79`〜`IO86` は 1.8 V** なので、この題の線には使わない (0-3)。IO36・IO38 は 3.3 V
 - 書き込むときのボードの名前は `tangnano9k` (未実行)
 

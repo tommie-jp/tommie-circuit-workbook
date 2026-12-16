@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: d7ab3ad48fd5654b4265dded427ea16112ddbb1f
+ja: ac6b3a9051eb73eb54085d1fc263bbaf80832caa
 ---
 
 # 8-16 Putting a logic analyzer inside the FPGA
@@ -266,7 +266,7 @@ wires:
 
 - Placement and battery wiring are the same as Fig. 2 of 8-3 (`@ b10`, batteries and diode in columns 1–9 on the left). D<sub>1</sub> stops backflow when USB and the batteries are connected at the same time. Whether it runs when fed from the `5V` pin has not been checked
 - **This exercise sends the stored values to the PC over USB serial, so keep the USB-C cable connected.** The batteries help only when, after programming, the board is taken away from the PC to keep putting out `out_3m` and the others
-- To compare IO73, IO74 and IO77 on the pins with the AD3 (step 4 below), connect i10, i11 and i14 to DIO0–DIO2 and GND to the − rail, as in Fig. 3 of 8-13. Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2)
+- To compare IO73, IO74 and IO77 on the pins with the AD3 (step 4 below), connect i10, i11 and i14 to DIO0–DIO2 and GND to the − rail, as in Fig. 3 of 8-13. IO75 (position 03) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2)
 - Give `--port` of `la.py` the name of the 20K's USB serial. Programming the 20K and the exchange with `la.py` have not been run
 
 ### Building it with the Tang Nano 9K
@@ -309,7 +309,7 @@ wires:
 
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
-| `out_3m`, `out_1m`, `out_100k` | IO73, IO74, IO77 (header pins 1, 2, 5) | IO38, IO37, IO36 (header pins 1–3) |
+| `out_3m`, `out_1m`, `out_100k` | IO73, IO74, IO77 (header positions 01, 02, 05) | IO38, IO37, IO36 (header positions 01–03) |
 | `clk` (the board's 27 MHz) | 4 | 52 |
 | Reset push button | 88 (`rst`, 1 when pressed) | 4 (`rst_n`, 0 when pressed) |
 | `rxd` (PC → FPGA) | 70 | 18 |

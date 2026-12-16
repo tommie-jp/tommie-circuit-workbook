@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 3e834cca01746f6992aedbe63be9e323249691f8
+ja: 82f23dd77344747ecc755868ce08284bb4f44b00
 ---
 
 # 8-13 Signals to the breadboard stay at 3 MHz or below — divide a fast clock before taking it out
@@ -120,9 +120,9 @@ endmodule
 module top_div_20k (
     input  clk,        // pin 4. The board's 27 MHz
     input  rst,        // pin 88. Board push button S1 (1 when pressed)
-    output out_3m,     // pin 73 (header pin 1). 27 MHz ÷ 9   = 3 MHz
-    output out_1m,     // pin 74 (header pin 2). 27 MHz ÷ 27  = 1 MHz
-    output out_100k    // pin 77 (header pin 5). 27 MHz ÷ 270 = 100 kHz
+    output out_3m,     // pin 73 (header position 01). 27 MHz ÷ 9   = 3 MHz
+    output out_1m,     // pin 74 (header position 02). 27 MHz ÷ 27  = 1 MHz
+    output out_100k    // pin 77 (header position 05). 27 MHz ÷ 270 = 100 kHz
 );
     clkdiv #(.N(9))   d3m   (.clk(clk), .rst(rst), .out(out_3m));
     clkdiv #(.N(27))  d1m   (.clk(clk), .rst(rst), .out(out_1m));
@@ -152,7 +152,7 @@ IO_PORT "out_100k" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 - The button should read 0 when not pressed, so `rst` is set to `PULL_MODE=DOWN` (8-25)
-- `out_100k` goes on header pin 5 (IO77), not pin 3 (IO75). Pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). Pin 4 (IO85) is shared with the TF card slot, so it is skipped
+- `out_100k` goes on IO77 (position 05), not IO75 (position 03). IO75 (position 03) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). IO85 (position 04) is shared with the TF card slot, so it is skipped
 
 ```bash
 # bash on WSL2
@@ -336,16 +336,16 @@ wires:
 
 </details>
 
-- The placement and wire colors are the same as in Fig. 2 of 8-3 (`@ b10`). IO73, IO74 and IO77 are header pins 1, 2 and 5, in columns 10, 11 and 14 of the lower row
+- The placement and wire colors are the same as in Fig. 2 of 8-3 (`@ b10`). IO73, IO74 and IO77 are header positions 01, 02 and 05, in columns 10, 11 and 14 of the lower row
 - The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for running away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
 - The signals are 3 MHz or below. Shorter wires are better
-- On the 20K, header pin 3 (IO75) goes to the BL616 boot select, pin 4 (IO85) to the TF card, and pins 6 and 7 (IO15, IO16) to the board LEDs. Avoid these also when adding a fourth output or more, and use pin 8 (IO27) and pin 9 (IO28) in that order
+- On the 20K, IO75 (position 03) goes to the BL616 boot select, IO85 (position 04) to the TF card, and IO15, IO16 (positions 06 and 07) to the board LEDs. Avoid these also when adding a fourth output or more, and use IO27 (position 08) and IO28 (position 09) in that order
 
 ### Building it with the Tang Nano 9K
 
 <details><summary>Schematic, wiring diagram, pin table, top level, constraints and synthesis results for the 9K (Fig. 5, Fig. 6)</summary>
 
-On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left). The three outputs go to header pins 1–3 (IO38, IO37, IO36), and DIO0–DIO2 are taken from row j.
+On the 9K (8-2), placement and battery wiring are the same as in "Building it with the Tang Nano 9K" in 8-3 (`@ b10` on a full breadboard, with the batteries and the diode in columns 1–9 on the left). The three outputs go to IO38, IO37, IO36 (positions 01–03), and DIO0–DIO2 are taken from row j.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/13-divide-for-breadboard-2.svg)
 
@@ -418,9 +418,9 @@ wires:
 
 | Signal | 20K pin (header number) | 9K pin (header number) |
 | --- | --- | --- |
-| `out_3m` | IO73 (pin 1) | IO38 (pin 1) |
-| `out_1m` | IO74 (pin 2) | IO37 (pin 2) |
-| `out_100k` | IO77 (pin 5) | IO36 (pin 3) |
+| `out_3m` | IO73 (position 01) | IO38 (position 01) |
+| `out_1m` | IO74 (position 02) | IO37 (position 02) |
+| `out_100k` | IO77 (position 05) | IO36 (position 03) |
 | `clk` (the board's 27 MHz) | 4 | 52 |
 | Reset push button | 88 (`rst`, 1 when pressed) | 4 (`rst_n`, 0 when pressed) |
 

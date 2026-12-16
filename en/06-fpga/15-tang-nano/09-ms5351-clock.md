@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 6588abd215c236f68ecf7035a7042bc11f71b8ed
+ja: 8b2f2e13f0908fc70f86f78641c1f930254b52bd
 ---
 
 # 15-9 Change the Frequency with the 20K's Clock Generator IC (MS5351) and Count It inside the FPGA
@@ -345,8 +345,8 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`), through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`) to
-  the top + rail (from `a5`). From the + rail a red wire goes down to the board's `5V` (pin 40, column 10).
-  The battery − goes to the top − rail, and the board's `GND` (pin 39, column 11) also goes to the − rail
+  the top + rail (from `a5`). From the + rail a red wire goes down to the board's `5V` (position 40, column 10).
+  The battery − goes to the top − rail, and the board's `GND` (position 39, column 11) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as putting one in VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, its 5 V is higher, so the board takes power from USB
 - The board is inserted from column 10, leaving columns 1 to 9 on the left for the batteries and D<sub>1</sub>. The USB-C cable is needed only for programming (left of the figure)
@@ -387,9 +387,9 @@ endmodule
 
 | Clock | FPGA input | LED (divided by 2<sup>25</sup>) | Output divided by 64 | Breadboard hole |
 | --- | --- | --- | --- | --- |
-| MS5351 CLK0 | pin 10 | pin 15 | IO73 (header pin 1) | i10 |
-| MS5351 CLK1 | pin 11 | pin 16 | IO74 (header pin 2) | i11 |
-| MS5351 CLK2 | pin 13 | pin 17 | IO75 (header pin 3) | i12 |
+| MS5351 CLK0 | pin 10 | pin 15 | IO73 (header position 01) | i10 |
+| MS5351 CLK1 | pin 11 | pin 16 | IO74 (header position 02) | i11 |
+| MS5351 CLK2 | pin 13 | pin 17 | IO75 (header position 03) | i12 |
 | 27 MHz crystal | pin 4 | pin 18 | none | none |
 
 ```bash
@@ -493,7 +493,7 @@ wires:
 </details>
 
 - The board stays connected to the PC while you use the terminal, so the 5 V of USB-C is the only supply needed. The batteries (Fig. 2) are not needed
-- The bottom − rail is GND. The board's GND (pin 20, column 29) and the AD3's 1−, 2− and GND go into it
+- The bottom − rail is GND. The board's GND (position 20, column 29) and the AD3's 1−, 2− and GND go into it
 - To view CLK2, move the 2+ wire from i11 to i12 (IO75)
 - IO73 to IO75 are 3.3 V. Do not connect the AD3's V+
 

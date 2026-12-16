@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 0042acf536f52d73536221a2231d186c4914e50e
+ja: 9f49af4fdbddf6d9fae70d8f46cfdc050ee43258
 ---
 
 # 8-7 Comparing the speed of the Soft-FPGA and an FPGA with the AD3
@@ -87,8 +87,8 @@ CNT --> Q4
 module top_count (
     input  clk,        // pin 4. The board's 27 MHz
     input  rst,        // pin 88. Board push button S1 (1 when pressed)
-    output q3,         // pin 73 (header pin 1). 27 MHz / 16 = 1.6875 MHz
-    output q4          // pin 74 (header pin 2). 27 MHz / 32 = 0.84375 MHz
+    output q3,         // pin 73 (header position 01). 27 MHz / 16 = 1.6875 MHz
+    output q4          // pin 74 (header position 02). 27 MHz / 32 = 0.84375 MHz
 );
     // For the first 8 clocks after programming, reset even if S1 is not pressed (2-18)
     reg [3:0] por;
@@ -283,7 +283,7 @@ wires:
 
 </details>
 
-- The placement and wire colors are the same as in 8-3. `q3` is on header pin 1 (IO73, i10) and `q4` on pin 2 (IO74, i11)
+- The placement and wire colors are the same as in 8-3. `q3` is on IO73 (position 01, i10) and `q4` on IO74 (position 02, i11)
 - The faster `q3` is 1.6875 MHz, within the range of the breadboard (3 MHz or below)
 - The Soft-FPGA on the Pico 2 is measured on a separate breadboard with the wiring of exercise 5-5. The AD3 is moved over
 - The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into the `5V` pin has not been checked
@@ -292,7 +292,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, top_count.v and constraints file, commands and results for the 9K (Fig. 5, Fig. 6)</summary>
 
-The placement of the 9K and the battery wiring are the same as Fig. 4 of 8-3. `q3` and `q4` go to header pins 1 and 2 (IO38, IO37), the same as on the 20K.
+The placement of the 9K and the battery wiring are the same as Fig. 4 of 8-3. `q3` and `q4` go to IO38, IO37 (positions 01 and 02), the same as on the 20K.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/07-speed-soft-vs-fpga-2.svg)
 
@@ -364,8 +364,8 @@ wires:
 | --- | --- | --- | --- |
 | `clk` (27 MHz) | pin 4 | pin 52 | on the board |
 | Button | pin 88 (S1, 1 when pressed). Name `rst` | pin 4 (**0 when pressed**). Name `rst_n` | on the board. `top_count.v` changes too |
-| `q3` | pin 73 (header pin 1, i10) | pin 38 (header pin 1, j10) | header |
-| `q4` | pin 74 (header pin 2, i11) | pin 37 (header pin 2, j11) | header |
+| `q3` | pin 73 (header position 01, i10) | pin 38 (header position 01, j10) | header |
+| `q4` | pin 74 (header position 02, i11) | pin 37 (header position 02, j11) | header |
 
 The 9K `top_count.v` takes the button as `input rst_n` and passes `.rst(~rst_n)` (the same as the 9K subsection of 8-4). The other lines are the same. The constraints file `count.cst` is as follows.
 

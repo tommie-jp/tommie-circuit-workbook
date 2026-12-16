@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
-ja: a2dc36a14d780744b60fcec0a24ed0bde8739120
+ja: c6ef155e1e688c187e2e14931997d28a6fc94ca7
 ---
 
 # 16-5 Answering ARP and ping — an IP address held by a state machine alone
@@ -294,7 +294,7 @@ endmodule
 - Own MAC and IP are `parameter`s. Change the IP address to fit the router's LAN
 
 The top level `top_reply_20k` only connects receive (16-3), header display (16-4), this circuit and send (16-2). The "UDP once a second" carried on since 16-2 is removed
-(`eth_tx` keeps sending link pulses). `tx_busy` goes out on IO42 (header pin 36). This is the pin that carried `rx_active` in 16-3 and 16-4;
+(`eth_tx` keeps sending link pulses). `tx_busy` goes out on IO42 (header position 36). This is the pin that carried `rx_active` in 16-3 and 16-4;
 this exercise does not bring `rx_active` out, so the measuring line is moved to `tx_busy`. The full text is `sim/05-arp-ping-20k.v`, the constraints `sim/05-arp-ping-20k.cst`.
 
 ## Simulation

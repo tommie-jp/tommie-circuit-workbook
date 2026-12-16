@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 694bdd6818bcff8a5f6ada68370798a2b4b83866
+ja: ab844a4d3cbdefbced95b7f344592914a147251d
 ---
 
 # 10-9 A 1-bit ΔΣ DAC — smooth it with an RC and view the spectrum on the AD3
@@ -137,9 +137,9 @@ The port comments of `dsdac` keep the 9K pin numbers. On the 20K the button give
 module top_ds20k (
     input  clk,       // pin 4. The board's 27 MHz
     input  rst,       // pin 88. The board's push button S1 (1 when pressed)
-    output out_rc,    // header pin 23 (IO71). To the RC
-    output out_la,    // header pin 1 (IO73). To Logic DIO0
-    output sync       // header pin 2 (IO74). To Logic DIO1
+    output out_rc,    // IO71 (position 23). To the RC
+    output out_la,    // IO73 (position 01). To Logic DIO0
+    output sync       // IO74 (position 02). To Logic DIO1
 );
     dsdac u (.clk(clk), .rst_n(~rst), .out_rc(out_rc), .out_la(out_la), .sync(sync));
 endmodule
@@ -267,7 +267,7 @@ The supply is **3.3 V** (the FPGA pin), not the book's default 5 V, because 5 V 
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 3 RC from pin 23 (IO71), Logic on pins 1, 2
+title: Fig. 3 RC from IO71 (position 23), Logic on 01, 02
 board: full
 parts:
   U1: tang-nano-20k @ b10
@@ -310,11 +310,11 @@ wires:
 
 </details>
 
-- The Tang Nano 20K sits as in 8-3 (`@ b10`), leaving columns 1–9 on the left for the battery and the diode. The board reaches column 29, so the RC is placed to the right from pin 23 of the upper row (IO71, column 27). Pins 21 and 22 at the right end (IO52, IO53) are the HDMI EDID lines, pulled up on the board, so they are not used (8-2)
+- The Tang Nano 20K sits as in 8-3 (`@ b10`), leaving columns 1–9 on the left for the battery and the diode. The board reaches column 29, so the RC is placed to the right from position 23 of the upper row (IO71, column 27). Positions 21 and 22 at the right end (IO52, IO53) are the HDMI EDID lines, pulled up on the board, so they are not used (8-2)
 - The only free hole in the pin-23 node is `a27` (b27 is the pin, rows c–e are under the board), so a short blue wire carries it to column 31; R<sub>1</sub> goes from `c31` to `c35` and C<sub>1</sub> from `e35` to `e38`.
   The upper group of column 35 is the RC node, and Scope 1+ is taken at `a35`. Column 38 of C<sub>1</sub> drops to the upper − rail
-- The two lines Logic reads come from pins 1 and 2 of the lower row (IO73, IO74, at j10 and j11). Pins 15–18 of the lower row (IO17–IO20) also connect to the board's LEDs (8-25), and pins 19 and 20 are 3V3 and GND, so they are not used
-- Wire colors: black is GND only. Red is only the + from the battery to the board's `5V` (pin 40, column 10). The signals are 3 MHz or below, within the breadboard's range
+- The two lines Logic reads come from positions 01 and 02 of the lower row (IO73, IO74, at j10 and j11). Pins 15–18 of the lower row (IO17–IO20) also connect to the board's LEDs (8-25), and pins 19 and 20 are 3V3 and GND, so they are not used
+- Wire colors: black is GND only. Red is only the + from the battery to the board's `5V` (position 40, column 10). The signals are 3 MHz or below, within the breadboard's range
 - The battery wiring follows 8-3 (D<sub>1</sub> stops reverse current when USB and the battery are connected at the same time; `b1` is the anode, `b5` the cathode). **Whether the board runs when powered through the `5V` pin has not been checked** (8-3)
 - **When running on batteries, noise from the battery wiring may appear on the Scope and Spectrum floor** (measure how much and write it down)
 
@@ -322,7 +322,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin mapping, constraint file and synthesis results for the 9K (Fig. 6, Fig. 7)</summary>
 
-The 9K (8-2) also goes in from column 10 (`@ b10`). On the 9K, pins 22, 23 and 24 at the right end of the lower row (IO57, IO68, IO69) come out at j31, j32 and j33, so both the RC and Logic are taken from there.
+The 9K (8-2) also goes in from column 10 (`@ b10`). On the 9K, positions 22, 23 and 24 at the right end of the lower row (IO57, IO68, IO69) come out at j31, j32 and j33, so both the RC and Logic are taken from there.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/10-memory-arithmetic/circuit/09-delta-sigma-2.svg)
 
@@ -410,15 +410,15 @@ wires:
 | --- | --- | --- |
 | `clk` (the board's 27 MHz) | 4 (8-25) | 52 |
 | Reset (the board's push button S1) | 88 (`rst`, 1 when pressed, 8-25) | 4 (`rst_n`, **0 when pressed**) |
-| `out_rc` (to R<sub>1</sub>) | header pin 23 = IO71 | header pin 24 = IO69 |
-| `out_la` (DIO0) | header pin 1 = IO73 | header pin 23 = IO68 |
-| `sync` (DIO1) | header pin 2 = IO74 | header pin 22 = IO57 |
+| `out_rc` (to R<sub>1</sub>) | IO71 (position 23) | IO69 (position 24) |
+| `out_la` (DIO0) | IO73 (position 01) | IO68 (position 23) |
+| `sync` (DIO1) | IO74 (position 02) | IO57 (position 22) |
 
 - The 9K button gives 0 when pressed, so `dsdac` itself is the top level (`top_ds20k` is not needed). The constraint file is `sim/09-delta-sigma.cst`; it uses the same clock and reset as 8-13 and assigns `out_rc` to pin 69, `out_la` to pin 68 and `sync` to pin 57 (all in the 3.3 V bank). **On the 9K, `IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V**, so they are not used (0-3)
 - R<sub>1</sub> runs from j33 to j37. The lower group of column 37 is the RC node: C<sub>1</sub> goes from i37 to i40, and column 40 drops to the lower − rail
 - The AD3 Scope wires come in from the top of the breadboard (#26 of breadboard-wiring), so a short green wire (f37 → e37) carries the column-37 node across the gap to the upper group, and 1+ is taken at a37
 - The Logic wires come in from the bottom of the breadboard to j31 and j32. A black wire at column 44 joins the upper and lower − rails
-- The battery wiring is the same as Fig. 4 of 8-3. D<sub>1</sub> sits on columns 1–5 on the left (`c1` is the anode, `c5` the cathode), and the upper + rail goes down to `5V` (pin 31, `a27`)
+- The battery wiring is the same as Fig. 4 of 8-3. D<sub>1</sub> sits on columns 1–5 on the left (`c1` is the anode, `c5` the cathode), and the upper + rail goes down to `5V` (position 31, `a27`)
 - Synthesis and place-and-route went through without `-family gw2a`, with `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C` and `gowin_pack -d GW1N-9C`. The board name for programming is `tangnano9k` (not run)
 
 | What to look at | yosys 0.33 | yosys 0.70+16 |
@@ -549,7 +549,7 @@ For the 20K, `sim/09-delta-sigma-20k.v`, `sim/09-delta-sigma.v` and `sim/09-delt
 | Amplitude, harmonics and SNR after the RC | table above | same as the output of `sim/09-delta-sigma-fft.py` | Agrees |
 | Transitions in Fig. 4 | from 0.37 µs in 333 ns steps | same as the testbench clock numbers (10, 19, 28 …) ÷ 27 | Agrees |
 | Fraction of ones per 60 bits | 0.517, 0.583, 0.633 | same | Agrees |
-| 20K synthesis and place-and-route (0.70+16) | LUT4 158, ALU 38, DFF 42, IOB 5, BSRAM 0, 415.28 MHz | same (run again after moving `out_rc` from pin 21 (IO52) to pin 23 (IO71); 468.16 MHz before) | Agrees |
+| 20K synthesis and place-and-route (0.70+16) | LUT4 158, ALU 38, DFF 42, IOB 5, BSRAM 0, 415.28 MHz | same (run again after moving `out_rc` from IO52 (position 21) to IO71 (position 23); 468.16 MHz before) | Agrees |
 | 20K bitstream | `.fs` is produced | 4 618 782 characters | Agrees |
 | 9K synthesis and place-and-route (0.33 / 0.70+16) | the table in "Building it with the Tang Nano 9K" | same | Agrees |
 

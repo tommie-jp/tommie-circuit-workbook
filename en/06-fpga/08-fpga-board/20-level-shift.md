@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 5e397fe6a495bdfb3b76fad9065eb160250db3c4
+ja: 7b3ad60e0b331f1215569bf819240ae59a73b8ad
 ---
 
 # 8-20 Connecting to 5 V circuits — level shifting
@@ -43,7 +43,7 @@ To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the 
 
 - R<sub>B</sub> sets the base current. (3.3 − 0.7) V ÷ 10 kΩ ≈ 0.26 mA, 1/19 of the collector's approximately 5 mA. This is a rough-guide amount that surely saturates the transistor
 - R<sub>C</sub> is 1 kΩ so that the 5 V side does not drop too far with the 25 kΩ of the divider connected. 5 V × 25 ÷ (1 + 25) = 4.81 V (calculated value). With R<sub>C</sub> at 10 kΩ it drops to 3.57 V, and the divided side is 2.14 V, just barely above the 2.0 V lower limit of H (calculated value)
-- The 5 V is taken from the **`5V` pin (pin 40)** of the Tang Nano 20K. That pin carries the USB 5 V. It is not an FPGA pin. **Do not connect this pin to an FPGA IO**
+- The 5 V is taken from the **`5V` pin (position 40)** of the Tang Nano 20K. That pin carries the USB 5 V. It is not an FPGA pin. **Do not connect this pin to an FPGA IO**
 
 ## Schematic
 
@@ -92,8 +92,8 @@ wires:
 </details>
 
 - In this exercise there is no "other circuit" on the 5 V side. 1+ of the AD3 watches the 5 V side. To connect a 74HC or similar, feed it from the collector of Q<sub>1</sub> (where 1+ of the AD3 is)
-- IO74 (header pin 2) receives the divided signal of around 3.0 V, and inside the FPGA it goes through 2 FF stages (9-2). The received value is sent out again on IO73 (header pin 1, `echo`), but this figure does not connect IO73 (to watch it with Logic, use DIO0)
-- The base of the 2SC1815 is driven from IO77 (header pin 5). Header pin 3 (IO75) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). The 20K's `5V` (pin 40) and `GND` (pin 39) sit opposite header pins 1 and 2
+- IO74 (header position 02) receives the divided signal of around 3.0 V, and inside the FPGA it goes through 2 FF stages (9-2). The received value is sent out again on IO73 (header position 01, `echo`), but this figure does not connect IO73 (to watch it with Logic, use DIO0)
+- The base of the 2SC1815 is driven from IO77 (header position 05). IO75 (position 03) is wired on the board to the BL616 boot select (BOOT), so it is not used (8-2). The 20K's `5V` (position 40) and `GND` (position 39) sit opposite header positions 01 and 02
 
 ## Verilog
 
@@ -144,9 +144,9 @@ The 20K button gives 1 when pressed, so `top_level` is wrapped in `top20k` (`sim
 module top20k (
     input  clk,        // pin 4. The board's 27 MHz
     input  btn,        // pin 88. Board push button S1 (1 when pressed)
-    output drv_n,      // IO77 (header pin 5). To the base of the 2SC1815
-    input  in5,        // IO74 (header pin 2). The divided 5 V signal
-    output echo        // IO73 (header pin 1). Sends the received value out again at 3.3 V
+    output drv_n,      // IO77 (header position 05). To the base of the 2SC1815
+    input  in5,        // IO74 (header position 02). The divided 5 V signal
+    output echo        // IO73 (header position 01). Sends the received value out again at 3.3 V
 );
     top_level u (.clk(clk), .rst_n(~btn), .drv_n(drv_n), .in5(in5), .echo(echo));
 endmodule
@@ -274,10 +274,10 @@ wires:
 
 </details>
 
-- The Tang Nano 20K is inserted from column 10 (`@ b10`, Fig. 2 of 8-3), and the circuit is built in the free columns 32–43 on the right. Row j carries IO77 (header pin 5, column 14) to column 32, and R<sub>B</sub> goes to the base (column 36)
+- The Tang Nano 20K is inserted from column 10 (`@ b10`, Fig. 2 of 8-3), and the circuit is built in the free columns 32–43 on the right. Row j carries IO77 (header position 05, column 14) to column 32, and R<sub>B</sub> goes to the base (column 36)
 - The 2SC1815 is in the lower half (h36–h38, B, C, E from the left). Short wires across the gap bring the collector and emitter up to the upper half, where R<sub>C</sub>, R<sub>1</sub>, R<sub>2</sub> and the power rails are grouped
-- `5V` (pin 40, column 10 of the upper row) goes to the upper + rail, and `GND` (pin 39, column 11) to the upper − rail. **The + rail is 5 V** and is not connected to any FPGA pin
-- The divided 3.0 V returns from column 39 to IO74 (header pin 2, column 11) by the blue wire running below row j. The divider side has the lower number, so the blue wire goes round outside the yellow one
+- `5V` (position 40, column 10 of the upper row) goes to the upper + rail, and `GND` (position 39, column 11) to the upper − rail. **The + rail is 5 V** and is not connected to any FPGA pin
+- The divided 3.0 V returns from column 39 to IO74 (header position 02, column 11) by the blue wire running below row j. The divider side has the lower number, so the blue wire goes round outside the yellow one
 - The AD3 is placed above, with 1+ in column 37 (the collector) and 2+ in column 39 (the divider)
 - The batteries and D<sub>1</sub> go in columns 1–5 on the left. The idea of the wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified).
   The cathode of D<sub>1</sub> (column 5) goes to the upper + rail. **The + rail in this figure is also the line of the `5V` pin, so the battery power reaches the `5V` pin directly**
@@ -290,7 +290,7 @@ wires:
 <details><summary>Schematic, wiring diagram, pin table, constraints and the 1.8 V pin caution for the 9K (Fig. 4, Fig. 5)</summary>
 
 The 9K (8-2) is also inserted from column 10 of a full breadboard (`@ b10`), with the batteries and D<sub>1</sub> in columns 1–5 on the left. The circuit is shifted 4 columns right of the 20K figure, to columns 36–47.
-The 9K's `5V` is pin 31 (column 27 of the upper row) and `GND` is pin 26 (column 32), in different places from the 20K.
+The 9K's `5V` is position 31 (column 27 of the upper row) and `GND` is position 26 (column 32), in different places from the 20K.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/20-level-shift-2.svg)
 
@@ -384,7 +384,7 @@ wires:
   - AD.2+ -- b43 blue
   - AD.2- -- -t45 black
 notes:
-  - text: Power via USB-C or D1. + rail is 5V pin 31, not to FPGA pins
+  - text: Power via USB-C or D1. + rail is 5V (31), not to FPGA pins
 ```
 
 </details>
@@ -393,10 +393,10 @@ notes:
 | --- | --- | --- |
 | Clock `clk` (27 MHz) | pin 4 | pin 52 |
 | Button (S1) | pin 88 (`btn`, 1 when pressed. Inverted by the wrapper and passed to `rst_n`) | pin 4 (`rst_n`, 0 when pressed. `top_level` is the top level) |
-| `echo` | IO73 (header pin 1) | IO38 (header pin 1) |
-| `drv_n` (to the base of the 2SC1815) | IO77 (header pin 5) | IO57 (header pin 22) |
-| `in5` (the divided 5 V signal) | IO74 (header pin 2) | IO56 (header pin 21) |
-| `5V`, `GND` | pin 40, pin 39 | pin 31, pin 26 |
+| `echo` | IO73 (header position 01) | IO38 (header position 01) |
+| `drv_n` (to the base of the 2SC1815) | IO77 (header position 05) | IO57 (header position 22) |
+| `in5` (the divided 5 V signal) | IO74 (header position 02) | IO56 (header position 21) |
+| `5V`, `GND` | positions 40, 39 | positions 31, 26 |
 
 The 9K constraints file `sim/20-level-shift.cst`.
 
@@ -413,7 +413,7 @@ IO_LOC "echo" 38;
 IO_PORT "echo" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-- Row j carries IO57 (pin 22, column 31) to column 36, and R<sub>B</sub> goes to the base (column 40). The 2SC1815 is at h40–h42. The divided 3.0 V returns from column 43 to IO56 (pin 21, column 30) by the blue wire. 1+ of the AD3 is in column 41 and 2+ in column 43
+- Row j carries IO57 (position 22, column 31) to column 36, and R<sub>B</sub> goes to the base (column 40). The 2SC1815 is at h40–h42. The divided 3.0 V returns from column 43 to IO56 (position 21, column 30) by the blue wire. 1+ of the AD3 is in column 41 and 2+ in column 43
 - The LVCMOS33 input voltages of the 9K's FPGA (GW1NR-9) in Table 3-12 of DS117 are H at 2.0 V or more, L at 0.8 V or less, up to 3.6 V. The same as the 20K
 - **`IO79`–`IO86` (BANK3) in the 9K's right-hand row are a 1.8 V bank** (8-5). The pins of this bank work as 1.8 V LVCMOS18, and the 3.3 V values of the table above do not apply.
   **Choose the 3 lines of this exercise (IO57, IO56, IO38) from the 3.3 V banks**

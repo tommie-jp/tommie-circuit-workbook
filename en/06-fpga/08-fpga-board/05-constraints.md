@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: c32ee3eab35e921b380051907c6800d711f1b455
+ja: 69b2f8c49aead2b40b06c6f17e0cd1f940fcea8e
 ---
 
 # 8-5 Pin assignment — the constraints file
@@ -69,8 +69,8 @@ It is not the header number of the board (`01`–`40`). The fences of this book 
 
 The numbers of the pins not on the header (4, 87, 88, 15–20) were taken from the constraints files of the Sipeed example (8-25).
 The board has 6 LEDs, on pins 15–20. Every header pin of the 20K is 3.3 V. There are no 1.8 V pins like those of the 9K (8-2).
-However, header pin 3 (IO75) is the BL616's boot select (BOOT), and pins 28 (IO86) and 38 (IO76) also go to the BL616, so this book does not use them (8-2).
-Pins 4 (IO85) and 37 (IO80) also go to the TF card, and pins 21 (IO52) and 22 (IO53) to the HDMI EDID lines (pulled up on the board), so these are not used either (8-2).
+However, IO75 (position 03) is the BL616's boot select (BOOT), and IO86 (position 28) and 38 (IO76) also go to the BL616, so this book does not use them (8-2).
+IO85 (position 04) and 37 (IO80) also go to the TF card, and IO52 (position 21) and 22 (IO53) to the HDMI EDID lines (pulled up on the board), so these are not used either (8-2).
 
 ## Moving from IO73 to IO74
 
@@ -192,7 +192,7 @@ wires:
 
 </details>
 
-- IO74 is pin 2, in column 11 of the lower row (i11). The yellow wire was inserted there in 8-3
+- IO74 is position 02, in column 11 of the lower row (i11). The yellow wire was inserted there in 8-3
 - The signal is 1 Hz, within the range of the breadboard (3 MHz or below)
 - The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into the `5V` pin has not been checked
 
@@ -200,8 +200,8 @@ wires:
 
 <details><summary>Schematic, wiring diagram, constraint lines, header table, commands and what the tools say for the 9K (Fig. 4, Fig. 5)</summary>
 
-The placement and the battery wiring are the same as Fig. 4 of 8-3. Starting from the 9K constraints file of 8-4 (`blink_out` on pin 38 = header pin 1),
-move `blink_out` to pin 2 (IO37, j11), the same header pin as IO74 on the 20K.
+The placement and the battery wiring are the same as Fig. 4 of 8-3. Starting from the 9K constraints file of 8-4 (`blink_out` on pin 38 = header position 01),
+move `blink_out` to IO37 (position 02, j11), the same header pin as IO74 on the 20K.
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/05-constraints-2.svg)
 
@@ -271,8 +271,8 @@ wires:
 
 | Constraints file | 20K | 9K |
 | --- | --- | --- |
-| before the move (8-4) | `IO_LOC "blink_out" 73;` (header pin 1) | `IO_LOC "blink_out" 38;` (header pin 1) |
-| after the move (this exercise) | `IO_LOC "blink_out" 74;` (header pin 2) | `IO_LOC "blink_out" 37;` (header pin 2) |
+| before the move (8-4) | `IO_LOC "blink_out" 73;` (header position 01) | `IO_LOC "blink_out" 38;` (header position 01) |
+| after the move (this exercise) | `IO_LOC "blink_out" 74;` (header position 02) | `IO_LOC "blink_out" 37;` (header position 02) |
 
 The 9K `top.v` and `top.cst` are those of "Building it with the Tang Nano 9K" in 8-4 (clock on pin 52, button on pin 4 giving 0 when pressed, LED on pin 10).
 

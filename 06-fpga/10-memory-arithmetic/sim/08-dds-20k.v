@@ -2,8 +2,8 @@
 module top_dds20k (
     input        clk,    // 4 番ピン。ボードの 27 MHz
     input        rst,    // 88 番ピン。ボードの押しボタン S1 (押すと 1)
-    output [7:0] dac,    // ヘッダ 1・2・5・8〜12 番 (IO73・IO74・IO77・IO27・IO28・IO25・IO26・IO29)
-    output       sync    // ヘッダ 13 番 (IO30)
+    output [7:0] dac,    // ヘッダ IO73・IO74・IO77・IO27・IO28・IO25・IO26・IO29 (並び 01・02・05・08〜12)
+    output       sync    // ヘッダ IO30 (並び 13)
 );
     dds16 u (.clk(clk), .rst_n(~rst), .dac(dac), .sync(sync));
 endmodule

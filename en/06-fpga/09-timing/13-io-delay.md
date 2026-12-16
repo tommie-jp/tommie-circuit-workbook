@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 8124ed94754a66c54dff28c5d5c1203bf0e24448
+ja: f7e7014b63d63ce75f372e18b1a3c64d1ce5299c
 ---
 
 # 9-13 Setup with an outside IC — input and output delays
@@ -55,8 +55,8 @@ The full text is `sim/13-io-delay.v`. One bit is split into 16 clocks: SRCLK is 
 
 After sending 8 bits, it sets RCLK (pin 12) H for just 296 ns to copy them to the 74HC595's output stage.
 The top level `top_io` (`sim/13-io-delay-top.v`) sends 0xA5 and 0x3C alternately every 75.9 µs and shows the upper 6 bits of the value read back on the board's LEDs.
-The pins are SER on IO27 (header pin 8), SRCLK on IO74 (pin 2), RCLK on IO77 (pin 5) and QH' on IO73 (pin 1, input). The constraints are in `sim/13-io-delay-20k.cst`.
-Header pin 3 (IO75) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2). Pin 4 (IO85) is also avoided, because on the board it goes to the TF card slot.
+The pins are SER on IO27 (header position 08), SRCLK on IO74 (position 02), RCLK on IO77 (position 05) and QH' on IO73 (position 01, input). The constraints are in `sim/13-io-delay-20k.cst`.
+IO75 (position 03) is not used, because on the board it goes to the boot selection (BOOT) of the BL616 (8-2). IO85 (position 04) is also avoided, because on the board it goes to the TF card slot.
 
 ## Testbench
 
@@ -222,13 +222,13 @@ notes:
 
 </details>
 
-- The Tang Nano 20K plugs in at `@ b10` as in 8-3, leaving columns 1–9 on the left for the batteries and the diode. Columns 10, 11, 14 and 17 of the lower row (row j) are IO73, IO74, IO77, IO27. On the upper row, column 11 is GND (pin 39) and column 25 is 3V3 (`3V3_25`)
+- The Tang Nano 20K plugs in at `@ b10` as in 8-3, leaving columns 1–9 on the left for the batteries and the diode. Columns 10, 11, 14 and 17 of the lower row (row j) are IO73, IO74, IO77, IO27. On the upper row, column 11 is GND (position 39) and column 25 is 3V3 (`3V3_25`)
 - The board reaches column 29, so the 74HC595 straddles the gap as in 7-18, notch to the right, at `@ e35 r180`. The lower row has pin 9 QH' (column 35) to pin 16 VCC (column 42); column 35 of the upper row is pin 8 GND
 - The signal wires leave row j of the Tang Nano 20K toward the bottom of the breadboard and come up on the 74HC595 side (QH' blue, SRCLK green, RCLK orange, SER yellow).
   The AD3 wires use the same colors and plug into row j on the 74HC595 side (columns 35, 37, 38, 40)
 - C1 sits between VCC (column 42) and column 44, which is tied to GND (h42, h44). The signals are 1.6875 MHz, within the breadboard's range (3 MHz or less)
 - The battery wiring follows the same idea as 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time), but **the + rail in this figure is 3.3 V from 3V3, so the battery's roughly 4.2 V must not mix with it**.
-  The battery + goes into column 1 (`a1`), through D<sub>1</sub> (anode at `b1`, the striped cathode at `b5`), and from `a5` straight to `5V` (pin 40, `a10`) with a red wire.
+  The battery + goes into column 1 (`a1`), through D<sub>1</sub> (anode at `b1`, the striped cathode at `b5`), and from `a5` straight to `5V` (position 40, `a10`) with a red wire.
   This wire does not plug into the holes of the + rail
 - **Whether the board runs when powered through the `5V` pin has not been checked** (8-3). Programming needs the USB-C cable
 
@@ -347,18 +347,18 @@ notes:
 - The signal wires leave row j of the Tang Nano 9K toward the bottom of the breadboard and come up at columns 37–40 to the right of the board (QH' blue, SRCLK green, RCLK orange, SER yellow).
   The AD3 wires use the same colors and plug into row j on the 74HC595 side (columns 41, 43, 44, 46)
 - C1 sits between VCC (column 48) and column 50, which is tied to GND (h48, h50)
-- The battery + goes into column 1 (`a1`), through D<sub>1</sub> (anode at `c1`, the striped cathode at `c5`), and from `a5` straight to `5V` (pin 31, `a27`) with a red wire.
+- The battery + goes into column 1 (`a1`), through D<sub>1</sub> (anode at `c1`, the striped cathode at `c5`), and from `a5` straight to `5V` (position 31, `a27`) with a red wire.
   This wire passes over the + rail but does not plug into its holes
 
 | Signal | 20K pin | 9K pin |
 | --- | --- | --- |
 | `clk` (the board's 27 MHz) | 4 | 52 (8-25) |
-| `qh` (from QH' of the 74HC595, DIO3) | header pin 1 = IO73 | header pin 1 = IO38 |
-| `srclk` (DIO0) | header pin 2 = IO74 | header pin 2 = IO37 |
-| `rclk` (DIO2) | header pin 5 = IO77 | header pin 3 = IO36 |
-| `ser` (DIO1) | header pin 8 = IO27 | header pin 4 = IO39 |
+| `qh` (from QH' of the 74HC595, DIO3) | IO73 (position 01) | IO38 (position 01) |
+| `srclk` (DIO0) | IO74 (position 02) | IO37 (position 02) |
+| `rclk` (DIO2) | IO77 (position 05) | IO36 (position 03) |
+| `ser` (DIO1) | IO27 (position 08) | IO39 (position 04) |
 | `led_n[0]`–`led_n[5]` (the board's LEDs) | 15, 16, 17, 18, 19, 20 (8-25) | 10, 11, 13, 14, 15, 16 |
-| 3V3 (supply of the 74HC595) | pin 25 `3V3_25` (column 25) | pin 25 (column 33) |
+| 3V3 (supply of the 74HC595) | position 25 `3V3_25` (column 25) | position 25 (column 33) |
 
 The 11 `IO_LOC` lines of the constraints file change. The file is `sim/13-io-delay.cst`.
 

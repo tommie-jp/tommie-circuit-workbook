@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: d06957562ec56bfa6d5b8d2e6bef1783fbd1edcf
+ja: ff42647cce102e45156535742662de790e78a8bb
 ---
 
 # 8-21 Seeing the placement in a figure
@@ -144,7 +144,7 @@ tile count: 3=3 1=5 k=8 *=1
 
 ```bread
 # Breadboard wiring diagram (tommie-fence bread fence)
-title: Fig. 1 Outputs on pins 25-27, so AD3 goes to header pins 5-7
+title: Fig. 1 Outputs on pins 25-27, so AD3 goes to header positions 05-07
 board: full
 parts:
   U1: tang-nano-9k @ b10
@@ -177,7 +177,7 @@ wires:
 
 </details>
 
-- Pins 25, 26 and 27 of `sim/21-placement-other-pins.cst` are FPGA pin numbers, which are header pins 5, 6 and 7 (columns 14–16 of the lower row). Starting from j10–j12 of Fig. 6 of 8-13, only the AD3 wires need to be moved
+- Pins 25, 26 and 27 of `sim/21-placement-other-pins.cst` are FPGA pin numbers, which are header positions 05, 06 and 07 (columns 14–16 of the lower row). Starting from j10–j12 of Fig. 6 of 8-13, only the AD3 wires need to be moved
 - The battery wiring is the same as in 8-3 (D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into `5V` is not verified)
 - Even with a different placement, the three frequencies should come out the same as in 8-13 (**not checked**). The speed estimate is also the same 225.58 MHz, with margin over 27 MHz
 - No figure for the Tang Nano 20K. The character figures above use the tile addresses of the 9K's FPGA (GW1NR-9) (X 0–46, Y 0–28), and the 20K's FPGA (GW2AR-18) differs even in the size of the grid. To make the same figures for the 20K, draw them again from the 20K place-and-route output

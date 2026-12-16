@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 3f68995b9c0c49e8da280b9623b3a72ab5484e4a
+ja: 57220c7da0024c7bdf03f40f431f4868ddfea886
 ---
 
 # 15-10 Make Sound with the 20K's I2S Amplifier — a Sine Table Sent at 46.875 kHz (about 48 kHz)
@@ -279,8 +279,8 @@ wires:
 </details>
 
 - The battery + goes into column 1 (`a1`), through the Schottky diode D<sub>1</sub> (1N5819; `c1` is the anode, the cathode on the striped side is `c5`) to
-  the top + rail (from `a5`). From the + rail a red wire goes down to the board's `5V` (pin 40, column 10).
-  The battery − goes to the top − rail, and the board's `GND` (pin 39, column 11) also goes to the − rail
+  the top + rail (from `a5`). From the + rail a red wire goes down to the board's `5V` (position 40, column 10).
+  The battery − goes to the top − rail, and the board's `GND` (position 39, column 11) also goes to the − rail
 - **D<sub>1</sub> stops the 5 V of USB from flowing into the batteries when the USB cable and the batteries are connected at the same time** (the same idea as putting one in VSYS of the Pico 2 in 11-11 of the circuits book).
   The 4.5 V of the batteries drops about 0.3 V in D<sub>1</sub>, so about 4.2 V reaches `5V` (calculated value). With USB connected, its 5 V is higher, so the board takes power from USB
 - **Whether the board and amplifier run on power fed into the `5V` pin, and whether the board's internal supplies (3.3 V and others) come up from 4.2 V, has not been checked** (the board schematic has not been read).

@@ -7,7 +7,7 @@ tier: 300
 source: 回路は番外 5-2 (kingyoPiyo の Pico-10BASE-T の方式) と同じ。Verilog は自作
 board: PF
 device: FPGA
-ja: dcc92a41a1eb71fa99c20691a6b2438d9746a204
+ja: 1bdb6337b122ca238c04dd2eed4679dd2d6dbd92
 ---
 
 # 16-1 Making 60 MHz and sending link pulses so a router links up — the circuit of 05-etc 5-2 with the Pico 2 replaced by a Tang Nano 20K
@@ -130,7 +130,7 @@ notes:
 - At idle both pins are L and the differential voltage is 0 V. A link pulse sets only TX+ H for 100 ns
 - **The pins were chosen among those with nothing on the board.** In Sipeed's 20K schematic (v3921), IO71, IO72, IO41 and IO42 go only to the header (and the LCD connector).
   The neighbouring IO52 and IO53 are the HDMI DDC lines, with 2.2 kΩ pull-ups and a level-shifting FET on the board.
-  Elsewhere, IO79 goes to the WS2812, IO49 to the LCD backlight supply, IO75, IO76 and IO86 to the USB chip (BL616; IO75 = header pin 3 is its boot select), and IO51 and IO54–IO56 to the audio amplifier
+  Elsewhere, IO79 goes to the WS2812, IO49 to the LCD backlight supply, IO75, IO76 and IO86 to the USB chip (BL616; IO75 = header position 03 is its boot select), and IO51 and IO54–IO56 to the audio amplifier
 - **Do not connect it to PoE (a switch that adds power to the line).** There is no pulse transformer, so 48 V would reach the FPGA pins.
   Use the "router you no longer use" from 5-1 as the partner, and do not connect to your home LAN (adding a transformer is 05-etc 5-6)
 
@@ -169,7 +169,7 @@ wires:
   - h23 -- q23 green
   - t23 -- u23 green
   - u23 -- u11 green
-  # Battery: + goes through D1 to 5V (pin 40, e11). - goes to GND39 (pin 39, f11)
+  # Battery: + goes through D1 to 5V (position 40, e11). - goes to GND39 (position 39, f11)
   - BAT.+ -- c2 red
   - c6 -- c12 red
   - c12 -- e12 red
@@ -190,8 +190,8 @@ unused: [J1.P3, J1.P4, J1.P5, J1.P6, J1.P7, J1.P8]
 - **The board of 5-2 cannot be reused.** The Tang Nano 20K has 8 pitches between its two rows of pins and does not fit where the Pico 2 (7 pitches) went.
   Start a new board of the same size (**a 7×9 cm board placed landscape as 9×7 cm**, 1.6 mm FR-4).
   A 5×7 cm board has only 24 columns even in landscape; the 20K (20 pins plus the USB-C overhang, 22 columns) fits, but there are not enough rows above it for the RJ45 and the receiver (16-3)
-- Place the Tang Nano 20K with its USB-C to the left and its pins in rows 3 and 11 of columns E–X. The upper row 11 carries pins 40 to 21 from left to right, and
-  **at the right end come GND26 (column S), 3V3 (column T), IO72 (column U) and IO71 (column V)**. At the left end are `5V` (column E, pin 40) and GND39 (column F, pin 39)
+- Place the Tang Nano 20K with its USB-C to the left and its pins in rows 3 and 11 of columns E–X. The upper row 11 carries positions 40 to 21 from left to right, and
+  **at the right end come GND26 (column S), 3V3 (column T), IO72 (column U) and IO71 (column V)**. At the left end are `5V` (column E, position 40) and GND39 (column F, position 39)
 - The RJ45 sits where it did in 5-2 (header in column H, rows 24 to 17; the kit board and jack in columns A–H, rows 16–25). Put no parts or wires in that area
 - The white wire from pin 1 (H24) runs along row 24, passes R2 (columns Q–T), goes down column V and reaches IO71 (`v11`).
   The green wire from pin 2 (H23) runs along row 23, passes R1 (columns Q–T), goes down column U and reaches IO72 (`u11`).
@@ -199,7 +199,7 @@ unused: [J1.P3, J1.P4, J1.P5, J1.P6, J1.P7, J1.P8]
 - **The two transmit wires use the pins just right of 3V3 and GND26.** Pins 1 and 2 of the RJ45 (transmit) are above pins 3 and 6 (receive), so the two transmit wires enclose the
   receiver circuit from outside. The 3.3 V and GND pins fall inside the enclosure, so the supply of the receiver added in 16-3 does not cross the transmit wires
 - The orange and blue dots (`u24`, `u23`) are where the scope's 1+ and 1− go (the far end of the resistors, on the line side). The logic analyzer's DIO0–DIO2 go directly on the Tang Nano 20K's
-  IO72, IO71 and IO42 (column I, row 11) pins, and its GND on pin 26 (column S, row 11)
+  IO72, IO71 and IO42 (column I, row 11) pins, and its GND on position 26 (column S, row 11)
 - Columns I–T of rows 12–22 are left empty. That is where the receiver circuit of 16-3 (100 Ω termination and 74HC14) goes
 - The battery wiring follows the same idea as "Running on batteries" in 8-3. The batteries sit below the board. The + goes into C2, through D1 (1N5819; C2 is the anode, the striped cathode is C6),
   up column C, right along row 12 to E12, and down column E to `5V` (E11). The − goes into B2, up column B, right along row 13 to F13, and down column F to GND39 (F11).
@@ -267,9 +267,9 @@ endmodule
 // Top level that sends the link pulses of 16-1 on the Tang Nano 20K. Only the pin numbers differ from top_nlp (9K)
 module top_nlp_20k (
     input  clk,        // pin 4. The board's 27 MHz
-    output tx_p,       // IO71 (header pin 23). Through R2 (47 ohm) to RJ45 pin 1
-    output tx_m,       // IO72 (header pin 24). Through R1 (47 ohm) to RJ45 pin 2
-    output beat,       // IO42 (header pin 36). Toggles every 32 link pulses. Line for measuring the interval
+    output tx_p,       // IO71 (header position 23). Through R2 (47 ohm) to RJ45 pin 1
+    output tx_m,       // IO72 (header position 24). Through R1 (47 ohm) to RJ45 pin 2
+    output beat,       // IO42 (header position 36). Toggles every 32 link pulses. Line for measuring the interval
     output led_lock_n, // pin 15. Board LED. Lights when the PLL locks
     output led_beat_n  // pin 16. Board LED. Shows the same as beat
 );
@@ -447,7 +447,7 @@ wires:
   - h23 -- q23 green
   - t23 -- w23 green
   - w23 -- w11 green
-  # Battery: + goes through D1 to 5V (pin 31, t11). - goes to GND (pin 26, y11)
+  # Battery: + goes through D1 to 5V (position 31, t11). - goes to GND (position 26, y11)
   - BAT.+ -- ab22 red
   - ab18 -- t18 red
   - t18 -- t11 red
@@ -470,11 +470,11 @@ unused: [J1.P3, J1.P4, J1.P5, J1.P6, J1.P7, J1.P8]
 | `beat` | IO42 (36) | IO48 (30) |
 | `clk` (the board's 27 MHz) | 4 | 52 |
 | `led_lock_n`, `led_beat_n` (board LEDs) | 15, 16 | 10, 11 |
-| `5V` (battery +) | pin 40 | pin 31 |
-| GND | pin 39 (batteries), pin 26 (measuring) | pin 26 |
+| `5V` (battery +) | position 40 | position 31 |
+| GND | position 39 (batteries), position 26 (measuring) | position 26 |
 
 - Place the Tang Nano 9K with its USB-C to the left and its pins in rows 2 and 11 of columns C–Z (Fig. 7). The 9K has 9 pitches between its two rows of pins, and its 24 pins plus the overhang at both ends take 28 columns.
-  The upper row 11 carries pins 48 to 25 from left to right, and **at the right end come IO48 (column U), IO49 (column V), IO31 (column W), IO32 (column X), GND (column Y) and 3V3 (column Z)**
+  The upper row 11 carries positions 48 to 25 from left to right, and **at the right end come IO48 (column U), IO49 (column V), IO31 (column W), IO32 (column X), GND (column Y) and 3V3 (column Z)**
 - **Columns D–K of row 11 (IO86–IO79) are 1.8 V pins.** Connect nothing to them (8-5). Columns L–S (IO77–IO70) are shared with the HDMI connector and are not used either
 - On the 9K the two transmit wires (columns W and X) are the rightmost signal pins. IO48 and IO49 inside the enclosure are kept for receiving (16-3) and for measuring.
   The 3V3 and GND pins (columns Z and Y) are outside the transmit pins, so when 16-3 feeds the receiver, its supply crosses the two transmit wires
@@ -568,7 +568,7 @@ Both signals are 10 MHz or less, within range.
 
 | Item | Setting |
 | --- | --- |
-| Logic (width, Fig. 3) | DIO1 = IO71 (`tx_p`), DIO0 = IO72 (`tx_m`), GND = GND of the Tang Nano 20K (pin 26). 125 MS/s (8 ns). Trigger on the rising edge of DIO1 |
+| Logic (width, Fig. 3) | DIO1 = IO71 (`tx_p`), DIO0 = IO72 (`tx_m`), GND = GND of the Tang Nano 20K (position 26). 125 MS/s (8 ns). Trigger on the rising edge of DIO1 |
 | Logic (interval, Fig. 4) | DIO2 = IO42 (`beat`). 1 kS/s. Trigger on the rising edge of DIO2 |
 | Scope ch1 (Fig. 5) | 1+ on the far end of R2 (TX+), 1− on the far end of R1 (TX−). GND not connected. 500 mV/div, 0 V one division from the bottom |
 | Scope trigger and time base | Normal, ch1 rising 0.85 V. 100 ns/div |

@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
-ja: 7da4b2491f6247f19f8e504d4a5697e94242cb74
+ja: ae9321a56138928daf32f4da813a5ef04fe7b2ab
 ---
 
 # 8-4 Blinking an LED — one round of synthesis, place-and-route and programming
@@ -82,7 +82,7 @@ module top (
     input  clk,        // pin 4. The board's 27 MHz
     input  rst,        // pin 88. Board push button S1 (1 when pressed)
     output led_n,      // pin 15. Board LED (lit by 0)
-    output blink_out   // pin 73 (header pin 1). Out to the breadboard, measured by the AD3
+    output blink_out   // pin 73 (header position 01). Out to the breadboard, measured by the AD3
 );
     wire led;
 
@@ -275,7 +275,7 @@ wires:
 </details>
 
 - Among the board LEDs, number 0 with the dotted rays is the one that blinks (`led_n`, pin 15). The dark ones, 1 to 5, are not used in this exercise
-- The placement and wire colors are the same as in 8-3. IO73 is pin 1, in column 10 of the lower row (i10)
+- The placement and wire colors are the same as in 8-3. IO73 is position 01, in column 10 of the lower row (i10)
 - The battery wiring is the same as "Running on batteries" in 8-3. D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Programming needs USB-C, so the batteries are for blinking away from the PC after programming. Whether it runs on power fed into the `5V` pin has not been checked
 - The only current is the very small one into the DIO input of the AD3. The signal is 1 Hz, within the range of the breadboard (3 MHz or below)
 
@@ -283,7 +283,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, top.v and constraints file, commands and results for the 9K (Fig. 5, Fig. 6)</summary>
 
-The placement of the 9K and the battery wiring are the same as Fig. 4 of 8-3. `blink_out` goes to pin 1 (IO38, j10), the same header pin as IO73 on the 20K. The blinking LED is number 0 (pin 10).
+The placement of the 9K and the battery wiring are the same as Fig. 4 of 8-3. `blink_out` goes to IO38 (position 01, j10), the same header pin as IO73 on the 20K. The blinking LED is number 0 (pin 10).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/04-blink-flow-2.svg)
 
@@ -358,7 +358,7 @@ The pins that change from the 20K. The numbers of the on-board items are from th
 | `clk` (27 MHz) | pin 4 | pin 52 | on the board |
 | Button | pin 88 (S1, 1 when pressed). Port name `rst` | pin 4 (S1, **0 when pressed**). Name `rst_n` | on the board. `top.v` changes too |
 | `led_n` | pin 15 | pin 10 | on the board |
-| `blink_out` | pin 73 (header pin 1, i10) | pin 38 (header pin 1, j10) | header |
+| `blink_out` | pin 73 (header position 01, i10) | pin 38 (header position 01, j10) | header |
 
 The 9K button gives 0 when pressed, so `top.v` sends it through a NOT to match the `rst` of `blink`. The other lines are the same.
 

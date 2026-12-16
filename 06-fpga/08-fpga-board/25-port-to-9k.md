@@ -49,7 +49,7 @@ Analog Discovery 3・Logic の図は入れない (`top` はヘッダへ何も出
 - **9K の S1・S2 は、古い版のボードでは印字が逆かもしれない。** Sipeed の回路図の改版の記録に「2022/10/23 S1 と S2 のシルク印刷を直した」とある。S1 を押しても効かなければ、S2 を押してみる
 - 9K のヘッダの右の列 (`IO79`〜`IO86`) は 1.8 V。20K で 3.3 V の回路につないでいたピンを、この 8 本へ移さない (0-3)
 - どちらのボードも、ピンに 5 V は入れない (0-3)
-- 9K から 20K へ移すときに空いたピンを選ぶなら、20K の 7 本を外す。3 番 (IO75) は BL616 の起動の切り替え (BOOT)、28 番 (IO86)・38 番 (IO76) も BL616 につながる。4 番 (IO85)・37 番 (IO80) は TF カード、21 番 (IO52)・22 番 (IO53) は HDMI の EDID の線 (ボードの上でプルアップ) にもつながる (8-2)
+- 9K から 20K へ移すときに空いたピンを選ぶなら、20K の 7 本を外す。IO75 (並び 03) は BL616 の起動の切り替え (BOOT)、IO86 (並び 28)・IO76 (並び 38) も BL616 につながる。IO85 (並び 04)・IO80 (並び 37) は TF カード、IO52 (並び 21)・IO53 (並び 22) は HDMI の EDID の線 (ボードの上でプルアップ) にもつながる (8-2)
 
 ## Verilog
 
@@ -211,7 +211,7 @@ wires:
 </details>
 
 - 電池の配線は 8-3 の図4 と同じ (D<sub>1</sub> は USB と電池を同時につないだときの逆流止め。`5V` から入れて動くかは未確認)。
-  `5V` は 31 番ピン (27 列)、`GND` は 26 番ピン (32 列) で、20K と場所が違う
+  `5V` は並び 31 (27 列)、`GND` は並び 26 (32 列) で、20K と場所が違う
 - レールが中央で切れているブレッドボードでは、上の − レールの切れ目を線でまたぐ
 - この題はボードの LED だけで見るので、ヘッダの信号のピンには何もつながない。書き込みには USB-C のケーブルが要る
 
@@ -273,6 +273,6 @@ Icarus Verilog 14.0・Verilator 5.053・Yosys 0.70+16・nextpnr-himbaechel 0.11.
   `led/blink_leds/src/blink_leds.cst` (クロック・LED)、`hdmi/src/hdmi.cst` と `hdmi/src/video_top.v` (ボタン、`PULL_MODE=DOWN`、`~I_rst`)、`uart/src/top.cst` (USB シリアル)。9K のピンの番号は 8-4 の 9K の小節と 8-2 の表
 - 9K のボタンのつながり (S1 = 4 番・S2 = 3 番) と、印字を直した記録: [Sipeed の Tang Nano 9K の回路図 (3674)](https://dl.sipeed.com/fileList/TANG/Nano%209K/2_Schematic/Tang_nano_9K_3674_schematics.pdf) の 1・2 ページ。線の名前 (`PIN3_IOT2A_BUTTON_S1_1V8` など) は古い名前のままで、S1・S2 が逆に見える。いまの版の実機で同じつながりを見た報告: [nanopynq の issue #59](https://github.com/fabricgate/nanopynq/issues/59)
 - ヘッダのバンクの電圧: 上の 2 つのページのピン配置図の凡例
-- 20K のヘッダの 3 番 (IO75) が BL616 の GPIO_2 (`BL616_BOOT`)、28 番 (IO86) と 38 番 (IO76) も BL616 につながること、4 番 (IO85)・37 番 (IO80) が TF カード、21 番 (IO52)・22 番 (IO53) が HDMI の EDID の線につながること: [Sipeed の Tang Nano 20K の回路図 (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic)
+- 20K のヘッダの IO75 (並び 03) が BL616 の GPIO_2 (`BL616_BOOT`)、IO86 (並び 28) と IO76 (並び 38) も BL616 につながること、IO85 (並び 04)・IO80 (並び 37) が TF カード、IO52 (並び 21)・IO53 (並び 22) が HDMI の EDID の線につながること: [Sipeed の Tang Nano 20K の回路図 (v3921)](https://dl.sipeed.com/shareURL/TANG/Nano_20K/2_Schematic)
 - 打ち方 (`-family gw2a`・`--device`・`--vopt family=…`・`gowin_pack -d …`): [Apicula](https://github.com/YosysHQ/apicula) の `examples/Makefile`
 - 書き込みのボードの名前 (`tangnano9k`・`tangnano20k`): [openFPGALoader](https://github.com/trabucayre/openFPGALoader) の `doc/boards.yml`

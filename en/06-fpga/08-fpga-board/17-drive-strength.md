@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 7366a592bd78a9312776b17db5f285feb2b805ac
+ja: c0166030439409134f5f9cb64fec03e80f651b3c
 ---
 
 # 8-17 Seeing pin drive strength and rise time in the waveform
@@ -95,8 +95,8 @@ The 20K button gives 1 when pressed, so the top level `top_drive20k` inverts it 
 module top_drive20k (
     input  clk,        // pin 4. The board's 27 MHz
     input  rst,        // pin 88. Board push button S1 (1 when pressed)
-    output sq_4ma,     // pin 73 (header pin 1). DRIVE=4
-    output sq_24ma     // pin 31 (header pin 14). DRIVE=24
+    output sq_4ma,     // pin 73 (header position 01). DRIVE=4
+    output sq_24ma     // pin 31 (header position 14). DRIVE=24
 );
     top_drive u (.clk(clk), .rst_n(~rst), .sq_4ma(sq_4ma), .sq_24ma(sq_24ma));
 endmodule
@@ -266,11 +266,11 @@ wires:
 
 </details>
 
-- Insert the Tang Nano 20K at column 20 of the full breadboard (`@ b20`) to leave free columns on both sides. Wires run from the j holes of column 20 for IO73 (header pin 1) and column 33 for IO31 (header pin 14) to column 16 on the left and column 43 on the right (h holes)
+- Insert the Tang Nano 20K at column 20 of the full breadboard (`@ b20`) to leave free columns on both sides. Wires run from the j holes of column 20 for IO73 (header position 01) and column 33 for IO31 (header position 14) to column 16 on the left and column 43 on the right (h holes)
 - The capacitors C<sub>1</sub> and C<sub>2</sub> both lie flat in row i, and the columns of their other pins (columns 14 and 45) are connected from the j holes to the lower GND rail. 1+ and 2+ of the AD3 go into the j holes of columns 16 and 43
 - The two pins were chosen apart so the capacitors and the AD3 wires can be placed without crossing.
   Pins 15–18 (IO17–IO20) are also connected to the board LEDs (8-25). With the LED load attached the rise times could not be compared, so they were avoided
-- `5V` (pin 40) is in column 20 and `GND` (pin 39) in column 21. The batteries go in rows a and b on the left (D<sub>1</sub> is `b11`→`b15`, in row b to keep clear of the USB-C cable drawing).
+- `5V` (position 40) is in column 20 and `GND` (position 39) in column 21. The batteries go in rows a and b on the left (D<sub>1</sub> is `b11`→`b15`, in row b to keep clear of the USB-C cable drawing).
   The battery wiring follows "Running on batteries" in 8-3, and D<sub>1</sub> stops reverse current when USB and the batteries are connected at the same time. Whether it runs on power fed into the `5V` pin has not been checked
 - The USB-C cable drawing covers rows c to g on the left, so the IO73 wire runs from `j20` to `h16`
 
@@ -278,7 +278,7 @@ wires:
 
 <details><summary>Schematic, wiring diagram, pin table, datasheet values, synthesis and DRIVE comparison for the 9K (Fig. 4, Fig. 5)</summary>
 
-The 9K (8-2) also goes in at column 20 of the full breadboard (`@ b20`). The 4 mA side is the same header pin 1 (IO38), and the 24 mA side is pin 22 near the right end (IO57).
+The 9K (8-2) also goes in at column 20 of the full breadboard (`@ b20`). The 4 mA side is the same IO38 (position 01), and the 24 mA side is position 22 near the right end (IO57).
 
 ![Schematic](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/08-fpga-board/circuit/17-drive-strength-2.svg)
 
@@ -364,8 +364,8 @@ wires:
 | --- | --- | --- | --- |
 | `clk` | pin 4 | pin 52 | the board's 27 MHz (8-25) |
 | Reset | pin 88 (`rst`, 1 when pressed) | pin 4 (`rst_n`, 0 when pressed) | on the 9K, `top_drive` is the top level and the button goes straight to `rst_n` |
-| `sq_4ma` | IO73 (header pin 1) | IO38 (header pin 1) | |
-| `sq_24ma` | IO31 (header pin 14) | IO57 (header pin 22) | |
+| `sq_4ma` | IO73 (header position 01) | IO38 (header position 01) | |
+| `sq_24ma` | IO31 (header position 14) | IO57 (header position 22) | |
 
 The 9K constraints file `sim/17-drive-strength.cst`.
 
@@ -385,9 +385,9 @@ IO_PORT "sq_24ma" IO_TYPE=LVCMOS33 DRIVE=24;
 - 9K synthesis and place-and-route use `synth_gowin -top top_drive`, `--device GW1NR-LV9QN88PC6/I5 --vopt family=GW1N-9C` and `gowin_pack -d GW1N-9C`.
   The yosys 0.70+16 synthesis passed through nextpnr gives LUT4 21, ALU 10, DFF 10, and an estimated maximum frequency of 203.71 MHz (PASS at 27 MHz)
 - On the 9K, changing only the `DRIVE` of IO57 and comparing the `.fs` (728 lines), the lines that differ from DRIVE=4 are 6: 5, 8: 5, 12: 5, 16: 3, 24: 4, and 6 and 8 do not differ by a single line
-- Breadboard: short wires run from the j holes of column 20 for IO38 (pin 1) and column 41 for IO57 (pin 22) to column 16 on the left (an h hole) and column 49 on the right (an f hole).
+- Breadboard: short wires run from the j holes of column 20 for IO38 (position 01) and column 41 for IO57 (position 22) to column 16 on the left (an h hole) and column 49 on the right (an f hole).
   C<sub>1</sub> lies in row i and C<sub>2</sub> in row g, and columns 14 and 51 go to the GND rail. 1+ and 2+ of the AD3 go into columns 16 and 49
-- The batteries go in columns 1–5 on the left. D<sub>1</sub> is `c1`→`c5`, and the wire from the + rail to the board's `5V` (pin 31) comes down at column 37
+- The batteries go in columns 1–5 on the left. D<sub>1</sub> is `c1`→`c5`, and the wire from the + rail to the board's `5V` (position 31) comes down at column 37
 - **`IO79`–`IO86` (BANK3) in the right-hand row are 1.8 V** (8-5), so they are not used for the 2 lines of this exercise. IO38 and IO57 are 3.3 V pins
 - The 9K programming board name is `tangnano9k` (not run)
 

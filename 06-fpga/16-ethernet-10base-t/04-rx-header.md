@@ -261,8 +261,8 @@ gowin_pack -d GW2A-18C -o top.fs pnr.json
 
 | 信号 | 20K のピン (ヘッダの番号) | 9K のピン (ヘッダの番号) |
 | --- | --- | --- |
-| `rxd`・`rx_active` | IO41・IO42 (35・36 番) | IO49・IO48 (29・30 番) |
-| `tx_p`・`tx_m` | IO71・IO72 (23・24 番) | IO32・IO31 (27・28 番) |
+| `rxd`・`rx_active` | IO41・IO42 (並び 35・36) | IO49・IO48 (並び 29・30) |
+| `tx_p`・`tx_m` | IO71・IO72 (並び 23・24) | IO32・IO31 (並び 27・28) |
 | `uart_txd` (ボードの USB シリアル) | 69 | 17 |
 | `clk` (ボードの 27 MHz) | 4 | 52 |
 | `led_lock_n`・`led_good_n` (ボードの LED) | 15・16 | 10・11 |

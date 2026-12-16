@@ -2,9 +2,9 @@
 module top_ila_20k (
     input        clk,        // 4 番ピン。ボードの 27 MHz
     input        rst,        // 88 番ピン。ボードの押しボタン S1 (押すと 1)
-    output       out_3m,     // 73 番ピン (ヘッダの 1 番)。27 MHz ÷ 9   (8-13 と同じ)
-    output       out_1m,     // 74 番ピン (ヘッダの 2 番)。27 MHz ÷ 27
-    output       out_100k,   // 77 番ピン (ヘッダの 5 番)。27 MHz ÷ 270
+    output       out_3m,     // 73 番ピン (ヘッダの並び 01)。27 MHz ÷ 9   (8-13 と同じ)
+    output       out_1m,     // 74 番ピン (ヘッダの並び 02)。27 MHz ÷ 27
+    output       out_100k,   // 77 番ピン (ヘッダの並び 05)。27 MHz ÷ 270
     input        rxd,        // 70 番ピン。PC → FPGA (ボードの USB シリアル)
     output       txd,        // 69 番ピン。FPGA → PC
     output [1:0] led_n       // 15・16 番ピン。トリガ待ちと送信中 (0 で点く)
