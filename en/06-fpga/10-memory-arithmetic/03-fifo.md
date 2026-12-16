@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: 97150767fc7d28b36ec105ca060585adc31ee6ff
+ja: f2f856746159e26b3487a98cf61271c9c509b3ad
 ---
 
 # 10-3 FIFO

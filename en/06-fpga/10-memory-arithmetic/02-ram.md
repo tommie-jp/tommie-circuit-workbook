@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
-ja: 5835fe3355e377a2fe0ebe262ee3bd0e28c0ce86
+ja: 01cad0637c5af19d09f796468cf848da2728332f
 ---
 
 # 10-2 RAM — reading and writing on the clock

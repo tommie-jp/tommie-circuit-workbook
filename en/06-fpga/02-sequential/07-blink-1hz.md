@@ -6,7 +6,7 @@ title: Dividing the clock to blink an LED at 1 Hz
 tier: 50
 source: 自作
 device: WEB
-ja: 67e28a8aadfe138f88cbfeb0fcf514ef09ae474e
+ja: d61770cd4bdbc8a54df635f5693410a7dd27e1e1
 ---
 
 # 2-7 Dividing the clock to blink an LED at 1 Hz

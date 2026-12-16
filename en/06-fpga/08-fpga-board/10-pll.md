@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 69ff822c09fe6d31cb57bc715f3af96281d9e859
+ja: 4a6cadec6090b1dc15b5dc055f0405e57c3f00cc
 ---
 
 # 8-10 Making a clock with the PLL

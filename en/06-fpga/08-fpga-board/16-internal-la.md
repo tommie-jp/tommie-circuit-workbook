@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: bc956f9460322921eb85fa3eeb9eecdb6c835e79
+ja: 87b6c0161fb3baffc20f2090adbb9a6b8266ec73
 ---
 
 # 8-16 Putting a logic analyzer inside the FPGA

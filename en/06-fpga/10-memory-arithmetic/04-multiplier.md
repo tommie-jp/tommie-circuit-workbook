@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: 75286ed7199ea153696201f8ff21d06fd912648a
+ja: dd987be5003ef5e16f5e67d9845a192d760c85ed
 ---
 
 # 10-4 Multiplication — the operator, and repeated shift and add

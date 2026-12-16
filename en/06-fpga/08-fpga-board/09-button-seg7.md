@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 11786400af5165ccbb83e309ce046ea352480499
+ja: 72f3374ce876e5af7d45f7b04ed959c8b74c0319
 ---
 
 # 8-9 Connecting a push button and a 7-segment display
