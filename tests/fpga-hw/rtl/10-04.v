@@ -16,7 +16,8 @@ endmodule
 module mul_sweep (
     input             clk,
     output reg [31:0] count,                  // 済んだ掛け算の数
-    output reg [31:0] op1, op2, seq1, seq2
+    output reg [31:0] op1, op2, seq1, seq2,
+    output reg [31:0] differ                  // 2 つの回路の積が違った組の数。和と違い、打ち消し合わない
 );
     reg [3:0]  por;
     reg [15:0] ab;                            // {a, b}
@@ -33,7 +34,7 @@ module mul_sweep (
     always @(posedge clk)
         if (rst) begin
             ab <= 16'd0; start <= 1'b0; is_running <= 1'b0; count <= 32'd0;
-            op1 <= 32'd0; op2 <= 32'd0; seq1 <= 32'd0; seq2 <= 32'd0;
+            op1 <= 32'd0; op2 <= 32'd0; seq1 <= 32'd0; seq2 <= 32'd0; differ <= 32'd0;
         end else begin
             start <= 1'b0;
             if (!is_running && !count[16]) begin
@@ -41,6 +42,7 @@ module mul_sweep (
             end else if (done) begin
                 op1  <= op1 + p_op;   op2  <= op2 + op1 + p_op;
                 seq1 <= seq1 + p_seq; seq2 <= seq2 + seq1 + p_seq;
+                if (p_op != p_seq) differ <= differ + 32'd1;
                 ab <= ab + 16'd1; count <= count + 32'd1; is_running <= 1'b0;
             end
         end
@@ -55,12 +57,12 @@ module hw_top (input clk, rxd, output txd);
 
     // 名乗りの行に全数の結果も載せる。PC から 1 字届いたら、行の切れ目で治具の txd につなぎ替える
     // (hw_handover と同じ。送るのは治具だけで量が決まっているので、線を切る仕掛けは要らない)
-    wire [31:0] count, op1, op2, seq1, seq2;
+    wire [31:0] count, op1, op2, seq1, seq2, differ;
     wire        rep_txd, rep_busy;
-    mul_sweep u_sweep (.clk(clk), .count(count), .op1(op1), .op2(op2), .seq1(seq1), .seq2(seq2));
-    hw_report #(.ID_LEN(4), .ID("10-4"), .N(6),
-                .NAMES({"    seq2", "    seq1", "     op2", "     op1", "   count", "   build"})) u_rep (
-        .clk(clk), .values({seq2, seq1, op2, op1, count, `HW_BUILD}), .txd(rep_txd), .busy(rep_busy));
+    mul_sweep u_sweep (.clk(clk), .count(count), .op1(op1), .op2(op2), .seq1(seq1), .seq2(seq2), .differ(differ));
+    hw_report #(.ID_LEN(4), .ID("10-4"), .N(7),
+                .NAMES({"  differ", "    seq2", "    seq1", "     op2", "     op1", "   count", "   build"})) u_rep (
+        .clk(clk), .values({differ, seq2, seq1, op2, op1, count, `HW_BUILD}), .txd(rep_txd), .busy(rep_busy));
     reg [1:0] rx;
     reg       handed;
     initial begin rx = 2'b11; handed = 1'b0; end

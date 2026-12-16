@@ -70,6 +70,7 @@ def check(hw):
     hw.equal("全数: 済んだ掛け算の数", row["count"], 65_536)
     hw.equal("全数: 演算子 * の積の合計 2 つ", (row["op1"], row["op2"]), sweep_sums())
     hw.equal("全数: シフトと加算の積の合計 2 つ", (row["seq1"], row["seq2"]), sweep_sums())
+    hw.equal("全数: 2 つの回路の積が違った組の数", row["differ"], 0)
     rows = wave.check(hw, VERILOG, STIM, STIM_BITS, SIGNALS, ECHO)
     hw.equal("本文の表の P (13 × 11)", [r["p_seq"] for r in rows[2:2 + len(TABLE_P)]], TABLE_P)
     errors, finished, ignored = model_errors(rows)

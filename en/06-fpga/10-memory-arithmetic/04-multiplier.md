@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: 3b22485134e65f02f0da1ad0c7c5f7d1fa3d2c75
+ja: 80ddfd2b935eb2930b0a28dddf70de2b8f4cb040
 ---
 
 # 10-4 Multiplication — the operator, and repeated shift and add
@@ -345,14 +345,15 @@ On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpg
 | Where to look | Expected | Hardware |
 | --- | --- | --- |
 | the products of all 65,536 pairs added up in order (`mul8_op`, `mul8_seq`) | the number calculated on the PC | both the same |
+| pairs, compared one by one, for which `mul8_op` and `mul8_seq` differ (2026-12-17) | 0 | 0 |
 | P of 13 × 11 (clock by clock) | 0, 13, 39, 39, 143 … 143 | same |
 | waveforms of BUSY, DONE and P (1,024 clocks) | same as the simulation | same on every clock |
 | START set to 1 again during the calculation | ignored | ignored |
-| Broken on purpose: `mcand` made 14 bits wide | products of large numbers are wrong | the test failed |
+| Broken on purpose: `mcand` made 14 bits wide | products of large numbers are wrong | the test failed (16,384 pairs differ) |
 
 - The `*` of `mul8_op` became a multiplier cell (MULT9X9) on the 20K too
 - **The circuit with `mcand` cut to 14 bits gives the right answer for 13 × 11.** Only the pairs with both a and b at 128 or more are wrong, and multiplying every pair found it
-- What was compared is a sum, so errors that happen to cancel would be missed. The maximum frequency (estimated at about 203 MHz) was not tried on hardware
+- The maximum frequency (estimated at about 203 MHz) was not tried on hardware
 
 ## Sources
 
