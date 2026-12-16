@@ -7,15 +7,15 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 97d14d6c099ba98a5d3c611fc6c6f5588418e086
+ja: da81f3570e560cfee4cfd6ea04fc12596f00270e
 ---
 
 # 15-3 Read and Write the SDRAM of the 20K — Initialization, Refresh, CAS Latency
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The controller passed the Verilator lint and a test against a home-made SDRAM model.
-> Synthesis, place-and-route and bitstream generation also passed on a local PC, and it was checked that the 55 SDRAM wires were placed at the fixed places inside the package.
-> **Programming the board, and whether a real SDRAM can be read and written, have not been checked.** The model was written by hand and is no substitute for the real chip.
+> **On a real Tang Nano 20K, it has been checked that every word can be written and read back** (2026-12-16, "Results on hardware" below).
+> **Whether the refresh is effective has not been checked.** The light of the result LEDs, running from batteries, and the margin when the temperature or supply changes have not been looked at either.
+> Fig. 2 and the times such as the refresh interval are values of a simulation that uses a home-made SDRAM model.
 
 The FPGA of the Tang Nano 20K (GW2AR-18) holds **64 Mbit of SDRAM** inside its package. That is about 80 times the block RAM (828 kbit),
 enough for a screen image or the main memory of a CPU. But it is not like SRAM, where putting out an address gives the value: **you use it by sending commands in order**.
@@ -448,20 +448,21 @@ wires:
 
 ## Values to check
 
-Simulation and calculated values. Not measured on hardware.
+Simulation and calculated values, with the values that could be read from inside the FPGA on hardware (2026-12-16, "Results on hardware" below). Measure and fill in the empty cells.
 
 | What to look at | Simulation, calculated value | Hardware (measure and fill in) |
 | --- | --- | --- |
-| time the "testing" LED is lit | about 1.17 s (calculated value: 15.1 clocks × 2 097 152 words ÷ 27 MHz) | |
+| time the "testing" LED is lit | about 1.17 s (calculated value: 15.1 clocks × 2 097 152 words ÷ 27 MHz) | about 1.18 s (counted as 31 738 515 clocks; the LED was not looked at) |
 | result LED | "pass" (pin 15) lights | |
-| UART (115 200 bps) | `PASS` every second | |
-| number of mismatched words | 0 | |
+| UART (115 200 bps) | `PASS` every second | `PASS` arrived (the interval was not measured) |
+| number of mismatched words | 0 | 0 |
 | time for initialization | 305 µs | — |
 | maximum refresh interval | 15.11 µs (15.625 µs or less) | — |
 | resources used | LUT4 357, ALU 132, DFF 220 (as nextpnr counts) | — |
 | maximum clock frequency | 230.68 MHz (nextpnr's estimate; PASS at 27 MHz) | — |
 
-If `FAIL` appears, first suspect the number of clocks from READ to taking the data (`RD_LAT`). If the inverted clock is delayed more than estimated, the moment of taking shifts.
+If `FAIL` appears, look at whether the write commands reach the SDRAM and at the number of clocks from READ to taking the data (`RD_LAT`).
+On the 20K at hand, taking the data one clock later still gave `PASS` ("Results on hardware" below). **`PASS` alone does not prove that the moment of taking is right.**
 
 ## Verification by simulation
 
@@ -484,9 +485,27 @@ The tests use fewer words and skip addresses so that all 4 banks are hit.
 | places of the 55 SDRAM wires | as in Apicula's table | all 55 at the places in the table (`pnr.json` compared with the table). 0 differ | Agrees |
 | `gowin_pack` | a `.fs` is made | 4,618,824 bytes | Agrees |
 
-Not checked: programming, reads and writes on the real SDRAM, the delay of the inverted clock, the part number of the chip inside and the true waiting times.
 As far as was searched, no example was found that took the SDRAM all the way through with open tools only (Apicula's `doc/sdram.md` still says "the fixed names cannot be used with the open tools", but current nextpnr places them by name).
 **That the tools placed the wires and that the SDRAM works are different things**, and the latter can only be known on hardware.
+
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 15-3`) was run on a Tang Nano 20K. The bitstream was made with open tools only.
+The `top` of the text was made to repeat the test of all the words. The written value depends only on the address, so one bank line was inverted on every run, to keep a run from passing by reading what the run before had written.
+
+| Circuit | Expected | Hardware |
+| --- | --- | --- |
+| as in the text | all 2 097 152 words match, `PASS` | `PASS`, 0 mismatched words. 31 738 515 clocks per run, the same as the model |
+| write commands removed | `FAIL` | `FAIL` on every run |
+| data taken one clock later (`RD_LAT` = 3) | `FAIL` (in the model every word mismatches) | **every word was read correctly**. Only the clocks per run grew, to 33 849 648 |
+| refresh after initialization removed | the contents fade, `FAIL` | **`PASS`** |
+
+- **`RD_LAT` = 3 probably worked because the value stays on the lines after the SDRAM lets go of them** (not checked). The model puts the released lines in the no-value state (Z) at once, hence the difference.
+  A value left on the lines cannot be relied on, so keep `RD_LAT` = 2 as in the text
+- **Without refresh the contents probably survived because only about 0.6 seconds pass between writing and reading.** 64 ms is the interval within which every bit is guaranteed to hold, not the moment at which bits fade.
+  `PASS` in this test is no proof that the refresh works
+
+Not checked: the effect of the refresh, the delay of the inverted clock, the part number of the chip inside and the true waiting times, the margin when the temperature or supply changes, and the light of the LEDs.
 
 ## Sources
 

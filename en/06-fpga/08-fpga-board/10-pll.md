@@ -7,15 +7,15 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 6a784597b05aaedf030a53d0b1a39f7166f5731c
+ja: a0ea2e64815ccdbc6a95c3c457611e1ff5dafd79
 ---
 
 # 8-10 Making a clock with the PLL
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The PLL settings were found with `gowin_pll`, the divider circuit was run in Verilator,
-> and synthesis, place-and-route and bitstream generation were run on a local PC. Programming the board and measuring with the LED and the AD3 were not done.
-> The "Values to check" are calculated values and tool values, not measured values.
+> **On a real Tang Nano 20K, only the frequencies counted inside the FPGA have been checked** (2026-12-16, "Results on hardware" below).
+> Measuring the pin waveform with the AD3, the light of the LED, running from batteries and a real Tang Nano 9K have not been checked.
+> The "Values to check" are calculated values and tool values, not values measured with the AD3.
 
 The Tang Nano 20K has only a 27 MHz crystal. Other frequencies are made by the **PLL** inside the FPGA (a circuit that outputs the clock multiplied or divided by an integer). There are 2 PLLs (`rPLL: 1/2` in the nextpnr report).
 To build with the Tang Nano 9K, open "Building it with the Tang Nano 9K" at the end of the exercise (8-2).
@@ -38,7 +38,7 @@ VCO    = CLKOUT × ODIV_SEL
 gowin_pll -d "GW2AR-18 C8/I7" -i 27 -o 108 -f pll108.v -m pll108
 ```
 
-`-d` is `GW2AR-18 C8/I7` from the `gowin_pll -l` list. The list marks this part "untested", so it has not been tried on hardware. The `pll108.v` it writes is as follows (the file is `sim/10-pll-pll108-20k.v`).
+`-d` is `GW2AR-18 C8/I7` from the `gowin_pll -l` list. The list marks this part "untested" (the authors of the tool have not tried it on hardware), but these settings gave 108 MHz on the 20K at hand ("Results on hardware" below). The `pll108.v` it writes is as follows (the file is `sim/10-pll-pll108-20k.v`).
 
 ```verilog
 module pll108(
@@ -504,7 +504,7 @@ The cursors are in the middle of H (250 ns after the rising edge), one period ap
 
 ## Values to check
 
-Calculated values and tool values. Not measured on hardware.
+Calculated values and tool values. Not measured with the AD3.
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
@@ -517,7 +517,7 @@ Calculated values and tool values. Not measured on hardware.
 | board LED | lights after the PLL locks (rough guide) | `led_n = ~locked` |
 | nextpnr utilization | rPLL 1 / 2, LUT4 15, DFF 6 | place-and-route output |
 
-When it is measured on hardware, add ΔX. At 50 MS/s the step is 20 ns, so seeing the frequency error in ppm needs a measurement over a long interval (5-12, 12-4).
+When it is measured with the AD3, add ΔX. At 50 MS/s the step is 20 ns, so seeing the frequency error in ppm needs a measurement over a long interval (5-12, 12-4).
 
 ## Verification by simulation (including items out of scope)
 
@@ -542,7 +542,24 @@ The files in the text were run again with Verilator 5.042, Yosys 0.70+16, nextpn
 | 9K maximum frequency for 108 MHz | 245.88 MHz (PASS at 108.00 MHz) | 245.88 MHz | Agrees |
 | 9K size of `top.fs` | (not stated) | 2,069,362 bytes | Agrees |
 
-Not checked: that 108 MHz actually comes out (the inside of the PLL cannot be simulated), that the `GW2AR-18 C8/I7` settings work on hardware (the `gowin_pll` list marks it "untested"), and the AD3 measurement (needs hardware).
+The inside of the PLL cannot be simulated, so whether 108 MHz actually comes out is checked on hardware.
+
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 8-10`) was run on a Tang Nano 20K.
+The `top_pll` of the text and a second PLL with the same settings were put in the FPGA, and the clocks that came out were counted against the board's 27 MHz, 1 second at a time.
+
+| Where to look | Expected | Hardware |
+| --- | --- | --- |
+| PLL output | 108 MHz | 108,000,000 Hz |
+| `top_pll` output | 2 MHz | 2,000,000 Hz |
+| `locked` | stays high | stayed high (dropped 0 times) |
+| Broken on purpose: 4 times changed to 3 times | 81 MHz, 1.5 MHz | 81,000,000 Hz, 1,500,000 Hz (the test failed) |
+
+**The numbers come out round because the 27 MHz crystal was taken as exact.** The PLL output is a whole multiple of the same crystal, so if the crystal is off, both are off together and this way of counting cannot show it.
+What the result shows is only that the multiplication and division work as set.
+
+Not checked: the error of the crystal, the pin waveform and the width of H (the AD3 measurement), and the light of the LED.
 
 ## Sources
 

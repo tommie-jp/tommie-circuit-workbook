@@ -7,13 +7,14 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
-ja: 6917d0c6c0bd7ea4fd2ea0e363c8c8059cf921ad
+ja: 2f5082f0d8c0b6abc3784a1e519a5004dccbaab9
 ---
 
 # 10-13 A RAM with separate read and write ports
 
 > [!WARNING]
-> **This exercise needs no hardware.** All the numbers are results of Verilator simulation, synthesis (yosys) and place-and-route (nextpnr); programming the board and measuring were not done.
+> **This exercise needs no hardware.** The "Values to check" and the synthesis table are results of Verilator simulation, synthesis (yosys) and place-and-route (nextpnr).
+> That real RAM returns the same words was checked on a Tang Nano 20K (2026-12-16, "Results on hardware" below). A real Tang Nano 9K has not been checked.
 
 The RAMs of 10-2 and 8-11 had a single address input. The same `addr` is used for writing and reading, so no other address can be read while writing.
 An FPGA's block RAM can be used **with separate write and read addresses**. This form, with one write port and one read port, is called a simple dual port (SDP) RAM.
@@ -34,6 +35,8 @@ There is no wiring diagram and no Analog Discovery 3 (**nothing is built**: this
   Real block RAM also has a setting that passes the written word straight to the read port. Which one you get is decided by the synthesis tool from how the Verilog is written
 - **The clocks can be separate**: the `always` blocks of the write port and the read port may use different clocks (`wclk`, `rclk`). Block RAM is built so that its two ports can run on different clocks.
   It is the foundation for passing data between two circuits on different clocks (9-8). However, the address (pointer) that tells the other side how far has been written needs its own safe way across
+- **On separate clocks, do not read the address being written**: when a write and a read meet at the same address, the word read can be a mix of bits that is neither the word before the write nor the written word (seen on hardware; "Results on hardware" below).
+  The FIFO of 9-8 reads only addresses known to be fully written, so the two never meet
 
 ## Block diagram
 
@@ -223,7 +226,24 @@ sim/13-dual-port-ram-wrap.v (`sdpwrap`) and sim/13-dual-port-ram-wrap.cst were r
 | nextpnr BSRAM and maximum frequency | the table above | same | Agrees |
 
 For 32,768 words × 8 only the nextpnr row was checked (the synthesis cell counts are not in the table).
-"Real block RAM also has a setting that passes the written word straight to the read port" is not checked in this exercise (read Gowin's documents). There is no hardware, so numbers that would come from hardware are not verified.
+"Real block RAM also has a setting that passes the written word straight to the read port" is not checked in this exercise (read Gowin's documents).
+
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 10-13`) was run on a Tang Nano 20K.
+The write port runs at 27 MHz. The read port was tried both on the same 27 MHz and on a clock made from another crystal (the MS5351 on the board, 15-9).
+
+| RAM | Clock of the read port | Hardware |
+| --- | --- | --- |
+| 16 words (RAM16SDP4) | same as the write port | same as the 00, 11, 00, 33, 22 of "Values to check" |
+| 256 words (DPX9B) | same as the write port | same. Reading the same address while writing it gave the **word before the write from block RAM too** |
+| 256 words (DPX9B) | 10.125 MHz, 25 MHz (MS5351) | every read that did not meet a write was correct |
+
+**On separate clocks, when a write and a read met at the same address, a word with mixed bits was read.** In 130 test runs, 3,343 reads met a write, and it happened in 2 of them.
+In the one whose contents were looked at, the read fell at the moment `01101000` was being changed to `10010000`, and `00010000` came out. It is neither word.
+
+- It is rare, so a few correct tries prove nothing. Prevent the meeting in the circuit
+- On the same clock, a meeting always gives the word before the write (the table above)
 
 ## Sources
 

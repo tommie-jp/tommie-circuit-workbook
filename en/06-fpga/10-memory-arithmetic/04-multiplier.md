@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
-ja: d9b8560e4b6ed2ec6a34ef0527426a2b5b8174a1
+ja: 3b22485134e65f02f0da1ad0c7c5f7d1fa3d2c75
 ---
 
 # 10-4 Multiplication — the operator, and repeated shift and add
@@ -20,6 +20,7 @@ In this exercise both are built for 8 bits × 8 bits, they are checked to give t
 and we look at which cells the synthesis tool makes of `*`.
 
 This exercise runs only in Verilator on a PC. Nothing is built, so it has no wiring diagram and no Analog Discovery 3.
+That the same two circuits give the same answers in an FPGA too was checked on a Tang Nano 20K ("Results on hardware" below).
 
 ## Overview
 
@@ -317,7 +318,7 @@ yosys -p "read_verilog mul8_seq.v; synth_gowin -top mul8_seq -json m.json; stat"
 - Shift and add has 46 DFFs (p 16 + mcand 16 + mplier 8 + n 4 + busy + done) and 20 ALUs
 - nextpnr's `Device utilisation` showed 40 multiplier cells on the Tang Nano 9K (an estimate, not compared with the maker's documents).
   The maximum frequency of `mul8_seq` was about 203 MHz by nextpnr's estimate (read as in 9-3; it moves with `--seed`)
-- The numbers are synthesis results and nextpnr place-and-route estimates. Nothing was run on hardware
+- The numbers are synthesis results and nextpnr place-and-route estimates. The maximum frequency was not measured on hardware
 
 ## Verification by simulation
 
@@ -336,7 +337,22 @@ They are kept as sim/04-multiplier-op.v, sim/04-multiplier-seq.v and sim/04-mult
 | place-and-route `mul8_seq` (`--freq 27`) | (not in the text) | `Max frequency` 202.63 MHz (PASS at 27.00 MHz), 48 LUT4, 24 ALU, 46 DFF | Supplement |
 
 nextpnr's `Max frequency` is the value of one run; `--seed` was not varied. The pins were assigned provisionally.
-There is no hardware, so numbers that would come from hardware are not verified.
+
+## Results on hardware
+
+On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 10-4`) was run on a Tang Nano 20K. The clock is 27 MHz.
+
+| Where to look | Expected | Hardware |
+| --- | --- | --- |
+| the products of all 65,536 pairs added up in order (`mul8_op`, `mul8_seq`) | the number calculated on the PC | both the same |
+| P of 13 × 11 (clock by clock) | 0, 13, 39, 39, 143 … 143 | same |
+| waveforms of BUSY, DONE and P (1,024 clocks) | same as the simulation | same on every clock |
+| START set to 1 again during the calculation | ignored | ignored |
+| Broken on purpose: `mcand` made 14 bits wide | products of large numbers are wrong | the test failed |
+
+- The `*` of `mul8_op` became a multiplier cell (MULT9X9) on the 20K too
+- **The circuit with `mcand` cut to 14 bits gives the right answer for 13 × 11.** Only the pairs with both a and b at 128 or more are wrong, and multiplying every pair found it
+- What was compared is a sum, so errors that happen to cancel would be missed. The maximum frequency (estimated at about 203 MHz) was not tried on hardware
 
 ## Sources
 
