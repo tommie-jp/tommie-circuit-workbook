@@ -7,7 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: PICO
-ja: 0fe2b9139decc420d8946bb1411a57aaaaea12db
+ja: 6b8a4214fb152c08c606a5c7aeaf52861da060b1
 ---
 
 # 7-2 UART Receiver — Tick at 16 Times and Read the Middle of Each Bit
@@ -567,6 +567,9 @@ The `uart_rx` of the text ran at 27 MHz with 16 clocks per bit. Line waveforms m
 | a 0 of only 4 clocks (a short glitch) | not taken as the start of a character | not taken |
 | a character with no stop bit | `frame_err` becomes 1 | it did |
 | `data`, `valid`, `frame_err`, `sample` (1,024 clocks) | same as the simulation | same on every clock |
+
+The next day (2026-12-17) a test that sends for longer was added (`npm run fpga:hw -- 7-10-long`). Of 256 characters sent by the `uart_tx` of 7-1 at 27 MHz and 9600 bps, 0 were wrong.
+All 2,000 characters sent without a pause by a sender with bits 4 % long were received correctly too (as the receiver of the echo in 7-10).
 
 **Reading the right characters does not mean that the moment of reading is right.** A circuit with the line delayed by 1 clock on purpose still read every character correctly, and failed only in the waveform comparison.
 Because it reads in the middle of the bit, an error of 1 clock does not show in the characters. Check the moment of reading by looking at `SMP` with Logic.

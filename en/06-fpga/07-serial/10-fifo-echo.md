@@ -7,14 +7,14 @@ tier: 200
 source: 自作
 board: BB
 device: PICO
-ja: 70f0ae9623930fb615a3fd5b005c991b079edca6
+ja: ebc03c41d4622e53d6c4116949049bdab46d575e
 ---
 
 # 7-10 Inserting a FIFO — Preventing Dropped Characters
 
 > [!WARNING]
-> **On hardware, only waveforms 12 characters long have been checked, with the circuit running inside a Tang Nano 20K** (2026-12-16, "Results on hardware" below).
-> **The 16-character FIFO has not been seen overflowing on hardware.** Writing to the Pico 2 and measuring with the AD3 have not been done either.
+> **Running inside a Tang Nano 20K, the character at which the 16-character FIFO starts to overflow and the number dropped have been checked** (2026-12-17, "Results on hardware" below).
+> **The circuit of this exercise (Pico 2 and AD3) has not been built.** Writing to the Pico 2 and measuring with the AD3 have not been done.
 > The "Values to check" are simulation values and calculated values.
 
 The echo back of 7-7 dropped 3 characters when 256 characters were sent with no gaps, because the place where received characters wait held only 1 character.
@@ -157,9 +157,23 @@ With Verilator 5.042, `sim/10-fifo-echo.v` and `sim/10-fifo-echo-tb.v` were run 
 
 ## Results on hardware
 
-On 2026-12-16 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese), `npm run fpga:hw -- 7-10`) was run on a Tang Nano 20K.
-At 27 MHz and 16 clocks per bit, 11 correct characters and 1 with no stop bit were put in with no gaps, and 2,048 clocks of waveforms were recorded.
-The circuit of the text does not overflow with 12 characters, so a circuit with the FIFO cut to 2 characters and only the transmitter slowed to 24 clocks per bit was put beside it.
+Two automatic hardware tests ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md) (in Japanese)) were run on a Tang Nano 20K, both at 27 MHz and 16 clocks per bit.
+This is 351 times faster than in the text, but the clocks per bit are the same, so the character counts come out the same.
+
+**Sending in a row until it overflows** (2026-12-17, `npm run fpga:hw -- 7-10-long`). The sender was also made inside the FPGA and sent with no gaps.
+
+| Sender and FIFO | Overflow starts at | Returned | Dropped | Most in the FIFO |
+| --- | --- | --- | --- | --- |
+| no difference, 2000 characters | 1296th | 1991 | 9 | 16 |
+| 1 % fast, 2000 characters | 720th | 1971 | 29 | 16 |
+| 4 % fast, 2000 characters | 310th | 1912 | 88 | 16 |
+| 4 % slow, 2000 characters | no overflow | 2000 | 0 | 1 |
+| no difference, 256 characters, 2-character FIFO | 162nd | 254 | 2 | 2 |
+
+**All 4 columns are the same as the simulation** (4 % slow with 2000 characters is a condition not in the text). A circuit broken to say full at 15 characters overflowed from the 1215th with no difference, and failed.
+
+**Waveforms clock by clock** (2026-12-16, `npm run fpga:hw -- 7-10`). 11 correct characters and 1 with no stop bit were put in with no gaps, and 2,048 clocks of waveforms were recorded.
+12 characters do not overflow the 16-character FIFO, so a circuit with the FIFO cut to 2 characters and only the transmitter slowed to 24 clocks per bit was put beside it.
 
 | Where to look | Expected | Hardware |
 | --- | --- | --- |
@@ -173,7 +187,7 @@ The circuit of the text does not overflow with 12 characters, so a circuit with 
 - No character after the 10th comes back before the recording ends, so the 10th was seen from the number of characters that went into the FIFO (9 of 11)
 - The circuit with the head of the FIFO wired straight to the transmitter (`.data(fdata)`) sent the next character on hardware too, and failed
 
-Not checked: the 16-character FIFO filling up (at the 1296th character at 4800 bps), a sender 1 % fast, operation with the Pico 2 and AD3, and the light of the LED.
+Not checked: operation with the Pico 2 and AD3 (4800 bps), and the light of the LED.
 
 ## Sources
 
