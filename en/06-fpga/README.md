@@ -88,7 +88,7 @@ A finished exercise is a link.
 | 6 | State machines | 3 | 12 | 19 | 19 | 19 |
 | 7 | Communication (UART, SPI, I2C) | 3 | 10 | 19 | 19 | 19 |
 | 8 | A real FPGA | 7 | 18 | 26 | 27 | 27 |
-| 9 | Timing | 2 | 6 | 14 | 14 | 14 |
+| 9 | Timing | 2 | 6 | 15 | 15 | 15 |
 | 10 | Memory and arithmetic | 2 | 4 | 13 | 13 | 13 |
 | 11 | Building a CPU | 0 | 3 | 13 | 22 | 22 |
 | 12 | Projects | 0 | 0 | 0 | 10 | 10 |
@@ -96,7 +96,7 @@ A finished exercise is a link.
 | 14 | Booting UNIX V6 — running PDP-11 RTL in the browser and on a PC | 0 | 0 | 0 | 13 | 13 |
 | 15 | Using the parts on the Tang Nano boards — PSRAM of the 9K, SDRAM of the 20K, LCD, TF card | 0 | 0 | 11 | 12 | 10 |
 | 16 | 10BASE-T on an FPGA — moving the circuits of Chapter 5 of the extra projects to the Tang Nano 20K, up to UDP in hardware | 0 | 0 | 0 | 8 | 8 |
-| **Total** | | **50** | **121** | **221** | **275** | **273** |
+| **Total** | | **50** | **121** | **222** | **276** | **274** |
 
 ## Chapter 0 Tools and preparation
 
@@ -332,6 +332,7 @@ A finished exercise is a link.
 | 9-13 | [Setup with an outside IC — input and output delays](09-timing/13-io-delay.md) | Intermediate | BB | FPGA |
 | 9-14 | [Does Soft-FPGA have timing — order of computation and delay](09-timing/14-soft-fpga-timing.md) | Intermediate | BB | PICO |
 | 9-15 | [A ring oscillator model — it does not oscillate in a simulation without delays](09-timing/15-ring-oscillator-model.md) | Introductory | — | SIM |
+| 9-16 | [9-16 (in Japanese)](../../06-fpga/09-timing/16-ev-sim.md) | Intermediate | — | SIM |
 
 ## Chapter 10 Memory and arithmetic
 

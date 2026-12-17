@@ -1,6 +1,7 @@
-// 11-17 のおまけ: 配線とピンの遅れつきのイベント駆動で、配置配線の済んだ回路の速いクロックの側を回す。
-// 使い方: ev-sim <網の表> <周期 ps> <クロック数> [--worst]
+// 9-16: 配線とピンの遅れつきのイベント駆動で、配置配線の済んだ回路の速いクロックの側を回す。
+// 使い方: 16-ev-sim <網の表> <周期 ps> <クロック数> [--worst]
 // 出力: 指紋 (16 進)、イベント数。--worst なら、毎クロック一番遅く変わった順序素子の入力の時刻も出す。
+// 環境変数 TRACE=<ファイル> なら、初めの値 (init 網 値) と、網が変わるたびに (時刻ps 網 値) を書き出す。
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -73,9 +74,11 @@ int nseq = 0;
 vector<vector<int>> net_to_seq;   // 網 → [(通し番号)] (遅れは seq_delay)
 vector<int> seq_delay;
 
+FILE* tr = nullptr;           // TRACE の書き出し先
 void set_net(ll t, int n, uint8_t v) {
     if (val[n] == v) return;
     val[n] = v;
+    if (tr) fprintf(tr, "%lld %d %d\n", t, n, v);
     for (size_t k = 0; k < fanout[n].size(); k++) {
         auto [node, pin] = fanout[n][k];
         push(t + fan_delay[n][k], Ev{1, node, pin, v});
@@ -87,7 +90,7 @@ void set_net(ll t, int n, uint8_t v) {
 vector<int> async_seq;   // 通し番号 → FF (非同期のピンなら)、無ければ -1
 
 int main(int argc, char** argv) {
-    if (argc < 4) { fprintf(stderr, "使い方: ev-sim 網の表 周期ps クロック数 [--worst]\n"); return 2; }
+    if (argc < 4) { fprintf(stderr, "使い方: 16-ev-sim 網の表 周期ps クロック数 [--worst]\n"); return 2; }
     ll P = atoll(argv[2]), cycles = atoll(argv[3]);
     bool worst = argc > 4 && !strcmp(argv[4], "--worst");
     ifstream f(argv[1]); string line, w;
@@ -176,6 +179,7 @@ int main(int argc, char** argv) {
     vector<int> setups(seq_setup); sort(setups.begin(), setups.end()); setups.erase(unique(setups.begin(), setups.end()), setups.end());
     vector<vector<int>> by_setup(setups.size());
     for (int s = 0; s < nseq; s++) by_setup[lower_bound(setups.begin(), setups.end(), seq_setup[s]) - setups.begin()].push_back(s);
+    if (getenv("TRACE")) { tr = fopen(getenv("TRACE"), "w"); for (int n = 0; n < NN; n++) fprintf(tr, "init %d %d\n", n, val[n]); }
     vector<uint8_t> sampled(nseq);
     ll worst_late = 0; string worst_name; ll worst_cycle = -1;
     vector<uint8_t> touched(C + lrams.size() * 4, 0); vector<int> tlist;
@@ -267,6 +271,7 @@ int main(int argc, char** argv) {
         }
         for (auto [n, cyc] : forces) if (k == cyc) push(E + 1, Ev{0, n, 0, 1});
     }
+    if (tr) fclose(tr);
     // 指紋
     unsigned long long sv = 0; for (size_t i = 0; i < sig.size(); i++) sv |= (unsigned long long)val[sig[i]] << i;
     printf("sig %08llx events %lld", sv, nevents);

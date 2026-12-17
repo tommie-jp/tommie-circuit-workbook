@@ -185,6 +185,7 @@
 - { id: 9-13, tier: 200, board: BB, device: FPGA, title: 外の IC とのセットアップ — 入出力の遅れ }
 - { id: 9-14, tier: 200, board: BB, device: PICO, title: Soft-FPGA にタイミングはあるか — 計算の順と遅れ }
 - { id: 9-15, tier: 100, board: —, device: SIM, title: リングオシレータのモデル — 遅れの無いシミュレーションでは発振しない }
+- { id: 9-16, tier: 200, board: —, device: SIM, title: 配線の遅れつきのシミュレーション — 配置配線の結果を PC で動かし、最高の周波数を当てる, title_en: "Simulating with wiring delays — running the placed-and-routed design on a PC to predict the maximum frequency" }
 - { id: 10-1, tier: 50, board: —, device: SIM, title: ROM — 配列と $readmemh }
 - { id: 10-2, tier: 50, board: —, device: SIM, title: RAM — クロックに合わせて読み書きする }
 - { id: 10-3, tier: 100, board: —, device: SIM, title: FIFO }

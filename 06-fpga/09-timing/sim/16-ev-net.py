@@ -1,6 +1,7 @@
-"""11-17 のおまけ: nextpnr の JSON と SDF から、速いクロックの側の回路を ev-sim が読む表に書き出す。
+"""9-16: nextpnr の JSON と SDF から、速いクロックの側の回路を 16-ev-sim が読む表に書き出す。
 
-使い方: python3 ev-net.py <pnr.json> <pnr.sdf> <min|typ|max> <出力> [力を入れる網の名前=クロック数 ...]
+使い方: python3 16-ev-net.py <pnr.json> <pnr.sdf> <min|typ|max> <出力> [力を入れる網の名前=クロック数 ...]
+環境変数 NETMAP=<ファイル> なら、表の網の番号ごとに JSON の網の番号を 1 行ずつ書き出す (突き合わせ用)。
 遅いクロックの FF の出力は、初期値のまま止まっているとみなす。go のように速い側へ入る物だけ、決めたクロックで 1 にする。"""
 import json, os, re, sys, collections
 
@@ -243,6 +244,9 @@ def main():
     W("watch", len(bus(BUS)), *[nid(b) for b in bus(BUS)])
     sig = sorted(n for n, c in cells.items() if re.match(SIGRE, n) and c["connections"].get("CLK", [None])[0] == fast)
     W("sig", len(sig), *[nid(cells[n]["connections"]["Q"][0]) for n in sig])
+    if os.environ.get("NETMAP"):
+        with open(os.environ["NETMAP"], "w") as f:
+            f.write("\n".join(str(x) for x in nets) + "\n")
     with open(out, "w") as f:
         f.write(f"nets {len(nets)}\n" + "\n".join(lines) + "\n")
     print(f"節 {nodes}、FF と RAM {len(seqs)}、網 {len(nets)}、指紋 {len(sig)} ビット", file=sys.stderr)
