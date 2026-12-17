@@ -96,6 +96,24 @@ class HwTest(unittest.TestCase):
         self.assertIn("before 1\nafter 0\ncut 1\n", text)
 
 
+@unittest.skipUnless(shutil.which("iverilog"), "iverilog が無い")
+class RingTest(unittest.TestCase):
+    def test_bank_counts_one_ring_at_a_time(self):
+        case = run.load_cases()["9-4"]
+        files = [os.path.join(hw.ROOT, n) for n in
+                 ["tests/fpga-hw/rtl/09-04-tb.v", *case.VERILOG, hw.RTL]]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "tb")
+            subprocess.run(["iverilog", "-g2012", "-DHW_BUILD=0", "-s", "tb_ring_bank", "-o", out, *files], check=True)
+            text = subprocess.run(["vvp", "-n", out], check=True, capture_output=True, text=True).stdout
+        counts = [int(line) for line in text.split()]
+        window_ns = 27_000 * 37  # 治具が数える長さ
+        for i, count in enumerate(counts[:12]):
+            period_ns = 2 * (3 + 2 * (i // 3)) * 0.5
+            self.assertAlmostEqual(count, window_ns / period_ns / 1024, delta=1)
+        self.assertEqual(counts[12], 0)
+
+
 class RouteTest(unittest.TestCase):
     def route(self, errors):
         """errors の順に nextpnr を失敗させる。None は成功。戻り値は呼ばれた引数の列"""

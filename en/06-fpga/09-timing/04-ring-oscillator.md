@@ -7,15 +7,15 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: c2a3d48eeeabaa1598849767756bcf962d189d37
+ja: 3d3748d75271802e0f73ebc950eda4a047ebba74
 ---
 
 # 9-4 Measuring propagation delay — a ring oscillator of inverters
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** Synthesis, place-and-route and bitstream generation were run on a local PC,
-> but programming and measurement with the AD3 were not done. **No number for the delay of one inverter stage (propagation delay) is given.**
-> Measure it, then add it to the table. The delay in the model of Fig. 4 is **a placeholder value put in on purpose**.
+> **This has not been built on a breadboard and measured with the AD3.** The delay of one inverter stage (propagation delay) was measured
+> by putting the rings of the text and a counting circuit inside a Tang Nano 20K (2026-12-17, "Values measured on hardware"). The 9K was not measured.
+> The delay in the model of Fig. 4 is **a placeholder value put in on purpose**.
 
 In 9-3 you read the delays estimated by the place-and-route tool. In this exercise you measure the **delay of one inverter stage** inside the FPGA yourself.
 The delay is too fast for the AD3 to see a single transition. So **an odd number of inverters is connected in a ring** to make it oscillate, and the delay of one stage is worked back from the frequency.
@@ -36,7 +36,7 @@ The delay is too fast for the AD3 to see a single transition. So **an odd number
 | Ring stages N | 3, 5, 7, 9 (changed with `chparam`) |
 | Divider stages K | 10 (1/1024) |
 | Signal brought out | `div_out` (ring frequency ÷ 1024) |
-| Delay of one stage | period ÷ (2 × N), with ring frequency = outside frequency × 1024. **Measure and write it in** |
+| Delay of one stage | period ÷ (2 × N), with ring frequency = outside frequency × 1024. 0.51–0.74 ns on the 20K (measured) |
 
 ## Block diagram
 
@@ -209,7 +209,7 @@ gowin_pack -d GW2A-18C -o r5.fs pr5.json
 - **Without `--ignore-loops`, nextpnr stops.** It lists the parts of the ring under `Found 1 combinational loops:` and ends with `ERROR: Timing analysis failed due to combinational loops.`
   In an ordinary circuit a loop is a mistake, so the notice is welcome. In this exercise the loop is made on purpose, so the tool is told to ignore it
 - The 10 `Max frequency` lines at the end say how fast each FF of the divider can run (940.73–1030.93 MHz on the 20K), **not the frequency of the ring**.
-  The ring is a loop of combinational logic, not a path from FF to FF, so the tool gives no delay for it. That is why it has to be measured
+  The ring is a loop of combinational logic, not a path from FF to FF, so its delay does not appear in this report
 
 ### It gets removed
 
@@ -427,8 +427,8 @@ gowin_pack -d GW1N-9C -o r5.fs pr5.json
 
 ## Expected Logic screen
 
-The ring frequency is unknown until measured. The figure below is **an example for the model (9-15) with 0.5 ns per stage and N = 5**: the ring runs at 200 MHz and `div_out` at 195.3 kHz (period 5.12 µs).
-The real hardware will not necessarily give this value.
+The figure below is **an example for the model (9-15) with 0.5 ns per stage and N = 5**: the ring runs at 200 MHz and `div_out` at 195.3 kHz (period 5.12 µs).
+On the hardware one stage took 0.51–0.74 ns, and with 5 stages `div_out` was 153–191 kHz.
 
 ![Logic analyzer screen](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/09-timing/logic/04-ring-oscillator.svg)
 
@@ -453,7 +453,7 @@ Reading 10 periods apart reduces the effect of the 8 ns step to 1/10.
 
 ## Values to check
 
-Most numbers cannot be written until measured, so the formulas and model values are listed.
+The formulas and the model values.
 
 | Item | Value | Where it came from |
 | --- | --- | --- |
@@ -464,16 +464,29 @@ Most numbers cannot be written until measured, so the formulas and model values 
 | `div_out` of the model | 195.3 kHz (calculated value) | 200 MHz ÷ 1024 |
 | Estimate of the ring frequency | none (only those of the divider FFs appear) | nextpnr output |
 
-Measure on hardware and fill in the following table.
+### Values measured on hardware
 
-| Stages N | Frequency of `div_out` (measure and write it in) | Ring frequency (× 1024) | Delay of one stage t<sub>pd</sub> |
-| --- | --- | --- | --- |
-| 3 | measure and write it in | measure and write it in | measure and write it in |
-| 5 | measure and write it in | measure and write it in | measure and write it in |
-| 7 | measure and write it in | measure and write it in | measure and write it in |
-| 9 | measure and write it in | measure and write it in | measure and write it in |
+Twelve copies of `top_ring` (3 each of N = 3, 5, 7, 9) were put in a Tang Nano 20K and made to oscillate one at a time, and the rising edges of `div_out`
+were counted for 0.25 seconds each with the 27 MHz of the board (`npm run fpga:hw -- 9-4`, 2026-12-17). With 5 different placement seeds (`--seed`), that is 15 rings per number of stages, 60 in all.
 
-- **If t<sub>pd</sub> stays nearly the same as N changes**, the delay is proportional to the number of stages. If a larger N gives a smaller value,
+| Stages N | Frequency of `div_out` | Ring frequency (× 1024) | Delay of one stage t<sub>pd</sub> | Its mean | Estimate by the tool |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 221–321 kHz | 226–329 MHz | 0.51–0.74 ns | 0.59 ns | 0.50–0.75 ns |
+| 5 | 153–191 kHz | 157–195 MHz | 0.51–0.64 ns | 0.58 ns | 0.52–0.67 ns |
+| 7 | 99–128 kHz | 102–131 MHz | 0.55–0.70 ns | 0.59 ns | 0.55–0.78 ns |
+| 9 | 74–98 kHz | 76–100 MHz | 0.55–0.73 ns | 0.62 ns | 0.56–0.78 ns |
+
+- **One stage takes 0.51–0.74 ns.** The means are nearly the same for every N, 0.58–0.62 ns, so the delay is proportional to the number of stages
+- **Even for the same N, the delay differs by up to almost 1.5 times with the place.** What differs is mostly the routing. In the estimate the inside of a LUT is always about 0.45 ns, while the routing varies from 0.06 to 0.34 ns
+- The estimate by the tool is the sum, along the ring, of the LUT and routing delays (middle values) that nextpnr writes out with `--sdf`.
+  Ring by ring, the measured value was 2.5 % shorter than the estimate on average, with differences of −10 to +4 %. With the slowest value for the LUT (about 0.55 ns), the measured value is 13–21 % shorter
+- While one ring keeps running for about a second, its frequency moves by only about 0.1 %. After running other rings and coming back, it sometimes jumped by about 1 %.
+  The levels of the stopped circuits around it change, which probably affects the routing delay (not confirmed)
+- These are the values of one board. Room temperature and supply voltage were not measured, and the waveform on the pin was not observed
+
+When you measure with the AD3, see whether the result falls within the ranges of this table.
+
+- If a larger N gives a smaller t<sub>pd</sub>,
   suspect that the first divider FF cannot keep up with the speed of the ring. The N = 9 value is more trustworthy
 - Even for the same N the value can change with each place-and-route. Redo it 2–3 times with different `--seed` values and compare
 - The delay changes with supply voltage and temperature. Also write down the room temperature on the day of measurement
@@ -500,7 +513,7 @@ The files are `sim/04-ring-oscillator.v` `sim/04-ring-oscillator-half.v` `sim/04
 
 Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 from the OSS CAD Suite.
 The constraints files are `sim/04-ring-oscillator-20k.cst` for the 20K and `sim/04-ring-oscillator.cst` for the 9K. The "It gets removed" version was made by rewriting `ring` with `assign` and `(* keep *)` `wire`s (not kept).
-Numbers not checked: the real delay of one stage and the frequency of `div_out` (needs hardware).
+Numbers not checked: the waveform of `div_out` on the pin, and the delay of one stage on the 9K (needs hardware).
 
 ## Sources
 

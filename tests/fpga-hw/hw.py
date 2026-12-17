@@ -104,14 +104,14 @@ def tool_versions():
     return "\n".join(texts)
 
 
-def route(out, freq):
+def route(out, freq, options=()):
     """配置配線。hold 違反で止まったときだけ、配置の種を変えてやり直す。時間を満たさない回路は使わない。
     2026-12-15 の nextpnr は、既定の種だと 8-10 で hold 違反になる。分周で作ったクロックの中の道が 0.1 ns ほど足りない (2026-12-16)"""
     for seed in SEEDS:
         log = "nextpnr.log" if seed is None else f"nextpnr-seed{seed}.log"
         try:
             sh(["nextpnr-himbaechel", "--json", "top.json", "--write", "pnr.json", "--device", "GW2AR-LV18QN88C8/I7",
-                "--vopt", "family=GW2A-18C", "--vopt", "cst=top.cst", "--freq", freq,
+                "--vopt", "family=GW2A-18C", "--vopt", "cst=top.cst", "--freq", freq, *options,
                 *([] if seed is None else ["--seed", str(seed)])], out, log)
             return
         except CannotMeasure:
@@ -131,7 +131,8 @@ def build(case, is_broken, root=ROOT):
         files = {**files, name: files[name].replace(old, new)}
     freq = str(getattr(case, "FREQ", 27))
     pack = getattr(case, "PACK", [])  # gowin_pack に足す指定
-    digest = hashlib.sha256("\0".join([tool_versions(), freq, *pack, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
+    options = getattr(case, "NEXTPNR", [])  # nextpnr に足す指定
+    digest = hashlib.sha256("\0".join([tool_versions(), freq, *pack, *options, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
     out = os.path.join(ROOT, "out", "fpga-hw", "build", f"{case.ID}-{digest}")
     fs = os.path.join(out, "top.fs")
     if os.path.exists(fs):
@@ -146,7 +147,7 @@ def build(case, is_broken, root=ROOT):
     reads = " ".join(f"{n}.v" for n in range(len(sources)))
     sh(["yosys", "-p", f"read_verilog -sv -DHW_BUILD=32'h{digest} {reads}; "
         "synth_gowin -family gw2a -top hw_top -json top.json"], out, "yosys.log")
-    route(out, freq)
+    route(out, freq, options)
     sh(["gowin_pack", "-d", "GW2A-18C", *pack, "-o", "top.tmp.fs", "pnr.json"], out, "pack.log")
     os.replace(os.path.join(out, "top.tmp.fs"), fs)
     return fs, int(digest, 16)
