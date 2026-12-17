@@ -185,6 +185,26 @@ class MetaTest(unittest.TestCase):
         self.assertEqual(got["594 MHz の側の食い違い"]["got"], 35)
 
 
+class ExternalTest(unittest.TestCase):
+    """11-12 のように、リポジトリに置かないファイル (外のコアや ROM の中身) を読む題"""
+    def test_missing_soft_fpga_is_not_measured(self):
+        case = run.load_cases()["11-12"]
+        with mock.patch.dict(os.environ, {"SOFT_FPGA": ""}):
+            with self.assertRaises(hw.CannotMeasure):
+                case.external()
+
+    @unittest.skipUnless(os.path.isdir(os.environ.get("SOFT_FPGA", "/nonexistent")), "SOFT_FPGA が無い")
+    def test_rom_is_the_same_as_the_script_writes(self):
+        case = run.load_cases()["11-12"]
+        harness = os.path.join(os.environ["SOFT_FPGA"], case.HARNESS)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "rom.hex")
+            subprocess.run([sys.executable, "-I", os.path.join(hw.ROOT, f"{case.SIM}-rom.py"), harness, out],
+                           check=True, capture_output=True)
+            with open(out) as f:
+                self.assertEqual(case.external()["rom.hex"], f.read())
+
+
 class RouteTest(unittest.TestCase):
     def route(self, errors):
         """errors の順に nextpnr を失敗させる。None は成功。戻り値は呼ばれた引数の列"""
