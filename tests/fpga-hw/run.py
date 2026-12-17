@@ -73,10 +73,12 @@ def measure(case, args):
             return {**record, "status": "built"}
         import serial
         name = hw.find_port(args.port)
+        prepared = case.prepare() if hasattr(case, "prepare") else None
         hw.load(fs)
         try:
             with serial.Serial(name, hw.BAUD, timeout=0.2, exclusive=True) as port:
                 board = make_board(case, port, mark)
+                board.prepared = prepared
                 board.drain()
                 board.identify()
                 case.check(board)

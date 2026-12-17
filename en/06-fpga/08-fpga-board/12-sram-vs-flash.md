@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 47a1069f476bd83be79390148b55560150f354c3
+ja: 91c2b01d1993b496b0412224d331f12e76ad5a09
 ---
 
 # 8-12 Programming that disappears at power-off, and programming that stays
@@ -66,7 +66,10 @@ Reading the Gowin page of openFPGALoader (`doc/vendors/gowin.rst`) and `--list-b
 | External SPI flash | "using `--external-flash` instead of `-f` writes to an external SPI flash connected to MSPI" |
 
 - **This exercise cannot say that writing to the Tang Nano 20K with `-f` makes it stay.** Whether the `-f` mentioned in the programming section of 8-4 writes to flash on the Tang Nano 20K
-  could not be confirmed from the page above (**not verified**). Try `--detect -f` and writing to flash on hardware, and add the results to this table
+  could not be confirmed from the page above (**not verified**). Try writing on hardware, and add the results to this table
+- **The reading side worked on the author's 20K** (2026-12-17). `openFPGALoader -b tangnano20k --detect -f` reported the flash ID (0B 40 17), and
+  `--external-flash --dump-flash -o 0 --file-size 8388608 full.bin` copied the 8 MB to `full.bin` in about 1 minute 14 seconds. **A copy made before you try writing is what you would need to restore the factory contents** (restoring is not verified).
+  Both erase the circuit in the FPGA's SRAM, so write the circuit that was running again
 - `--external-flash`, which writes to external flash, is on the page. The flash of the Tang Nano 20K is 64 Mbit (8-2)
 
 ```bash

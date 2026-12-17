@@ -130,7 +130,8 @@ def build(case, is_broken, root=ROOT):
             raise CannotMeasure(f"壊す所が {name} に 1 つだけ見つからない: {old}")
         files = {**files, name: files[name].replace(old, new)}
     freq = str(getattr(case, "FREQ", 27))
-    digest = hashlib.sha256("\0".join([tool_versions(), freq, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
+    pack = getattr(case, "PACK", [])  # gowin_pack に足す指定
+    digest = hashlib.sha256("\0".join([tool_versions(), freq, *pack, *(f"{n}\0{t}" for n, t in files.items())]).encode()).hexdigest()[:8]
     out = os.path.join(ROOT, "out", "fpga-hw", "build", f"{case.ID}-{digest}")
     fs = os.path.join(out, "top.fs")
     if os.path.exists(fs):
@@ -146,7 +147,7 @@ def build(case, is_broken, root=ROOT):
     sh(["yosys", "-p", f"read_verilog -sv -DHW_BUILD=32'h{digest} {reads}; "
         "synth_gowin -family gw2a -top hw_top -json top.json"], out, "yosys.log")
     route(out, freq)
-    sh(["gowin_pack", "-d", "GW2A-18C", "-o", "top.tmp.fs", "pnr.json"], out, "pack.log")
+    sh(["gowin_pack", "-d", "GW2A-18C", *pack, "-o", "top.tmp.fs", "pnr.json"], out, "pack.log")
     os.replace(os.path.join(out, "top.tmp.fs"), fs)
     return fs, int(digest, 16)
 
@@ -163,6 +164,7 @@ class Board:
         self.port, self.case_id, self.build_mark = port, case_id, build_mark
         self.buffer = b""
         self.results = []
+        self.prepared = None  # 題の prepare() の戻り値 (書き込みの前に調べた期待値)
 
     # --- 読み書き ---
     def drain(self, quiet=0.4, limit=10.0):

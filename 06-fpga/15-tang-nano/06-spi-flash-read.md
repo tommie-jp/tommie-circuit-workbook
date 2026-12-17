@@ -7,14 +7,15 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 15-6 SPI フラッシュからデータを読む — 書き込みに使うフラッシュを回路から読む
 
 > [!WARNING]
-> **この題は実機で組んでいない。** Verilog は Verilator の lint を通し、自作のフラッシュのモデルをつないだ PC のシミュレーションで
-> 届くバイトを確かめ、合成・配置配線・ビットストリーム作りまで手元の PC で通した。書き込みと、実物のフラッシュの答えは確かめていない。
-> フラッシュの型番も確かめていない。「見るべき値」はシミュレーションの値。
+> **Tang Nano 20K の実機で、本文の回路がフラッシュの ID と中身を正しく読めることを確かめた** (2026-12-17、下の「実機での結果」)。
+> フラッシュへの書き込み、押しボタンと LED、電池での動作、9K は確かめていない。
+> 図2 と時刻は、自作のフラッシュのモデルを使ったシミュレーションの値である。
 
 Tang Nano 20K には **64 Mbit (8 M バイト) の SPI フラッシュ**が載っている。ビットストリームを残す所として 8-12 で名前が出た石で、
 FPGA の 59〜62 番ピンにつながっている。この 4 本を自分の回路から動かせば、**フラッシュをデータの置き場として読める。**
@@ -39,14 +40,14 @@ SPI はモード 0 (7-4)。この題で使う命令は 3 つ。
 
 - 3 つの命令は、書き込みの道具 openFPGALoader がどのフラッシュにも使う番号と同じ (`spiFlash.cpp` の `FLASH_POWER_UP` = 0xAB・`FLASH_READ` = 0x03、ID は 0x9F)。
   番号の出どころと 30 µs は、9K の小節に書いた Sipeed の例 (Puya P25Q32H のモデル)
-- **20K の石の型番は確かめていない。** Sipeed のページは「64Mbits Flash」と書くだけで、回路図は開けなかった。手がかりは 2 つで、食い違う。
-  LiteX の 20K の設定は「XT25F64B」(XTX) と書き、20K に書き込んだ人の openFPGALoader の記録は「Winbond W25Q64」と出している。
-  作った時期で石が替わったのかもしれない
-- openFPGALoader は読んだ ID で石の名前を引く。表で「Winbond W25Q64」は ID 0xEF・0x40・0x17。この題のモデルにはこの値を置いた。
-  3 バイト目の 0x17 は容量で、2 の 23 乗バイト = 8 M バイト = 64 Mbit を表す。XT25F64B なら 1 バイト目 (メーカー) が違うはず (未確認)
+- **20K の石は 1 種類とは限らない。** Sipeed のページは「64Mbits Flash」と書くだけで、回路図は開けなかった。
+  手元の 20K が返した ID は 0x0B・0x40・0x17 で、XTX の XT25F64B に当たる (LiteX の 20K の設定と同じ石)。
+  一方、20K に書き込んだ人の openFPGALoader の記録には「Winbond W25Q64」もある。作った時期で石が替わったのかもしれない
+- W25Q64 の ID は 0xEF・0x40・0x17 で、この題のモデルにはこの値を置いた。**違うのは 1 バイト目 (メーカー) だけ。**
+  3 バイト目の 0x17 は容量で、2 の 23 乗バイト = 8 M バイト = 64 Mbit を表す。どちらの石でも、この題の命令は同じ
 - 0xAB を先に送るのは、9K の例の `spimemio_puya.v` が読む前にフラッシュを起こしているため。起きているフラッシュに送っても害は無い。
   20K の石が起きるまでの時間は確かめていないが、この題は 100 µs 待つ
-- 0x03 は遅い読み方で、石ごとに SCK の上限がある (未確認)。この題の SCK は 6.75 MHz
+- 0x03 は遅い読み方で、石ごとに SCK の上限がある (未確認)。この題の SCK は 6.75 MHz で、手元の 20K では正しく読めた
 
 ## つなぎ方
 
@@ -275,10 +276,11 @@ openFPGALoader -b tangnano20k top.fs
   MSPI の働きが止まるので、**この回路が動いている間、FPGA はこのフラッシュから自分で起動できない**
 - GW2AR-18 は FPGA の中にフラッシュを持たない。Sipeed のページも「外付けのフラッシュにファームウェアを置く」と書く。ビットストリームは、このフラッシュの頭に置かれる。
   LiteX の 20K の設定は `use_mspi_as_gpio` を 1 にしてこのフラッシュを使っている (ふだんどおりこのフラッシュから起動できるかは未確認)
-- `--mspi_as_gpio` を付けた回路を書いたあと、次の書き込みが USB (JTAG) から通るかも**未確認**。試すうちは SRAM に書く (4 行目。電源を切れば元に戻る)
-- 手元では、`--mspi_as_gpio` を付けなくても配置配線は 59〜62 番を受け付け、`.fs` もできた。付けた物と付けない物は同じ大きさで、中身が 14 バイト違った
+- `--mspi_as_gpio` を付けた回路を SRAM に書いたあとも、次の書き込みは USB (JTAG) からふつうに通った (手元の 20K)。試すうちは SRAM に書く (4 行目。電源を切れば元に戻る)
+- `--mspi_as_gpio` を付けなくても配置配線は 59〜62 番を受け付け、`.fs` もできた。付けた物と付けない物は同じ大きさで、中身が 14 バイト違った。
+  **手元の 20K では、付けない `.fs` でもフラッシュを正しく読めた。** それでも付けておく。1 台で試しただけで、付けずに済む保証は見つけていない
 
-4 行目は**未実行**。PC では、先にポートを開いてからボードのボタン S1 を押して離す (回路はリセットのあと 1 回だけ送る)。
+PC では、先にポートを開いてからボードのボタン S1 を押して離す (回路はリセットのあと 1 回だけ送る)。
 
 ```python
 import serial
@@ -291,7 +293,10 @@ print("0x100000:", data[3:].hex(" "), data[3:])
 
 ### データを置く
 
-何も書いていないフラッシュは、どの番地も 0xFF を返す。読む物を置くには、PC からフラッシュの途中の番地へファイルを書く。
+何も書いていない番地は 0xFF を返す。手元の 20K では、頭の約 907 キロバイトに出荷時の回路とプログラムが入っていて、その上は全部 0xFF だった。
+0x100000 はその上なので、書く前に読むと 0xFF が 16 個届く。**0xFF は線が切れていても出る値なので、これだけでは読めた証拠にならない** (下の「実機での結果」)。
+
+読む物を置くには、PC からフラッシュの途中の番地へファイルを書く。
 openFPGALoader の `--help` には、番地を指定する `-o` (`--offset`、「Start address (in bytes) for read/write into non volatile memory」) と
 `--external-flash` がある。
 
@@ -487,22 +492,43 @@ wires:
 
 ## 見るべき値
 
-シミュレーションの値。実機では測っていない。PC に届くバイトを読み、表に書き加える。
+シミュレーションの値に、実機で FPGA の中から読めた値を添えた (2026-12-17、下の「実機での結果」)。
 
-| 見る所 | シミュレーション | 実機 (測って書く) |
+| 見る所 | シミュレーション | 実機 (20K) |
 | --- | --- | --- |
-| PC に届くバイト数 | 19 | |
-| ID の 3 バイト | EF 40 17 (モデルに置いた値。W25Q64 なら同じはず。石が違えば 1 バイト目が違う) | |
-| 0x100000 からの 16 バイト | `Hello, Tang 20K!` (モデルに置いた値) | 書く前は FF が 16 個のはず |
-| SCK の周期 | 148.15 ns (6.750 MHz) | — (ヘッダに出ていない) |
+| PC に届くバイト数 | 19 | 19 |
+| ID の 3 バイト | EF 40 17 (モデルに置いた W25Q64 の値) | 0B 40 17 (XT25F64B。石が違えば 1 バイト目が違う) |
+| 0x100000 からの 16 バイト | `Hello, Tang 20K!` (モデルに置いた値) | FF が 16 個 (何も書いていない番地) |
+| SCK の周期 | 148.15 ns (6.750 MHz) | 4 クロック (27 MHz なら同じ) |
 | 0xAB から次の命令まで | 100.1 µs | — |
 | 読み出しの命令の CS = 0 の長さ | 1.33 ms (16 バイト。UART の 15 バイトぶんの待ちを含む) | — |
 | リセットから送り終えるまで | 2.81 ms | — |
 | 使った量 | LUT4 226・ALU 62・DFF 101・IOB 8 (nextpnr の数え方) | — |
 
-ID が FF FF FF か 00 00 00 なら、フラッシュが答えていない。`--mspi_as_gpio` の付け忘れ、ピンの番号、MISO と MOSI の取り違えを順に疑う。
+ID が FF FF FF か 00 00 00 なら、フラッシュが答えていない。ピンの番号、MISO と MOSI の取り違え、`--mspi_as_gpio` の付け忘れを順に疑う。
 ID の 3 バイト目が 0x17 でなければ、容量が 64 Mbit でない石である (3 バイト目の読み方は石のデータシートで確かめる)。
-読めた ID は、20K の石の型番を決める手がかりになる。
+
+## 実機での結果
+
+2026-12-17 に、Tang Nano 20K で自動の実機テスト ([`tests/fpga-hw/`](../../tests/fpga-hw/README.md)、`npm run fpga:hw -- 15-6`) を走らせ、3 回とも合格した。
+外の部品は要らず、フラッシュには書かない。期待する値は、先に PC の openFPGALoader が同じ番地を読んだ物である。`flash_read` を通らない道 (JTAG) で読むので、同じ間違いをしない。
+
+本文の `top_20k` と、`ADDR` と `N` だけを替えた `flash_read` を 6 個並べ、1 つずつ動かした。
+
+| 読む番地 | バイト数 | 本文の回路 | 番地の送り方を壊した回路 |
+| --- | --- | --- | --- |
+| 0x100000 (本文の既定) | 16 | 合った (全部 FF) | **合ってしまった** |
+| 0x000000 | 251 | 合った (FF が 22 個のあと、ビットストリームの頭 `A5 C3`) | 合ってしまった |
+| 0x03C5A6・0x0C3A59 | 251 ずつ | 合った | **違った** |
+| 0x13C5A6・0x23C5A6・0x43C5A6 | 16 ずつ | 合った (全部 FF) | 合ってしまった |
+
+壊した回路は、番地の一番上のバイトの代わりに一番下のバイトを送る。
+
+- **0xFF ばかりの番地を読んでも、番地の間違いは見つからない。** 本文の既定の番地だけだと、23 本の番地のどれが 0 や 1 に固まっていても答えは FF のままで、1 つも見つけられない
+- 下の 2 つの番地を足すと、ビット 0〜19 の間違いが見つかる。`0x13C5A6` などの 3 つは、**FF が返るはず**の番地。上の 3 本 (ビット 20〜22) のどれかが落ちていれば、代わりに 0x03C5A6 の中身が見える
+- ピンへ出した命令は、0xAB・0x9F・0x03 が 7 回ずつで、ほかは 0 回。フラッシュ 8 M バイト全部を試験の前後に読み比べ、1 バイトも変わっていなかった
+
+確かめていない物: フラッシュへの書き込み、SCK をもっと速くしたときの上限、寝ているフラッシュを 0xAB で起こす所 (試験の前に openFPGALoader が読むので、初めから起きている)、押しボタンと LED、電池、9K。
 
 ## シミュレーションでの確かめ
 
@@ -533,7 +559,7 @@ Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+1
 | 9K の `gowin_pack --mspi_as_gpio` | `.fs` ができ、付けない物と 8 バイト違う | 2,069,362 バイト、違い 8 バイト | 合った |
 
 モデルは自作で、実物のフラッシュの時間の決まり (CS を上げておく最短の時間、SCK の上限、出力の遅れ) は見ていない。
-確かめていない数: 書き込み、実物の ID と 20K の石の型番、フラッシュへデータを書く打ち方、`--mspi_as_gpio` のあとの書き込み (どれも実機が要る)。
+実物の ID と中身は「実機での結果」で確かめた。確かめていないのは、フラッシュへデータを書く打ち方と 9K の実機。
 
 ## 出典
 
@@ -544,7 +570,8 @@ Icarus Verilog 12.0 と Verilator 5.042 で走らせた。合成は Yosys 0.70+1
   石の名前 (XT25F64B): 同じく [sipeed_tang_nano_20k.py (targets)](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/targets/sipeed_tang_nano_20k.py)。
   ピンの名前 (MCLK・MCS_N・MO・MI): Apicula の GW2A-18C のデータ (`apycula/GW2A-18C.msgpack.xz` の `pinout`、手元の OSS CAD Suite に入っている物)
 - 20K で読んだ石の名前 (Winbond W25Q64): 20K に書き込んだ人の記録 ([MiSTeryNano の INSTALLATION_LINUX.md](https://github.com/MiSTle-Dev/MiSTeryNano/blob/main/INSTALLATION_LINUX.md))。
-  ID と名前の対応・命令の番号: openFPGALoader の [spiFlashdb.hpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlashdb.hpp) と [spiFlash.cpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlash.cpp)
+  ID 0x0B・0x40・0x17 の石の名前: flashrom の [flashchips.h](https://github.com/flashrom/flashrom/blob/main/include/flashchips.h) (`XTX_ID`・`XTX_XT25F64B`)。
+  W25Q64 の ID と命令の番号: openFPGALoader の [spiFlashdb.hpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlashdb.hpp) と [spiFlash.cpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlash.cpp)
 - 9K のフラッシュのピン (59〜62 番): Sipeed の [TangNano-9K-example の picotiny.cst](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/project/picotiny.cst)、
   ピンの名前 (MCLK・MCS_N・MO・MI): Gowin の [UG803 (GW1NR-9 のピンの表)](https://cdn.gowinsemi.com.cn/UG803E.pdf)
 - 命令 (0xAB・0x9F・0x03)・9K の ID の値・起きるまでの 30 µs: 同じ例の [P25Q32H.v](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/sim/P25Q32H.v) (Puya のフラッシュのモデル) と

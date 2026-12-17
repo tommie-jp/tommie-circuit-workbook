@@ -66,7 +66,10 @@ openFPGALoader の Gowin の頁 (`doc/vendors/gowin.rst`) と `--list-boards` �
 | 外付け SPI フラッシュ | 「`-f` の代わりに `--external-flash` を使うと、MSPI につながった外付けの SPI フラッシュに書ける」 |
 
 - **この題では、Tang Nano 20K に `-f` で書いて残る、とは書けない。** 8-4 の書き込みの節に書いた `-f` が Tang Nano 20K でフラッシュに書くかは、
-  上の頁からは確かめられなかった (**未確認**)。実機で `--detect -f` やフラッシュへの書き込みを試して、結果をこの表に書き加える
+  上の頁からは確かめられなかった (**未確認**)。実機で書き込みを試して、結果をこの表に書き加える
+- **読む側は手元の 20K で動いた** (2026-12-17)。`openFPGALoader -b tangnano20k --detect -f` はフラッシュの ID (0B 40 17) を答え、
+  `--external-flash --dump-flash -o 0 --file-size 8388608 full.bin` は 8 M バイトを約 1 分 14 秒で `full.bin` に写した。**書き込みを試す前に写しておけば、出荷時の中身を戻す元になる** (戻せるかは未確認)。
+  どちらも FPGA の SRAM の回路を消すので、動いていた回路は書き直す
 - 外付けのフラッシュに書く `--external-flash` は、頁にある。Tang Nano 20K のフラッシュは 64 Mbit (8-2)
 
 ```bash

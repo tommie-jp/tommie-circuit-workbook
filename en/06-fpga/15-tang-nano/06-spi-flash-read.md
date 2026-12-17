@@ -7,15 +7,15 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: f16186361bc56592bd8e16b7bd2556d32def3c9a
+ja: 509b578cbf7eeb3229133624343a8ec6a89278e2
 ---
 
 # 15-6 Reading Data from the SPI Flash — Reading the Configuration Flash from Your Own Circuit
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The Verilog passes the Verilator lint, the bytes that arrive were checked in a PC simulation with a homemade flash model connected,
-> and synthesis, place-and-route and bitstream generation were run on a local PC. Programming the board and the answers of the real flash have not been checked.
-> The part number of the flash has not been checked either. The "Values to check" are simulation values.
+> **On a real Tang Nano 20K, it has been checked that the circuit in the text reads the flash ID and contents correctly** (2026-12-17, "Results on hardware" below).
+> Writing to the flash, the push button and LED, running from batteries, and the 9K have not been checked.
+> Fig. 2 and the times are values of a simulation that uses a homemade flash model.
 
 The Tang Nano 20K carries a **64 Mbit (8 MB) SPI flash**. It is the chip named in 8-12 as the place that keeps the bitstream,
 and it is connected to pins 59–62 of the FPGA. If your own circuit drives these 4 pins, **you can read the flash as a place to keep data.**
@@ -40,14 +40,14 @@ SPI is mode 0 (7-4). This exercise uses 3 commands.
 
 - The 3 commands have the same numbers that the programming tool openFPGALoader uses for every flash (`FLASH_POWER_UP` = 0xAB and `FLASH_READ` = 0x03 in `spiFlash.cpp`; the ID is 0x9F).
   Where the numbers and the 30 µs come from is Sipeed's example written up in the 9K section (a model of the Puya P25Q32H)
-- **The part number of the 20K's chip has not been checked.** Sipeed's page says only "64Mbits Flash", and the schematic could not be opened. There are two clues, and they disagree.
-  LiteX's 20K settings say "XT25F64B" (XTX), and the openFPGALoader log of someone who programmed a 20K shows "Winbond W25Q64".
-  The chip may have changed between production runs
-- openFPGALoader looks up the chip name from the ID it reads. In its table, "Winbond W25Q64" is ID 0xEF, 0x40, 0x17. This value was put in the model of this exercise.
-  The third byte, 0x17, is the capacity and means 2 to the 23rd power bytes = 8 MB = 64 Mbit. For an XT25F64B the first byte (the manufacturer) should differ (not verified)
+- **Not every 20K carries the same chip.** Sipeed's page says only "64Mbits Flash", and the schematic could not be opened.
+  The author's 20K returned the ID 0x0B, 0x40, 0x17, which is XTX's XT25F64B (the same chip as in LiteX's 20K settings).
+  On the other hand, the openFPGALoader log of someone who programmed a 20K shows "Winbond W25Q64". The chip may have changed between production runs
+- The ID of the W25Q64 is 0xEF, 0x40, 0x17, and this value was put in the model of this exercise. **Only the first byte (the manufacturer) differs.**
+  The third byte, 0x17, is the capacity and means 2 to the 23rd power bytes = 8 MB = 64 Mbit. The commands of this exercise are the same for both chips
 - 0xAB is sent first because `spimemio_puya.v` in the 9K example wakes the flash before reading. Sending it to a flash that is already awake does no harm.
   How long the 20K's chip takes to wake has not been checked, but this exercise waits 100 µs
-- 0x03 is the slow way of reading, and each chip has an upper limit for SCK (not verified). The SCK of this exercise is 6.75 MHz
+- 0x03 is the slow way of reading, and each chip has an upper limit for SCK (not verified). The SCK of this exercise is 6.75 MHz, and the author's 20K was read correctly at that speed
 
 ## How it is connected
 
@@ -276,10 +276,11 @@ The device names follow "the 4 steps" in 8-25. The only difference from 8-25 is 
   Because the MSPI function stops, **the FPGA cannot boot itself from this flash while this circuit is running**
 - The GW2AR-18 has no flash inside the FPGA. Sipeed's page also says the firmware is kept in the external flash. The bitstream sits at the start of this flash.
   LiteX's 20K settings set `use_mspi_as_gpio` to 1 and use this flash (whether the board still boots from this flash as usual is not verified)
-- Whether the next programming over USB (JTAG) still works after writing a circuit built with `--mspi_as_gpio` is also **not verified**. While trying things, write to SRAM (line 4; turning the power off restores the board)
-- Locally, place-and-route accepted pins 59–62 and the `.fs` was made even without `--mspi_as_gpio`. The files with and without it have the same size and differ in 14 bytes
+- After a circuit built with `--mspi_as_gpio` was written to SRAM, the next programming over USB (JTAG) worked as usual (the author's 20K). While trying things, write to SRAM (line 4; turning the power off restores the board)
+- Place-and-route accepted pins 59–62 and the `.fs` was made even without `--mspi_as_gpio`. The files with and without it have the same size and differ in 14 bytes.
+  **On the author's 20K, the `.fs` without it also read the flash correctly.** Keep the option anyway: this was tried on one board only, and no guarantee that it can be left out has been found
 
-Line 4 has **not been run**. On the PC, open the port first, then press and release button S1 on the board (the circuit sends only once after reset).
+On the PC, open the port first, then press and release button S1 on the board (the circuit sends only once after reset).
 
 ```python
 import serial
@@ -292,7 +293,10 @@ print("0x100000:", data[3:].hex(" "), data[3:])
 
 ### Putting data in
 
-A flash with nothing written returns 0xFF at every address. To put something to read, write a file from the PC to an address in the middle of the flash.
+Addresses with nothing written return 0xFF. On the author's 20K, the first 907 kB or so held the factory circuit and program, and everything above was 0xFF.
+0x100000 is above that, so reading it before writing gives 16 times 0xFF. **0xFF also appears when the line is broken, so this alone does not prove that the flash was read** ("Results on hardware" below).
+
+To put something to read, write a file from the PC to an address in the middle of the flash.
 The `--help` of openFPGALoader lists `-o` (`--offset`, "Start address (in bytes) for read/write into non volatile memory"), which sets the address, and
 `--external-flash`.
 
@@ -488,22 +492,43 @@ wires:
 
 ## Values to check
 
-Simulation values. Not measured on hardware. Read the bytes that arrive at the PC and add them to the table.
+Simulation values, with the values read on hardware from inside the FPGA beside them (2026-12-17, "Results on hardware" below).
 
-| What to look at | Simulation | Hardware (measure and fill in) |
+| What to look at | Simulation | Hardware (20K) |
 | --- | --- | --- |
-| bytes that arrive at the PC | 19 | |
-| 3 ID bytes | EF 40 17 (the value put in the model; should be the same for a W25Q64; a different chip gives a different first byte) | |
-| 16 bytes from 0x100000 | `Hello, Tang 20K!` (the value put in the model) | 16 times FF before writing, presumably |
-| SCK period | 148.15 ns (6.750 MHz) | — (not on the headers) |
+| bytes that arrive at the PC | 19 | 19 |
+| 3 ID bytes | EF 40 17 (the W25Q64 value put in the model) | 0B 40 17 (XT25F64B; a different chip gives a different first byte) |
+| 16 bytes from 0x100000 | `Hello, Tang 20K!` (the value put in the model) | 16 times FF (nothing is written at this address) |
+| SCK period | 148.15 ns (6.750 MHz) | 4 clocks (the same if the clock is 27 MHz) |
 | from 0xAB to the next command | 100.1 µs | — |
 | length of CS = 0 for the read command | 1.33 ms (16 bytes, including waits for 15 UART bytes) | — |
 | from reset until sending ends | 2.81 ms | — |
 | resources used | LUT4 226, ALU 62, DFF 101, IOB 8 (as nextpnr counts) | — |
 
-If the ID is FF FF FF or 00 00 00, the flash is not answering. Suspect, in this order, a missing `--mspi_as_gpio`, the pin numbers, and MISO and MOSI swapped.
+If the ID is FF FF FF or 00 00 00, the flash is not answering. Suspect, in this order, the pin numbers, MISO and MOSI swapped, and a missing `--mspi_as_gpio`.
 If the third ID byte is not 0x17, the chip is not 64 Mbit (check how to read the third byte in the chip's datasheet).
-The ID you read is a clue to the part number of the 20K's chip.
+
+## Results on hardware
+
+On 2026-12-17 the automatic hardware test ([`tests/fpga-hw/`](../../../tests/fpga-hw/README.md), `npm run fpga:hw -- 15-6`) was run on a Tang Nano 20K and passed all 3 times.
+It needs no external parts and does not write to the flash. The expected values are what openFPGALoader on the PC read beforehand from the same addresses. That read goes by another path (JTAG) that does not use `flash_read`, so it does not share the same mistakes.
+
+The `top_20k` of the text and 6 copies of `flash_read` with only `ADDR` and `N` changed were placed side by side and run one at a time.
+
+| Address read | Bytes | Circuit in the text | Circuit with a broken address |
+| --- | --- | --- | --- |
+| 0x100000 (default of the text) | 16 | matched (all FF) | **matched anyway** |
+| 0x000000 | 251 | matched (22 times FF, then the head of a bitstream, `A5 C3`) | matched anyway |
+| 0x03C5A6, 0x0C3A59 | 251 each | matched | **wrong** |
+| 0x13C5A6, 0x23C5A6, 0x43C5A6 | 16 each | matched (all FF) | matched anyway |
+
+The broken circuit sends the lowest byte of the address in place of the highest byte.
+
+- **Reading addresses that hold nothing but 0xFF does not find address mistakes.** With only the default address of the text, the answer stays FF whichever of the 23 address bits is stuck at 0 or 1, so not one of those faults is found
+- Adding the two lower addresses finds mistakes in bits 0–19. The three addresses such as `0x13C5A6` are ones where **FF should come back**. If one of the top 3 bits (20–22) were lost, the contents of 0x03C5A6 would show instead
+- The commands sent to the pins were 0xAB, 0x9F and 0x03, 7 times each, and no others. All 8 MB of the flash were read before and after the test and compared, and not one byte had changed
+
+Not checked: writing to the flash, the upper limit when SCK is made faster, waking a sleeping flash with 0xAB (openFPGALoader reads it before the test, so it is awake from the start), the push button and LED, batteries, and the 9K.
 
 ## Verification by simulation
 
@@ -534,7 +559,7 @@ for the 9K `sim/06-spi-flash-read-top.v` and `sim/06-spi-flash-read.cst`. The te
 | 9K `gowin_pack --mspi_as_gpio` | a `.fs` is made, 8 bytes differ from the one without | 2,069,362 bytes, 8 bytes differ | Agrees |
 
 The model is homemade and does not look at the timing rules of the real flash (minimum time CS stays high, SCK upper limit, output delay).
-Values not checked: programming the board, the real ID and the part number of the 20K's chip, the command for writing data to the flash, and programming after `--mspi_as_gpio` (all need hardware).
+The real ID and contents were checked in "Results on hardware". Not checked: the command for writing data to the flash, and the 9K on hardware.
 
 ## Sources
 
@@ -545,7 +570,8 @@ Original work. `spi_byte` is based on the `spi_master` of 7-4.
   chip name (XT25F64B): [sipeed_tang_nano_20k.py (targets)](https://github.com/litex-hub/litex-boards/blob/master/litex_boards/targets/sipeed_tang_nano_20k.py).
   Pin names (MCLK, MCS_N, MO, MI): Apicula's data for the GW2A-18C (`pinout` in `apycula/GW2A-18C.msgpack.xz`, as installed in the local OSS CAD Suite)
 - Chip name read on a 20K (Winbond W25Q64): the log of someone who programmed a 20K ([INSTALLATION_LINUX.md of MiSTeryNano](https://github.com/MiSTle-Dev/MiSTeryNano/blob/main/INSTALLATION_LINUX.md)).
-  ID-to-name table and command numbers: openFPGALoader's [spiFlashdb.hpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlashdb.hpp) and [spiFlash.cpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlash.cpp)
+  Name of the chip with ID 0x0B, 0x40, 0x17: flashrom's [flashchips.h](https://github.com/flashrom/flashrom/blob/main/include/flashchips.h) (`XTX_ID`, `XTX_XT25F64B`).
+  ID of the W25Q64 and command numbers: openFPGALoader's [spiFlashdb.hpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlashdb.hpp) and [spiFlash.cpp](https://github.com/trabucayre/openFPGALoader/blob/master/src/spiFlash.cpp)
 - 9K flash pins (59–62): Sipeed's [picotiny.cst of TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/project/picotiny.cst);
   pin names (MCLK, MCS_N, MO, MI): Gowin's [UG803 (pin table of the GW1NR-9)](https://cdn.gowinsemi.com.cn/UG803E.pdf)
 - Commands (0xAB, 0x9F, 0x03), the 9K ID values, and the 30 µs to wake: [P25Q32H.v](https://github.com/sipeed/TangNano-9K-example/blob/main/picotiny/sim/P25Q32H.v) (a model of the Puya flash) and
