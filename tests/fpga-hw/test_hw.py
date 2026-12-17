@@ -115,6 +115,46 @@ class RingTest(unittest.TestCase):
         self.assertEqual(counts[12], 0)
 
 
+class GlitchTest(unittest.TestCase):
+    """9-5 の判定。1 の割合から幅を出し、2 つの周波数の幅を比べる"""
+
+    def rows(self, khz, widths, seconds=10, regs=0):
+        """widths は {M: 幅 (ns)}。CLK1 の側は 1 秒の 9 割だけ数える"""
+        rows = []
+        for t in range(seconds + 1):
+            samples = round(khz * 1000 * 0.9 * t)
+            row = {"samples": samples & 0xFFFFFFFF}
+            for m, w in widths.items():
+                ones = round(samples * w * 1e-9 * 27_000_000 / 16)     # 片側のパルスは 1 秒に 27 MHz ÷ 16 個
+                row = {**row, f"e{m:02d}": 3_375_000 * t, f"r{m:02d}": regs * t, f"p{m:02d}": ones, f"n{m:02d}": ones}
+            rows.append(row)
+        return rows
+
+    def judge(self, khz, widths, **kw):
+        board = hw.Board(None, "9-5", 0)
+        found = run.load_cases()["9-5"].judge(board, khz, self.rows(khz, widths, **kw))
+        return board, found
+
+    def test_width_comes_from_fraction_of_ones(self):
+        board, found = self.judge(47_317, {4: 2.5, 8: 4.8, 16: 9.6})
+        self.assertTrue(all(r["ok"] for r in board.results), board.results)
+        self.assertAlmostEqual(found[16][0], 9.6, places=2)
+
+    def test_y_reg_pulses_and_shrinking_width_fail(self):
+        board, _ = self.judge(31_123, {4: 2.5, 8: 9.0, 16: 4.0}, regs=1)
+        failed = [r["name"] for r in board.results if not r["ok"]]
+        self.assertTrue(any("y_reg" in n for n in failed), failed)
+        self.assertTrue(any("伸びる" in n for n in failed), failed)
+
+    def test_two_frequencies_must_agree(self):
+        case = run.load_cases()["9-5"]
+        board = hw.Board(None, "9-5", 0)
+        same = {m: (w, w) for m, w in ((4, 2.5), (8, 4.8), (16, 9.6))}
+        case.agree(board, same, {m: (w * 1.01, w) for m, (w, _) in same.items()})
+        case.agree(board, same, {m: (w * 1.2, w) for m, (w, _) in same.items()})
+        self.assertEqual([r["ok"] for r in board.results], [True, False])
+
+
 class MetaTest(unittest.TestCase):
     """9-6 の判定。数は 32 ビットで 1 周し、行は読み落とすことがある"""
 

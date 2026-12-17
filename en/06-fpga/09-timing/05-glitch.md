@@ -7,15 +7,15 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
-ja: 2bc2213ba5362ca63afea40f6883e16d72ce4677
+hwtest: 2026-12-18
+ja: f9fb723044226a1e325b903f51c5c45e9c685ae8
 ---
 
 # 9-5 Glitches — narrow pulses on a combinational output
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** Synthesis, place-and-route and bitstream generation were run on a PC,
-> but the board was not programmed and nothing was measured with the AD3.
-> **The pulse widths are not given.** The real delays go into the table after they are measured.
+> **This has not been built on a breadboard and measured with the AD3.** The number and width of the pulses were measured inside a Tang Nano 20K
+> with the circuit of the text and a counting circuit (2026-12-18, "Measured on hardware"). What was measured is `y` inside the FPGA, not the waveform at the pin. Nothing was measured on the 9K.
 > The 2 ns and 45 ns in the simulation are **a model with values chosen on purpose**.
 
 In the PWM of 2-11 we wrote that "receiving `out` with one more FF reduces whiskers (glitches)". This exercise makes those whiskers.
@@ -295,7 +295,7 @@ cursors: [279ns, 318ns]
 - The 45 ns pulses are longer than 1 clock (37 ns), so they always span a rising edge, and the FF caught them.
   **Even with an FF receiving it, a glitch does not go away if the combinational delay exceeds 1 clock** (it breaks the window of 9-1)
 
-**What this cannot show**: the real pulse width (the 2 ns and 45 ns of the model are chosen values).
+**What this cannot show**: the real pulse width (the 2 ns and 45 ns of the model are chosen values). The widths measured inside the 20K are in "Measured on hardware" later on.
 
 ## Synthesis and place-and-route
 
@@ -324,7 +324,7 @@ gowin_pack -d GW2A-18C -o g.fs pg.json
 
 - With M of 64 or more, it does not reach 27 MHz: nextpnr prints `FAIL at 27.00 MHz` and stops with exit code 1. It is telling you that the delayed path is longer than 1 clock (37 ns),
   the 45 ns case of the model above. **The tool warns in advance about a circuit whose glitch does not go away even when received in `y_reg`**
-- With 16 LUTs on the delayed path, the real delay is **to be measured and written here**
+- With 16 LUTs on the delayed path, the real pulse width was 9.6 ns (after `a` rises) and 8.6 ns (after it falls) ("Measured on hardware")
 
 ## Schematic
 
@@ -567,20 +567,46 @@ trigger: a_out rising at 0s
 
 ## Values to check
 
-Values from the simulation and calculated values (not measured).
+Values from the simulation and calculated values. Not measured with the AD3. The values measured inside the FPGA are in the next section, "Measured on hardware".
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
 | Frequency of a | 1.6875 MHz (period 592.6 ns) | 27 MHz ÷ 16 (calculated value) |
 | Interval between changes of a | 296.3 ns | calculated value |
 | y in the simulation without delay | always 0 (0 pulses) | simulation |
-| Width of the `y_raw` pulses (M = 16) | to be measured | AD3 Logic. Scope if it cannot be read in 8 ns steps |
-| Number of `y_raw` pulses | 1 for each change of a (calculated value). **If they cannot be seen, write that they were not seen** | hardware |
-| Pulses on `y_reg` | none if the width is less than 37 ns (calculated value). **To be measured** | hardware |
+| Width of the `y_raw` pulses (M = 16) | 9.6 ns (after `a` rises), 8.6 ns (after it falls). Value inside the FPGA | measured inside the 20K ("Measured on hardware"). AD3 Logic samples in 8 ns steps, so a pulse may or may not fall on a sample |
+| Number of `y_raw` pulses | 1 for each change of a. Counted inside the 20K: 3,375,000 per second, not one off | hardware (inside the FPGA) |
+| Pulses on `y_reg` | 0 (for M = 4, 8 and 16, never 1 in 20 seconds) | hardware (inside the FPGA) |
 
-After measuring on hardware, change M to 4, 16 and 64 and see whether the pulse width grows in proportion to M.
+Measured with M at 4, 8 and 16, the pulse width grew almost in proportion to M (next section).
 Once the width exceeds 37.04 ns, pulses should also appear on `y_reg` (as with the 45 ns model in the simulation).
+Each LUT adds 0.5–0.6 ns, so M = 64 should give around 37 ns, but nextpnr stops for M = 64 saying it does not reach 27 MHz, so it was not measured.
 If the width is too narrow for Logic, read `y_raw` with the AD3 Scope (check first that its bandwidth and sampling are enough).
+
+### Measured on hardware
+
+Three copies of `top_glitch` with M = 4, 8 and 16 were put in a Tang Nano 20K, and the following three things were counted inside the FPGA (`npm run fpga:hw -- 9-5`, 2026-12-18).
+`glitch.v` and `top_glitch.v` are unchanged from the text. The outputs for M = 16 were also put on the same pins as in the text (IO73, IO74, IO77).
+
+- **Number of pulses**: an FF toggling on the rising edge of `y`. This does on purpose the "harmful" use in the text (using a combinational output as a clock), and counts the FF moving once per glitch
+- **Number of clocks in which `y_reg` was 1**
+- **Pulse width**: `y` was sampled continuously at 47.317 MHz from the clock chip MS5351 on the board (15-9; a crystal separate from the board's 27 MHz), and the fraction of ones was counted.
+  The phase between the two clocks drifts little by little, so **fraction of ones = pulse width × pulses per second**. This gives widths much finer than the sampling interval (21 ns).
+  Sampling again at 31.123 MHz gave the same widths to within 0.01 ns
+
+| M | Pulses (10 seconds) | `y_reg` at 1 | Width (after `a` rises) | Width (after it falls) | Tool estimate |
+| --- | --- | --- | --- | --- | --- |
+| 4 | 33,750,000 | 0 | 2.53 ns | 2.38 ns | 2.41 ns |
+| 8 | 33,750,000 | 0 | 4.80 ns | 4.53 ns | 4.47 ns |
+| 16 | 33,750,000 | 0 | 9.55 ns | 8.56 ns | 8.70 ns |
+
+- **A pulse appeared every time a changed.** 33,750,000 in 10 seconds (27 MHz ÷ 8 × 10 seconds), not one off. Even an output that is always 0 in the equation makes an FF move 3.375 million extra times a second when used as a clock
+- **The FF output `y_reg` was never 1.** The pulse ends within 10 ns after a changes and has settled by the next rising edge (37 ns later)
+- Going from M = 4 to 16 made the width 7.0 ns longer (6.2 ns after falling). That is 0.59 ns (0.52 ns) per LUT, in good agreement with the delay of one stage measured in 9-4 (average 0.58–0.62 ns)
+- The tool estimate is the difference between the delayed path and the direct path arriving at the XOR, from the delays (typical values) nextpnr wrote out with `--sdf`. The average of rising and falling was 2–5 % longer than the estimate.
+  The estimate does not separate rise from fall, but on the real chip the width after rising is 6–12 % longer
+- The width is the length of the delayed path **minus the length of the direct path**. For M = 4 the direct path has 1.0 ns of routing alone, which shortens the width by that much (estimate)
+- A broken circuit (one side of the XOR inverted: `y = a ^ ~d[M]`) made `y_reg` 1 on every clock and failed
 
 ## Verification by simulation (including items out of scope)
 
@@ -605,7 +631,7 @@ The 4 files in the text were run again with Verilator 5.042 and Yosys 0.70+16. T
 
 Place-and-route was run with Yosys 0.70+16 and nextpnr-himbaechel 0.11.1-179 of the OSS CAD Suite.
 The constraints files are `sim/05-glitch-20k.cst` for the 20K and `sim/05-glitch.cst` for the 9K. The clock was reported under the name `clk_IBUF_I_O`.
-Numbers not checked: the real pulse width needs hardware. Why nextpnr does not reflect M was not investigated in this check either.
+Numbers not checked: the real pulse width on the 9K, the waveform of `y_raw` at the pin (AD3), and whether pulses appear on `y_reg` with M = 64. Why nextpnr does not reflect M was not investigated in this check either.
 
 ## Sources
 
