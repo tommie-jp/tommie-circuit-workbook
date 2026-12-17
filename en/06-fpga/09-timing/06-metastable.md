@@ -7,14 +7,16 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: ce7483e0a18dc281096a916ca9e79558928d6862
+hwtest: 2026-12-17
+ja: 407767f7210f2a83a288d36c1743bade0e9e81e5
 ---
 
 # 9-6 Seeing metastability
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The monitor circuit was taken through synthesis, place-and-route and bitstream generation on a PC,
-> and **a model with assumed values** of metastability was run with Icarus Verilog. The board was not programmed and nothing was measured with the AD3.
+> **This has not been built on a breadboard and measured with the AD3.** The monitor circuit counted disagreements inside a Tang Nano 20K
+> (2026-12-17, "Counted on hardware"). The input came not from the AD3 but from a clock with a separate crystal on the board (MS5351). Nothing was counted on the 9K.
+> **A model with assumed values** of metastability was run with Icarus Verilog.
 > The window of 100 ps and τ (tau) of 50 ps in the model are chosen values, not values of the GW2AR-18 (the FPGA of the Tang Nano 20K).
 
 In 9-1 we wrote that when D changes inside the window, there is a time when Q is neither 0 nor 1 (metastability),
@@ -417,18 +419,41 @@ cursors: [500ms, 2.5s]
 
 ## Values to check
 
-Calculated values and values from the tools. Not measured on hardware.
+Calculated values and values from the tools. Not measured with the AD3. The disagreements counted on hardware are in the next section, "Counted on hardware".
 
 | Item | Value to check | Where it comes from |
 | --- | --- | --- |
 | Time the first stage can wait | 33.91 ns or more | 37.04 ns − 3.13 ns (nextpnr estimate) |
 | Number of disagreements | 0 (MTBF guide 10<sup>290</sup> seconds) | calculated value (τ and W are assumed values) |
-| Number of disagreements (hardware, 1 hour) | to be measured | check that the on-board LED does not light and that `err_out` never shows a 1 |
+| Number of disagreements (hardware) | 0 (27 MHz, 400 million edges) | counted inside the 20K ("Counted on hardware"). When watching with the AD3, check that the on-board LED does not light and that `err_out` never shows a 1 |
 | Delay of `sync_out` | 37.04–74.07 ns (as in 9-2) | calculated value |
 
 If the count is 0, it does not contradict the model's guide. If even one appears, suspect a wiring mistake first
-(`async_in` floating, GND not common) rather than too short a waiting time. To shorten the waiting time until disagreements appear,
-raise the clock with the PLL of 8-10. Measure the numbers for that case and write them here.
+(`async_in` floating, GND not common) rather than too short a waiting time. To shorten the waiting time, raise the clock with the PLL of 8-10.
+Even at 594 MHz no disagreement appeared (next section).
+
+### Counted on hardware
+
+Two copies of `meta_detect` were put in a Tang Nano 20K: one at 27 MHz as in the text, the other at 594 MHz (27 MHz × 22) from the PLL.
+The input was the square wave of the clock chip MS5351 on the board (15-9; a crystal separate from the board's 27 MHz), fed from pin 11 to both at once.
+The disagreements and the edges of the second stage were counted and sent to the PC over the board's USB serial (`npm run fpga:hw -- 9-6 9-6-long`, 2026-12-17).
+`meta_detect` is unchanged from the text.
+
+| Clock | Time the first stage can wait (estimate) | Input | Counted for | Edges of the second stage | Disagreements |
+| --- | --- | --- | --- | --- | --- |
+| 27 MHz | 33.91 ns or more | 1 MHz | 5 seconds | 9,999,949 | 0 |
+| 27 MHz | same | 10 MHz | 20 seconds + 600 seconds | 12.4 billion | 0 |
+| 594 MHz | 0.89 ns | 1 MHz | 5 seconds | 9,999,950 | 0 |
+| 594 MHz | same | 10 MHz | 20 seconds + 600 seconds | 12.4 billion | 0 |
+
+- **At 27 MHz there was not a single disagreement, as the text answers.** The number of edges agreed with twice the input frequency × the seconds to within 0.001 %, so every edge reached the second stage
+- One period at 594 MHz is 1.684 ns. The path delay from the first stage to the second is 0.795 ns with the slow values of nextpnr's SDF (FF clock-to-output 0.231 ns, routing 0.155 ns, LUT 0.370 ns, setup 0.035 ns and others), so the waiting time is 0.89 ns.
+  Adding the typical values gives 0.97 ns
+- With the model's assumed values in the text (window 100 ps, τ 50 ps), the expected disagreements while taking 10 MHz for 10 minutes at 594 MHz were about 14 for a waiting time of 0.89 ns, and about 2.5 for 0.97 ns.
+  The actual count was 0, so the assumed values seem pessimistic for this FPGA. But the expectation changes 5-fold with a 0.1 ns difference in the waiting time. The real waiting time is not known, so the values of τ and the window width could not be determined
+- The PLL output goes up to 625 MHz (8-10). Going above 594 MHz shortens the waiting time by less than 0.1 ns
+- The disagreements on the 594 MHz side were counted with an FF that toggles on each one, taken in at 27 MHz. Two disagreements within one 27 MHz clock count as one. This time the count was 0, so nothing was missed
+- Whether the monitor really counts was checked with a broken circuit where FFb takes the input directly instead of the first stage. A disagreement appeared at every input change: in 20 seconds at 10 MHz, 398.66 million on the 27 MHz side and 394.04 million on the 594 MHz side
 
 ## Verification by simulation
 
@@ -447,7 +472,7 @@ The files are `sim/06-metastable.v`, `sim/06-metastable-top.v`, `sim/06-metastab
 | 9K place-and-route | 142.65 MHz, slowest path 7.01 ns | same (PASS at 27.00 MHz). LUT4 43, ALU 18, DFF 21 | Agrees |
 | 9K model MTBF (waiting time 30.03 ns) | log10 = 257.10 | same (run with the testbench value changed to 30.03) | Agrees |
 
-Numbers not checked: the real τ and window width of the GW2AR-18 and the GW1NR-9 (not in the datasheets; measuring them means raising the clock and counting disagreements), and the number of disagreements on hardware.
+Numbers not checked: the real τ and window width of the GW2AR-18 and the GW1NR-9 (not in the datasheets; on the 20K no disagreement appeared even at 594 MHz, so they could not be determined), the number of disagreements on a real 9K, and `err_out` seen with the AD3.
 
 ## Sources
 

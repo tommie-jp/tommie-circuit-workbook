@@ -72,7 +72,7 @@ class HwTest(unittest.TestCase):
         by_hand = [i for i in run.select(cases, [], True) if not hasattr(cases[i], "FROM_TABLE")]
         self.assertEqual(by_hand, ["7-2", "7-10", "9-8", "10-2", "10-3", "10-4", "10-13", "16-5"])
         self.assertEqual(run.select(cases, ["2-7", "10-3"], True), ["10-3"])
-        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-8-long", "15-3-wait", "16-5-clk")])
+        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-6-long", "9-8-long", "15-3-wait", "16-5-clk")])
 
     def test_slow_cases_run_only_when_named(self):
         cases = run.load_cases()
@@ -113,6 +113,36 @@ class RingTest(unittest.TestCase):
             period_ns = 2 * (3 + 2 * (i // 3)) * 0.5
             self.assertAlmostEqual(count, window_ns / period_ns / 1024, delta=1)
         self.assertEqual(counts[12], 0)
+
+
+class MetaTest(unittest.TestCase):
+    """9-6 の判定。数は 32 ビットで 1 周し、行は読み落とすことがある"""
+
+    def rows(self, steps, start=0xFFFF_FF00, eb=0, ea=0):
+        """steps は行の間の秒数の列。10 MHz の方形波を、594 MHz の物差しで数えた形にする"""
+        rows, t = [], 0
+        for s in [0, *steps]:
+            t += s
+            n = {"na": 20_000_000 * t, "nb": 20_000_000 * t, "nf": 594_000_000 * t // 256,
+                 "ea": ea * t, "eb": eb * t}
+            rows.append({**{k: (start + v) & 0xFFFFFFFF for k, v in n.items()}, "lock": 1})
+        return rows
+
+    def judge(self, rows):
+        board = hw.Board(None, "9-6", 0)
+        run.load_cases()["9-6"].judge(board, 10_000, rows)
+        return {r["name"].split(": ", 1)[1].split(" (")[0]: r for r in board.results}
+
+    def test_counts_across_wrap_and_missed_row(self):
+        got = self.judge(self.rows([1] * 200 + [2] + [1] * 30))  # 232 秒で 1 周を越え、1 行を読み落とした
+        self.assertTrue(all(r["ok"] for r in got.values()), got)
+        self.assertEqual(got["27 MHz の側の 2 段目の変わり目"]["got"], 20_000_000 * 232)
+
+    def test_disagreement_on_slow_side_fails_and_fast_side_is_noted(self):
+        got = self.judge(self.rows([1] * 5, ea=3, eb=7))
+        self.assertFalse(got["27 MHz の側の食い違い"]["ok"])
+        self.assertTrue(got["594 MHz の側の食い違い"]["ok"])
+        self.assertEqual(got["594 MHz の側の食い違い"]["got"], 35)
 
 
 class RouteTest(unittest.TestCase):
