@@ -6,7 +6,7 @@ title: Reset — synchronous and asynchronous
 tier: 50
 source: 自作
 device: SIM
-ja: 907396cb0f643be90fb4389c9bf30327cfb32d66
+ja: f7839b340e9990ac3de139d2f1a5ec8d0d474993
 ---
 
 # 2-3 Reset — synchronous and asynchronous
@@ -179,6 +179,20 @@ cursors: [23us, 26us]
 - An asynchronous reset works even without a clock. In return, even a thin noise pulse on `rst` sets Q to 0.
   Also, if `rst` is released close to a rising edge, the result becomes unstable (metastability). The cure is covered in 9-11
 - If `rst` is 1 at the start, the first value of Q is set to 0 with either style
+
+## On an FPGA
+
+"Even a thin noise pulse sets Q to 0" also happened on the Tang Nano 20K (2026-12-17).
+One bit read from a block RAM was connected to `rst`, and Q was compared with the simulation clock by clock.
+
+- The Q of the asynchronous reset dropped to 0 on a clock where the simulation says 1
+- After `rst` was passed through one flip-flop first, both the synchronous and the asynchronous Q agreed on all 1024 clocks
+
+A RAM output can produce a thin pulse between the change of the read address and the moment it settles. A synchronous reset looks at `rst` only at the rising edge,
+but an asynchronous reset also reacts to this pulse. The output of a flip-flop changes only once, at the rising edge of the clock.
+The pulse itself was not measured; this is inferred from the fact that adding the flip-flop fixed it.
+
+**Do not connect the output of combinational logic or of a RAM directly to an asynchronous reset.** Drive it from the output of a flip-flop.
 
 ## Verification by simulation
 

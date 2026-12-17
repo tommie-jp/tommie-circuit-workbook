@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 8-7 Soft-FPGA と FPGA の速さを AD3 で比べる

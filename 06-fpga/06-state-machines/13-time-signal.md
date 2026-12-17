@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-17
 ---
 
 # 6-13 時報の状態遷移を Verilog に移す — 440 Hz を 3 回数えて 880 Hz

@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 2-10 立ち上がりの検出 — 1 クロックのパルスを作る

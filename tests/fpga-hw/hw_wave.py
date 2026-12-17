@@ -2,6 +2,7 @@
 import binascii
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -22,12 +23,15 @@ module tb_golden;
     initial begin
         $readmemh("{path}", pat);
         stim = pat[0];
-        repeat (8) begin #5 clk = 1'b1; #5 clk = 1'b0; end
+        // 実機と同じに、rst と stim は立ち上がりの直後に変える。立ち下がりと重ねると、立ち下がりで動く回路の期待値が決まらない
+        repeat (8) begin #4 clk = 1'b0; #5 clk = 1'b1; #1; end
         rst = 1'b0;
         for (i = 0; i < {depth}; i = i + 1) begin
             stim = pat[i < {n} ? i : {n} - 1];
+            repeat ({every} - 1) begin #4 clk = 1'b0; #5 clk = 1'b1; #1; end
+            #4 clk = 1'b0;
             #5 $display("%b", probe);
-            clk = 1'b1; #5 clk = 1'b0;
+            clk = 1'b1; #1;
         end
         $finish(0);
     end
@@ -81,24 +85,28 @@ def parse_record(line, run_no, count, bits, depth=DEPTH):
 
 
 # --- 期待値と照合 ---
-def simulate(verilog, stim, stim_bits, bits, depth=DEPTH):
-    """同じ wave_dut を iverilog で回す。戻り値は 1 クロック 1 行の 2 進の字 (決まらない所は x)"""
+def simulate(verilog, stim, stim_bits, bits, depth=DEPTH, data=None, every=1):
+    """同じ wave_dut を iverilog で回す。every は rtl/hw-wave.v の EVERY。戻り値は 1 クロック 1 行の 2 進の字 (決まらない所は x)"""
     with tempfile.TemporaryDirectory() as tmp:
         path, tb, out = (os.path.join(tmp, n) for n in ("pat.hex", "tb.v", "tb"))
         with open(path, "w") as f:
             f.write("\n".join(f"{w:x}" for w in stim))
+        for name, source in (data or {}).items():
+            shutil.copy(os.path.join(hw.ROOT, source), os.path.join(tmp, name))
         with open(tb, "w") as f:
-            f.write(TB.format(sw=stim_bits, pw=bits, n=len(stim), depth=depth, path=path))
+            f.write(TB.format(sw=stim_bits, pw=bits, n=len(stim), depth=depth, path=path, every=every))
         try:
             subprocess.run(["iverilog", "-g2012", "-s", "tb_golden", "-DHW_BUILD=0", "-o", out, tb,
                             *(os.path.join(hw.ROOT, n) for n in verilog)], check=True, capture_output=True, text=True)
-            rows = subprocess.run(["vvp", "-n", out], check=True, capture_output=True, text=True, timeout=60).stdout.split()
+            said = subprocess.run(["vvp", "-n", out], check=True, capture_output=True, text=True, timeout=120, cwd=tmp).stdout
+            # メモリより短い .hex を読むときの知らせは、波形の行ではないので除く
+            rows = [line for line in said.split("\n") if line and "Not enough words in the file" not in line]
         except FileNotFoundError:
             raise hw.CannotMeasure("iverilog が無い。OSS CAD Suite の bin を PATH に足す (8-3 の 2)") from None
         except subprocess.CalledProcessError as e:
             raise hw.CannotMeasure(f"期待値のシミュレーションが失敗した: {e.stderr[-300:]}") from None
         except subprocess.TimeoutExpired:
-            raise hw.CannotMeasure("期待値のシミュレーションが 1 分で終わらない") from None
+            raise hw.CannotMeasure("期待値のシミュレーションが 2 分で終わらない") from None
     if len(rows) != depth or any(not re.fullmatch(f"[01xz]{{{bits}}}", r) for r in rows):
         raise hw.CannotMeasure(f"期待値の形が違う ({len(rows)} 行)")
     return rows
@@ -128,11 +136,16 @@ def first_diff(probes, golden, signals):
     return None
 
 
-def check_known(golden):
-    """期待値の決まっているビットの数。少な過ぎれば比べたことにならないので「測れない」"""
+def check_known(golden, signals=()):
+    """期待値の決まっているビットの数。少な過ぎれば比べたことにならないので「測れない」。
+    signals を渡すと信号ごとにも見る。入力の写しは必ず決まっているので、全体の割合だけでは、x だけの出力を見逃す"""
     known, total = sum(c in "01" for row in golden for c in row), sum(map(len, golden))
     if known < MIN_KNOWN * total:
         raise hw.CannotMeasure(f"期待値が x だらけ ({total} ビットのうち決まっているのは {known})。リセットの抜けを疑う")
+    for name, _ in signals:
+        bits = "".join(split(row, signals)[name] for row in golden) if name else ""
+        if bits and sum(c in "01" for c in bits) < MIN_KNOWN * len(bits):
+            raise hw.CannotMeasure(f"{name} の期待値が x だらけで、比べたことにならない")
     return known
 
 
@@ -209,13 +222,13 @@ def capture(board, stim, stim_bits, bits, runs, depth=DEPTH):
     return [play(board, n, len(stim), bits, depth) for n in range(1, runs + 1)]
 
 
-def check(board, verilog, stim, stim_bits, signals, echo, runs=3, depth=DEPTH):
+def check(board, verilog, stim, stim_bits, signals, echo, runs=3, depth=DEPTH, data=None, every=1):
     """実機の記録を期待値と比べて判定に足し、信号ごとの値の列 (実機の最後の回) を返す"""
     bits = width(signals)
     if bits % 4:
         raise hw.CannotMeasure(f"SIGNALS の合計は 4 の倍数にする: {bits}")
-    golden = simulate(verilog, stim, stim_bits, bits, depth)
-    known = check_known(golden)
+    golden = simulate(verilog, stim, stim_bits, bits, depth, data, every)
+    known = check_known(golden, signals)
     records = capture(board, stim, stim_bits, bits, runs, depth)
     for n, probes in enumerate(records, 1):
         compare(board, f"{n} 回め、{depth} クロック {known} ビット", n, probes, golden, stim, signals, echo)

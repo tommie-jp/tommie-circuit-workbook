@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 15-5 40 ピンの RGB 液晶に出す — 480 × 272 を 9 MHz のドットクロックで

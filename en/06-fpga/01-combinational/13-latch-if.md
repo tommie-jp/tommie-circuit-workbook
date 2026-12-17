@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
-ja: a853bf21e5252e6436911a5f65c686bd13d1b77c
+ja: 9019b216e14e519b4e24a40628e633091f46ef62
 ---
 
 # 1-13 Writing that makes a latch by accident — if without else
@@ -244,6 +244,20 @@ cursors: [2.5ms, 3.5ms]
   `latch_fix` is 4 LUT2s. **Passing synthesis does not mean there is no latch.** What the maker's tool (Gowin EDA) does was not checked
 - The latch warning appears in 2 places: the lint (`LATCH`) and the synthesis log (`Latch inferred for signal`).
   The lint tells you earliest, so as in 0-7, get to 0 warnings with `-Wall` before going on
+
+## On an FPGA
+
+There is one case where the simulation and the real chip disagree: **when `d` changes at the same moment as `en` falls**.
+`latch_bad` was put on the Tang Nano 20K, `en` and `d` were changed on the same clock, and the 4 bits were recorded clock by clock (2026-12-17).
+
+| | Value left in `q_bad` when `en` goes 1 → 0 and `d` goes 0x2 → 0xC |
+| --- | --- |
+| Simulation | The old value (0x2) |
+| Tang Nano 20K | The new value (0xC) |
+
+`en` and `d` travel over different wires, so they do not reach the latch at the same time. If the 0 of `en` arrives late, the new value of `d` gets through in the meantime.
+Which one arrives first depends on place and route, and nothing in the Verilog text says so. For a flip-flop, the tools check this timing and tell you (9-1).
+When `d` was kept still only at the moment of closing, the chip and the simulation agreed on every clock.
 
 ## Verification by simulation
 

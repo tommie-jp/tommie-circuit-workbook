@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 10-9 1 ビットの ΔΣ DAC — RC で均して AD3 のスペクトルで見る

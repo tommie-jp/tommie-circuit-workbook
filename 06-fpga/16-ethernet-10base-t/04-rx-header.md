@@ -7,6 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 16-4 フレームを読み下す — 宛先の MAC と CRC を回路で調べ、ヘッダを USB シリアルに出す

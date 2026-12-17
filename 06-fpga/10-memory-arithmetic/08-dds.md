@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 10-8 DDS — 位相を足し続けて正弦波を作る

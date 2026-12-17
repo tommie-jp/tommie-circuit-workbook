@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-17
 ---
 
 # 7-7 エコーバック — 受けた字を返す

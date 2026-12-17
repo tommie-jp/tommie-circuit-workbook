@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: WEB
+hwtest: 2026-12-17
 ---
 
 # 6-9 自動販売機

@@ -33,9 +33,6 @@ module sd_read #(
             default:  frame = 48'h51_00000000_55;   // CMD17: ブロック 0 を読む
         endcase
     endfunction
-    // R1 のあとに続くバイト数 (CMD8 の R7 と CMD58 の R3 は 4 バイト)
-    wire [2:0] extra = (step == C_CMD8 || step == C_CMD58) ? 3'd4 : 3'd0;
-
     localparam [2:0] M_DUMMY = 3'd0, M_CMD = 3'd1, M_RESP = 3'd2, M_EXTRA = 3'd3,
                      M_TOKEN = 3'd4, M_DATA = 3'd5, M_END = 3'd6;
     localparam [2:0] S_PWR = 3'd0, S_GO = 3'd1, S_BUSY = 3'd2, S_ACT = 3'd3, S_FIN = 3'd4, S_ERR = 3'd5;
@@ -48,6 +45,9 @@ module sd_read #(
     reg [11:0]   tries;       // ACMD41 をくり返した回数
     reg [7:0]    r1;          // 直前の命令の R1
     reg [WW-1:0] wcnt;
+
+    // R1 のあとに続くバイト数 (CMD8 の R7 と CMD58 の R3 は 4 バイト)
+    wire [2:0] extra = (step == C_CMD8 || step == C_CMD58) ? 3'd4 : 3'd0;
 
     wire [47:0] fr  = frame(step);
     wire [7:0]  txb = (mode == M_CMD) ? fr[47 - 8 * cnt[2:0] -: 8] : 8'hFF;

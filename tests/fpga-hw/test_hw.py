@@ -69,7 +69,8 @@ class HwTest(unittest.TestCase):
 
     def test_la_selects_only_waveform_cases(self):
         cases = run.load_cases()
-        self.assertEqual(run.select(cases, [], True), ["7-2", "7-10", "9-8", "10-2", "10-3", "10-4", "10-13", "16-5"])
+        by_hand = [i for i in run.select(cases, [], True) if not hasattr(cases[i], "FROM_TABLE")]
+        self.assertEqual(by_hand, ["7-2", "7-10", "9-8", "10-2", "10-3", "10-4", "10-13", "16-5"])
         self.assertEqual(run.select(cases, ["2-7", "10-3"], True), ["10-3"])
         self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-8-long", "15-3-wait", "16-5-clk")])
 

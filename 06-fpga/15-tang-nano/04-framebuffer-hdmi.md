@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 15-4 フレームバッファ — 160 × 120 の絵をブロック RAM に置いて HDMI に出す

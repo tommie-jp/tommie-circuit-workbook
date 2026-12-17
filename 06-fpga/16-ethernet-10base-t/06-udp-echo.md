@@ -7,6 +7,7 @@ tier: 300
 source: 自作
 board: PF
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 16-6 UDP エコー — 受けたデータグラムをそのまま送り返す

@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 1-11 符号付きの数 — 2 の補数と signed

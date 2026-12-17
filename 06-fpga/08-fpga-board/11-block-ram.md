@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 8-11 ブロック RAM

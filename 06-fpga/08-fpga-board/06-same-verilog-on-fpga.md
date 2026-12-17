@@ -7,6 +7,7 @@ tier: 50
 source: 自作 (TD4.v は Soft-FPGA-TD4 のもの。元は asfdrwe の simpleTD4、MIT ライセンス)
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 8-6 Pico 2 で動かした同じ Verilog を FPGA で動かす

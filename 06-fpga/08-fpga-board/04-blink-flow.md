@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 8-4 LED の点滅 — 合成・配置配線・書き込みの一巡り

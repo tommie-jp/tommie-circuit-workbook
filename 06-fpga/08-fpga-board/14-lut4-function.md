@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 8-14 LUT 1 個に何が入るか — 4 入力の関数

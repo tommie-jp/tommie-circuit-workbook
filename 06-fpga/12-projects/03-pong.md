@@ -7,6 +7,7 @@ tier: 300
 source: 自作。画面とボタンの付け方は tommie-jp/soft-fpga (MIT) の examples/02-traffic-fsm に倣った
 board: —
 device: WEB
+hwtest: 2026-12-17
 ---
 
 # 12-3 Pong — ゲートだけで動くゲーム

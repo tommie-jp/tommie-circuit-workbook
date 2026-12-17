@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 9-7 クロックをまたぐ 1 ビット

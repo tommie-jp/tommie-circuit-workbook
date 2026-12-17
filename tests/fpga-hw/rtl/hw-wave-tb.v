@@ -11,7 +11,7 @@ module tb_wave;
     integer m;
     always @(*) for (m = 0; m < `PW; m = m + 1) seen[m] = (probe[m] === 1'b1);
     always #5 clk = ~clk;
-    hw_wave #(.SW(`SW), .PW(`PW), .AW(`AW), .CLK_HZ(CLK_HZ), .BAUD(BAUD)) u (
+    hw_wave #(.SW(`SW), .PW(`PW), .AW(`AW), .EVERY(`EVERY), .CLK_HZ(CLK_HZ), .BAUD(BAUD)) u (
         .clk(clk), .rxd(rxd), .txd(txd), .dut_rst(dut_rst), .stim(stim), .probe(seen));
     wave_dut d (.clk(clk), .rst(dut_rst), .stim(stim), .probe(probe));
 

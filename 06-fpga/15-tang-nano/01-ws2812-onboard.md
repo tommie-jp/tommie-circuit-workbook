@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 15-1 20K のボードの RGB LED (WS2812) を光らせる — 7-12 の回路を 27 MHz で

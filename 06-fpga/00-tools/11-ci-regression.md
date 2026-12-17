@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 0-11 CI で回帰を回す — GitHub Actions で Verilator の試験

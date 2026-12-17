@@ -7,6 +7,7 @@ tier: 200
 source: reversi-uart-protocol (RUP) ドラフト v0.2
 board: BB
 device: PICO
+hwtest: 2026-12-17
 ---
 
 # 7-11 テキストのプロトコルを解く — RUP

@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-17
 ---
 
 # 7-8 SPI のスレーブ — 74HC595 を真似る

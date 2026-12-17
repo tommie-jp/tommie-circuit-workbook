@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-17
 ---
 
 # 6-2 信号機 — 青・黄・赤と歩行者ボタン

@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 6-5 状態の符号 — 2 進・ワンホット・グレイ

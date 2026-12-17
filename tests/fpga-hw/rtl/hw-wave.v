@@ -4,12 +4,13 @@
 //   PC → FPGA: 'L' と 16 進の語 (上の桁から) と 'E' = パターンを入れる。'G' = リセットして再生し、記録を返す
 //   FPGA → PC: 'L' <語の数 4 桁> <受けた 16 進の字の CRC 4 桁> <行の CRC 4 桁> '\n'
 //              'D' <何回めか 4 桁> <語の数 4 桁> <記録 2^AW 語> <行の CRC 4 桁> '\n'
-// 記録の 1 語は {クロックの番号の下 8 ビット, probe}。語 n は、stim が n 番の語だったクロックの終わりの値。
+// 記録の 1 語は {クロックの番号の下 8 ビット, probe}。語 n は、stim が n 番の語だった (最後の) クロックの終わりの値。
 // CRC は CRC-16/CCITT-FALSE (0x1021、初めは 0xFFFF)
 module hw_wave #(
     parameter SW     = 8,                // 再生するビット数 (4 の倍数)
     parameter PW     = 16,               // 記録するビット数 (4 の倍数)
     parameter AW     = 10,               // 2^AW クロック
+    parameter EVERY  = 1,                // 何クロックに 1 語進めて 1 語記録するか。1 より大きいと、間のクロックは記録に残らない
     parameter CLK_HZ = 27_000_000,
     parameter BAUD   = 115_200
 ) (
@@ -82,14 +83,17 @@ module hw_wave #(
     // ---- 再生と記録。stim は 1 クロック先の語を読んでおく
     reg [DW-1:0] rec [0:(1 << AW) - 1];
     reg [AW-1:0] cyc;
+    reg [31:0]   sub;                    // 語の中のクロック
+    wire         step = (sub == EVERY - 1);
     reg [15:0]   run_no;
     wire [AW:0]   ahead = {1'b0, cyc} + 1'b1;
     wire [AW-1:0] pa    = (run != R_RUN) ? {AW{1'b0}} : (ahead < count) ? ahead[AW-1:0] : count[AW-1:0] - 1'b1;
     wire [7:0]    stamp = cyc;
-    wire          run_end = (run == R_RUN) && (&cyc);
+    wire          run_end = (run == R_RUN) && (&cyc) && step;
     always @(posedge clk) begin
-        stim <= pat[pa];
-        if (run == R_RUN) rec[cyc] <= {stamp, probe};
+        if (run != R_RUN || step) stim <= pat[pa];
+        sub <= (run != R_RUN || step) ? 32'd0 : sub + 32'd1;
+        if (run == R_RUN && step) rec[cyc] <= {stamp, probe};
         if (rst) begin
             run <= R_IDLE; cyc <= 0; run_no <= 16'd0; dut_rst <= 1'b1;
         end else case (run)
@@ -99,7 +103,7 @@ module hw_wave #(
                 if (cyc == 7) begin run <= R_RUN; cyc <= 0; dut_rst <= 1'b0; end
             end
             default: begin
-                cyc <= cyc + 1'b1;
+                if (step) cyc <= cyc + 1'b1;
                 if (run_end) run <= R_IDLE;
             end
         endcase

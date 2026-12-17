@@ -123,7 +123,8 @@ def route(out, freq, options=()):
 
 def build(case, is_broken, root=ROOT):
     """ビットストリームを作る。中身と道具の版が同じなら前の物を使う。戻り値は (.fs の場所, 印)"""
-    files = {name: open(os.path.join(root, name)).read() for name in [RTL, *case.VERILOG, *case.CST]}
+    data = getattr(case, "DATA", {})  # $readmemh の名前 → リポジトリのファイル
+    files = {name: open(os.path.join(root, name)).read() for name in [RTL, *case.VERILOG, *case.CST, *data.values()]}
     if is_broken:
         name, old, new = case.BREAK
         if files[name].count(old) != 1:
@@ -142,6 +143,9 @@ def build(case, is_broken, root=ROOT):
     for n, name in enumerate(sources):
         with open(os.path.join(out, f"{n}.v"), "w") as f:
             f.write(files[name])
+    for name, source in data.items():
+        with open(os.path.join(out, name), "w") as f:
+            f.write(files[source])
     with open(os.path.join(out, "top.cst"), "w") as f:
         f.write("\n".join(files[name] for name in case.CST))
     reads = " ".join(f"{n}.v" for n in range(len(sources)))

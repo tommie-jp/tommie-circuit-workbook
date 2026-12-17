@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 1-4 マルチプレクサ — 条件演算子で 2 つから 1 つを選ぶ

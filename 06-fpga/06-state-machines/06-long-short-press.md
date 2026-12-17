@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 6-6 時間を持つ状態機械 — 長押しと短押し

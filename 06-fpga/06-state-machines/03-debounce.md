@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-17
 ---
 
 # 6-3 押しボタンのチャタリングを取る

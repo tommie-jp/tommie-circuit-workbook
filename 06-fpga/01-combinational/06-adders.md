@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 1-6 半加算器と全加算器

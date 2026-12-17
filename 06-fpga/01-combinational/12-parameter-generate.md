@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 1-12 parameter と generate — 幅を変えられる部品

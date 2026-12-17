@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 6-1 状態機械の書き方 — 状態のレジスタと、次の状態の case

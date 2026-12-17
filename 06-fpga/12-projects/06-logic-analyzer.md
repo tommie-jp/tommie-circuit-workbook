@@ -7,6 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 12-6 小さいロジックアナライザを作る

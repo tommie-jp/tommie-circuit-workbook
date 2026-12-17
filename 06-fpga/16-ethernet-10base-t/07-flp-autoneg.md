@@ -7,6 +7,7 @@ tier: 300
 source: 自作。手順は UNH-IOL の Clause 28 の解説から
 board: PF
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 16-7 FLP バーストで全二重を名乗る — オートネゴシエーションの Ack まで

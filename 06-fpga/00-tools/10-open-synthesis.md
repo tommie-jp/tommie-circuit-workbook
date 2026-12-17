@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 0-10 開いた道具で FPGA を合成する — Yosys と nextpnr

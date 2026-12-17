@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 8-15 桁上げの専用の回路

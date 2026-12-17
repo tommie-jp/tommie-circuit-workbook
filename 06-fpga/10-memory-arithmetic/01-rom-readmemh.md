@@ -7,6 +7,7 @@ tier: 50
 source: 自作 (ROM の中身は Soft-FPGA-TD4 の TD4.v から)
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 10-1 ROM — 配列と $readmemh

@@ -7,6 +7,7 @@ tier: 200
 source: 自作。元の TD4 の命令は asfdrwe の simpleTD4 (MIT) の TD4.v (5-8) に合わせた
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 11-5 TD4 に命令を足す

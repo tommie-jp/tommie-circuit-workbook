@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 8-13 ブレッドボードに出す信号は 3 MHz まで — 速いクロックは分周して出す

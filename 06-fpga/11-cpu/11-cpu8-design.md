@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 11-11 自分の 8 ビット CPU を設計する

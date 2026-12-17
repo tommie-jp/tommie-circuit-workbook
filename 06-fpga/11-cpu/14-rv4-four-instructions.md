@@ -7,6 +7,7 @@ tier: 300
 source: 自作 (突き合わせる相手の CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。枠と uart_tx は 11-13・7-1 の物)
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 11-14 4 命令の RV32I を自作する — ADDI・LBU・SW・BEQ だけで Hello を出す

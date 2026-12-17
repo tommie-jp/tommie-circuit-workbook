@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 1-3 ビットの束 — 幅のある信号と連結・切り出し

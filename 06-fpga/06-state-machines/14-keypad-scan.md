@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-17
 ---
 
 # 6-14 キーパッドの走査

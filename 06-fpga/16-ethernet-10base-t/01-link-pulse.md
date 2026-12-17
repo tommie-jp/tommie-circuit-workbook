@@ -7,6 +7,7 @@ tier: 300
 source: 回路は番外 5-2 (kingyoPiyo の Pico-10BASE-T の方式) と同じ。Verilog は自作
 board: PF
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 16-1 60 MHz を作り、リンクパルスを出してルータにリンクさせる — 番外 5-2 の回路の Pico 2 を Tang Nano 20K に替える

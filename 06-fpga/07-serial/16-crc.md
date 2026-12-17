@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 7-16 CRC を回路で計算する

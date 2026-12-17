@@ -6,6 +6,7 @@ title: D フリップフロップ — always @(posedge clk)
 tier: 50
 source: 自作
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 2-1 D フリップフロップ — always @(posedge clk)

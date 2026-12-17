@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: PICO
+hwtest: 2026-12-17
 ---
 
 # 7-9 I2C のスレーブ

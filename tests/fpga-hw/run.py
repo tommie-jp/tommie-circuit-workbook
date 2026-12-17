@@ -25,7 +25,10 @@ def load_cases():
                                                           os.path.join(HERE, "cases", name))
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
-            cases[module.ID] = module
+            for case in getattr(module, "CASES", [module]):     # 表の file は 1 つで何題も持つ
+                if case.ID in cases:
+                    raise ValueError(f"題の ID が 2 つある: {case.ID}")
+                cases[case.ID] = case
     return cases
 
 

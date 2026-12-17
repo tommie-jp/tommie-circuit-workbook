@@ -7,6 +7,7 @@ tier: 100
 source: 自作 (命令の決め方は asfdrwe の simpleTD4 (MIT) の TD4.v に合わせた)
 board: —
 device: WEB
+hwtest: 2026-12-17
 ---
 
 # 11-2 TD4 の命令を 1 つずつ波形で追う

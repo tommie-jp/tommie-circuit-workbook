@@ -7,6 +7,7 @@ tier: 50
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 1-1 assign で AND・OR・NOT — 論理図と Verilog を並べる

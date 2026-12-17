@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 6-7 99 秒タイマー — 設定・計数・鳴るの 3 状態、0 でブザー

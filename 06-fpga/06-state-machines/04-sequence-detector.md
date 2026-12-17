@@ -7,6 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: WEB
+hwtest: 2026-12-17
 ---
 
 # 6-4 系列検出 — 1011 を見つける (ムーアとミーリー)

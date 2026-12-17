@@ -6,6 +6,7 @@ title: 2 進カウンタ
 tier: 50
 source: 自作
 device: WEB
+hwtest: 2026-12-17
 ---
 
 # 2-4 2 進カウンタ

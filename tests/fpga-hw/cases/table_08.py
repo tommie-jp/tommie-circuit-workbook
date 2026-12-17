@@ -1,0 +1,69 @@
+"""第 8 章: FPGA に載せる"""
+import random
+
+from hw_table import GATED, case
+
+SIM = "06-fpga/08-fpga-board/sim/"
+CLR = ("clr", 1)
+RARE = {"clr": 0.005}
+COMB = "06-fpga/01-combinational/sim/"
+WRITE_ALL = [{"we": 1, "addr": n, "din": 13 * n + 5 & 255} for n in range(16)]      # 先に全部の番地へ書いておく
+
+
+def button_rows(count):
+    rnd = random.Random("8-3")
+    return [{"go": 1, "s1": int(rnd.random() < 0.05), "s2": int(rnd.random() < 0.05)} for _ in range(count)]
+
+
+CASES = [
+    case("8-1", [SIM + "01-lut-ff-routing-count2.v", SIM + "01-lut-ff-routing-maj3.v"], [("a", 1), ("b", 1), ("c", 1), CLR],
+         [("q", 2), ("y", 1)],
+         "count2 u (.clk(clk), .rst(rst | clr), .q(q)); maj3 v (.a(a), .b(b), .c(c), .y(y));",
+         (1, "| (a & c)", "| (a ^ c)"), rates={"clr": 0.05}),
+    # 1 周は 9 × 6 = 54 クロック。ck は 2 分の 1 なので、go は 108 の倍数
+    case("8-3", [SIM + "03-tang-nano-20k-first-test-top.v"], [("go", 1), ("s1", 1), ("s2", 1)], [("led_n", 6)],
+         GATED + "top #(.STEP(9)) u (.clk(ck), .s1(s1), .s2(s2), .led_n(led_n));",
+         (0, "6'b000001 << pos", "6'b000010 << pos"), rows=button_rows(108 * 9), rates={"go": 0}),
+    case("8-4", [SIM + "04-blink-flow-blink.v"], [CLR], [("led", 1), ("odd", 1)],
+         """blink #(.CLK_HZ(20), .BLINK_HZ(1)) u (.clk(clk), .rst(rst | clr), .led(led));
+            blink #(.CLK_HZ(27), .BLINK_HZ(1)) v (.clk(clk), .rst(rst | clr), .led(odd));""",
+         (0, "HALF[W-1:0] - 1'b1", "HALF[W-1:0]"), rates=RARE),
+    case("8-6", [SIM + "06-same-verilog-on-fpga-td4.v", SIM + "04-blink-flow-blink.v", "06-fpga/05-soft-fpga-pico/sim/08-td4.v",
+                 SIM + "06-same-verilog-on-fpga-gates.v", COMB + "01-assign-gates.v"], [("sw_n", 4)],
+         [("led_n", 4), ("out", 4), ("slow", 1), ("g", 4), ("g_n", 4)],
+         """reg hold_n; always @(posedge clk) hold_n <= ~rst;      // TD4 のリセットは非同期なので、縁を作る
+            top_td4 #(.CLK_HZ(50)) u (.clk(clk), .rst_n(hold_n), .sw_n(sw_n), .led_n(led_n), .out(out), .td4_clk(slow));
+            top_gates v (.sw_n(sw_n[3:2]), .led_n(g_n), .out(g));""",
+         (0, "~out_port;", "out_port;")),
+    case("8-7", [SIM + "07-speed-soft-vs-fpga.v", "06-fpga/00-tools/sim/05-first-counter-web.v"], [CLR], [("q3", 1), ("q4", 1)],
+         """reg hold_n; always @(posedge clk) hold_n <= ~(rst | clr);       // counter のリセットは非同期なので、FF で受けてから渡す
+            top_count u (.clk(clk), .rst_n(hold_n), .q3(q3), .q4(q4));""",
+         (0, "count[4]", "count[5]"), rates=RARE),
+    # メモリの中身は再生の間も残るので、頭で全部の番地に書いてから、でたらめに読み書きする
+    case("8-11", [SIM + "11-block-ram.v", SIM + "11-block-ram-async.v", SIM + "11-block-ram-rom.v"],
+         [("we", 1), ("addr", 4), ("din", 8)], [("sync", 8), ("async", 8), ("rom", 8)],
+         """ram      #(.ABITS(4), .WIDTH(8)) u (.clk(clk), .we(we), .addr(addr), .din(din), .dout(sync));
+            ramasync #(.ABITS(4), .WIDTH(8)) v (.clk(clk), .we(we), .addr(addr), .din(din), .dout(async));
+            rom256 w (.clk(clk), .addr({din[3:0], addr}), .dout(rom));""",
+         (2, "dout <= mem[addr];", "dout <= mem[addr ^ 8'd1];"), rows=WRITE_ALL, rates={"we": 0.3},
+         data={"rom.hex": SIM + "11-block-ram-rom.hex"}),
+    case("8-13", [SIM + "13-divide-for-breadboard-clkdiv.v"], [CLR], [("by9", 1), ("by27", 1), ("by270", 1)],
+         """clkdiv #(.N(9))   u (.clk(clk), .rst(rst | clr), .out(by9));
+            clkdiv #(.N(27))  v (.clk(clk), .rst(rst | clr), .out(by27));
+            clkdiv #(.N(270)) w (.clk(clk), .rst(rst | clr), .out(by270));""",
+         (0, "N[W-1:0] / 2;", "N[W-1:0] / 2 + 1'b1;"), rates={"clr": 0.001}, depth=2048),
+    case("8-14", [SIM + "14-lut4-function.v"], [("n", 8)], [("parity", 1), ("p4", 1), ("p5", 1), ("p6", 1), ("p7", 1), ("p8", 1), ("eq", 1)],
+         """parity4 u0 (.d(n[3:0]), .y(parity));
+            prime4 u1 (.n(n[3:0]), .y(p4)); prime5 u2 (.n(n[4:0]), .y(p5)); prime6 u3 (.n(n[5:0]), .y(p6));
+            prime7 u4 (.n(n[6:0]), .y(p7)); prime8 u5 (.n(n), .y(p8));
+            eq4 u6 (.a(n[7:4]), .b(n[3:0]), .y(eq));""",
+         (0, "d[0] ^ d[1] ^ d[2] ^ d[3]", "d[0] ^ d[1] ^ d[2] | d[3]")),
+    case("8-15", [SIM + "15-carry-chain-add8.v"], [("a", 8), ("b", 8)], [("s", 9)], "add8 u (.a(a), .b(b), .s(s));",
+         (0, "s = a + b;", "s = a + {b[7:1], 1'b0};"), depth=4096),
+    # 画面の 5 行ぶん。縦の同期は 480 行より先なので、記録には入らない。符号化の回路だけは、でたらめな色でも試す
+    case("8-19", [SIM + "19-hdmi-tmds.v", SIM + "19-hdmi-timing.v", SIM + "19-hdmi-video.v"], [("de", 1), ("ctrl", 2), ("d", 8)],
+         [("q", 10), ("blue", 10), ("green", 10), ("red", 10), ("de_q", 1), ("hs", 1), ("vs", 1)],
+         """tmds_encoder u (.clk(clk), .rst(rst), .de(de), .ctrl(ctrl), .d(d), .q(q));
+            video_core v (.clk(clk), .rst(rst), .tmds0(blue), .tmds1(green), .tmds2(red), .de_q(de_q), .hsync_q(hs), .vsync_q(vs));""",
+         (0, "cnt + (qm[8] ? 6'sd2 : 6'sd0)", "cnt + (qm[8] ? 6'sd1 : 6'sd0)"), rates={"de": 0.95}, depth=4096, steady=("vs",)),
+]

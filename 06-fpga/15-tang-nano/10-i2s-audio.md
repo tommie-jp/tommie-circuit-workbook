@@ -7,6 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 15-10 20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る

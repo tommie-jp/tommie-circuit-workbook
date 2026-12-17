@@ -6,6 +6,7 @@ title: シフトレジスタ
 tier: 50
 source: 自作
 device: SIM
+hwtest: 2026-12-17
 ---
 
 # 2-6 シフトレジスタ

@@ -6,6 +6,7 @@ title: FPGA の中身 — LUT とフリップフロップと配線
 tier: 50
 source: 自作
 board: —
+hwtest: 2026-12-17
 ---
 
 # 8-1 FPGA の中身 — LUT とフリップフロップと配線

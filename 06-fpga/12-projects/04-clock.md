@@ -7,6 +7,7 @@ tier: 300
 source: 自作
 board: BB
 device: FPGA
+hwtest: 2026-12-17
 ---
 
 # 12-4 時計 — 27 MHz を数えて時分秒を 4 桁の 7 セグに出し、時報で合わせる
