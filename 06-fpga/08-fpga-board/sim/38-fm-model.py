@@ -29,10 +29,10 @@ def read_functions():
     ks = {int(t): (int(g), int(sf)) for t, g, sf in re.findall(r"4'd(\d+): ks_of = \{16'd(\d+), 1'b(\d)\};", text)}
     ks["default"] = tuple(int(x) for x in re.search(r"default: ks_of = \{16'd(\d+), 1'b(\d)\};", text).groups())
     gdamp = int(re.search(r"GDAMP = 16'd(\d+);", text).group(1))
-    fm = {int(t): (int(r), int(mi), int(d)) for t, r, mi, d in
-          re.findall(r"4'd(\d+): fm_of = \{8'd(\d+), 16'd(\d+), +4'd(\d+)\};", text)}
+    fm = {int(t): (int(r), int(mi), int(d), int(h)) for t, r, mi, d, h in
+          re.findall(r"4'd(\d+): fm_of = \{8'd(\d+), 16'd(\d+), +4'd(\d+), 1'b(\d)\};", text)}
     fm["default"] = tuple(int(x) for x in re.search(
-        r"default: fm_of = \{8'd(\d+), 16'd(\d+), 4'd(\d+)\};", text).groups())
+        r"default: fm_of = \{8'd(\d+), 16'd(\d+), 4'd(\d+), 1'b(\d)\};", text).groups())
     return timbre, env, ks, gdamp, fm
 
 
@@ -54,7 +54,7 @@ class Top(wavem.Top):
         tmb = self.timbre.get(self.song, 0)
         ks = 6 <= tmb < 10
         fm = tmb >= 10
-        r16, mi0, idec = self.fm.get(tmb, self.fm["default"])
+        r16, mi0, idec, half = self.fm.get(tmb, self.fm["default"])
         wtab = 0 if ks else tmb & 7               # Verilog は音色の番号の下 3 ビットで引く (FM では使わない値)
         atk, dec, sus, rel = self.env.get(tmb, self.env[0])
         g, soft = self.ks.get(tmb, self.ks["default"])
@@ -83,7 +83,7 @@ class Top(wavem.Top):
             m = self.sines[self.vpm[v] >> 14]
             cph = (vc.phase + ((m * self.vmi[v]) >> 6)) & 0xFFFFFF
             c = self.sines[cph >> 14]
-            fw = ((c * vc.env.level) >> 16) >> 3
+            fw = ((c * vc.env.level) >> 16) >> (4 if half else 3)
             vw = ky if ks else fw if fm else pw
             acc = s16(acc + (vw if v == 0 else vw >> 1))
             if ks:

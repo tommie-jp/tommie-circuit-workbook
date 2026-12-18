@@ -90,13 +90,14 @@ module top #(
         endcase
     endfunction
     localparam [15:0] GDAMP = 16'd60000;   // 音の終わりの g (0.92)。弦を押さえたように速く止める
-    // FM の音色の引数 {R × 16, 深さ I の最大, I の減衰の時定数 2^idec 標本}。I は 65 535 で 12.6 ラジアン
-    function [27:0] fm_of(input [3:0] t);
+    // FM の音色の引数 {R × 16, 深さ I の最大, I の減衰の時定数 2^idec 標本, 半分}。I は 65 535 で 12.6 ラジアン。
+    // 半分 = 1 なら出力を半分 (-6 dB) にする
+    function [28:0] fm_of(input [3:0] t);
         case (t)
-            4'd11: fm_of = {8'd64, 16'd8000,  4'd12};   // オルゴール: R = 4、I = 1.5、87 ms で減る
-            4'd12: fm_of = {8'd56, 16'd14000, 4'd10};   // 木琴: R = 3.5、I = 2.7、22 ms
-            4'd13: fm_of = {8'd22, 16'd40000, 4'd14};   // 鐘: R = 1.375 (整数でない)、I = 7.7、0.35 秒
-            default: fm_of = {8'd16, 16'd12000, 4'd13}; // ピアノ: R = 1、I = 2.3、0.17 秒
+            4'd11: fm_of = {8'd64, 16'd8000,  4'd12, 1'b0};   // オルゴール: R = 4、I = 1.5、87 ms で減る
+            4'd12: fm_of = {8'd56, 16'd14000, 4'd10, 1'b0};   // 木琴: R = 3.5、I = 2.7、22 ms
+            4'd13: fm_of = {8'd22, 16'd40000, 4'd14, 1'b1};   // 鐘: R = 1.375 (整数でない)、I = 7.7、0.35 秒。実機で大きすぎたので半分
+            default: fm_of = {8'd16, 16'd12000, 4'd13, 1'b0}; // ピアノ: R = 1、I = 2.3、0.17 秒
         endcase
     endfunction
     // 音色ごとのエンベロープ {atk, dec, sus, rel}。atk は毎標本足す量 (65 535 ÷ atk 標本で立ち上がる)
@@ -261,16 +262,16 @@ module top #(
         for (fi = 0; fi < NV; fi = fi + 1) begin vpm[fi] = 24'd0; vmi[fi] = 16'd0; end
         sr = 16'd0;
     end
-    wire [27:0] fp   = fm_of(tmb);
+    wire [28:0] fp   = fm_of(tmb);
     /* verilator lint_off UNUSEDSIGNAL */      // 捨てる下のビットと上のビット
-    wire [31:0] ftwm = ftw * {24'd0, fp[27:20]};                 // 変調波の刻み × 16
+    wire [31:0] ftwm = ftw * {24'd0, fp[28:21]};                 // 変調波の刻み × 16
     wire signed [32:0] moff = $signed(sr) * $signed({1'b0, vmi[v]});   // 変調波 × 深さ
     wire [23:0] cph  = vphase[v] + moff[29:6];                   // ずらした搬送波の位相
     wire signed [31:0] fprod = $signed(sr) * $signed({1'b0, vlevel[v]});   // 搬送波 × エンベロープ
     /* verilator lint_on UNUSEDSIGNAL */
     wire [9:0]  sad  = (ph == 2'd1) ? cph[23:14] : vpm[v][23:14];  // ph = 0 で変調波、ph = 1 で搬送波を引く
     always @(posedge clk) sr <= srom[sad];
-    wire signed [15:0] fw   = $signed(fprod[31:16]) >>> 3;       // ±4096
+    wire signed [15:0] fw   = $signed(fprod[31:16]) >>> (fp[0] ? 4 : 3);   // ±4096 (半分の音色は ±2048)
 
     wire signed [15:0] vw   = ks ? ky : fm ? fw : $signed(prod[31:16]);   // 声部の値 (弦・FM・波形の表 × エンベロープ)
     wire signed [15:0] vs   = (v == 2'd0) ? vw : (vw >>> 1);    // 伴奏は半分
@@ -294,7 +295,7 @@ module top #(
                 lfsr   <= {1'b0, lfsr[15:1]} ^ (lfsr[0] ? 16'hB400 : 16'h0000);
                 // FM: 変調波の位相を進め、深さを減らす (音の頭で最大に戻す)
                 vpm[v] <= vclr ? 24'd0 : vpm[v] + ftwm[27:4];
-                vmi[v] <= vclr ? 16'd0 : vtrig[v] ? fp[19:4] : vmi[v] - (vmi[v] >> fp[3:0]);
+                vmi[v] <= vclr ? 16'd0 : vtrig[v] ? fp[20:5] : vmi[v] - (vmi[v] >> fp[4:1]);
                 if (vclr) begin
                     vphase[v] <= 24'd0; vst[v] <= 2'd0; vlevel[v] <= 16'd0;
                 end else begin
