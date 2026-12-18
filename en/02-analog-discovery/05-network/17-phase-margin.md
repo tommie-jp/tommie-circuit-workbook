@@ -38,7 +38,7 @@ parts:
   G2: ground 4,3
   U1: opamp 11,3 +down
   G3: ground 10,5
-  Rdc: resistor 9,1 13,1 1meg l=$\mathrm{R_{dc}}$
+  Rdc: resistor 9,1 13,1 1M l=$\mathrm{R_{dc}}$
   CL: capacitor 15,3 15,5 470p l=$\mathrm{C_L}$
   G4: ground 15,5
   M2: voltmeter 17,3 17,5 l=$\mathrm{CH2}$
