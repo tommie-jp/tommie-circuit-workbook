@@ -1,5 +1,5 @@
-"""8-36 の模型。36-wave-top.v と標本の 1 つずつまで同じ値を出す。
-8-35 の模型 (35-chord-model.py) の声部の計算を、波形の表の線形補間と、音色ごとのエンベロープに替える。
+"""8-36 のモデル。36-wave-top.v と標本の 1 つずつまで同じ値を出す。
+8-35 のモデル (35-chord-model.py) の声部の計算を、波形の表の線形補間と、音色ごとのエンベロープに替える。
 
   python3 -I 36-wave-model.py check dump.txt        テストベンチの記録と突き合わせる
   python3 -I 36-wave-model.py wav out.wav 2 [on|off] 曲 2 を残響あり (既定) か無しで WAV に書く

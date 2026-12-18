@@ -1,5 +1,5 @@
-"""8-38 の模型。38-fm-top.v と標本の 1 つずつまで同じ値を出す。
-8-37 の模型 (37-ks-model.py) の声部の計算に、FM の音色を足す。
+"""8-38 のモデル。38-fm-top.v と標本の 1 つずつまで同じ値を出す。
+8-37 のモデル (37-ks-model.py) の声部の計算に、FM の音色を足す。
 
   python3 -I 38-fm-model.py check dump.txt        テストベンチの記録と突き合わせる
   python3 -I 38-fm-model.py wav out.wav 1 [on|off] 曲 1 を残響あり (既定) か無しで WAV に書く

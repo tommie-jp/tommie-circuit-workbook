@@ -1,5 +1,5 @@
-"""8-37 の模型。37-ks-top.v と標本の 1 つずつまで同じ値を出す。
-8-36 の模型 (36-wave-model.py) の声部の計算に、弦 (Karplus-Strong) の音色を足す。
+"""8-37 のモデル。37-ks-top.v と標本の 1 つずつまで同じ値を出す。
+8-36 のモデル (36-wave-model.py) の声部の計算に、弦 (Karplus-Strong) の音色を足す。
 
   python3 -I 37-ks-model.py check dump.txt        テストベンチの記録と突き合わせる
   python3 -I 37-ks-model.py wav out.wav 4 [on|off] 曲 4 を残響あり (既定) か無しで WAV に書く

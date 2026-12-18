@@ -1,11 +1,11 @@
-"""8-32 の模型。32-envelope-top.v と標本の 1 つずつまで同じ値を出す。
+"""8-32 のモデル。32-envelope-top.v と標本の 1 つずつまで同じ値を出す。
 
   python3 -I 32-envelope-model.py check dump.txt     テストベンチの記録 (標本と、ボタンを変えた標本の番号) と突き合わせる
   python3 -I 32-envelope-model.py wav out.wav 3      曲 3 を実機の速さで鳴らし、WAV に書く (PC で聞くため)
   python3 -I 32-envelope-model.py wav out.wav all    15 曲を続けて
 
 引数 (SCALE・GAP など) は top の名前と同じ。check はテストベンチの記録の頭の行 (P …) から読む。
-曲の始めの番地と 16 分音符の長さは 32-envelope-top.v から読むので、曲を足しても模型は直さなくてよい。
+曲の始めの番地と 16 分音符の長さは 32-envelope-top.v から読むので、曲を足してもモデルは直さなくてよい。
 """
 import re
 import sys
@@ -145,11 +145,11 @@ def check(dump: Path) -> None:
         s1, s2 = events.get(i, (s1, s2))
         want = top.step(s1, s2)
         if got != want:
-            print(f"模型と違う: 標本 {i} で Verilog {got}、模型 {want}")
+            print(f"モデルと違う: 標本 {i} で Verilog {got}、モデル {want}")
             sys.exit(1)
         nonzero += got != 0
         peak = max(peak, abs(got))
-    print(f"模型と突き合わせた標本 {len(samples)}、全部一致 (0 でない標本 {nonzero}、いちばん大きい値 {peak})")
+    print(f"モデルと突き合わせた標本 {len(samples)}、全部一致 (0 でない標本 {nonzero}、いちばん大きい値 {peak})")
 
 
 def render(out: Path, which: str) -> None:

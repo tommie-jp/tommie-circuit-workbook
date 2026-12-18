@@ -210,6 +210,41 @@
   # I2S の送り手は 15-10 の i2s_tx。27 MHz で 1.8 秒を回すので Icarus で約 40 秒
   src: [29-beep-button-top.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
   timeout: 600
+08-fpga-board/32-envelope-tb.v:
+  # テストベンチが標本を 32-envelope-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-32 の物、I2S の送り手は 15-10 の物
+  src: [32-envelope-top.v, 32-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  post: ["python3 -I 32-envelope-model.py check 32-envelope-dump.txt"]
+  timeout: 1200
+08-fpga-board/33-volume-tb.v:
+  # テストベンチが標本を 33-volume-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-32 の物、I2S の送り手は 15-10 の物
+  src: [33-volume-top.v, 32-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  post: ["python3 -I 33-volume-model.py check 33-volume-dump.txt"]
+  timeout: 1200
+08-fpga-board/34-reverb-tb.v:
+  # テストベンチが標本を 34-reverb-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-32 の物、I2S の送り手は 15-10 の物
+  src: [34-reverb-top.v, 32-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  post: ["python3 -I 34-reverb-model.py check 34-reverb-dump.txt"]
+  timeout: 1200
+08-fpga-board/35-chord-tb.v:
+  # テストベンチが標本を 35-chord-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-32 の物、I2S の送り手は 15-10 の物
+  src: [35-chord-top.v, 32-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  post: ["python3 -I 35-chord-model.py check 35-chord-dump.txt"]
+  timeout: 1200
+08-fpga-board/36-wave-tb.v:
+  # テストベンチが標本を 36-wave-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-32 の物、I2S の送り手は 15-10 の物
+  src: [36-wave-top.v, 32-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  post: ["python3 -I 36-wave-model.py check 36-wave-dump.txt"]
+  timeout: 1200
+08-fpga-board/37-ks-tb.v:
+  # テストベンチが標本を 37-ks-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-32 の物、I2S の送り手は 15-10 の物
+  src: [37-ks-top.v, 32-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  post: ["python3 -I 37-ks-model.py check 37-ks-dump.txt"]
+  timeout: 1200
+08-fpga-board/38-fm-tb.v:
+  # テストベンチが標本を 38-fm-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-32 の物、I2S の送り手は 15-10 の物
+  src: [38-fm-top.v, 32-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  post: ["python3 -I 38-fm-model.py check 38-fm-dump.txt"]
+  timeout: 1200
 11-cpu/01-td4-architecture-tb.cpp:
   # 11-1 の run.sh が、td4_core と 5-8 の TD4 を別々に C++ にして 1 本の試験台に link し、続けて画面の側 (harness-tb) も回す
   tool: script

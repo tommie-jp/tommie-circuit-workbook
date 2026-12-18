@@ -1,4 +1,4 @@
-"""8-33 の模型。33-volume-top.v と標本の 1 つずつまで同じ値を出す。8-32 の模型 (32-envelope-model.py) に S2 と音量を足す。
+"""8-33 のモデル。33-volume-top.v と標本の 1 つずつまで同じ値を出す。8-32 のモデル (32-envelope-model.py) に S2 と音量を足す。
 
   python3 -I 33-volume-model.py check dump.txt     テストベンチの記録と突き合わせる
   python3 -I 33-volume-model.py wav out.wav 3 4     曲 3 を音量の段 4 (+12 dB) で WAV に書く (段は 0〜4、既定 2 = 0 dB)
@@ -67,10 +67,10 @@ def check(dump: Path) -> None:
         s1, s2 = events.get(i, (s1, s2))
         want = top.step(s1, s2)
         if got != want:
-            print(f"模型と違う: 標本 {i} で Verilog {got}、模型 {want}")
+            print(f"モデルと違う: 標本 {i} で Verilog {got}、モデル {want}")
             sys.exit(1)
         peak = max(peak, abs(got))
-    print(f"模型と突き合わせた標本 {len(samples)}、全部一致 (いちばん大きい値 {peak})")
+    print(f"モデルと突き合わせた標本 {len(samples)}、全部一致 (いちばん大きい値 {peak})")
 
 
 def render(out: Path, which: str, vol: int) -> None:

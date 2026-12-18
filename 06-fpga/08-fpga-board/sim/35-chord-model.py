@@ -1,5 +1,5 @@
-"""8-35 の模型。35-chord-top.v と標本の 1 つずつまで同じ値を出す。
-エンベロープと表の読み方は 8-32 の模型 (32-envelope-model.py) を使う。ボタン・音量・残響・飽和は 8-34 と同じ計算。
+"""8-35 のモデル。35-chord-top.v と標本の 1 つずつまで同じ値を出す。
+エンベロープと表の読み方は 8-32 のモデル (32-envelope-model.py) を使う。ボタン・音量・残響・飽和は 8-34 と同じ計算。
 
   python3 -I 35-chord-model.py check dump.txt        テストベンチの記録と突き合わせる
   python3 -I 35-chord-model.py wav out.wav 3 [on|off] 曲 3 を残響あり (既定) か無しで WAV に書く
@@ -180,10 +180,10 @@ def check(dump: Path) -> None:
         s1, s2 = events.get(i, (s1, s2))
         want = top.step(s1, s2)
         if got != want:
-            print(f"模型と違う: 標本 {i} で Verilog {got}、模型 {want}")
+            print(f"モデルと違う: 標本 {i} で Verilog {got}、モデル {want}")
             sys.exit(1)
         peak = max(peak, abs(got))
-    print(f"模型と突き合わせた標本 {len(samples)}、全部一致 (いちばん大きい値 {peak}、飽和させた標本 {top.nsat})")
+    print(f"モデルと突き合わせた標本 {len(samples)}、全部一致 (いちばん大きい値 {peak}、飽和させた標本 {top.nsat})")
 
 
 def render(out: Path, which: str, rev: bool) -> None:

@@ -1,4 +1,4 @@
-"""8-34 の模型。34-reverb-top.v と標本の 1 つずつまで同じ値を出す。8-33 の模型 (33-volume-model.py) に、
+"""8-34 のモデル。34-reverb-top.v と標本の 1 つずつまで同じ値を出す。8-33 のモデル (33-volume-model.py) に、
 S1 の長押し・残響の輪 2 本・飽和を足す。
 
   python3 -I 34-reverb-model.py check dump.txt        テストベンチの記録と突き合わせる
@@ -87,10 +87,10 @@ def check(dump: Path) -> None:
         s1, s2 = events.get(i, (s1, s2))
         want = top.step(s1, s2)
         if got != want:
-            print(f"模型と違う: 標本 {i} で Verilog {got}、模型 {want}")
+            print(f"モデルと違う: 標本 {i} で Verilog {got}、モデル {want}")
             sys.exit(1)
         peak = max(peak, abs(got))
-    print(f"模型と突き合わせた標本 {len(samples)}、全部一致 (いちばん大きい値 {peak}、飽和させた標本 {top.nsat})")
+    print(f"モデルと突き合わせた標本 {len(samples)}、全部一致 (いちばん大きい値 {peak}、飽和させた標本 {top.nsat})")
 
 
 def render(out: Path, which: str, rev: bool) -> None:
