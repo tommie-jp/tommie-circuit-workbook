@@ -7,14 +7,15 @@ tier: 100
 source: 自作
 board: —
 device: FPGA
-ja: 28cdb011ce3c991dafd5ba63d1397ff9f28af567
+hwtest: 2026-12-18
+ja: 75e44faf67b0644a56cc876ed8cfe747daef33fd
 ---
 
 # 8-24 Loading ROM contents with $readmemh — block RAM or LUTs
 
 > [!WARNING]
-> **This exercise needs no hardware.** Every number is a synthesis (yosys) result. Nothing was programmed or measured.
-> The Verilog was run with Verilator to check it.
+> **This exercise is not built.** The numbers in the table are synthesis (yosys) results. Whether the initial contents can be read was checked by reading them inside a Tang Nano 20K
+> (2026-12-18, "Values read on hardware"). Nothing was brought out to pins. The 9K was not tried. The Verilog was also run with Verilator to check it.
 
 8-11 read, in the synthesis report, how to write a RAM that goes into block RAM. This exercise loads initial contents into a ROM, which has no write port,
 and reads whether it goes into block RAM or becomes LUTs.
@@ -59,14 +60,33 @@ The synthesis result was **LUTs, not block RAM**.
 
 ## Values to check
 
-All are synthesis results, not values measured on hardware. The tool is yosys 0.70+16.
+Synthesis results, and values read inside the 20K. The tool is yosys 0.70+16. This exercise does not bring the ROM out to pins to look at it with Logic.
 
 | Item | Value to check | Where it came from |
 | --- | --- | --- |
 | ROM addresses 0, 1, 2, 255 | `03` `0a` `11` `fc` | Verilator |
 | 256-word × 8 ROM | 33 LUTs by default, 1 SPX9 with `rom_style = "block"` | yosys `stat` |
+| Addresses 0, 1, 2, 255 right after programming | `03` `0a` `11` `fc` (both the LUT and the block RAM version) | Read inside the 20K ("Values read on hardware") |
 
-This exercise does not look at the ROM contents on hardware with Logic.
+### Values read on hardware
+
+The `rom256` from the text (as is) and a copy with `(* rom_style = "block" *)` were put side by side in a Tang Nano 20K,
+and addresses 0 to 255 were read over and over at 27 MHz (`npm run fpga:hw -- 8-24`, 2026-12-18).
+`rom256.v` and `rom.hex` are unchanged from the text. The bitstream was written to SRAM (not to flash).
+Inside the FPGA each value read was compared with `i × 7 + 3`, and the mismatches were counted for each ROM.
+
+| Item | LUT version (as is) | Block RAM version (`rom_style = "block"`) |
+| --- | --- | --- |
+| Where it went (`stat` of that build) | LUTs | SPX9 × 1 (one block RAM in all) |
+| Addresses 0, 1, 2, 255 in the first pass right after programming | `03` `0a` `11` `fc` | `03` `0a` `11` `fc` |
+| Mismatches in 10 seconds of reads (1,054,688 passes, about 270 million words) | 0 | 0 |
+
+- **The initial contents could be read from the very first pass after programming.** The same held for the LUT and the block RAM version. The initial contents are in the bitstream,
+  and no step is needed to write them after the circuit starts
+- The block RAM version, like the LUT version, gave its data one clock later (0 mismatches against the expectation for the same moment)
+- Power-cycling and loading from flash was not tried
+- In the deliberately broken circuit (address 0 of `rom.hex` changed from `03` to `04`), the first pass of both read `04` `0a` `11` `fc`,
+  one mismatch appeared in every pass, and the test failed
 
 ## Verification by simulation
 

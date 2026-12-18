@@ -205,6 +205,34 @@ class ExternalTest(unittest.TestCase):
                 self.assertEqual(case.external()["rom.hex"], f.read())
 
 
+class RomTest(unittest.TestCase):
+    """8-24 の判定。yosys.log の最後の stat から部品の数を読み、rom.hex から 1 周めの期待を作る"""
+    LOG = """5.20. Printing statistics.
+      9 cells
+        1   SPX9
+5.50. Printing statistics.
+
+=== hw_top ===
+      562 cells
+       31   LUT1
+        1   SPX9
+      678 submodules
+      187   ALU
+=== design hierarchy ===
+      562 hw_top
+        - memories
+      562 cells
+        2   SPX9
+"""
+
+    def test_reads_the_last_statistics_and_its_last_count(self):
+        cells = run.load_cases()["8-24"].cell_counts(self.LOG)
+        self.assertEqual((cells["SPX9"], cells["LUT1"], cells["ALU"]), (2, 31, 187))
+
+    def test_first_words_come_from_the_hex_file(self):
+        self.assertEqual(run.load_cases()["8-24"].expected_first(), 0x030A11FC)
+
+
 class RouteTest(unittest.TestCase):
     def route(self, errors):
         """errors の順に nextpnr を失敗させる。None は成功。戻り値は呼ばれた引数の列"""
