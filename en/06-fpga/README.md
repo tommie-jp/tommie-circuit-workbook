@@ -87,7 +87,7 @@ A finished exercise is a link.
 | 5 | Soft-FPGA on the Pico 2 | 6 | 21 | 27 | 27 | 27 |
 | 6 | State machines | 3 | 12 | 19 | 19 | 19 |
 | 7 | Communication (UART, SPI, I2C) | 3 | 10 | 19 | 19 | 19 |
-| 8 | A real FPGA | 7 | 18 | 26 | 27 | 27 |
+| 8 | A real FPGA | 7 | 19 | 27 | 28 | 28 |
 | 9 | Timing | 2 | 6 | 15 | 15 | 15 |
 | 10 | Memory and arithmetic | 2 | 4 | 13 | 13 | 13 |
 | 11 | Building a CPU | 0 | 3 | 13 | 22 | 22 |
@@ -96,7 +96,7 @@ A finished exercise is a link.
 | 14 | Booting UNIX V6 — running PDP-11 RTL in the browser and on a PC | 0 | 0 | 0 | 13 | 13 |
 | 15 | Using the parts on the Tang Nano boards — PSRAM of the 9K, SDRAM of the 20K, LCD, TF card | 0 | 0 | 11 | 12 | 10 |
 | 16 | 10BASE-T on an FPGA — moving the circuits of Chapter 5 of the extra projects to the Tang Nano 20K, up to UDP in hardware | 0 | 0 | 0 | 8 | 8 |
-| **Total** | | **50** | **121** | **222** | **276** | **274** |
+| **Total** | | **50** | **122** | **223** | **277** | **275** |
 
 ## Chapter 0 Tools and preparation
 
@@ -313,6 +313,7 @@ A finished exercise is a link.
 | 8-25 | [Changing boards — moving the 20K blinker to the 9K. The same Verilog, with only the device, the constraints file and the button polarity changed](08-fpga-board/25-port-to-9k.md) | Introductory | BB | FPGA |
 | 8-26 | [Talking to the PC over the board's USB serial — the echo of 7-7 at 27 MHz and 115 200 bps](08-fpga-board/26-usb-uart.md) | Introductory | BB | FPGA |
 | 8-27 | [Building an SoC with LiteX — boot the BIOS in simulation and load your own C with serialboot](08-fpga-board/27-litex-soc.md) | Advanced | — | SIM |
+| 8-28 | [8-28 (in Japanese)](../../06-fpga/08-fpga-board/28-beep.md) | Introductory | BB | FPGA |
 
 ## Chapter 9 Timing
 

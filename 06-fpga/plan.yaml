@@ -171,6 +171,7 @@
 - { id: 8-25, tier: 100, board: BB, device: FPGA, title: ボードを替える — 20K の点滅を 9K に移す。同じ Verilog で、機種と制約ファイルとボタンの向きだけ替える }
 - { id: 8-26, tier: 100, board: BB, device: FPGA, title: ボードの USB シリアルで PC と話す — 7-7 のエコーを 27 MHz・115 200 bps で }
 - { id: 8-27, tier: 300, board: —, device: SIM, title: LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる }
+- { id: 8-28, tier: 100, board: BB, device: FPGA, title: スピーカーを鳴らす — 約 440 Hz の矩形波を、ボードのアンプへ送るだけ }
 - { id: 9-1, tier: 50, board: —, device: SIM, title: セットアップとホールド — クロックの前後で動かしてはいけない時間 }
 - { id: 9-2, tier: 50, board: BB, device: FPGA, title: 外から来る信号はフリップフロップ 2 段で受ける }
 - { id: 9-3, tier: 100, board: —, device: FPGA, title: 最高の動作周波数 — タイミングの報告を読む }
