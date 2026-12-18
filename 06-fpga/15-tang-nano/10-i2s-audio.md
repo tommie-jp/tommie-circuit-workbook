@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-hwtest: 2026-12-17
+hwtest: 2026-12-19
 ---
 
 # 15-10 20K の I2S アンプで音を出す — 正弦波の表を 46.875 kHz (約 48 kHz) で送る
@@ -91,7 +91,7 @@ module i2s_tx #(
     input             clk,
     input      [15:0] left,            // tick の次のスロットで取り込む
     input      [15:0] right,
-    output            bclk,
+    output reg        bclk,
     output reg        lrclk,
     output reg        din,
     output reg        tick             // フレームの頭 (スロット 0 に入るクロック) だけ 1。次の標本を用意させる
@@ -100,12 +100,12 @@ module i2s_tx #(
     reg [W-1:0] cnt;                   // BCLK の中のクロックを数える。前半が 0、後半が 1
     reg [4:0]   slot;                  // フレームの中の BCLK の番号 0〜31
     reg [31:0]  sh;
-    initial begin cnt = {W{1'b0}}; slot = 5'd0; sh = 32'd0; lrclk = 1'b0; din = 1'b0; tick = 1'b0; end
+    initial begin cnt = {W{1'b0}}; slot = 5'd0; sh = 32'd0; bclk = 1'b0; lrclk = 1'b0; din = 1'b0; tick = 1'b0; end
 
-    assign bclk = (cnt >= DIV[W-1:0] / 2);
-
-    wire [4:0] nslot = slot + 5'd1;
+    wire [W-1:0] ncnt  = (cnt == DIV[W-1:0] - 1'b1) ? {W{1'b0}} : cnt + 1'b1;
+    wire [4:0]   nslot = slot + 5'd1;
     always @(posedge clk) begin
+        bclk <= (ncnt >= DIV[W-1:0] / 2);           // FF から出す。比較の組み合わせ回路をピンに直に出すと、変わり目にひげが出る
         tick <= 1'b0;
         if (cnt == DIV[W-1:0] - 1'b1) begin          // BCLK の立ち下がり。次のスロットへ
             cnt   <= {W{1'b0}};
@@ -128,6 +128,9 @@ endmodule
 - スロット 0〜15 で LRCLK を 0、16〜31 で 1 にする。左の最上位ビットはスロット 1 で出すので、32 ビットのシフトレジスタには
   `{left[14:0], right, 1'b0}` を入れ、スロット 2 から 1 ビットずつ出す。右の最下位ビットは次のフレームのスロット 0 に出る
 - BCLK と LRCLK は、音を出していない間も止めない。データシートは「BCLK があるのに LRCLK を止めると、大きな直流が出ることがある」と注意している
+- **BCLK は FF から出す。** 初めは `assign bclk = (cnt >= 9)` と比較の組み合わせ回路をピンに直に出していた。カウンタのビットが何本も同時に変わる所 (15 → 16 など) で
+  ごく短いひげ (グリッチ) が出ると、アンプはそれを余分なクロックとして数え、ビットがずれる。2026-12-19 に 8-29 で、ピピピにガリガリという雑音が乗り、
+  BCLK を FF から出すと消えた。次のカウンタの値 `ncnt` で比べて FF に入れるので、変わる時刻は元と同じ (シミュレーションで 1 クロックも違わないと確かめた)
 
 ### top.v — Tang Nano 20K に載せる最上位
 
@@ -341,9 +344,9 @@ openFPGALoader -b tangnano20k top.fs
 
 | 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
-| nextpnr の LUT4・ALU・DFF・IOB | 353・44・83・7 |
+| nextpnr の LUT4・ALU・DFF・IOB | 354・44・84・7 |
 | ブロック RAM | 0 / 46 (正弦の表は LUT に入った。8-24) |
-| 最高の周波数の見積り | 225.48 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り | 188.86 MHz (27 MHz で PASS) |
 | `top.fs` の大きさ | 4,618,824 バイト |
 
 ## 見えるはずの波形
@@ -408,7 +411,7 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | S1 の周波数 | 439.9996 Hz (計算値) | 439.93 Hz (20 周期の平均) | 近い (同上) |
 | 離している間 | 0 を送り、PA_EN = 0 | 0 でない標本・PA_EN = 1 のフレームは 0 | 合った |
 | 図2 の変わり目 | 0x062E のフレーム | DIN の変わり目の時刻が同じ | 合った |
-| 配置配線 | LUT4 353・ALU 44・DFF 83・IOB 7、225.48 MHz | 同じ (周波数は配置のたびに動く) | 合った |
+| 配置配線 | LUT4 354・ALU 44・DFF 84・IOB 7、188.86 MHz | 同じ (周波数は配置のたびに動く) | 合った |
 | ビットストリーム | 4,618,824 バイト | 同じ | 合った |
 
 確かめていない事: 書き込み、音、46 875 Hz を MAX98357A が受け付けるか、PA_EN と SD_MODE のつながり、ボードのゲインの設定。

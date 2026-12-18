@@ -16,14 +16,16 @@ module top #(
     reg [4:0] slot;                    // 1 標本 (フレーム) の中の BCLK の番号 0〜31
     reg [5:0] nfr;                     // 半周期の中の標本の番号 0〜HALF-1
     reg       hi;                      // 矩形波の上の半分か
-    reg       lr, d;
-    initial begin cnt = 5'd0; slot = 5'd0; nfr = 6'd0; hi = 1'b0; lr = 1'b0; d = 1'b0; end
+    reg       bq, lr, d;
+    initial begin cnt = 5'd0; slot = 5'd0; nfr = 6'd0; hi = 1'b0; bq = 1'b0; lr = 1'b0; d = 1'b0; end
 
     wire [15:0] value = hi ? AMP : -AMP;           // 2 の補数
+    wire [4:0]  ncnt  = (cnt == 5'd17) ? 5'd0 : cnt + 5'd1;
     wire [4:0]  nslot = slot + 5'd1;
     wire [3:0]  bitno = ~(nslot[3:0] - 4'd1);      // スロット 1 で 15 番 (最上位)、16 で 0 番 (最下位)
 
     always @(posedge clk) begin
+        bq <= (ncnt >= 5'd9);                      // BCLK: 9 クロック 0、9 クロック 1。FF から出す (下の注)
         if (cnt == 5'd17) begin                    // BCLK の立ち下がり。次のスロットへ
             cnt  <= 5'd0;
             slot <= nslot;
@@ -40,7 +42,7 @@ module top #(
             cnt <= cnt + 5'd1;
     end
 
-    assign bclk  = (cnt >= 5'd9);                  // 9 クロック 0、9 クロック 1
+    assign bclk  = bq;
     assign lrclk = lr;
     assign din   = d;
     assign pa_en = 1'b1;

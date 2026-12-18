@@ -27,7 +27,7 @@ FPGA からアンプへは **I2S** という 3 本の線で、音の値を数の
 
 ## まず鳴らす
 
-Verilog は 1 つのファイル (`top.v`) で、47 行。
+Verilog は 1 つのファイル (`top.v`) で、49 行。
 
 ```verilog
 // Tang Nano 20K の最上位。書き込むと、ボードのアンプ (MAX98357A) につないだスピーカーから約 440 Hz の「ピー」が鳴り続ける。
@@ -48,14 +48,16 @@ module top #(
     reg [4:0] slot;                    // 1 標本 (フレーム) の中の BCLK の番号 0〜31
     reg [5:0] nfr;                     // 半周期の中の標本の番号 0〜HALF-1
     reg       hi;                      // 矩形波の上の半分か
-    reg       lr, d;
-    initial begin cnt = 5'd0; slot = 5'd0; nfr = 6'd0; hi = 1'b0; lr = 1'b0; d = 1'b0; end
+    reg       bq, lr, d;
+    initial begin cnt = 5'd0; slot = 5'd0; nfr = 6'd0; hi = 1'b0; bq = 1'b0; lr = 1'b0; d = 1'b0; end
 
     wire [15:0] value = hi ? AMP : -AMP;           // 2 の補数
+    wire [4:0]  ncnt  = (cnt == 5'd17) ? 5'd0 : cnt + 5'd1;
     wire [4:0]  nslot = slot + 5'd1;
     wire [3:0]  bitno = ~(nslot[3:0] - 4'd1);      // スロット 1 で 15 番 (最上位)、16 で 0 番 (最下位)
 
     always @(posedge clk) begin
+        bq <= (ncnt >= 5'd9);                      // BCLK: 9 クロック 0、9 クロック 1。FF から出す (下の注)
         if (cnt == 5'd17) begin                    // BCLK の立ち下がり。次のスロットへ
             cnt  <= 5'd0;
             slot <= nslot;
@@ -72,12 +74,14 @@ module top #(
             cnt <= cnt + 5'd1;
     end
 
-    assign bclk  = (cnt >= 5'd9);                  // 9 クロック 0、9 クロック 1
+    assign bclk  = bq;
     assign lrclk = lr;
     assign din   = d;
     assign pa_en = 1'b1;
 endmodule
 ```
+
+BCLK は、カウンタを比べた結果をそのままピンに出さず、FF (`bq`) に入れてから出す。比較の組み合わせ回路をピンに直に出すと、カウンタのビットが何本も同時に変わる所でごく短いひげが出ることがあり、アンプがそれを余分なクロックと数えると、ガリガリという雑音になる (8-29 で起きた。15-10 の「i2s_tx.v」の注)。
 
 制約ファイル `top.cst`。ピンの番号は 15-10 と同じ。
 
@@ -227,9 +231,9 @@ Verilator 5.053 の lint (`-Wall`) は、ファイル名とモジュール名の
 
 | 見る所 | 結果 |
 | --- | --- |
-| LUT4・ALU・DFF・IOB | 65・28・18・5 |
+| LUT4・ALU・DFF・IOB | 46・28・19・5 |
 | ブロック RAM | 0 / 46 |
-| 最高の周波数の見積り | 294.38 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り | 238.10 MHz (27 MHz で PASS) |
 
 ## 見るべき値
 

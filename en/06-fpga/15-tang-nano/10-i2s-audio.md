@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 3e74b411ffd04a867ed2ea476604552350dc6bb7
+ja: d7fc223f906ff820b0f3746ca290f802deabd58f
 ---
 
 # 15-10 Make Sound with the 20K's I2S Amplifier — a Sine Table Sent at 46.875 kHz (about 48 kHz)
@@ -91,7 +91,7 @@ module i2s_tx #(
     input             clk,
     input      [15:0] left,            // taken in at the slot after tick
     input      [15:0] right,
-    output            bclk,
+    output reg        bclk,
     output reg        lrclk,
     output reg        din,
     output reg        tick             // 1 only at the head of a frame (the clock entering slot 0). Asks for the next sample
@@ -100,12 +100,12 @@ module i2s_tx #(
     reg [W-1:0] cnt;                   // counts clocks within a BCLK. 0 in the first half, 1 in the second
     reg [4:0]   slot;                  // BCLK number within the frame, 0 to 31
     reg [31:0]  sh;
-    initial begin cnt = {W{1'b0}}; slot = 5'd0; sh = 32'd0; lrclk = 1'b0; din = 1'b0; tick = 1'b0; end
+    initial begin cnt = {W{1'b0}}; slot = 5'd0; sh = 32'd0; bclk = 1'b0; lrclk = 1'b0; din = 1'b0; tick = 1'b0; end
 
-    assign bclk = (cnt >= DIV[W-1:0] / 2);
-
-    wire [4:0] nslot = slot + 5'd1;
+    wire [W-1:0] ncnt  = (cnt == DIV[W-1:0] - 1'b1) ? {W{1'b0}} : cnt + 1'b1;
+    wire [4:0]   nslot = slot + 5'd1;
     always @(posedge clk) begin
+        bclk <= (ncnt >= DIV[W-1:0] / 2);           // driven from a flip-flop; a comparator wired straight to the pin glitches at transitions
         tick <= 1'b0;
         if (cnt == DIV[W-1:0] - 1'b1) begin          // falling edge of BCLK. To the next slot
             cnt   <= {W{1'b0}};
@@ -128,6 +128,9 @@ endmodule
 - LRCLK is 0 in slots 0 to 15 and 1 in 16 to 31. The left MSB goes out in slot 1, so the 32-bit shift register gets
   `{left[14:0], right, 1'b0}` and shifts out one bit at a time from slot 2. The right LSB goes out in slot 0 of the next frame
 - BCLK and LRCLK do not stop even while no sound is being made. The datasheet warns that "stopping LRCLK while BCLK is present can produce a large DC output"
+- **BCLK comes from a flip-flop.** At first it was `assign bclk = (cnt >= 9)`, a comparator wired straight to the pin. Where several counter bits change at once (15 → 16 and so on)
+  a very short glitch can appear, and the amplifier counts it as an extra clock and slips a bit. On 2026-12-19, in 8-29, a harsh crackle rode on the beeps
+  and went away once BCLK came from a flip-flop. The comparison uses the next counter value `ncnt`, so BCLK changes at the same times as before (checked in simulation: not one clock differs)
 
 ### top.v — the top level for the Tang Nano 20K
 
@@ -341,9 +344,9 @@ Programming (the 4th step) has not been run.
 
 | What to look at | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179) |
 | --- | --- |
-| nextpnr LUT4, ALU, DFF, IOB | 353, 44, 83, 7 |
+| nextpnr LUT4, ALU, DFF, IOB | 354, 44, 84, 7 |
 | block RAM | 0 / 46 (the sine table went into LUTs; 8-24) |
-| estimated maximum frequency | 225.48 MHz (PASS at 27 MHz) |
+| estimated maximum frequency | 188.86 MHz (PASS at 27 MHz) |
 | size of `top.fs` | 4,618,824 bytes |
 
 ## The waveform you should see
@@ -408,7 +411,7 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | S1 frequency | 439.9996 Hz (calculated value) | 439.93 Hz (mean of 20 periods) | close (same reason) |
 | while released | sends 0, PA_EN = 0 | 0 frames with a non-zero sample or PA_EN = 1 | Agrees |
 | transitions of Fig. 2 | the 0x062E frame | the DIN transition times are the same | Agrees |
-| place-and-route | LUT4 353, ALU 44, DFF 83, IOB 7, 225.48 MHz | the same (the frequency moves with each placement) | Agrees |
+| place-and-route | LUT4 354, ALU 44, DFF 84, IOB 7, 188.86 MHz | the same (the frequency moves with each placement) | Agrees |
 | bitstream | 4,618,824 bytes | the same | Agrees |
 
 Not checked: programming, the sound, whether the MAX98357A accepts 46 875 Hz, the connection of PA_EN and SD_MODE, the board's gain setting.
