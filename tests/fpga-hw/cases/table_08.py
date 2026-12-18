@@ -72,4 +72,14 @@ CASES = [
          GATED + "top #(.HALF(6'd3)) u (.clk(ck), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din));",
          (0, "~(nslot[3:0] - 4'd1)", "~nslot[3:0]"),
          rows=hold(6912, go=1), rates={"go": 0}, depth=8192, every=5, steady=("pa_en",)),
+    # 1 フレームは 576 クロック = 記録の 230.4 語。区切りを 3 標本・半周期を 2 と 3 標本に縮める。
+    # リセットが無いので、S2 (やり直し) を押したまま終わり、次の回は動き出した直後 (b2 の初期値が 11) と同じ状態から始める。
+    # 35 フレーム (8064 語) で i2s_tx の位相も元に戻る。S2 → ピピピ (18 フレーム) → 黙る → S1 を 8 フレーム → 離す → S2
+    case("8-29", [SIM + "29-beep-button-top.v", "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"], [("go", 1), ("s1", 1), ("s2", 1)],
+         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6)],
+         GATED + """top #(.HALF_PI(6'd2), .HALF_SW(6'd3), .STEP(13'd3)) u (.clk(ck), .s1(s1), .s2(s2),
+                .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));""",
+         (0, "if (part == 3'd5) state <= IDLE;", "if (part == 3'd3) state <= IDLE;"),
+         rows=hold(231, go=1, s2=1) + hold(4840, go=1) + hold(1843, go=1, s1=1) + hold(919, go=1) + hold(231, go=1, s2=1),
+         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=5, steady=("pa_en",)),
 ]
