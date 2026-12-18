@@ -29,7 +29,8 @@ npm run fpga:sim -- --list            # 各題の道具・top・回路のファ�
 | `out/fpga-deps/z80pack-cpm.bin` | [z80pack](https://github.com/udo-munk/z80pack) の CP/M 2.2 の像 | 11-9 |
 
 環境変数 `SOFT_FPGA`・`PICORV32`・`Z80PACK_CPM` で別の場所を指してもよい。
-11-9 は Z80 のアセンブラ `z80asm` も使う (`sudo apt install z80asm`)。
+11-9 は Z80 のアセンブラ `z80asm` も使う (`sudo apt install z80asm`)。10-9・10-10・12-5 の FFT は numpy を使う
+(`sudo apt install python3-numpy`)。`python3` は oss-cad-suite の物でなく、numpy の入った物が先に見つかるようにする。
 
 ## 決め方
 
@@ -73,7 +74,7 @@ npm run fpga:sim -- --list            # 各題の道具・top・回路のファ�
 | `script` | `tool: script` で回す sim/ のスクリプト |
 | `env` | 足す環境変数 |
 | `exit` | 期待する終了コード (既定 0。止まることを確かめる題は 1 など) |
-| `timeout` | 秒 (既定 120) |
+| `timeout` | 秒 (既定 300) |
 | `skip` | 回さない理由 (書くと回さない。理由は必ず書く) |
 | `ignore` | 比べない行の正規表現の並び |
 

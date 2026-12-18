@@ -53,9 +53,10 @@ jobs:
         run: |
           v=$(echo "$OSS_CAD_SUITE" | tr -d -)
           curl -fsSL "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/$OSS_CAD_SUITE/oss-cad-suite-linux-x64-$v.tgz" | tar -xz -C ~
-      - run: echo "$HOME/oss-cad-suite/bin" >> "$GITHUB_PATH"
-      # 11-9 の CP/M の BIOS を組む Z80 のアセンブラ
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends z80asm
+      # 手元と同じく PATH の後ろに足す (頭に置くと oss-cad-suite の python3 が先に来て、numpy が無い)
+      - run: echo "PATH=$PATH:$HOME/oss-cad-suite/bin" >> "$GITHUB_ENV"
+      # 11-9 の CP/M の BIOS を組む Z80 のアセンブラと、10-9・10-10・12-5 の FFT の numpy (noble は 1.26.4。手元と同じ)
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends z80asm python3-numpy
       - run: iverilog -V 2>&1 | head -1 && verilator --version
       # 外部の物 (soft-fpga の harness.cpp・PicoRV32) を決めたコミットで取る
       - run: npm run fpga:deps

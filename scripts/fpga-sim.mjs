@@ -23,7 +23,7 @@ const TESTS = join(ROOT, 'tests', 'fpga-sim');
 const EXPECTED = join(TESTS, 'expected');
 const WORK = join(ROOT, 'out', 'fpga-sim');
 const DEPS = join(ROOT, 'out', 'fpga-deps');
-const DEFAULT_TIMEOUT_S = 120;
+const DEFAULT_TIMEOUT_S = 300; // CI は手元より数倍遅い (6-12 は手元 20 秒、CI で 120 秒を超えた)
 
 /** 外部の物の置き場 (npm run fpga:deps が取る)。環境変数で別の場所を指してもよい。 */
 const DEP_ENV = {

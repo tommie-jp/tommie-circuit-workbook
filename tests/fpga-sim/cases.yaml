@@ -197,7 +197,7 @@
 07-serial/15-manchester-tb.v:
   # 7-15 は、送り手の 1 ビットの長さ (SKEW) を 13 通りに変えて回す。組むのは並べて、回すのは本文の順に
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - SK="1.0 0.95 1.05 0.9 1.1 0.8 1.2 0.75 1.25 0.7 1.3 0.6 1.4"
     - for sk in $SK; do verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_manch -GSKEW=$sk --Mdir obj-$sk 15-manchester-tb.v 15-manchester.v 02-uart-rx.v > build-$sk.log 2>&1 & done; wait
@@ -209,7 +209,7 @@
 08-fpga-board/29-beep-button-tb.v:
   # I2S の送り手は 15-10 の i2s_tx。27 MHz で 1.8 秒を回すので Icarus で約 40 秒
   src: [29-beep-button-top.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
-  timeout: 300
+  timeout: 600
 11-cpu/01-td4-architecture-tb.cpp:
   # 11-1 の run.sh が、td4_core と 5-8 の TD4 を別々に C++ にして 1 本の試験台に link し、続けて画面の側 (harness-tb) も回す
   tool: script
@@ -294,7 +294,7 @@
 07-serial/07-echo-tb.v:
   # 7-7 は、送り手の速さ (SKEW) と字の間のすき間 (GAP_CLK) を 5 通りに変えて回す。組むのは並べて、回すのは本文の順に
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - CFG="1.0:0 1.0:4 0.99:0 0.96:0 1.04:0"
     - for c in $CFG; do verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_echo -GSKEW=${c%:*} -GGAP_CLK=${c#*:} --Mdir obj-${c//:/_} 07-echo-tb.v 07-echo.v 02-uart-rx.v 01-uart-tx.v > build-${c//:/_}.log 2>&1 & done; wait
@@ -302,7 +302,7 @@
 07-serial/08-spi-slave-595-tb.v:
   # 7-8 は、既定 (5 kHz) の波形の後に、SCK の周波数を 10 通りに変えて回す
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - F="1000 2000 5000 10000 12000 15000 19000 25000 30000 38000"
     - V="verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_spi_slave"
@@ -313,7 +313,7 @@
 07-serial/09-i2c-slave-tb.v:
   # 7-9 は、既定 (5 kHz) の波形の後に、本文のとおり Icarus で SCL の周波数を 8 通りに変えて回す
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - F="1000 2000 5000 8000 10000 12000 15000 20000"
     - (iverilog -g2012 -o a.out 09-i2c-slave-tb.v 09-i2c-slave.v && vvp -n a.out > out.log 2>&1) &
@@ -323,7 +323,7 @@
 07-serial/10-fifo-echo-tb.v:
   # 7-10 は、SKEW・送る字数 N・FIFO の番地の幅 AW を 8 通りに変えて回す
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - CFG="1.0:256:4 0.99:256:4 0.96:256:4 1.04:256:4 1.0:256:1 1.0:2000:4 0.99:2000:4 0.96:2000:4"
     - for c in $CFG; do set -- ${c//:/ }; verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_fifo_echo -GSKEW=$1 -GN=$2 -GAW=$3 --Mdir obj-${c//:/_} 10-fifo-echo-tb.v 10-fifo-echo.v 01-uart-tx.v 02-uart-rx.v > build-${c//:/_}.log 2>&1 & done; wait
@@ -361,7 +361,7 @@
   # 15-4 は本文のとおり Icarus で回し、落とした 3 画面を 04-framebuffer-compare.py で元の絵と比べる。
   # 同期を遅らせない ALIGN = 0 も a0/ で回して比べる (本文の「同期を遅らせないとどうなるか」)。PNG は書かない
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - python3 -I 04-framebuffer-image.py | cmp -s - 04-framebuffer-image.hex || echo "FAIL 04-framebuffer-image.hex が 04-framebuffer-image.py の出力と違う"
     - F="04-framebuffer-tb.v 04-framebuffer-core.v 04-framebuffer-ram.v $BOOK/08-fpga-board/sim/19-hdmi-timing.v $BOOK/08-fpga-board/sim/19-hdmi-tmds.v"
@@ -379,7 +379,7 @@
 16-ethernet-10base-t/03-rx-manchester-tb.v:
   # 16-3 は 16-2 の frame.hex を作り、本文の打ち方 (RX_HALF=8250) の後、表の 5 通り (受ける側の半周期:アイドルで L に戻すか) を回す
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - python3 -I 02-tx-frame-frame.py gen > frame.hex
     - CFG="8250:0 8333:0 8250:1 8417:1 7500:0 9200:0"
@@ -402,14 +402,14 @@
 16-ethernet-10base-t/07-flp-autoneg-tb.v:
   # 16-7 は、相手も flp_an (MODE=0) と、相手がリンクパルスだけ (MODE=1) の 2 通りを回し、それぞれの pulses.txt を 07-flp-autoneg-check.py で読む
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - for m in 0 1; do mkdir -p m$m; verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_an -GMODE=$m --Mdir obj-$m 07-flp-autoneg-tb.v 07-flp-autoneg-flp-an.v 07-flp-autoneg.v 02-tx-frame-eth-tx.v > build-$m.log 2>&1 & done; wait
     - for m in 0 1; do echo "== MODE=$m"; (cd m$m && ../obj-$m/Vtb_an | grep -v 'Verilog \$finish' && python3 -I ../07-flp-autoneg-check.py pulses.txt); done
 02-sequential/18-initial-reset-tb.v:
   # 2-18 は本文のとおり 3 通りに回す: Icarus (4 値)・Verilator の既定 (2 値)・Verilator の --x-initial unique で種 1・2・3 (最初の行)
   tool: shell
-  timeout: 300
+  timeout: 600
   run:
     - S="18-initial-reset.v 18-initial-reset-tb.v"
     - V="verilator --timescale 1us/1ns --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_initial_reset"
