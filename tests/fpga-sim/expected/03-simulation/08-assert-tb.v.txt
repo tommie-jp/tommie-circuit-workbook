@@ -1,0 +1,40 @@
+== 08-assert (Icarus)
+終わり q=4
+08-assert-tb.v:43: $finish called at 306000 (1ps)
+終了コード 0
+== 08-assert (Verilator)
+終わり q=4
+- 08-assert-tb.v:43: Verilog $finish
+終了コード 0
+== 08-assert-bad1 (Icarus)
+ERROR: 08-assert-tb.v:21: q が 9 を超えた: q=10
+       Time: 120000  Scope: tb_assert
+ERROR: 08-assert-tb.v:21: q が 9 を超えた: q=10
+       Time: 280000  Scope: tb_assert
+終わり q=2
+08-assert-tb.v:43: $finish called at 306000 (1ps)
+終了コード 0
+== 08-assert-bad1 (Verilator)
+[120000] %Error: 08-assert-tb.v:21: Assertion failed in tb_assert: q が 9 を超えた: q=10
+%Error: 08-assert-tb.v:21: Verilog $stop
+Aborting...
+終了コード 1
+== 08-assert-bad2 (Icarus)
+ERROR: 08-assert-tb.v:25: en=0 なのに q が 2 から 3 に変わった
+       Time: 150000  Scope: tb_assert
+ERROR: 08-assert-tb.v:25: en=0 なのに q が 3 から 4 に変わった
+       Time: 160000  Scope: tb_assert
+ERROR: 08-assert-tb.v:25: en=0 なのに q が 4 から 5 に変わった
+       Time: 170000  Scope: tb_assert
+ERROR: 08-assert-tb.v:25: en=0 なのに q が 5 から 6 に変わった
+       Time: 180000  Scope: tb_assert
+ERROR: 08-assert-tb.v:25: en=0 なのに q が 6 から 7 に変わった
+       Time: 190000  Scope: tb_assert
+終わり q=9
+08-assert-tb.v:43: $finish called at 306000 (1ps)
+終了コード 0
+== 08-assert-bad2 (Verilator)
+[150000] %Error: 08-assert-tb.v:25: Assertion failed in tb_assert: en=0 なのに q が 2 から 3 に変わった
+%Error: 08-assert-tb.v:25: Verilog $stop
+Aborting...
+終了コード 1

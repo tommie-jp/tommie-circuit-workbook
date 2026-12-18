@@ -1,0 +1,18 @@
+dig   : 1000 0100 0010 0001 1000 0100 0010 0001
+dig_b : 1000 0000 0100 0000 0010 0000 0001 0000
+ok 1 clock per digit
+ok blank between digits
+on (BLANK=0): 1000 1000 1000 1000 of 4000
+on (BLANK=1): 500 500 500 500 of 4000
+ok duty 1/4
+ok duty 1/8 with blank
+value at 215.5 s: 0215 / 0215
+ok count 0215
+value at 9999.5 s: 9999
+ok count 9999
+value at 10000.5 s: 0000
+ok wrap to 0000
+wrong pattern clocks: 0 / 0
+ok seg matches dig
+PASS
+- <root>/06-fpga/02-sequential/sim/15-dynamic-7seg-tb.v:117: Verilog $finish

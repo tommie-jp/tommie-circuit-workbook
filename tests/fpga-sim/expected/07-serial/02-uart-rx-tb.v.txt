@@ -1,0 +1,17 @@
+(1) sample from start +    136.5 us, shreg = 00000000
+(1) sample from start +    344.5 us, shreg = 10000000
+(1) sample from start +    552.5 us, shreg = 01000000
+(1) sample from start +    760.5 us, shreg = 00100000
+(1) sample from start +    968.5 us, shreg = 00010000
+(1) sample from start +   1176.5 us, shreg = 00001000
+(1) sample from start +   1384.5 us, shreg = 00000100
+(1) sample from start +   1592.5 us, shreg = 10000010
+(1) sample from start +   1800.5 us, shreg = 01000001
+(1) valid    from start +   2008.5 us, data = 41 'A'
+(1) sample from start +   2008.5 us, shreg = 01000001
+(1) 4800 bps sender -> rx @13us : 256 bytes
+(2) uart_tx -> uart_rx @13us    : 256 bytes
+(3) 9600 bps sender -> rx @27MHz: 256 bytes
+errors 0
+PASS
+- <root>/06-fpga/07-serial/sim/02-uart-rx-tb.v:126: Verilog $finish

@@ -1,0 +1,86 @@
+  edge     0.000 us ir_n=0 led=0
+  edge  9000.000 us ir_n=1 led=0
+  edge 13500.000 us ir_n=0 led=0
+  edge 14062.500 us ir_n=1 led=0
+  edge 14625.000 us ir_n=0 led=0
+  edge 15187.500 us ir_n=1 led=0
+  edge 15750.000 us ir_n=0 led=0
+  edge 16312.500 us ir_n=1 led=0
+  edge 16875.000 us ir_n=0 led=0
+  edge 17437.500 us ir_n=1 led=0
+  edge 18000.000 us ir_n=0 led=0
+  edge 18562.500 us ir_n=1 led=0
+  edge 19125.000 us ir_n=0 led=0
+  edge 19687.500 us ir_n=1 led=0
+  edge 20250.000 us ir_n=0 led=0
+  edge 20812.500 us ir_n=1 led=0
+  edge 21375.000 us ir_n=0 led=0
+  edge 21937.500 us ir_n=1 led=0
+  edge 22500.000 us ir_n=0 led=0
+  edge 23062.500 us ir_n=1 led=0
+  edge 24750.000 us ir_n=0 led=0
+  edge 25312.500 us ir_n=1 led=0
+  edge 27000.000 us ir_n=0 led=0
+  edge 27562.500 us ir_n=1 led=0
+  edge 29250.000 us ir_n=0 led=0
+  edge 29812.500 us ir_n=1 led=0
+  edge 31500.000 us ir_n=0 led=0
+  edge 32062.500 us ir_n=1 led=0
+  edge 33750.000 us ir_n=0 led=0
+  edge 34312.500 us ir_n=1 led=0
+  edge 36000.000 us ir_n=0 led=0
+  edge 36562.500 us ir_n=1 led=0
+  edge 38250.000 us ir_n=0 led=0
+  edge 38812.500 us ir_n=1 led=0
+  edge 40500.000 us ir_n=0 led=0
+  edge 41062.500 us ir_n=1 led=0
+  edge 42750.000 us ir_n=0 led=0
+  edge 43312.500 us ir_n=1 led=0
+  edge 43875.000 us ir_n=0 led=0
+  edge 44437.500 us ir_n=1 led=0
+  edge 46125.000 us ir_n=0 led=0
+  edge 46687.500 us ir_n=1 led=0
+  edge 47250.000 us ir_n=0 led=0
+  edge 47812.500 us ir_n=1 led=0
+  edge 48375.000 us ir_n=0 led=0
+  edge 48937.500 us ir_n=1 led=0
+  edge 49500.000 us ir_n=0 led=0
+  edge 50062.500 us ir_n=1 led=0
+  edge 51750.000 us ir_n=0 led=0
+  edge 52312.500 us ir_n=1 led=0
+  edge 52875.000 us ir_n=0 led=0
+  edge 53437.500 us ir_n=1 led=0
+  edge 54000.000 us ir_n=0 led=0
+  edge 54562.500 us ir_n=1 led=0
+  edge 56250.000 us ir_n=0 led=0
+  edge 56812.500 us ir_n=1 led=0
+  edge 57375.000 us ir_n=0 led=0
+  edge 57937.500 us ir_n=1 led=0
+  edge 59625.000 us ir_n=0 led=0
+  edge 60187.500 us ir_n=1 led=0
+  edge 61875.000 us ir_n=0 led=0
+  edge 62437.500 us ir_n=1 led=0
+  edge 64125.000 us ir_n=0 led=0
+  edge 64687.500 us ir_n=1 led=0
+  edge 65250.000 us ir_n=0 led=0
+  edge 65812.500 us ir_n=1 led=0
+  edge 67500.000 us ir_n=0 led=0
+  edge 68062.500 us ir_n=1 led=0
+  edge 68098.200 us ir_n=1 led=1
+    valid: addr 0x00 cmd 0x45 (108.141 ms)
+規格どおり: valid 1
+    rep (162.454 ms)
+    rep (272.447 ms)
+リピート: rep 2
+    valid: addr 0x00 cmd 0x46 (383.702 ms)
+10 % 速い: valid 1
+    valid: addr 0x00 cmd 0x47 (528.573 ms)
+10 % 遅い: valid 1
+    valid: addr 0x00 cmd 0x44 (666.764 ms)
+0 が 130 us 長い: valid 1
+    valid: addr 0x00 cmd 0x40 (804.693 ms)
+0 が 130 us 短い: valid 1
+反転が合わない: valid 0
+20 % 遅い: valid 0
+20 % 速い: valid 0
+- <root>/06-fpga/07-serial/sim/13-ir-nec-tb.v:78: Verilog $finish

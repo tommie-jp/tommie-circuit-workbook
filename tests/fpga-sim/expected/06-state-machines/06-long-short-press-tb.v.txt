@@ -1,0 +1,40 @@
+    322.5 ms  short
+    322.5 ms    LED short=1 long=0 repeat=0
+    422.5 ms    LED short=0 long=0 repeat=0
+ok   short 300 ms: short 1 long 0 repeat 0
+   1825.5 ms  long
+   1825.5 ms    LED short=0 long=1 repeat=0
+   1925.5 ms    LED short=0 long=0 repeat=0
+   2025.5 ms  repeat
+   2025.5 ms    LED short=0 long=0 repeat=1
+   2125.5 ms    LED short=0 long=0 repeat=0
+   2225.5 ms  repeat
+   2225.5 ms    LED short=0 long=0 repeat=1
+   2325.5 ms    LED short=0 long=0 repeat=0
+   2425.5 ms  repeat
+   2425.5 ms    LED short=0 long=0 repeat=1
+   2525.5 ms    LED short=0 long=0 repeat=0
+   2625.5 ms  repeat
+   2625.5 ms    LED short=0 long=0 repeat=1
+   2725.5 ms    LED short=0 long=0 repeat=0
+   2825.5 ms  repeat
+   2825.5 ms    LED short=0 long=0 repeat=1
+   2925.5 ms    LED short=0 long=0 repeat=0
+   3025.5 ms  repeat
+   3025.5 ms    LED short=0 long=0 repeat=1
+   3125.5 ms    LED short=0 long=0 repeat=0
+   3225.5 ms  repeat
+   3225.5 ms    LED short=0 long=0 repeat=1
+   3325.5 ms    LED short=0 long=0 repeat=0
+ok   long 2.5 s: short 0 long 1 repeat 7
+   4922.5 ms  short
+   4922.5 ms    LED short=1 long=0 repeat=0
+   5022.5 ms    LED short=0 long=0 repeat=0
+ok   clean 0.9 s: short 1 long 0 repeat 0
+   6522.5 ms  long
+   6522.5 ms    LED short=0 long=1 repeat=0
+   6622.5 ms    LED short=0 long=0 repeat=0
+ok   clean 1.1 s: short 0 long 1 repeat 0
+ok   glitch 5 ms: short 0 long 0 repeat 0
+PASS
+- <root>/06-fpga/06-state-machines/sim/06-long-short-press-tb.v:73: Verilog $finish

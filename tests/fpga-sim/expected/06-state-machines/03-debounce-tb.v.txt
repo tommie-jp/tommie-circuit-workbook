@@ -1,0 +1,13 @@
+    12.5 ms  raw=1 clean=0 hold=0
+    15.5 ms  raw=0 clean=0 hold=0
+    34.5 ms  raw=0 clean=0 hold=1
+    35.5 ms  raw=0 clean=1 hold=1
+   221.5 ms  raw=0 clean=1 hold=0
+   402.5 ms  raw=1 clean=1 hold=0
+   421.5 ms  raw=1 clean=1 hold=1
+   422.5 ms  raw=1 clean=0 hold=1
+   621.5 ms  raw=1 clean=0 hold=0
+   802.5 ms  raw=0 clean=0 hold=0
+press 2
+PASS
+- <root>/06-fpga/06-state-machines/sim/03-debounce-tb.v:50: Verilog $finish

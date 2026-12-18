@@ -1,0 +1,40 @@
+ok reset = 1 kHz: ftw=00026d61
+ok dac range: 0..255
+ok 1 kHz: ftw=159073  100 edges in 2700000 clocks (want 100.00) -> 1000.001 Hz
+ok button 1: ftw=001845c9
+ok 10 kHz: ftw=1590729  1000 edges in 2700000 clocks (want 1000.00) -> 10000.002 Hz
+ok button 2: ftw=00f2b9d6
+ok 100 kHz: ftw=15907286  10000 edges in 2700000 clocks (want 10000.00) -> 99999.998 Hz
+ok button 3: ftw=097b425f
+ok 1 MHz: ftw=159072863  100000 edges in 2700000 clocks (want 100000.00) -> 1000000.001 Hz
+ok button 4: ftw=00026d61
+ok uart 440 Hz: ftw=00011168
+ok 440 Hz: ftw=69992  440 edges in 27000000 clocks (want 440.00) -> 440.000 Hz
+ok 7 digits: ftw=00011168
+ok not hex: ftw=00011168
+ok last 8 of 12: ftw=097b0000
+wrote dds_samples.txt (65536 samples, ftw=097b0000)
+ok uart 100.1 kHz: ftw=00f30000
+wrote dds_samples_100k.txt (65536 samples, ftw=00f30000)
+PASS
+- <root>/06-fpga/12-projects/sim/05-dds-tb.v:131: Verilog $finish
+samples 65536, fundamental bin 2427 = 0.999893 MHz
+SINAD 48.79 dB (ideal 49.92 dB for 8 bit), ENOB 7.81 bit
+largest spurs (dBc):
+   3.109268 MHz   -60.19 dBc
+   1.109482 MHz   -60.21 dBc
+   5.218643 MHz   -66.21 dBc
+   3.218857 MHz   -66.22 dBc
+  12.975540 MHz   -66.49 dBc
+SFDR 60.19 dBc
+PASS
+samples 65536, fundamental bin 243 = 0.100113 MHz
+SINAD 48.79 dB (ideal 49.92 dB for 8 bit), ENOB 7.81 bit
+largest spurs (dBc):
+   5.584488 MHz   -60.19 dBc
+   5.384262 MHz   -60.21 dBc
+  11.068863 MHz   -66.21 dBc
+  10.868637 MHz   -66.22 dBc
+   4.074142 MHz   -66.49 dBc
+SFDR 60.19 dBc
+PASS

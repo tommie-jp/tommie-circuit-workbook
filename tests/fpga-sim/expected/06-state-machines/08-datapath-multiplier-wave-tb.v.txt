@@ -1,0 +1,15 @@
+ 0 start=0 st=0 ld=0 add=0 zero=1 done=0 cnt=0 acc=0
+ 1 start=1 st=0 ld=0 add=0 zero=1 done=0 cnt=0 acc=0
+ 2 start=0 st=1 ld=1 add=0 zero=1 done=0 cnt=0 acc=0
+ 3 start=0 st=2 ld=0 add=0 zero=0 done=0 cnt=3 acc=0
+ 4 start=0 st=3 ld=0 add=1 zero=0 done=0 cnt=3 acc=0
+ 5 start=0 st=2 ld=0 add=0 zero=0 done=0 cnt=2 acc=5
+ 6 start=0 st=3 ld=0 add=1 zero=0 done=0 cnt=2 acc=5
+ 7 start=0 st=2 ld=0 add=0 zero=0 done=0 cnt=1 acc=10
+ 8 start=0 st=3 ld=0 add=1 zero=0 done=0 cnt=1 acc=10
+ 9 start=0 st=2 ld=0 add=0 zero=1 done=0 cnt=0 acc=15
+10 start=0 st=4 ld=0 add=0 zero=1 done=1 cnt=0 acc=15
+11 start=0 st=0 ld=0 add=0 zero=1 done=0 cnt=0 acc=15
+12 start=0 st=0 ld=0 add=0 zero=1 done=0 cnt=0 acc=15
+13 start=0 st=0 ld=0 add=0 zero=1 done=0 cnt=0 acc=15
+- <root>/06-fpga/06-state-machines/sim/08-datapath-multiplier-wave-tb.v:10: Verilog $finish

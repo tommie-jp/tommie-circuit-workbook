@@ -1,0 +1,6 @@
+-Info: <root>/06-fpga/09-timing/sim/04-ring-oscillator-model-tb.v:22: $dumpvar ignored, as Verilated without --trace
+N = 3: 周期 6.000 ns (2 x N x TPD = 3.000 ns)
+N = 5: 周期 10.000 ns (2 x N x TPD = 5.000 ns)
+N = 7: 周期 14.000 ns (2 x N x TPD = 7.000 ns)
+N = 9: 周期 18.000 ns (2 x N x TPD = 9.000 ns)
+- <root>/06-fpga/09-timing/sim/04-ring-oscillator-model-tb.v:29: Verilog $finish

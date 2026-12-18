@@ -1,0 +1,18 @@
+    53.000 ms  8-bit  RS=0 0x30
+    61.000 ms  8-bit  RS=0 0x30
+    65.000 ms  8-bit  RS=0 0x30
+    69.000 ms  8-bit  RS=0 0x20
+    77.000 ms  4-bit  RS=0 0x28
+    85.000 ms  4-bit  RS=0 0x08
+    93.000 ms  4-bit  RS=0 0x01
+   105.000 ms  4-bit  RS=0 0x06
+   113.000 ms  4-bit  RS=0 0x0c
+   121.000 ms  4-bit  RS=1 0x48
+   129.000 ms  4-bit  RS=1 0x45
+   137.000 ms  4-bit  RS=1 0x4c
+   145.000 ms  4-bit  RS=1 0x4c
+   153.000 ms  4-bit  RS=1 0x4f
+done at 154.000 ms
+E pulses 24, commands 9, chars 5, display  on, line 1 "HELLO           "
+timing violations 0, smallest margin 2900.0 us
+15-lcd-init-tb.v:70: $finish called at 160500000 (1ns)

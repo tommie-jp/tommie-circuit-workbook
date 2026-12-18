@@ -1,0 +1,10 @@
+-Info: <root>/06-fpga/02-sequential/sim/04-binary-counter-tb.v:16: $dumpvar ignored, as Verilated without --trace
+bit 0: toggles in 256 clocks = 256
+bit 1: toggles in 256 clocks = 128
+bit 2: toggles in 256 clocks = 64
+bit 3: toggles in 256 clocks = 32
+bit 4: toggles in 256 clocks = 16
+bit 5: toggles in 256 clocks = 8
+bit 6: toggles in 256 clocks = 4
+bit 7: toggles in 256 clocks = 2
+- <root>/06-fpga/02-sequential/sim/04-binary-counter-tb.v:30: Verilog $finish

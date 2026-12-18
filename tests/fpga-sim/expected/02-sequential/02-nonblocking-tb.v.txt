@@ -1,0 +1,2 @@
+-Info: <root>/06-fpga/02-sequential/sim/02-nonblocking-tb.v:15: $dumpvar ignored, as Verilated without --trace
+- <root>/06-fpga/02-sequential/sim/02-nonblocking-tb.v:19: Verilog $finish

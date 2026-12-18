@@ -1,0 +1,9 @@
+dig 1000 -> 0100 at clock 27001 (27001 clocks)
+dig 0100 -> 0010 at clock 54001 (27000 clocks)
+dig 0010 -> 0001 at clock 81001 (27000 clocks)
+dig 0001 -> 1000 at clock 108001 (27000 clocks)
+dig 1000 -> 0100 at clock 135001 (27000 clocks)
+sec tick at clock 13500000 (13500000 clocks after the previous one) now=000000
+sec tick at clock 40500000 (27000000 clocks after the previous one) now=000001
+sec tick at clock 67500000 (27000000 clocks after the previous one) now=000002
+- <root>/06-fpga/12-projects/sim/04-clock-27m-tb.v:33: Verilog $finish

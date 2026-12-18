@@ -1,0 +1,17 @@
+ok 1: waiting LED on
+ok 1: header D + 4096 bytes
+ok 1: txd_mon = txd
+ok 1: sample[1024] = 0x80 (trigger)
+ok 1: 4096 samples count up by 1
+   sample[1020..1028] = 7c 7d 7e 7f 80 81 82 83 84
+ok 2: 4097 bytes
+ok 2: ch3 rises at sample[100]
+   ch3 rises: 14 (every 300 samples = 90 kHz)
+ok 2: ch3 rises every 300 samples, 14 times
+ok 3: still waiting (0xAA never comes)
+ok 3: forced, 4096 x 0x55
+   ch0 changes: 819
+ok 4: 10 kHz at 100 kS/s = change every 5 samples
+ok 4: LEDs off after sending
+PASS
+- <root>/06-fpga/12-projects/sim/06-la-tb.v:157: Verilog $finish

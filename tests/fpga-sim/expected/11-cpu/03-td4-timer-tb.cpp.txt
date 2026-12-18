@@ -1,0 +1,23 @@
+PASS ROM の 16 行のほかは 5-8 の TD4.v と同じ
+PASS lint (-Wall) 警告 0 件
+PASS OUT が 1 になるのは 544 番めのクロック (式: 544)
+PASS OUT が 3 になるのは 1089 番めのクロック (式: 1089)
+PASS OUT が F になるのは 1634 番めのクロック (式: 1634)
+PASS OUT 1111 のあと 1000 クロック、PC = F・OUT = F のまま
+  OUT 1:  544 クロック -> 59.927 s (110.16 ms) / 54.400 s (10 Hz) / 0.544 s (1 kHz)
+  OUT 3: 1089 クロック -> 119.964 s (110.16 ms) / 108.900 s (10 Hz) / 1.089 s (1 kHz)
+  OUT F: 1634 クロック -> 180.001 s (110.16 ms) / 163.400 s (10 Hz) / 1.634 s (1 kHz)
+ALL PASS
+PASS SW4 OFF (タイマー): 半周期 55080 µs
+PASS SW4 OFF (タイマー): LED が 1 になる時刻 59.927040 s (= 544 クロック x 110160 µs)
+PASS SW4 OFF (タイマー): LED が 3 になる時刻 119.964240 s (= 1089 クロック x 110160 µs)
+PASS SW4 OFF (タイマー): LED が F になる時刻 180.001440 s (= 1634 クロック x 110160 µs)
+PASS SW4 OFF (タイマー): AUX が H になる時刻 180.001440 s
+PASS SW4 OFF (タイマー): そのあと LED は変わらない (変化 3 回)
+PASS SW4 ON (1 kHz): 半周期 500 µs
+PASS SW4 ON (1 kHz): LED が 1 になる時刻 0.544000 s (= 544 クロック x 1000 µs)
+PASS SW4 ON (1 kHz): LED が 3 になる時刻 1.089000 s (= 1089 クロック x 1000 µs)
+PASS SW4 ON (1 kHz): LED が F になる時刻 1.634000 s (= 1634 クロック x 1000 µs)
+PASS SW4 ON (1 kHz): AUX が H になる時刻 1.634000 s
+PASS SW4 ON (1 kHz): そのあと LED は変わらない (変化 3 回)
+ALL PASS

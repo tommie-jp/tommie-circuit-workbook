@@ -1,0 +1,11 @@
+open      AND=0 OR=0 presses=0
+SW0 on    AND=0 OR=1 presses=0
+SW1 on    AND=1 OR=1 presses=0
+SW0 off   AND=0 OR=1 presses=0
+BTN x3    AND=0 OR=1 presses=3
+step 3 AND=0 OR=1 presses=0
+step 7 AND=1 OR=1 presses=0
+step 10 AND=1 OR=1 presses=1
+step 14 AND=1 OR=1 presses=2
+step 17 AND=0 OR=1 presses=2
+press x2 then 1 step: presses=1

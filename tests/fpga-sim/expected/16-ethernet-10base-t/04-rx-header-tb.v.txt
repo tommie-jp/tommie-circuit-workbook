@@ -1,0 +1,5 @@
+UART: D=ffffffffffff S=020000000002 T=0800 L=040 OK
+UART: D=020000000002 S=020000000002 T=0800 L=040 OK
+UART: D=ffffffffffff S=020000000002 T=0800 L=040 NG
+good が 1 になった回数: 2
+- <root>/06-fpga/16-ethernet-10base-t/sim/04-rx-header-tb.v:60: Verilog $finish

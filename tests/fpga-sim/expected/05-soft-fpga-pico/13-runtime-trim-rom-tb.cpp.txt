@@ -1,0 +1,24 @@
+# rom.hex が無い
+%Warning: rom.hex:0: $readmem file not found
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+# rom.hex が有る
+0 17 34 51 68 85 102 119 136 153 170 187 204 221 238 255
+# rom_init.vh
+rom[0] = 8'h00;
+rom[1] = 8'h11;
+rom[2] = 8'h22;
+rom[3] = 8'h33;
+rom[4] = 8'h44;
+rom[5] = 8'h55;
+rom[6] = 8'h66;
+rom[7] = 8'h77;
+rom[8] = 8'h88;
+rom[9] = 8'h99;
+rom[10] = 8'hAA;
+rom[11] = 8'hBB;
+rom[12] = 8'hCC;
+rom[13] = 8'hDD;
+rom[14] = 8'hEE;
+rom[15] = 8'hFF;
+# p_rom2 (initial に置き換え)
+0 17 34 51 68 85 102 119 136 153 170 187 204 221 238 255

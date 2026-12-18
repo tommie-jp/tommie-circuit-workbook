@@ -1,0 +1,26 @@
+-Info: <root>/06-fpga/01-combinational/sim/15-carry-lookahead-delay-tb.v:18: $dumpvar ignored, as Verilated without --trace
+# t_ns what
+2 sum_r=fffe
+2 sum_c=fffe
+3 sum_r=fffc
+3 sum_c=fffc
+5 sum_r=fff8
+5 sum_c=ffe0
+6 cout_c=1
+7 sum_r=fff0
+7 sum_c=ee00
+9 sum_r=ffe0
+9 sum_c=0000
+11 sum_r=ffc0
+13 sum_r=ff80
+15 sum_r=ff00
+17 sum_r=fe00
+19 sum_r=fc00
+21 sum_r=f800
+23 sum_r=f000
+25 sum_r=e000
+27 sum_r=c000
+29 sum_r=8000
+31 sum_r=0000
+32 cout_r=1
+- <root>/06-fpga/01-combinational/sim/15-carry-lookahead-delay-tb.v:26: Verilog $finish

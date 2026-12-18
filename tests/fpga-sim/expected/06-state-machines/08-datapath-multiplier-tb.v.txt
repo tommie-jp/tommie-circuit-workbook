@@ -1,0 +1,11 @@
+   a    b      p  clocks
+   5    3     15      8
+  12    0      0      2
+   0    9      0     20
+   7    1      7      4
+   1    7      7     16
+ 255  255  65025    512
+8 bit: 65536 runs, bad 0, split/flat differ 0, not 2b+2 0, max 512 clocks, avg 257.0
+4 bit: 256 runs, all match
+PASS
+- <root>/06-fpga/06-state-machines/sim/08-datapath-multiplier-tb.v:95: Verilog $finish

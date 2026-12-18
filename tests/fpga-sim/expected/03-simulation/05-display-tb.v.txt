@@ -1,0 +1,12 @@
+ 1 ns rst_n=0 q=0 (0x0, 0b0000)
+15 ns display q=0
+15 ns strobe  q=1
+25 ns display q=1
+25 ns strobe  q=2
+35 ns display q=2
+35 ns strobe  q=3
+write は改行しない: q=3
+45 ns monitor q=4
+55 ns monitor q=5
+65 ns monitor q=6
+- <root>/06-fpga/03-simulation/sim/05-display-tb.v:39: Verilog $finish

@@ -1,0 +1,15 @@
+-Info: <root>/06-fpga/02-sequential/sim/08-updown-load-tb.v:27: $dumpvar ignored, as Verilated without --trace
+load=0 d= 0 up=0 down=0 -> count=0
+load=1 d= 5 up=0 down=0 -> count=5
+load=0 d= 0 up=1 down=0 -> count=6
+load=0 d= 0 up=1 down=0 -> count=7
+load=0 d= 0 up=1 down=0 -> count=8
+load=0 d= 0 up=0 down=1 -> count=7
+load=0 d= 0 up=0 down=1 -> count=6
+load=1 d=12 up=1 down=1 -> count=12
+load=0 d= 0 up=1 down=1 -> count=13
+load=1 d=15 up=0 down=0 -> count=15
+load=0 d= 0 up=1 down=0 -> count=0
+load=0 d= 0 up=0 down=1 -> count=15
+load=0 d= 0 up=0 down=0 -> count=15
+- <root>/06-fpga/02-sequential/sim/08-updown-load-tb.v:43: Verilog $finish

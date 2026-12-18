@@ -1,0 +1,21 @@
+prompt at clock 6988 (258.8 us)
+ok reset prints '\' CR LF on the UART
+echo: 'a' start bit at 6988, 'A' start bit at 9302 (+2314 clocks = 85.70 us = 9.87 bits)
+echo: KBD read at +2291 clocks, DSP write at +2312 clocks (from the start bit of 'a')
+ok lower-case 'a' comes back as 'A'
+--- 0300R ---
+
+
+0300: A2HELLO
+\
+-------------
+ok 0300R prints HELLO
+ok E000R prints '>'
+PRINT 2+3 -> 8 chars, 31017 clocks from CR to '>'
+ok PRINT 2+3 prints 5
+RUN (FOR 1..1000): 1277284 clocks = 47.31 ms at 27 MHz, 385879 instructions
+ok the loop ends and returns to '>'
+RUN (FOR 1..2000): 2537270 clocks, per pass 1260.0 clocks
+ok one pass of FOR/NEXT is 1260 clocks (the same as 11-8)
+KBD reads 168, DSP writes 232, total 4683802 clocks
+PASS

@@ -1,0 +1,35 @@
+prompt '\' at cycle 79
+ok wozmon prints '\' and a new line after reset
+first write to $D012 with bit7=1: cycle 54 data=DC
+around the write (addr data we sync): FFEF/FF FFF0/2C* FFF1/12 D012/D0 FFF2/00 FFF3/30* FFF4/FB FFF5/8D* FFF6/12 D012/DCW FFF7/00 FFF8/60* 01FB/00 01FC/00
+ok the prompt is written to $D012 as $DC ('\' + $80)
+wait loop (21 clocks): FF2D/10* FF2E/FB FF29/AD FF2A/AD* FF2B/11 D011/D0 FF2C/00 FF2D/10* FF2E/FB FF29/AD FF2A/AD* FF2B/11 D011/D0 FF2C/00 FF2D/10* FF2E/FB FF29/AD FF2A/AD* FF2B/11 D011/D0 FF2C/00
+reads of $D011: 3, interval 7 clocks
+ok the wait loop reads $D011 every 7 clocks (LDA abs 4 + BPL taken 3)
+--- store ---
+\
+0300: A2 00 BD 10 03 F0 06 20 EF FF E8 D0 F5 4C 00 FF
+
+0300: 00
+0310: C8 C5 CC CC CF 8D 00
+
+0310: 00
+-------------
+ok store lines are echoed and show the old byte (00)
+--- dump ---
+0300.0316
+
+0300: A2 00 BD 10 03 F0 06 20
+0308: EF FF E8 D0 F5 4C 00 FF
+0310: C8 C5 CC CC CF 8D 00
+------------
+ok the dump shows the same 23 bytes
+--- run ---
+0300R
+
+0300: A2HELLO
+\
+-----------
+CR typed at cycle 1205058, 'H' at 1205973 (+915), back to '\' at 1206233 (+1175)
+ok 0300R prints "0300: A2", HELLO and '\'
+PASS

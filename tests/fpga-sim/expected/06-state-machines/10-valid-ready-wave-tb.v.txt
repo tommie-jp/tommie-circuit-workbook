@@ -1,0 +1,21 @@
+0 in_valid=1 in_data=0 in_ready=1 | out_valid=0 out_ready=1 out_data=x fire=0 skid=0
+1 in_valid=1 in_data=1 in_ready=1 | out_valid=1 out_ready=1 out_data=0 fire=1 skid=0
+2 in_valid=1 in_data=2 in_ready=1 | out_valid=1 out_ready=1 out_data=1 fire=1 skid=0
+3 in_valid=1 in_data=3 in_ready=1 | out_valid=1 out_ready=1 out_data=2 fire=1 skid=0
+4 in_valid=1 in_data=4 in_ready=1 | out_valid=1 out_ready=1 out_data=3 fire=1 skid=0
+5 in_valid=1 in_data=5 in_ready=1 | out_valid=1 out_ready=0 out_data=4 fire=0 skid=0
+6 in_valid=1 in_data=6 in_ready=0 | out_valid=1 out_ready=0 out_data=4 fire=0 skid=1
+7 in_valid=1 in_data=6 in_ready=0 | out_valid=1 out_ready=1 out_data=4 fire=1 skid=1
+8 in_valid=1 in_data=6 in_ready=1 | out_valid=1 out_ready=1 out_data=5 fire=1 skid=0
+9 in_valid=1 in_data=7 in_ready=1 | out_valid=1 out_ready=1 out_data=6 fire=1 skid=0
+10 in_valid=1 in_data=8 in_ready=1 | out_valid=1 out_ready=1 out_data=7 fire=1 skid=0
+11 in_valid=1 in_data=9 in_ready=1 | out_valid=1 out_ready=0 out_data=8 fire=0 skid=0
+12 in_valid=1 in_data=10 in_ready=0 | out_valid=1 out_ready=1 out_data=8 fire=1 skid=1
+13 in_valid=1 in_data=10 in_ready=1 | out_valid=1 out_ready=1 out_data=9 fire=1 skid=0
+14 in_valid=1 in_data=11 in_ready=1 | out_valid=1 out_ready=1 out_data=10 fire=1 skid=0
+15 in_valid=1 in_data=12 in_ready=1 | out_valid=1 out_ready=1 out_data=11 fire=1 skid=0
+16 in_valid=1 in_data=13 in_ready=1 | out_valid=1 out_ready=1 out_data=12 fire=1 skid=0
+17 in_valid=1 in_data=14 in_ready=1 | out_valid=1 out_ready=1 out_data=13 fire=1 skid=0
+18 in_valid=1 in_data=15 in_ready=1 | out_valid=1 out_ready=1 out_data=14 fire=1 skid=0
+19 in_valid=1 in_data=16 in_ready=1 | out_valid=1 out_ready=1 out_data=15 fire=1 skid=0
+10-valid-ready-wave-tb.v:27: $finish called at 42 (1s)

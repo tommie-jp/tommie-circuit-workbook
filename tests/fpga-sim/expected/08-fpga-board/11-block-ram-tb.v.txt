@@ -1,0 +1,8 @@
+t=16  we=1 addr=10 din=a5  dout=00
+t=26  we=1 addr=11 din=3c  dout=00
+t=36  we=1 addr=12 din=7e  dout=00
+t=46  we=0 addr=10 din=00  dout=a5
+t=56  we=0 addr=11 din=00  dout=3c
+t=66  we=0 addr=12 din=00  dout=7e
+t=76  we=0 addr=20 din=00  dout=00
+- <root>/06-fpga/08-fpga-board/sim/11-block-ram-tb.v:30: Verilog $finish

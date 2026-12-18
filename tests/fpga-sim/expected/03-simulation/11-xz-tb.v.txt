@@ -1,0 +1,10 @@
+oe_a=0 oe_b=0  bus=0000
+oe_a=1 oe_b=0  bus=0101
+oe_a=0 oe_b=1  bus=0011
+oe_a=1 oe_b=1  bus=0111
+sel=0  y_if=0011  y_q=0011
+10 ns  q=0001 (1)
+20 ns  q=0010 (2)
+30 ns  q=0011 (3)
+40 ns  q=0100 (4)
+- <root>/06-fpga/03-simulation/sim/11-xz-tb.v:30: Verilog $finish

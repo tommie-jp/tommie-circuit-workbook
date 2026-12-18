@@ -1,0 +1,8 @@
+ 0.000 s  green=1 yellow=0 red=0 walk=0
+ 6.000 s  green=0 yellow=1 red=0 walk=0
+ 8.000 s  green=0 yellow=0 red=1 walk=1
+13.000 s  green=1 yellow=0 red=0 walk=0
+19.000 s  green=0 yellow=1 red=0 walk=0
+21.000 s  green=0 yellow=0 red=1 walk=0
+25.000 s  green=1 yellow=0 red=0 walk=0
+- <root>/06-fpga/06-state-machines/sim/02-traffic-light-pico-tb.v:28: Verilog $finish

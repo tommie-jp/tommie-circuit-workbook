@@ -1,0 +1,8 @@
+q3=1 at clock 8 (8 clocks)
+q3=0 at clock 16 (8 clocks)
+q4=1 at clock 16 (16 clocks)
+q3=1 at clock 24 (8 clocks)
+q3=0 at clock 32 (8 clocks)
+q4=0 at clock 32 (16 clocks)
+q4=1 at clock 48 (16 clocks)
+- <root>/06-fpga/08-fpga-board/sim/07-speed-soft-vs-fpga-20k-tb.v:23: Verilog $finish

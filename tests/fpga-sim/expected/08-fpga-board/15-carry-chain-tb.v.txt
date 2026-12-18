@@ -1,0 +1,2 @@
+65536 通りのうち s[8] = 1 が 32640 通り、食い違い 0 件
+15-carry-chain-tb.v:20: $finish called at 65536 (1s)

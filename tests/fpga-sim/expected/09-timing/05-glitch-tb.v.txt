@@ -1,0 +1,6 @@
+-Info: <root>/06-fpga/09-timing/sim/05-glitch-tb.v:34: $dumpvar ignored, as Verilated without --trace
+a の変化 33 回
+遅れ 0 の回路           : y のパルス 0 個
+遅れ 2 ns のモデル        : y のパルス 33 個、FF で受けた出力のパルス 0 個
+遅れ 45 ns のモデル       : y のパルス 33 個、FF で受けた出力のパルス 33 個
+- <root>/06-fpga/09-timing/sim/05-glitch-tb.v:40: Verilog $finish

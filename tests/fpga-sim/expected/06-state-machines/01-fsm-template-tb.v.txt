@@ -1,0 +1,4 @@
+cycles 100000, mismatches 0
+arrows: GREEN->YELLOW 9600, YELLOW->RED 5597, YELLOW->WALK 4003, RED->GREEN 5596, WALK->GREEN 4003, other 0
+PASS
+- <root>/06-fpga/06-state-machines/sim/01-fsm-template-tb.v:60: Verilog $finish

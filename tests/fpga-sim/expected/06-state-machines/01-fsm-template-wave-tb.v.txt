@@ -1,0 +1,23 @@
+0 btn=0 req=0 done=0 next=0 state=0
+1 btn=0 req=0 done=0 next=0 state=0
+2 btn=1 req=0 done=0 next=0 state=0
+3 btn=0 req=1 done=0 next=0 state=0
+4 btn=0 req=1 done=1 next=1 state=0
+5 btn=0 req=1 done=0 next=1 state=1
+6 btn=0 req=1 done=1 next=3 state=1
+7 btn=0 req=1 done=0 next=3 state=3
+8 btn=0 req=1 done=0 next=3 state=3
+9 btn=0 req=1 done=0 next=3 state=3
+10 btn=0 req=1 done=1 next=0 state=3
+11 btn=0 req=0 done=0 next=0 state=0
+12 btn=0 req=0 done=0 next=0 state=0
+13 btn=0 req=0 done=0 next=0 state=0
+14 btn=0 req=0 done=0 next=0 state=0
+15 btn=0 req=0 done=1 next=1 state=0
+16 btn=0 req=0 done=0 next=1 state=1
+17 btn=0 req=0 done=1 next=2 state=1
+18 btn=0 req=0 done=0 next=2 state=2
+19 btn=0 req=0 done=0 next=2 state=2
+20 btn=0 req=0 done=1 next=0 state=2
+21 btn=0 req=0 done=0 next=0 state=0
+- <root>/06-fpga/06-state-machines/sim/01-fsm-template-wave-tb.v:11: Verilog $finish

@@ -1,0 +1,2 @@
+PASS: echo 0x41
+- <root>/06-fpga/08-fpga-board/sim/26-usb-uart-20k-tb.v:37: Verilog $finish

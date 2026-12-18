@@ -1,0 +1,85 @@
+送る: PI\r\n
+  edge       0.0 us  rxd=0 txd=1
+  edge    1040.0 us  rxd=1 txd=1
+  edge    1248.0 us  rxd=0 txd=1
+  edge    1456.0 us  rxd=1 txd=1
+  edge    1664.0 us  rxd=0 txd=1
+  edge    1872.0 us  rxd=1 txd=1
+  edge    2080.0 us  rxd=0 txd=1
+  edge    2288.0 us  rxd=1 txd=1
+  edge    2496.0 us  rxd=0 txd=1
+  edge    2912.0 us  rxd=1 txd=1
+  edge    3120.0 us  rxd=0 txd=1
+  edge    3536.0 us  rxd=1 txd=1
+  edge    3744.0 us  rxd=0 txd=1
+  edge    3952.0 us  rxd=1 txd=1
+  edge    4160.0 us  rxd=0 txd=1
+  edge    4368.0 us  rxd=1 txd=1
+  edge    4576.0 us  rxd=0 txd=1
+  edge    4784.0 us  rxd=1 txd=1
+  edge    5200.0 us  rxd=0 txd=1
+  edge    6032.0 us  rxd=1 txd=1
+  edge    6240.0 us  rxd=0 txd=1
+  edge    6656.0 us  rxd=1 txd=1
+  edge    6864.0 us  rxd=0 txd=1
+  edge    7072.0 us  rxd=1 txd=1
+  edge    7280.0 us  rxd=0 txd=1
+  edge    8112.0 us  rxd=1 txd=1
+  edge    8287.5 us  rxd=1 txd=0
+  edge    8495.5 us  rxd=1 txd=1
+  edge    8911.5 us  rxd=1 txd=0
+  edge    9119.5 us  rxd=1 txd=1
+  edge    9327.5 us  rxd=1 txd=0
+  edge    9535.5 us  rxd=1 txd=1
+  edge    9743.5 us  rxd=1 txd=0
+  edge   10159.5 us  rxd=1 txd=1
+  edge   10393.5 us  rxd=1 txd=0
+  edge   11433.5 us  rxd=1 txd=1
+  edge   11641.5 us  rxd=1 txd=0
+  edge   11849.5 us  rxd=1 txd=1
+  edge   12057.5 us  rxd=1 txd=0
+  edge   12265.5 us  rxd=1 txd=1
+  edge   12499.5 us  rxd=1 txd=0
+  edge   12707.5 us  rxd=1 txd=1
+  edge   12915.5 us  rxd=1 txd=0
+  edge   13331.5 us  rxd=1 txd=1
+  edge   13539.5 us  rxd=1 txd=0
+  edge   13955.5 us  rxd=1 txd=1
+  edge   14163.5 us  rxd=1 txd=0
+  edge   14371.5 us  rxd=1 txd=1
+  edge   14605.5 us  rxd=1 txd=0
+  edge   14813.5 us  rxd=1 txd=1
+  edge   15021.5 us  rxd=1 txd=0
+  edge   15229.5 us  rxd=1 txd=1
+  edge   15645.5 us  rxd=1 txd=0
+  edge   16477.5 us  rxd=1 txd=1
+  edge   16711.5 us  rxd=1 txd=0
+  edge   17127.5 us  rxd=1 txd=1
+  edge   17335.5 us  rxd=1 txd=0
+  edge   17543.5 us  rxd=1 txd=1
+  edge   17751.5 us  rxd=1 txd=0
+  edge   18583.5 us  rxd=1 txd=1
+    応答: +PI\r\n
+送る: VE\r\n
+    応答: +VE02\r\n
+送る: MOd3\r\n
+    mo_col = 3 (d)、mo_row = 2 (3)、led = 1
+送る: MOz9\r\n
+    応答: -04\r\n
+送る: pi\r\n
+    応答: -02\r\n
+送る: PI\n
+    応答: -03\r\n
+送る: AA\r\n
+    応答: -01\r\n
+送る: \r\n (空行)
+送る: SB\r\n
+送る: PIPI\r\n
+    応答: -01\r\n
+送る: PINGO\r\n
+    応答: -00\r\n
+送る: BO + 64 字 + \r\n
+送る: P、150 ms 待って I\r\n
+送る: PI\r\n
+    応答: +PI\r\n
+- <root>/06-fpga/07-serial/sim/11-rup-tb.v:90: Verilog $finish

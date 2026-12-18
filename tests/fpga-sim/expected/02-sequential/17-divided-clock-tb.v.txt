@@ -1,0 +1,10 @@
+-Info: <root>/06-fpga/02-sequential/sim/17-divided-clock-tb.v:22: $dumpvar ignored, as Verilated without --trace
+t=16000 cnt=1  bad: clk_div=1 cap=1  good: tick=1 cap=0  delay(div 1ns)=0 delay(div 3ns)=1
+t=26000 cnt=2  bad: clk_div=0 cap=1  good: tick=0 cap=1  delay(div 1ns)=0 delay(div 3ns)=1
+t=36000 cnt=3  bad: clk_div=1 cap=3  good: tick=1 cap=1  delay(div 1ns)=2 delay(div 3ns)=3
+t=46000 cnt=4  bad: clk_div=0 cap=3  good: tick=0 cap=3  delay(div 1ns)=2 delay(div 3ns)=3
+t=56000 cnt=5  bad: clk_div=1 cap=5  good: tick=1 cap=3  delay(div 1ns)=4 delay(div 3ns)=5
+t=66000 cnt=6  bad: clk_div=0 cap=5  good: tick=0 cap=5  delay(div 1ns)=4 delay(div 3ns)=5
+t=76000 cnt=7  bad: clk_div=1 cap=7  good: tick=1 cap=5  delay(div 1ns)=6 delay(div 3ns)=7
+t=86000 cnt=8  bad: clk_div=0 cap=7  good: tick=0 cap=7  delay(div 1ns)=6 delay(div 3ns)=7
+- <root>/06-fpga/02-sequential/sim/17-divided-clock-tb.v:30: Verilog $finish

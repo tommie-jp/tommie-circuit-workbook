@@ -1,0 +1,5 @@
+addr=0 dout=03
+addr=1 dout=0a
+addr=2 dout=11
+addr=255 dout=fc
+- <root>/06-fpga/08-fpga-board/sim/11-block-ram-rom-tb.v:14: Verilog $finish

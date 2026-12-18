@@ -1,0 +1,4 @@
+bits 100000, mealy detections 6237, moore detections 6237
+mismatch vs reference: mealy 0, moore 0
+PASS
+- <root>/06-fpga/06-state-machines/sim/04-sequence-detector-tb.v:43: Verilog $finish

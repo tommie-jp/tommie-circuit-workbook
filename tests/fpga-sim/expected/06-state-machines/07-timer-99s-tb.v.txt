@@ -1,0 +1,27 @@
+ok after reset: state=0 count=00
+ok start at 00 is ignored: state=0 count=00
+ok plus x3 (short): state=0 count=03
+ok plus held 2 s: state=0 count=20
+      2714 ms  state 0 -> 1  count=20
+ok run 5.5 s: state=1 count=15
+   sec period 1000 ms
+      8239 ms  state 1 -> 0  count=15
+ok pause: state=0 count=15
+ok pause 3 s later: state=0 count=15
+     11394 ms  state 0 -> 1  count=15
+     26394 ms  state 1 -> 2  count=00
+ok 0 -> ring: state=2 count=00
+   RUN -> RING 15000 ms
+   buzzer: 250 rises in 1 s, period 2 ms
+     56394 ms  state 2 -> 0  count=00
+ok back to SET after 30 s: state=0 count=00
+   rang 30000 ms
+ok plus held 12 s stops at 99: state=0 count=99
+ok plus at 99: state=0 count=99
+     69259 ms  state 0 -> 1  count=99
+    168259 ms  state 1 -> 2  count=00
+ok 99 s -> ring: state=2 count=00
+    169414 ms  state 2 -> 0  count=00
+ok stop while ringing: state=0 count=00
+PASS
+- <root>/06-fpga/06-state-machines/sim/07-timer-99s-tb.v:117: Verilog $finish

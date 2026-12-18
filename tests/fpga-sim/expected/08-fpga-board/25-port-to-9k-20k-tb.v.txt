@@ -1,0 +1,8 @@
+led_n = 1 at 0.000000 s (rst = 1)
+led_n = 0 at 0.513000 s (rst = 0)
+led_n = 1 at 1.026000 s (rst = 0)
+led_n = 0 at 1.539000 s (rst = 0)
+led_n = 1 at 1.700000 s (rst = 1)
+led_n = 0 at 2.513000 s (rst = 0)
+led_n = 1 at 3.026000 s (rst = 0)
+- <root>/06-fpga/08-fpga-board/sim/25-port-to-9k-20k-tb.v:15: Verilog $finish

@@ -1,0 +1,11 @@
+-Info: <root>/06-fpga/02-sequential/sim/11-pwm-tb.v:18: $dumpvar ignored, as Verilated without --trace
+duty=0/8: out was 1 for 0 of 64 clocks
+duty=1/8: out was 1 for 8 of 64 clocks
+duty=2/8: out was 1 for 16 of 64 clocks
+duty=3/8: out was 1 for 24 of 64 clocks
+duty=4/8: out was 1 for 32 of 64 clocks
+duty=5/8: out was 1 for 40 of 64 clocks
+duty=6/8: out was 1 for 48 of 64 clocks
+duty=7/8: out was 1 for 56 of 64 clocks
+duty=8/8: out was 1 for 64 of 64 clocks
+- <root>/06-fpga/02-sequential/sim/11-pwm-tb.v:33: Verilog $finish

@@ -1,0 +1,3 @@
+PC 115200 bps・間 0 ビット: 送った 256 字、正しく返った 256 字、違った 0 字、err (LED) = 0
+返りの 1 ビット 8.667 us (115382 bps)、字の頭から返りの頭まで 85.03 us
+- <root>/06-fpga/08-fpga-board/sim/26-usb-uart-tb.v:70: Verilog $finish

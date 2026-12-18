@@ -1,0 +1,5 @@
+     3.0 ms  n=0  seg=0111111
+   207.0 ms  n=2  seg=1011011
+   411.0 ms  n=4  seg=1100110
+   615.0 ms  n=6  seg=1111101
+- <root>/06-fpga/08-fpga-board/sim/09-button-seg7-raw-tb.v:25: Verilog $finish

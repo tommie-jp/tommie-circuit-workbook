@@ -1,0 +1,13 @@
+  edge t=26000 din=0 crc=0x00
+  edge t=36000 din=0 crc=0x00
+  edge t=46000 din=1 crc=0x07
+  edge t=56000 din=1 crc=0x09
+  edge t=66000 din=0 crc=0x12
+  edge t=76000 din=0 crc=0x24
+  edge t=86000 din=0 crc=0x48
+  edge t=96000 din=1 crc=0x97
+  edge t=106000 din=0 crc=0x29
+"123456789": 1 ビットずつ 0xf4 (72 クロック)、1 バイトずつ 0xf4 (9 クロック)
+CRC を付けた 10 バイトの CRC: 0x00
+80 ビットの反転: 1 ビット 80 通り中 見逃し 0、2 ビット 3160 通り中 0、3 ビット 82160 通り中 0
+- <root>/06-fpga/07-serial/sim/16-crc8-tb.v:79: Verilog $finish

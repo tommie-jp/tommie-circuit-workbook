@@ -1,0 +1,7 @@
+# a b cin sum8 cout8 sum4 cout4 same4 same8
+0f 01 0 10 0 0 1 1 1
+ff 01 0 00 1 0 1 1 1
+7f 7f 1 ff 0 f 1 1 1
+ff ff 1 ff 1 f 1 1 1
+34 1c 0 50 0 0 1 1 1
+131072 通りを試し、食い違いは 0 件

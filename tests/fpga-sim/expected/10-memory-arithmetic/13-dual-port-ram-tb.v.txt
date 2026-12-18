@@ -1,0 +1,8 @@
+-Info: <root>/06-fpga/10-memory-arithmetic/sim/13-dual-port-ram-tb.v:27: $dumpvar ignored, as Verilated without --trace
+ 15 us の立ち上がり: we=1 waddr=0 wdata=11 raddr=0 → rdata=00
+ 25 us の立ち上がり: we=1 waddr=1 wdata=22 raddr=0 → rdata=11
+ 35 us の立ち上がり: we=1 waddr=2 wdata=33 raddr=2 → rdata=00
+ 45 us の立ち上がり: we=0 waddr=0 wdata=00 raddr=2 → rdata=33
+ 55 us の立ち上がり: we=0 waddr=0 wdata=00 raddr=1 → rdata=22
+PASS
+- <root>/06-fpga/10-memory-arithmetic/sim/13-dual-port-ram-tb.v:35: Verilog $finish

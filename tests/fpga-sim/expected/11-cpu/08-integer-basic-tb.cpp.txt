@@ -1,0 +1,39 @@
+ok wozmon prompt '\'
+ok E000R starts Integer BASIC and prints '>'
+PRINT 2+3 -> "
+5
+
+>" (17356 clocks from CR to '>')
+ok PRINT 2+3 prints 5
+PRINT 2+3: CR -> '5' 17145 clocks
+around '5': E3D4/E6* 0024/24 0024/01 0024/02W E3D5/02 E3D6/2C* E3D7/F2 D0F2/D0 E3D8/00 E3D9/30* E3DA/FB E3DB/8D* E3DC/F2 D0F2/B5W E3DD/00 E3DE/60*
+ok '5' is written to $D0F2 after INC $24 and BIT $D0F2
+ok PRINT 7/2 prints 3 (integer division)
+ok PRINT -7/2 prints -3 (truncates toward 0)
+ok PRINT 32767+1 is an error (16-bit signed)
+RUN -> "
+1 4 9 16 25
+*** END ERR
+>"
+ok a program without END stops with END ERR
+ok with 50 END it ends normally
+ok NEW is not a command (SYNTAX ERR)
+HIMEM: 4C.4D
+
+004C: 00 10
+ok HIMEM ($4C,$4D) = $1000
+PP: CA.CB
+
+00CA: EF 0F
+ok program pointer ($CA,$CB) = $0FEF
+program bytes: 0FEF.0FFF
+
+0FEF: 0C
+0FF0: 0A 00 62 B2 02 00 12 B3
+0FF8: 03 00 01 05 14 00 51 01
+ok 10 PRINT 2+3 / 20 END is stored as 17 bytes of tokens
+ok E2B3R returns to BASIC
+ok LIST shows the same program
+RUN FOR 1..1000: 1270488 clocks, FOR 1..2000: 2530488 clocks, per pass 1260.0 clocks
+ok the loop runs and returns to '>'
+PASS

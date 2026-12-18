@@ -71,6 +71,9 @@ npm run all   # 試験・lint・全題の検査 (CI と同じ)
   本文のコードブロックが原本で、`npm run pico:test` (`all` に入る) が取り出して PC のモデルで走らせる。
   期待値は「見るべき値」の表と同じ量 (周期・パルス幅・速度) で書く。層・道具・足し方は `tests/pico/README.md`。
   層が通っても「実機で動かしていない」の注意書きは外さない (外すのは実機で測ってから)
+- **06-fpga のテストベンチ (`sim/*-tb.v`・`*-tb.cpp`) を足した・回路を直したら** `npm run fpga:sim -- <章>/NN --update` で期待値
+  (`tests/fpga-sim/expected/`) を書き、本文の ```` ```text ```` の枠と同じかを見てからコミットする (`all` が全題を回して比べる)。
+  組めない・本文が何通りも回す題は `tests/fpga-sim/cases.yaml` に例外を書く。足し方は `tests/fpga-sim/README.md`
 - `npm run all` の最後の `parity` は、同じ題の回路図と実体配線図のネットリストを部品の組で比べる。
   等価回路・電流計の隙間などの見かけの違いは `scripts/netlist-parity-allow.json` に図の題と理由を書いて許す
 - 題を目で確認したら `PROGRESS.md` の箱を `[x]` にする (`npm run progress` が front matter に `seen: <今日>` を書き戻す)。

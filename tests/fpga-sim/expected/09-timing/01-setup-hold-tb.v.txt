@@ -1,0 +1,5 @@
+-Info: <root>/06-fpga/09-timing/sim/01-setup-hold-tb.v:41: $dumpvar ignored, as Verilated without --trace
+ 25.0 ns: セットアップ違反 (D は 1.0 ns 前に変わった)
+ 35.5 ns: ホールド違反 (立ち上がりの 0.5 ns 後に D が変わった)
+違反 2 件
+- <root>/06-fpga/09-timing/sim/01-setup-hold-tb.v:47: Verilog $finish

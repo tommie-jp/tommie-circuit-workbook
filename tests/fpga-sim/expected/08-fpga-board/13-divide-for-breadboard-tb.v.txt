@@ -1,0 +1,4 @@
+out_3m   : H 1200 クロック・L 1500 クロック (2700 クロックの合計)
+out_1m   : H 1300 クロック・L 1400 クロック
+out_100k : H 1350 クロック・L 1350 クロック
+- <root>/06-fpga/08-fpga-board/sim/13-divide-for-breadboard-tb.v:27: Verilog $finish

@@ -30,3 +30,33 @@ jobs:
       # docs/133 の層 A・A'・B。gcc は ubuntu-latest に入っている。
       - run: python3 -m pip install --user rp2040-pio-emulator==0.88.0
       - run: npm run pico:test
+
+  # 06-fpga の各題のテストベンチを回し、出力を tests/fpga-sim/expected/ と比べる (tests/fpga-sim/README.md)。
+  # 道具は手元と同じ版の OSS CAD Suite (iverilog・Verilator・Yosys)。約 750 MB なので GitHub のキャッシュに控える。
+  fpga-sim:
+    runs-on: ubuntu-latest
+    env:
+      OSS_CAD_SUITE: "2026-10-14"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: oss
+        uses: actions/cache@v6
+        with:
+          path: ~/oss-cad-suite
+          key: oss-cad-suite-linux-x64-${{ env.OSS_CAD_SUITE }}
+      - if: steps.oss.outputs.cache-hit != 'true'
+        run: |
+          v=$(echo "$OSS_CAD_SUITE" | tr -d -)
+          curl -fsSL "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/$OSS_CAD_SUITE/oss-cad-suite-linux-x64-$v.tgz" | tar -xz -C ~
+      - run: echo "$HOME/oss-cad-suite/bin" >> "$GITHUB_PATH"
+      # 11-9 の CP/M の BIOS を組む Z80 のアセンブラ
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends z80asm
+      - run: iverilog -V 2>&1 | head -1 && verilator --version
+      # 外部の物 (soft-fpga の harness.cpp・PicoRV32) を決めたコミットで取る
+      - run: npm run fpga:deps
+      - run: npm run fpga:sim

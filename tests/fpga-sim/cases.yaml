@@ -1,0 +1,445 @@
+# 06-fpga のテストベンチの組み方の例外 (npm run fpga:sim)。鍵の意味は tests/fpga-sim/README.md。
+# 書かない題は既定の組み方 (同じ番号の .v・本文の打ち方に合わせた道具) で回る。
+
+03-simulation/05-display-tb.v:
+  src: [01-testbench.v]
+03-simulation/06-icarus-testbench-tb.v:
+  src: [01-testbench.v]
+06-state-machines/02-traffic-light-pico-tb.v:
+  src: [02-traffic-light-pico.v, 01-fsm-template.v]
+06-state-machines/06-long-short-press-tb.v:
+  src: [06-long-short-press-stretch.v, 06-long-short-press-top.v, 06-long-short-press.v, 03-debounce.v]
+06-state-machines/07-timer-99s-start-tb.v:
+  src: [07-timer-99s-key-repeat.v, 07-timer-99s-seg7dec.v, 07-timer-99s.v, 03-debounce.v]
+06-state-machines/07-timer-99s-tb.v:
+  src: [07-timer-99s-key-repeat.v, 07-timer-99s-seg7dec.v, 07-timer-99s.v, 03-debounce.v]
+06-state-machines/12-microprogram-tb.v:
+  src: [12-microprogram.v, 04-sequence-detector-moore.v, 08-datapath-multiplier-ctl.v, 08-datapath-multiplier-dp.v]
+06-state-machines/12-microprogram-wave-tb.v:
+  src: [12-microprogram.v, 08-datapath-multiplier-dp.v]
+07-serial/02-uart-rx-tb.v:
+  src: [02-uart-rx.v, 01-uart-tx.v]
+07-serial/03-uart-protocol-tb.v:
+  src: [03-uart-protocol.v, 01-uart-tx.v]
+07-serial/05-i2c-master-temperature-tb.v:
+  src: [05-i2c-master-temperature-top.v, 05-i2c-master-temperature.v, 01-uart-tx.v]
+07-serial/06-baud-tolerance-fig4-tb.v:
+  src: [06-baud-tolerance.v, 02-uart-rx.v]
+07-serial/06-baud-tolerance-rows-tb.v:
+  src: [06-baud-tolerance.v, 01-uart-tx.v, 02-uart-rx.v]
+  tool: verilator
+07-serial/06-baud-tolerance-tb.v:
+  src: [06-baud-tolerance.v, 02-uart-rx.v]
+07-serial/11-rup-tb.v:
+  src: [11-rup.v, 02-uart-rx.v, 01-uart-tx.v]
+08-fpga-board/04-blink-flow-tb.v:
+  src: [04-blink-flow-blink.v, 04-blink-flow.v]
+08-fpga-board/06-same-verilog-on-fpga-gates-tb.v:
+  src: [06-same-verilog-on-fpga-gates.v, 06-same-verilog-on-fpga-td4.v, ../../01-combinational/sim/01-assign-gates.v]
+08-fpga-board/06-same-verilog-on-fpga-td4-tb.v:
+  src: [06-same-verilog-on-fpga-td4.v, ../../02-sequential/sim/07-blink-1hz.v, ../../05-soft-fpga-pico/sim/08-td4.v]
+08-fpga-board/09-button-seg7-raw-tb.v:
+  src: [09-button-seg7-raw.v, 09-button-seg7.v, ../../01-combinational/sim/08-seg7-decoder.v]
+08-fpga-board/09-button-seg7-tb.v:
+  src: [09-button-seg7-raw.v, 09-button-seg7.v, ../../06-state-machines/sim/03-debounce.v, ../../01-combinational/sim/08-seg7-decoder.v]
+08-fpga-board/10-pll-tb.v:
+  src: [10-pll-div2m.v, 10-pll-pll108.v, 10-pll.v]
+08-fpga-board/16-internal-la-20k-tb.v:
+  src: [16-internal-la-20k.v, 13-divide-for-breadboard-clkdiv.v, ../../12-projects/sim/06-la.v, ../../12-projects/sim/06-la-capture.v, ../../12-projects/sim/06-la-uart-tx.v, ../../12-projects/sim/06-la-uart-rx.v]
+08-fpga-board/16-internal-la-tb.v:
+  src: [16-internal-la-top.v, 13-divide-for-breadboard-clkdiv.v, ../../12-projects/sim/06-la.v, ../../12-projects/sim/06-la-capture.v, ../../12-projects/sim/06-la-uart-tx.v, ../../12-projects/sim/06-la-uart-rx.v]
+08-fpga-board/25-port-to-9k-tb.v:
+  src: [25-port-to-9k.v, 04-blink-flow-blink.v]
+08-fpga-board/26-usb-uart-20k-tb.v:
+  src: [26-usb-uart-20k.v, 26-usb-uart-top.v, ../../07-serial/sim/07-echo.v, ../../07-serial/sim/02-uart-rx.v, ../../07-serial/sim/01-uart-tx.v]
+08-fpga-board/26-usb-uart-tb.v:
+  src: [26-usb-uart-top.v, ../../07-serial/sim/07-echo.v, ../../07-serial/sim/02-uart-rx.v, ../../07-serial/sim/01-uart-tx.v]
+09-timing/04-ring-oscillator-nodelay-tb.v:
+  # 遅れの無い輪はシミュレーションが収まらず止まる (9-15 の「シミュレーションでの確かめ」)。止まることを確かめる
+  tool: verilator
+  exit: 1
+  src: [04-ring-oscillator-half.v, 04-ring-oscillator-model.v, 04-ring-oscillator-top.v, 04-ring-oscillator.v]
+  gowin: true
+09-timing/05-glitch-tb.v:
+  src: [05-glitch-model.v, 05-glitch-top.v, 05-glitch.v]
+  gowin: true
+11-cpu/05-td4x-tb.v:
+  src: [05-td4x.v, 04-td4-xrom.v]
+15-tang-nano/01-ws2812-onboard-tb.v:
+  src: [01-ws2812-onboard-top.v, ../../07-serial/sim/12-ws2812.v]
+15-tang-nano/03-sdram-20k-tb.v:
+  src: [03-sdram-20k-ctrl.v, 03-sdram-20k-model.v, 03-sdram-20k-test.v, 03-sdram-20k-top.v, ../../07-serial/sim/01-uart-tx.v]
+15-tang-nano/06-spi-flash-read-20k-tb.v:
+  src: [06-spi-flash-read-model.v, 06-spi-flash-read-spi-byte.v, 06-spi-flash-read-top-20k.v, 06-spi-flash-read-top.v, 06-spi-flash-read.v, ../../07-serial/sim/01-uart-tx.v]
+15-tang-nano/06-spi-flash-read-tb.v:
+  src: [06-spi-flash-read-model.v, 06-spi-flash-read-spi-byte.v, 06-spi-flash-read-top.v, 06-spi-flash-read.v, ../../07-serial/sim/01-uart-tx.v]
+15-tang-nano/07-tf-card-spi-20k-tb.v:
+  src: [07-tf-card-spi-model.v, 07-tf-card-spi-top-20k.v, 07-tf-card-spi-top.v, 07-tf-card-spi.v, 06-spi-flash-read-spi-byte.v, ../../07-serial/sim/01-uart-tx.v]
+15-tang-nano/07-tf-card-spi-tb.v:
+  src: [07-tf-card-spi-model.v, 07-tf-card-spi-top.v, 07-tf-card-spi.v, 06-spi-flash-read-spi-byte.v, ../../07-serial/sim/01-uart-tx.v]
+15-tang-nano/09-ms5351-clock-mon-tb.v:
+  src: [09-ms5351-clock-dec.v, 09-ms5351-clock-fcount.v, 09-ms5351-clock-mon-tx.v, 09-ms5351-clock-mon.v, 09-ms5351-clock-top.v, ../../07-serial/sim/01-uart-tx.v]
+15-tang-nano/09-ms5351-clock-tb.v:
+  src: [09-ms5351-clock-dec.v, 09-ms5351-clock-fcount.v, 09-ms5351-clock-mon-tx.v, 09-ms5351-clock-mon.v, 09-ms5351-clock-top.v, ../../07-serial/sim/01-uart-tx.v]
+16-ethernet-10base-t/01-link-pulse-tb.v:
+  src: [01-link-pulse-nlp.v, 01-link-pulse-pll60.v, 01-link-pulse.v]
+06-state-machines/11-undefined-state-tb.v:
+  pre: [yosys -q -s 11-undefined-state-syn.ys]
+  src: [11-undefined-state.v, cycle5_syn.v, cycle5_keep_syn.v]
+06-state-machines/11-undefined-state-wave-tb.v:
+  pre: [yosys -q -s 11-undefined-state-syn.ys]
+  src: [11-undefined-state.v, cycle5_syn.v, cycle5_keep_syn.v]
+07-serial/17-uart-rx-os-tb.v:
+  tool: shell
+  run:
+    - for os in 16 8 4; do verilator --binary --timing --quiet-stats -Wno-fatal --top-module tb_os -GOS=$os 17-uart-rx-os-tb.v 17-uart-rx-os.v > build.log 2>&1; ./obj_dir/Vtb_os; done
+08-fpga-board/04-blink-flow-20k-tb.v:
+  src: [04-blink-flow-20k.v, 04-blink-flow-blink.v]
+08-fpga-board/07-speed-soft-vs-fpga-20k-tb.v:
+  src: [07-speed-soft-vs-fpga-20k.v, ../../02-sequential/sim/04-binary-counter.v]
+08-fpga-board/07-speed-soft-vs-fpga-tb.v:
+  src: [07-speed-soft-vs-fpga.v, ../../02-sequential/sim/04-binary-counter.v]
+08-fpga-board/25-port-to-9k-20k-tb.v:
+  src: [25-port-to-9k-20k.v, 04-blink-flow-blink.v]
+09-timing/08-async-fifo-tb.v:
+  src: [08-async-fifo.v]
+10-memory-arithmetic/07-fir-tb.v:
+  src: [07-fir.v]
+10-memory-arithmetic/07-fir-sweep-tb.v:
+  src: [07-fir.v, 07-fir-top.v]
+10-memory-arithmetic/07-fir-sweep-9k-tb.v:
+  src: [07-fir.v, 07-fir-top.v, 07-fir-top-9k.v]
+12-projects/04-clock-tb.v:
+  tool: verilator
+12-projects/04-clock-27m-tb.v:
+  tool: verilator
+03-simulation/02-waveform-tb.cpp:
+  src: [01-testbench.v]
+  top: counter4
+  flags: [--trace]
+03-simulation/03-self-check-tb.cpp:
+  # 3-3 は、正しい counter4 と、わざと間違えた counter4 (03-self-check-bad.v) の両方を回す
+  tool: shell
+  run:
+    - V="verilator --cc --exe --build -Wno-fatal -Wno-lint -Wno-style --quiet-stats -j 4 --top-module counter4"
+    - $V --Mdir good 01-testbench.v 03-self-check-tb.cpp > build.log 2>&1 && ./good/Vcounter4; echo "終了コード $?"
+    - $V --Mdir bad 03-self-check-bad.v 03-self-check-tb.cpp >> build.log 2>&1 && ./bad/Vcounter4; echo "終了コード $?"
+03-simulation/10-coverage-tb.cpp:
+  # 3-10 は、正しい alu4 とわざと間違えた alu4 (XOR) を、試す op の数 2 と 4 で回し、カバレッジを数える
+  tool: shell
+  run:
+    - V="verilator --cc --exe --build --coverage -Wno-fatal -Wno-lint -Wno-style --quiet-stats -j 4 --top-module alu4"
+    - $V --Mdir good 10-coverage.v 10-coverage-tb.cpp > build.log 2>&1
+    - $V --Mdir bad 10-coverage-bad.v 10-coverage-tb.cpp >> build.log 2>&1
+    - for d in good bad; do for n in 2 4; do echo "== $d $n"; rm -f coverage.dat; ./$d/Valu4 $n; echo "終了コード $?"; verilator_coverage --annotate-min 1 --annotate ann-$d-$n coverage.dat; done; done
+03-simulation/14-uart-e2e-tb.cpp:
+  # 3-14 は、7-7 のエコーを正しい uart_tx と、わざと間違えた uart_tx (14-uart-e2e-bad-tx.v) で回す
+  tool: shell
+  run:
+    - V="verilator --cc --exe --build -Wno-fatal -Wno-lint -Wno-style --quiet-stats -j 4 --top-module echo_top"
+    - E=$BOOK/07-serial/sim
+    - $V --Mdir good $E/07-echo.v $E/01-uart-tx.v $E/02-uart-rx.v 14-uart-e2e-tb.cpp > build.log 2>&1 && ./good/Vecho_top; echo "終了コード $?"
+    - $V --Mdir bad $E/07-echo.v 14-uart-e2e-bad-tx.v $E/02-uart-rx.v 14-uart-e2e-tb.cpp >> build.log 2>&1 && ./bad/Vecho_top; echo "終了コード $?"
+04-soft-fpga-web/03-own-verilog-build-tb.cpp:
+  # 01-counter の counter.v を本文の分周器に差し替え、harness.cpp の step() を呼ぶ
+  top: counter
+  src: [03-own-verilog-build.v, "${SOFT_FPGA}/examples/01-counter/cxx/harness.cpp"]
+04-soft-fpga-web/04-traffic-fsm-tb.cpp:
+  top: traffic_fsm
+  src: ["${SOFT_FPGA}/examples/02-traffic-fsm/verilog/traffic_fsm.v", "${SOFT_FPGA}/examples/02-traffic-fsm/cxx/harness.cpp"]
+04-soft-fpga-web/05-probe-wrapper-tb.cpp:
+  # 4 通りの読み方のうち、本文のとおり薄いラッパ (-DWAY_WRAP、C++ のマクロ) で組む
+  flags: [-CFLAGS, -DWAY_WRAP]
+  src: [05-probe-wrapper.v, "${SOFT_FPGA}/examples/03-uart/verilog/uart_top.v", "${SOFT_FPGA}/examples/03-uart/verilog/uart_tx.v", "${SOFT_FPGA}/examples/03-uart/verilog/uart_rx.v"]
+04-soft-fpga-web/06-uart-loopback-tb.cpp:
+  top: uart_top
+  src: ["${SOFT_FPGA}/examples/03-uart/verilog/uart_top.v", "${SOFT_FPGA}/examples/03-uart/verilog/uart_tx.v", "${SOFT_FPGA}/examples/03-uart/verilog/uart_rx.v", "${SOFT_FPGA}/examples/03-uart/cxx/harness.cpp"]
+04-soft-fpga-web/07-screen-switches-tb.cpp:
+  top: sw_gates
+  src: [07-screen-switches.v, 07-screen-switches-harness.cpp]
+04-soft-fpga-web/08-ring-buffer-typedarray-tb.cpp:
+  # 回路は 01-counter の counter.v のまま
+  top: counter
+  src: ["${SOFT_FPGA}/examples/01-counter/verilog/counter.v", 08-ring-buffer-typedarray-harness.cpp]
+04-soft-fpga-web/11-6502-microsequencer-bus-tb.cpp:
+  # cpu_65c02.v・ALU.v は soft-fpga のサブモジュール verilog/hoglet (fpga:deps が取る)
+  top: apple1_top
+  src: ["${SOFT_FPGA}/examples/04-6502/verilog/apple1_top.v", "${SOFT_FPGA}/examples/04-6502/verilog/hoglet/cpu_65c02.v", "${SOFT_FPGA}/examples/04-6502/verilog/hoglet/ALU.v", "${SOFT_FPGA}/examples/04-6502/cxx/harness.cpp"]
+05-soft-fpga-pico/13-runtime-trim-disp-tb.cpp:
+  # 5-26 の p_disp。13- の .v を全部入れると p_rom2 が rom_init.vh (hex2init.py が作る) を探して落ちる
+  src: [13-runtime-trim-disp.v]
+05-soft-fpga-pico/13-runtime-trim-rom-tb.cpp:
+  # 5-26 の確かめ: rom.hex が無いとき・有るとき、本文の hex2init.py で作った rom_init.vh を include した p_rom2
+  tool: shell
+  run:
+    - V="verilator --cc --exe --build -Wno-fatal -Wno-lint -Wno-style --quiet-stats -j 4 --Mdir"
+    - $V obj_rom --top-module p_rom -o Vsim 13-runtime-trim-rom.v 13-runtime-trim-rom-tb.cpp > build.log 2>&1
+    - echo '# rom.hex が無い'; ./obj_rom/Vsim
+    - for i in $(seq 0 15); do printf '%X%X\n' $i $i; done > rom.hex
+    - echo '# rom.hex が有る'; ./obj_rom/Vsim
+    - awk '/^"""hex2init\.py/{f=1} f&&/^```/{exit} f' "$BOOK/05-soft-fpga-pico/26-system-tasks.md" > hex2init.py
+    - python3 hex2init.py rom.hex rom > rom_init.vh
+    - echo '# rom_init.vh'; cat rom_init.vh
+    - $V obj_rom2 --top-module p_rom2 --prefix Vp_rom -o Vsim 13-runtime-trim-rom2.v 13-runtime-trim-rom-tb.cpp > build2.log 2>&1
+    - echo '# p_rom2 (initial に置き換え)'; ./obj_rom2/Vsim
+05-soft-fpga-pico/16-browser-vs-pico-tb.cpp:
+  # 4-3 の counter.v (module counter) を、テストベンチの待つ Vcounter43 の名前で組む
+  top: counter
+  flags: [--prefix, Vcounter43]
+03-simulation/08-assert-tb.v:
+  # 3-8 は、正しい回路・間違い 1 (10 で戻す)・間違い 2 (止まらない) を、Icarus と Verilator の両方で回して止まり方を比べる
+  tool: shell
+  run:
+    - for d in 08-assert 08-assert-bad1 08-assert-bad2; do
+    -   echo "== $d (Icarus)"; iverilog -g2012 -Wno-timescale -o $d.vvp $d.v 08-assert-tb.v && vvp -n $d.vvp; echo "終了コード $?"
+    -   echo "== $d (Verilator)"; verilator --binary --timing --assert --timescale 1ns/1ps --quiet-stats -Wno-fatal --top-module tb_assert --Mdir obj-$d $d.v 08-assert-tb.v > build-$d.log 2>&1 && ./obj-$d/Vtb_assert; echo "終了コード $?"
+    - done
+07-serial/15-manchester-tb.v:
+  # 7-15 は、送り手の 1 ビットの長さ (SKEW) を 13 通りに変えて回す。組むのは並べて、回すのは本文の順に
+  tool: shell
+  timeout: 300
+  run:
+    - SK="1.0 0.95 1.05 0.9 1.1 0.8 1.2 0.75 1.25 0.7 1.3 0.6 1.4"
+    - for sk in $SK; do verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_manch -GSKEW=$sk --Mdir obj-$sk 15-manchester-tb.v 15-manchester.v 02-uart-rx.v > build-$sk.log 2>&1 & done; wait
+    - for sk in $SK; do ./obj-$sk/Vtb_manch | grep SKEW; done
+15-tang-nano/02-psram-9k-tb.v:
+  src: [02-psram-9k-ctrl.v, 02-psram-9k-model.v, 02-psram-9k-test.v, 02-psram-9k-top.v, ../../07-serial/sim/01-uart-tx.v]
+  # 双方向の線の弱い引き (assign (weak1, weak0)) を Verilator 5.053 が扱えないので Icarus で回す (15-2 は両方で確かめた)
+  tool: iverilog
+08-fpga-board/29-beep-button-tb.v:
+  # I2S の送り手は 15-10 の i2s_tx。27 MHz で 1.8 秒を回すので Icarus で約 40 秒
+  src: [29-beep-button-top.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  timeout: 300
+11-cpu/01-td4-architecture-tb.cpp:
+  # 11-1 の run.sh が、td4_core と 5-8 の TD4 を別々に C++ にして 1 本の試験台に link し、続けて画面の側 (harness-tb) も回す
+  tool: script
+  script: 01-td4-architecture-run.sh
+11-cpu/01-td4-architecture-harness-tb.cpp:
+  skip: 01-td4-architecture-tb.cpp と一緒に 01-td4-architecture-run.sh で回す
+11-cpu/02-td4-trace-tb.cpp:
+  # 11-1 との diff・lint・直した harness.cpp との link まで run.sh が行う
+  tool: script
+  script: 02-td4-trace-run.sh
+11-cpu/06-asm-tb.v:
+  # ROM は 06-asm.py でアセンブルして +rom= で渡す。run.sh が単体試験・アセンブル・Verilator と iverilog の両方を回す。
+  # 単体試験の出力は stderr なので 1 本にまとめて並びを決め、かかった秒の行は比べない
+  tool: shell
+  run: ['OUT="$PWD/out" bash 06-asm-run.sh 2>&1']
+  ignore: ['^Ran \d+ tests in ']
+11-cpu/07-wozmon-tb.cpp:
+  # soft-fpga の examples/04-6502 の harness.cpp と 65C02 (サブモジュール verilog/hoglet) で組む
+  top: apple1_top
+  src:
+    - ${SOFT_FPGA}/examples/04-6502/verilog/apple1_top.v
+    - ${SOFT_FPGA}/examples/04-6502/verilog/hoglet/cpu_65c02.v
+    - ${SOFT_FPGA}/examples/04-6502/verilog/hoglet/ALU.v
+    - ${SOFT_FPGA}/examples/04-6502/cxx/harness.cpp
+11-cpu/08-integer-basic-tb.cpp:
+  top: apple1_top
+  src:
+    - ${SOFT_FPGA}/examples/04-6502/verilog/apple1_top.v
+    - ${SOFT_FPGA}/examples/04-6502/verilog/hoglet/cpu_65c02.v
+    - ${SOFT_FPGA}/examples/04-6502/verilog/hoglet/ALU.v
+    - ${SOFT_FPGA}/examples/04-6502/cxx/harness.cpp
+11-cpu/09-cpm22-tb.cpp:
+  # soft-fpga の examples/06-8080 の harness.cpp と 8080 (サブモジュール verilog/vm80a) で組む。
+  # BIOS は z80asm で作り、CCP+BDOS は soft-fpga の scripts/setup-cpm22.sh と同じ手順で z80pack の像を $DC00 に組み直す。
+  # 試験台は <dir>/rom/cpm22.bin と <dir>/sw/cpm/disks/cpm22.dsk を読むので、作業場所の cpm/ にその形で置く
+  top: cpm_top
+  src:
+    - ${SOFT_FPGA}/examples/06-8080/verilog/cpm_top.v
+    - ${SOFT_FPGA}/examples/06-8080/verilog/vm80a/org/rtl/vm80a.v
+    - ${SOFT_FPGA}/examples/06-8080/cxx/harness.cpp
+  pre:
+    - mkdir -p cpm/rom cpm/sw/cpm/disks && cp "$SOFT_FPGA/examples/06-8080/sw/cpm/disks/cpm22.dsk" cpm/sw/cpm/disks/
+    - z80asm -I "$SOFT_FPGA/examples/06-8080/sw/cpm/bios" --output=bios.bin "$SOFT_FPGA/examples/06-8080/sw/cpm/bios/bios.asm"
+    - python3 -I -c 'import sys; s = open(sys.argv[1], "rb").read()[0x880:0x880 + 5632]; b = bytes.fromhex(open(sys.argv[2]).read().replace("\n", "")); open(sys.argv[3], "wb").write(bytes((x - 8) & 255 if b[i >> 3] >> (i & 7) & 1 else x for i, x in enumerate(s)))' "$Z80PACK_CPM" "$SOFT_FPGA/scripts/cpm22-reloc.txt" cpm/rom/cpm22.bin
+    - echo "62239bb06db6e149fd07440c3bae71d0  cpm/rom/cpm22.bin" | md5sum -c --quiet -
+  plusargs: [cpm, bios.bin]
+11-cpu/10-cpu8i-tb.v:
+  # run.sh が 10-*.s と 11-*.s をアセンブルし、Verilator と iverilog で +rom= +test= を回す。合成は OSS を外して飛ばす
+  tool: script
+  script: 10-cpu8i-run.sh
+  env: {OSS: /nonexistent}
+11-cpu/11-cpu8-tb.v:
+  tool: script
+  script: 11-cpu8-run.sh
+  env: {OSS: /nonexistent}
+11-cpu/12-apple1-fpga-tb.cpp:
+  # ROM (rom.hex) は soft-fpga の harness.cpp の配列から 12-apple1-fpga-rom.py で作る。
+  # 20K の包み (-20k.v) と top.v は試験台に要らない。lint.vlt でコアの警告を外す (11-20 の打ち方)
+  top: apple1_fpga
+  src:
+    - 12-apple1-fpga.vlt
+    - 12-apple1-fpga.v
+    - 12-apple1-fpga-pia.v
+    - 12-apple1-fpga-uart-tx.v
+    - 12-apple1-fpga-uart-rx.v
+    - ${SOFT_FPGA}/examples/04-6502/verilog/hoglet/cpu_65c02.v
+    - ${SOFT_FPGA}/examples/04-6502/verilog/hoglet/ALU.v
+  pre:
+    - python3 -I 12-apple1-fpga-rom.py "$SOFT_FPGA/examples/04-6502/cxx/harness.cpp" rom.hex
+11-cpu/13-rv-tb.v:
+  # run.sh が lint・Verilator と iverilog の突き合わせまで行う。RISC-V の GCC は CI に無いので、置いてある 13-hello.hex を使わせる
+  tool: script
+  script: 13-rv-run.sh
+  env: {CROSS: nonexistent-}
+11-cpu/17-rv-top-tb.v:
+  # top.v が $readmemh("blink.hex") を読む (17-rv-top-run.sh は 16-blink.hex を blink.hex に写す)
+  src: [17-rv-top.v, 13-rv-frame.v, 13-rv-cpu-picorv32.v, 12-apple1-fpga-uart-tx.v, "${PICORV32}"]
+  files: {blink.hex: 16-blink.hex}
+12-projects/03-pong-tb.cpp:
+  top: pong
+  src: [03-pong.v, 03-pong-harness.cpp]
+07-serial/07-echo-tb.v:
+  # 7-7 は、送り手の速さ (SKEW) と字の間のすき間 (GAP_CLK) を 5 通りに変えて回す。組むのは並べて、回すのは本文の順に
+  tool: shell
+  timeout: 300
+  run:
+    - CFG="1.0:0 1.0:4 0.99:0 0.96:0 1.04:0"
+    - for c in $CFG; do verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_echo -GSKEW=${c%:*} -GGAP_CLK=${c#*:} --Mdir obj-${c//:/_} 07-echo-tb.v 07-echo.v 02-uart-rx.v 01-uart-tx.v > build-${c//:/_}.log 2>&1 & done; wait
+    - for c in $CFG; do ./obj-${c//:/_}/Vtb_echo | grep -v 'Verilog \$finish'; done
+07-serial/08-spi-slave-595-tb.v:
+  # 7-8 は、既定 (5 kHz) の波形の後に、SCK の周波数を 10 通りに変えて回す
+  tool: shell
+  timeout: 300
+  run:
+    - F="1000 2000 5000 10000 12000 15000 19000 25000 30000 38000"
+    - V="verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_spi_slave"
+    - $V --Mdir obj 08-spi-slave-595-tb.v 08-spi-slave-595.v > build.log 2>&1 &
+    - for f in $F; do $V -GSCK_HZ=$f.0 --Mdir obj-$f 08-spi-slave-595-tb.v 08-spi-slave-595.v > build-$f.log 2>&1 & done; wait
+    - ./obj/Vtb_spi_slave | grep -v 'Verilog \$finish'
+    - for f in $F; do ./obj-$f/Vtb_spi_slave | grep SCK; done
+07-serial/09-i2c-slave-tb.v:
+  # 7-9 は、既定 (5 kHz) の波形の後に、本文のとおり Icarus で SCL の周波数を 8 通りに変えて回す
+  tool: shell
+  timeout: 300
+  run:
+    - F="1000 2000 5000 8000 10000 12000 15000 20000"
+    - (iverilog -g2012 -o a.out 09-i2c-slave-tb.v 09-i2c-slave.v && vvp -n a.out > out.log 2>&1) &
+    - for f in $F; do (iverilog -g2012 -o a-$f.out -Ptb_i2c_slave.SCL_HZ=$f.0 09-i2c-slave-tb.v 09-i2c-slave.v && vvp -n a-$f.out > out-$f.log 2>&1) & done; wait
+    - grep -v '\$finish called' out.log
+    - for f in $F; do grep SCL out-$f.log; done
+07-serial/10-fifo-echo-tb.v:
+  # 7-10 は、SKEW・送る字数 N・FIFO の番地の幅 AW を 8 通りに変えて回す
+  tool: shell
+  timeout: 300
+  run:
+    - CFG="1.0:256:4 0.99:256:4 0.96:256:4 1.04:256:4 1.0:256:1 1.0:2000:4 0.99:2000:4 0.96:2000:4"
+    - for c in $CFG; do set -- ${c//:/ }; verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_fifo_echo -GSKEW=$1 -GN=$2 -GAW=$3 --Mdir obj-${c//:/_} 10-fifo-echo-tb.v 10-fifo-echo.v 01-uart-tx.v 02-uart-rx.v > build-${c//:/_}.log 2>&1 & done; wait
+    - for c in $CFG; do ./obj-${c//:/_}/Vtb_fifo_echo | grep SKEW; done
+10-memory-arithmetic/01-rom-readmemh-tb.v:
+  # 10-1 の rom16x8 は本文の名前 prog.hex を読む。本文のとおり --trace で組む
+  files: {prog.hex: 01-rom-readmemh.hex}
+  flags: [--timescale, 1us/1ns, --trace]
+10-memory-arithmetic/09-delta-sigma-tb.v:
+  # 10-9 の dsdac は本文の名前 sine256.hex を読む。回した後、本文のとおり RC に通して FFT する
+  files: {sine256.hex: 09-delta-sigma-sine.hex}
+  post: [python3 09-delta-sigma-fft.py ds_bits.txt]
+10-memory-arithmetic/10-pwm-dac-tb.v:
+  # 10-10 も 10-9 の sine256.hex を読む。本文のとおり BITS=8 で組み、RC に通して FFT する
+  files: {sine256.hex: 09-delta-sigma-sine.hex}
+  flags: [-GBITS=8]
+  post: [python3 09-delta-sigma-fft.py pwm_bits.txt]
+11-cpu/03-td4-timer-tb.cpp:
+  # 11-3 は本文のとおり 03-td4-timer-run.sh で回す (5-8 の TD4.v との diff・lint・クロックを数える試験・本文の td4_113.cpp を PC で回す)
+  tool: script
+  script: 03-td4-timer-run.sh
+11-cpu/04-td4-74-tb.v:
+  # 11-4 は本文 (04-td4-74-run.sh) のとおり Icarus で回す。乱数の列は Icarus の $random の物
+  src: [04-td4-74.v, 04-td4-xrom.v, ../../05-soft-fpga-pico/sim/08-td4.v]
+  tool: iverilog
+  flags: [-Wall, -Wno-timescale]
+08-fpga-board/11-block-ram-rom-tb.v:
+  # 8-24 の rom256 は本文の名前 rom.hex を読む
+  files: {rom.hex: 11-block-ram-rom.hex}
+12-projects/05-dds-tb.v:
+  # 12-5 は本文のとおり sine.py で sine.hex を作ってから回し、書き出した 2 つの標本を fft.py で読む
+  pre: [python3 -I 05-dds-sine.py]
+  post: [python3 -I 05-dds-fft.py dds_samples.txt, python3 -I 05-dds-fft.py dds_samples_100k.txt]
+15-tang-nano/04-framebuffer-tb.v:
+  # 15-4 は本文のとおり Icarus で回し、落とした 3 画面を 04-framebuffer-compare.py で元の絵と比べる。
+  # 同期を遅らせない ALIGN = 0 も a0/ で回して比べる (本文の「同期を遅らせないとどうなるか」)。PNG は書かない
+  tool: shell
+  timeout: 300
+  run:
+    - python3 -I 04-framebuffer-image.py | cmp -s - 04-framebuffer-image.hex || echo "FAIL 04-framebuffer-image.hex が 04-framebuffer-image.py の出力と違う"
+    - F="04-framebuffer-tb.v 04-framebuffer-core.v 04-framebuffer-ram.v $BOOK/08-fpga-board/sim/19-hdmi-timing.v $BOOK/08-fpga-board/sim/19-hdmi-tmds.v"
+    - mkdir -p a0 && ln -s ../04-framebuffer-image.hex a0/
+    - (iverilog -g2012 -o tb $F && vvp -n tb > tb.log 2>&1) & (iverilog -g2012 -Ptb_fb.ALIGN=0 -o a0/tb $F && cd a0 && vvp -n tb > tb.log 2>&1) & wait
+    - grep -v '\$finish called' tb.log; python3 -I 04-framebuffer-compare.py .
+    - grep -v '\$finish called' a0/tb.log; python3 -I 04-framebuffer-compare.py a0
+15-tang-nano/05-rgb-lcd-tb.v:
+  # 15-5 は本文のとおり Icarus で回し、落とした 1 画面 (frame.txt) を 05-rgb-lcd-compare.py で比べる。PNG は書かない
+  post: [python3 -I 05-rgb-lcd-compare.py frame.txt]
+16-ethernet-10base-t/02-tx-frame-tb.v:
+  # 16-2 は本文のとおり 02-tx-frame-frame.py で frame.hex を作ってから回し、書き出した dump.txt を check で読み下す
+  pre: [python3 -I 02-tx-frame-frame.py gen > frame.hex]
+  post: [python3 -I 02-tx-frame-frame.py check dump.txt]
+16-ethernet-10base-t/03-rx-manchester-tb.v:
+  # 16-3 は 16-2 の frame.hex を作り、本文の打ち方 (RX_HALF=8250) の後、表の 5 通り (受ける側の半周期:アイドルで L に戻すか) を回す
+  tool: shell
+  timeout: 300
+  run:
+    - python3 -I 02-tx-frame-frame.py gen > frame.hex
+    - CFG="8250:0 8333:0 8250:1 8417:1 7500:0 9200:0"
+    - for c in $CFG; do verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_rx -GRX_HALF=${c%:*} -GIDLE_LOW=${c#*:} --Mdir obj-${c/:/_} 03-rx-manchester-tb.v 03-rx-manchester-eth-rx.v 02-tx-frame-eth-tx.v > build-${c/:/_}.log 2>&1 & done; wait
+    - for c in $CFG; do echo "== RX_HALF=${c%:*} IDLE_LOW=${c#*:}"; ./obj-${c/:/_}/Vtb_rx | grep -v 'Verilog \$finish'; done
+16-ethernet-10base-t/04-rx-header-tb.v:
+  # 16-4 は 16-2 の frame.hex を読む (本文のとおり 02-tx-frame-frame.py で作る)
+  src: [04-rx-header-eth-hdr.v, 04-rx-header.v, 02-tx-frame-eth-tx.v, 03-rx-manchester-eth-rx.v, ../../07-serial/sim/01-uart-tx.v]
+  pre: [python3 -I 02-tx-frame-frame.py gen > frame.hex]
+16-ethernet-10base-t/05-arp-ping-tb.v:
+  # 16-5 は本文のとおり 05-arp-ping-frames.py で PC が送るフレームを作ってから回し、返事を check で読み下す
+  src: [05-arp-ping-eth-reply.v, 05-arp-ping.v, 02-tx-frame-eth-tx.v, 03-rx-manchester-eth-rx.v]
+  pre: [python3 -I 05-arp-ping-frames.py gen .]
+  post: [python3 -I 05-arp-ping-frames.py check dump.txt arp ping]
+16-ethernet-10base-t/06-udp-echo-tb.v:
+  # 16-6 は 16-5 と同じ道具でフレームを作り、4 つの返事を check で読み下す
+  src: [06-udp-echo-eth-reply.v, 02-tx-frame-eth-tx.v, 03-rx-manchester-eth-rx.v]
+  pre: [python3 -I 05-arp-ping-frames.py gen .]
+  post: [python3 -I 05-arp-ping-frames.py check dump.txt arp ping udp udpbig]
+16-ethernet-10base-t/07-flp-autoneg-tb.v:
+  # 16-7 は、相手も flp_an (MODE=0) と、相手がリンクパルスだけ (MODE=1) の 2 通りを回し、それぞれの pulses.txt を 07-flp-autoneg-check.py で読む
+  tool: shell
+  timeout: 300
+  run:
+    - for m in 0 1; do mkdir -p m$m; verilator --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_an -GMODE=$m --Mdir obj-$m 07-flp-autoneg-tb.v 07-flp-autoneg-flp-an.v 07-flp-autoneg.v 02-tx-frame-eth-tx.v > build-$m.log 2>&1 & done; wait
+    - for m in 0 1; do echo "== MODE=$m"; (cd m$m && ../obj-$m/Vtb_an | grep -v 'Verilog \$finish' && python3 -I ../07-flp-autoneg-check.py pulses.txt); done
+02-sequential/18-initial-reset-tb.v:
+  # 2-18 は本文のとおり 3 通りに回す: Icarus (4 値)・Verilator の既定 (2 値)・Verilator の --x-initial unique で種 1・2・3 (最初の行)
+  tool: shell
+  timeout: 300
+  run:
+    - S="18-initial-reset.v 18-initial-reset-tb.v"
+    - V="verilator --timescale 1us/1ns --binary --timing --quiet-stats -Wno-fatal -Wno-lint -Wno-style -j 2 --top-module tb_initial_reset"
+    - (iverilog -g2012 -o a.out $S > iv.log 2>&1) & $V --trace --Mdir obj-def $S > build-def.log 2>&1 & $V --x-initial unique --Mdir obj-rand $S > build-rand.log 2>&1 & wait
+    - echo "1. Icarus Verilog"; vvp -n a.out | grep -v '\$finish called'
+    - echo "2. Verilator の既定"; ./obj-def/Vtb_initial_reset | grep -v 'Verilog \$finish'
+    - echo "3. Verilator、乱数 (種 1・2・3 の最初の行)"
+    - for s in 1 2 3; do ./obj-rand/Vtb_initial_reset +verilator+rand+reset+2 +verilator+seed+$s | grep '^t=' | sed -n 1p; done
+03-simulation/12-race-tb.v:
+  # 3-12 は本文のとおり Icarus と Verilator の両方で、引数なし・+tbrace・+tbnb の 3 通りを回す
+  tool: shell
+  run:
+    - S="12-race.v 12-race-tb.v"
+    - (iverilog -g2012 -Wall -o a.vvp $S > iv.log 2>&1) & verilator --binary --timing --quiet-stats -Wno-fatal -j 2 --top-module tb_race $S > build.log 2>&1 & wait
+    - for a in "" +tbrace +tbnb; do echo "== Icarus $a"; vvp -n a.vvp $a | grep -v '\$finish called'; done
+    - for a in "" +tbrace +tbnb; do echo "== Verilator $a"; ./obj_dir/Vtb_race $a | grep -v 'Verilog \$finish'; done
+05-soft-fpga-pico/22-gate-netlist-tb.v:
+  # 5-22 は本文のとおり Icarus の #1 のゲートで回し、本文の gates.c を PC で 1 周だけ回した出力と 22-gate-netlist-cmp.py で突き合わせる。
+  # gates.c は Markdown から取り出し、pico/stdlib.h の代わりに空の関数を置く
+  tool: shell
+  run:
+    - awk '/^`gates\.c`:/{f=1; next} f&&/^```c/{p=1; next} p&&/^```/{exit} p' "$BOOK/05-soft-fpga-pico/22-gate-netlist.md" > gates.c
+    - printf '#include <stdbool.h>\n#include <stdint.h>\n#define GPIO_OUT 1\nstatic void stdio_init_all(void) {}\nstatic void gpio_init(int p) { (void)p; }\nstatic void gpio_set_dir(int p, int d) { (void)p; (void)d; }\nstatic void gpio_put(int p, int v) { (void)p; (void)v; }\nstatic void sleep_ms(int ms) { (void)ms; }\n' > stub.h
+    - sed -e 's|#include "pico/stdlib.h"|#include "stub.h"|' -e 's/while (true) {/for (int once = 0; once < 1; once++) {/' gates.c > gates_pc.c
+    - cc -std=c11 -O1 -Wall -o gates gates_pc.c && ./gates | tee c.txt
+    - iverilog -g2012 -o a.vvp 22-gate-netlist-tb.v && vvp -n a.vvp | grep -v '\$finish called' | tee v.txt
+    - python3 -I 22-gate-netlist-cmp.py c.txt v.txt
+03-simulation/16-speed-tb.cpp:
+  # 3-16 は PC での速さを測る。かかった秒と速さは機械で変わるので、数のところだけ伏せて比べる
+  tool: shell
+  run:
+    - verilator --cc --exe --build -Wno-fatal -Wno-lint -Wno-style --quiet-stats -j 4 --top-module speed_top --Mdir obj 16-speed.v 16-speed-tb.cpp > build.log 2>&1
+    - ./obj/Vspeed_top | sed -E 's/[0-9.]+ 秒、[0-9.e+]+ クロック\/秒/<秒>、<速さ>/'

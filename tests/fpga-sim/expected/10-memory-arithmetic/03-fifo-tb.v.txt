@@ -1,0 +1,3 @@
+-Info: <root>/06-fpga/10-memory-arithmetic/sim/03-fifo-tb.v:41: $dumpvar ignored, as Verilated without --trace
+PASS: 5 語が入れた順に出た
+- <root>/06-fpga/10-memory-arithmetic/sim/03-fifo-tb.v:59: Verilog $finish

@@ -1,0 +1,34 @@
+0 phase=0 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+1 phase=1 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+2 phase=2 coin=100 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+3 phase=3 coin=000 cancel=0 st=0 amount=100 vend=0 out50=0 out10=0 count=80
+4 phase=4 coin=001 cancel=0 st=0 amount=100 vend=0 out50=0 out10=0 count=80
+5 phase=5 coin=000 cancel=0 st=0 amount=110 vend=0 out50=0 out10=0 count=88
+6 phase=6 coin=010 cancel=0 st=0 amount=110 vend=0 out50=0 out10=0 count=88
+7 phase=7 coin=000 cancel=0 st=0 amount=160 vend=0 out50=0 out10=0 count=128
+8 phase=8 coin=000 cancel=0 st=1 amount=160 vend=1 out50=0 out10=0 count=129
+9 phase=9 coin=000 cancel=0 st=2 amount=10 vend=0 out50=0 out10=1 count=12
+10 phase=10 coin=000 cancel=0 st=2 amount=0 vend=0 out50=0 out10=0 count=0
+11 phase=11 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+12 phase=12 coin=100 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+13 phase=13 coin=000 cancel=0 st=0 amount=100 vend=0 out50=0 out10=0 count=80
+14 phase=14 coin=100 cancel=0 st=0 amount=100 vend=0 out50=0 out10=0 count=80
+15 phase=15 coin=000 cancel=0 st=0 amount=200 vend=0 out50=0 out10=0 count=160
+16 phase=16 coin=000 cancel=0 st=1 amount=200 vend=1 out50=0 out10=0 count=161
+17 phase=17 coin=000 cancel=0 st=2 amount=50 vend=0 out50=1 out10=0 count=42
+18 phase=18 coin=000 cancel=0 st=2 amount=0 vend=0 out50=0 out10=0 count=0
+19 phase=19 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+20 phase=20 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+21 phase=21 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+22 phase=22 coin=010 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+23 phase=23 coin=000 cancel=0 st=0 amount=50 vend=0 out50=0 out10=0 count=40
+24 phase=24 coin=000 cancel=1 st=0 amount=50 vend=0 out50=0 out10=0 count=40
+25 phase=25 coin=000 cancel=0 st=2 amount=50 vend=0 out50=1 out10=0 count=42
+26 phase=26 coin=000 cancel=0 st=2 amount=0 vend=0 out50=0 out10=0 count=0
+27 phase=27 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+28 phase=28 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+29 phase=29 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+30 phase=30 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+31 phase=31 coin=000 cancel=0 st=0 amount=0 vend=0 out50=0 out10=0 count=0
+last count=80
+09-vending-counter-tb.v:17: $finish called at 203 (1s)

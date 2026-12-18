@@ -1,0 +1,2 @@
+counter vs lfsr: 300 clocks, mismatches = 0
+- <root>/06-fpga/02-sequential/sim/13-lfsr-counter-tb.v:24: Verilog $finish

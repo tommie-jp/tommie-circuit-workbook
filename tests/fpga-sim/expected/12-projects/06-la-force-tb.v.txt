@@ -1,0 +1,2 @@
+PASS: div=1 off=0
+- <root>/06-fpga/12-projects/sim/06-la-force-tb.v:38: Verilog $finish

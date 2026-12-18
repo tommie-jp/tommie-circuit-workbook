@@ -1,0 +1,30 @@
+step 1 tx_valid=1
+step 1 tx_state=1
+step 1 tx_ready=0
+step 2 txd=0
+step 2 tx_valid=0
+step 3 rx_state=1
+step 11 rx_state=2
+step 17 tx_state=2
+step 18 txd=1
+step 27 rx_bit=1
+step 34 txd=0
+step 43 rx_bit=2
+step 59 rx_bit=3
+step 75 rx_bit=4
+step 91 rx_bit=5
+step 107 rx_bit=6
+step 114 txd=1
+step 123 rx_bit=7
+step 130 txd=0
+step 139 rx_state=3
+step 145 tx_state=3
+step 146 txd=1
+step 155 rx_state=0
+step 155 rx_bit=0
+step 155 rx_valid=1 rx_data=0x41
+step 161 tx_state=0
+step 161 tx_ready=1
+Hi -> 2 bytes: H(0x48) i(0x69)
+Hello World -> Hello World (11)
+queued 70 -> received 63

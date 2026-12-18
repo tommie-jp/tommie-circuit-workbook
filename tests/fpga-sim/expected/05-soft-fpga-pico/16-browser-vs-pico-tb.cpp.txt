@@ -1,0 +1,13 @@
+1 led=0 tick=0 ticks0=0 ticks1=0 count=0
+2 led=0 tick=0 ticks0=0 ticks1=0 count=0
+3 led=0 tick=1 ticks0=0 ticks1=0 count=2
+4 led=1 tick=0 ticks0=1 ticks1=0 count=5
+5 led=1 tick=0 ticks0=1 ticks1=0 count=5
+6 led=1 tick=0 ticks0=1 ticks1=0 count=5
+7 led=1 tick=1 ticks0=1 ticks1=0 count=7
+8 led=0 tick=0 ticks0=0 ticks1=1 count=8
+9 led=0 tick=0 ticks0=0 ticks1=1 count=8
+10 led=0 tick=0 ticks0=0 ticks1=1 count=8
+11 led=0 tick=1 ticks0=0 ticks1=1 count=10
+12 led=1 tick=0 ticks0=1 ticks1=1 count=13
+100: count=101 ticks=25 tick=0 led=1

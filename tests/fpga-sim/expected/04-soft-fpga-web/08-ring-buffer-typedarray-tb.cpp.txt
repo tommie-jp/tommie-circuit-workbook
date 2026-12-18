@@ -1,0 +1,4 @@
+A last=128 (N mod 256=128)
+B head-less ok
+C last=128 head=2000000
+D last=128 head=2000000 ring_size=1024

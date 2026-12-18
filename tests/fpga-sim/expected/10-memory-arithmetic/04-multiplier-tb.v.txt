@@ -1,0 +1,4 @@
+-Info: <root>/06-fpga/10-memory-arithmetic/sim/04-multiplier-tb.v:38: $dumpvar ignored, as Verilated without --trace
+13 x 11: seq=143 op=143 (start の次の立ち上がりから done まで 8 クロック)
+PASS: 13 x 11
+- <root>/06-fpga/10-memory-arithmetic/sim/04-multiplier-tb.v:60: Verilog $finish

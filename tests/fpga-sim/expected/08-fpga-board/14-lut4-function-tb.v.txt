@@ -1,0 +1,4 @@
+parity4: 16 通りのうち 1 が 8 通り
+prime8 : 256 通りのうち素数 54 個
+食い違い 0 件
+14-lut4-function-tb.v:45: $finish called at 256 (1s)

@@ -1,0 +1,11 @@
+start position: legal=0000102004080000 best=19 gain=1 clocks=5
+random games: 1000, positions: 62364, flip checks: 3991296, pick checks: 62364, max clocks: 24
+perft 1: accel 4, ref 4
+perft 2: accel 12, ref 12
+perft 3: accel 56, ref 56
+perft 4: accel 244, ref 244
+perft 5: accel 1396, ref 1396
+perft 6: accel 8200, ref 8200
+perft 7: accel 55092, ref 55092
+perft 8: accel 390216, ref 390216
+PASS

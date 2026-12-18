@@ -1,0 +1,6 @@
+figure 1 of 2-4: 33 ticks, ST differs 0, TM differs 0, pulses 1 (first at 3125 ms)
+figure 2 of 2-4: 41 ticks, ST differs 0, TM differs 0, pulses 0 (first at -1 ms)
+figure 3 of 2-4: 37 ticks, ST differs 0, TM differs 0, pulses 0 (first at -1 ms)
+phase 0..120 ms step 5 (25 runs): runs without exactly one pulse 0
+delay from 880 Hz onset to pulse: 5..125 ms
+13-time-signal-tb.v:93: $finish called at 252807 (1s)

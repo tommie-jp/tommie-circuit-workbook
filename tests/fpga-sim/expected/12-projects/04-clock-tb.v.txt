@@ -1,0 +1,13 @@
+ok after reset: 000000
+ok 0.5 s: 000001
+ok 1 hour: 010000
+ok 23:59:59: 235959
+ok midnight: 000000
+ok min button: 000100
+ok hour x23: 230102
+ok hour x24: 000102
+ok sync 12:29: 120001
+ok sync 12:31: 130000
+ok sync 23:45: 000000
+PASS
+- <root>/06-fpga/12-projects/sim/04-clock-tb.v:91: Verilog $finish

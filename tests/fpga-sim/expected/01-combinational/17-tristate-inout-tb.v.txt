@@ -1,0 +1,17 @@
+# t_ms oe0 a0 oe1 a1 bus_f bus_p
+0 0 0 0 0 z 1
+1 1 0 0 0 0 0
+2 1 1 0 0 1 1
+3 0 0 1 0 0 0
+4 0 0 1 1 1 1
+5 0 0 1 0 0 0
+6 0 0 0 0 z 1
+7 1 0 1 1 x x
+# step oe dout ext_oe ext_val pad din
+0 1 0 0 0 0 0
+1 1 1 0 0 1 1
+2 0 0 0 0 1 1
+3 0 0 1 0 0 0
+4 0 0 1 1 1 1
+5 1 0 1 1 x x
+17-tristate-inout-tb.v:43: $finish called at 14000 (1us)

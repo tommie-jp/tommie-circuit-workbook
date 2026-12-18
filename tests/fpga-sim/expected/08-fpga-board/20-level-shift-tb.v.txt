@@ -1,0 +1,3 @@
+echo: H 2700 クロック・L 2700 クロック (5400 クロック = 2 周期)
+sq の立ち上がりから echo の立ち上がりまで: 58 クロック
+- <root>/06-fpga/08-fpga-board/sim/20-level-shift-tb.v:33: Verilog $finish

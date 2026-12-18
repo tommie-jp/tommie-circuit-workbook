@@ -1,0 +1,39 @@
+  edge   1700.0 us  cs_n=1 sck=0 mosi=0 miso=0 q[3:0]=0
+  edge   1732.2 us  cs_n=1 sck=0 mosi=0 miso=0 q[3:0]=a
+  edge      0.0 us  cs_n=0 sck=0 mosi=1 miso=0 q[3:0]=a
+  edge    100.0 us  cs_n=0 sck=1 mosi=1 miso=0 q[3:0]=a
+  edge    131.2 us  cs_n=0 sck=1 mosi=1 miso=1 q[3:0]=a
+  edge    200.0 us  cs_n=0 sck=0 mosi=0 miso=1 q[3:0]=a
+  edge    300.0 us  cs_n=0 sck=1 mosi=0 miso=1 q[3:0]=a
+  edge    326.2 us  cs_n=0 sck=1 mosi=0 miso=0 q[3:0]=a
+  edge    400.0 us  cs_n=0 sck=0 mosi=1 miso=0 q[3:0]=a
+  edge    500.0 us  cs_n=0 sck=1 mosi=1 miso=0 q[3:0]=a
+  edge    534.2 us  cs_n=0 sck=1 mosi=1 miso=1 q[3:0]=a
+  edge    600.0 us  cs_n=0 sck=0 mosi=0 miso=1 q[3:0]=a
+  edge    700.0 us  cs_n=0 sck=1 mosi=0 miso=1 q[3:0]=a
+  edge    800.0 us  cs_n=0 sck=0 mosi=0 miso=1 q[3:0]=a
+  edge    900.0 us  cs_n=0 sck=1 mosi=0 miso=1 q[3:0]=a
+  edge    937.2 us  cs_n=0 sck=1 mosi=0 miso=0 q[3:0]=a
+  edge   1000.0 us  cs_n=0 sck=0 mosi=1 miso=0 q[3:0]=a
+  edge   1100.0 us  cs_n=0 sck=1 mosi=1 miso=0 q[3:0]=a
+  edge   1132.2 us  cs_n=0 sck=1 mosi=1 miso=1 q[3:0]=a
+  edge   1200.0 us  cs_n=0 sck=0 mosi=0 miso=1 q[3:0]=a
+  edge   1300.0 us  cs_n=0 sck=1 mosi=0 miso=1 q[3:0]=a
+  edge   1327.2 us  cs_n=0 sck=1 mosi=0 miso=0 q[3:0]=a
+  edge   1400.0 us  cs_n=0 sck=0 mosi=1 miso=0 q[3:0]=a
+  edge   1500.0 us  cs_n=0 sck=1 mosi=1 miso=0 q[3:0]=a
+  edge   1535.2 us  cs_n=0 sck=1 mosi=1 miso=1 q[3:0]=a
+  edge   1600.0 us  cs_n=0 sck=0 mosi=1 miso=1 q[3:0]=a
+  edge   1700.0 us  cs_n=1 sck=0 mosi=1 miso=1 q[3:0]=a
+  edge   1730.2 us  cs_n=1 sck=0 mosi=1 miso=1 q[3:0]=5
+SCK   5000 Hz (1 周期 15 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK   1000 Hz (1 周期 77 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK   2000 Hz (1 周期 38 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK   5000 Hz (1 周期 15 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK  10000 Hz (1 周期 8 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK  12000 Hz (1 周期 6 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK  15000 Hz (1 周期 5 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK  19000 Hz (1 周期 4 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK  25000 Hz (1 周期 3 クロック): 256 字のうち q の違い 0、MISO の違い 0
+SCK  30000 Hz (1 周期 3 クロック): 256 字のうち q の違い 0、MISO の違い 228
+SCK  38000 Hz (1 周期 2 クロック): 256 字のうち q の違い 0、MISO の違い 252

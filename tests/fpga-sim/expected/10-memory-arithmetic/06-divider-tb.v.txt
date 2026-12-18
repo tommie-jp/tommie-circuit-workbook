@@ -1,0 +1,5 @@
+-Info: <root>/06-fpga/10-memory-arithmetic/sim/06-divider-tb.v:33: $dumpvar ignored, as Verilated without --trace
+200 / 7: seq q=28 r=4  op q=28 r=4 (start の次の立ち上がりから done まで 8 クロック)
+200 / 0: q=ff r=200 dz=1 (0 クロック)
+PASS: 200 / 7 と 200 / 0
+- <root>/06-fpga/10-memory-arithmetic/sim/06-divider-tb.v:58: Verilog $finish

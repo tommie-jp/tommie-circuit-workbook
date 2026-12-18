@@ -1,0 +1,19 @@
+hello: edge 0 txd=0 at 500038.500 us (start +    0.000 us)
+hello: edge 1 txd=1 at 500870.500 us (start +  832.000 us)
+hello: edge 2 txd=0 at 501078.500 us (start + 1040.000 us)
+hello: edge 3 txd=1 at 501494.500 us (start + 1456.000 us)
+hello: edge 4 txd=0 at 501702.500 us (start + 1664.000 us)
+hello: edge 5 txd=1 at 501910.500 us (start + 1872.000 us)
+hello: edge 6 txd=0 at 502144.500 us (start + 2106.000 us)
+hello: edge 7 txd=1 at 502352.500 us (start + 2314.000 us)
+hello: edge 8 txd=0 at 502560.500 us (start + 2522.000 us)
+hello: edge 9 txd=1 at 502976.500 us (start + 2938.000 us)
+hello: edge 10 txd=0 at 503184.500 us (start + 3146.000 us)
+hello: edge 11 txd=1 at 503392.500 us (start + 3354.000 us)
+hello: edge 12 txd=0 at 503808.500 us (start + 3770.000 us)
+hello: edge 13 txd=1 at 504016.500 us (start + 3978.000 us)
+hello: edge 14 txd=0 at 504250.500 us (start + 4212.000 us)
+hello: edge 15 txd=1 at 504458.500 us (start + 4420.000 us)
+bytes 256, errors 0
+PASS
+- <root>/06-fpga/07-serial/sim/01-uart-tx-tb.v:77: Verilog $finish

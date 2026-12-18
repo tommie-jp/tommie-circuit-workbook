@@ -1,0 +1,22 @@
+head after init=2, first samples rst/timer: [rst=1 timer=499] [rst=1 timer=499] [rst=0 timer=0]
+no button:
+  step 500 -> YELLOW  (timer=99, g0 y1 r0 w0)
+  step 600 -> RED  (timer=299, g0 y0 r1 w0)
+  step 900 -> GREEN  (timer=499, g1 y0 r0 w0)
+  step 1400 -> YELLOW  (timer=99, g0 y1 r0 w0)
+  step 1500 -> RED  (timer=299, g0 y0 r1 w0)
+press at 200:
+  step 200 btn_req=1
+  step 500 -> YELLOW  (timer=99, g0 y1 r0 w0)
+  step 600 -> WALK  (timer=399, g0 y0 r1 w1)
+  step 1000 -> GREEN  (timer=499, g1 y0 r0 w0)
+  step 1000 btn_req=0
+press at 700:
+  step 500 -> YELLOW  (timer=99, g0 y1 r0 w0)
+  step 600 -> RED  (timer=299, g0 y0 r1 w0)
+  step 700 btn_req=1
+  step 900 -> GREEN  (timer=499, g1 y0 r0 w0)
+  step 1400 -> YELLOW  (timer=99, g0 y1 r0 w0)
+  step 1500 -> WALK  (timer=399, g0 y0 r1 w1)
+  step 1900 -> GREEN  (timer=499, g1 y0 r0 w0)
+  step 1900 btn_req=0

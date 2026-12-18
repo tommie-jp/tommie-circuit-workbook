@@ -1,0 +1,32 @@
+  edge   429.000 us  cs_n=1 sck=0 mosi=0 miso=0
+transfer 1: CS low  429.0 us, QA-QH = 01011010 (0x5a)  ok(GP25) = 0
+  edge    26.000 us  cs_n=0 sck=1 mosi=1 miso=0
+  edge    26.000 us  cs_n=0 sck=1 mosi=1 miso=1
+  edge    52.000 us  cs_n=0 sck=0 mosi=0 miso=1
+  edge    78.000 us  cs_n=0 sck=1 mosi=0 miso=1
+  edge    78.000 us  cs_n=0 sck=1 mosi=0 miso=0
+  edge   104.000 us  cs_n=0 sck=0 mosi=1 miso=0
+  edge   130.000 us  cs_n=0 sck=1 mosi=1 miso=0
+  edge   130.000 us  cs_n=0 sck=1 mosi=1 miso=1
+  edge   156.000 us  cs_n=0 sck=0 mosi=0 miso=1
+  edge   182.000 us  cs_n=0 sck=1 mosi=0 miso=1
+  edge   208.000 us  cs_n=0 sck=0 mosi=0 miso=1
+  edge   234.000 us  cs_n=0 sck=1 mosi=0 miso=1
+  edge   234.000 us  cs_n=0 sck=1 mosi=0 miso=0
+  edge   260.000 us  cs_n=0 sck=0 mosi=1 miso=0
+  edge   286.000 us  cs_n=0 sck=1 mosi=1 miso=0
+  edge   286.000 us  cs_n=0 sck=1 mosi=1 miso=1
+  edge   312.000 us  cs_n=0 sck=0 mosi=0 miso=1
+  edge   338.000 us  cs_n=0 sck=1 mosi=0 miso=1
+  edge   338.000 us  cs_n=0 sck=1 mosi=0 miso=0
+  edge   364.000 us  cs_n=0 sck=0 mosi=1 miso=0
+  edge   390.000 us  cs_n=0 sck=1 mosi=1 miso=0
+  edge   390.000 us  cs_n=0 sck=1 mosi=1 miso=1
+  edge   416.000 us  cs_n=0 sck=0 mosi=1 miso=1
+transfer 2: CS low  429.0 us, QA-QH = 10100101 (0xa5)  ok(GP25) = 1
+transfer 3: CS low  429.0 us, QA-QH = 01011010 (0x5a)  ok(GP25) = 1
+transfer 4: CS low  429.0 us, QA-QH = 10100101 (0xa5)  ok(GP25) = 1
+transfer 5: CS low  429.0 us, QA-QH = 01011010 (0x5a)  ok(GP25) = 1
+transfer 6: CS low  429.0 us, QA-QH = 10100101 (0xa5)  ok(GP25) = 1
+SCK rising edges: 48 (6 transfers x 8)
+- <root>/06-fpga/07-serial/sim/04-spi-master-tb.v:51: Verilog $finish

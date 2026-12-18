@@ -1,0 +1,10 @@
+フレームの長さ: 3474 クロック (busy の幅)
+- <root>/06-fpga/16-ethernet-10base-t/sim/02-tx-frame-tb.v:33: Verilog $finish
+合った  シンボルの数 (プリアンブルから FCS まで): 1152
+合った  TP_IDL の HIGH のシンボルの数: 6
+合った  プリアンブルと SFD: 55555555555555d5
+合った  データ 60 バイト: ffffffffffff0200…
+合った  FCS (zlib.crc32 と): 83fb6662
+合った  IP ヘッダの検査和 (足し直すと 0): 0
+宛先 ff:ff:ff:ff:ff:ff  送り元 02:00:00:00:00:02  EtherType 0x0800
+IP 192.168.1.251 → 255.255.255.255  UDP 1234 → 1234  データ 'FPGA 10BASE-T 16-2'

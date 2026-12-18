@@ -1,0 +1,38 @@
+lint cpu8i・cpu8i_sys: 0 warnings
+[verilator] main: 割り込み無しで OUT 3 回、HLT まで 744 クロック
+  周期 60: OUT 55 55 55、受け付け 18 回、落とした要求 0、ticks 18、1140 クロック (= 744 + 22 x 18)
+  周期 40: OUT 55 55 55、受け付け 39 回、落とした要求 0、ticks 39、1602 クロック (= 744 + 22 x 39)
+  周期 19: OUT 55 55 55、受け付け 240 回、落とした要求 76、ticks 240、6024 クロック (= 744 + 22 x 240)
+  周期 7: OUT 55 55 55、受け付け 240 回、落とした要求 619、ticks 240、6024 クロック (= 744 + 22 x 240)
+main: 周期 7〜60 の 54 通りで、合わなかった項目 0
+main: 周期 30〜60 で、irq が上がってから iack が上がるまで 1〜3 クロック
+PASS
+[iverilog] main: 割り込み無しで OUT 3 回、HLT まで 744 クロック
+  周期 60: OUT 55 55 55、受け付け 18 回、落とした要求 0、ticks 18、1140 クロック (= 744 + 22 x 18)
+  周期 40: OUT 55 55 55、受け付け 39 回、落とした要求 0、ticks 39、1602 クロック (= 744 + 22 x 39)
+  周期 19: OUT 55 55 55、受け付け 240 回、落とした要求 76、ticks 240、6024 クロック (= 744 + 22 x 240)
+  周期 7: OUT 55 55 55、受け付け 240 回、落とした要求 619、ticks 240、6024 クロック (= 744 + 22 x 240)
+main: 周期 7〜60 の 54 通りで、合わなかった項目 0
+main: 周期 30〜60 で、irq が上がってから iack が上がるまで 1〜3 クロック
+PASS
+[verilator] nosave: 周期 7〜60 の 54 通りのうち、和が狂ったのは 54 通り
+PASS
+[iverilog] nosave: 周期 7〜60 の 54 通りのうち、和が狂ったのは 54 通り
+PASS
+[verilator] wait: OUT の並び 1 2 3 4 5 (5 回、279 クロック)
+PASS
+[iverilog] wait: OUT の並び 1 2 3 4 5 (5 回、279 クロック)
+PASS
+[verilator] masked: irq = 1 のまま、受け付け 0 回、最後の OUT = 55、HLT まで 261 クロック
+PASS
+[iverilog] masked: irq = 1 のまま、受け付け 0 回、最後の OUT = 55、HLT まで 261 クロック
+PASS
+[verilator] masked: irq = 1 のまま、受け付け 0 回、最後の OUT = 143、HLT まで 156 クロック
+PASS
+[iverilog] masked: irq = 1 のまま、受け付け 0 回、最後の OUT = 143、HLT まで 156 クロック
+PASS
+[verilator] masked: irq = 1 のまま、受け付け 0 回、最後の OUT = 233、HLT まで 357 クロック
+PASS
+[iverilog] masked: irq = 1 のまま、受け付け 0 回、最後の OUT = 233、HLT まで 357 クロック
+PASS
+PASS (全部)

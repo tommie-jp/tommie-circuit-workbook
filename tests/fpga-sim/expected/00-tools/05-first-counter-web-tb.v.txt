@@ -1,0 +1,14 @@
+clk 1 count=1
+clk 2 count=2
+clk 3 count=3
+clk 4 count=4
+clk 5 count=5
+clk 6 count=6
+clk 7 count=7
+clk 8 count=8
+clk 9 count=9
+clk 10 count=10
+clk 255 count=255
+clk 256 count=0
+clk 257 count=1
+- <root>/06-fpga/00-tools/sim/05-first-counter-web-tb.v:13: Verilog $finish

@@ -1,0 +1,5 @@
+released 40 ms: hhmm=0000
+S1 once:        hhmm=0100
+S2 once:        hhmm=0101
+PASS
+- <root>/06-fpga/12-projects/sim/04-clock-20k-tb.v:26: Verilog $finish

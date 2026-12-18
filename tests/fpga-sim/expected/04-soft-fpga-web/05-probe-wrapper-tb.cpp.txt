@@ -1,0 +1,7 @@
+step  2 clk_cnt=14 txd=0
+step  3 clk_cnt=13 txd=0
+step 16 clk_cnt= 0 txd=0
+step 17 clk_cnt=15 txd=0
+step 18 clk_cnt=14 txd=1
+step 19 clk_cnt=13 txd=1
+step 20 clk_cnt=12 txd=1

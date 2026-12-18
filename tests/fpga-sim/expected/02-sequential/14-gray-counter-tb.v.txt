@@ -1,0 +1,21 @@
+-Info: <root>/06-fpga/02-sequential/sim/14-gray-counter-tb.v:48: $dumpvar ignored, as Verilated without --trace
+bin=0001 gray=0001  changed bits: bin 1 gray 1
+bin=0010 gray=0011  changed bits: bin 2 gray 1
+bin=0011 gray=0010  changed bits: bin 1 gray 1
+bin=0100 gray=0110  changed bits: bin 3 gray 1
+bin=0101 gray=0111  changed bits: bin 1 gray 1
+bin=0110 gray=0101  changed bits: bin 2 gray 1
+bin=0111 gray=0100  changed bits: bin 1 gray 1
+bin=1000 gray=1100  changed bits: bin 4 gray 1
+bin=1001 gray=1101  changed bits: bin 1 gray 1
+bin=1010 gray=1111  changed bits: bin 2 gray 1
+bin=1011 gray=1110  changed bits: bin 1 gray 1
+bin=1100 gray=1010  changed bits: bin 3 gray 1
+bin=1101 gray=1011  changed bits: bin 1 gray 1
+bin=1110 gray=1001  changed bits: bin 2 gray 1
+bin=1111 gray=1000  changed bits: bin 1 gray 1
+bin=0000 gray=0000  changed bits: bin 4 gray 1
+16 steps: bin toggles=30 (max 4 per step), gray toggles=16 (max 1 per step)
+gray2bin mismatches=0
+mixed read: bin up to 16 values (from 0111), gray up to 2 values (from 0000)
+- <root>/06-fpga/02-sequential/sim/14-gray-counter-tb.v:69: Verilog $finish

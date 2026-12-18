@@ -1,0 +1,7 @@
+no input: 300 frames, lit pixels in frame 0 = 946, paddle hits 0, points 7 (first at frame 39), score 0-7
+hold up (left): 30 frames, lit pixels in frame 0 = 946, paddle hits 0, points 0 (first at frame -1), score 0-0
+  left paddle top after holding up: 2
+both auto: 3600 frames, lit pixels in frame 0 = 946, paddle hits 51, points 0 (first at frame -1), score 0-0
+random keys: 10000 frames, lit pixels in frame 0 = 946, paddle hits 59, points 146 (first at frame 179), score 7-9
+sound: 2660 frames (hit 110, wall/score 2550), rising edges per frame: hit tone 7..7, low tone 4..4, wall bounces 102
+PASS

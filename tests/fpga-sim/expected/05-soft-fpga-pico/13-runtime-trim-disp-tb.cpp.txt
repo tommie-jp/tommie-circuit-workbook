@@ -1,0 +1,3 @@
+count reached 9
+- <root>/06-fpga/05-soft-fpga-pico/sim/13-runtime-trim-disp.v:13: Verilog $finish
+p_disp: gotFinish=1 after 10 clocks, count=10

@@ -1,0 +1,2 @@
+cla4: 512 通りを試し、食い違いは 0 件
+- <root>/06-fpga/01-combinational/sim/15-carry-lookahead-cla4-tb.v:19: Verilog $finish

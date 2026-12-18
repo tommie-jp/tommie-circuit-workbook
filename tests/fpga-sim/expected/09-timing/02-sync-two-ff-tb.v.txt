@@ -1,0 +1,8 @@
+-Info: <root>/06-fpga/09-timing/sim/02-sync-two-ff-tb.v:32: $dumpvar ignored, as Verilated without --trace
+  166.7 ns: Q が 1 に。入力が 1 になってから  66.7 ns (1.80 クロック)
+  463.0 ns: Q が 0 に。入力が 0 になってから  63.0 ns (1.70 クロック)
+  907.4 ns: Q が 1 に。入力が 1 になってから  47.4 ns (1.28 クロック)
+  944.5 ns: Q が 0 に。入力が 0 になってから  54.5 ns (1.47 クロック)
+ 1055.6 ns: Q が 1 に。入力が 1 になってから  65.6 ns (1.77 クロック)
+Q の変わり目 5 回
+- <root>/06-fpga/09-timing/sim/02-sync-two-ff-tb.v:43: Verilog $finish

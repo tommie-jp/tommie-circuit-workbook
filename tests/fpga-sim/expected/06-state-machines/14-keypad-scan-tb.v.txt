@@ -1,0 +1,4 @@
+16 keys with 5 ms bounce: valid 16, wrong code 0, keys not exactly once 0
+press to valid: 16..27 ms
+PASS
+14-keypad-scan-tb.v:56: $finish called at 2842592 (1s)

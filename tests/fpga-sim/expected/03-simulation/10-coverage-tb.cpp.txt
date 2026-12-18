@@ -1,0 +1,52 @@
+== good 2
+op 2 種類・512 通りで不一致 0 件
+終了コード 0
+Coverage Summary:
+  line      :  60.0% ( 3/ 5)
+  toggle    :  90.0% (27/30)
+  branch    :   0.0% ( 0/ 0)
+  expr      :   0.0% ( 0/ 0)
+  fsm_state :   0.0% ( 0/ 0)
+  fsm_arc   :   0.0% ( 0/ 0)
+Annotation Summary:
+  lines with all attached points covered : 66.7%  (8/12)
+See lines with '%00' in ann-good-2
+== good 4
+op 4 種類・1024 通りで不一致 0 件
+終了コード 0
+Coverage Summary:
+  line      : 100.0% ( 5/ 5)
+  toggle    :  96.7% (29/30)
+  branch    :   0.0% ( 0/ 0)
+  expr      :   0.0% ( 0/ 0)
+  fsm_state :   0.0% ( 0/ 0)
+  fsm_arc   :   0.0% ( 0/ 0)
+Annotation Summary:
+  lines with all attached points covered : 91.7%  (11/12)
+See lines with '%00' in ann-good-4
+== bad 2
+op 2 種類・512 通りで不一致 0 件
+終了コード 0
+Coverage Summary:
+  line      :  60.0% ( 3/ 5)
+  toggle    :  90.0% (27/30)
+  branch    :   0.0% ( 0/ 0)
+  expr      :   0.0% ( 0/ 0)
+  fsm_state :   0.0% ( 0/ 0)
+  fsm_arc   :   0.0% ( 0/ 0)
+Annotation Summary:
+  lines with all attached points covered : 66.7%  (8/12)
+See lines with '%00' in ann-bad-2
+== bad 4
+op 4 種類・1024 通りで不一致 175 件
+終了コード 1
+Coverage Summary:
+  line      : 100.0% ( 5/ 5)
+  toggle    :  96.7% (29/30)
+  branch    :   0.0% ( 0/ 0)
+  expr      :   0.0% ( 0/ 0)
+  fsm_state :   0.0% ( 0/ 0)
+  fsm_arc   :   0.0% ( 0/ 0)
+Annotation Summary:
+  lines with all attached points covered : 91.7%  (11/12)
+See lines with '%00' in ann-bad-4

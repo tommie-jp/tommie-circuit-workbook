@@ -1,0 +1,8 @@
+GCC (nonexistent-gcc) が無いので、置いてある 13-hello.hex を使う
+lint: 警告 43 件のうち、枠と差し口のファイルは 0 件
+UART: "Hello, RISC-V!\n" (15 字、フレーミングの誤り 0)
+命令 68 個: ADDI 19 LBU 15 SW 16 BEQ 0 BNE 15 LUI 1 JAL 1 JALR 1 ほか 0
+最初のスタートビット: 43 クロックめ。UART を待ったのは 32438 クロック
+halt: exit_code = 0、68 命令、32852 クロック (待ちを除くと 414)、trap = 0、bad_addr = 0
+Verilator と iverilog で、出力も命令の記録 (69 行) も同じ
+PASS

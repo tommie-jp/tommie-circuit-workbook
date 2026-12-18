@@ -1,0 +1,18 @@
+-Info: <root>/06-fpga/02-sequential/sim/09-decimal-counter-tb.v:18: $dumpvar ignored, as Verilated without --trace
+clock 1: tens=0 ones=1 carry=0
+clock 2: tens=0 ones=2 carry=0
+clock 3: tens=0 ones=3 carry=0
+clock 4: tens=0 ones=4 carry=0
+clock 5: tens=0 ones=5 carry=0
+clock 6: tens=0 ones=6 carry=0
+clock 7: tens=0 ones=7 carry=0
+clock 8: tens=0 ones=8 carry=0
+clock 9: tens=0 ones=9 carry=0
+clock 10: tens=1 ones=0 carry=0
+clock 11: tens=1 ones=1 carry=0
+clock 12: tens=1 ones=2 carry=0
+clock 98: tens=9 ones=8 carry=0
+clock 99: tens=9 ones=9 carry=1
+clock 100: tens=0 ones=0 carry=0
+clock 101: tens=0 ones=1 carry=0
+- <root>/06-fpga/02-sequential/sim/09-decimal-counter-tb.v:26: Verilog $finish

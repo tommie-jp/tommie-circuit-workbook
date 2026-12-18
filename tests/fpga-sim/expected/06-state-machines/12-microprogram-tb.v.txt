@@ -1,0 +1,5 @@
+seq_rom vs seq_moore: 100000 bits, detections 6299, mismatches 0
+mul_uctl vs mul_ctl: 100000 clocks, mismatches 0
+mul_uctl + mul_dp: 65536 products, wrong 0, clocks != 2b+2 0
+PASS
+12-microprogram-tb.v:60: $finish called at 170738256 (1s)

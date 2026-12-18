@@ -1,0 +1,11 @@
+go = 1
+cycle5           codes  8, undefined  3 (all lamps off  3): back in 1 clock  3, later  0 (max 0), never  0
+cycle5_stay      codes  8, undefined  3 (all lamps off  3): back in 1 clock  0, later  0 (max 0), never  3
+cycle5_syn       codes 32, undefined 27 (all lamps off  1): back in 1 clock  0, later  0 (max 0), never 27
+cycle5_keep_syn  codes  8, undefined  3 (all lamps off  3): back in 1 clock  3, later  0 (max 0), never  0
+go = 0
+cycle5           codes  8, undefined  3 (all lamps off  3): back in 1 clock  3, later  0 (max 0), never  0
+cycle5_stay      codes  8, undefined  3 (all lamps off  3): back in 1 clock  0, later  0 (max 0), never  3
+cycle5_syn       codes 32, undefined 27 (all lamps off  1): back in 1 clock  1, later 25 (max 4), never  1
+cycle5_keep_syn  codes  8, undefined  3 (all lamps off  3): back in 1 clock  3, later  0 (max 0), never  0
+11-undefined-state-tb.v:70: $finish called at 19116 (1s)

@@ -1,0 +1,32 @@
+TXD      0.0 0
+SMP    132.5 1
+SMP    145.5 0
+TXD    218.4 1
+SMP    340.5 1
+SMP    353.5 0
+TXD    436.8 0
+SMP    548.5 1
+SMP    561.5 0
+TXD    655.2 1
+SMP    756.5 1
+SMP    769.5 0
+TXD    873.6 0
+SMP    964.5 1
+SMP    977.5 0
+TXD   1092.0 1
+SMP   1172.5 1
+SMP   1185.5 0
+TXD   1310.4 0
+SMP   1380.5 1
+SMP   1393.5 0
+TXD   1528.8 1
+SMP   1588.5 1
+SMP   1601.5 0
+TXD   1747.2 0
+SMP   1796.5 1
+SMP   1809.5 0
+TXD   1965.6 1
+SMP   2004.5 1
+SMP   2017.5 0
+data 55 valid-seen frame_err 0
+- <root>/06-fpga/07-serial/sim/06-baud-tolerance-fig4-tb.v:26: Verilog $finish

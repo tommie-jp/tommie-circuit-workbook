@@ -1,0 +1,23 @@
+lint cpu8・cpu8_sys: 0 warnings
+[verilator] sum: n = 10 で OUT = 55、HLT まで 261 クロック
+sum: n = 0〜22 の 23 通りで、違ったのは 0 通り
+PASS
+[iverilog] sum: n = 10 で OUT = 55、HLT まで 261 クロック
+sum: n = 0〜22 の 23 通りで、違ったのは 0 通り
+PASS
+[verilator] mul: 13 x 11 で OUT = 143、HLT まで 156 クロック
+mul: a x b < 256 の 1968 組で、違ったのは 0 組
+PASS
+[iverilog] mul: 13 x 11 で OUT = 143、HLT まで 156 クロック
+mul: a x b < 256 の 1968 組で、違ったのは 0 組
+PASS
+[verilator] fib: OUT の並び 1 1 2 3 5 8 13 21 34 55 89 144 233 (13 個)、HLT まで 357 クロック
+PASS
+[iverilog] fib: OUT の並び 1 1 2 3 5 8 13 21 34 55 89 144 233 (13 個)、HLT まで 357 クロック
+PASS
+[verilator] ops: OUT の並び 5a 0a fa 05 00 fe ff 42 (8 個)
+PASS
+[iverilog] ops: OUT の並び 5a 0a fa 05 00 fe ff 42 (8 個)
+PASS
+SKIP 合成 (OSS CAD Suite が無い: /nonexistent)
+PASS (全部)

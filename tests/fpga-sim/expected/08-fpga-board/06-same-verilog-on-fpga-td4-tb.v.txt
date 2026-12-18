@@ -1,0 +1,13 @@
+after TD4 clock  0: pc=1 out=0011
+after TD4 clock  1: pc=2 out=0110
+after TD4 clock  2: pc=3 out=1100
+after TD4 clock  3: pc=4 out=1000
+after TD4 clock  4: pc=5 out=1000
+after TD4 clock  5: pc=6 out=1100
+after TD4 clock  6: pc=7 out=0110
+after TD4 clock  7: pc=8 out=0011
+after TD4 clock  8: pc=9 out=0001
+after TD4 clock  9: pc=0 out=0001
+after TD4 clock 10: pc=1 out=0011
+after TD4 clock 11: pc=2 out=0110
+- <root>/06-fpga/08-fpga-board/sim/06-same-verilog-on-fpga-td4-tb.v:18: Verilog $finish

@@ -1,0 +1,4 @@
+-Info: <root>/06-fpga/11-cpu/sim/04-td4-74-wave-tb.v:19: $dumpvar ignored, as Verilated without --trace
+A = 9 (9 のはず)
+PASS
+- <root>/06-fpga/11-cpu/sim/04-td4-74-wave-tb.v:26: Verilog $finish

@@ -1,0 +1,23 @@
+-Info: <root>/06-fpga/10-memory-arithmetic/sim/07-fir-tb.v:28: $dumpvar ignored, as Verilated without --trace
+  15 us の立ち上がりの後  x=160  y=  0
+  25 us の立ち上がりの後  x=  0  y= 10
+  35 us の立ち上がりの後  x=  0  y= 40
+  45 us の立ち上がりの後  x=  0  y= 60
+  55 us の立ち上がりの後  x=  0  y= 40
+  65 us の立ち上がりの後  x=  0  y= 10
+  75 us の立ち上がりの後  x=160  y=  0
+  85 us の立ち上がりの後  x=160  y= 10
+  95 us の立ち上がりの後  x=160  y= 50
+ 105 us の立ち上がりの後  x=160  y=110
+ 115 us の立ち上がりの後  x=160  y=150
+ 125 us の立ち上がりの後  x=160  y=160
+ 135 us の立ち上がりの後  x=255  y=160
+ 145 us の立ち上がりの後  x=  0  y=166
+ 155 us の立ち上がりの後  x=255  y=174
+ 165 us の立ち上がりの後  x=  0  y=162
+ 175 us の立ち上がりの後  x=255  y=138
+ 185 us の立ち上がりの後  x=  0  y=128
+ 195 us の立ち上がりの後  x=255  y=128
+ 205 us の立ち上がりの後  x=  0  y=128
+PASS: 乱数 10000 標本とも参照のモデルと同じ
+- <root>/06-fpga/10-memory-arithmetic/sim/07-fir-tb.v:50: Verilog $finish

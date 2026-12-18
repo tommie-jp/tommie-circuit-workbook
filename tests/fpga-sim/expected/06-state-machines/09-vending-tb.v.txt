@@ -1,0 +1,5 @@
+clocks 200000, paid 1597370 yen, vends 8623, change 50x4269 10x9047, left 0 yen
+cancels 1263, coins refused while closed 7650, max amount 240 yen
+paid - (150*vends + change + left) = 0, rule errors 0
+PASS
+09-vending-tb.v:55: $finish called at 2000016 (1s)

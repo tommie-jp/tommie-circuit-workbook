@@ -1,0 +1,24 @@
+clk 2305 la 1
+clk 4015 la 0
+clk 4609 la 1
+clk 6751 la 0
+clk 6913 la 1
+clk 9208 la 0
+clk 9217 la 1
+clk 11332 la 0
+clk 11521 la 1
+clk 13186 la 0
+clk 13825 la 1
+clk 14914 la 0
+clk 16129 la 1
+600000 ビットのうち 1 は 298744 (平均 0.4979)
+- <root>/06-fpga/10-memory-arithmetic/sim/10-pwm-dac-tb.v:26: Verilog $finish
+fo 999.93 Hz amp 1.3792 Vp = 12.79 dBm, mean 1.6437 V
+ h2 133.5842 mV -20.3 dBc -7.5 dBm
+ h3 19.2639 mV -37.1 dBc -24.3 dBm
+ h4 3.5556 mV -51.8 dBc -39.0 dBm
+ h5 0.5591 mV -67.8 dBc -55.1 dBm
+ other max 0-20000: 11720 Hz -23.0 dBc -10.2 dBm
+ other max 20000-100000: 23440 Hz -34.2 dBc -21.4 dBm
+ other max 100000-1.5e+06: 105470 Hz -59.0 dBc -46.2 dBm
+ fit amp 1.3793 V, resid rms 160.02 mV, resid pp 889.8 mV, SNR 15.7 dB

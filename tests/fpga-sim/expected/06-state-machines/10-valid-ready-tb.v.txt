@@ -1,0 +1,7 @@
+valid 100% ready 100%: words/clock half 0.499 full 0.999 skid 0.999, errors 0 0 0
+valid 100% ready 50%: words/clock half 0.334 full 0.502 skid 0.502, errors 0 0 0
+valid 50% ready 100%: words/clock half 0.400 full 0.500 skid 0.500, errors 0 0 0
+valid 70% ready 70%: words/clock half 0.395 full 0.567 skid 0.588, errors 0 0 0
+broken stage (valid 70% ready 70%): errors 58583
+PASS
+10-valid-ready-tb.v:112: $finish called at 4000076 (1s)

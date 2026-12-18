@@ -1,0 +1,8 @@
+-Info: <root>/06-fpga/02-sequential/sim/13-lfsr-tb.v:31: $dumpvar ignored, as Verilated without --trace
+q4: 1 2 4 9 3 6 13 10 5 11 7 15 14 12 8 1 2
+q8z after 16 clocks = 0
+period x^8+x^6+x^5+x^4+1 = 255
+distinct values in one period = 255 (zero seen = 0)
+ones in bit_out over one period = 128, zeros = 127
+period x^8+x^4+1 = 12
+- <root>/06-fpga/02-sequential/sim/13-lfsr-tb.v:60: Verilog $finish

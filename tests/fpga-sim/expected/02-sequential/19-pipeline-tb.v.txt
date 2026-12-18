@@ -1,0 +1,10 @@
+-Info: <root>/06-fpga/02-sequential/sim/19-pipeline-tb.v:49: $dumpvar ignored, as Verilated without --trace
+t=30 us comb  y=10
+t=40 us comb  y=100
+t=40 us pipe  y=10
+t=50 us comb  y=1020
+t=50 us pipe  y=100
+t=60 us pipe  y=1020
+first input taken at 15 us, first comb y at 30 us, first pipe y at 40 us
+vectors in=1003 comb out=1003 mismatches=0, pipe out=1003 mismatches=0
+- <root>/06-fpga/02-sequential/sim/19-pipeline-tb.v:66: Verilog $finish

@@ -1,0 +1,13 @@
+-Info: <root>/06-fpga/12-projects/sim/01-reversi-accel-wave-tb.v:29: $dumpvar ignored, as Verilated without --trace
+t=5 start=0 busy=0 done=0 cand=0 best=0 gain=0
+t=15 start=1 busy=0 done=0 cand=0 best=0 gain=0
+t=25 start=0 busy=1 done=0 cand=41 best=0 gain=0
+t=35 start=0 busy=1 done=0 cand=42 best=41 gain=2
+t=45 start=0 busy=1 done=0 cand=59 best=42 gain=3
+t=55 start=0 busy=1 done=0 cand=61 best=42 gain=3
+t=65 start=0 busy=1 done=0 cand=63 best=42 gain=3
+t=75 start=0 busy=1 done=0 cand=0 best=63 gain=2
+t=85 start=0 busy=0 done=1 cand=0 best=63 gain=2
+t=95 start=0 busy=0 done=0 cand=0 best=63 gain=2
+PASS: best=h8 gain=2, legal=a800060000000000
+- <root>/06-fpga/12-projects/sim/01-reversi-accel-wave-tb.v:37: Verilog $finish

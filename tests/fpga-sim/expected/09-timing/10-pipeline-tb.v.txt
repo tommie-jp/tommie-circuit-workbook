@@ -1,0 +1,6 @@
+クロック 2: sum8 = 0x00000008
+クロック 3: sum8 = 0xfffffff8
+クロック 4: sum8_pipe = 0x00000008
+クロック 5: sum8_pipe = 0xfffffff8
+合っていた回数 24、違っていた回数 0
+10-pipeline-tb.v:35: $finish called at 629646 (1ps)

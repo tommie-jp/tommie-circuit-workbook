@@ -1,0 +1,32 @@
+-Info: <root>/06-fpga/02-sequential/sim/12-ring-johnson-tb.v:41: $dumpvar ignored, as Verilated without --trace
+-- reset: ring=0001 john=0000
+t=16000 ring=0010 fix=0010 john=0001 s=00000010
+t=26000 ring=0100 fix=0100 john=0011 s=00000100
+t=36000 ring=1000 fix=1000 john=0111 s=00001000
+t=46000 ring=0001 fix=0001 john=1111 s=00010000
+t=56000 ring=0010 fix=0010 john=1110 s=00100000
+t=66000 ring=0100 fix=0100 john=1100 s=01000000
+t=76000 ring=1000 fix=1000 john=1000 s=10000000
+t=86000 ring=0001 fix=0001 john=0000 s=00000001
+t=96000 ring=0010 fix=0010 john=0001 s=00000010
+-- load 0110: ring=0110 fix=0110 john=0110
+t=116000 ring=1100 fix=1100 john=1101 s=01010010
+t=126000 ring=1001 fix=1000 john=1010 s=10100100
+t=136000 ring=0011 fix=0001 john=0100 s=01001001
+t=146000 ring=0110 fix=0010 john=1001 s=10010010
+t=156000 ring=1100 fix=0100 john=0010 s=00100101
+-- load 0000: ring=0000 fix=0000 john=0000
+t=176000 ring=0000 fix=0001 john=0001 s=00000010
+t=186000 ring=0000 fix=0010 john=0011 s=00000100
+t=196000 ring=0000 fix=0100 john=0111 s=00001000
+t=206000 ring=0000 fix=1000 john=1111 s=00010000
+-- load 0101: ring=0101 fix=0101 john=0101
+t=226000 ring=1010 fix=1010 john=1011 s=10010100
+t=236000 ring=0101 fix=0100 john=0110 s=00101001
+t=246000 ring=1010 fix=1000 john=1101 s=01010010
+t=256000 ring=0101 fix=0001 john=1010 s=10100100
+t=266000 ring=1010 fix=0010 john=0100 s=01001001
+t=276000 ring=0101 fix=0100 john=1001 s=10010010
+t=286000 ring=1010 fix=1000 john=0010 s=00100101
+t=296000 ring=0101 fix=0001 john=0101 s=01001010
+- <root>/06-fpga/02-sequential/sim/12-ring-johnson-tb.v:49: Verilog $finish

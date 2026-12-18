@@ -1,0 +1,14 @@
+bits 100000, mismatches with reference 0
+            width  state moves  bit flips  flips/move
+binary      3      71518        105759      1.479
+one-hot     5      71518        143036      2.000
+gray        3      71518        93285      1.304
+onehot-2   5      71518        143036      2.000
+PASS
+forced:   binary 111  one-hot 00011  gray 101  onehot-2 00011
+clk +1:  binary 000  one-hot 00001  gray 000  onehot-2 00101
+clk +2:  binary 000  one-hot 00001  gray 000  onehot-2 00001
+clk +3:  binary 001  one-hot 00010  gray 001  onehot-2 00010
+clk +4:  binary 010  one-hot 00100  gray 011  onehot-2 00100
+clk +5:  binary 011  one-hot 01000  gray 010  onehot-2 01000
+- <root>/06-fpga/06-state-machines/sim/05-state-encoding-tb.v:74: Verilog $finish

@@ -1,0 +1,5 @@
+DIP1=0 DIP2=0  out=0010 (AND OR NOT 0)  led_n=1101
+DIP1=0 DIP2=1  out=0110 (AND OR NOT 0)  led_n=1001
+DIP1=1 DIP2=0  out=0100 (AND OR NOT 0)  led_n=1011
+DIP1=1 DIP2=1  out=1100 (AND OR NOT 0)  led_n=0011
+- <root>/06-fpga/08-fpga-board/sim/06-same-verilog-on-fpga-gates-tb.v:15: Verilog $finish

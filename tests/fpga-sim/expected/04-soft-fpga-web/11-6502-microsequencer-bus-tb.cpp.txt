@@ -1,0 +1,13 @@
+ 0 addr=0300 data=03 we=0 sync=0 state=JMP1
+ 1 addr=0301 data=A9 we=0 sync=1 state=DECODE
+ 2 addr=0302 data=AA we=0 sync=0 state=FETCH
+ 3 addr=0303 data=85 we=0 sync=1 state=DECODE
+ 4 addr=0010 data=AA we=1 sync=0 state=ZP0
+ 5 addr=0304 data=AA we=0 sync=0 state=FETCH
+ 6 addr=0305 data=A5 we=0 sync=1 state=DECODE
+ 7 addr=0010 data=10 we=0 sync=0 state=ZP0
+ 8 addr=0306 data=AA we=0 sync=0 state=FETCH
+ 9 addr=0307 data=4C we=0 sync=1 state=DECODE
+10 addr=0308 data=00 we=0 sync=0 state=JMP0
+11 addr=0300 data=03 we=0 sync=0 state=JMP1
+12 addr=0301 data=A9 we=0 sync=1 state=DECODE

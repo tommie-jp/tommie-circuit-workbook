@@ -1,0 +1,43 @@
+--- boot ---
+64K CP/M VERS 2.2 for vm80a soft-FPGA Linux
+BIOS (C) 2026 tommie.jp
+
+A>
+------------
+A> after 626521 steps (313260 T states), 16 sector reads
+ok CP/M 2.2 signs on and prints A>
+--- DIR ---
+
+
+A: MOVCPM   COM : SYSGEN   COM : CPM62    SYS : 8080EX1  COM
+A: MAC      COM : TEST     COM : DUMMY    COM : 8080PRE  COM
+A: DUMP     COM : STAT     COM : CLS      COM : XSUB     COM
+A: PIP      COM : SUBMIT   COM : DDT      COM : ASM      COM
+A: ED       COM : LOAD     COM : MBASIC   COM : MEMMAP   COM
+A: R        COM : COPY     COM : SDIR     COM : HAMURABI BAS
+A: SURVEY   COM : BLACKJCK BAS : CHECKERS BAS : MICRO80  COM
+A: FORMAT   COM : AWARI    BAS : WM       HLP : XDIR     COM
+A: WM       COM : KSCOPE   COM : VIEW     COM : BYE      COM
+A: W        COM
+A>
+-----------
+DIR: 993609 T states, 12 sector reads, 0 writes, 580 chars out
+ok DIR lists files (lines start with "A: ")
+ok DIR only reads the disk
+DIR reads (track/sector->DMA): 2/0->F377 2/6->F377 2/12->F377 2/18->F377 2/24->F377 2/4->F377 2/10->F377 2/16->F377 2/22->F377 2/2->F377 2/8->F377 2/14->F377
+ok the directory is on track 2, sectors 0, 6, ... (skew 6) into DIR_BUF F377
+2nd sector read: T+0 OUT 11=02, T+299 OUT 12=06, T+420 OUT 13=77, T+448 OUT 14=F3, T+519 OUT 10=00, T+528 IN 10=00
+ok one sector read is OUT 11h, 12h, 13h, 14h, 10h then IN 10h
+SAVE: 208667 T states, 18 reads, 4 writes
+ok SAVE 1 HELLO.COM writes sectors
+--- HELLO ---
+
+
+HELLO, CP/M
+
+A>
+-------------
+HELLO: 62545 T states, 5 sector reads, 20 chars out
+ok HELLO.COM runs and prints HELLO, CP/M
+ok DIR HELLO.COM finds the new file
+PASS
