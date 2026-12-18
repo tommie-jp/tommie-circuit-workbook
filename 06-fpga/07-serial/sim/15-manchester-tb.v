@@ -44,6 +44,7 @@ module tb_manch;
         end
     endtask
 
+    integer j;
     integer nrx = 0, nback = 0, nuart = 0, expv = 0, expb = 0, expu = 0;
     always @(posedge clk) begin
         if (dut.v)  begin if (dut.d == expv[7:0]) nrx   = nrx + 1;   expv = expv + 1; end
@@ -71,10 +72,7 @@ module tb_manch;
         end
         fork
             for (i = 0; i < 256; i = i + 1) msend(i[7:0]);
-            begin : u
-                integer j;
-                for (j = 0; j < 256; j = j + 1) usend(j[7:0]);
-            end
+            for (j = 0; j < 256; j = j + 1) usend(j[7:0]);
         join
         #(20 * BIT_NS);
         $display("SKEW %5.2f: マンチェスタ 受けた %3d 字・送り返し %3d 字 (256 字中)、LED = %b | UART %3d 字",
