@@ -112,7 +112,8 @@ module top #(
         sample = 16'sd0; bcnt = 15'd0; blink = 1'b1;
         mix = 16'sd0; acc = 16'sd0; vi = 3'd0; ph = 1'b0; run = 1'b0; word = 12'd0; ftw = 24'd0;
         for (k = 0; k < NV; k = k + 1) begin
-            vaddr[k] = start_of(4'd0, k[1:0]); vnote[k] = 6'd0;   // 曲 1 の各声部の頭から vrem[k] = 20'd0; vtrig[k] = 1'b0; vdone[k] = 1'b0;
+            vaddr[k] = start_of(4'd0, k[1:0]);   // 曲 1 の各声部の頭から
+            vnote[k] = 6'd0; vrem[k] = 20'd0; vtrig[k] = 1'b0; vdone[k] = 1'b0;
             vphase[k] = 24'd0; vst[k] = 2'd0; vlevel[k] = 16'd0;
         end
     end
