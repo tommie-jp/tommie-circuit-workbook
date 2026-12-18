@@ -66,9 +66,10 @@ CASES = [
          """tmds_encoder u (.clk(clk), .rst(rst), .de(de), .ctrl(ctrl), .d(d), .q(q));
             video_core v (.clk(clk), .rst(rst), .tmds0(blue), .tmds1(green), .tmds2(red), .de_q(de_q), .hsync_q(hs), .vsync_q(vs));""",
          (0, "cnt + (qm[8] ? 6'sd2 : 6'sd0)", "cnt + (qm[8] ? 6'sd1 : 6'sd0)"), rates={"de": 0.95}, depth=4096, steady=("vs",)),
-    # 1 フレームは 576 クロック = 記録の 230.4 語。HALF を 3 に縮め、35 フレーム (8064 語) の中で矩形波を 11 回入れ替える
+    # 1 フレームは 576 クロック = 記録の 230.4 語。HALF を 3 に縮め、矩形波の 1 周期は 6 フレーム。
+    # リセットが無いので、2 回めも同じ状態から始まるよう、30 フレーム (6912 語。矩形波 5 周期) でちょうど元の状態に戻す
     case("8-28", [SIM + "28-beep-top.v"], [("go", 1)], [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1)],
          GATED + "top #(.HALF(6'd3)) u (.clk(ck), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din));",
          (0, "~(nslot[3:0] - 4'd1)", "~nslot[3:0]"),
-         rows=hold(8064, go=1), rates={"go": 0}, depth=8192, every=5, steady=("pa_en",)),
+         rows=hold(6912, go=1), rates={"go": 0}, depth=8192, every=5, steady=("pa_en",)),
 ]
