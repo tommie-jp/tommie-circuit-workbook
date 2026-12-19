@@ -474,7 +474,7 @@ ALL PASS
 
 ### エミュレータ (picoemu) での確かめ
 
-picoemu (5-2 と同じ、`danish9661/pico-emulator` の `b83786f` に `05-soft-fpga-pico/sim/picoemu-m33.patch` を当てた版。Docker の `wb-picoemu` に入っている) に `td4_113.uf2` を載せ、SW4 を ON にして Cortex-M33 で 4 億命令ぶん回した。
+picoemu (5-2 と同じ、`danish9661/pico-emulator` の `b83786f` に `05-soft-fpga-pico/sim/picoemu-m33.patch` を当てた版。Docker の `wb-picoemu` に入っている) に `td4_113.uf2` を載せ、SW4 を ON にして Cortex-M33 で 4 億命令ぶん実行した。
 確かめは `python3 -I sim/03-td4-timer-picoemu.py --picoemu picoemu --uf2 td4_113.uf2`。3 分のほうは、エミュレータで 180 s を回すと時間がかかりすぎるので回していない (PC の替え玉で確かめた)。
 
 | 項目 | 本文の数字 | picoemu の結果 | 判定 |

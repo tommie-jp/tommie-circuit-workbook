@@ -13,7 +13,7 @@ hwtest: 2026-12-17
 # 15-5 40 ピンの RGB 液晶に出す — 480 × 272 を 9 MHz のドットクロックで
 
 > [!WARNING]
-> **この題は実機で組んでいない。** Verilog は Verilator の lint を通し、Icarus Verilog で 2 画面ぶん回して走査の数を数え、
+> **この題は実機で組んでいない。** Verilog は Verilator の lint を通し、Icarus Verilog で 2 画面ぶんシミュレーションして走査の数を数え、
 > 見える画素の全部を別に作った絵と比べた。yosys の合成・nextpnr の配置配線・`gowin_pack` のビットストリーム作りまで、Tang Nano 20K と 9K の両方で手元の PC で通した。
 > **書き込みと、液晶に絵が出るかは確かめていない。** 走査の数は Sipeed の例の値で、液晶のデータシートでは確かめていない。
 
@@ -157,7 +157,7 @@ trigger: lcd_de rising at 0s
 
 ## 動かす (シミュレーション)
 
-`sim/05-rgb-lcd-tb.v` は、液晶と同じく `lcd_clk` の立ち上がりで線を読み、2 画面ぶん回して数える。見える画素は 16 進 4 桁で落とし、
+`sim/05-rgb-lcd-tb.v` は、液晶と同じく `lcd_clk` の立ち上がりで線を読み、2 画面ぶんシミュレーションして数える。見える画素は 16 進 4 桁で落とし、
 `sim/05-rgb-lcd-compare.py` が、同じ絵を Python で作ったものと 1 画素ずつ比べる。
 
 ```bash

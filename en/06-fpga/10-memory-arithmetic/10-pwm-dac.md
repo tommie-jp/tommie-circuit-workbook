@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: de5f1737acbf7703553853ee4fa050ddcdf42308
+ja: 876fae49605430a9297ff6eae44b5a26f9b374b5
 ---
 
 # 10-10 A PWM DAC and its distortion

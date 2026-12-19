@@ -283,7 +283,7 @@ PC では同じ C++ が 1 秒に 1200〜1300 万クロック回った (参考。
 ### エミュレータ (picoemu) での確かめ
 
 picoemu (5-2 と同じ、`danish9661/pico-emulator` の `b83786f` に `05-soft-fpga-pico/sim/picoemu-m33.patch` を当てた版。Docker の `wb-picoemu` に入っている) に `rv116.uf2` を載せ、
-Cortex-M33 で 2 億命令ぶん回した。確かめは `python3 -I sim/16-rv-picoemu.py --picoemu picoemu --uf2 rv116.uf2`。
+Cortex-M33 で 2 億命令ぶん実行した。確かめは `python3 -I sim/16-rv-picoemu.py --picoemu picoemu --uf2 rv116.uf2`。
 
 ```text
 PASS TXD (GP18) から読んだ字: 'Hello, RISC-V!\n'

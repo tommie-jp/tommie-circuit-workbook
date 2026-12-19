@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 21c482162d0aba35599a77d3645ac9455b462ba4
+ja: 414e1b881e2e8dd8b21657773d3598b550c1ddad
 ---
 
 # 15-5 Drive a 40-Pin RGB LCD — 480 × 272 with a 9 MHz Dot Clock

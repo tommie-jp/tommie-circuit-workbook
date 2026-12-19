@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: —
 device: WEB
-ja: ad5330a31e09dc468fb1ad1bcf11a2ba954bb5c7
+ja: 28ea439cf53edf814f5567fd8ace1d48b87df857
 ---
 
 # 2-9 Decimal counter and carry — stopwatch seconds on a 2-digit 7-segment display

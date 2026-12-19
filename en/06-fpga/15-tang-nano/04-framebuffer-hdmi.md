@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 3a7de8d2ab872b0e15b4d00db20634d41afa1489
+ja: a9c9cb80664c744be8cd98e764709b31e065f415
 ---
 
 # 15-4 Frame Buffer — a 160 × 120 Picture in Block RAM, Sent to HDMI

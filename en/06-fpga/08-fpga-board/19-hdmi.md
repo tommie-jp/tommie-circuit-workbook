@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 221afac79381d10d52737398491b2ccda213a166
+ja: 800598179bbc9a5456258f2b36225d020f6e664c
 ---
 
 # 8-19 Putting a picture on HDMI

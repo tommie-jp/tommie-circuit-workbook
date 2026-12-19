@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: PICO
-ja: 7c8fa5fb7bbb78965ba079a6c185ea407d94a0de
+ja: b3636ae2c8cf35fbb90844e1e8d35a47bbd855f2
 ---
 
 # 6-15 Initialization sequence for a character LCD

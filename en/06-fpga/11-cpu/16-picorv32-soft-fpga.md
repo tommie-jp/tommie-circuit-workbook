@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (CPU は YosysHQ の PicoRV32、ISC ライセンス。picorv32.v はこのリポジトリに置かない。ビルドの部品は 5-1 と同じく tommie-jp/Soft-FPGA-Reversi の物。枠と uart_tx は 11-13・7-1)
 board: BB
 device: PICO
-ja: 1ca3ffa51195d6bf2194928edd7a2028fbf09a86
+ja: beac03eff5ad6fa2e533e623321a09d98accb436
 ---
 
 # 11-16 Running PicoRV32 on the Pico 2 Soft-FPGA — measuring instructions per second

@@ -7,7 +7,7 @@ tier: 200
 source: 自作 (TD4.v は Soft-FPGA-TD4 (tommie-jp) の TD4.v、元は asfdrwe の simpleTD4 (MIT))
 board: BB
 device: PICO
-ja: b2513a01ead34f7444a48737cb03fd1d8b5e707e
+ja: 28483a9cff7014adbc3da6a9e08c1b17519a064d
 ---
 
 # 11-3 Writing a TD4 program — a timer

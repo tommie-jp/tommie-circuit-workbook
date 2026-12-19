@@ -7,7 +7,7 @@ tier: 300
 source: 自作 (道具は tommie-jp/soft-fpga-riscv-linux、Apache-2.0。Wasm 版のビルドの手順と一部のヘッダは tommie-jp/soft-fpga (MIT) から。コアは mmRISC-2 (Munetomo Maruyama、Apache-2.0)。保存した状態の中の Linux は GPL-2.0、OpenSBI は BSD-2-Clause、BusyBox は GPL-2.0。どれもこの題には写さない)
 board: —
 device: WEB
-ja: a965d3b07dbf7b2b25368f65e271d130600d2dec
+ja: c292f617b0d0e143351d7af906354be340a72e47
 ---
 
 # 13-8 Running It in Wasm — About 0.9 Times the Speed of the PC

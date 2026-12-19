@@ -242,7 +242,7 @@ soft-fpga-riscv-linux の fd1efd5 (mmRISC-2 は Rev.02-4-gc9587f7) を Verilator
 
 ## シミュレーションでの確かめ (対象外を含む)
 
-`sim/08-speed.sh` を 5 回ぶん回し (3 回と、1 回を 2 度)、`ls` の 1 行は `sim/08-wasm-speed.mjs` に行を渡して回した (2026-11-11)。
+`sim/08-speed.sh` を 5 回走らせ (3 回と、1 回を 2 度)、`ls` の 1 行は `sim/08-wasm-speed.mjs` に行を渡して回した (2026-11-11)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |

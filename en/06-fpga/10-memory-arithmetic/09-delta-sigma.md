@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: 1faa51c0b5bb87cc4dd34ef7c3213b486965ca60
+ja: e65e254918c1ef0069746425f2d8128d36fa1af7
 ---
 
 # 10-9 A 1-bit ΔΣ DAC — smooth it with an RC and view the spectrum on the AD3

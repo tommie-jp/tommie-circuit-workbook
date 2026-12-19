@@ -231,7 +231,7 @@ clock 101: tens=0 ones=1 carry=0
 
 ### 秒の表示を見る
 
-`CLK_HZ` を 4 にして、4 クロックを 1 秒にした `stopwatch` を 100 秒ぶん回し、1 秒ごとの `seg_tens` `seg_ones` を出した。
+`CLK_HZ` を 4 にして、4 クロックを 1 秒にした `stopwatch` を 100 秒ぶんシミュレーションし、1 秒ごとの `seg_tens` `seg_ones` を出した。
 
 ```verilog
 // tb_stopwatch.v
