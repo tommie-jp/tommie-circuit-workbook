@@ -211,9 +211,14 @@
   src: [29-beep-button-top.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
   timeout: 600
 08-fpga-board/31-morse-tb.v:
-  # 7 章の UART・FIFO・WS2812 と 15-10 の i2s_tx を組む。例の表 (31-morse-examples.hex) は sim のフォルダから読む。
-  # 27 MHz で 18 秒ぶんシミュレーションするので Icarus で約 15 分
+  # 7 章の UART・FIFO と 15-10 の i2s_tx を組む。27 MHz で 12 秒ぶんシミュレーションするので Icarus で約 6 分
   src: [31-morse-top.v, ../../07-serial/sim/01-uart-tx.v, ../../07-serial/sim/02-uart-rx.v, ../../07-serial/sim/10-fifo-echo.v,
+        ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  timeout: 1200
+08-fpga-board/32-morse-examples-tb.v:
+  # 7 章の UART・FIFO・WS2812 と 15-10 の i2s_tx を組む。例の表 (32-morse-examples.hex) は sim のフォルダから読む。
+  # 27 MHz で 18 秒ぶんシミュレーションするので Icarus で約 15 分
+  src: [32-morse-examples-top.v, ../../07-serial/sim/01-uart-tx.v, ../../07-serial/sim/02-uart-rx.v, ../../07-serial/sim/10-fifo-echo.v,
         ../../07-serial/sim/12-ws2812.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
   timeout: 2400
 11-cpu/01-td4-architecture-tb.cpp:

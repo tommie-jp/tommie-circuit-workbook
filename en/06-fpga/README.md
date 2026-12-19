@@ -87,7 +87,7 @@ A finished exercise is a link.
 | 5 | Soft-FPGA on the Pico 2 | 6 | 21 | 27 | 27 | 27 |
 | 6 | State machines | 3 | 12 | 19 | 19 | 19 |
 | 7 | Communication (UART, SPI, I2C) | 3 | 10 | 19 | 19 | 19 |
-| 8 | A real FPGA | 7 | 21 | 29 | 30 | 30 |
+| 8 | A real FPGA | 7 | 22 | 30 | 31 | 31 |
 | 9 | Timing | 2 | 6 | 15 | 15 | 15 |
 | 10 | Memory and arithmetic | 2 | 4 | 13 | 13 | 13 |
 | 11 | Building a CPU | 0 | 3 | 13 | 22 | 22 |
@@ -96,7 +96,7 @@ A finished exercise is a link.
 | 14 | Booting UNIX V6 — running PDP-11 RTL in the browser and on a PC | 0 | 0 | 0 | 13 | 13 |
 | 15 | Using the parts on the Tang Nano boards — PSRAM of the 9K, SDRAM of the 20K, LCD, TF card | 0 | 0 | 11 | 12 | 10 |
 | 16 | 10BASE-T on an FPGA — moving the circuits of Chapter 5 of the extra projects to the Tang Nano 20K, up to UDP in hardware | 0 | 0 | 0 | 8 | 8 |
-| **Total** | | **50** | **124** | **225** | **279** | **277** |
+| **Total** | | **50** | **125** | **226** | **280** | **278** |
 
 ## Chapter 0 Tools and preparation
 
@@ -316,6 +316,7 @@ A finished exercise is a link.
 | 8-28 | [8-28 (in Japanese)](../../06-fpga/08-fpga-board/28-beep.md) | Introductory | BB | FPGA |
 | 8-29 | [8-29 (in Japanese)](../../06-fpga/08-fpga-board/29-beep-button.md) | Introductory | BB | FPGA |
 | 8-31 | [8-31 (in Japanese)](../../06-fpga/08-fpga-board/31-morse.md) | Introductory | BB | FPGA |
+| 8-32 | [8-32 (in Japanese)](../../06-fpga/08-fpga-board/32-morse-examples.md) | Introductory | BB | FPGA |
 
 ## Chapter 9 Timing
 

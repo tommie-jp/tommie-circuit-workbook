@@ -14,7 +14,7 @@
 | [The Analog Discovery book](02-analog-discovery/README.md) | Measuring DC to 10 MHz with the Analog Discovery 3 and WaveForms | 50 | 100 | 202 | 202 | 202 |
 | [The NanoVNA and tinySA book](03-nanovna/README.md) | Measuring 50 kHz to 6.3 GHz with the LiteVNA64 (NanoVNA-H4 / V2 are kept for comparison). Fixtures, parts, filters, antennas and the GHz bands. Chapter 11 covers the spectrum analyzer (tinySA and others) | 50 | 111 | 191 | 193 | 187 |
 | [Extra projects](05-etc/README.md) | Projects that combine the parts of the other books: a CPU-like circuit, a clock driven by the time signal of medium-wave radio, a 2SC1815 mixer, a dual-gate FET mixer, 10BASE-T from discrete parts and a Raspberry Pi Pico 2, and a 7 MHz CW receiver for amateur radio | 0 | 0 | 0 | 55 | 39 |
-| [The FPGA book](06-fpga/README.md) | One Verilog source runs in the browser, on a Raspberry Pi Pico 2 (Soft-FPGA) and on a real FPGA, and is measured and compared with Logic of the Analog Discovery 3 | 50 | 124 | 225 | 279 | 277 |
+| [The FPGA book](06-fpga/README.md) | One Verilog source runs in the browser, on a Raspberry Pi Pico 2 (Soft-FPGA) and on a real FPGA, and is measured and compared with Logic of the Analog Discovery 3 | 50 | 125 | 226 | 280 | 278 |
 
 <!-- toc:end -->
 

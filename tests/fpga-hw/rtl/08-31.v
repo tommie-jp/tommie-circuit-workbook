@@ -1,9 +1,9 @@
 // 8-31 の top を実際の速さで載せ、鳴った音の長さを数えて JTAG で読む包み。
 // 端子は top と同じで、8-31 の制約ファイルをそのまま使う。題の rxd・txd はボードの USB シリアルにつないだまま。
-// ボタンは JTAG からも押せる (番地 12 に書く。ビット 0 = S1、1 = S2、2 = 数を 0 に戻す)。値の並びは cases/08-31.py の JTAG
+// ボタンは JTAG からも押せる (番地 12 に書く。ビット 1 = S2、2 = 数を 0 に戻す)。値の並びは morse_jtag.py の JTAG (8-32 の包みと同じ)
 module hw_top (
-    input        clk, s1, s2, rxd,
-    output       txd, pa_en, bclk, lrclk, din, rgb,
+    input        clk, s2, rxd,
+    output       txd, pa_en, bclk, lrclk, din,
     output [5:0] led_n
 );
     localparam N = 10;
@@ -17,8 +17,8 @@ module hw_top (
 
     wire dut_txd, cut;
     wire [31:0] rxd_falls, rxd_low, txd_falls, txd_low;
-    top u_dut (.clk(clk), .s1(s1 | btn[0]), .s2(s2 | btn[1]), .rxd(rxd), .txd(dut_txd), .pa_en(pa_en),
-               .bclk(bclk), .lrclk(lrclk), .din(din), .rgb(rgb), .led_n(led_n));
+    top u_dut (.clk(clk), .s2(s2 | btn[1]), .rxd(rxd), .txd(dut_txd), .pa_en(pa_en),
+               .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));
     hw_line u_rx (.clk(clk), .in(rxd), .out(), .falls(rxd_falls), .min_low(rxd_low), .cut());
     hw_line u_tx (.clk(clk), .in(dut_txd), .out(txd), .falls(txd_falls), .min_low(txd_low), .cut(cut));
 
