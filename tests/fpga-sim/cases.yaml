@@ -211,10 +211,11 @@
   src: [29-beep-button-top.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
   timeout: 600
 08-fpga-board/31-morse-tb.v:
-  # 7 章の UART・FIFO と 15-10 の i2s_tx を組む。27 MHz で 12 秒を回すので Icarus で約 6 分
+  # 7 章の UART・FIFO・WS2812 と 15-10 の i2s_tx を組む。例の表 (31-morse-examples.hex) は sim のフォルダから読む。
+  # 27 MHz で 18 秒ぶんシミュレーションするので Icarus で約 15 分
   src: [31-morse-top.v, ../../07-serial/sim/01-uart-tx.v, ../../07-serial/sim/02-uart-rx.v, ../../07-serial/sim/10-fifo-echo.v,
-        ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
-  timeout: 1200
+        ../../07-serial/sim/12-ws2812.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  timeout: 2400
 11-cpu/01-td4-architecture-tb.cpp:
   # 11-1 の run.sh が、td4_core と 5-8 の TD4 を別々に C++ にして 1 本の試験台に link し、続けて画面の側 (harness-tb) も回す
   tool: script

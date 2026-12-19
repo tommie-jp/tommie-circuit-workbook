@@ -309,7 +309,7 @@
 | 8-27 | [LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる](08-fpga-board/27-litex-soc.md) | 発展 | — | SIM |
 | 8-28 | [スピーカーを鳴らす — 約 440 Hz の矩形波を、ボードのアンプへ送るだけ](08-fpga-board/28-beep.md) | 入門 | BB | FPGA |
 | 8-29 | [ボタンで鳴らす — 起動のピピピ・押している間だけ鳴る・LED で状態を見せる](08-fpga-board/29-beep-button.md) | 入門 | BB | FPGA |
-| 8-31 | [打った字をモールス符号で鳴らす — USB シリアルから受けて、15 WPM で](08-fpga-board/31-morse.md) | 入門 | BB | FPGA |
+| 8-31 | [モールス符号を鳴らす — 有名な電文と交信の例、打った字を 15 WPM で](08-fpga-board/31-morse.md) | 入門 | BB | FPGA |
 
 ## 第 9 章 タイミング
 
