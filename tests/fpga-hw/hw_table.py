@@ -113,9 +113,10 @@ def check_inputs(case_id, ins, depth, rates, rows):
 
 
 def case(case_id, files, ins, outs, body, break_at, *, rates=None, rows=(), depth=wave.DEPTH, freq=27, steady=(), data=None,
-         every=1):
+         every=1, runs=2):
     """1 題ぶん。files は題の Verilog (リポジトリの根から)。ins・outs は (名前, ビット数) の列。
-    body は題の回路のつなぎ方で、clk・rst と ins・outs の名前が使える。break_at は (files の何番目, 前の字, 後の字)"""
+    body は題の回路のつなぎ方で、clk・rst と ins・outs の名前が使える。break_at は (files の何番目, 前の字, 後の字)。
+    runs は書き込んでから何回再生して比べるか。初めの状態へ戻せない題 (メモリを毎標本書き換える 8-34〜8-38) は 1"""
     check_inputs(case_id, ins, depth, rates or {}, rows)
     stim = make_stim(case_id, ins, depth, rates or {}, list(rows))
     stim_bits = up4(sum(b for _, b in ins))
@@ -129,7 +130,7 @@ def case(case_id, files, ins, outs, body, break_at, *, rates=None, rows=(), dept
     verilog = [made, *files, *(f for f in JIG if f not in files)]
 
     def check(board):
-        wave.check(board, verilog, stim, stim_bits, signals, echo, runs=2, depth=depth, data=data, every=every)
+        wave.check(board, verilog, stim, stim_bits, signals, echo, runs=runs, depth=depth, data=data, every=every)
 
     return types.SimpleNamespace(ID=case_id, VERILOG=verilog, CST=CST, FREQ=freq, check=check, FROM_TABLE=True,
                                  BREAK=(files[break_at[0]], break_at[1], break_at[2]),

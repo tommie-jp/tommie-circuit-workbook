@@ -15,6 +15,32 @@ def button_rows(count):
     return [{"go": 1, "s1": int(rnd.random() < 0.05), "s2": int(rnd.random() < 0.05)} for _ in range(count)]
 
 
+def tone_rows(*steps):
+    """8-33〜8-38 の筋書き。steps は (ボタン, 記録の語の数)。ボタンは "" (離す)・"s1"・"s2"。go はずっと 1"""
+    rows = []
+    for button, count in steps:
+        rows = rows + hold(count, go=1, **({button: 1} if button else {}))
+    return rows
+
+
+# 8-32〜8-38 の音色の題。8-30 と同じく 128 クロックに 1 語 (1 標本 = 9 語) を記録し、テンポを 2000 倍にする。
+# ボタンを読む間隔は 2 標本、長押しは 3 回読んだ時 (6 標本)。短押しは 4 標本 (36 語)、長押しは 10 標本 (90 語)
+TONE = "SCALE(2000), .GAP(20'd1), .PAUSE(20'd30), .DEB(9'd2), .BLINK(15'd50)"
+TONE_LONG = TONE + ", .LONG(7'd3), .SHOW(16'd40)"
+TONE_REV = TONE_LONG + ", .N1(11'd23), .N2(11'd37)"
+TONE_PORTS = """u (.clk(ck), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));"""
+TONE_IO = ([("go", 1), ("s1", 1), ("s2", 1)], [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6)])
+I2S = "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"
+ENV = SIM + "32-envelope-env.v"
+SONGS32 = {"32-envelope-songs.hex": SIM + "32-envelope-songs.hex", "32-envelope-ftw.hex": SIM + "32-envelope-ftw.hex"}
+SONGS35 = {"35-chord-songs.hex": SIM + "35-chord-songs.hex", "35-chord-starts.vh": SIM + "35-chord-starts.vh",
+           "32-envelope-ftw.hex": SIM + "32-envelope-ftw.hex"}
+# 曲 1 → S1 で曲 2 → S1 で曲 3 → S1 で曲 4 → S2 を短く (音量) → S1 を長く (8-34 から残響を切る) → S2 を長く (始めに戻る)。
+# 書き込んだ直後の 1 回だけを比べる (runs=1)。残響と弦の輪のメモリ、輪の位置は始めに戻らないため。全部で 910 標本 (8190 語)
+TONE_STEPS = tone_rows(("", 1350), ("s1", 36), ("", 1314), ("s1", 36), ("", 864), ("s1", 36), ("", 1800), ("s2", 36), ("", 864),
+                       ("s1", 90), ("", 810), ("s2", 90), ("", 864))
+
+
 CASES = [
     case("8-1", [SIM + "01-lut-ff-routing-count2.v", SIM + "01-lut-ff-routing-maj3.v"], [("a", 1), ("b", 1), ("c", 1), CLR],
          [("q", 2), ("y", 1)],
@@ -103,4 +129,29 @@ CASES = [
          rows=hold(9, go=1, s2=1, rxd=1) + [dict(r, go=1) for r in uart_rows(b"Sa 5#", 1, name="rxd", idle=2)]
          + hold(8028 - 9 - 9 - 5 * 12 - 2, go=1, rxd=1) + hold(9, go=1, s2=1, rxd=1),
          rates={"go": 0, "s2": 0, "rxd": 0}, depth=8192, every=32, steady=("pa_en",)),
+    # 8-30 と同じ筋書き。S2 はやり直しなので、S2 を押したまま終わり、2 回めも同じ状態から始まる
+    case("8-32", [SIM + "32-envelope-top.v", ENV, I2S], *TONE_IO,
+         GATED + "top #(." + TONE + ") " + TONE_PORTS,
+         (1, "else level_n = level - (above >> dec);", "else level_n = level - (above >> (dec - 4'd1));"),
+         rows=hold(9, go=1, s2=1) + hold(5400, go=1) + hold(90, go=1, s1=1) + hold(2592, go=1) + hold(9, go=1, s2=1),
+         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS32),
+    case("8-33", [SIM + "33-volume-top.v", ENV, I2S], *TONE_IO,
+         GATED + "top #(." + TONE_LONG + ") " + TONE_PORTS,
+         (0, "target = 15'd1024 << vol;", "target = 15'd1024 << (vol + 3'd1);"),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS32, runs=1),
+    case("8-34", [SIM + "34-reverb-top.v", ENV, I2S], *TONE_IO,
+         GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
+         (0, "y2  = (dry >>> 2)", "y2  = (dry >>> 3)"),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS32, runs=1),
+    case("8-35", [SIM + "35-chord-top.v", ENV, I2S], *TONE_IO,
+         GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
+         (0, "($signed(prod[31:16]) >>> 1);   // 伴奏は半分", "($signed(prod[31:16]) >>> 2);   // 伴奏は半分"),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS35, runs=1),
+    case("8-36", [SIM + "36-wave-top.v", ENV, I2S], *TONE_IO,
+         GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
+         (0, "frac = vphase[v][15:8];", "frac = vphase[v][14:7];"),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",),
+         data={**SONGS35, "36-wave-tables.hex": SIM + "36-wave-tables.hex"}, runs=1),
+    # 8-37 (弦)・8-38 (FM) は表に入れていない。回路が大きく、GATED の ck の hold 違反が 40 の種のどれでも消えなかった (2026-12-19)。
+    # ck を全体クロックの配線 (BUFG) に乗せると hold 違反は消えたが、実機の記録がシミュレーションと 1 フレームに 1 か所食い違った (原因は分かっていない)
 ]

@@ -96,7 +96,7 @@ def simulate(verilog, stim, stim_bits, bits, depth=DEPTH, data=None, every=1):
         with open(tb, "w") as f:
             f.write(TB.format(sw=stim_bits, pw=bits, n=len(stim), depth=depth, path=path, every=every))
         try:
-            subprocess.run(["iverilog", "-g2012", "-s", "tb_golden", "-DHW_BUILD=0", "-o", out, tb,
+            subprocess.run(["iverilog", "-g2012", "-s", "tb_golden", "-DHW_BUILD=0", "-I", tmp, "-o", out, tb,   # -I: data の `include の .vh
                             *(os.path.join(hw.ROOT, n) for n in verilog)], check=True, capture_output=True, text=True)
             said = subprocess.run(["vvp", "-n", out], check=True, capture_output=True, text=True, timeout=120, cwd=tmp).stdout
             # メモリより短い .hex を読むときの知らせは、波形の行ではないので除く
