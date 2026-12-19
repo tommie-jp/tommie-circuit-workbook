@@ -1,7 +1,7 @@
 """第 8 章: FPGA に載せる"""
 import random
 
-from hw_table import GATED, case, hold, uart_rows
+from hw_table import GATED, GATED_BUF, case, hold, latched, retimed, uart_rows
 
 SIM = "06-fpga/08-fpga-board/sim/"
 CLR = ("clr", 1)
@@ -16,25 +16,32 @@ def button_rows(count):
 
 
 def tone_rows(*steps):
-    """8-33・8-34 の筋書き。steps は (ボタン, 記録の語の数)。ボタンは "" (離す)・"s1"・"s2"。go はずっと 1"""
+    """8-33〜8-38 の筋書き。steps は (ボタン, 記録の語の数)。ボタンは "" (離す)・"s1"・"s2"。go はずっと 1"""
     rows = []
     for button, count in steps:
         rows = rows + hold(count, go=1, **({button: 1} if button else {}))
     return rows
 
 
-# 8-32〜8-34 の音色の題 (8-35〜8-38 は下の注のとおり外した)。8-30 と同じく 128 クロックに 1 語 (1 標本 = 9 語) を記録し、テンポを 2000 倍にする。
+# 8-32〜8-38 の音色の題。ck が clk の 4 分の 1 なので 256 クロックに 1 語 (1 標本 = 9 語、8-30 と同じ) を記録し、テンポを 2000 倍にする。
 # ボタンを読む間隔は 2 標本、長押しは 3 回読んだ時 (6 標本)。短押しは 4 標本 (36 語)、長押しは 10 標本 (90 語)
 TONE = "SCALE(2000), .GAP(20'd1), .PAUSE(20'd30), .DEB(9'd2), .BLINK(15'd50)"
 TONE_LONG = TONE + ", .LONG(7'd3), .SHOW(16'd40)"
 TONE_REV = TONE_LONG + ", .N1(11'd23), .N2(11'd37)"
-TONE_PORTS = """u (.clk(ck), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));"""
+TONE_PORTS = """u (.clk(ck), .s1(s1_q), .s2(s2_q), .pa_en(pa_en_w), .bclk(bclk_w), .lrclk(lrclk_w), .din(din_w), .led_n(led_n_w));"""
 TONE_IO = ([("go", 1), ("s1", 1), ("s2", 1)], [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6)])
+# ck は BUFG に乗せ、clk の 4 分の 1 で進める。入力と出力は ck の 1 周の決まった時に受ける (hw_table.py の GATED_BUF)。
+# GATED (普通の配線の ck) では、8-35〜8-38 の hold 違反が 99 の種でも消えず、消えた配置でも実機が食い違った (2026-12-19)。7 題とも同じ包みにそろえる
+TONE_GATED = GATED_BUF + latched([("s1", 1), ("s2", 1)]) + retimed(TONE_IO[1])
 I2S = "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"
 ENV = SIM + "32-envelope-env.v"
 SONGS32 = {"32-envelope-songs.hex": SIM + "32-envelope-songs.hex", "32-envelope-ftw.hex": SIM + "32-envelope-ftw.hex"}
+SONGS35 = {"35-chord-songs.hex": SIM + "35-chord-songs.hex", "35-chord-starts.vh": SIM + "35-chord-starts.vh", "32-envelope-ftw.hex": SIM + "32-envelope-ftw.hex"}
+SONGS36 = {**SONGS35, "36-wave-tables.hex": SIM + "36-wave-tables.hex"}
+SONGS37 = {**SONGS36, "37-ks-delay.hex": SIM + "37-ks-delay.hex"}
+SONGS38 = {**SONGS37, "38-fm-sine.hex": SIM + "38-fm-sine.hex"}
 # 曲 1 → S1 で曲 2 → S1 で曲 3 → S1 で曲 4 → S2 を短く (音量) → S1 を長く (8-34 から残響を切る) → S2 を長く (始めに戻る)。
-# 8-33・8-34 は書き込んだ直後の 1 回だけを比べる (runs=1)。8-34 は残響の輪のメモリと輪の位置が始めに戻らないため (8-33 も同じ筋書きにそろえた)。全部で 910 標本 (8190 語)
+# 8-33〜8-38 は書き込んだ直後の 1 回だけを比べる (runs=1)。8-34 からは残響と弦の輪のメモリと輪の位置が始めに戻らないため (8-33 も同じ筋書きにそろえた)。全部で 910 標本 (8190 語)
 TONE_STEPS = tone_rows(("", 1350), ("s1", 36), ("", 1314), ("s1", 36), ("", 864), ("s1", 36), ("", 1800), ("s2", 36), ("", 864),
                        ("s1", 90), ("", 810), ("s2", 90), ("", 864))
 
@@ -129,23 +136,32 @@ CASES = [
          rates={"go": 0, "s2": 0, "rxd": 0}, depth=8192, every=32, steady=("pa_en",)),
     # 8-30 と同じ筋書き。S2 はやり直しなので、S2 を押したまま終わり、2 回めも同じ状態から始まる
     case("8-32", [SIM + "32-envelope-top.v", ENV, I2S], *TONE_IO,
-         GATED + "top #(." + TONE + ") " + TONE_PORTS,
+         TONE_GATED + "top #(." + TONE + ") " + TONE_PORTS,
          (1, "else level_n = level - (above >> dec);", "else level_n = level - (above >> (dec - 4'd1));"),
          rows=hold(9, go=1, s2=1) + hold(5400, go=1) + hold(90, go=1, s1=1) + hold(2592, go=1) + hold(9, go=1, s2=1),
-         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS32),
+         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS32),
     case("8-33", [SIM + "33-volume-top.v", ENV, I2S], *TONE_IO,
-         GATED + "top #(." + TONE_LONG + ") " + TONE_PORTS,
+         TONE_GATED + "top #(." + TONE_LONG + ") " + TONE_PORTS,
          (0, "target = 15'd1024 << vol;", "target = 15'd1024 << (vol + 3'd1);"),
-         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS32, runs=1),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS32, runs=1),
     case("8-34", [SIM + "34-reverb-top.v", ENV, I2S], *TONE_IO,
-         GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
+         TONE_GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
          (0, "y2  = (dry >>> 2)", "y2  = (dry >>> 3)"),
-         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS32, runs=1),
-    # 8-35 (和音)・8-36 (波形の表)・8-37 (弦)・8-38 (FM) は表に入れていない (2026-12-19)。
-    # 8-35・8-37・8-38 は GATED の ck の hold 違反が 40 の種のどれでも消えなかった (8-35 は音量を 16.16 で持つように直した後から。種 40〜99 も試した)。
-    # 8-36 は合格していたが、コメントを直してビルドID が変わると、hold 違反の無い配置 (種 25) でも実機が 72 クロックめから食い違い、
-    # 何度回しても同じだった。論理は合格した版と同じなので、試験の道具のクロックが配置しだいで外れると見ている。ボードの 27 MHz の配置は 4 題とも通る。
-    # ck を全体クロックの配線 (BUFG) に乗せると hold 違反は消えたが、実機の記録がシミュレーションと 1 フレームに 1 か所食い違った。
-    # 8-32 で調べると、実機は「再生を始めた直後の ck の立ち上がりを 1 回落とした」シミュレーションと 8192 語とも一致した。
-    # 止めている間の ck を 1 にすると、今度は「1 クロック遅らせた」形と一致し、説明が付かない。router1・--tmg-ripup でも hold 違反は消えなかった
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS32, runs=1),
+    case("8-35", [SIM + "35-chord-top.v", ENV, I2S], *TONE_IO,
+         TONE_GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
+         (0, "($signed(prod[31:16]) >>> 1);   // 伴奏は半分", "($signed(prod[31:16]) >>> 2);   // 伴奏は半分"),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS35, runs=1),
+    case("8-36", [SIM + "36-wave-top.v", ENV, I2S], *TONE_IO,
+         TONE_GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
+         (0, "frac = vphase[v][15:8];", "frac = vphase[v][14:7];"),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS36, runs=1),
+    case("8-37", [SIM + "37-ks-top.v", ENV, I2S], *TONE_IO,
+         TONE_GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
+         (0, "nz0   = $signed(lfsr) >>> 3;", "nz0   = $signed(lfsr) >>> 1;"),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS37, runs=1),
+    case("8-38", [SIM + "38-fm-top.v", ENV, I2S], *TONE_IO,
+         TONE_GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
+         (0, "wire [23:0] cph  = vphase[v] + moff[29:6];", "wire [23:0] cph  = vphase[v] + moff[28:5];"),
+         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS38, runs=1),
 ]
