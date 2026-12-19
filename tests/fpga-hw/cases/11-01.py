@@ -12,7 +12,8 @@ VERILOG, CST = td4.VERILOG, td4dbg.Circuit.CST
 BREAK = ("06-fpga/11-cpu/sim/01-td4-architecture.v", "q <= q + 4'd1;", "q <= q + 4'd2;")
 PROGRAMS, STEPS = 8, 40
 CORNERS = [dict(a=3, b=12, out=5, pc=9, c=0), dict(a=15, b=15, out=15, pc=15, c=0), dict(a=14, b=2, out=7, pc=0, c=1),
-           dict(a=15, b=4, out=1, pc=6, c=1), dict(a=15, b=15, out=0, pc=11, c=1)]
+           dict(a=15, b=4, out=1, pc=6, c=1), dict(a=15, b=15, out=0, pc=11, c=1),
+           dict(a=15, b=15, out=15, pc=3, c=1)]     # 命令を流し込む形では作れなかった状態
 
 
 def model(state, op, inp):

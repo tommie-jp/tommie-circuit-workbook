@@ -19,24 +19,9 @@ CASE = run.load_cases()["11-1"]
 
 
 class SoftwareTest(unittest.TestCase):
-    def test_injected_instructions_reach_every_writable_state(self):
-        start = dict(a=6, b=9, out=3, pc=5, c=1)
-        for a, b, out, pc, c in itertools.product(range(16), range(16), range(16), (0, 7, 15), (0, 1)):
-            want = dict(a=a, b=b, out=out, pc=pc, c=c)
-            if c and a == b == out == 15:
-                with self.assertRaises(td4.DebugError):
-                    td4.inject_ops(**want)
-                continue
-            state = start
-            for op in td4.inject_ops(**want):
-                state = CASE.model(state, op, 10)
-            self.assertEqual(state, want)
-
-    def test_state_that_cannot_be_written_is_never_reached(self):
-        """桁上げが 1 で全部 15 の状態には、どの命令でも入れない"""
-        for a, b, out, c, inp, op in itertools.product((14, 15), (14, 15), (14, 15), (0, 1), (14, 15), range(256)):
-            after = CASE.model(dict(a=a, b=b, out=out, pc=0, c=c), op, inp)
-            self.assertNotEqual((after["a"], after["b"], after["out"], after["c"]), (15, 15, 15, 1))
+    def test_registers_are_packed_like_the_state_word(self):
+        want = dict(a=6, b=9, out=3, pc=5, c=1)
+        self.assertEqual(td4.State.parse(td4.pack_registers(**want)).registers(), want)
 
     def test_disassembled_program_assembles_back(self):
         ops = [op for op in range(256) if ".db" not in td4.disassemble(op) and "+" not in td4.disassemble(op)]
@@ -90,15 +75,16 @@ class CircuitTest(unittest.TestCase):
         for line in ("set a 1", "poke 0 0xF0", "step", "run"):
             with self.assertRaisesRegex(td4.DebugError, "halt"):
                 self.execute(line)
-        self.link.transact([(td4.PROG, 0xFF), (td4.INJECT, 0x3F)])      # CLI を通さなくても、回路が断る
+        self.link.transact([(td4.PROG, 0xFF), (td4.REGS, 0x1FFFF)])    # CLI を通さなくても、回路が断る
         self.assertEqual(self.dbg.program(), before)
+        self.assertNotEqual(self.dbg.halt().registers(), dict(a=15, b=15, out=15, pc=15, c=1))
 
     def test_set_keeps_the_other_registers(self):
         self.dbg.halt()
         self.dbg.set_registers(a=15, b=2, out=9, pc=7, c=1)
         self.assertEqual(self.dbg.set_registers(b=4).registers(), dict(a=15, b=4, out=9, pc=7, c=1))
 
-    def test_cycles_count_instructions_but_not_injected_ones(self):
+    def test_cycles_count_instructions_but_not_register_writes(self):
         self.execute("reset", "step 5", "set a 3")
         self.assertEqual(self.dbg.cycles(), 5)
 
@@ -143,8 +129,13 @@ class CircuitTest(unittest.TestCase):
                     f.write(text)
             with unittest.mock.patch.object(hw, "ROOT", tmp), td4dbg.sim_link() as link:
                 board = hw.Board(None, CASE.ID, 1)
-                with self.assertRaises(td4.Mismatch):                   # 書いた PC にならないので、最初の set で止まる
-                    CASE.check_debugger(board, td4.Debugger(link))
+                dbg = td4.Debugger(link)
+                dbg.halt()
+                CASE.check_registers(board, dbg)                        # 書く口は PC を数えないので通る
+                CASE.check_steps(board, dbg)                            # 1 命令ずつ進めると PC がずれる
+            failed = [r["name"] for r in board.results if not r["ok"]]
+            self.assertTrue(failed)
+            self.assertTrue(all(name.startswith("でたらめ") for name in failed), failed)
 
 
 class CommandLineTest(unittest.TestCase):

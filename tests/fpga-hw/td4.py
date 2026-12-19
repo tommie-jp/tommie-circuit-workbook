@@ -13,10 +13,8 @@ CLOCK = 27_000_000
 MIN_HALF = 4
 VERILOG = ["tests/fpga-hw/rtl/hw-jtag.v", "06-fpga/11-cpu/sim/01-td4-architecture.v", "tests/fpga-hw/rtl/td4-debug.v"]
 # 番地 (rtl/td4-debug.v と同じ)
-STATE, CYCLES, CTRL, STEP, INJECT, BREAK, HALF, INPUT, PROG = 3, 4, 5, 6, 7, 8, 9, 10, 16
+STATE, CYCLES, CTRL, STEP, REGS, BREAK, HALF, INPUT, PROG = 3, 4, 5, 6, 7, 8, 9, 10, 16
 HALT, RUN, RESET = 1, 2, 4
-MOV_A, MOV_B, OUT_IMM, JMP = 0x30, 0x70, 0xB0, 0xF0
-ADD_A, ADD_B, OUT_B = 0x00, 0x50, 0x90
 REGISTERS = ("a", "b", "out", "pc", "c")
 
 
@@ -25,7 +23,7 @@ class DebugError(Exception):
 
 
 class Mismatch(AssertionError):
-    """渡した命令を CPU が正しく実行しなかった。実機テストでは不合格になる"""
+    """書いた値と読み返した値が違う。実機テストでは不合格になる"""
 
 
 def load_assembler():
@@ -83,20 +81,9 @@ class State:
         return {name: getattr(self, name) for name in REGISTERS}
 
 
-def inject_ops(a, b, out, pc, c):
-    """この状態にするために、ROM の代わりに渡す命令の列。
-    命令は PC を 1 進めて桁上げも書き直すので、値を入れたあと、最後に PC と桁上げを合わせる"""
-    if not c:
-        return [MOV_A | a, MOV_B | b, OUT_IMM | out, JMP | pc]
-    # 桁上げを立てる命令は、15 に足して 16 + 値 にする加算だけ。1 つ前の番地に飛んでから、その 1 命令で PC も合わせる
-    back = JMP | (pc - 1) % 16
-    if a < 15:
-        return [MOV_B | b, OUT_IMM | out, MOV_A | 15, back, ADD_A | a + 1]
-    if b < 15:
-        return [MOV_A | a, OUT_IMM | out, MOV_B | 15, back, ADD_B | b + 1]
-    if out < 15:
-        return [MOV_A | a, MOV_B | b, back, OUT_B | out + 1]
-    raise DebugError("A・B・OUT が全部 15 で桁上げが 1 の状態は、TD4 では作れない (桁上げの出る和は 14 まで)")
+def pack_registers(a, b, out, pc, c):
+    """REGS に書く語。STATE の下 17 ビットと同じ並び {桁上げ, PC, A, B, OUT}"""
+    return c << 16 | pc << 12 | a << 8 | b << 4 | out
 
 
 def check_range(name, value, top):
@@ -177,8 +164,7 @@ class Debugger:
         for name, value in changes.items():
             check_range(name, value, 1 if name == "c" else 15)
         want = {**self.require_halted().registers(), **changes}
-        for op in inject_ops(**want):
-            self.write(INJECT, op)
+        self.write(REGS, pack_registers(**want))
         got = self.wait()
         if got.registers() != want:
             raise Mismatch(f"書いた値と違う: {got.registers()} (書いたのは {want})")

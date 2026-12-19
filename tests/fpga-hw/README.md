@@ -191,30 +191,28 @@ skinparam defaultFontName "Noto Sans CJK JP"
 skinparam rectangle {
   RoundCorner 6
 }
-title 図4 td4_core は変えず、クロック・リセット・命令・IN を外から握る
+title 図4 クロック・リセット・命令・IN を外から握り、レジスタに書く口を足す
 
 rectangle "PC\ntd4dbg.py と td4.py" as PC #E8F0FE
 rectangle "FPGA" as FPGA {
   rectangle "hw_jtag_bus\n番地つきの読み書き" as BUS #FFF8E1
   rectangle "実行の制御\n停止・再開・n 命令\nブレークポイント" as CTL #FFF8E1
   rectangle "プログラム\n16 番地 × 8 ビット" as PROG #FFF8E1
-  rectangle "渡す命令\nINJECT" as INJ #FFF8E1
-  rectangle "命令の切り替え" as MUX #FFF8E1
+  rectangle "書く値\nREGS" as REGS #FFF8E1
   rectangle "IN の切り替え\nJTAG の値かピン" as INSEL #FFF8E1
-  rectangle "td4_core\n(11-1 のまま)" as CPU #E6F4EA
+  rectangle "td4_core_dbg\n(11-1 の部品 + 書く口)" as CPU #E6F4EA
 }
 rectangle "DIP スイッチ" as DIP
 
 PC <--> BUS : OpenOCD\n(JTAG)
 BUS --> CTL
 BUS --> PROG
-BUS --> INJ
+BUS --> REGS
 BUS --> INSEL
 DIP --> INSEL
-PROG --> MUX : ふだん
-INJ --> MUX : レジスタを書くとき
 CTL --> CPU : cpu_clk と\nリセット
-MUX --> CPU : 命令
+PROG --> CPU : 命令
+REGS --> CPU : レジスタを書くとき
 INSEL --> CPU : IN
 CPU --> BUS : PC・A・B・OUT・桁上げ
 @enduml
@@ -223,9 +221,9 @@ CPU --> BUS : PC・A・B・OUT・桁上げ
 </details>
 
 - `rtl/td4-debug.v` が回路、`td4.py` が操作、`td4dbg.py` が CLI。端子と制約ファイルは 8-22 と同じ。DIP スイッチはつながなくても動く
-- **`td4_core` は変えない。** 1 命令が 1 クロックなので、止める・1 命令進めるのは、CPU のクロックを出す数で決まる
-- レジスタを書く口は無い。止めている間に、ROM の代わりに `MOV A,Im` などの命令を渡して 1 クロック進める。
-  渡した命令も PC と桁上げを変えるので、最後に PC と桁上げを合わせる (`inject_ops`)。A・B・OUT が全部 15 で桁上げが 1 の状態だけは作れないが、TD4 がその状態になることも無い
+- 1 命令が 1 クロックなので、止める・1 命令進めるのは、CPU のクロックを出す数で決まる
+- レジスタには書く口を足した (`td4_core_dbg`。11-1 の部品をそのまま使い、つなぎ方だけが `td4_core` と違う)。止めている間に REGS へ {桁上げ, PC, A, B, OUT} の 17 ビットを書くと、
+  `cpu_clk` を 1 周期出し、そのクロックだけ全部のレジスタが ALU の代わりに渡した値を取り込む。どの状態でも書ける
 - 書けるのは止まっている間だけ。回路の側でも断る。レジスタは 1 語にまとめて読むので、走っている間に読んでも別々の時刻の値は混ざらない
 - TD4 にデータのメモリは無いので、読み書きできるのは 16 番地のプログラムだけ
 
