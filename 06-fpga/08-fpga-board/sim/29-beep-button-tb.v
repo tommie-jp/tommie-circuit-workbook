@@ -51,11 +51,15 @@ module tb_button;
         end
     end
 
-    // LED: LED0 は最初のクロックから最後まで点いているか、LED2 が点いた・消えた時刻
-    integer  nled0_off = 0, nled_other = 0;
-    reg      led2_d = 1'b1;
+    // LED: LED0 (点滅) と LED2 が点いた・消えた時刻、ほかの LED が点いていないか
+    integer  nled_other = 0;
+    reg      led2_d = 1'b1, led0_d = 1'b0;
     always @(posedge clk) begin
-        if (led_n[0]) nled0_off = nled0_off + 1;
+        if (led_n[0] != led0_d) begin
+            if (led_n[0]) $display("  LED0 が消えた %8.4f 秒", $realtime / 1e12);
+            else          $display("  LED0 が点いた %8.4f 秒", $realtime / 1e12);
+            led0_d = led_n[0];
+        end
         if (led_n[1] == 1'b0 || led_n[5:3] != 3'b111) nled_other = nled_other + 1;
         if (led_n[2] != led2_d) begin
             if (led_n[2]) $display("  LED2 が消えた %8.4f 秒", $realtime / 1e12);
@@ -70,8 +74,8 @@ module tb_button;
         #100e9  s2 = 1'b1;                    // 1.1 秒
         #10e9   s2 = 1'b0;                    // 1.11 秒
         #690e9;                               // 1.8 秒
-        $display("フレーム %0d、左右の違い %0d、±2048 と 0 でない値 %0d、LED0 が消えていたクロック %0d、ほかの LED が点いたクロック %0d、pa_en = %b",
-                 nframe, ndiff, nodd, nled0_off, nled_other, pa_en);
+        $display("フレーム %0d、左右の違い %0d、±2048 と 0 でない値 %0d、ほかの LED が点いたクロック %0d、pa_en = %b",
+                 nframe, ndiff, nodd, nled_other, pa_en);
         $finish;
     end
 endmodule

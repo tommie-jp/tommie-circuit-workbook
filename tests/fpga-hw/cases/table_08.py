@@ -77,7 +77,7 @@ CASES = [
     # 35 フレーム (8064 語) で i2s_tx の位相も元に戻る。S2 → ピピピ (18 フレーム) → 黙る → S1 を 8 フレーム → 離す → S2
     case("8-29", [SIM + "29-beep-button-top.v", "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"], [("go", 1), ("s1", 1), ("s2", 1)],
          [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6)],
-         GATED + """top #(.HALF_PI(6'd2), .HALF_SW(6'd3), .STEP(13'd3)) u (.clk(ck), .s1(s1), .s2(s2),
+         GATED + """top #(.HALF_PI(6'd2), .HALF_SW(6'd3), .STEP(13'd3), .BLINK(15'd50)) u (.clk(ck), .s1(s1), .s2(s2),
                 .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));""",
          (0, "if (part == 3'd5) state <= IDLE;", "if (part == 3'd3) state <= IDLE;"),
          rows=hold(231, go=1, s2=1) + hold(4840, go=1) + hold(1843, go=1, s1=1) + hold(919, go=1) + hold(231, go=1, s2=1),
