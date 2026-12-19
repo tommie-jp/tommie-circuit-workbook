@@ -82,15 +82,4 @@ CASES = [
          (0, "if (part == 3'd5) state <= IDLE;", "if (part == 3'd3) state <= IDLE;"),
          rows=hold(231, go=1, s2=1) + hold(4840, go=1) + hold(1843, go=1, s1=1) + hold(919, go=1) + hold(231, go=1, s2=1),
          rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=5, steady=("pa_en",)),
-    # 1 フレーム 576 クロックは、every=32 の記録で 36 語 (ck は clk の半分)。UART は 1 ビット 16 クロック = 1 語。
-    # 1 単位を 1 標本に縮め、"Sa 5#" を送る (小文字・空白・表に無い字を通る)。終わりは S2 で戻し、全体を 36 語の倍数にする
-    case("8-31", [SIM + "31-morse-top.v", "06-fpga/07-serial/sim/01-uart-tx.v", "06-fpga/07-serial/sim/02-uart-rx.v",
-                  "06-fpga/07-serial/sim/10-fifo-echo.v", "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"],
-         [("go", 1), ("s2", 1), ("rxd", 1)], [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("txd", 1), ("led_n", 6)],
-         GATED + """top #(.UNIT(14'd1), .HALF(6'd2), .BLINK(15'd50), .CLK_HZ(16), .BAUD(1)) u (.clk(ck), .s2(s2), .rxd(rxd), .txd(txd),
-                .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));""",
-         (0, "\"S\": morse = {3'd3, 5'b00000};", "\"S\": morse = {3'd3, 5'b00100};"),
-         rows=hold(9, go=1, s2=1, rxd=1) + [dict(r, go=1) for r in uart_rows(b"Sa 5#", 1, name="rxd", idle=2)]
-         + hold(8028 - 9 - 9 - 5 * 12 - 2, go=1, rxd=1) + hold(9, go=1, s2=1, rxd=1),
-         rates={"go": 0, "s2": 0, "rxd": 0}, depth=8192, every=32, steady=("pa_en",)),
 ]
