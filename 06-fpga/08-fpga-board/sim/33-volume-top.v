@@ -170,8 +170,8 @@ module top #(
             end else if (show != 16'd0)
                 show <= show - 16'd1;
 
-            // 音量を目標に近づける。差が 256 より小さくなったら目標にそろえる
-            gain <= (step == 16'sd0) ? target : gain + step[14:0];
+            // 音量を目標に近づける。差の 1/256 ずつ、差が 256 より小さくなったら 1 ずつ (段が付かないように)
+            gain <= (step != 16'sd0) ? gain + step[14:0] : (diff != 16'sd0) ? gain + 15'd1 : gain;
 
             // 曲を進める
             trig <= 1'b0;

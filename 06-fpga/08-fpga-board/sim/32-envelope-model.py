@@ -35,33 +35,36 @@ def read_cases(name: str) -> list[int]:
 
 
 class Envelope:
+    """32-envelope-env.v と同じ。音量は 16 ビットの小数を足した 32 ビット (acc) で持ち、level は上 16 ビット"""
     RELEASE, ATTACK, DECAY = 0, 1, 2
 
     def __init__(self) -> None:
-        self.st, self.level = self.RELEASE, 0
+        self.st, self.acc = self.RELEASE, 0
+
+    @property
+    def level(self) -> int:
+        return self.acc >> 16
 
     def step(self, trig: bool, gate: bool, atk: int, dec: int, sus: int, rel: int) -> None:
-        lv = self.level
+        lv = self.acc
         if trig:
             self.st = self.ATTACK
         elif self.st == self.ATTACK:
             if not gate:
                 self.st = self.RELEASE
-            elif lv + atk > 0xFFFF:
-                self.level, self.st = 0xFFFF, self.DECAY
+            elif lv + (atk << 16) > 0xFFFFFFFF:
+                self.acc, self.st = 0xFFFF0000, self.DECAY
             else:
-                self.level = lv + atk
+                self.acc = lv + (atk << 16)
         elif self.st == self.DECAY:
             if not gate:
                 self.st = self.RELEASE
             else:
-                self.level = lv - ((lv - sus if lv > sus else 0) >> dec)
+                s = sus << 16
+                self.acc = lv - ((lv - s if lv > s else 0) >> dec)
         else:
             fall = lv >> rel
-            if fall:
-                self.level = lv - fall
-            elif lv:
-                self.level = lv - 1
+            self.acc = lv - fall if fall else 0
 
 
 class Top:

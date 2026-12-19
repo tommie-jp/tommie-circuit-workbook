@@ -47,7 +47,7 @@ class Top(wavem.Top):
         self.ksm = [0] * 2048
         self.kw = [0] * chord.NV
         self.kexc = [0] * chord.NV
-        self.lfsr, self.prevn = 0xACE1, 0
+        self.lfsr, self.kprev = 0xACE1, [0] * chord.NV
 
     def voices_step(self) -> None:
         p = self.p
@@ -75,13 +75,13 @@ class Top(wavem.Top):
             xa = self.ksm[v * 512 + ((self.kw[v] - ln) & 511)]
             xb = self.ksm[v * 512 + ((self.kw[v] - ln - 1) & 511)]
             nz0 = s16(self.lfsr) >> 3
-            burst = (nz0 + self.prevn) >> 1 if soft else nz0
+            burst = (nz0 + self.kprev[v]) >> 1 if soft else nz0
             kavg = s16((xa * (256 - a) + xb * a) >> 8)
             kfb = s16((kavg * (g if gate else self.gdamp)) >> 16)
             ky = burst if (vc.trig or self.kexc[v]) else kfb
             # FM (8-38)
             m = self.sines[self.vpm[v] >> 14]
-            cph = (vc.phase + ((m * self.vmi[v]) >> 6)) & 0xFFFFFF
+            cph = (vc.phase + ((m * (self.vmi[v] >> 16)) >> 6)) & 0xFFFFFF
             c = self.sines[cph >> 14]
             fw = ((c * vc.env.level) >> 16) >> (4 if half else 3)
             vw = ky if ks else fw if fm else pw
@@ -90,13 +90,13 @@ class Top(wavem.Top):
                 self.ksm[v * 512 + self.kw[v]] = ky
             self.kw[v] = (self.kw[v] + 1) & 511
             self.kexc[v] = 0 if self.vclr else (ln - 1) & 511 if vc.trig else max(self.kexc[v] - 1, 0)
-            self.prevn = nz0
+            self.kprev[v] = nz0
             self.lfsr = (self.lfsr >> 1) ^ (0xB400 if self.lfsr & 1 else 0)
             if self.vclr:
                 self.vpm[v], self.vmi[v] = 0, 0
             else:
                 self.vpm[v] = (self.vpm[v] + (((ftw * r16) >> 4) & 0xFFFFFF)) & 0xFFFFFF
-                self.vmi[v] = mi0 if vc.trig else self.vmi[v] - (self.vmi[v] >> idec)
+                self.vmi[v] = mi0 << 16 if vc.trig else self.vmi[v] - (self.vmi[v] >> idec)   # 16.16
             # エンベロープと表の進み (8-35・8-36 と同じ)
             if self.vclr:
                 vc.phase, vc.env = 0, base.Envelope()

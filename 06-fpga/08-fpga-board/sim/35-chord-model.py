@@ -106,7 +106,7 @@ class Top:
             self.show -= 1
         target = 1024 << vol
         step = (target - gain) >> 8
-        self.gain = target if step == 0 else gain + step
+        self.gain = gain + step if step else gain + (target > gain)
 
         restart = self.restart
         self.vclr = self.restart = 0

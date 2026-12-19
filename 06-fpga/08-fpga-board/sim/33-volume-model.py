@@ -43,7 +43,7 @@ class Top(base.Top):
             self.show -= 1
         target = 1024 << vol
         step = (target - gain) >> 8
-        self.gain = target if step == 0 else gain + step
+        self.gain = gain + step if step else gain + (target > gain)
         quiet = super().step(s1, 0)                           # 8-32 の値 (エンベロープまで)。S2 は 8-32 の意味では使わない
         self.sample = (quiet * gain) >> 12
         return self.sample

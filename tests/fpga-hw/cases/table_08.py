@@ -143,15 +143,14 @@ CASES = [
          GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
          (0, "y2  = (dry >>> 2)", "y2  = (dry >>> 3)"),
          rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS32, runs=1),
-    case("8-35", [SIM + "35-chord-top.v", ENV, I2S], *TONE_IO,
-         GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
-         (0, "($signed(prod[31:16]) >>> 1);   // 伴奏は半分", "($signed(prod[31:16]) >>> 2);   // 伴奏は半分"),
-         rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data=SONGS35, runs=1),
     case("8-36", [SIM + "36-wave-top.v", ENV, I2S], *TONE_IO,
          GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
          (0, "frac = vphase[v][15:8];", "frac = vphase[v][14:7];"),
          rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",),
          data={**SONGS35, "36-wave-tables.hex": SIM + "36-wave-tables.hex"}, runs=1),
-    # 8-37 (弦)・8-38 (FM) は表に入れていない。回路が大きく、GATED の ck の hold 違反が 40 の種のどれでも消えなかった (2026-12-19)。
-    # ck を全体クロックの配線 (BUFG) に乗せると hold 違反は消えたが、実機の記録がシミュレーションと 1 フレームに 1 か所食い違った (原因は分かっていない)
+    # 8-35 (和音)・8-37 (弦)・8-38 (FM) は表に入れていない。GATED の ck の hold 違反が 40 の種のどれでも消えなかった (2026-12-19)。
+    # 8-35 は音量を 16.16 で持つように直した後から消えなくなった (種 40〜99 も試した)。ボードの 27 MHz の配置は通る。
+    # ck を全体クロックの配線 (BUFG) に乗せると hold 違反は消えたが、実機の記録がシミュレーションと 1 フレームに 1 か所食い違った。
+    # 8-32 で調べると、実機は「再生を始めた直後の ck の立ち上がりを 1 回落とした」シミュレーションと 8192 語とも一致した。
+    # 止めている間の ck を 1 にすると、今度は「1 クロック遅らせた」形と一致し、説明が付かない。router1・--tmg-ripup でも hold 違反は消えなかった
 ]

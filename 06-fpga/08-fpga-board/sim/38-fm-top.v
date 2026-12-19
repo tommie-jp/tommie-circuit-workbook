@@ -159,7 +159,7 @@ module top #(
     reg        vdone  [0:NV-1];            // 声部の表を終わりまで読んだ
     reg [23:0] vphase [0:NV-1];            // 位相
     reg [1:0]  vst    [0:NV-1];            // エンベロープの段
-    reg [15:0] vlevel [0:NV-1];            // エンベロープの音量
+    reg [31:0] vlevel [0:NV-1];            // エンベロープの音量 (16.16。上 16 ビットを掛ける)
     reg signed [15:0] mix;                 // 前の標本で全声部を足した値
     reg signed [15:0] acc;                 // 足している途中の値
     reg [2:0]  vi;                         // 計算している声部
@@ -179,7 +179,7 @@ module top #(
         for (k = 0; k < NV; k = k + 1) begin
             vaddr[k] = start_of(4'd0, k[1:0]);   // 曲 1 の各声部の頭から
             vnote[k] = 6'd0; vrem[k] = 20'd0; vtrig[k] = 1'b0; vdone[k] = 1'b0;
-            vphase[k] = 24'd0; vst[k] = 2'd0; vlevel[k] = 16'd0;
+            vphase[k] = 24'd0; vst[k] = 2'd0; vlevel[k] = 32'd0;
         end
     end
 
@@ -205,7 +205,7 @@ module top #(
     // ---- 1 声部の計算 (時分割で使い回す) ----
     wire        gate = (state == PLAY) & ~vdone[v] & (vnote[v] != 6'd0) & (vrem[v] >= GAP);
     wire [1:0]  st_n;
-    wire [15:0] level_n;
+    wire [31:0] level_n;
     wire [39:0] ep = env_of(tmb);
     env_step u_env (.st(vst[v]), .level(vlevel[v]), .trig(vtrig[v]), .gate(gate),
                     .atk(ep[39:24]), .dec(ep[23:20]), .sus(ep[19:4]), .rel(ep[3:0]), .st_n(st_n), .level_n(level_n));
@@ -215,7 +215,7 @@ module top #(
     /* verilator lint_off UNUSEDSIGNAL */      // 下の 8 ビットは ÷ 256、下の 16 ビットは ÷ 65 536 で捨てる
     wire signed [25:0] dfr  = dw * $signed({1'b0, frac});
     wire signed [15:0] wave = $signed(wa) + $signed(dfr[23:8]);
-    wire signed [31:0] prod = wave * $signed({1'b0, vlevel[v]});
+    wire signed [31:0] prod = wave * $signed({1'b0, vlevel[v][31:16]});
     /* verilator lint_on UNUSEDSIGNAL */
 
     // ---- 弦 (Karplus-Strong) ----
@@ -224,12 +224,12 @@ module top #(
     reg [8:0]  kexc [0:NV-1];              // はじいた乱数を出す残りの標本の数
     reg signed [15:0] kr, xa;              // 輪から読んだ値、x[n-L]
     reg [15:0] lfsr;                       // 乱数 (16 ビットの LFSR)。声部を 1 つ計算するたびに進める
-    reg signed [15:0] prevn;               // 前の乱数 (柔らかい音色の平均に使う)
+    reg signed [15:0] kprev [0:NV-1];      // 声部ごとの前の乱数 (柔らかい音色の平均に使う)
     integer    ki;
     initial begin
         for (ki = 0; ki < 2048; ki = ki + 1) ksm[ki] = 16'sd0;
-        for (ki = 0; ki < NV; ki = ki + 1) begin kw[ki] = 9'd0; kexc[ki] = 9'd0; end
-        kr = 16'sd0; xa = 16'sd0; lfsr = 16'hACE1; prevn = 16'sd0;
+        for (ki = 0; ki < NV; ki = ki + 1) begin kw[ki] = 9'd0; kexc[ki] = 9'd0; kprev[ki] = 16'sd0; end
+        kr = 16'sd0; xa = 16'sd0; lfsr = 16'hACE1;
     end
     wire [16:0] dly  = dly_rom[vnote[v]];  // LUT の表 (クロックを待たずに読む)
     wire [8:0]  dl   = dly[16:8];          // L
@@ -239,7 +239,7 @@ module top #(
     wire        kwe  = run & (ph == 2'd2) & ks;
     wire signed [15:0] nz0   = $signed(lfsr) >>> 3;        // 乱数 (±4096)
     /* verilator lint_off UNUSEDSIGNAL */      // ÷ 2・÷ 256・÷ 65 536 で捨てる下のビット
-    wire signed [16:0] nzs   = $signed({nz0[15], nz0}) + $signed({prevn[15], prevn});
+    wire signed [16:0] nzs   = $signed({nz0[15], nz0}) + $signed({kprev[v][15], kprev[v]});
     wire signed [15:0] burst = kp[0] ? $signed(nzs[16:1]) : nz0;   // 柔らかい音色は前の乱数と平均
     wire signed [26:0] kmix  = xa * $signed({1'b0, 10'd256 - {2'd0, da}}) + kr * $signed({2'b0, da});
     wire signed [15:0] kavg  = kmix[23:8];
@@ -255,19 +255,19 @@ module top #(
 
     // ---- FM ----
     reg [23:0] vpm [0:NV-1];               // 変調波の位相
-    reg [15:0] vmi [0:NV-1];               // 変調の深さ I (指数で減る)
+    reg [31:0] vmi [0:NV-1];               // 変調の深さ I (指数で減る。16.16 で持ち、上 16 ビットを掛ける)
     reg [15:0] sr;                         // 正弦の表から読んだ値 (ph = 1 で変調波、ph = 2 で搬送波)
     integer    fi;
     initial begin
-        for (fi = 0; fi < NV; fi = fi + 1) begin vpm[fi] = 24'd0; vmi[fi] = 16'd0; end
+        for (fi = 0; fi < NV; fi = fi + 1) begin vpm[fi] = 24'd0; vmi[fi] = 32'd0; end
         sr = 16'd0;
     end
     wire [28:0] fp   = fm_of(tmb);
     /* verilator lint_off UNUSEDSIGNAL */      // 捨てる下のビットと上のビット
     wire [31:0] ftwm = ftw * {24'd0, fp[28:21]};                 // 変調波の刻み × 16
-    wire signed [32:0] moff = $signed(sr) * $signed({1'b0, vmi[v]});   // 変調波 × 深さ
+    wire signed [32:0] moff = $signed(sr) * $signed({1'b0, vmi[v][31:16]});   // 変調波 × 深さ
     wire [23:0] cph  = vphase[v] + moff[29:6];                   // ずらした搬送波の位相
-    wire signed [31:0] fprod = $signed(sr) * $signed({1'b0, vlevel[v]});   // 搬送波 × エンベロープ
+    wire signed [31:0] fprod = $signed(sr) * $signed({1'b0, vlevel[v][31:16]});   // 搬送波 × エンベロープ
     /* verilator lint_on UNUSEDSIGNAL */
     wire [9:0]  sad  = (ph == 2'd1) ? cph[23:14] : vpm[v][23:14];  // ph = 0 で変調波、ph = 1 で搬送波を引く
     always @(posedge clk) sr <= srom[sad];
@@ -291,13 +291,13 @@ module top #(
                 // 弦: 輪の位置を進め、はじいた乱数の残りを数え、乱数を進める
                 kw[v]  <= kw[v] + 9'd1;
                 kexc[v] <= vclr ? 9'd0 : vtrig[v] ? dl - 9'd1 : (kexc[v] != 9'd0) ? kexc[v] - 9'd1 : 9'd0;
-                prevn  <= nz0;
+                kprev[v] <= nz0;
                 lfsr   <= {1'b0, lfsr[15:1]} ^ (lfsr[0] ? 16'hB400 : 16'h0000);
                 // FM: 変調波の位相を進め、深さを減らす (音の頭で最大に戻す)
                 vpm[v] <= vclr ? 24'd0 : vpm[v] + ftwm[27:4];
-                vmi[v] <= vclr ? 16'd0 : vtrig[v] ? fp[20:5] : vmi[v] - (vmi[v] >> fp[4:1]);
+                vmi[v] <= vclr ? 32'd0 : vtrig[v] ? {fp[20:5], 16'd0} : vmi[v] - (vmi[v] >> fp[4:1]);
                 if (vclr) begin
-                    vphase[v] <= 24'd0; vst[v] <= 2'd0; vlevel[v] <= 16'd0;
+                    vphase[v] <= 24'd0; vst[v] <= 2'd0; vlevel[v] <= 32'd0;
                 end else begin
                     vphase[v] <= vphase[v] + ftw;
                     vst[v]    <= st_n;
@@ -398,7 +398,7 @@ module top #(
                 show <= SHOW;
             end else if (show != 16'd0)
                 show <= show - 16'd1;
-            gain <= (step == 16'sd0) ? target : gain + step[14:0];
+            gain <= (step != 16'sd0) ? gain + step[14:0] : (diff != 16'sd0) ? gain + 15'd1 : gain;
 
             // 曲を進める: 声部の表は声部の計算が進める。ここは曲の切り替えだけ
             vclr    <= 1'b0;

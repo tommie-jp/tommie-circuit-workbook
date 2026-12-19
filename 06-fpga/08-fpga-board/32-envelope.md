@@ -8,6 +8,7 @@ source: 自作
 board: BB
 device: FPGA
 hwtest: 2026-12-19
+reviewed: 2026-12-19
 ---
 
 # 8-32 音にエンベロープを掛ける — 位相の足し算で高さを作り、鳴り始めと減り方をつける
@@ -54,7 +55,7 @@ hwtest: 2026-12-19
 
 周波数 = FTW × 46 875 ÷ 2<sup>24</sup>、FTW = round(周波数 × 2<sup>24</sup> ÷ 46 875)
 
-FTW を 1 変えると、周波数は 46 875 ÷ 2<sup>24</sup> = 0.0028 Hz 変わる。丸めのずれは、曲で使う音 (C2〜C7) のどれでも 0.03 セント未満で、耳では分からない。
+FTW を 1 変えると、周波数は 46 875 ÷ 2<sup>24</sup> = 0.0028 Hz 変わる。丸めのずれは、表の 63 音 (C3〜D8) のどれでも 0.03 セント未満で、耳では分からない。
 矩形波は位相の最上位ビットそのもの (1 なら +2048、0 なら −2048)。
 
 | 音 | 平均律 | FTW | 出る周波数 | ずれ (セント) |
@@ -84,6 +85,7 @@ FTW を 1 変えると、周波数は 46 875 ÷ 2<sup>24</sup> = 0.0028 Hz 変�
 | 離した後 (RELEASE) | 音の終わりの 0.03 秒 (`gate` が 0) | `level -= level >> rel` | `rel` = 8 → 時定数 2<sup>8</sup> 標本 = 5.5 ms |
 
 - **掛け算の代わりにシフトで減らす。** `level >> 15` を引くと、毎標本 1/32 768 ずつ減り、指数の減り方になる。時定数は 2<sup>15</sup> 標本 = 0.70 秒
+- **音量は小数を足して 32 ビットで持つ。** 上の 16 ビットが `level`、下の 16 ビットが小数。16 ビットのままだと、`level − sus` が 2<sup>15</sup> を切った所で `>> 15` が 0 になり、減衰が止まる (`sus` = 0 なら 32 767 = −6 dB で止まる)。小数があれば、0 の近くまで減り続ける
 - **立ち上がりは 0 に戻さない。** 鳴っている音に次の音が来ても、今の音量から上げる。0 に落とすと「プツッ」と鳴る
 - `sus` を 0 にすると、ピアノのように消えていく音。オルガンのように押している間は鳴り続ける音は、`sus` を大きくする (8-36)
 - 8-30 の音の切り替わりの「プツッ」は、立ち上がりの 2 ms と離した後の 5.5 ms で消える
@@ -99,12 +101,14 @@ FTW を 1 変えると、周波数は 46 875 ÷ 2<sup>24</sup> = 0.0028 Hz 変�
 //   - 立ち上がり: 毎標本 atk を足し、65 535 に届いたら減衰 (DECAY) へ
 //   - 減衰: 毎標本 (level - sus) の 1/2^dec を引く。sus へ指数で近づく。時定数は 2^dec 標本
 //   - gate が 0 になったら離した後 (RELEASE): 毎標本 level の 1/2^rel を引き、0 へ指数で近づく
+//   - 音量は下に 16 ビットの小数を足した 32 ビットで計算する。16 ビットのままだと、(level - sus) が 2^dec より小さくなった所で
+//     引く量が 0 になり、減衰が止まる (dec = 15・sus = 0 なら -6 dB で止まる)。小数があれば、差が 0.5 LSB を切るまで減る
 // 引数 (atk・dec・sus・rel) はポートにして、曲ごと・音色ごとに替えられるようにしてある
 //
 // env_step は 1 標本ぶんの計算だけ (状態を持たない)。8-35 は 1 つの env_step を声部の数だけ順に使い回す (時分割)
 module env_step (
     input      [1:0]  st,              // 今の段 (0 = RELEASE、1 = ATTACK、2 = DECAY)
-    input      [15:0] level,           // 今の音量
+    input      [31:0] level,           // 今の音量 (上 16 ビットが整数、下 16 ビットが小数)
     input             trig,            // 音の鳴り始め
     input             gate,            // 1 の間は鳴らしている
     input      [15:0] atk,             // 立ち上がりで毎標本足す量
@@ -112,12 +116,12 @@ module env_step (
     input      [15:0] sus,             // 減衰が近づく値 (保持の音量)
     input      [3:0]  rel,             // 離した後の時定数 2^rel 標本
     output reg [1:0]  st_n,            // 次の標本の段
-    output reg [15:0] level_n          // 次の標本の音量
+    output reg [31:0] level_n          // 次の標本の音量
 );
     localparam [1:0] RELEASE = 2'd0, ATTACK = 2'd1, DECAY = 2'd2;
-    wire [16:0] up    = {1'b0, level} + {1'b0, atk};
-    wire [15:0] above = (level > sus) ? level - sus : 16'd0;
-    wire [15:0] fall  = level >> rel;
+    wire [32:0] up    = {1'b0, level} + {1'b0, atk, 16'd0};
+    wire [31:0] above = (level > {sus, 16'd0}) ? level - {sus, 16'd0} : 32'd0;
+    wire [31:0] fall  = level >> rel;
 
     always @* begin
         st_n = st; level_n = level;
@@ -126,14 +130,13 @@ module env_step (
         else case (st)
             ATTACK:
                 if (!gate) st_n = RELEASE;
-                else if (up[16]) begin level_n = 16'hFFFF; st_n = DECAY; end
-                else level_n = up[15:0];
+                else if (up[32]) begin level_n = 32'hFFFF_0000; st_n = DECAY; end
+                else level_n = up[31:0];
             DECAY:
                 if (!gate) st_n = RELEASE;
                 else level_n = level - (above >> dec);
-            default:                           // RELEASE。1/2^rel が 0 になったら 1 ずつ引いて 0 で止める
-                if (fall != 16'd0) level_n = level - fall;
-                else if (level != 16'd0) level_n = level - 16'd1;
+            default:                           // RELEASE。level >> rel が 0 になったら (ごく小さい音量) 0 にする
+                level_n = (fall != 32'd0) ? level - fall : 32'd0;
         endcase
     end
 endmodule
@@ -149,23 +152,25 @@ module envelope (
     input      [3:0]  dec,
     input      [15:0] sus,
     input      [3:0]  rel,
-    output reg [15:0] level
+    output     [15:0] level            // 音量の整数の部分
 );
     reg  [1:0]  st;
+    reg  [31:0] lv;                    // 小数つきの音量
     wire [1:0]  st_n;
-    wire [15:0] level_n;
-    initial begin st = 2'd0; level = 16'd0; end
+    wire [31:0] level_n;
+    initial begin st = 2'd0; lv = 32'd0; end
 
-    env_step u_step (.st(st), .level(level), .trig(trig), .gate(gate),
+    env_step u_step (.st(st), .level(lv), .trig(trig), .gate(gate),
                      .atk(atk), .dec(dec), .sus(sus), .rel(rel), .st_n(st_n), .level_n(level_n));
 
     always @(posedge clk) begin
         if (clr) begin
-            st <= 2'd0; level <= 16'd0;
+            st <= 2'd0; lv <= 32'd0;
         end else if (tick) begin
-            st <= st_n; level <= level_n;
+            st <= st_n; lv <= level_n;
         end
     end
+    assign level = lv[31:16];
 endmodule
 ```
 
@@ -388,7 +393,7 @@ python3 -I 32-envelope-model.py check 32-envelope-dump.txt
 標本 35343、曲 1 の後は曲 2、S1 で曲 3、S2 で曲 1
 I2S で読んだフレーム 35342: 内部の標本と食い違い 0 (1 フレーム遅れ、S2 を押したフレームを除く)、左右の違い 0、pa_en = 1
 32-envelope-tb.v:102: $finish called at 753984038123103 (1fs)
-モデルと突き合わせた標本 35343、全部一致 (0 でない標本 34661、いちばん大きい値 2048)
+モデルと突き合わせた標本 35343、全部一致 (0 でない標本 34867、いちばん大きい値 2048)
 ```
 
 - 35 343 標本が全部モデルと一致した。いちばん大きい値は 2048 で、8-30 の矩形波と同じ大きさ
@@ -407,10 +412,10 @@ Verilator 5.053 の lint (`-Wall`) は、ファイル名とモジュール名の
 
 | 見る所 | 結果 |
 | --- | --- |
-| LUT4・ALU・DFF・IOB | 756・212・194・13 |
+| LUT4・ALU・DFF・IOB | 672・234・210・13 |
 | ブロック RAM (BSRAM) | 1 / 46 (曲の表) |
 | 掛け算器 (MULT18X18) | 2 (音の長さ・音量) |
-| 最高の周波数の見積り | 160.23 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り | 152.37 MHz (27 MHz で PASS) |
 
 ## 見るべき値
 

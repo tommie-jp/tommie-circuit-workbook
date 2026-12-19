@@ -193,7 +193,7 @@ module top #(
             end else
                 bcnt <= bcnt + 15'd1;
 
-            // S1 は 10 ms ごとに読む。前に読んだ値が 0 で今が 1 なら、押した瞬間
+            // S1 は 10 ms ごとに読む。短く押して離したら次の曲 (short1)、1 秒押し続けたら残響の入り切り (long1)
             press <= short1;
             if (long1) rev <= ~rev;        // S1 を 1 秒: 残響の入り切り
             if (deb) begin
@@ -214,8 +214,8 @@ module top #(
             end else if (show != 16'd0)
                 show <= show - 16'd1;
 
-            // 音量を目標に近づける。差が 256 より小さくなったら目標にそろえる
-            gain <= (step == 16'sd0) ? target : gain + step[14:0];
+            // 音量を目標に近づける。差の 1/256 ずつ、差が 256 より小さくなったら 1 ずつ (段が付かないように)
+            gain <= (step != 16'sd0) ? gain + step[14:0] : (diff != 16'sd0) ? gain + 15'd1 : gain;
 
             // 曲を進める
             trig <= 1'b0;

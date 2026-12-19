@@ -41,7 +41,7 @@ class Top(wavem.Top):
         self.ksm = [0] * 2048
         self.kw = [0] * chord.NV
         self.kexc = [0] * chord.NV
-        self.lfsr, self.prevn = 0xACE1, 0
+        self.lfsr, self.kprev = 0xACE1, [0] * chord.NV
 
     def voices_step(self) -> None:
         p = self.p
@@ -67,7 +67,7 @@ class Top(wavem.Top):
             xa = self.ksm[v * 512 + ((self.kw[v] - ln) & 511)]
             xb = self.ksm[v * 512 + ((self.kw[v] - ln - 1) & 511)]
             nz0 = s16(self.lfsr) >> 3
-            burst = (nz0 + self.prevn) >> 1 if soft else nz0
+            burst = (nz0 + self.kprev[v]) >> 1 if soft else nz0
             kavg = s16((xa * (256 - a) + xb * a) >> 8)
             kfb = s16((kavg * (g if gate else self.gdamp)) >> 16)
             ky = burst if (vc.trig or self.kexc[v]) else kfb
@@ -77,7 +77,7 @@ class Top(wavem.Top):
                 self.ksm[v * 512 + self.kw[v]] = ky
             self.kw[v] = (self.kw[v] + 1) & 511
             self.kexc[v] = 0 if self.vclr else (ln - 1) & 511 if vc.trig else max(self.kexc[v] - 1, 0)
-            self.prevn = nz0
+            self.kprev[v] = nz0
             self.lfsr = (self.lfsr >> 1) ^ (0xB400 if self.lfsr & 1 else 0)
             # エンベロープと表の進み (8-35・8-36 と同じ)
             if self.vclr:
@@ -103,7 +103,7 @@ class Top(wavem.Top):
 
 
 def pitch() -> None:
-    """弦の輪だけを取り出して 1 音ずつ鳴らし、零交差の間隔から音の高さを測る (g = ギター)"""
+    """弦の輪だけを取り出して 1 音ずつ鳴らし、スペクトルの山 (2^20 点の FFT。0.045 Hz 刻み) から音の高さを測る (g = ギター)"""
     import numpy as np
     top = Top(dict(DEFAULTS))
     g, soft = top.ks[6]

@@ -96,7 +96,7 @@ module top #(
     reg        vdone  [0:NV-1];            // 声部の表を終わりまで読んだ
     reg [23:0] vphase [0:NV-1];            // 位相
     reg [1:0]  vst    [0:NV-1];            // エンベロープの段
-    reg [15:0] vlevel [0:NV-1];            // エンベロープの音量
+    reg [31:0] vlevel [0:NV-1];            // エンベロープの音量 (16.16。上 16 ビットを掛ける)
     reg signed [15:0] mix;                 // 前の標本で全声部を足した値
     reg signed [15:0] acc;                 // 足している途中の値
     reg [2:0]  vi;                         // 計算している声部
@@ -114,7 +114,7 @@ module top #(
         for (k = 0; k < NV; k = k + 1) begin
             vaddr[k] = start_of(4'd0, k[1:0]);   // 曲 1 の各声部の頭から
             vnote[k] = 6'd0; vrem[k] = 20'd0; vtrig[k] = 1'b0; vdone[k] = 1'b0;
-            vphase[k] = 24'd0; vst[k] = 2'd0; vlevel[k] = 16'd0;
+            vphase[k] = 24'd0; vst[k] = 2'd0; vlevel[k] = 32'd0;
         end
     end
 
@@ -133,12 +133,12 @@ module top #(
     // ---- 1 声部の計算 (時分割で使い回す) ----
     wire        gate = (state == PLAY) & ~vdone[v] & (vnote[v] != 6'd0) & (vrem[v] >= GAP);
     wire [1:0]  st_n;
-    wire [15:0] level_n;
+    wire [31:0] level_n;
     env_step u_env (.st(vst[v]), .level(vlevel[v]), .trig(vtrig[v]), .gate(gate),
                     .atk(ATK), .dec(DEC), .sus(SUS), .rel(REL), .st_n(st_n), .level_n(level_n));
     wire signed [12:0] wave = vphase[v][23] ? 13'sd2048 : -13'sd2048;
     /* verilator lint_off UNUSEDSIGNAL */      // 下の 16 ビットは ÷ 65 536 で捨てる
-    wire signed [31:0] prod = wave * $signed({1'b0, vlevel[v]});
+    wire signed [31:0] prod = wave * $signed({1'b0, vlevel[v][31:16]});
     /* verilator lint_on UNUSEDSIGNAL */
     wire signed [15:0] vs   = (v == 2'd0) ? $signed(prod[31:16]) : ($signed(prod[31:16]) >>> 1);   // 伴奏は半分
 
@@ -151,7 +151,7 @@ module top #(
             else begin
                 acc <= acc + vs;
                 if (vclr) begin
-                    vphase[v] <= 24'd0; vst[v] <= 2'd0; vlevel[v] <= 16'd0;
+                    vphase[v] <= 24'd0; vst[v] <= 2'd0; vlevel[v] <= 32'd0;
                 end else begin
                     vphase[v] <= vphase[v] + ftw;
                     vst[v]    <= st_n;
@@ -252,7 +252,7 @@ module top #(
                 show <= SHOW;
             end else if (show != 16'd0)
                 show <= show - 16'd1;
-            gain <= (step == 16'sd0) ? target : gain + step[14:0];
+            gain <= (step != 16'sd0) ? gain + step[14:0] : (diff != 16'sd0) ? gain + 15'd1 : gain;
 
             // 曲を進める: 声部の表は声部の計算が進める。ここは曲の切り替えだけ
             vclr    <= 1'b0;
