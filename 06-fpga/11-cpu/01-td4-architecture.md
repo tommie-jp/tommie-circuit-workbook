@@ -7,7 +7,7 @@ tier: 100
 source: 自作 (命令の決め方は asfdrwe の simpleTD4 (MIT) の TD4.v に合わせた)
 board: —
 device: WEB
-hwtest: 2026-12-16
+hwtest: 2026-12-19
 ---
 
 # 11-1 TD4 の構成 — 4 ビットのレジスタ・加算器・ROM
