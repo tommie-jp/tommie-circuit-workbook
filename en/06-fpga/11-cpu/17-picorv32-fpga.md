@@ -13,9 +13,9 @@ ja: a2d9ba5f53d8ee7ad7d88e756c047cb831301451
 # 11-17 Putting PicoRV32 on a real FPGA — comparing the same machine code with the Soft-FPGA
 
 > [!WARNING]
-> **This exercise has not been built on hardware.** The Verilog passed Verilator's lint, the UART pin and the output pin were checked on a 27 MHz testbench,
-> and synthesis, place and route and bitstream generation were run on a PC. Programming, display over USB serial and measurement with the AD3 were not done.
-> The "Values to check" are simulation values and calculated values, not measured values.
+> **This has not been built on a breadboard and connected with a USB serial adapter and the AD3.** An automated test that programs a Tang Nano 20K and watches
+> the CPU's UART characters and the interval between `pin0` toggles inside the FPGA has passed (2026-12-19, "Automated test on hardware").
+> The terminal display and measurement with the AD3 were not done. The times in the "Values to check" are simulation values and calculated values, not values measured with the AD3.
 
 In 11-16, PicoRV32 ran on the Pico 2 Soft-FPGA, and we built a way to measure "instructions per second" from the period of an output pin.
 In this exercise **the same Verilog and the same machine code** (`blink.hex`) go onto a real FPGA (Tang Nano 20K).
@@ -360,7 +360,7 @@ trigger: TXD falling at 0s
 
 ## Values to check
 
-Simulation values and calculated values (not measured). The Soft-FPGA column is 11-16; its times are to be filled in by measuring.
+Simulation values and calculated values (not measured with the AD3). The number of clocks from toggle to toggle was the same on the 20K hardware ("Automated test on hardware"). The Soft-FPGA column is 11-16; its times are to be filled in by measuring.
 
 | Item | Real FPGA (this exercise) | Soft-FPGA (11-16) | What it shows |
 | --- | --- | --- | --- |
@@ -374,6 +374,30 @@ Simulation values and calculated values (not measured). The Soft-FPGA column is 
 | LUTs, flip-flops, block RAM | 2 111, 819, 2 | — (the `.uf2` is 123 392 bytes) | 10 % of the GW2AR-18 |
 
 In Verilator on a PC the same circuit ran 12 to 13 million clocks per second (the reference value of 11-16). A real FPGA at 27 MHz runs about twice as fast as that.
+
+## Automated test on hardware
+
+Without the breadboard, the USB serial adapter and the AD3, the `top` of this exercise was programmed into a Tang Nano 20K
+(`PICORV32=<where picorv32.v is> npm run fpga:hw -- 11-17`; how it works is in `tests/fpga-hw/README.md`).
+`top.v`, `rv_frame.v`, `rv_cpu.v`, `picorv32.v` and `blink.hex` are used as they are, at 27 MHz. The only reset is the first 15 clocks after programming, inside `top`; S1 is not connected.
+
+`uart_tx` and `pin0` are not taken to pins; a watcher circuit inside the FPGA looks at them.
+`uart_tx` is received with the `uart_rx` of 11-12, which keeps the first 16 characters, and `pin0` has the clocks from toggle to toggle counted.
+The watcher sends the characters and the counts to the PC over the board's USB serial port, one line a second.
+
+| Watched | Expected (testbench value) | Hardware | Result |
+| --- | --- | --- | --- |
+| UART characters | `Hello, RISC-V!` and a newline (15 characters) | the same 15 characters, no stop-bit errors | matched |
+| Interval between `pin0` toggles (from the second) | 15,019 clocks | 15,019 both minimum and maximum | matched |
+| Toggles in 10 s | 27,000,000 × 10 ÷ 15,019 = 17,977.2 | 17,977 | matched |
+| `dbg_trap` | 0 (the CPU does not stop) | 0 | matched |
+
+Over 10 s (about 18,000 toggles) the interval did not move by a single clock. On the 27 MHz FPGA the CPU behaves clock for clock as in simulation.
+The period of `pin0` is twice this interval, 30,038 clocks = 1.1125 ms (if the 27 MHz crystal is exact). The period including the crystal's error is known only by measuring with the AD3.
+
+It passed three times on a 20K at hand on 2026-12-19. `--broken` (the frame ignores the UART's "wait, still sending") failed with only `H` arriving.
+`uart_tx` does not take a character while it is sending, so the remaining 14 characters, which the CPU wrote without waiting, are lost.
+The place-and-route estimate for this wrapper is 160.44 MHz (one run without `--seed`).
 
 ## Verification by simulation (including items out of scope)
 
@@ -396,7 +420,7 @@ PicoRV32 is `ef203c2` of YosysHQ/picorv32. The files are `sim/17-rv-top.v` (`top
 | Place and route (9K) | LUT4 2 077, DFF 820, BSRAM 2, maximum 57.08-62.83 MHz | as in the output in "Building it on the Tang Nano 9K" | Agrees |
 | Bitstream (9K) | `rv.fs` is produced | 3 556 722 bytes | Agrees |
 
-Not checked: programming the hardware (both 20K and 9K), the terminal display, measuring Fig. 1 and Fig. 2 with the AD3. How the unused pin (IO27 on the 20K, IO28 on the 9K) is handled was not checked (the procedure removes the wire instead).
+Not checked: programming the 9K, the terminal display, measuring Fig. 1 and Fig. 2 with the AD3 (programming the 20K, the UART characters and the toggle interval were checked in "Automated test on hardware"). How the unused pin (IO27 on the 20K, IO28 on the 9K) is handled was not checked (the procedure removes the wire instead).
 
 ## Sources
 

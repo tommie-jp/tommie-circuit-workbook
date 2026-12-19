@@ -204,6 +204,17 @@ class ExternalTest(unittest.TestCase):
             with open(out) as f:
                 self.assertEqual(case.external()["rom.hex"], f.read())
 
+    def test_missing_picorv32_is_not_measured(self):
+        case = run.load_cases()["11-17"]
+        with mock.patch.dict(os.environ, {"PICORV32": "/nonexistent/picorv32.v"}):
+            with self.assertRaises(hw.CannotMeasure):
+                case.external()
+
+    def test_text_comes_back_from_the_four_words(self):
+        case = run.load_cases()["11-17"]
+        row = {"txt0": 0x48656C6C, "txt1": 0x6F2C2052, "txt2": 0x4953432D, "txt3": 0x56210A00}
+        self.assertEqual(case.text_of(row), b"Hello, RISC-V!\n")
+
 
 class RomTest(unittest.TestCase):
     """8-24 の判定。yosys.log の最後の stat から部品の数を読み、rom.hex から 1 周めの期待を作る"""
