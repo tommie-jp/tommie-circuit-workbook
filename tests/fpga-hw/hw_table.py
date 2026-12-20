@@ -12,6 +12,41 @@ CST = ["tests/fpga-hw/rtl/hw-wave.cst"]
 # リセットの無い題のクロック ck。入力 go が 1 の間だけ、clk の 2 分の 1 の速さで進める。go の長さを題の 1 周の倍数にして、
 # 再生が終わるたびに初めの状態へ戻す。立ち下がりで作るのは、入力が変わるのと重ねないため
 GATED = "reg ck; initial ck = 0; always @(negedge clk) ck <= go & ~ck;\n"
+# 大きい回路の ck。普通の配線で配ると、ck の届く時刻が FF ごとにずれて hold 違反になる (8-36〜8-39)。
+# そこで ck を全体クロックの配線 (BUFG) に乗せ、clk の 4 分の 1 (2 クロック上がり、2 クロック下がる) で進める。
+#   - 題への入力は latched() で、ck が上がる 1 クロック前に受けて 4 クロック止めておく
+#   - 題の出力は retimed() で、ck が上がって 3 クロック後に受ける
+# BUFG の遅れは nextpnr が確かめない (ck を clk と無関係のクロックと見る) が、これで遅れが 3 クロック (111 ns) より短い限り
+# 実機と iverilog が同じになる。go が 0 になっても ck は 1 周を終えてから止まる。
+# 実機では、書き込んだ後の BUFG の最初の立ち上がりが FF に届かない (2026-12-19。ck 1 周に 1 語の記録で、どの 1 回を落とした
+# シミュレーションとも 4096 語が一致し、途中で 200 クロック止めても 2 回めは落ちなかった)。そこで実機だけ、go より前に
+# 空の立ち上がりを 1 回出して落とさせる。実機が落とさなければ、題は立ち上がりを 1 回余分に受けて不合格になる (黙って通らない)。
+# iverilog では BUFG を素通しにし、空の立ち上がりも出さない (Yosys は SYNTHESIS を定める)
+GATED_BUF = """reg [1:0] ph; initial ph = 2'd0;
+wire [1:0] ph_n = (go | (ph != 2'd0)) ? ph + 2'd1 : 2'd0;
+always @(negedge clk) ph <= ph_n;
+wire ck;
+`ifdef SYNTHESIS
+reg [2:0] boot = 3'd0; always @(negedge clk) if (boot != 3'd7) boot <= boot + 3'd1;
+reg ck_src = 1'b0; always @(negedge clk) ck_src <= ph_n[1] | (boot == 3'd3);
+BUFG u_ck (.I(ck_src), .O(ck));
+`else
+assign ck = ph[1];
+`endif
+"""
+
+
+def latched(ins):
+    """題への入力 (名前, ビット数) を、ck が上がる 1 クロック前 (ph が 0 の立ち下がり) に受ける。題は 名前_q につなぐ"""
+    return "".join(f"reg [{b - 1}:0] {n}_q = {b}'d0; always @(negedge clk) if (ph == 2'd0) {n}_q <= {n};\n" for n, b in ins)
+
+
+def retimed(outs):
+    """題の出力 (名前, ビット数) を、ck が上がって 3 クロック後 (ph が 0 に戻った立ち下がり) に受けて記録に渡す。題は 名前_w につなぐ"""
+    return "".join(f"wire [{b - 1}:0] {n}_w; reg [{b - 1}:0] {n}_r = {b}'d0; always @(negedge clk) if (ph == 2'd0) {n}_r <= {n}_w; "
+                   f"assign {n} = {n}_r;\n" for n, b in outs)
+
+
 WRAPPER = """// {id} の包み。hw_table.py が作った物なので、手で直さない
 module wave_dut (input clk, rst, input [{sw}-1:0] stim, output [{pw}-1:0] probe);
 {wires}
@@ -113,9 +148,10 @@ def check_inputs(case_id, ins, depth, rates, rows):
 
 
 def case(case_id, files, ins, outs, body, break_at, *, rates=None, rows=(), depth=wave.DEPTH, freq=27, steady=(), data=None,
-         every=1):
+         every=1, runs=2):
     """1 題ぶん。files は題の Verilog (リポジトリの根から)。ins・outs は (名前, ビット数) の列。
-    body は題の回路のつなぎ方で、clk・rst と ins・outs の名前が使える。break_at は (files の何番目, 前の字, 後の字)"""
+    body は題の回路のつなぎ方で、clk・rst と ins・outs の名前が使える。break_at は (files の何番目, 前の字, 後の字)。
+    runs は書き込んでから何回再生して比べるか。初めの状態へ戻せない題 (メモリを毎標本書き換える 8-35〜8-39) は 1"""
     check_inputs(case_id, ins, depth, rates or {}, rows)
     stim = make_stim(case_id, ins, depth, rates or {}, list(rows))
     stim_bits = up4(sum(b for _, b in ins))
@@ -129,7 +165,7 @@ def case(case_id, files, ins, outs, body, break_at, *, rates=None, rows=(), dept
     verilog = [made, *files, *(f for f in JIG if f not in files)]
 
     def check(board):
-        wave.check(board, verilog, stim, stim_bits, signals, echo, runs=2, depth=depth, data=data, every=every)
+        wave.check(board, verilog, stim, stim_bits, signals, echo, runs=runs, depth=depth, data=data, every=every)
 
     return types.SimpleNamespace(ID=case_id, VERILOG=verilog, CST=CST, FREQ=freq, check=check, FROM_TABLE=True,
                                  BREAK=(files[break_at[0]], break_at[1], break_at[2]),

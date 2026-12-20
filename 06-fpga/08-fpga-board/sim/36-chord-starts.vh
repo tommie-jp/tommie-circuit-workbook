@@ -1,0 +1,67 @@
+// 8-36 の曲の表の始めの番地。36-chord-gen.py が書く (手で直さない)
+localparam WORDS = 1231;            // 曲の表の語の数
+function [10:0] start_of(input [3:0] song, input [1:0] v);   // 曲 song (0〜14) の声部 v の始めの番地
+    case ({song, v})
+        {4'd0, 2'd0}: start_of = 11'h000;
+        {4'd0, 2'd1}: start_of = 11'h02B;
+        {4'd0, 2'd2}: start_of = 11'h4CE;
+        {4'd0, 2'd3}: start_of = 11'h4CE;
+        {4'd1, 2'd0}: start_of = 11'h042;
+        {4'd1, 2'd1}: start_of = 11'h081;
+        {4'd1, 2'd2}: start_of = 11'h4CE;
+        {4'd1, 2'd3}: start_of = 11'h4CE;
+        {4'd2, 2'd0}: start_of = 11'h096;
+        {4'd2, 2'd1}: start_of = 11'h0C0;
+        {4'd2, 2'd2}: start_of = 11'h4CE;
+        {4'd2, 2'd3}: start_of = 11'h4CE;
+        {4'd3, 2'd0}: start_of = 11'h0DC;
+        {4'd3, 2'd1}: start_of = 11'h124;
+        {4'd3, 2'd2}: start_of = 11'h4CE;
+        {4'd3, 2'd3}: start_of = 11'h4CE;
+        {4'd4, 2'd0}: start_of = 11'h146;
+        {4'd4, 2'd1}: start_of = 11'h187;
+        {4'd4, 2'd2}: start_of = 11'h4CE;
+        {4'd4, 2'd3}: start_of = 11'h4CE;
+        {4'd5, 2'd0}: start_of = 11'h1AB;
+        {4'd5, 2'd1}: start_of = 11'h1DD;
+        {4'd5, 2'd2}: start_of = 11'h1FF;
+        {4'd5, 2'd3}: start_of = 11'h4CE;
+        {4'd6, 2'd0}: start_of = 11'h222;
+        {4'd6, 2'd1}: start_of = 11'h272;
+        {4'd6, 2'd2}: start_of = 11'h4CE;
+        {4'd6, 2'd3}: start_of = 11'h4CE;
+        {4'd7, 2'd0}: start_of = 11'h2AF;
+        {4'd7, 2'd1}: start_of = 11'h2F2;
+        {4'd7, 2'd2}: start_of = 11'h4CE;
+        {4'd7, 2'd3}: start_of = 11'h4CE;
+        {4'd8, 2'd0}: start_of = 11'h303;
+        {4'd8, 2'd1}: start_of = 11'h339;
+        {4'd8, 2'd2}: start_of = 11'h4CE;
+        {4'd8, 2'd3}: start_of = 11'h4CE;
+        {4'd9, 2'd0}: start_of = 11'h34D;
+        {4'd9, 2'd1}: start_of = 11'h382;
+        {4'd9, 2'd2}: start_of = 11'h4CE;
+        {4'd9, 2'd3}: start_of = 11'h4CE;
+        {4'd10, 2'd0}: start_of = 11'h39A;
+        {4'd10, 2'd1}: start_of = 11'h3CE;
+        {4'd10, 2'd2}: start_of = 11'h4CE;
+        {4'd10, 2'd3}: start_of = 11'h4CE;
+        {4'd11, 2'd0}: start_of = 11'h3E5;
+        {4'd11, 2'd1}: start_of = 11'h413;
+        {4'd11, 2'd2}: start_of = 11'h4CE;
+        {4'd11, 2'd3}: start_of = 11'h4CE;
+        {4'd12, 2'd0}: start_of = 11'h425;
+        {4'd12, 2'd1}: start_of = 11'h446;
+        {4'd12, 2'd2}: start_of = 11'h4CE;
+        {4'd12, 2'd3}: start_of = 11'h4CE;
+        {4'd13, 2'd0}: start_of = 11'h453;
+        {4'd13, 2'd1}: start_of = 11'h489;
+        {4'd13, 2'd2}: start_of = 11'h4CE;
+        {4'd13, 2'd3}: start_of = 11'h4CE;
+        {4'd14, 2'd0}: start_of = 11'h49E;
+        {4'd14, 2'd1}: start_of = 11'h4C0;
+        {4'd14, 2'd2}: start_of = 11'h4CE;
+        {4'd14, 2'd3}: start_of = 11'h4CE;
+        default: start_of = 11'h4CE;
+    endcase
+endfunction

@@ -173,8 +173,17 @@
 - { id: 8-27, tier: 300, board: —, device: SIM, title: LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる }
 - { id: 8-28, tier: 100, board: BB, device: FPGA, title: スピーカーを鳴らす — 約 440 Hz の矩形波を、ボードのアンプへ送るだけ }
 - { id: 8-29, tier: 100, board: BB, device: FPGA, title: ボタンで鳴らす — 起動のピピピ・押している間だけ鳴る・LED で状態を見せる }
+- { id: 8-30, tier: 100, board: BB, device: FPGA, title: 曲を鳴らす — 音の高さと長さの表を BSRAM に置き、10 曲を順に }
 - { id: 8-31, tier: 100, board: BB, device: FPGA, title: 打った字をモールス符号で鳴らす — USB シリアルから受けて 15 WPM、キークリックフィルタ付き }
 - { id: 8-32, tier: 100, board: BB, device: FPGA, title: 有名な電文と交信の例をモールス符号で鳴らす — 例の表 (ROM)・S2 で切り替え・RGB LED }
+- { id: 8-33, tier: 200, board: BB, device: FPGA, title: 音にエンベロープを掛ける — 位相の足し算で高さを作り、鳴り始めと減り方をつける }
+- { id: 8-34, tier: 200, board: BB, device: FPGA, title: S2 で音量を替える — 6 dB おきの 5 段、短押しと長押しを分ける }
+- { id: 8-35, tier: 200, board: BB, device: FPGA, title: 残響と飽和 — 遅らせた音を戻す輪を 2 本、足した値は 16 ビットの端で止める }
+- { id: 8-36, tier: 200, board: BB, device: FPGA, title: 和音を鳴らす — 1 つの回路を 4 声部に使い回し、原曲の伴奏を重ねる }
+- { id: 8-37, tier: 200, board: BB, device: FPGA, title: 波形の表で音色を作る — 倍音を足した 1 周期を 256 語に、間は線形補間 }
+- { id: 8-38, tier: 200, board: BB, device: FPGA, title: 弦をはじく音 — Karplus-Strong の輪で、ギター・チェンバロ・ハープ・琴 }
+- { id: 8-39, tier: 200, board: BB, device: FPGA, title: FM 音源 — 正弦の表を 2 回引いて、ピアノ・オルゴール・木琴・鐘 }
+- { id: 8-40, tier: 200, board: BB, device: FPGA, title: 8 声部のオルガン — 音栓で旋律と低音をオクターブに重ね、歓喜の歌を豪華にする }
 - { id: 9-1, tier: 50, board: —, device: SIM, title: セットアップとホールド — クロックの前後で動かしてはいけない時間 }
 - { id: 9-2, tier: 50, board: BB, device: FPGA, title: 外から来る信号はフリップフロップ 2 段で受ける }
 - { id: 9-3, tier: 100, board: —, device: FPGA, title: 最高の動作周波数 — タイミングの報告を読む }
