@@ -15,6 +15,8 @@ BAUD = 115_200
 STALE_LINES = 3
 RESTART_TIMEOUT = 90  # BL616 を再起動してから、ポートがまた見えるまで待つ秒数。WSL2 で約 30 秒 (2026-12-16)
 SETTLE = 2  # ポートが見えてから開くまで待つ秒数
+USB_ID = "0403:6010"  # 書き込み器 (BL616) は FT2232 として見える。doUSB-attach-Tang-Nano.sh と同じ
+ATTACH_EVERY = 5  # WSL2 で、ポートが戻るまで usbipd attach を試す間隔 (秒)
 SEEDS = (None, *range(1, 12))  # 配置の乱数の種。None は nextpnr の既定。以前の 8-31 の表の題は種 5 で初めて hold 違反が消えた (2026-12-19。今の 8-31 は JTAG の題)
 REPORT = re.compile(rb"@T id=(\S+) ((?:\w+=0x[0-9a-f]{8} ?)+)\r\n")
 
@@ -75,9 +77,46 @@ def restart_usb(name):
         raise CannotMeasure(f"BL616 を再起動できない。{name}: {e}") from e
     if not is_gone:
         raise CannotMeasure("BL616 に reboot を送ったが、USB が切れない。USB を挿し直す")
-    if not wait_for(lambda: os.path.exists(name), RESTART_TIMEOUT):
-        raise CannotMeasure(f"BL616 を再起動したが、{RESTART_TIMEOUT} 秒待っても {name} が戻らない。WSL2 なら usbipd attach をやり直す")
+    if not wait_port(name, RESTART_TIMEOUT):
+        raise CannotMeasure(f"BL616 を再起動したが、{RESTART_TIMEOUT} 秒待っても {name} が戻らない。USB を挿し直す")
     time.sleep(SETTLE)
+
+
+def usbipd_busid(listing):
+    """usbipd list の出力から、書き込み器の BUSID を探す。無ければ None"""
+    for line in listing.replace("\r", "").splitlines():
+        words = line.split()
+        if len(words) > 1 and words[1] == USB_ID:
+            return words[0]
+    return None
+
+
+def attach_wsl():
+    """WSL2 なら、書き込み器を usbipd で 1 回つなぐ。WSL2 でなければ何もしない。
+    --auto-attach (doUSB-attach-Tang-Nano.sh) は、BL616 の再起動の後に WSL の側の usbip attach で止まったまま戻らず、
+    usbipd.exe を止めてもその処理が残った。1 回ずつのつなぎは 1 回目に失敗しても、数秒あけてやり直すとつながる (2026-12-21)"""
+    try:
+        listing = subprocess.run(["usbipd.exe", "list"], capture_output=True, text=True, timeout=30).stdout
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return
+    busid = usbipd_busid(listing)
+    if not busid:
+        return
+    try:
+        subprocess.run(["usbipd.exe", "attach", "--wsl", "--busid", busid], capture_output=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        pass      # 戻ったかどうかは、呼んだ側がポートで見る
+
+
+def wait_port(name, timeout):
+    """ポートが見えるまで待つ。WSL2 なら、待つ間 usbipd attach を ATTACH_EVERY 秒おきに試す"""
+    end = time.monotonic() + timeout
+    while not os.path.exists(name):
+        if time.monotonic() > end:
+            return False
+        attach_wsl()
+        wait_for(lambda: os.path.exists(name), ATTACH_EVERY)
+    return True
 
 
 def sh(args, cwd, log):

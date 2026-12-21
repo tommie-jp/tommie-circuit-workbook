@@ -14,6 +14,7 @@ npm run fpga:hw -- 2-7 8-26      # 題を選ぶ
 npm run fpga:hw -- 2-7 --broken  # わざと壊した回路。不合格になるのが正しい
 npm run fpga:hw -- --build-only  # ビットストリームを作るだけ (ボード無しで回る)
 npm run fpga:test                # この道具の試験 (ボード無しで回る)
+npm run fpga:apicula -- --all    # FPGA の中の部品 (DSP・BSRAM・PLL など) を Apicula の試験で確かめる (次の「Apicula の HIL」)
 ```
 
 要る物は OSS CAD Suite (8-3 の 2) と pyserial。書くのは SRAM だけで、電源を入れ直すと元の回路に戻る。
@@ -243,6 +244,48 @@ CPU --> BUS : PC・A・B・OUT・桁上げ
 - 上の組み合わせで、14 題は全部合格し、`--broken` は全部不合格になった (2026-12-16)
 - 2 つの版を混ぜるには、両方の版をほどき、新しい版の `nextpnr-himbaechel` と `gowin_pack` だけを呼ぶ小さなスクリプトを、`PATH` で古い版より前に置く。gowin_pack は nextpnr と同じ版にそろえる
 - 2026-12-15 の nextpnr は、hold 違反 (信号が速く着き過ぎる) も見つけて止まる。このとき `hw.py` は配置の種を変えて 11 回までやり直す (以前の 8-31 の表の題は 5 回めで通った。今の 8-31 は JTAG の題)。それでも違反が残れば「測れない」になる
+
+## Apicula の HIL (道具の検証)
+
+題の試験は回路を確かめる。こちらは**道具 (Yosys・nextpnr・gowin_pack) が FPGA の中の部品を正しく使えるか**を確かめる。
+シミュレーションは Verilog の意味どおりに動くので、道具がビットストリームを作り間違えても見つからない。
+2026-12-21 には、古い道具で作った回路の掛け算器 (MULT18X18) が実機でだけ化けた。題の試験では見つからなかった。10-4 の掛け算は 8 ビットなので、Yosys が MULT9X9 に置き、MULT18X18 をどの題も使っていなかった。
+
+Gowin と Sipeed は、こうした自己診断の道具を出していない。gowin_pack の作者たち (Apicula) が、道具の検証のために実機で回す試験 (HIL、hardware-in-the-loop) を持っている ([examples/hil.v](https://github.com/YosysHQ/apicula/blob/master/examples/hil.v))。
+`apicula_hil.py` は、それを手元の 20K で回す。上流の Makefile は外付けの DirtyJTAG を前提にしているので、書き込みと照合をボードの BL616 で行う形に置き換えた。ビルドは上流の Makefile に任せる。
+
+```bash
+# WSL2 の bash (リポジトリの根で)。前もって Apicula を ~/tools/apicula に clone しておく (置き場は環境変数 APICULA で変えられる)
+git clone https://github.com/YosysHQ/apicula ~/tools/apicula
+npm run fpga:apicula -- --all                                        # 20K の組を全部。道具は PATH のまま
+npm run fpga:apicula -- --all --tools ~/tools/oss-cad-suite-20261220 # 別の版の OSS CAD Suite で作って回す
+npm run fpga:apicula -- --broken                                     # 上流が「既知の不具合」とする試験。落ちるのが正しい
+npm run fpga:apicula -- gw2a-c osc                                   # 組か試験を選ぶ
+npm run fpga:apicula -- iob-ireg=/path/to/other.fs                   # 別に作った物を、iob-ireg の正解で照合する
+```
+
+| 組 | 確かめる部品 |
+| --- | --- |
+| gw2a-a | MULT36X36・MULTALU36X18・MULTALU18X18・MULTADDALU18X18・ラッチ・端子の入力レジスタ (iob-ireg) |
+| gw2a-b | ALU54D・MULT9X9・PADD9・PADD18 |
+| gw2a-c | MULT18X18・端子の読み返し・起動時の端子・DDR・SER4 |
+| gw2a-clk-a・b・c | OSC・DQCE・DCS・rPLL / CLKDIV / DHCEN |
+| gw2a-bsram | BSRAM の ROM・SP・SDP・DP・DP16 |
+| carry-crt・femto | 桁上げの鎖・小さな RISC-V の CPU |
+
+- FPGA は組の値を `dsp-mult18x18 0 = 0x...` の形で UART に送り続ける。10 個目の tick の後の行を、上流の正解 (`hil-references/*.txt`) と比べる
+- 道具ごとに Apicula の作業ツリーを分けて作る (`~/tools/apicula-hil/<--tools の名前>`、省けば `path`)。版の違う `.fs` を混ぜない
+- 記録は `out/fpga-hw/apicula/<--tools の名前>/`。`summary.json` に 4 つの道具の版と結果が残る。食い違いは `<組>.diff`、届いた字はそのまま `<組>.raw`
+- 組がビルドできなければ、中の試験を 1 つずつ作って回す。2026-12-15 の nextpnr は、DQCE を 24 個の所に 26 個置こうとして gw2a-clk-a を作れなかった
+- **UART は試験の間ずっと読む。** BL616 は PC が読まない間に届いた字をため、あとで渡す。Linux の側で読み捨てても消えない。前の回路の tick の行が残ると数が 1 つずれ、DSP の累算を 1 tick 早く読む (2026-12-21 に、値がちょうど半分前後になって見つけた)
+- 1 字も来なければ、`hw.restart_usb()` で BL616 だけを再起動し、一度だけやり直す。2026-12-21 には、この HIL を続けて回すと 3〜10 回書くごとに BL616 の UART が止まった
+- WSL2 では、`hw.restart_usb()` が、ポートが戻るまで `usbipd attach` を 5 秒おきに試す (次の節の終わり)。始めるときにボードがつながっていなければ、同じようにつなぐ
+- 終了コードは `run.py` と同じ (0 = 全部合格、1 = 不合格あり、2 = 測れない物あり)
+
+2026-12-21 の結果。12-15 の道具 (Yosys 0.70+16・nextpnr 0.11.1-179・apycula 0.37.dev29) では、端子の入力レジスタが 0 に張り付いた (`iob-ireg 0 = 0x4`、[apicula #668](https://github.com/YosysHQ/apicula/issues/668))。gw2a-clk-a と gw2a-clk-c は作れなかった。
+OSS CAD Suite 2026-12-20 (Yosys 0.72+34・nextpnr 0.11.1-218・apycula 0.37.dev33) では 10 組が全部合格した。
+同じ道具で `npm run fpga:hw` も回し、146 題のうち 145 題が合格した。落ちた 11-12 は PC の時計で測る FOR/NEXT の 1 周 (`1289.3`、期待 1260 ±2 %) で、同じビルドを 2 回回し直すと `1256.3`・`1257.0` で合格した。
+gowin_pack だけを 2026-12-20 の版に替えても iob-ireg は合格する。同じ配置配線の結果から作った 2 つを旧・新・旧の順に書くと `0x4`・`0x7`・`0x4` で、修正 ([apicula #690](https://github.com/YosysHQ/apicula/pull/690)、2026-12-17) と合う。
 
 ## 波形の照合 (7-2・7-10・10-2・10-3・10-4)
 
@@ -630,3 +673,8 @@ end
 1. シリアルの端末から 16 進の `18`、`03`、`03` を 0.1 秒ずつあけて送り、`TangNano20K />` が出るのを見る
 2. `reboot` を打つ。USB がいったん切れる
 3. ポートがまた見えるまで待つ (WSL2 で約 30 秒。自動でつなぎ直す設定が無ければ、`usbipd attach` をやり直す)
+
+**WSL2 のつなぎ直しは `run.py` と `apicula_hil.py` が自分でする。** `hw.restart_usb()` は、ポートが戻るまで `usbipd.exe attach --wsl --busid <BUSID>` を 5 秒おきに試す (BUSID は `0403:6010` の行から探す)。
+
+- 2026-12-21 に、`doUSB-attach-Tang-Nano.sh` (`--auto-attach`) を動かしたまま BL616 を再起動すると、WSL の側の `usbip attach` が止まったまま戻らなかった。usbipd.exe を止めても、その処理 (`usbip-auto-attach`) は WSL に残った。残った処理を止めて 1 回ずつ `attach` すると、1 回目は失敗し、2 回目でつながった
+- `doUSB-attach-Tang-Nano.sh` は、手で書き込むときのために残す。実機テストの間は動かさなくてよい
