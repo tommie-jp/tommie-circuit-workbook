@@ -403,14 +403,14 @@ LED0 の点滅: S2 までに 14 回変わり、間隔 0.5000〜0.5000 秒
 - LED0 は 0.5 秒ごとに変わる
 
 Verilator 5.053 の lint (`-Wall`) は、ファイル名とモジュール名の違い (DECLFILENAME) のほかは何も言わない。
-合成・配置配線 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179) の結果は次のとおり。
+合成・配置配線 (OSS CAD Suite 2026-12-20 の Yosys 0.72+34・nextpnr-himbaechel 0.11.1-218・gowin_pack (Apicula 0.37.dev33)) の結果は次のとおり。
 
 | 見る所 | 結果 |
 | --- | --- |
 | LUT4・ALU・DFF・IOB | 365・158・115・13 |
 | ブロック RAM (BSRAM) | 1 / 46 (曲の表) |
 | 掛け算器 (MULT18X18) | 1 (音の長さ) |
-| 最高の周波数の見積り | 142.76 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り | 142.84 MHz (27 MHz で PASS。Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 では 142.76 MHz) |
 
 ## 見るべき値
 
