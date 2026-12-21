@@ -250,7 +250,8 @@ module top #(
     reg signed [15:0] kprev [0:NV-1];      // 声部ごとの前の乱数 (柔らかい音色の平均に使う)
     integer    ki;
     initial begin
-        for (ki = 0; ki < 4096; ki = ki + 1) ksm[ki] = 16'sd0;
+        // 1 回に 2 語。Yosys 0.72 は initial のループを 4000 回までしか展開しない
+        for (ki = 0; ki < 2048; ki = ki + 1) begin ksm[ki] = 16'sd0; ksm[ki + 2048] = 16'sd0; end
         for (ki = 0; ki < NV; ki = ki + 1) begin kw[ki] = 9'd0; kexc[ki] = 9'd0; kprev[ki] = 16'sd0; end
         kr = 16'sd0; xa = 16'sd0; lfsr = 16'hACE1;
     end
