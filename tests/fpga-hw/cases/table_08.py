@@ -156,7 +156,7 @@ CASES = [
          TONE_GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
          (0, "wire [23:0] cph  = vphase[v] + moff[29:6];", "wire [23:0] cph  = vphase[v] + moff[28:5];"),
          rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS38, runs=1),
-    # 筋書きの曲 2 (歓喜の歌) で 8 声部と音栓が鳴る
+    # 筋書きの曲 1〜4 のどれも 8 声部と音栓で鳴る (曲 4 は弦なので、輪の長さの表を引く番号を音栓でずらす所も通る)
     case("8-40", [SIM + "40-grand-top.v", ENV, I2S, "06-fpga/07-serial/sim/12-ws2812.v"], *TONE_IO,
          TONE_GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
          (0, "(ftw << sp[3:2]);", "ftw;"),

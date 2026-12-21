@@ -23,8 +23,8 @@ NV = 8
 def read_starts() -> dict[tuple[int, int], int]:
     text = (HERE / "40-grand-starts.vh").read_text(encoding="utf-8")
     starts = {(int(s), int(v)): int(a, 16)
-              for s, v, a in re.findall(r"\{4'd(\d+), 3'd(\d+)\}: start_of = 11'h(\w+)", text)}
-    m = re.search(r"default: start_of = 11'h(\w+);", text)
+              for s, v, a in re.findall(r"\{4'd(\d+), 3'd(\d+)\}: start_of = 12'h(\w+)", text)}
+    m = re.search(r"default: start_of = 12'h(\w+);", text)
     if not starts or m is None:
         sys.exit("40-grand-starts.vh が読めない (40-grand-gen.py で書き直す)")
     empty = int(m.group(1), 16)
@@ -32,13 +32,17 @@ def read_starts() -> dict[tuple[int, int], int]:
 
 
 def read_stops() -> dict[tuple[int, int], tuple[int, int]]:
-    """曲 × 声部 → (オクターブ, 音量)。書いていない所は旋律 (0, 0)、伴奏 (0, 1)"""
+    """40-grand-top.v の stop_of (曲 × 声部の例外) と stop_by_v (声部ごとの既定) を読む"""
     text = re.sub(r"//.*", "", TOP.read_text(encoding="utf-8"))   # コメントの中の同じ形の字に合わせない
     stops = {(int(s), int(v)): (int(o), int(sh)) for s, v, o, sh in
              re.findall(r"\{4'd(\d+), 3'd(\d+)\}: stop_of = \{2'd(\d), 2'd(\d)\};", text)}
-    if not stops or "default: stop_of = (v == 3'd0) ? {2'd0, 2'd0} : {2'd0, 2'd1};" not in text:
-        sys.exit("40-grand-top.v の stop_of が読めない (書き方を変えたら read_stops も直す)")
-    return {(s, v): stops.get((s, v), (0, 0 if v == 0 else 1)) for s in range(15) for v in range(NV)}
+    by_v = {int(v): (int(o), int(sh)) for v, o, sh in
+            re.findall(r"3'd(\d): stop_by_v = \{2'd(\d), 2'd(\d)\};", text)}
+    m = re.search(r"default: stop_by_v = \{2'd(\d), 2'd(\d)\};", text)
+    if not stops or len(by_v) != NV - 1 or m is None or "default: stop_of = stop_by_v(v);" not in text:
+        sys.exit("40-grand-top.v の stop_of・stop_by_v が読めない (書き方を変えたら read_stops も直す)")
+    by_v[NV - 1] = (int(m.group(1)), int(m.group(2)))
+    return {(s, v): stops.get((s, v), by_v[v]) for s in range(15) for v in range(NV)}
 
 
 def shifted(ftw: int, octave: int) -> int:
@@ -50,9 +54,9 @@ class Top(fmm.Top):
     def __init__(self, p: dict) -> None:
         super().__init__(p)
         self.rom = base.read_hex(HERE / "40-grand-songs.hex")
-        if len(self.rom) > 2048:
-            sys.exit(f"40-grand-songs.hex が 2048 語 (番地 11 ビット) を超えた ({len(self.rom)})")
-        self.rom += [0] * (2048 - len(self.rom))
+        if len(self.rom) > 4096:
+            sys.exit(f"40-grand-songs.hex が 4096 語 (番地 12 ビット) を超えた ({len(self.rom)})")
+        self.rom += [0] * (4096 - len(self.rom))
         self.starts = read_starts()
         self.stops = read_stops()
         self.voices = [chord.Voice(self.starts[(0, v)]) for v in range(NV)]
@@ -94,7 +98,8 @@ class Top(fmm.Top):
             frac = (vc.phase >> 8) & 255
             wave = s16(wa + (((wd - wa) * frac) >> 8))
             pw = (wave * vc.env.level) >> 16
-            ln, a = self.dly[vc.note] >> 8, self.dly[vc.note] & 255
+            knote = min(vc.note + (12 if octave == 1 else 24 if octave == 2 else 0), 63)   # 弦は輪の長さの表を引く番号をずらす
+            ln, a = self.dly[knote] >> 8, self.dly[knote] & 255
             xa = self.ksm[v * 512 + ((self.kw[v] - ln) & 511)]
             xb = self.ksm[v * 512 + ((self.kw[v] - ln - 1) & 511)]
             nz0 = s16(self.lfsr) >> 3

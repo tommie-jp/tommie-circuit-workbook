@@ -183,7 +183,7 @@
 - { id: 8-37, tier: 200, board: BB, device: FPGA, title: 波形の表で音色を作る — 倍音を足した 1 周期を 256 語に、間は線形補間 }
 - { id: 8-38, tier: 200, board: BB, device: FPGA, title: 弦をはじく音 — Karplus-Strong の輪で、ギター・チェンバロ・ハープ・琴 }
 - { id: 8-39, tier: 200, board: BB, device: FPGA, title: FM 音源 — 正弦の表を 2 回引いて、ピアノ・オルゴール・木琴・鐘 }
-- { id: 8-40, tier: 200, board: BB, device: FPGA, title: 8 声部のオルガン — 音栓で旋律と低音をオクターブに重ね、歓喜の歌を豪華にする }
+- { id: 8-40, tier: 200, board: BB, device: FPGA, title: 8 声部のオルガン — 音栓で旋律と低音をオクターブに重ね、15 曲を豪華にする }
 - { id: 9-1, tier: 50, board: —, device: SIM, title: セットアップとホールド — クロックの前後で動かしてはいけない時間 }
 - { id: 9-2, tier: 50, board: BB, device: FPGA, title: 外から来る信号はフリップフロップ 2 段で受ける }
 - { id: 9-3, tier: 100, board: —, device: FPGA, title: 最高の動作周波数 — タイミングの報告を読む }
