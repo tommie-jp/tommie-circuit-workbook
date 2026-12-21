@@ -74,7 +74,7 @@ F --> L
 
 ## 1. Install OSS CAD Suite
 
-How to install it is step 2 of 8-3 (unpack the `2026-10-14` version and add it to `PATH`, and use the `2026-12-15` version only for nextpnr and gowin_pack).
+How to install it is step 2 of 8-3 (unpack the `2026-10-14` version and add it to `PATH`, and use the `2026-12-20` version only for the tools that build circuits: Yosys, nextpnr, gowin_pack and openFPGALoader).
 8-3 is the exercise for readers whose board has arrived, but its step 2 can be typed without a board. After installing, print the versions to check.
 
 ```bash
@@ -83,7 +83,7 @@ yosys -V
 nextpnr-himbaechel --version
 ```
 
-The versions checked are Yosys `0.70+16`, nextpnr `nextpnr-0.11.1-179-g2747fb63` and Apicula `0.37.dev29` (read from the package name).
+The versions checked are Yosys `0.72+34`, nextpnr `nextpnr-0.11.1-218-g0989c9d4` and Apicula `0.37.dev33` (read from the package name).
 
 ## Verilog
 
@@ -362,7 +362,7 @@ Results on the 9K:
 
 | What to look at | 9K value |
 | --- | --- |
-| synthesis (Yosys 0.70+16) | 10 cells (3 `$scopeinfo`, 3 IBUF, 2 LUT3, 2 OBUF), the same as the 20K |
+| synthesis (Yosys 0.72+34) | 10 cells (3 `$scopeinfo`, 3 IBUF, 2 LUT3, 2 OBUF), the same as the 20K |
 | place-and-route | IOB 5 / 71, LUT4 2 / 8640, ALU 0 / 6480, DFF 0 / 6480, no Fmax |
 | change `led_n[0]` from pin 10 to pin 13 | the output location moves from `X0Y14/IOBA` to `X0Y20/IOBB` |
 | `fa_top.fs` | 2,069,362 bytes (the same as the blinking circuit of 8-4) |
@@ -374,7 +374,7 @@ Results on the 9K:
 
 | What to check | Value |
 | --- | --- |
-| tool versions | Yosys 0.70+16, nextpnr 0.11.1-179, Apicula 0.37.dev29 (Yosys from OSS CAD Suite 2026-10-14, the others from 2026-12-15) |
+| tool versions | Yosys 0.72+34, nextpnr 0.11.1-218, Apicula 0.37.dev33 (all from OSS CAD Suite 2026-12-20) |
 | exit code of `make` | 0 |
 | synthesis | 3 IBUF, 2 LUT3, 2 OBUF (and 3 `$scopeinfo`) |
 | place-and-route | 5 IOB, 2 LUT4, 0 ALU, 0 DFF, no Fmax |
@@ -387,17 +387,18 @@ After writing, see whether the LEDs light according to the truth table of 1-6 fo
 
 The circuit is in `sim/10-open-synthesis.v`, the 20K constraints file in `sim/10-open-synthesis-20k.cst` and the `Makefile` in `sim/10-open-synthesis-20k.mk`
 (for the 9K, `sim/10-open-synthesis.cst` and `sim/10-open-synthesis.mk`).
-They were copied to a working folder under the names of the text (`fa_top.v` and so on), and `make` was run in a terminal that had read the `environment` of OSS CAD Suite 2026-10-14.
+They were copied to a working folder under the names of the text (`fa_top.v` and so on), and `make` was run in a terminal with the tools added as in step 2 of 8-3 (2026-12-21; the circuit-building tools from OSS CAD Suite 2026-12-20).
+When run on 2026-12-16 with Yosys 0.70+16 and nextpnr 0.11.1-179, all the numbers below were the same.
 
 | Item | Value in the text | Result of the run | Verdict |
 | --- | --- | --- | --- |
 | lint (Verilator 5.042) | 0 warnings | 0 | Agrees |
 | `make` (20K) | exit code 0 | 0 | Agrees |
-| synthesis (Yosys 0.70+16, 20K) | 10 cells (3 `$scopeinfo`, 3 IBUF, 2 LUT3, 2 OBUF) | the same | Agrees |
+| synthesis (Yosys 0.72+34, 20K) | 10 cells (3 `$scopeinfo`, 3 IBUF, 2 LUT3, 2 OBUF) | the same | Agrees |
 | place-and-route (20K) | IOB 5 / 66, LUT4 2 / 20736, no Fmax | the same | Agrees |
 | change the constraint to pin 17 (20K) | the output location changes | `X0Y46/IOBA` → `X0Y48/IOBA` | Agrees |
 | `fa_top.fs` (20K) | 4,618,824 bytes | the same | Agrees |
-| 9K synthesis (Yosys 0.70+16) | 10 cells | the same | Agrees |
+| 9K synthesis (Yosys 0.72+34) | 10 cells | the same | Agrees |
 | 9K place-and-route | IOB 5 / 71, LUT4 2, no Fmax | the same | Agrees |
 | 9K, change the constraint to pin 13 | the output location changes | `X0Y14/IOBA` → `X0Y20/IOBB` | Agrees |
 | 9K `fa_top.fs` | 2,069,362 bytes | the same | Agrees |
@@ -406,6 +407,6 @@ The logic of this full adder itself was checked for all 8 combinations in 1-6. N
 
 ## Sources
 
-Original work. The tools are the 2026-10-14 version of [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build).
+Original work. The tools are the 2026-12-20 version of [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) (the simulators are the 2026-10-14 version).
 The commands (`--device` and `--vopt family`, `gowin_pack -d`) follow the README of [Apicula](https://github.com/YosysHQ/apicula), 8-4 and 8-25.
 The LED numbers and the 9K switch numbers are the same as in the constraints files of 8-6 and 8-25 (originally from Sipeed's [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) and [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example)).

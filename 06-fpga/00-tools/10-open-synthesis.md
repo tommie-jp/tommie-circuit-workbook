@@ -74,7 +74,7 @@ F --> L
 
 ## 1. OSS CAD Suite を入れる
 
-入れ方は 8-3 の手順 2 (`2026-10-14` の版をほどいて `PATH` に足し、nextpnr と gowin_pack だけ `2026-12-15` の版を使う)。
+入れ方は 8-3 の手順 2 (`2026-10-14` の版をほどいて `PATH` に足し、回路を作る道具 (Yosys・nextpnr・gowin_pack・openFPGALoader) だけ `2026-12-20` の版を使う)。
 8-3 はボードが届いた人向けの題だが、手順 2 はボードが無くても打てる。入れたら版を出して確かめる。
 
 ```bash
@@ -83,7 +83,7 @@ yosys -V
 nextpnr-himbaechel --version
 ```
 
-確かめた版は、Yosys `0.70+16`、nextpnr `nextpnr-0.11.1-179-g2747fb63`、Apicula `0.37.dev29` (パッケージの名前から読んだ)。
+確かめた版は、Yosys `0.72+34`、nextpnr `nextpnr-0.11.1-218-g0989c9d4`、Apicula `0.37.dev33` (パッケージの名前から読んだ)。
 
 ## Verilog
 
@@ -362,7 +362,7 @@ FAMILY = GW1N-9C
 
 | 見る所 | 9K の値 |
 | --- | --- |
-| 合成 (Yosys 0.70+16) | 10 cells (`$scopeinfo` 3・IBUF 3・LUT3 2・OBUF 2)。20K と同じ |
+| 合成 (Yosys 0.72+34) | 10 cells (`$scopeinfo` 3・IBUF 3・LUT3 2・OBUF 2)。20K と同じ |
 | 配置配線 | IOB 5 / 71・LUT4 2 / 8640・ALU 0 / 6480・DFF 0 / 6480、Fmax なし |
 | `led_n[0]` を 10 番から 13 番に書き換える | 出力の置き場所が `X0Y14/IOBA` から `X0Y20/IOBB` に移る |
 | `fa_top.fs` | 2,069,362 バイト (8-4 の点滅の回路と同じ) |
@@ -374,7 +374,7 @@ FAMILY = GW1N-9C
 
 | 確かめること | 値 |
 | --- | --- |
-| 道具の版 | Yosys 0.70+16、nextpnr 0.11.1-179、Apicula 0.37.dev29 (Yosys は OSS CAD Suite 2026-10-14、ほかは 2026-12-15) |
+| 道具の版 | Yosys 0.72+34、nextpnr 0.11.1-218、Apicula 0.37.dev33 (どれも OSS CAD Suite 2026-12-20) |
 | `make` の終了コード | 0 |
 | 合成 | IBUF 3・LUT3 2・OBUF 2 (と `$scopeinfo` 3) |
 | 配置配線 | IOB 5・LUT4 2・ALU 0・DFF 0、Fmax なし |
@@ -387,17 +387,18 @@ FAMILY = GW1N-9C
 
 回路は `sim/10-open-synthesis.v`、20K の制約ファイルは `sim/10-open-synthesis-20k.cst`、`Makefile` は `sim/10-open-synthesis-20k.mk` に置いた
 (9K は `sim/10-open-synthesis.cst` と `sim/10-open-synthesis.mk`)。
-作業用のフォルダに本文の名前 (`fa_top.v` ほか) で写し、OSS CAD Suite 2026-10-14 の `environment` を読んだ端末で `make` を回した。
+作業用のフォルダに本文の名前 (`fa_top.v` ほか) で写し、8-3 の手順 2 のとおり道具を足した端末で `make` を回した (2026-12-21。回路を作る道具は OSS CAD Suite 2026-12-20 の版)。
+2026-12-16 に Yosys 0.70+16・nextpnr 0.11.1-179 で回したときも、下の数はすべて同じだった。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
 | --- | --- | --- | --- |
 | lint (Verilator 5.042) | 警告 0 件 | 0 件 | 合った |
 | `make` (20K) | 終了コード 0 | 0 | 合った |
-| 合成 (Yosys 0.70+16、20K) | 10 cells (`$scopeinfo` 3・IBUF 3・LUT3 2・OBUF 2) | 同じ | 合った |
+| 合成 (Yosys 0.72+34、20K) | 10 cells (`$scopeinfo` 3・IBUF 3・LUT3 2・OBUF 2) | 同じ | 合った |
 | 配置配線 (20K) | IOB 5 / 66・LUT4 2 / 20736・Fmax なし | 同じ | 合った |
 | 制約を 17 番に変える (20K) | 出力の置き場所が変わる | `X0Y46/IOBA` → `X0Y48/IOBA` | 合った |
 | `fa_top.fs` (20K) | 4,618,824 バイト | 同じ | 合った |
-| 9K の合成 (Yosys 0.70+16) | 10 cells | 同じ | 合った |
+| 9K の合成 (Yosys 0.72+34) | 10 cells | 同じ | 合った |
 | 9K の配置配線 | IOB 5 / 71・LUT4 2・Fmax なし | 同じ | 合った |
 | 9K で制約を 13 番に変える | 出力の置き場所が変わる | `X0Y14/IOBA` → `X0Y20/IOBB` | 合った |
 | 9K の `fa_top.fs` | 2,069,362 バイト | 同じ | 合った |
@@ -406,6 +407,6 @@ FAMILY = GW1N-9C
 
 ## 出典
 
-自作。道具は [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) の 2026-10-14 の版。
+自作。道具は [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) の 2026-12-20 の版 (シミュレータは 2026-10-14 の版)。
 打ち方 (`--device` と `--vopt family`、`gowin_pack -d`) は [Apicula](https://github.com/YosysHQ/apicula) の README と 8-4・8-25 による。
 LED の番号と 9K のスイッチの番号は 8-6・8-25 の制約ファイルと同じ (元は Sipeed の [TangNano-20K-example](https://github.com/sipeed/TangNano-20K-example) と [TangNano-9K-example](https://github.com/sipeed/TangNano-9K-example))。

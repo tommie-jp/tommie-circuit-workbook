@@ -69,7 +69,7 @@ USB-C のケーブルで PC につなぐ。ピンヘッダの付いていない�
 
 Yosys・nextpnr・gowin_pack・openFPGALoader がそれぞれ何をする道具かは [0-12](../00-tools/12-fpga-tool-roles.md) にまとめた。
 
-[OSS CAD Suite の Release](https://github.com/YosysHQ/oss-cad-suite-build/releases) は毎日出る。この本は **Yosys などを `2026-10-14` の版、nextpnr と gowin_pack を `2026-12-15` の版**で確かめた。
+[OSS CAD Suite の Release](https://github.com/YosysHQ/oss-cad-suite-build/releases) は毎日出る。この本は **回路を作る道具 (Yosys・nextpnr・gowin_pack・openFPGALoader) を `2026-12-20` の版、シミュレータ (Verilator・Icarus Verilog) を `2026-10-14` の版**で確かめた。
 Linux (WSL2 を含む) なら、次の 2 段で入る。1 段めは 2026-10-14 の版を丸ごと入れる。Windows 用 (`oss-cad-suite-windows-x64-….tgz`) もある (この題では試していない)。
 
 ```bash
@@ -79,28 +79,31 @@ tar xzf oss-cad-suite-linux-x64-20261014.tgz
 source oss-cad-suite/environment      # この端末の PATH に道具を足す
 ```
 
-2 段めは、2026-12-15 の版の `nextpnr-himbaechel` と `gowin_pack` だけを呼ぶ小さなスクリプトを作り、`PATH` の前に置く。
+2 段めは、2026-12-20 の版の回路を作る道具だけを呼ぶ小さなスクリプトを作り、`PATH` の前に置く。
 
 ```bash
 # WSL2 の bash (上と同じフォルダで)
-wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-15/oss-cad-suite-linux-x64-20261215.tgz
-mkdir oss-20261215 pnr-20261215
-tar xzf oss-cad-suite-linux-x64-20261215.tgz -C oss-20261215
-for t in nextpnr-himbaechel gowin_pack; do
-  printf '#!/bin/sh\nexec "%s/oss-20261215/oss-cad-suite/bin/%s" "$@"\n' "$PWD" "$t" > pnr-20261215/$t
-  chmod +x pnr-20261215/$t
+wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-20/oss-cad-suite-linux-x64-20261220.tgz
+mkdir oss-20261220 fpga-20261220
+tar xzf oss-cad-suite-linux-x64-20261220.tgz -C oss-20261220
+for t in yosys yosys-abc yosys-config nextpnr-himbaechel gowin_pack gowin_unpack openFPGALoader; do
+  printf '#!/bin/sh\nexec "%s/oss-20261220/oss-cad-suite/bin/%s" "$@"\n' "$PWD" "$t" > fpga-20261220/$t
+  chmod +x fpga-20261220/$t
 done
-export PATH="$PWD/pnr-20261215:$PATH"   # environment より後に打つ
+export PATH="$PWD/fpga-20261220:$PATH"   # environment より後に打つ
 ```
 
 - `source oss-cad-suite/environment` は、その端末の `PATH` の前に OSS CAD Suite の `bin` を足す。端末を開き直したら、`source` の行と最後の `export` の行をもう一度打つ
 - **2 つの版を混ぜる理由**: 2026-10-14 の nextpnr と gowin_pack で作った回路には、実機だけ誤動作した物がある (11-22)。時間の見積りも、小さな LUT を通る道を数えていなかった (9-3)。
-  一方、2026-12-15 の Yosys (0.72+2) は 15-7 の合成が途中で止まる ([yosys #6676](https://github.com/YosysHQ/yosys/issues/6676))。nextpnr と gowin_pack は同じ版にそろえる
+  Apicula の実機試験 (HIL) でも、2026-10-14 の版で作った入力レジスタは値が 0 に張り付いた ([apicula #668](https://github.com/YosysHQ/apicula/issues/668)。2026-12-20 の版では直っている)。
+  一方、2026-12-20 の版の Verilator (5.055) では、この本のテストベンチの一部が通らない。シミュレータは CI と同じ 2026-10-14 の版を使う
+- 回路を作る 3 つ (Yosys・nextpnr・gowin_pack) は同じ版にそろえる。2026-12-15 の Yosys (0.72+2) は 15-7 の合成が途中で止まった ([yosys #6676](https://github.com/YosysHQ/yosys/issues/6676))。2026-12-20 の版 (0.72+34) では止まらない
+- 道具がボードの部品 (掛け算器・メモリ・PLL など) を正しく作るかは、ボードをつないで `sh doTest-hw-tang-nano-20k.sh` で確かめられる (Apicula の HIL を回す。使い方は [tests/fpga-hw/README.md](../../tests/fpga-hw/README.md) の「Apicula の HIL」)
 - OS の `apt` で入れた Yosys (Ubuntu 24.04 なら 0.33) があっても、`environment` を読んだ端末では OSS CAD Suite の物が先に見つかる。どちらを使ったかは `yosys -V` で確かめる。
   0.33 は `synth_gowin` に `-family` の指定が無く、20K の合成ができない (0-10)
 - 版は日付で固定する。毎日の版で結果の数が少しずつ変わる
 
-入ったかどうかは、版を出して確かめる。手元の結果を並べる (2026-12-16)。
+入ったかどうかは、版を出して確かめる。手元の結果を並べる (2026-12-21)。
 
 ```bash
 # WSL2 の bash
@@ -110,9 +113,9 @@ openFPGALoader --Version
 ```
 
 ```text
-Yosys 0.70+16 (git sha1 3bb533450, Release, Clang /usr/bin/clang++ 21.1.8)
-"nextpnr-himbaechel" -- Next Generation Place and Route (Version nextpnr-0.11.1-179-g2747fb63)
-openFPGALoader v1.1.1
+Yosys 0.72+34 (git sha1 f91aacab1, Release, Clang /usr/bin/clang++ 21.1.8)
+"nextpnr-himbaechel" -- Next Generation Place and Route (Version nextpnr-0.11.1-218-g0989c9d4)
+openFPGALoader v1.2.0
 ```
 
 openFPGALoader が Tang Nano 20K を知っているかは、ボードの一覧で確かめる。
@@ -130,7 +133,7 @@ tangnano20k                ft2232             Undefined
 ```
 
 ボードの名前は `tangnano20k`。ボードの上の書き込みの回路は、openFPGALoader からは `ft2232` (FTDI の USB の石) として扱われる。
-Tang Nano 20K の FPGA (GW2AR-18) は、一覧の `GW2A(R)-18(C)` の行に当たる (2026-12-15 に openFPGALoader v1.1.1 で出した)。
+Tang Nano 20K の FPGA (GW2AR-18) は、一覧の `GW2A(R)-18(C)` の行に当たる (2026-12-21 に openFPGALoader v1.2.0 で出した。v1.1.1 でも同じ)。
 
 ## 3. PC から FPGA を見つける
 
@@ -582,18 +585,19 @@ openFPGALoader -b tangnano20k top.fs
 ```
 
 2026-12-12 に、作者の PC (WSL2、OSS CAD Suite 2026-10-14 の Yosys 0.70+16・nextpnr-himbaechel 0.11.1-63・gowin_pack (Apicula 0.35.dev3)・openFPGALoader v1.1.1) から最後の行まで通し、`Load SRAM ... 100.00%` の後に `Done` と出た。台本 `sim/03-build.sh` でも同じ日に書き込みまで通った。この打ち方は FPGA の中の SRAM に書く (8-12)。**フラッシュは書き換えないので、電源を入れ直すと出荷時の LiteX に戻る。**
-2026-12-15 の版の nextpnr (0.11.1-179) と gowin_pack で打ち直すと、配置配線の結果は LUT4 58 / 20,736・DFF 27・IOB 9、最高の周波数の見積りは 317.76 MHz、`top.fs` は 4,618,824 バイトだった。
+2026-12-20 の版の Yosys (0.72+34)・nextpnr (0.11.1-218)・gowin_pack で打ち直すと、配置配線の結果は LUT4 58 / 20,736・DFF 27・IOB 9、最高の周波数の見積りは 292.48 MHz、`top.fs` は 4,618,824 バイトだった (2026-12-21)。
+2026-12-15 の版の nextpnr (0.11.1-179) では、周波数の見積りが 317.76 MHz で、ほかは同じだった。
 
 途中で次の行が出るが、どちらも誤りではない。
 
 - `Info: Cell O_sdram_clk not found` から `IO_sdram_dq[31]` まで 55 行: 20K の FPGA の包みには SDRAM が入っていて、nextpnr はその端子の決まった配置を当てにいく。この回路は SDRAM を使わないので、その名前の部品が無いと知らせるだけ (`Info` の行)
 - `gowin_pack` の `UserWarning: Numpy is not available` (`Msgspec`・`fastcrc` も): OSS CAD Suite の中の Python に、速くするための部品が無いという知らせ。`top.fs` の中身は変わらない (4,618,824 バイトで同じ)。
-  消すには、2026-12-15 の版 (`oss-20261215/oss-cad-suite`) の中の Python (3.11) に 3 つを入れる。`pip3` は `bin` ではなく `py3bin` にある (`bin` に足した `PATH` では見つからない)。
+  消すには、2026-12-20 の版 (`oss-20261220/oss-cad-suite`) の中の Python (3.11) に 3 つを入れる。`pip3` は `bin` ではなく `py3bin` にある (`bin` に足した `PATH` では見つからない)。
   OSS CAD Suite を新しい日付の版に入れ替えたら、もう一度入れる
 
   ```bash
   # WSL2 の bash
-  ~/tools/oss-cad-suite/py3bin/pip3 install numpy msgspec fastcrc
+  oss-20261220/oss-cad-suite/py3bin/pip3 install numpy msgspec fastcrc   # 手順 2 のフォルダで
   NOLOAD=1 sh sim/03-build.sh 2>&1 | sed -n '/== 3/,$p'    # == 3 の下に UserWarning が出なければ消えた
   ```
 
@@ -709,7 +713,7 @@ trigger: led_n0 falling at 0s
 | --- | --- | --- | --- |
 | 1 | USB をつないだ直後 | LED が流れる (Sipeed の開封のページ) | |
 | 1 | `/dev/ttyUSB1` を 115 200 bps で開いて `help` | `litex>` の札と BIOS のコマンドの一覧 | 出た (2026-12-12) |
-| 2 | `yosys -V` など 3 つ | 版が出る | 出た (Yosys 0.70+16・nextpnr-0.11.1-179・openFPGALoader v1.1.1。2026-12-16) |
+| 2 | `yosys -V` など 3 つ | 版が出る | 出た (Yosys 0.72+34・nextpnr-0.11.1-218・openFPGALoader v1.2.0。2026-12-21) |
 | 3 | `lsusb` | `0403:6010` の行が出る | 出た (2026-12-12) |
 | 3 | `--detect` | `GW2A(R)-18(C)` (IDCODE `0x0000081b`) | `GW2A(R)-18(C)`・`idcode 0x81b` (2026-12-12) |
 | 4 | GND の線 | テスタで AD3 の GND と a11 の間が導通 | |
@@ -725,8 +729,8 @@ trigger: led_n0 falling at 0s
 
 ## シミュレーションでの確かめ
 
-Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179・gowin_pack (Apicula 0.37.dev29) で、
-手順 5 の `sim/03-tang-nano-20k-first-test-top.v`・`sim/03-tang-nano-20k-first-test.cst`・`sim/03-tang-nano-20k-first-test-tb.v` を通した。配置配線と `gowin_pack` の行は、2026-12-16 に `NOLOAD=1 sh sim/03-build.sh` で走らせ直した数である
+Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.72+34・nextpnr-himbaechel 0.11.1-218・gowin_pack (Apicula 0.37.dev33) で、
+手順 5 の `sim/03-tang-nano-20k-first-test-top.v`・`sim/03-tang-nano-20k-first-test.cst`・`sim/03-tang-nano-20k-first-test-tb.v` を通した。配置配線と `gowin_pack` の行は、2026-12-21 に `NOLOAD=1 sh sim/03-build.sh` で走らせ直した数である
 (27 MHz で 4.6 s 回し、3.2 s から S1、3.7 s から S2 を 0.2 s ずつ押す試験)。
 
 | 項目 | 本文の数字 | 実行結果 | 判定 |
@@ -736,7 +740,7 @@ Verilator 5.053 (lint)・Icarus Verilog 14.0 (試験)・Yosys 0.70+16・nextpnr-
 | 1 個の時間・1 周 | 0.500 s・3.000 s | 0.500013 s ごと・3.000078 s (試験のクロックの半周期を丸めたぶん) | 合った |
 | S1 を押している間 | 6 個とも点く | 3.2〜3.4 s に 000000 | 合った |
 | S2 を押している間 | 6 個とも消える | 3.7〜3.9 s に 111111 | 合った |
-| 配置配線 | LUT4 58・DFF 27・IOB 9・317.76 MHz | 同じ (周波数は道具の版で変わる) | 合った |
+| 配置配線 | LUT4 58・DFF 27・IOB 9・292.48 MHz | 同じ (周波数は道具の版で変わる) | 合った |
 | `gowin_pack` | 4,618,824 バイト | 4,618,824 バイト | 合った |
 
 手順 3 の番号と名前は openFPGALoader v1.1.1 の表で見た。手順 1〜4 の道具の入れ方・ボードの見つけ方・ブレッドボードへの挿し方には Verilog が無いので、シミュレーションの対象外。
