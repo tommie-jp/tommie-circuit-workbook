@@ -309,7 +309,7 @@
 | 8-27 | [LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる](08-fpga-board/27-litex-soc.md) | 発展 | — | SIM |
 | 8-28 | [スピーカーを鳴らす — 約 440 Hz の矩形波を、ボードのアンプへ送るだけ](08-fpga-board/28-beep.md) | 入門 | BB | FPGA |
 | 8-29 | [ボタンで鳴らす — 起動のピピピ・押している間だけ鳴る・LED で状態を見せる](08-fpga-board/29-beep-button.md) | 入門 | BB | FPGA |
-| 8-30 | [曲を鳴らす — 音の高さと長さの表を BSRAM に置き、10 曲を順に](08-fpga-board/30-melody.md) | 入門 | BB | FPGA |
+| 8-30 | [曲を鳴らす — 音の高さと長さの表を BSRAM に置き、15 曲を順に](08-fpga-board/30-melody.md) | 入門 | BB | FPGA |
 | 8-31 | [打った字をモールス符号で鳴らす — USB シリアルから受けて 15 WPM、キークリックフィルタ付き](08-fpga-board/31-morse.md) | 入門 | BB | FPGA |
 | 8-32 | [有名な電文と交信の例をモールス符号で鳴らす — 例の表 (ROM)・S2 で切り替え・RGB LED](08-fpga-board/32-morse-examples.md) | 入門 | BB | FPGA |
 | 8-33 | [音にエンベロープを掛ける — 位相の足し算で高さを作り、鳴り始めと減り方をつける](08-fpga-board/33-envelope.md) | 中級 | BB | FPGA |

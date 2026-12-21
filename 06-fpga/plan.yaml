@@ -173,7 +173,7 @@
 - { id: 8-27, tier: 300, board: —, device: SIM, title: LiteX で SoC を組む — 模擬で BIOS を起こし、自分の C を serialboot で載せる }
 - { id: 8-28, tier: 100, board: BB, device: FPGA, title: スピーカーを鳴らす — 約 440 Hz の矩形波を、ボードのアンプへ送るだけ }
 - { id: 8-29, tier: 100, board: BB, device: FPGA, title: ボタンで鳴らす — 起動のピピピ・押している間だけ鳴る・LED で状態を見せる }
-- { id: 8-30, tier: 100, board: BB, device: FPGA, title: 曲を鳴らす — 音の高さと長さの表を BSRAM に置き、10 曲を順に }
+- { id: 8-30, tier: 100, board: BB, device: FPGA, title: 曲を鳴らす — 音の高さと長さの表を BSRAM に置き、15 曲を順に }
 - { id: 8-31, tier: 100, board: BB, device: FPGA, title: 打った字をモールス符号で鳴らす — USB シリアルから受けて 15 WPM、キークリックフィルタ付き }
 - { id: 8-32, tier: 100, board: BB, device: FPGA, title: 有名な電文と交信の例をモールス符号で鳴らす — 例の表 (ROM)・S2 で切り替え・RGB LED }
 - { id: 8-33, tier: 200, board: BB, device: FPGA, title: 音にエンベロープを掛ける — 位相の足し算で高さを作り、鳴り始めと減り方をつける }
