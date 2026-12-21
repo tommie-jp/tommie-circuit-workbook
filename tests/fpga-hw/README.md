@@ -15,6 +15,7 @@ npm run fpga:hw -- 2-7 --broken  # わざと壊した回路。不合格になる
 npm run fpga:hw -- --build-only  # ビットストリームを作るだけ (ボード無しで回る)
 npm run fpga:test                # この道具の試験 (ボード無しで回る)
 npm run fpga:apicula -- --all    # FPGA の中の部品 (DSP・BSRAM・PLL など) を Apicula の試験で確かめる (次の「Apicula の HIL」)
+sh doTest-hw-tang-nano-20k.sh    # 上と同じ。OSS CAD Suite の置き場を書けば、その道具で作って回す
 ```
 
 要る物は OSS CAD Suite (8-3 の 2) と pyserial。書くのは SRAM だけで、電源を入れ直すと元の回路に戻る。
@@ -257,6 +258,8 @@ Gowin と Sipeed は、こうした自己診断の道具を出していない。
 ```bash
 # WSL2 の bash (リポジトリの根で)。前もって Apicula を ~/tools/apicula に clone しておく (置き場は環境変数 APICULA で変えられる)
 git clone https://github.com/YosysHQ/apicula ~/tools/apicula
+sh doTest-hw-tang-nano-20k.sh                                        # 20K の組を全部。道具は PATH のまま (下の --all と同じ)
+sh doTest-hw-tang-nano-20k.sh ~/tools/oss-cad-suite-20261220         # 別の版の OSS CAD Suite で作って回す (下の --tools と同じ)
 npm run fpga:apicula -- --all                                        # 20K の組を全部。道具は PATH のまま
 npm run fpga:apicula -- --all --tools ~/tools/oss-cad-suite-20261220 # 別の版の OSS CAD Suite で作って回す
 npm run fpga:apicula -- --broken                                     # 上流が「既知の不具合」とする試験。落ちるのが正しい
