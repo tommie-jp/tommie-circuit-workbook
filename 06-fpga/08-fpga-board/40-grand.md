@@ -33,7 +33,8 @@ hwtest: 2026-12-21
 - **音栓 (おんせん)。** パイプオルガンは、同じ鍵盤で 1 オクターブ上や下の管も一緒に鳴らせる。管の長さで「8 フィート (書いた高さ)」「4 フィート (1 オクターブ上)」「16 フィート (1 オクターブ下)」と呼ぶ。
   この題でも、同じ表を FTW (位相の刻み) を 2 倍・4 倍・半分にして鳴らし、旋律と低音をオクターブに重ねる。表を写さないので、曲の表は増えない
 
-回路とつなぎ方は 8-28 と同じで、足す部品は無い。前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、実体配線図・AD3・オシロの図は 8-28 を指して載せない。
+回路とつなぎ方は 8-28 と同じで、足す部品は無い。前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、AD3・オシロの図は 8-28 を指して載せない。
+実体配線図は、RGB LED のレベルメーターの色を見せるために 3 枚 (図1〜図3) 載せる。配線は 8-28 の図1 と同じ。
 
 ## 8 声部の割り当て
 
@@ -140,6 +141,73 @@ hwtest: 2026-12-21
 | (赤, 緑) の値 | (0, 0) | (0, 1)〜(0, 64) | (0, 64)〜(64, 64) | (64, 64)〜(64, 0) | (64, 0) |
 
 歓喜の歌のピークは、−12 dB の段で 2 102 (−24 dBFS)、0 dB で 8 401 (−12 dBFS)、+12 dB で張り付く。なので、−12 dB ではやや暗い緑、0 dB では黄緑、+12 dB では赤になる。音量の段を 1 つ上げるごとに、明るさか色が目で分かるだけ変わる
+
+図1〜図3 は、メーターの 3 つの色を描いた実体配線図。配線は 8-28 の図1 と同じで、RGB LED の色だけが違う。図2 と図3 は、LED の周りだけを切り抜いて大きく描いた。図は色あいだけを描き、明るさは描かない。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/40-grand-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 レベルメーターが緑 (ピークが −18 dBFS より下)
+board: full
+parts:
+  U1: tang-nano-20k @ b10 rgb=green
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/40-grand-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図2 メーターが黄 (−6 dBFS)
+board: full
+view: U1.WS2812
+parts:
+  U1: tang-nano-20k @ b10 rgb=yellow
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/40-grand-3.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図3 メーターが赤 (−1 dBFS 以上)
+board: full
+view: U1.WS2812
+parts:
+  U1: tang-nano-20k @ b10 rgb=red
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
 
 ## Verilog
 

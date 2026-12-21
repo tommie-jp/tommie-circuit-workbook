@@ -231,6 +231,7 @@ trigger: din rising at 0s
 ## 電池で動かす
 
 図2 は、書き込んだあとの Tang Nano 20K を単 3 電池 3 本 (4.5 V) で動かす配線。LED はボードの上にあるので、ほかに線は要らない。
+図の RGB LED は、図1 と同じ赤のときを描いた (実物は色が回る。値は 31 に抑えてあるので、図より暗い)。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/01-ws2812-onboard.svg)
 
@@ -246,7 +247,7 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  U1: tang-nano-20k @ b10
+  U1: tang-nano-20k @ b10 rgb=red
   W1:
     type: usb-cable
     from: U1.USB

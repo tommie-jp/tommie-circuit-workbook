@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: c5618c6d5dd5a0a30990a114902ddfc5ce5811b5
+ja: 36770c81803e174a50bdf45243db7289544bb037
 ---
 
 # 15-1 Lighting the RGB LED (WS2812) on the 20K Board — the Circuit of 7-12 at 27 MHz
@@ -231,6 +231,7 @@ trigger: din rising at 0s
 ## Running on batteries
 
 Fig. 2 is the wiring that runs the programmed Tang Nano 20K from three AA batteries (4.5 V). The LED is on the board, so no other wire is needed.
+The figure draws the RGB LED while it is red, as in Fig. 1 (the real LED cycles through colours, and is dimmer than drawn because the values are held to 31).
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/15-tang-nano/breadboard/01-ws2812-onboard.svg)
 
@@ -246,7 +247,7 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  U1: tang-nano-20k @ b10
+  U1: tang-nano-20k @ b10 rgb=red
   W1:
     type: usb-cable
     from: U1.USB
