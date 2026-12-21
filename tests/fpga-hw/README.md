@@ -235,7 +235,19 @@ CPU --> BUS : PC・A・B・OUT・桁上げ
 
 ## 道具の版
 
-**Yosys は 0.70+16 (OSS CAD Suite 2026-10-14)、nextpnr と gowin_pack は 2026-12-15 の版を使う。** TD4 のデバッガは、2026-10-14 の nextpnr では動かなかった。古い版では回路IDとビルドIDは読めるのに CPU がリセットから出ず、「5 秒待っても止まらない」になる。
+**FPGA を作る道具 (Yosys・nextpnr・gowin_pack・openFPGALoader) は OSS CAD Suite 2026-12-20、シミュレータ (Verilator・iverilog) は 2026-10-14 の版を使う (2026-12-21 から)。**
+版は Yosys 0.72+34・nextpnr 0.11.1-218・Apicula 0.37.dev33・openFPGALoader 1.2.0 と、Verilator 5.053。シミュレータは CI と同じ版にそろえる。
+
+- 切り替える前に、新しい組み合わせで次を回した。Apicula の HIL は 10 組とも合格 (次の節)。`npm run fpga:hw` は 146 題のうち 145 題が合格し、落ちた 11-12 は PC の時計のゆらぎで、同じビルドを回し直すと合格した。`npm run fpga:test` と `npm run fpga:sim` も全部通った
+- それまでの組み合わせ (Yosys 0.70+16 と、2026-12-15 の nextpnr と gowin_pack) では、端子の入力レジスタが 0 に張り付き ([apicula #668](https://github.com/YosysHQ/apicula/issues/668))、DQCE・DCS・DHCEN を使う回路を配置できなかった
+- **2026-12-20 の版を丸ごと使わない。** Verilator 5.055 も入り、`fpga:sim` が 11 本落ちた。時刻 0 の `$monitor` の行が出ない (3-5・8-4・8-25 など)、1 つのプログラムで同じモデルを 2 回作ると止まる (4-7・11-1・12-3 など)、時間待ちの処理が止まる (7-17)
+- 混ぜるには、2026-12-20 の版の FPGA の道具だけを呼ぶ小さなスクリプト (`exec "$HOME/tools/oss-cad-suite-20261220/bin/yosys" "$@"` の 1 行) を道具ごとに作り、`PATH` で 2026-10-14 の版より前に置く。`yosys-abc` など `yosys-` で始まる物と `gowin_unpack`・`gowin_pll` も同じにする
+- Yosys 0.72 は、ループの展開を 4000 回で止める。8-40 はこれに掛かったので直した (2026-12-21)。0.72+2 で出た 15-7 の内部エラーと 15-9 の数え間違い (下) は、0.72+34 では出なかった (15-7・15-9 とも実機で合格)
+- シミュレーションと実機が合わないときは、回路を疑う前に `sh doTest-hw-tang-nano-20k.sh` で道具を確かめる。ビルドの使い回しは Yosys と nextpnr の版も見るので、版を替えれば作り直す
+
+以前の経緯 (2026-12-16 まで。Yosys 0.70+16 と 2026-12-15 の nextpnr を混ぜていた頃):
+
+Yosys は 0.70+16 (OSS CAD Suite 2026-10-14)、nextpnr と gowin_pack は 2026-12-15 の版を使っていた。TD4 のデバッガは、2026-10-14 の nextpnr では動かなかった。古い版では回路IDとビルドIDは読めるのに CPU がリセットから出ず、「5 秒待っても止まらない」になる。
 
 - 同じ合成結果 (`top.json`) を配置配線し直すと、2026-10-14 の nextpnr は 4 回とも誤動作、2026-12-15 は 3 回とも正しく動いた。合成後の回路のシミュレーションは正しく、nextpnr の時間の報告も合格だった
 - 誤動作した回路では、リセットと停止の網を、nextpnr が「is routed using segments」と言う長い線に通していた。その後の版で Apicula が GW2A の segment を減らしている ([apicula #565](https://github.com/YosysHQ/apicula/pull/565))。ただし、これが直した変更かどうかは確かめていない
