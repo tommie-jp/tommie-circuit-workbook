@@ -98,7 +98,7 @@ export PATH="$PWD/fpga-20261220:$PATH"   # type this after environment
   In Apicula's hardware-in-the-loop test (HIL), the input registers built with the 2026-10-14 version also stuck at 0 ([apicula #668](https://github.com/YosysHQ/apicula/issues/668), fixed in the 2026-12-20 version).
   On the other hand, with Verilator of the 2026-12-20 version (5.055), some of this book's testbenches do not pass. For the simulators, use the 2026-10-14 version, the same as CI
 - Keep the 3 tools that build circuits (Yosys, nextpnr, gowin_pack) at the same version. Yosys of 2026-12-15 (0.72+2) stopped partway through the synthesis of 15-7 ([yosys #6676](https://github.com/YosysHQ/yosys/issues/6676)). The 2026-12-20 version (0.72+34) does not stop
-- Whether the tools build the board's parts (multipliers, memory, PLL and so on) correctly can be checked with the board connected, by `sh doTest-hw-tang-nano-20k.sh` (it runs Apicula's HIL; usage is in "Apicula の HIL" of [tests/fpga-hw/README.md](../../../tests/fpga-hw/README.md))
+- Whether the tools build the board's parts (multipliers, memory, PLL and so on) correctly can be checked with the board connected, by `sh doTest-hw-tang-nano-20k.sh` (it runs Apicula's HIL; usage is in the Apicula HIL section of [tests/fpga-hw/README.md](../../../tests/fpga-hw/README.md))
 - Even if a Yosys installed with the OS's `apt` (0.33 on Ubuntu 24.04) is present, the OSS CAD Suite one is found first in a terminal that has read `environment`. Check which one is used with `yosys -V`.
   0.33 has no `-family` option for `synth_gowin` and cannot synthesize for the 20K (0-10)
 - Pin the version by date. The numbers in the results change little by little between daily versions
