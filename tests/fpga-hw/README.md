@@ -292,29 +292,30 @@ npm run fpga:apicula -- iob-ireg=/path/to/other.fs                   # 別に作
 
 Tang Nano 20K の硬い IP (FPGA の中の決まった部品) とボードの上の部品を、このスクリプトで試せるかで分けた。
 HIL で試せない物のうち、`npm run fpga:hw` の題で補っている物は右の列に書いた (2026-12-21 に調べた)。
+○ は試せる、× は試せない。× のあとに理由を書いた。
 
 | IP | `doTest-hw-tang-nano-20k.sh` | ほかで試す所 |
 | --- | --- | --- |
-| DSP (MULT9X9・MULT18X18・MULT36X36・MULTALU18X18・MULTALU36X18・MULTADDALU18X18・ALU54D・PADD9・PADD18) | 試せる | — |
-| BSRAM (pROM・SP・DP・DP16・SDP の X9 の幅) | 試せる | 8-24 (ROM の初期値)・10-2 (SPX9) |
-| BSRAM の SDPB の通常の幅、初期値の不具合 (`bsram-*-bugs`) | 試せない (上流が既知の不具合として外す。`--broken` で回せる) | — |
-| 分散 RAM (RAM16S・RAM16SDP などの LUT の RAM) | 試せない (20K 用の試験が上流に無い) | — |
-| 論理 (LUT・ラッチ・桁上げの鎖) | 試せる (latch・carry-crt・femto) | 全部の題 |
-| rPLL | 試せる | 8-10・15-3 |
-| OSC・CLKDIV・DQCE・DCS・DHCEN | 試せる | — |
-| DLLDLY・DQS (DDR メモリ用の時計の部品) | 試せない (試験が無い) | — |
-| 端子の入力レジスタ・読み返し・起動時の値 | 試せる | — |
-| IDDR・ODDR・OSER4・IDES4 | 試せる | — |
-| OSER8・OSER10・IDES8・IDES10・IODELAY | 試せない (試験が無い) | OSER10 は HDMI の題が使うが、画面は試験で見ない |
-| 差動の出力 (ELVDS_OBUF・TLVDS_OBUF) | 試せない (試験が無い) | HDMI の題が使うが、試験は無い |
-| GW_JTAG (利用者の回路から使う JTAG) | 試せない | 「JTAG の窓口」(8-26) を使う題すべて |
-| SDRAM 64Mbit (同じ包みの中) | 試せない | 15-3・15-3-wait |
-| SPI フラッシュ 64Mbit (ボードの上) | 試せない | 15-6 (読むだけ。書き込みは試していない) |
+| DSP (MULT9X9・MULT18X18・MULT36X36・MULTALU18X18・MULTALU36X18・MULTADDALU18X18・ALU54D・PADD9・PADD18) | ○ | — |
+| BSRAM (pROM・SP・DP・DP16・SDP の X9 の幅) | ○ | 8-24 (ROM の初期値)・10-2 (SPX9) |
+| BSRAM の SDPB の通常の幅、初期値の不具合 (`bsram-*-bugs`) | × 上流が既知の不具合として外す。`--broken` で回せる | — |
+| 分散 RAM (RAM16S・RAM16SDP などの LUT の RAM) | × 20K 用の試験が上流に無い | — |
+| 論理 (LUT・ラッチ・桁上げの鎖) | ○ latch・carry-crt・femto で試す | 全部の題 |
+| rPLL | ○ | 8-10・15-3 |
+| OSC・CLKDIV・DQCE・DCS・DHCEN | ○ | — |
+| DLLDLY・DQS (DDR メモリ用の時計の部品) | × 試験が無い | — |
+| 端子の入力レジスタ・読み返し・起動時の値 | ○ | — |
+| IDDR・ODDR・OSER4・IDES4 | ○ | — |
+| OSER8・OSER10・IDES8・IDES10・IODELAY | × 試験が無い | OSER10 は HDMI の題が使うが、画面は試験で見ない |
+| 差動の出力 (ELVDS_OBUF・TLVDS_OBUF) | × 試験が無い | HDMI の題が使うが、試験は無い |
+| GW_JTAG (利用者の回路から使う JTAG) | × 試験が無い | 「JTAG の窓口」(8-26) を使う題すべて |
+| SDRAM 64Mbit (同じ包みの中) | × 試験が無い | 15-3・15-3-wait |
+| SPI フラッシュ 64Mbit (ボードの上) | × 試験が無い | 15-6 (読むだけ。書き込みは試していない) |
 | 利用者フラッシュ | — (GW2A には無い。上流の `userflash` は GW1N 用) | — |
 
-- 作る道具 (Yosys・nextpnr・gowin_pack・openFPGALoader) は、「試せる」の IP を作って書き込む道として確かめる。
+- 作る道具 (Yosys・nextpnr・gowin_pack・openFPGALoader) は、○ の IP を作って書き込む道として確かめる。
   試験に無い組み合わせや、nextpnr の時間の見積り (9-3) が正しいかは分からない
-- 「試せない」の IP を使う回路が実機でだけおかしいときは、道具を疑う余地が残る
+- × の IP を使う回路が実機でだけおかしいときは、道具を疑う余地が残る
 
 - FPGA は組の値を `dsp-mult18x18 0 = 0x...` の形で UART に送り続ける。10 個目の tick の後の行を、上流の正解 (`hil-references/*.txt`) と比べる
 - 道具ごとに Apicula の作業ツリーを分けて作る (`~/tools/apicula-hil/<--tools の名前>`、省けば `path`)。版の違う `.fs` を混ぜない
