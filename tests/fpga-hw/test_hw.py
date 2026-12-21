@@ -72,7 +72,7 @@ class HwTest(unittest.TestCase):
         by_hand = [i for i in run.select(cases, [], True) if not hasattr(cases[i], "FROM_TABLE")]
         self.assertEqual(by_hand, ["7-2", "7-10", "9-8", "10-2", "10-3", "10-4", "10-13", "16-5"])
         self.assertEqual(run.select(cases, ["2-7", "10-3"], True), ["10-3"])
-        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-6-long", "9-8-long", "15-3-wait", "15-6-wr", "16-5-clk")])
+        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-6-long", "9-8-long", "15-3-wait", "15-6-wr", "16-5-clk", "ip-ram")])
 
     def test_slow_cases_run_only_when_named(self):
         cases = run.load_cases()
@@ -237,7 +237,7 @@ class RomTest(unittest.TestCase):
 """
 
     def test_reads_the_last_statistics_and_its_last_count(self):
-        cells = run.load_cases()["8-24"].cell_counts(self.LOG)
+        cells = hw.cell_counts(self.LOG)
         self.assertEqual((cells["SPX9"], cells["LUT1"], cells["ALU"]), (2, 31, 187))
 
     def test_first_words_come_from_the_hex_file(self):

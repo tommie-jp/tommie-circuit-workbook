@@ -33,7 +33,7 @@
     "fpga:la": "python3 -I tests/fpga-hw/run.py --la",
     "fpga:td4": "python3 -I tests/fpga-hw/td4dbg.py",
     "fpga:apicula": "python3 -I tests/fpga-hw/apicula_hil.py",
-    "fpga:test": "python3 -I tests/fpga-hw/test_hw.py && python3 -I tests/fpga-hw/test_hw_wave.py && python3 -I tests/fpga-hw/test_hw_table.py && python3 -I tests/fpga-hw/test_hw_cdc.py && python3 -I tests/fpga-hw/test_hw_jtag.py && python3 -I tests/fpga-hw/test_hw_eth.py && python3 -I tests/fpga-hw/test_hw_flash.py && python3 -I tests/fpga-hw/test_hw_flash_write.py && python3 -I tests/fpga-hw/test_td4.py && python3 -I tests/fpga-hw/test_apicula_hil.py",
+    "fpga:test": "python3 -I tests/fpga-hw/test_hw.py && python3 -I tests/fpga-hw/test_hw_wave.py && python3 -I tests/fpga-hw/test_hw_table.py && python3 -I tests/fpga-hw/test_hw_cdc.py && python3 -I tests/fpga-hw/test_hw_jtag.py && python3 -I tests/fpga-hw/test_hw_eth.py && python3 -I tests/fpga-hw/test_hw_flash.py && python3 -I tests/fpga-hw/test_hw_flash_write.py && python3 -I tests/fpga-hw/test_hw_ip_ram.py && python3 -I tests/fpga-hw/test_td4.py && python3 -I tests/fpga-hw/test_apicula_hil.py",
     "fpga:sim": "node scripts/fpga-sim.mjs",
     "fpga:deps": "sh tests/fpga-sim/fetch-deps.sh",
     "en:check": "node scripts/en-check.mjs",

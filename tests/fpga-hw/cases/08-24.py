@@ -1,7 +1,6 @@
 """8-24 ROM の初期値: 題の rom256 (LUT) と、rom_style = "block" を付けた写し (ブロック RAM) を並べ、
 書き込んだ直後から rom.hex の中身が読めるかを数える (rtl/08-24.v)。どちらに入ったかは、そのビルドの yosys の stat で見る"""
 import os
-import re
 
 import hw
 
@@ -15,8 +14,6 @@ BREAK = (DATA["rom.hex"], "03\n0a\n", "04\n0a\n")
 SECONDS = 10
 WORDS = 256
 FIRST = (0, 1, 2, 255)      # 1 周めに残す番地 (rtl/08-24.v の f_lut・f_blk。上の桁から)
-# ブロック RAM の形 (yosys の share/yosys/gowin/brams.txt と cells_sim.v)。ROM は 1 個だけ入るはず (本文の表の 2 行め)
-BRAMS = ("SP", "SPX9", "DP", "DPX9", "DPB", "DPX9B", "SDP", "SDPX9", "SDPB", "SDPX9B", "pROM", "pROMX9")
 
 
 def expected_first():
@@ -26,22 +23,11 @@ def expected_first():
     return sum(words[a] << (24 - 8 * n) for n, a in enumerate(FIRST))
 
 
-def cell_counts(log_text):
-    """yosys.log の最後の stat から、部品の名前 → 数 (最後に出た数。下の「下の階層を含めた数」が残る)"""
-    last = log_text.rsplit("Printing statistics", 1)[-1]
-    found = {}
-    for line in last.splitlines():
-        match = re.fullmatch(r"\s*(\d+)\s+([A-Za-z][A-Za-z0-9_]*)\s*", line)
-        if match:
-            found = {**found, match[2]: int(match[1])}
-    return found
-
-
 def check(board):
     log = os.path.join(hw.ROOT, "out", "fpga-hw", "build", f"{ID}-{board.build_mark:08x}", "yosys.log")
     with open(log) as f:
-        cells = cell_counts(f.read())
-    board.equal("合成したブロック RAM の数 (rom_style を付けた版だけが入る)", sum(cells.get(name, 0) for name in BRAMS), 1)
+        cells = hw.cell_counts(f.read())
+    board.equal("合成したブロック RAM の数 (rom_style を付けた版だけが入る)", sum(cells.get(name, 0) for name in hw.BRAMS), 1)  # ROM は 1 個だけ入るはず (本文の表の 2 行め)
     board.equal("そのうち SPX9 (本文の表の形)", cells.get("SPX9", 0), 1)
 
     rows = [row for _, row in board.reports(SECONDS + 1)]

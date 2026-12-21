@@ -207,6 +207,21 @@ def route(out, freq, options=()):
                 raise
 
 
+# ブロック RAM の形 (yosys の share/yosys/gowin/brams.txt と cells_sim.v)
+BRAMS = ("SP", "SPX9", "DP", "DPX9", "DPB", "DPX9B", "SDP", "SDPX9", "SDPB", "SDPX9B", "pROM", "pROMX9")
+
+
+def cell_counts(log_text):
+    """yosys.log の最後の stat から、部品の名前 → 数 (最後に出た数。下の「下の階層を含めた数」が残る)"""
+    last = log_text.rsplit("Printing statistics", 1)[-1]
+    found = {}
+    for line in last.splitlines():
+        match = re.fullmatch(r"\s*(\d+)\s+([A-Za-z][A-Za-z0-9_]*)\s*", line)
+        if match:
+            found = {**found, match[2]: int(match[1])}
+    return found
+
+
 def build(case, is_broken, root=ROOT):
     """ビットストリームを作る。中身と道具の版が同じなら前の物を使う。戻り値は (.fs の場所, 印)"""
     data = getattr(case, "DATA", {})  # $readmemh の名前 → リポジトリのファイル
