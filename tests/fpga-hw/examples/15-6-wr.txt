@@ -1,0 +1,22 @@
+日時 2026-12-22T01:43:35+09:00
+15-6-wr: 合格 (build 53c506c1、2.7 秒)
+  ポート /dev/serial/by-id/usb-SIPEED_USB_Debugger_**********-if01-port0 (/dev/ttyUSB1)・Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.39・WSL2・Python 3.12.3
+  ok  フラッシュの ID (0x9F): メーカー XTX (0x0B)・種類 0x40・容量 64 Mbit (0x17) (期待 記録だけ)
+  ok  フラッシュの固有 ID (0x4B。ボードを見分ける番号): 4150**************************** (期待 記録だけ)
+  ok  FPGA が読んだ ID と openFPGALoader が読んだ ID: 0b4017 (期待 0b4017)
+  ok  書き込み許可の後の状態レジスタ (WEL = bit 1): 2 (期待 2)
+  ok  消した後の 16 バイト: ffffffffffffffffffffffffffffffff (期待 ffffffffffffffffffffffffffffffff)
+  ok  書いた後の 16 バイト: 63748596a7b8c9daebfc0d1e2f405162 (期待 63748596a7b8c9daebfc0d1e2f405162)
+  ok  終わりを待ちきれなかったか: 0 (期待 0)
+  ok  0xAB・0x9F・0x4B・0x06・0x20・0x02・0x03 の数: [1, 1, 1, 2, 1, 1, 2] (期待 [1, 1, 1, 2, 1, 1, 2])
+  ok  状態を読んだ数 (0x05): 8327 (期待 8327)
+  ok  ほかの命令の数: 0 (期待 0)
+  ok  セクタの外を消す・書く命令の数: 0 (期待 0)
+  ok  消している間に石が忙しかったか (状態を 2 回以上読む): True (期待 True)
+  ok  書いている間に石が忙しかったか (状態を 2 回以上読む): True (期待 True)
+  ok  消去の時間 (4 KB のセクタ): 26.2 ms (期待 0〜2000 ms (XT25F64F Rev 1.0 の tSE。typ 65 ms))
+  ok  書き込みの時間 (16 バイト): 0.0598 ms (期待 0〜2 ms (XT25F64F Rev 1.0 の tPP。256 バイトで typ 0.4 ms))
+道具の版
+  Yosys 0.72+34 (git sha1 f91aacab1, Release, Clang /usr/bin/clang++ 21.1.8)
+  "nextpnr-himbaechel" -- Next Generation Place and Route (Version nextpnr-0.11.1-218-g0989c9d4)
+  openFPGALoader v1.2.0

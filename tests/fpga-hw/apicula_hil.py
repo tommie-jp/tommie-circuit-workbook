@@ -178,15 +178,6 @@ class Reader:
         self.port.close()
 
 
-def find_port(given):
-    """hw.find_port の前に、WSL2 でボードがまだつながっていなければ usbipd でつなぐ"""
-    end = time.monotonic() + PORT_WAIT
-    while not given and not glob.glob(hw.PORT_GLOB) and time.monotonic() < end:
-        hw.attach_wsl()
-        hw.wait_for(lambda: glob.glob(hw.PORT_GLOB), hw.ATTACH_EVERY)
-    return hw.find_port(given)
-
-
 class Board:
     """読み手と、止まった BL616 の再起動 (hw.restart_usb) をまとめる"""
 
@@ -327,7 +318,7 @@ def main():
     results, restarts = [], 0
     try:
         with hw.lock_board():
-            board = Board(find_port(args.port))
+            board = Board(hw.find_port(args.port))
             try:
                 for name in names:
                     result, note = run_one(board, ex, out, env, name)

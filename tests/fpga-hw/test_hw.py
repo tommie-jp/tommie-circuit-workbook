@@ -72,7 +72,7 @@ class HwTest(unittest.TestCase):
         by_hand = [i for i in run.select(cases, [], True) if not hasattr(cases[i], "FROM_TABLE")]
         self.assertEqual(by_hand, ["7-2", "7-10", "9-8", "10-2", "10-3", "10-4", "10-13", "16-5"])
         self.assertEqual(run.select(cases, ["2-7", "10-3"], True), ["10-3"])
-        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-6-long", "9-8-long", "15-3-wait", "16-5-clk")])
+        self.assertEqual(run.select(cases, [], False), [i for i in cases if i not in ("9-6-long", "9-8-long", "15-3-wait", "15-6-wr", "16-5-clk")])
 
     def test_slow_cases_run_only_when_named(self):
         cases = run.load_cases()
@@ -281,6 +281,38 @@ class RouteTest(unittest.TestCase):
         self.assertEqual(len(self.route(["ERROR: Max frequency"])), 2)
 
 
+class HideIdsTest(unittest.TestCase):
+    PORT = "/dev/serial/by-id/usb-SIPEED_USB_Debugger_2025030317-if01-port0"
+
+    def record(self):
+        board = hw.Board(None, "15-6-wr", 0)
+        board.note("固有 ID", "41503543393932ffffffff040048003c", is_secret=True)
+        board.note("ID", "0b4017")
+        return {"id": "15-6-wr", "status": "fail", "results": board.results, "message": f"シリアルポート {self.PORT}: 止まった",
+                "environment": {"port": self.PORT, "device": "/dev/ttyUSB1", "os": "Linux"}}
+
+    def test_unique_id_and_serial_number_are_hidden(self):
+        hidden = hw.hide_ids(self.record())
+        self.assertEqual([r["got"] for r in hidden["results"]], ["4150" + "*" * 28, "0b4017"])
+        self.assertEqual(hidden["environment"]["port"], "/dev/serial/by-id/usb-SIPEED_USB_Debugger_**********-if01-port0")
+        self.assertNotIn("2025030317", hidden["message"])
+        self.assertEqual(hidden["environment"]["device"], "/dev/ttyUSB1")
+
+    def test_text_log_is_the_screen_lines_with_time_and_tools(self):
+        record = {**hw.hide_ids(self.record()), "time": "2026-12-22T01:41:08+09:00", "broken": False, "seconds": 2.7}
+        record = {**record, "environment": {**record["environment"], "wsl": True, "python": "3.12.3", "tools": "Yosys 0.72+34\nopenFPGALoader v1.2.0"}}
+        text = run.text_log(record, run.show(record))
+        self.assertTrue(text.startswith("日時 2026-12-22T01:41:08+09:00\n15-6-wr: 不合格 (build -、2.7 秒)\n"))
+        self.assertIn("  ok  固有 ID: 4150****", text)
+        self.assertTrue(text.endswith("道具の版\n  Yosys 0.72+34\n  openFPGALoader v1.2.0\n"))
+        self.assertNotIn("2025030317", text)
+
+    def test_original_record_is_kept(self):
+        record = self.record()
+        hw.hide_ids(record)
+        self.assertEqual(record["environment"]["port"], self.PORT)
+
+
 class RestartTest(unittest.TestCase):
     CASE = types.SimpleNamespace(ID="2-7")
     ARGS = types.SimpleNamespace(port="/dev/null", broken=False)
@@ -314,6 +346,11 @@ class RestartTest(unittest.TestCase):
         for status in ("fail", "error", "pass"):
             record, restarts = self.run_case([{"status": status, "message": None}])
             self.assertEqual((record["status"], restarts), (status, 0))
+
+    def test_seconds_include_the_retry(self):
+        with mock.patch.object(run.time, "monotonic", side_effect=[100.0, 112.34]):
+            record, _ = self.run_case([self.silent(), {"status": "pass", "message": None}])
+        self.assertEqual(record["seconds"], 12.3)
 
     def test_failed_restart_is_not_measured(self):
         record, _ = self.run_case([self.silent()], "端末が答えない")

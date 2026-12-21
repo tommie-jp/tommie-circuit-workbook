@@ -3,6 +3,7 @@ import fcntl
 import glob
 import hashlib
 import os
+import platform
 import re
 import subprocess
 import tempfile
@@ -46,8 +47,12 @@ def lock_board():
 
 
 def find_port(given=None):
+    """UART のポートを探す。WSL2 でボードがまだつながっていなければ、RESTART_TIMEOUT 秒まで usbipd でつなぎにいく"""
     if given:
         return given
+    end = time.monotonic() + RESTART_TIMEOUT
+    while not glob.glob(PORT_GLOB) and time.monotonic() < end and attach_wsl():
+        wait_for(lambda: glob.glob(PORT_GLOB), ATTACH_EVERY)
     ports = glob.glob(PORT_GLOB)
     if len(ports) != 1:
         raise CannotMeasure(f"Tang Nano の UART が 1 つに決まらない ({len(ports)} 個)。--port で指す")
@@ -94,18 +99,20 @@ def usbipd_busid(listing):
 def attach_wsl():
     """WSL2 なら、書き込み器を usbipd で 1 回つなぐ。WSL2 でなければ何もしない。
     --auto-attach (doUSB-attach-Tang-Nano.sh) は、BL616 の再起動の後に WSL の側の usbip attach で止まったまま戻らず、
-    usbipd.exe を止めてもその処理が残った。1 回ずつのつなぎは 1 回目に失敗しても、数秒あけてやり直すとつながる (2026-12-21)"""
+    usbipd.exe を止めてもその処理が残った。1 回ずつのつなぎは 1 回目に失敗しても、数秒あけてやり直すとつながる (2026-12-21)。
+    つなぎにいったら True、WSL2 でないか書き込み器が見えなければ False"""
     try:
         listing = subprocess.run(["usbipd.exe", "list"], capture_output=True, text=True, timeout=30).stdout
     except (FileNotFoundError, subprocess.TimeoutExpired):
-        return
+        return False
     busid = usbipd_busid(listing)
     if not busid:
-        return
+        return False
     try:
         subprocess.run(["usbipd.exe", "attach", "--wsl", "--busid", busid], capture_output=True, timeout=60)
     except subprocess.TimeoutExpired:
         pass      # 戻ったかどうかは、呼んだ側がポートで見る
+    return True
 
 
 def wait_port(name, timeout):
@@ -141,6 +148,46 @@ def tool_versions():
             raise CannotMeasure(f"{tool} が動かない。OSS CAD Suite の bin を PATH に足す (8-3 の 2)") from None
         texts = [*texts, (done.stdout + done.stderr).strip()]
     return "\n".join(texts)
+
+
+SERIAL = re.compile(r"_([^_/]+)(-if\d+)")  # /dev/serial/by-id の名前の、製造番号の所 (usb-<メーカー>_<品名>_<番号>-if01-port0)
+KEEP = 4      # 伏せるとき、頭に残す字数
+
+
+def hide(text):
+    """番号を伏せる。頭の KEEP 字だけ残す"""
+    return text[:KEEP] + "*" * max(0, len(text) - KEEP)
+
+
+def hide_serial(text):
+    """by-id のポート名の中の製造番号を伏せる"""
+    return SERIAL.sub(lambda m: "_" + "*" * len(m[1]) + m[2], text or "")
+
+
+def hide_ids(record):
+    """記録の中の、ボードを見分けられる番号 (固有 ID・製造番号) を伏せた写しを返す"""
+    results = [{**r, "got": hide(str(r["got"]))} if r.get("secret") else r for r in record.get("results", [])]
+    env = record.get("environment")
+    return {**record, "results": results, "message": hide_serial(record.get("message")) or None,
+            **({"environment": {**env, "port": hide_serial(env["port"])}} if env else {}),
+            "ids_hidden": True}
+
+
+def environment(port):
+    """記録に残す環境。同じ回路でも、OS・道具の版・ボードで結果が変わることがある"""
+    try:
+        with open("/proc/version") as f:
+            kernel = f.read().strip()
+    except OSError:
+        kernel = ""
+    try:
+        done = subprocess.run(["openFPGALoader", "--Version"], capture_output=True, text=True, timeout=30)
+        loader = (done.stdout + done.stderr).strip()
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        loader = "openFPGALoader が動かない"
+    return {"port": port, "device": os.path.realpath(port), "os": platform.platform(),
+            "wsl": "microsoft" in kernel.lower(), "python": platform.python_version(),
+            "tools": f"{tool_versions()}\n{loader}"}
 
 
 def route(out, freq, options=()):
@@ -317,12 +364,20 @@ class Board:
     def _add(self, name, got, want, is_ok):
         self.results.append({"name": name, "got": got, "want": want, "ok": is_ok})
 
-    def note(self, name, got):
-        """記録に残すだけの数。個体や温度で変わる物に使い、合否には入れない"""
+    def note(self, name, got, is_secret=False):
+        """記録に残すだけの数。個体や温度で変わる物に使い、合否には入れない。
+        is_secret は、ボードを見分けられる番号 (フラッシュの固有 ID など)。run.py が --show-ids の無いとき伏せる"""
         self._add(name, got, "記録だけ", True)
+        if is_secret:
+            self.results[-1] = {**self.results[-1], "secret": True}
 
     def equal(self, name, got, want):
         self._add(name, got, want, got == want)
+
+    def within(self, name, got, limits, unit, source):
+        """測った値が limits (下, 上) の間に入るか。範囲の出どころ (データシートなど) も記録に残す"""
+        low, high = limits
+        self._add(name, f"{got:.3g} {unit}", f"{low:g}〜{high:g} {unit} ({source})", low <= got <= high)
 
     def near(self, name, got, want, ratio):
         self._add(name, got, f"{want} ±{ratio:g} 倍", abs(got - want) <= want * ratio)

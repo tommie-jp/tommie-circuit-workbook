@@ -8,6 +8,7 @@ import importlib.util
 import json
 import os
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import hw  # noqa: E402
@@ -50,7 +51,14 @@ def make_board(case, port, mark):
 
 
 def run_case(case, args):
-    """1 題を測る。1 字も届かなければ、BL616 を再起動して一度だけやり直す。再起動したことは usb_restarted に残す"""
+    """1 題を測り、かかった秒数 (ビルド・書き込み・やり直しを含む) を seconds に残す"""
+    start = time.monotonic()
+    record = retry_silent(case, args)
+    return {**record, "seconds": round(time.monotonic() - start, 1)}
+
+
+def retry_silent(case, args):
+    """1 字も届かなければ、BL616 を再起動して一度だけやり直す。再起動したことは usb_restarted に残す"""
     record = measure(case, args)
     if not record.pop("silent", False):
         return record
@@ -76,6 +84,7 @@ def measure(case, args):
             return {**record, "status": "built"}
         import serial
         name = hw.find_port(args.port)
+        record = {**record, "environment": hw.environment(name)}
         prepared = case.prepare() if hasattr(case, "prepare") else None
         hw.load(fs)
         try:
@@ -98,14 +107,27 @@ def measure(case, args):
 
 
 def show(record):
+    """画面に出す行。記録のテキスト (<題>.txt) も、この行から作る"""
     word = WORDS[record["status"]]
-    print(f"{record['id']}: {word} (build {record.get('build', '-')}{'、わざと壊した回路' if record['broken'] else ''})")
-    for r in record.get("results", []):
-        print(f"  {'ok' if r['ok'] else 'NG'}  {r['name']}: {str(r['got'])[:80]} (期待 {str(r['want'])[:80]})")
+    seconds = f"、{record['seconds']:g} 秒" if "seconds" in record else ""
+    lines = [f"{record['id']}: {word} (build {record.get('build', '-')}{'、わざと壊した回路' if record['broken'] else ''}{seconds})"]
+    env = record.get("environment")
+    if env:
+        lines += [f"  ポート {env['port']} ({env['device']})・{env['os']}{'・WSL2' if env['wsl'] else ''}・Python {env['python']}"]
+    lines += [f"  {'ok' if r['ok'] else 'NG'}  {r['name']}: {str(r['got'])[:80]} (期待 {str(r['want'])[:80]})"
+              for r in record.get("results", [])]
     if record.get("usb_restarted"):
-        print("  USB シリアルのチップを再起動して、やり直した結果")
+        lines += ["  USB シリアルのチップを再起動して、やり直した結果"]
     if record.get("message"):
-        print(f"  {record['message']}")
+        lines += [f"  {record['message']}"]
+    return lines
+
+
+def text_log(record, lines):
+    """人が読む記録。画面の行の前に日時、後に道具の版を足す。数を機械で集めるときは同じ名前の .json を読む"""
+    env = record.get("environment") or {}
+    tools = [f"  {line}" for line in env.get("tools", "").splitlines()]
+    return "\n".join([f"日時 {record['time']}", *lines, *(["道具の版", *tools] if tools else [])]) + "\n"
 
 
 def main():
@@ -116,6 +138,8 @@ def main():
     parser.add_argument("--broken", action="store_true", help="わざと壊した回路を書く (不合格になるのが正しい)")
     parser.add_argument("--build-only", action="store_true", help="ビットストリームを作るだけで、書き込まない")
     parser.add_argument("--port", help="UART のポート。省くと by-id から探す")
+    parser.add_argument("--show-ids", action="store_true",
+                        help="フラッシュの固有 ID とポート名の製造番号を伏せずに出す (画面と記録の両方)。省くと頭だけ残して伏せる")
     args = parser.parse_args()
     unknown = [i for i in args.ids if i not in cases]
     if unknown:
@@ -131,16 +155,25 @@ def main():
     except hw.CannotMeasure as e:
         print(e, file=sys.stderr)
         return 2
+    start = time.monotonic()
     with lock:
-        records = []
+        records, logs = [], []
         for i in ids:
             record = run_case(cases[i], args)
-            show(record)
+            record = record if args.show_ids else hw.hide_ids(record)
+            lines = show(record)
+            print("\n".join(lines))
             records.append(record)
-            with open(os.path.join(out, f"{i}{'-broken' if args.broken else ''}.json"), "w") as f:
+            name = os.path.join(out, f"{i}{'-broken' if args.broken else ''}")
+            with open(f"{name}.json", "w") as f:
                 json.dump(record, f, ensure_ascii=False, indent=2)
+            with open(f"{name}.txt", "w") as f:
+                f.write(text_log(record, lines))
+            logs.append(os.path.relpath(f"{name}.txt", os.getcwd()))
     print("まとめ: " + "、".join(f"{word} {' '.join(hit)}" for status, word in WORDS.items()
                                if (hit := [r["id"] for r in records if r["status"] == status])))
+    print(f"かかった時間: 合計 {time.monotonic() - start:.1f} 秒 ({len(records)} 題)")
+    print("記録 (テキスト): " + " ".join(logs))
     restarted = [r["id"] for r in records if r.get("usb_restarted")]
     if restarted:
         print(f"USB シリアルのチップを再起動した題: {' '.join(restarted)}")
