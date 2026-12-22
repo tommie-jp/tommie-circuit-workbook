@@ -7,7 +7,21 @@ module tb_button;
     reg s1 = 1'b0, s2 = 1'b0;
     wire pa_en, bclk, lrclk, din;
     wire [5:0] led_n;
-    top dut (.clk(clk), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));
+    wire       rgb;
+    top dut (.clk(clk), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n), .rgb(rgb));
+
+    // RGB LED (8-29 のレベルメーター): 色ごとの標本の数 (消・緑・黄系・赤)、色の表の番号の最大、WS2812 へ送ったビットの 1 の数
+    integer    nrgb = 0;
+    always @(posedge rgb) nrgb = nrgb + 1;
+    integer    nband [0:3];
+    integer    mmax = 0;
+    initial for (int i = 0; i < 4; i = i + 1) nband[i] = 0;
+    wire [1:0] band = (dut.u_meter.red == 8'd0) ? ((dut.u_meter.green == 8'd0) ? 2'd0 : 2'd1)
+                                                 : ((dut.u_meter.green == 8'd0) ? 2'd3 : 2'd2);
+    always @(posedge clk) if (dut.tick) begin
+        nband[band] = nband[band] + 1;
+        if (dut.u_meter.midx > mmax) mmax = dut.u_meter.midx;
+    end
 
     // 受け手: LRCLK が変わった次の立ち上がりから 16 ビット
     reg               lr_d = 1'b0;
@@ -76,6 +90,8 @@ module tb_button;
         #690e9;                               // 1.8 秒
         $display("フレーム %0d、左右の違い %0d、±2048 と 0 でない値 %0d、ほかの LED が点いたクロック %0d、pa_en = %b",
                  nframe, ndiff, nodd, nled_other, pa_en);
+        $display("RGB LED の色の標本 (消・緑・黄系・赤): %0d %0d %0d %0d、色の表の番号の最大 %0d、WS2812 へ送ったビットの 1 は %0d 回",
+                 nband[0], nband[1], nband[2], nband[3], mmax, nrgb);
         $finish;
     end
 endmodule

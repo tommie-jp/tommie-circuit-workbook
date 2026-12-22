@@ -20,11 +20,11 @@ module tb_grand;
     integer    nband [0:3];                    // レベルメーターの色ごとの標本の数 (消・緑・黄系・赤)
     integer    mmin = 127, mmax = 0;           // 音を出している間の、色の表の番号の小さい方と大きい方
     initial for (int i = 0; i < 4; i = i + 1) nband[i] = 0;
-    wire [1:0] band = (dut.red == 8'd0) ? ((dut.green == 8'd0) ? 2'd0 : 2'd1) : ((dut.green == 8'd0) ? 2'd3 : 2'd2);
+    wire [1:0] band = (dut.u_meter.red == 8'd0) ? ((dut.u_meter.green == 8'd0) ? 2'd0 : 2'd1) : ((dut.u_meter.green == 8'd0) ? 2'd3 : 2'd2);
     always @(posedge clk) if (dut.tick) begin
         nband[band] = nband[band] + 1;
-        if (band != 2'd0 && dut.midx < mmin) mmin = dut.midx;
-        if (dut.midx > mmax) mmax = dut.midx;
+        if (band != 2'd0 && dut.u_meter.midx < mmin) mmin = dut.u_meter.midx;
+        if (dut.u_meter.midx > mmax) mmax = dut.u_meter.midx;
     end
     top #(.SCALE(SCALE), .GAP(GAP), .PAUSE(PAUSE), .BOOST(3'd1), .LONG(7'd20)) dut (
         .clk(clk), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n), .rgb(rgb));

@@ -1,4 +1,4 @@
-"""8-40 のレベルメーター (RGB LED 1 個) の色の表 40-grand-meter.hex を書く。
+"""8-29 のレベルメーター (RGB LED 1 個) の色の表 29-level-meter.hex を書く。8-30・8-33〜8-40・15-10 も同じ表を使う。
 
 番号 i (0〜127) は、ピーク |x| (0〜32768) の 2 進の桁 (上の 4 ビット) と、その下の 3 ビット (下の 3 ビット)。
 番号 i の大きさは 20 log10((8 + i % 8) / 8 × 2^(i // 8) / 32768) dBFS (約 0.75 dB 刻み)。
@@ -10,13 +10,13 @@
   -6〜-1 dBFS   : 黄 → 赤 (緑を減らしていく)
   -1 dBFS 以上  : 赤
 見た目の明るさ P から WS2812 の値へは、ガンマ 2.2 で直す (値 = MAX × P^2.2)。1 語は {赤 8 ビット, 緑 8 ビット}。
-使い方: python3 -I 40-grand-meter.py
+使い方: python3 -I 29-level-meter.py
 """
 import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "40-grand-meter.hex"
+OUT = HERE / "29-level-meter.hex"
 N = 128               # 番号の数 (桁 16 × 下の 3 ビット 8)
 MAX = 64              # 一番明るいときの値 (255 の 1/4)
 GAMMA = 2.2           # 見た目の明るさ → LED の値
@@ -46,7 +46,7 @@ def color_of(db: float) -> tuple[int, int]:
 
 
 def main() -> None:
-    lines = ["// 8-40 のレベルメーターの色の表。40-grand-meter.py が書く (手で直さない)",
+    lines = ["// 8-29 のレベルメーターの色の表。29-level-meter.py が書く (手で直さない)",
              "// 1 語 = {赤 8 ビット, 緑 8 ビット}。番号 = {ピークの 2 進の桁 4 ビット, その下の 3 ビット}"]
     for i in range(N):
         db = db_of(i)

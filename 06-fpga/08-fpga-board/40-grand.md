@@ -126,19 +126,8 @@ hwtest: 2026-12-21
 - **`dry` を飽和させる。** 8-36〜8-39 は、声部の和に音量を掛けて 4 096 で割った値を、そのまま 16 ビットに切り詰めていた。2 声なら +12 dB でも 16 ビットに収まる。
   8 声部の歓喜の歌は +12 dB で 16 ビットを超え、切り詰めると符号が返って「バリッ」と割れる。そこで 16 ビットの端に張り付ける
 - **音量は −12 dB から始める。** 8 声部は 8-39 より大きいので、いちばん小さい段で鳴り始め、S2 で少しずつ上げる (+12 dB の次は −12 dB に戻る)。S2 の長押しで始めに戻るときも −12 dB にする
-- **RGB LED はレベルメーターにする。** I2S へ出す標本の絶対値のピークを追い、その大きさを色と明るさで見せる。8-28 の基板にはもとから載っているので、部品は足さない
-  - 動きはデジタルのピークメーターにならう。上がるときはすぐ追い、下がるときは PPM と同じく 20 dB を約 1.5 秒で落とす
-    (1 標本ごとに 1/32 768 ずつ減らす。時定数 0.70 秒で、12.4 dB/秒。振幅を一定の割合で減らすと、dB では一定の速さで下がる)。比べると、VU メーターは上がりも下がりも 300 ms
-  - 色はバーのメーターと同じ並び (下は緑、−18 dBFS あたりから黄、−6 dBFS より上は赤)。1 個の LED なので、RME の機器の LED のように、緑の範囲では明るさで大きさを見せる
-  - 目は明るさを比で感じる。そこで見た目の明るさを dB に比例させ、ガンマ 2.2 で LED の値に直す (値 = 64 × 明るさ^2.2)
-  - ピークを、2 進の桁 (4 ビット) とその下の 3 ビットで約 0.75 dB 刻みの番号 (0〜127) にし、128 語の色の表 `40-grand-meter.hex` を引く。表は `40-grand-meter.py` が書く
-  - 1 個の LED ではピークホールドの点を別に出せないので、付けない
-  - 送るのは 7-12 の `ws2812_tx` で、送り終えるたびに今の色を送り直す (約 331 µs ごと)
-
-| ピーク (dBFS) | −60 より下 | −60〜−18 | −18〜−6 | −6〜−1 | −1 以上 |
-| --- | --- | --- | --- | --- | --- |
-| 色 | 消える | 緑。dB に比例して明るくなる | 緑 → 黄 | 黄 → 赤 | 赤 |
-| (赤, 緑) の値 | (0, 0) | (0, 1)〜(0, 64) | (0, 64)〜(64, 64) | (64, 64)〜(64, 0) | (64, 0) |
+- **RGB LED はレベルメーターにする。** [8-29](29-beep-button.md) の `level_meter` (`29-level-meter.v`) に、I2S へ出す標本 `sample` と標本の合図 `tick` をつなぐ。
+  ピークの追い方 (上がりはすぐ、20 dB を約 1.5 秒で下げる) と色の並び (緑 → 黄 → 赤) は 8-29 の「RGB LED のレベルメーター」。8-28 の基板にはもとから載っているので、部品は足さない
 
 歓喜の歌のピークは、−12 dB の段で 2 102 (−24 dBFS)、0 dB で 8 401 (−12 dBFS)、+12 dB で張り付く。なので、−12 dB ではやや暗い緑、0 dB では黄緑、+12 dB では赤になる。音量の段を 1 つ上げるごとに、明るさか色が目で分かるだけ変わる
 
@@ -282,13 +271,13 @@ wire [16:0] dly  = dly_rom[knote];     // LUT の表 (クロックを待たず�
 
 ## 合成と書き込み
 
-合成から書き込みまでは 8-39 とほぼ同じ。`39-fm-top.v` を `40-grand-top.v` に替え、RGB LED の送り手 (7-12 の `12-ws2812.v`) を足し、制約ファイルを 79 番ピンを足した `40-grand.cst` にする。
+合成から書き込みまでは 8-39 とほぼ同じ。`39-fm-top.v` を `40-grand-top.v` に替え、RGB LED のレベルメーター (8-29 の `29-level-meter.v`) とその送り手 (7-12 の `12-ws2812.v`) を足し、制約ファイルを 79 番ピンを足した `40-grand.cst` にする。
 
 ```bash
 # WSL2 の bash (06-fpga/08-fpga-board/sim のフォルダで)
 python3 -I 40-grand-gen.py            # 曲の表と始めの番地を書く (リポジトリには書いた物も置いてある)
-python3 -I 40-grand-meter.py          # レベルメーターの色の表を書く (これも書いた物を置いてある)
-yosys -p "read_verilog -sv 40-grand-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v ../../07-serial/sim/12-ws2812.v; synth_gowin -top top -json top.json"
+python3 -I 29-level-meter.py          # レベルメーターの色の表を書く (8-29 の物。これも書いた物を置いてある)
+yosys -p "read_verilog -sv 40-grand-top.v 29-level-meter.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v ../../07-serial/sim/12-ws2812.v; synth_gowin -top top -json top.json"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=40-grand.cst --freq 27
 gowin_pack -d GW2A-18C -o top.fs pnr.json
@@ -302,7 +291,7 @@ openFPGALoader -b tangnano20k top.fs
 
 ```bash
 # WSL2 の bash (06-fpga/08-fpga-board/sim のフォルダで)
-iverilog -g2012 -s tb_grand -o tb 40-grand-tb.v 40-grand-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v ../../07-serial/sim/12-ws2812.v
+iverilog -g2012 -s tb_grand -o tb 40-grand-tb.v 40-grand-top.v 29-level-meter.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v ../../07-serial/sim/12-ws2812.v
 vvp -n tb
 python3 -I 40-grand-model.py check 40-grand-dump.txt
 ```

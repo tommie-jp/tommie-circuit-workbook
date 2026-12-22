@@ -34,6 +34,10 @@ TONE_IO = ([("go", 1), ("s1", 1), ("s2", 1)], [("pa_en", 1), ("bclk", 1), ("lrcl
 # GATED (普通の配線の ck) では、8-36〜8-39 の hold 違反が 99 の種でも消えず、消えた配置でも実機が食い違った (2026-12-19)。7 題とも同じ包みにそろえる
 TONE_GATED = GATED_BUF + latched([("s1", 1), ("s2", 1)]) + retimed(TONE_IO[1])
 I2S = "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"
+# RGB LED のレベルメーター (8-29) とその送り手 (7-12)。8-29 からあとの音の出る題がつなぐ
+METER = SIM + "29-level-meter.v"
+WS2812 = "06-fpga/07-serial/sim/12-ws2812.v"
+METER_HEX = {"29-level-meter.hex": SIM + "29-level-meter.hex"}
 ENV = SIM + "33-envelope-env.v"
 SONGS32 = {"33-envelope-songs.hex": SIM + "33-envelope-songs.hex", "33-envelope-ftw.hex": SIM + "33-envelope-ftw.hex"}
 SONGS35 = {"36-chord-songs.hex": SIM + "36-chord-songs.hex", "36-chord-starts.vh": SIM + "36-chord-starts.vh", "33-envelope-ftw.hex": SIM + "33-envelope-ftw.hex"}
@@ -42,7 +46,7 @@ SONGS37 = {**SONGS36, "38-ks-delay.hex": SIM + "38-ks-delay.hex"}
 SONGS38 = {**SONGS37, "39-fm-sine.hex": SIM + "39-fm-sine.hex"}
 SONGS39 = {**{k: v for k, v in SONGS38.items() if not k.startswith("36-chord")},
            "40-grand-songs.hex": SIM + "40-grand-songs.hex", "40-grand-starts.vh": SIM + "40-grand-starts.vh",
-           "40-grand-meter.hex": SIM + "40-grand-meter.hex"}
+           "29-level-meter.hex": SIM + "29-level-meter.hex"}
 # 曲 1 → S1 で曲 2 → S1 で曲 3 → S1 で曲 4 → S2 を短く (音量) → S1 を長く (8-35 から残響を切る) → S2 を長く (始めに戻る)。
 # 8-34〜8-39 は書き込んだ直後の 1 回だけを比べる (runs=1)。8-35 からは残響と弦の輪のメモリと輪の位置が始めに戻らないため (8-34 も同じ筋書きにそろえた)。全部で 910 標本 (8190 語)
 TONE_STEPS = tone_rows(("", 1350), ("s1", 36), ("", 1314), ("s1", 36), ("", 864), ("s1", 36), ("", 1800), ("s2", 36), ("", 864),
@@ -109,13 +113,14 @@ CASES = [
     # 1 フレームは 576 クロック = 記録の 230.4 語。区切りを 3 標本・半周期を 2 と 3 標本に縮める。
     # リセットが無いので、S2 (やり直し) を押したまま終わり、次の回は動き出した直後 (b2 の初期値が 11) と同じ状態から始める。
     # 35 フレーム (8064 語) で i2s_tx の位相も元に戻る。S2 → ピピピ (18 フレーム) → 黙る → S1 を 8 フレーム → 離す → S2
-    case("8-29", [SIM + "29-beep-button-top.v", "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"], [("go", 1), ("s1", 1), ("s2", 1)],
-         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6)],
+    case("8-29", [SIM + "29-beep-button-top.v", METER, "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v", WS2812],
+         [("go", 1), ("s1", 1), ("s2", 1)],
+         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6), ("rgb", 1)],
          GATED + """top #(.HALF_PI(6'd2), .HALF_SW(6'd3), .STEP(13'd3), .BLINK(15'd50)) u (.clk(ck), .s1(s1), .s2(s2),
-                .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));""",
+                .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n), .rgb(rgb));""",
          (0, "if (part == 3'd5) state <= IDLE;", "if (part == 3'd3) state <= IDLE;"),
          rows=hold(231, go=1, s2=1) + hold(4840, go=1) + hold(1843, go=1, s1=1) + hold(919, go=1) + hold(231, go=1, s2=1),
-         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=5, steady=("pa_en",)),
+         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=5, steady=("pa_en",), data=METER_HEX),
     # 記録は 128 クロックに 1 語で、1 フレーム (1 標本) = 9 語。900 標本 (8100 語) を見る。半周期の表 (40〜120 標本) は本物のまま、
     # テンポを 2000 倍にする (16 分音符 2〜5 標本)。S2 → 曲 1 (きらきら星) から順に → S1 で次の曲へ → S2。
     # 900 標本は 5 の倍数なので、最後の S2 で i2s_tx の位相も含めて元の状態に戻る (8-29 と同じ)
@@ -157,7 +162,7 @@ CASES = [
          (0, "wire [23:0] cph  = vphase[v] + moff[29:6];", "wire [23:0] cph  = vphase[v] + moff[28:5];"),
          rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS38, runs=1),
     # 筋書きの曲 1〜4 のどれも 8 声部と音栓で鳴る (曲 4 は弦なので、輪の長さの表を引く番号を音栓でずらす所も通る)
-    case("8-40", [SIM + "40-grand-top.v", ENV, I2S, "06-fpga/07-serial/sim/12-ws2812.v"], *TONE_IO,
+    case("8-40", [SIM + "40-grand-top.v", SIM + "29-level-meter.v", ENV, I2S, "06-fpga/07-serial/sim/12-ws2812.v"], *TONE_IO,
          TONE_GATED + "top #(." + TONE_REV + ") " + TONE_PORTS,
          (0, "(ftw << sp[3:2]);", "ftw;"),
          rows=TONE_STEPS, rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data=SONGS39, runs=1),

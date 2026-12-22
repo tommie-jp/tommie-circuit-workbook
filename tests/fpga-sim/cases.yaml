@@ -207,8 +207,8 @@
   # 双方向の線の弱い引き (assign (weak1, weak0)) を Verilator 5.053 が扱えないので Icarus で回す (15-2 は両方で確かめた)
   tool: iverilog
 08-fpga-board/29-beep-button-tb.v:
-  # I2S の送り手は 15-10 の i2s_tx。27 MHz で 1.8 秒を回すので Icarus で約 40 秒
-  src: [29-beep-button-top.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v]
+  # I2S の送り手は 15-10 の i2s_tx、RGB LED のレベルメーターは 8-29 の物 (送り手は 7-12)。27 MHz で 1.8 秒を回すので Icarus で約 40 秒
+  src: [29-beep-button-top.v, 29-level-meter.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v, ../../07-serial/sim/12-ws2812.v]
   timeout: 600
 08-fpga-board/30-melody-tb.v:
   # 15-10 の i2s_tx を組む。曲の表 (30-melody-songs.hex) は sim のフォルダから読む。27 MHz で 7.3 秒を回すので Icarus で約 3 分
@@ -263,8 +263,8 @@
   post: ["python3 -I 39-fm-model.py check 39-fm-dump.txt"]
   timeout: 1200
 08-fpga-board/40-grand-tb.v:
-  # テストベンチが標本を 40-grand-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-33 の物、I2S の送り手は 15-10 の物、RGB LED の送り手は 7-12 の物
-  src: [40-grand-top.v, 33-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v, ../../07-serial/sim/12-ws2812.v]
+  # テストベンチが標本を 40-grand-dump.txt に書き、Python のモデルが 1 標本ずつ突き合わせる。エンベロープは 8-33 の物、I2S の送り手は 15-10 の物、RGB LED のレベルメーターは 8-29 の物、その送り手は 7-12 の物
+  src: [40-grand-top.v, 29-level-meter.v, 33-envelope-env.v, ../../15-tang-nano/sim/10-i2s-audio-i2s.v, ../../07-serial/sim/12-ws2812.v]
   post: ["python3 -I 40-grand-model.py check 40-grand-dump.txt"]
   timeout: 1200
 11-cpu/01-td4-architecture-tb.cpp:

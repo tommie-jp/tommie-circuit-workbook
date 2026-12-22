@@ -3,6 +3,7 @@
 //   - 最初に「ピピピ」(約 1 kHz を 0.1 秒鳴らして 0.1 秒休む、を 3 回) と鳴らし、そのあとは黙る
 //   - S1 を押している間だけ約 440 Hz を鳴らす。S2 を押すと、ピピピからやり直す
 //   - 音が出ている間は LED2 を点ける
+//   - ボードの RGB LED は、出す音の大きさのレベルメーター (29-level-meter.v の level_meter)
 // I2S の送り手は 15-10 の i2s_tx (06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v) をそのまま使う
 module top #(
     parameter [5:0]  HALF_PI = 6'd23,      // ピピピの半周期の標本の数。46 875 ÷ (2 × 23) = 1 019 Hz
@@ -18,7 +19,8 @@ module top #(
     output       bclk,                     // 56 番ピン
     output       lrclk,                    // 55 番ピン
     output       din,                      // 54 番ピン
-    output [5:0] led_n                     // 15〜20 番ピン。ボードの LED (0 で点く)
+    output [5:0] led_n,                    // 15〜20 番ピン。ボードの LED (0 で点く)
+    output       rgb                       // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター
 );
     localparam BOOT = 1'b0;                // ピピピを鳴らしている
     localparam IDLE = 1'b1;                // 黙って、S1 を待つ
@@ -78,4 +80,6 @@ module top #(
 
     assign pa_en = 1'b1;                   // アンプは止めない (止めるとプツッと鳴ることがある)
     assign led_n = ~{3'b000, sounding, 1'b0, blink};  // LED0 は点滅、LED2 は鳴っている間
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ
 endmodule

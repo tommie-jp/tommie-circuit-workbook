@@ -15,7 +15,7 @@ module top #(
     parameter        WAVES  = "37-wave-tables.hex",   // 波形の表 (音色 × 256 語)
     parameter        DLYS   = "38-ks-delay.hex",      // 音の番号から輪の長さを引く表
     parameter        SINES  = "39-fm-sine.hex",       // FM の正弦の表 (1024 語)
-    parameter        METER  = "40-grand-meter.hex",   // レベルメーターの色の表 (128 語)
+    parameter        METER  = "29-level-meter.hex",   // レベルメーターの色の表 (128 語。8-29 の物)
     parameter        SCALE  = 1,           // テンポを何倍にするか (テストベンチで速めるため。実機は 1)
     parameter [19:0] GAP    = 20'd1406,    // 音の終わりの、離した後 (RELEASE) の時間。0.03 秒
     parameter [19:0] PAUSE  = 20'd46875,   // 曲の終わりから次の曲まで。1 秒
@@ -475,40 +475,6 @@ module top #(
     // LED0 は点滅。LED1〜LED5 は、音量を替えた後の 1 秒は棒グラフ、ほかは曲の番号 (LED1〜LED4) と残響の入り切り (LED5)
     assign led_n = ~{(show != 16'd0) ? bar : {rev, num}, blink};
 
-    // ---- RGB LED: レベルメーター (デジタルのピークメーター。1 個の LED で、色と明るさで大きさを見せる) ----
-    // ピークは、上がるときはすぐ追い、下がるときは PPM と同じく 20 dB を約 1.5 秒で落とす
-    // (1 標本ごとに 1/32768 ずつ減らす。時定数 0.70 秒 = 12.4 dB/秒。振幅を一定の割合で減らすと、dB では一定の速さで下がる)。
-    // ピークを、2 進の桁 (4 ビット) とその下の 3 ビットで約 0.75 dB 刻みの番号にし、色の表 (40-grand-meter.py が書く) を引く。
-    // 送るのは 7-12 の ws2812_tx (変えていない)。送り終えたら今の色を送り直す (約 331 µs ごと)
-    wire [15:0] mag = sample[15] ? 16'(-sample) : sample;   // |標本| (-32768 は 32768)
-    reg  [31:0] lvl;                       // ピーク × 65536 (下の 16 ビットで、小さい値でもゆっくり減らす)
-    initial lvl = 32'd0;
-    always @(posedge clk) if (tick) lvl <= ({mag, 16'd0} > lvl) ? {mag, 16'd0} : lvl - (lvl >> 15);
-    wire [15:0] lv = lvl[31:16];
-    function [6:0] meter_idx(input [15:0] x);   // {一番上の 1 の位置, その下の 3 ビット}。0 は 0
-        integer b;
-        /* verilator lint_off UNUSEDSIGNAL */   // 使うのは 14〜12 ビットめだけ
-        reg [15:0] y;
-        /* verilator lint_on UNUSEDSIGNAL */
-        begin
-            meter_idx = 7'd0;
-            for (b = 1; b < 16; b = b + 1)
-                if (x[b]) begin
-                    y = x << (15 - b);         // 一番上の 1 を 15 ビットめに寄せる
-                    meter_idx = {4'(b), y[14:12]};
-                end
-        end
-    endfunction
-    reg [15:0] meter [0:127];              // {赤, 緑}
-    initial $readmemh(METER, meter);
-    wire [6:0] midx = meter_idx(lv);
-    wire [7:0] red   = meter[midx][15:8];
-    wire [7:0] green = meter[midx][7:0];
-    wire       rbusy;
-    reg        rstart;
-    initial rstart = 1'b0;
-    always @(posedge clk) rstart <= !rbusy && !rstart;
-    /* verilator lint_off PINCONNECTEMPTY */
-    ws2812_tx u_rgb (.clk(clk), .rst(1'b0), .start(rstart), .grb({green, red, 8'd0}), .dout(rgb), .busy(rbusy), .done());
-    /* verilator lint_on PINCONNECTEMPTY */
+    // ---- RGB LED: レベルメーター (8-29 の level_meter。出す標本の大きさを色と明るさで見せる) ----
+    level_meter #(.TABLE(METER)) u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));
 endmodule
