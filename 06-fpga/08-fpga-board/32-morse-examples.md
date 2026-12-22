@@ -26,7 +26,8 @@ S2 で止めると、8-31 と同じく PC の端末で打った字を鳴らす�
 新しい原理は、**鳴らす字を例の表 (ROM) と FIFO から選ぶこと**と、**ボタンで止めたり鳴らし直したりする切り替え**。
 回路とつなぎ方は 8-28 と同じで、スピーカーを `SPEAKER_P` と `SPEAKER_N` の間につなぐ (8-28 の図1 と「接続時の注意」)。PC とは書き込みに使う USB ケーブルでつながる (8-26)。
 
-前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、実体配線図・AD3・オシロの図は 8-28 を指して載せない。
+前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、AD3・オシロの図は 8-28 を指して載せない。
+実体配線図は、ボードの LED の見え方を示すために 2 枚 (「例の表」の図1・図2) 載せる。配線は 8-28 の図1 と同じ。
 
 > [!CAUTION]
 > SOS・CQD は遭難信号。**電波で出してよいのは遭難したときだけ**。この題はスピーカーと LED で鳴らすだけで、電波は出さない
@@ -59,6 +60,53 @@ BK (`−・・・−・−`、送信を相手に返す) と SK (`・・・−・
 
 Q1ABC と Q1XYZ は説明のための例の呼出符号で、どの局にも割り当てられることがない。ITU は Q で始まる呼出符号の系列を割り当てない
 (Q 符号と紛れるため。根拠は[おまけ](32-morse-examples/README.md)の「例の呼出符号」)。
+
+図1 は、例 5 を鳴らしていて音が出ている間のボード。5 は 2 進数で 00101 なので LED1 と LED3 が点き、LED0 は実行中の印で点滅し、RGB LED は赤。
+図2 は、例 12 (2 進数で 01100。LED3 と LED4) の符号の間の無音で、RGB LED は消えている。図2 は LED の周りだけを切り抜いて大きく描いた。
+配線は 8-28 の図1 と同じ。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/32-morse-examples-1.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 例 5 の音が出ている間 (RGB LED が赤)
+board: full
+parts:
+  U1: tang-nano-20k @ b10 led=1,3 blink=0 rgb=red
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/32-morse-examples-2.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図2 例 12 の符号の間 (LED の周り)
+board: full
+view: U1.LED U1.WS2812
+parts:
+  U1: tang-nano-20k @ b10 led=3,4 blink=0 rgb=off
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
 
 ## モールスと無線の注意
 
