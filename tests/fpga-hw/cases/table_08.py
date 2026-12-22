@@ -124,13 +124,13 @@ CASES = [
     # 記録は 128 クロックに 1 語で、1 フレーム (1 標本) = 9 語。900 標本 (8100 語) を見る。半周期の表 (40〜120 標本) は本物のまま、
     # テンポを 2000 倍にする (16 分音符 2〜5 標本)。S2 → 曲 1 (きらきら星) から順に → S1 で次の曲へ → S2。
     # 900 標本は 5 の倍数なので、最後の S2 で i2s_tx の位相も含めて元の状態に戻る (8-29 と同じ)
-    case("8-30", [SIM + "30-melody-top.v", "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"], [("go", 1), ("s1", 1), ("s2", 1)],
-         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6)],
+    case("8-30", [SIM + "30-melody-top.v", METER, "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v", WS2812], [("go", 1), ("s1", 1), ("s2", 1)],
+         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6), ("rgb", 1)],
          GATED + """top #(.SCALE(2000), .GAP(20'd1), .PAUSE(20'd30), .DEB(9'd2), .BLINK(15'd50)) u (.clk(ck), .s1(s1), .s2(s2),
-                .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));""",
+                .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n), .rgb(rgb));""",
          (0, "rem  <= word[5:0] * sixteenth_of(song) - 20'd1;", "rem  <= word[5:0] * sixteenth_of(song);"),
          rows=hold(9, go=1, s2=1) + hold(5400, go=1) + hold(90, go=1, s1=1) + hold(2592, go=1) + hold(9, go=1, s2=1),
-         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data={"songs.hex": SIM + "30-melody-songs.hex"}),
+         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data={"songs.hex": SIM + "30-melody-songs.hex", **METER_HEX}),
     # 8-30 と同じ筋書き。S2 はやり直しなので、S2 を押したまま終わり、2 回めも同じ状態から始まる
     case("8-33", [SIM + "33-envelope-top.v", ENV, I2S], *TONE_IO,
          TONE_GATED + "top #(." + TONE + ") " + TONE_PORTS,

@@ -3,6 +3,7 @@
 //   - S1 を押すと、鳴っている曲を飛ばして次の曲を頭から鳴らす
 //   - S2 を押すと、電源を入れた直後と同じ状態 (曲 1 の頭) に戻る
 //   - LED0 は実行中の印で 1 秒ごとに点滅。LED1〜LED4 は曲の番号 (1〜15) を 2 進数で出す (LED1 が最下位)
+//   - ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 // 矩形波と I2S は 8-29 と同じ。I2S の送り手は 15-10 の i2s_tx
 module top #(
     parameter        SONGS  = "songs.hex", // 曲の表のファイル
@@ -19,7 +20,8 @@ module top #(
     output       bclk,                     // 56 番ピン
     output       lrclk,                    // 55 番ピン
     output       din,                      // 54 番ピン
-    output [5:0] led_n                     // 15〜20 番ピン。ボードの LED (0 で点く)
+    output [5:0] led_n,                    // 15〜20 番ピン。ボードの LED (0 で点く)
+    output       rgb                       // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     localparam [3:0] NSONG = 4'd15;          // 曲の数
     localparam       WORDS = 808;            // 曲の表の語の数 (終わりの 000 を含む)
@@ -187,4 +189,6 @@ module top #(
     wire [3:0] num = song + 4'd1;          // 曲の番号 (1〜15)
     assign pa_en = 1'b1;
     assign led_n = ~{1'b0, num, blink};    // LED0 は点滅、LED1〜LED4 は曲の番号、LED5 は消す
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule

@@ -17,19 +17,21 @@ hwtest: 2026-12-19
 > 15 曲の版は、Verilator の lint、PC のシミュレーション (鳴った音を 1 つずつ曲の表と突き合わせる)、Yosys・nextpnr・gowin_pack のビットストリーム作りを通し、
 > 2026-12-19 に実機の試験 (`npm run fpga:hw 8-30`。I2S の 3 本と LED をシミュレーションと 1 クロックずつ照合) にも合格した。
 > 音の高さと長さは測っていない。「見るべき値」の表の実機の欄が空の所は、計算値とシミュレーションの値。
+> **2026-12-22 に足した RGB LED のレベルメーター (8-29) は、実機で確かめていない** (PC のシミュレーションと、ビットストリーム作りまで)。
 
 [8-29](29-beep-button.md) の矩形波に、**曲の表**を足して曲を鳴らす。表は 1 音を 1 語 (音の高さと長さ) にした並びで、FPGA の中のメモリ (BSRAM) に置く。
 回路は表を 1 語ずつ読み、その高さの矩形波をその長さだけ鳴らす。曲を替えるのは表だけで、回路は替えない。
 
 | 時 | 音 | LED |
 | --- | --- | --- |
-| 動き出した直後 | 曲 1「きらきら星」から鳴らす | LED0 が点滅 (実行中の印)。LED1〜LED4 に曲の番号を 2 進数で出す |
+| 動き出した直後 | 曲 1「きらきら星」から鳴らす | LED0 が点滅 (実行中の印)。LED1〜LED4 に曲の番号を 2 進数で出す。RGB LED は音の大きさのメーターで緑 |
 | 曲が終わる | 1 秒休んで次の曲へ。曲 15 の次は曲 1 | 番号が 1 つ進む |
 | S1 を押す | 鳴っている曲を飛ばし、次の曲を頭から | 番号が 1 つ進む |
 | S2 を押す | 曲 1 の頭に戻る | 番号が 1 に戻る |
 
 回路とつなぎ方は 8-28 と同じで、スピーカーを `SPEAKER_P` と `SPEAKER_N` の間につなぐ (8-28 の図1 と「接続時の注意」)。足す部品は無い。
-前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、実体配線図・AD3・オシロの図は 8-28 を指して載せない。
+前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、AD3・オシロの図は 8-28 を指して載せない。
+実体配線図は、ボードの LED の見え方を示す 1 枚 (「RGB LED」の図1) だけ載せる。配線は 8-28 の図1 と同じ。
 
 ## 曲
 
@@ -134,6 +136,7 @@ hwtest: 2026-12-19
 //   - S1 を押すと、鳴っている曲を飛ばして次の曲を頭から鳴らす
 //   - S2 を押すと、電源を入れた直後と同じ状態 (曲 1 の頭) に戻る
 //   - LED0 は実行中の印で 1 秒ごとに点滅。LED1〜LED4 は曲の番号 (1〜15) を 2 進数で出す (LED1 が最下位)
+//   - ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 // 矩形波と I2S は 8-29 と同じ。I2S の送り手は 15-10 の i2s_tx
 module top #(
     parameter        SONGS  = "songs.hex", // 曲の表のファイル
@@ -150,7 +153,8 @@ module top #(
     output       bclk,                     // 56 番ピン
     output       lrclk,                    // 55 番ピン
     output       din,                      // 54 番ピン
-    output [5:0] led_n                     // 15〜20 番ピン。ボードの LED (0 で点く)
+    output [5:0] led_n,                    // 15〜20 番ピン。ボードの LED (0 で点く)
+    output       rgb                       // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     localparam [3:0] NSONG = 4'd15;          // 曲の数
     localparam       WORDS = 808;            // 曲の表の語の数 (終わりの 000 を含む)
@@ -318,6 +322,8 @@ module top #(
     wire [3:0] num = song + 4'd1;          // 曲の番号 (1〜15)
     assign pa_en = 1'b1;
     assign led_n = ~{1'b0, num, blink};    // LED0 は点滅、LED1〜LED4 は曲の番号、LED5 は消す
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule
 ```
 
@@ -329,16 +335,45 @@ endmodule
 - **S2 はリセットの代わり** (8-29 と同じ)。`b2` の初期値を `11` にして、動き出した直後も同じ扱いにする
 - `SCALE` はテストベンチと実機の試験でテンポを速めるための引数。ボードでは 1 のまま使う
 
-制約ファイル `top.cst` は 8-29 と同じ (ボタン 2 つと LED 6 つ)。合成から書き込みまでは 8-29 と同じ 4 手で、`songs.hex` を同じフォルダに置いておく。
+制約ファイル `top.cst` は 8-29 と同じ (ボタン 2 つと LED 6 つと RGB LED)。合成から書き込みまでは 8-29 と同じ 4 手で、`songs.hex` と `29-level-meter.hex` を同じフォルダに置いておく。
 
 ```bash
-# WSL2 の bash (top.v・i2s_tx.v・songs.hex・top.cst を置いたフォルダで)
-yosys -p "read_verilog top.v i2s_tx.v; synth_gowin -family gw2a -top top -json top.json"
+# WSL2 の bash (top.v・i2s_tx.v・ws2812.v・29-level-meter.v・songs.hex・29-level-meter.hex・top.cst を置いたフォルダで)
+yosys -p "read_verilog -sv top.v i2s_tx.v ws2812.v 29-level-meter.v; synth_gowin -family gw2a -top top -json top.json"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
+
+## RGB LED
+
+ボードの RGB LED は、アンプへ送る音の大きさのレベルメーター。[8-29](../08-fpga-board/29-beep-button.md) の `level_meter` (`29-level-meter.v`) に、
+I2S へ出す標本 `sample` と標本の合図 `tick` をつなぐ。ピークの追い方と色の並び (緑 → 黄 → 赤) は 8-29 の「RGB LED のレベルメーター」。
+この題の音は振幅 2048 (−24.1 dBFS) の矩形波なので、鳴っている間は緑。曲の間の 1 秒の休みでは 12 dB ほど下がって暗くなるが、消えない (消えるのは −60 dBFS より下)。
+図1 は、曲 5 を鳴らしている間のボードの LED。5 は 2 進数で 0101 なので LED1 と LED3 が点き、LED0 は点滅、RGB LED は緑。LED の周りだけを切り抜いて描いた。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/30-melody.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 曲 5 を鳴らしている間 (LED の周り)
+board: full
+view: U1.LED U1.WS2812
+parts:
+  U1: tang-nano-20k @ b10 led=1,3 blink=0 rgb=green
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
 
 ## シミュレーションでの確かめ
 
@@ -349,7 +384,8 @@ S1 で曲 2 → S2 で曲 1。27 MHz で 7.3 秒ぶん回すので、3 分ほど
 
 ```bash
 # WSL2 の bash (sim のフォルダで)
-iverilog -g2012 -s tb_melody -o tb 30-melody-tb.v 30-melody-top.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v
+iverilog -g2012 -s tb_melody -o tb 30-melody-tb.v 30-melody-top.v 29-level-meter.v \
+    ../../15-tang-nano/sim/10-i2s-audio-i2s.v ../../07-serial/sim/12-ws2812.v
 vvp tb
 ```
 
@@ -394,23 +430,25 @@ vvp tb
 突き合わせた音 124、合わない音 0、LED1〜LED5 が合わない音 0、ボタンで切れた音 (数えない) 12、いちばん大きいずれ 9.5 セント
 フレーム 343471、左右の違い 0、±2048 と 0 でない値 0、pa_en = 1
 LED0 の点滅: S2 までに 14 回変わり、間隔 0.5000〜0.5000 秒
-30-melody-tb.v:134: $finish called at 7327381838660071 (1fs)
+RGB LED の色の標本 (消・緑・黄系・赤): 3 343468 0 0、色の表の番号の最大 88、WS2812 へ送ったビットの 1 は 532440 回
+30-melody-tb.v:150: $finish called at 7327381838660071 (1fs)
 ```
 
 - どの曲も頭の音が表どおりの高さと長さで鳴り、LED1〜LED4 は曲の番号 (1〜15) になる。曲 15 は終わりまで鳴らして、全部の音が表と合った
 - 曲 15 が終わると休んで曲 1 へ進み、S1 で曲 2、S2 で曲 1 の頭に戻る
 - S1 や曲替わりで鳴りかけていた音は切れるので、数えない (12 音)
 - LED0 は 0.5 秒ごとに変わる
+- RGB LED は始めの 3 標本のほかはずっと緑 (色の表の番号の最大 88 = −24.1 dBFS)。WS2812 へは送り続けている
 
 Verilator 5.053 の lint (`-Wall`) は、ファイル名とモジュール名の違い (DECLFILENAME) のほかは何も言わない。
 合成・配置配線 (OSS CAD Suite 2026-12-20 の Yosys 0.72+34・nextpnr-himbaechel 0.11.1-218・gowin_pack (Apicula 0.37.dev33)) の結果は次のとおり。
 
 | 見る所 | 結果 |
 | --- | --- |
-| LUT4・ALU・DFF・IOB | 365・158・115・13 |
+| LUT4・ALU・DFF・IOB | 725・246・184・14 (レベルメーターを足す前は 365・158・115・13) |
 | ブロック RAM (BSRAM) | 1 / 46 (曲の表) |
 | 掛け算器 (MULT18X18) | 1 (音の長さ) |
-| 最高の周波数の見積り | 142.84 MHz (27 MHz で PASS。Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179 では 142.76 MHz) |
+| 最高の周波数の見積り | 120.77 MHz (27 MHz で PASS。レベルメーターを足す前は 142.84 MHz) |
 
 ## 見るべき値
 
@@ -420,6 +458,7 @@ Verilator 5.053 の lint (`-Wall`) は、ファイル名とモジュール名の
 | S1 を押す | 次の曲を頭から鳴らす。LED1〜LED4 の番号が 1 つ進む | |
 | 曲が終わる | 1 秒休んで次の曲へ。番号が 1 つ進む | |
 | S2 を押す | 曲 1 の頭に戻る | |
+| RGB LED | 鳴っている間は緑 (−24 dBFS)。曲の間の 1 秒の休みでは暗くなるが消えない | 未確認 |
 
 ## 出典
 
