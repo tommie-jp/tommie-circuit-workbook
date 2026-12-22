@@ -1,6 +1,7 @@
 // Tang Nano 20K の最上位。ボタンを押している間だけ、ボードの I2S のアンプ (MAX98357A) へ正弦波を送る。
 // S1 (88 番) で 440 Hz、S2 (87 番) で 1 kHz。離すと PA_EN を 0 にしてアンプを止める。
 // 正弦波は 10-8 の DDS と同じ作りで、位相を進めるのがクロックごとではなく標本 (46 875 Hz) ごと
+// ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 module top #(
     parameter [23:0] FTW_A = 24'd157_482,   // 440 Hz。2^24 × 440 ÷ 46 875
     parameter [23:0] FTW_B = 24'd357_914    // 1 kHz。2^24 × 1000 ÷ 46 875
@@ -11,7 +12,8 @@ module top #(
     output pa_en,                      // 51 番ピン。アンプを動かす (1 で動く)
     output bclk,                       // 56 番ピン
     output lrclk,                      // 55 番ピン
-    output din                         // 54 番ピン
+    output din,                        // 54 番ピン
+    output rgb                         // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     // 64 語の正弦の表: round(2047 × sin(2π i / 64))。16 ビットの一杯 (32 767) の 1/16 (−24 dB) に抑えてある
     function signed [15:0] sine64(input [5:0] i);
@@ -61,4 +63,6 @@ module top #(
                   .bclk(bclk), .lrclk(lrclk), .din(din), .tick(tick));
 
     assign pa_en = on;
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule

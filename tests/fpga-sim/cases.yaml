@@ -81,6 +81,10 @@
   src: [09-ms5351-clock-dec.v, 09-ms5351-clock-fcount.v, 09-ms5351-clock-mon-tx.v, 09-ms5351-clock-mon.v, 09-ms5351-clock-top.v, ../../07-serial/sim/01-uart-tx.v]
 15-tang-nano/09-ms5351-clock-tb.v:
   src: [09-ms5351-clock-dec.v, 09-ms5351-clock-fcount.v, 09-ms5351-clock-mon-tx.v, 09-ms5351-clock-mon.v, 09-ms5351-clock-top.v, ../../07-serial/sim/01-uart-tx.v]
+15-tang-nano/10-i2s-audio-tb.v:
+  # RGB LED のレベルメーターは 8-29 の物 (送り手は 7-12)。色の表は 08 章の sim から貼る
+  src: [10-i2s-audio-top.v, 10-i2s-audio-i2s.v, ../../08-fpga-board/sim/29-level-meter.v, ../../07-serial/sim/12-ws2812.v]
+  files: {29-level-meter.hex: ../../08-fpga-board/sim/29-level-meter.hex}
 16-ethernet-10base-t/01-link-pulse-tb.v:
   src: [01-link-pulse-nlp.v, 01-link-pulse-pll60.v, 01-link-pulse.v]
 06-state-machines/11-undefined-state-tb.v:

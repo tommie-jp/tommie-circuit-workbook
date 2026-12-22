@@ -46,10 +46,11 @@ CASES = [
                 .miso(miso), .sck(sck), .mosi(mosi), .cs_n(cs_n), .txd(txd), .fin(fin), .err(err));""",
          (0, "48'h69_40000000_77", "48'h69_00000000_77"), rows=hold(700) + hold(2, clr=1), rates={"clr": 0.0}, depth=16384,
          steady=("err",), data={"card.hex": card_hex()}),
-    case("15-10", [SIM + "10-i2s-audio-top.v", SIM + "10-i2s-audio-i2s.v"], [("go", 1), ("s1", 1), ("s2", 1)],
-         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1)],
-         # 1 フレームは 576 クロック = 記録の 230.4 語。35 フレームで 8064 語
-         GATED + "top u (.clk(ck), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din));",
+    case("15-10", [SIM + "10-i2s-audio-top.v", SIM + "10-i2s-audio-i2s.v", HDMI + "29-level-meter.v", "06-fpga/07-serial/sim/12-ws2812.v"], [("go", 1), ("s1", 1), ("s2", 1)],
+         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("rgb", 1)],
+         # RGB LED のレベルメーターは 8-29 の物 (送り手は 7-12)。1 フレームは 576 クロック = 記録の 230.4 語。35 フレームで 8064 語
+         GATED + "top u (.clk(ck), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .rgb(rgb));",
          (1, "sh  <= {left[14:0], right, 1'b0};", "sh  <= {left[14:0], right[15:1], 2'b0};"),
-         rows=hold(3600, go=1, s1=1) + hold(3500, go=1, s2=1) + hold(964, go=1), rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=5),
+         rows=hold(3600, go=1, s1=1) + hold(3500, go=1, s2=1) + hold(964, go=1), rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=5,
+         data={"29-level-meter.hex": HDMI + "29-level-meter.hex"}),
 ]

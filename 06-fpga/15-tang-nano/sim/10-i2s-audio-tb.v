@@ -7,7 +7,21 @@ module tb_i2s;
     always #18518.519 clk = ~clk;             // 27 MHz
     reg s1 = 1'b0, s2 = 1'b0;
     wire pa_en, bclk, lrclk, din;
-    top dut (.clk(clk), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din));
+    wire rgb;
+    top dut (.clk(clk), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .rgb(rgb));
+
+    // RGB LED (8-29 のレベルメーター): 色ごとの標本の数 (消・緑・黄系・赤)、色の表の番号の最大、WS2812 へ送ったビットの 1 の数
+    integer    nrgb = 0;
+    always @(posedge rgb) nrgb = nrgb + 1;
+    integer    nband [0:3];
+    integer    mmax = 0;
+    initial for (int i = 0; i < 4; i = i + 1) nband[i] = 0;
+    wire [1:0] band = (dut.u_meter.red == 8'd0) ? ((dut.u_meter.green == 8'd0) ? 2'd0 : 2'd1)
+                                                 : ((dut.u_meter.green == 8'd0) ? 2'd3 : 2'd2);
+    always @(posedge clk) if (dut.tick) begin
+        nband[band] = nband[band] + 1;
+        if (dut.u_meter.midx > mmax) mmax = dut.u_meter.midx;
+    end
 
     // BCLK と LRCLK の周期
     realtime tb_prev = -1, tl_prev = -1;
@@ -103,6 +117,8 @@ module tb_i2s;
         #(64'd50000000000); report("S1 ");
         $display("BCLK の周期 %0.3f〜%0.3f ns、1 の幅 %0.3f〜%0.3f ns、LRCLK の周期 %0.3f〜%0.3f us",
                  bmin / 1000.0, bmax / 1000.0, bhigh_min / 1000.0, bhigh_max / 1000.0, lmin / 1.0e6, lmax / 1.0e6);
+        $display("RGB LED の色の標本 (消・緑・黄系・赤): %0d %0d %0d %0d、色の表の番号の最大 %0d、WS2812 へ送ったビットの 1 は %0d 回",
+                 nband[0], nband[1], nband[2], nband[3], mmax, nrgb);
         $finish;
     end
 endmodule

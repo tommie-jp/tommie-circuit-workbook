@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 device: FPGA
-ja: d7fc223f906ff820b0f3746ca290f802deabd58f
+ja: bcf9c2332f74cfbef63edd2cc99008f202c99505
 ---
 
 # 15-10 Make Sound with the 20K's I2S Amplifier — a Sine Table Sent at 46.875 kHz (about 48 kHz)
@@ -16,6 +16,7 @@ ja: d7fc223f906ff820b0f3746ca290f802deabd58f
 > **This exercise has not been built on hardware.** The Verilog passed the Verilator lint; in a PC simulation the I2S was read back the same way the receiver reads it;
 > and synthesis, place-and-route and bitstream generation for the Tang Nano 20K passed with Yosys, nextpnr and gowin_pack.
 > Programming and the sound from the speaker have not been checked. "Values to check" are calculated and simulated values.
+> On 2026-12-22 a circuit was added that makes the board's RGB LED a level meter (8-29). This has not been checked on hardware either.
 
 The Tang Nano 20K carries an IC (MAX98357A) that takes a digital audio signal and drives a speaker.
 It combines a DAC and an amplifier, and the FPGA sends it the audio values (samples) as numbers over 3 wires called **I2S**.
@@ -138,6 +139,7 @@ endmodule
 // Top level for the Tang Nano 20K. Sends a sine wave to the board's I2S amplifier (MAX98357A) only while a button is held.
 // S1 (pin 88) gives 440 Hz, S2 (pin 87) 1 kHz. Releasing sets PA_EN to 0 and stops the amplifier.
 // The sine wave is made like the DDS of 10-8, but the phase advances every sample (46 875 Hz), not every clock
+// The board's RGB LED is a level meter for the loudness of the sound sent out (level_meter of 8-29)
 module top #(
     parameter [23:0] FTW_A = 24'd157_482,   // 440 Hz. 2^24 × 440 ÷ 46 875
     parameter [23:0] FTW_B = 24'd357_914    // 1 kHz. 2^24 × 1000 ÷ 46 875
@@ -148,7 +150,8 @@ module top #(
     output pa_en,                      // pin 51. Enables the amplifier (runs at 1)
     output bclk,                       // pin 56
     output lrclk,                      // pin 55
-    output din                         // pin 54
+    output din,                        // pin 54
+    output rgb                         // pin 79. DIN of the board's RGB LED (WS2812). Level meter (8-29)
 );
     // 64-word sine table: round(2047 × sin(2π i / 64)). Held down to 1/16 of the 16-bit full scale (32 767) (−24 dB)
     function signed [15:0] sine64(input [5:0] i);
@@ -198,13 +201,16 @@ module top #(
                   .bclk(bclk), .lrclk(lrclk), .din(din), .tick(tick));
 
     assign pa_en = on;
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: loudness of the sound sent out (8-29)
 endmodule
 ```
 
 - **It plays only while a button is held.** On release it sends 0 and sets PA_EN to 0. A loud sound does not keep playing right after programming
 - There is no reset button, so the initial values are given with `initial` (2-18)
+- **The board's RGB LED is a level meter for the loudness of the sound sent out.** `sample` and `tick` go to `level_meter` (`29-level-meter.v`) of [8-29](../08-fpga-board/29-beep-button.md). How it works and the order of the colors (green → yellow → red) are in "The RGB LED level meter" of 8-29. The amplitude 2047 of this exercise is −24 dBFS, so it is green while a button is held. On release it falls 20 dB in about 1.5 s and goes out below −60 dBFS. Put `ws2812.v` (7-12), `29-level-meter.v` and the color table `29-level-meter.hex` in the same folder
 
-The constraint file `top.cst`. Pins 54, 55, 56 and 51 are the same numbers as Sipeed's example (`audio/src/audio.cst` of TangNano-20K-example).
+The constraint file `top.cst`. Pins 54, 55, 56 and 51 are the same numbers as Sipeed's example (`audio/src/audio.cst` of TangNano-20K-example). Pin 79 is the RGB LED (the same as 7-12 and 15-1).
 
 ```text
 IO_LOC "clk" 4;
@@ -221,6 +227,8 @@ IO_LOC "lrclk" 55;
 IO_PORT "lrclk" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "din" 54;
 IO_PORT "din" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "rgb" 79;
+IO_PORT "rgb" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 ## Connecting a speaker
@@ -240,7 +248,7 @@ In Sipeed's pin diagram they come out at the "SPEAKER CONNECTOR" on the front of
 - When looking at the output waveform, do not put a grounded oscilloscope probe on P or N (the clip shorts the output to GND).
   With the Analog Discovery 3, put the 2 wires on 1+ and 1− and look at the difference. What you see is the unsmoothed square wave (PWM)
 
-Fig. 1 is the wiring that inserts the board in a breadboard, plays the speaker and looks at the output differentially with the Analog Discovery 3. Neither the P nor the N wire is GND, so neither red nor black is used for them. Programming is done through the USB-C cable; after programming it can also run on 3 AA batteries (4.5 V) (top left).
+Fig. 1 is the wiring that inserts the board in a breadboard, plays the speaker and looks at the output differentially with the Analog Discovery 3. Neither the P nor the N wire is GND, so neither red nor black is used for them. Programming is done through the USB-C cable; after programming it can also run on 3 AA batteries (4.5 V) (top left). The figure shows S1 held down while the speaker plays, and the RGB LED (the level meter) is green.
 
 ![Breadboard wiring diagram](https://tommie-jp.github.io/tommie-circuit-workbook/en/06-fpga/15-tang-nano/breadboard/10-i2s-audio.svg)
 
@@ -261,7 +269,7 @@ parts:
     at: top
     label: Batt 4.5V (3xAA)
     pins: ["+", "-"]
-  U1: tang-nano-20k @ b10
+  U1: tang-nano-20k @ b10 rgb=green
   W1:
     type: usb-cable
     from: U1.USB
@@ -306,7 +314,8 @@ From 0 to 2 ms nothing is pressed, for the next 30 ms S2 is pressed, and after a
 
 ```bash
 # bash on WSL2
-iverilog -g2012 -s tb_i2s -o tb 10-i2s-audio-tb.v 10-i2s-audio-top.v 10-i2s-audio-i2s.v
+iverilog -g2012 -s tb_i2s -o tb 10-i2s-audio-tb.v 10-i2s-audio-top.v 10-i2s-audio-i2s.v \
+    ../../08-fpga-board/sim/29-level-meter.v ../../07-serial/sim/12-ws2812.v
 vvp tb
 ```
 
@@ -323,17 +332,19 @@ while released: frames with a non-zero sample or pa_en = 1: 0
    S2 : 1406 frames, left/right differences 0, values -2047 to 2047, upward zero crossings 29, frequency 999.62 Hz
    S1 : 2344 frames, left/right differences 0, values -2047 to 2047, upward zero crossings 21, frequency 439.93 Hz
 BCLK period 666.667 to 666.667 ns, high width 333.333 to 333.333 ns, LRCLK period 21.333 to 21.333 us
+RGB LED color samples (off, green, yellowish, red): 96 3841 0 0, largest index into the color table 87, 1 bits sent to the WS2812 6120 times
 ```
 
 - The values read back are the table values themselves (201 = 2047 × sin(2π × 1 ÷ 64), 399 the 2nd, 783 the 4th). The phase advances 1.365 words per sample, so now and then it skips a word
 - The frequency was found by interpolating in a straight line the times where the value changes from negative to positive. The times wobble with the table steps, so the mean over 28 periods is 999.62 Hz (the calculated value is 1000.0002 Hz)
 - The high width of BCLK is 333 ns, well above the datasheet minimum of 15 ns
+- The RGB LED is off for the first 2 ms with the buttons released (96 samples) and green once a button is pressed (largest index into the color table 87 = amplitude 2047). It does not go out in the 2 ms between S2 and S1
 
 ## Synthesis and place-and-route
 
 ```bash
 # bash on WSL2
-yosys -p "read_verilog top.v i2s_tx.v; synth_gowin -family gw2a -top top -json top.json; stat"
+yosys -p "read_verilog -sv top.v i2s_tx.v ws2812.v 29-level-meter.v; synth_gowin -family gw2a -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
 gowin_pack -d GW2A-18C -o top.fs pnr.json
@@ -342,11 +353,11 @@ openFPGALoader -b tangnano20k top.fs
 
 Programming (the 4th step) has not been run.
 
-| What to look at | Result (Yosys 0.70+16, nextpnr-himbaechel 0.11.1-179) |
+| What to look at | Result (Yosys 0.72+34, nextpnr-himbaechel 0.11.1-218 of OSS CAD Suite 2026-12-20) |
 | --- | --- |
-| nextpnr LUT4, ALU, DFF, IOB | 354, 44, 84, 7 |
+| nextpnr LUT4, ALU, DFF, IOB | 565, 146, 153, 8 (before the level meter was added: 354, 44, 84, 7 with Yosys 0.70+16) |
 | block RAM | 0 / 46 (the sine table went into LUTs; 8-24) |
-| estimated maximum frequency | 188.86 MHz (PASS at 27 MHz) |
+| estimated maximum frequency | 119.85 MHz (PASS at 27 MHz; 188.86 MHz before it was added) |
 | size of `top.fs` | 4,618,824 bytes |
 
 ## The waveform you should see
@@ -388,6 +399,7 @@ Calculated and simulated values, not checked on hardware.
 | while S1 is held | a 440 Hz tone (the "A" used to tune instruments) | |
 | while S2 is held | a 1 kHz tone | |
 | both released | the sound stops | |
+| RGB LED | green while a button is held (−24 dBFS); after release it dims and goes out in about 3 s | |
 | BCLK | 1.500 MHz (period 666.7 ns, 50 % duty) | — |
 | LRCLK | 46 875 Hz (period 21.333 µs) | — |
 | checking the pitch | a tuner app on a smartphone shows 440 Hz. The crystal error (tens of ppm) cannot be noticed by ear or by the tuner | |
@@ -412,6 +424,7 @@ With Verilator 5.042 (lint), Icarus Verilog 12.0 (tests), Yosys 0.70+16, nextpnr
 | while released | sends 0, PA_EN = 0 | 0 frames with a non-zero sample or PA_EN = 1 | Agrees |
 | transitions of Fig. 2 | the 0x062E frame | the DIN transition times are the same | Agrees |
 | place-and-route | LUT4 354, ALU 44, DFF 84, IOB 7, 188.86 MHz | the same (the frequency moves with each placement) | Agrees |
+| RGB LED (added on 2026-12-22) | green while a button is held, largest index into the color table 87 | green 3841 samples, yellowish and red 0, largest 87. Place-and-route LUT4 565, ALU 146, DFF 153, IOB 8, 119.85 MHz | Agrees |
 | bitstream | 4,618,824 bytes | the same | Agrees |
 
 Not checked: programming, the sound, whether the MAX98357A accepts 46 875 Hz, the connection of PA_EN and SD_MODE, the board's gain setting.

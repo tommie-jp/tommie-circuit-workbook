@@ -16,6 +16,7 @@ hwtest: 2026-12-19
 > **この題は実機で組んでいない。** Verilog は Verilator の lint を通し、PC のシミュレーションで I2S を受け手と同じ読み方で読み戻し、
 > Yosys・nextpnr・gowin_pack で Tang Nano 20K 向けの合成・配置配線・ビットストリーム作りまで通した。
 > 書き込みと、スピーカーの音は確かめていない。「見るべき値」は計算値とシミュレーションの値。
+> 2026-12-22 に、ボードの RGB LED をレベルメーター (8-29) にする回路を足した。これも実機で確かめていない。
 
 Tang Nano 20K には、デジタルの音の信号を受けてスピーカーを鳴らす IC (MAX98357A) が載っている。
 DAC とアンプが 1 つになっていて、FPGA からは **I2S** という 3 本の線で、音の値 (標本) を数のまま送る。
@@ -138,6 +139,7 @@ endmodule
 // Tang Nano 20K の最上位。ボタンを押している間だけ、ボードの I2S のアンプ (MAX98357A) へ正弦波を送る。
 // S1 (88 番) で 440 Hz、S2 (87 番) で 1 kHz。離すと PA_EN を 0 にしてアンプを止める。
 // 正弦波は 10-8 の DDS と同じ作りで、位相を進めるのがクロックごとではなく標本 (46 875 Hz) ごと
+// ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 module top #(
     parameter [23:0] FTW_A = 24'd157_482,   // 440 Hz。2^24 × 440 ÷ 46 875
     parameter [23:0] FTW_B = 24'd357_914    // 1 kHz。2^24 × 1000 ÷ 46 875
@@ -148,7 +150,8 @@ module top #(
     output pa_en,                      // 51 番ピン。アンプを動かす (1 で動く)
     output bclk,                       // 56 番ピン
     output lrclk,                      // 55 番ピン
-    output din                         // 54 番ピン
+    output din,                        // 54 番ピン
+    output rgb                         // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     // 64 語の正弦の表: round(2047 × sin(2π i / 64))。16 ビットの一杯 (32 767) の 1/16 (−24 dB) に抑えてある
     function signed [15:0] sine64(input [5:0] i);
@@ -198,13 +201,16 @@ module top #(
                   .bclk(bclk), .lrclk(lrclk), .din(din), .tick(tick));
 
     assign pa_en = on;
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule
 ```
 
 - **ボタンを押している間だけ鳴らす。** 離すと 0 を送り、PA_EN を 0 にする。書き込んだ直後に大きな音が出続けることがない
 - リセットのボタンが無いので、初期値は `initial` で与える (2-18)
+- **ボードの RGB LED は、送る音の大きさのレベルメーター。** [8-29](../08-fpga-board/29-beep-button.md) の `level_meter` (`29-level-meter.v`) に `sample` と `tick` をつなぐ。しくみと色の並び (緑 → 黄 → 赤) は 8-29 の「RGB LED のレベルメーター」。この題の振幅 2047 は −24 dBFS なので、押している間は緑。離すと 20 dB を約 1.5 秒で下げ、−60 dBFS より下で消える。`ws2812.v` (7-12)・`29-level-meter.v`・色の表 `29-level-meter.hex` を同じフォルダに置く
 
-制約ファイル `top.cst`。54・55・56・51 番は Sipeed の例 (TangNano-20K-example の `audio/src/audio.cst`) と同じ番号。
+制約ファイル `top.cst`。54・55・56・51 番は Sipeed の例 (TangNano-20K-example の `audio/src/audio.cst`) と同じ番号。79 番は RGB LED (7-12・15-1 と同じ)。
 
 ```text
 IO_LOC "clk" 4;
@@ -221,6 +227,8 @@ IO_LOC "lrclk" 55;
 IO_PORT "lrclk" IO_TYPE=LVCMOS33 DRIVE=8;
 IO_LOC "din" 54;
 IO_PORT "din" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "rgb" 79;
+IO_PORT "rgb" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
 ## スピーカーをつなぐ
@@ -240,7 +248,7 @@ Sipeed のピンの図では、基板の表の「SPEAKER CONNECTOR」の所、�
 - 出力の波形を見るときは、GND の付いたオシロのプローブを P や N に当てない (クリップが出力を GND に短絡する)。
   Analog Discovery 3 なら 2 本の線を 1+ と 1− に当てて差で見る。見えるのはならす前の方形波 (PWM) である
 
-図1 は、ボードをブレッドボードに挿してスピーカーを鳴らし、出力を Analog Discovery 3 で差で見る配線。P と N の線は、どちらも GND ではないので赤と黒を使わない。書き込みは USB-C のケーブルで行い、書き込んだあとは単 3 電池 3 本 (4.5 V) でも動かせる (左上)。
+図1 は、ボードをブレッドボードに挿してスピーカーを鳴らし、出力を Analog Discovery 3 で差で見る配線。P と N の線は、どちらも GND ではないので赤と黒を使わない。書き込みは USB-C のケーブルで行い、書き込んだあとは単 3 電池 3 本 (4.5 V) でも動かせる (左上)。図は S1 を押して鳴らしている間で、RGB LED (レベルメーター) が緑。
 
 ![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/15-tang-nano/breadboard/10-i2s-audio.svg)
 
@@ -261,7 +269,7 @@ parts:
     at: top
     label: 電池 4.5V (単3×3)
     pins: ["+", "-"]
-  U1: tang-nano-20k @ b10
+  U1: tang-nano-20k @ b10 rgb=green
   W1:
     type: usb-cable
     from: U1.USB
@@ -306,7 +314,8 @@ wires:
 
 ```bash
 # WSL2 の bash
-iverilog -g2012 -s tb_i2s -o tb 10-i2s-audio-tb.v 10-i2s-audio-top.v 10-i2s-audio-i2s.v
+iverilog -g2012 -s tb_i2s -o tb 10-i2s-audio-tb.v 10-i2s-audio-top.v 10-i2s-audio-i2s.v \
+    ../../08-fpga-board/sim/29-level-meter.v ../../07-serial/sim/12-ws2812.v
 vvp tb
 ```
 
@@ -323,17 +332,19 @@ vvp tb
    S2 : フレーム 1406、左右の違い 0、値 -2047〜2047、0 を上へ横切った回数 29、周波数 999.62 Hz
    S1 : フレーム 2344、左右の違い 0、値 -2047〜2047、0 を上へ横切った回数 21、周波数 439.93 Hz
 BCLK の周期 666.667〜666.667 ns、1 の幅 333.333〜333.333 ns、LRCLK の周期 21.333〜21.333 us
+RGB LED の色の標本 (消・緑・黄系・赤): 96 3841 0 0、色の表の番号の最大 87、WS2812 へ送ったビットの 1 は 6120 回
 ```
 
 - 読み戻した値は表の値そのもの (201 = 2047 × sin(2π × 1 ÷ 64)、399 が 2 番め、783 が 4 番め)。位相は 1 標本に 1.365 語ぶん進むので、ところどころ 1 語とぶ
 - 周波数は、値が負から正へ変わる時刻を直線で埋めて求めた。表の刻みのぶん時刻が揺れるので、28 周期の平均で 999.62 Hz (計算値は 1000.0002 Hz)
 - BCLK の 1 の幅は 333 ns で、データシートの下限 15 ns より十分長い
+- RGB LED は、始めの離している 2 ms (96 標本) は消え、押してからは緑 (色の表の番号の最大 87 = 振幅 2047)。S2 と S1 の間の 2 ms では消えない
 
 ## 合成・配置配線
 
 ```bash
 # WSL2 の bash
-yosys -p "read_verilog top.v i2s_tx.v; synth_gowin -family gw2a -top top -json top.json; stat"
+yosys -p "read_verilog -sv top.v i2s_tx.v ws2812.v 29-level-meter.v; synth_gowin -family gw2a -top top -json top.json; stat"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
 gowin_pack -d GW2A-18C -o top.fs pnr.json
@@ -342,11 +353,11 @@ openFPGALoader -b tangnano20k top.fs
 
 書き込み (4 行目) は未実行。
 
-| 見る所 | 結果 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179) |
+| 見る所 | 結果 (OSS CAD Suite 2026-12-20 の Yosys 0.72+34・nextpnr-himbaechel 0.11.1-218) |
 | --- | --- |
-| nextpnr の LUT4・ALU・DFF・IOB | 354・44・84・7 |
+| nextpnr の LUT4・ALU・DFF・IOB | 565・146・153・8 (レベルメーターを足す前は Yosys 0.70+16 で 354・44・84・7) |
 | ブロック RAM | 0 / 46 (正弦の表は LUT に入った。8-24) |
-| 最高の周波数の見積り | 188.86 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り | 119.85 MHz (27 MHz で PASS。足す前は 188.86 MHz) |
 | `top.fs` の大きさ | 4,618,824 バイト |
 
 ## 見えるはずの波形
@@ -388,6 +399,7 @@ trigger: LRCLK falling at 0s
 | S1 を押している間 | 440 Hz の音 (楽器の調律の「ラ」) | |
 | S2 を押している間 | 1 kHz の音 | |
 | 両方を離す | 音が止まる | |
+| RGB LED | 押している間は緑 (−24 dBFS)。離すと暗くなって約 3 秒で消える | |
 | BCLK | 1.500 MHz (周期 666.7 ns、デューティ 50 %) | — |
 | LRCLK | 46 875 Hz (周期 21.333 µs) | — |
 | 音の高さの確かめ | スマートフォンのチューナーのアプリで 440 Hz と出る。水晶のずれ (数十 ppm) は耳でもチューナーでも分からない | |
@@ -412,6 +424,7 @@ Verilator 5.042 (lint)・Icarus Verilog 12.0 (試験)・Yosys 0.70+16・nextpnr-
 | 離している間 | 0 を送り、PA_EN = 0 | 0 でない標本・PA_EN = 1 のフレームは 0 | 合った |
 | 図2 の変わり目 | 0x062E のフレーム | DIN の変わり目の時刻が同じ | 合った |
 | 配置配線 | LUT4 354・ALU 44・DFF 84・IOB 7、188.86 MHz | 同じ (周波数は配置のたびに動く) | 合った |
+| RGB LED (2026-12-22 に足した) | 押している間は緑、色の表の番号の最大 87 | 緑 3841 標本・黄系と赤 0、最大 87。配置配線は LUT4 565・ALU 146・DFF 153・IOB 8、119.85 MHz | 合った |
 | ビットストリーム | 4,618,824 バイト | 同じ | 合った |
 
 確かめていない事: 書き込み、音、46 875 Hz を MAX98357A が受け付けるか、PA_EN と SD_MODE のつながり、ボードのゲインの設定。
