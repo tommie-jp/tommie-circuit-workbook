@@ -1,5 +1,5 @@
 """第 15 章: Tang Nano 20K のボードの部品。線の先の部品は動かさず、線に出る波形を見る"""
-from hw_table import GATED, case, hold, write_generated
+from hw_table import GATED, GATED_BUF, case, hold, latched, retimed, write_generated
 
 SIM, HDMI = "06-fpga/15-tang-nano/sim/", "06-fpga/08-fpga-board/sim/"
 CLR = ("clr", 1)
@@ -48,9 +48,11 @@ CASES = [
          steady=("err",), data={"card.hex": card_hex()}),
     case("15-10", [SIM + "10-i2s-audio-top.v", SIM + "10-i2s-audio-i2s.v", HDMI + "29-level-meter.v", "06-fpga/07-serial/sim/12-ws2812.v"], [("go", 1), ("s1", 1), ("s2", 1)],
          [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("rgb", 1)],
-         # RGB LED のレベルメーターは 8-29 の物 (送り手は 7-12)。1 フレームは 576 クロック = 記録の 230.4 語。35 フレームで 8064 語
-         GATED + "top u (.clk(ck), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .rgb(rgb));",
+         # RGB LED のレベルメーターは 8-29 の物 (送り手は 7-12)。始めの状態へ戻せないので、書き込んだ直後の 1 回だけを比べる (runs=1)。
+         # 包みは 8-29 からあとの音の題と同じ BUFG の物。1 フレームは 576 クロック = 記録の 230.4 語。35 フレームで 8064 語
+         GATED_BUF + latched([("s1", 1), ("s2", 1)]) + retimed([("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("rgb", 1)])
+         + "top u (.clk(ck), .s1(s1_q), .s2(s2_q), .pa_en(pa_en_w), .bclk(bclk_w), .lrclk(lrclk_w), .din(din_w), .rgb(rgb_w));",
          (1, "sh  <= {left[14:0], right, 1'b0};", "sh  <= {left[14:0], right[15:1], 2'b0};"),
-         rows=hold(3600, go=1, s1=1) + hold(3500, go=1, s2=1) + hold(964, go=1), rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=5,
-         data={"29-level-meter.hex": HDMI + "29-level-meter.hex"}),
+         rows=hold(3600, go=1, s1=1) + hold(3500, go=1, s2=1) + hold(964, go=1), rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=10,
+         data={"29-level-meter.hex": HDMI + "29-level-meter.hex"}, runs=1),
 ]

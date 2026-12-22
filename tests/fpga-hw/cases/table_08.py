@@ -31,7 +31,7 @@ TONE_REV = TONE_LONG + ", .N1(11'd23), .N2(11'd37)"
 TONE_PORTS = """u (.clk(ck), .s1(s1_q), .s2(s2_q), .pa_en(pa_en_w), .bclk(bclk_w), .lrclk(lrclk_w), .din(din_w), .led_n(led_n_w), .rgb(rgb_w));"""
 TONE_IO = ([("go", 1), ("s1", 1), ("s2", 1)], [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6), ("rgb", 1)])
 # ck は BUFG に乗せ、clk の 4 分の 1 で進める。入力と出力は ck の 1 周の決まった時に受ける (hw_table.py の GATED_BUF)。
-# GATED (普通の配線の ck) では、8-36〜8-39 の hold 違反が 99 の種でも消えず、消えた配置でも実機が食い違った (2026-12-19)。7 題とも同じ包みにそろえる
+# GATED (普通の配線の ck) では、8-36〜8-39 の hold 違反が 99 の種でも消えず、消えた配置でも実機が食い違った (2026-12-19)。8-29 からあとの音の題は、どれも同じ包みにそろえる
 TONE_GATED = GATED_BUF + latched([("s1", 1), ("s2", 1)]) + retimed(TONE_IO[1])
 I2S = "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v"
 # RGB LED のレベルメーター (8-29) とその送り手 (7-12)。8-29 からあとの音の出る題がつなぐ
@@ -111,32 +111,27 @@ CASES = [
          (0, "~(nslot[3:0] - 4'd1)", "~nslot[3:0]"),
          rows=hold(6912, go=1), rates={"go": 0}, depth=8192, every=5, steady=("pa_en",)),
     # 1 フレームは 576 クロック = 記録の 230.4 語。区切りを 3 標本・半周期を 2 と 3 標本に縮める。
-    # リセットが無いので、S2 (やり直し) を押したまま終わり、次の回は動き出した直後 (b2 の初期値が 11) と同じ状態から始める。
-    # 35 フレーム (8064 語) で i2s_tx の位相も元に戻る。S2 → ピピピ (18 フレーム) → 黙る → S1 を 8 フレーム → 離す → S2
-    case("8-29", [SIM + "29-beep-button-top.v", METER, "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v", WS2812],
-         [("go", 1), ("s1", 1), ("s2", 1)],
-         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6), ("rgb", 1)],
-         GATED + """top #(.HALF_PI(6'd2), .HALF_SW(6'd3), .STEP(13'd3), .BLINK(15'd50)) u (.clk(ck), .s1(s1), .s2(s2),
-                .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n), .rgb(rgb));""",
+    # 35 フレーム (8064 語) を見る。S2 → ピピピ (18 フレーム) → 黙る → S1 を 8 フレーム → 離す → S2。
+    # レベルメーターの大きさと WS2812 の送り手は S2 では始めに戻らないので、書き込んだ直後の 1 回だけを比べる (runs=1。8-30・8-33 も同じ)
+    case("8-29", [SIM + "29-beep-button-top.v", METER, I2S, WS2812],
+         *TONE_IO,
+         TONE_GATED + "top #(.HALF_PI(6'd2), .HALF_SW(6'd3), .STEP(13'd3), .BLINK(15'd50)) " + TONE_PORTS,
          (0, "if (part == 3'd5) state <= IDLE;", "if (part == 3'd3) state <= IDLE;"),
          rows=hold(231, go=1, s2=1) + hold(4840, go=1) + hold(1843, go=1, s1=1) + hold(919, go=1) + hold(231, go=1, s2=1),
-         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=5, steady=("pa_en",), data=METER_HEX),
-    # 記録は 128 クロックに 1 語で、1 フレーム (1 標本) = 9 語。900 標本 (8100 語) を見る。半周期の表 (40〜120 標本) は本物のまま、
-    # テンポを 2000 倍にする (16 分音符 2〜5 標本)。S2 → 曲 1 (きらきら星) から順に → S1 で次の曲へ → S2。
-    # 900 標本は 5 の倍数なので、最後の S2 で i2s_tx の位相も含めて元の状態に戻る (8-29 と同じ)
-    case("8-30", [SIM + "30-melody-top.v", METER, "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v", WS2812], [("go", 1), ("s1", 1), ("s2", 1)],
-         [("pa_en", 1), ("bclk", 1), ("lrclk", 1), ("din", 1), ("led_n", 6), ("rgb", 1)],
-         GATED + """top #(.SCALE(2000), .GAP(20'd1), .PAUSE(20'd30), .DEB(9'd2), .BLINK(15'd50)) u (.clk(ck), .s1(s1), .s2(s2),
-                .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n), .rgb(rgb));""",
+         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=10, steady=("pa_en",), data=METER_HEX, runs=1),
+    # 記録は 256 クロック (題の 64 クロック) に 1 語で、1 フレーム (1 標本) = 9 語。900 標本 (8100 語) を見る。半周期の表 (40〜120 標本) は本物のまま、
+    # テンポを 2000 倍にする (16 分音符 2〜5 標本)。S2 → 曲 1 (きらきら星) から順に → S1 で次の曲へ → S2
+    case("8-30", [SIM + "30-melody-top.v", METER, I2S, WS2812], *TONE_IO,
+         TONE_GATED + "top #(." + TONE + ") " + TONE_PORTS,
          (0, "rem  <= word[5:0] * sixteenth_of(song) - 20'd1;", "rem  <= word[5:0] * sixteenth_of(song);"),
          rows=hold(9, go=1, s2=1) + hold(5400, go=1) + hold(90, go=1, s1=1) + hold(2592, go=1) + hold(9, go=1, s2=1),
-         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=128, steady=("pa_en",), data={"songs.hex": SIM + "30-melody-songs.hex", **METER_HEX}),
-    # 8-30 と同じ筋書き。S2 はやり直しなので、S2 を押したまま終わり、2 回めも同じ状態から始まる
+         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data={"songs.hex": SIM + "30-melody-songs.hex", **METER_HEX}, runs=1),
+    # 8-30 と同じ筋書き
     case("8-33", [SIM + "33-envelope-top.v", ENV, I2S, METER, WS2812], *TONE_IO,
          TONE_GATED + "top #(." + TONE + ") " + TONE_PORTS,
          (1, "else level_n = level - (above >> dec);", "else level_n = level - (above >> (dec - 4'd1));"),
          rows=hold(9, go=1, s2=1) + hold(5400, go=1) + hold(90, go=1, s1=1) + hold(2592, go=1) + hold(9, go=1, s2=1),
-         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data={**SONGS32, **METER_HEX}),
+         rates={"go": 0, "s1": 0, "s2": 0}, depth=8192, every=256, steady=("pa_en",), data={**SONGS32, **METER_HEX}, runs=1),
     case("8-34", [SIM + "34-volume-top.v", ENV, I2S, METER, WS2812], *TONE_IO,
          TONE_GATED + "top #(." + TONE_LONG + ") " + TONE_PORTS,
          (0, "target = 15'd1024 << vol;", "target = 15'd1024 << (vol + 3'd1);"),
