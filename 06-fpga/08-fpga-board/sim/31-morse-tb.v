@@ -6,9 +6,9 @@ module tb_morse;
     reg clk = 1'b0;
     always #18518.519 clk = ~clk;             // 27 MHz
     reg  rxd = 1'b1, s2 = 1'b0;
-    wire txd, pa_en, bclk, lrclk, din;
+    wire txd, pa_en, bclk, lrclk, din, rgb;
     wire [5:0] led_n;
-    top dut (.clk(clk), .s2(s2), .rxd(rxd), .txd(txd), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));
+    top dut (.clk(clk), .s2(s2), .rxd(rxd), .txd(txd), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .rgb(rgb), .led_n(led_n));
 
     localparam real BIT_PS  = 1.0e12 / 115200.0;
     localparam real UNIT_PS = 3750.0 * 1.0e12 / 46875.0;   // 1 単位 = 80 ms
@@ -111,6 +111,27 @@ module tb_morse;
     integer nled2_bad = 0;
     always @(posedge clk) if (~led_n[2] != (dut.state == 2'd1)) nled2_bad = nled2_bad + 1;
 
+    // RGB LED (送信ランプ): WS2812 への 24 ビット (G・R・B) を、1 の長さ (0.6 µs より長ければ 1) で読む。
+    // 送っている間に音が変わることもあるので、読み始めと読み終わりの音のどちらかと合えばよい (8-32 と同じ読み方)
+    integer  nbit = 0, nframe_rgb = 0, nred = 0, nrgb_bad = 0;
+    reg [23:0] grb = 0;
+    reg      tone0;
+    realtime t_rise = 0;
+    always @(posedge rgb) begin
+        if (nbit == 0) tone0 = (dut.state == 2'd1);
+        t_rise = $realtime;
+    end
+    always @(negedge rgb) begin
+        grb  = {grb[22:0], ($realtime - t_rise) > 0.6e6};
+        nbit = nbit + 1;
+        if (nbit == 24) begin
+            nbit = 0; nframe_rgb = nframe_rgb + 1;
+            if (grb[15:8] != 0) nred = nred + 1;
+            if (grb[23:16] != 0 || grb[7:0] != 0 ||
+                (grb[15:8] != (tone0 ? 8'd31 : 8'd0) && grb[15:8] != ((dut.state == 2'd1) ? 8'd31 : 8'd0))) nrgb_bad = nrgb_bad + 1;
+        end
+    end
+
     initial begin
         #1e9;                                 // 1 µs 待ってから送る
         send("P"); send("A"); send("R"); send("I"); send("S"); send(" ");
@@ -127,6 +148,7 @@ module tb_morse;
         $display("PARIS 1 語 (語の間を含む): %0.4f 秒 = %0.1f 単位 → %0.2f WPM", (t_p2 - t_first) / 1e12,
                  (t_p2 - t_first) / UNIT_PS, 60.0e12 / (t_p2 - t_first));
         $display("LED2 が音と合わないクロック %0d、LED1 (鳴らす字が残っている) %b、pa_en = %b", nled2_bad, ~led_n[1], pa_en);
+        $display("RGB LED: 読んだ色 %0d 回、赤 %0d 回、音と合わない色 %0d 回", nframe_rgb, nred, nrgb_bad);
         $finish;
     end
 endmodule

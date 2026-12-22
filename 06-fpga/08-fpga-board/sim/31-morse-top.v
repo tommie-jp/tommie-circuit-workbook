@@ -5,7 +5,8 @@
 //   - A〜Z (小文字も)・0〜9・空白を鳴らす。ほかの字は読み飛ばす
 //   - キークリックフィルタ: 音の大きさを 256 標本 (5.46 ms) かけて滑らかに上げ下げする
 //   - LED0 は実行中の印で点滅、LED1 は鳴らす字が残っている間、LED2 は音が出ている間に点く。S2 で始めの状態に戻る
-// 部品: uart_rx (7-2)・uart_tx (7-1)・fifo8 (7-10)・i2s_tx (15-10)。矩形波は 8-29 と同じ
+//   - ボードの RGB LED は送信ランプ: 音が出ている間は赤 (8-32 と同じ)
+// 部品: uart_rx (7-2)・uart_tx (7-1)・fifo8 (7-10)・ws2812_tx (7-12)・i2s_tx (15-10)。矩形波は 8-29 と同じ
 module top #(
     parameter [13:0] UNIT  = 14'd3750,  // 1 単位の標本の数。3 750 ÷ 46 875 = 80 ms (15 WPM)
     parameter [5:0]  HALF  = 6'd33,     // 音の半周期の標本の数。46 875 ÷ (2 × 33) = 710.2 Hz
@@ -21,6 +22,7 @@ module top #(
     output       bclk,                  // 56 番ピン
     output       lrclk,                 // 55 番ピン
     output       din,                   // 54 番ピン
+    output       rgb,                   // 79 番ピン。ボードの RGB LED (WS2812) の DIN
     output [5:0] led_n                  // 15〜20 番ピン。ボードの LED (0 で点く)
 );
     // 字から符号: {長さ 3 ビット, 符号 5 ビット}。符号は左詰めで、1 つめの要素が 4 番。0 が短点、1 が長点。長さ 0 は表に無い字
@@ -160,11 +162,19 @@ module top #(
     uart_tx #(.CLK_HZ(CLK_HZ), .BAUD(BAUD)) u_tx (
         .clk(clk), .rst(rst), .data(up), .start(pop && known), .txd(txd), .busy(tx_busy));
 
+    // RGB LED: 音が出ている間は赤 (明るさは 255 の約 1/8。15-1 と同じ)、ほかは消す。送り終えたら今の色を送り直す (約 331 µs ごと)
+    wire ws_busy, ws_done;
+    reg  ws_start;
+    initial ws_start = 1'b0;
+    always @(posedge clk) ws_start <= !rst && !ws_busy && !ws_start;
+    ws2812_tx u_ws (.clk(clk), .rst(rst), .start(ws_start), .grb({8'd0, tone ? 8'd31 : 8'd0, 8'd0}),
+                    .dout(rgb), .busy(ws_busy), .done(ws_done));
+
     i2s_tx u_i2s (.clk(clk), .left(sample), .right(sample),
                   .bclk(bclk), .lrclk(lrclk), .din(din), .tick(tick));
 
     assign pa_en = 1'b1;
     assign led_n = ~{3'b000, tone, (state != IDLE) || !empty, blink};
 
-    wire unused = &{1'b0, rx_err, rx_smp, full, level, tx_busy};
+    wire unused = &{1'b0, rx_err, rx_smp, full, level, tx_busy, ws_done};
 endmodule

@@ -7,7 +7,7 @@ from morse_jtag import CLEAR, JTAG, S2, Board, Jtag, check_sounds, identify, lis
 ID = "8-31"
 SIM = "06-fpga/08-fpga-board/sim/31-morse"
 VERILOG = [f"{SIM}-top.v", "06-fpga/07-serial/sim/01-uart-tx.v", "06-fpga/07-serial/sim/02-uart-rx.v",
-           "06-fpga/07-serial/sim/10-fifo-echo.v", "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v",
+           "06-fpga/07-serial/sim/10-fifo-echo.v", "06-fpga/07-serial/sim/12-ws2812.v", "06-fpga/15-tang-nano/sim/10-i2s-audio-i2s.v",
            "tests/fpga-hw/rtl/hw-jtag.v", "tests/fpga-hw/rtl/08-31.v"]
 CST = [f"{SIM}.cst"]
 # わざと壊す: A を「.-」から「..」にする。PARIS の鳴る長さが変わる

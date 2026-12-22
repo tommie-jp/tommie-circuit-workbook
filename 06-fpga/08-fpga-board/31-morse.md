@@ -16,6 +16,7 @@ hwtest: 2026-12-19
 > **2026-12-19 に Tang Nano 20K の SRAM へ書き込み、PC から「sos」を送って鳴った音を耳で確かめた。LED は確かめていない。キークリックフィルタは、同じ作りの 8-32 の回路で耳で確かめた。**
 > Verilog は lint・PC のシミュレーション・ビットストリーム作りまで通し、実機の試験 (`npm run fpga:hw 8-31`。S2 を JTAG から押し、USB シリアルで `PARIS#` を打ち、鳴った音の数と長さを JTAG で読む) も合格した。
 > 「見るべき値」の表の実機の欄のほかは、計算値とシミュレーションの値。
+> **2026-12-22 に足した RGB LED の送信ランプ (8-32 と同じ) は、実機で確かめていない** (PC のシミュレーションと、ビットストリーム作りまで)。
 
 PC の端末で打った字を、ボードのスピーカーからモールス符号で鳴らす。7 章で作った UART の受信と FIFO、8-26 のボードの USB シリアル、
 8-29 の矩形波と状態機械を 1 つにまとめる題。
@@ -26,12 +27,14 @@ PC の端末で打った字を、ボードのスピーカーからモールス�
 | `fifo8` | [7-10](../07-serial/10-fifo-echo.md) | 受けた字を 16 字までためる。モールスは 1 字に 1 秒近くかかるので、打つ速さに追いつかない |
 | `uart_tx` | [7-1](../07-serial/01-uart-tx.md) | 鳴らし始めた字を PC へ送り返す。どこまで鳴ったかが端末で分かる |
 | `i2s_tx` | [15-10](../15-tang-nano/10-i2s-audio.md) | ボードのアンプへ送る (8-28・8-29 と同じ) |
+| `ws2812_tx` | [7-12](../07-serial/12-ws2812.md) | ボードの RGB LED を、音が出ている間だけ赤く点ける (送信ランプ。8-32 と同じ) |
 
 新しい原理は、**符号の表を引いて、要素 (短点・長点) と間の長さを単位で数える状態機械**と、**音の入り切りを滑らかにするキークリックフィルタ**。
 有名な電文と交信の例を順に鳴らす形は、次の [8-32](32-morse-examples.md) で足す。
 回路とつなぎ方は 8-28 と同じで、スピーカーを `SPEAKER_P` と `SPEAKER_N` の間につなぐ (8-28 の図1 と「接続時の注意」)。PC とは書き込みに使う USB ケーブルでつながる (8-26)。
 
-前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、実体配線図・AD3・オシロの図は 8-28 を指して載せない。
+前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、AD3・オシロの図は 8-28 を指して載せない。
+実体配線図は、ボードの LED の見え方を示す 1 枚 (「RGB LED」の図1) だけ載せる。配線は 8-28 の図1 と同じ。
 
 ## モールス符号の決まり
 
@@ -78,7 +81,8 @@ PC の端末で打った字を、ボードのスピーカーからモールス�
 //   - A〜Z (小文字も)・0〜9・空白を鳴らす。ほかの字は読み飛ばす
 //   - キークリックフィルタ: 音の大きさを 256 標本 (5.46 ms) かけて滑らかに上げ下げする
 //   - LED0 は実行中の印で点滅、LED1 は鳴らす字が残っている間、LED2 は音が出ている間に点く。S2 で始めの状態に戻る
-// 部品: uart_rx (7-2)・uart_tx (7-1)・fifo8 (7-10)・i2s_tx (15-10)。矩形波は 8-29 と同じ
+//   - ボードの RGB LED は送信ランプ: 音が出ている間は赤 (8-32 と同じ)
+// 部品: uart_rx (7-2)・uart_tx (7-1)・fifo8 (7-10)・ws2812_tx (7-12)・i2s_tx (15-10)。矩形波は 8-29 と同じ
 module top #(
     parameter [13:0] UNIT  = 14'd3750,  // 1 単位の標本の数。3 750 ÷ 46 875 = 80 ms (15 WPM)
     parameter [5:0]  HALF  = 6'd33,     // 音の半周期の標本の数。46 875 ÷ (2 × 33) = 710.2 Hz
@@ -94,6 +98,7 @@ module top #(
     output       bclk,                  // 56 番ピン
     output       lrclk,                 // 55 番ピン
     output       din,                   // 54 番ピン
+    output       rgb,                   // 79 番ピン。ボードの RGB LED (WS2812) の DIN
     output [5:0] led_n                  // 15〜20 番ピン。ボードの LED (0 で点く)
 );
     // 字から符号: {長さ 3 ビット, 符号 5 ビット}。符号は左詰めで、1 つめの要素が 4 番。0 が短点、1 が長点。長さ 0 は表に無い字
@@ -233,13 +238,21 @@ module top #(
     uart_tx #(.CLK_HZ(CLK_HZ), .BAUD(BAUD)) u_tx (
         .clk(clk), .rst(rst), .data(up), .start(pop && known), .txd(txd), .busy(tx_busy));
 
+    // RGB LED: 音が出ている間は赤 (明るさは 255 の約 1/8。15-1 と同じ)、ほかは消す。送り終えたら今の色を送り直す (約 331 µs ごと)
+    wire ws_busy, ws_done;
+    reg  ws_start;
+    initial ws_start = 1'b0;
+    always @(posedge clk) ws_start <= !rst && !ws_busy && !ws_start;
+    ws2812_tx u_ws (.clk(clk), .rst(rst), .start(ws_start), .grb({8'd0, tone ? 8'd31 : 8'd0, 8'd0}),
+                    .dout(rgb), .busy(ws_busy), .done(ws_done));
+
     i2s_tx u_i2s (.clk(clk), .left(sample), .right(sample),
                   .bclk(bclk), .lrclk(lrclk), .din(din), .tick(tick));
 
     assign pa_en = 1'b1;
     assign led_n = ~{3'b000, tone, (state != IDLE) || !empty, blink};
 
-    wire unused = &{1'b0, rx_err, rx_smp, full, level, tx_busy};
+    wire unused = &{1'b0, rx_err, rx_smp, full, level, tx_busy, ws_done};
 endmodule
 ```
 
@@ -254,8 +267,9 @@ endmodule
 - **字を送り返すのは鳴らし始めた時。** FIFO から取り出す時 (`pop`) に、大文字にした字を `uart_tx` へ渡す。表に無い字は送り返さない
 - **リセットは 2 つ。** 書き込んだ直後の 8 クロック (8-26 と同じ) と、S2 を押している間。どちらも FIFO を空にし、鳴っている字を止める
 - LED は 0 で点く。LED0 は 0.5 秒ごとの点滅 (実行中の印)、LED1 は鳴らす字が残っている間、LED2 は音が出ている間
+- ボードの RGB LED は送信ランプ。音が出ている間だけ赤く点く (8-32 と同じ回路。下の「RGB LED」)
 
-制約ファイル `top.cst`。8-29 から S1 を除き、USB シリアルの 2 本 (8-26 と同じ) を足した。
+制約ファイル `top.cst`。8-29 から S1 を除き、USB シリアルの 2 本 (8-26 と同じ) を足した。RGB LED は 79 番ピン (7-12 と同じ)。
 
 ```text
 IO_LOC "clk" 4;
@@ -286,13 +300,15 @@ IO_LOC "led_n[4]" 19;
 IO_PORT "led_n[4]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
 IO_LOC "led_n[5]" 20;
 IO_PORT "led_n[5]" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "rgb" 79;
+IO_PORT "rgb" IO_TYPE=LVCMOS33 DRIVE=8;
 ```
 
-合成から書き込みまでは 8-28 と同じ 4 手で、読む Verilog が 5 つになる。
+合成から書き込みまでは 8-28 と同じ 4 手で、読む Verilog が 6 つになる。
 
 ```bash
-# WSL2 の bash (top.v・uart_rx.v・uart_tx.v・fifo8.v・i2s_tx.v・top.cst を置いたフォルダで)
-yosys -p "read_verilog top.v uart_rx.v uart_tx.v fifo8.v i2s_tx.v; synth_gowin -family gw2a -top top -json top.json"
+# WSL2 の bash (top.v・uart_rx.v・uart_tx.v・fifo8.v・ws2812.v・i2s_tx.v・top.cst を置いたフォルダで)
+yosys -p "read_verilog top.v uart_rx.v uart_tx.v fifo8.v ws2812.v i2s_tx.v; synth_gowin -family gw2a -top top -json top.json"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=top.cst --freq 27
 gowin_pack -d GW2A-18C -o top.fs pnr.json
@@ -307,6 +323,35 @@ python3 -m serial.tools.miniterm /dev/ttyUSB1 115200
 ```
 
 VS Code の拡張「Serial Monitor」でもよい (ポートに `/dev/ttyUSB1`、速さに 115 200 を選ぶ)。
+
+## RGB LED
+
+ボードの RGB LED は送信ランプにする。音が出ている間 (状態が `ON` の間) だけ赤く点き、符号の間の無音では消える。
+回路は [8-32](32-morse-examples.md) と同じで、[7-12](../07-serial/12-ws2812.md) の `ws2812_tx` に、音が出ているかで赤 (31、255 の約 1/8) か消灯の色を渡し、送り終えるたびに送り直す (約 331 µs ごと)。
+モールスの音は振幅がいつも同じなので、8-29 のレベルメーターでは色が変わらない。音の入り切りが見える送信ランプのほうが、符号を目で追える。
+図1 は、`sos` を鳴らしていて音が出ている間のボードの LED。LED0 は実行中の印で点滅し、LED1 (鳴らす字が残っている) と LED2 (音が出ている) が点き、RGB LED は赤。LED の周りだけを切り抜いて描いた。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/31-morse.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 音が出ている間 (LED の周り)
+board: full
+view: U1.LED U1.WS2812
+parts:
+  U1: tang-nano-20k @ b10 led=1,2 blink=0 rgb=red
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
 
 ## 音の高さと長さ
 
@@ -327,7 +372,7 @@ VS Code の拡張「Serial Monitor」でもよい (ポートに `/dev/ttyUSB1`�
 ```bash
 # WSL2 の bash (sim のフォルダで)
 iverilog -g2012 -s tb_morse -o tb 31-morse-tb.v 31-morse-top.v ../../07-serial/sim/01-uart-tx.v ../../07-serial/sim/02-uart-rx.v \
-    ../../07-serial/sim/10-fifo-echo.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v
+    ../../07-serial/sim/10-fifo-echo.v ../../07-serial/sim/12-ws2812.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v
 vvp tb
 ```
 
@@ -338,7 +383,8 @@ vvp tb
 キークリックフィルタ: 最初の音の立ち上がりで 0 と ±2048 の間にいた標本 252 = 5.38 ms
 PARIS 1 語 (語の間を含む): 4.0001 秒 = 50.0 単位 → 15.00 WPM
 LED2 が音と合わないクロック 0、LED1 (鳴らす字が残っている) 0、pa_en = 1
-31-morse-tb.v:130: $finish called at 12002388888888960 (1fs)
+RGB LED: 読んだ色 36339 回、赤 14292 回、音と合わない色 0 回
+31-morse-tb.v:152: $finish called at 12002388888888960 (1fs)
 ```
 
 - 鳴った符号を字に戻すと、送った字と同じになる。小文字の `sos` は大文字として鳴り、表に無い `#` は読み飛ばされた
@@ -346,17 +392,18 @@ LED2 が音と合わないクロック 0、LED1 (鳴らす字が残っている)
 - 最初の音は、0 から ±2048 まで 5.38 ms (252 標本) かけて大きくなる (キークリックフィルタ)
 - 「PARIS」1 語と語の間で 50 単位 = 4 秒、つまり 15 WPM
 - LED2 は音が出ている間だけ点き、最後には LED1 (鳴らす字が残っている) が消える
+- RGB LED は、読んだ色が全部、その時の音と合った (音が出ている間は赤、ほかは消灯)
 
 Verilator 5.053 の lint (`-Wall`) は、ファイル名とモジュール名の違い (DECLFILENAME) のほかは何も言わない。
-合成・配置配線 (Yosys 0.70+16・nextpnr-himbaechel 0.11.1-179) の結果は次のとおり。掛け算器はキークリックフィルタの分。
+合成・配置配線 (OSS CAD Suite 2026-12-20 の Yosys 0.72+34・nextpnr-himbaechel 0.11.1-218) の結果は次のとおり。掛け算器はキークリックフィルタの分。
 
 | 見る所 | 結果 |
 | --- | --- |
-| LUT4・ALU・DFF・IOB | 544・220・209・14 |
+| LUT4・ALU・DFF・IOB | 584・230・246・15 (送信ランプを足す前は Yosys 0.70+16 で 544・220・209・14) |
 | RAM16SDP4 | 2 |
 | ブロック RAM | 0 / 46 |
 | 掛け算器 | MULT18X18 1・MULT9X9 1 |
-| 最高の周波数の見積り | 141.34 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り | 117.04 MHz (27 MHz で PASS。足す前は 141.34 MHz) |
 
 ## 見るべき値
 
@@ -368,6 +415,7 @@ Verilator 5.053 の lint (`-Wall`) は、ファイル名とモジュール名の
 | 表に無い字 (`#` など) | 鳴らず、返ってこない | |
 | 速く 20 字ほど打つ | 鳴っている字のほかに 16 字まで (FIFO の深さ) 順に鳴る。あふれた字は捨てられる | |
 | LED | LED0 が点滅、LED1 は鳴らす字が残っている間、LED2 は音が出ている間 | |
+| RGB LED | 音が出ている間だけ赤く点く (LED2 と同じ時) | 未確認 |
 | S2 を押す | 鳴っている字とためた字が消え、音が止まる | |
 
 ## 出典
