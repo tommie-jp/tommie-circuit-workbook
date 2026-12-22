@@ -3,6 +3,7 @@
 //   - 音量は envelope (33-envelope-env.v): 鳴り始めに 2 ms で立ち上げ、0.7 秒の時定数で減らし、音の終わりの 0.03 秒で消す
 //   - 出す値 = 矩形波 (±2048) × 音量 ÷ 65 536。矩形波の大きさは 8-30 と同じ
 //   - 曲の表は 8-30 の表を元の調に戻した物 (33-envelope-songs.hex)。曲の進め方・ボタン・LED は 8-30 と同じ
+//   - ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 // I2S の送り手は 15-10 の i2s_tx
 module top #(
     parameter        SONGS  = "33-envelope-songs.hex", // 曲の表のファイル
@@ -24,7 +25,8 @@ module top #(
     output       bclk,                     // 56 番ピン
     output       lrclk,                    // 55 番ピン
     output       din,                      // 54 番ピン
-    output [5:0] led_n                     // 15〜20 番ピン。ボードの LED (0 で点く)
+    output [5:0] led_n,                    // 15〜20 番ピン。ボードの LED (0 で点く)
+    output       rgb                       // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     localparam [3:0] NSONG = 4'd15;          // 曲の数
     localparam       WORDS = 808;            // 曲の表の語の数 (終わりの 000 を含む)
@@ -173,4 +175,6 @@ module top #(
     wire [3:0] num = song + 4'd1;          // 曲の番号 (1〜15)
     assign pa_en = 1'b1;
     assign led_n = ~{1'b0, num, blink};    // LED0 は点滅、LED1〜LED4 は曲の番号、LED5 は消す
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule

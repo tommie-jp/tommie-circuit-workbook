@@ -4,6 +4,7 @@
 //   - 音量は急に替えず、毎標本 (目標 - 今) の 1/256 ずつ近づける (時定数 5.5 ms)。急に替えると「プツッ」と鳴る
 //   - 音量を替えたら 1 秒、LED1〜LED5 を音量の棒グラフにする (-12 dB で 1 個、+12 dB で 5 個)
 //   - S2 は S1 と同じく 10 ms ごとに読む (チャタリングを除く)。音と曲の進め方は 8-33 と同じ
+//   - ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 // I2S の送り手は 15-10 の i2s_tx、エンベロープは 8-33 の envelope
 module top #(
     parameter        SONGS  = "33-envelope-songs.hex", // 曲の表のファイル
@@ -27,7 +28,8 @@ module top #(
     output       bclk,                     // 56 番ピン
     output       lrclk,                    // 55 番ピン
     output       din,                      // 54 番ピン
-    output [5:0] led_n                     // 15〜20 番ピン。ボードの LED (0 で点く)
+    output [5:0] led_n,                    // 15〜20 番ピン。ボードの LED (0 で点く)
+    output       rgb                       // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     localparam [3:0] NSONG = 4'd15;          // 曲の数
     localparam       WORDS = 808;            // 曲の表の語の数 (終わりの 000 を含む)
@@ -208,4 +210,6 @@ module top #(
     wire [4:0] bar = 5'b11111 >> (3'd4 - vol);   // 音量の棒グラフ (-12 dB で LED1 だけ、+12 dB で LED1〜LED5)
     // LED0 は点滅。LED1〜LED5 は、音量を替えた後の 1 秒は棒グラフ、ほかは曲の番号 (LED1〜LED4) と消えた LED5
     assign led_n = ~{(show != 16'd0) ? bar : {1'b0, num}, blink};
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule

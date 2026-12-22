@@ -5,6 +5,7 @@
 //   - 声部の値は 8-33 と同じ (矩形波 × エンベロープ)。伴奏 (声部 1〜3) は旋律の半分の大きさ
 //   - 足した値は次の tick で音量を掛け、8-35 の残響と飽和を通して出す。4 声部と残響を足すと 16 ビットを超えることがあり、ここで飽和が効く
 //   - 曲は旋律 (声部 0) が終わると終わる。ボタン・LED は 8-35 と同じ
+//   - ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 // I2S の送り手は 15-10 の i2s_tx、エンベロープの計算は 8-33 の env_step
 module top #(
     parameter        SONGS  = "36-chord-songs.hex",   // 曲の表のファイル (声部ごとの表を並べた物)
@@ -31,7 +32,8 @@ module top #(
     output       bclk,                     // 56 番ピン
     output       lrclk,                    // 55 番ピン
     output       din,                      // 54 番ピン
-    output [5:0] led_n                     // 15〜20 番ピン。ボードの LED (0 で点く)
+    output [5:0] led_n,                    // 15〜20 番ピン。ボードの LED (0 で点く)
+    output       rgb                       // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     localparam [3:0] NSONG = 4'd15;          // 曲の数
     localparam       NV    = 4;              // 声部の数
@@ -282,4 +284,6 @@ module top #(
     wire [4:0] bar = 5'b11111 >> (3'd4 - vol);   // 音量の棒グラフ (-12 dB で LED1 だけ、+12 dB で LED1〜LED5)
     // LED0 は点滅。LED1〜LED5 は、音量を替えた後の 1 秒は棒グラフ、ほかは曲の番号 (LED1〜LED4) と残響の入り切り (LED5)
     assign led_n = ~{(show != 16'd0) ? bar : {rev, num}, blink};
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule

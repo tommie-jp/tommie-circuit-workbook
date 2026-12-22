@@ -11,8 +11,22 @@ module tb_envelope;
     reg s1 = 1'b0, s2 = 1'b0;
     wire pa_en, bclk, lrclk, din;
     wire [5:0] led_n;
+    wire       rgb;
     top #(.SCALE(SCALE), .GAP(GAP), .PAUSE(PAUSE)) dut (
-        .clk(clk), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n));
+        .clk(clk), .s1(s1), .s2(s2), .pa_en(pa_en), .bclk(bclk), .lrclk(lrclk), .din(din), .led_n(led_n), .rgb(rgb));
+
+    // RGB LED (8-29 のレベルメーター): 色ごとの標本の数 (消・緑・黄系・赤)、色の表の番号の最大、WS2812 へ送ったビットの 1 の数
+    integer    nrgb = 0;
+    always @(posedge rgb) nrgb = nrgb + 1;
+    integer    nband [0:3];
+    integer    mmax = 0;
+    initial for (int i = 0; i < 4; i = i + 1) nband[i] = 0;
+    wire [1:0] band = (dut.u_meter.red == 8'd0) ? ((dut.u_meter.green == 8'd0) ? 2'd0 : 2'd1)
+                                                 : ((dut.u_meter.green == 8'd0) ? 2'd3 : 2'd2);
+    always @(posedge clk) if (dut.tick) begin
+        nband[band] = nband[band] + 1;
+        if (dut.u_meter.midx > mmax) mmax = dut.u_meter.midx;
+    end
 
     integer fd;
     initial begin
@@ -99,6 +113,8 @@ module tb_envelope;
         $display("標本 %0d、曲 1 の後は曲 %0d、S1 で曲 %0d、S2 で曲 %0d", nt, song_end + 1, song_s1 + 1, song_s2 + 1);
         $display("I2S で読んだフレーム %0d: 内部の標本と食い違い %0d (%0d フレーム遅れ、S2 を押したフレームを除く)、左右の違い %0d、pa_en = %b",
                  nf, best, best_off, nlr, pa_en);
+        $display("RGB LED の色の標本 (消・緑・黄系・赤): %0d %0d %0d %0d、色の表の番号の最大 %0d、WS2812 へ送ったビットの 1 は %0d 回",
+                 nband[0], nband[1], nband[2], nband[3], mmax, nrgb);
         $finish;
     end
 endmodule

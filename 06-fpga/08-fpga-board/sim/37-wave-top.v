@@ -5,6 +5,7 @@
 //     オルガンは鍵を押している間鳴り続け、フルートと笙はゆっくり立ち上がる。音色を割り当てない曲は正弦波を 8-33 のピアノ風の減衰で鳴らす
 //   - 1 声部の計算は 3 クロック (表の語 i を引く → 語 i+1 を引く → 補間して計算)。4 声部で 12 クロック
 //   - ほかは 8-36 と同じ
+//   - ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 // I2S の送り手は 15-10 の i2s_tx、エンベロープの計算は 8-33 の env_step
 module top #(
     parameter        SONGS  = "36-chord-songs.hex",   // 曲の表のファイル (声部ごとの表を並べた物)
@@ -28,7 +29,8 @@ module top #(
     output       bclk,                     // 56 番ピン
     output       lrclk,                    // 55 番ピン
     output       din,                      // 54 番ピン
-    output [5:0] led_n                     // 15〜20 番ピン。ボードの LED (0 で点く)
+    output [5:0] led_n,                    // 15〜20 番ピン。ボードの LED (0 で点く)
+    output       rgb                       // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     localparam [3:0] NSONG = 4'd15;          // 曲の数
     localparam       NV    = 4;              // 声部の数
@@ -318,4 +320,6 @@ module top #(
     wire [4:0] bar = 5'b11111 >> (3'd4 - vol);   // 音量の棒グラフ (-12 dB で LED1 だけ、+12 dB で LED1〜LED5)
     // LED0 は点滅。LED1〜LED5 は、音量を替えた後の 1 秒は棒グラフ、ほかは曲の番号 (LED1〜LED4) と残響の入り切り (LED5)
     assign led_n = ~{(show != 16'd0) ? bar : {rev, num}, blink};
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule

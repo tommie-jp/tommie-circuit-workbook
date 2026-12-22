@@ -16,6 +16,7 @@ reviewed: 2026-12-19
 > [!NOTE]
 > 2026-12-19 に Tang Nano 20K に書き込み、5 曲 (歓喜の歌・家路・一月一日・ふるさと・赤とんぼ) の音色を耳で確かめた。家路は大きすぎたので、表の大きさを半分 (−6 dB) にした。
 > 値が正しいかは、Python のモデルと 1 標本ずつ突き合わせて確かめた。2026-12-19 に実機の試験 (`npm run fpga:hw`。I2S の 3 本と LED をシミュレーションと 1 クロックずつ照合) に合格した。
+> **2026-12-22 に足した RGB LED のレベルメーター (8-29) は、実機で確かめていない** (PC のシミュレーションと、ビットストリーム作りまで)。
 
 [8-36](36-chord.md) までの音は矩形波で、どの曲も同じ音色に聞こえる。楽器の音色の違いは、主に**倍音 (基本の周波数の整数倍の成分) の強さの並び**で決まる。
 この題では、倍音を足して作った 1 周期の波形を**表**にしておき、位相でその表を引いて鳴らす。表を替えれば音色が替わる。
@@ -31,7 +32,8 @@ reviewed: 2026-12-19
 
 ほかの曲 (ピアノ・ギター・鐘などに向く曲) は、この題では正弦で鳴らし、8-38・8-39 で音色を割り当てる。
 
-回路とつなぎ方は 8-28 と同じで、足す部品は無い。前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、実体配線図・AD3・オシロの図は 8-28 を指して載せない。
+回路とつなぎ方は 8-28 と同じで、足す部品は無い。前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、AD3・オシロの図は 8-28 を指して載せない。
+実体配線図は、ボードの LED の見え方を示す 1 枚 (「RGB LED」の図1) だけ載せる。配線は 8-28 の図1 と同じ。
 
 ## 波形の表
 
@@ -151,12 +153,41 @@ wire signed [15:0] vs   = (v == 2'd0) ? $signed(prod[31:16]) : ($signed(prod[31:
 ```bash
 # WSL2 の bash (06-fpga/08-fpga-board/sim のフォルダで)
 python3 -I 37-wave-gen.py             # 波形の表を書く (リポジトリには書いた物も置いてある)
-yosys -p "read_verilog -sv 37-wave-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v; synth_gowin -top top -json top.json"
+yosys -p "read_verilog -sv 37-wave-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v 29-level-meter.v ../../07-serial/sim/12-ws2812.v; synth_gowin -top top -json top.json"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=33-envelope.cst --freq 27
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
+
+## RGB LED
+
+ボードの RGB LED は、アンプへ送る音の大きさのレベルメーター。[8-29](../08-fpga-board/29-beep-button.md) の `level_meter` (`29-level-meter.v`) に、
+I2S へ出す標本 `sample` と標本の合図 `tick` をつなぐ。ピークの追い方と色の並び (緑 → 黄 → 赤) は 8-29 の「RGB LED のレベルメーター」。
+0 dB では緑。モデルの WAV で曲 1 を測ると、色の表の番号の最大は 97 (−17 dBFS) だった。+12 dB では黄に寄る。
+図1 は、曲 1 を残響入り・0 dB で鳴らしている間のボードの LED。LED1 (曲の番号 1) と LED5 (残響) が点き、LED0 は点滅、RGB LED は緑。LED の周りだけを切り抜いて描いた。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/37-wave-table.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 曲 1 を残響入りで鳴らしている間 (LED の周り)
+board: full
+view: U1.LED U1.WS2812
+parts:
+  U1: tang-nano-20k @ b10 led=1,5 blink=0 rgb=green
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
 
 ## シミュレーションでの確かめ
 
@@ -165,7 +196,8 @@ openFPGALoader -b tangnano20k top.fs
 
 ```bash
 # WSL2 の bash (06-fpga/08-fpga-board/sim のフォルダで)
-iverilog -g2012 -s tb_wave -o tb 37-wave-tb.v 37-wave-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v
+iverilog -g2012 -s tb_wave -o tb 37-wave-tb.v 37-wave-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v \
+    29-level-meter.v ../../07-serial/sim/12-ws2812.v
 vvp -n tb
 python3 -I 37-wave-model.py check 37-wave-dump.txt
 ```
@@ -175,12 +207,14 @@ python3 -I 37-wave-model.py check 37-wave-dump.txt
 S2 を 0.3 秒: 曲 1・残響 1・音量の段 2
 伴奏 (声部 1) が音を持っていた標本 99030
 標本 104558。I2S で読んだフレーム 104557: 内部の標本と食い違い 0 (1 フレーム遅れ)、左右の違い 0、pa_en = 1
-37-wave-tb.v:125: $finish called at 2230570743181023 (1fs)
+RGB LED の色の標本 (消・緑・黄系・赤): 10 274 36911 67363、色の表の番号の最大 120、WS2812 へ送ったビットの 1 は 162096 回
+37-wave-tb.v:141: $finish called at 2230570743181023 (1fs)
 モデルと突き合わせた標本 104558、全部一致 (いちばん大きい値 32768、飽和させた標本 3100)
 ```
 
 - 曲ごとの音色の番号が、上の表のとおり (2 曲めがオルガン、8 曲めがクラリネット …) に出た
 - 104 558 標本が全部モデルと一致した。飽和は、テストベンチが出す前に大きくして起こした物
+- RGB LED の色の標本に黄と赤が多いのは、テストベンチが出す前に大きくして桁をあふれさせたから。実機の音量 (0 dB) では緑 (上の「RGB LED」の節)
 
 WAV は `python3 -I 37-wave-model.py wav <ファイル> <all か曲の番号> [off]` で書き出す (`off` で残響なし)。
 
@@ -188,10 +222,10 @@ Verilator 5.053 の lint (`-Wall`) は、DECLFILENAME のほかは何も言わ�
 
 | 見る所 | 結果 |
 | --- | --- |
-| LUT4・ALU・DFF・IOB | 1 673・530・441・13 |
+| LUT4・ALU・DFF・IOB | 1 968・636・510・14 (レベルメーターを足す前は 1 673・530・441・13) |
 | ブロック RAM (BSRAM) | 8 / 46 (曲の表 2・残響の輪 4・波形の表 2) |
 | 掛け算器 (MULT18X18) | 5 |
-| 最高の周波数の見積り | 90.35 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り | 84.35 MHz (27 MHz で PASS。レベルメーターを足す前は 90.35 MHz) |
 
 ## 見るべき値
 
@@ -202,6 +236,7 @@ Verilator 5.053 の lint (`-Wall`) は、DECLFILENAME のほかは何も言わ�
 | 10 一月一日 | ゆっくり立ち上がり、和音が長く伸びる | ねらいどおり (2026-12-19) |
 | 12 ふるさと・15 赤とんぼ | リードオルガン・フルートらしい音 | ねらいどおり (2026-12-19) |
 | ほかの曲 | 正弦で、8-33 と同じく減っていく | |
+| RGB LED | 0 dB で緑。+12 dB で黄に寄る | 未確認 |
 
 ## 出典
 

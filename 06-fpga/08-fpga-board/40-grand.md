@@ -271,7 +271,7 @@ wire [16:0] dly  = dly_rom[knote];     // LUT の表 (クロックを待たず�
 
 ## 合成と書き込み
 
-合成から書き込みまでは 8-39 とほぼ同じ。`39-fm-top.v` を `40-grand-top.v` に替え、RGB LED のレベルメーター (8-29 の `29-level-meter.v`) とその送り手 (7-12 の `12-ws2812.v`) を足し、制約ファイルを 79 番ピンを足した `40-grand.cst` にする。
+合成から書き込みまでは 8-39 と同じで、`39-fm-top.v` を `40-grand-top.v` に替える。RGB LED のレベルメーター (8-29 の `29-level-meter.v`) とその送り手 (7-12 の `12-ws2812.v`) は 8-33〜8-39 も使っていて、制約ファイル `33-envelope.cst` にも RGB LED の 79 番ピンが入っている。
 
 ```bash
 # WSL2 の bash (06-fpga/08-fpga-board/sim のフォルダで)
@@ -279,7 +279,7 @@ python3 -I 40-grand-gen.py            # 曲の表と始めの番地を書く (�
 python3 -I 29-level-meter.py          # レベルメーターの色の表を書く (8-29 の物。これも書いた物を置いてある)
 yosys -p "read_verilog -sv 40-grand-top.v 29-level-meter.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v ../../07-serial/sim/12-ws2812.v; synth_gowin -top top -json top.json"
 nextpnr-himbaechel --json top.json --write pnr.json \
-    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=40-grand.cst --freq 27
+    --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=33-envelope.cst --freq 27
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```

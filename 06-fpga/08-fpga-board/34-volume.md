@@ -16,6 +16,7 @@ reviewed: 2026-12-19
 > [!NOTE]
 > 2026-12-19 に Tang Nano 20K に書き込み、S2 で音量の段と LED の棒グラフが替わることを確かめた。値が正しいかは、Python のモデルと 1 標本ずつ突き合わせて確かめた。
 > 2026-12-19 に実機の試験 (`npm run fpga:hw`。I2S の 3 本と LED をシミュレーションと 1 クロックずつ照合) に合格した。
+> **2026-12-22 に足した RGB LED のレベルメーター (8-29) は、実機で確かめていない** (PC のシミュレーションと、ビットストリーム作りまで)。
 
 [8-33](33-envelope.md) の曲に、音量のつまみの代わりを足す。ボードのボタンは S1 と S2 の 2 つしかなく、S1 は「次の曲」に使っている。
 そこで S2 を、**短く押すと音量・1 秒押し続けると始めに戻る**の 2 通りに使い分ける。
@@ -29,7 +30,8 @@ reviewed: 2026-12-19
 
 ボードには UPDATE のボタンもあるが、これは書き込み用の USB マイコン (BL616) の更新のボタンで、FPGA からは読めない (ボードの回路図では確かめていない)。
 
-回路とつなぎ方は 8-28 と同じで、足す部品は無い。前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、実体配線図・AD3・オシロの図は 8-28 を指して載せない。
+回路とつなぎ方は 8-28 と同じで、足す部品は無い。前の題と同じ基板をそのまま使い、プログラムだけを替える題なので、AD3・オシロの図は 8-28 を指して載せない。
+実体配線図は、ボードの LED の見え方を示す 1 枚 (「RGB LED」の図1) だけ載せる。配線は 8-28 の図1 と同じ。
 
 ## 音量の段
 
@@ -66,6 +68,7 @@ S2 も S1 と同じく 10 ms ごとに読む (チャタリングを除く)。押
 //   - 音量は急に替えず、毎標本 (目標 - 今) の 1/256 ずつ近づける (時定数 5.5 ms)。急に替えると「プツッ」と鳴る
 //   - 音量を替えたら 1 秒、LED1〜LED5 を音量の棒グラフにする (-12 dB で 1 個、+12 dB で 5 個)
 //   - S2 は S1 と同じく 10 ms ごとに読む (チャタリングを除く)。音と曲の進め方は 8-33 と同じ
+//   - ボードの RGB LED は、出す音の大きさのレベルメーター (8-29 の level_meter)
 // I2S の送り手は 15-10 の i2s_tx、エンベロープは 8-33 の envelope
 module top #(
     parameter        SONGS  = "33-envelope-songs.hex", // 曲の表のファイル
@@ -89,7 +92,8 @@ module top #(
     output       bclk,                     // 56 番ピン
     output       lrclk,                    // 55 番ピン
     output       din,                      // 54 番ピン
-    output [5:0] led_n                     // 15〜20 番ピン。ボードの LED (0 で点く)
+    output [5:0] led_n,                    // 15〜20 番ピン。ボードの LED (0 で点く)
+    output       rgb                       // 79 番ピン。ボードの RGB LED (WS2812) の DIN。レベルメーター (8-29)
 );
     localparam [3:0] NSONG = 4'd15;          // 曲の数
     localparam       WORDS = 808;            // 曲の表の語の数 (終わりの 000 を含む)
@@ -270,6 +274,8 @@ module top #(
     wire [4:0] bar = 5'b11111 >> (3'd4 - vol);   // 音量の棒グラフ (-12 dB で LED1 だけ、+12 dB で LED1〜LED5)
     // LED0 は点滅。LED1〜LED5 は、音量を替えた後の 1 秒は棒グラフ、ほかは曲の番号 (LED1〜LED4) と消えた LED5
     assign led_n = ~{(show != 16'd0) ? bar : {1'b0, num}, blink};
+
+    level_meter u_meter (.clk(clk), .tick(tick), .sample(sample), .rgb(rgb));   // RGB LED: 出す音の大きさ (8-29)
 endmodule
 ```
 
@@ -281,12 +287,41 @@ endmodule
 
 ```bash
 # WSL2 の bash (06-fpga/08-fpga-board/sim のフォルダで)
-yosys -p "read_verilog -sv 34-volume-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v; synth_gowin -top top -json top.json"
+yosys -p "read_verilog -sv 34-volume-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v 29-level-meter.v ../../07-serial/sim/12-ws2812.v; synth_gowin -top top -json top.json"
 nextpnr-himbaechel --json top.json --write pnr.json \
     --device GW2AR-LV18QN88C8/I7 --vopt family=GW2A-18C --vopt cst=33-envelope.cst --freq 27
 gowin_pack -d GW2A-18C -o top.fs pnr.json
 openFPGALoader -b tangnano20k top.fs
 ```
+
+## RGB LED
+
+ボードの RGB LED は、アンプへ送る音の大きさのレベルメーター。[8-29](../08-fpga-board/29-beep-button.md) の `level_meter` (`29-level-meter.v`) に、
+I2S へ出す標本 `sample` と標本の合図 `tick` をつなぐ。ピークの追い方と色の並び (緑 → 黄 → 赤) は 8-29 の「RGB LED のレベルメーター」。
+色は音量の段で替わる。0 dB では 8-33 と同じ緑 (−24 dBFS)、+12 dB ではいちばん大きい値 8 188 が −12 dBFS で、緑に赤が少し混ざった黄緑 (色の表の番号 103)。−12 dB では −36 dBFS で暗い緑。
+図1 は、S2 で +12 dB に上げた直後のボードの LED。LED1〜LED5 の 5 個が音量の棒グラフ、LED0 は点滅、RGB LED は黄緑。LED の周りだけを切り抜いて描いた。
+
+![ブレッドボードの実体配線図](https://tommie-jp.github.io/tommie-circuit-workbook/06-fpga/08-fpga-board/breadboard/34-volume.svg)
+
+<details><summary>図の元 (breadboard フェンス)</summary>
+
+```breadboard
+# ブレッドボードの実体配線図 (tommie-fence の breadboard フェンス)
+title: 図1 +12 dB に上げた直後 (LED の周り)
+board: full
+view: U1.LED U1.WS2812
+parts:
+  U1: tang-nano-20k @ b10 led=1,2,3,4,5 blink=0 rgb=#0b4000
+  W1:
+    type: usb-cable
+    from: U1.USB
+  SP1: speaker b36 b32 8Ω
+wires:
+  - U1.SPEAKER_P -- a36 orange
+  - U1.SPEAKER_N -- a32 blue
+```
+
+</details>
 
 ## シミュレーションでの確かめ
 
@@ -297,7 +332,8 @@ openFPGALoader -b tangnano20k top.fs
 
 ```bash
 # WSL2 の bash (06-fpga/08-fpga-board/sim のフォルダで)
-iverilog -g2012 -s tb_volume -o tb 34-volume-tb.v 34-volume-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v
+iverilog -g2012 -s tb_volume -o tb 34-volume-tb.v 34-volume-top.v 33-envelope-env.v ../../15-tang-nano/sim/10-i2s-audio-i2s.v \
+    29-level-meter.v ../../07-serial/sim/12-ws2812.v
 vvp -n tb
 python3 -I 34-volume-model.py check 34-volume-dump.txt
 ```
@@ -310,12 +346,14 @@ S2 を短く押した: 音量の段 0、LED5〜LED1 = 00001
 S1 の後: 曲 2・音量の段 0・LED5〜LED1 = 00010
 S2 を 1.2 秒押した後: 曲 1・音量の段 2・LED5〜LED1 = 00001
 標本 129605。I2S で読んだフレーム 129604: 内部の標本と食い違い 0 (1 フレーム遅れ)、左右の違い 0、pa_en = 1
-34-volume-tb.v:119: $finish called at 2764906757073759 (1fs)
+RGB LED の色の標本 (消・緑・黄系・赤): 6 109117 20482 0、色の表の番号の最大 103、WS2812 へ送ったビットの 1 は 200904 回
+34-volume-tb.v:135: $finish called at 2764906757073759 (1fs)
 モデルと突き合わせた標本 129605、全部一致 (いちばん大きい値 8188)
 ```
 
 - 短く押すたびに段が 1 つ上がり、+12 dB の次は −12 dB に回る。棒グラフは 1 秒で曲の番号に戻る
 - 1.2 秒押すと曲 1・0 dB に戻り、離しても段は替わらない
+- RGB LED は +12 dB の間だけ黄緑 (色の表の番号の最大 103 = −12.6 dBFS)。黄系に数えた標本は、この段の間の物
 - いちばん大きい値は 8 188 (+12 dB で 8-33 の 4 倍)。8-33 の 2 048 でなく 2 047 の 4 倍なのは、音量の上限が 65 535 (1 倍より 1/65 536 小さい) で、2 048 × 65 535 ÷ 65 536 を切り捨てると 2 047 になるため。129 605 標本が全部モデルと一致した
 
 WAV は 8-33 と同じく `python3 -I 34-volume-model.py wav <ファイル> <all か曲の番号> [段]` で書き出す (段を書かなければ 0 dB)。
@@ -324,10 +362,10 @@ Verilator 5.053 の lint (`-Wall`) は、DECLFILENAME のほかは何も言わ�
 
 | 見る所 | 結果 |
 | --- | --- |
-| LUT4・ALU・DFF・IOB | 791・318・254・13 |
+| LUT4・ALU・DFF・IOB | 1 192・424・323・14 (レベルメーターを足す前は 791・318・254・13) |
 | ブロック RAM (BSRAM) | 1 / 46 (曲の表) |
 | 掛け算器 (MULT18X18) | 3 (音の長さ・エンベロープ・音量) |
-| 最高の周波数の見積り | 137.72 MHz (27 MHz で PASS) |
+| 最高の周波数の見積り | 109.18 MHz (27 MHz で PASS。レベルメーターを足す前は 137.72 MHz) |
 
 ## 見るべき値
 
@@ -337,6 +375,7 @@ Verilator 5.053 の lint (`-Wall`) は、DECLFILENAME のほかは何も言わ�
 | +12 dB でもう 1 回 | −12 dB に戻り、棒グラフが 1 個 | 同上 |
 | 段を替えた瞬間 | 「プツッ」と鳴らない | |
 | S2 を 1 秒押し続ける | 曲 1 の頭・0 dB に戻る。押し続けても繰り返さない | |
+| RGB LED | 0 dB で緑、+12 dB で黄緑、−12 dB で暗い緑 | 未確認 |
 
 ## 出典
 
