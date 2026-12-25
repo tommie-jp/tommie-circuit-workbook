@@ -69,9 +69,9 @@ parts:
     at: 24,9
     label: AD3
     pins: [DIO0, DIO1, DIO2, GND]
-  SCL: port 22.5,8.17
-  SDA: port 22.5,8.58
-  TXD: port 22.5,9
+  SCL: port 22.5,8.6
+  SDA: port 22.5,9
+  TXD: port 22.5,9.4
   G2: ground 22.5,10.4
 wires:
   - MCU.GP4 -- 7.5,5.4 -- 9,5.4 -- U1.SDA
@@ -85,10 +85,10 @@ wires:
   - U1.GND -- 13.8,7.8
   - 13.8,6.6 -- 13.8,8.4
   - MCU.GP15 |- 6.5,11
-  - AD.DIO0 |- 22.5,8.17
-  - AD.DIO1 |- 22.5,8.58
-  - AD.DIO2 |- 22.5,9
-  - AD.GND |- 22.5,9.42 -- 22.5,10.4
+  - AD.DIO0 -- 22.5,8.6
+  - AD.DIO1 -- 22.5,9
+  - AD.DIO2 -- 22.5,9.4
+  - AD.GND -- 22.5,9.8 -- 22.5,10.4
 style:
   pitch: 1.2
   grid: on
