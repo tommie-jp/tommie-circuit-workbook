@@ -103,10 +103,10 @@ parts:
     label: AD3 Scope + BNC アダプタ (CH2 は AC 結合)
     pins: [1+, 1-, 2-, 2+]
   U1: dip8 @ e10 NE555
-  Ra: resistor a11 +t11 1k
+  Ra: resistor a11 +t11 1k cap=below:0.5,0
   Rb: resistor b11 b17 4.7k
   C1: capacitor d17 d20 10n
-  Cc: capacitor a13 -t13 10n
+  Cc: capacitor a13 -t13 10n cap=below:1,0
   Cp: capacitor h18 h22 1u
   D1: diode i22(A) -b22(K) 1N4148
   D2: diode g26(A) g22(K) 1N4148

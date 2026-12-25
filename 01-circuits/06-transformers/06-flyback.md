@@ -111,8 +111,8 @@ parts:
   T1: transformer/toroid b6(A1) b9(A2) b18(B1) b21(B2) FT37-43 20t:40t
   M1: transistor h7 h8 h9 2N7000
   RG: resistor g4 g8 100
-  RGS: resistor j8 -b8 10k cap=right
-  DC: diode i9 i13 1N4148
+  RGS: resistor j8 -b8 10k cap=right:0,0.5
+  DC: diode i9 i13 1N4148 cap=above
   CC: capacitor g13 g16 10n cap=above
   RC: resistor h13 h16 10k
   D2: schottky c21 c25 1N5819

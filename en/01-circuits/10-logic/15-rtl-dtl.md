@@ -115,8 +115,8 @@ parts:
     pins: [1+, W1, W2, 2+, 1-, 2-, GND, V+]
   Q1: transistor c4 c5 c6 2SC1815
   Q2: transistor c18 c17 c16 2SC1815
-  Rb1: resistor d10 d6 10k
-  Rb2: resistor d12 d16 10k
+  Rb1: resistor d10 d6 10k cap=above
+  Rb2: resistor d12 d16 10k cap=above
   Rc1: resistor e17 e21 1k cap=above
   D1: diode i14 i10
   D2: diode g14 g12
@@ -125,7 +125,7 @@ parts:
   D4: diode g17 g20
   Rbd: resistor j20 -b20 10k
   Q3: transistor i22 i21 i20 2SC1815 cap=right
-  Rc2: resistor g21 g25 1k
+  Rc2: resistor g21 g25 1k cap=above
 wires:
   - AD.V+ -- +b29 red
   - AD.GND -- -b28 black
