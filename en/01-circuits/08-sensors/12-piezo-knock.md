@@ -6,7 +6,7 @@ title: Piezo (Knock)
 tier: 200
 source: 自作
 board: BB
-ja: 313e028d4b5739d05a170d12ce202cf8a7d5f1eb
+ja: 6f52176a935a3846b99b775f881bef430e249786
 ---
 
 # 8-12 Piezo (Knock)
@@ -54,7 +54,7 @@ parts:
   G5: ground 14,6
   M1: voltmeter 16,4 16,6 l=$\mathrm{CH1}$
   G7: ground 16,6
-  U1A: opamp 19,5 +down LM393
+  U1A: opamp 20,5 +down LM393
   VCC: vcc 17,7 5V
   R4: resistor 17,7 17,9 100k
   R5: resistor 17,9 17,11 10k
@@ -70,8 +70,8 @@ wires:
   - 7,4 -- 8,4 -- 9,4 -- 10,4
   - 12,4 -- 14,4 -- 16,4 -- 17,4
   - 17,4 |- U1A.-
-  - 17,9 -- 17.5,9
-  - 17.5,9 |- U1A.+
+  - 17,9 -- 18.5,9
+  - 18.5,9 |- U1A.+
   - U1A.out -| 22,5
 notes:
   - text 20,8 blue left: "U1 is an LM393 (PIN 8 +5V, PIN 4 GND)"
