@@ -6,7 +6,7 @@ title: Schmitt trigger hysteresis in XY
 tier: 200
 source: 自作
 board: BB
-ja: 6a65edcc7f217b650d9e5984e171af4f846dc43c
+ja: a3e5a0c8f07d7f220266598d1e125e2166119787
 ---
 
 # 2-17 Schmitt trigger hysteresis in XY
@@ -32,7 +32,7 @@ parts:
   M1: voltmeter 3,3 3,6 l=$\mathrm{CH1}$
   R1: resistor 3,3 6,3 10k
   R2: resistor 6,1.5 10,1.5 47k
-  U1: opamp 8,3.5 +up
+  U1: opamp 8,3.5 +up LM358
   M2: voltmeter 12,3.5 12,6 l=$\mathrm{CH2}$
   G1: ground 1,6
 wires:

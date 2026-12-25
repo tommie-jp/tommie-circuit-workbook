@@ -6,7 +6,7 @@ title: Comparator IC (LM393, open collector)
 tier: 200
 source: 自作
 era: 今
-ja: f92956d88e200f8f0ef2bf9d0c09c08d8fee9283
+ja: 329a4d7264313636b6846da73bbb221f9a28308d
 ---
 
 # 4-17 Comparator IC (LM393, open collector)
@@ -41,7 +41,7 @@ parts:
   GR2: ground 4,6
   W1: square 2,7 2,9 0.5 l=$\mathrm{W1}$
   GW: ground 2,9
-  U1: opamp 9,4.38 +up
+  U1: opamp 9,4.38 +up LM393
   Rpu: resistor 12,1 12,4.38 10k
   CL: capacitor 14,4.38 14,6.4 1n
   GCL: ground 14,6.4

@@ -1,4 +1,4 @@
-* 6-15 OP アンプの加算・積分・微分 (3 つを同時に)。電源 ±5 V の飽和は入れていない
+* 6-15 OP アンプの加算・積分・微分 (3 つを同時に)。W2 は図1 と同じく積分と微分で共通。電源 ±5 V の飽和は入れていない
 * OP アンプ = 1 次遅れのモデル: 直流の増幅度 1e5、GBW 1 MHz (LM324 の代表値と仮定。実測ではない)
 .subckt OPA inp inn out
 G1 0 x inp inn 1m
@@ -13,22 +13,28 @@ R1 w1 sa 10k
 R2 vp sa 100k
 Rf sa oa 10k
 XA 0 sa oa OPA
-* 積分: W2 = 方形波 ±1 V・1 kHz、Ri = 10k、Ci = 47n、Rp = 1M
-VW2 w2 0 PULSE(-1 1 0 1n 1n 0.5m 1m)
+* W2: tri = 0 の回が方形波、tri = 1 の回が三角波 (傾き 4 V/ms)。どちらも ±1 V・1 kHz
+.param tri=0
+.step param tri list 0 1
+.param edge={if(tri,0.5m,1n)} flat={if(tri,1n,0.5m)}
+* 積分 (方形波の回で読む): Ri = 10k、Ci = 47n、Rp = 1M
+VW2 w2 0 PULSE(-1 1 0 {edge} {edge} {flat} 1m)
 Ri w2 si 10k
 Ci si ob 47n
 Rp si ob 1Meg
 XB 0 si ob OPA
-* 微分: W3 = 三角波 ±1 V・1 kHz (傾き 4 V/ms)、Rs = 1k、Cd = 10n、Rd = 10k
-VW3 w3 0 PULSE(-1 1 0 0.5m 0.5m 1n 1m)
-Rs w3 m 1k
+* 微分 (三角波の回で読む): Rs = 1k、Cd = 10n、Rd = 10k
+Rs w2 m 1k
 Cd m sc 10n
 Rd sc oc 10k
 XC 0 sc oc OPA
 .options plotwinsize=0
 .tran 0 1.004 1.0 0.2u
+* 時刻は、記録を始めた 1.0 s を 0 と数える
 .meas tran amax MAX V(oa)
 .meas tran amin MIN V(oa)
 .meas tran bpp PP V(ob)
 .meas tran bavg AVG V(ob)
+.meas tran c03 FIND V(oc) AT=0.3m
+.meas tran c08 FIND V(oc) AT=0.8m
 .end

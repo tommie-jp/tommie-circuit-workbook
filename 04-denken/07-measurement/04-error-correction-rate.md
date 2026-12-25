@@ -176,7 +176,7 @@ style:
 
 ## LTspice での確かめ
 
-`sim/04-error-correction-rate.cir` で 5 V、R_lim = 3.9 kΩ、R_a = 100 Ω、R_x = 992 Ω を直流で走らせた。
+`sim/04-error-correction-rate.cir` で 5 V、R_lim = 3.9 kΩ、R_a = 100 Ω、R_x = 992 Ω (真の値) を直流で走らせた。`.step` で図1 の表示どおりの 1 kΩ も回すが、表の数字は 992 Ω のもの。
 
 <details><summary>結果の表</summary>
 

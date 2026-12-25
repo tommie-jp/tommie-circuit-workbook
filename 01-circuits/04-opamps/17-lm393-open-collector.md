@@ -40,7 +40,7 @@ parts:
   GR2: ground 4,6
   W1: square 2,7 2,9 0.5 l=$\mathrm{W1}$
   GW: ground 2,9
-  U1: opamp 9,4.38 +up
+  U1: opamp 9,4.38 +up LM393
   Rpu: resistor 12,1 12,4.38 10k
   CL: capacitor 14,4.38 14,6.4 1n
   GCL: ground 14,6.4

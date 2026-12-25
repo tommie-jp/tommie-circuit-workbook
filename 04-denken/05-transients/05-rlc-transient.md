@@ -205,7 +205,7 @@ R = 150 Ω、ζ = 0.24 で、最初の山は 3.21 V ではなく 2.93 V にな�
 
 ## LTspice での確かめ
 
-`sim/05-rlc-transient-100.cir`・`-620.cir`・`-2k2.cir` で 0 → 2 V の段を R1 + L1 = 10 mH (巻線抵抗は 0) + C1 = 100 nF に加えて走らせた。CH2 = C1 の電圧。
+`sim/05-rlc-transient.cir` で 0 → 2 V の段を R1 + L1 = 10 mH (巻線抵抗は 0) + C1 = 100 nF に加え、R1 を 100 Ω・620 Ω・2.2 kΩ に振って走らせた。CH2 = C1 の電圧。
 
 <details><summary>結果の表</summary>
 

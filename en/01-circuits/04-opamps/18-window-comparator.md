@@ -5,7 +5,7 @@ id: 4-18
 title: Window comparator
 tier: 200
 source: 自作
-ja: f1c161772abab14ea64e6958caa02fb65e104cf1
+ja: 2dde61e7510d723121f002d12bc5480f6fe3cfb3
 ---
 
 # 4-18 Window comparator
@@ -35,8 +35,8 @@ parts:
   GR3: ground 2,10
   W1: triangle 5,4.6 5,6.6 1.25 l=$\mathrm{W1}$
   GW: ground 5,6.6
-  U1B: opamp 10,3.38 +up
-  U1A: opamp 10,7.38 +up
+  U1B: opamp 10,3.38 +up LM393
+  U1A: opamp 10,7.38 +up LM393
   Rpu: resistor 14,1 14,5.4 10k
   D1: led 16,1 16,3 red
   R4: resistor 16,3 16,5.4 1k

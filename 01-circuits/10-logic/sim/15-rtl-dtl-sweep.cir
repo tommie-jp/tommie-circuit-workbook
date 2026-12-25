@@ -1,15 +1,19 @@
-* 10-15 伝達特性: A を 0〜5 V で掃く。NOR は B = 0 V、NAND は B = 5 V (15-rtl-dtl.cir と同じ回路と値)
+* 10-15 伝達特性: A を 0〜5 V で掃く (15-rtl-dtl.cir と同じ回路と値)。
+* 図1 と同じく B は両方の回路に入る。.step の vb = 0 の回で nor_*、vb = 5 の回で nand_* と ia0 を読む
 .model Q1815 NPN (IS=2e-14 BF=250 NF=1 VAF=100 IKF=0.15 RB=30 RE=1 RC=5 CJE=8p CJC=2p TF=2n TR=50n)
 .model D4148 D (IS=2.52n N=1.752 RS=0.568 CJO=4p TT=20n BV=100)
 V1 vcc 0 5
 VA a 0 0
+.param vb=0
+VB b 0 {vb}
+.step param vb list 0 5
 Rb1 a b1 10k
-Rb2 0 b2 10k
+Rb2 b b2 10k
 Q1 nor b1 0 Q1815
 Q2 nor b2 0 Q1815
 Rc1 vcc nor 1k
 D1 p a D4148
-D2 p vcc D4148
+D2 p b D4148
 R1 vcc p 4.7k
 D3 p m D4148
 D4 m bs D4148

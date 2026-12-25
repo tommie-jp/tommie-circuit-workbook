@@ -1,5 +1,5 @@
 * 4-20 帰還の安定性 — 容量負荷と位相補償 (図1)。±5 V、ボルテージフォロア 2 つ
-* U1: 出力に CL を直に (cl を振る)。U2: 出力に Riso 470 Ω を入れてから CL 470 pF (帰還は Riso の手前から)
+* U1: 出力に CL を直に (cl を振る)。U2: 出力に Riso 1 kΩ (図1) を入れてから CL 470 pF (帰還は Riso の手前から)
 * 入力は 10 kHz の方形波 ±0.1 V (小信号。スルーレートで形が崩れない大きさ)
 * オペアンプ OPA2 は 2 極 + 出力抵抗のモデル (仮定。実測ではない): GBW 1.2 MHz、第 2 極 1.33 MHz (Cp 120p)、開ループの出力抵抗 800 Ω。
 * TI の LM358B のデータシートの図 (G = +1 の小信号の行き過ぎ: 0 pF で約 8 %、160 pF で約 28 %、330 pF で約 40 %) に合わせた
@@ -24,7 +24,7 @@ Cp o2 0 {cp}
 Eb o3 0 o2 0 1
 Ro o3 out {ro}
 .ends
-.param cl=470p cp=120p ro=800 riso=470
+.param cl=470p cp=120p ro=800 riso=1k
 Vp vp 0 5
 Vn vn 0 -5
 Vs in 0 PULSE(-0.1 0.1 10u 10n 10n 50u 100u)
@@ -35,7 +35,7 @@ CL1 a 0 {cl}
 XU2 in b b vp vn OPA2
 Riso b c {riso}
 CL2 c 0 470p
-* .step で cl を 1p・160p・330p・470p に振った (run_experiments の assign でも同じ)
+* .step で cl を 1p・160p・330p・470p に振った (run_experiments の assign でも同じ)。riso は 100・470・1k・2.2k に振った
 .tran 0 120u 0 5n
 .meas tran amax MAX V(a) FROM=10u TO=40u
 .meas tran cmax MAX V(c) FROM=10u TO=40u

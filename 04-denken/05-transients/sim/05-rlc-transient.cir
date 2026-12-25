@@ -1,9 +1,10 @@
-* 5-5 RLC: 0 → 2 V の段、R1 = 2200 Ω、L1 = 10 mH、C1 = 100 nF (巻線抵抗は 0。CH2 = C1 の電圧)
+* 5-5 RLC: 0 → 2 V の段、R1 = 100 Ω (図1)・620 Ω・2.2 kΩ、L1 = 10 mH、C1 = 100 nF (巻線抵抗は 0。CH2 = C1 の電圧)
 V1 a 0 PULSE(0 2 0 1n 1n 5m 10m)
-R1 a b 2200
+R1 a b {r}
 L1 b c 10m
 C1 c 0 100n
-.step param dummy list 1 2
+.param r=100
+.step param r list 100 620 2200
 .tran 0 2m 0 0.2u
 .meas tran vmax MAX V(c)
 .meas tran tpk MAX V(c) 

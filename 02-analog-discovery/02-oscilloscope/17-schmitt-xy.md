@@ -31,7 +31,7 @@ parts:
   M1: voltmeter 3,3 3,6 l=$\mathrm{CH1}$
   R1: resistor 3,3 6,3 10k
   R2: resistor 6,1.5 10,1.5 47k
-  U1: opamp 8,3.5 +up
+  U1: opamp 8,3.5 +up LM358
   M2: voltmeter 12,3.5 12,6 l=$\mathrm{CH2}$
   G1: ground 1,6
 wires:

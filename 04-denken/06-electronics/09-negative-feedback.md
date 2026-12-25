@@ -196,7 +196,7 @@ notes:
 
 ## LTspice での確かめ
 
-`sim/09-negative-feedback-1k.cir`・`-10k.cir`・`-open.cir` で 1 次遅れのオペアンプ (A0 = 10⁵、GBW = 3 MHz。本文の TL072 の代表値で、実測ではない) に R_f = 100 kΩ を付けて AC 解析を行った。
+`sim/09-negative-feedback.cir` で R1 を 1 kΩ・10 kΩ・外す (1 TΩ で代える) に振り、1 次遅れのオペアンプ (A0 = 10⁵、GBW = 3 MHz。本文の TL072 の代表値で、実測ではない) に R_f = 100 kΩ を付けて AC 解析を行った。
 
 <details><summary>結果の表</summary>
 
