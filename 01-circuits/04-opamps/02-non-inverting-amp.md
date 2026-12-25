@@ -54,6 +54,8 @@ points:
   mid: 1,3
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

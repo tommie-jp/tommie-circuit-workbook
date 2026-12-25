@@ -6,7 +6,7 @@ title: Differentiator
 tier: 100
 board: BB
 source: 自作
-ja: 5b6f29e665267711dcc79adce1c55ee48ff63566
+ja: d5461ca766243fe0f78856cea90e91ac7b61328c
 ---
 
 # 4-9 Differentiator
@@ -50,6 +50,8 @@ wires:
   - U1.out -- 10,3 -- 11,3
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

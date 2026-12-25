@@ -5,7 +5,7 @@ id: 4-18
 title: Window comparator
 tier: 200
 source: 自作
-ja: 2dde61e7510d723121f002d12bc5480f6fe3cfb3
+ja: 5a43cfc1c148e3a02ba7763c8bf59321c3aed949
 ---
 
 # 4-18 Window comparator
@@ -58,6 +58,9 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1B: vp=5 vn=0
+  U1A: vp=5 vn=0
 ```
 
 </details>

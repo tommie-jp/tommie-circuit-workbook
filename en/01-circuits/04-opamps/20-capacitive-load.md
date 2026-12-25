@@ -5,7 +5,7 @@ id: 4-20
 title: Feedback stability — capacitive load and phase compensation
 tier: 200
 source: 自作
-ja: 50fdf50ff84a176574299930be5db7583944e795
+ja: d0b599cb1805d3c353dfa42b5c8bb163a10368eb
 ---
 
 # 4-20 Feedback stability — capacitive load and phase compensation
@@ -69,6 +69,9 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
+  U2: vp=5 vn=-5
 ```
 
 </details>

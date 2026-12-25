@@ -61,6 +61,9 @@ wires:
   - U2.out -- 11,2.21 -- 12,2.21
 style:
   grid: on
+spice:
+  U1: vp=5 vn=0
+  U2: vp=5 vn=0
 ```
 
 </details>

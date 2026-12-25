@@ -6,7 +6,7 @@ title: Summing amplifier (mixer)
 tier: 50
 source: 自作
 board: BB
-ja: 3e9535ee31b4ae41b979e6977a76652b4c7f8a99
+ja: 81e6498916b29653b4839c9dd2f12819d941e280
 ---
 
 # 4-5 Summing amplifier (mixer)
@@ -51,6 +51,8 @@ wires:
   - U1.out -- 9,3.21 -- 10,3.21
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

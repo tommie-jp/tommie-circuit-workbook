@@ -6,7 +6,7 @@ title: Comparator IC (LM393, open collector)
 tier: 200
 source: 自作
 era: 今
-ja: 329a4d7264313636b6846da73bbb221f9a28308d
+ja: 0235764a6fb9708132a7d622514338ff53fd1842
 ---
 
 # 4-17 Comparator IC (LM393, open collector)
@@ -55,6 +55,8 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

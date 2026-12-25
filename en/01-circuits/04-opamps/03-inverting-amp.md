@@ -6,7 +6,7 @@ title: Inverting amplifier
 tier: 50
 source: 自作
 board: BB
-ja: 40d2104a7c6b5dfcea185eccf5ffa4d2bf4c5157
+ja: b79ce16d714b914d8e085aa6dfcd5a851397473f
 ---
 
 # 4-3 Inverting amplifier
@@ -46,6 +46,8 @@ wires:
   - U1.out -- 9,3 -- 10,3
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

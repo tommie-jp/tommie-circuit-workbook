@@ -6,7 +6,7 @@ title: Differential amplifier
 tier: 100
 board: BB
 source: 自作
-ja: 8195ca7242910d07c6c0ab03818f6a02ba6c72bc
+ja: 5816930546503bd69e44183ff7fe9192ac65f622
 ---
 
 # 4-7 Differential amplifier
@@ -53,6 +53,8 @@ wires:
   - U1.out -- 9,3 -- 10,3
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

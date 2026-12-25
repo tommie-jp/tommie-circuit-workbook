@@ -5,7 +5,7 @@ id: 4-19
 title: Triangle and square wave generator (integrator + Schmitt)
 tier: 200
 source: 自作
-ja: b75cdcfdeb20893d680feae5d3c6137d672efed2
+ja: b6ab59bff2cf53ff1769762b267227d0d8be1566
 ---
 
 # 4-19 Triangle and square wave generator (integrator + Schmitt)
@@ -62,6 +62,9 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=2.5 vn=-2.5
+  U2: vp=2.5 vn=-2.5
 ```
 
 </details>

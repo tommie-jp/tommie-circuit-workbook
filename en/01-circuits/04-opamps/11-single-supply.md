@@ -7,7 +7,7 @@ tier: 100
 board: BB
 source: 自作
 era: 今
-ja: 2f25e4cbba9bbb1e257cf44143af6290c26a9d51
+ja: af107e87c30a2e41da8ce8131ac3759d926200b3
 ---
 
 # 4-11 Using a single supply — virtual GND, rail-to-rail
@@ -62,6 +62,9 @@ wires:
   - U2.out -- 11,2.21 -- 12,2.21
 style:
   grid: on
+spice:
+  U1: vp=5 vn=0
+  U2: vp=5 vn=0
 ```
 
 </details>

@@ -6,7 +6,7 @@ title: Non-inverting amplifier
 tier: 50
 source: 自作
 board: BB
-ja: 13f86381db4e5d02aa4194f7bdb2ba0882ccf9b2
+ja: 02510d21857544539d2adb91176e369d6d9d176c
 ---
 
 # 4-2 Non-inverting amplifier
@@ -54,6 +54,8 @@ points:
   mid: 1,3
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

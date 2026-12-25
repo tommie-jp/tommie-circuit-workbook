@@ -6,7 +6,7 @@ title: Active low-pass filter (Sallen-Key)
 tier: 100
 board: BB
 source: 自作
-ja: ba0c8521295bfea3bb6a4efa73b0a91dc1567126
+ja: 71b90df56fe13b80f5af0fe7b218e3651fbc093b
 ---
 
 # 4-10 Active low-pass filter (Sallen-Key)
@@ -52,6 +52,8 @@ wires:
   - U1.out -- 10,3.21 -- 11,3.21 -- 12,3.21
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

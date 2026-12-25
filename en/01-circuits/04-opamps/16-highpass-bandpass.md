@@ -5,7 +5,7 @@ id: 4-16
 title: High-pass and band-pass
 tier: 200
 source: 自作
-ja: 71fe8cbc4c895004e17f35abc14f756ca01b74e6
+ja: dad0e55c297bbe90a97cbdb84c188c6b92052f69
 ---
 
 # 4-16 High-pass and band-pass
@@ -67,6 +67,9 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
+  U2: vp=5 vn=-5
 ```
 
 </details>

@@ -6,7 +6,7 @@ title: Schmitt trigger hysteresis in XY
 tier: 200
 source: 自作
 board: BB
-ja: a3e5a0c8f07d7f220266598d1e125e2166119787
+ja: 28862546deb58102bfde3497482d29aa7ba4314f
 ---
 
 # 2-17 Schmitt trigger hysteresis in XY
@@ -45,6 +45,8 @@ wires:
   - 1,6 -- 3,6 -- 6,6 -- 12,6
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>
