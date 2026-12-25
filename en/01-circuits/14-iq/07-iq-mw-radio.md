@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 era: 今
-ja: 9a3f1858754b27af68c4aeeb4b910dc1740543df
+ja: e26908888340ca5fd582605eac9d74a2d2709df7
 ---
 
 # 14-7 I/Q MW Radio — Listening to NHK with a Bar Antenna, a 74HC4052 and a Pico 2
@@ -643,8 +643,8 @@ wires:
   - X1.C -- -b18 black
   - j20 -- -b20 black
   - j35 -- -b35 black
-  - i34 -- i40 orange
-  - j39 -- -b39 black
+  - i34 -- i39 orange
+  - j40 -- -b40 black
   - j41 -- -b41 black
   - a40 -- +t40 red
   - SP.1 -- a46 orange

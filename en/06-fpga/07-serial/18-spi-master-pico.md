@@ -7,7 +7,7 @@ tier: 100
 source: 自作
 board: BB
 device: PICO
-ja: 6b672c77bca858a7f6f4dfdb86c8f92229e3e34f
+ja: 6de01e041122436a7f85720453441e7c31cd9bbc
 ---
 
 # 7-18 Putting the SPI Master on the Pico 2 — Watching with the 74HC595 LEDs and the AD3
@@ -131,14 +131,14 @@ board: full
 parts:
   MCU: pico2 @ h5
   U1: dip16 @ e30 r180 74HC595
-  RA: resistor j42 -b42 330
-  DA: led h40(A) h42(K) red i=3.9mA vf=2.0V
-  RB: resistor a42 -t42 330
-  DB: led d40(A) d42(K) red i=3.9mA vf=2.0V
-  RC: resistor a46 -t46 330
-  DC: led d44(A) d46(K) red i=3.9mA vf=2.0V
-  RD: resistor a50 -t50 330
-  DD: led d48(A) d50(K) red i=3.9mA vf=2.0V
+  RA: resistor h40 h43 330
+  DA: led j43(A) -b43(K) red cap=right i=3.9mA vf=2.0V
+  RB: resistor d40 d43 330
+  DB: led a43(A) -t43(K) red cap=right i=3.9mA vf=2.0V
+  RC: resistor d44 d47 330
+  DC: led a47(A) -t47(K) red cap=right i=3.9mA vf=2.0V
+  RD: resistor d48 d51 330
+  DD: led a51(A) -t51(K) red cap=right i=3.9mA vf=2.0V
   AD:
     type: device
     at: bottom
@@ -177,8 +177,8 @@ wires:
   The wires leave row j of the Pico 2 toward the bottom of the breadboard, come up into the lower half to the right of columns 25–28, and run right between the rows (`i30`, `i32`, `h33`, `g35`).
   The AD3 wires have the same colors and go into row j of the same columns on the 74HC595 side (`j30`, `j32`, `j33`, `j35`). The AD3 GND goes to column 39 of the bottom − rail
 - Power: red from 3V3 (column 9) to the top + rail. VCC (column 37) and SRCLR (column 31) of the 74HC595 go to the bottom + rail with short red wires. GND: pin 38 of the Pico 2 (column 7) and pin 8 of the 74HC595 (column 30) to the top − rail, and OE (column 34) to the bottom − rail, in black. The top and bottom rails are joined at the right end (column 63)
-- All 4 LEDs go in with the long lead (anode) to the left. QA (column 36) goes by a purple wire on row g to the LED in column 40 (row h). QB (column 37) on row a, QC (column 36) on row b and QD (column 35) on row c go by purple wires to the LEDs in columns 40, 44 and 48 on the upper row (row d).
-  A 330 Ω resistor stands from each cathode column to a − rail (QA to the bottom − rail, QB–QD to the top − rail)
+- QA (column 36) goes by a purple wire on row g to the 330 Ω resistor in column 40 (row h). QB (column 37) on row a, QC (column 36) on row b and QD (column 35) on row c go by purple wires to the 330 Ω resistors in columns 40, 44 and 48 on the upper row (row d).
+  An LED stands from the right end of each resistor (column 43 on the lower half for QA; columns 43, 47 and 51 on the upper half for QB–QD) to a − rail (QA to the bottom − rail, QB–QD to the top − rail). The long lead (anode) goes in the resistor column and the short lead (cathode) in the − rail
 - The current through the 4 LEDs is 16 mA or less (calculated value). The signal is 19 kHz, within the range of the breadboard (3 MHz or below)
 
 ## Pico 2 pin assignment

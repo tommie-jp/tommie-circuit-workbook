@@ -642,8 +642,8 @@ wires:
   - X1.C -- -b18 black
   - j20 -- -b20 black
   - j35 -- -b35 black
-  - i34 -- i40 orange
-  - j39 -- -b39 black
+  - i34 -- i39 orange
+  - j40 -- -b40 black
   - j41 -- -b41 black
   - a40 -- +t40 red
   - SP.1 -- a46 orange

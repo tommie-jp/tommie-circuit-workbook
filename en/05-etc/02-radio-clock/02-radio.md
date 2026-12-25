@@ -6,7 +6,7 @@ title: Medium-wave radio reception and AM detection — two RF amplifier stages 
 tier: 300
 source: 自作
 board: [BB, PF]
-ja: 1083800c5f09a650d0a4261569d5d1e76626a3a7
+ja: c6fb79c6e82c29779cd78ab412e88f36e14bcecf
 ---
 
 # 2-2 Medium-wave radio reception and AM detection — two RF amplifier stages with the 2SC1815
@@ -268,14 +268,14 @@ parts:
   R1: resistor e17 e12 82k
   R2: resistor e11 e2 22k
   Q1: transistor g10 g11 g12 2SC1815
-  Rc1: resistor g17 g13 2.2k
+  Rc1: resistor h17 h13 2.2k
   RE1: resistor g9 g2 470
   CE1: capacitor/electrolytic i9 i2 100u v=16V
   C2: capacitor/ceramic i12 l12 0.01u
   R3: resistor m17 m13 82k
   R4: resistor m12 m2 22k
   Q2: transistor o11 o12 o13 2SC1815
-  Rc2: resistor o17 o14 2.2k
+  Rc2: resistor p17 p13 2.2k
   RE2: resistor o10 o2 470
   CE2: capacitor/electrolytic q10 q2 100u v=16V
   D1: diode s13 s9 1N60
@@ -286,21 +286,23 @@ wires:
   - BAR.GND -- b2
   - VC1.B -- g2
   - PS.+5V -- x17 red
-  - x17 -- o17 red
+  - x17 -- p17 red
   - PS.GND -- w2 black
   - OUT.GND -- s2 black
   - OUT.OUT -- t9
   - BAR.TOP -- VC1.A
   - d11 -- e11
   - e12 -- e11
-  - e11 -- g11
-  - g13 -- g12
+  - e12 -- g12
+  - g11 -- h11
+  - h11 -- h12
+  - h13 -- h12
   - g10 -- g9
   - g9 -- i9
-  - g12 -- i12
-  - e17 -- g17 red
-  - g17 -- m17 red
-  - m17 -- o17 red
+  - h12 -- i12
+  - e17 -- h17 red
+  - h17 -- m17 red
+  - m17 -- p17 red
   - b2 -- e2 black
   - e2 -- g2 black
   - g2 -- i2 black
@@ -313,19 +315,20 @@ wires:
   - u2 -- w2 black
   - l12 -- m12
   - m13 -- m12
-  - m12 -- o12
-  - o14 -- o13
+  - m13 -- o13
+  - o12 -- p12
+  - p12 -- p13
   - o11 -- o10
   - o10 -- q10
-  - o13 -- s13
+  - p13 -- s13
   - s9 -- t9
   - t9 -- u9
   - u9 -- w9
 notes:
   - mark t9 orange
   - text v8 orange: CH1
-  - mark g12 green
-  - text i13 green: CH2
+  - mark h12 green
+  - text j13 green: CH2
   - mark k2 black
 ```
 
@@ -371,21 +374,23 @@ and the two RF stages tend to oscillate through coupling, so if you want to keep
 - The supply off the perfboard is at the bottom right. +5 V goes straight up column X at the right end to the strip, and GND connects to the bottom strip at column W
 - TAP of the ferrite bar goes up column A to the left pin of C1 (`a11`), and GND to the left end of the bottom strip (`b2`). B of the variable capacitor is `g2`. A of the variable capacitor and TOP of the ferrite bar are not put on the perfboard; connect them directly off the perfboard (as in Fig. 2)
 - The detector output goes up column T to `t9`. This wire crosses the bottom GND strip (row 2) (a signal wire crossing a supply branch), so make it insulated wire. GND of OUT connects to `s2`
-- There are no other wire crossings. The four pins at the base (C1, R1, R2, Q) gather at `e11`, and connect to the next hole with short wires
-- Bend the pins of the 2SC1815 and insert them into three holes (rows 12, 11, 10) in the order C, B, E from the top. The orientation is the same as the 2SC1815 in Fig. 2 (E, C, B from the left with the flat face toward you)
+- There are no other wire crossings. The four pins on the base of Q1 (C1, R1, R2 and B of Q1) gather at `e11` and `e12`, which a short wire joins. For Q2 the holes are `m12` and `m13`
+- Insert the 2SC1815 with its pins in their own order (E, C, B from the left with the flat face toward you): E, C, B from the bottom, in three holes (rows 10, 11, 12 for Q1; rows 11, 12, 13 for Q2). The flat face points right. **The middle pin is the collector, not the base.** A short wire takes it to the next column on the right (H or P), where it meets Rc
 - The + of the electrolytic capacitors (CE1, CE2) is the upper side (emitter side), − is the side of the bottom GND strip
-- The orange dot (`t9`) is CH1 of the oscilloscope, the green dot (`g12`) is CH2, the black dot (`k2`) is the GND clip
+- The orange dot (`t9`) is CH1 of the oscilloscope, the green dot (`h12`) is CH2, the black dot (`k2`) is the GND clip
 
 | Place | What to insert |
 | --- | --- |
-| row 17 | the + strip. The upper pins of R1 (`e17`), Rc1 (`g17`), R3 (`m17`), Rc2 (`o17`). The supply is `x17` |
+| row 17 | the + strip. The upper pins of R1 (`e17`), Rc1 (`h17`), R3 (`m17`), Rc2 (`p17`). The supply is `x17` |
 | row 2 | the GND strip. The lower pins of R2 (`e2`), RE1 (`g2`), CE1 (`i2`), R4 (`m2`), RE2 (`o2`), CE2 (`q2`), C4 (`u2`), R5 (`w2`) |
 | columns A to D | C1 (`a11` to `d11`). The TAP wire comes to `a11` on the left |
 | column E | R1 (`e17` to `e12`), R2 (`e11` to `e2`). Connect `e12` and `e11` with a short wire |
-| column G | Rc1 (`g17` to `g13`), Q1 (`g12` is C, `g11` is B, `g10` is E), RE1 (`g9` to `g2`) |
+| column G | Q1 (`g12` is B, `g11` is C, `g10` is E), RE1 (`g9` to `g2`). Connect `g12` to `e12` |
+| column H | Rc1 (`h17` to `h13`). Join `h13`, `h12` and `h11`; connect `h11` to C of Q1 (`g11`) and `h12` to C2 (`i12`) |
 | columns I to L | CE1 (`i9` to `i2`), C2 (`i12` to `l12`) |
 | column M | R3 (`m17` to `m13`), R4 (`m12` to `m2`) |
-| column O | Rc2 (`o17` to `o14`), Q2 (`o13` is C, `o12` is B, `o11` is E), RE2 (`o10` to `o2`) |
+| column O | Q2 (`o13` is B, `o12` is C, `o11` is E), RE2 (`o10` to `o2`). Connect `o13` to `m13` |
+| column P | Rc2 (`p17` to `p13`). Join `p13` and `p12`; connect `p12` to C of Q2 (`o12`) and `p13` to D1 (`s13`) |
 | column Q | CE2 (`q10` to `q2`) |
 | columns S to W | D1 (`s13` is A, `s9` is K), C4 (`u9` to `u2`), R5 (`w9` to `w2`). Connect `s9` to `w9` with wire, and take the detector output from `t9` |
 

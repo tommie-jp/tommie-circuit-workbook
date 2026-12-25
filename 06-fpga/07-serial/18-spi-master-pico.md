@@ -130,14 +130,14 @@ board: full
 parts:
   MCU: pico2 @ h5
   U1: dip16 @ e30 r180 74HC595
-  RA: resistor j42 -b42 330
-  DA: led h40(A) h42(K) red i=3.9mA vf=2.0V
-  RB: resistor a42 -t42 330
-  DB: led d40(A) d42(K) red i=3.9mA vf=2.0V
-  RC: resistor a46 -t46 330
-  DC: led d44(A) d46(K) red i=3.9mA vf=2.0V
-  RD: resistor a50 -t50 330
-  DD: led d48(A) d50(K) red i=3.9mA vf=2.0V
+  RA: resistor h40 h43 330
+  DA: led j43(A) -b43(K) red cap=right i=3.9mA vf=2.0V
+  RB: resistor d40 d43 330
+  DB: led a43(A) -t43(K) red cap=right i=3.9mA vf=2.0V
+  RC: resistor d44 d47 330
+  DC: led a47(A) -t47(K) red cap=right i=3.9mA vf=2.0V
+  RD: resistor d48 d51 330
+  DD: led a51(A) -t51(K) red cap=right i=3.9mA vf=2.0V
   AD:
     type: device
     at: bottom
@@ -176,8 +176,8 @@ wires:
   線は Pico 2 の j 行からブレッドボードの下へ出て、25〜28 列の右から下の段へ上がり、行の間を右へ入る (`i30`・`i32`・`h33`・`g35`)。
   AD3 の線も同じ色で、74HC595 側の同じ列の j 行 (`j30`・`j32`・`j33`・`j35`) に挿す。AD3 の GND は下の − レールの 39 列へ
 - 電源: 3V3 (9 列) から上の + レールへ赤。74HC595 の VCC (37 列) と SRCLR (31 列) は下の + レールへ赤で短く。GND は Pico 2 の 38 番 (7 列) と 74HC595 の 8 番 (30 列) を上の − レールへ、OE (34 列) を下の − レールへ黒。上下のレールは右端 (63 列) でつなぐ
-- LED は 4 個とも、長いほう (アノード) を左にして挿す。QA (36 列) は g 行の紫の線で 40 列の LED (h 行) へ。QB (37 列) は a 行、QC (36 列) は b 行、QD (35 列) は c 行の紫の線で、上の列の 40・44・48 列の LED (d 行) へ。
-  カソードの列から 330 Ω を − レールへ立てる (QA は下の − レール、QB〜QD は上の − レール)
+- QA (36 列) は g 行の紫の線で 40 列の 330 Ω (h 行) へ。QB (37 列) は a 行、QC (36 列) は b 行、QD (35 列) は c 行の紫の線で、上の列の 40・44・48 列の 330 Ω (d 行) へ。
+  抵抗の右端の列 (QA は下の 43 列、QB〜QD は上の 43・47・51 列) から LED を − レールへ立てる (QA は下の − レール、QB〜QD は上の − レール)。長いほう (アノード) を抵抗の列に、短いほう (カソード) を − レールに挿す
 - 流れる電流は LED 4 個で 16 mA 以下 (計算値)。信号は 19 kHz で、ブレッドボードの範囲 (3 MHz 以下) に収まる
 
 ## Pico 2 のピンの割り当て
