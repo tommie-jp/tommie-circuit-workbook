@@ -7,7 +7,7 @@ tier: 300
 scale: large
 source: 自作
 board: BB
-ja: bea033efd30cebeb936883c5772e2868d08a0cd7
+ja: 961dad9c2b748a2d5e3083b9e6b90fab68307a59
 ---
 
 # 2-7 Clock — count 32.768 kHz into hours, minutes and seconds, and set it with the on-the-hour pulse
@@ -967,7 +967,7 @@ parts:
     type: device
     at: bottom
     label: Links (bottom)
-    pins: [H23, ENH, WH, MT5, MU9, NSY, O2, MT2, X, W59, ACC]
+    pins: [H23, ENH, WH, MT5, MU9, NSY, O2, MT2, X, W59, P, ACC]
   AD:
     type: device
     at: bottom
@@ -997,13 +997,14 @@ wires:
   - XB.WH -- j8 purple
   - XB.MT5 -- j9 green
   - XB.MU9 -- j10 blue
-  - XB.NSY -- j14 purple
+  - XB.NSY -- j14 purple [v-40, h70]
   - XB.O2 -- j15 white
   - XB.MT2 -- j17 pink
   - XB.X -- j23 brown
   - XB.W59 -- j24 gray
+  - XB.P -- j25 white
   - XB.ACC -- j27 orange
-  - AD.DIO12 -- j29 pink [v-10, h50]
+  - AD.DIO12 -- j29 pink
   - AD.GND -- -b30 black
   - a6 -- +t6 red
   - a14 -- +t14 red
@@ -1114,6 +1115,7 @@ wires:
 </details>
 
 - The two boards carry the six ICs of the window check (U36 to U40, U43). Signals that come from off the breadboard (ST0 to ST2, MT0 to MT2, MU0 to MU3 and so on) come in from the upper box, and signals that go out (ACC, LDHU and so on) leave to the lower box.
+- P on the lower box of Figure 7 is the input for the on-the-hour pulse. Bring it from OUT on the board of [2-4](04-state-machine.md) to 2A of U37.
 - ACC is made on the board of Fig. 7 and passed to the board of Fig. 9 (U41, U44).
 
 ### Breadboard 4: synchronization and setting

@@ -966,7 +966,7 @@ parts:
     type: device
     at: bottom
     label: 他の基板へ (下)
-    pins: [H23, ENH, WH, MT5, MU9, NSY, O2, MT2, X, W59, ACC]
+    pins: [H23, ENH, WH, MT5, MU9, NSY, O2, MT2, X, W59, P, ACC]
   AD:
     type: device
     at: bottom
@@ -996,13 +996,14 @@ wires:
   - XB.WH -- j8 purple
   - XB.MT5 -- j9 green
   - XB.MU9 -- j10 blue
-  - XB.NSY -- j14 purple
+  - XB.NSY -- j14 purple [v-40, h70]
   - XB.O2 -- j15 white
   - XB.MT2 -- j17 pink
   - XB.X -- j23 brown
   - XB.W59 -- j24 gray
+  - XB.P -- j25 white
   - XB.ACC -- j27 orange
-  - AD.DIO12 -- j29 pink [v-10, h50]
+  - AD.DIO12 -- j29 pink
   - AD.GND -- -b30 black
   - a6 -- +t6 red
   - a14 -- +t14 red
@@ -1113,6 +1114,7 @@ wires:
 </details>
 
 - 2 枚で窓判定の 6 個の IC (U36〜U40、U43) を載せる。ブレッドボードの外から来る信号 (ST0〜ST2、MT0〜MT2、MU0〜MU3 など) は、上の箱から入れ、出す信号 (ACC、LDHU など) は下の箱へ出す。
+- 図7 の下の箱の P は、正時パルスの入力だ。[2-4](04-state-machine.md) の基板の OUT から U37 の 2A へ入れる。
 - ACC は図7 の基板で作り、図9 の基板 (U41・U44) へ渡す。
 
 ### ブレッドボード 4: 同期と設定

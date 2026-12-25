@@ -70,6 +70,7 @@ points:
   MT_2: p13
   X: d13
   W_59: e13
+  P: f13
   ACC: h13
   VCC: a21
   GND: a8
@@ -145,6 +146,7 @@ notes:
   - mark p13 yellow
   - mark d13 yellow
   - mark e13 yellow
+  - mark f13 yellow
   - mark h13 yellow
   - parts
 ```
@@ -182,6 +184,7 @@ notes:
 | MT2 | U40 の 4 番 2A |
 | X | U37 の 2 番 1B |
 | W59 | U37 の 3 番 1Y |
+| P | U37 の 4 番 2A |
 | ACC | U37 の 6 番 2Y |
 
 ### 窓判定 2/2

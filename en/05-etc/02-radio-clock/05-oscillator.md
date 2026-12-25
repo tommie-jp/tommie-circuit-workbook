@@ -6,7 +6,7 @@ title: Oscillator and divider — turning a 32.768 kHz crystal into an 8 Hz cloc
 tier: 300
 source: 自作
 board: [BB, PF]
-ja: c65cde0e58ae4ba65dd925164cc3ab61abc0f301
+ja: ee8fbbb4dd2c6abd41a60fb490f33dba9b4c2fda
 ---
 
 # 2-5 Oscillator and divider — turning a 32.768 kHz crystal into an 8 Hz clock and a one-second TICK
@@ -199,7 +199,6 @@ wires:
   - e35 -- f35 orange
   - e55 -- f55 yellow
   - e46 -- f46 green
-  - e5 -- f5 blue
   - e14 -- f14 purple
   - e15 -- f15 white
   - g14 -- g28 purple
@@ -211,11 +210,8 @@ wires:
   - d10 -- d14 purple
   - d46 -- d48 green
   - c13 -- c15 white
-  - i13 -- i15 white
   - d54 -- d55 yellow
   - g55 -- g56 yellow
-  - d5 -- d6 blue
-  - g5 -- g6 blue
   - g29 -- g30 white
 ```
 

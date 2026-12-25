@@ -198,7 +198,6 @@ wires:
   - e35 -- f35 orange
   - e55 -- f55 yellow
   - e46 -- f46 green
-  - e5 -- f5 blue
   - e14 -- f14 purple
   - e15 -- f15 white
   - g14 -- g28 purple
@@ -210,11 +209,8 @@ wires:
   - d10 -- d14 purple
   - d46 -- d48 green
   - c13 -- c15 white
-  - i13 -- i15 white
   - d54 -- d55 yellow
   - g55 -- g56 yellow
-  - d5 -- d6 blue
-  - g5 -- g6 blue
   - g29 -- g30 white
 ```
 

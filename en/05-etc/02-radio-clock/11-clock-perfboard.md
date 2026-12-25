@@ -7,7 +7,7 @@ tier: 300
 scale: large
 source: 自作
 board: PF
-ja: 19496957e6e027631dfcc7c5d6e34c2bc41a8033
+ja: 66d71fe4bb9a4920bc5ed38199ee19af1aea45a3
 ---
 
 # 2-11 Building the clock on perfboards — three boards for the window check and the synchronization and setting
@@ -71,6 +71,7 @@ points:
   MT_2: p13
   X: d13
   W_59: e13
+  P: f13
   ACC: h13
   VCC: a21
   GND: a8
@@ -146,6 +147,7 @@ notes:
   - mark p13 yellow
   - mark d13 yellow
   - mark e13 yellow
+  - mark f13 yellow
   - mark h13 yellow
   - parts
 ```
@@ -183,6 +185,7 @@ Fig. 1 builds the same circuit as Fig. 7 (breadboard) of [2-7](07-clock.md) on a
 | MT2 | pin 4 2A of U40 |
 | X | pin 2 1B of U37 |
 | W59 | pin 3 1Y of U37 |
+| P | pin 4 2A of U37 |
 | ACC | pin 6 2Y of U37 |
 
 ### Window check 2/2

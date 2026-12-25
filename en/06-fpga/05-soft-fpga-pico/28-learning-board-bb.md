@@ -7,7 +7,7 @@ tier: 200
 source: 自作 (入出力の並びは Digilent Basys 3 を参考にした)
 board: BB
 device: PICO
-ja: fdc1de06ea7cae90186ce2537e11615970896623
+ja: 625c03b8551694134478a0cec09eacadf0531557
 ---
 
 # 5-28 Building a learning board on breadboards — four 7-segment digits, 8 LEDs and 8 switches
@@ -233,7 +233,8 @@ wires:
   - U3.VCC |- 7,1.8
   - U3.SRCLR |- 7.5,1.8
   - 7,1.8 -- 7.5,1.8
-  - U3.GND |- 7,8.4
+  - U3.GND |- 7,8
+  - 7,8 -- 7,8.4
   - U3.OE |- 7.5,8
   - 7.5,8 -- 7,8
   - U3.QB |- 10.4,3.5
@@ -247,7 +248,8 @@ wires:
   - U2.VCC |- 7,9.8
   - U2.SRCLR |- 7.5,9.8
   - 7,9.8 -- 7.5,9.8
-  - U2.GND |- 7,16.4
+  - U2.GND |- 7,16
+  - 7,16 -- 7,16.4
   - U2.OE |- 7.5,16
   - 7.5,16 -- 7,16
   - U2.QA |- 10.4,11
