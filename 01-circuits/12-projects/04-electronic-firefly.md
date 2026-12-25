@@ -66,6 +66,9 @@ wires:
   - Q1.E -- 19,5.5
 style:
   grid: on
+spice:
+  U1B: vp=5 vn=0
+  U1A: vp=5 vn=0
 ```
 
 </details>

@@ -6,7 +6,7 @@ title: Electronic Firefly — Fade In and Out
 tier: 200
 source: 自作
 board: PF
-ja: a9766870b58c26811361cb61687e937d10f0bb0a
+ja: abd427559a5fdc042b19fe56494b121962d860ef
 ---
 
 # 12-4 Electronic Firefly — Fade In and Out
@@ -67,6 +67,9 @@ wires:
   - Q1.E -- 19,5.5
 style:
   grid: on
+spice:
+  U1B: vp=5 vn=0
+  U1A: vp=5 vn=0
 ```
 
 </details>

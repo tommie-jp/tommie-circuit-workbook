@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 era: 古
 board: [CB, PF]
-ja: f022d39c23bc7b6b1d69faf2b375969f3cce8792
+ja: c816900682d5b6af3b00cdc121922b0a7b8d1490
 ---
 
 # 9-31 27 MHz Receiver (Toy RC) — Light an LED with Tuning, Detection and a Comparator
@@ -70,6 +70,8 @@ wires:
 notes:
   - text 26,2 blue: "LM358 PIN 5:+ PIN 6:- PIN 7:out"
   - text 26,11 blue: "PIN 8:+5V PIN 4:GND"
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

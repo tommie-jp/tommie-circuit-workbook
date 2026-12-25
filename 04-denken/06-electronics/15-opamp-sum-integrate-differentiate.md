@@ -92,6 +92,10 @@ notes:
 style:
   standard: jis
   grid: on
+spice:
+  U1A: vp=5 vn=-5
+  U1B: vp=5 vn=-5
+  U1C: vp=5 vn=-5
 ```
 
 </details>

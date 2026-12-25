@@ -72,6 +72,8 @@ wires:
   - AD.GND -| 4,12
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

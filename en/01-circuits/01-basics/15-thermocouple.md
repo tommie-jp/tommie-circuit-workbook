@@ -7,7 +7,7 @@ tier: 200
 source: Lessons in Electric Circuits Vol. VI 第 3 章 (Thermocouple) を参考に自作
 board: BB
 era: 古
-ja: 707e50615b18f725708ed13f8a47894fc21910a1
+ja: 38aea522937acd407ad7306a7ada996815cb7018
 ---
 
 # 1-15 Thermocouple — A Voltage from Two Metals
@@ -55,6 +55,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

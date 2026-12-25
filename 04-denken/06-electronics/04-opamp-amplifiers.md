@@ -65,6 +65,9 @@ style:
   standard: jis
   grid: on
   pitch: 1.3
+spice:
+  U1: vp=5 vn=-5
+  U2: vp=5 vn=-5
 ```
 
 </details>

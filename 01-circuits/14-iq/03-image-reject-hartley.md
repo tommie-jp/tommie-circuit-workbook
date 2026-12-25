@@ -182,6 +182,11 @@ notes:
   - text 8.5,15.5 small center: LO_Q (-45°)
 style:
   pitch: 1
+spice:
+  U3A: vp=5 vn=0
+  U3B: vp=5 vn=0
+  U4B: vp=5 vn=0
+  U4A: vp=5 vn=0
 ```
 
 </details>

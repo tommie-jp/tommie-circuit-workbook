@@ -47,6 +47,8 @@ wires:
   - U1.+ -| 10,5
   - U1.out -| 13,1
   - U1.out -- 14,3
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

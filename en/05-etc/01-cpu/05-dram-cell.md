@@ -6,7 +6,7 @@ title: A DRAM cell — storing 1 bit in one 2N7000 and one capacitor, and watchi
 tier: 300
 source: 自作
 board: BB
-ja: b8ef946b8836bdf8810a2b7e6366bb9e6187679b
+ja: e2eb4da45d02fde6db7c07cc0c62860de711cc00
 ---
 
 # 1-5 A DRAM cell — storing 1 bit in one 2N7000 and one capacitor, and watching it leak away
@@ -123,6 +123,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U3A: vp=5 vn=0
 ```
 
 </details>
@@ -178,6 +180,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U3B: vp=5 vn=0
 ```
 
 </details>

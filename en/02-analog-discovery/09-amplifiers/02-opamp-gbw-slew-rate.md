@@ -6,7 +6,7 @@ title: GBW and slew rate of an op amp
 tier: 50
 source: 自作 (計器の操作は Digilent の Using the Network Analyzer)
 board: BB
-ja: 0e360a44c3a194a69d87d26a13c5f5337ddddfec
+ja: 51db5c1b02c6d55b7d40f6f264a4c14ee28ce124
 ---
 
 # 9-2 GBW and slew rate of an op amp
@@ -60,6 +60,8 @@ wires:
   - 4,8 -- 5,8 -- 6,8
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

@@ -267,6 +267,11 @@ notes:
   - text 31.5,7.7 small center: U2・U3 の PIN 8 と PIN 4 のそば
 style:
   pitch: 1
+spice:
+  U2B: vp=3.3 vn=0
+  U2A: vp=3.3 vn=0
+  U3B: vp=3.3 vn=0
+  U3A: vp=3.3 vn=0
 ```
 
 </details>

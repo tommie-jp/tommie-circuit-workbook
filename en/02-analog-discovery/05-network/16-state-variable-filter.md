@@ -6,7 +6,7 @@ title: State-variable filter
 tier: 200
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 009c3db4507ab93fa3e086330955aaa01e25abbb
+ja: 5a873d4e75532efa2a2f1e3e2f4ee7dd599066a9
 ---
 
 # 5-16 State-variable filter
@@ -73,6 +73,10 @@ wires:
   - U3.out -- 23,5
   - 23,5 -- 23,3
   - 23,5 -- 25,5
+spice:
+  U1: vp=5 vn=-5
+  U2: vp=5 vn=-5
+  U3: vp=5 vn=-5
 ```
 
 </details>

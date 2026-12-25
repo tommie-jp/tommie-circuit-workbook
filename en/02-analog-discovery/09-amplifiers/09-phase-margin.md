@@ -6,7 +6,7 @@ title: Phase margin (breaking the loop)
 tier: 200
 source: 自作 (計器の操作は Digilent の Using the Network Analyzer)
 board: BB
-ja: c4617c6d0e4243bd615241159f06a26452de1c90
+ja: c941004098dee050f91107ebbba311dd682ae0f7
 ---
 
 # 9-9 Phase margin (breaking the loop)
@@ -77,6 +77,8 @@ wires:
   - AD.GND -| 4,12
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

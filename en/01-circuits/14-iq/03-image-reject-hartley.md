@@ -7,7 +7,7 @@ tier: 200
 board: BB
 source: 自作
 era: 古
-ja: 0227db7af9a2f6abea5aefe0084c7b94c6d91c67
+ja: b9d5bdfab6fac1d446367023beca63d2ab8fb72c
 ---
 
 # 14-3 Image Rejection — the Phasing Method (Hartley)
@@ -183,6 +183,11 @@ notes:
   - text 8.5,15.5 small center: LO_Q (-45°)
 style:
   pitch: 1
+spice:
+  U3A: vp=5 vn=0
+  U3B: vp=5 vn=0
+  U4B: vp=5 vn=0
+  U4A: vp=5 vn=0
 ```
 
 </details>

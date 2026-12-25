@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 era: 今
-ja: fb3c44cd172bdc2ec12c6d1f2ad4e98ed3c0698b
+ja: 48e131c05e776a4734c3dd59ec8f5cb13d84d7b9
 ---
 
 # 8-13 Acceleration (Module)
@@ -68,6 +68,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1A: vp=5 vn=0
 ```
 
 </details>

@@ -6,7 +6,7 @@ title: Schmitt trigger (hysteresis)
 tier: 100
 board: BB
 source: 自作
-ja: 12c4e19a09b85c3756cc9951215475a3f5d110f2
+ja: 75c616d2ea47a39b2e1d2dd5945dec0e2d45ef62
 ---
 
 # 4-8 Schmitt trigger (hysteresis)
@@ -61,6 +61,8 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

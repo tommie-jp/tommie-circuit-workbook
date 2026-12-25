@@ -96,6 +96,8 @@ notes:
   - text 6,11: 電流源 IN 3.33 mA
   - text 13.5,1.5: P
   - text 13.5,5: N
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

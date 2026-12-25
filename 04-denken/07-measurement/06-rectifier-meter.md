@@ -70,6 +70,9 @@ notes:
 style:
   standard: jis
   grid: on
+spice:
+  U1: vp=5 vn=-5
+  U2: vp=5 vn=-5
 ```
 
 </details>

@@ -5,7 +5,7 @@ id: 5-17
 title: Current limit (foldback)
 tier: 200
 source: 自作
-ja: 7d9aca91bb91dde3c45b2d1b1fd3dcda21b98a70
+ja: da76dbc71d64a5ff08e361d12698c6cd3593f488
 ---
 
 # 5-17 Current limit (foldback)
@@ -71,6 +71,8 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1B: vp=12 vn=0
 ```
 
 </details>

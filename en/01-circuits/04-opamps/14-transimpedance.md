@@ -5,7 +5,7 @@ id: 4-14
 title: Current to voltage (transimpedance, photodiode)
 tier: 200
 source: 自作
-ja: 2b391ca2d7a50463557498a095bd3af52e84751d
+ja: 1beefa69904565d45f836b1fec3bc772e08f4035
 ---
 
 # 4-14 Current to voltage (transimpedance, photodiode)
@@ -65,6 +65,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

@@ -5,7 +5,7 @@ id: 4-15
 title: Voltage to current (constant-current LED driver)
 tier: 200
 source: 自作
-ja: adad2b2efeda318692d037f5cf2d7704a9a90554
+ja: 9252a9f24b7b33f9edc6558259e9a94a33a474c6
 ---
 
 # 4-15 Voltage to current (constant-current LED driver)
@@ -51,6 +51,8 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

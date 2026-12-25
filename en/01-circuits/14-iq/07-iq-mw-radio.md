@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 era: 今
-ja: e26908888340ca5fd582605eac9d74a2d2709df7
+ja: 16aba070109a6fa49d7fceae71ceafb0213a21fe
 ---
 
 # 14-7 I/Q MW Radio — Listening to NHK with a Bar Antenna, a 74HC4052 and a Pico 2
@@ -268,6 +268,11 @@ notes:
   - text 31.5,7.7 small center: Near PIN 8 and PIN 4 of U2, U3
 style:
   pitch: 1
+spice:
+  U2B: vp=3.3 vn=0
+  U2A: vp=3.3 vn=0
+  U3B: vp=3.3 vn=0
+  U3A: vp=3.3 vn=0
 ```
 
 </details>

@@ -6,7 +6,7 @@ title: 1 dB compression point
 tier: 100
 source: 自作 (計器の操作は Digilent の Using the Waveform Generator と Using the Oscilloscope)
 board: BB
-ja: a73b92b94f9de3b188d5a6e98637000a4d16bc4e
+ja: 97332cede40d11ebfcfc7ea130fbd3ea5eaa7c98
 ---
 
 # 9-3 1 dB compression point
@@ -61,6 +61,8 @@ wires:
   - 4,8 -- 5,8 -- 6,8
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

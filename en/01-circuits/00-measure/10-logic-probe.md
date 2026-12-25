@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 era: 古
-ja: 4afaec000d761effc0c9139e273f1d3e7ae462b6
+ja: 4a120ddf7ad8bbe562bae0ed7e37535a9417bbc3
 ---
 
 # 0-10 Logic Probe and Audible Detector
@@ -82,6 +82,9 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1A: vp=5 vn=0
+  U1B: vp=5 vn=0
 ```
 
 </details>

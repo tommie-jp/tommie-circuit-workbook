@@ -71,6 +71,8 @@ wires:
 notes:
   - text 10.3,1 left: +5 V
   - text 10.3,9 left: -5 V
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

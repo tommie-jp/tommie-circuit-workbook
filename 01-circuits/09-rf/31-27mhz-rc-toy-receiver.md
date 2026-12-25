@@ -69,6 +69,8 @@ wires:
 notes:
   - text 26,2 blue: "LM358 PIN 5:+ PIN 6:- PIN 7:出力"
   - text 26,11 blue: "PIN 8:+5V PIN 4:GND"
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

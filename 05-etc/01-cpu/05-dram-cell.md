@@ -122,6 +122,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U3A: vp=5 vn=0
 ```
 
 </details>
@@ -177,6 +179,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U3B: vp=5 vn=0
 ```
 
 </details>

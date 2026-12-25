@@ -6,7 +6,7 @@ title: THD vs output
 tier: 100
 source: 自作 (計器の操作は Digilent の Using the Spectrum Analyzer)
 board: BB
-ja: 73da2191bd79b13ee4771c98122d466f34874b88
+ja: f174dbe8ba0f650d6b89d16a25689042a0ad505f
 ---
 
 # 9-5 THD vs output
@@ -60,6 +60,8 @@ wires:
   - 4,8 -- 5,8 -- 6,8
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

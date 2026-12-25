@@ -5,7 +5,7 @@ id: 7-12
 title: Thermal design — heat sinking and measuring temperature
 tier: 200
 source: 自作
-ja: 547be8de4db2bd46d1c2526ca8ddeaac54393e86
+ja: 257196821152b2f61bb4fb481030ca42a7505671
 ---
 
 # 7-12 Thermal design — heat sinking and measuring temperature
@@ -78,6 +78,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

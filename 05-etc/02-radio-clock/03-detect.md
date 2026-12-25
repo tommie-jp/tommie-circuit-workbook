@@ -119,6 +119,9 @@ notes:
   - text 19.2,9 small right: 2 kΩ
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
+  U2: vp=5 vn=0
 ```
 
 </details>
@@ -194,6 +197,9 @@ notes:
   - text 31,7 small left: U4 は LM393 (PIN 8 は +5V、PIN 4 は GND)
 style:
   pitch: 1.2
+spice:
+  U3A: vp=5 vn=0
+  U4A: vp=5 vn=0
 ```
 
 </details>
@@ -277,6 +283,9 @@ notes:
   - text 31,7 small left: U4 は LM393 (PIN 8 は +5V、PIN 4 は GND)
 style:
   pitch: 1.2
+spice:
+  U3B: vp=5 vn=0
+  U4B: vp=5 vn=0
 ```
 
 </details>

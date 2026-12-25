@@ -6,7 +6,7 @@ title: Measuring the feedback path of a CR oscillator by breaking the loop
 tier: 100
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: f6f6145d7a9c302a44012e5fe385a76dbc309b03
+ja: b17fc08b9b7527708d201890eb2a0911a1faced3
 ---
 
 # 5-10 Measuring the feedback path of a CR oscillator by breaking the loop
@@ -59,6 +59,8 @@ wires:
   - 24,1 -- 24,6
   - 24,6 -- 7,6
   - 5,6 -- 5,1
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

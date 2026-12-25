@@ -59,6 +59,8 @@ wires:
   - 4,8 -- 5,8 -- 6,8
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

@@ -79,6 +79,11 @@ wires:
   - U1C.out -- 10.5,7.88
 style:
   grid: on
+spice:
+  U1B: vp=5 vn=0
+  U1A: vp=5 vn=0
+  U1D: vp=5 vn=0
+  U1C: vp=5 vn=0
 ```
 
 </details>

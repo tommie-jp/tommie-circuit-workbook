@@ -56,6 +56,9 @@ wires:
   - U1A.out -- 15,3 -- 17,3
 notes:
   - text 7,8: U1 は TL072 (2 回路入り)。電源は +5 V と -5 V
+spice:
+  U1B: vp=5 vn=-5
+  U1A: vp=5 vn=-5
 ```
 
 </details>

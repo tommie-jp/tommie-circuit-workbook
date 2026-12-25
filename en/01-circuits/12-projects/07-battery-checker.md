@@ -6,7 +6,7 @@ title: Battery Checker
 tier: 200
 source: 自作
 board: PF
-ja: 0e25d84a57155e84e7dea3baae35cafc510a9465
+ja: ab37b5c205f8829a966f1f4f825a49c135090b7d
 ---
 
 # 12-7 Battery Checker
@@ -80,6 +80,11 @@ wires:
   - U1C.out -- 10.5,7.88
 style:
   grid: on
+spice:
+  U1B: vp=5 vn=0
+  U1A: vp=5 vn=0
+  U1D: vp=5 vn=0
+  U1C: vp=5 vn=0
 ```
 
 </details>

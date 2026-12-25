@@ -273,6 +273,11 @@ notes:
   - text 17,26 small left: U3B は使わない (+ を GND、- を出力へつなぐ)
 style:
   pitch: 1
+spice:
+  U3A: vp=3.3 vn=0
+  U4A: vp=3.3 vn=0
+  U4B: vp=3.3 vn=0
+  U3B: vp=3.3 vn=0
 ```
 
 </details>

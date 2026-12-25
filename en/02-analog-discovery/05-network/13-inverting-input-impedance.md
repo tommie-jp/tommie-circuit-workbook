@@ -6,7 +6,7 @@ title: Input impedance of an inverting amplifier versus frequency
 tier: 200
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 50031a0cee5fe8328617dd5d2710050ae290c99b
+ja: 461af2ad3a8d72e6e3187f71807ea8df59afb6f9
 ---
 
 # 5-13 Input impedance of an inverting amplifier versus frequency
@@ -48,6 +48,8 @@ wires:
   - U1.+ -| 10,5
   - U1.out -| 13,1
   - U1.out -- 14,3
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

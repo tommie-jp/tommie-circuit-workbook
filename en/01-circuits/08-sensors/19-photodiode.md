@@ -6,7 +6,7 @@ title: Short-Circuit Current of a Photodiode
 tier: 200
 source: 自作
 board: BB
-ja: c4d0d1dd15930f808bc8a85747cab9d9b1a53d4f
+ja: 5cd1b4223284384f84666ff3275a4bd6daaac27d
 ---
 
 # 8-19 Short-Circuit Current of a Photodiode
@@ -71,6 +71,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1A: vp=5 vn=0
 ```
 
 </details>

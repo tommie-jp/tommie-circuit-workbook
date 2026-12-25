@@ -6,7 +6,7 @@ title: Integrator
 tier: 100
 board: BB
 source: 自作
-ja: c00c2149ee23fdbf0597e2ee81c9b0be7a58450d
+ja: 848b4b63c3accf805b98a45a8c958a1c941d5e67
 ---
 
 # 4-6 Integrator
@@ -52,6 +52,8 @@ wires:
   - U1.out -- 9,4 -- 10,4
 style:
   grid: on
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

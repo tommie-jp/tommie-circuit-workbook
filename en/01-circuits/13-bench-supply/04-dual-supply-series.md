@@ -5,7 +5,7 @@ id: 13-4
 title: Making a ± supply — two channels in series and where to put GND
 tier: 200
 source: 自作
-ja: 3246472f5be6ba76b2ae3823a03adae95a36fe85
+ja: ea7c2758416180c13a0df8ff9ce818477206e80f
 ---
 
 # 13-4 Making a ± supply — two channels in series and where to put GND
@@ -66,6 +66,8 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1A: vp=5 vn=-5
 ```
 
 </details>

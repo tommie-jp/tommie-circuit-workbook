@@ -6,7 +6,7 @@ title: Capacitive load and peaking of a voltage follower
 tier: 200
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 17b0524645cc02d4e3ddaf8e62603668e7790fca
+ja: a292ee0c72d00df24d7021700291a1f652cfd5f8
 ---
 
 # 5-14 Capacitive load and peaking of a voltage follower
@@ -47,6 +47,8 @@ wires:
   - 8,3 -- 8,4.6 -- 4,4.6
   - 4,4.6 |- U1.-
   - 11,3 -- 13,3
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

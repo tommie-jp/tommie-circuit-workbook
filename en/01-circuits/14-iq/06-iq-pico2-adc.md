@@ -7,7 +7,7 @@ tier: 300
 source: 自作
 board: BB
 era: 今
-ja: 4474ce425f0ad695ec3304270bf387e2bf4f74cd
+ja: 645d72fb226029b089207c49d7e52d22b1948942
 ---
 
 # 14-6 Reading I/Q with a Microcontroller — Computing Phase and Magnitude with the Pico 2 ADC
@@ -274,6 +274,11 @@ notes:
   - text 17,26 small left: U3B unused (+ to GND, - to output)
 style:
   pitch: 1
+spice:
+  U3A: vp=3.3 vn=0
+  U4A: vp=3.3 vn=0
+  U4B: vp=3.3 vn=0
+  U3B: vp=3.3 vn=0
 ```
 
 </details>

@@ -6,7 +6,7 @@ title: Gain and bandwidth (GBW) of a non-inverting op amp amplifier
 tier: 50
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: b90fdf76f6b09a7c98ecfbf98c9369b5fb59f214
+ja: 04ad681eb6fb8104e991e34780f342439ec1754f
 ---
 
 # 5-6 Gain and bandwidth (GBW) of a non-inverting op amp amplifier
@@ -41,6 +41,8 @@ wires:
   - U1.- -| 5,3 -- 7,3
   - U1.out -- 9,2 -- 10,2
   - 9,3 -- 9,2
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

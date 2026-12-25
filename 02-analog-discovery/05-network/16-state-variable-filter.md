@@ -72,6 +72,10 @@ wires:
   - U3.out -- 23,5
   - 23,5 -- 23,3
   - 23,5 -- 25,5
+spice:
+  U1: vp=5 vn=-5
+  U2: vp=5 vn=-5
+  U3: vp=5 vn=-5
 ```
 
 </details>

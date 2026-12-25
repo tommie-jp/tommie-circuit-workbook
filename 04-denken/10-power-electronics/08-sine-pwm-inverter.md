@@ -65,6 +65,9 @@ wires:
   - 2,10 |- U1B.+
   - U1A.out -- 9,4.38 -- 13,4.38
   - U1B.out -- 11,10.38 -- 13,10.38
+spice:
+  U1A: vp=5 vn=0
+  U1B: vp=5 vn=0
 ```
 
 </details>

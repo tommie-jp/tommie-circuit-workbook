@@ -5,7 +5,7 @@ id: 4-13
 title: Instrumentation amplifier (three op amps)
 tier: 200
 source: 自作
-ja: 78630a6f5100cf7abedbd31197fe53a6ee7b4651
+ja: a859288e62f05a4812bf8a3c212c8a296a45b555
 ---
 
 # 4-13 Instrumentation amplifier (three op amps)
@@ -82,6 +82,10 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
+  U2: vp=5 vn=-5
+  U3: vp=5 vn=-5
 ```
 
 </details>

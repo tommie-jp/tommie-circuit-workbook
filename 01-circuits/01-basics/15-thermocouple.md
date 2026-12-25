@@ -54,6 +54,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

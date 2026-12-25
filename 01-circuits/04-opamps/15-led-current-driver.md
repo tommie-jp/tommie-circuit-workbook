@@ -50,6 +50,8 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

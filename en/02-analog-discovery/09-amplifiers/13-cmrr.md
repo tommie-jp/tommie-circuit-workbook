@@ -6,7 +6,7 @@ title: CMRR (differential)
 tier: 200
 source: 自作 (計器の操作は Digilent の Using the Network Analyzer)
 board: BB
-ja: 4cb7e09f1128555a38b88e25750e9ef1e3205d50
+ja: 35199faa22a4f69a3b58bf2b48ebac648821a4bc
 ---
 
 # 9-13 CMRR (differential)
@@ -71,6 +71,8 @@ wires:
   - AD.GND -| 4,10
 style:
   pitch: 1.2
+spice:
+  U1A: vp=5 vn=0
 ```
 
 </details>

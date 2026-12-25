@@ -5,7 +5,7 @@ id: 7-11
 title: Electronic load
 tier: 200
 source: 自作
-ja: 578ae7fa74ba3b625b6b62605d4fc8b4d9672aa1
+ja: ee5a6cd34b886cfe029b27c66e44895544fd161b
 ---
 
 # 7-11 Electronic load
@@ -69,6 +69,8 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

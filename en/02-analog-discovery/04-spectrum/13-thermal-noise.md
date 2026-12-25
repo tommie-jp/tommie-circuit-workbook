@@ -6,7 +6,7 @@ title: Thermal Noise of a Resistor and 1/f Noise (Amplified)
 tier: 200
 source: 自作 (オペアンプの雑音の値は TI の TL07x のデータシート)
 board: BB
-ja: 4e33038fb65f2d953a18afb92d572dcc5ad110e6
+ja: f0346b1a15e01954dc9dfb7cf088d9601fa30b43
 ---
 
 # 4-13 Thermal Noise of a Resistor and 1/f Noise (Amplified)
@@ -57,6 +57,9 @@ wires:
   - U1A.out -- 15,3 -- 17,3
 notes:
   - text 7,8: U1 is a TL072 (dual). Supplies +5 V and -5 V
+spice:
+  U1B: vp=5 vn=-5
+  U1A: vp=5 vn=-5
 ```
 
 </details>

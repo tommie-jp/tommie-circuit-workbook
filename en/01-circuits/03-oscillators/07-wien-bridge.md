@@ -7,7 +7,7 @@ tier: 100
 board: BB
 source: 自作
 era: 古
-ja: fee9a91ede8b0782ddf208797fc3dfc1fef8c831
+ja: 55d8bb12474ca8dc031dd90a93a5b2a33c87eaf6
 ---
 
 # 3-7 Wien bridge — a sine wave from an op amp
@@ -72,6 +72,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

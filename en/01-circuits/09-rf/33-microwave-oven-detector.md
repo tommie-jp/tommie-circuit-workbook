@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 era: 今
 board: [CB, PF]
-ja: 09adb00893a439af204e45fa2f4f3851bcb95f1c
+ja: 4462afbd67821644b982a3bde0b35e4b8d89aa0d
 ---
 
 # 9-33 Microwave Oven Detector — Detect 2.45 GHz with a Diode, Amplify the 50/60 Hz Keying and Light an LED
@@ -233,6 +233,8 @@ notes:
   - text 18.5,10.5 blue: "VREF (about 1.4 V)"
   - text 8,7.5 blue: "RTN"
   - text 10.2,3.5 blue: "IN"
+spice:
+  U1A: vp=3 vn=0
 ```
 
 </details>
@@ -293,6 +295,8 @@ notes:
   - text 12,8.2 blue: "PIN 8:+3 V PIN 4:GND"
   - text 5.5,3.5 blue: "HOLD"
   - text 7.4,7.4 blue: "10 kΩ"
+spice:
+  U1B: vp=3 vn=0
 ```
 
 </details>

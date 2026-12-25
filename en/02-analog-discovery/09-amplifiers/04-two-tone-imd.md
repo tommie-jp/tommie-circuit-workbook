@@ -6,7 +6,7 @@ title: Two-tone IMD (Wavegen 2 ch + FFT)
 tier: 100
 source: 自作 (計器の操作は Digilent の Using the Waveform Generator と Using the Spectrum Analyzer)
 board: BB
-ja: d448d2887de822aca2a7aaccf56dd65ac31c7486
+ja: 0d08a16c6b6313b771b26233132a824b9d07f222
 ---
 
 # 9-4 Two-tone IMD (Wavegen 2 ch + FFT)
@@ -70,6 +70,8 @@ wires:
   - 4,8 -- 5,8 -- 6,8
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
 ```
 
 </details>

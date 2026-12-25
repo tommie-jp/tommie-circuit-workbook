@@ -6,7 +6,7 @@ title: Detecting the time-signal tones — band-pass filters for 440 Hz and 880 
 tier: 300
 source: 自作
 board: [BB, PF]
-ja: 94d6df08453c209808c1707dfb0ba88bee475619
+ja: f628c7921719d518fb7a76c6d3a1487eb9411cfa
 ---
 
 # 2-3 Detecting the time-signal tones — band-pass filters for 440 Hz and 880 Hz and threshold comparison
@@ -120,6 +120,9 @@ notes:
   - text 19.2,9 small right: 2 kΩ
 style:
   pitch: 1.2
+spice:
+  U1: vp=5 vn=0
+  U2: vp=5 vn=0
 ```
 
 </details>
@@ -195,6 +198,9 @@ notes:
   - text 31,7 small left: U4 is an LM393 (PIN 8 +5V, PIN 4 GND)
 style:
   pitch: 1.2
+spice:
+  U3A: vp=5 vn=0
+  U4A: vp=5 vn=0
 ```
 
 </details>
@@ -278,6 +284,9 @@ notes:
   - text 31,7 small left: U4 is an LM393 (PIN 8 +5V, PIN 4 GND)
 style:
   pitch: 1.2
+spice:
+  U3B: vp=5 vn=0
+  U4B: vp=5 vn=0
 ```
 
 </details>

@@ -232,6 +232,8 @@ notes:
   - text 18.5,10.5 blue: "VREF (約 1.4 V)"
   - text 8,7.5 blue: "RTN"
   - text 10.2,3.5 blue: "IN"
+spice:
+  U1A: vp=3 vn=0
 ```
 
 </details>
@@ -292,6 +294,8 @@ notes:
   - text 12,8.2 blue: "PIN 8:+3 V PIN 4:GND"
   - text 5.5,3.5 blue: "HOLD"
   - text 7.4,7.4 blue: "10 kΩ"
+spice:
+  U1B: vp=3 vn=0
 ```
 
 </details>

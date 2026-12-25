@@ -5,7 +5,7 @@ id: 4-12
 title: Precision rectifier and peak hold
 tier: 200
 source: 自作
-ja: ef15327ab1a7f66ba7d7cc35a7210747b9d5d711
+ja: 3c5f023e784ebba58da2a1176456291a3a4b460f
 ---
 
 # 4-12 Precision rectifier and peak hold
@@ -73,6 +73,9 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1: vp=5 vn=-5
+  U2: vp=5 vn=-5
 ```
 
 </details>

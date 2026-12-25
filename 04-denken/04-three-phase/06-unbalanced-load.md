@@ -74,6 +74,8 @@ notes:
   - text 11,7: 3 相目
   - text 9,8: 2 相目
   - text 20.3,4: N
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

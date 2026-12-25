@@ -6,7 +6,7 @@ title: Q of a Sallen-Key low-pass filter
 tier: 200
 source: 自作 (計器の操作は Digilent の WaveForms リファレンスマニュアル)
 board: BB
-ja: 84b21cf9ad5d30cbab880c459bc481e36307cffb
+ja: ddda4a5f072bfbbc746f7d3048c47ec498cce38c
 ---
 
 # 5-15 Q of a Sallen-Key low-pass filter
@@ -51,6 +51,8 @@ wires:
   - U1.out -- 14,3.25 -- 16,3.25
   - 14,6 -- 10,6
   - 10,6 |- U1.-
+spice:
+  U1: vp=5 vn=-5
 ```
 
 </details>

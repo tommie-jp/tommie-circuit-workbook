@@ -78,6 +78,8 @@ notes:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1A: vp=5 vn=0
 ```
 
 </details>

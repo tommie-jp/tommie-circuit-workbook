@@ -5,7 +5,7 @@ id: 5-12
 title: Battery level checker
 tier: 200
 source: 自作
-ja: b74c7dbd5b980c8ae14d62cd4002fff0c8424670
+ja: 360a2102a8ab705b4e189046e1d59bbc9d6adfe2
 ---
 
 # 5-12 Battery level checker
@@ -71,6 +71,10 @@ wires:
 style:
   grid: on
   pitch: 1.2
+spice:
+  U1A: vp=5 vn=0
+  U1B: vp=5 vn=0
+  U1C: vp=5 vn=0
 ```
 
 </details>
