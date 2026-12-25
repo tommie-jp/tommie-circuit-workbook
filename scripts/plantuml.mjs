@@ -56,6 +56,26 @@ export function checkPlantuml(paths) {
   }
 }
 
+/**
+ * 書き出した SVG に、図では使わせない物があれば、その理由を返す (無ければ null)。
+ *
+ * PlantUML の `[[URL 字]]` は SVG の `<a href=…>` になり、スキームを絞らない。`javascript:` のリンクも通るので、
+ * 図の SVG を直に開いて押すと、公開している頁の出所でスクリプトが動く。本文は図を `<img>` で読むのでリンクは元々働かない。
+ * 見るのはタグの中の属性だけ (末尾のコメントに入る図の原稿と、字の中身は見ない)。
+ */
+export function unsafeInSvg(svg) {
+  const tags = svg.replace(/<!--[\s\S]*?-->/g, '').match(/<[a-zA-Z][^>]*>/g) ?? [];
+  for (const tag of tags) {
+    if (/^<script[\s>/]/i.test(tag)) return 'script の要素があります';
+    const handler = /\s(on[a-z]+)\s*=/i.exec(tag);
+    if (handler !== null) return `${handler[1]} の属性 (イベントの処理) があります`;
+    for (const [, value] of tag.matchAll(/\s(?:xlink:)?href\s*=\s*"([^"]*)"/gi)) {
+      if (!/^(?:https?:\/\/|#|data:image\/)/i.test(value.trim())) return `http(s) でないリンクがあります (${value.trim().slice(0, 40)})`;
+    }
+  }
+  return null;
+}
+
 /** `path` の PlantUML を `out` に SVG で書き出す。失敗は文字列で返す。 */
 export function renderPlantuml(path, out) {
   const outDir = join(ROOT, out);
@@ -67,6 +87,13 @@ export function renderPlantuml(path, out) {
       writeFileSync(file, source);
       const result = run(['-tsvg', '-charset', 'UTF-8', '-o', outDir, file]);
       if (result.status !== 0) return `${path}: ${`${result.stderr ?? ''}${result.stdout ?? ''}`.trim()}`;
+      // 危ない物の入った図は、置き場に残さない (残すと、そのまま公開の頁に載る)。
+      const written = join(outDir, `${name}.svg`);
+      const unsafe = unsafeInSvg(readFileSync(written, 'utf8'));
+      if (unsafe !== null) {
+        rmSync(written, { force: true });
+        return `${path}: ${name}.svg に${unsafe}。図のリンク ([[…]]) は http(s) だけにします`;
+      }
     }
     return null;
   } finally {

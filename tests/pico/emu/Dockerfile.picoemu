@@ -2,8 +2,9 @@
 # ビルド: docker build -f tests/pico/emu/Dockerfile.picoemu -t wb-picoemu .   (リポジトリの根で)
 # 使い方: docker run --rm -v "$PWD":/work -w /work wb-picoemu picoemu <x.uf2> -arch m33 ...
 FROM wb-pico-sdk
+# コミットは 40 桁で決める。7 桁 (28 ビット) は、同じ頭のコミットを後から作って差し替えられる。
 RUN git clone -q https://github.com/danish9661/pico-emulator /opt/picoemu-src \
- && cd /opt/picoemu-src && git checkout -q b83786f
+ && cd /opt/picoemu-src && git checkout -q b83786f856eafee9158300234145747169643dec
 COPY 06-fpga/05-soft-fpga-pico/sim/picoemu-m33.patch /tmp/picoemu-m33.patch
 RUN cd /opt/picoemu-src && git apply /tmp/picoemu-m33.patch \
  && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j8 >/dev/null 2>&1 \
