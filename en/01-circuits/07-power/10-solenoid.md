@@ -5,7 +5,7 @@ id: 7-10
 title: Solenoid
 tier: 200
 source: 自作
-ja: b7fbaa7dd7593e2a9068c2996a4a682bb33661d8
+ja: ac416eaeb3734e6267f82b2632bb875877f20624
 ---
 
 # 7-10 Solenoid
@@ -102,7 +102,7 @@ parts:
   DZ: zener e20 e16 12V
   Q1: transistor h12(D) h13(G) h14(S) 2N7000
   Rg: resistor g13 g18 100
-  Rpd: resistor i18 i21 10k
+  Rpd: resistor i13 i8 10k cap=below:-1,0
   PSU:
     type: device
     at: top
@@ -132,7 +132,7 @@ wires:
   - SOL.S- -- a12 brown
   - e12 -- f12 brown
   - j14 -- -b14 black
-  - j21 -- -b21 black
+  - j8 -- -b8 black
   - -t28 -- -b28 black
   - ADS.2+ -- +t3 blue
   - ADS.2- -- b9 white
@@ -155,7 +155,7 @@ wires:
   the left; the same orientation as in 7-2). S (column 14) goes to the lower − rail.
   **Check on the real part. The 2007 onsemi figure shows S G D, while the 2022 table shows D G S, and they disagree; the
   pin names in the figures of this book follow the 2007 version (S G D). Check the real part with a multimeter**
-- Rg goes from G (column 13) to column 18. Column 18 has W1 (yellow) and Rpd (columns 18→21; column 21 is on the − rail)
+- Rg goes from G (column 13) to column 18. Column 18 has W1 (yellow). Rpd is on the gate side, from G (column 13) to column 8 (column 8 is on the bottom − rail)
 - 2+ (blue) of Scope is on the 5 V side of Rs (the + rail, `+t3`) and 2− (white) on the winding side (`b9`), reading the
   current differentially. 1+ (green) is on the drain (`j12`)
 - The 5 V supply is a separate supply (a USB adapter or similar). The winding takes 130 mA (about 0.65 W at 5 V), and the
