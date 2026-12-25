@@ -46,7 +46,7 @@ parts:
   G2: ground 9,5.5
   M3: voltmeter 7,6.4 7,8.4 l=$\mathrm{CH1}$
   G3: ground 7,8.4
-  U1A: opamp 12,6 +up
+  U1A: opamp 12,6 +up LM393
   VCC: vcc 15,2 5V
   R3: resistor 15,2 15,4 1k
   D1: led 15,4 15,6 red

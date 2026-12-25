@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 era: 今
-ja: 48e131c05e776a4734c3dd59ec8f5cb13d84d7b9
+ja: febb977ffe222772c9b10dc4ebc7e3b185cf02f9
 ---
 
 # 8-13 Acceleration (Module)
@@ -47,7 +47,7 @@ parts:
   G2: ground 9,5.5
   M3: voltmeter 7,6.4 7,8.4 l=$\mathrm{CH1}$
   G3: ground 7,8.4
-  U1A: opamp 12,6 +up
+  U1A: opamp 12,6 +up LM393
   VCC: vcc 15,2 5V
   R3: resistor 15,2 15,4 1k
   D1: led 15,4 15,6 red

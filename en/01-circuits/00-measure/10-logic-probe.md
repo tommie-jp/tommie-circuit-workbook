@@ -7,7 +7,7 @@ tier: 200
 source: 自作
 board: BB
 era: 古
-ja: 4a120ddf7ad8bbe562bae0ed7e37535a9417bbc3
+ja: 4df7e58b173d358ba7e8d5b164928a36bb3c0141
 ---
 
 # 0-10 Logic Probe and Audible Detector
@@ -44,8 +44,8 @@ parts:
   RB: resistor 7,3 7,8.5 3.0k
   RC: resistor 7,8.5 7,10 3.0k
   G2: ground 7,10
-  U1A: opamp 11,4 +up
-  U1B: opamp 11,8 +up
+  U1A: opamp 11,4 +up LM393
+  U1B: opamp 11,8 +up LM393
   VCC: vcc 14,1 5V
   R7: resistor 14,1 14,2.5 680
   D1: led 14,2.5 14,4 red

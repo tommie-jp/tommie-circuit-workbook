@@ -43,8 +43,8 @@ parts:
   RB: resistor 7,3 7,8.5 3.0k
   RC: resistor 7,8.5 7,10 3.0k
   G2: ground 7,10
-  U1A: opamp 11,4 +up
-  U1B: opamp 11,8 +up
+  U1A: opamp 11,4 +up LM393
+  U1B: opamp 11,8 +up LM393
   VCC: vcc 14,1 5V
   R7: resistor 14,1 14,2.5 680
   D1: led 14,2.5 14,4 red

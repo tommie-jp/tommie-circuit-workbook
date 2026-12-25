@@ -53,7 +53,7 @@ parts:
   G5: ground 14,6
   M1: voltmeter 16,4 16,6 l=$\mathrm{CH1}$
   G7: ground 16,6
-  U1A: opamp 19,5 +down
+  U1A: opamp 19,5 +down LM393
   VCC: vcc 17,7 5V
   R4: resistor 17,7 17,9 100k
   R5: resistor 17,9 17,11 10k

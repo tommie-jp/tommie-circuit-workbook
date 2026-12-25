@@ -6,7 +6,7 @@ title: Detecting the time-signal tones — band-pass filters for 440 Hz and 880 
 tier: 300
 source: 自作
 board: [BB, PF]
-ja: f628c7921719d518fb7a76c6d3a1487eb9411cfa
+ja: a37b3dfcc1de4742a3071c8aa829426948aaa782
 ---
 
 # 2-3 Detecting the time-signal tones — band-pass filters for 440 Hz and 880 Hz and threshold comparison
@@ -156,7 +156,7 @@ parts:
   GRp: ground 27,6
   Rs: resistor 28,4 30,4 47k
   Rh: resistor 30,2 33,2 2.2M
-  U4A: opamp 31,5 +up
+  U4A: opamp 31,5 +up LM393
   THI: port 29,8
   VCC4: vcc 35,2 5V
   Rpu: resistor 35,2 35,5 10k
@@ -242,7 +242,7 @@ parts:
   GRp: ground 27,6
   Rs: resistor 28,4 30,4 47k
   Rh: resistor 30,2 33,2 2.2M
-  U4B: opamp 31,5 +up
+  U4B: opamp 31,5 +up LM393
   THI: port 29,8
   VCC4: vcc 35,2 5V
   Rpu: resistor 35,2 35,5 10k
