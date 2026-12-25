@@ -6,10 +6,10 @@ set -eu
 cd "$(dirname "$0")"
 HERE=$(pwd)
 OUT=${OUT:-${TMPDIR:-/tmp}/size-15-8}
-OSS=${OSS:-$HOME/tools/oss-cad-suite/bin}
-# nextpnr と gowin_pack だけ 2026-12-15 の版を使う (8-3 の 2)。置き場は PNR で指す。無ければ OSS の物を使う
-PNR=${PNR:-$HOME/tools/nextpnr-20261215/bin}
-[ -x "$PNR/nextpnr-himbaechel" ] || PNR=$OSS
+# yosys・nextpnr・gowin_pack は 2026-12-20 の版にそろえる (8-3 の 2)。シミュレータは PATH の物を使う
+OSS=${OSS:-$HOME/tools/fpga-20261220/bin}
+# nextpnr と gowin_pack だけ別の版にするときは、置き場を PNR で指す
+PNR=${PNR:-$OSS}
 SEEDS=${SEEDS:-"1 2 3"}
 : "${PICORV32:?PICORV32 に picorv32.v の置き場を入れる}"
 B=$HERE/../../08-fpga-board/sim
