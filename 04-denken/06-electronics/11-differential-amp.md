@@ -28,13 +28,13 @@ board: BB
 
 ## 回路図
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/11-differential-amp.svg)
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/11-differential-amp-1.svg)
 
 <details><summary>図の元 (circuit フェンス)</summary>
 
 ```circuit
 # 回路図 (tommie-fence の circuit フェンス)
-title: 図1 差動対。B1 に W1、B2 は GND (差動) か B1 につなぐ (同相)
+title: 図1 差動対 (差動のつなぎ方)。B1 に W1、B2 は GND
 parts:
   VCC: vcc 7,1 5V
   RC1: resistor 5,1 5,3 4.7k
@@ -71,8 +71,48 @@ style:
 - 電源は AD の Supplies の +5 V と −5 V (両電源。ベースを 0 V に置けるので、入力に直流を足さなくてよい)
 - 動作点 (計算値): テールの電流 (5 V − 0.62 V) / 4.7 kΩ = 0.93 mA、各コレクタ 0.47 mA、
   コレクタの電圧 5 V − 0.47 mA × 4.7 kΩ = 2.82 V
-- B2 は線 1 本で、**差動のとき GND**、**同相のとき B1** につなぎ替える (図1 は差動のつなぎ方)
+- B2 は線 1 本で、**差動のとき GND**、**同相のとき B1** につなぎ替える (図1 は差動、図1b は同相のつなぎ方)
 - W1 の電流はベースの電流 (数 µA (マイクロアンペア)) だけで、10 mA よりずっと小さい
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/06-electronics/circuit/11-differential-amp-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図1b 同相のつなぎ方。B2 を B1 につなぎ替える
+parts:
+  VCC: vcc 7,1 5V
+  RC1: resistor 5,1 5,3 4.7k
+  RC2: resistor 9,1 9,3 4.7k
+  Q1: npn 5,5 2SC1815
+  Q2: npn 9,5 mirror
+  RE: resistor 7,7 7,10 4.7k
+  VEE: vee 7,10 5V
+  V1: sine 2,6 2,9 1 l=$\mathrm{W1}$
+  G1: ground 2,9
+wires:
+  - 5,1 -- 9,1
+  - 5,3 -- Q1.C
+  - 9,3 -- Q2.C
+  - Q1.E -- 5,7
+  - Q2.E -- 9,7
+  - 5,7 -- 9,7
+  - 2,6 -- 2,5 -- 3,5
+  - 3,5 -- Q1.B
+  - 3,5 -- 3,12 -- 11,12
+  - Q2.B -| 11,12
+notes:
+  - text 4.4,3.5 blue: C1
+  - text 10,3.5 blue: C2 (CH2)
+  - text 3,4.6 blue: B1 (CH1)
+  - text 10.5,4.6 blue: B2
+style:
+  standard: jis
+  grid: on
+```
+
+</details>
 
 ## 実体配線図
 
@@ -222,7 +262,7 @@ CMRR (片側の出力) = 40 / 0.49 = 80 (**38 dB**)。差の出力では 4 回�
 ## LTspice での確かめ
 
 `sim/11-differential-amp.cir` で、2SC1815 の代用モデル (6-8 と同じ。h_FE = 250 と仮定、実測ではない) の差動対を
-±5 V で動かし、差動 (振幅 10 mV、B2 = GND) と同相 (振幅 1 V、B2 = B1) を 1 回ずつ走らせた。
+±5 V で動かし、差動 (図1、振幅 10 mV、B2 = GND) と、`-cm.cir` で同相 (図1b、振幅 1 V、B2 = B1) を 1 回ずつ走らせた。
 
 <details><summary>結果の表</summary>
 

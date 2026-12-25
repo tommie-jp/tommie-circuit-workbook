@@ -26,7 +26,7 @@ board: BB
 
 ## 回路図
 
-![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/05-wattmeter-connection.svg)
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/05-wattmeter-connection-1.svg)
 
 <details><summary>図の元 (circuit フェンス)</summary>
 
@@ -59,10 +59,40 @@ style:
 - 負荷は R_L (100 Ω) と C1 (1 µF (マイクロファラド)) の直列。1 kHz で X_C = 159 Ω、|Z| = 188 Ω、力率 0.53 (進み)
 - R_C (10 Ω) が電流コイルのモデルで、戻りの線 (GND の側) に入れた。B の電圧 (CH2) ÷ 10 Ω が
   電流コイルの電流 i。R_P (2.2 kΩ) が電圧コイルのモデル
-- 図は**電源側** (R_P の下の端が GND、R_C の手前)。**負荷側にするには、R_P の下の端を B に
-  つなぎ替える** (R_P の電流も R_C を通る)
+- 図1 は**電源側** (R_P の下の端が GND、R_C の手前)。**負荷側にするには、R_P の下の端を B に
+  つなぎ替える** (図1b。R_P の電流も R_C を通る)
 - 電力計の読みは AD の Math で出す。電源側は A の電圧 × i (C1 × C2 / 10)、負荷側は
   電圧コイルの電圧 (A − B) × i ((C1 − C2) × C2 / 10)
+
+![回路図](https://tommie-jp.github.io/tommie-circuit-workbook/04-denken/07-measurement/circuit/05-wattmeter-connection-2.svg)
+
+<details><summary>図の元 (circuit フェンス)</summary>
+
+```circuit
+# 回路図 (tommie-fence の circuit フェンス)
+title: 図1b 電圧コイルを負荷側につなぎ替えたとき
+parts:
+  V1: sine 1,2 1,6 1 l=$\mathrm{W1}$
+  RC: resistor 5,6 3,6 10 i=I l=$\mathrm{R_C}$
+  RP: resistor 6.5,2 6.5,6 2.2k l=$\mathrm{R_P}$
+  RL: resistor 9,2 9,4 100
+  C1: capacitor 9,4 9,6 1u
+  G1: ground 1,6
+wires:
+  - 1,2 -- 6.5,2 -- 9,2
+  - 1,6 -- 3,6
+  - 5,6 -- 6.5,6 -- 9,6
+notes:
+  - text 1,1 blue: A (CH1)
+  - text 9.5,6 blue: B (CH2)
+  - box 2.5,1 8,6.5 orange
+  - text 5,1 orange: 電力計のモデル
+style:
+  standard: jis
+  grid: on
+```
+
+</details>
 
 ## 実体配線図
 
@@ -198,7 +228,7 @@ GND の側に置いたので、電流は CH2 の 1 本で読める。
 
 ## LTspice での確かめ
 
-`sim/05-wattmeter-connection-src.cir` (電源側) と `-load.cir` (負荷側) で 1 kHz、振幅 1 V の AC 解析を行い、電力計の読みを 0.5 Re(V I*)、負荷の本当の電力を 0.5 I_L² R_L で求めた。周波数 1 kHz は本文の X_C = 159 Ω と |Z| = 188 Ω から逆算した。
+`sim/05-wattmeter-connection-src.cir` (電源側、図1) と `-load.cir` (負荷側、図1b) で 1 kHz、振幅 1 V の AC 解析を行い、電力計の読みを 0.5 Re(V I*)、負荷の本当の電力を 0.5 I_L² R_L で求めた。周波数 1 kHz は本文の X_C = 159 Ω と |Z| = 188 Ω から逆算した。
 
 <details><summary>結果の表</summary>
 
