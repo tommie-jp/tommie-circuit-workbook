@@ -6,7 +6,7 @@ title: Electronic Dice (4017 + 555)
 tier: 200
 source: 自作
 era: 古
-ja: 0d701cf109a28a72e1685af24a38673872a2e90b
+ja: 789575898f51e4e81284991ef3371a9ccf2cb5ca
 ---
 
 # 10-19 Electronic Dice (4017 + 555)
@@ -264,6 +264,7 @@ measure: [freq, duty]
 To show the pattern of a real die (7 LEDs: center, diagonals and sides), make a group of LEDs that lights for each face.
 The center lights for 1, 3 and 5; upper left and lower right for 2 to 6; upper right and lower left for 4 to 6; and the middle left and right for 6. Combine the Q outputs with 1N4148 diodes (a diode OR)
 and drive the LEDs of each group with a 2SC1815. This exercise stops at 6 LEDs, which show the action of the divide-by-6 counter.
+A circuit that lights 7 LEDs as real faces with 74HC D flip-flops and gates, without a 4017, is in the side note [An electronic die made of 74HC flip-flops and gates](../../../01-circuits/10-logic/19-dice-discrete/README.md) (in Japanese).
 
 | Face | 4017 output | Center | Upper left, lower right | Upper right, lower left | Middle left and right |
 | --- | --- | --- | --- | --- | --- |

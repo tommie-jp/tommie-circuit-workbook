@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" font-family="sans-serif" role="img">
+<title>LED a〜g の並びと、目 1〜6 で点く LED</title>
+<rect width="640" height="260" fill="#fff"/>
+<rect x="20" y="20" width="200" height="200" rx="10" fill="none" stroke="#444"/>
+<circle cx="60" cy="60" r="20" fill="#fcebeb" stroke="#a32d2d"/><text x="60" y="65" text-anchor="middle" font-size="16" fill="#501313">a</text>
+<circle cx="60" cy="120" r="20" fill="#fcebeb" stroke="#a32d2d"/><text x="60" y="125" text-anchor="middle" font-size="16" fill="#501313">b</text>
+<circle cx="60" cy="180" r="20" fill="#fcebeb" stroke="#a32d2d"/><text x="60" y="185" text-anchor="middle" font-size="16" fill="#501313">c</text>
+<circle cx="120" cy="120" r="20" fill="#fcebeb" stroke="#a32d2d"/><text x="120" y="125" text-anchor="middle" font-size="16" fill="#501313">d</text>
+<circle cx="180" cy="60" r="20" fill="#fcebeb" stroke="#a32d2d"/><text x="180" y="65" text-anchor="middle" font-size="16" fill="#501313">e</text>
+<circle cx="180" cy="120" r="20" fill="#fcebeb" stroke="#a32d2d"/><text x="180" y="125" text-anchor="middle" font-size="16" fill="#501313">f</text>
+<circle cx="180" cy="180" r="20" fill="#fcebeb" stroke="#a32d2d"/><text x="180" y="185" text-anchor="middle" font-size="16" fill="#501313">g</text>
+<rect x="270" y="20" width="84" height="84" rx="8" fill="none" stroke="#444"/>
+<circle cx="290" cy="40" r="7" fill="none" stroke="#aaa"/>
+<circle cx="290" cy="62" r="7" fill="none" stroke="#aaa"/>
+<circle cx="290" cy="84" r="7" fill="none" stroke="#aaa"/>
+<circle cx="312" cy="62" r="7" fill="#e24b4a"/>
+<circle cx="334" cy="40" r="7" fill="none" stroke="#aaa"/>
+<circle cx="334" cy="62" r="7" fill="none" stroke="#aaa"/>
+<circle cx="334" cy="84" r="7" fill="none" stroke="#aaa"/>
+<text x="312" y="121" text-anchor="middle" font-size="13" fill="#222">1: d</text>
+<rect x="395" y="20" width="84" height="84" rx="8" fill="none" stroke="#444"/>
+<circle cx="415" cy="40" r="7" fill="none" stroke="#aaa"/>
+<circle cx="415" cy="62" r="7" fill="none" stroke="#aaa"/>
+<circle cx="415" cy="84" r="7" fill="#e24b4a"/>
+<circle cx="437" cy="62" r="7" fill="none" stroke="#aaa"/>
+<circle cx="459" cy="40" r="7" fill="#e24b4a"/>
+<circle cx="459" cy="62" r="7" fill="none" stroke="#aaa"/>
+<circle cx="459" cy="84" r="7" fill="none" stroke="#aaa"/>
+<text x="437" y="121" text-anchor="middle" font-size="13" fill="#222">2: c e</text>
+<rect x="520" y="20" width="84" height="84" rx="8" fill="none" stroke="#444"/>
+<circle cx="540" cy="40" r="7" fill="#e24b4a"/>
+<circle cx="540" cy="62" r="7" fill="none" stroke="#aaa"/>
+<circle cx="540" cy="84" r="7" fill="none" stroke="#aaa"/>
+<circle cx="562" cy="62" r="7" fill="#e24b4a"/>
+<circle cx="584" cy="40" r="7" fill="none" stroke="#aaa"/>
+<circle cx="584" cy="62" r="7" fill="none" stroke="#aaa"/>
+<circle cx="584" cy="84" r="7" fill="#e24b4a"/>
+<text x="562" y="121" text-anchor="middle" font-size="13" fill="#222">3: a g d</text>
+<rect x="270" y="135" width="84" height="84" rx="8" fill="none" stroke="#444"/>
+<circle cx="290" cy="155" r="7" fill="#e24b4a"/>
+<circle cx="290" cy="177" r="7" fill="none" stroke="#aaa"/>
+<circle cx="290" cy="199" r="7" fill="#e24b4a"/>
+<circle cx="312" cy="177" r="7" fill="none" stroke="#aaa"/>
+<circle cx="334" cy="155" r="7" fill="#e24b4a"/>
+<circle cx="334" cy="177" r="7" fill="none" stroke="#aaa"/>
+<circle cx="334" cy="199" r="7" fill="#e24b4a"/>
+<text x="312" y="236" text-anchor="middle" font-size="13" fill="#222">4: a g c e</text>
+<rect x="395" y="135" width="84" height="84" rx="8" fill="none" stroke="#444"/>
+<circle cx="415" cy="155" r="7" fill="#e24b4a"/>
+<circle cx="415" cy="177" r="7" fill="none" stroke="#aaa"/>
+<circle cx="415" cy="199" r="7" fill="#e24b4a"/>
+<circle cx="437" cy="177" r="7" fill="#e24b4a"/>
+<circle cx="459" cy="155" r="7" fill="#e24b4a"/>
+<circle cx="459" cy="177" r="7" fill="none" stroke="#aaa"/>
+<circle cx="459" cy="199" r="7" fill="#e24b4a"/>
+<text x="437" y="236" text-anchor="middle" font-size="13" fill="#222">5: a g c e d</text>
+<rect x="520" y="135" width="84" height="84" rx="8" fill="none" stroke="#444"/>
+<circle cx="540" cy="155" r="7" fill="#e24b4a"/>
+<circle cx="540" cy="177" r="7" fill="#e24b4a"/>
+<circle cx="540" cy="199" r="7" fill="#e24b4a"/>
+<circle cx="562" cy="177" r="7" fill="none" stroke="#aaa"/>
+<circle cx="584" cy="155" r="7" fill="#e24b4a"/>
+<circle cx="584" cy="177" r="7" fill="#e24b4a"/>
+<circle cx="584" cy="199" r="7" fill="#e24b4a"/>
+<text x="562" y="236" text-anchor="middle" font-size="13" fill="#222">6: a g c e b f</text>
+</svg>
